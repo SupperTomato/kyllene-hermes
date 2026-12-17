@@ -25,6 +25,7 @@ import dev.hermeskotlin.wearlink.PhoneStatusRequest
 import dev.hermeskotlin.wearlink.RecordedAsk
 import dev.hermeskotlin.wearlink.ReplyPhase
 import dev.hermeskotlin.wearlink.ReplySpeech
+import dev.hermeskotlin.wearlink.writeRecordedAsk
 import dev.hermeskotlin.wearlink.ReplyUpdate
 import dev.hermeskotlin.wearlink.RingEnd
 import dev.hermeskotlin.wearlink.RingOn
@@ -60,6 +61,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import java.util.UUID
 
+import java.io.File
 /** One ask and where its turn stands: [asked] is what was typed or recognized here (null until the phone transcribes). */
 data class WatchTurn(val askId: String, val asked: String?, val update: ReplyUpdate) {
     val running: Boolean get() = update.phase != ReplyPhase.Done && update.phase != ReplyPhase.Failed
@@ -324,7 +326,10 @@ class WatchLink(
         val chat = store.chat.value
         val ask = WatchAsk(id, text.orEmpty().trim(), chat.id, speak = store.speak.value && speech.canPlay(), audioType = audioType, botProfile = chat.botProfile, scope = chat.scope)
         _turn.value = WatchTurn(id, text?.trim(), ReplyUpdate(id, if (audio != null) ReplyPhase.Transcribing else ReplyPhase.Sending, chatId = chat.id, title = chat.title))
-        if (chat.botProfile != null && !botChats) return fail(id, say(R.string.wear_update_for_bots))
+        if (chat.botProfile != null && !botChats) {
+            audio?.delete()
+            return fail(id, say(R.string.wear_update_for_bots))
+        }
         val generation = _profileReset.value
         askJob?.cancel()
         askJob = scope.launch(main) {
@@ -332,7 +337,7 @@ class WatchLink(
             if (generation != _profileReset.value || _turn.value?.askId != id) return@launch
             if (chat.scope != null && !profileSync) return@launch fail(id, say(R.string.wear_update_for_profiles))
             val bot = chat.botProfile != null
-            val sent = if (audio != null) stream(WearPaths.recordingPath(id, bot), RecordedAsk.write(ask, audio)) { generation == _profileReset.value && profileChecked && _turn.value?.askId == id }
+            val sent = if (audio != null) stream(WearPaths.recordingPath(id, bot), ask, audio) { generation == _profileReset.value && profileChecked && _turn.value?.askId == id }
                 else send(if (bot) WearPaths.BOT_ASK else WearPaths.ASK, WearJson.encode(ask)) { generation == _profileReset.value && profileChecked && _turn.value?.askId == id }
             if (sent != null) fail(id, sent)
         }
@@ -344,7 +349,7 @@ class WatchLink(
                 _phone.value = PhoneState.NoHerald
                 fail(id, NO_HERALD.text(context))
             }
-        }
+        }.also { job -> if (audio != null) job.invokeOnCompletion { audio.delete() } }
     }
 
     /** Stops the running turn, and the voice reading a reply. */
@@ -838,23 +843,24 @@ class WatchLink(
     }
 
     /** Sends a message to Herald on the phone; null when it went, else what to tell the person. */
-    private suspend fun send(path: String, data: ByteArray, current: () -> Boolean = { true }): String? = reach(path, data, current) { node ->
+    private suspend fun send(path: String, data: ByteArray, current: () -> Boolean = { true }): String? = reach(path, { data }, current) { node ->
         messages.sendMessage(node, path, data).await()
     }
 
-    private suspend fun stream(path: String, data: ByteArray, current: () -> Boolean = { true }): String? = reach(path, data, current) { node ->
+    /** A recorded ask down a channel: its header, then the recording's file a piece at a time (never all in memory). */
+    private suspend fun stream(path: String, ask: WatchAsk, audio: File, current: () -> Boolean = { true }): String? = reach(path, { RecordedAsk.write(ask, audio.readBytes()) }, current) { node ->
         val channel = channels.openChannel(node, path).await()
         try {
             val output = channels.getOutputStream(channel).await()
             if (!current()) return@reach
-            withContext(Dispatchers.IO) { output.use { it.write(data) } }
+            withContext(Dispatchers.IO) { output.use { writeRecordedAsk(it, ask, audio) } }
         } finally {
             channels.close(channel)
         }
     }
 
     /** Runs [block] with Herald's phone node; [path] and [data] go to the fake phone when it stands in. */
-    private suspend fun reach(path: String, data: ByteArray, current: () -> Boolean = { true }, block: suspend (String) -> Unit): String? {
+    private suspend fun reach(path: String, data: () -> ByteArray, current: () -> Boolean = { true }, block: suspend (String) -> Unit): String? {
         return try {
             val node = reachablePhone()
             if (!current()) return say(R.string.wear_profile_changed_short)
@@ -862,7 +868,7 @@ class WatchLink(
                 if (fake != null) {
                     phoneNode = "debug-fake"
                     _phone.value = PhoneState.Ready
-                    fake.receive(path, data)
+                    fake.receive(path, data())
                     return null
                 }
                 _phone.value = PhoneState.NotConnected
