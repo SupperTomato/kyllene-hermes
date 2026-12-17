@@ -31,4 +31,17 @@
     <string name="port_voice_error_headset_mic">Your earphones’ microphone can’t be used here, so the phone’s microphone is listening.</string>
     <string name="port_voice_headset_call_audio">Headset call audio</string>
     <string name="port_voice_headset_call_audio_detail">With earbuds, a headset or a car that has a microphone, the voice chat talks through it like a call: its microphone listens and the voice plays in it. Off, it plays like music and the phone listens. If they disconnect, the voice stops.</string>
+    <string name="port_voice_narration">Spoken progress</string>
+    <string name="port_voice_narration_detail">While Hermes works on a voice request, it says it’s on it, then now and then what it’s at, so the wait isn’t silent.</string>
+    <string name="port_voice_ack_code">Working on it.</string>
+    <string name="port_voice_ack_default">One moment.</string>
+    <string name="port_voice_ack_web">Checking that now.</string>
+    <string name="port_voice_progress_code">Still on it, working through the details now.</string>
+    <string name="port_voice_progress_code_later">Still working, putting it all together.</string>
+    <string name="port_voice_progress_default">Still working on it.</string>
+    <string name="port_voice_progress_default_later">Still on it, this one takes a little while.</string>
+    <string name="port_voice_progress_read">Still researching, reading through the details now.</string>
+    <string name="port_voice_progress_read_later">Still reading, pulling out what matters.</string>
+    <string name="port_voice_progress_search">Still researching, looking through sources now.</string>
+    <string name="port_voice_progress_search_later">Still researching, comparing what I found.</string>
 </resources>

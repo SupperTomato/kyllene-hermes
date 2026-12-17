@@ -30,4 +30,17 @@
     <string name="port_voice_error_headset_mic">El micrófono de tus auriculares no se puede usar aquí, así que escucha el micrófono del teléfono.</string>
     <string name="port_voice_headset_call_audio">Audio de llamada en el auricular</string>
     <string name="port_voice_headset_call_audio_detail">Con auriculares, un casco o un coche con micrófono, el chat de voz habla a través de él como en una llamada: escucha su micrófono y la voz suena en él. Desactivado, suena como música y escucha el teléfono. Si se desconectan, la voz se detiene.</string>
+    <string name="port_voice_narration">Progreso hablado</string>
+    <string name="port_voice_narration_detail">Mientras Hermes trabaja en una petición por voz, dice que se pone a ello y de vez en cuando en qué está, para que la espera no sea en silencio.</string>
+    <string name="port_voice_ack_code">Me pongo con ello.</string>
+    <string name="port_voice_ack_default">Un momento.</string>
+    <string name="port_voice_ack_web">Lo compruebo ahora.</string>
+    <string name="port_voice_progress_code">Sigo con ello, revisando los detalles.</string>
+    <string name="port_voice_progress_code_later">Sigo trabajando, juntándolo todo.</string>
+    <string name="port_voice_progress_default">Sigo trabajando en ello.</string>
+    <string name="port_voice_progress_default_later">Sigo con ello, esto lleva un rato.</string>
+    <string name="port_voice_progress_read">Sigo investigando, leyendo los detalles.</string>
+    <string name="port_voice_progress_read_later">Sigo leyendo, sacando lo importante.</string>
+    <string name="port_voice_progress_search">Sigo investigando, revisando fuentes.</string>
+    <string name="port_voice_progress_search_later">Sigo investigando, comparando lo que encontré.</string>
 </resources>

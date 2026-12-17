@@ -183,6 +183,10 @@ class VoiceController(
     private val talkGate = VoiceTalkGate()
     /** Talk's request under way, from its press to its reply read; End drops it ([end]). */
     private var talkRequest: Job? = null
+    /** The spoken acknowledgement and progress lines of the turn running, until its reply speaks ([narrateTurn]). */
+    private var narration: Job? = null
+    /** Those lines as the gateway voiced them, by gateway, profile and words: each is made once. */
+    private val narrationClips = mutableMapOf<String, SpokenAudio>()
     /** The chat its earphones ended ([outputLost]); its own end says why. */
     private var outputEnded: Job? = null
     /** Earphones whose microphone can't be used were said once already. */
@@ -413,7 +417,11 @@ class VoiceController(
             }
             while (currentCoroutineContext().isActive) {
                 // Talk's request dropped by End: Ready again for the next.
-                val turn = converseTurn { converseOnce(session, gateway, profile, VoiceActivity(silenceMs = pauseMs), cutIn) } ?: continue
+                val turn = try {
+                    converseTurn { converseOnce(session, gateway, profile, VoiceActivity(silenceMs = pauseMs), cutIn) }
+                } finally {
+                    withContext(NonCancellable) { stopNarration() }
+                } ?: continue
                 cutIn = null
                 when (turn) {
                     is Turn.CutIn -> {
@@ -564,6 +572,34 @@ class VoiceController(
         if (request != null && request.isActive && !_chat.value.waitingToTalk) request.cancel() else stopChat()
     }
 
+    /** Narrates the turn sent at message [sentAt] in [within], the turn's own scope, so it ends with the turn. */
+    private fun startNarration(within: CoroutineScope, session: ChatSession, sentAt: Int, gateway: GatewayUrl, profile: String?) {
+        narration?.cancel()
+        narration = within.launch { narrateTurn(session.state, sentAt, say = { line -> sayLine(line, gateway, profile) }) }
+    }
+
+    /** Stops the narration, waiting for a line being said to stop, so the reply's voice never plays over it. */
+    private suspend fun stopNarration() {
+        val running = narration ?: return
+        narration = null
+        running.cancelAndJoin()
+    }
+
+    /** Says one narration [line] with the gateway's voice, the reply's own, made once and played from then on. */
+    private suspend fun sayLine(line: String, gateway: GatewayUrl, profile: String?) {
+        val key = "$gateway\n${profile.orEmpty()}\n$line"
+        val clip = narrationClips[key] ?: (audio.speak(gateway, line, profile) as? ApiResult.Success)?.value?.also { narrationClips[key] = it } ?: return
+        _chat.update { if (it.phase == VoicePhase.Thinking) it.copy(caption = line, captionIsVoice = true) else it }
+        // The phone's own voice to someone cutting in, as the reply is.
+        voiced = line
+        playing.value = true
+        try {
+            player.play(clip)
+        } finally {
+            playing.value = false
+        }
+    }
+
     /** One turn; in Talk, one End can drop (null), leaving the chat going. */
     private suspend fun converseTurn(turn: suspend () -> Turn): Turn? {
         if (_chat.value.inputMode != VoiceInputMode.Talk) return turn()
@@ -641,6 +677,7 @@ class VoiceController(
     ): Turn {
         // Each turn listens over its reply afresh, a turn that starts on a question already asked included.
         echoHolds = 0
+        val turnContext = currentCoroutineContext()
         // Hermes already waits on an answer (the chat opened from a call for one): that comes first, then the rest of
         // its turn, whose reply follows the last prompt.
         if (cutIn == null && session.state.value.inputRequests.any(VoiceAnswers::canAsk)) {
@@ -675,6 +712,8 @@ class VoiceController(
                 closeUnused(opening)
                 return@coroutineScope null
             }
+            // The wait for the reply is said, not silent (Settings › Voice › Spoken progress).
+            if (options.narration) startNarration(CoroutineScope(turnContext), session, sentAt, gateway, profile)
             overVoice(session, gateway, profile, activity) { voiceAsWritten(session, sentAt, opening) }
         } ?: return Turn.Failed
         val voiced = when (cut) {
@@ -816,6 +855,8 @@ class VoiceController(
      * said is the next turn, or "stop" ends the chat.
      */
     private suspend fun heardOver(session: ChatSession, gateway: GatewayUrl, profile: String?, reply: Deferred<*>, over: Deferred<Recording?>): Turn? {
+        // Someone cut in: no more lines about the turn they cut.
+        stopNarration()
         val overVoice = voiced
         // Held even when nothing plays, so a voice due to start waits; but only a voice that was sounding has an echo
         // that stops with it. Over the agent at work, what they said tells it.
@@ -1208,6 +1249,8 @@ class VoiceController(
 
     /** Plays the voice as it streams in; false when the player failed. */
     private suspend fun playStreamed(format: SpeechStreamEvent.Start, audio: Channel<ByteArray>): Boolean = try {
+        // The reply's own voice cuts the narration off.
+        stopNarration()
         player.playPcm(format.sampleRate, format.channels, audio, ::onSound)
         true
     } catch (e: CancellationException) {
@@ -1257,6 +1300,7 @@ class VoiceController(
 
     /** Reads [text] aloud in the voice chat; Skip cuts it. */
     private suspend fun speak(text: String, gateway: GatewayUrl, profile: String?) = coroutineScope {
+        stopNarration()
         voiced = text
         // A child of the conversation, so ending the chat stops the voice; skipping cancels only this.
         val job = launch { voice(text, gateway, profile) { error -> _chat.update { it.copy(error = error) } } }

@@ -30,4 +30,17 @@
     <string name="port_voice_error_headset_mic">Le micro de vos écouteurs n’est pas utilisable ici : c’est le micro du téléphone qui écoute.</string>
     <string name="port_voice_headset_call_audio">Audio d’appel sur le casque</string>
     <string name="port_voice_headset_call_audio_detail">Avec des écouteurs, un casque ou une voiture équipés d’un micro, la conversation vocale passe par eux comme un appel : leur micro écoute et la voix y est jouée. Désactivé, elle est jouée comme de la musique et le téléphone écoute. S’ils se déconnectent, la voix s’arrête.</string>
+    <string name="port_voice_narration">Progression parlée</string>
+    <string name="port_voice_narration_detail">Pendant que Hermes traite une demande vocale, il dit qu’il s’en occupe, puis de temps en temps où il en est : l’attente n’est pas silencieuse.</string>
+    <string name="port_voice_ack_code">Je m’en occupe.</string>
+    <string name="port_voice_ack_default">Un instant.</string>
+    <string name="port_voice_ack_web">Je vérifie ça.</string>
+    <string name="port_voice_progress_code">Toujours dessus, je passe les détails en revue.</string>
+    <string name="port_voice_progress_code_later">Je continue, je rassemble le tout.</string>
+    <string name="port_voice_progress_default">Je travaille encore dessus.</string>
+    <string name="port_voice_progress_default_later">Toujours dessus, ça prend un peu de temps.</string>
+    <string name="port_voice_progress_read">Je cherche encore, je lis les détails.</string>
+    <string name="port_voice_progress_read_later">Je lis encore, j’en tire l’essentiel.</string>
+    <string name="port_voice_progress_search">Je cherche encore, je parcours les sources.</string>
+    <string name="port_voice_progress_search_later">Je cherche encore, je compare ce que j’ai trouvé.</string>
 </resources>

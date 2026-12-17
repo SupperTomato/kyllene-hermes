@@ -300,6 +300,11 @@ data class AppSettings(
      */
     @PhoneOnly
     val voiceHeadsetCallAudio: Boolean = true,
+    /**
+     * In the voice chat, the wait for a reply is said: "Checking that now." once the agent goes quiet or starts a tool,
+     * then a progress line now and then for a long tool, until the reply is written (as Hermes Desktop does).
+     */
+    val voiceNarration: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

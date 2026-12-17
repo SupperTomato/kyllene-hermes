@@ -30,4 +30,17 @@
     <string name="port_voice_error_headset_mic">A fülhallgató mikrofonja itt nem használható, ezért a telefon mikrofonja figyel.</string>
     <string name="port_voice_headset_call_audio">Headset hívás hangja</string>
     <string name="port_voice_headset_call_audio_detail">Mikrofonos fülhallgatóval, headsettel vagy autóval a hangcsevegés hívásként szól rajtuk: azok mikrofonja figyel, és bennük szól a hang. Kikapcsolva zeneként szól, és a telefon figyel. Ha lecsatlakoznak, a hang leáll.</string>
+    <string name="port_voice_narration">Kimondott haladás</string>
+    <string name="port_voice_narration_detail">Amíg Hermes egy hangos kérésen dolgozik, jelzi, hogy foglalkozik vele, és időnként azt is, hol tart, így a várakozás nem néma.</string>
+    <string name="port_voice_ack_code">Dolgozom rajta.</string>
+    <string name="port_voice_ack_default">Egy pillanat.</string>
+    <string name="port_voice_ack_web">Utánanézek.</string>
+    <string name="port_voice_progress_code">Még dolgozom rajta, most a részleteken.</string>
+    <string name="port_voice_progress_code_later">Még dolgozom, összerakom az egészet.</string>
+    <string name="port_voice_progress_default">Még dolgozom rajta.</string>
+    <string name="port_voice_progress_default_later">Még dolgozom rajta, ez eltart egy ideig.</string>
+    <string name="port_voice_progress_read">Még kutatok, most olvasom a részleteket.</string>
+    <string name="port_voice_progress_read_later">Még olvasok, kiszedem a lényeget.</string>
+    <string name="port_voice_progress_search">Még kutatok, most a forrásokat nézem.</string>
+    <string name="port_voice_progress_search_later">Még kutatok, összevetem, amit találtam.</string>
 </resources>

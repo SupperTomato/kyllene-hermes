@@ -44,6 +44,8 @@ data class VoiceOptions(
     val backgroundButton: Boolean = false,
     /** A headset with a microphone (earbuds, a car) takes the chained chat as a call; off, it plays like music. */
     val headsetCallAudio: Boolean = true,
+    /** The wait for a reply is said: a short acknowledgement, then a progress line now and then ([narrateTurn]). */
+    val narration: Boolean = false,
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
@@ -56,6 +58,7 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     liveCalls = !phone || settings.voiceLiveCalls,
     backgroundButton = settings.voiceBackgroundButton,
     headsetCallAudio = settings.voiceHeadsetCallAudio,
+    narration = settings.voiceNarration,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */

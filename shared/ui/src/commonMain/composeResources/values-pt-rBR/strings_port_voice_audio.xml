@@ -30,4 +30,17 @@
     <string name="port_voice_error_headset_mic">O microfone dos seus fones não pode ser usado aqui, então o microfone do celular está ouvindo.</string>
     <string name="port_voice_headset_call_audio">Áudio de chamada no fone</string>
     <string name="port_voice_headset_call_audio_detail">Com fones, headset ou carro com microfone, o chat de voz fala por eles como numa chamada: o microfone deles escuta e a voz toca neles. Desligado, toca como música e o celular escuta. Se desconectarem, a voz para.</string>
+    <string name="port_voice_narration">Progresso falado</string>
+    <string name="port_voice_narration_detail">Enquanto o Hermes trabalha num pedido por voz, ele diz que está cuidando disso e, de vez em quando, em que pé está, para a espera não ser em silêncio.</string>
+    <string name="port_voice_ack_code">Estou cuidando disso.</string>
+    <string name="port_voice_ack_default">Um momento.</string>
+    <string name="port_voice_ack_web">Vou verificar agora.</string>
+    <string name="port_voice_progress_code">Ainda nisso, vendo os detalhes agora.</string>
+    <string name="port_voice_progress_code_later">Ainda trabalhando, juntando tudo.</string>
+    <string name="port_voice_progress_default">Ainda trabalhando nisso.</string>
+    <string name="port_voice_progress_default_later">Ainda nisso, este leva um tempinho.</string>
+    <string name="port_voice_progress_read">Ainda pesquisando, lendo os detalhes agora.</string>
+    <string name="port_voice_progress_read_later">Ainda lendo, separando o que importa.</string>
+    <string name="port_voice_progress_search">Ainda pesquisando, olhando as fontes agora.</string>
+    <string name="port_voice_progress_search_later">Ainda pesquisando, comparando o que encontrei.</string>
 </resources>

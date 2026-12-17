@@ -30,4 +30,17 @@
     <string name="port_voice_error_headset_mic">Das Mikrofon deiner Kopfhörer kann hier nicht genutzt werden, daher hört das Handymikrofon zu.</string>
     <string name="port_voice_headset_call_audio">Headset-Anrufaudio</string>
     <string name="port_voice_headset_call_audio_detail">Mit Ohrhörern, Headset oder Auto mit Mikrofon läuft der Sprachchat darüber wie ein Anruf: Dessen Mikrofon hört zu, die Stimme spielt darin. Aus: Er spielt wie Musik und das Handy hört zu. Werden sie getrennt, verstummt die Stimme.</string>
+    <string name="port_voice_narration">Gesprochener Fortschritt</string>
+    <string name="port_voice_narration_detail">Während Hermes an einer Sprachanfrage arbeitet, sagt er, dass er dran ist, und ab und zu, woran er gerade ist – das Warten bleibt nicht stumm.</string>
+    <string name="port_voice_ack_code">Ich bin dran.</string>
+    <string name="port_voice_ack_default">Einen Moment.</string>
+    <string name="port_voice_ack_web">Ich schaue gleich nach.</string>
+    <string name="port_voice_progress_code">Bin noch dran, gehe gerade die Details durch.</string>
+    <string name="port_voice_progress_code_later">Arbeite noch, setze alles zusammen.</string>
+    <string name="port_voice_progress_default">Arbeite noch daran.</string>
+    <string name="port_voice_progress_default_later">Bin noch dran, das dauert etwas.</string>
+    <string name="port_voice_progress_read">Recherchiere noch, lese gerade die Details.</string>
+    <string name="port_voice_progress_read_later">Lese noch, ziehe das Wichtige heraus.</string>
+    <string name="port_voice_progress_search">Recherchiere noch, gehe gerade Quellen durch.</string>
+    <string name="port_voice_progress_search_later">Recherchiere noch, vergleiche, was ich gefunden habe.</string>
 </resources>

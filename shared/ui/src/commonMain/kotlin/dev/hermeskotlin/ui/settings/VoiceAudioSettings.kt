@@ -65,6 +65,13 @@ internal fun ColumnScope.VoiceAudioSettings(settings: AppSettings, onUpdate: ((A
     )
     Divider()
     SwitchRow(
+        title = stringResource(Res.string.port_voice_narration),
+        detail = stringResource(Res.string.port_voice_narration_detail),
+        checked = settings.voiceNarration,
+        onCheckedChange = { on -> onUpdate { it.copy(voiceNarration = on) } },
+    )
+    Divider()
+    SwitchRow(
         title = stringResource(Res.string.port_voice_short_replies),
         detail = stringResource(Res.string.port_voice_short_replies_detail),
         checked = settings.voiceShortReplies,
