@@ -16,4 +16,9 @@
     <string name="pt2_approval_record">Jóváhagyás kérése hangfelvételhez</string>
     <string name="pt2_need_camera">Engedélyezd, hogy a Kyllene használja a kamerát.</string>
     <string name="pt2_need_microphone">Engedélyezd, hogy a Kyllene használja a mikrofont.</string>
+    <string name="pt2_context_section">Telefon környezete</string>
+    <string name="pt2_context_title">A telefon környezetének küldése minden üzenettel</string>
+    <string name="pt2_context_detail">A modell minden üzenetnél látja a telefon helyi idejét és időzónáját, az eszközt, a nyelvet, az akkumulátort és a hálózatot, csak arra a körre; a csevegésben nem marad meg. A legújabb bővítmény kell az átjárón.</string>
+    <string name="pt2_context_location_title">A telefon hozzávetőleges helyének csatolása</string>
+    <string name="pt2_context_location_detail">Az Android által utoljára ismert hely, kb. 100 m pontossággal, ha a Kyllene használhatja a helyadatokat. Ehhez sosem mér újra.</string>
 </resources>

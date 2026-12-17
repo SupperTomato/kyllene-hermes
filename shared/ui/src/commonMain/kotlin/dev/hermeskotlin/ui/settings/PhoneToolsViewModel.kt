@@ -52,6 +52,9 @@ class PhoneToolsViewModel(
 
     fun setRings(on: Boolean) = store.update { it.copy(phoneRings = on) }
 
+    /** Any other setting on the page (the phone's context for each turn). */
+    fun update(change: (AppSettings) -> AppSettings) = store.update(change)
+
     fun setRingsTalk(on: Boolean) = store.update { it.copy(phoneRingsTalk = on) }
 
     fun setWatchRings(on: Boolean) = store.update { it.copy(watchRings = on) }

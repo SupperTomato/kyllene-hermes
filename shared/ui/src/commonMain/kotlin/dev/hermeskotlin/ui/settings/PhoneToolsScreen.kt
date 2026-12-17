@@ -150,6 +150,7 @@ fun PhoneToolsScreen(onBack: () -> Unit, viewModel: PhoneToolsViewModel = koinVi
         onQuietHours = viewModel::setQuietHours,
         onQuietFrom = viewModel::setQuietFrom,
         onQuietUntil = viewModel::setQuietUntil,
+        onSettings = viewModel::update,
     )
 }
 
@@ -207,6 +208,7 @@ internal fun PhoneToolsView(
     onQuietUntil: (Int) -> Unit = {},
     nowMillis: Long = Clock.System.now().toEpochMilliseconds(),
     onPermission: (PhoneTool, Boolean) -> Unit = { _, _ -> },
+    onSettings: ((AppSettings) -> AppSettings) -> Unit = {},
 ) {
     var removing by remember { mutableStateOf<KnownPhone?>(null) }
     // Which end of quiet hours is being picked: true for the start.
@@ -374,6 +376,7 @@ internal fun PhoneToolsView(
                             }
                         }
                     }
+                    PhoneContextSection(settings, onSettings)
                     // Only once the gateway knows this phone: the list is the gateway's.
                     if (status.state == State.On && phones.isNotEmpty()) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

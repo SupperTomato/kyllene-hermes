@@ -71,6 +71,8 @@ class PhoneToolsBridge(
     private val deviceName: () -> String,
     private val now: () -> Long = ::getTimeMillis,
     private val desktopScreensOnly: Boolean = false,
+    /** The phone's time zone, battery, network (and place) told with each turn, while [AppSettings.sendsPhoneContext]. */
+    private val phoneContext: PhoneContextSource? = null,
 ) {
     private val _status = MutableStateFlow(PhoneToolsStatus())
     val status: StateFlow<PhoneToolsStatus> = _status.asStateFlow()
@@ -127,12 +129,13 @@ class PhoneToolsBridge(
     fun start() {
         scope.launch {
             val client = connection.state.map { (it as? ConnectionState.Connected)?.client }.distinctUntilChanged()
-            val enabled = settings.settings.filterNotNull().map(::enabled).distinctUntilChanged()
+            // The tools on, and whether each turn carries the phone's context (which needs the plugin too).
+            val enabled = settings.settings.filterNotNull().map { enabled(it) to sendsContext(it) }.distinctUntilChanged()
             // A plugin update from Notifications anywhere: look again, so the page doesn't still offer it. Turned on
             // (or off) after the tools were reported: report again, so a call rings through the push off the network.
             combine(client, enabled, setUps, api.updates, api.registrations) { c, on, setUp, _, _ -> Triple(c, on, setUp) }.collectLatest { (c, on, setUp) ->
-                refuseSwitchedOff(on)
-                serve(c, on, setUp)
+                refuseSwitchedOff(on.first)
+                serve(c, on.first, setUp, context = on.second)
             }
         }
     }
@@ -152,7 +155,9 @@ class PhoneToolsBridge(
         }
     }
 
-    private suspend fun serve(client: JsonRpcClient?, on: Set<PhoneTool>, setUp: Ask) {
+    private fun sendsContext(settings: AppSettings): Boolean = phoneContext != null && !desktopScreensOnly && settings.sendsPhoneContext
+
+    private suspend fun serve(client: JsonRpcClient?, on: Set<PhoneTool>, setUp: Ask, context: Boolean = false) {
         // Another connection may be another gateway: its phones aren't these. A switch flipped keeps them.
         if (client !== listedOn) _phones.value = emptyList()
         listedOn = client
@@ -160,7 +165,7 @@ class PhoneToolsBridge(
             _status.value = PhoneToolsStatus(if (on.isEmpty()) State.Off else State.Offline)
             return
         }
-        if (on.isEmpty()) {
+        if (on.isEmpty() && !context) {
             // Told once, so the gateway stops offering them; a phone that never had any isn't announced.
             if (store.get(reportedKey()) == "1") report(on, install = false, update = false)
             _status.value = PhoneToolsStatus(State.Off)
@@ -170,7 +175,7 @@ class PhoneToolsBridge(
             // The plugin binds every phone tool to the turn's device when it hears "here". Desktop advertises
             // only screens, so use the gateway's normal device order for its turns.
             // On Android, start before the report so a turn sent while it is on its way is still told.
-            val teller = if (desktopScreensOnly) null else launch { tellWhereTurnsComeFrom(client) }
+            val teller = if (desktopScreensOnly) null else launch { tellWhereTurnsComeFrom(client, context) }
             if (!reportUntilDone(on, setUp)) {
                 teller?.cancel()
                 return@coroutineScope
@@ -232,7 +237,7 @@ class PhoneToolsBridge(
      * another phone may have sent on the same chat since. Not told (a dropped link), the call goes to the first
      * phone in the user's order with the tool on.
      */
-    private suspend fun tellWhereTurnsComeFrom(client: JsonRpcClient) {
+    private suspend fun tellWhereTurnsComeFrom(client: JsonRpcClient, context: Boolean = false) {
         // Replayed sends from before this started (a tool switched, which restarts this) are old news: telling
         // them again would take a chat back from a phone that sent on it since.
         val since = client.clockMillis() - REPLAY_WINDOW_MS
@@ -241,13 +246,23 @@ class PhoneToolsBridge(
             val sid = request.sessionId?.takeIf { it.isNotBlank() } ?: return@collect
             val me = identity()
             try {
-                api.phoneHere(me.id, me.key, sid)
+                // With it, the phone's context for this turn: an older plugin reads only the sid.
+                api.phoneHere(me.id, me.key, sid, if (context) contextNow() else null)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 // The call falls back to the first phone in the user's order with the tool on.
             }
         }
+    }
+
+    /** The phone's context as the plugin takes it, or null when it can't be read now. */
+    private suspend fun contextNow(): JsonObject? = try {
+        phoneContext?.snapshot(withLocation = settings.settings.value?.phoneContextLocation == true)?.toJson()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
     }
 
     /** Asks the gateway for the phones list again (the page opened). */

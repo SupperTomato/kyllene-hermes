@@ -16,4 +16,9 @@
     <string name="pt2_approval_record">Demander l’accord pour enregistrer l’audio</string>
     <string name="pt2_need_camera">Autorise Kyllene à utiliser l’appareil photo.</string>
     <string name="pt2_need_microphone">Autorise Kyllene à utiliser le micro.</string>
+    <string name="pt2_context_section">Contexte du téléphone</string>
+    <string name="pt2_context_title">Envoyer le contexte du téléphone avec chaque message</string>
+    <string name="pt2_context_detail">Le modèle voit avec chaque message l’heure locale et le fuseau, l’appareil, la langue, la batterie et le réseau du téléphone, pour ce tour seulement ; rien n’est gardé dans le chat. Il faut le plugin le plus récent sur la passerelle.</string>
+    <string name="pt2_context_location_title">Inclure l’endroit approximatif du téléphone</string>
+    <string name="pt2_context_location_detail">Le dernier lieu connu d’Android, à environ 100 m près, si Kyllene peut utiliser la position. Jamais mesuré exprès.</string>
 </resources>

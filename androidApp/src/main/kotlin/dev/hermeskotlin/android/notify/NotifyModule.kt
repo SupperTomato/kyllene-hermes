@@ -1,8 +1,10 @@
 package dev.hermeskotlin.android.notify
 
 import android.os.Build
+import dev.hermeskotlin.android.phone.AndroidPhoneContext
 import dev.hermeskotlin.android.phone.AndroidPhoneTools
 import dev.hermeskotlin.android.phone.PhoneToolUploads
+import dev.hermeskotlin.core.phone.PhoneContextSource
 import dev.hermeskotlin.core.sessions.SessionsApi
 import dev.hermeskotlin.android.phone.ChatTargets
 import dev.hermeskotlin.android.phone.Geofences
@@ -71,7 +73,8 @@ val notifyModule = module {
     single { ChatTargets(get(), get(), get(), get(), get()) }
     single { PhoneToolUploads(androidContext(), get(), get<SessionsApi>().uploads) }
     single { AndroidPhoneTools(androidContext(), get(), get(), get(), get(), get(), get(), get(), uploads = get()) } bind PhoneToolRunner::class
+    single { AndroidPhoneContext(androidContext()) } bind PhoneContextSource::class
     single {
-        PhoneToolsBridge(get(), get(), get(), get(), get(), get(), get(), get(), deviceName = { Build.MODEL ?: "Android phone" })
+        PhoneToolsBridge(get(), get(), get(), get(), get(), get(), get(), get(), deviceName = { Build.MODEL ?: "Android phone" }, phoneContext = get())
     }
 }

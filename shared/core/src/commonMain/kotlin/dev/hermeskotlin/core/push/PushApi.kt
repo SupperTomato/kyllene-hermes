@@ -374,11 +374,13 @@ class PushApi(private val connection: GatewayConnection) {
     }
 
     /** This phone sends turns on chat connection [sid]: the agent's phone tool calls from them come here. */
-    suspend fun phoneHere(deviceId: String, key: String, sid: String): Boolean {
+    suspend fun phoneHere(deviceId: String, key: String, sid: String, context: JsonObject? = null): Boolean {
         val body = buildJsonObject {
             put("device_id", deviceId)
             put("key", key)
             put("sid", sid)
+            // The phone's context for this turn (PhoneContextSnapshot): a plugin that predates it ignores it.
+            if (context != null) put("context", context)
         }
         return output("phone here $body")?.let(::phoneReply)?.ok == true
     }

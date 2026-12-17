@@ -16,4 +16,9 @@
     <string name="pt2_approval_record">Audioaufnahmen bestätigen</string>
     <string name="pt2_need_camera">Erlaube Kyllene, die Kamera zu nutzen.</string>
     <string name="pt2_need_microphone">Erlaube Kyllene, das Mikrofon zu nutzen.</string>
+    <string name="pt2_context_section">Telefonkontext</string>
+    <string name="pt2_context_title">Telefonkontext mit jeder Nachricht senden</string>
+    <string name="pt2_context_detail">Das Modell sieht bei jeder Nachricht Ortszeit und Zeitzone, Gerät, Sprache, Akku und Netz des Telefons, nur für diesen Zug; im Chat wird es nicht gespeichert. Braucht das neueste Plugin auf dem Gateway.</string>
+    <string name="pt2_context_location_title">Ungefähren Standort mitsenden</string>
+    <string name="pt2_context_location_detail">Der letzte Ort, den Android kennt, auf etwa 100 m genau, wenn Kyllene den Standort nutzen darf. Nie extra dafür gemessen.</string>
 </resources>

@@ -440,6 +440,13 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    // Phone tools, round 2 (PhoneTools2Settings.kt).
+    /** Android: each turn carries the phone's time zone, device, language, battery and network for the model. Off by default. */
+    @PhoneOnly
+    val phoneContext: Boolean = false,
+    /** Android: with [phoneContext], roughly where the phone is (its last known place, to about 100 m). Off by default. */
+    @PhoneOnly
+    val phoneContextLocation: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */
