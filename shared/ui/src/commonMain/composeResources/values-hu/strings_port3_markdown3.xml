@@ -20,6 +20,10 @@
     <string name="markdown3_collapsed">Becsukva</string>
     <string name="markdown3_app_missing_title">A(z) %1$s nincs telepítve</string>
     <string name="markdown3_app_missing_detail">Ez a hivatkozás egy jegyzetet nyit meg ebben: %1$s, ami nincs ezen az eszközön.</string>
+    <string name="markdown3_confidence_high">Nagy biztonság</string>
+    <string name="markdown3_confidence_medium">Közepes biztonság</string>
+    <string name="markdown3_confidence_low">Kis biztonság</string>
+    <string name="markdown3_from_memory">Emlékezetből</string>
     <string name="markdown3_settings_reveal">Egyenletes megjelenítés</string>
     <string name="markdown3_settings_reveal_detail">A készülő válasz egyenletes ütemben jelenik meg, nem darabokban. A megérkezett szöveg sosem vár tovább 1,5 mp-nél (lassú), 1 mp-nél (normál) vagy 0,5 mp-nél (gyors); a felolvasás és a feliratok nem késnek.</string>
     <string name="markdown3_settings_reveal_off">Ki</string>
@@ -45,4 +49,8 @@
     <string name="markdown3_settings_rule_remove">Szabály törlése</string>
     <string name="markdown3_settings_rule_bad_pattern">Ez a minta nem érvényes reguláris kifejezés, vagy üres szövegre is illeszkedik.</string>
     <string name="markdown3_settings_rule_bad_url">A címnek https://-sel kell kezdődnie</string>
+    <plurals name="markdown3_sources_count">
+        <item quantity="one">%1$d forrás</item>
+        <item quantity="other">%1$d forrás</item>
+    </plurals>
 </resources>

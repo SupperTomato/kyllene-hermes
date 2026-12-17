@@ -20,6 +20,10 @@
     <string name="markdown3_collapsed">已折叠</string>
     <string name="markdown3_app_missing_title">未安装 %1$s</string>
     <string name="markdown3_app_missing_detail">此链接会在 %1$s 中打开笔记，但此设备上没有它。</string>
+    <string name="markdown3_confidence_high">可信度高</string>
+    <string name="markdown3_confidence_medium">可信度中</string>
+    <string name="markdown3_confidence_low">可信度低</string>
+    <string name="markdown3_from_memory">来自记忆</string>
     <string name="markdown3_settings_reveal">平滑输出</string>
     <string name="markdown3_settings_reveal_detail">正在生成的回复以均匀的速度显示，而不是一段一段地跳出。已收到的文字最多等待 1.5 秒（慢）、1 秒（标准）或 0.5 秒（快）；朗读和通话字幕不受影响。</string>
     <string name="markdown3_settings_reveal_off">关</string>
@@ -45,4 +49,7 @@
     <string name="markdown3_settings_rule_remove">删除规则</string>
     <string name="markdown3_settings_rule_bad_pattern">此模式不是有效的正则表达式，或会匹配空文本。</string>
     <string name="markdown3_settings_rule_bad_url">地址必须以 https:// 开头</string>
+    <plurals name="markdown3_sources_count">
+        <item quantity="other">%1$d 个来源</item>
+    </plurals>
 </resources>

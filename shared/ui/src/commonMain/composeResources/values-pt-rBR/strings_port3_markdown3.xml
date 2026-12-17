@@ -20,6 +20,10 @@
     <string name="markdown3_collapsed">Recolhido</string>
     <string name="markdown3_app_missing_title">%1$s não está instalado</string>
     <string name="markdown3_app_missing_detail">Este link abre uma nota no %1$s, que não está neste dispositivo.</string>
+    <string name="markdown3_confidence_high">Confiança alta</string>
+    <string name="markdown3_confidence_medium">Confiança média</string>
+    <string name="markdown3_confidence_low">Confiança baixa</string>
+    <string name="markdown3_from_memory">Da memória</string>
     <string name="markdown3_settings_reveal">Exibição suave</string>
     <string name="markdown3_settings_reveal_detail">A resposta em andamento aparece em ritmo uniforme, não em blocos. O texto recebido nunca espera mais de 1,5 s (lento), 1 s (padrão) ou 0,5 s (rápido); a leitura em voz alta e as legendas não atrasam.</string>
     <string name="markdown3_settings_reveal_off">Desativado</string>
@@ -45,4 +49,8 @@
     <string name="markdown3_settings_rule_remove">Remover regra</string>
     <string name="markdown3_settings_rule_bad_pattern">Este padrão não é uma expressão regular válida ou corresponde a texto vazio.</string>
     <string name="markdown3_settings_rule_bad_url">O endereço precisa começar com https://</string>
+    <plurals name="markdown3_sources_count">
+        <item quantity="one">%1$d fonte</item>
+        <item quantity="other">%1$d fontes</item>
+    </plurals>
 </resources>

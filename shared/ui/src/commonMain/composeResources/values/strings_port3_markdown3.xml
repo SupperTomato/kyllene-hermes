@@ -20,6 +20,10 @@
     <string name="markdown3_collapsed">Collapsed</string>
     <string name="markdown3_app_missing_title">%1$s isn’t installed</string>
     <string name="markdown3_app_missing_detail">This link opens a note in %1$s, which isn’t on this device.</string>
+    <string name="markdown3_confidence_high">High confidence</string>
+    <string name="markdown3_confidence_medium">Medium confidence</string>
+    <string name="markdown3_confidence_low">Low confidence</string>
+    <string name="markdown3_from_memory">From memory</string>
     <string name="markdown3_settings_reveal">Smooth streaming</string>
     <string name="markdown3_settings_reveal_detail">A reply being written flows in at an even pace instead of a chunk at a time. Text that has arrived never waits longer than 1.5 s (slow), 1 s (standard) or 0.5 s (fast); read-aloud and call captions aren’t held back.</string>
     <string name="markdown3_settings_reveal_off">Off</string>
@@ -45,4 +49,8 @@
     <string name="markdown3_settings_rule_remove">Remove rule</string>
     <string name="markdown3_settings_rule_bad_pattern">This pattern isn’t a valid regular expression, or matches nothing at all.</string>
     <string name="markdown3_settings_rule_bad_url">The address must start with https://</string>
+    <plurals name="markdown3_sources_count">
+        <item quantity="one">%1$d source</item>
+        <item quantity="other">%1$d sources</item>
+    </plurals>
 </resources>

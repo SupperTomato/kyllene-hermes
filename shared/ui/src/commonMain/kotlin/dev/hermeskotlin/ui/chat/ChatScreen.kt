@@ -4061,6 +4061,8 @@ internal fun AssistantReply(
             }
         }
         if (!message.streaming) PhoneActionTilesRow(message.text, tilesOn)
+        // How sure it sounds, its sources, memory and tools, when the user asked for them (Markdown3ReplyChips.kt).
+        Markdown3ReplyChips(message, text)
         // Screens the agent drew, under what it said and whatever the tool-activity setting: they're for the user to answer.
         val screens = LocalScreenViews.current
         message.tools.forEach { call ->

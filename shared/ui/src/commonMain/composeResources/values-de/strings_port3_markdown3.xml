@@ -20,6 +20,10 @@
     <string name="markdown3_collapsed">Eingeklappt</string>
     <string name="markdown3_app_missing_title">%1$s ist nicht installiert</string>
     <string name="markdown3_app_missing_detail">Dieser Link öffnet eine Notiz in %1$s, das auf diesem Gerät fehlt.</string>
+    <string name="markdown3_confidence_high">Hohe Sicherheit</string>
+    <string name="markdown3_confidence_medium">Mittlere Sicherheit</string>
+    <string name="markdown3_confidence_low">Geringe Sicherheit</string>
+    <string name="markdown3_from_memory">Aus dem Gedächtnis</string>
     <string name="markdown3_settings_reveal">Gleichmäßiges Streaming</string>
     <string name="markdown3_settings_reveal_detail">Eine entstehende Antwort läuft gleichmäßig ein statt in Brocken. Angekommener Text wartet nie länger als 1,5 s (langsam), 1 s (normal) oder 0,5 s (schnell); Vorlesen und Untertitel werden nicht aufgehalten.</string>
     <string name="markdown3_settings_reveal_off">Aus</string>
@@ -45,4 +49,8 @@
     <string name="markdown3_settings_rule_remove">Regel entfernen</string>
     <string name="markdown3_settings_rule_bad_pattern">Dieses Muster ist kein gültiger regulärer Ausdruck oder passt auf leeren Text.</string>
     <string name="markdown3_settings_rule_bad_url">Die Adresse muss mit https:// beginnen</string>
+    <plurals name="markdown3_sources_count">
+        <item quantity="one">%1$d Quelle</item>
+        <item quantity="other">%1$d Quellen</item>
+    </plurals>
 </resources>
