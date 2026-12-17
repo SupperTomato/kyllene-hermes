@@ -294,6 +294,12 @@ data class AppSettings(
      */
     @PhoneOnly
     val voiceBackgroundButton: Boolean = false,
+    /**
+     * A headset with a microphone (Bluetooth earbuds, a car's hands-free, a wired headset) takes the voice chat as a
+     * call: its microphone listens and the voice plays in it. Off, it plays like music and the phone's microphone listens.
+     */
+    @PhoneOnly
+    val voiceHeadsetCallAudio: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

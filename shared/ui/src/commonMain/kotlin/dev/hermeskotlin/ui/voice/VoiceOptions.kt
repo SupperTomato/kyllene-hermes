@@ -9,6 +9,8 @@ import dev.hermeskotlin.core.voice.VoiceCue
 import dev.hermeskotlin.core.voice.shortSpokenReply
 import dev.hermeskotlin.ui.resources.Res
 import dev.hermeskotlin.ui.resources.port_voice_full_answer_in_chat
+import dev.hermeskotlin.ui.resources.port_voice_error_headset_lost
+import dev.hermeskotlin.ui.resources.port_voice_error_headset_mic
 import org.jetbrains.compose.resources.getString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -40,6 +42,8 @@ data class VoiceOptions(
      * the microphone service, so a press still records with the phone in a pocket or locked. Off, it ends there.
      */
     val backgroundButton: Boolean = false,
+    /** A headset with a microphone (earbuds, a car) takes the chained chat as a call; off, it plays like music. */
+    val headsetCallAudio: Boolean = true,
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
@@ -51,6 +55,7 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     inputMode = if (phone) settings.voiceInputMode else VoiceInputMode.Automatic,
     liveCalls = !phone || settings.voiceLiveCalls,
     backgroundButton = settings.voiceBackgroundButton,
+    headsetCallAudio = settings.voiceHeadsetCallAudio,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */
@@ -75,6 +80,14 @@ internal suspend fun playVoiceCue(player: SpeechPlayer, cue: VoiceCue) {
     } catch (_: Exception) {
     }
 }
+
+/** Why a chat ended when its earphones went: in the app's words, English where the catalogue can't be read. */
+internal suspend fun headsetLostLine(): String = runCatching { getString(Res.string.port_voice_error_headset_lost) }.getOrNull()
+    ?: "Your earphones disconnected, so the voice chat stopped instead of playing on the phone’s speaker."
+
+/** Earphones are in whose microphone can't be used. */
+internal suspend fun headsetMicUnavailableLine(): String = runCatching { getString(Res.string.port_voice_error_headset_mic) }.getOrNull()
+    ?: "Your earphones’ microphone can’t be used here, so the phone’s microphone is listening."
 
 /** What a cut reply says after its start: that the rest is in the chat. English where the catalogue can't be read. */
 internal suspend fun fullAnswerLine(): String =

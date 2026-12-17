@@ -36,6 +36,7 @@ import dev.hermeskotlin.core.voice.SpokenAudio
 import dev.hermeskotlin.core.voice.VoiceActivity
 import dev.hermeskotlin.core.voice.VoiceAnswers
 import dev.hermeskotlin.core.voice.VoiceCue
+import dev.hermeskotlin.core.voice.VoiceHeadsetAudio
 import dev.hermeskotlin.core.voice.DeviceLock
 import dev.hermeskotlin.core.voice.VoiceRecorder
 import dev.hermeskotlin.core.voice.isTtsEcho
@@ -182,6 +183,12 @@ class VoiceController(
     private val talkGate = VoiceTalkGate()
     /** Talk's request under way, from its press to its reply read; End drops it ([end]). */
     private var talkRequest: Job? = null
+    /** The chat its earphones ended ([outputLost]); its own end says why. */
+    private var outputEnded: Job? = null
+    /** Earphones whose microphone can't be used were said once already. */
+    private var micNoticeShown = false
+    /** Stops telling Read aloud that its earphones went away. */
+    private var readingWatch: (() -> Unit)? = null
     /** Herald is out of sight now (unlike [away], which stays set until the next chat). */
     private var outOfSight = false
     /** Talk lets the chained chat's audio go while it waits at Ready, and takes it again on the press. */
@@ -318,7 +325,11 @@ class VoiceController(
                 // another screen says so. A newer chat keeps its own.
                 // Looked up past the cancel that ended it, before it's known whose panel this is. Without the catalogue
                 // (Android host tests have no resources) it ends as if hung up, as before.
-                val why = if (endedElsewhere) withContext(NonCancellable) { runCatching { getString(Res.string.voice_error_ended_elsewhere) }.getOrNull() } else null
+                val why = when {
+                    outputEnded === coroutineContext.job -> withContext(NonCancellable) { headsetLostLine() }.also { outputEnded = null }
+                    endedElsewhere -> withContext(NonCancellable) { runCatching { getString(Res.string.voice_error_ended_elsewhere) }.getOrNull() }
+                    else -> null
+                }
                 if (chatJob == null || chatJob === coroutineContext.job) {
                     _chat.update { VoiceChatState(error = why ?: it.error.takeUnless { stoppedByUser }) }
                 }
@@ -366,8 +377,21 @@ class VoiceController(
         // the opener, since changing it under a recording or a voice clips them. A gateway that can't say has
         // talk-over on, so it gets call audio.
         val talkOverOn = settings.await().enabled
-        val openAudio: () -> (() -> Unit) = { if (talkOverOn) player.chainedChatAudio() else ({}) }
+        // A headset with a microphone takes the chat as a call, talk-over on or not; what it plays through going away
+        // ends the chat rather than moving it to the phone's speaker (VoiceHeadsetRouting).
+        val chat = chatJob
+        val headsets = player as? VoiceHeadsetAudio
+        val openAudio: () -> (() -> Unit) = {
+            headsets?.chainedChatAudio(talkOverOn, options.headsetCallAudio) { outputLost(chat) }
+                ?: if (talkOverOn) player.chainedChatAudio() else ({})
+        }
         var route: (() -> Unit)? = openAudio()
+        // A car's call channel takes a moment to open: the first words wait for it.
+        headsets?.awaitRoute()
+        if (headsets?.headsetMicUnavailable() == true && !micNoticeShown) {
+            micNoticeShown = true
+            _chat.update { it.copy(error = headsetMicUnavailableLine()) }
+        }
         // One close for the chat, whatever Talk let go and took again meanwhile.
         val closeAudio: () -> Unit = { route?.let { route = null; it() } }
         talkRoute = closeAudio to { if (route == null) route = openAudio() }
@@ -569,6 +593,22 @@ class VoiceController(
         }
         _chat.update { it.copy(waitingToTalk = false) }
         talkRoute?.second?.invoke()
+        (player as? VoiceHeadsetAudio)?.awaitRoute()
+    }
+
+    /**
+     * What [chat] was playing through went away. Its sound has stopped already; the chat ends, saying why, rather than
+     * going on from the phone's speaker.
+     */
+    private fun outputLost(chat: Job?) {
+        scope.launch {
+            if (chat == null || chatJob !== chat) return@launch
+            // The chat ends first, its audio closed, before anything suspends; its own end says why.
+            outputEnded = chat
+            chat.cancel()
+            chatJob = null
+            chainedAudio?.let { chainedAudio = null; it() }
+        }
     }
 
     /** Push to talk over the voice: a press holds it, and what's said up to the press on Send is what cut in. */
@@ -1309,6 +1349,9 @@ class VoiceController(
                 if (away) stopReading()
             },
         ) == true
+        // Earphones gone mid-reading: it pauses there rather than going on from the phone's speaker.
+        readingWatch?.invoke()
+        readingWatch = (player as? VoiceHeadsetAudio)?.watchOutput { scope.launch { if (Readings.current === this@VoiceController) pauseReading() } }
         val keptAs = "$gateway\n${profile.orEmpty()}\n$text"
         // Started once it's [readingJob], so its end can tell whether a newer one took over.
         val job = scope.launch(start = CoroutineStart.LAZY) {
@@ -1363,6 +1406,7 @@ class VoiceController(
 
     /** Lets the hold go if this controller took it: the keep-alive is the app's, and another screen's reading may hold it. */
     private fun releaseReading() {
+        readingWatch?.let { readingWatch = null; it() }
         if (Readings.current === this) Readings.current = null
         if (!readingHeld) return
         readingHeld = false

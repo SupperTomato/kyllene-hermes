@@ -1,7 +1,10 @@
 package dev.hermeskotlin.core.voice
 
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
@@ -15,6 +18,9 @@ import android.media.audiofx.AcousticEchoCanceler
 import android.media.audiofx.AudioEffect
 import android.media.audiofx.NoiseSuppressor
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancelAndJoin
@@ -26,6 +32,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.ByteBuffer
@@ -270,7 +277,7 @@ class AndroidSpeechPlayer(
     private val context: Context,
     /** Tells the recorder whether this player holds call routing for a chained chat. */
     route: ChatAudioRoute = ChatAudioRoute(),
-) : SpeechPlayer, DeviceSpeech {
+) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio {
     /** The phone's own voice, for when the gateway can't voice a reply; it plays where the gateway's would. */
     private val deviceSpeech = AndroidDeviceSpeech(context) { speechAttributes() }
 
@@ -283,11 +290,41 @@ class AndroidSpeechPlayer(
 
     private val lock = Any()
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-    /** Each chained chat open. The chat, a phone call and the assistant panel share this player. */
-    private val chatAudioOwners = mutableSetOf<Any>()
+    private val main = Handler(Looper.getMainLooper())
+    /**
+     * Each chained chat open, with whether it has talk-over on, whether it may play as a call through a headset, and
+     * what to do if what it plays through goes away. The chat, a phone call and the assistant panel share this player.
+     */
+    private class ChatAudio(val talkOver: Boolean, val callAudio: Boolean, val onOutputLost: () -> Unit)
+    private val chatAudioOwners = mutableMapOf<Any, ChatAudio>()
     /** Puts the usual route back; set while the chained chats have call routing. */
     private var restoreChatAudio: (() -> Unit)? = null
-    /** Headphones or earbuds that come or go during a chained chat change its route. */
+    /** Where the held call routing goes ([VoiceHeadsetRouting.Route.Usual] while none is held). */
+    private var heldRoute = VoiceHeadsetRouting.Route.Usual
+    /** The headset device the held call routing was sent to, until its call channel is seen open. */
+    private var headsetPending: AudioDeviceInfo? = null
+    /** Decides each route, and when what the chats play through has gone. */
+    private val tracker = VoiceHeadsetRouting.Tracker()
+    /** Read aloud's listeners for audio about to move to the speaker ([watchOutput]). */
+    private val outputWatchers = mutableSetOf<() -> Unit>()
+    private var listeningForNoise = false
+    /**
+     * Android's warning that audio is about to move to the phone's speaker (headphones unplugged, a Bluetooth sink
+     * gone), which can come before the device callback: open chats are silenced on it, and Read aloud is told.
+     * Exported, as the docs advise for system broadcasts; a forged one can only stop this app's own voice.
+     */
+    private val becomingNoisy = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action != AudioManager.ACTION_AUDIO_BECOMING_NOISY) return
+            val lost = mutableListOf<() -> Unit>()
+            synchronized(lock) {
+                if (tracker.becomingNoisy(open = chatAudioOwners.isNotEmpty()) == VoiceHeadsetRouting.Step.Silence) silence(lost)
+                lost += outputWatchers
+            }
+            lost.forEach { runCatching { it() } }
+        }
+    }
+    /** Headphones or earbuds that come or go during a chained chat change its route, or end it when it played there. */
     private val outputsChanged = object : AudioDeviceCallback() {
         override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) = reroute()
         override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) = reroute()
@@ -308,56 +345,161 @@ class AndroidSpeechPlayer(
 
     /** Held ([hold]): what plays now is paused, and what's ready meanwhile waits to start. */
     private var holding = false
+    /**
+     * Silenced ([silence]): what the chats were playing through went away and the stream would now go to the phone's
+     * speaker, so nothing may make sound: no let-go hold, no new clip or stream, no clip that gets ready. Let go once the
+     * chats have all closed and nothing that began before is still playing.
+     */
+    private var muted = false
+    /** [play] and [playPcm] calls running now. */
+    private var playing = 0
+    /** Ends the clip being played now, quietly, when it's silenced. */
+    private var endClip: (() -> Unit)? = null
     private var track: AudioTrack? = null
     /** A clip once it's ready to play. */
     private var clip: MediaPlayer? = null
 
+    /** Lets [muted] go once nothing silenced can still sound. Under [lock]. */
+    private fun releaseMute() {
+        if (muted && chatAudioOwners.isEmpty() && playing == 0) muted = false
+    }
+
+    /** As [chainedChatAudio] with talk-over on, for a caller that doesn't know about headsets. */
+    override fun chainedChatAudio(): () -> Unit = chainedChatAudio(talkOver = true, callAudio = false) {}
+
     /**
-     * A chained chat with talk-over on, on the phone's own speaker, uses call routing, so the phone's echo cancelling
-     * keeps the voice out of the microphone. Headphones, earbuds or another speaker keep their usual route: call routing would move
-     * earbuds without a call profile to the phone's speaker and drop the others to call quality. A route that won't
-     * take leaves the chat on its usual one, never on the earpiece. Headphones that come or go mid-chat change the
-     * route. The returned close action is safe to call again; the route goes back once every chat has closed.
+     * Every chained chat comes here, talk-over on or not. A headset with a microphone (Bluetooth SCO or LE, a wired or
+     * USB headset, a car's hands-free) takes it as a call where [callAudio] allows: call routing to it, so the recorder
+     * listens through its microphone and the voice plays in it. Music-only earphones and other outputs keep their usual
+     * route; on the phone's own speaker, talk-over gets call routing for its echo cancelling. If what it plays through
+     * goes away mid-chat, what plays stops at once and [onOutputLost] is told; nothing moves to the phone's speaker. The
+     * returned close action is safe to call again; the route goes back once every chat has closed.
      */
-    override fun chainedChatAudio(): () -> Unit = synchronized(lock) {
+    override fun chainedChatAudio(talkOver: Boolean, callAudio: Boolean, onOutputLost: () -> Unit): () -> Unit = synchronized(lock) {
         val owner = Any()
-        if (chatAudioOwners.isEmpty()) runCatching { audioManager.registerAudioDeviceCallback(outputsChanged, null) }
-        chatAudioOwners += owner
+        if (chatAudioOwners.isEmpty()) runCatching { audioManager.registerAudioDeviceCallback(outputsChanged, main) }
+        chatAudioOwners[owner] = ChatAudio(talkOver, callAudio, onOutputLost)
+        listenForNoise()
         reroute()
         return@synchronized {
             synchronized(lock) {
                 // An old chat's finally must not restore under a newer one, here or in another controller.
-                if (chatAudioOwners.remove(owner) && chatAudioOwners.isEmpty()) {
+                if (chatAudioOwners.remove(owner) != null && chatAudioOwners.isEmpty()) {
                     runCatching { audioManager.unregisterAudioDeviceCallback(outputsChanged) }
                     reroute()
+                    releaseMute()
+                    listenForNoise()
                 }
             }
         }
     }
 
-    /** Call routing while a chained chat is open on the phone's own speaker, the usual route otherwise. */
+    /** A headset's call channel takes a moment to open (a car's can take seconds); what plays before it is lost. */
+    override suspend fun awaitRoute() {
+        val device = synchronized(lock) { headsetPending } ?: return
+        val reached = withTimeoutOrNull(HEADSET_WAIT_MS) {
+            while (Build.VERSION.SDK_INT >= 31 && audioManager.communicationDevice?.id != device.id) delay(HEADSET_POLL_MS)
+        } != null
+        synchronized(lock) {
+            if (headsetPending !== device) return
+            headsetPending = null
+            // It didn't open in time: the chats have the usual route instead, as they would without a headset.
+            if (!reached) {
+                tracker.refused()
+                reroute()
+            }
+        }
+    }
+
+    override fun headsetMicUnavailable(): Boolean = synchronized(lock) { VoiceHeadsetRouting.micUnavailable(VoiceHeadsetPorts.of(audioManager)) }
+
+    override fun watchOutput(onLost: () -> Unit): () -> Unit = synchronized(lock) {
+        outputWatchers += onLost
+        listenForNoise()
+        return@synchronized {
+            synchronized(lock) {
+                outputWatchers -= onLost
+                listenForNoise()
+            }
+        }
+    }
+
+    /** The becoming-noisy warning is listened for while a chat or a reading wants it. Under [lock]. */
+    private fun listenForNoise() {
+        val wanted = chatAudioOwners.isNotEmpty() || outputWatchers.isNotEmpty()
+        if (wanted == listeningForNoise) return
+        listeningForNoise = wanted
+        runCatching {
+            if (wanted) {
+                ContextCompat.registerReceiver(context, becomingNoisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_EXPORTED)
+            } else {
+                context.unregisterReceiver(becomingNoisy)
+            }
+        }
+    }
+
+    /** The route for the chats open now ([VoiceHeadsetRouting.Tracker]), or silence when what they played through went. */
+    private fun reroute() {
+        val lost = mutableListOf<() -> Unit>()
+        synchronized(lock) {
+            val owners = chatAudioOwners.values
+            val step = tracker.change(
+                open = owners.isNotEmpty(),
+                talkOver = owners.any { it.talkOver },
+                ports = VoiceHeadsetPorts.of(audioManager),
+                callAudio = owners.any { it.callAudio },
+            )
+            when (step) {
+                VoiceHeadsetRouting.Step.Silence -> silence(lost)
+                is VoiceHeadsetRouting.Step.Use -> {
+                    applyRoute(step.route)
+                    tracker.held(heldRoute)
+                }
+            }
+        }
+        lost.forEach { runCatching { it() } }
+    }
+
+    /** Stops what plays now, lets the routing go, and collects the chats to tell into [lost]. Under [lock]. */
+    private fun silence(lost: MutableList<() -> Unit>) {
+        // First: from here on nothing this player holds or starts makes sound.
+        muted = true
+        runCatching { track?.pause(); track?.flush() }
+        runCatching { clip?.let { if (it.isPlaying) it.pause() } }
+        endClip?.let { endClip = null; runCatching { it() } }
+        restoreChatAudio?.invoke()
+        restoreChatAudio = null
+        heldRoute = VoiceHeadsetRouting.Route.Usual
+        headsetPending = null
+        tracker.held(heldRoute)
+        chatAudioOwners.values.mapTo(lost) { it.onOutputLost }
+    }
+
+    /** Call routing to [wanted] while the chats want it, the usual route otherwise. Under [lock]. */
     @Suppress("DEPRECATION")
-    private fun reroute(): Unit = synchronized(lock) {
-        val outputs = runCatching { audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS) }.getOrNull()
-        val wanted = chatAudioOwners.isNotEmpty() && outputs != null && outputs.none { it.type in OWN_OUTPUTS }
+    private fun applyRoute(wanted: VoiceHeadsetRouting.Route) {
         val held = restoreChatAudio
-        if (wanted && held != null) {
+        if (wanted != VoiceHeadsetRouting.Route.Usual && held != null && wanted == heldRoute) {
             // The system puts the mode back to normal once no call audio has played or listened for a few seconds,
             // as between a reply and the next turn (#408). Held routing is taken up again from there, or let go if it
             // won't take; a mode someone else holds, such as a phone call ringing or in progress, is left alone.
             if (audioManager.mode != AudioManager.MODE_NORMAL) return
-            if (!runCatching { callRouting() }.getOrDefault(false)) {
+            if (!runCatching { callRouting(wanted) }.getOrDefault(false)) {
                 held()
                 restoreChatAudio = null
+                heldRoute = VoiceHeadsetRouting.Route.Usual
             }
             return
         }
-        if (wanted == (held != null)) return
-        if (!wanted) {
-            held?.invoke()
+        if (wanted == VoiceHeadsetRouting.Route.Usual && held == null) return
+        // Another route than the one held: back to the usual one first, then the new one from there.
+        if (held != null) {
+            held()
             restoreChatAudio = null
-            return
+            heldRoute = VoiceHeadsetRouting.Route.Usual
+            headsetPending = null
         }
+        if (wanted == VoiceHeadsetRouting.Route.Usual) return
         val mode = audioManager.mode
         val speaker = audioManager.isSpeakerphoneOn
         val restore = {
@@ -367,21 +509,26 @@ class AndroidSpeechPlayer(
             Unit
         }
         try {
-            check(callRouting())
+            check(callRouting(wanted))
             restoreChatAudio = restore
+            heldRoute = wanted
         } catch (_: Exception) {
             restore()
         }
     }
 
-    /** Call mode on the phone's speaker; false (or a throw) when the speaker can't be the call's. */
+    /** Call mode on [to]: the headset talked through, or the phone's speaker; false (or a throw) when it can't be. */
     @Suppress("DEPRECATION")
-    private fun callRouting(): Boolean {
+    private fun callRouting(to: VoiceHeadsetRouting.Route): Boolean {
         audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
         if (Build.VERSION.SDK_INT >= 31) {
-            val builtIn = audioManager.availableCommunicationDevices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
-            return builtIn != null && audioManager.setCommunicationDevice(builtIn)
+            val device = if (to == VoiceHeadsetRouting.Route.Headset) VoiceHeadsetPorts.callHeadset(audioManager)
+                else audioManager.availableCommunicationDevices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+            val set = device != null && audioManager.setCommunicationDevice(device)
+            if (set && to == VoiceHeadsetRouting.Route.Headset && audioManager.communicationDevice?.id != device?.id) headsetPending = device
+            return set
         }
+        if (to == VoiceHeadsetRouting.Route.Headset) return false
         audioManager.isSpeakerphoneOn = true
         return true
     }
@@ -393,13 +540,25 @@ class AndroidSpeechPlayer(
     override fun hold(on: Boolean): Boolean {
         synchronized(lock) {
             holding = on
+            // Silenced, a let-go hold stays silent.
+            if (muted && !on) return true
             track?.let { runCatching { if (on) it.pause() else it.play() } }
             clip?.let { runCatching { if (on) { if (it.isPlaying) it.pause() } else if (!it.isPlaying) it.start() } }
         }
         return true
     }
 
-    override suspend fun playPcm(sampleRate: Int, channels: Int, chunks: ReceiveChannel<ByteArray>, onSound: (Boolean) -> Unit) = coroutineScope {
+    override suspend fun playPcm(sampleRate: Int, channels: Int, chunks: ReceiveChannel<ByteArray>, onSound: (Boolean) -> Unit) {
+        // Counted while it runs, so the silence outlasts it; silenced already, it plays nothing.
+        if (!synchronized(lock) { playing++; !muted }) return synchronized(lock) { playing--; releaseMute() }
+        try {
+            streamPcm(sampleRate, channels, chunks, onSound)
+        } finally {
+            synchronized(lock) { playing--; releaseMute() }
+        }
+    }
+
+    private suspend fun streamPcm(sampleRate: Int, channels: Int, chunks: ReceiveChannel<ByteArray>, onSound: (Boolean) -> Unit) = coroutineScope {
         val mask = when (channels) {
             1 -> AudioFormat.CHANNEL_OUT_MONO
             2 -> AudioFormat.CHANNEL_OUT_STEREO
@@ -448,12 +607,14 @@ class AndroidSpeechPlayer(
             withContext(Dispatchers.IO) {
                 synchronized(lock) {
                     this@AndroidSpeechPlayer.track = track
-                    // Held, it fills its buffer and waits to be let go.
-                    if (!holding) track.play()
+                    // Held, it fills its buffer and waits to be let go. Silenced meanwhile, it never plays.
+                    if (!holding && !muted) track.play()
                 }
                 // Provider chunks needn't end on a whole frame; what's left over waits for the next chunk.
                 var carry = ByteArray(0)
                 for (chunk in chunks) {
+                    // Silenced, the rest of the reply isn't written, nor the track played out.
+                    if (synchronized(lock) { muted }) break
                     val bytes = if (carry.isEmpty()) chunk else carry + chunk
                     val usable = bytes.size - bytes.size % frameBytes
                     carry = bytes.copyOfRange(usable, bytes.size)
@@ -467,6 +628,8 @@ class AndroidSpeechPlayer(
                         if (n == 0) delay(WRITE_WAIT_MS)
                     }
                 }
+                // Stopping plays out what the track holds; silenced, it's let go unplayed instead (finally).
+                if (synchronized(lock) { muted }) return@withContext
                 // What the track still holds, counted before stopping: a stopped track's position can read 0, so
                 // waiting for it to catch up would sit through the whole reply's length again in silence.
                 val left = (written.get() - played()).coerceAtLeast(0)
@@ -479,6 +642,7 @@ class AndroidSpeechPlayer(
                 while (draining > 0) {
                     val step = min(draining, DRAIN_STEP_MS)
                     delay(step)
+                    if (synchronized(lock) { muted }) break
                     if (!synchronized(lock) { holding }) draining -= step
                 }
             }
@@ -495,6 +659,16 @@ class AndroidSpeechPlayer(
     }
 
     override suspend fun play(audio: SpokenAudio) {
+        // Counted while it runs, so the silence outlasts it; silenced already, it plays nothing.
+        if (!synchronized(lock) { playing++; !muted }) return synchronized(lock) { playing--; releaseMute() }
+        try {
+            playClip(audio)
+        } finally {
+            synchronized(lock) { playing--; releaseMute() }
+        }
+    }
+
+    private suspend fun playClip(audio: SpokenAudio) {
         val extension = when {
             "ogg" in audio.mimeType || "opus" in audio.mimeType -> "ogg"
             "wav" in audio.mimeType -> "wav"
@@ -518,17 +692,28 @@ class AndroidSpeechPlayer(
                     true
                 }
                 player.setDataSource(file.absolutePath)
+                // Silenced, the clip ends quietly here rather than waiting for a completion that won't come.
+                val endQuietly = { if (continuation.isActive) continuation.resume(Unit) }
                 player.setOnPreparedListener {
                     synchronized(lock) {
+                        // A clip that's done already (silenced, or cancelled) is never started by a late callback.
+                        if (!continuation.isActive) return@synchronized
                         clip = it
-                        if (!holding) it.start()
+                        when {
+                            muted -> endQuietly()
+                            !holding -> it.start()
+                        }
                     }
                 }
+                synchronized(lock) { endClip = endQuietly }
                 player.prepareAsync()
                 continuation.invokeOnCancellation { runCatching { player.stop() } }
             }
         } finally {
-            synchronized(lock) { if (clip === player) clip = null }
+            synchronized(lock) {
+                if (clip === player) clip = null
+                endClip = null
+            }
             player.release()
             file.delete()
         }
@@ -542,15 +727,9 @@ class AndroidSpeechPlayer(
         /** How often the drain looks whether it's held. */
         const val DRAIN_STEP_MS = 50L
 
-        /** Outputs that aren't the phone itself: with one in, a chained chat leaves the route alone. */
-        @SuppressLint("InlinedApi") // A device only reports the types its Android knows.
-        val OWN_OUTPUTS = setOf(
-            AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_LINE_ANALOG,
-            AudioDeviceInfo.TYPE_LINE_DIGITAL, AudioDeviceInfo.TYPE_AUX_LINE, AudioDeviceInfo.TYPE_HDMI,
-            AudioDeviceInfo.TYPE_USB_DEVICE, AudioDeviceInfo.TYPE_USB_ACCESSORY, AudioDeviceInfo.TYPE_USB_HEADSET,
-            AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, AudioDeviceInfo.TYPE_BLUETOOTH_SCO, AudioDeviceInfo.TYPE_HEARING_AID,
-            AudioDeviceInfo.TYPE_BLE_HEADSET, AudioDeviceInfo.TYPE_BLE_SPEAKER, AudioDeviceInfo.TYPE_BLE_BROADCAST,
-        )
+        /** How long a headset's call channel gets to open before the chat has the usual route instead. */
+        const val HEADSET_WAIT_MS = 2_000L
+        const val HEADSET_POLL_MS = 50L
     }
 }
 

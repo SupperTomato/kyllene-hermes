@@ -26,4 +26,8 @@
     <string name="port_voice_live_calls_detail">Ha a profil GPT-Live-ot választ, a hang gomb élő hívást nyit. Kikapcsolva mindig a fenti hangcsevegést használja. A csörgő hívások a profil hangját tartják meg.</string>
     <string name="port_voice_background_button">Fülhallgató gombja a háttérben</string>
     <string name="port_voice_background_button_detail">A Nyomd és beszélj vagy a Talk akkor is várja a fülhallgató vagy az autó gombját, ha a Herald nincs előtérben vagy a telefon zárolva van. Kikapcsolva leáll, és a gomb újra a zenét vezérli.</string>
+    <string name="port_voice_error_headset_lost">A fülhallgató lecsatlakozott, ezért a hangcsevegés leállt ahelyett, hogy a telefon hangszóróján szólna tovább.</string>
+    <string name="port_voice_error_headset_mic">A fülhallgató mikrofonja itt nem használható, ezért a telefon mikrofonja figyel.</string>
+    <string name="port_voice_headset_call_audio">Headset hívás hangja</string>
+    <string name="port_voice_headset_call_audio_detail">Mikrofonos fülhallgatóval, headsettel vagy autóval a hangcsevegés hívásként szól rajtuk: azok mikrofonja figyel, és bennük szól a hang. Kikapcsolva zeneként szól, és a telefon figyel. Ha lecsatlakoznak, a hang leáll.</string>
 </resources>

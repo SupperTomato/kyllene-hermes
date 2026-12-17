@@ -26,4 +26,8 @@
     <string name="port_voice_live_calls_detail">Wenn das Profil GPT-Live wählt, öffnet die Sprachtaste einen Live-Anruf. Aus: immer der Sprachchat oben. Eingehende Anrufe behalten die Stimme des Profils.</string>
     <string name="port_voice_background_button">Kopfhörertaste im Hintergrund</string>
     <string name="port_voice_background_button_detail">Drücken zum Sprechen oder Talk wartet weiter auf die Taste deiner Kopfhörer oder deines Autos, auch wenn Herald nicht im Vordergrund ist oder das Handy gesperrt ist. Aus: Es endet und die Taste steuert wieder die Musik.</string>
+    <string name="port_voice_error_headset_lost">Deine Kopfhörer wurden getrennt, daher wurde der Sprachchat beendet, statt über den Handylautsprecher weiterzuspielen.</string>
+    <string name="port_voice_error_headset_mic">Das Mikrofon deiner Kopfhörer kann hier nicht genutzt werden, daher hört das Handymikrofon zu.</string>
+    <string name="port_voice_headset_call_audio">Headset-Anrufaudio</string>
+    <string name="port_voice_headset_call_audio_detail">Mit Ohrhörern, Headset oder Auto mit Mikrofon läuft der Sprachchat darüber wie ein Anruf: Dessen Mikrofon hört zu, die Stimme spielt darin. Aus: Er spielt wie Musik und das Handy hört zu. Werden sie getrennt, verstummt die Stimme.</string>
 </resources>

@@ -314,6 +314,9 @@ class WatchLink(
     /** The ask whose voice was stopped here: its clips still arriving are dropped. */
     @Volatile private var silenced: String? = null
 
+    /** Earbuds gone mid-reply silence it, here and on the phone making its clips; never on the watch's speaker. */
+    private val earphones = WatchEarphonesGuard(context, speech.speaking, scope) { quiet() }
+
     /** Sends what was said or typed; with [audio], the phone has the gateway transcribe it first. */
     fun ask(text: String?, audio: ByteArray? = null, audioType: String? = null) {
         speech.stop()

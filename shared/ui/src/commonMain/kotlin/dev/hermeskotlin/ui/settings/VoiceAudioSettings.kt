@@ -82,6 +82,13 @@ internal fun ColumnScope.VoiceAudioSettings(settings: AppSettings, onUpdate: ((A
         }
         Divider()
         SwitchRow(
+            title = stringResource(Res.string.port_voice_headset_call_audio),
+            detail = stringResource(Res.string.port_voice_headset_call_audio_detail),
+            checked = settings.voiceHeadsetCallAudio,
+            onCheckedChange = { on -> onUpdate { it.copy(voiceHeadsetCallAudio = on) } },
+        )
+        Divider()
+        SwitchRow(
             title = stringResource(Res.string.port_voice_device_speech),
             detail = stringResource(Res.string.port_voice_device_speech_detail),
             checked = settings.voiceDeviceSpeech,

@@ -26,4 +26,8 @@
     <string name="port_voice_live_calls_detail">当配置文件选择 GPT-Live 时，语音按钮会发起实时通话。关闭后始终使用上方的语音聊天。来电保持配置文件的语音。</string>
     <string name="port_voice_background_button">后台使用耳机按键</string>
     <string name="port_voice_background_button_detail">Herald 不在前台或手机锁屏时，按键说话或 Talk 仍等待耳机或车载按键。关闭后会结束，按键恢复控制音乐。</string>
+    <string name="port_voice_error_headset_lost">耳机已断开，因此语音聊天已停止，而不是改用手机扬声器播放。</string>
+    <string name="port_voice_error_headset_mic">此处无法使用耳机麦克风，因此由手机麦克风聆听。</string>
+    <string name="port_voice_headset_call_audio">耳机通话音频</string>
+    <string name="port_voice_headset_call_audio_detail">连接带麦克风的耳机、头戴设备或汽车时，语音聊天像通话一样通过它进行：由其麦克风聆听，声音在其中播放。关闭后像音乐一样播放，由手机聆听。断开连接时语音会停止。</string>
 </resources>

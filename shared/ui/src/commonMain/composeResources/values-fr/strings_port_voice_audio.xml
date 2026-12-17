@@ -26,4 +26,8 @@
     <string name="port_voice_live_calls_detail">Quand le profil choisit GPT-Live, le bouton vocal ouvre un appel en direct. Désactivé, il utilise toujours la conversation vocale ci-dessus. Les appels qui sonnent gardent la voix du profil.</string>
     <string name="port_voice_background_button">Bouton des écouteurs en arrière-plan</string>
     <string name="port_voice_background_button_detail">Appuyer pour parler ou Talk continue d’attendre le bouton de vos écouteurs ou de la voiture quand Herald n’est plus affiché ou que le téléphone est verrouillé. Désactivé, il s’arrête et le bouton revient à la musique.</string>
+    <string name="port_voice_error_headset_lost">Vos écouteurs se sont déconnectés : la conversation vocale s’est arrêtée au lieu de passer sur le haut-parleur du téléphone.</string>
+    <string name="port_voice_error_headset_mic">Le micro de vos écouteurs n’est pas utilisable ici : c’est le micro du téléphone qui écoute.</string>
+    <string name="port_voice_headset_call_audio">Audio d’appel sur le casque</string>
+    <string name="port_voice_headset_call_audio_detail">Avec des écouteurs, un casque ou une voiture équipés d’un micro, la conversation vocale passe par eux comme un appel : leur micro écoute et la voix y est jouée. Désactivé, elle est jouée comme de la musique et le téléphone écoute. S’ils se déconnectent, la voix s’arrête.</string>
 </resources>

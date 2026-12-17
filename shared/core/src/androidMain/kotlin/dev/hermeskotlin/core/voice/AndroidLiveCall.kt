@@ -55,7 +55,17 @@ class AndroidLiveCall(context: Context) : LiveCall {
     private val communicationOutput = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         AndroidLiveAudioOutput(audioManager, appContext.mainExecutor)
     } else null
-    override val audioOutput: LiveAudioOutput? get() = communicationOutput
+    override val audioOutput: LiveAudioOutput? get() = communicationOutput.takeIf { headphones.output != VoiceHeadsetRouting.LiveOutput.Earphones }
+    /** Headphones first, and a hang-up when they go ([LiveHeadphoneRoute]). */
+    private val headphones = LiveHeadphoneRoute(context)
+
+    /** What the call played through went away: it hangs up, silent, rather than going on from the speaker. */
+    private fun outputLost() {
+        if (closed) return
+        runCatching { audioTrack?.setEnabled(false) }
+        runCatching { adm?.setSpeakerMute(true) }
+        close()
+    }
 
     @Volatile private var closed = false
     @Volatile private var micLevel = 0f
@@ -68,6 +78,8 @@ class AndroidLiveCall(context: Context) : LiveCall {
         // WebRTC's own echo canceller rather than the phone's: with the voice on the speaker, many phones'
         // cancellers go half-duplex and all but mute the microphone while it talks, so you can't cut in.
         val adm = JavaAudioDeviceModule.builder(appContext)
+            // On earphones that take no call, the voice plays as media, which goes to them.
+            .apply { headphones.playout()?.let(::setAudioAttributes) }
             .setUseHardwareAcousticEchoCanceler(false)
             .setUseHardwareNoiseSuppressor(false)
             .setSamplesReadyCallback { samples -> micLevel = level(samples.data) }
@@ -193,6 +205,8 @@ class AndroidLiveCall(context: Context) : LiveCall {
     /** A call goes to the speaker (or the headset when one is in), with the phone's call processing. */
     @Suppress("DEPRECATION")
     internal fun routeAudio() {
+        // Music-only earphones (A2DP): no call routing, which would send the voice to the loudspeaker instead.
+        if (headphones.route(::outputLost) == VoiceHeadsetRouting.LiveOutput.Earphones) return
         previousMode = audioManager.mode
         audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
         routed = true
@@ -220,6 +234,7 @@ class AndroidLiveCall(context: Context) : LiveCall {
 
     @Suppress("DEPRECATION")
     private fun unrouteAudio() {
+        headphones.unroute()
         if (!routed) return
         routed = false
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
