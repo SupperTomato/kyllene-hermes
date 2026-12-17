@@ -1,6 +1,7 @@
 package dev.hermeskotlin.android
 
 import android.Manifest
+import android.app.KeyguardManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -30,6 +31,7 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import dev.hermeskotlin.android.notify.BotNotifier
 import dev.hermeskotlin.android.notify.BotShortcuts
 import dev.hermeskotlin.android.notify.ChatNotifications
+import dev.hermeskotlin.android.widget.HomeWidget
 import dev.hermeskotlin.android.phone.PhoneConfirmations
 import dev.hermeskotlin.ui.settings.AppIconRestart
 import dev.hermeskotlin.ui.settings.PhoneQuestion
@@ -45,6 +47,7 @@ import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.ui.App
 import dev.hermeskotlin.ui.chat.readAttachments
+import dev.hermeskotlin.ui.voice.isVoiceChatActiveOrStarting
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -81,7 +84,14 @@ class HeraldActivity : FragmentActivity() {
 
     private val app get() = application as HermesApplication
     private val appLock get() = app.appLock
-    private val lockGate by lazy { AppLockGate(this, appLock, onUnlocked = ::openHeldIntent) }
+    private val lockGate by lazy {
+        AppLockGate(
+            this,
+            appLock,
+            onUnlocked = ::openHeldIntent,
+            onCancelled = ::clearCancelledFreshVoiceIntent,
+        )
+    }
 
     /** Set when the lock closes, so the unlock prompt shows by itself once, not again after a cancel. */
     private var promptOnResume = false
@@ -143,6 +153,7 @@ class HeraldActivity : FragmentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
         handleIntent(intent)
     }
 
@@ -187,24 +198,79 @@ class HeraldActivity : FragmentActivity() {
             ?.takeIf { it.isNotBlank() }
 
     private fun openHeldIntent() {
-        val intent = app.heldIntent ?: return
+        val intent = app.heldIntent
         app.heldIntent = null
-        handleIntent(intent)
+        if (intent != null) {
+            handleIntent(intent)
+        }
+        consumePendingAssistantFreshVoice()
+    }
+
+    /** Drops a held assistant fresh-voice launch if unlock is cancelled or the user leaves while locked. */
+    private fun clearCancelledFreshVoiceIntent() {
+        app.pendingAssistantFreshVoice = false
+        if (app.heldIntent?.getBooleanExtra(EXTRA_ASSISTANT_FRESH_VOICE, false) == true) {
+            app.heldIntent = null
+        }
+    }
+
+    /** Consumes the in-process fresh-voice handoff flag once the activity is unlocked and foregrounded. */
+    private fun consumePendingAssistantFreshVoice() {
+        if (!appLock.locked.value && app.pendingAssistantFreshVoice) {
+            app.pendingAssistantFreshVoice = false
+            startFreshVoiceAfterUnlock()
+        }
+    }
+
+    /**
+     * Starts a fresh voice conversation from the Android assistant only after the device keyguard is
+     * dismissed and no voice call is already active or starting. Cancelling keyguard dismissal drops it.
+     */
+    private fun startFreshVoiceAfterUnlock() {
+        if (isVoiceChatActiveOrStarting()) return
+        val keyguard = getSystemService(KeyguardManager::class.java)
+        if (keyguard?.isKeyguardLocked != true) {
+            links.startFreshVoiceChat()
+            return
+        }
+        keyguard.requestDismissKeyguard(
+            this,
+            object : KeyguardManager.KeyguardDismissCallback() {
+                override fun onDismissSucceeded() {
+                    if (!isFinishing && !isDestroyed && !appLock.locked.value && !isVoiceChatActiveOrStarting()) {
+                        links.startFreshVoiceChat()
+                    }
+                }
+            },
+        )
     }
 
     /**
      * A tapped notification about a chat opens that chat, not just the last one; a bot's notification or
      * shortcut opens that bot's chat; a room's notification opens that room; a `hermes://` link opens what it
-     * names (a new chat, a stored one, a bot).
+     * names (a new chat, a stored one, a bot); a gateway on the home-screen widget switches to that gateway.
      */
     private fun openLinkedChat(intent: Intent) {
+        HomeWidget.gatewayAsked(intent)?.let {
+            links.openGateway(it)
+            // Handled once, as below.
+            intent.data = null
+            return
+        }
         val bot = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_BOT)
         val room = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_ROOM)
         val sessionId = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_SESSION)
         val title = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_TITLE)
         val link = intent.data?.let { AppLink.parse(it.toString()) }
         val inbox = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_INBOX)
+        val freshVoice = intent.getBooleanExtra(EXTRA_ASSISTANT_FRESH_VOICE, false)
         when {
+            freshVoice -> {
+                app.pendingAssistantFreshVoice = false
+                intent.removeExtra(EXTRA_ASSISTANT_FRESH_VOICE)
+                startFreshVoiceAfterUnlock()
+                return
+            }
             inbox != null -> inboxLinks.open(inbox)
             room != null -> roomLinks.open(room, title)
             bot != null -> links.openBot(bot, title, sessionId)
@@ -267,6 +333,7 @@ class HeraldActivity : FragmentActivity() {
             promptOnResume = false
             lockGate.ask()
         }
+        consumePendingAssistantFreshVoice()
     }
 
     override fun onPause() {
@@ -285,7 +352,10 @@ class HeraldActivity : FragmentActivity() {
     override fun onStop() {
         super.onStop()
         // A rotation isn't leaving the app.
-        if (!isChangingConfigurations) appLock.onBackground(SystemClock.elapsedRealtime())
+        if (!isChangingConfigurations) {
+            clearCancelledFreshVoiceIntent()
+            appLock.onBackground(SystemClock.elapsedRealtime())
+        }
     }
 
     /** The app theme can differ from the system's, so the window and bar icons follow the app. */
@@ -308,9 +378,11 @@ class HeraldActivity : FragmentActivity() {
         }
     }
 
-    private companion object {
-        const val KEY_DARK = "dark"
-        const val KEY_ASKED_NOTIFICATIONS = "asked_notifications"
-        const val KEY_APP_LOCK = "app_lock"
+    companion object {
+        /** Internal extra from [dev.hermeskotlin.android.assist.HeraldAssistSession] for direct fresh voice mode. */
+        const val EXTRA_ASSISTANT_FRESH_VOICE = "dev.hermeskotlin.assistant.FRESH_VOICE"
+        private const val KEY_DARK = "dark"
+        private const val KEY_ASKED_NOTIFICATIONS = "asked_notifications"
+        private const val KEY_APP_LOCK = "app_lock"
     }
 }

@@ -65,10 +65,12 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -184,7 +186,11 @@ class AppViewModelTest {
     @AfterTest fun tearDown() = Dispatchers.resetMain()
 
     // The connection's retry loop runs in the test's background scope, so it stops with the test.
-    private fun TestScope.viewModel(callStore: SettingsStore? = null, certs: ClientCertAliases = ClientCertAliases()): AppViewModel {
+    private fun TestScope.viewModel(
+        callStore: SettingsStore? = null,
+        certs: ClientCertAliases = ClientCertAliases(),
+        voiceCallActive: () -> Boolean = { false },
+    ): AppViewModel {
         // On the test's clock, as the connection's backoff is.
         val failover = GatewayFailover { testScheduler.currentTime }
         val connection = GatewayConnection(auth, openSocket = { _, _ -> botTransport ?: error("no socket in tests") }, scope = backgroundScope)
@@ -193,7 +199,9 @@ class AppViewModelTest {
         chatHost = host
         callSettings = callStore ?: SettingsStore(store, backgroundScope)
         val push = PushSetup(PushApi(connection), NoPushKeys, connection, gateways, SettingsStore(store, backgroundScope), backgroundScope) { "Test" }
-        return AppViewModel(gateways, auth, connection, lastChats, host, ProfileStore(store), links, BotChats(if (botTransport == null) NoBotChats else dev.hermeskotlin.core.bots.BotsApi(connection)), push, access, callSettings, SessionsApi(client), BotsApi(connection), cache, seen, backups = backups, failover = failover, certs = certs)
+        return AppViewModel(gateways, auth, connection, lastChats, host, ProfileStore(store), links, BotChats(if (botTransport == null) NoBotChats else dev.hermeskotlin.core.bots.BotsApi(connection)), push, access, callSettings, SessionsApi(client), BotsApi(connection), cache, seen, backups = backups, failover = failover, certs = certs).apply {
+            this.voiceCallActive = voiceCallActive
+        }
     }
 
     private val seen = SeenStore(store) { 1_000.0 }
@@ -641,6 +649,63 @@ class AppViewModelTest {
         assertFalse(vm.consumeCallNavigation(target.copy(readUpTo = 1_000.0)))
         assertTrue(vm.consumeCallNavigation(target.copy(nonce = target.nonce + 1)))
         assertTrue(viewModel().consumeCallNavigation(target))
+
+        val fresh = ChatTarget(home, null, null, draft = ComposeDraft(start = DraftStart.FreshVoiceChat))
+        assertTrue(vm.consumeCallNavigation(fresh))
+        assertFalse(vm.consumeCallNavigation(fresh))
+        assertTrue(vm.consumeCallNavigation(fresh.copy(nonce = fresh.nonce + 1)))
+    }
+
+    @Test
+    fun freshVoiceChatIgnoresSavedCallTargetsAndPreservesActiveGatewayAndProfile() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        gateways.save(home)
+        signedIn(home)
+        ProfileStore(store).set(home.gatewayUrl, "work")
+        val vm = viewModel()
+        runCurrent()
+        callSettings.update {
+            it.copy(callTargets = mapOf(home.url to CallTarget(profile = "sample_bot", sessionId = "old_s1", label = "Old")))
+        }
+        vm.openSession("unrelated_s1", "Unrelated")
+        runCurrent()
+
+        links.startFreshVoiceChat()
+        runCurrent()
+
+        val target = assertIs<Route.Chat>(vm.route.value).target
+        assertEquals(home, target.gateway)
+        assertEquals("work", target.profile)
+        assertNull(target.storedSessionId)
+        assertNull(target.bot)
+        assertEquals(DraftStart.FreshVoiceChat, assertNotNull(target.draft).start)
+    }
+
+    @Test
+    fun freshVoiceChatDoesNotReplaceCurrentChatWhileAVoiceCallIsActive() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        gateways.save(home)
+        signedIn(home)
+        var active = true
+        val vm = viewModel(voiceCallActive = { active })
+        runCurrent()
+        vm.openSession("ongoing_call_chat", "Ongoing")
+        runCurrent()
+
+        links.startFreshVoiceChat()
+        runCurrent()
+
+        val stillOpen = assertIs<Route.Chat>(vm.route.value).target
+        assertEquals("ongoing_call_chat", stillOpen.storedSessionId)
+        assertNull(stillOpen.draft)
+
+        // Once the call ends, a new assistant invocation starts a fresh voice chat.
+        active = false
+        links.startFreshVoiceChat()
+        runCurrent()
+        val fresh = assertIs<Route.Chat>(vm.route.value).target
+        assertNull(fresh.storedSessionId)
+        assertEquals(DraftStart.FreshVoiceChat, assertNotNull(fresh.draft).start)
     }
 
     @Test
@@ -686,6 +751,79 @@ class AppViewModelTest {
 
         vm.setSameMachine(work, null)
         assertTrue(vm.gatewayChoices.first { it.list.gateways.all { g -> g.group == null } }.list.sameMachine(home.url).isEmpty())
+    }
+
+    @Test
+    fun aGatewayAskedForFromOutsideOpensWhereItWasLeft() = runTest {
+        gateways.save(home)
+        gateways.save(work)
+        signedIn(home)
+        signedIn(work)
+        lastChats.set(home.gatewayUrl, LastChat("h1"))
+        val vm = viewModel()
+        vm.awaitChat(work)
+
+        links.openGateway(home.url)
+
+        assertEquals("h1", vm.awaitChat(home).target.storedSessionId)
+        assertEquals(home, gateways.current())
+        assertNull(links.pendingGateway.value)
+    }
+
+    @Test
+    fun aGatewayAskedForBeforeTheAppIsUpIsWhereItStarts() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        gateways.save(home)
+        gateways.save(work)
+        signedIn(home)
+        signedIn(work)
+        links.openGateway(home.url)
+        val vm = viewModel()
+        val seen = mutableListOf<Route>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.route.toList(seen) }
+        advanceUntilIdle()
+
+        // Never the gateway it was left on, on the way.
+        assertEquals(listOf(home.url), seen.filterIsInstance<Route.Chat>().map { it.gateway.url }.distinct())
+        assertEquals(home, gateways.current())
+        assertNull(links.pendingGateway.value)
+    }
+
+    @Test
+    fun theGatewayInUseAskedForLeavesACallThatIsOpening() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        gateways.save(home)
+        signedIn(home)
+        val vm = viewModel()
+        runCurrent()
+        sessionGate = CompletableDeferred()
+        callSettings.update { it.copy(callTargets = mapOf(home.url to CallTarget(sessionId = "s1"))) }
+        links.follow(AppLink.VoiceChat)
+        runCurrent()
+        assertTrue(vm.openingCall.value)
+
+        links.openGateway(home.url)
+        runCurrent()
+
+        assertNull(links.pendingGateway.value)
+        assertTrue(vm.openingCall.value)
+        sessionGate!!.complete(Unit)
+        runCurrent()
+        assertFalse(vm.openingCall.value)
+    }
+
+    @Test
+    fun aGatewayRemovedSinceIsLetGo() = runTest {
+        gateways.save(home)
+        signedIn(home)
+        val vm = viewModel()
+        vm.awaitChat(home)
+
+        links.openGateway("https://gone.example")
+
+        assertNull(links.pendingGateway.first { it == null })
+        assertEquals(home, gateways.current())
+        assertEquals(home.url, (vm.route.value as Route.Chat).gateway.url)
     }
 
     @Test

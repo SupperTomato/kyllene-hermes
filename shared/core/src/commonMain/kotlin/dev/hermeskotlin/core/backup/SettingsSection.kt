@@ -196,8 +196,8 @@ private const val PHONE_PLATFORM = "android"
 
 private const val APP_LOCK = "appLock"
 
-/** The settings kept per gateway, by its address: a call's default destination and the last project. */
-private val BY_GATEWAY = setOf("callTargets", "lastProjects")
+/** The settings kept per gateway, by its address: a call's default destination, the last project, the assistant's chat. */
+private val BY_GATEWAY = setOf("callTargets", "lastProjects", "assistantTargets")
 private const val PHONE_TOOLS = "phoneTools"
 private const val PHONE_TOOLS_ON = "phoneToolsOn"
 private const val PUSH_ANYWHERE = "pushAnywhere"

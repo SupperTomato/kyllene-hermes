@@ -3,6 +3,9 @@ package dev.hermeskotlin.android
 import android.app.Application
 import android.content.Intent
 import android.content.res.Configuration
+import androidx.core.content.edit
+import dev.hermeskotlin.android.assist.KEY_ASSISTANT_LAUNCH
+import dev.hermeskotlin.android.assist.PREF_WINDOW_NAME
 import dev.hermeskotlin.android.notify.AppVisibility
 import dev.hermeskotlin.android.notify.BatterySaver
 import dev.hermeskotlin.android.notify.BotNotifier
@@ -24,6 +27,9 @@ import dev.hermeskotlin.android.wear.wearModule
 import dev.hermeskotlin.android.wear.wearPlatformModule
 import dev.hermeskotlin.core.chat.ChatHost
 import dev.hermeskotlin.core.connection.GatewayConnection
+import dev.hermeskotlin.android.widget.HomeWidgets
+import dev.hermeskotlin.android.wake.PhoneWake
+import dev.hermeskotlin.android.wake.startLaterRepliesAloud
 import dev.hermeskotlin.core.phone.PhoneToolsBridge
 import dev.hermeskotlin.core.push.PushSetup
 import dev.hermeskotlin.core.settings.AppLockTimer
@@ -61,6 +67,14 @@ class HermesApplication : Application() {
      */
     var heldIntent: Intent? = null
 
+    /**
+     * In-process handoff flag for direct assistant voice launches: ensures [HeraldActivity] still starts
+     * a fresh voice conversation if Android brings the existing `singleTask` activity forward without
+     * delivering `onNewIntent` extras (e.g. via `startAssistantActivity` on an alias-launched task).
+     */
+    @Volatile
+    var pendingAssistantFreshVoice: Boolean = false
+
     override fun onCreate() {
         super.onCreate()
         val koin = startKoin {
@@ -85,7 +99,22 @@ class HermesApplication : Application() {
         koin.get<PhoneToolsBridge>().start()
         // Android forgets proximity alerts on a restart; a restart or an update wakes Herald to arm them again.
         koin.get<Geofences>().start()
+        HomeWidgets(this, koin.get(), koin.get()).start()
+        // The wake phrase: off unless turned on in Settings › Voice.
+        PhoneWake(this, koin.get(), koin.get(), koin.get(), koin.get()).start()
+        // Read background results aloud: off unless turned on in Settings › Voice.
+        startLaterRepliesAloud(koin, koin.get())
         followLanguageSetting(koin.get(), koin.get())
+        followAssistantLaunchSetting(koin.get(), koin.get())
+    }
+
+    /** Mirrors the assistant launch preference for synchronous cold-start reads in HeraldAssistSession. */
+    private fun followAssistantLaunchSetting(settings: SettingsStore, scope: CoroutineScope) {
+        scope.launch {
+            settings.settings.filterNotNull().map { it.assistantLaunch }.distinctUntilChanged().collect { mode ->
+                getSharedPreferences(PREF_WINDOW_NAME, MODE_PRIVATE).edit { putString(KEY_ASSISTANT_LAUNCH, mode.name) }
+            }
+        }
     }
 
     /**

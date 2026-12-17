@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The cover-screen widget (CoverWidget): Call Hermes across the top, Dictate and New chat under it, big enough to hit
+    on a flip phone's cover screen. Plain views only, as RemoteViews allows; the icons are the home-screen widget's.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cover_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="12dp"
+    tools:ignore="UseCompoundDrawables">
+
+    <LinearLayout
+        android:id="@+id/cover_widget_call"
+        style="@style/CoverWidgetAction"
+        android:layout_height="0dp"
+        android:layout_weight="1.3"
+        android:contentDescription="@string/shortcut_voice_chat">
+
+        <ImageView
+            style="@style/CoverWidgetActionIcon"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:contentDescription="@null"
+            android:src="@drawable/widget_ic_call" />
+
+        <TextView
+            style="@style/CoverWidgetActionLabel"
+            android:text="@string/shortcut_voice_chat"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/cover_widget_dictate"
+            style="@style/CoverWidgetAction"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/shortcut_voice">
+
+            <ImageView
+                style="@style/CoverWidgetActionIcon"
+                android:contentDescription="@null"
+                android:src="@drawable/widget_ic_voice" />
+
+            <TextView
+                style="@style/CoverWidgetActionLabel"
+                android:text="@string/shortcut_voice_short" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cover_widget_new_chat"
+            style="@style/CoverWidgetAction"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:contentDescription="@string/shortcut_new_chat">
+
+            <ImageView
+                style="@style/CoverWidgetActionIcon"
+                android:contentDescription="@null"
+                android:src="@drawable/widget_ic_new_chat" />
+
+            <TextView
+                style="@style/CoverWidgetActionLabel"
+                android:text="@string/shortcut_new_chat" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

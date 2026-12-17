@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ways into the app by voice: the Android assistant, widgets, Quick Settings tile, wake phrase. -->
+<resources>
+    <string name="settings_assistant_launch">Digitaler Assistent</string>
+    <string name="settings_assistant_launch_panel">Öffnet das Assistenten-Panel über der aktuellen App, optional mit Bildschirminhalt.</string>
+    <string name="settings_assistant_launch_voice">Startet sofort ein neues Sprachgespräch oder kehrt zu einem laufenden zurück.</string>
+    <string name="settings_assistant_mode_panel">Panel</string>
+    <string name="settings_assistant_mode_voice">Sprachchat</string>
+    <string name="port_ae_assistant_chat">Chat des digitalen Assistenten</string>
+    <string name="port_ae_assistant_chat_detail">Wo der Assistent des Telefons antwortet. Ein hier gewählter Chat öffnet sich jedes Mal.</string>
+    <string name="port_ae_assistant_chat_new">Jedes Mal ein neuer Chat</string>
+    <string name="port_ae_assistant_chat_new_detail">Bei jedem Aufruf ein neuer Chat, im Profil, in dem Kyllene gerade ist.</string>
+    <string name="port_ae_assistant_chat_existing_detail">Öffnet immer diesen Chat und hört sofort zu. Suche nach Titel oder Wörtern darin.</string>
+    <string name="port_ae_assistant_chat_bot_detail">Bei jedem Aufruf ein neuer Chat mit diesem Bot.</string>
+    <string name="port_ae_search_chats">Chats durchsuchen</string>
+    <string name="port_ae_setup_title">Sprachassistent einrichten</string>
+    <string name="port_ae_setup_card_detail">Erstellt einen Bot für Sprache: kurze gesprochene Antworten und wenige Werkzeuge.</string>
+    <string name="port_ae_setup_detail">Erstellt einen Bot für den Assistenten mit einer kurzen, gesprochenen SOUL und nur den Werkzeugen unten. Er nutzt dasselbe Modell wie ein neuer Bot; alles lässt sich später unter Bots ändern.</string>
+    <string name="port_ae_setup_name">Profilname</string>
+    <string name="port_ae_setup_tools">Werkzeuge</string>
+    <string name="port_ae_setup_tools_required">Wähle mindestens ein Werkzeug.</string>
+    <string name="port_ae_setup_make">Assistent erstellen</string>
+    <string name="port_ae_tool_web">Websuche</string>
+    <string name="port_ae_tool_memory">Gedächtnis</string>
+    <string name="port_ae_tool_session_search">Frühere Chats</string>
+    <string name="port_ae_tool_todo">Aufgabenliste</string>
+    <string name="port_ae_tool_clarify">Rückfragen</string>
+    <string name="port_ae_tool_skills">Skills</string>
+    <string name="port_ae_tool_vision">Bilder und Bildschirm</string>
+    <string name="port_ae_tool_cronjob">Erinnerungen und geplante Aufgaben</string>
+    <string name="port_ae_wake">Aktivierungsphrase</string>
+    <string name="port_ae_wake_detail">Sag sie, um Hermes anrufen freihändig zu starten. Hört ein paar Sekunden zu, wenn Kyllene in den Vordergrund kommt, mit der Spracherkennung des Telefons in der Diktiersprache; nichts Gehörtes verlässt das Telefon.</string>
+    <string name="port_ae_wake_phrases">Phrasen</string>
+    <string name="port_ae_wake_phrases_detail">Mit Kommas trennen. Eine Begrüßung davor („Hey“) ist in Ordnung.</string>
+    <string name="port_ae_wake_standby">Im Hintergrund zuhören</string>
+    <string name="port_ae_wake_standby_detail">Auch wenn Kyllene nicht sichtbar und der Bildschirm an ist, mit einer Benachrichtigung; braucht mehr Akku. Dort gehört, ruft sie den digitalen Assistenten auf oder bietet den Anruf in einer Benachrichtigung an, wenn Kyllene nicht der Assistent des Telefons ist.</string>
+    <string name="port_ae_later_replies">Hintergrundergebnisse vorlesen</string>
+    <string name="port_ae_later_replies_detail">Nachdem du in einem Chat etwas per Sprache fragst, wird vorgelesen, was dort später von selbst ankommt (fertige Hintergrundarbeit, die Notiz einer geplanten Aufgabe), bis du etwas tippst.</string>
+</resources>

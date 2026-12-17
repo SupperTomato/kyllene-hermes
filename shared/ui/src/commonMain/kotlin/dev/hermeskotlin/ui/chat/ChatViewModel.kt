@@ -83,6 +83,8 @@ import dev.hermeskotlin.ui.voice.SpokenReplies
 import dev.hermeskotlin.ui.voice.DictationTidy
 import dev.hermeskotlin.ui.voice.VoiceDraftController
 import dev.hermeskotlin.ui.voice.TypedInputs
+import dev.hermeskotlin.ui.voice.VoiceChats
+import dev.hermeskotlin.ui.voice.LaterRepliesInput
 import dev.hermeskotlin.ui.voice.VoiceController
 import dev.hermeskotlin.ui.voice.liveCallExtras
 import dev.hermeskotlin.ui.voice.followOptions
@@ -819,6 +821,8 @@ class ChatViewModel(
         viewport = null
         resolveReadPosition(target)
         // A voice chat belongs to the chat it started in.
+        pendingVoiceJob?.cancel()
+        pendingVoiceJob = null
         voice.stopAll()
         composer.clearText()
         _attachmentError.value = null
@@ -833,9 +837,12 @@ class ChatViewModel(
             pets.bind(target.profile)
         }
         // After the new chat's session is bound: the call belongs to it.
-        if (target.draft?.start == DraftStart.VoiceChat) startVoiceWhenConnected(target)
+        if (target.draft?.start == DraftStart.VoiceChat) startVoiceWhenConnected(target, ChatRequest.StartCall)
+        if (target.draft?.start == DraftStart.FreshVoiceChat) startVoiceWhenConnected(target, ChatRequest.StartVoice)
         if (target.draft?.start == DraftStart.Send) sendWhenConnected(target)
     }
+
+    private var pendingVoiceJob: Job? = null
 
     /** Sends the quick entry's prompt, already in the composer, once [target] can take it; a chat moved on from keeps it unsent. */
     private fun sendWhenConnected(target: ChatTarget) {
@@ -854,23 +861,30 @@ class ChatViewModel(
     }
 
     /**
-     * Starts the Call Hermes shortcut's voice chat in [target] once the gateway is connected, as the Voice chat
-     * button can't be pressed before then either, and while the app is on screen. A call that can't start in time
-     * isn't started late, when the person may have moved on. A gateway that can't be reached gets a notice;
-     * an expired sign-in shows its own screen, and someone who left the app knows why nothing rang.
+     * Starts a voice chat in [target] once the gateway is connected, as the Voice chat button can't be
+     * pressed before then either, and while the app is on screen. A call that can't start in time isn't
+     * started late, when the person may have moved on. Registers the waiting job with [VoiceChats] so
+     * repeated assistant invocations during startup do not create duplicate chats.
      */
-    private fun startVoiceWhenConnected(target: ChatTarget) {
-        viewModelScope.launch {
+    private fun startVoiceWhenConnected(target: ChatTarget, request: ChatRequest) {
+        pendingVoiceJob?.cancel()
+        val job = viewModelScope.launch {
             val ready = withTimeoutOrNull(VOICE_CONNECT_WAIT_MS) {
                 combine(connectionState, shown) { state, shown -> state.takeIf { it !is ConnectionState.Connected || shown } }
                     .first { it is ConnectionState.Connected || it is ConnectionState.Failed || it is ConnectionState.SessionExpired }
             }
             if (this@ChatViewModel.target?.sameChatAs(target) != true) return@launch
             when {
-                ready is ConnectionState.Connected -> _requests.send(ChatRequest.StartCall)
+                ready is ConnectionState.Connected -> _requests.send(request)
                 ready is ConnectionState.Failed || (ready == null && connectionState.value !is ConnectionState.Connected) ->
                     showNotice(ComposerNotice.CallNotStarted)
             }
+        }
+        pendingVoiceJob = job
+        VoiceChats.starting(job)
+        job.invokeOnCompletion {
+            VoiceChats.endedStarting(job)
+            if (pendingVoiceJob === job) pendingVoiceJob = null
         }
     }
 
@@ -897,6 +911,9 @@ class ChatViewModel(
             extras = now.liveCallExtras(callName = target.bot?.label),
         )
     }
+
+    /** What dictation last left in the composer, to tell a spoken request from a typed one when it's sent. */
+    private var dictated: String? = null
 
     /** Starts dictating into the composer, or finishes the dictation in progress. */
     fun toggleDictation() {
@@ -929,6 +946,7 @@ class ChatViewModel(
             composer.setTextAndPlaceCursorAtEnd(withSpoken(if (current == shown) typed else current, text))
             // One tap can have the model tidy it before it's sent (DictationTidy).
             tidy.offer()
+            dictated = composer.text.toString()
         }
     }
 
@@ -1595,6 +1613,9 @@ class ChatViewModel(
         _attachments.value = emptyList()
         _comments.value = emptyList()
         if (settings.settings.value?.hideKeyboardAfterSend == true) viewModelScope.launch { _requests.send(ChatRequest.HideKeyboard) }
+        // Sent as dictation left it: a spoken request (Read background results aloud); anything typed isn't.
+        LaterRepliesInput.sent(chat, spoken = dictated == text)
+        dictated = null
         val outgoing = if (comments.isEmpty()) text else formatReview(comments, text)
         // Dictated, its reply may be read aloud; typed, it quiets the voice (SpokenReplies).
         spokenReplies.sending(chat, text, chat.gateway, chat.profile)
@@ -1657,6 +1678,7 @@ class ChatViewModel(
         val chat = session.value ?: return
         if (text.isBlank()) return
         TypedInputs.sent(chat.gateway)
+        LaterRepliesInput.typed()
         val running = sendModeFor(state.value.running, null, settings.settings.value?.runningSend, withAttachments = false)
         viewModelScope.launch {
             if (offlineOutbox?.offer(chat, text) == true) return@launch

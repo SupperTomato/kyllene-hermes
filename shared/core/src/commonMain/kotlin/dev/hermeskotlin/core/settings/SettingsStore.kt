@@ -408,6 +408,32 @@ data class AppSettings(
      * then a progress line now and then for a long tool, until the reply is written (as Hermes Desktop does).
      */
     val voiceNarration: Boolean = true,
+    // Ways into the app by voice (AssistantEntrySettings.kt).
+    /** Android: what invoking the digital assistant opens; defaults to the overlay panel. */
+    @PhoneOnly
+    val assistantLaunch: AssistantLaunch = AssistantLaunch.Panel,
+    /**
+     * Android: the chat or bot the digital assistant answers in, per saved gateway (its URL). Absent, or a new chat: a
+     * new chat each call-up as the profile Kyllene is on. A bot (the voice assistant profile set up in Settings is one)
+     * answers in a new chat as that profile; a stored chat is opened every time.
+     */
+    @PhoneOnly
+    val assistantTargets: Map<String, CallTarget> = emptyMap(),
+    /** Android: saying one of [wakePhrases] starts the voice action hands-free (on-device recognizer). Off by default. */
+    @PhoneOnly
+    val wakePhrase: Boolean = false,
+    /** The wake phrases, comma-separated, as typed in Settings. */
+    @PhoneOnly
+    val wakePhrases: String = WAKE_PHRASES_DEFAULT,
+    /** Android: the wake phrase is listened for with the app out of sight too, while the screen is on. Off by default. */
+    @PhoneOnly
+    val wakeStandby: Boolean = false,
+    /**
+     * Android: after a spoken request in a chat, its later turns nobody asked for here (background work finishing, a
+     * scheduled job's note) are read aloud, until text is sent. Off by default.
+     */
+    @PhoneOnly
+    val readLaterRepliesAloud: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

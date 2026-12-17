@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Samsung's AppWidgetProviderInfo meta-data (com.samsung.android.appwidget.provider): show CoverWidget on the Flex Window. -->
+<samsung-appwidget-provider display="sub_screen" />

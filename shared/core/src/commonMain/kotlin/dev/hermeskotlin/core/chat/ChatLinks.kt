@@ -53,6 +53,9 @@ enum class DraftStart {
     /** A voice conversation (`hermes://voice-chat`). */
     VoiceChat,
 
+    /** A fresh voice conversation started from the Android assistant, ignoring saved call targets. */
+    FreshVoiceChat,
+
     /** The text goes out as the first prompt once the chat is connected (the desktop's quick entry). */
     Send,
 
@@ -87,6 +90,11 @@ class ChatLinks {
         _pending.value = ChatLink(storedSessionId = null, title = null, draft = draft)
     }
 
+    /** Opens a fresh chat in the active gateway and profile and starts a voice conversation immediately. */
+    fun startFreshVoiceChat() {
+        _pending.value = ChatLink(storedSessionId = null, title = null, draft = ComposeDraft(start = DraftStart.FreshVoiceChat))
+    }
+
     /** Opens [bot]'s permanent chat with [draft] (shared from another app) added to its composer. */
     fun shareToBot(bot: String, draft: ComposeDraft) {
         _pending.value = ChatLink(storedSessionId = null, title = null, draft = draft, bot = bot)
@@ -111,4 +119,16 @@ class ChatLinks {
 
     /** Clears [link] once opened, unless a newer one came in meanwhile. */
     fun consume(link: ChatLink) = _pending.update { if (it == link) null else it }
+
+    private val _gateway = MutableStateFlow<String?>(null)
+
+    /** A saved gateway to switch to, by address, asked for from outside the app's screens (the home-screen widget). */
+    val pendingGateway: StateFlow<String?> = _gateway.asStateFlow()
+
+    fun openGateway(url: String) {
+        _gateway.value = url
+    }
+
+    /** Clears [url] once switched to, unless another came in meanwhile. */
+    fun consumeGateway(url: String) = _gateway.update { if (it == url) null else it }
 }

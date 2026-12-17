@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ways into the app by voice: the cover-screen widget and the Quick Settings tile. -->
+<resources>
+    <!-- The cover-screen widget, as the widget picker describes it -->
+    <string name="port_assistant_entry_cover_widget_description">Appeler Hermes, Dicter et Nouvelle conversation sur l’écran externe</string>
+    <!-- The cover-screen widget's name in the widget picker -->
+    <string name="port_assistant_entry_cover_widget_label">Hermes sur l’écran externe</string>
+    <string name="port_assistant_entry_wake_heard_channel">Phrase d’activation</string>
+    <string name="port_assistant_entry_wake_heard_title">Hermes vous a entendu</string>
+    <string name="port_assistant_entry_wake_heard_text">Touchez pour commencer à parler.</string>
+    <string name="port_assistant_entry_wake_standby_channel">Veille de la phrase d’activation</string>
+    <string name="port_assistant_entry_wake_standby_title">À l’écoute de votre phrase d’activation</string>
+    <string name="port_assistant_entry_wake_standby_text">Dites « %1$s » pour commencer à parler. Seulement écran allumé.</string>
+    <string name="port_assistant_entry_wake_standby_stop">Arrêter</string>
+</resources>
