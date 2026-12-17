@@ -198,7 +198,11 @@ internal fun ConfigPage(
     }
     // Back steps out of a section or the file before it leaves the page.
     PlatformBackHandler(enabled = visible && state.view != ConfigPlace.Overview) { viewModel.back() }
-    ConfigView(state, viewModel.query, viewModel.yaml, viewModel, onBack = onBack, title = title, note = note)
+    // The gateway's own config warnings show at the top of the overview (GatewayEvents3ConfigIssues.kt).
+    val gevTarget = remember(gateway.url, profile) { gevConfigTarget(gateway.url, profile) }
+    CompositionLocalProvider(LocalGevConfigTarget provides gevTarget) {
+        ConfigView(state, viewModel.query, viewModel.yaml, viewModel, onBack = onBack, title = title, note = note)
+    }
 }
 
 /** What the Config page can ask for; [ConfigViewModel] does it all, previews nothing. */
@@ -355,6 +359,7 @@ private fun Overview(
                 if (results.size > shown.size) item(key = "narrow") { ListNotice(stringResource(Res.string.sessions_config_type_more)) }
             }
         } else {
+            item(key = "gev-config-issues") { GevConfigIssuesBanner() }
             item(key = "sections") {
                 NavCard(sections) { (section, count) ->
                     NavRow(sectionIcon(section.id), sectionLabel(section), pluralStringResource(Res.plurals.sessions_config_settings, count, count)) { actions.open(ConfigPlace.Section(section)) }
