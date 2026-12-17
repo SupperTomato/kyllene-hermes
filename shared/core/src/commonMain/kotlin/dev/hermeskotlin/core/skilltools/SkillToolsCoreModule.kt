@@ -9,4 +9,5 @@ val skillToolsCoreModule = module {
     single { CuratorApi(get()) }
     single { SkillsExtrasApi(get()) }
     single { ToolsetSetupApi(get()) }
+    single { McpRuntimeApi(SkillToolsRpc.over(get<GatewayConnection>())) }
 }

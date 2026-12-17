@@ -109,6 +109,11 @@
     <string name="st3_setup_post_log">安装日志</string>
     <string name="st3_setup_post_done">安装步骤已完成</string>
     <string name="st3_setup_post_failed">安装步骤失败，请查看日志</string>
+    <string name="st3_mcp_pending_title">尚未加载</string>
+    <string name="st3_mcp_reload">重新加载 MCP</string>
+    <string name="st3_mcp_reload_ask">运行中的网关将重新加载 MCP 配置（%1$s）：已开启的服务器会启动并连接，已关闭的会停止。进行中的对话在下一轮获得新工具。</string>
+    <string name="st3_mcp_reloaded">MCP 服务器已重新加载</string>
+    <string name="st3_mcp_reloaded_some">已重新加载，但以下未连接：%1$s</string>
     <plurals name="st3_curator_every_days">
         <item quantity="other">每 %1$d 天</item>
     </plurals>
@@ -126,5 +131,8 @@
     </plurals>
     <plurals name="st3_updates_update_n">
         <item quantity="other">更新 %1$d 个</item>
+    </plurals>
+    <plurals name="st3_mcp_pending">
+        <item quantity="other">%1$d 个服务器未按配置运行</item>
     </plurals>
 </resources>

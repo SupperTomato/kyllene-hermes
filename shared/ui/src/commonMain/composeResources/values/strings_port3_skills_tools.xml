@@ -109,6 +109,11 @@
     <string name="st3_setup_post_log">Install log</string>
     <string name="st3_setup_post_done">Install step finished</string>
     <string name="st3_setup_post_failed">Install step failed; see its log</string>
+    <string name="st3_mcp_pending_title">Not loaded yet</string>
+    <string name="st3_mcp_reload">Reload MCP</string>
+    <string name="st3_mcp_reload_ask">The running gateway will load its MCP config again (%1$s): servers switched on start and connect, servers switched off stop. Chats in progress get the new tools on their next turn.</string>
+    <string name="st3_mcp_reloaded">MCP servers reloaded</string>
+    <string name="st3_mcp_reloaded_some">Reloaded, but these didn’t connect: %1$s</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">every %1$d day</item>
         <item quantity="other">every %1$d days</item>
@@ -132,5 +137,9 @@
     <plurals name="st3_updates_update_n">
         <item quantity="one">Update %1$d</item>
         <item quantity="other">Update %1$d</item>
+    </plurals>
+    <plurals name="st3_mcp_pending">
+        <item quantity="one">%1$d server isn’t running as configured</item>
+        <item quantity="other">%1$d servers aren’t running as configured</item>
     </plurals>
 </resources>

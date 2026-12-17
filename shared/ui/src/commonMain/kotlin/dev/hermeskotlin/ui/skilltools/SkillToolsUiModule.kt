@@ -11,4 +11,5 @@ val skillToolsUiModule = module {
     viewModel { SkillAuthoringViewModel(get(), getOrNull()) }
     viewModel { HubUpdatesViewModel(get(), get(), getOrNull()) }
     viewModel { ToolsetSetupViewModel(get(), getOrNull()) }
+    viewModel { McpReloadViewModel(get(), get(), getOrNull()) }
 }

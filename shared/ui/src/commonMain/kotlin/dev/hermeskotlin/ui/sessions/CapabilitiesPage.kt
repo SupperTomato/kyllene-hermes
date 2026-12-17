@@ -178,6 +178,7 @@ internal fun CapabilitiesPage(
         removing = hub.running,
         onDismissHubMessage = hubViewModel::dismissMessage,
         skillsTop = { dev.hermeskotlin.ui.skilltools.SkillUpkeepStrip(gateway, profile, extras, onSkillsChanged = viewModel::refresh) },
+        mcpTop = { dev.hermeskotlin.ui.skilltools.McpReloadBanner(gateway, profile, refreshKey = state.servers) },
         onToolsetSetup = { extras.toolset = it },
     )
     dev.hermeskotlin.ui.skilltools.SkillToolsOverlays(extras, gateway, profile, onSkillsChanged = viewModel::refresh, onToolsetsChanged = viewModel::refresh)
@@ -258,6 +259,8 @@ internal fun CapabilitiesView(
     hubOpen: Boolean = false,
     /** Drawn above the skills list (the curator, Teach a skill, Bundles). */
     skillsTop: (@Composable () -> Unit)? = null,
+    /** Drawn above the MCP servers (the reload banner). */
+    mcpTop: (@Composable () -> Unit)? = null,
     /** Opens a toolset's setup; null leaves the toolsets without a Set up button. */
     onToolsetSetup: ((Toolset) -> Unit)? = null,
 ) {
@@ -294,6 +297,7 @@ internal fun CapabilitiesView(
                     onRetry = actions::refresh,
                 ) { servers ->
                     item(key = "note") { Hint(stringResource(Res.string.sessions_changes_next_chat)) }
+                    mcpTop?.let { top -> item(key = "mcp-top") { top() } }
                     item(key = "servers") {
                         RowCard(servers, key = { it.name }) { server ->
                             ServerRow(

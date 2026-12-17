@@ -109,6 +109,11 @@
     <string name="st3_setup_post_log">Installationsprotokoll</string>
     <string name="st3_setup_post_done">Installationsschritt fertig</string>
     <string name="st3_setup_post_failed">Installationsschritt fehlgeschlagen; siehe Protokoll</string>
+    <string name="st3_mcp_pending_title">Noch nicht geladen</string>
+    <string name="st3_mcp_reload">MCP neu laden</string>
+    <string name="st3_mcp_reload_ask">Das laufende Gateway lädt seine MCP-Konfiguration neu (%1$s): eingeschaltete Server starten, ausgeschaltete stoppen. Laufende Chats bekommen die neuen Tools ab dem nächsten Zug.</string>
+    <string name="st3_mcp_reloaded">MCP-Server neu geladen</string>
+    <string name="st3_mcp_reloaded_some">Neu geladen, aber diese verbanden sich nicht: %1$s</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">alle %1$d Tag</item>
         <item quantity="other">alle %1$d Tage</item>
@@ -132,5 +137,9 @@
     <plurals name="st3_updates_update_n">
         <item quantity="one">%1$d aktualisieren</item>
         <item quantity="other">%1$d aktualisieren</item>
+    </plurals>
+    <plurals name="st3_mcp_pending">
+        <item quantity="one">%1$d Server läuft nicht wie eingestellt</item>
+        <item quantity="other">%1$d Server laufen nicht wie eingestellt</item>
     </plurals>
 </resources>
