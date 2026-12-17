@@ -1970,13 +1970,17 @@ internal fun TopBar(
                 BarButton(Lucide.SquarePen, stringResource(Res.string.chat_new_chat), onClick = { onNewChat?.invoke() }, enabled = onNewChat != null, keys = "Ctrl+N")
                 // A plain holder: only the click reads it. The desktop's menu hangs from the button.
                 val menuButton = remember { arrayOfNulls<Rect>(1) }
-                BarButton(
-                    Lucide.Ellipsis,
-                    stringResource(Res.string.chat_options),
-                    onClick = { onOpenMenu?.invoke(menuButton[0]) },
-                    enabled = onOpenMenu != null,
-                    modifier = Modifier.onGloballyPositioned { menuButton[0] = it.boundsInWindow() },
-                )
+                // The dot: background processes or subagents going in this chat (BackgroundWorkBadge.kt).
+                Box {
+                    BarButton(
+                        Lucide.Ellipsis,
+                        stringResource(Res.string.chat_options),
+                        onClick = { onOpenMenu?.invoke(menuButton[0]) },
+                        enabled = onOpenMenu != null,
+                        modifier = Modifier.onGloballyPositioned { menuButton[0] = it.boundsInWindow() },
+                    )
+                    BackgroundWorkDot(Modifier.align(Alignment.TopEnd))
+                }
             }
         }
     }

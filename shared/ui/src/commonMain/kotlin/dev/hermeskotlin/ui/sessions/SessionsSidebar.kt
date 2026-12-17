@@ -3105,17 +3105,18 @@ internal fun visibleThreads(
 /** Whether a row with [status] stays in the list under this filter. */
 internal fun AttentionFilter.keeps(status: RowStatus?): Boolean = when (this) {
     AttentionFilter.All -> true
-    AttentionFilter.Running -> status?.running == true
+    AttentionFilter.Running -> status?.running == true || status?.background?.any == true
     AttentionFilter.NeedsAttention -> status?.needsAttention == true
 }
 
 /** What a row's disc shows, the most pressing first: waiting on the user, running, an unread reply, a draft. */
-internal enum class RowTone { Approval, Question, Running, Reply, Draft, Idle }
+internal enum class RowTone { Approval, Question, Running, Background, Reply, Draft, Idle }
 
 internal fun rowTone(status: RowStatus?, draft: Boolean): RowTone = when {
     status?.waiting == Waiting.Approval || status?.waiting == Waiting.Unknown -> RowTone.Approval
     status?.waiting != null -> RowTone.Question
     status?.running == true -> RowTone.Running
+    status?.background?.any == true -> RowTone.Background
     status?.newReply == true -> RowTone.Reply
     draft -> RowTone.Draft
     else -> RowTone.Idle
@@ -3125,6 +3126,7 @@ internal fun rowTone(status: RowStatus?, draft: Boolean): RowTone = when {
 internal fun rowStatusWords(status: RowStatus?, draft: Boolean): List<StringResource> = listOfNotNull(
     status?.waiting?.let(::waitingWord),
     Res.string.sessions_status_running.takeIf { status?.running == true },
+    Res.string.sessions_status_background.takeIf { status?.background?.any == true },
     Res.string.sessions_status_new_reply.takeIf { status?.newReply == true },
     Res.string.sessions_status_draft.takeIf { draft },
 )
@@ -3261,7 +3263,7 @@ private fun SessionRowContent(
     val toneColor = Theme[colors][
         when (tone) {
             RowTone.Approval, RowTone.Question -> warning
-            RowTone.Running, RowTone.Reply -> accentText
+            RowTone.Running, RowTone.Background, RowTone.Reply -> accentText
             RowTone.Draft -> textTertiary
             RowTone.Idle -> textMuted
         },
@@ -3454,7 +3456,7 @@ private fun SelectionCheck(checked: Boolean) {
 private fun StatusDisc(tone: RowTone, color: Color) {
     val fill = when (tone) {
         RowTone.Approval, RowTone.Question -> Theme[colors][warningSoft]
-        RowTone.Running, RowTone.Reply -> Theme[colors][accentSoft]
+        RowTone.Running, RowTone.Background, RowTone.Reply -> Theme[colors][accentSoft]
         RowTone.Draft, RowTone.Idle -> Theme[colors][surface2]
     }
     Box(Modifier.size(if (isDesktop) DESKTOP_DISC else 28.dp).background(fill, CircleShape).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
@@ -3464,6 +3466,7 @@ private fun StatusDisc(tone: RowTone, color: Color) {
                 when (tone) {
                     RowTone.Approval -> Lucide.ShieldAlert
                     RowTone.Question -> Lucide.MessageCircleQuestion
+                    RowTone.Background -> Lucide.SquareTerminal
                     RowTone.Reply -> Lucide.MessageCircle
                     RowTone.Draft -> Lucide.PencilLine
                     else -> Lucide.MessageSquare
@@ -3745,10 +3748,10 @@ internal fun SessionActionsSheet(
                 )
             }
         }
+        ChatMuteSheetAction(s.id, onDismiss)
         onUsage?.let { SheetAction(stringResource(Res.string.sessions_usage_and_cost), Lucide.Gauge, act(it)) }
         onProcesses?.let { SheetAction(stringResource(Res.string.sessions_background_processes), Lucide.SquareTerminal, act(it)) }
         onCheckpoints?.let { SheetAction(stringResource(Res.string.sessions_checkpoints), Lucide.History, act(it)) }
-        ChatMuteSheetAction(s.id, onDismiss)
         onControl?.let { SheetAction(stringResource(Res.string.sessions_goal_and_loops), Lucide.Target, act(it)) }
         onExport?.let { SheetAction(stringResource(Res.string.sessions_export_markdown), Lucide.Download, act(it)) }
         onCopyId?.let { SheetAction(stringResource(Res.string.sessions_copy_session_id), Lucide.Copy, act(it)) }

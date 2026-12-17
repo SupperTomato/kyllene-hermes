@@ -82,6 +82,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.koin.core.module.Module
+import kotlinx.coroutines.flow.map
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
@@ -146,7 +147,10 @@ val coreModule = module {
     single { OfflineCache(get<OfflineDatabase>().dao(), get()) { getTimeMillis() } }
     single { ActiveSessions(get(), get(), profiles = get()) }
     single { ChatHost(get(), get(), get(), get(), get(), get(), active = get()) }
-    single(createdAtStart = true) { AttentionTracker(get(), get(), get(), get()) }
+    single(createdAtStart = true) {
+        val settings = get<SettingsStore>()
+        AttentionTracker(get(), get(), get(), get(), backgroundEnabled = settings.settings.map { it?.backgroundWorkIndicators != false })
+    }
     single(createdAtStart = true) { SessionWatcher(get(), get(), get(), get(), get()) }
     single { SeenStore(get()) { getTimeMillis() / 1000.0 } }
     single { ChatLinks() }

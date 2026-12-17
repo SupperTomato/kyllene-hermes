@@ -8,6 +8,7 @@ import dev.hermeskotlin.core.auth.AuthApi
 import dev.hermeskotlin.core.auth.AuthUser
 import dev.hermeskotlin.core.cache.OfflineCache
 import dev.hermeskotlin.core.chat.AttentionTracker
+import dev.hermeskotlin.core.chat.BackgroundWork
 import dev.hermeskotlin.core.chat.DraftStore
 import dev.hermeskotlin.core.chat.LastChatStore
 import dev.hermeskotlin.core.chat.Waiting
@@ -150,7 +151,13 @@ enum class AttentionFilter(val label: StringResource) {
  * What a row says about its chat besides the title, in words. [running]: a turn is going right now. [unread]:
  * activity since the chat was last read, which a running turn's own prompt, tool calls and heartbeats are too.
  */
-data class RowStatus(val waiting: Waiting? = null, val unread: Boolean = false, val running: Boolean = false) {
+data class RowStatus(
+    val waiting: Waiting? = null,
+    val unread: Boolean = false,
+    val running: Boolean = false,
+    /** Processes and subagents going beside the chat's turns, as last seen (Settings › Background work). */
+    val background: BackgroundWork = BackgroundWork(),
+) {
     /** A reply not yet read: a running turn isn't one until it ends, as in Hermes Desktop. */
     val newReply: Boolean get() = unread && !running
     val needsAttention: Boolean get() = waiting != null || newReply
@@ -268,12 +275,12 @@ class SessionsViewModel(
      */
     val statuses: StateFlow<Map<String, RowStatus>> = visible.flatMapLatest { shown ->
         if (!shown) return@flatMapLatest emptyFlow()
-        combine(_state, waiting, seen, running) { state, waiting, seen, running ->
+        combine(_state, waiting, seen, running, attention.background) { state, waiting, seen, running, background ->
             (state.sessions + state.searchResults.orEmpty() + state.projectSessions.orEmpty()).mapNotNull { session ->
                 // A chat whose turn runs isn't "New reply" too: what it says is still being written (as on Desktop).
                 val isRunning = running[session.id] == true
-                RowStatus(waiting[session.id], !isRunning && seen?.isUnread(session) == true, isRunning)
-                    .takeIf { it.needsAttention || it.running }?.let { session.id to it }
+                RowStatus(waiting[session.id], !isRunning && seen?.isUnread(session) == true, isRunning, background[session.id] ?: BackgroundWork())
+                    .takeIf { it.needsAttention || it.running || it.background.any }?.let { session.id to it }
             }.toMap()
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_AFTER_MS), emptyMap())

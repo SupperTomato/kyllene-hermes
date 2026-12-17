@@ -8,6 +8,7 @@ import dev.hermeskotlin.core.sessions.LiveStatus
 import io.ktor.util.date.getTimeMillis
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -70,7 +71,12 @@ class AttentionTracker(
     active: ActiveSessions,
     scope: CoroutineScope,
     private val clock: () -> Long = { getTimeMillis() },
+    /** Whether background work is shown (Settings); off, [background] stays empty and nothing is asked. */
+    backgroundEnabled: Flow<Boolean> = flowOf(true),
 ) {
+
+    /** Processes and subagents each chat had going beside its turns, as last seen ([trackBackgroundWork]). */
+    val background: StateFlow<Map<String, BackgroundWork>> = trackBackgroundWork(host, active, backgroundEnabled, scope, clock)
 
     /** Runtime session id to stored session id, for every chat opened while the app runs. */
     private val links = MutableStateFlow<Map<String, String>>(emptyMap())
@@ -204,14 +210,14 @@ class AttentionTracker(
         val heardSince = turns.any { (runtimeId, turn) ->
             links[runtimeId] == storedId && turn.atMillis >= live.askedAtForSession(storedId, profiles[runtimeId])
         }
+        return !heardSince
+    }
 
     /**
      * A chat this phone attached to without opening it ([SessionWatcher]): its requests and turns now count
      * for [storedId]. [running] and [openRequests] come from the attach reply, which also returns the
      * requests asked before this socket was attached.
      */
-        return !heardSince
-    }
     fun watched(runtimeId: String, storedId: String, running: Boolean, openRequests: List<InputRequest>, profile: String? = null) {
         val now = clock()
         runtimeProfiles.update { it + (runtimeId to profile) }
