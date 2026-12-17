@@ -1791,6 +1791,8 @@ private fun ColumnScope.Dock(
                     )
                 }
             }
+            // Prompts written offline, waiting for the link (OutboxBanner.kt).
+            OutboxBanner(actions.composer)
             if (editing) {
                 Banner(
                     stringResource(if (editingQueued) Res.string.chat_editing_queued_banner else Res.string.chat_editing_banner),

@@ -13,6 +13,8 @@ import androidx.lifecycle.viewModelScope
 import dev.hermeskotlin.core.chat.BackgroundProcess
 import dev.hermeskotlin.core.chat.Checkpoint
 import dev.hermeskotlin.core.chat.ChatHost
+import dev.hermeskotlin.core.chat.OfflineOutbox
+import org.koin.mp.KoinPlatform
 import dev.hermeskotlin.core.chat.ChatMessage
 import dev.hermeskotlin.core.chat.SubagentTranscriptRead
 import dev.hermeskotlin.core.chat.ChatSession
@@ -1392,6 +1394,9 @@ class ChatViewModel(
         }
     }
 
+    /** The offline outbox, from the app's Koin graph; none in a test or preview that has no graph. */
+    private val offlineOutbox: OfflineOutbox? by lazy { runCatching { KoinPlatform.getKoinOrNull()?.getOrNull<OfflineOutbox>() }.getOrNull() }
+
     /**
      * Sends what's in the composer. Mid-turn it goes the way [mode] says, or the "While a reply is running"
      * setting when none was picked: steered into the running turn, queued for the next, or sent once the
@@ -1427,6 +1432,8 @@ class ChatViewModel(
                 RunningSend.Queue -> chat.submit(outgoing, attachments, queue = true)
                 RunningSend.StopAndSend -> {
                     val result = chat.stopAndSubmit(outgoing, attachments)
+            // The gateway out of reach: kept in the outbox to go once it's back (OfflineOutbox), not failed.
+            if (attachments.isEmpty() && offlineOutbox?.offer(chat, outgoing) == true) return@launch
                     restorePrompts(chat, result.dropped)
                     result.outcome
                 }
@@ -1472,6 +1479,7 @@ class ChatViewModel(
                 // Stopping someone's run from a box in another app is too much; it waits its turn instead.
                 RunningSend.Queue, RunningSend.StopAndSend -> chat.submit(text, emptyList(), queue = true)
             }
+            if (offlineOutbox?.offer(chat, text) == true) return@launch
             if (outcome == SendOutcome.NotSent) returnDraft(chat, text)
         }
     }

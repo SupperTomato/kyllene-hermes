@@ -20,6 +20,7 @@ import dev.hermeskotlin.core.chat.ChatHost
 import dev.hermeskotlin.core.chat.ChatLinks
 import dev.hermeskotlin.core.chat.DraftStore
 import dev.hermeskotlin.core.chat.SessionWatcher
+import dev.hermeskotlin.core.chat.OfflineOutbox
 import dev.hermeskotlin.core.sessions.ActiveSessions
 import dev.hermeskotlin.core.sessions.SeenStore
 import io.ktor.util.date.getTimeMillis
@@ -54,8 +55,8 @@ import dev.hermeskotlin.core.inbox.InboxStore
 import dev.hermeskotlin.core.push.PushApi
 import dev.hermeskotlin.core.profiles.ProfilesApi
 import dev.hermeskotlin.core.settings.SettingsStore
-import dev.hermeskotlin.core.settings.startInstruction
 import dev.hermeskotlin.core.settings.NotificationMutes
+import dev.hermeskotlin.core.settings.startInstruction
 import dev.hermeskotlin.core.rpc.openGatewaySocket
 import dev.hermeskotlin.core.sessions.SessionsApi
 import dev.hermeskotlin.core.slash.SlashApi
@@ -81,8 +82,8 @@ import io.ktor.client.HttpClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import org.koin.core.module.Module
 import kotlinx.coroutines.flow.map
+import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
@@ -152,6 +153,7 @@ val coreModule = module {
         AttentionTracker(get(), get(), get(), get(), backgroundEnabled = settings.settings.map { it?.backgroundWorkIndicators != false })
     }
     single(createdAtStart = true) { SessionWatcher(get(), get(), get(), get(), get()) }
+    single(createdAtStart = true) { OfflineOutbox(get(), get(), get(), get(), get()).also { it.start() } }
     single { SeenStore(get()) { getTimeMillis() / 1000.0 } }
     single { ChatLinks() }
     single { ModelsApi(get()) }
@@ -159,13 +161,13 @@ val coreModule = module {
     single { PetApi(get()) }
     single { BotsApi(get()) }
     single { ProjectsApi(get()) }
+    single { val projects = get<ProjectsApi>(); NotificationMutes(get(), get(), projects = { projects.projects(it) }) }
     single { ThreadsApi(get()) }
     single { VaultApi(get()) }
     single {
         val settings = get<SettingsStore>()
         ThreadsRepository(get(), get(), get(), get(), startInstruction = { settings.startInstruction() })
     }
-    single { val projects = get<ProjectsApi>(); NotificationMutes(get(), get(), projects = { projects.projects(it) }) }
     single { BotChats(get<BotsApi>()) }
     single { RoomsApi(get()) }
     single { RoomSeenStore(get()) }
