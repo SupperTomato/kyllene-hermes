@@ -49,6 +49,10 @@ internal actual fun ColumnScope.VoiceOutput3PlatformRows(settings: AppSettings, 
     // Settings' screen tests and previews run without Koin: no phone voice, no rows that need one.
     val player = remember { runCatching { KoinPlatform.getKoinOrNull()?.getOrNull<SpeechPlayer>() }.getOrNull() }
     ReplyLanguageRows(settings, onUpdate, player)
+    // Notifications read aloud kept private (NoticePrivacyRows.android.kt).
+    NoticePrivacyRows(settings, onUpdate)
+    // Kokoro's offline voices, where the app has them (KokoroSettingsRows.android.kt).
+    remember { dev.hermeskotlin.core.voice.VoiceOutput3Services.kokoro() }?.let { KokoroRows(settings, onUpdate, it, player) }
     Divider()
     SwitchRow(
         title = stringResource(Res.string.vo3_cushion_title),
@@ -56,6 +60,15 @@ internal actual fun ColumnScope.VoiceOutput3PlatformRows(settings: AppSettings, 
         checked = settings.voiceOutput3Phone.streamCushion,
         onCheckedChange = { on -> onUpdate { s -> s.withVoiceOutput3Phone { it.copy(streamCushion = on) } } },
     )
+    if (settings.voiceOutput3.languageMode != SpokenLanguageMode.Off) {
+        Divider()
+        SwitchRow(
+            title = stringResource(Res.string.vo3_fallback_title),
+            detail = stringResource(Res.string.vo3_fallback_detail),
+            checked = settings.voiceOutput3.gatewayLanguageFallback,
+            onCheckedChange = { on -> onUpdate { s -> s.withVoiceOutput3 { it.copy(gatewayLanguageFallback = on) } } },
+        )
+    }
 }
 
 /** How a reply's language picks the phone's voice, and the voice for each language. */
@@ -163,7 +176,7 @@ private fun LanguageVoicePicker(
         val label = if (voice.network) stringResource(Res.string.vo3_voice_network, voice.name) else voice.name
         VoiceChoiceRow(label, selected = picked == voice.name, onClick = { onPick(voice.name) }) {
             hearing?.cancel()
-            hearing = scope.launch { runCatching { list.preview(voiceOutput3SampleLine(language), voice.name, engine) } }
+            hearing = scope.launch { runCatching { list.preview(dev.hermeskotlin.ui.voice.voiceOutput3SampleText(language), voice.name, engine) } }
         }
     }
 }
