@@ -202,5 +202,6 @@ fun speakableSoFar(reply: String, complete: Boolean = false): String {
             out.setLength(out.length - lastWord.length)
         }
     }
-    return out.toString().replace(MEDIA_LINE, "$1").replace(MEDIA_INLINE, "")
+    // Narrated actions and delivery tags aren't said; one still being written waits until it's known (SpokenAsides.kt).
+    return withoutSpokenAsides(out.toString().replace(MEDIA_LINE, "$1").replace(MEDIA_INLINE, ""), complete)
 }

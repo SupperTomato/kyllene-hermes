@@ -333,6 +333,8 @@ private val WHITESPACE = Regex("""\s+""")
  */
 fun speakableText(markdown: String): String = markdown
     .replace(FENCED_CODE, "")
+    // Narrated actions, delivery directives and mood tags are shown, not said (SpokenAsides.kt).
+    .let { withoutSpokenAsides(it) }
     .replace(TABLE_RULE, "")
     .replace(TABLE_ROW, "")
     .replace(LINE_FINAL_COLON, ".")
