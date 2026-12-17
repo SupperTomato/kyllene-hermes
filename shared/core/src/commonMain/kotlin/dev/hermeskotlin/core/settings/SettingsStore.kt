@@ -570,6 +570,11 @@ data class AppSettings(
     /** Beside a long chat, where there's room by the reading column, a rail with a tick per prompt to jump to. */
     @DeviceLocal
     val promptNavigatorRail: Boolean = true,
+    /** Read aloud: language per reply or sentence, the player, Replay, waveforms (VoiceOutput3Settings.kt). */
+    val voiceOutput3: VoiceOutput3Settings = VoiceOutput3Settings(),
+    /** Android: voices per language and bot, streamed-speech cushion, Kokoro, private notifications (VoiceOutput3Settings.kt). */
+    @PhoneOnly
+    val voiceOutput3Phone: VoiceOutput3PhoneSettings = VoiceOutput3PhoneSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

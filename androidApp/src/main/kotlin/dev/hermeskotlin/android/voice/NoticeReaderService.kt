@@ -18,6 +18,7 @@ import dev.hermeskotlin.core.settings.deviceSpeechTuning
 import dev.hermeskotlin.core.voice.AndroidDeviceSpeech
 import dev.hermeskotlin.core.voice.DeviceSpeechTuning
 import dev.hermeskotlin.core.voice.NoticeSpeech
+import dev.hermeskotlin.core.voice.phrasedDeviceSpeechPlan
 import dev.hermeskotlin.core.voice.spokenReplyAttributes
 import dev.hermeskotlin.ui.voice.isVoiceChatActiveOrStarting
 import kotlinx.coroutines.CoroutineScope
@@ -102,7 +103,8 @@ class NoticeReaderService : NotificationListenerService() {
             .setAudioAttributes(spokenReplyAttributes())
             .build()
         runCatching { audio.requestAudioFocus(focus) }
-        val job = scope.launch { runCatching { speech.speakOnDevice(said) } }
+        // In a voice for its language (Settings › Voice › Reply language); a language no voice speaks is left unsaid.
+        val job = scope.launch { runCatching { speech.speakPhrases(phrasedDeviceSpeechPlan(speech, said, settings.settings.value, null, null, onScreen = "")) } }
         speaking = job
         try {
             job.join()

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vo3_on_screen">Dieser Teil steht auf dem Bildschirm.</string>
+    <string name="vo3_lang_title">Sprache der Antwort</string>
+    <string name="vo3_lang_detail">Die Stimme des Telefons liest jede Antwort in ihrer eigenen Sprache, damit Englisch nicht mit einer chinesischen Stimme gelesen wird.</string>
+    <string name="vo3_lang_off">Aus</string>
+    <string name="vo3_lang_reply">Pro Antwort</string>
+    <string name="vo3_lang_sentence">Pro Satz</string>
+    <string name="vo3_lang_voices">Stimme je Sprache</string>
+    <string name="vo3_lang_voices_detail">Eine Sprache ohne installierte Stimme wird nicht mit einer anderen Stimme gelesen: Du hörst stattdessen, dass sie auf dem Bildschirm steht.</string>
+    <string name="vo3_voice_auto">Automatisch</string>
+    <string name="vo3_voice_preview">%1$s anhören</string>
+    <string name="vo3_voice_none">Keine Stimmen installiert</string>
+    <string name="vo3_voice_network">%1$s (online)</string>
+</resources>

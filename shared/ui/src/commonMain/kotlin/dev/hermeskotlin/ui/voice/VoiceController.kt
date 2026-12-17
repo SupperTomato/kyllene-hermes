@@ -1792,14 +1792,17 @@ class VoiceController(
         } finally {
             output.end(whole, text)
         }
-        onDevice?.let { (rest, why) -> speakOnDevice(device, rest, why, onError) }
+        onDevice?.let { (rest, why) -> speakOnDevice(device, rest, why, onError, gateway, profile) }
     }
 
-    /** The phone's own voice says [rest], which the gateway couldn't voice ([why]); only if that fails too is it said. */
-    private suspend fun speakOnDevice(device: DeviceSpeech?, rest: String, why: String, onError: (String) -> Unit) {
+    /**
+     * The phone's own voice says [rest], which the gateway couldn't voice ([why]), each sentence in a voice for its
+     * language and the bot's ([voiceOutput3SayOnDevice]); only if that fails too is it said.
+     */
+    private suspend fun speakOnDevice(device: DeviceSpeech?, rest: String, why: String, onError: (String) -> Unit, gateway: GatewayUrl? = null, profile: String? = null) {
         val said = try {
             playing.value = true
-            device?.speakOnDevice(rest) == true
+            device?.let { voiceOutput3SayOnDevice(it, rest, listening.prefs, gateway, profile) } == true
         } finally {
             playing.value = false
         }

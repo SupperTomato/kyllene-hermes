@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vo3_on_screen">Ez a rész a képernyőn olvasható.</string>
+    <string name="vo3_lang_title">A válasz nyelve</string>
+    <string name="vo3_lang_detail">A telefon hangja minden választ a saját nyelvén olvas fel, így az angol szöveget nem kínai hang olvassa.</string>
+    <string name="vo3_lang_off">Ki</string>
+    <string name="vo3_lang_reply">Válaszonként</string>
+    <string name="vo3_lang_sentence">Mondatonként</string>
+    <string name="vo3_lang_voices">Hang nyelvenként</string>
+    <string name="vo3_lang_voices_detail">Egy telepített hang nélküli nyelvet nem olvas fel más hang: helyette azt hallod, hogy a képernyőn van.</string>
+    <string name="vo3_voice_auto">Automatikus</string>
+    <string name="vo3_voice_preview">%1$s meghallgatása</string>
+    <string name="vo3_voice_none">Nincs telepített hang</string>
+    <string name="vo3_voice_network">%1$s (online)</string>
+</resources>

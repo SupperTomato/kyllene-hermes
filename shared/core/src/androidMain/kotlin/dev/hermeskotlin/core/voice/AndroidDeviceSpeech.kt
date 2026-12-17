@@ -26,7 +26,7 @@ class AndroidDeviceSpeech(
     private val context: Context,
     private val tuning: () -> DeviceSpeechTuning = { DeviceSpeechTuning() },
     private val attributes: () -> AudioAttributes = { spokenReplyAttributes() },
-) : DeviceSpeech {
+) : DeviceSpeech, PhrasedDeviceSpeech, DeviceVoiceList {
     private val lock = Mutex()
     private var engine: TextToSpeech? = null
     /** The engine package [engine] was started with; null for the device's default. */
@@ -45,6 +45,85 @@ class AndroidDeviceSpeech(
             tts.setSpeechRate(with.rate)
             tts.setPitch(with.pitch)
         }
+        // The voice of the app's language, as before; a phrase read in another language set its own.
+        runCatching { tts.language = deviceSpeechLocale(Locale.getDefault()) { tts.isLanguageAvailable(it) } }
+        return say(tts, text)
+    }
+
+    /**
+     * Reads [plan] phrase by phrase, each in the voice for its language (DeviceSpeechPhrases.kt): one at a time, so
+     * the next language is set only once the one before has been heard, and [DeviceSpeechPlan.onPhrase] follows it.
+     */
+    override suspend fun speakPhrases(plan: DeviceSpeechPlan): Boolean {
+        val with = tuning()
+        val tts = lock.withLock { current(with.engine) } ?: return false
+        tts.setAudioAttributes(attributes())
+        runCatching {
+            tts.setSpeechRate((with.rate * plan.speed).coerceIn(0.25f, 4f))
+            tts.setPitch(with.pitch)
+        }
+        val voices = installedVoices(tts)
+        val said = deviceSpokenPhrases(plan) { phrase ->
+            devicePhraseVoice(phrase.language, plan, voices) { language -> hasLanguage(tts, language) }
+        }
+        for ((index, text, voice) in said) {
+            if (!choose(tts, voice)) continue
+            plan.onPhrase(index)
+            if (!say(tts, text)) return false
+        }
+        return true
+    }
+
+    override fun spokenLanguages(): List<String> = androidSpokenLanguages()
+
+    override suspend fun detectLanguages(texts: List<String>): List<String?> = androidDetectLanguages(context, texts)
+
+    override suspend fun voices(engine: String?): List<DeviceVoiceInfo> {
+        val tts = lock.withLock { current(engine) } ?: return emptyList()
+        return installedVoices(tts)
+    }
+
+    override suspend fun preview(text: String, name: String, engine: String?): Boolean {
+        val with = tuning().copy(engine = engine)
+        val tts = lock.withLock { current(engine) } ?: return false
+        tts.setAudioAttributes(attributes())
+        runCatching {
+            tts.setSpeechRate(with.rate)
+            tts.setPitch(with.pitch)
+        }
+        val voice = runCatching { tts.voices?.firstOrNull { it.name == name } }.getOrNull() ?: return false
+        if (runCatching { tts.setVoice(voice) }.getOrDefault(TextToSpeech.ERROR) != TextToSpeech.SUCCESS) return false
+        return say(tts, text)
+    }
+
+    /** The engine's voices that are installed (not waiting for a download), offline ones and better ones first. */
+    private fun installedVoices(tts: TextToSpeech): List<DeviceVoiceInfo> = runCatching {
+        tts.voices.orEmpty()
+            .filter { voice -> android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in voice.features.orEmpty() }
+            .sortedWith(compareBy<android.speech.tts.Voice>({ it.locale.toLanguageTag() }, { it.isNetworkConnectionRequired }, { -it.quality }, { it.name }))
+            .map { DeviceVoiceInfo(it.name, it.locale.toLanguageTag(), it.isNetworkConnectionRequired, it.quality) }
+    }.getOrDefault(emptyList())
+
+    /** Whether the engine has a voice for [language] (a code) that's ready to speak. */
+    private fun hasLanguage(tts: TextToSpeech, language: String): Boolean =
+        runCatching { tts.isLanguageAvailable(Locale.forLanguageTag(language)) >= TextToSpeech.LANG_AVAILABLE }.getOrDefault(false)
+
+    /** Sets the engine up to read in [voice]; false when it can't (the phrase is passed over). */
+    private fun choose(tts: TextToSpeech, voice: DevicePhraseVoice): Boolean = runCatching {
+        val named = voice.voice?.let { name -> tts.voices?.firstOrNull { it.name == name } }
+        when {
+            named != null -> tts.setVoice(named) == TextToSpeech.SUCCESS
+            voice.language != null -> tts.setLanguage(Locale.forLanguageTag(voice.language)) >= TextToSpeech.LANG_AVAILABLE
+            else -> {
+                tts.language = deviceSpeechLocale(Locale.getDefault()) { tts.isLanguageAvailable(it) }
+                true
+            }
+        }
+    }.getOrDefault(false)
+
+    /** Says [text] with the engine as it's set, to the end; false when it failed or was stopped. */
+    private suspend fun say(tts: TextToSpeech, text: String): Boolean {
+        if (text.isBlank()) return true
         val pieces = text.chunked(TextToSpeech.getMaxSpeechInputLength().coerceAtMost(MAX_PIECE))
         val batch = "herald-${ids.incrementAndGet()}"
         val last = "$batch-${pieces.lastIndex}"

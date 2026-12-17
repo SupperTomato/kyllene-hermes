@@ -341,11 +341,22 @@ class AndroidSpeechPlayer(
     route: ChatAudioRoute = ChatAudioRoute(),
     /** How the phone's own voice speaks (Settings › Voice): its engine, rate and pitch. */
     tuning: () -> DeviceSpeechTuning = { DeviceSpeechTuning() },
-) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume {
+) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume, PhrasedDeviceSpeech, DeviceVoiceList {
     /** The phone's own voice, for when the gateway can't voice a reply; it plays where the gateway's would. */
     private val deviceSpeech = AndroidDeviceSpeech(context, tuning) { speechAttributes() }
 
     override suspend fun speakOnDevice(text: String): Boolean = deviceSpeech.speakOnDevice(text)
+
+    // Each phrase in a voice for its language, and the voices to pick from (DeviceSpeechPhrases.kt).
+    override suspend fun speakPhrases(plan: DeviceSpeechPlan): Boolean = deviceSpeech.speakPhrases(plan)
+
+    override fun spokenLanguages(): List<String> = deviceSpeech.spokenLanguages()
+
+    override suspend fun detectLanguages(texts: List<String>): List<String?> = deviceSpeech.detectLanguages(texts)
+
+    override suspend fun voices(engine: String?): List<DeviceVoiceInfo> = deviceSpeech.voices(engine)
+
+    override suspend fun preview(text: String, name: String, engine: String?): Boolean = deviceSpeech.preview(text, name, engine)
 
     // The volume the next reply plays at, where it plays (AndroidSpokenVolume.kt).
     override fun spokenVolume(): Float? = spokenVolumeOf(audioManager, callRoutingHeld())

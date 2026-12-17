@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vo3_on_screen">这部分请看屏幕。</string>
+    <string name="vo3_lang_title">回复语言</string>
+    <string name="vo3_lang_detail">手机语音按每条回复所用的语言朗读，英文不会被中文语音读出。</string>
+    <string name="vo3_lang_off">关闭</string>
+    <string name="vo3_lang_reply">按回复</string>
+    <string name="vo3_lang_sentence">按句子</string>
+    <string name="vo3_lang_voices">各语言的语音</string>
+    <string name="vo3_lang_voices_detail">没有安装语音的语言不会用别的语音朗读，而是提示内容在屏幕上。</string>
+    <string name="vo3_voice_auto">自动</string>
+    <string name="vo3_voice_preview">试听 %1$s</string>
+    <string name="vo3_voice_none">未安装语音</string>
+    <string name="vo3_voice_network">%1$s（在线）</string>
+</resources>
