@@ -61,5 +61,10 @@
         <item quantity="other">%1$d 个智能体</item>
     </plurals>
     <!-- Swipe left in a chat -->
+    <string name="settings_chat_swipe_left">在聊天中向左滑动</string>
+    <string name="settings_chat_swipe_left_detail">打开下一个有新消息的聊天，或新建聊天。</string>
+    <string name="settings_chat_swipe_next_unread">下一个未读</string>
+    <string name="settings_chat_swipe_new_chat">新聊天</string>
+    <string name="settings_chat_swipe_off">关闭</string>
     <string name="settings_turn_stats_detail">回读的回复会从网关的 turn-stats 插件获取令牌和时间（如果有该插件）。</string>
 </resources>

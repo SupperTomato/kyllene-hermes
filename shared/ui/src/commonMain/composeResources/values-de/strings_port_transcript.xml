@@ -64,5 +64,10 @@
         <item quantity="other">%1$d Agenten</item>
     </plurals>
     <!-- Swipe left in a chat -->
+    <string name="settings_chat_swipe_left">Im Chat nach links wischen</string>
+    <string name="settings_chat_swipe_left_detail">Öffnet den nächsten Chat mit Neuem oder einen neuen Chat.</string>
+    <string name="settings_chat_swipe_next_unread">Nächster ungelesener</string>
+    <string name="settings_chat_swipe_new_chat">Neuer Chat</string>
+    <string name="settings_chat_swipe_off">Aus</string>
     <string name="settings_turn_stats_detail">Zurückgelesene Antworten übernehmen Tokens und Zeit aus dem Turn-Stats-Plugin des Gateways, falls vorhanden.</string>
 </resources>

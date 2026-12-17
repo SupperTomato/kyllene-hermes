@@ -64,5 +64,10 @@
         <item quantity="other">%1$d ügynök</item>
     </plurals>
     <!-- Swipe left in a chat -->
+    <string name="settings_chat_swipe_left">Balra húzás a csevegésben</string>
+    <string name="settings_chat_swipe_left_detail">Megnyitja a következő újdonságot tartalmazó csevegést vagy egy újat.</string>
+    <string name="settings_chat_swipe_next_unread">Következő olvasatlan</string>
+    <string name="settings_chat_swipe_new_chat">Új csevegés</string>
+    <string name="settings_chat_swipe_off">Ki</string>
     <string name="settings_turn_stats_detail">A visszaolvasott válaszok a gateway turn-stats bővítményéből veszik a tokeneket és az időt, ha van ilyen.</string>
 </resources>

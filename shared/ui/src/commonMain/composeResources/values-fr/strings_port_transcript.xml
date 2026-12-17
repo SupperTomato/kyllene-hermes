@@ -64,5 +64,10 @@
         <item quantity="other">%1$d agents</item>
     </plurals>
     <!-- Swipe left in a chat -->
+    <string name="settings_chat_swipe_left">Balayer vers la gauche dans un chat</string>
+    <string name="settings_chat_swipe_left_detail">Ouvre le prochain chat avec du nouveau, ou un nouveau chat.</string>
+    <string name="settings_chat_swipe_next_unread">Prochain non lu</string>
+    <string name="settings_chat_swipe_new_chat">Nouveau chat</string>
+    <string name="settings_chat_swipe_off">Désactivé</string>
     <string name="settings_turn_stats_detail">Les réponses relues prennent leurs jetons et leur durée dans le plugin turn-stats du gateway, s’il l’a.</string>
 </resources>

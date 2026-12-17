@@ -444,6 +444,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.yield
 import org.koin.compose.viewmodel.koinViewModel
 import dev.hermeskotlin.ui.sessions.OtherChatEvent
+import dev.hermeskotlin.ui.sessions.OtherChat
 import dev.hermeskotlin.ui.sessions.SessionsBadge
 import dev.hermeskotlin.ui.sessions.RowContextMenu
 import dev.hermeskotlin.ui.sessions.RowMenuItem
@@ -480,6 +481,12 @@ fun ChatScreen(
     onNextChat: (() -> Boolean)? = null,
     /** The projects, profiles and gateways an empty new chat can start in instead, from its greeting. */
     greetingPlaces: GreetingPlaces? = null,
+    /** A left swipe may open another chat now (the chat is in front, no menu over it). */
+    swipeEnabled: Boolean = false,
+    /** The next chat with something new, for a left swipe; null when the app doesn't follow other chats. */
+    peekNextChat: (() -> OtherChat?)? = null,
+    /** Opens the chat a left swipe went to. */
+    onOpenNextChat: (OtherChat) -> Unit = {},
     /** Opens Find in chat: from the chat's options, or a chat-list search's result. */
     findRequest: FindRequest? = null,
     /** [findRequest] has opened the bar, so it can be let go. */
@@ -682,6 +689,14 @@ fun ChatScreen(
             { text: String, onResult: (SendOutcome) -> Unit -> viewModel.sendCardAnswer(chat, drawnState, text, onResult) }
         }
     }
+    // Settings › Swipe left in a chat: on a phone, a left swipe opens the next chat with something new, or a new one.
+    ChatSwipeLeftHost(
+        enabled = swipeEnabled && !dialogOpen,
+        peekNext = peekNextChat,
+        onOpenNext = onOpenNextChat,
+        onNewChat = onNewChat.takeIf { target.storedSessionId != null || state.messages.isNotEmpty() },
+        resetKey = target,
+    ) {
     Box(Modifier.fillMaxSize().onSizeChanged { paneWidth = with(density) { it.width.toDp() } }) {
     CompositionLocalProvider(
         LocalModelPillBounds provides modelPillBounds,
@@ -794,6 +809,7 @@ fun ChatScreen(
             }
         },
     )
+    }
     }
     }
 

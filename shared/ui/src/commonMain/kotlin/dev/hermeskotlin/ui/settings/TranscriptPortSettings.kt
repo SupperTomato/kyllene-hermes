@@ -1,6 +1,22 @@
 package dev.hermeskotlin.ui.settings
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.composeunstyled.Text
+import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.core.settings.ChatSwipeAction
+import dev.hermeskotlin.designsystem.body
+import dev.hermeskotlin.designsystem.bodySmall
+import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.components.SegmentedControl
+import dev.hermeskotlin.designsystem.text as textColor
+import dev.hermeskotlin.designsystem.textTertiary
+import dev.hermeskotlin.designsystem.typography
+import dev.hermeskotlin.ui.isDesktop
 import com.composables.icons.lucide.AlarmClock
 import com.composables.icons.lucide.Gauge
 import com.composables.icons.lucide.Timer
@@ -39,4 +55,37 @@ internal fun TranscriptPortSettingsRows(settings: AppSettings, onUpdate: ((AppSe
         onCheckedChange = { on -> onUpdate { it.copy(replyTimingsFromGateway = on) } },
         icon = Lucide.Timer,
     )
+    if (!isDesktop) {
+        Divider()
+        ChatSwipeLeftField(settings.chatSwipeLeft) { action -> onUpdate { it.copy(chatSwipeLeft = action) } }
+    }
+}
+
+/** Settings › Swipe left in a chat: next unread, a new chat, or off. */
+@Composable
+private fun ChatSwipeLeftField(selected: ChatSwipeAction, onSelect: (ChatSwipeAction) -> Unit) {
+    val heading = stringResource(Res.string.settings_chat_swipe_left)
+    val detail = stringResource(Res.string.settings_chat_swipe_left_detail)
+    if (!settingShown(heading, detail)) return
+    val nextUnread = stringResource(Res.string.settings_chat_swipe_next_unread)
+    val newChat = stringResource(Res.string.settings_chat_swipe_new_chat)
+    val off = stringResource(Res.string.settings_chat_swipe_off)
+    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(heading, style = Theme[typography][body], color = Theme[colors][textColor])
+            Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+        }
+        SegmentedControl(
+            options = ChatSwipeAction.entries,
+            selected = selected,
+            onSelect = onSelect,
+            optionLabel = {
+                when (it) {
+                    ChatSwipeAction.NextUnread -> nextUnread
+                    ChatSwipeAction.NewChat -> newChat
+                    ChatSwipeAction.DoNothing -> off
+                }
+            },
+        )
+    }
 }

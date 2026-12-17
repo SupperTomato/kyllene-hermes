@@ -64,5 +64,10 @@
         <item quantity="other">%1$d agentes</item>
     </plurals>
     <!-- Swipe left in a chat -->
+    <string name="settings_chat_swipe_left">Deslizar a la izquierda en un chat</string>
+    <string name="settings_chat_swipe_left_detail">Abre el siguiente chat con novedades o un chat nuevo.</string>
+    <string name="settings_chat_swipe_next_unread">Siguiente sin leer</string>
+    <string name="settings_chat_swipe_new_chat">Chat nuevo</string>
+    <string name="settings_chat_swipe_off">Desactivado</string>
     <string name="settings_turn_stats_detail">Las respuestas releídas toman sus tokens y su tiempo del plugin turn-stats del gateway, si lo tiene.</string>
 </resources>

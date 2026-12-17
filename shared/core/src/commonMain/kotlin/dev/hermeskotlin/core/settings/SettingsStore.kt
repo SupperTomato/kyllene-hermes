@@ -277,6 +277,9 @@ data class AppSettings(
     val showContextBar: Boolean = true,
     /** Stored replies take their tokens and time from the gateway's turn-stats plugin, when it has one. */
     val replyTimingsFromGateway: Boolean = false,
+    /** Phone: a left swipe in the open chat opens the next chat with something new, or a new chat; off by default. */
+    @PhoneOnly
+    val chatSwipeLeft: ChatSwipeAction = ChatSwipeAction.DoNothing,
 )
 
 /** The Pebble's prompts until they're edited. */

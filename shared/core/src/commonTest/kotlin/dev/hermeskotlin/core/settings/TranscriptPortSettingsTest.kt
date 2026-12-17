@@ -23,6 +23,7 @@ class TranscriptPortSettingsTest {
         assertTrue(loaded.showRoutines)
         assertTrue(loaded.showContextBar)
         assertFalse(loaded.replyTimingsFromGateway)
+        assertEquals(ChatSwipeAction.DoNothing, loaded.chatSwipeLeft)
     }
 
     @Test

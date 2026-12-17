@@ -1016,6 +1016,12 @@ private fun Home(
                             }
                             return next != null
                         },
+                        swipeEnabled = chatShown && !menuOpen && !drawerOver,
+                        peekNextChat = if (alerts) others::nextChat else null,
+                        onOpenNextChat = { next ->
+                            banner?.let(others::dismissBanner)
+                            openOther(next.id, next.title, next.bot)
+                        },
                         greetingPlaces = greetingPlaces,
                     )
                 }
