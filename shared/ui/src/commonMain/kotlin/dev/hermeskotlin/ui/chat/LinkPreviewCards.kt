@@ -81,9 +81,11 @@ internal fun LinkPreviewCards(
     onFrame: (Int) -> Unit,
 ) {
     val saved = previews?.get(messageKey)
+    // Video links have their own cards while those are on (replycards/VideoCards.kt).
+    val videoCards = dev.hermeskotlin.ui.LocalAppSettings.current.replyCards.videoCards
     val row by produceState(saved?.takeIf { it.text == text }, text) {
         if (value?.text == text) return@produceState
-        val urls = withContext(Dispatchers.Default) { replyWebLinks(text) }
+        val urls = withContext(Dispatchers.Default) { replyWebLinks(text).filterNot { videoCards && dev.hermeskotlin.core.replycards.ReplyVideoLinks.parse(it) != null } }
         val next = ReplyPreviews(text, urls)
         // A caption can grow while keeping its links. Carry those cards across even if a retry fails.
         val previous = value ?: saved
