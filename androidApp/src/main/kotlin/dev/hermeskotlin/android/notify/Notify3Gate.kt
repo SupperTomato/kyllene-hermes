@@ -282,7 +282,7 @@ class Notify3Gate(
         /** The kinds whose words hiding takes out. */
         private val CONTENTFUL = setOf(
             Notify3Kind.Reply, Notify3Kind.Request, Notify3Kind.Bot, Notify3Kind.Room, Notify3Kind.Automation,
-            Notify3Kind.Subagent, Notify3Kind.Kanban, Notify3Kind.Queued, Notify3Kind.CheckIn,
+            Notify3Kind.Subagent, Notify3Kind.Kanban, Notify3Kind.Queued, Notify3Kind.CheckIn, Notify3Kind.ScreenUse,
         )
 
         /** What [ChatNotifications] posts under [id] is about; null for what the rules leave alone (ongoing, calls). */

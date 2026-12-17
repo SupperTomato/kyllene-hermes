@@ -11,8 +11,9 @@ import kotlinx.serialization.json.intOrNull
 /**
  * Desktop rooms: the group chats Desktop's Bot Mode runs, as the `hermes-bots-groups` projection in the
  * default profile's `ui_meta` carries them (a bounded copy — the last 16 messages per room, 48 KB in
- * all). They are Desktop's: it runs the rounds, holds the watermarks and owns the log. The app reads the
- * mirror read-only, labels the rooms "Continue on Desktop", and never writes to it.
+ * all). They are Desktop's: it runs the rounds, holds the watermarks and owns the log. This file reads the
+ * mirror; taking part from the app (posting and running the members' rounds with compare-and-swap writes)
+ * is DesktopRoomRunner.kt's.
  */
 
 /** One line of a Desktop room, as the projection carries it. */

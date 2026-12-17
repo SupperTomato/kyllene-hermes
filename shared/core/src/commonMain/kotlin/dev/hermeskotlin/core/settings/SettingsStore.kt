@@ -696,6 +696,8 @@ data class AppSettings(
     val composer3: dev.hermeskotlin.core.composer3.Composer3Settings = dev.hermeskotlin.core.composer3.Composer3Settings(),
     /** Reply text rendering, round 3: smooth streaming, footnote and reply chips, Obsidian links, auto-link rules (Markdown3Settings.kt). */
     val markdown3: Markdown3Settings = Markdown3Settings(),
+    /** Several bots at once (rooms-bots): rooms' bot rounds, the notice when a bot uses its browser or screen (RoomsBotsSettings.kt). */
+    val roomsBots: RoomsBotsSettings = RoomsBotsSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

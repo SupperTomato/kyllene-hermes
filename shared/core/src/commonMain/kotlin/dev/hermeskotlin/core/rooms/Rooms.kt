@@ -115,6 +115,10 @@ data class RoomDriverStatus(
     val blocked: Boolean = false,
     val counts: Map<String, Int> = emptyMap(),
     @SerialName("pending_actions") val pendingActions: List<RoomPendingAction> = emptyList(),
+    /** How many times a discussion paused at its cap may Continue; null from older gateways. */
+    @SerialName("max_continues") val maxContinues: Int? = null,
+    /** The routing modes this gateway takes ([RoomRouting]); null from older gateways (everyone and lead). */
+    @SerialName("routing_modes") val routingModes: List<String>? = null,
 )
 
 /** `groups.state`: the room plus its live driver status. */
@@ -122,6 +126,8 @@ data class RoomDriverStatus(
 data class RoomState(
     val room: Room,
     @SerialName("driver_status") val driverStatus: RoomDriverStatus? = null,
+    /** The room's purpose, notes and routing; null from gateways without room settings. */
+    val context: RoomContext? = null,
 )
 
 /** What `groups.capabilities` says this gateway can do; the app gates Rooms on `driver`. */
@@ -219,6 +225,8 @@ fun roomLine(event: RoomEvent, members: List<RoomMember>): RoomLine? {
     // Null for an id the roster doesn't know: the screen names it, in the app's language.
     fun member(memberId: String?): String? = members.firstOrNull { it.memberId == memberId }?.label
     val createdAt = event.createdAt.takeIf { it > 0 }
+    // Member changes, settings, Continue and the app's own follow-ups (RoomsBotsNotes.kt).
+    roomsBotsLine(event, members)?.let { return it }
     return when (event.kind) {
         "message.user" -> event.messageText.orEmpty().takeIf { it.isNotBlank() || event.messageAttachments.isNotEmpty() }
             ?.let { RoomLine.Message(event.seq, fromUser = true, speaker = null, text = it, eventId = event.eventId, createdAt = createdAt, attachments = event.messageAttachments) }
