@@ -21,4 +21,11 @@
     <string name="wear3_pendant_heard_gateway">Die Aufnahme ging zum Aufschreiben an dein Gateway.</string>
     <string name="wear3_pendant_no_opus">Dieses Handy kann den Opus-Ton des Anhängers nicht dekodieren.</string>
     <string name="wear3_pendant_no_bluetooth">Bluetooth ist auf diesem Handy aus oder fehlt.</string>
+    <string name="wear3_vision_section">Kamera im Sprachmodus</string>
+    <string name="wear3_vision_asked">Foto, wenn du darum bittest</string>
+    <string name="wear3_vision_asked_detail">Im Sprachchat schickt „schau dir das an“ oder „lies das“ ein Foto der Rückkamera mit dem Gesagten. Fragt beim Einschalten nach der Kamera.</string>
+    <string name="wear3_vision_scenes">Auch neue Szenen</string>
+    <string name="wear3_vision_scenes_detail">Zu allem Gesagten wird ein Bild aufgenommen, gesendet nur wenn sich die Ansicht geändert hat. Jeder Zug wartet etwa eine Sekunde auf die Kamera.</string>
+    <string name="wear3_vision_refused">Die Kamera wurde nicht erlaubt, das bleibt aus.</string>
+    <string name="wear3_vision_glasses">Bilder kommen von der Rückkamera des Handys. Kameras von Smart Glasses brauchen das SDK des Herstellers, das dieser Build nicht enthält.</string>
 </resources>

@@ -21,4 +21,11 @@
     <string name="wear3_pendant_heard_gateway">L’enregistrement est allé à votre passerelle pour être transcrit.</string>
     <string name="wear3_pendant_no_opus">Ce téléphone ne peut pas décoder l’audio Opus du pendentif.</string>
     <string name="wear3_pendant_no_bluetooth">Le Bluetooth est désactivé ou absent sur ce téléphone.</string>
+    <string name="wear3_vision_section">Caméra en mode vocal</string>
+    <string name="wear3_vision_asked">Photo quand vous le demandez</string>
+    <string name="wear3_vision_asked_detail">Dans un chat vocal, « regarde ça » ou « lis ceci » envoie une photo de la caméra arrière avec ce que vous avez dit. Demande la caméra à l’activation.</string>
+    <string name="wear3_vision_scenes">Aussi les nouvelles scènes</string>
+    <string name="wear3_vision_scenes_detail">Chaque phrase prend une image, envoyée seulement si la vue a changé. Chaque tour attend environ une seconde la caméra.</string>
+    <string name="wear3_vision_refused">La caméra n’a pas été autorisée, cela reste désactivé.</string>
+    <string name="wear3_vision_glasses">Les images viennent de la caméra arrière du téléphone. Les caméras de lunettes connectées exigent le SDK du fabricant, absent de cette version.</string>
 </resources>

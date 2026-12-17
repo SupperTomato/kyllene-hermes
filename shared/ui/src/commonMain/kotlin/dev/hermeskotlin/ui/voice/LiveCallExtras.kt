@@ -74,6 +74,9 @@ interface VoicePhotos {
 
     fun restore(photos: List<OutgoingAttachment>)
 
+    /** What goes with [transcript]: the photos taken, else one from the camera when the words ask (Wear3Vision). */
+    suspend fun forWords(transcript: String): List<OutgoingAttachment> = take()
+
     object None : VoicePhotos {
         override fun take(): List<OutgoingAttachment> = emptyList()
 

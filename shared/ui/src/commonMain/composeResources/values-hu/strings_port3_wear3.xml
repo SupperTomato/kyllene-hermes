@@ -21,4 +21,11 @@
     <string name="wear3_pendant_heard_gateway">A felvétel az átjáródra ment leírásra.</string>
     <string name="wear3_pendant_no_opus">Ez a telefon nem tudja dekódolni a medál Opus hangját.</string>
     <string name="wear3_pendant_no_bluetooth">A Bluetooth ki van kapcsolva vagy hiányzik ezen a telefonon.</string>
+    <string name="wear3_vision_section">Kamera hangos módban</string>
+    <string name="wear3_vision_asked">Fotó, ha kéred</string>
+    <string name="wear3_vision_asked_detail">Hangos csevegésben a „nézd meg ezt” vagy „olvasd el” a hátsó kamera fotóját küldi az elmondottakkal. Bekapcsoláskor kamera-engedélyt kér.</string>
+    <string name="wear3_vision_scenes">Új jelenetek is</string>
+    <string name="wear3_vision_scenes_detail">Minden mondatnál készül egy kép, csak akkor megy el, ha változott a látvány. Minden kör kb. egy másodpercet vár a kamerára.</string>
+    <string name="wear3_vision_refused">A kamera nem lett engedélyezve, így ez kikapcsolva marad.</string>
+    <string name="wear3_vision_glasses">A képek a telefon hátsó kamerájából jönnek. Az okosszemüvegek kamerájához a gyártó SDK-ja kell, ami ebben a verzióban nincs benne.</string>
 </resources>

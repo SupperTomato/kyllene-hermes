@@ -21,4 +21,11 @@
     <string name="wear3_pendant_heard_gateway">A gravação foi para o seu gateway para ser transcrita.</string>
     <string name="wear3_pendant_no_opus">Este celular não consegue decodificar o áudio Opus do pingente.</string>
     <string name="wear3_pendant_no_bluetooth">O Bluetooth está desligado ou ausente neste celular.</string>
+    <string name="wear3_vision_section">Câmera no modo de voz</string>
+    <string name="wear3_vision_asked">Foto quando você pedir</string>
+    <string name="wear3_vision_asked_detail">Num chat de voz, “olha isso” ou “leia isso” envia uma foto da câmera traseira com o que você disse. Pede a câmera ao ligar.</string>
+    <string name="wear3_vision_scenes">Também cenas novas</string>
+    <string name="wear3_vision_scenes_detail">Cada fala tira um quadro, enviado só se a vista mudou. Cada turno espera cerca de um segundo pela câmera.</string>
+    <string name="wear3_vision_refused">A câmera não foi permitida, então isto continua desligado.</string>
+    <string name="wear3_vision_glasses">Os quadros vêm da câmera traseira do celular. Câmeras de óculos inteligentes precisam do SDK do fabricante, que esta versão não inclui.</string>
 </resources>

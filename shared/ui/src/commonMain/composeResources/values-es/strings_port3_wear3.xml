@@ -21,4 +21,11 @@
     <string name="wear3_pendant_heard_gateway">La grabación se envió a tu gateway para transcribirla.</string>
     <string name="wear3_pendant_no_opus">Este móvil no puede decodificar el audio Opus del colgante.</string>
     <string name="wear3_pendant_no_bluetooth">El Bluetooth está apagado o no existe en este móvil.</string>
+    <string name="wear3_vision_section">Cámara en modo de voz</string>
+    <string name="wear3_vision_asked">Foto cuando lo pidas</string>
+    <string name="wear3_vision_asked_detail">En un chat de voz, «mira esto» o «lee esto» envía una foto de la cámara trasera con lo que dijiste. Pide la cámara al activarlo.</string>
+    <string name="wear3_vision_scenes">También escenas nuevas</string>
+    <string name="wear3_vision_scenes_detail">Cada cosa dicha toma un fotograma, enviado solo si la vista cambió. Cada turno espera un segundo a la cámara.</string>
+    <string name="wear3_vision_refused">No se permitió la cámara, así que sigue desactivado.</string>
+    <string name="wear3_vision_glasses">Los fotogramas vienen de la cámara trasera del móvil. Las cámaras de gafas inteligentes necesitan el SDK del fabricante, que esta versión no incluye.</string>
 </resources>

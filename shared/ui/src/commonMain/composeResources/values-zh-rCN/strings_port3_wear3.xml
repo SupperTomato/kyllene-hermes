@@ -21,4 +21,11 @@
     <string name="wear3_pendant_heard_gateway">录音已发送到你的网关进行转写。</string>
     <string name="wear3_pendant_no_opus">此手机无法解码挂坠的 Opus 音频。</string>
     <string name="wear3_pendant_no_bluetooth">此手机的蓝牙已关闭或不可用。</string>
+    <string name="wear3_vision_section">语音模式中的相机</string>
+    <string name="wear3_vision_asked">按需拍照</string>
+    <string name="wear3_vision_asked_detail">在语音聊天中，说“看看这个”或“读一下”会随你的话发送一张后置摄像头照片。开启时会请求相机权限。</string>
+    <string name="wear3_vision_scenes">新场景也发送</string>
+    <string name="wear3_vision_scenes_detail">每句话都会拍一帧，只有画面变化时才发送。每轮会等待相机约一秒。</string>
+    <string name="wear3_vision_refused">未允许相机，因此保持关闭。</string>
+    <string name="wear3_vision_glasses">画面来自手机后置摄像头。智能眼镜的相机需要厂商 SDK，此版本未包含。</string>
 </resources>

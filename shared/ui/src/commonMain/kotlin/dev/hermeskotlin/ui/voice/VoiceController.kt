@@ -1056,7 +1056,7 @@ class VoiceController(
                 // How the last spoken line played goes with this turn (VoiceOutputLine).
                 session.voiceTurnNote = output.noteForNextTurn(audio, gateway, profile, session.state.value.storedSessionId)
                 // What was said over a reply replaces it: a turn still running stops first.
-                val photos = voicePhotos.take()
+                val photos = voicePhotos.forWords(transcript)
                 // Said aloud, so it runs on the profile's voice chat model (`voice_turn`).
                 val went = if (cutIn != null) {
                     session.stopAndSubmit(transcript, photos, voiceTurn = true).outcome == SendOutcome.Sent

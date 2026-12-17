@@ -21,4 +21,11 @@
     <string name="wear3_pendant_heard_gateway">The recording went to your gateway to be written down.</string>
     <string name="wear3_pendant_no_opus">This phone can’t decode the pendant’s Opus audio.</string>
     <string name="wear3_pendant_no_bluetooth">Bluetooth is off or missing on this phone.</string>
+    <string name="wear3_vision_section">Camera in voice mode</string>
+    <string name="wear3_vision_asked">Photo when you ask</string>
+    <string name="wear3_vision_asked_detail">In a voice chat, “look at this” or “read this” sends a photo from the back camera with what you said. Asks for the camera when turned on.</string>
+    <string name="wear3_vision_scenes">New scenes too</string>
+    <string name="wear3_vision_scenes_detail">Each thing said takes a frame, sent only when the view changed since the last one. Each turn waits about a second for the camera.</string>
+    <string name="wear3_vision_refused">The camera wasn’t allowed, so this stays off.</string>
+    <string name="wear3_vision_glasses">Frames come from the phone’s back camera. Smart-glasses cameras need their maker’s SDK, which this build doesn’t include.</string>
 </resources>

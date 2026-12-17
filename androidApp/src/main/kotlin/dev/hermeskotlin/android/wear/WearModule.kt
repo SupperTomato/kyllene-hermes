@@ -34,6 +34,8 @@ val wearModule = module {
     // The Bluetooth voice pendant (wear3): off until turned on; Settings reaches it as a Wear3PendantControl.
     single { dev.hermeskotlin.android.wear3.Wear3Pendants(androidContext(), get(), get(), relay = { get() }, engines = { getOrNull() }) }
     single<dev.hermeskotlin.ui.settings.Wear3PendantControl> { get<dev.hermeskotlin.android.wear3.Wear3Pendants>() }
+    // Voice mode's camera (wear3): the back camera, one frame at a time, only when Settings and the words want one.
+    single<dev.hermeskotlin.ui.voice.Wear3FrameSource> { dev.hermeskotlin.android.wear3.Wear3PhoneCamera(androidContext()) }
     single { PebbleRequests(get(), get(), get(), get(), get()) }
     single { PebbleRinger(androidContext(), get(), get(), get(), get()) }
     single { WatchRelay(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), CatalogueWatchCallWords) }
