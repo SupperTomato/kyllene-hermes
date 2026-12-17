@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cards and widgets in replies (ported features, round 3). -->
+    <string name="rcards_choices_hint">Zum Antworten tippen (wird als deine Nachricht gesendet)</string>
+    <string name="rcards_settings_choices">Antwortvorschläge</string>
+    <string name="rcards_settings_choices_detail">Bietet die letzte Antwort Optionen an oder stellt eine Ja/Nein-Frage, erscheinen sie als Knöpfe. Ein Tippen sendet die Antwort als deine Nachricht; von selbst wird nichts gesendet.</string>
+    <string name="rcards_settings_fences">Diagramme, Charts und Karten in Antworten</string>
+    <string name="rcards_settings_fences_detail">Mermaid-Diagramme, Charts, Zeitleisten, Fortschrittsbalken, Farbfelder, Karten und Dateibäume werden aus dem Antworttext gezeichnet; HTML-, SVG- und React-Code wird zu einer Karte, die sich per Tippen öffnet. Der Code bleibt einen Tipp entfernt.</string>
+    <string name="rcards_settings_video">Videokarten</string>
+    <string name="rcards_settings_video_detail">Bis zu drei Videolinks einer Antwort erscheinen als Karten, die per Tippen abspielen. Vorschaubilder laden nur mit eingeschalteten Linkvorschauen.</string>
+    <string name="rcards_settings_files">In diesem Zug geänderte Dateien</string>
+    <string name="rcards_settings_files_detail">Unter einer Antwort, die Dateien geschrieben oder gepatcht hat, listet eine Karte sie mit hinzugefügten und entfernten Zeilen.</string>
+    <string name="rcards_settings_memory">Abgerufene Erinnerungen einklappen</string>
+    <string name="rcards_settings_memory_detail">Erinnerungen, die ein Speicheranbieter deiner Nachricht hinzugefügt hat, erscheinen eingeklappt darunter statt darin. Nur die Anzeige ändert sich.</string>
+    <string name="rcards_settings_pr">Pull-Request-Karte</string>
+    <string name="rcards_settings_pr_detail">Zeigt in einem Coding-Chat Status und Checks seines Pull Requests, nur über das Gateway gelesen, solange der Chat offen ist. Benötigt das PR-Plugin des Gateways.</string>
+</resources>

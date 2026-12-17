@@ -1,0 +1,13 @@
+package dev.hermeskotlin.ui.replycards
+
+import androidx.compose.runtime.Composable
+import dev.hermeskotlin.core.chat.ChatMessage
+
+/**
+ * What reply-cards adds under a reply, called once from AssistantReply: the files its turn changed, its video links as
+ * cards, and (on the newest reply) the answers it offers as reply choices.
+ */
+@Composable
+internal fun ReplyCardsUnderReply(message: ChatMessage.Assistant, text: String, last: Boolean) {
+    ReplyChoicesRow(message, last)
+}

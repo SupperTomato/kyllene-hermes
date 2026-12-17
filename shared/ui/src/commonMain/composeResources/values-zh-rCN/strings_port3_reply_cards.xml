@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cards and widgets in replies (ported features, round 3). -->
+    <string name="rcards_choices_hint">点按即回复（作为你的消息发送）</string>
+    <string name="rcards_settings_choices">回复选项</string>
+    <string name="rcards_settings_choices_detail">当最新回复给出选项或提出是/否问题时，显示为按钮。点按会把该答案作为你的消息发送；不会自动发送任何内容。</string>
+    <string name="rcards_settings_fences">回复中的图表、图形和卡片</string>
+    <string name="rcards_settings_fences_detail">Mermaid 图、图表、时间线、进度条、色板、卡片和文件树根据回复文本绘制；HTML、SVG 和 React 代码变成点按才打开的卡片。代码一点即可查看。</string>
+    <string name="rcards_settings_video">视频卡片</string>
+    <string name="rcards_settings_video_detail">回复中最多三个视频链接显示为卡片，点按播放。仅在开启链接预览时加载缩略图。</string>
+    <string name="rcards_settings_files">本轮更改的文件</string>
+    <string name="rcards_settings_files_detail">在写入或修补了文件的回复下方，用卡片列出这些文件及增删行数。</string>
+    <string name="rcards_settings_memory">折叠召回的记忆</string>
+    <string name="rcards_settings_memory_detail">记忆提供方添加到你消息中的记忆折叠显示在消息下方，而不是消息里。只改变显示方式。</string>
+    <string name="rcards_settings_pr">拉取请求卡片</string>
+    <string name="rcards_settings_pr_detail">在编程聊天中显示其拉取请求的状态和检查，仅在聊天打开时通过网关读取。需要网关的 PR 插件。</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cards and widgets in replies (ported features, round 3). -->
+    <string name="rcards_choices_hint">Toque para responder (envia como sua mensagem)</string>
+    <string name="rcards_settings_choices">Opções de resposta</string>
+    <string name="rcards_settings_choices_detail">Quando a última resposta oferece opções ou faz uma pergunta de sim ou não, elas aparecem como botões. Um toque envia a resposta como sua mensagem; nada é enviado sozinho.</string>
+    <string name="rcards_settings_fences">Diagramas, gráficos e cartões nas respostas</string>
+    <string name="rcards_settings_fences_detail">Diagramas Mermaid, gráficos, linhas do tempo, barras de progresso, amostras de cor, cartões e árvores de arquivos são desenhados a partir do texto; código HTML, SVG e React vira um cartão que abre com um toque. O código fica a um toque.</string>
+    <string name="rcards_settings_video">Cartões de vídeo</string>
+    <string name="rcards_settings_video_detail">Até três links de vídeo de uma resposta aparecem como cartões que tocam com um toque. As miniaturas só carregam com as prévias de links ativadas.</string>
+    <string name="rcards_settings_files">Arquivos alterados neste turno</string>
+    <string name="rcards_settings_files_detail">Abaixo de uma resposta que escreveu ou alterou arquivos, um cartão os lista com as linhas adicionadas e removidas.</string>
+    <string name="rcards_settings_memory">Recolher a memória recuperada</string>
+    <string name="rcards_settings_memory_detail">A memória que um provedor adicionou à sua mensagem aparece recolhida abaixo dela, não dentro. Só muda o que é mostrado.</string>
+    <string name="rcards_settings_pr">Cartão de pull request</string>
+    <string name="rcards_settings_pr_detail">Em um chat de código, mostra o estado e as verificações do pull request, lidos pelo gateway só enquanto o chat está aberto. Precisa do plugin de PR do gateway.</string>
+</resources>

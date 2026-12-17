@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cards and widgets in replies (ported features, round 3). -->
+    <string name="rcards_choices_hint">Touchez pour répondre (envoyé comme votre message)</string>
+    <string name="rcards_settings_choices">Choix de réponse</string>
+    <string name="rcards_settings_choices_detail">Quand la dernière réponse propose des options ou pose une question oui/non, elles s’affichent en boutons. Un appui envoie cette réponse comme votre message ; rien ne part tout seul.</string>
+    <string name="rcards_settings_fences">Diagrammes, graphiques et cartes dans les réponses</string>
+    <string name="rcards_settings_fences_detail">Diagrammes Mermaid, graphiques, frises, barres de progression, nuanciers, cartes et arborescences sont dessinés depuis le texte de la réponse ; le code HTML, SVG et React devient une carte qui s’ouvre d’un appui. Le code reste à un appui.</string>
+    <string name="rcards_settings_video">Cartes vidéo</string>
+    <string name="rcards_settings_video_detail">Jusqu’à trois liens vidéo d’une réponse s’affichent en cartes lues d’un appui. Les vignettes ne se chargent qu’avec les aperçus de liens activés.</string>
+    <string name="rcards_settings_files">Fichiers modifiés pendant ce tour</string>
+    <string name="rcards_settings_files_detail">Sous une réponse qui a écrit ou modifié des fichiers, une carte les liste avec les lignes ajoutées et retirées.</string>
+    <string name="rcards_settings_memory">Replier la mémoire rappelée</string>
+    <string name="rcards_settings_memory_detail">La mémoire qu’un fournisseur a ajoutée à votre message s’affiche repliée dessous plutôt que dedans. Seul l’affichage change.</string>
+    <string name="rcards_settings_pr">Carte de pull request</string>
+    <string name="rcards_settings_pr_detail">Dans un chat de code, affiche l’état et les vérifications de sa pull request, lus via la passerelle seulement pendant que le chat est ouvert. Nécessite le plugin PR de la passerelle.</string>
+</resources>

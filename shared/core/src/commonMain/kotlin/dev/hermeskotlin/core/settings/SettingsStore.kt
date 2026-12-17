@@ -696,6 +696,8 @@ data class AppSettings(
     val composer3: dev.hermeskotlin.core.composer3.Composer3Settings = dev.hermeskotlin.core.composer3.Composer3Settings(),
     /** Reply text rendering, round 3: smooth streaming, footnote and reply chips, Obsidian links, auto-link rules (Markdown3Settings.kt). */
     val markdown3: Markdown3Settings = Markdown3Settings(),
+    /** Cards and widgets in replies, round 3: reply choices, diagrams and charts, video cards, files changed, the memory notice, the PR card (ReplyCardsSettings.kt). */
+    val replyCards: ReplyCardsSettings = ReplyCardsSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cards and widgets in replies (ported features, round 3). -->
+    <string name="rcards_choices_hint">Koppints a válaszhoz (üzenetként elküldi)</string>
+    <string name="rcards_settings_choices">Válaszlehetőségek</string>
+    <string name="rcards_settings_choices_detail">Ha az utolsó válasz lehetőségeket kínál vagy igen/nem kérdést tesz fel, gombokként jelennek meg. Egy koppintás üzenetként elküldi a választ; magától semmi sem megy el.</string>
+    <string name="rcards_settings_fences">Diagramok, grafikonok és kártyák a válaszokban</string>
+    <string name="rcards_settings_fences_detail">A Mermaid-diagramok, grafikonok, idővonalak, folyamatjelzők, színminták, kártyák és fájlfák a válasz szövegéből rajzolódnak; a HTML-, SVG- és React-kód koppintásra megnyíló kártya lesz. A kód egy koppintásnyira marad.</string>
+    <string name="rcards_settings_video">Videókártyák</string>
+    <string name="rcards_settings_video_detail">Egy válasz legfeljebb három videólinkje koppintásra lejátszható kártyaként jelenik meg. Bélyegképek csak bekapcsolt linkelőnézettel töltődnek.</string>
+    <string name="rcards_settings_files">Ebben a körben módosított fájlok</string>
+    <string name="rcards_settings_files_detail">A fájlokat író vagy javító válasz alatt egy kártya felsorolja őket a hozzáadott és törölt sorokkal.</string>
+    <string name="rcards_settings_memory">Felidézett memória összecsukása</string>
+    <string name="rcards_settings_memory_detail">Az üzenetedhez egy memóriaszolgáltató által hozzáadott emlékek alatta, összecsukva jelennek meg, nem benne. Csak a megjelenítés változik.</string>
+    <string name="rcards_settings_pr">Pull request kártya</string>
+    <string name="rcards_settings_pr_detail">Kódolós csevegésben megmutatja a pull request állapotát és ellenőrzéseit, az átjárón keresztül olvasva, csak amíg a csevegés nyitva van. Az átjáró PR-bővítménye kell hozzá.</string>
+</resources>

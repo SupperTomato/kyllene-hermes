@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cards and widgets in replies (ported features, round 3). -->
+    <string name="rcards_choices_hint">Toca para responder (se envía como tu mensaje)</string>
+    <string name="rcards_settings_choices">Opciones de respuesta</string>
+    <string name="rcards_settings_choices_detail">Cuando la última respuesta ofrece opciones o hace una pregunta de sí o no, se muestran como botones. Un toque envía esa respuesta como tu mensaje; nada se envía solo.</string>
+    <string name="rcards_settings_fences">Diagramas, gráficos y tarjetas en respuestas</string>
+    <string name="rcards_settings_fences_detail">Los diagramas Mermaid, gráficos, líneas de tiempo, barras de progreso, muestras de color, tarjetas y árboles de archivos se dibujan a partir del texto; el código HTML, SVG y React se vuelve una tarjeta que se abre con un toque. El código queda a un toque.</string>
+    <string name="rcards_settings_video">Tarjetas de vídeo</string>
+    <string name="rcards_settings_video_detail">Hasta tres enlaces de vídeo de una respuesta aparecen como tarjetas que se reproducen con un toque. Las miniaturas solo se cargan con las vistas previas de enlaces activadas.</string>
+    <string name="rcards_settings_files">Archivos cambiados en este turno</string>
+    <string name="rcards_settings_files_detail">Bajo una respuesta que escribió o modificó archivos, una tarjeta los lista con las líneas añadidas y quitadas.</string>
+    <string name="rcards_settings_memory">Plegar la memoria recuperada</string>
+    <string name="rcards_settings_memory_detail">La memoria que un proveedor añadió a tu mensaje se muestra plegada debajo en lugar de dentro. Solo cambia lo que se ve.</string>
+    <string name="rcards_settings_pr">Tarjeta de pull request</string>
+    <string name="rcards_settings_pr_detail">En un chat de código, muestra el estado y las comprobaciones de su pull request, leídos a través del gateway solo mientras el chat está abierto. Necesita el plugin de PR del gateway.</string>
+</resources>

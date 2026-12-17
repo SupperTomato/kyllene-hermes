@@ -1566,6 +1566,7 @@ internal fun ChatView(
                                 }
                             },
                             LocalAgentScreenSend provides onCardAnswer,
+                            dev.hermeskotlin.ui.replycards.LocalReplyCardsHost provides dev.hermeskotlin.ui.replycards.rememberReplyCardsHost(actions, state, connected),
                             LocalCommentHost provides commentHost,
                             LocalOpenToolDetails provides { replyKey, toolId ->
                                 closeSubagents()
@@ -4092,6 +4093,8 @@ internal fun AssistantReply(
         if (!message.streaming) PhoneActionTilesRow(message.text, tilesOn)
         // How sure it sounds, its sources, memory and tools, when the user asked for them (Markdown3ReplyChips.kt).
         Markdown3ReplyChips(message, text)
+        // Reply choices, files changed, video cards (replycards/ReplyCardsUnderReply.kt).
+        dev.hermeskotlin.ui.replycards.ReplyCardsUnderReply(message, text, last)
         // Screens the agent drew, under what it said and whatever the tool-activity setting: they're for the user to answer.
         val screens = LocalScreenViews.current
         message.tools.forEach { call ->
