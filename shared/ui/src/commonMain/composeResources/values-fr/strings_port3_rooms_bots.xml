@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="handoff_cancel">Annuler</string>
+    <string name="handoff_detail">Terminez l’étape dans son navigateur (connexion, 2FA, captcha), puis touchez Terminé pour qu’il continue. Il attend jusqu’à 15 minutes.</string>
+    <string name="handoff_done">Terminé</string>
+    <string name="handoff_failed">Impossible de prévenir le bot.</string>
+    <string name="handoff_title">Votre bot a besoin de vous dans son navigateur</string>
     <string name="roomsbots_back">Retour</string>
     <string name="roomsbots_change_notes">Notes partagées : modifiées</string>
     <string name="roomsbots_change_purpose">Objectif : modifié</string>

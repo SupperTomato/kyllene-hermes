@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="handoff_cancel">Abbrechen</string>
+    <string name="handoff_detail">Erledige den Schritt in seinem Browser (Anmelden, 2FA, Captcha) und tippe dann auf Fertig, damit er weitermacht. Er wartet bis zu 15 Minuten.</string>
+    <string name="handoff_done">Fertig</string>
+    <string name="handoff_failed">Der Bot konnte nicht benachrichtigt werden.</string>
+    <string name="handoff_title">Dein Bot braucht dich in seinem Browser</string>
     <string name="roomsbots_back">Zurück</string>
     <string name="roomsbots_change_notes">Gemeinsame Notizen: geändert</string>
     <string name="roomsbots_change_purpose">Zweck: geändert</string>

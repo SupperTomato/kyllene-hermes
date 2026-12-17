@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="handoff_cancel">Mégse</string>
+    <string name="handoff_detail">Végezd el a lépést a böngészőjében (bejelentkezés, 2FA, captcha), majd koppints a Kész gombra, hogy folytassa. Legfeljebb 15 percig vár.</string>
+    <string name="handoff_done">Kész</string>
+    <string name="handoff_failed">Nem sikerült szólni a botnak.</string>
+    <string name="handoff_title">A botodnak szüksége van rád a böngészőjében</string>
     <string name="roomsbots_back">Vissza</string>
     <string name="roomsbots_change_notes">Közös jegyzetek: módosítva</string>
     <string name="roomsbots_change_purpose">Cél: módosítva</string>

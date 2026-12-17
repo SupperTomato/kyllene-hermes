@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="handoff_cancel">Cancelar</string>
+    <string name="handoff_detail">Termina el paso en su navegador (iniciar sesión, 2FA, captcha) y toca Listo para que siga. Espera hasta 15 minutos.</string>
+    <string name="handoff_done">Listo</string>
+    <string name="handoff_failed">No se pudo avisar al bot.</string>
+    <string name="handoff_title">Tu bot te necesita en su navegador</string>
     <string name="roomsbots_back">Atrás</string>
     <string name="roomsbots_change_notes">Notas compartidas: cambiadas</string>
     <string name="roomsbots_change_purpose">Propósito: cambiado</string>

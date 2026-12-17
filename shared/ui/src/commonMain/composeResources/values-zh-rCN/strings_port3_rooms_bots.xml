@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="handoff_cancel">取消</string>
+    <string name="handoff_detail">在它的浏览器中完成这一步（登录、两步验证、验证码），然后点“完成”让它继续。最多等待 15 分钟。</string>
+    <string name="handoff_done">完成</string>
+    <string name="handoff_failed">无法通知机器人。</string>
+    <string name="handoff_title">你的机器人需要你在它的浏览器里操作</string>
     <string name="roomsbots_back">返回</string>
     <string name="roomsbots_change_notes">共享笔记：已更改</string>
     <string name="roomsbots_change_purpose">用途：已更改</string>

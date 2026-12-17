@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="handoff_cancel">Cancel</string>
+    <string name="handoff_detail">Finish the step in its browser (sign in, 2FA, a captcha), then tap Done so it carries on. It waits up to 15 minutes.</string>
+    <string name="handoff_done">Done</string>
+    <string name="handoff_failed">Couldn’t tell the bot.</string>
+    <string name="handoff_title">Your bot needs you in its browser</string>
     <string name="roomsbots_back">Back</string>
     <string name="roomsbots_change_notes">Shared notes: changed</string>
     <string name="roomsbots_change_purpose">Purpose: changed</string>
