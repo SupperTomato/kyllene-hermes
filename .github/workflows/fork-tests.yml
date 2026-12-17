@@ -75,7 +75,10 @@ jobs:
       # "429 Too Many Requests" when many runners start at once, "plugin ... was not found") runs again after a pause,
       # three tries in all; tasks that passed aren't redone. A failing test, code that doesn't compile or a dependency
       # that doesn't exist ends the part at once. Gradle itself also retries each download more than its default.
+      # A part normally takes 3-15 min. One jvm part once hung for 25+ min and, cancelled by hand, left no log at all;
+      # a step that times out still lets the steps below run, so the totals and test results of what did run arrive.
       - name: Gradle
+        timeout-minutes: 45
         run: |
           log="$RUNNER_TEMP/gradle.log"
           for attempt in 1 2 3; do
