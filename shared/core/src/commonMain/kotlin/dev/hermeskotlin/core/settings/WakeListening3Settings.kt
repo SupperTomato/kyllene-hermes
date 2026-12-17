@@ -25,10 +25,12 @@ data class WakeListening3Settings(
     val endOfSpeech: HandsFreeEndOfSpeech = HandsFreeEndOfSpeech.Loudness,
     /**
      * Android 13+: the microphone opens the moment dictation, the assistant panel or the wake phrase starts listening,
-     * before the phone's recognizer is ready, and its audio is handed to it, so the first words aren't lost. On: a
-     * plain fix; a recognizer that won't take the audio is asked again with its own microphone.
+     * before the phone's recognizer is ready, and its audio is handed to it, so the first words aren't lost; a
+     * recognizer that won't take the audio is asked again with its own microphone. Off by default: it changes how the
+     * phone's recognizer and the wake phrase get their audio, which hasn't been heard on a phone yet, and the Z Flip's
+     * voice fixes were made on the path it replaces.
      */
-    val preBufferMic: Boolean = true,
+    val preBufferMic: Boolean = false,
     /** Voice Match: only the enrolled voice wakes the app or cuts in. Off; on downloads its speaker model. */
     val voiceMatch: Boolean = false,
     /** With Voice Match on: the wake phrase (and the resume phrase) only for the enrolled voice. */
