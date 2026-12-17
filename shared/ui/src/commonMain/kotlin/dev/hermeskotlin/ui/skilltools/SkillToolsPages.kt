@@ -162,6 +162,7 @@ private fun formatHours(h: Double): String = if (h % 1.0 == 0.0) h.toInt().toStr
 @Composable
 fun SkillToolsOverlays(pages: SkillToolsPages, gateway: SavedGateway, profile: String?, onSkillsChanged: () -> Unit, onToolsetsChanged: () -> Unit) {
     if (pages.teach) Overlay(onBack = { pages.teach = false }) { TeachSkillPage(gateway, profile, onBack = { pages.teach = false }, onSaved = onSkillsChanged) }
+    pages.toolset?.let { t -> Overlay(onBack = { pages.toolset = null }) { ToolsetSetupPage(gateway, profile, t, onBack = { pages.toolset = null }, onChanged = onToolsetsChanged) } }
 }
 
 /** A page drawn over the one beneath, taking its taps and Back. */

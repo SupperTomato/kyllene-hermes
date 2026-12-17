@@ -8,4 +8,5 @@ import org.koin.dsl.module
 val skillToolsCoreModule = module {
     single { CuratorApi(get()) }
     single { SkillsExtrasApi(get()) }
+    single { ToolsetSetupApi(get()) }
 }

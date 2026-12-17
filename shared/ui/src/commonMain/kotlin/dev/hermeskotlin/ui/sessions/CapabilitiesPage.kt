@@ -178,6 +178,7 @@ internal fun CapabilitiesPage(
         removing = hub.running,
         onDismissHubMessage = hubViewModel::dismissMessage,
         skillsTop = { dev.hermeskotlin.ui.skilltools.SkillUpkeepStrip(gateway, profile, extras, onSkillsChanged = viewModel::refresh) },
+        onToolsetSetup = { extras.toolset = it },
     )
     dev.hermeskotlin.ui.skilltools.SkillToolsOverlays(extras, gateway, profile, onSkillsChanged = viewModel::refresh, onToolsetsChanged = viewModel::refresh)
     UninstallSheet(uninstalling, profileLabel ?: profile) { confirmed ->
@@ -257,6 +258,8 @@ internal fun CapabilitiesView(
     hubOpen: Boolean = false,
     /** Drawn above the skills list (the curator, Teach a skill, Bundles). */
     skillsTop: (@Composable () -> Unit)? = null,
+    /** Opens a toolset's setup; null leaves the toolsets without a Set up button. */
+    onToolsetSetup: ((Toolset) -> Unit)? = null,
 ) {
     Column(Modifier.fillMaxSize().then(if (hubOpen) Modifier.alpha(0f).clearAndSetSemantics { } else Modifier)) {
         SubpageHeader(title, onBack = onBack, subtitle = note ?: stringResource(Res.string.sessions_capabilities_detail))
@@ -282,7 +285,7 @@ internal fun CapabilitiesView(
                 CapabilityTab.Tools -> TabList(state.toolsets, empty = stringResource(Res.string.sessions_no_toolsets), onRetry = actions::refresh) { toolsets ->
                     item(key = "note") { Hint(stringResource(Res.string.sessions_toolsets_hint)) }
                     item(key = "toolsets") {
-                        RowCard(toolsets, key = { it.name }) { ToolsetRow(it, onToggle = { on -> actions.setToolsetEnabled(it, on) }) }
+                        RowCard(toolsets, key = { it.name }) { ToolsetRow(it, onToggle = { on -> actions.setToolsetEnabled(it, on) }, onSetup = onToolsetSetup?.let { open -> { open(it) } }) }
                     }
                 }
                 CapabilityTab.Mcp -> TabList(
@@ -410,7 +413,7 @@ private fun SkillRow(skill: Skill, removing: Boolean, onToggle: (Boolean) -> Uni
 }
 
 @Composable
-private fun ToolsetRow(toolset: Toolset, onToggle: (Boolean) -> Unit) {
+private fun ToolsetRow(toolset: Toolset, onToggle: (Boolean) -> Unit, onSetup: (() -> Unit)? = null) {
     SwitchRow(
         title = toolset.label,
         detail = toolset.description.ifBlank { null },
@@ -421,6 +424,7 @@ private fun ToolsetRow(toolset: Toolset, onToggle: (Boolean) -> Unit) {
         },
         checked = toolset.enabled,
         onToggle = onToggle,
+        lock = onSetup?.let { open -> { dev.hermeskotlin.ui.skilltools.ToolsetSetupButton(toolset.label, needsSetup = !toolset.configured, onClick = open) } },
     )
 }
 
