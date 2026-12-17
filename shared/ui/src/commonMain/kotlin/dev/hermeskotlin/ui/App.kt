@@ -1176,6 +1176,7 @@ private fun Home(
     val chatTerminal = dev.hermeskotlin.ui.terminal.rememberTerminalPanel()
     val recentAudio = dev.hermeskotlin.ui.voice.rememberRecentAudioPanel()
     val toolsQuick = dev.hermeskotlin.ui.skilltools.rememberToolsQuickPanel()
+    val chatPersonality = dev.hermeskotlin.ui.memorybots.rememberChatPersonalityPanel()
     ChatMenu(
         visible = menuOpen && openSessionId != null,
         anchor = menuAnchor.takeIf { isDesktop },
@@ -1205,6 +1206,7 @@ private fun Home(
                 chatState.workingFolder ?: route.target.cwd, dismiss,
             )
             dev.hermeskotlin.ui.skilltools.ToolsQuickMenuAction(toolsQuick, dismiss)
+            dev.hermeskotlin.ui.memorybots.ChatPersonalityMenuAction(chatPersonality, dismiss)
         },
         onFind = { findRequest = FindRequest(openSessionId) },
     )
@@ -1212,6 +1214,7 @@ private fun Home(
     dev.hermeskotlin.ui.livenotes.LiveNotesOverlay(liveNotes, route.target.gateway.gatewayUrl, route.target.profile)
     dev.hermeskotlin.ui.voice.RecentAudioOverlay(recentAudio, route.target.gateway.gatewayUrl, route.target.profile) { id, title -> app.openSession(id, title) }
     dev.hermeskotlin.ui.skilltools.ToolsQuickOverlay(toolsQuick, route.target.gateway.gatewayUrl, route.target.profile)
+    dev.hermeskotlin.ui.memorybots.ChatPersonalityOverlay(chatPersonality, route.target.gateway.gatewayUrl, route.target.profile, chat::runGatewayCommand)
     StartOverDialog(startOver, onDismiss = { startOver = null }) { bot ->
         bots.startFresh(bot) { id -> app.openBotChat(bot, id) }
     }
@@ -1249,6 +1252,7 @@ private fun Home(
             onConfig = { configOpen = true },
             picture = target.bot?.let { edited -> faces.picture(live ?: edited) },
             keysEnabled = !pickingModel && modelPicker.confirm == null && !capabilitiesOpen && !configOpen && !settingsOpen && pluginUrl == null,
+            onImported = { editing = null; bots.refresh() },
         )
         live?.let { bot ->
             ModelSheet(
