@@ -985,6 +985,8 @@ internal fun SettingsView(
                     LiveCallSettings(settings, onUpdate, callControls = liveCallControlsAvailable(), watch = !isDesktop)
                     VoiceListeningSettings(settings, onUpdate)
                     VoiceAudioSettings(settings, onUpdate)
+                    // Bedside mode: Port2ConnectLayoutSettings.kt.
+                    BedsideSettingsRows(settings, onUpdate)
                 }
 
                 if (isDesktop) Section(stringResource(Res.string.settings_section_desktop)) {
@@ -1140,6 +1142,8 @@ internal fun SettingsView(
                             onPushTest,
                         )
                     }
+                    // Scheduled-job results from local alarms: Port2ConnectLayoutSettings.kt.
+                    CronAlarmSettingsRow(settings, onUpdate)
                 }
 
                 // Both are the phone's own: its tools and its lock.
@@ -1241,6 +1245,8 @@ internal fun SettingsView(
                     ActionRow(stringResource(Res.string.common_check_connection), Lucide.Activity, onCheckConnection)
                     Divider()
                     ActionRow(stringResource(Res.string.settings_switch_gateway), Lucide.ArrowLeftRight, onOpenGateways)
+                    // A setup QR code for another device (ConnectPairSettings.kt).
+                    ConnectPairRow(gateway)
                     Divider()
                     ActionRow(stringResource(Res.string.settings_sign_out), Lucide.LogOut, onSignOut)
                 }

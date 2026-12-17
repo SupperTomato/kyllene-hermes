@@ -3567,6 +3567,15 @@ class ChatSession(
     }
 
     /**
+     * Reads the stored transcript again, when nothing runs here: a turn another Hermes process ran on this chat
+     * (ElsewhereTurns) wrote to it, and this gateway's socket heard none of it.
+     */
+    fun reloadStoredHistory() {
+        if (_state.value.running || _state.value.storedSessionId == null) return
+        scope.launch { loadHistory() }
+    }
+
+    /**
      * Catches the open chat up with the gateway after the app was away. A backgrounded phone misses live
      * events, and a socket that never reported a drop leaves the connection on Connected: no attach fires
      * on the way back, so the transcript stays short until an unrelated event arrives. A chat nothing has

@@ -14,6 +14,12 @@ import dev.hermeskotlin.core.gateway.InvalidGatewayUrlException
 import dev.hermeskotlin.core.gateway.ProbeResult
 import dev.hermeskotlin.core.gateway.accessHostKey
 import dev.hermeskotlin.core.gateway.clientCertAliasFor
+import dev.hermeskotlin.core.gateway.ConnectLink
+import dev.hermeskotlin.core.gateway.ConnectLinkInbox
+import dev.hermeskotlin.core.gateway.LanGateway
+import dev.hermeskotlin.core.gateway.LanGatewaySearch
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import org.koin.mp.KoinPlatform
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -63,6 +69,53 @@ class ConnectViewModel(
 
     private var probeJob: Job? = null
     private var lookupJob: Job? = null
+
+    private val _fromLink = MutableStateFlow<ConnectLink?>(null)
+
+    /** The setup link (a scanned QR code, a link opened from the camera) the address came from, while it's unchanged. */
+    val fromLink: StateFlow<ConnectLink?> = _fromLink.asStateFlow()
+
+    private val _lan = MutableStateFlow<LanSearchUi>(LanSearchUi.Idle)
+
+    /** The "Search this network" button's search and what it found. */
+    val lan: StateFlow<LanSearchUi> = _lan.asStateFlow()
+
+    /** Searches the local network with the app's client; none in a preview. */
+    private val lanSearch: LanGatewaySearch? =
+        runCatching { KoinPlatform.getKoinOrNull()?.getOrNull<LanGatewaySearch>() }.getOrNull()
+
+    /** The address the app put in itself (a link, a pick), which [onUrlEdited] doesn't take for typing. */
+    private var placed: String? = null
+
+    /** Fills the address from [link] and tests it; its session token waits for the gateway's sign-in, which asks first. */
+    fun applyLink(link: ConnectLink) {
+        ConnectLinkInbox.holdToken(link)
+        _fromLink.value = link
+        place(link.url)
+    }
+
+    /** What a QR code held: a setup link, or a gateway's address on its own. */
+    fun scanned(text: String) {
+        ConnectLink.parse(text)?.let(::applyLink)
+    }
+
+    fun searchLan() {
+        val search = lanSearch ?: return
+        if (_lan.value == LanSearchUi.Searching) return
+        _lan.value = LanSearchUi.Searching
+        viewModelScope.launch { _lan.value = LanSearchUi.Found(search.search()) }
+    }
+
+    fun pickLan(gateway: LanGateway) {
+        _fromLink.value = null
+        place(gateway.url)
+    }
+
+    private fun place(address: String) {
+        placed = address
+        url.setTextAndPlaceCursorAtEnd(address)
+        testConnection()
+    }
 
     /** The last certificate pick being stored; the probe waits for it so it presents what was just picked. */
     private var certJob: Job? = null
@@ -141,10 +194,28 @@ class ConnectViewModel(
 
     /** Typing invalidates the previous result, and looks up what the new address already has picked or saved. */
     fun onUrlEdited() {
+        val typed = url.text.toString()
+        // A setup link pasted into the address field fills it as a scanned one does.
+        val scheme = typed.trim().substringBefore("://").lowercase()
+        if (scheme == dev.hermeskotlin.core.gateway.CONNECT_LINK_SCHEME || scheme == dev.hermeskotlin.core.gateway.CONNECT_LINK_DESKTOP_SCHEME) {
+            ConnectLink.parse(typed)?.let { return applyLink(it) }
+        }
+        if (_fromLink.value != null && _fromLink.value?.url != typed) _fromLink.value = null
+        if (placed != null && placed == typed) {
+            // The app's own fill, already being tested: only look up what the address has saved.
+            placed = null
+            lookUp()
+            return
+        }
+        placed = null
         if (_state.value.testing || _state.value.result != null || _state.value.urlError != null || _state.value.accessError != null) {
             probeJob?.cancel()
             _state.value = ConnectUiState()
         }
+        lookUp()
+    }
+
+    private fun lookUp() {
         val host = GatewayUrl.parseOrNull(url.text.toString())?.host
         lookupJob?.cancel()
         lookupJob = viewModelScope.launch {

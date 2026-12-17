@@ -90,6 +90,9 @@ internal fun ChatMenu(
     val media = rememberMediaActions()
     val scope = rememberCoroutineScope()
     var exported by remember { mutableStateOf<SaveOutcome?>(null) }
+    // The chat's folder and Done mark, kept on this device (ChatListLens.kt).
+    val chatLens = viewModel.listedGatewayUrl?.let { rememberChatListLens(it) }
+    var folderPick by remember { mutableStateOf<String?>(null) }
     // A phone shares the export instead, so it has nothing to say here.
     if (isDesktop) ExportedToast(exported, onDismiss = { exported = null })
 
@@ -120,8 +123,12 @@ internal fun ChatMenu(
         onControl = onControl?.let { open -> { _: SessionSummary -> open() } },
         onStartFresh = onStartFresh?.let { start -> { _: SessionSummary -> start() } }
             ?: thread?.let { t -> { _: SessionSummary -> freshThread = t } },
-        extraActions = extraActions,
+        extraActions = { dismiss ->
+            extraActions?.invoke(dismiss)
+            if (!botChat) ChatFolderActions(chatLens, sessionId, dismiss) { folderPick = it }
+        },
     )
+    ChatFolderPickerSheet(chatLens, folderPick, title, onDismiss = { folderPick = null })
     StartThreadFreshDialog(freshThread, onDismiss = { freshThread = null }) { t ->
         viewModel.startFresh(t) { fresh -> onOpenChat(fresh.sessionId, fresh.title) }
     }

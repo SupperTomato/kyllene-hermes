@@ -217,6 +217,8 @@ fun App(
                     } else {
                         AdaptiveWindow(compactCover = settings.compactCoverScreen) { Routes() }
                         PhoneQuestionDialog(phoneQuestion)
+                        // Bedside mode over everything while it's open (bedside/BedsideMode.kt).
+                        dev.hermeskotlin.ui.bedside.BedsideOverlay(settings)
                     }
                 }
             }

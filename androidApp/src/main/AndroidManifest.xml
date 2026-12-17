@@ -171,6 +171,10 @@
                 <data android:host="voice-chat" />
                 <data android:host="session" />
                 <data android:host="bot" />
+                <!-- hermes://connect?url=…: a gateway's setup link, as its setup QR code carries it. -->
+                <data android:host="connect" />
+                <!-- hermes://bedside: bedside mode, for a shortcut on the home screen. -->
+                <data android:host="bedside" />
             </intent-filter>
             <!--
                 The browser sign-in ends at <applicationId>:/signed-in (LoopbackHttpReceiver): it closes the browser
@@ -350,6 +354,11 @@
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
             </intent-filter>
         </activity-alias>
+
+        <!-- A scheduled job's local alarm (Settings › Notifications › Scheduled jobs without push). -->
+        <receiver
+            android:name=".notify.CronAlarmReceiver"
+            android:exported="false" />
 
         <!-- Wakes the app after a reboot or an update, so Notifications anywhere listens again. -->
         <receiver

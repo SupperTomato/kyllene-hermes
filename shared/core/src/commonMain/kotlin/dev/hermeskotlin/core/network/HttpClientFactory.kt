@@ -1,6 +1,8 @@
 package dev.hermeskotlin.core.network
 
 import dev.hermeskotlin.core.auth.NativeTokens
+import dev.hermeskotlin.core.auth.SessionTokens
+import dev.hermeskotlin.core.auth.hermesSessionToken
 import dev.hermeskotlin.core.auth.nativeBearer
 import dev.hermeskotlin.core.gateway.AccessTokens
 import dev.hermeskotlin.core.gateway.cloudflareAccess
@@ -32,6 +34,8 @@ fun createHttpClient(
     cookies: CookiesStorage? = null,
     access: AccessTokens? = null,
     bearer: NativeTokens? = null,
+    /** Deployment session tokens, each sent to its own gateway in `X-Hermes-Session-Token`. */
+    sessionTokens: SessionTokens? = null,
 ): HttpClient {
     val config: HttpClientConfig<*>.() -> Unit = {
         expectSuccess = false
@@ -46,6 +50,7 @@ fun createHttpClient(
         if (cookies != null) install(HttpCookies) { storage = cookies }
         if (access != null) install(cloudflareAccess(access))
         if (bearer != null) install(nativeBearer(bearer))
+        if (sessionTokens != null) install(hermesSessionToken(sessionTokens))
     }
     return if (engine != null) HttpClient(engine, config) else HttpClient(config)
 }

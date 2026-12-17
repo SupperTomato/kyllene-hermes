@@ -2,6 +2,7 @@ package dev.hermeskotlin.ui.signin
 
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.hermeskotlin.core.auth.AuthApi
@@ -18,7 +19,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** The ways in the gateway offers. Until its status answers, the password form shows, as before browser sign-in. */
-data class SignInMethods(val password: Boolean = true, val browser: Boolean = false)
+data class SignInMethods(
+    val password: Boolean = true,
+    val browser: Boolean = false,
+    /** The gateway takes its deployment session token (`session-token` provider), as Hermes Desktop's token connection. */
+    val sessionToken: Boolean = false,
+)
 
 /** Why a sign-in didn't work; the screen words it. */
 sealed interface SignInError {
@@ -55,6 +61,9 @@ class SignInViewModel(
     val username = TextFieldState()
     val password = TextFieldState()
 
+    /** A deployment session token, for a gateway that signs in with one. */
+    val sessionToken = TextFieldState()
+
     private val _state = MutableStateFlow(SignInUiState())
     val state: StateFlow<SignInUiState> = _state.asStateFlow()
 
@@ -80,13 +89,19 @@ class SignInViewModel(
             browserJob = null
             _state.value = SignInUiState(batteryRestricted = _state.value.batteryRestricted)
         }
+        // A setup link that carried the gateway's session token: it waits in the token field for a tap.
+        dev.hermeskotlin.core.gateway.ConnectLinkInbox.takeToken(gateway.url)?.let { sessionToken.setTextAndPlaceCursorAtEnd(it) }
         if (methodsKnown) return
         viewModelScope.launch {
             val status = (probe.probe(gateway.gatewayUrl) as? ProbeResult.Reachable)?.status
             if (loadedUrl != gateway.url) return@launch
-            methodsKnown = status != null && (status.supportsPasswordLogin || status.supportsNativeSignIn)
+            methodsKnown = status != null && (status.supportsPasswordLogin || status.supportsNativeSignIn || status.supportsSessionToken)
             val methods = if (status == null || !methodsKnown) SignInMethods(password = true, browser = true)
-            else SignInMethods(password = status.supportsPasswordLogin, browser = status.supportsNativeSignIn)
+            else SignInMethods(
+                password = status.supportsPasswordLogin,
+                browser = status.supportsNativeSignIn,
+                sessionToken = status.supportsSessionToken,
+            )
             _state.update { it.copy(methods = methods) }
         }
     }
@@ -105,6 +120,22 @@ class SignInViewModel(
             val result = auth.signIn(gateway.gatewayUrl, gateway.provider, user, pass)
             if (result is ApiResult.Success) password.clearText()
             finish(gateway, result, wrongCredentials = SignInError.WrongCredentials)
+        }
+    }
+
+    /** Signs in with the deployment session token typed (or handed over by a setup link) into [sessionToken]. */
+    fun signInWithSessionToken(gateway: SavedGateway) {
+        val token = sessionToken.text.toString().trim()
+        if (token.isEmpty()) {
+            _state.update { it.copy(error = SignInError.MissingFields) }
+            return
+        }
+        if (_state.value.signingIn) return
+        _state.update { it.copy(signingIn = true, error = null) }
+        viewModelScope.launch {
+            val result = auth.signInWithSessionToken(gateway.gatewayUrl, token)
+            if (result is ApiResult.Success) sessionToken.clearText()
+            finish(gateway, result, wrongCredentials = SignInError.Rejected)
         }
     }
 

@@ -358,6 +358,11 @@ fun main(args: Array<String>) {
             }
             if (handleQuickEntryLink(link) { quickOpen = true; quickRaise++ }) return
             show()
+            // herald://connect?url=…: a gateway's setup link, for the connect screen (ConnectLink.kt).
+            if (link.startsWith("herald://connect", ignoreCase = true)) {
+                dev.hermeskotlin.core.gateway.ConnectLink.parse(link)?.let(dev.hermeskotlin.core.gateway.ConnectLinkInbox::offer)
+                return
+            }
             AppLink.parse(link)?.let(links::follow)
         }
 

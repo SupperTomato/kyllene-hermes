@@ -30,6 +30,8 @@ kotlin {
     sourceSets {
         // What Android and the desktop share: the selection menu, which reaches into Compose by JVM reflection.
         val jvmShared by creating { dependsOn(commonMain.get()) }
+        // Setup QR codes for another device to scan (ConnectQr.kt).
+        jvmShared.dependencies { implementation(libs.zxing.core) }
         androidMain.get().dependsOn(jvmShared)
         jvmMain.get().dependsOn(jvmShared)
         commonMain.dependencies {
