@@ -133,4 +133,9 @@
     <string name="port2_commands_running">Fut</string>
     <string name="port2_commands_exit">Kilépési kód: %1$d</string>
     <string name="port2_commands_failed_plain">Sikertelen</string>
+    <!-- Prompt navigator rail -->
+    <string name="port2_prompt_rail">A csevegés üzenetei</string>
+    <string name="port2_prompt_rail_older">Korábbi üzenetek betöltése</string>
+    <string name="port2_settings_prompt_rail">Üzenetsáv</string>
+    <string name="port2_settings_prompt_rail_detail">Hosszú csevegés mellett, ha az ablakban van hely, minden üzenetedhez egy jel: vidd fölé vagy nyomd meg a megtekintéshez, engedd el az ugráshoz.</string>
 </resources>

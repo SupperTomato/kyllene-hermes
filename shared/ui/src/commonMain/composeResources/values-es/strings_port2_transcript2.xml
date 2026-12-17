@@ -133,4 +133,9 @@
     <string name="port2_commands_running">En curso</string>
     <string name="port2_commands_exit">Salida %1$d</string>
     <string name="port2_commands_failed_plain">Falló</string>
+    <!-- Prompt navigator rail -->
+    <string name="port2_prompt_rail">Mensajes de este chat</string>
+    <string name="port2_prompt_rail_older">Cargar mensajes anteriores</string>
+    <string name="port2_settings_prompt_rail">Barra de mensajes</string>
+    <string name="port2_settings_prompt_rail_detail">Junto a un chat largo, si la ventana tiene espacio, una marca por cada mensaje tuyo: pasa el puntero o pulsa para verlo y suelta para ir.</string>
 </resources>

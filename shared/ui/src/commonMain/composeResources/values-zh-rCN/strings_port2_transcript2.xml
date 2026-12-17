@@ -117,4 +117,9 @@
     <string name="port2_commands_running">运行中</string>
     <string name="port2_commands_exit">退出码 %1$d</string>
     <string name="port2_commands_failed_plain">失败</string>
+    <!-- Prompt navigator rail -->
+    <string name="port2_prompt_rail">此对话中的提问</string>
+    <string name="port2_prompt_rail_older">加载更早的提问</string>
+    <string name="port2_settings_prompt_rail">提问导航条</string>
+    <string name="port2_settings_prompt_rail_detail">在长对话旁（窗口有空间时）为你的每条提问显示一个刻度：悬停或按住可预览，松开即跳转。</string>
 </resources>

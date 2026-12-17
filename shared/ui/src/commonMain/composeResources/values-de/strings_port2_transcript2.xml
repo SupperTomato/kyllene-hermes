@@ -133,4 +133,9 @@
     <string name="port2_commands_running">Läuft</string>
     <string name="port2_commands_exit">Exit-Code %1$d</string>
     <string name="port2_commands_failed_plain">Fehlgeschlagen</string>
+    <!-- Prompt navigator rail -->
+    <string name="port2_prompt_rail">Prompts in diesem Chat</string>
+    <string name="port2_prompt_rail_older">Frühere Prompts laden</string>
+    <string name="port2_settings_prompt_rail">Prompt-Leiste</string>
+    <string name="port2_settings_prompt_rail_detail">Neben einem langen Chat, wo das Fenster Platz hat, ein Strich je Prompt: zeigen oder drücken zum Ansehen, loslassen zum Springen.</string>
 </resources>

@@ -2945,6 +2945,15 @@ private fun Messages(
                     }
                 },
         )
+        // Where there's room beside the reading column: a tick per prompt to jump to (PromptNavigatorRail.kt).
+        if (LocalAppSettings.current.promptNavigatorRail && maxWidth >= READING_WIDTH + 64.dp) {
+            PromptNavigatorRail(
+                messages, listState,
+                Modifier.align(Alignment.TopEnd).fillMaxHeight().padding(top = windowControlsHeight() + 12.dp, bottom = bottomInset + 12.dp, end = 16.dp),
+                onJump = { pinned = false; readerNavigated = true; collapse.navigated() },
+                onLoadOlder = actions::loadOlder.takeIf { olderMessages && !loadingOlder },
+            )
+        }
         val reduceMotion = !isDesktop && scope.coroutineContext[MotionDurationScale]?.scaleFactor == 0f
         AnimatedVisibility(
             // The floating Close takes the same spot while it shows.

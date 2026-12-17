@@ -442,6 +442,9 @@ data class AppSettings(
     val longSectionsInDetails: Boolean = true,
     /** The chat's top bar has a switch for Hermes's approval mode (Manual, Smart, Off). */
     val approvalModeButton: Boolean = true,
+    /** Beside a long chat, where there's room by the reading column, a rail with a tick per prompt to jump to. */
+    @DeviceLocal
+    val promptNavigatorRail: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

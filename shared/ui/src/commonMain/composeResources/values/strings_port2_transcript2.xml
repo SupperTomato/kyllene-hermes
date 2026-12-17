@@ -133,4 +133,9 @@
     <string name="port2_commands_running">Running</string>
     <string name="port2_commands_exit">Exit %1$d</string>
     <string name="port2_commands_failed_plain">Failed</string>
+    <!-- Prompt navigator rail -->
+    <string name="port2_prompt_rail">Prompts in this chat</string>
+    <string name="port2_prompt_rail_older">Load earlier prompts</string>
+    <string name="port2_settings_prompt_rail">Prompt rail</string>
+    <string name="port2_settings_prompt_rail_detail">Beside a long chat, where the window has room, a tick for each of your prompts: hover or press to see it, let go to jump there.</string>
 </resources>

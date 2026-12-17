@@ -133,4 +133,9 @@
     <string name="port2_commands_running">En cours</string>
     <string name="port2_commands_exit">Code de sortie %1$d</string>
     <string name="port2_commands_failed_plain">Échec</string>
+    <!-- Prompt navigator rail -->
+    <string name="port2_prompt_rail">Messages de cette discussion</string>
+    <string name="port2_prompt_rail_older">Charger les messages précédents</string>
+    <string name="port2_settings_prompt_rail">Barre des messages</string>
+    <string name="port2_settings_prompt_rail_detail">À côté d’une longue discussion, si la fenêtre a la place, un trait par message envoyé : survole ou appuie pour le voir, relâche pour y aller.</string>
 </resources>
