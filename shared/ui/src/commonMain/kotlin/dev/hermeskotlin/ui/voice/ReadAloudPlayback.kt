@@ -218,8 +218,12 @@ class ReadAloudPlayback internal constructor(
         startSpeed: Float,
         onError: (String) -> Unit,
         onDevice: (suspend (rest: String, why: String) -> Boolean)?,
+        /** Which pieces the phone's voice reads instead (ones in a language the gateway's voice can't speak). */
+        route: ReadAloudRoute? = null,
     ): Boolean = coroutineScope {
-        val timeline = ReadAloudTimeline(readAloudPieces(text))
+        val routed = route?.pieces(text) ?: readAloudPieces(text).map { it to false }
+        val onPhone = routed.map { it.second }
+        val timeline = ReadAloudTimeline(routed.map { it.first })
         if (timeline.pieces.isEmpty()) return@coroutineScope true
         while (jumps.tryReceive().isSuccess) Unit
         speed = startSpeed
@@ -241,6 +245,15 @@ class ReadAloudPlayback internal constructor(
         var startAt = 0L
         try {
             while (i < timeline.pieces.size) {
+                if (onPhone[i] && onDevice != null) {
+                    // In a language the gateway's voice can't speak: the phone's voice for it says it.
+                    publish(timeline, i, null)
+                    playing.value = true
+                    val said = try { onDevice(timeline.pieces[i], "") } finally { playing.value = false }
+                    if (!said) onError(getString(Res.string.voice_error_voice_reply))
+                    i++
+                    continue
+                }
                 val result = make(i).await()
                 if (result !is ApiResult.Success) {
                     val why = result.errorMessage ?: getString(Res.string.voice_error_voice_reply)
@@ -251,7 +264,7 @@ class ReadAloudPlayback internal constructor(
                     return@coroutineScope whole
                 }
                 // The next piece is made while this one plays; pieces further on, only when they're near.
-                if (i + 1 < timeline.pieces.size) make(i + 1)
+                if (i + 1 < timeline.pieces.size && !onPhone[i + 1]) make(i + 1)
                 made.keys.filter { it < i - 1 || it > i + 1 }.forEach { made.remove(it)?.cancel() }
                 if (startAt > 0) clips?.startNextClipAt(startAt)
                 startAt = 0
@@ -334,8 +347,36 @@ class ReadAloudPlayback internal constructor(
     }
 }
 
+/** Cuts a reply into its pieces, each with whether the phone's own voice reads it rather than the gateway's. */
+fun interface ReadAloudRoute {
+    fun pieces(text: String): List<Pair<String, Boolean>>
+}
+
+/**
+ * The route for a gateway voice that speaks only [spoken] languages: each run of sentences in another language goes to
+ * the phone's voice; the rest is cut as usual. [preferred] are the phone's languages, for telling them apart.
+ */
+internal fun readAloudRouteFor(preferred: List<String>, speaks: (String?) -> Boolean): ReadAloudRoute = ReadAloudRoute { text ->
+    val runs = mutableListOf<Pair<StringBuilder, Boolean>>()
+    for (phrase in dev.hermeskotlin.wearlink.planSpokenPhrases(text, preferred, dev.hermeskotlin.wearlink.SpokenLanguageMode.Sentence)) {
+        val phone = !speaks(phrase.language)
+        if (runs.isNotEmpty() && runs.last().second == phone) {
+            val run = runs.last().first
+            // Chinese and Japanese sentences follow one another without a space.
+            if (run.isNotEmpty() && run.last() !in WIDE_STOPS) run.append(' ')
+            run.append(phrase.text)
+        } else {
+            runs += StringBuilder(phrase.text) to phone
+        }
+    }
+    runs.flatMap { (run, phone) -> readAloudPieces(run.toString()).map { it to phone } }
+}
+
 /**
  * A reply cut for Read aloud: [speechChunks]' pieces, the first one short so it starts soon, the rest growing more
  * slowly than a voice chat's so a jump back has a piece near where it wants to be.
  */
 internal fun readAloudPieces(text: String): List<String> = speechChunks(text, maxChars = 600, firstChars = 160, growth = 2.0)
+
+/** Sentence ends after which no space is written. */
+private const val WIDE_STOPS = "。！？；…"

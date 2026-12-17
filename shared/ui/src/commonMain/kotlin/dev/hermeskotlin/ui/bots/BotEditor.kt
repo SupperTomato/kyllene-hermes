@@ -497,6 +497,8 @@ fun BotEditor(
                                     stringResource(Res.string.bots_config_detail, bot.label),
                                     onClick = onConfig,
                                 )
+                                // Its voices: Hermes's with samples, and the phone's (VoiceOutput3BotVoices.kt).
+                                VoiceOutput3BotVoiceRows(bot.name, bot.label)
                             }
                         }
                     }

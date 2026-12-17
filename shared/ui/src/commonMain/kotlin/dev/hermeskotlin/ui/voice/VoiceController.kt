@@ -1875,6 +1875,8 @@ class VoiceController(
                 // it can be moved in and sped up; what the gateway can't voice, the phone's own voice says.
                 val device = (player as? DeviceSpeech)?.takeIf { options.deviceSpeech }
                 val speed = listening.prefs.voiceOutput3.readAloudSpeed
+                // Parts in a language the gateway's voice can't speak go to the phone's voice (VoiceOutput3Speech.kt).
+                val route = voiceOutput3ReadAloudRoute(listening.prefs, device, gateway, profile)
                 whole = readAloudPlayer.read(
                     key, text, gateway, profile, keptAs, speed,
                     onError = { if (error == null) error = it },
@@ -1888,6 +1890,7 @@ class VoiceController(
                             }
                         }
                     },
+                    route = route,
                 )
             } finally {
                 // Heard, or stopped on purpose: no Replay. Broken off (an error, another reading, the app closed): kept.

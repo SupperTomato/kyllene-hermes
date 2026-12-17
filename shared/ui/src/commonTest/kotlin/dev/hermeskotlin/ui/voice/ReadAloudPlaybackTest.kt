@@ -70,8 +70,8 @@ class ReadAloudPlaybackTest {
         assertEquals(2, t.lineAt(1, 0))
         assertEquals(3, t.lineAt(1, 4_000))
         assertEquals(4, t.lineAt(1, 8_900))
-        // A line on from "Three.": "Four." in the same piece, a third of the way in by characters.
-        assertEquals(ReadAloudTarget.InClip(3_000), t.resolve(ReadAloudJump.Line(1), 1, ClipPosition(100, 9_000)))
+        // A line on from "Three.": "Four." in the same piece, 6 of its 16 characters in.
+        assertEquals(ReadAloudTarget.InClip(3_375), t.resolve(ReadAloudJump.Line(1), 1, ClipPosition(100, 9_000)))
         assertIs<ReadAloudTarget.Piece>(t.resolve(ReadAloudJump.Line(-1), 1, ClipPosition(100, 9_000)))
     }
 
