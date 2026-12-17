@@ -3,4 +3,9 @@
     <!-- Chat transcript and composer additions (ported features). -->
     <!-- Reply to a reply -->
     <string name="chat_reply">Antworten</string>
+    <!-- A silent routine folded into one row with its tools -->
+    <plurals name="chat_silent_routine_tools">
+        <item quantity="one">Routine „%1$s“ lief · Kein Alarm · %2$d Werkzeug</item>
+        <item quantity="other">Routine „%1$s“ lief · Kein Alarm · %2$d Werkzeuge</item>
+    </plurals>
 </resources>

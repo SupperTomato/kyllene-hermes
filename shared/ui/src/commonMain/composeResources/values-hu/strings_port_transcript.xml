@@ -3,4 +3,9 @@
     <!-- Chat transcript and composer additions (ported features). -->
     <!-- Reply to a reply -->
     <string name="chat_reply">Válasz</string>
+    <!-- A silent routine folded into one row with its tools -->
+    <plurals name="chat_silent_routine_tools">
+        <item quantity="one">Lefutott a(z) „%1$s” rutin · Nincs riasztás · %2$d eszköz</item>
+        <item quantity="other">Lefutott a(z) „%1$s” rutin · Nincs riasztás · %2$d eszköz</item>
+    </plurals>
 </resources>
