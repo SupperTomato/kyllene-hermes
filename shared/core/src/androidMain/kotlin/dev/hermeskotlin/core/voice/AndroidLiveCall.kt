@@ -57,7 +57,7 @@ class AndroidLiveCall(context: Context) : LiveCall {
     } else null
     override val audioOutput: LiveAudioOutput? get() = communicationOutput.takeIf { headphones.output != VoiceHeadsetRouting.LiveOutput.Earphones }
     /** Headphones first, and a hang-up when they go ([LiveHeadphoneRoute]). */
-    private val headphones = LiveHeadphoneRoute(context)
+    private val headphones = LiveHeadphoneRoute(context) { types -> types.any { it in HEADSETS } }
 
     /** What the call played through went away: it hangs up, silent, rather than going on from the speaker. */
     private fun outputLost() {
@@ -244,7 +244,7 @@ class AndroidLiveCall(context: Context) : LiveCall {
         audioManager.mode = previousMode
     }
 
-    private companion object {
+    internal companion object {
         const val ICE_GATHER_MS = 10_000L
         const val SPEAKING_LEVEL = 0.02
         const val SPEAKING_HANGOVER_MS = 400L

@@ -24,7 +24,11 @@ import dev.hermeskotlin.core.voice.VoiceHeadsetRouting.LiveOutput
  * listens. Once routed to earphones or a headset, losing them ([onLost], on the main thread) hangs the call up rather
  * than letting Android move it to the speaker.
  */
-class LiveHeadphoneRoute(context: Context) {
+class LiveHeadphoneRoute(
+    context: Context,
+    /** Whether any of these communication device types is one the call routes to as a headset (the live call's own list). */
+    private val isCallHeadset: (List<Int>) -> Boolean = { types -> types.any { it in VoiceHeadsetPorts.HEADSETS_WITH_MIC } },
+) {
     private val appContext = context.applicationContext
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private var lost: (() -> Unit)? = null
@@ -49,7 +53,9 @@ class LiveHeadphoneRoute(context: Context) {
      */
     fun route(onLost: () -> Unit): LiveOutput {
         lost = onLost
-        val to = VoiceHeadsetRouting.liveOutput(VoiceHeadsetPorts.callHeadset(audioManager) != null, VoiceHeadsetPorts.of(audioManager))
+        // Before Android 12 there's no communication device to read: the call routes as it always has.
+        if (android.os.Build.VERSION.SDK_INT < 31) return LiveOutput.Speaker.also { output = it }
+        val to = VoiceHeadsetRouting.liveOutput(callHeadset(), VoiceHeadsetPorts.of(audioManager))
         output = to
         if (to != LiveOutput.Speaker) {
             runCatching { audioManager.registerAudioDeviceCallback(watch, Handler(Looper.getMainLooper())) }
@@ -77,8 +83,12 @@ class LiveHeadphoneRoute(context: Context) {
 
     private fun check() {
         val was = output ?: return
-        if (VoiceHeadsetRouting.liveLost(was, VoiceHeadsetPorts.callHeadset(audioManager) != null, VoiceHeadsetPorts.of(audioManager))) lose()
+        if (VoiceHeadsetRouting.liveLost(was, callHeadset(), VoiceHeadsetPorts.of(audioManager))) lose()
     }
+
+    /** A headset, hearing aid or the like the call can route to as its communication device (Android 12+). */
+    private fun callHeadset(): Boolean = android.os.Build.VERSION.SDK_INT >= 31 &&
+        isCallHeadset(runCatching { audioManager.availableCommunicationDevices.map { it.type } }.getOrDefault(emptyList()))
 
     private fun lose() {
         val then = lost ?: return
