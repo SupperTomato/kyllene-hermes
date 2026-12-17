@@ -150,6 +150,8 @@ internal fun LiveNotesPage(
                 problem = when {
                     noGateway -> stringResource(Res.string.port2_live_notes_no_gateway)
                     micDenied -> stringResource(Res.string.port2_live_notes_problem_microphone)
+                    // A voice chat has the microphone: Live notes carries on after it (FU-1).
+                    state.pausedForCall -> stringResource(Res.string.lc3_notes_paused)
                     else -> state.problem?.let { liveNotesProblemText(it) }
                 },
                 tab = tab,

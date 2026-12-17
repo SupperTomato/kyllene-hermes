@@ -136,6 +136,8 @@ data class VoiceChatState(
     val canRepeat: Boolean = false,
     /** The mood the last reply gives the orb (Settings › Voice › Mood tags); null for none. */
     val mood: dev.hermeskotlin.core.voice.VoiceMood? = null,
+    /** Live calls, round 3: timed captions, standby, tasks, a phone call's pause, the last call's summary (LiveCalls3.kt). */
+    val calls3: LiveCalls3View = LiveCalls3View(),
 )
 
 data class DictationState(
@@ -259,6 +261,9 @@ class VoiceController(
         // A typed message quiets automatic speech, and ends a voice chat where Settings says so.
         val typed = TypedInputs.listen(::onTyped)
         scope.coroutineContext[Job]?.invokeOnCompletion { typed() }
+        // A tap on a live call's standby chip wakes it (LiveCallWakes).
+        val wakes = LiveCallWakes.listen(::wakeLive)
+        scope.coroutineContext[Job]?.invokeOnCompletion { wakes() }
     }
 
     /**
@@ -391,6 +396,10 @@ class VoiceController(
         var windingDown = emptyList<Job>()
         val job = scope.launch(start = CoroutineStart.LAZY) {
             var ringing: Job? = null
+            // A phone call ringing or on pauses this chat until it ends (Settings › Voice; PhoneCallPause).
+            val phoneCalls = launch { LiveCalls3Platform.otherCall.collect { onOtherCall(it && options.pauseForPhoneCalls) } }
+            // Live notes gives this chat the microphone and takes it back when it ends (LiveNotesKeep.kt).
+            dev.hermeskotlin.core.livenotes.LiveNotesMic.claim(this@VoiceController)
             try {
                 // Inside the try, so an End while it waits still puts the panel back. One that hasn't ended by then
                 // is stuck, and no later chat waits on it again.
@@ -420,11 +429,18 @@ class VoiceController(
                     return@launch
                 }
                 ringing?.cancelAndJoin()
+                // Settings › Voice › Check before listening: the gateway, speech-to-text and text-to-speech (VoicePreflight).
+                if (options.preflight && extras.incomingSystemCallId == null && !preflightPassed(gateway, profile)) {
+                    talkOver.cancel()
+                    return@launch
+                }
                 // An answered system call can't carry the chained voice: it's handed to the app, or the chat ends.
                 if (!handOffToChained(extras, talkOver)) return@launch
                 converseChained(session, gateway, profile, pauseMs, opener, talkOver, extras)
             } finally {
                 ringing?.cancel()
+                phoneCalls.cancel()
+                dev.hermeskotlin.core.livenotes.LiveNotesMic.release(this@VoiceController)
 
                 // Also a chat ended before it found its mode (End during the status check). An ending the person
                 // chose needs no explanation; one forced by an error keeps it, and one ended by a chat started on
@@ -438,7 +454,7 @@ class VoiceController(
                     else -> null
                 }
                 if (chatJob == null || chatJob === coroutineContext.job) {
-                    _chat.update { VoiceChatState(error = why ?: it.error.takeUnless { stoppedByUser } ?: endNotice) }
+                    _chat.update { VoiceChatState(error = why ?: it.error.takeUnless { stoppedByUser } ?: endNotice, calls3 = it.calls3.afterChat()) }
                 }
             }
         }
@@ -466,7 +482,7 @@ class VoiceController(
             // Worded only where a notification shows it (Android's call service), not for every keep-alive.
             if (keepAlive.showsNotices) {
                 val startedAt = Clock.System.now().toEpochMilliseconds()
-                val notices = scope.launch { showVoiceCallNotices(chat, session.state, keepAlive, startedAt) }
+                val notices = scope.launch { showVoiceCallNotices(chat, session.state, keepAlive, startedAt) { options.captionsInNotification } }
                 job.invokeOnCompletion { notices.cancel() }
             }
         }
@@ -626,7 +642,11 @@ class VoiceController(
         val call = calls.create() ?: return false
         // Kept under the chat's verified account and session; it opens with that session's earlier calls.
         val setup = liveCallMemory(liveTranscripts?.takeIf { extras.memory }, gateway, session.state.value.storedSessionId, LiveTranscripts.Device.Phone)
-        _chat.value = VoiceChatState(VoicePhase.Connecting, live = true, error = setup.notice, audioOutput = call.audioOutput)
+        val callStartedAt = liveCallNowSeconds()
+        _chat.value = VoiceChatState(
+            VoicePhase.Connecting, live = true, error = setup.notice, audioOutput = call.audioOutput,
+            calls3 = LiveCalls3View(startedAt = callStartedAt, otherCall = _chat.value.calls3.otherCall),
+        )
         var systemCall: LiveSystemCall? = null
         val conversation = LiveConversation(
             call, session, _chat, deviceLock, opener?.liveOpener(),
@@ -648,10 +668,16 @@ class VoiceController(
             redial = gatewayLiveRedial(calls::create, audio, recorder, gateway, profile, setup.recording?.authority, appScope) { next ->
                 if (systemCall != null) next.useSystemAudioRouting() else _chat.update { it.copy(audioOutput = next.audioOutput) }
             },
+            // Round 3 (LiveCalls3.kt): the cap, follow-ups, still-there, standby, parallel tasks, the link's sounds.
+            calls3 = extras.calls3.forCall(),
+            tasks = liveTaskDeskFor(extras.calls3, gateway, profile, liveClock),
+            sounds = ::liveSound,
         )
         liveAppMuted = false
         liveSystemMuted = false
         live = conversation
+        // Music in the gaps and the screen off at the ear, while the call runs (LiveCallSidecars.kt).
+        val sidecars = scope.liveCallSidecars(_chat, extras.calls3, liveClock)
         var error: String? = null
         try {
             systemCall = registerSystemCall(conversation, call, session, opener, extras)
@@ -671,8 +697,12 @@ class VoiceController(
                 }
             }
         } finally {
+            sidecars.cancel()
             systemCall?.close()
             conversation.close()
+            // Its length, cost and why it ended for the panel; its span and (when kept) its words for the chat.
+            val summary = conversation.summary()
+            keepLiveCall(appScope, session, summary, callStartedAt, conversation.spoken(), extras.calls3)
             // A session billed on Nous credits ends with the call.
             releaseLiveSession(audio, appScope, gateway, profile, conversation.answer)
             // A chat started again on this screen meanwhile has its own call and panel; this one leaves them be.
@@ -682,7 +712,10 @@ class VoiceController(
             val unsaved = if (setup.recording?.saved == false) withContext(NonCancellable) { transcriptTailUnsaved() } else null
             if (chatJob == null || chatJob === mine) {
                 endNotice = unsaved
-                _chat.value = VoiceChatState(error = listOfNotNull(error.takeUnless { stoppedByUser }, unsaved).joinToString(" ").ifEmpty { null })
+                _chat.value = VoiceChatState(
+                    error = listOfNotNull(error.takeUnless { stoppedByUser }, unsaved).joinToString(" ").ifEmpty { null },
+                    calls3 = LiveCalls3View(summary = summary),
+                )
             }
         }
         return true
@@ -744,6 +777,50 @@ class VoiceController(
         }
     }
 
+    /** A tap on a live call: one on standby comes back, and a still-there check is answered. */
+    fun wakeLive() {
+        live?.wake()
+    }
+
+    /** What a phone call did to this chat's mute, to put back when it ends ([onOtherCall]). */
+    private var mutedBeforeCall: Boolean? = null
+
+    /**
+     * A phone call rings or is on ([on]), or ended: the chat goes quiet and stops listening until it ends (R3-13-5,
+     * Hermes Live's onOtherCall). A live call is muted and what it has to say waits; a chained chat holds its listens,
+     * as Mute does, and stops what it's saying.
+     */
+    internal fun onOtherCall(on: Boolean) {
+        if (on == _chat.value.calls3.otherCall) return
+        val conversation = live
+        if (on) {
+            mutedBeforeCall = _chat.value.muted
+            conversation?.otherCall(true)
+            if (conversation == null && chained != null) {
+                _chat.update { it.copy(muted = true) }
+                skipSpeech()
+            }
+        } else {
+            conversation?.otherCall(false)
+            if (conversation == null && chained != null) _chat.update { it.copy(muted = mutedBeforeCall ?: false) }
+            mutedBeforeCall = null
+        }
+        _chat.update { it.copy(calls3 = it.calls3.copy(otherCall = on)) }
+    }
+
+    /** The preflight before a chained chat listens; false, with what failed on the panel, when a part doesn't answer. */
+    private suspend fun preflightPassed(gateway: GatewayUrl, profile: String?): Boolean {
+        val failed = voicePreflight(GatewayVoicePreflight(audio, gateway, profile), deviceVoice = options.deviceSpeech) ?: return true
+        val said = voicePreflightText(failed, preflightServer(gateway))
+        _chat.update { it.copy(error = said, calls3 = it.calls3.copy(preflightFailed = said)) }
+        return false
+    }
+
+    /** A live call's short sounds, on the voice's own channel (VoiceCue tones). */
+    private fun liveSound(sound: dev.hermeskotlin.core.voice.LiveCallSound) {
+        scope.launch { playLiveCallTone(player, sound) }
+    }
+
     private fun updateLiveMute(conversation: LiveConversation) {
         val muted = liveAppMuted || liveSystemMuted
         if (_chat.value.muted != muted) conversation.setMuted(muted)
@@ -787,7 +864,7 @@ class VoiceController(
         chatRecognizer?.finish() ?: recorder.finish()
     }
 
-    fun dismissChatError() = _chat.update { it.copy(error = null) }
+    fun dismissChatError() = _chat.update { it.copy(error = null, calls3 = it.calls3.copy(summary = null, preflightFailed = null)) }
 
     /**
      * Push to talk's and Talk's one button (the panel's mic, the earphones', the car's): at Ready it records; recording,

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Live calls, round 3 (live-calls3). -->
+<resources>
+    <string name="lc3_notes_notification_paused">Szünetel, amíg egy hangcsevegés használja a mikrofont</string>
+</resources>

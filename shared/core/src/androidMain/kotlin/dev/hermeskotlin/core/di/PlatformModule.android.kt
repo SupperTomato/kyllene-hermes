@@ -59,6 +59,8 @@ actual val platformModule: Module = module {
     single { dev.hermeskotlin.core.voice.DictationClips(dev.hermeskotlin.core.voice.DictationClipStore({ FileBlobFile(File(File(androidContext().filesDir, "dictation-clips"), "$it.wav")) }, get())) }
     // The voice message being recorded in parts, kept until it's sent or discarded.
     single { dev.hermeskotlin.core.voice.VoiceDraftStore(FileBlobFile(File(androidContext().filesDir, "voice-draft.pcm")), get()) }
+    // Live notes kept on the device until cleared; private storage, out of backups and sync (LiveNotesKeep.kt).
+    single { dev.hermeskotlin.core.livenotes.LiveNotesStore(FileBlobFile(File(androidContext().filesDir, "live-notes.json"))) }
     // The recorder opens the call microphone while the player holds a chained chat's call routing (#408).
     single { ChatAudioRoute() }
     factory<VoiceRecorder> { AndroidVoiceRecorder(route = get(), context = androidContext()) }

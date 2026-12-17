@@ -657,6 +657,8 @@ data class AppSettings(
      */
     @PhoneOnly
     val tailscaleAutoConnect: Boolean = false,
+    /** Live calls, round 3: call cap and cost, follow-ups, tasks, standby, captions, music, phone calls (LiveCalls3Settings.kt). */
+    val liveCalls3: LiveCalls3Settings = LiveCalls3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -77,6 +77,9 @@ internal interface LiveCallGap {
 
     /** Forgets it all and lets go of the microphone. */
     fun cancel()
+
+    /** The microphone's level while it records, 0..1: a call on standby wakes on it. */
+    fun level(): Float = 0f
 }
 
 /** The first new session goes at once; the next ones wait 2, 4, 8 s, for a phone moving between networks. */
@@ -149,25 +152,38 @@ internal class RecorderLiveCallGap(
 ) : LiveCallGap {
     private var job: Job? = null
     private var kept: Recording? = null
+    @kotlin.concurrent.Volatile private var heardLevel = 0f
+
+    override fun level(): Float = if (job?.isActive == true) heardLevel else 0f
 
     override fun begin(scope: CoroutineScope) {
         if (job?.isActive == true) return
+        heardLevel = 0f
+        letGo = false
         job = scope.launch {
-            val heard = try {
-                // Until it's let go: no pause ends it, and nothing said isn't a reason to stop.
-                recorder.record(VoiceActivity(silenceMs = GAP_MAX_MS, idleMs = 0, maxMs = GAP_MAX_MS))
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                // The microphone couldn't record: the call still comes back, and the voice hears words may be lost.
-                null
+            // A stretch with nothing said starts again (a call on standby can wait a long time), until it's let go.
+            for (stretch in 0 until GAP_MAX_STRETCHES) {
+                val heard = try {
+                    // Until it's let go: no pause ends it, and nothing said isn't a reason to stop.
+                    recorder.record(VoiceActivity(silenceMs = GAP_MAX_MS, idleMs = 0, maxMs = GAP_MAX_MS), onLevel = { heardLevel = it })
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    // The microphone couldn't record: the call still comes back, and the voice hears words may be lost.
+                    null
+                }
+                if (heard != null && heard.heardSpeech) kept = heard
+                if (heard == null || heard.heardSpeech || letGo) break
             }
-            if (heard != null && heard.heardSpeech) kept = heard
         }
     }
 
+    /** Told to let go: the stretch being recorded is the last. */
+    @kotlin.concurrent.Volatile private var letGo = false
+
     override suspend fun pause() {
         val recording = job ?: return
+        letGo = true
         recorder.finish()
         // A recorder that hadn't started when it was told to finish would keep the microphone: it's stopped instead.
         if (withTimeoutOrNull(PAUSE_WAIT_MS) { recording.join() } == null) recording.cancel()
@@ -182,6 +198,7 @@ internal class RecorderLiveCallGap(
     }
 
     override fun cancel() {
+        letGo = true
         job?.let {
             recorder.finish()
             it.cancel()
@@ -236,4 +253,6 @@ private const val RECONNECTING = "Connection lost. Reconnecting the call…"
 private const val GAP_QUOTED_CHARS = 1_200
 /** About what the tries can take; older audio past it is kept, the rest not recorded. */
 private const val GAP_MAX_MS = 60_000L
+/** Stretches of [GAP_MAX_MS] a gap or a standby records at most: half an hour. */
+private const val GAP_MAX_STRETCHES = 30
 private const val GAP_TRANSCRIBE_WAIT_MS = 8_000L

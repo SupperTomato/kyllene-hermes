@@ -46,6 +46,12 @@ data class VoiceOptions(
     val headsetCallAudio: Boolean = true,
     /** The wait for a reply is said: a short acknowledgement, then a progress line now and then ([narrateTurn]). */
     val narration: Boolean = false,
+    /** A chained chat checks the gateway, speech-to-text and text-to-speech before it listens (VoicePreflight). */
+    val preflight: Boolean = false,
+    /** A phone call ringing or on pauses the chat until it ends ([VoiceController.onOtherCall]). */
+    val pauseForPhoneCalls: Boolean = false,
+    /** The call's notification shows the line being spoken now. */
+    val captionsInNotification: Boolean = false,
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
@@ -59,6 +65,10 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     backgroundButton = settings.voiceBackgroundButton,
     headsetCallAudio = settings.voiceHeadsetCallAudio,
     narration = settings.voiceNarration,
+    // A call that rings was asked for by the agent: no check holds it up.
+    preflight = phone && settings.liveCalls3.preflight,
+    pauseForPhoneCalls = settings.liveCalls3.pauseForPhoneCalls,
+    captionsInNotification = settings.liveCalls3.captionsInNotification,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */

@@ -25,6 +25,8 @@ data class VoiceCallNotice(
     val muteAction: String = "",
     /** When the chat began (epoch ms): the notification's clock counts from it. */
     val startedAt: Long = 0L,
+    /** The line being spoken now, fitted to one line, in place of [line] while someone speaks; null for none (R3-4-2). */
+    val caption: String? = null,
 )
 
 /**

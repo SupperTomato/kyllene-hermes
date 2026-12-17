@@ -17,8 +17,12 @@ import dev.hermeskotlin.android.HeraldActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.livenotes.LiveNotes
 import dev.hermeskotlin.core.livenotes.LiveNotesKeepAlive
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.asStateFlow
 import org.koin.android.ext.android.inject
 import org.koin.mp.KoinPlatform
@@ -44,6 +48,12 @@ class LiveNotesService : Service() {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0,
             )
             _running.value = true
+            // While a voice chat has the microphone the notification says Live notes is paused (FU-1).
+            if (micWatch == null) micWatch = watchScope.launch {
+                dev.hermeskotlin.core.livenotes.LiveNotesMic.taken.collect { paused ->
+                    getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(paused))
+                }
+            }
         } catch (e: Exception) {
             // Started from the background after all, or no microphone permission: it listens only while in sight.
             Log.w(TAG, "Couldn't keep Live notes listening out of sight", e)
@@ -57,16 +67,20 @@ class LiveNotesService : Service() {
     }
 
     override fun onDestroy() {
+        watchScope.cancel()
         _running.value = false
         super.onDestroy()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
-    private fun notification() = NotificationCompat.Builder(this, channel())
+    private val watchScope = MainScope()
+    private var micWatch: Job? = null
+
+    private fun notification(paused: Boolean = false) = NotificationCompat.Builder(this, channel())
         .setSmallIcon(R.drawable.ic_notification)
         .setContentTitle(getString(R.string.port2_live_notes_notification_title))
-        .setContentText(getString(R.string.port2_live_notes_notification_text))
+        .setContentText(getString(if (paused) R.string.lc3_notes_notification_paused else R.string.port2_live_notes_notification_text))
         .setOngoing(true)
         .setSilent(true)
         .setCategory(NotificationCompat.CATEGORY_SERVICE)

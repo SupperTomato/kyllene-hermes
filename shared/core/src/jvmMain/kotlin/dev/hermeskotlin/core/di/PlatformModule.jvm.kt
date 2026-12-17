@@ -59,6 +59,8 @@ actual val platformModule: Module = module {
     single { dev.hermeskotlin.core.voice.DictationClips(dev.hermeskotlin.core.voice.DictationClipStore({ FileBlobFile(File(File(appDataDir, "dictation-clips"), "$it.wav")) }, get())) }
     // The voice message being recorded in parts, kept until it's sent or discarded.
     single { dev.hermeskotlin.core.voice.VoiceDraftStore(FileBlobFile(File(appDataDir, "voice-draft.pcm")), get()) }
+    // Live notes kept on the device until cleared; private storage, out of backups and sync (LiveNotesKeep.kt).
+    single { dev.hermeskotlin.core.livenotes.LiveNotesStore(FileBlobFile(File(appDataDir, "live-notes.json"))) }
     // Native recording and playback are Linux and Windows backends; live calls remain separate.
     single<VoiceRecorder> {
         if (nativeDesktopAudio()) LinuxVoiceRecorder(::WebRtcMicrophone) else NoVoiceRecorder
