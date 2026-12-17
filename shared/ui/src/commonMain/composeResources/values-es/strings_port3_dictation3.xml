@@ -16,4 +16,24 @@
     <string name="dict3_slide_cancel">Desliza para cancelar</string>
     <string name="dict3_slide_lock">Desliza hacia arriba para bloquear</string>
     <string name="dict3_slide_locked">Bloqueado: toca para terminar</string>
+    <string name="dict3_memo_too_short">Demasiado corto: mantén Enviar un poco más para grabar una nota de voz</string>
+    <string name="dict3_memo_busy">El micrófono está en uso</string>
+    <string name="dict3_memo_failed">No se pudo grabar la nota de voz</string>
+    <string name="dict3_memo_discard">Descartar nota de voz</string>
+    <string name="dict3_memo_stop">Detener y adjuntar</string>
+    <string name="dict3_memo_send">Enviar nota de voz</string>
+    <string name="dict3_memo_release">Suelta para adjuntar · ← cancelar · ↑ bloquear</string>
+    <string name="dict3_memo_play">Reproducir nota de voz</string>
+    <string name="dict3_memo_stop_playing">Detener reproducción</string>
+    <string name="dict3_memo_title">Nota de voz · %1$s</string>
+    <string name="dict3_memo_words_writing">Escribiendo sus palabras en el mensaje…</string>
+    <string name="dict3_memo_words_written">Sus palabras están en el mensaje</string>
+    <string name="dict3_memo_words_failed">No se pudieron transcribir sus palabras</string>
+    <string name="dict3_memo_remove">Quitar nota de voz</string>
+    <string name="dict3_memo_hold">Mantén Enviar para una nota de voz</string>
+    <string name="dict3_memo_hold_detail">Mantener Enviar graba una nota de voz que llega al chat como archivo de audio, así el agente recibe tu propia voz. Desliza atrás para cancelar y arriba para seguir grabando sin manos. Un toque sigue enviando.</string>
+    <string name="dict3_memo_words_setting">Añadir las palabras de la nota de voz</string>
+    <string name="dict3_memo_words_setting_detail">El gateway escribe las palabras de la nota en el mensaje, para revisarlas y corregirlas antes de enviar. Cada nota se transcribe una sola vez.</string>
+    <string name="dict3_memo_send_release">Enviar notas de voz al soltar</string>
+    <string name="dict3_memo_send_release_detail">Desactivado: la nota espera en el mensaje para escucharla y revisarla antes de enviar.</string>
 </resources>

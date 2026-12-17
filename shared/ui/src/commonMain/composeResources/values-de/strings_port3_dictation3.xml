@@ -16,4 +16,24 @@
     <string name="dict3_slide_cancel">Zum Abbrechen schieben</string>
     <string name="dict3_slide_lock">Nach oben schieben zum Feststellen</string>
     <string name="dict3_slide_locked">Festgestellt: zum Beenden tippen</string>
+    <string name="dict3_memo_too_short">Zu kurz: Halte Senden etwas länger, um eine Sprachnotiz aufzunehmen</string>
+    <string name="dict3_memo_busy">Das Mikrofon wird gerade verwendet</string>
+    <string name="dict3_memo_failed">Sprachnotiz konnte nicht aufgenommen werden</string>
+    <string name="dict3_memo_discard">Sprachnotiz verwerfen</string>
+    <string name="dict3_memo_stop">Beenden und anhängen</string>
+    <string name="dict3_memo_send">Sprachnotiz senden</string>
+    <string name="dict3_memo_release">Loslassen zum Anhängen · ← abbrechen · ↑ feststellen</string>
+    <string name="dict3_memo_play">Sprachnotiz abspielen</string>
+    <string name="dict3_memo_stop_playing">Wiedergabe beenden</string>
+    <string name="dict3_memo_title">Sprachnotiz · %1$s</string>
+    <string name="dict3_memo_words_writing">Die Worte werden in die Nachricht geschrieben…</string>
+    <string name="dict3_memo_words_written">Die Worte stehen in der Nachricht</string>
+    <string name="dict3_memo_words_failed">Die Worte konnten nicht aufgeschrieben werden</string>
+    <string name="dict3_memo_remove">Sprachnotiz entfernen</string>
+    <string name="dict3_memo_hold">Senden halten für eine Sprachnotiz</string>
+    <string name="dict3_memo_hold_detail">Senden gedrückt halten nimmt eine Sprachnotiz auf, die als Audiodatei in den Chat geht – der Agent bekommt deine Stimme selbst. Zurückschieben bricht ab, nach oben schieben nimmt freihändig weiter auf. Tippen sendet wie immer.</string>
+    <string name="dict3_memo_words_setting">Worte der Sprachnotiz hinzufügen</string>
+    <string name="dict3_memo_words_setting_detail">Das Gateway schreibt die Worte einer Sprachnotiz in die Nachricht daneben, zum Durchsehen und Korrigieren vor dem Senden. Jede Notiz wird einmal aufgeschrieben.</string>
+    <string name="dict3_memo_send_release">Sprachnotizen beim Loslassen senden</string>
+    <string name="dict3_memo_send_release_detail">Aus: Eine Notiz wartet in der Nachricht, um sie vor dem Senden anzuhören und zu prüfen.</string>
 </resources>

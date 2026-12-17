@@ -135,6 +135,7 @@ internal class Dictation3TestChat(private val dispatcher: TestDispatcher) {
             val id = call["id"] ?: return
             val result = when (call["method"]?.jsonPrimitive?.content) {
                 "session.resume", "session.create" -> """{"session_id":"rt1"}"""
+                "file.attach" -> """{"attached":true,"ref_text":"@file:voice-memo.wav"}"""
                 else -> "{}"
             }
             inbound.send("""{"jsonrpc":"2.0","id":$id,"result":$result}""")

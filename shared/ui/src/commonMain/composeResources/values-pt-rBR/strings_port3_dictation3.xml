@@ -16,4 +16,24 @@
     <string name="dict3_slide_cancel">Deslize para cancelar</string>
     <string name="dict3_slide_lock">Deslize para cima para travar</string>
     <string name="dict3_slide_locked">Travado: toque para terminar</string>
+    <string name="dict3_memo_too_short">Curto demais: segure Enviar um pouco mais para gravar um recado de voz</string>
+    <string name="dict3_memo_busy">O microfone está em uso</string>
+    <string name="dict3_memo_failed">Não foi possível gravar o recado de voz</string>
+    <string name="dict3_memo_discard">Descartar recado de voz</string>
+    <string name="dict3_memo_stop">Parar e anexar</string>
+    <string name="dict3_memo_send">Enviar recado de voz</string>
+    <string name="dict3_memo_release">Solte para anexar · ← cancelar · ↑ travar</string>
+    <string name="dict3_memo_play">Ouvir recado de voz</string>
+    <string name="dict3_memo_stop_playing">Parar de tocar</string>
+    <string name="dict3_memo_title">Recado de voz · %1$s</string>
+    <string name="dict3_memo_words_writing">Escrevendo suas palavras na mensagem…</string>
+    <string name="dict3_memo_words_written">Suas palavras estão na mensagem</string>
+    <string name="dict3_memo_words_failed">Não foi possível transcrever as palavras</string>
+    <string name="dict3_memo_remove">Remover recado de voz</string>
+    <string name="dict3_memo_hold">Segure Enviar para um recado de voz</string>
+    <string name="dict3_memo_hold_detail">Segurar Enviar grava um recado de voz que vai para a conversa como arquivo de áudio, para o agente receber sua própria voz. Deslize para trás para cancelar e para cima para continuar sem as mãos. Um toque continua enviando.</string>
+    <string name="dict3_memo_words_setting">Adicionar as palavras do recado de voz</string>
+    <string name="dict3_memo_words_setting_detail">O gateway escreve as palavras do recado na mensagem, para revisar e corrigir antes de enviar. Cada recado é transcrito uma vez.</string>
+    <string name="dict3_memo_send_release">Enviar recados de voz ao soltar</string>
+    <string name="dict3_memo_send_release_detail">Desligado: o recado espera na mensagem para ouvir e conferir antes de enviar.</string>
 </resources>

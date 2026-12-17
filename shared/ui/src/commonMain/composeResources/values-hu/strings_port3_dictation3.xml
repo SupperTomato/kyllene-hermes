@@ -16,4 +16,24 @@
     <string name="dict3_slide_cancel">Húzd el a megszakításhoz</string>
     <string name="dict3_slide_lock">Húzd fel a rögzítéshez</string>
     <string name="dict3_slide_locked">Rögzítve: koppints a befejezéshez</string>
+    <string name="dict3_memo_too_short">Túl rövid: tartsd lenyomva a Küldést kicsit tovább hangjegyzet felvételéhez</string>
+    <string name="dict3_memo_busy">A mikrofon használatban van</string>
+    <string name="dict3_memo_failed">Nem sikerült felvenni a hangjegyzetet</string>
+    <string name="dict3_memo_discard">Hangjegyzet elvetése</string>
+    <string name="dict3_memo_stop">Leállítás és csatolás</string>
+    <string name="dict3_memo_send">Hangjegyzet küldése</string>
+    <string name="dict3_memo_release">Engedd el a csatoláshoz · ← mégse · ↑ rögzítés</string>
+    <string name="dict3_memo_play">Hangjegyzet lejátszása</string>
+    <string name="dict3_memo_stop_playing">Lejátszás leállítása</string>
+    <string name="dict3_memo_title">Hangjegyzet · %1$s</string>
+    <string name="dict3_memo_words_writing">A szavai bekerülnek az üzenetbe…</string>
+    <string name="dict3_memo_words_written">A szavai az üzenetben vannak</string>
+    <string name="dict3_memo_words_failed">Nem sikerült leírni a szavait</string>
+    <string name="dict3_memo_remove">Hangjegyzet eltávolítása</string>
+    <string name="dict3_memo_hold">Küldés nyomva tartása hangjegyzethez</string>
+    <string name="dict3_memo_hold_detail">A Küldés nyomva tartása hangjegyzetet vesz fel, amely hangfájlként kerül a csevegésbe, így az ügynök magát a hangodat kapja meg. Visszahúzva megszakad, felhúzva kéz nélkül folytatódik. Egy koppintás továbbra is küld.</string>
+    <string name="dict3_memo_words_setting">A hangjegyzet szavainak hozzáadása</string>
+    <string name="dict3_memo_words_setting_detail">Az átjáró a hangjegyzet szavait az üzenetbe írja, hogy küldés előtt átnézhesd és javíthasd. Minden jegyzetet csak egyszer ír le.</string>
+    <string name="dict3_memo_send_release">Hangjegyzetek küldése elengedéskor</string>
+    <string name="dict3_memo_send_release_detail">Kikapcsolva a jegyzet az üzenetben vár, hogy küldés előtt meghallgathasd és ellenőrizhesd.</string>
 </resources>

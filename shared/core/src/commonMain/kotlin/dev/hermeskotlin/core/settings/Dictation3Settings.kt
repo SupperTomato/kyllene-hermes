@@ -18,4 +18,10 @@ data class Dictation3Settings(
      * tray or an edit is open. Off: it waits in the draft.
      */
     val autoSend: Boolean = false,
+    /** Holding the composer's Send records a voice memo, sent as an audio file; a tap still sends. */
+    val holdSendMemo: Boolean = true,
+    /** A voice memo's words are written down (by the gateway) into the message beside it, to look over before Send. */
+    val memoWords: Boolean = true,
+    /** A voice memo is sent as soon as the finger lets go (once its words are in); off, it waits in the tray. */
+    val memoSendOnRelease: Boolean = false,
 )

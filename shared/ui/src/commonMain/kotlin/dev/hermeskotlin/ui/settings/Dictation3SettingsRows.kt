@@ -30,4 +30,27 @@ internal fun Dictation3SettingsRows(settings: AppSettings, onUpdate: ((AppSettin
         checked = d3.autoSend,
         onCheckedChange = { on -> change { it.copy(autoSend = on) } },
     )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.dict3_memo_hold),
+        detail = stringResource(Res.string.dict3_memo_hold_detail),
+        checked = d3.holdSendMemo,
+        onCheckedChange = { on -> change { it.copy(holdSendMemo = on) } },
+    )
+    if (d3.holdSendMemo) {
+        Divider()
+        SwitchRow(
+            title = stringResource(Res.string.dict3_memo_words_setting),
+            detail = stringResource(Res.string.dict3_memo_words_setting_detail),
+            checked = d3.memoWords,
+            onCheckedChange = { on -> change { it.copy(memoWords = on) } },
+        )
+        Divider()
+        SwitchRow(
+            title = stringResource(Res.string.dict3_memo_send_release),
+            detail = stringResource(Res.string.dict3_memo_send_release_detail),
+            checked = d3.memoSendOnRelease,
+            onCheckedChange = { on -> change { it.copy(memoSendOnRelease = on) } },
+        )
+    }
 }

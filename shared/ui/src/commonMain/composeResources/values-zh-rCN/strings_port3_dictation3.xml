@@ -16,4 +16,24 @@
     <string name="dict3_slide_cancel">滑动取消</string>
     <string name="dict3_slide_lock">上滑锁定</string>
     <string name="dict3_slide_locked">已锁定：点按结束</string>
+    <string name="dict3_memo_too_short">太短了：按住“发送”久一点即可录制语音备忘</string>
+    <string name="dict3_memo_busy">麦克风正在使用中</string>
+    <string name="dict3_memo_failed">无法录制语音备忘</string>
+    <string name="dict3_memo_discard">丢弃语音备忘</string>
+    <string name="dict3_memo_stop">停止并附加</string>
+    <string name="dict3_memo_send">发送语音备忘</string>
+    <string name="dict3_memo_release">松开以附加 · ← 取消 · ↑ 锁定</string>
+    <string name="dict3_memo_play">播放语音备忘</string>
+    <string name="dict3_memo_stop_playing">停止播放</string>
+    <string name="dict3_memo_title">语音备忘 · %1$s</string>
+    <string name="dict3_memo_words_writing">正在把内容写入消息…</string>
+    <string name="dict3_memo_words_written">内容已写入消息</string>
+    <string name="dict3_memo_words_failed">无法转写内容</string>
+    <string name="dict3_memo_remove">移除语音备忘</string>
+    <string name="dict3_memo_hold">按住“发送”录制语音备忘</string>
+    <string name="dict3_memo_hold_detail">按住“发送”会录制语音备忘，以音频文件发到对话中，让智能体听到你的原声。向后滑动取消，向上滑动可免手持继续录制。轻点仍为发送。</string>
+    <string name="dict3_memo_words_setting">添加语音备忘的文字</string>
+    <string name="dict3_memo_words_setting_detail">网关会把备忘内容写入旁边的消息，方便你在发送前检查和修改。每条备忘只转写一次。</string>
+    <string name="dict3_memo_send_release">松开即发送语音备忘</string>
+    <string name="dict3_memo_send_release_detail">关闭时，备忘会留在消息中，方便你在发送前回放检查。</string>
 </resources>

@@ -16,4 +16,24 @@
     <string name="dict3_slide_cancel">Slide to cancel</string>
     <string name="dict3_slide_lock">Slide up to lock</string>
     <string name="dict3_slide_locked">Locked: tap to finish</string>
+    <string name="dict3_memo_too_short">Too short: hold Send a little longer to record a voice memo</string>
+    <string name="dict3_memo_busy">The microphone is in use</string>
+    <string name="dict3_memo_failed">Couldn’t record the voice memo</string>
+    <string name="dict3_memo_discard">Discard voice memo</string>
+    <string name="dict3_memo_stop">Stop and attach</string>
+    <string name="dict3_memo_send">Send voice memo</string>
+    <string name="dict3_memo_release">Let go to attach · ← cancel · ↑ lock</string>
+    <string name="dict3_memo_play">Play voice memo</string>
+    <string name="dict3_memo_stop_playing">Stop playing</string>
+    <string name="dict3_memo_title">Voice memo · %1$s</string>
+    <string name="dict3_memo_words_writing">Writing its words into the message…</string>
+    <string name="dict3_memo_words_written">Its words are in the message</string>
+    <string name="dict3_memo_words_failed">Couldn’t write its words down</string>
+    <string name="dict3_memo_remove">Remove voice memo</string>
+    <string name="dict3_memo_hold">Hold Send for a voice memo</string>
+    <string name="dict3_memo_hold_detail">Holding Send records a voice memo that goes to the chat as an audio file, so the agent gets your voice itself. Slide back to cancel, up to keep recording hands-free. A tap still sends.</string>
+    <string name="dict3_memo_words_setting">Add a voice memo’s words</string>
+    <string name="dict3_memo_words_setting_detail">The gateway writes a memo’s words into the message beside it, to look over and correct before you send. Each memo is written down once.</string>
+    <string name="dict3_memo_send_release">Send voice memos when you let go</string>
+    <string name="dict3_memo_send_release_detail">Off, a memo waits in the message to play back and check before Send.</string>
 </resources>

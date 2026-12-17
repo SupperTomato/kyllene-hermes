@@ -16,4 +16,24 @@
     <string name="dict3_slide_cancel">Glissez pour annuler</string>
     <string name="dict3_slide_lock">Glissez vers le haut pour verrouiller</string>
     <string name="dict3_slide_locked">Verrouillé : touchez pour terminer</string>
+    <string name="dict3_memo_too_short">Trop court : maintenez Envoyer un peu plus longtemps pour enregistrer un mémo vocal</string>
+    <string name="dict3_memo_busy">Le micro est déjà utilisé</string>
+    <string name="dict3_memo_failed">Impossible d’enregistrer le mémo vocal</string>
+    <string name="dict3_memo_discard">Abandonner le mémo vocal</string>
+    <string name="dict3_memo_stop">Arrêter et joindre</string>
+    <string name="dict3_memo_send">Envoyer le mémo vocal</string>
+    <string name="dict3_memo_release">Relâchez pour joindre · ← annuler · ↑ verrouiller</string>
+    <string name="dict3_memo_play">Écouter le mémo vocal</string>
+    <string name="dict3_memo_stop_playing">Arrêter la lecture</string>
+    <string name="dict3_memo_title">Mémo vocal · %1$s</string>
+    <string name="dict3_memo_words_writing">Transcription de ses mots dans le message…</string>
+    <string name="dict3_memo_words_written">Ses mots sont dans le message</string>
+    <string name="dict3_memo_words_failed">Impossible de transcrire ses mots</string>
+    <string name="dict3_memo_remove">Retirer le mémo vocal</string>
+    <string name="dict3_memo_hold">Maintenir Envoyer pour un mémo vocal</string>
+    <string name="dict3_memo_hold_detail">Maintenir Envoyer enregistre un mémo vocal envoyé dans la discussion comme fichier audio : l’agent reçoit votre voix elle-même. Glissez en arrière pour annuler, vers le haut pour continuer mains libres. Un appui envoie toujours.</string>
+    <string name="dict3_memo_words_setting">Ajouter les mots du mémo vocal</string>
+    <string name="dict3_memo_words_setting_detail">La passerelle écrit les mots du mémo dans le message, à relire et corriger avant l’envoi. Chaque mémo n’est transcrit qu’une fois.</string>
+    <string name="dict3_memo_send_release">Envoyer les mémos vocaux au relâchement</string>
+    <string name="dict3_memo_send_release_detail">Désactivé : le mémo attend dans le message, à réécouter et vérifier avant l’envoi.</string>
 </resources>

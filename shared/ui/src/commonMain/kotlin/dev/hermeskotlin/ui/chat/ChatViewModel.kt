@@ -84,6 +84,8 @@ import dev.hermeskotlin.ui.voice.SpokenReplies
 import dev.hermeskotlin.ui.voice.DictationTidy
 import dev.hermeskotlin.ui.voice.DictationClipsModel
 import dev.hermeskotlin.ui.voice.VoiceDraftController
+import dev.hermeskotlin.ui.voice.VoiceMemoTray
+import dev.hermeskotlin.ui.voice.VoiceMemos
 import dev.hermeskotlin.ui.voice.TypedInputs
 import dev.hermeskotlin.ui.voice.VoiceChats
 import dev.hermeskotlin.ui.voice.LaterRepliesInput
@@ -818,6 +820,7 @@ class ChatViewModel(
             it.gateway.gatewayUrl == target.gateway.gatewayUrl && it.profile == target.profile && draftChat(it) == target.storedSessionId
         } == true
         // A dictation going on carries on to its own chat's draft (Dictation3Carry), out of this one's first.
+        dictation3.leaving()
         val dictationCarried = dictation3Leaving()
         val typed = composer.text.toString().takeIf { sameChat }
         stashDraft()
@@ -977,8 +980,28 @@ class ChatViewModel(
         }
     }
 
-    /** The composer's mic held and slid to cancel, and round 3's other voice capture (Dictation3Chat). */
-    override val dictation3 = Dictation3Chat(cancel = { voice.cancelDictation() })
+    /** Voice memos waiting in the composer's tray: the recording itself goes as an audio file (VoiceMemoTray). */
+    private val dictation3MemoTray = VoiceMemoTray(
+        viewModelScope, audioApi, player,
+        target = { target?.let { it.gateway.gatewayUrl to it.profile } },
+        prefs = { settings.settings.value ?: AppSettings() },
+        attachments = _attachments,
+        addAttachment = { addAttachments(listOf(it)) },
+        insertWords = { words ->
+            composer.setTextAndPlaceCursorAtEnd(dictation3Joined(composer.text.toString(), words))
+            dictated = composer.text.toString()
+        },
+        sendNow = { send(null) },
+    )
+
+    /** The composer's mic held and slid to cancel, Send held for a voice memo, and the rest of round 3's voice capture. */
+    override val dictation3 = Dictation3Chat(
+        cancel = { voice.cancelDictation() },
+        memos = VoiceMemos(recorder, viewModelScope, busy = { voice.dictation.value.active || voice.chat.value.phase != VoicePhase.Off }) {
+            dictation3MemoTray.take(it)
+        },
+        memoTray = dictation3MemoTray,
+    )
 
     /** Where the composer's dictation is going and what the floating pill shows (Dictation3Carry). */
     val dictation3Carry = Dictation3Carry(viewModelScope, prefs = { settings.settings.value ?: AppSettings() }) { bound, words -> dictation3Land(bound, words) }
