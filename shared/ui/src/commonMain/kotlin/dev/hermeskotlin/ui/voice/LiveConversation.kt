@@ -61,7 +61,8 @@ import org.jetbrains.compose.resources.getString
  * A newer request stops a turn still running, so what the voice says answers what was asked last.
  */
 internal class LiveConversation(
-    private val call: LiveCall,
+    /** The call; a new one takes its place when a dropped connection is dialled again ([redial]). */
+    private var call: LiveCall,
     private val session: ChatSession,
     private val state: MutableStateFlow<VoiceChatState>,
     /** An approval is only taken while the phone is unlocked. */
@@ -83,13 +84,15 @@ internal class LiveConversation(
     private val photos: VoicePhotos = VoicePhotos.None,
     /** The call hangs up after this many seconds of silence on both sides ([LiveSilence]); null never does. */
     silenceSeconds: Int? = null,
-    /** A monotonic clock in milliseconds, for the silence. */
-    now: () -> Long = monotonicMillis(),
+    /** A monotonic clock in milliseconds, for the silence and a stalled link's grace. */
+    private val now: () -> Long = monotonicMillis(),
     /**
      * The call is through (the voice is up): an Android system call registered for it is made active here, and
      * throwing ends the call ([Res.string.voice_error_system_activation]).
      */
     private val onReady: suspend () -> Unit = {},
+    /** A call whose connection drops goes on as a new session for the same call ([LiveRedial]); null ends it as before. */
+    private val redial: LiveRedial? = null,
 ) {
     /** This call's silence, read when the call starts: a change in settings applies from the next one. */
     private val silence = liveSilenceSeconds(silenceSeconds)?.let { LiveSilence(it, now) }
@@ -135,6 +138,14 @@ internal class LiveConversation(
     private var steered = false
     /** The dialect the call's events speak, named by the gateway's answer to the offer ([answered]). */
     @Volatile private var wire = LiveWireProtocol.Live
+    /** The connection dropped and a new session for the call is being opened ([redial]). */
+    @Volatile private var reconnecting = false
+    /** The new session is to be told it's back, once it's up. */
+    private var rejoining = false
+    /** The call was closed here because its link stayed down past the grace: that's a drop too. */
+    @Volatile private var stalled = false
+    /** Requests handed over on a session that dropped: the new one never saw them. */
+    private val staleDelegations = mutableSetOf<String>()
 
     /** Takes the gateway's [answer] to the offer: its events' dialect is kept for what's sent; the SDP is returned. */
     fun answered(answer: LiveAnswer): String {
@@ -219,8 +230,20 @@ internal class LiveConversation(
             }
         }
         val poll = launch {
+            // Since when WebRTC has reported the link down: past the redial's grace, the call is taken as dropped.
+            var unlinkedAt: Long? = null
             while (isActive) {
-                val speaking = call.speaking()
+                val linkedNow = call.linked()
+                if (redial != null && started.isCompleted && !reconnecting) {
+                    unlinkedAt = if (linkedNow) null else unlinkedAt ?: now()
+                    if (unlinkedAt != null && now() - unlinkedAt >= redial.graceMs) {
+                        unlinkedAt = null
+                        // Its events end, and the reader dials again.
+                        stalled = true
+                        call.close()
+                    }
+                }
+                val speaking = !reconnecting && call.speaking()
                 if (speaking) {
                     if (!activateSystemCall()) return@launch
                     onConnectionResult()
@@ -233,7 +256,7 @@ internal class LiveConversation(
                         micLevel = call.micLevel(),
                         muted = state.value.muted,
                         working = (delegationId != null || delegation?.isActive == true) && !waitingOnYou,
-                        linked = call.linked(),
+                        linked = linkedNow && !reconnecting,
                     ) == true
                 ) {
                     ended.complete(silenceReason)
@@ -241,12 +264,13 @@ internal class LiveConversation(
                 state.update {
                     it.copy(
                         phase = when {
+                            reconnecting -> VoicePhase.Connecting
                             speaking -> VoicePhase.Speaking
                             // Or the turn after an answer taken from what was said.
                             delegationId != null || delegation?.isActive == true -> VoicePhase.Thinking
                             else -> VoicePhase.Listening
                         },
-                        level = if (it.muted || speaking) 0f else call.micLevel(),
+                        level = if (it.muted || speaking || reconnecting) 0f else call.micLevel(),
                         waitingOnYou = waitingOnYou,
                     )
                 }
@@ -263,7 +287,10 @@ internal class LiveConversation(
         val reader = launch {
             var utterance = StringBuilder()
             var settle: Job? = null
-            for (raw in call.events) {
+            while (true) {
+            val events = call.events
+            try {
+            for (raw in events) {
                 val parsed = parseLiveEvent(raw)
                 // Transcript that can't be read is kept as it came, never used as context.
                 if (parsed == null && "transcript" in raw) keep { it.raw(raw) }
@@ -366,11 +393,25 @@ internal class LiveConversation(
                         // The session is ready: the silence counts from here, not while dialling.
                         silence?.start()
                         started.complete(Unit)
+                        if (rejoining) {
+                            rejoining = false
+                            launch { rejoin() }
+                        }
                     }
                     null -> Unit
                 }
             }
-            ended.complete(getString(Res.string.voice_error_live_dropped))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // The call's events failed (a desktop call's link failing): it dropped, as when they end.
+            }
+            // Hung up, "stop" said, or ended by the voice: nothing to dial again for. A drop goes on as a new session.
+            val lost = stalled || call.dropped()
+            stalled = false
+            if (ended.isCompleted || redial == null || !started.isCompleted || !lost || !redialed(redial)) break
+            }
+            ended.complete(runCatching { getString(Res.string.voice_error_live_dropped) }.getOrNull() ?: DROPPED)
         }
         // A call the agent placed: the voice says why first, once it's up (it drops what comes earlier). Any other call
         // opens with the profile's greeting (`voice.greeting`), when it has one, in the voice's own words.
@@ -403,6 +444,7 @@ internal class LiveConversation(
             reader.cancel()
             taking?.cancel()
             delegation?.cancel()
+            redial?.gap?.cancel()
             send(LiveCommands.close())
             close()
             // The call is gone (its microphone and media closed); a chat still being made for its words is given a
@@ -695,7 +737,96 @@ internal class LiveConversation(
 
     /** Sends [event] in the dialect the call speaks: a long append can go out as several frames. */
     private fun send(event: String) {
-        for (frame in encodeLiveEvent(wire, event)) call.send(frame)
+        for (frame in encodeLiveEvent(wire, withoutStaleDelegation(event, staleDelegations))) call.send(frame)
+    }
+
+    /**
+     * The connection dropped: a new session for the same call, given the call so far, takes over ([LiveRedial]), tried
+     * a few times. What's said meanwhile is recorded, for the new session to hear. False when none could start, which
+     * ends the call as a drop did before.
+     */
+    private suspend fun CoroutineScope.redialed(r: LiveRedial): Boolean {
+        call.close()
+        val old = answer
+        reconnecting = true
+        val notice = liveReconnectingText()
+        state.update { it.copy(phase = VoicePhase.Connecting, level = 0f, error = notice) }
+        // What the old session was handed, and was given to ask, went with it.
+        delegationId?.let { staleDelegations += it }
+        asking?.let { announced -= it.id }
+        asking = null
+        heard.clear()
+        steered = false
+        r.gap?.begin(this)
+        try {
+            for (attempt in 0..r.retries) {
+                delay(r.delayMs(attempt))
+                val next = r.newCall() ?: return false
+                next.setMuted(state.value.muted)
+                r.onNewCall(next)
+                var opened: LiveAnswer? = null
+                // A session answered on a try that failed after all is let go; the dropped one stays the call's own, to be
+                // let go at hang-up, until a new one takes over.
+                fun abandon() {
+                    next.close()
+                    opened?.let(r.onReplaced)
+                    answer = old
+                }
+                try {
+                    next.connect { offer ->
+                        val fresh = r.answer(offer, recapHistory())
+                        opened = fresh
+                        // The new call takes the microphone once it's answered.
+                        r.gap?.pause()
+                        answered(fresh)
+                    }
+                } catch (e: CancellationException) {
+                    abandon()
+                    throw e
+                } catch (_: LiveRedialRefused) {
+                    abandon()
+                    return false
+                } catch (_: Exception) {
+                    abandon()
+                    continue
+                }
+                call = next
+                rejoining = true
+                r.onReplaced(old)
+                state.update { if (it.error == notice) it.copy(error = null) else it }
+                return true
+            }
+            return false
+        } finally {
+            reconnecting = false
+            if (!rejoining) r.gap?.cancel()
+        }
+    }
+
+    /** The history a new session for this call opens with: the chat so far, then the call itself, the newest kept. */
+    private fun recapHistory(): List<LiveHistoryMessage> = liveHistory(
+        withEarlierCalls(
+            session.state.value.messages.mapNotNull { message ->
+                when (message) {
+                    is ChatMessage.User -> ChatTurn(message.timestamp, LiveFragment.Speaker.User, message.text)
+                    is ChatMessage.Assistant -> ChatTurn(message.timestamp, LiveFragment.Speaker.Assistant, speakableText(message.text))
+                    else -> null
+                }
+            },
+            earlier,
+        ) + liveRecapTurns(transcript),
+    )
+
+    /** The new session is up: it hears it's back, with what was said meanwhile, which the transcript keeps too. */
+    private suspend fun rejoin() {
+        val words = redial?.gap?.words()
+        if (words != null) {
+            val said = LiveFragment(LiveFragment.Speaker.User, words, 0, 0)
+            transcript += said
+            keep { it.add(said) }
+        }
+        if (state.value.muted) send(LiveCommands.mute(nextId("mute"), true))
+        speakAside(liveRejoinNote(words))
     }
 
     private fun nextId(prefix: String) = "${prefix}_${++eventSeq}"
@@ -704,6 +835,7 @@ internal class LiveConversation(
         /** The words where the catalogue can't be read (host tests); the app says them in its language. */
         const val TRANSCRIPT_UNSAVED = "This call's transcript couldn't be saved on this device yet; it's kept and tried again."
         const val SYSTEM_ACTIVATION = "Android couldn't activate the call. Try again."
+        const val DROPPED = "The live call dropped."
         /** How long a call that ends waits for a chat still being made for its words. */
         const val START_WAIT_MS = 5_000L
         const val POLL_MS = 100L

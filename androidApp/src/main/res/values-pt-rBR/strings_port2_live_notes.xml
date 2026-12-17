@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live notes (port2/live-notes): its listening notification. -->
+    <string name="port2_live_notes_notification_title">Notas ao vivo está ouvindo</string>
+    <string name="port2_live_notes_notification_text">Toque para ver as notas</string>
+    <string name="port2_live_notes_notification_stop">Parar</string>
+    <string name="port2_live_notes_notification_channel">Notas ao vivo</string>
+</resources>

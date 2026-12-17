@@ -3,6 +3,7 @@ package dev.hermeskotlin.android.wake
 import android.Manifest
 import android.app.Application
 import android.app.NotificationChannel
+import dev.hermeskotlin.android.notify.LiveNotesService
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -134,7 +135,7 @@ class PhoneWake(
 
     /** The microphone is someone else's now: a call, dictation, the assistant, a phone call, or something playing. */
     private fun busy(): Boolean =
-        isVoiceChatActiveOrStarting() || PhoneCallActivity.isActive || visibility.assistant.value ||
+        isVoiceChatActiveOrStarting() || PhoneCallActivity.isActive || visibility.assistant.value || LiveNotesService.running.value ||
             audio?.let { it.mode != AudioManager.MODE_NORMAL || it.isMusicActive } == true
 
     private fun heardInBackground() {

@@ -211,6 +211,7 @@ val coreModule = module {
     single<SpeechStreams> { SpeechEngineSpeechStreams(GatewaySpeechStreams(get(), get()), get()) }
     single<LiveTranscriptions> { SpeechEngineLiveTranscriptions(GatewayLiveTranscriptions(get(), get()), get()) }
     single { dev.hermeskotlin.core.voice.DictationTidyApi(get()) }
+    single { val koin = getKoin(); dev.hermeskotlin.core.livenotes.liveNotes(get(), get()) { koin.getOrNull() } }
     // Outside requests (pictures from the web, GitHub) get a client without the gateway's cookies.
     single(named(OUTSIDE_CLIENT)) { createHttpClient() }
     single { MediaApi(get(), get(named(OUTSIDE_CLIENT))) }

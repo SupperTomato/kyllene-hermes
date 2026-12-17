@@ -521,6 +521,12 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <!-- Live notes listens to a lecture or meeting with the screen off, from its Start until Stop (LiveNotesService). -->
+        <service
+            android:name=".notify.LiveNotesService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
         <!-- Wake phrase › Listen in the background: hears the wake phrase with the app out of sight (WakeStandbyService). -->
         <service
             android:name=".wake.WakeStandbyService"

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round 2 live-notes: a live call that reconnects after a drop, and Live notes. -->
+    <string name="port2_live_notes_call_reconnecting">Connexion perdue. Reconnexion de l’appel…</string>
+    <string name="port2_live_notes_menu">Notes en direct</string>
+    <string name="port2_live_notes_menu_listening">Notes en direct (à l’écoute)</string>
+    <string name="port2_live_notes_title">Notes en direct</string>
+    <string name="port2_live_notes_status_idle">Écoute un cours ou une réunion et prend des notes</string>
+    <string name="port2_live_notes_status_listening">À l’écoute · %1$s</string>
+    <string name="port2_live_notes_status_finishing">Transcription des derniers mots…</string>
+    <string name="port2_live_notes_status_stopped">Arrêté · %1$s</string>
+    <string name="port2_live_notes_start">Commencer l’écoute</string>
+    <string name="port2_live_notes_resume">Reprendre l’écoute</string>
+    <string name="port2_live_notes_stop">Arrêter</string>
+    <string name="port2_live_notes_context_label">À propos de cette séance</string>
+    <string name="port2_live_notes_context_placeholder">Cours ou réunion, sujet, niveau, langue</string>
+    <string name="port2_live_notes_cards_every">Nouvelles fiches toutes les</string>
+    <string name="port2_live_notes_seconds">%1$d s</string>
+    <string name="port2_live_notes_tab_insights">Idées clés</string>
+    <string name="port2_live_notes_tab_outline">Plan</string>
+    <string name="port2_live_notes_tab_transcript">Transcription</string>
+    <string name="port2_live_notes_insights_empty">Les fiches apparaissent ici toutes les quelques secondes dès qu’il y a quelque chose à noter.</string>
+    <string name="port2_live_notes_outline_empty">Le plan apparaît ici après les premières minutes.</string>
+    <string name="port2_live_notes_transcript_empty">Ce qui est dit s’affiche ici au fur et à mesure de la transcription.</string>
+    <string name="port2_live_notes_pending">Transcription…</string>
+    <string name="port2_live_notes_privacy">Rien n’est envoyé avant de démarrer. Ensuite, ce qui est dit part vers votre Hermes pour être transcrit, et son modèle crée les fiches et le plan.</string>
+    <string name="port2_live_notes_problem_microphone">Le micro n’a pas pu enregistrer, l’écoute s’est donc arrêtée.</string>
+    <string name="port2_live_notes_problem_transcription">Une partie de ce qui a été dit n’a pas pu être transcrite ; ces mots manquent.</string>
+    <string name="port2_live_notes_problem_model">Le modèle de Hermes n’a pas pu être joint pour les fiches ; nouvel essai en cours.</string>
+    <string name="port2_live_notes_no_gateway">Connectez-vous à votre Hermes pour lancer les notes en direct.</string>
+    <string name="port2_live_notes_share">Partager en Markdown</string>
+    <string name="port2_live_notes_save">Enregistrer en Markdown</string>
+    <string name="port2_live_notes_copy">Copier les notes</string>
+    <string name="port2_live_notes_new_chat">Ouvrir dans un nouveau chat</string>
+    <string name="port2_live_notes_clear">Effacer les notes</string>
+    <string name="port2_live_notes_clear_title">Effacer ces notes ?</string>
+    <string name="port2_live_notes_clear_text">La transcription, les fiches et le plan sont supprimés de cet appareil.</string>
+    <string name="port2_live_notes_clear_confirm">Effacer</string>
+    <string name="port2_live_notes_cancel">Annuler</string>
+    <string name="port2_live_notes_card_concept">Concept</string>
+    <string name="port2_live_notes_card_definition">Définition</string>
+    <string name="port2_live_notes_card_key_point">Point clé</string>
+    <string name="port2_live_notes_card_example">Exemple</string>
+    <string name="port2_live_notes_card_question">Question</string>
+    <string name="port2_live_notes_card_recap">Récap</string>
+    <string name="port2_live_notes_heading_concepts">Concepts</string>
+    <string name="port2_live_notes_heading_definitions">Définitions</string>
+    <string name="port2_live_notes_heading_key_points">Points clés</string>
+    <string name="port2_live_notes_heading_examples">Exemples</string>
+    <string name="port2_live_notes_heading_questions">Questions</string>
+    <string name="port2_live_notes_heading_recaps">Récaps</string>
+    <string name="port2_live_notes_minutes">%1$s min</string>
+</resources>

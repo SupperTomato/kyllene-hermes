@@ -543,6 +543,10 @@ data class AppSettings(
     val readNotificationsQuietStart: Int = 22 * 60,
     @PhoneOnly
     val readNotificationsQuietEnd: Int = 7 * 60,
+    /** Live notes: what the sessions are about (course, topic, level, language), kept for the next one. */
+    val liveNotesContext: String = "",
+    /** Live notes: seconds between insight cards. */
+    val liveNotesCardSeconds: Int = 15,
 )
 
 /** The Pebble's prompts until they're edited. */
