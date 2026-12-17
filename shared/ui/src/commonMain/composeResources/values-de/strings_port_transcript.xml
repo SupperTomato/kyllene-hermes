@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chat transcript and composer additions (ported features). -->
+    <!-- Reply to a reply -->
+    <string name="chat_reply">Antworten</string>
+</resources>

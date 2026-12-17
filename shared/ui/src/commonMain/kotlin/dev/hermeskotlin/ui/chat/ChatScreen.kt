@@ -262,6 +262,7 @@ import dev.hermeskotlin.designsystem.surface2
 import com.composables.icons.lucide.CloudOff
 import com.composables.icons.lucide.Lightbulb
 import com.composables.icons.lucide.ListEnd
+import com.composables.icons.lucide.MessageSquareReply
 import com.composables.icons.lucide.Info
 import dev.hermeskotlin.core.chat.MESSAGE_AGENT_TOOL
 import dev.hermeskotlin.core.chat.toolInProgress
@@ -1353,6 +1354,9 @@ internal fun ChatView(
                             },
                         ) {
                             key(conversationKey) {
+                                val commandDraft by remember(actions.composer) {
+                                    derivedStateOf { SlashCommand.looksLikeCommand(actions.composer.text.trim().toString()) }
+                                }
                                 Messages(
                                     listed,
                                     transcript = state.messages,
@@ -1372,6 +1376,7 @@ internal fun ChatView(
                                     canReact = connected && state.replyReactionsSupported,
                                     canChange = state.canChangeChat(connected && state.savedCopyAt == null),
                                     editing = editing,
+                                    canReply = composerShown && editing == null && !(attachments.isEmpty() && commandDraft),
                                     replaceable = state.replaceableAdmissions - state.replacingAdmissions,
                                     readUpTo = readUpTo,
                                     onReadLatest = onReadLatest,
@@ -2218,6 +2223,7 @@ private fun Messages(
     canChange: Boolean,
     canReact: Boolean,
     editing: String?,
+    canReply: Boolean,
     /** The queued admissions the gateway offers to replace ([ChatState.replaceableAdmissions]). */
     replaceable: Set<String> = emptySet(),
     /** How far the chat had been read when it was opened (epoch seconds); later messages are marked new. */
@@ -2628,6 +2634,7 @@ private fun Messages(
                                     onReact = if (canReact) {
                                         { reaction -> actions.reactToReply(message.key, reaction) }
                                     } else null,
+                                    onReply = if (canReply) ({ text -> actions.replyTo(message.key, text) }) else null,
                                     onPauseReading = actions::pauseReading,
                                     onResumeReading = actions::resumeReading,
                                 )
@@ -3510,6 +3517,8 @@ internal fun AssistantReply(
     onStopReading: () -> Unit = {},
     /** Sets or clears the user's reaction on this stored reply; null when it can't be now. */
     onReact: ((ReplyReaction) -> Unit)? = null,
+    /** Quotes this reply in the composer, to answer it; null when it can't be now. */
+    onReply: ((String) -> Unit)? = null,
     onPauseReading: () -> Unit = {},
     onResumeReading: () -> Unit = {},
     galleryAtEnd: Boolean = last,
@@ -3554,9 +3563,11 @@ internal fun AssistantReply(
     val pauseReadingLabel = stringResource(Res.string.chat_pause_reading)
     val resumeReadingLabel = stringResource(Res.string.chat_resume_reading)
     val readAloudLabel = stringResource(Res.string.chat_read_aloud)
+    val replyLabel = stringResource(Res.string.chat_reply)
     if (canMenu) {
         RowContextMenu(contextMenuOpen, onDismiss = { contextMenuOpen = false }) {
             listOfNotNull(
+                onReply?.takeIf { actionable }?.let { reply -> RowMenuItem(replyLabel, Lucide.MessageSquareReply) { reply(text) } },
                 RowMenuItem(copyLabel, Lucide.Copy) { scope.launch { clipboard.setClipEntry(plainTextClipEntry(copyText)) } },
                 onRegenerate?.takeIf { actionable }?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
                 onBranch?.takeIf { actionable }?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
@@ -3644,6 +3655,7 @@ internal fun AssistantReply(
         }
         val usage = message.usage?.takeIf { settings.showUsage && !message.streaming }
         val actions = if (actionable) listOfNotNull(
+            onReply?.let { reply -> RowMenuItem(replyLabel, Lucide.MessageSquareReply) { reply(text) } },
             onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
             onRegenerate?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
