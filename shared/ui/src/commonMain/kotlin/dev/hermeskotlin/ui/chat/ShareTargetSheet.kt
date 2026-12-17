@@ -74,6 +74,8 @@ fun ShareTargetSheet(
     onNewChat: () -> Unit,
     onDismiss: () -> Unit,
     unreadIds: Set<String> = emptySet(),
+    /** One-tap actions on the share, above the chats (entry3/Entry3Chips.kt). */
+    quickActions: @Composable () -> Unit = {},
 ) {
     // Partition before capping so older pinned chats stay visible ahead of recent ones.
     val (pinned, recent) = remember(chats) {
@@ -84,6 +86,7 @@ fun ShareTargetSheet(
 
     BottomSheet(visible, onDismiss, onEscape = onDismiss) {
         SheetHeader(stringResource(Res.string.chat_share_title))
+        quickActions()
         NewChatAction(onClick = onNewChat)
         Column(
             Modifier

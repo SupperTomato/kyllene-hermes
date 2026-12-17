@@ -125,6 +125,34 @@ class AutomationPromptService : Service() {
             }
         }
 
+        /**
+         * Runs [prompt] for another of the app's own automations (entry3's context triggers), under the same foreground
+         * hold; [done] gets the result on the main thread, and it's read aloud when [speak]. The caller checked its own
+         * switch.
+         */
+        fun runOwn(context: Context, prompt: dev.hermeskotlin.core.automation.AutomationPrompt, speak: Boolean, done: (AutomationResult) -> Unit) {
+            val app = context.applicationContext
+            running++
+            holdFor(app).hold()
+            scope.launch {
+                val result = try {
+                    val koin = GlobalContext.get()
+                    val runner = AutomationPromptRunner(koin.get(), koin.get(), koin.get(), koin.get(), koin.get(), koin.get(), koin.get())
+                    withContext(Dispatchers.Default) { runner.run(prompt) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    AutomationResult(AutomationExit.Failed, e.message ?: "The prompt failed.")
+                }
+                runCatching { done(result) }
+                val gateway = result.gateway
+                if (speak && result.exit == AutomationExit.Ok && gateway != null) {
+                    voice.readAloud("automation-${++readings}", result.text, gateway, result.profile)
+                }
+                if (--running == 0) hold?.release()
+            }
+        }
+
         private suspend fun answer(action: TaskerAction): AutomationResult {
             val koin = GlobalContext.get()
             if (!automationAllows(koin.get<SettingsStore>()) { it.automationTasker }) {

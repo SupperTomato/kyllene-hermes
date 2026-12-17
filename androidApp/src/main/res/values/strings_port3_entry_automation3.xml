@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3, entry points and automation (generated from one table). -->
+<resources>
+    <string name="ea3_channel_triggers">Triggers</string>
+    <string name="ea3_note_charging">Night wrap-up</string>
+    <string name="ea3_note_car">In the car</string>
+    <string name="ea3_note_meeting">After the meeting</string>
+    <string name="ea3_note_hidden">Hermes replied.</string>
+    <string name="ea3_note_failed">Not answered: %1$s</string>
+    <string name="ea3_note_car_connected">Car connected</string>
+    <string name="ea3_note_car_tap">Tap to talk to Hermes hands-free.</string>
+    <string name="ea3_note_car_start">Start voice chat</string>
+    <string name="ea3_settings_question_title">Hermes wants to change a setting</string>
+    <string name="ea3_settings_question">%1$s: %2$s → %3$s</string>
+    <string name="ea3_shortcut_remind">Remind me…</string>
+    <string name="ea3_shortcut_watch">Watch this…</string>
+    <string name="ea3_bot_needs_you">needs you</string>
+    <string name="ea3_bot_working">working</string>
+    <string name="ea3_bot_idle">idle</string>
+    <string name="ea3_bot_as_of">As of %1$s</string>
+    <string name="ea3_bot_empty">Open Kyllene once to list your bots.</string>
+    <string name="ea3_bot_widget_label">Bot status</string>
+    <string name="ea3_bot_widget_description">Your bots: who needs you, who is working.</string>
+    <string name="ea3_widget_camera_label">Camera</string>
+    <string name="ea3_widget_photos_label">Photos</string>
+    <string name="ea3_floating_head">Kyllene chat</string>
+    <string name="ea3_reader_label">Kyllene assistant screen reader</string>
+    <string name="ea3_reader_description">Reads the screen once, only when you call up Kyllene as your assistant and Android gives it no screen. It acts on no events, skips password fields and keeps nothing.</string>
+    <string name="ea3_tasker_event_label">Kyllene event</string>
+    <string name="ea3_pip_label">Chat in picture in picture</string>
+</resources>

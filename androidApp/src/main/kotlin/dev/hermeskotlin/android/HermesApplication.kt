@@ -83,7 +83,7 @@ class HermesApplication : Application() {
         super.onCreate()
         val koin = startKoin {
             androidContext(this@HermesApplication)
-            modules(sharedModules + notifyModule + notify3Module + dev.hermeskotlin.android.approvals3.approvals3AndroidModule + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule)
+            modules(sharedModules + notifyModule + notify3Module + dev.hermeskotlin.android.approvals3.approvals3AndroidModule + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule + dev.hermeskotlin.android.entry3.entry3AndroidModule)
         }.koin
         // Crashes kept on the phone for the next launch to show (AndroidCrashCatcher.kt); first, to catch the rest.
         installAndroidCrashCatcher(this, koin, BuildConfig.VERSION_NAME)
@@ -128,6 +128,8 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.notify.CronAlarms(this, koin.get(), koin.get(), koin.get(), koin.get()).start()
         // Screen-off for private profiles, and the background refresh of chats (Settings › Chats; off by default).
         dev.hermeskotlin.android.chats3.Chats3Android(this, koin.get(), koin.get()).start()
+        // Context triggers, Tasker events, shortcuts, widgets, the floating chat: all off until turned on (entry3/Entry3Android.kt).
+        dev.hermeskotlin.android.entry3.startEntryAutomation3(this, koin)
     }
 
     /** Mirrors the assistant launch preference for synchronous cold-start reads in HeraldAssistSession. */

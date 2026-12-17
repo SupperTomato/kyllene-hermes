@@ -62,6 +62,9 @@ class AndroidDeviceDictation(
                 }
                 // With the pre-buffered microphone first, unless this recognizer turned it down before; then its own.
                 var withMic = mic?.takeIf { id !in pipeRefused }
+                // A recognizer still busy with the last listen (the assistant called up again at once) is asked again
+                // after a moment, a couple of times, before the next one takes over (after hermes-mobile-build, Apache-2.0).
+                var busyTries = 0
                 while (true) {
                     // Stopped before anything was heard.
                     if (finishRequested) return@withContext ""
@@ -72,6 +75,9 @@ class AndroidDeviceDictation(
                     }
                     try {
                         return@withContext listenWith(recognizer, language, picked.offline, onPartial, onLevel, withMic)
+                    } catch (_: Busy) {
+                        if (!dictationRetriesBusy(++busyTries)) break
+                        kotlinx.coroutines.delay(BUSY_RETRY_MS)
                     } catch (_: CantStart) {
                         // Nothing was heard yet: the next recognizer may manage.
                         break
@@ -153,6 +159,8 @@ class AndroidDeviceDictation(
                                 error in PIPE_ERRORS -> continuation.resumeWithException(PipeRefused())
                             // Nothing said, or nothing it could make out: what was heard so far, if anything.
                             error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> continuation.resume(heard)
+                            // Busy before anything was heard: the same recognizer, again in a moment.
+                            heard.isEmpty() && !started && error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> continuation.resumeWithException(Busy())
                             // Failed before the speaker got going: another recognizer can take over.
                             heard.isEmpty() && !started && error in CANT_START -> continuation.resumeWithException(CantStart())
                             else -> continuation.resumeWithException(IllegalStateException(describe(error)))
@@ -193,6 +201,9 @@ class AndroidDeviceDictation(
     }
 
     private class CantStart : Exception()
+
+    /** The recognizer was still busy: worth asking again in a moment. */
+    private class Busy : Exception()
 
     /** The recognizer didn't take the pre-buffered microphone's audio. */
     private class PipeRefused : Exception()
@@ -237,6 +248,12 @@ class AndroidDeviceDictation(
  * With a [language] it listens for that one; without, a recognizer takes the phone's own language. A recognizer
  * that doesn't have [language] (an on-device pack not downloaded, say) can't start, and the next one is tried.
  */
+/** Whether a recognizer busy on its [tries]th start is asked again (twice), rather than passing to the next one. */
+internal fun dictationRetriesBusy(tries: Int): Boolean = tries <= BUSY_RETRIES
+
+private const val BUSY_RETRIES = 2
+private const val BUSY_RETRY_MS = 350L
+
 internal fun recognizerIntent(callingPackage: String, language: String?, offline: Boolean = false): Intent =
     Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
         .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)

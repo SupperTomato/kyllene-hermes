@@ -698,6 +698,9 @@ data class AppSettings(
     val markdown3: Markdown3Settings = Markdown3Settings(),
     /** Several bots at once (rooms-bots): rooms' bot rounds, the notice when a bot uses its browser or screen (RoomsBotsSettings.kt). */
     val roomsBots: RoomsBotsSettings = RoomsBotsSettings(),
+    /** Triggers, share actions, shortcuts, widgets, the assistant's gestures, Tasker events (EntryAutomation3Settings.kt). */
+    @PhoneOnly
+    val entryAutomation3: EntryAutomation3Settings = EntryAutomation3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

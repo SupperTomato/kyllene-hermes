@@ -31,6 +31,8 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import dev.hermeskotlin.android.HeraldActivity
 import dev.hermeskotlin.android.HermesApplication
+import dev.hermeskotlin.android.entry3.Entry3Assist
+import dev.hermeskotlin.core.entry3.Entry3PanelOpening
 import dev.hermeskotlin.android.notify.AppVisibility
 import dev.hermeskotlin.android.notify.ChatNotifications
 import dev.hermeskotlin.android.notify.PhoneCallActivity
@@ -76,6 +78,9 @@ class HeraldAssistSession(context: Context) :
 
     /** Entry action resolved for the current invocation; disables the panel window in direct-voice mode. */
     private var currentAction: AssistantEntryAction = AssistantEntryAction.ShowPanel
+
+    /** The accessibility service's read of this call-up's screen (Settings, off by default), kept only for it. */
+    @Volatile private var readerScreen: List<dev.hermeskotlin.ui.assistant.ScreenItem>? = null
 
     /** This call-up's screenshot at full size, to cut circled parts from. */
     @Volatile private var screenshot: Bitmap? = null
@@ -131,14 +136,16 @@ class HeraldAssistSession(context: Context) :
      */
     override fun onPrepareShow(args: Bundle?, showFlags: Int) {
         super.onPrepareShow(args, showFlags)
-        currentAction = resolveAction(args)
+        currentAction = resolveAction(args, showFlags)
         setUiEnabled(currentAction == AssistantEntryAction.ShowPanel)
     }
 
     override fun onShow(args: Bundle?, showFlags: Int) {
         super.onShow(args, showFlags)
-        val action = resolveAction(args)
+        val action = resolveAction(args, showFlags)
         currentAction = action
+        // Which gesture called it up (entry3/Entry3Assist.kt): a corner swipe opens it quietly, with no microphone.
+        val opening = if (args?.getBoolean(HeraldAssistService.EXTRA_RESUME) == true) Entry3PanelOpening.AsBefore else Entry3Assist.opening(args, showFlags)
         when (action) {
             AssistantEntryAction.ShowPanel -> {
                 // Read on every show: it may have just been allowed, which is why the panel came back.
@@ -147,10 +154,16 @@ class HeraldAssistSession(context: Context) :
                     model.resume()
                 } else {
                     screenshot = null
+                    model.listenOnShow = opening != Entry3PanelOpening.Quiet
+                    // Read now, before the panel's window covers the app; used only if Android hands over no screen.
+                    readerScreen = Entry3Assist.snapshot()
                     model.begin(
                         expectText = showFlags and SHOW_WITH_ASSIST != 0,
                         expectScreenshot = showFlags and SHOW_WITH_SCREENSHOT != 0,
                     )
+                    // No screen text asked of Android this time (the gesture came without it): the service's read stands in.
+                    if (showFlags and SHOW_WITH_ASSIST == 0) readerScreen?.let { model.onScreenText(model.callUp, null, it) }
+                    if (opening == Entry3PanelOpening.Listening && Entry3Assist.sideKeyTakesScreen()) model.setIncludeScreen(true)
                 }
                 lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
                 get<AppVisibility>().assistantShown(true)
@@ -185,13 +198,15 @@ class HeraldAssistSession(context: Context) :
         if (currentAction != AssistantEntryAction.ShowPanel) return
         // Taken now, on arrival: by the time the walk is done the user may have called the assistant up again.
         val callUp = model.callUp
+        val fallback = readerScreen
         if (structure == null) {
-            model.onScreenText(callUp, null, emptyList())
+            model.onScreenText(callUp, null, fallback.orEmpty())
             return
         }
         // Walking the structure fetches it from the other app, which can take a moment.
         work.launch {
-            val items = runCatching { ScreenReader.items(structure) }.getOrDefault(emptyList())
+            val items = runCatching { ScreenReader.items(structure, Entry3Assist.privacy()) }.getOrDefault(emptyList())
+                .ifEmpty { fallback.orEmpty() }
             model.onScreenText(callUp, ScreenReader.appName(structure, context.packageManager), items)
         }
     }
@@ -225,7 +240,11 @@ class HeraldAssistSession(context: Context) :
     }
 
     /** Resolves the entry action synchronously using in-memory settings or the cold-start SharedPreferences mirror. */
-    private fun resolveAction(args: Bundle?): AssistantEntryAction {
+    private fun resolveAction(args: Bundle?, showFlags: Int): AssistantEntryAction {
+        // A corner swipe with the gestures told apart always opens the panel, quietly, whatever Assistant launch says.
+        if (args?.getBoolean(HeraldAssistService.EXTRA_RESUME) != true && Entry3Assist.opening(args, showFlags) == Entry3PanelOpening.Quiet) {
+            return AssistantEntryAction.ShowPanel
+        }
         val mode = get<SettingsStore>().settings.value?.assistantLaunch
             ?: parseAssistantLaunch(context.getSharedPreferences(PREF_WINDOW_NAME, Context.MODE_PRIVATE).getString(KEY_ASSISTANT_LAUNCH, null))
         val activeCall = get<VoiceCallKeeper>().holding || isVoiceChatActiveOrStarting() || PhoneCallActivity.isActive

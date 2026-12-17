@@ -193,8 +193,10 @@ open class HeraldActivity : FragmentActivity() {
             app.heldIntent = intent
             return
         }
+        // The widget's Camera and Photos, the car's voice chat (entry3/Entry3WidgetButtons.kt).
+        dev.hermeskotlin.android.entry3.Entry3WidgetButtons.opened(this, intent)
         val shared = sharedContent(this, intent)
-        if (shared != null) share(shared, sharedToBot(intent)) else openLinkedChat(intent)
+        if (shared != null) share(shared, sharedToBot(intent), dev.hermeskotlin.android.entry3.Entry3Shortcuts.shareTarget(intent.getStringExtra(ShortcutManagerCompat.EXTRA_SHORTCUT_ID))) else openLinkedChat(intent)
     }
 
     /** The bot a share was aimed at from the share sheet (its conversation shortcut), or null for a new chat. */
@@ -313,13 +315,18 @@ open class HeraldActivity : FragmentActivity() {
      * composer's own pipeline (photos scaled down, size limits). Before sign-in the draft waits and opens once
      * signed in.
      */
-    private fun share(shared: SharedContent, bot: String?) {
+    private fun share(shared: SharedContent, bot: String?, chat: String? = null) {
         if (shared.isEmpty) return
         // The app's scope, so a rotation mid-read doesn't drop the share.
         appScope.launch {
             val (files, error) = readAttachments(applicationContext, shared.filesToAttach.map(Uri::parse))
             val draft = ComposeDraft(text = shared.draftText, attachments = files, notice = error ?: shared.leftOverNotice)
-            if (bot != null) links.shareToBot(bot, draft) else links.share(draft)
+            when {
+                bot != null -> links.shareToBot(bot, draft)
+                // A recent chat picked in the share sheet (entry3's chat shortcuts): straight into it.
+                chat != null -> links.shareToChat(chat, draft)
+                else -> links.share(draft)
+            }
         }
     }
 
@@ -358,6 +365,12 @@ open class HeraldActivity : FragmentActivity() {
     override fun onPause() {
         super.onPause()
         resumed.value = false
+    }
+
+    /** Going home mid-reply: the chat can follow in picture-in-picture, while that's on (entry3/Entry3OverAppsAndroid.kt). */
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (!appLock.locked.value) org.koin.core.context.GlobalContext.getOrNull()?.getOrNull<dev.hermeskotlin.android.entry3.Entry3AndroidOverApps>()?.leaving()
     }
 
     /** Phone tools ask in a dialog here while the app is in front and unlocked, else in a notification. */

@@ -727,6 +727,8 @@ private fun Home(
     // the foreground; that keeps the gateway's live list polled then (every 10 s, as while the sidebar shows), and
     // never in the background.
     val sessions: SessionsViewModel = koinViewModel()
+    // Pinned and recent chats as launcher and direct-share shortcuts, while that's on (entry3/Entry3Shortcuts.kt).
+    dev.hermeskotlin.ui.entry3.Entry3ChatShortcutsEffect(sessions.state, route.gateway.url, chatsProfile)
     // The chats as the sidebar lists them: deleting the open chat, from there or its options, opens the one listed
     // in its place, and a new chat only when none is left.
     val shownChats = remember { ShownChats() }
@@ -1172,6 +1174,7 @@ private fun Home(
         },
         onDismiss = app::dismissShare,
         unreadIds = shareUnread,
+        quickActions = { dev.hermeskotlin.ui.entry3.Entry3ShareActionsRow { action -> dev.hermeskotlin.ui.entry3.entry3ShareQuick(app, action); closeDrawerToChat() } },
     )
     // A hermes://new-chat link asking to send: its text is shown before it goes (automation/NewChatLinkDialog.kt).
     val linkSend by app.linkSend.collectAsStateWithLifecycle()
@@ -1215,6 +1218,7 @@ private fun Home(
             )
             dev.hermeskotlin.ui.skilltools.ToolsQuickMenuAction(toolsQuick, dismiss)
             dev.hermeskotlin.ui.memorybots.ChatPersonalityMenuAction(chatPersonality, dismiss)
+            dev.hermeskotlin.ui.entry3.Entry3PipMenuAction(dismiss)
         },
         onFind = { findRequest = FindRequest(openSessionId) },
     )

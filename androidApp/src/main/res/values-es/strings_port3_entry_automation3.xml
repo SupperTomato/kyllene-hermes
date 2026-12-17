@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3, entry points and automation (generated from one table). -->
+<resources>
+    <string name="ea3_channel_triggers">Activadores</string>
+    <string name="ea3_note_charging">Resumen de la noche</string>
+    <string name="ea3_note_car">En el coche</string>
+    <string name="ea3_note_meeting">Tras la reunión</string>
+    <string name="ea3_note_hidden">Hermes respondió.</string>
+    <string name="ea3_note_failed">Sin respuesta: %1$s</string>
+    <string name="ea3_note_car_connected">Coche conectado</string>
+    <string name="ea3_note_car_tap">Toca para hablar con Hermes sin manos.</string>
+    <string name="ea3_note_car_start">Iniciar chat de voz</string>
+    <string name="ea3_settings_question_title">Hermes quiere cambiar un ajuste</string>
+    <string name="ea3_settings_question">%1$s: %2$s → %3$s</string>
+    <string name="ea3_shortcut_remind">Recordarme…</string>
+    <string name="ea3_shortcut_watch">Vigilar…</string>
+    <string name="ea3_bot_needs_you">te necesita</string>
+    <string name="ea3_bot_working">trabajando</string>
+    <string name="ea3_bot_idle">inactivo</string>
+    <string name="ea3_bot_as_of">A las %1$s</string>
+    <string name="ea3_bot_empty">Abre Kyllene una vez para ver tus bots.</string>
+    <string name="ea3_bot_widget_label">Estado de los bots</string>
+    <string name="ea3_bot_widget_description">Tus bots: quién te necesita, quién trabaja.</string>
+    <string name="ea3_widget_camera_label">Cámara</string>
+    <string name="ea3_widget_photos_label">Fotos</string>
+    <string name="ea3_floating_head">Chat de Kyllene</string>
+    <string name="ea3_reader_label">Lector de pantalla del asistente Kyllene</string>
+    <string name="ea3_reader_description">Lee la pantalla una vez, solo cuando llamas a Kyllene como asistente y Android no le da la pantalla. No actúa ante eventos, omite contraseñas y no guarda nada.</string>
+    <string name="ea3_tasker_event_label">Evento de Kyllene</string>
+    <string name="ea3_pip_label">Chat en imagen en imagen</string>
+</resources>

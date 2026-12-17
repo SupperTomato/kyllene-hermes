@@ -25,6 +25,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
     <!-- Settings › Voice › Floating voice bubble: a small voice-chat bubble over other apps, once the user allows it. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- The car trigger hears a Bluetooth device connect (entry3; asked for only when that trigger is turned on). -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- A reply read aloud goes on with the screen off, like music (ReadAloudService). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- With Notifications anywhere, pick the ntfy stream up again after the phone restarts. -->
@@ -915,5 +918,96 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Keeps the connection to the user's self-hosted agent gateway open while it answers a prompt an automation app the user approved (a Tasker action) sent, and hands the reply back to that app." />
         </service>
+        <!--
+            Round 3, entry points (entry3/): context triggers, the bot status widget, picture-in-picture, the assistant's
+            screen reader and Tasker events. Every listener is disabled until its switch in Settings › Triggers and
+            shortcuts turns it on (Entry3Android.kt).
+        -->
+        <receiver
+            android:name=".entry3.Entry3BluetoothReceiver"
+            android:enabled="false"
+            android:exported="true"
+            android:permission="android.permission.BLUETOOTH_CONNECT"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".entry3.Entry3CalendarChangedReceiver"
+            android:enabled="false"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.PROVIDER_CHANGED" />
+                <data android:scheme="content" android:host="com.android.calendar" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".entry3.Entry3MeetingAlarmReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".entry3.Entry3BotWidget"
+            android:exported="false"
+            android:label="@string/ea3_bot_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ea3_bot_widget_info" />
+        </receiver>
+        <activity
+            android:name=".entry3.Entry3PipActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/ea3_pip_label"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:taskAffinity=".ea3pip"
+            android:theme="@style/Theme.HermesKotlin" />
+        <service
+            android:name=".entry3.Entry3ScreenReaderService"
+            android:enabled="false"
+            android:exported="false"
+            android:label="@string/ea3_reader_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/ea3_screen_reader" />
+        </service>
+        <activity
+            android:name=".entry3.Entry3TaskerEventActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/ea3_tasker_event_label"
+            android:theme="@style/Theme.HermesKotlin"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".entry3.Entry3TaskerQueryReceiver"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/ea3_tasker_event_label"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.QUERY_CONDITION" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

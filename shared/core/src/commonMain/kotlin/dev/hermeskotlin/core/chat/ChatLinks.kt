@@ -112,6 +112,11 @@ class ChatLinks {
         _pending.value = ChatLink(storedSessionId = null, title = null, draft = draft, bot = bot)
     }
 
+    /** A share from another app into the stored chat [storedSessionId] (a recent chat picked in the share sheet). */
+    fun shareToChat(storedSessionId: String, draft: ComposeDraft) {
+        _pending.value = ChatLink(storedSessionId = storedSessionId, title = null, draft = draft)
+    }
+
     /**
      * A share from another app with no chat named: the user picks the chat it goes to first, an open one or a new
      * one, so nothing opens with the draft before they choose.

@@ -1057,6 +1057,11 @@ class ChatNotifications(
             })
             .build()
         synchronized(inboxNotices) { post(InboxNotices.tag(bot, job), INBOX_ID, notification) }
+        // Tasker events, while on (entry3/Entry3TaskerEvents.kt).
+        dev.hermeskotlin.android.entry3.Entry3TaskerEvents.happened(
+            context, if (failed) dev.hermeskotlin.core.entry3.Entry3TaskerEvent.JobFailed else dev.hermeskotlin.core.entry3.Entry3TaskerEvent.JobReport,
+            job, title, text,
+        )
     }
 
     /**

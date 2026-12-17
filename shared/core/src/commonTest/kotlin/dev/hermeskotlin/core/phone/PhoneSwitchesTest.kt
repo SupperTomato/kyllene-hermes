@@ -38,6 +38,8 @@ class PhoneSwitchesTest {
             PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record, PhoneTool.Health,
             // Round 3's tools that ask (tools3/PhoneTools3.kt).
             PhoneTool.Intent, PhoneTool.Photos, PhoneTool.CallLog, PhoneTool.Compose, PhoneTool.ScreenRecord,
+            // Round 3's settings tool (entry3).
+            PhoneTool.KylleneSettings,
         )
         for (tool in PhoneTool.entries) {
             assertEquals(tool in changes, defaults.requiresPhoneToolPermission(tool), tool.id)
@@ -52,11 +54,12 @@ class PhoneSwitchesTest {
                 PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar,
                 PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record, PhoneTool.Health,
                 PhoneTool.Intent, PhoneTool.Photos, PhoneTool.CallLog, PhoneTool.Compose, PhoneTool.ScreenRecord,
+                PhoneTool.KylleneSettings,
             )
             assertEquals(tool in asks, ask.requiresPhoneToolPermission(tool), tool.id)
             assertTrue(ask.enabledPhoneTools().isEmpty())
             // Intents, calls/texts/emails and screen recording ask every time: "don't ask" counts for nothing there.
-            val always = tool in setOf(PhoneTool.Intent, PhoneTool.Compose, PhoneTool.ScreenRecord)
+            val always = tool in setOf(PhoneTool.Intent, PhoneTool.Compose, PhoneTool.ScreenRecord, PhoneTool.KylleneSettings)
             assertEquals(always, ask.copy(phoneToolsAsk = mapOf(tool.id to false)).requiresPhoneToolPermission(tool), tool.id)
         }
     }

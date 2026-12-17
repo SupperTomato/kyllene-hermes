@@ -73,7 +73,8 @@ object BotShortcuts {
         val max = runCatching { botSlots(context) }.getOrDefault(0)
         val infos = bots.take(max).mapIndexed { rank, bot -> info(context, bot, pictures[bot.name], rank + 1) }
         val calls = if (runCatching { callSlots(context) > 0 }.getOrDefault(false)) listOf(CallShortcut.info(context, callPicture)) else emptyList()
-        runCatching { ShortcutManagerCompat.setDynamicShortcuts(context, calls + infos) }
+        // Round 3's chats and captures, kept when the list is set (entry3/Entry3ShortcutsAndroid.kt).
+        runCatching { ShortcutManagerCompat.setDynamicShortcuts(context, calls + infos + dev.hermeskotlin.android.entry3.Entry3Shortcuts.extras()) }
         val current = bots.mapTo(HashSet()) { ID_PREFIX + it.name }
         runCatching {
             val stale = ShortcutManagerCompat.getShortcuts(context, ShortcutManagerCompat.FLAG_MATCH_CACHED or ShortcutManagerCompat.FLAG_MATCH_DYNAMIC)

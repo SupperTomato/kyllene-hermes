@@ -4,7 +4,9 @@ import android.app.assist.AssistStructure
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import android.os.Build
 import android.view.View
+import dev.hermeskotlin.core.entry3.Entry3ScreenPrivacy
 import dev.hermeskotlin.ui.assistant.ScreenItem
 import dev.hermeskotlin.ui.assistant.ScreenRegion
 import java.io.ByteArrayOutputStream
@@ -17,18 +19,23 @@ internal object ScreenReader {
      * The text of every visible view, window by window, in the order the app laid them out, each with
      * where it sits on the display (for circling).
      */
-    fun items(structure: AssistStructure): List<ScreenItem> {
+    fun items(structure: AssistStructure, privacy: Boolean = true): List<ScreenItem> {
         val out = ArrayList<ScreenItem>()
         for (i in 0 until structure.windowNodeCount) {
             val window = structure.getWindowNodeAt(i)
-            window.rootViewNode?.let { collect(it, window.left.toFloat(), window.top.toFloat(), out) }
+            window.rootViewNode?.let { collect(it, window.left.toFloat(), window.top.toFloat(), out, privacy) }
         }
-        return out
+        // Screen privacy (entry3/Entry3Assist.kt): codes masked, repeats dropped, capped.
+        return if (privacy) Entry3ScreenPrivacy.cleanBy(out, { it.text }, { item, text -> item.copy(text = text) }) else out
     }
 
     /** [x], [y]: where [node]'s parent puts its children's origin on the display. */
-    private fun collect(node: AssistStructure.ViewNode, x: Float, y: Float, out: MutableList<ScreenItem>) {
+    private fun collect(node: AssistStructure.ViewNode, x: Float, y: Float, out: MutableList<ScreenItem>, privacy: Boolean) {
         if (node.visibility != View.VISIBLE) return
+        // A password field and everything under it stays out (a container may carry its label).
+        if (privacy && (Entry3ScreenPrivacy.isSecret(node.autofillHints) ||
+                (Build.VERSION.SDK_INT >= 28 && Entry3ScreenPrivacy.isPasswordInput(node.inputType)))
+        ) return
         var left = x + node.left
         var top = y + node.top
         // Animated or translated views carry a matrix; its offset is what moves them on screen.
@@ -41,7 +48,7 @@ internal object ScreenReader {
         val text = node.text?.toString()?.takeIf { it.isNotBlank() }
             ?: node.contentDescription?.toString()?.takeIf { it.isNotBlank() }
         if (text != null) out += ScreenItem(text, ScreenRegion(left, top, left + node.width, top + node.height))
-        for (i in 0 until node.childCount) collect(node.getChildAt(i), left - node.scrollX, top - node.scrollY, out)
+        for (i in 0 until node.childCount) collect(node.getChildAt(i), left - node.scrollX, top - node.scrollY, out, privacy)
     }
 
     /** [region] of [screenshot] (display pixels, clamped to it) as a JPEG no bigger than the full one would be. */

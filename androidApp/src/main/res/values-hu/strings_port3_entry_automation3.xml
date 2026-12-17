@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3, entry points and automation (generated from one table). -->
+<resources>
+    <string name="ea3_channel_triggers">Indítók</string>
+    <string name="ea3_note_charging">Esti összefoglaló</string>
+    <string name="ea3_note_car">Az autóban</string>
+    <string name="ea3_note_meeting">A megbeszélés után</string>
+    <string name="ea3_note_hidden">Hermes válaszolt.</string>
+    <string name="ea3_note_failed">Nincs válasz: %1$s</string>
+    <string name="ea3_note_car_connected">Autó csatlakoztatva</string>
+    <string name="ea3_note_car_tap">Koppints, és beszélj Hermesszel kihangosítva.</string>
+    <string name="ea3_note_car_start">Hangos csevegés indítása</string>
+    <string name="ea3_settings_question_title">Hermes módosítana egy beállítást</string>
+    <string name="ea3_settings_question">%1$s: %2$s → %3$s</string>
+    <string name="ea3_shortcut_remind">Emlékeztess…</string>
+    <string name="ea3_shortcut_watch">Figyeld…</string>
+    <string name="ea3_bot_needs_you">rád vár</string>
+    <string name="ea3_bot_working">dolgozik</string>
+    <string name="ea3_bot_idle">tétlen</string>
+    <string name="ea3_bot_as_of">Állapot: %1$s</string>
+    <string name="ea3_bot_empty">Nyisd meg egyszer a Kyllene-t a botok listázásához.</string>
+    <string name="ea3_bot_widget_label">Botok állapota</string>
+    <string name="ea3_bot_widget_description">A botjaid: ki vár rád, ki dolgozik.</string>
+    <string name="ea3_widget_camera_label">Kamera</string>
+    <string name="ea3_widget_photos_label">Fotók</string>
+    <string name="ea3_floating_head">Kyllene-csevegés</string>
+    <string name="ea3_reader_label">Kyllene asszisztens képernyőolvasó</string>
+    <string name="ea3_reader_description">Egyszer olvassa be a képernyőt, csak amikor asszisztensként hívod a Kyllene-t, és az Android nem adja át a képernyőt. Eseményekre nem reagál, a jelszómezőket kihagyja, és semmit nem tárol.</string>
+    <string name="ea3_tasker_event_label">Kyllene-esemény</string>
+    <string name="ea3_pip_label">Csevegés kép a képben</string>
+</resources>

@@ -17,6 +17,7 @@ import com.composables.icons.lucide.Megaphone
 import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.ShieldCheck
 import com.composables.icons.lucide.SquareMousePointer
+import com.composables.icons.lucide.SlidersHorizontal
 import com.composables.icons.lucide.Wrench
 import dev.hermeskotlin.core.settings.PhoneTools3Settings
 import com.composeunstyled.Text
@@ -46,6 +47,7 @@ internal val PhoneTool.tools3TitleRes: StringResource
         PhoneTool.Compose -> Res.string.pt3_tool_compose
         PhoneTool.Wifi -> Res.string.pt3_tool_wifi
         PhoneTool.ScreenRecord -> Res.string.pt3_tool_screenrec
+        PhoneTool.KylleneSettings -> Res.string.ea3_tool_settings
         else -> Res.string.settings_phone_tools
     }
 
@@ -59,6 +61,7 @@ internal val PhoneTool.tools3DetailRes: StringResource
         PhoneTool.Compose -> Res.string.pt3_tool_compose_detail
         PhoneTool.Wifi -> Res.string.pt3_tool_wifi_detail
         PhoneTool.ScreenRecord -> Res.string.pt3_tool_screenrec_detail
+        PhoneTool.KylleneSettings -> Res.string.ea3_tool_settings_detail
         else -> Res.string.settings_phone_tools
     }
 
@@ -72,6 +75,7 @@ internal val PhoneTool.tools3Icon: ImageVector
         PhoneTool.Compose -> Lucide.Send
         PhoneTool.Wifi -> Lucide.Wifi
         PhoneTool.ScreenRecord -> Lucide.Video
+        PhoneTool.KylleneSettings -> Lucide.SlidersHorizontal
         else -> Lucide.Wrench
     }
 

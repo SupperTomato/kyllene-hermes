@@ -116,5 +116,39 @@
                 style="@style/HomeWidgetActionLabel"
                 android:text="@string/shortcut_voice_chat" />
         </LinearLayout>
+
+        <!-- Camera and Photos straight into a new chat (entry3/Entry3WidgetButtons.kt); hidden when turned off. -->
+        <LinearLayout
+            android:id="@+id/ea3_widget_camera"
+            style="@style/HomeWidgetAction"
+            android:contentDescription="@string/ea3_widget_camera_label">
+
+            <ImageView
+                style="@style/HomeWidgetActionIcon"
+                android:contentDescription="@null"
+                android:src="@drawable/ea3_widget_ic_camera" />
+
+            <TextView
+                android:id="@+id/ea3_widget_camera_label"
+                style="@style/HomeWidgetActionLabel"
+                android:text="@string/ea3_widget_camera_label" />
+        </LinearLayout>
+
+        <!-- Camera and Photos straight into a new chat (entry3/Entry3WidgetButtons.kt); hidden when turned off. -->
+        <LinearLayout
+            android:id="@+id/ea3_widget_photos"
+            style="@style/HomeWidgetAction"
+            android:contentDescription="@string/ea3_widget_photos_label">
+
+            <ImageView
+                style="@style/HomeWidgetActionIcon"
+                android:contentDescription="@null"
+                android:src="@drawable/ea3_widget_ic_photos" />
+
+            <TextView
+                android:id="@+id/ea3_widget_photos_label"
+                style="@style/HomeWidgetActionLabel"
+                android:text="@string/ea3_widget_photos_label" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

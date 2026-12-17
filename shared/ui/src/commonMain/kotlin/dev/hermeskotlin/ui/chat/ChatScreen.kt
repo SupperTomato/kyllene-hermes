@@ -580,6 +580,7 @@ fun ChatScreen(
         // A video also brings three of its frames as pictures (files/FilesVideoFrames.kt).
         rememberAttachmentPicker(onPicked = dev.hermeskotlin.ui.files.rememberFilesVideoFrames(viewModel::addAttachments), onError = viewModel::showAttachmentError)
     }
+    dev.hermeskotlin.ui.entry3.Entry3WidgetAttachEffect(attachmentPicker, target.storedSessionId == null, target.nonce)
     // Voice mode's camera: the photo goes with the next thing said, not just to the composer.
     val voicePhotoPicker = key(conversationKey, target.nonce) {
         rememberAttachmentPicker(onPicked = viewModel::addVoicePhotos, onError = viewModel::showAttachmentError)
