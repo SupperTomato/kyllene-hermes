@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout, theming, sessions lists and model picker additions. -->
+<resources>
+    <string name="port_model_section_free">Free to use</string>
+    <string name="port_model_section_local">Local and custom</string>
+    <string name="port_model_chip_free">Free</string>
+    <string name="port_model_chip_local">Local</string>
+    <string name="port_pet_search">Search pets</string>
+    <string name="port_pet_no_matches">No pets match “%1$s”.</string>
+    <string name="port_accent_system">Follow the system accent</string>
+    <string name="port_accent_system_detail">Uses your wallpaper’s colour on Android, your desktop’s accent on Linux.</string>
+    <string name="port_accent_system_none">This system doesn’t share an accent colour.</string>
+    <string name="port_accent_custom">Custom colour</string>
+    <string name="port_accent_custom_detail">Any accent, by hue, saturation and brightness or its hex code.</string>
+    <string name="port_accent_custom_title">Custom accent</string>
+    <string name="port_accent_custom_apply">Use colour</string>
+    <string name="port_accent_hue">Hue</string>
+    <string name="port_accent_saturation">Saturation</string>
+    <string name="port_accent_brightness">Brightness</string>
+    <string name="port_accent_hex">Hex code</string>
+    <string name="port_dark_style">Dark style</string>
+    <string name="port_dark_style_detail">The grounds the dark theme is drawn on. Ayu, Gruvbox, Kanagawa, Vesper and Hyperliquid bring their own accent; pure black wins over all of them.</string>
+    <string name="port_dark_style_graphite">Graphite</string>
+    <string name="port_preset_save">Save as preset</string>
+    <string name="port_preset_remove">Remove preset</string>
+    <string name="port_preset_fast">Fast</string>
+    <string name="port_app_mark">App mark</string>
+    <string name="port_app_mark_detail">A picture of your own in place of the summit on an empty chat. Kept on this device.</string>
+    <string name="port_cover_compact">Compact cover screen</string>
+    <string name="port_cover_compact_detail">On a flip phone’s small outer screen, draws everything a little smaller so the chat and composer fit.</string>
+    <string name="port_side_chats">Side chats · %1$s</string>
+    <string name="port_side_chats_detail">Your other chats with %1$s, newest first.</string>
+    <string name="port_side_chats_more">Show more</string>
+    <string name="port_side_chats_failed">Couldn’t load %1$s’s chats. %2$s</string>
+    <string name="port_side_chats_empty">No other chats with %1$s yet. + starts one.</string>
+    <string name="port_side_chats_new">New chat with %1$s</string>
+    <string name="port_bot_chats_action">Chats</string>
+    <string name="port_reading_mode">Reading mode</string>
+    <string name="port_reading_mode_detail">A quieter transcript: short chats start at the top, a running turn’s steps fold into one line, and timestamps, usage, the pet and the wallpaper stay hidden.</string>
+    <string name="port_split_screen">Split screen</string>
+    <string name="port_split_chat">Chat</string>
+    <string name="port_split_close">Close pane</string>
+    <string name="port_split_choose">Choose a chat</string>
+    <string name="port_split_new_chat">New chat</string>
+    <string name="port_split_none">No chats on this gateway yet.</string>
+</resources>

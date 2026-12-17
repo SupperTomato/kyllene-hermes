@@ -275,6 +275,7 @@ import dev.hermeskotlin.ui.bots.BotAvatar
 import dev.hermeskotlin.ui.bots.LocalBotFaces
 import dev.hermeskotlin.ui.bots.DecodedBotAvatar
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.PanelsTopLeft
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.RotateCw
@@ -419,6 +420,7 @@ import dev.hermeskotlin.designsystem.display
 import dev.hermeskotlin.designsystem.typography
 import dev.hermeskotlin.designsystem.warning
 import dev.hermeskotlin.ui.LocalAppSettings
+import dev.hermeskotlin.ui.tableTopLift
 import dev.hermeskotlin.ui.LocalFocusHeld
 import dev.hermeskotlin.ui.KeepScreenOn
 import dev.hermeskotlin.ui.rememberChangingConfigurations
@@ -746,7 +748,7 @@ fun ChatScreen(
         // The same file again, after Ctrl+J put the rail away, still has to bring it back.
         onOpenFile = { previewing = it; railShown = true },
         onNotice = { notice = it },
-        wallpaper = rememberChatWallpaper(),
+        wallpaper = rememberChatWallpaper().takeUnless { LocalAppSettings.current.readingMode },
         place = target.gateway.savedLabel(),
         profile = target.profile,
         // Only while nothing has been sent: a stored chat stays where it began.
@@ -1035,10 +1037,13 @@ internal fun ChatView(
     LaunchedEffect(rail != null, inspectedTools != null) {
         if (rail != null || inspectedTools == null) toolSelection = null
     }
-    val showToolDetails = inspectedTools != null && rail == null && subagentInspector == null
+    var transcriptPreview by remember(conversationKey) { mutableStateOf<TranscriptPreview?>(null) }
+    val preview = transcriptPreview
+    val previewInRail = isDesktop && rail == null && preview != null
+    val showToolDetails = inspectedTools != null && rail == null && subagentInspector == null && preview == null
     val inspectorInRail = isDesktop && rail == null && subagentInspector != null
     val desktopRail = if (inspectorInRail) subagentInspector else rail
-    val desktopDetailsOpen = isDesktop && (showToolDetails || desktopRail != null)
+    val desktopDetailsOpen = isDesktop && (showToolDetails || desktopRail != null || previewInRail)
     val savedRailWidth = LocalAppSettings.current.detailRailWidth
     var preferredRailWidth by remember(savedRailWidth) { mutableStateOf(savedRailWidth?.dp) }
     var draggedRailWidth by remember(desktopDetailsOpen) { mutableStateOf<Dp?>(null) }
@@ -1047,8 +1052,11 @@ internal fun ChatView(
     val railWidth = if (desktopDetailsOpen) {
         (draggedRailWidth ?: preferredRailWidth ?: defaultRailWidth).coerceIn(railLimits)
     } else 0.dp
-    val fullTranscriptOpen = !isDesktop && subagentInspector != null
-    if (fullTranscriptOpen) {
+    val fullTranscriptOpen = !isDesktop && (subagentInspector != null || preview != null)
+    if (!isDesktop && preview != null) key(preview) {
+        TranscriptPreviewViewer(preview, docked = false, onOpenFile = onOpenFile) { transcriptPreview = null }
+    }
+    if (!isDesktop && subagentInspector != null) {
         WindowDialog(onDismissRequest = ::closeSubagents, properties = fullScreenDialogProperties()) {
             val backgroundColor = Theme[colors][background]
             DialogStatusBarAppearance(lightBackground = backgroundColor.luminance() > 0.5f)
@@ -1095,12 +1103,15 @@ internal fun ChatView(
             if (state.historyLoaded && state.messages.none { it.key == key }) actions.stopReading()
         }
         // The rail takes the right of the screen; the conversation centres in what's left.
-        if (desktopRail != null || showToolDetails) {
+        if (desktopRail != null || showToolDetails || previewInRail) {
             Box(
                 Modifier.align(Alignment.TopEnd).width(railWidth).fillMaxHeight()
                     .background(Theme[colors][background]).border(1.dp, Theme[colors][stroke]),
             ) {
                 if (desktopRail != null) desktopRail()
+                else if (previewInRail && preview != null) key(preview) {
+                    TranscriptPreviewViewer(preview, docked = true, onOpenFile = onOpenFile) { transcriptPreview = null }
+                }
                 else if (inspectedTools != null && selectedTool != null) key(toolReplyKey) {
                     CompositionLocalProvider(LocalCommentHost provides commentHost) {
                         ToolDetailsViewer(inspectedTools, selectedTool.first, selectedTool.second, docked = isDesktop) {
@@ -1366,6 +1377,7 @@ internal fun ChatView(
                                 onStop = (actions::stopSubagent).takeIf { connected && state.runtimeSessionId != null },
                             ) { reply, selected ->
                                 toolSelection = null
+                                transcriptPreview = null
                                 onOpenSubagentTranscript()
                                 selectedDelegationReply = reply
                                 selectedSubagentKey = selected
@@ -1390,8 +1402,15 @@ internal fun ChatView(
                             LocalCommentHost provides commentHost,
                             LocalOpenToolDetails provides { replyKey, toolId ->
                                 closeSubagents()
+                                transcriptPreview = null
                                 onOpenToolDetails()
                                 toolSelection = replyKey to toolId
+                            },
+                            LocalOpenTranscriptPreview provides { selected ->
+                                closeSubagents()
+                                toolSelection = null
+                                onOpenToolDetails()
+                                transcriptPreview = selected
                             },
                         ) {
                             key(conversationKey) {
@@ -1507,7 +1526,9 @@ internal fun ChatView(
                         .then(if (isDesktop) Modifier.align(Alignment.TopCenter).offset { IntOffset(0, dockTop.roundToInt()) } else Modifier.align(Alignment.BottomCenter))
                         .widthIn(max = READING_WIDTH)
                         .fillMaxWidth()
-                        .onSizeChanged { dockHeight = it.height },
+                        .onSizeChanged { dockHeight = it.height }
+                        // Half closed in table-top, the composer lies below the hinge and the chat above it.
+                        .tableTopLift(),
                 ) {
                     Dock(
                         hazeState = hazeState,
@@ -2032,6 +2053,10 @@ internal fun TopBar(
                 trailing()
             } else {
                 BarButton(Lucide.SquarePen, stringResource(Res.string.chat_new_chat), onClick = { onNewChat?.invoke() }, enabled = onNewChat != null, keys = "Ctrl+N")
+                // In a split screen, beside the menu: off rather than silently doing nothing when there's no room.
+                dev.hermeskotlin.ui.split.LocalSplitAction.current?.let { split ->
+                    BarButton(Lucide.PanelsTopLeft, stringResource(Res.string.port_split_screen), onClick = split.onClick, enabled = split.enabled, keys = "Ctrl+\\")
+                }
                 // A plain holder: only the click reads it. The desktop's menu hangs from the button.
                 val menuButton = remember { arrayOfNulls<Rect>(1) }
                 // The dot: background processes or subagents going in this chat (BackgroundWorkBadge.kt).
@@ -2191,14 +2216,12 @@ private fun Modifier.marksOnHover(index: Int, onMark: ((Int) -> Unit)?): Modifie
 @Composable
 internal fun AppMark(size: Dp, glow: Boolean = true) {
     val shape = RoundedCornerShape(size * 0.29f)
-    Image(
-        HeraldMark,
-        contentDescription = null,
-        modifier = Modifier
-            .size(size)
-            .then(if (glow) Modifier.glow(shape, bubbleGlow(HeraldBrandBlue)) else Modifier)
-            .clip(shape),
-    )
+    val frame = Modifier
+        .size(size)
+        .then(if (glow) Modifier.glow(shape, bubbleGlow(HeraldBrandBlue)) else Modifier)
+        .clip(shape)
+    // The user's own picture stands in for the summit when one is chosen (Settings › Appearance).
+    if (!dev.hermeskotlin.ui.ChosenAppMark(frame)) Image(HeraldMark, contentDescription = null, modifier = frame)
 }
 
 /** A pill on the empty chat: an accent icon and a label on a ringed surface. */
@@ -2560,6 +2583,7 @@ private fun Messages(
         // The list spans the pane, so the wheel and the scrollbar work at its edges; what's read keeps to the
         // reading width in the middle. Desktop messages sit a little closer together, as a pointer's eye reads them.
         val side = 16.dp + ((maxWidth - READING_WIDTH) / 2).coerceAtLeast(0.dp)
+        val inlineBudget = transcriptInlineBudget(maxHeight - controlsInset)
         fun anchor(index: Int, growth: Int = 0) {
             if (listState.isScrollInProgress) return
             if (pinned) {
@@ -2635,7 +2659,7 @@ private fun Messages(
             modifier = Modifier.fillMaxSize().nestedScroll(readBack)
                 .then(if (controlHaze != null) Modifier.hazeSource(controlHaze) else Modifier),
             contentPadding = PaddingValues(start = side, end = side, top = 12.dp, bottom = 12.dp + bottomInset),
-            verticalArrangement = Arrangement.spacedBy(if (reveals.isEmpty()) gap else 0.dp, Alignment.Bottom),
+            verticalArrangement = Arrangement.spacedBy(if (reveals.isEmpty()) gap else 0.dp, if (LocalAppSettings.current.readingMode) Alignment.Top else Alignment.Bottom),
         ) {
             // By kind, so a row scrolled off is reused for one of its own sort rather than rebuilt (a reply for a reply).
             itemsIndexed(messages, key = { _, it -> it.key }, contentType = { _, it -> it::class }) { index, message ->
@@ -2710,7 +2734,7 @@ private fun Messages(
                             onBranch = ask(MessageChange.Branch, message.key).takeIf { !message.pending && message.check == null },
                             editing = editing == message.key,
                         )
-                        is ChatMessage.Assistant -> {
+                        is ChatMessage.Assistant -> CompositionLocalProvider(LocalTranscriptInlineBudget provides inlineBudget) {
                             val reply = @Composable {
                                 AssistantReply(
                                     message,
@@ -2740,7 +2764,9 @@ private fun Messages(
                             val to = message.repliedTo
                             if (to != null && !message.streaming) RepliedToFold(to, message.text, reply) else reply()
                         }
-                        is ChatMessage.Event -> TranscriptEventRow(message.event)
+                        is ChatMessage.Event -> CompositionLocalProvider(LocalTranscriptInlineBudget provides inlineBudget) {
+                            TranscriptEventRow(message.event)
+                        }
                         is ChatMessage.Command -> CommandOutput(message) { actions.dismissSideCard(message) }
                         is ChatMessage.Notice -> NoticeLine(message)
                     }
@@ -3686,13 +3712,13 @@ internal fun AssistantReply(
     ) {
         if (!message.silentBackground) ReplyHeader(message.timestamp.takeUnless { message.streaming })
         // What's happening now is said once, above the composer; the reply keeps only what it's made of.
-        if (showReasoning) Reasoning(message.reasoning, message.streaming)
+        if (showReasoning) Reasoning(message.reasoning, message.streaming, message.key)
         message.commentary.forEach { update ->
             MarkdownText(remember(update) { linkFileUris(update) })
         }
         // While the turn runs its finished steps are listed as they land; once it ends they fold into the timeline.
         if (showTools) {
-            if (message.streaming) LiveSteps(listedTools, message.key)
+            if (message.streaming && !LocalAppSettings.current.readingMode) LiveSteps(listedTools, message.key)
             else Tools(listedTools, message.key, silent = message.silentBackground)
         }
         if (generatedMedia.isNotEmpty()) ReplyMediaList(generatedMedia, gallery, imageState = imageState, messageKey = message.key, reveal = reveal)
@@ -4322,7 +4348,8 @@ internal fun Disclosure(
     label: String,
     expanded: Boolean,
     onToggle: () -> Unit,
-    content: @Composable () -> Unit,
+    opensPreview: Boolean = false,
+    content: (@Composable () -> Unit)? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
@@ -4333,13 +4360,21 @@ internal fun Disclosure(
             icon()
             Text(label, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], maxLines = 1, overflow = TextOverflow.Ellipsis)
             UnstyledIcon(
-                if (expanded) Lucide.ChevronDown else Lucide.ChevronRight,
-                contentDescription = stringResource(if (expanded) Res.string.chat_collapse else Res.string.chat_expand),
+                when {
+                    opensPreview -> Lucide.FileText
+                    expanded -> Lucide.ChevronDown
+                    else -> Lucide.ChevronRight
+                },
+                contentDescription = stringResource(when {
+                    opensPreview -> Res.string.chat_show_details
+                    expanded -> Res.string.chat_collapse
+                    else -> Res.string.chat_expand
+                }),
                 tint = Theme[colors][textTertiary],
                 modifier = Modifier.size(14.dp),
             )
         }
-        if (expanded) {
+        if (expanded && content != null) {
             Box(
                 Modifier
                     .fillMaxWidth()
@@ -4353,13 +4388,11 @@ internal fun Disclosure(
 
 /** The reply's reasoning, folded; live progress is the dock's to show. Opened, it stays open when the activity is made again. */
 @Composable
-internal fun Reasoning(text: String, streaming: Boolean) {
-    var expanded by rememberSaveable { mutableStateOf(false) }
-    Disclosure(
+internal fun Reasoning(text: String, streaming: Boolean, messageKey: String? = null) {
+    AdaptiveTranscriptDisclosure(
         icon = { UnstyledIcon(Lucide.Brain, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp)) },
         label = stringResource(Res.string.chat_usage_reasoning),
-        expanded = expanded,
-        onToggle = { expanded = !expanded },
+        disclosureKey = messageKey,
     ) {
         PlatformCommentableSelection(onAction = null) {
             MarkdownText(text.trim(), streaming = streaming, textStyle = Theme[typography][bodySmall].copy(color = Theme[colors][textSecondary]))

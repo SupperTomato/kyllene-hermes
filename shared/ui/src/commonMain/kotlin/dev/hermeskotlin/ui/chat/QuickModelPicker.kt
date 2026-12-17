@@ -247,7 +247,8 @@ internal fun ColumnScope.QuickModelList(
         Text(it, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = Theme[typography][caption],
             color = Theme[colors][if (saveError == null) textSecondary else danger])
     }
-    val catalog = picker.catalog
+    // Only what you can run: the providers you set up, local and custom endpoints, and free models elsewhere.
+    val catalog = picker.catalog?.let { remember(it) { it.usable() } }
     if (catalog == null) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (picker.loading) dev.hermeskotlin.designsystem.components.Spinner()

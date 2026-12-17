@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout, theming, sessions lists and model picker additions. -->
+<resources>
+    <string name="port_model_section_free">Gratuits</string>
+    <string name="port_model_section_local">Locaux et personnalisés</string>
+    <string name="port_model_chip_free">Gratuits</string>
+    <string name="port_model_chip_local">Locaux</string>
+    <string name="port_pet_search">Rechercher des compagnons</string>
+    <string name="port_pet_no_matches">Aucun compagnon ne correspond à « %1$s ».</string>
+    <string name="port_accent_system">Suivre la couleur d’accent du système</string>
+    <string name="port_accent_system_detail">Utilise la couleur de votre fond d’écran sur Android, l’accent de votre bureau sous Linux.</string>
+    <string name="port_accent_system_none">Ce système ne fournit pas de couleur d’accent.</string>
+    <string name="port_accent_custom">Couleur personnalisée</string>
+    <string name="port_accent_custom_detail">N’importe quel accent, par teinte, saturation et luminosité ou code hexadécimal.</string>
+    <string name="port_accent_custom_title">Accent personnalisé</string>
+    <string name="port_accent_custom_apply">Utiliser cette couleur</string>
+    <string name="port_accent_hue">Teinte</string>
+    <string name="port_accent_saturation">Saturation</string>
+    <string name="port_accent_brightness">Luminosité</string>
+    <string name="port_accent_hex">Code hexadécimal</string>
+    <string name="port_dark_style">Style sombre</string>
+    <string name="port_dark_style_detail">Le fond du thème sombre. Ayu, Gruvbox, Kanagawa, Vesper et Hyperliquid ont leur propre accent ; le noir pur l’emporte sur tous.</string>
+    <string name="port_dark_style_graphite">Graphite</string>
+    <string name="port_preset_save">Enregistrer comme préréglage</string>
+    <string name="port_preset_remove">Supprimer le préréglage</string>
+    <string name="port_preset_fast">Rapide</string>
+    <string name="port_app_mark">Emblème de l’app</string>
+    <string name="port_app_mark_detail">Une image à vous à la place du sommet dans une discussion vide. Conservée sur cet appareil.</string>
+    <string name="port_cover_compact">Écran externe compact</string>
+    <string name="port_cover_compact_detail">Sur le petit écran externe d’un téléphone à clapet, tout est un peu plus petit pour que la discussion et la saisie tiennent.</string>
+    <string name="port_side_chats">Autres discussions · %1$s</string>
+    <string name="port_side_chats_detail">Vos autres discussions avec %1$s, les plus récentes d’abord.</string>
+    <string name="port_side_chats_more">Afficher plus</string>
+    <string name="port_side_chats_failed">Impossible de charger les discussions de %1$s. %2$s</string>
+    <string name="port_side_chats_empty">Pas encore d’autre discussion avec %1$s. + en lance une.</string>
+    <string name="port_side_chats_new">Nouvelle discussion avec %1$s</string>
+    <string name="port_bot_chats_action">Discussions</string>
+    <string name="port_reading_mode">Mode lecture</string>
+    <string name="port_reading_mode_detail">Une conversation plus calme : les discussions courtes commencent en haut, les étapes d’un tour en cours se replient sur une ligne, et l’heure, l’utilisation, le compagnon et le fond restent masqués.</string>
+    <string name="port_split_screen">Écran partagé</string>
+    <string name="port_split_chat">Discussion</string>
+    <string name="port_split_close">Fermer le volet</string>
+    <string name="port_split_choose">Choisissez une discussion</string>
+    <string name="port_split_new_chat">Nouvelle discussion</string>
+    <string name="port_split_none">Pas encore de discussion sur cette passerelle.</string>
+</resources>

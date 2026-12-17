@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout, theming, sessions lists and model picker additions. -->
+<resources>
+    <string name="port_model_section_free">Ingyenesen használható</string>
+    <string name="port_model_section_local">Helyi és egyéni</string>
+    <string name="port_model_chip_free">Ingyenes</string>
+    <string name="port_model_chip_local">Helyi</string>
+    <string name="port_pet_search">Kisállatok keresése</string>
+    <string name="port_pet_no_matches">Egy kisállat sem illik erre: „%1$s”.</string>
+    <string name="port_accent_system">Rendszer kiemelőszínének követése</string>
+    <string name="port_accent_system_detail">Androidon a háttérkép színét, Linuxon az asztal kiemelőszínét használja.</string>
+    <string name="port_accent_system_none">Ez a rendszer nem ad meg kiemelőszínt.</string>
+    <string name="port_accent_custom">Egyéni szín</string>
+    <string name="port_accent_custom_detail">Bármilyen kiemelőszín árnyalat, telítettség és fényerő vagy hexakód alapján.</string>
+    <string name="port_accent_custom_title">Egyéni kiemelőszín</string>
+    <string name="port_accent_custom_apply">Szín használata</string>
+    <string name="port_accent_hue">Árnyalat</string>
+    <string name="port_accent_saturation">Telítettség</string>
+    <string name="port_accent_brightness">Fényerő</string>
+    <string name="port_accent_hex">Hexakód</string>
+    <string name="port_dark_style">Sötét stílus</string>
+    <string name="port_dark_style_detail">A sötét téma háttere. Az Ayu, Gruvbox, Kanagawa, Vesper és Hyperliquid saját kiemelőszínt hoz; a tiszta fekete mindegyiket felülírja.</string>
+    <string name="port_dark_style_graphite">Grafit</string>
+    <string name="port_preset_save">Mentés előbeállításként</string>
+    <string name="port_preset_remove">Előbeállítás eltávolítása</string>
+    <string name="port_preset_fast">Gyors</string>
+    <string name="port_app_mark">Alkalmazásjel</string>
+    <string name="port_app_mark_detail">Saját kép a csúcs helyett az üres csevegésben. Ezen az eszközön marad.</string>
+    <string name="port_cover_compact">Kompakt külső kijelző</string>
+    <string name="port_cover_compact_detail">Összecsukható telefon kis külső kijelzőjén mindent kicsit kisebbre rajzol, hogy a csevegés és a szövegmező elférjen.</string>
+    <string name="port_side_chats">További csevegések · %1$s</string>
+    <string name="port_side_chats_detail">További csevegéseid ezzel: %1$s, a legújabb elöl.</string>
+    <string name="port_side_chats_more">Több mutatása</string>
+    <string name="port_side_chats_failed">Nem sikerült betölteni %1$s csevegéseit. %2$s</string>
+    <string name="port_side_chats_empty">Még nincs más csevegés ezzel: %1$s. A + indít egyet.</string>
+    <string name="port_side_chats_new">Új csevegés ezzel: %1$s</string>
+    <string name="port_bot_chats_action">Csevegések</string>
+    <string name="port_reading_mode">Olvasó mód</string>
+    <string name="port_reading_mode_detail">Nyugodtabb átirat: a rövid csevegések felül kezdődnek, a futó kör lépései egy sorba záródnak, az időbélyegek, a használat, a kisállat és a háttér rejtve maradnak.</string>
+    <string name="port_split_screen">Osztott képernyő</string>
+    <string name="port_split_chat">Csevegés</string>
+    <string name="port_split_close">Panel bezárása</string>
+    <string name="port_split_choose">Válassz csevegést</string>
+    <string name="port_split_new_chat">Új csevegés</string>
+    <string name="port_split_none">Ezen az átjárón még nincs csevegés.</string>
+</resources>

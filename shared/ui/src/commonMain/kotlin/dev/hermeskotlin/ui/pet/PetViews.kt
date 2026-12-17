@@ -164,19 +164,24 @@ fun PetSheet(visible: Boolean, controller: PetController, onDismiss: () -> Unit,
     val state = controller.gallery.collectAsStateWithLifecycle().value
     val scope = rememberCoroutineScope()
     LaunchedEffect(visible) { if (visible) controller.loadGallery() }
+    val search = rememberPetGallerySearch(visible)
+    val query = search.text.toString().trim()
     BottomSheet(visible = visible, onDismiss = onDismiss) {
         SheetHeader(stringResource(Res.string.pet_title), stringResource(Res.string.pet_detail))
         val gallery = state.gallery
+        val matches = remember(gallery?.pets, query) { gallery?.pets.orEmpty().petGalleryMatching(query) }
+        if (gallery != null && gallery.pets.isNotEmpty()) PetGallerySearchField(search)
         when {
             gallery == null && state.loading -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Spinner() }
             gallery != null && gallery.pets.isEmpty() -> Note(stringResource(Res.string.pet_empty))
+            gallery != null && matches.isEmpty() -> Note(stringResource(Res.string.port_pet_no_matches, query))
             gallery != null -> LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 96.dp),
                 modifier = Modifier.fillMaxWidth().heightIn(max = 440.dp).padding(horizontal = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(gallery.pets, key = { it.slug }) { pet ->
+                items(matches, key = { it.slug }) { pet ->
                     PetCell(
                         pet = pet,
                         controller = controller,

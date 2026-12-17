@@ -9,6 +9,8 @@ import dev.hermeskotlin.core.rpc.JsonRpcClient
 import dev.hermeskotlin.core.rpc.RpcException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -40,7 +42,24 @@ data class ModelProvider(
     /** The provider's own short list, shown first when it has many models. */
     val featured: List<String> = emptyList(),
     val warning: String? = null,
+    /**
+     * You set this provider up yourself (the gateway's `explicit_only` list): a subscription you signed in to or
+     * a key you pasted. Others are credentials the gateway found lying around (a CLI login, a free tier); the
+     * picker offers only their free models.
+     */
+    val chosen: Boolean = true,
+    /** `model.options` `auth_type`, when the gateway sent one (`local`, `api_key`, …). */
+    val authType: String? = null,
+    /**
+     * Runs without a cloud API key: `auth_type` `local`, or a llamacpp / Ollama / LM Studio / custom
+     * OpenAI-compatible endpoint the user configured. [ModelCatalog.usable] keeps every model of one, even with
+     * no price and even when the gateway's `explicit_only` list left it out.
+     */
+    val keyless: Boolean = false,
 )
+
+/** Costs nothing to run: the gateway prices it as free, or it is one of OpenRouter's `:free` variants. */
+val ModelOption.isFree: Boolean get() = price == "Free" || id.endsWith(":free", ignoreCase = true)
 
 /** `model.options`: the configured providers and what the session (or the profile default) runs now. */
 data class ModelCatalog(
@@ -61,6 +80,25 @@ data class ModelCatalog(
     val missingPrices: Boolean
         get() = providers.any { p -> p.slug.lowercase() in PRICED_PROVIDERS && p.models.none { it.price != null } }
 
+    /**
+     * What the picker offers: every model of a provider the user set up ([ModelProvider.chosen], or a
+     * [ModelProvider.keyless] local or custom endpoint), and only the free ones of the rest. A keyless provider is
+     * marked chosen so the picker lists it. A provider left with nothing is dropped.
+     */
+    fun usable(): ModelCatalog = copy(
+        providers = providers.mapNotNull { p ->
+            when {
+                p.chosen -> p
+                p.keyless -> p.copy(chosen = true)
+                else -> p.copy(models = p.models.filter { it.isFree }).takeIf { it.models.isNotEmpty() }
+            }
+        },
+    )
+
+    /** This catalog with only the providers in [slugs] marked [ModelProvider.chosen]; null marks them all. */
+    fun withChosen(slugs: Set<String>?): ModelCatalog =
+        copy(providers = providers.map { it.copy(chosen = slugs == null || it.slug in slugs) })
+
     /** Each priced model's price, by [starKey]. */
     fun prices(): Map<String, String> =
         providers.flatMap { p -> p.models.mapNotNull { m -> m.price?.let { m.starKey to it } } }.toMap()
@@ -71,12 +109,27 @@ data class ModelCatalog(
     )
 
     companion object {
-        /** Lenient: providers without credentials or without models are dropped, unknown fields ignored. */
+        /**
+         * Lenient: a provider with no models is dropped, and so is a cloud provider that still needs a key
+         * (`authenticated` false, and not [isKeylessProvider]). A local or no-key custom provider is kept even
+         * then: it has nothing to authenticate. Unknown fields are ignored.
+         */
         fun parse(result: JsonObject?): ModelCatalog {
             val rows = result?.get("providers").asObjectList()
             val providers = rows.mapNotNull { row ->
                 val slug = row.string("slug") ?: return@mapNotNull null
-                if (row.boolean("authenticated") == false) return@mapNotNull null
+                val name = row.string("name")?.takeIf { it.isNotBlank() } ?: slug
+                val authType = row.string("auth_type")
+                val keyless = isKeylessProvider(
+                    slug = slug,
+                    name = name,
+                    authType = authType,
+                    keyEnv = row.string("key_env"),
+                    userDefined = row.boolean("is_user_defined") == true,
+                )
+                // A cloud row with no credentials can't be selected. A local runtime or custom endpoint reports
+                // the same flag because it has no API key, and it still has models.
+                if (row.boolean("authenticated") == false && !keyless) return@mapNotNull null
                 val capabilities = row["capabilities"] as? JsonObject
                 val pricing = row["pricing"] as? JsonObject
                 val unavailable = row.strings("unavailable_models").toSet()
@@ -94,10 +147,12 @@ data class ModelCatalog(
                 if (models.isEmpty()) return@mapNotNull null
                 ModelProvider(
                     slug = slug,
-                    name = row.string("name")?.takeIf { it.isNotBlank() } ?: slug,
+                    name = name,
                     models = models,
                     featured = row.strings("featured_models").filter { f -> models.any { it.id == f } },
                     warning = row.string("warning")?.takeIf { it.isNotBlank() },
+                    authType = authType,
+                    keyless = keyless,
                 )
             }.distinctBy { it.slug } // Picks and stars name a provider by slug: a second one could never be told apart.
             return ModelCatalog(
@@ -155,12 +210,26 @@ class ModelsApi(private val connection: GatewayConnection) {
     /** What those refreshes brought, by profile, by [starKey]. */
     private val prices = mutableMapOf<String?, Map<String, String>>()
 
-    /** The catalog for [runtimeSessionId] (its current model marked) or, without one, the profile default. */
-    suspend fun options(runtimeSessionId: String? = null, profile: String? = null): ModelCatalog {
+    /**
+     * The catalog for [runtimeSessionId] (its current model marked) or, without one, the profile default, with the
+     * providers you set up yourself marked [ModelProvider.chosen]. That comes from a second `model.options` with
+     * `explicit_only`, as Hermes Desktop's picker asks; a gateway too old to take it gets every provider marked.
+     */
+    suspend fun options(runtimeSessionId: String? = null, profile: String? = null): ModelCatalog = coroutineScope {
         val client = client()
-        val catalog = ModelCatalog.parse(request(client, runtimeSessionId, profile, refresh = false))
+        val explicit = async {
+            try {
+                ModelCatalog.parse(request(client, runtimeSessionId, profile, refresh = false, explicitOnly = true))
+                    .providers.map { it.slug }.toSet()
+                    // None at all reads as a gateway that can't tell: hiding everything would leave nothing to pick.
+                    .takeIf { it.isNotEmpty() }
+            } catch (e: RpcException) {
+                null
+            }
+        }
+        val catalog = ModelCatalog.parse(request(client, runtimeSessionId, profile, refresh = false)).withChosen(explicit.await())
         val known = lock.withLock { if (pricedOver === client) prices[profile] else null }
-        return known?.let(catalog::withPrices) ?: catalog
+        known?.let(catalog::withPrices) ?: catalog
     }
 
     /** Reads cached quota on the socket that triggered the page load, not a replacement gateway. */
@@ -206,13 +275,20 @@ class ModelsApi(private val connection: GatewayConnection) {
     private fun client() = (connection.state.value as? ConnectionState.Connected)?.client
         ?: throw RpcException(0, "Not connected to the gateway.")
 
-    private suspend fun request(client: JsonRpcClient, runtimeSessionId: String?, profile: String?, refresh: Boolean): JsonObject? =
+    private suspend fun request(
+        client: JsonRpcClient,
+        runtimeSessionId: String?,
+        profile: String?,
+        refresh: Boolean,
+        explicitOnly: Boolean = false,
+    ): JsonObject? =
         client.request(
             "model.options",
             buildJsonObject {
                 runtimeSessionId?.let { put("session_id", it) }
                 profile?.let { put("profile", it) }
                 if (refresh) put("refresh", true)
+                if (explicitOnly) put("explicit_only", true)
             },
         ) as? JsonObject
 }
@@ -222,6 +298,35 @@ class ModelsApi(private val connection: GatewayConnection) {
  * so their missing prices are no reason to ask again.
  */
 private val PRICED_PROVIDERS = setOf("openrouter", "nous", "ai-gateway", "novita", "deepinfra", "fireworks", "kilocode")
+
+/**
+ * Slugs that serve a machine on the user's network, or a custom OpenAI-compatible endpoint, and need no cloud key.
+ * `ollama-cloud` is not one of these. Hermes aliases llamacpp / ollama / lmstudio onto `custom`
+ * (`hermes_cli/providers.py`); a saved endpoint is `custom:<name>`.
+ */
+private val KEYLESS_SLUGS = setOf(
+    "llamacpp", "llama.cpp", "llama-cpp", "local",
+    "ollama", "lmstudio", "lm-studio", "lm_studio", "custom",
+)
+
+/** Display names the local runtimes use when the slug was normalized away (`Local` is the llamacpp row). */
+private val KEYLESS_NAMES = setOf("local", "ollama", "lm studio", "custom endpoint")
+
+/**
+ * A provider the chat picker can offer with no API key. `auth_type` `local` is the llamacpp row (inventory.py).
+ * Ollama, LM Studio and a user-added custom endpoint are the same kind of row: models, often no price, and
+ * `authenticated: false` because there is nothing to authenticate. A user-defined row with no key env is too.
+ * A cloud provider that names a key (`auth_type` `api_key` and a `key_env`) is not.
+ */
+internal fun isKeylessProvider(slug: String, name: String, authType: String?, keyEnv: String?, userDefined: Boolean): Boolean {
+    if (authType.equals("local", ignoreCase = true)) return true
+    val id = slug.trim().lowercase()
+    if (id in KEYLESS_SLUGS || id.startsWith("custom:")) return true
+    if (name.trim().lowercase() in KEYLESS_NAMES) return true
+    if (!userDefined) return false
+    val type = authType?.trim()?.lowercase()
+    return type.isNullOrEmpty() || type == "api_key" && keyEnv.isNullOrBlank()
+}
 
 private fun JsonObject.strings(key: String): List<String> =
     (this[key] as? JsonArray).orEmpty().mapNotNull { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.contentOrNull }

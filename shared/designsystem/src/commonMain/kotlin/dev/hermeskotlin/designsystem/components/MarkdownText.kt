@@ -170,8 +170,9 @@ internal fun DefaultMarkdownTypography.withTextStyle(style: TextStyle?): Default
 @Composable
 fun MarkdownText(text: String, modifier: Modifier = Modifier, streaming: Boolean = false, textStyle: TextStyle? = null) {
     val rtl = remember(text) { Bidi.prefersRightToLeft(text) }
-    val prepared = remember(text) {
-        val parsed = Bidi.isolateInlineCode(MathMarkup.prepare(text), rightToLeft = rtl)
+    // Streaming replies are prepared off the main thread, settled ones reuse it (MarkdownPreparation.kt).
+    val prepared = rememberPreparedMarkdown(text, streaming) { source ->
+        val parsed = Bidi.isolateInlineCode(MathMarkup.prepare(source), rightToLeft = rtl)
         // An Arabic sentence also needs the dates, amounts, identifiers and URLs inside it kept whole.
         if (rtl) Bidi.isolateLtrRuns(parsed) else parsed
     }

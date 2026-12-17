@@ -383,6 +383,8 @@ fun SessionsSidebar(
     shownChats: ShownChats = remember { ShownChats() },
     /** The archive's Undo toast shows above the footer: on the phone's drawer, which the window's would reach past. */
     undoToast: Boolean = false,
+    /** The open chat's profile: the Bots list's Side chats follow it to its bot. */
+    openProfile: String? = null,
     viewModel: SessionsViewModel = koinViewModel(),
     bots: BotsViewModel = koinViewModel(),
     rooms: RoomsViewModel = koinViewModel(),
@@ -407,10 +409,13 @@ fun SessionsSidebar(
     }
     val connection by viewModel.connectionState.collectAsStateWithLifecycle()
     val user by viewModel.user.collectAsStateWithLifecycle()
-    val roster by viewModel.roster.collectAsStateWithLifecycle()
+    val profilesRoster by viewModel.roster.collectAsStateWithLifecycle()
+    // A bot's ui_meta title (a name its profile id can't carry) names its profile in the header, menu and sheets.
+    val roster = remember(profilesRoster, botsState.all) { profilesRoster?.withBotTitles(botsState.all) }
     val statuses by viewModel.statuses.collectAsStateWithLifecycle()
     val attentionFilter by viewModel.attentionFilter.collectAsStateWithLifecycle()
     val drafts by viewModel.draftChats.collectAsStateWithLifecycle()
+    val sideChats = rememberSideChats(gateway.gatewayUrl, openProfile, botsState.all, visible)
     val settingsStore = koinInject<SettingsStore>()
     val settings = settingsStore.settings.collectAsStateWithLifecycle().value
     val pinnedCollapsed = settings?.pinnedCollapsed ?: false
@@ -1052,6 +1057,7 @@ fun SessionsSidebar(
                                     override fun routines(bot: Bot) {
                                         routinesOf = bot
                                     }
+                                    override fun chats(bot: Bot) = sideChats.showSheet(bot)
                                 }
                             },
                             onRetry = bots::refresh,
@@ -1073,6 +1079,8 @@ fun SessionsSidebar(
                             onDeleteRoom = rooms::deleteRoom,
                             roomsNotice = roomsState.actionNotice,
                             onDismissRoomsNotice = rooms::dismissActionNotice,
+                            openProfile = openProfile,
+                            sideChats = sideChatsSection(sideChats, selectedId, statuses, drafts, onOpenBotSession, onNewBotChat),
                         )
                         CreateRoomDialog(
                             visible = newRoomOpen,
@@ -1352,6 +1360,7 @@ fun SessionsSidebar(
     StartThreadFreshDialog(freshThread, onDismiss = { freshThread = null }) { thread ->
         viewModel.startFresh(thread) { fresh -> onOpenSession(SessionSummary(fresh.sessionId, title = fresh.title, pinned = true), null) }
     }
+    SideChatsDialogs(sideChats, selectedId, statuses, profile, onOpenBotSession) { onDeleted(it, null) }
     RenameDialog(renameTarget, onDismiss = { renameTarget = null }, onRename = { session, title ->
         // On the desktop the chat itself shows the new name too, open here or in a window of its own, once the
         // gateway has it: a refused rename goes back in the list, and so stays the old name there.
@@ -2628,7 +2637,20 @@ private fun SessionList(
             emptyList<SessionSummary>() to sessions
         }
         // Pinned chats stay on top, marked with a pin.
-        val (pinned, rest) = remaining.partition { it.pinned }
+        val (pinned, unnested) = remaining.partition { it.pinned }
+        // A branched chat sits under the chat it was branched from, indented, when that one is listed too.
+        val nesting = nestBranches(unnested)
+        val rest = nesting.map { it.session }
+        val branches = nesting.filter { it.nested }.mapTo(HashSet()) { it.session.id }
+        // Grouped by day, a branch is nested only under a parent in its own day's group.
+        val grouped = if (sectioned && mobileGrouped && rest.isNotEmpty()) {
+            branches.clear()
+            groupByDateBucket(unnested, nowMillis).map { (bucket, chats) ->
+                val nested = nestBranches(chats)
+                nested.filter { it.nested }.mapTo(branches) { it.session.id }
+                bucket to nested.map { it.session }
+            }
+        } else null
         val row: @Composable (SessionSummary) -> Unit = { session ->
             val focus = remember(session.id) { FocusRequester() }
             DisposableEffect(session.id) {
@@ -2654,7 +2676,9 @@ private fun SessionList(
                     onClick = { if (selectionMode) onToggleSelect(session) else onOpen(session) },
                     onActions = { if (selectionMode) onToggleSelect(session) else onActions(session) },
                     menu = if (selectionMode) null else menu?.let { items -> { items(session) } },
-                    modifier = swipeActions.focusRequester(focus),
+                    modifier = swipeActions
+                        .then(if (session.id in branches) Modifier.padding(start = BRANCH_INDENT) else Modifier)
+                        .focusRequester(focus),
                 )
             }
         }
@@ -2734,8 +2758,7 @@ private fun SessionList(
             }
             // The filter chips (desktop) and loading/error/empty notices.
             status()
-            if (mobileGrouped && rest.isNotEmpty()) {
-                val grouped = groupByDateBucket(rest, nowMillis)
+            if (grouped != null) {
                 grouped.forEach { (bucket, chats) ->
                     item(key = "bucket-${bucket.name}", contentType = SectionLabelType) {
                         ListLabel(stringResource(bucket.label))
@@ -4011,3 +4034,6 @@ internal fun MessageBanner(message: String, onDismiss: () -> Unit, modifier: Mod
         }
     }
 }
+
+/** How far a branched chat sits in from the chat it was branched from. */
+private val BRANCH_INDENT = 16.dp

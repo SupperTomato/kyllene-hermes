@@ -61,6 +61,7 @@ import com.composables.icons.lucide.EyeOff
 import com.composables.icons.lucide.History
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquarePlus
+import com.composables.icons.lucide.MessagesSquare
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.Pin
 import com.composables.icons.lucide.PinOff
@@ -161,6 +162,9 @@ interface BotActions {
 
     /** The bot's scheduled routines. */
     fun routines(bot: Bot)
+
+    /** Every chat the bot has besides its Bot Chat, newest first, to open one. */
+    fun chats(bot: Bot) {}
 }
 
 /**
@@ -208,6 +212,10 @@ fun BotsRoster(
     /** Why a room's rename or delete didn't work. */
     roomsNotice: Words? = null,
     onDismissRoomsNotice: () -> Unit = {},
+    /** The open chat's profile: when it's one of a bot's other chats, not its Bot Chat, that bot's card is outlined. */
+    openProfile: String? = null,
+    /** The open bot's Side chats, drawn under the bots and above the rooms. */
+    sideChats: LazyListScope.() -> Unit = {},
 ) {
     val heldUp = remember(needsYou) { needsYou.filterIsInstance<NeedsYou.Answer>().associate { it.bot.name to it.waiting } }
     var roomAsk by remember { mutableStateOf<RoomAsk?>(null) }
@@ -227,6 +235,7 @@ fun BotsRoster(
             bot = bot,
             picture = avatars[bot.name]?.takeIf { showsPicture(bot, it) },
             selected = selected,
+            outlined = !selected && openProfile == bot.name,
             unread = bot.name in state.unread,
             thinking = (selected && selectedRunning) || bot.name in runningBots,
             working = bot.isWorking(nowSeconds),
@@ -292,6 +301,7 @@ fun BotsRoster(
                 }
             }
             botRows(state.bots, "bots", hidden = false)
+            sideChats()
             if (state.hidden.isNotEmpty()) {
                 item(key = "hidden-label") {
                     Row(
@@ -410,6 +420,8 @@ private fun BotCard(
     bot: Bot,
     picture: ByteArray?,
     selected: Boolean,
+    /** One of its other chats is open: an accent edge, without the fill of its Bot Chat being open. */
+    outlined: Boolean = false,
     unread: Boolean,
     thinking: Boolean,
     working: Boolean,
@@ -454,6 +466,7 @@ private fun BotCard(
     val pinLabel = stringResource(if (pinned) Res.string.bots_unpin else Res.string.bots_pin)
     val hideLabel = stringResource(if (hidden) Res.string.bots_unhide else Res.string.bots_hide)
     val openRecent = stringResource(Res.string.bots_open_recent)
+    val chatsLabel = stringResource(Res.string.port_bot_chats_action)
     val newChat = stringResource(Res.string.bots_new_chat_with, bot.label)
     val routines = stringResource(Res.string.bots_routines)
     val startFresh = stringResource(Res.string.bots_start_fresh)
@@ -467,6 +480,7 @@ private fun BotCard(
             RowMenuItem(hideLabel, if (hidden) Lucide.Eye else Lucide.EyeOff) { actions.setHidden(bot, !hidden) },
             RowMenuItem(openRecent, Lucide.History) { actions.openRecent(bot) }.takeIf { recent != null },
             RowMenuItem(newChat, Lucide.MessageSquarePlus) { actions.newChat(bot) },
+            RowMenuItem(chatsLabel, Lucide.MessagesSquare) { actions.chats(bot) },
             RowMenuItem(routines, Lucide.CalendarClock) { actions.routines(bot) },
             RowMenuItem(startFresh, Lucide.RotateCcw, run = onStartOver).takeIf { bot.canonicalSession != null },
             RowMenuItem(edit, Lucide.Pencil) { actions.edit(bot) },
@@ -490,6 +504,7 @@ private fun BotCard(
                 .heightIn(min = MinTouchTarget)
                 .clip(shape)
                 .background(if (selected) Theme[colors][accentSoft] else Color.Transparent)
+                .then(if (outlined) Modifier.border(1.dp, Theme[colors][accentText].copy(alpha = 0.5f), shape) else Modifier)
                 .drawBehind {
                     if (selected && tone == BotTone.Attention) {
                         val edge = 3.dp.toPx()

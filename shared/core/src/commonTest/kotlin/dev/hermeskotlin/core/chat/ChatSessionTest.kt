@@ -1919,6 +1919,7 @@ class ChatSessionTest {
 
         val create = transport.awaitSent { it.isCall("session.create") }["params"]!!.jsonObject
         assertEquals("gui", create["source"]?.jsonPrimitive?.content)
+        assertEquals("kyllene", create["client"]?.jsonObject?.get("name")?.jsonPrimitive?.content)
         assertNull(create["cols"])
         assertNull(create["messages"])
         val submit = transport.awaitSent { it.isCall("prompt.submit") }

@@ -591,6 +591,18 @@ class AppViewModel(
     }
 
     /**
+     * A new chat beside [open], in its profile: from a bot's chat (its Bot Chat or one of its other chats) another
+     * chat with that bot, never one in whatever profile the Chats list was last on. From the Chats list's own chats,
+     * [newChat] as before. The chat header's New chat starts here.
+     */
+    fun newChatBeside(open: ChatTarget) {
+        val profile = open.profile
+        if (profile == null || profile == currentProfile() || open.gateway != signedInGateway()) return newChat()
+        cancelPendingCall()
+        _route.value = Route.Chat(newChatTarget(open.gateway, profile))
+    }
+
+    /**
      * Moves the open new chat, while nothing has been sent in it, to the project in [cwd] (null: none), picked on
      * its greeting. The next new chat starts there too. What's typed in it stays.
      */

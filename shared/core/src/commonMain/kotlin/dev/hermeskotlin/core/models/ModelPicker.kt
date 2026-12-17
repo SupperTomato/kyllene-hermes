@@ -8,7 +8,12 @@ val ModelOption.starKey: String get() = "$provider/$id"
  * per provider, in catalog order: `anthropic/claude-opus-5.5` on Nous Portal and on OpenRouter and `claude-opus-5-5`
  * on Anthropic are all one "Opus 5.5" row.
  */
-data class PickerModel(val name: String, val variants: List<ModelOption>) {
+data class PickerModel(
+    val name: String,
+    val variants: List<ModelOption>,
+    /** The provider this row is shown for in a section that mixes several (the shared local section). */
+    val provider: String? = null,
+) {
     fun isStarred(starred: Collection<String>): Boolean = variants.any { it.starKey in starred }
 
     /**
@@ -22,11 +27,15 @@ data class PickerModel(val name: String, val variants: List<ModelOption>) {
             ?: variants.first()
 }
 
-/** Which models the picker lists: the ones you use, every model, or one provider's. */
+/** Which models the picker lists: the ones you use, every model, one provider's, the local ones, or the free ones. */
 sealed interface PickerScope {
     data object Yours : PickerScope
     data object All : PickerScope
     data class Provider(val slug: String) : PickerScope
+    /** The local and custom endpoints ([ModelProvider.keyless]). */
+    data object Local : PickerScope
+    /** The cloud providers' free models. */
+    data object Free : PickerScope
 }
 
 /**
@@ -38,24 +47,44 @@ fun pickerScope(chosen: PickerScope?, hasYours: Boolean, searching: Boolean): Pi
     return if (searching && scope == PickerScope.Yours) PickerScope.All else scope
 }
 
-/** A run of picker rows under an optional heading. */
-data class PickerSection(val title: String?, val models: List<PickerModel>)
+/** A run of picker rows under an optional heading; [provider] when they are all that provider's, named in the heading. */
+data class PickerSection(val title: String?, val models: List<PickerModel>, val provider: String? = null)
+
+/** The heading of the free models' section. */
+const val FREE_SECTION = "Free to use"
+
+/**
+ * The heading of the local and custom endpoints' section: providers that run without a cloud key
+ * ([ModelProvider.keyless]). Their models often have no price, so they would otherwise land in, or vanish between,
+ * the free section and their provider's own.
+ */
+const val LOCAL_SECTION = "Local and custom"
 
 /**
  * Every model of the catalog (or of [provider] only) as picker rows, the same model from different providers
  * merged into one row. Two models of one provider stay apart even when their names match.
  */
-fun ModelCatalog.pickerModels(provider: String? = null): List<PickerModel> {
+fun ModelCatalog.pickerModels(
+    provider: String? = null,
+    filter: (ModelOption) -> Boolean = { true },
+    tagProvider: Boolean = false,
+): List<PickerModel> {
     val rows = LinkedHashMap<String, MutableList<MutableList<ModelOption>>>()
     providers.filter { provider == null || it.slug == provider }.forEach { p ->
-        p.models.forEach { model ->
+        p.models.filter(filter).forEach { model ->
             val sameModel = rows.getOrPut(sameModelKey(model.id)) { mutableListOf() }
             val row = sameModel.firstOrNull { row -> row.none { it.provider == model.provider } }
             if (row != null) row += model else sameModel += mutableListOf(model)
         }
     }
-    return rows.values.flatten().map { PickerModel(displayModelName(it.first().id), it) }
+    return rows.values.flatten().map {
+        PickerModel(displayModelName(it.first().id), it, provider = provider.takeIf { tagProvider })
+    }
 }
+
+/** A cloud model that is free, for the free section: a free-priced local model belongs to the local one. */
+private fun ModelCatalog.isCloudFree(model: ModelOption): Boolean =
+    model.isFree && providers.none { p -> p.slug == model.provider && p.keyless }
 
 /** The catalog offers at least one of the models kept under [keys] ([starKey]s). */
 fun ModelCatalog.offersAny(keys: Collection<String>): Boolean =
@@ -65,7 +94,11 @@ fun ModelCatalog.offersAny(keys: Collection<String>): Boolean =
  * What the model picker shows for [query] in [scope].
  *
  * Without a query, [PickerScope.Yours] lists the [starred] models (in the order they were starred), then the
- * [current] model (a [starKey]) and the [recent] ones; the other scopes list every model they cover.
+ * [current] model (a [starKey]) and the [recent] ones. [PickerScope.All] lists each chosen cloud provider's paid
+ * models under its name (or, for a catalog that marks nothing chosen apart, every model), then the
+ * [ModelProvider.keyless] local and custom endpoints together under [LOCAL_SECTION], each row tagged with its
+ * provider, then the cloud providers' free models under [FREE_SECTION]. [PickerScope.Local] and
+ * [PickerScope.Free] are those sections alone; a provider's scope lists all of its models.
  *
  * A query ranks models by how well their name or id matches: a name that starts with it first, then one with a
  * word that does, then one that has it anywhere. A query with digits also matches letters in order, so "op55"
@@ -83,18 +116,47 @@ fun ModelCatalog.pickerSections(
 ): List<PickerSection> {
     val needle = query.trim()
     val slug = (scope as? PickerScope.Provider)?.slug
-    val models = if (separateProviders && slug == null) providers.flatMap { pickerModels(it.slug) } else pickerModels(slug)
+    val scopedToLocal = scope == PickerScope.Local
+    // The local rows are tagged with their endpoint, in the Local chip, its search and the All section alike.
+    val localRows = providers.filter { it.keyless }.flatMap { p -> pickerModels(p.slug, tagProvider = true) }
+    val models = when {
+        scopedToLocal -> localRows
+        separateProviders && slug == null -> providers.flatMap { pickerModels(it.slug) }
+        else -> pickerModels(slug)
+    }
     val sections = when {
-        needle.isNotEmpty() -> search(needle, models, acrossProviders = slug == null)
+        needle.isNotEmpty() -> search(needle, models, acrossProviders = slug == null && !scopedToLocal)
         scope == PickerScope.Yours -> {
             fun row(key: String) = models.firstOrNull { m -> m.variants.any { it.starKey == key } }
             val starredRows = starred.mapNotNull(::row).distinct()
             val recentRows = (listOfNotNull(current) + recent).mapNotNull(::row).distinct() - starredRows.toSet()
             listOf(PickerSection("Starred", starredRows), PickerSection("Recent", recentRows.take(RECENT_SHOWN)))
         }
-        else -> listOf(PickerSection(null, models))
+        scope == PickerScope.All -> allSections()
+        scopedToLocal -> listOf(PickerSection(null, localRows))
+        scope == PickerScope.Free -> listOf(PickerSection(null, pickerModels(filter = ::isCloudFree)))
+        else -> listOf(PickerSection(null, models, provider = slug))
     }
     return sections.filter { it.models.isNotEmpty() }
+}
+
+/**
+ * [PickerScope.All] without a query. A catalog where nothing is told apart (no keyless provider, every provider
+ * chosen: an older gateway) stays one list, as it always was; otherwise each chosen cloud provider gets a section.
+ */
+private fun ModelCatalog.allSections(): List<PickerSection> {
+    val cloud = providers.filter { it.chosen && !it.keyless }
+    val local = providers.filter { it.chosen && it.keyless }
+    val freeOnly = providers.filter { !it.chosen && !it.keyless }
+    if (local.isEmpty() && freeOnly.isEmpty()) return listOf(PickerSection(null, pickerModels()))
+    val localSection = local.takeIf { it.isNotEmpty() }?.let { rows ->
+        // One section for every local and custom endpoint, each row naming its provider.
+        PickerSection(LOCAL_SECTION, rows.flatMap { p -> pickerModels(p.slug, tagProvider = true) })
+    }
+    // A cloud provider's free models show once, in the free section.
+    return cloud.map { p ->
+        PickerSection(displayProviderName(p.slug, p.name), pickerModels(p.slug, filter = { !it.isFree }), provider = p.slug)
+    } + listOfNotNull(localSection) + PickerSection(FREE_SECTION, pickerModels(filter = ::isCloudFree))
 }
 
 /** This starred list with [row] starred ([pick] is the provider starred), or unstarred from every provider if it was. */
