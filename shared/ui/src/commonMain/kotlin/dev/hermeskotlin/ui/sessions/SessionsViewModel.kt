@@ -270,7 +270,9 @@ class SessionsViewModel(
         if (!shown) return@flatMapLatest emptyFlow()
         combine(_state, waiting, seen, running) { state, waiting, seen, running ->
             (state.sessions + state.searchResults.orEmpty() + state.projectSessions.orEmpty()).mapNotNull { session ->
-                RowStatus(waiting[session.id], seen?.isUnread(session) == true, running[session.id] == true)
+                // A chat whose turn runs isn't "New reply" too: what it says is still being written (as on Desktop).
+                val isRunning = running[session.id] == true
+                RowStatus(waiting[session.id], !isRunning && seen?.isUnread(session) == true, isRunning)
                     .takeIf { it.needsAttention || it.running }?.let { session.id to it }
             }.toMap()
         }

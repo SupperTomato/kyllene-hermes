@@ -187,7 +187,22 @@ class AttentionTracker(
                 // The gateway was asked for this profile after this event and doesn't list the session: it isn't live, so idle.
                 else if (storedId !in live.statuses) put(storedId, false)
             }
-            open?.storedSessionId?.let { put(it, open.running) }
+            open?.storedSessionId?.let { id -> put(id, openRunning(id, open.running, links, profiles, turns, live)) }
+        }
+
+    /**
+     * The open chat's running state. Its own state says running: running. Not running there, a gateway list asked
+     * after the last turn event heard for it still says running when the turn runs on another client (Hermes Desktop)
+     * and this chat hasn't been told yet: kept, so the chat doesn't read idle, and "New reply" doesn't flash, mid-turn.
+     */
+    private fun openRunning(
+        storedId: String, running: Boolean, links: Map<String, String>, profiles: Map<String, String?>,
+        turns: Map<String, Turn>, live: LiveSessions,
+    ): Boolean {
+        if (running) return true
+        if (live.statuses[storedId]?.running != true) return false
+        val heardSince = turns.any { (runtimeId, turn) ->
+            links[runtimeId] == storedId && turn.atMillis >= live.askedAtForSession(storedId, profiles[runtimeId])
         }
 
     /**
@@ -195,6 +210,8 @@ class AttentionTracker(
      * for [storedId]. [running] and [openRequests] come from the attach reply, which also returns the
      * requests asked before this socket was attached.
      */
+        return !heardSince
+    }
     fun watched(runtimeId: String, storedId: String, running: Boolean, openRequests: List<InputRequest>, profile: String? = null) {
         val now = clock()
         runtimeProfiles.update { it + (runtimeId to profile) }
