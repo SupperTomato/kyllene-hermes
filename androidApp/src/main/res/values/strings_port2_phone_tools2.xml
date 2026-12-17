@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone tools, round 2 (port2/phone-tools2): what the phone says and asks. -->
+    <string name="pt2_music_title">Music</string>
+    <string name="pt2_music_play_question">Play %1$s in your music app?</string>
+    <string name="pt2_music_search_question">Search for %1$s in Spotify?</string>
+    <string name="pt2_notify_channel">Notifications from the agent</string>
+    <string name="pt2_notify_channel_description">What the agent sends you on its own, apart from its replies.</string>
+    <string name="pt2_notify_channel_quiet">Quiet notifications from the agent</string>
+    <string name="pt2_notify_channel_urgent">Urgent notifications from the agent</string>
+    <string name="pt2_notify_channel_urgent_description">What the agent marks urgent: it pops up, and gets through Do Not Disturb where Kyllene may manage it.</string>
+    <string name="pt2_notify_reply">Reply</string>
+    <string name="pt2_notify_reply_hint">Reply in the chat</string>
+    <string name="pt2_notify_reply_not_sent">Reply not sent</string>
+    <string name="pt2_notify_reply_failed">The reply wasn’t sent in time.</string>
+    <string name="pt2_notify_reply_other_gateway">Kyllene is on another gateway now.</string>
+    <string name="pt2_notify_reply_no_reach">Kyllene couldn’t reach the gateway.</string>
+    <string name="pt2_notify_reply_refused">The gateway didn’t take the reply.</string>
+    <string name="pt2_record_channel">Recordings for the agent</string>
+    <string name="pt2_record_channel_description">Shown the whole time the agent’s recording runs, with Stop.</string>
+    <string name="pt2_record_title">Recording for the agent</string>
+    <string name="pt2_record_text">Kyllene is recording from the microphone.</string>
+    <string name="pt2_record_stop">Stop</string>
+    <string name="pt2_record_question_title">Record audio</string>
+    <string name="pt2_record_question">Record from the microphone, for up to %1$d min?</string>
+    <string name="pt2_record_not_allowed">Android didn’t let the recording start now: Kyllene has to be in front.</string>
+    <string name="pt2_record_no_file">The phone couldn’t make a file for the recording.</string>
+    <string name="pt2_record_mic_busy">The recording didn’t start: the microphone may be in use.</string>
+    <string name="pt2_record_too_short">The recording was too short to keep.</string>
+    <string name="pt2_camera_title">Camera</string>
+    <string name="pt2_camera_question_photo">Take a photo with the back camera?</string>
+    <string name="pt2_camera_question_photo_front">Take a photo with the front camera?</string>
+    <string name="pt2_camera_question_video">Take a short video with the back camera?</string>
+    <string name="pt2_camera_question_video_front">Take a short video with the front camera?</string>
+    <string name="pt2_camera_question_send">It goes to the agent too.</string>
+    <string name="pt2_camera_note_photo">A photo is taken when the count ends.</string>
+    <string name="pt2_camera_note_video">A video starts when the count ends.</string>
+    <string name="pt2_camera_cancel">Cancel</string>
+    <string name="pt2_camera_stop">Stop</string>
+    <string name="pt2_camera_taking">Taking the photo…</string>
+    <string name="pt2_camera_recording">Recording… %1$d s left</string>
+</resources>

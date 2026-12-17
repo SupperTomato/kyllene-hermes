@@ -27,6 +27,11 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- The Alarms phone tool hands an alarm or a timer to the clock app. -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <!-- The Camera phone tool takes a photo or a short video, from its own capture screen with a countdown. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
     <!-- The Find my phone phone tool buzzes; a normal permission, granted at install. -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- The Screen time phone tool, once the user grants Usage access in Android's settings. -->
@@ -128,6 +133,14 @@
         </intent>
         <!-- The Health phone tool: Health Connect, an app of its own before Android 14. -->
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- The Music phone tool: a music app that plays from a search, and Spotify's own search. -->
+        <intent>
+            <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="spotify" />
+        </intent>
         <!-- Notifications anywhere lists the UnifiedPush distributors installed (the ntfy app, say). -->
         <intent>
             <action android:name="org.unifiedpush.android.distributor.REGISTER" />
@@ -533,6 +546,27 @@
 
         <receiver
             android:name=".phone.PhoneDenyReceiver"
+            android:exported="false" />
+
+        <!-- The Camera phone tool's capture screen: a countdown with Cancel, then the photo or video. -->
+        <activity
+            android:name=".phone.PhoneCameraActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <!-- The Record audio phone tool: a microphone service with its notification up the whole time. -->
+        <service
+            android:name=".phone.PhoneRecordingService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- Reply on a notification the agent sent (the Notifications phone tool). -->
+        <receiver
+            android:name=".phone.PhoneNotifyReplyReceiver"
             android:exported="false" />
 
         <service

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone tools, round 2 (port2/phone-tools2). -->
+    <string name="pt2_tool_notify">Értesítések az ágenstől</string>
+    <string name="pt2_tool_notify_detail">Az ágens saját értesítést küld címmel és sürgősséggel; a Válasz a csevegésébe válaszol.</string>
+    <string name="pt2_tool_music">Zene</string>
+    <string name="pt2_tool_music_detail">Lejátszik egy dalt, előadót, albumot vagy listát a zenealkalmazásban, vagy szünetelteti és léptet.</string>
+    <string name="pt2_tool_camera">Kamera</string>
+    <string name="pt2_tool_camera_detail">Visszaszámlálás után – amit leállíthatsz – fotót vagy rövid videót készít nyitott Kyllene mellett, és a galériába menti.</string>
+    <string name="pt2_tool_record">Hangfelvétel</string>
+    <string name="pt2_tool_record_detail">A mikrofonnal rögzít, közben értesítéssel, legfeljebb 30 percig, megbeszéléshez vagy hangjegyzethez.</string>
+    <string name="pt2_tool_sensors">Érzékelők</string>
+    <string name="pt2_tool_sensors_detail">Egyszer kiolvassa a mozgás-, fény-, nyomás-, közelség- és lépésérzékelőket.</string>
+    <string name="pt2_approval_music">Jóváhagyás kérése zene lejátszásához</string>
+    <string name="pt2_approval_camera">Jóváhagyás kérése a kamera használatához</string>
+    <string name="pt2_approval_record">Jóváhagyás kérése hangfelvételhez</string>
+    <string name="pt2_need_camera">Engedélyezd, hogy a Kyllene használja a kamerát.</string>
+    <string name="pt2_need_microphone">Engedélyezd, hogy a Kyllene használja a mikrofont.</string>
+</resources>

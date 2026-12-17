@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone tools, round 2 (port2/phone-tools2). -->
+    <string name="pt2_tool_notify">Benachrichtigungen vom Agenten</string>
+    <string name="pt2_tool_notify_detail">Der Agent schickt dir eine eigene Benachrichtigung mit Titel und Dringlichkeit; Antworten schreibt in seinen Chat.</string>
+    <string name="pt2_tool_music">Musik</string>
+    <string name="pt2_tool_music_detail">Spielt einen Song, Künstler, ein Album oder eine Playlist in deiner Musik-App ab oder pausiert und überspringt.</string>
+    <string name="pt2_tool_camera">Kamera</string>
+    <string name="pt2_tool_camera_detail">Macht nach einem Countdown, den du abbrechen kannst, ein Foto oder kurzes Video bei geöffnetem Kyllene und speichert es in der Galerie.</string>
+    <string name="pt2_tool_record">Audio aufnehmen</string>
+    <string name="pt2_tool_record_detail">Nimmt mit dem Mikrofon auf, mit einer Benachrichtigung währenddessen, bis zu 30 Minuten, für ein Meeting oder eine Sprachnotiz.</string>
+    <string name="pt2_tool_sensors">Sensoren</string>
+    <string name="pt2_tool_sensors_detail">Liest Bewegungs-, Licht-, Druck-, Näherungs- und Schrittsensoren einmal aus.</string>
+    <string name="pt2_approval_music">Abspielen von Musik bestätigen</string>
+    <string name="pt2_approval_camera">Nutzung der Kamera bestätigen</string>
+    <string name="pt2_approval_record">Audioaufnahmen bestätigen</string>
+    <string name="pt2_need_camera">Erlaube Kyllene, die Kamera zu nutzen.</string>
+    <string name="pt2_need_microphone">Erlaube Kyllene, das Mikrofon zu nutzen.</string>
+</resources>

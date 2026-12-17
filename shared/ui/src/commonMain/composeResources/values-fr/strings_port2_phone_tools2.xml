@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone tools, round 2 (port2/phone-tools2). -->
+    <string name="pt2_tool_notify">Notifications de l’agent</string>
+    <string name="pt2_tool_notify_detail">L’agent t’envoie sa propre notification, avec un titre et son urgence ; Répondre répond dans son chat.</string>
+    <string name="pt2_tool_music">Musique</string>
+    <string name="pt2_tool_music_detail">Lance un titre, un artiste, un album ou une playlist dans ton app de musique, ou met en pause et passe.</string>
+    <string name="pt2_tool_camera">Appareil photo</string>
+    <string name="pt2_tool_camera_detail">Prend une photo ou une courte vidéo après un compte à rebours annulable, Kyllene ouvert, et l’enregistre dans ta galerie.</string>
+    <string name="pt2_tool_record">Enregistrer l’audio</string>
+    <string name="pt2_tool_record_detail">Enregistre avec le micro, avec une notification pendant ce temps, jusqu’à 30 minutes, pour une réunion ou une note vocale.</string>
+    <string name="pt2_tool_sensors">Capteurs</string>
+    <string name="pt2_tool_sensors_detail">Lit une fois les capteurs de mouvement, de lumière, de pression, de proximité et de pas.</string>
+    <string name="pt2_approval_music">Demander l’accord pour lancer de la musique</string>
+    <string name="pt2_approval_camera">Demander l’accord pour utiliser l’appareil photo</string>
+    <string name="pt2_approval_record">Demander l’accord pour enregistrer l’audio</string>
+    <string name="pt2_need_camera">Autorise Kyllene à utiliser l’appareil photo.</string>
+    <string name="pt2_need_microphone">Autorise Kyllene à utiliser le micro.</string>
+</resources>

@@ -87,6 +87,9 @@ private class AndroidPhoneToolAccess(
         tool == PhoneTool.Geofences && needsBackground() -> Res.string.phone_need_always
         tool == PhoneTool.Calendar && (!granted(READ_CALENDAR) || !granted(WRITE_CALENDAR)) -> Res.string.phone_need_calendar
         tool == PhoneTool.Contacts && !granted(READ_CONTACTS) -> Res.string.phone_need_contacts
+        tool == PhoneTool.Camera && !granted(CAMERA) -> Res.string.pt2_need_camera
+        tool == PhoneTool.Record && !granted(MICROPHONE) -> Res.string.pt2_need_microphone
+        tool == PhoneTool.Notify && !NotificationManagerCompat.from(context).areNotificationsEnabled() -> Res.string.phone_need_notifications
         // A call from the agent rings as an approval does.
         tool == PhoneTool.CallMe -> ringsMissing()
         tool == PhoneTool.Health -> when {
@@ -115,6 +118,9 @@ private class AndroidPhoneToolAccess(
             tool == PhoneTool.Geofences && needsBackground() -> prompt(BACKGROUND)
             tool == PhoneTool.Calendar && (!granted(READ_CALENDAR) || !granted(WRITE_CALENDAR)) -> prompt(READ_CALENDAR, WRITE_CALENDAR)
             tool == PhoneTool.Contacts && !granted(READ_CONTACTS) -> prompt(READ_CONTACTS)
+            tool == PhoneTool.Camera && !granted(CAMERA) -> prompt(CAMERA)
+            tool == PhoneTool.Record && !granted(MICROPHONE) -> prompt(MICROPHONE)
+            tool == PhoneTool.Notify && !NotificationManagerCompat.from(context).areNotificationsEnabled() -> requestNotifications()
             tool == PhoneTool.Health && health != null && health.status != HealthConnectClient.SDK_AVAILABLE &&
                 (
                     health.status == HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED ||
@@ -234,7 +240,10 @@ private class AndroidPhoneToolAccess(
 
     private companion object {
         /** Tools that ask before changing the phone, in a notification on this channel (PhoneConfirmations). */
-        val ASKS = setOf(PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar)
+        val ASKS = setOf(
+            PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar,
+            PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record,
+        )
         const val CHANNEL = "phone_tools"
 
         /** Where an approval or a question rings (ChatNotifications). */
@@ -244,6 +253,8 @@ private class AndroidPhoneToolAccess(
         const val READ_CALENDAR = Manifest.permission.READ_CALENDAR
         const val WRITE_CALENDAR = Manifest.permission.WRITE_CALENDAR
         const val READ_CONTACTS = Manifest.permission.READ_CONTACTS
+        const val CAMERA = Manifest.permission.CAMERA
+        const val MICROPHONE = Manifest.permission.RECORD_AUDIO
         const val HEALTH_CONNECT = "com.google.android.apps.healthdata"
         val HEALTH_READS = setOf(
             HealthPermission.getReadPermission(StepsRecord::class),

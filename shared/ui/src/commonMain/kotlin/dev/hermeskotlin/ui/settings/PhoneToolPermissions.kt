@@ -53,7 +53,7 @@ internal fun ApprovalOffDialog(tool: PhoneTool?, onDismiss: () -> Unit, onTurnOf
         title = stringResource(Res.string.phone_approval_off_title, stringResource(t.titleRes)),
         // Android starts another app only while Kyllene is in front; the other changes happen whenever unlocked.
         message = stringResource(
-            if (t == PhoneTool.Open || t == PhoneTool.Alarms) Res.string.phone_approval_off_message_open else Res.string.phone_approval_off_message,
+            if (t == PhoneTool.Open || t == PhoneTool.Alarms || t == PhoneTool.Music || t == PhoneTool.Camera || t == PhoneTool.Record) Res.string.phone_approval_off_message_open else Res.string.phone_approval_off_message,
         ),
         actions = {
             Button(stringResource(Res.string.common_cancel), onClick = onDismiss, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
@@ -70,5 +70,8 @@ private val PhoneTool.approvalTitle: StringResource?
         PhoneTool.Clipboard -> Res.string.phone_approval_clipboard
         PhoneTool.Geofences -> Res.string.phone_approval_geofences
         PhoneTool.Calendar -> Res.string.phone_approval_calendar
+        PhoneTool.Music -> Res.string.pt2_approval_music
+        PhoneTool.Camera -> Res.string.pt2_approval_camera
+        PhoneTool.Record -> Res.string.pt2_approval_record
         else -> null
     }

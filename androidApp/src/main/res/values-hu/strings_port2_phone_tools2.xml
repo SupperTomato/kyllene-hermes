@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone tools, round 2 (port2/phone-tools2): what the phone says and asks. -->
+    <string name="pt2_music_title">Zene</string>
+    <string name="pt2_music_play_question">Lejátszod ezt a zenealkalmazásban: %1$s?</string>
+    <string name="pt2_music_search_question">Keresés a Spotifyban: %1$s?</string>
+    <string name="pt2_notify_channel">Értesítések az ágenstől</string>
+    <string name="pt2_notify_channel_description">Amit az ágens magától küld, a válaszain kívül.</string>
+    <string name="pt2_notify_channel_quiet">Csendes értesítések az ágenstől</string>
+    <string name="pt2_notify_channel_urgent">Sürgős értesítések az ágenstől</string>
+    <string name="pt2_notify_channel_urgent_description">Amit az ágens sürgősnek jelöl: felugrik, és átjut a Ne zavarjanak módon, ha a Kyllene kezelheti.</string>
+    <string name="pt2_notify_reply">Válasz</string>
+    <string name="pt2_notify_reply_hint">Válasz a csevegésben</string>
+    <string name="pt2_notify_reply_not_sent">A válasz nem ment el</string>
+    <string name="pt2_notify_reply_failed">A válasz nem ment el időben.</string>
+    <string name="pt2_notify_reply_other_gateway">A Kyllene most egy másik átjárón van.</string>
+    <string name="pt2_notify_reply_no_reach">A Kyllene nem érte el az átjárót.</string>
+    <string name="pt2_notify_reply_refused">Az átjáró nem fogadta a választ.</string>
+    <string name="pt2_record_channel">Felvételek az ágensnek</string>
+    <string name="pt2_record_channel_description">Az ágens felvétele alatt végig látszik, Leállítás gombbal.</string>
+    <string name="pt2_record_title">Felvétel az ágensnek</string>
+    <string name="pt2_record_text">A Kyllene a mikrofonnal rögzít.</string>
+    <string name="pt2_record_stop">Leállítás</string>
+    <string name="pt2_record_question_title">Hangfelvétel</string>
+    <string name="pt2_record_question">Rögzítesz a mikrofonnal, legfeljebb %1$d percig?</string>
+    <string name="pt2_record_not_allowed">Az Android most nem engedte elindítani a felvételt: a Kyllene-nek előtérben kell lennie.</string>
+    <string name="pt2_record_no_file">A telefon nem tudott fájlt létrehozni a felvételhez.</string>
+    <string name="pt2_record_mic_busy">A felvétel nem indult el: lehet, hogy a mikrofon foglalt.</string>
+    <string name="pt2_record_too_short">A felvétel túl rövid volt a megtartáshoz.</string>
+    <string name="pt2_camera_title">Kamera</string>
+    <string name="pt2_camera_question_photo">Fotót készítesz a hátsó kamerával?</string>
+    <string name="pt2_camera_question_photo_front">Fotót készítesz az előlapi kamerával?</string>
+    <string name="pt2_camera_question_video">Rövid videót készítesz a hátsó kamerával?</string>
+    <string name="pt2_camera_question_video_front">Rövid videót készítesz az előlapi kamerával?</string>
+    <string name="pt2_camera_question_send">Az ágens is megkapja.</string>
+    <string name="pt2_camera_note_photo">A visszaszámlálás végén fotó készül.</string>
+    <string name="pt2_camera_note_video">A visszaszámlálás végén videó indul.</string>
+    <string name="pt2_camera_cancel">Mégse</string>
+    <string name="pt2_camera_stop">Leállítás</string>
+    <string name="pt2_camera_taking">Fotó készül…</string>
+    <string name="pt2_camera_recording">Felvétel… még %1$d mp</string>
+</resources>
