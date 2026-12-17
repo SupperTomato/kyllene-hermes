@@ -20,4 +20,5 @@ val gatewayAdminModule = module {
     viewModel { CronBlueprintsViewModel(get(), getOrNull()) }
     viewModel { CliViewModel(get(), getOrNull()) }
     viewModel { BrowserCdpViewModel(get(), getOrNull()) }
+    viewModel { WebhooksViewModel(get(), get(), getOrNull()) }
 }
