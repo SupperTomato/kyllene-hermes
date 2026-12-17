@@ -271,6 +271,10 @@ data class AppSettings(
     /** Whether the docked sidebar was last left open on this device. */
     @DeviceLocal
     val dockedSidebarOpen: Boolean = true,
+    // Ways into the app by voice (AssistantEntrySettings.kt).
+    /** Android: what invoking the digital assistant opens; defaults to the overlay panel. */
+    @PhoneOnly
+    val assistantLaunch: AssistantLaunch = AssistantLaunch.Panel,
 )
 
 /** The Pebble's prompts until they're edited. */

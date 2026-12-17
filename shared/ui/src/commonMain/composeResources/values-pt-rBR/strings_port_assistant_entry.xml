@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ways into the app by voice: the Android assistant, widgets, Quick Settings tile, wake phrase. -->
+<resources>
+    <string name="settings_assistant_launch">Assistente digital</string>
+    <string name="settings_assistant_launch_panel">Abre o painel do assistente sobre o app atual, com contexto opcional da tela.</string>
+    <string name="settings_assistant_launch_voice">Inicia uma nova conversa por voz na hora, ou volta para uma que já esteja em andamento.</string>
+    <string name="settings_assistant_mode_panel">Painel</string>
+    <string name="settings_assistant_mode_voice">Chat por voz</string>
+</resources>

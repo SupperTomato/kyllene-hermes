@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ways into the app by voice: the Android assistant, widgets, Quick Settings tile, wake phrase. -->
+<resources>
+    <string name="settings_assistant_launch">数字助手</string>
+    <string name="settings_assistant_launch_panel">在当前应用上方打开助手面板，可附带屏幕内容。</string>
+    <string name="settings_assistant_launch_voice">立即开始新的语音对话，或回到正在进行的语音对话。</string>
+    <string name="settings_assistant_mode_panel">面板</string>
+    <string name="settings_assistant_mode_voice">语音对话</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ways into the app by voice: the Android assistant, widgets, Quick Settings tile, wake phrase. -->
+<resources>
+    <string name="settings_assistant_launch">Digitális asszisztens</string>
+    <string name="settings_assistant_launch_panel">Megnyitja az asszisztens panelt az aktuális alkalmazás felett, opcionális képernyő-kontextussal.</string>
+    <string name="settings_assistant_launch_voice">Azonnal új hangos beszélgetést indít, vagy visszatér a már futóhoz.</string>
+    <string name="settings_assistant_mode_panel">Panel</string>
+    <string name="settings_assistant_mode_voice">Hangos chat</string>
+</resources>
