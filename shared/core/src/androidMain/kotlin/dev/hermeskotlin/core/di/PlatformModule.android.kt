@@ -57,6 +57,10 @@ actual val platformModule: Module = module {
     single { dev.hermeskotlin.core.settings.AppMarkStore(FileBlobFile(File(androidContext().filesDir, "app-mark.png")), get()) }
     // Gateway dictations' recordings, kept until they're written down (Retry and Delete over the composer).
     single { dev.hermeskotlin.core.voice.DictationClips(dev.hermeskotlin.core.voice.DictationClipStore({ FileBlobFile(File(File(androidContext().filesDir, "dictation-clips"), "$it.wav")) }, get())) }
+    // Round 3's notes inbox, each recording in a file of its own; on the device only.
+    single { dev.hermeskotlin.core.voice.VoiceNotesInbox({ FileBlobFile(File(File(androidContext().filesDir, "voice-notes"), "$it.wav")) }, get()) }
+    // Dictations kept to review with their recordings (Settings › Voice, off); on the device only.
+    single { dev.hermeskotlin.core.voice.DictationReviewStore({ FileBlobFile(File(File(androidContext().filesDir, "dictation-review"), "$it.wav")) }, get()) }
     // The voice message being recorded in parts, kept until it's sent or discarded.
     single { dev.hermeskotlin.core.voice.VoiceDraftStore(FileBlobFile(File(androidContext().filesDir, "voice-draft.pcm")), get()) }
     // Live notes kept on the device until cleared; private storage, out of backups and sync (LiveNotesKeep.kt).

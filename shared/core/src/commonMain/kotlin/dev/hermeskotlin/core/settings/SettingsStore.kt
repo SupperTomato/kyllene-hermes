@@ -659,6 +659,8 @@ data class AppSettings(
     val tailscaleAutoConnect: Boolean = false,
     /** Live calls, round 3: call cap and cost, follow-ups, tasks, standby, captions, music, phone calls (LiveCalls3Settings.kt). */
     val liveCalls3: LiveCalls3Settings = LiveCalls3Settings(),
+    /** Dictation and voice capture in the composer, round 3 (Dictation3Settings.kt). */
+    val dictation3: Dictation3Settings = Dictation3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

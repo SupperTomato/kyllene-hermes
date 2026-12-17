@@ -68,7 +68,8 @@ object Listening2 {
      * on, then the learned words and the known ones spelled as typed. What was heard is kept apart when it changed.
      */
     suspend fun finish(raw: String, prefs: AppSettings): String {
-        var text = raw
+        // In the script Settings › Voice › Chinese script picks (ChineseScript.kt), before anything else reads it.
+        var text = dev.hermeskotlin.core.voice.chineseScriptOf(raw, prefs.dictation3.chineseScript)
         if (prefs.listen2CleanUp) text = cleanDictation(text)
         val known = knownWords(prefs.listen2KnownWords)
         val vocabulary = vocabulary()

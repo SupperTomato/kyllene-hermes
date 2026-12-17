@@ -654,6 +654,13 @@ class AppViewModel(
         _route.value = Route.Chat(ChatTarget(gateway, sessionId, title, profile = currentProfile(), readUpTo = readUpTo, draft = draft))
     }
 
+    /** Back to the chat a dictation is going on for (the dictation pill), when it's on the gateway signed in. */
+    fun dictation3Return(target: ChatTarget) {
+        if (target.gateway.url != signedInGateway()?.url) return
+        cancelPendingCall()
+        _route.value = Route.Chat(target.copy(draft = null, readUpTo = null))
+    }
+
     /**
      * A new chat in the picked profile; [draft] fills its composer (shared from another app, a shortcut).
      * [cwd] is the folder it runs in, when it starts in a project.

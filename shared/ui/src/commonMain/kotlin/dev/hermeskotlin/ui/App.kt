@@ -770,6 +770,8 @@ private fun Home(
     val chatShown = lifecycleState.isAtLeast(Lifecycle.State.STARTED) && openRoom == null && desktopRoom == null &&
         !settingsOpen && pluginUrl == null && editing == null && !pageShown
     LaunchedEffect(chatShown) { others.setChatShown(chatShown) }
+    // Before the chat list's Back, so that one and any later come first: only leaving the app waits (Dictation3Pill.kt).
+    dev.hermeskotlin.ui.chat.Dictation3LeaveHold(chat, chatShown)
     ChatListBackHandler(sidebar, chatShown)
     // The phone's drawer over the chat: the sidebar says it all there, so the banner waits until it closes.
     val drawerOver by remember { derivedStateOf { sidebar.drawerOver } }
@@ -1331,5 +1333,24 @@ private fun Home(
             title = openPluginTitle,
             onClose = { pluginUrl = null; pluginLabel = null },
         )
+    }
+
+    // The notes inbox's prompt, opened in a new chat's composer (Dictation3Nav.kt).
+    androidx.compose.runtime.DisposableEffect(app) {
+        dev.hermeskotlin.ui.chat.Dictation3Nav.handler = { text ->
+            settingsOpen = false
+            closeDrawerToChat()
+            app.newChat(draft = dev.hermeskotlin.core.chat.ComposeDraft(text = text))
+        }
+        onDispose { dev.hermeskotlin.ui.chat.Dictation3Nav.handler = null }
+    }
+
+    // A chat's dictation going on away from it, floating over every screen (Dictation3Pill.kt).
+    dev.hermeskotlin.ui.chat.Dictation3Host(chat, route.target, inFront = chatShown && !drawerOver) { origin ->
+        settingsOpen = false
+        pluginUrl = null
+        pluginLabel = null
+        closeDrawerToChat()
+        app.dictation3Return(origin)
     }
 }

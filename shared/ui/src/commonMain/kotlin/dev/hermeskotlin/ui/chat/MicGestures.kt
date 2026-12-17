@@ -20,8 +20,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.zIndex
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -94,6 +100,16 @@ internal class MicGesture(private val holdMs: Long = HOLD_MS, private val double
         tappedAt = -1
     }
 
+    /**
+     * The held press slid up to lock (Dictation3Slide) or back to throw the recording away: letting go does nothing
+     * more. Locked, it goes on as a tapped one does, and the next tap finishes it.
+     */
+    fun slid() {
+        startedByPress = false
+        finishOnRelease = false
+        tappedAt = -1
+    }
+
     companion object {
         const val HOLD_MS = 350L
         const val DOUBLE_TAP_MS = 350L
@@ -105,7 +121,15 @@ internal class MicGesture(private val holdMs: Long = HOLD_MS, private val double
  * [onVoiceChat] (null where none can open now) opens a voice chat, which lets the dictation just started go.
  */
 @Composable
-internal fun MicGestureButton(state: DictationState, enabled: Boolean, onToggle: () -> Unit, onFinish: () -> Unit, onVoiceChat: (() -> Unit)?) {
+internal fun MicGestureButton(
+    state: DictationState,
+    enabled: Boolean,
+    onToggle: () -> Unit,
+    onFinish: () -> Unit,
+    onVoiceChat: (() -> Unit)?,
+    /** Throws the dictation away: a hold slid back past the line, or let go on the ✕ (Dictation3Slide); null: no slides. */
+    onCancel: (() -> Unit)? = null,
+) {
     val disc: Dp = if (isDesktop) 30.dp else 36.dp
     if (state.transcribing) {
         Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) {
@@ -123,7 +147,21 @@ internal fun MicGestureButton(state: DictationState, enabled: Boolean, onToggle:
     val toggle by rememberUpdatedState(onToggle)
     val finish by rememberUpdatedState(onFinish)
     val voiceChat by rememberUpdatedState(onVoiceChat)
-    LaunchedEffect(state.active) { if (!state.active && !pressed) gesture.reset() }
+    val cancel by rememberUpdatedState(onCancel)
+    // A hold slid back cancels, slid up locks (Dictation3Slide); what the hints show meanwhile.
+    val density = LocalDensity.current
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val slide = remember(density, rtl) {
+        Dictation3Slide(with(density) { DICT3_CANCEL_DISTANCE.toPx() }, with(density) { DICT3_LOCK_DISTANCE.toPx() }, rtl)
+    }
+    var holding by remember { mutableStateOf(false) }
+    var locked by remember { mutableStateOf(false) }
+    var cancelProgress by remember { mutableStateOf(0f) }
+    var lockProgress by remember { mutableStateOf(0f) }
+    LaunchedEffect(state.active) {
+        if (!state.active && !pressed) gesture.reset()
+        if (!state.active) locked = false
+    }
     val tint = when {
         recording -> Theme[colors][danger]
         enabled -> Theme[colors][textSecondary]
@@ -167,15 +205,69 @@ internal fun MicGestureButton(state: DictationState, enabled: Boolean, onToggle:
                         val down = awaitFirstDown()
                         down.consume()
                         pressed = true
-                        act(gesture.down(down.uptimeMillis, recordingNow, voiceChat != null))
-                        val up = waitForUpOrCancellation()
-                        up?.consume()
-                        pressed = false
-                        act(gesture.up(up?.uptimeMillis ?: currentEvent.changes.firstOrNull()?.uptimeMillis ?: down.uptimeMillis))
+                        val first = gesture.down(down.uptimeMillis, recordingNow, voiceChat != null)
+                        act(first)
+                        // A recording this press started can slide: back to throw it away, up to lock it (Dictation3Slide).
+                        val sliding = first == MicGesture.Action.Start && cancel != null
+                        if (!sliding) {
+                            val up = waitForUpOrCancellation()
+                            up?.consume()
+                            pressed = false
+                            act(gesture.up(up?.uptimeMillis ?: currentEvent.changes.firstOrNull()?.uptimeMillis ?: down.uptimeMillis))
+                            return@awaitEachGesture
+                        }
+                        slide.reset()
+                        holding = true
+                        var lifted: PointerInputChange? = null
+                        var at = down.position
+                        try {
+                            while (true) {
+                                val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                                // Something else took the touch (a scroll): as a finger slid off, before.
+                                if (change.isConsumed) break
+                                change.consume()
+                                at = change.position
+                                if (!change.pressed) {
+                                    lifted = change
+                                    break
+                                }
+                                val moved = change.position - down.position
+                                when (slide.move(moved.x, moved.y)) {
+                                    Dictation3Slide.Outcome.Cancel -> {
+                                        gesture.slid()
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        cancel?.invoke()
+                                    }
+                                    Dictation3Slide.Outcome.Lock -> {
+                                        gesture.slid()
+                                        locked = true
+                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    }
+                                    Dictation3Slide.Outcome.None -> Unit
+                                }
+                                cancelProgress = slide.cancelProgress
+                                lockProgress = slide.lockProgress
+                            }
+                        } finally {
+                            holding = false
+                            cancelProgress = 0f
+                            lockProgress = 0f
+                            pressed = false
+                        }
+                        val dropTarget = dictation3DropTarget(size.width.toFloat(), density.density, rtl)
+                        if (slide.outcome == Dictation3Slide.Outcome.None && lifted != null && dictation3DroppedOn(at, dropTarget, DICT3_DROP_SLOP_PX)) {
+                            // Let go on the ✕ (or within a finger's slop of it): thrown away, as a messenger's voice note.
+                            gesture.slid()
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            cancel?.invoke()
+                        }
+                        act(gesture.up(lifted?.uptimeMillis ?: currentEvent.changes.firstOrNull()?.uptimeMillis ?: down.uptimeMillis))
                     }
                 },
             contentAlignment = Alignment.Center,
         ) {
+            if (holding) Dictation3SlideHints(MinTouchTarget, cancelProgress, lockProgress)
+            if (locked && recording) Dictation3LockedBadge(Modifier.align(Alignment.TopEnd).zIndex(1f).padding(top = 4.dp, end = 4.dp))
             Box(
                 Modifier
                     .size(disc)

@@ -2097,6 +2097,7 @@ class VoiceController(
                         _dictation.value = DictationState(error = if (words.isBlank()) getString(Res.string.voice_error_nothing_heard) else null)
                         if (words.isNotBlank()) onText(Listening2.finish(words, listening.prefs))
                         if (kept != null) clips?.settle(kept, words)
+                        Dictation3ReviewKeep.keep(recording.bytes, recording.mimeType, words, listening.prefs)
                         return@launch
                     }
                     val upload = suspend { audio.transcribe(gateway, recording.bytes, recording.mimeType, profile) }
@@ -2105,6 +2106,8 @@ class VoiceController(
                             _dictation.value = DictationState(error = if (result.value.isBlank()) getString(Res.string.voice_error_nothing_heard) else null)
                             if (result.value.isNotBlank()) onText(Listening2.finish(result.value, listening.prefs))
                             if (kept != null) clips?.settle(kept, result.value)
+                            // Kept to review with its audio, where Settings says so (Dictation3ReviewKeep).
+                            Dictation3ReviewKeep.keep(recording.bytes, recording.mimeType, result.value, listening.prefs)
                         }
                         else -> _dictation.value = DictationState(error = result.errorMessage ?: getString(Res.string.voice_error_transcribe))
                     }

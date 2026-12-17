@@ -5002,6 +5002,9 @@ private fun Composer(
                     if (attachments.isNotEmpty()) ComposerTray(attachments, onRemove = actions::removeAttachment)
                     VoiceDraftPanel(actions.voiceDraft, onWriteDown = actions::sendVoiceDraft)
                     DictationClipsStrip(actions.dictationClips)
+                    // A voice memo recording, and memos in the tray to play back (Dictation3MemoViews.kt).
+                    Dictation3MemoPanel(actions)
+                    Dictation3OneWayChip(actions)
                     TidyChip(actions.tidy, actions.composer, onTidy = actions::tidyDictation)
                     ComposerTextInput(
                         state = actions.composer,
@@ -5072,6 +5075,8 @@ private fun Composer(
                                         onToggle = onDictate,
                                         onFinish = actions::finishDictation,
                                         onVoiceChat = onVoiceChat.takeIf { hasSpeechPlayback && !state.running && connected },
+                                        // Held, it slides back to throw the dictation away or up to lock it (Dictation3Slide.kt).
+                                        onCancel = actions.dictation3?.let { d3 -> d3::cancelDictation },
                                     )
                                 } else {
                                     // A long press records a voice message in parts instead (VoiceDraftPanel).
@@ -5098,7 +5103,10 @@ private fun Composer(
                             // While a task runs this only waits: nothing typed yet, or an edit, which goes once it ends.
                             // A queued prompt's edit goes at once: it changes the prompt where it waits.
                             Snug {
-                                SendButton(SendIcon.Send, onClick = { actions.send() }, enabled = connected && hasText && (!state.running || editingQueued))
+                                // Held, it records a voice memo instead (Dictation3MemoViews.kt).
+                                Dictation3SendButton(actions, connected && !state.running && !editing) {
+                                    SendButton(SendIcon.Send, onClick = { actions.send() }, enabled = connected && hasText && (!state.running || editingQueued))
+                                }
                             }
                         }
                     }

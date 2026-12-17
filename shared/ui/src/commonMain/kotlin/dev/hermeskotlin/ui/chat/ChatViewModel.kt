@@ -84,6 +84,8 @@ import dev.hermeskotlin.ui.voice.SpokenReplies
 import dev.hermeskotlin.ui.voice.DictationTidy
 import dev.hermeskotlin.ui.voice.DictationClipsModel
 import dev.hermeskotlin.ui.voice.VoiceDraftController
+import dev.hermeskotlin.ui.voice.VoiceMemoTray
+import dev.hermeskotlin.ui.voice.VoiceMemos
 import dev.hermeskotlin.ui.voice.TypedInputs
 import dev.hermeskotlin.ui.voice.VoiceChats
 import dev.hermeskotlin.ui.voice.LaterRepliesInput
@@ -817,6 +819,9 @@ class ChatViewModel(
         val sameChat = target.storedSessionId != null && draftOf?.let {
             it.gateway.gatewayUrl == target.gateway.gatewayUrl && it.profile == target.profile && draftChat(it) == target.storedSessionId
         } == true
+        // A dictation going on carries on to its own chat's draft (Dictation3Carry), out of this one's first.
+        dictation3.leaving()
+        val dictationCarried = dictation3Leaving()
         val typed = composer.text.toString().takeIf { sameChat }
         stashDraft()
         this.target = target
@@ -825,7 +830,12 @@ class ChatViewModel(
         // A voice chat belongs to the chat it started in.
         pendingVoiceJob?.cancel()
         pendingVoiceJob = null
-        voice.stopAll()
+        if (dictationCarried) {
+            voice.stopChat()
+            voice.stopReading()
+        } else {
+            voice.stopAll()
+        }
         composer.clearText()
         _attachmentError.value = null
         restoreDraft(target, typed)
@@ -923,24 +933,39 @@ class ChatViewModel(
         if (voice.dictation.value.recording) return voice.finishDictation()
         val picked = settings.settings.value ?: AppSettings()
         val engine = picked.dictationEngine
-        val typed = composer.text.toString()
-        // The words so far show in the composer as they're said, unless the person edits it meanwhile.
-        var shown = typed
-        fun withSpoken(base: String, spoken: String) = if (base.isBlank()) spoken else "${base.trimEnd()} $spoken"
+        // Where the words go, read once now: this chat, even when another is open by the time they're written down
+        // (Dictation3Carry). The words so far show in the composer as they're said, unless the person edits it meanwhile.
+        val bound = dictation3Carry.begin(target, state.value.title ?: target.title, composer.text.toString())
+        fun withSpoken(base: String, spoken: String) = dictation3Joined(base, spoken)
         voice.startDictation(
             target.gateway.gatewayUrl,
             target.profile,
             engine,
-            language = dictationLanguageFor(picked.dictationLanguage)?.tag,
+            // Mandarin asked for in the script Settings wants (Settings › Voice › Chinese script).
+            language = dev.hermeskotlin.core.voice.chineseScriptLanguage(dictationLanguageFor(picked.dictationLanguage)?.tag, picked.dictation3.chineseScript),
             onPartial = { partial ->
-                if (composer.text.toString() == shown) {
-                    shown = withSpoken(typed, partial)
-                    composer.setTextAndPlaceCursorAtEnd(shown)
+                if (dictation3Here(bound)) {
+                    if (!bound.attached) bound.reattach(composer.text.toString())
+                    if (composer.text.toString() == bound.shown) {
+                        bound.shown = withSpoken(bound.typed, partial)
+                        composer.setTextAndPlaceCursorAtEnd(bound.shown)
+                    }
                 }
             },
-            // Cancelled (another chat, the app went away): the half-said words go, what was typed stays.
-            onCancelled = { if (shown != typed && composer.text.toString() == shown) composer.setTextAndPlaceCursorAtEnd(typed) },
+            // Cancelled (the app went away, the pill's ✕): the half-said words go, what was typed stays.
+            onCancelled = {
+                if (dictation3Here(bound) && bound.attached && bound.shown != bound.typed && composer.text.toString() == bound.shown) {
+                    composer.setTextAndPlaceCursorAtEnd(bound.typed)
+                }
+                dictation3Carry.end(bound)
+            },
         ) { text ->
+            dictation3Carry.end(bound)
+            // Another chat or page is open: into the chat's own draft, never sent (Dictation3Carry).
+            if (!dictation3Here(bound)) return@startDictation dictation3Land(bound, text)
+            if (!bound.attached) bound.reattach(composer.text.toString())
+            val typed = bound.typed
+            val shown = bound.shown
             // Said alone, a voice command does it instead of being written down (Settings › Voice).
             if (runDictationCommand(text) { if (composer.text.toString() == shown) composer.setTextAndPlaceCursorAtEnd(typed) }) return@startDictation
             spokenReplies.dictated(text)
@@ -951,7 +976,70 @@ class ChatViewModel(
             dictated = composer.text.toString()
             // The profile's voice.submit_mode direct, where Settings follows it: sent as it's written down.
             if (listening2SendsDictation(picked, target)) send(null)
+            // Settings › Voice › Send dictation automatically, with nothing else waiting to go with it.
+            else if (dictation3AutoSends(picked, attachments = _attachments.value.isNotEmpty(), editing = _editing.value != null)) send(null)
         }
+    }
+
+    /** Voice memos waiting in the composer's tray: the recording itself goes as an audio file (VoiceMemoTray). */
+    private val dictation3MemoTray = VoiceMemoTray(
+        viewModelScope, audioApi, player,
+        target = { target?.let { it.gateway.gatewayUrl to it.profile } },
+        prefs = { settings.settings.value ?: AppSettings() },
+        attachments = _attachments,
+        addAttachment = { addAttachments(listOf(it)) },
+        insertWords = { words ->
+            composer.setTextAndPlaceCursorAtEnd(dictation3Joined(composer.text.toString(), words))
+            dictated = composer.text.toString()
+        },
+        sendNow = { send(null) },
+    )
+
+    /** The composer's mic held and slid to cancel, Send held for a voice memo, and the rest of round 3's voice capture. */
+    override val dictation3 = Dictation3Chat(
+        cancel = { voice.cancelDictation() },
+        memos = VoiceMemos(recorder, viewModelScope, busy = { voice.dictation.value.active || voice.chat.value.phase != VoicePhase.Off }) {
+            dictation3MemoTray.take(it)
+        },
+        memoTray = dictation3MemoTray,
+        oneWay = Dictation3OneWay(viewModelScope, prefs = { settings.settings.value ?: AppSettings() }),
+        spoken = { text -> dictated != null && dictated == text },
+    )
+
+    /** Where the composer's dictation is going and what the floating pill shows (Dictation3Carry). */
+    val dictation3Carry = Dictation3Carry(viewModelScope, prefs = { settings.settings.value ?: AppSettings() }) { bound, words -> dictation3Land(bound, words) }
+
+    /** The composer holds [bound]'s chat, its draft restored: the words go there. */
+    private fun dictation3Here(bound: Dictation3Binding): Boolean = draftOf?.sameChatAs(bound.origin) == true
+
+    /** [words] written down for [bound]'s chat: into the composer when it's open, else that chat's saved draft. Never sent. */
+    private fun dictation3Land(bound: Dictation3Binding, words: String) {
+        if (dictation3Here(bound)) {
+            composer.setTextAndPlaceCursorAtEnd(dictation3Joined(composer.text.toString(), words))
+            dictated = composer.text.toString()
+            return
+        }
+        val origin = bound.origin
+        viewModelScope.launch {
+            val saved = drafts.get(origin.gateway.gatewayUrl, bound.draftChat, origin.profile).orEmpty()
+            drafts.set(origin.gateway.gatewayUrl, bound.draftChat, dictation3Joined(saved, words), origin.profile)
+        }
+    }
+
+    /**
+     * Another chat takes the composer: a dictation going on carries on (Settings › Voice), its words so far taken out of
+     * this draft before it's put aside. False when there's none to carry, which stops it as before.
+     */
+    private fun dictation3Leaving(): Boolean {
+        val bound = dictation3Carry.binding ?: return false
+        if (!voice.dictation.value.active) return false
+        // Either way the words so far aren't this chat's draft: what was typed is (they'd be saved with it otherwise).
+        if (bound.attached && dictation3Here(bound)) {
+            if (composer.text.toString() == bound.shown) composer.setTextAndPlaceCursorAtEnd(bound.typed)
+            draftOf?.let { bound.draftChat = draftChat(it) }
+        }
+        bound.attached = false
+        return settings.settings.value?.dictation3?.carryOn != false
     }
 
     /** A pet just adopted should show, even where this phone had hidden it. */
@@ -1619,12 +1707,14 @@ class ChatViewModel(
         _attachments.value = emptyList()
         _comments.value = emptyList()
         if (settings.settings.value?.hideKeyboardAfterSend == true) viewModelScope.launch { _requests.send(ChatRequest.HideKeyboard) }
+        // Spoken (dictated as it went, or with a voice memo), it may go as a one-way voice note (Dictation3OneWay).
+        val oneWay = dictation3.oneWay?.take(spoken = dictated == text || dictation3MemoTray.anyIn(attachments.map { it.id })) == true
         // Sent as dictation left it: a spoken request (Read background results aloud); anything typed isn't.
         LaterRepliesInput.sent(chat, spoken = dictated == text)
         // Names put right in a dictated draft are learned (Settings › Voice › Learn words).
         listening2Learn(dictated, text, settings.settings.value)
         dictated = null
-        val outgoing = if (comments.isEmpty()) text else formatReview(comments, text)
+        val outgoing = (if (comments.isEmpty()) text else formatReview(comments, text)).let { if (oneWay) dictation3OneWayText(it) else it }
         // Dictated, its reply may be read aloud; typed, it quiets the voice (SpokenReplies).
         spokenReplies.sending(chat, text, chat.gateway, chat.profile)
         tidy.dismiss()
@@ -1642,6 +1732,8 @@ class ChatViewModel(
                     result.outcome
                 }
             }
+            // Nobody is there to answer a one-way note's questions: its turn's are answered for them.
+            if (oneWay && outcome != SendOutcome.NotSent) dictation3.oneWay?.watch(chat)
             // Give everything back if it never reached the gateway, so nothing typed or picked is lost. One
             // that may have arrived keeps its bubble to resend from instead, so it isn't in two places.
             if (outcome == SendOutcome.NotSent) {
