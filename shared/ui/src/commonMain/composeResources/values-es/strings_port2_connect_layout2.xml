@@ -43,4 +43,14 @@
     <string name="port2_pair_qr_description">Código QR de configuración de %1$s</string>
     <string name="port2_pair_with_token">Incluir el token de sesión</string>
     <string name="port2_pair_with_token_detail">Quien lo escanee podrá iniciar sesión en esta pasarela. Muéstralo solo a tus dispositivos.</string>
+    <string name="port2_bedside_title">Modo mesita de noche</string>
+    <string name="port2_bedside_detail">Un reloj grande y Hermes en pantalla oscura para un teléfono en un soporte o cargando; toca a Hermes para hablar</string>
+    <string name="port2_bedside_screen_on">Mantener la pantalla encendida en modo mesita</string>
+    <string name="port2_bedside_screen_on_detail">Mientras se muestra. Mejor con el cargador.</string>
+    <string name="port2_bedside_dim">Atenuar de noche</string>
+    <string name="port2_bedside_dim_detail">De 22:00 a 07:00 el modo mesita se vuelve tenue y cálido, y el teléfono baja el brillo.</string>
+    <string name="port2_bedside_talk">Hablar con Hermes</string>
+    <string name="port2_bedside_tap">Toca para hablar</string>
+    <string name="port2_bedside_working">Preparando una respuesta…</string>
+    <string name="port2_bedside_close">Cerrar modo mesita</string>
 </resources>

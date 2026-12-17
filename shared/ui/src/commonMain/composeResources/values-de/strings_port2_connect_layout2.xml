@@ -43,4 +43,14 @@
     <string name="port2_pair_qr_description">Einrichtungs-QR-Code für %1$s</string>
     <string name="port2_pair_with_token">Sitzungstoken einschließen</string>
     <string name="port2_pair_with_token_detail">Wer ihn scannt, kann sich bei diesem Gateway anmelden. Zeige ihn nur deinen eigenen Geräten.</string>
+    <string name="port2_bedside_title">Nachttischmodus</string>
+    <string name="port2_bedside_detail">Große Uhr und Hermes auf dunklem Bildschirm für ein Telefon im Ständer oder am Ladegerät; tippe auf Hermes, um zu sprechen</string>
+    <string name="port2_bedside_screen_on">Bildschirm im Nachttischmodus anlassen</string>
+    <string name="port2_bedside_screen_on_detail">Solange er angezeigt wird. Am besten am Ladegerät.</string>
+    <string name="port2_bedside_dim">Nachts abdunkeln</string>
+    <string name="port2_bedside_dim_detail">Von 22:00 bis 07:00 wird der Nachttischmodus schwach und warm, und das Telefon senkt die Helligkeit.</string>
+    <string name="port2_bedside_talk">Mit Hermes sprechen</string>
+    <string name="port2_bedside_tap">Tippen zum Sprechen</string>
+    <string name="port2_bedside_working">Arbeitet an einer Antwort…</string>
+    <string name="port2_bedside_close">Nachttischmodus schließen</string>
 </resources>

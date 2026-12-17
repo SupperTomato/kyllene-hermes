@@ -43,4 +43,14 @@
     <string name="port2_pair_qr_description">QR code de configuração de %1$s</string>
     <string name="port2_pair_with_token">Incluir o token de sessão</string>
     <string name="port2_pair_with_token_detail">Quem ler poderá entrar neste gateway. Mostre só para os seus aparelhos.</string>
+    <string name="port2_bedside_title">Modo de cabeceira</string>
+    <string name="port2_bedside_detail">Um relógio grande e o Hermes em tela escura para o celular no suporte ou carregando; toque no Hermes para falar</string>
+    <string name="port2_bedside_screen_on">Manter a tela ligada no modo de cabeceira</string>
+    <string name="port2_bedside_screen_on_detail">Enquanto aparece. Melhor no carregador.</string>
+    <string name="port2_bedside_dim">Escurecer à noite</string>
+    <string name="port2_bedside_dim_detail">Das 22:00 às 07:00 o modo de cabeceira fica fraco e quente, e o celular abaixa o brilho.</string>
+    <string name="port2_bedside_talk">Falar com o Hermes</string>
+    <string name="port2_bedside_tap">Toque para falar</string>
+    <string name="port2_bedside_working">Preparando uma resposta…</string>
+    <string name="port2_bedside_close">Fechar modo de cabeceira</string>
 </resources>

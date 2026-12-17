@@ -43,4 +43,14 @@
     <string name="port2_pair_qr_description">Setup QR code for %1$s</string>
     <string name="port2_pair_with_token">Include the session token</string>
     <string name="port2_pair_with_token_detail">Anyone who scans it can sign in to this gateway. Show it only to your own devices.</string>
+    <string name="port2_bedside_title">Bedside mode</string>
+    <string name="port2_bedside_detail">A big clock and Hermes on a dark screen for a phone on a stand or charger; tap Hermes to talk</string>
+    <string name="port2_bedside_screen_on">Keep the screen on in bedside mode</string>
+    <string name="port2_bedside_screen_on_detail">While it shows. Best on a charger.</string>
+    <string name="port2_bedside_dim">Dim at night</string>
+    <string name="port2_bedside_dim_detail">From 22:00 to 07:00 bedside mode goes faint and warm, and the phone turns its brightness down.</string>
+    <string name="port2_bedside_talk">Talk to Hermes</string>
+    <string name="port2_bedside_tap">Tap to talk</string>
+    <string name="port2_bedside_working">Working on a reply…</string>
+    <string name="port2_bedside_close">Close bedside mode</string>
 </resources>

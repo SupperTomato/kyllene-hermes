@@ -43,4 +43,14 @@
     <string name="port2_pair_qr_description">%1$s 的设置二维码</string>
     <string name="port2_pair_with_token">包含会话令牌</string>
     <string name="port2_pair_with_token_detail">任何扫描者都能登录此网关。只向你自己的设备展示。</string>
+    <string name="port2_bedside_title">床头模式</string>
+    <string name="port2_bedside_detail">为放在支架或充电器上的手机显示暗色大时钟和 Hermes；点按 Hermes 即可对话</string>
+    <string name="port2_bedside_screen_on">床头模式下保持屏幕常亮</string>
+    <string name="port2_bedside_screen_on_detail">显示期间有效。最好在充电时使用。</string>
+    <string name="port2_bedside_dim">夜间调暗</string>
+    <string name="port2_bedside_dim_detail">22:00 至 07:00，床头模式会变暗变暖，手机也会调低亮度。</string>
+    <string name="port2_bedside_talk">与 Hermes 对话</string>
+    <string name="port2_bedside_tap">点按即可对话</string>
+    <string name="port2_bedside_working">正在准备回复…</string>
+    <string name="port2_bedside_close">关闭床头模式</string>
 </resources>

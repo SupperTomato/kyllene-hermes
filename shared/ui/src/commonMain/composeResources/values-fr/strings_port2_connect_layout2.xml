@@ -43,4 +43,14 @@
     <string name="port2_pair_qr_description">QR code de configuration pour %1$s</string>
     <string name="port2_pair_with_token">Inclure le jeton de session</string>
     <string name="port2_pair_with_token_detail">Quiconque le scanne peut se connecter à cette passerelle. Ne le montrez qu’à vos propres appareils.</string>
+    <string name="port2_bedside_title">Mode chevet</string>
+    <string name="port2_bedside_detail">Une grande horloge et Hermes sur écran sombre pour un téléphone sur un support ou en charge ; touchez Hermes pour parler</string>
+    <string name="port2_bedside_screen_on">Garder l’écran allumé en mode chevet</string>
+    <string name="port2_bedside_screen_on_detail">Tant qu’il est affiché. Idéal sur un chargeur.</string>
+    <string name="port2_bedside_dim">Assombrir la nuit</string>
+    <string name="port2_bedside_dim_detail">De 22 h à 7 h, le mode chevet devient pâle et chaud, et le téléphone baisse sa luminosité.</string>
+    <string name="port2_bedside_talk">Parler à Hermes</string>
+    <string name="port2_bedside_tap">Touchez pour parler</string>
+    <string name="port2_bedside_working">Prépare une réponse…</string>
+    <string name="port2_bedside_close">Fermer le mode chevet</string>
 </resources>

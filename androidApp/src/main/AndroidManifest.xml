@@ -173,6 +173,8 @@
                 <data android:host="bot" />
                 <!-- hermes://connect?url=…: a gateway's setup link, as its setup QR code carries it. -->
                 <data android:host="connect" />
+                <!-- hermes://bedside: bedside mode, for a shortcut on the home screen. -->
+                <data android:host="bedside" />
             </intent-filter>
             <!--
                 The browser sign-in ends at <applicationId>:/signed-in (LoopbackHttpReceiver): it closes the browser

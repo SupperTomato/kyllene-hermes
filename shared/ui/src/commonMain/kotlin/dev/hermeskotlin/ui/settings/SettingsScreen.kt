@@ -985,6 +985,8 @@ internal fun SettingsView(
                     LiveCallSettings(settings, onUpdate, callControls = liveCallControlsAvailable(), watch = !isDesktop)
                     VoiceListeningSettings(settings, onUpdate)
                     VoiceAudioSettings(settings, onUpdate)
+                    // Bedside mode: Port2ConnectLayoutSettings.kt.
+                    BedsideSettingsRows(settings, onUpdate)
                 }
 
                 if (isDesktop) Section(stringResource(Res.string.settings_section_desktop)) {

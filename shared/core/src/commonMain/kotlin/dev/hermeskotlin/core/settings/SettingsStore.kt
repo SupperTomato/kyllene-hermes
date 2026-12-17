@@ -440,6 +440,12 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    /** Bedside mode keeps the screen on while it shows (BedsideMode.kt). This device's own pick. */
+    @DeviceLocal
+    val bedsideKeepScreenOn: Boolean = true,
+    /** Bedside mode dims from 22:00 to 07:00, the phone's window brightness too. This device's own pick. */
+    @DeviceLocal
+    val bedsideDimAtNight: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

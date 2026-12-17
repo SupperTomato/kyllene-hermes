@@ -43,4 +43,14 @@
     <string name="port2_pair_qr_description">Beállítási QR-kód ehhez: %1$s</string>
     <string name="port2_pair_with_token">Munkamenet-token hozzáadása</string>
     <string name="port2_pair_with_token_detail">Aki beolvassa, bejelentkezhet ebbe az átjáróba. Csak a saját eszközeidnek mutasd meg.</string>
+    <string name="port2_bedside_title">Éjjeliszekrény mód</string>
+    <string name="port2_bedside_detail">Nagy óra és Hermes sötét képernyőn állványon vagy töltőn álló telefonhoz; koppints Hermesre a beszédhez</string>
+    <string name="port2_bedside_screen_on">Képernyő bekapcsolva éjjeliszekrény módban</string>
+    <string name="port2_bedside_screen_on_detail">Amíg látható. Leginkább töltőn.</string>
+    <string name="port2_bedside_dim">Éjjel tompítás</string>
+    <string name="port2_bedside_dim_detail">22:00 és 07:00 között az éjjeliszekrény mód halvány és meleg színű lesz, a telefon pedig csökkenti a fényerőt.</string>
+    <string name="port2_bedside_talk">Beszélgetés Hermesszel</string>
+    <string name="port2_bedside_tap">Koppints a beszédhez</string>
+    <string name="port2_bedside_working">Válaszon dolgozik…</string>
+    <string name="port2_bedside_close">Éjjeliszekrény mód bezárása</string>
 </resources>

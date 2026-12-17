@@ -263,6 +263,12 @@ class HeraldActivity : FragmentActivity() {
         val room = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_ROOM)
         val sessionId = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_SESSION)
         val title = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_TITLE)
+        // hermes://bedside: bedside mode over the app.
+        if (intent.data?.toString()?.startsWith("hermes://bedside", ignoreCase = true) == true) {
+            dev.hermeskotlin.ui.bedside.BedsideMode.show()
+            intent.data = null
+            return
+        }
         // A gateway's setup link (its QR code, read by the camera): the connect screen takes it from here.
         intent.data?.toString()?.takeIf { it.startsWith("hermes://connect", ignoreCase = true) }?.let { uri ->
             dev.hermeskotlin.core.gateway.ConnectLink.parse(uri)?.let(dev.hermeskotlin.core.gateway.ConnectLinkInbox::offer)
