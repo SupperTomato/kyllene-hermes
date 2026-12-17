@@ -14,4 +14,18 @@
     <string name="rcards_settings_memory_detail">记忆提供方添加到你消息中的记忆折叠显示在消息下方，而不是消息里。只改变显示方式。</string>
     <string name="rcards_settings_pr">拉取请求卡片</string>
     <string name="rcards_settings_pr_detail">在编程聊天中显示其拉取请求的状态和检查，仅在聊天打开时通过网关读取。需要网关的 PR 插件。</string>
+    <string name="rcards_full_screen">全屏</string>
+    <string name="rcards_show_source">查看代码</string>
+    <string name="rcards_show_drawing">查看图形</string>
+    <string name="rcards_close">关闭</string>
+    <string name="rcards_open">打开</string>
+    <string name="rcards_file_tree">文件</string>
+    <string name="rcards_diagram_flow">流程图</string>
+    <string name="rcards_diagram_sequence">时序图</string>
+    <string name="rcards_diagram_pie">饼图</string>
+    <string name="rcards_artifact_html">HTML 页面</string>
+    <string name="rcards_artifact_svg">SVG 图形</string>
+    <string name="rcards_artifact_lines">%1$d 行代码</string>
+    <string name="rcards_artifact_sandbox">在沙盒中打开：无文件、无登录、无网络。</string>
+    <string name="rcards_viewer_unavailable">此设备无法在此显示；代码在卡片中。</string>
 </resources>

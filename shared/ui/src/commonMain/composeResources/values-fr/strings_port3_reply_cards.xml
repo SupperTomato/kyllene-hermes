@@ -14,4 +14,18 @@
     <string name="rcards_settings_memory_detail">La mémoire qu’un fournisseur a ajoutée à votre message s’affiche repliée dessous plutôt que dedans. Seul l’affichage change.</string>
     <string name="rcards_settings_pr">Carte de pull request</string>
     <string name="rcards_settings_pr_detail">Dans un chat de code, affiche l’état et les vérifications de sa pull request, lus via la passerelle seulement pendant que le chat est ouvert. Nécessite le plugin PR de la passerelle.</string>
+    <string name="rcards_full_screen">Plein écran</string>
+    <string name="rcards_show_source">Voir le code</string>
+    <string name="rcards_show_drawing">Voir le dessin</string>
+    <string name="rcards_close">Fermer</string>
+    <string name="rcards_open">Ouvrir</string>
+    <string name="rcards_file_tree">Fichiers</string>
+    <string name="rcards_diagram_flow">Diagramme</string>
+    <string name="rcards_diagram_sequence">Diagramme de séquence</string>
+    <string name="rcards_diagram_pie">Camembert</string>
+    <string name="rcards_artifact_html">Page HTML</string>
+    <string name="rcards_artifact_svg">Dessin SVG</string>
+    <string name="rcards_artifact_lines">%1$d lignes de code</string>
+    <string name="rcards_artifact_sandbox">S’ouvre isolé : ni fichiers, ni connexion, ni réseau.</string>
+    <string name="rcards_viewer_unavailable">Cet appareil ne peut pas l’afficher ici ; le code est dans la carte.</string>
 </resources>

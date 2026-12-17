@@ -14,4 +14,18 @@
     <string name="rcards_settings_memory_detail">Memory a memory provider added to your message shows folded under it instead of in it. Only what’s shown changes.</string>
     <string name="rcards_settings_pr">Pull-request card</string>
     <string name="rcards_settings_pr_detail">In a coding chat, show its pull request’s state and checks, read through the gateway only while the chat is open. Needs the gateway’s PR plugin.</string>
+    <string name="rcards_full_screen">Full screen</string>
+    <string name="rcards_show_source">Show the code</string>
+    <string name="rcards_show_drawing">Show the drawing</string>
+    <string name="rcards_close">Close</string>
+    <string name="rcards_open">Open</string>
+    <string name="rcards_file_tree">Files</string>
+    <string name="rcards_diagram_flow">Diagram</string>
+    <string name="rcards_diagram_sequence">Sequence diagram</string>
+    <string name="rcards_diagram_pie">Pie chart</string>
+    <string name="rcards_artifact_html">HTML page</string>
+    <string name="rcards_artifact_svg">SVG drawing</string>
+    <string name="rcards_artifact_lines">%1$d lines of code</string>
+    <string name="rcards_artifact_sandbox">Opens in a sandbox: no files, no sign-in, no network.</string>
+    <string name="rcards_viewer_unavailable">This device can’t show it here; the code is in the card.</string>
 </resources>

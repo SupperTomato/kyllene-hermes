@@ -14,4 +14,18 @@
     <string name="rcards_settings_memory_detail">A memória que um provedor adicionou à sua mensagem aparece recolhida abaixo dela, não dentro. Só muda o que é mostrado.</string>
     <string name="rcards_settings_pr">Cartão de pull request</string>
     <string name="rcards_settings_pr_detail">Em um chat de código, mostra o estado e as verificações do pull request, lidos pelo gateway só enquanto o chat está aberto. Precisa do plugin de PR do gateway.</string>
+    <string name="rcards_full_screen">Tela cheia</string>
+    <string name="rcards_show_source">Ver o código</string>
+    <string name="rcards_show_drawing">Ver o desenho</string>
+    <string name="rcards_close">Fechar</string>
+    <string name="rcards_open">Abrir</string>
+    <string name="rcards_file_tree">Arquivos</string>
+    <string name="rcards_diagram_flow">Diagrama</string>
+    <string name="rcards_diagram_sequence">Diagrama de sequência</string>
+    <string name="rcards_diagram_pie">Gráfico de pizza</string>
+    <string name="rcards_artifact_html">Página HTML</string>
+    <string name="rcards_artifact_svg">Desenho SVG</string>
+    <string name="rcards_artifact_lines">%1$d linhas de código</string>
+    <string name="rcards_artifact_sandbox">Abre isolado: sem arquivos, sem login, sem rede.</string>
+    <string name="rcards_viewer_unavailable">Este dispositivo não consegue mostrar aqui; o código está no cartão.</string>
 </resources>

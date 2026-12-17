@@ -14,4 +14,18 @@
     <string name="rcards_settings_memory_detail">Erinnerungen, die ein Speicheranbieter deiner Nachricht hinzugefügt hat, erscheinen eingeklappt darunter statt darin. Nur die Anzeige ändert sich.</string>
     <string name="rcards_settings_pr">Pull-Request-Karte</string>
     <string name="rcards_settings_pr_detail">Zeigt in einem Coding-Chat Status und Checks seines Pull Requests, nur über das Gateway gelesen, solange der Chat offen ist. Benötigt das PR-Plugin des Gateways.</string>
+    <string name="rcards_full_screen">Vollbild</string>
+    <string name="rcards_show_source">Code zeigen</string>
+    <string name="rcards_show_drawing">Zeichnung zeigen</string>
+    <string name="rcards_close">Schließen</string>
+    <string name="rcards_open">Öffnen</string>
+    <string name="rcards_file_tree">Dateien</string>
+    <string name="rcards_diagram_flow">Diagramm</string>
+    <string name="rcards_diagram_sequence">Sequenzdiagramm</string>
+    <string name="rcards_diagram_pie">Kreisdiagramm</string>
+    <string name="rcards_artifact_html">HTML-Seite</string>
+    <string name="rcards_artifact_svg">SVG-Zeichnung</string>
+    <string name="rcards_artifact_lines">%1$d Zeilen Code</string>
+    <string name="rcards_artifact_sandbox">Öffnet sich abgeschottet: keine Dateien, keine Anmeldung, kein Netz.</string>
+    <string name="rcards_viewer_unavailable">Dieses Gerät kann es hier nicht zeigen; der Code steht in der Karte.</string>
 </resources>

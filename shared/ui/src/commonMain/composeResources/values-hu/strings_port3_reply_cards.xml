@@ -14,4 +14,18 @@
     <string name="rcards_settings_memory_detail">Az üzenetedhez egy memóriaszolgáltató által hozzáadott emlékek alatta, összecsukva jelennek meg, nem benne. Csak a megjelenítés változik.</string>
     <string name="rcards_settings_pr">Pull request kártya</string>
     <string name="rcards_settings_pr_detail">Kódolós csevegésben megmutatja a pull request állapotát és ellenőrzéseit, az átjárón keresztül olvasva, csak amíg a csevegés nyitva van. Az átjáró PR-bővítménye kell hozzá.</string>
+    <string name="rcards_full_screen">Teljes képernyő</string>
+    <string name="rcards_show_source">Kód megjelenítése</string>
+    <string name="rcards_show_drawing">Rajz megjelenítése</string>
+    <string name="rcards_close">Bezárás</string>
+    <string name="rcards_open">Megnyitás</string>
+    <string name="rcards_file_tree">Fájlok</string>
+    <string name="rcards_diagram_flow">Diagram</string>
+    <string name="rcards_diagram_sequence">Szekvenciadiagram</string>
+    <string name="rcards_diagram_pie">Kördiagram</string>
+    <string name="rcards_artifact_html">HTML-oldal</string>
+    <string name="rcards_artifact_svg">SVG-rajz</string>
+    <string name="rcards_artifact_lines">%1$d sor kód</string>
+    <string name="rcards_artifact_sandbox">Elkülönítve nyílik meg: nincs fájl, bejelentkezés vagy hálózat.</string>
+    <string name="rcards_viewer_unavailable">Ez az eszköz itt nem tudja megjeleníteni; a kód a kártyán van.</string>
 </resources>
