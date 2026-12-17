@@ -11,4 +11,6 @@
     <string name="wl3_end_models">说完判断模型</string>
     <string name="wl3_end_models_detail">Silero VAD 和 Smart Turn（%1$s）只在本机运行。你说的话不会因此离开手机。</string>
     <string name="wl3_models_not_in_build">此版本没有设备端模型（F-Droid 版）：按音量判断。</string>
+    <string name="wl3_prebuffer">不漏掉开头的话</string>
+    <string name="wl3_prebuffer_detail">Android 13 及以上：听写、助手或唤醒词开始收听时立即打开麦克风，不等手机的识别器就绪，开头的话不会被截掉。不接受的识别器会用它自己的麦克风。</string>
 </resources>

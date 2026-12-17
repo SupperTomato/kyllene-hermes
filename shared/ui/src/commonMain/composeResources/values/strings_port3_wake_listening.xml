@@ -11,4 +11,6 @@
     <string name="wl3_end_models">End-of-speech models</string>
     <string name="wl3_end_models_detail">Silero VAD and Smart Turn, %1$s, run on this phone only. Nothing you say leaves it for them.</string>
     <string name="wl3_models_not_in_build">This build has no on-device models (the F-Droid build): it listens by loudness.</string>
+    <string name="wl3_prebuffer">Catch the first words</string>
+    <string name="wl3_prebuffer_detail">Android 13 and later: the microphone opens the moment dictation, the assistant or the wake phrase starts listening, before the phone’s recognizer is ready, so your first words aren’t cut off. A recognizer that won’t take it listens with its own microphone.</string>
 </resources>

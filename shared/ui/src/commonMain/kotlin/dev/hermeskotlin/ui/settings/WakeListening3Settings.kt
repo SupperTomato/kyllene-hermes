@@ -54,6 +54,14 @@ internal fun WakeListening3SettingsRows(settings: AppSettings, onUpdate: ((AppSe
     if (isDesktop) return
     val models = rememberWakeListening3Models()
     WakeListening3EndOfSpeechRows(settings, onUpdate, models?.endOfSpeech)
+    // Android 13+: the microphone opens before the phone's recognizer is ready (PreBufferedMic).
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.wl3_prebuffer),
+        detail = stringResource(Res.string.wl3_prebuffer_detail),
+        checked = settings.wakeListening3.preBufferMic,
+        onCheckedChange = { on -> wakeListening3Update(onUpdate) { it.copy(preBufferMic = on) } },
+    )
 }
 
 @Composable

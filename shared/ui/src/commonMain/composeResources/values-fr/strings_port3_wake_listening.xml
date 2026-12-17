@@ -11,4 +11,6 @@
     <string name="wl3_end_models">Modèles de fin de parole</string>
     <string name="wl3_end_models_detail">Silero VAD et Smart Turn, %1$s, tournent uniquement sur ce téléphone. Rien de ce que vous dites n’en sort pour eux.</string>
     <string name="wl3_models_not_in_build">Cette version n’a pas de modèles sur l’appareil (version F-Droid) : elle écoute au volume.</string>
+    <string name="wl3_prebuffer">Capter les premiers mots</string>
+    <string name="wl3_prebuffer_detail">Android 13 et suivants : le micro s’ouvre dès que la dictée, l’assistant ou la phrase d’activation écoutent, avant que la reconnaissance soit prête, pour ne pas couper vos premiers mots. Une reconnaissance qui le refuse écoute avec son propre micro.</string>
 </resources>

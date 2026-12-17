@@ -79,7 +79,12 @@ actual val platformModule: Module = module {
     factory<DeviceDictation> {
         // The recognizer Settings › Voice picked (SpeechRecognizerServices.kt).
         val settings = getOrNull<dev.hermeskotlin.core.settings.SettingsStore>()
-        AndroidDeviceDictation(androidContext()) { dev.hermeskotlin.core.voice.engines.SpeechRecognizerChoice.of(settings?.settings?.value ?: dev.hermeskotlin.core.settings.AppSettings()) }
+        AndroidDeviceDictation(
+            androidContext(),
+            { dev.hermeskotlin.core.voice.engines.SpeechRecognizerChoice.of(settings?.settings?.value ?: dev.hermeskotlin.core.settings.AppSettings()) },
+            // Settings › Voice › Catch the first words (PreBufferedMic).
+            preBuffer = { settings?.settings?.value?.wakeListening3?.preBufferMic == true },
+        )
     }
     single { LiveCalls { AndroidLiveCall(androidContext()) } }
     single {

@@ -23,4 +23,10 @@ enum class HandsFreeEndOfSpeech {
 data class WakeListening3Settings(
     /** What ends a hands-free turn; anything but loudness downloads its models (`full` flavour only). */
     val endOfSpeech: HandsFreeEndOfSpeech = HandsFreeEndOfSpeech.Loudness,
+    /**
+     * Android 13+: the microphone opens the moment dictation, the assistant panel or the wake phrase starts listening,
+     * before the phone's recognizer is ready, and its audio is handed to it, so the first words aren't lost. On: a
+     * plain fix; a recognizer that won't take the audio is asked again with its own microphone.
+     */
+    val preBufferMic: Boolean = true,
 )

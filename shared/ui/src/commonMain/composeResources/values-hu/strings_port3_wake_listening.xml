@@ -11,4 +11,6 @@
     <string name="wl3_end_models">Beszédvége-modellek</string>
     <string name="wl3_end_models_detail">A Silero VAD és a Smart Turn, %1$s, csak ezen a telefonon fut. Semmi, amit mondasz, nem hagyja el miattuk.</string>
     <string name="wl3_models_not_in_build">Ebben a kiadásban nincsenek eszközön futó modellek (F-Droid-kiadás): hangerő alapján figyel.</string>
+    <string name="wl3_prebuffer">Az első szavak elkapása</string>
+    <string name="wl3_prebuffer_detail">Android 13-tól: a mikrofon azonnal megnyílik, amikor a diktálás, az asszisztens vagy az ébresztő kifejezés figyelni kezd, még mielőtt a felismerő kész lenne, így az első szavaid nem vesznek el. Az a felismerő, amely nem fogadja el, a saját mikrofonjával hallgat.</string>
 </resources>

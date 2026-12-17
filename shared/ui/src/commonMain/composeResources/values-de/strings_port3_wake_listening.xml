@@ -11,4 +11,6 @@
     <string name="wl3_end_models">Modelle fürs Sprechende</string>
     <string name="wl3_end_models_detail">Silero VAD und Smart Turn, %1$s, laufen nur auf diesem Telefon. Nichts, was du sagst, verlässt es dafür.</string>
     <string name="wl3_models_not_in_build">Dieser Build hat keine Modelle auf dem Gerät (F-Droid-Build): er hört nach Lautstärke.</string>
+    <string name="wl3_prebuffer">Die ersten Wörter mitnehmen</string>
+    <string name="wl3_prebuffer_detail">Ab Android 13: Das Mikrofon öffnet sich, sobald Diktat, Assistent oder Weckwort zuhören, noch bevor die Spracherkennung bereit ist, damit deine ersten Wörter nicht fehlen. Eine Erkennung, die es nicht annimmt, hört mit ihrem eigenen Mikrofon.</string>
 </resources>
