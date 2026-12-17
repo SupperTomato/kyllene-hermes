@@ -79,19 +79,34 @@ import org.koin.compose.koinInject
  * lock screen: Answer unlocks first, then Hermes asks it on the call ([InCallScreen]), or the chat opens on it.
  */
 @Composable
-fun IncomingCallScreen(caller: String, why: String, onAnswer: () -> Unit, onDecline: () -> Unit) {
+fun IncomingCallScreen(
+    caller: String,
+    why: String,
+    onAnswer: () -> Unit,
+    onDecline: () -> Unit,
+    /** Decline with a note (approvals3); null hides it. [typedNote]: a typed note too, not just the quick ones. */
+    onDeclineNote: ((String) -> Unit)? = null,
+    typedNote: Boolean = false,
+) {
     val settings = koinInject<SettingsStore>().settings.collectAsState().value ?: return
     val palette = dev.hermeskotlin.ui.rememberAppAccent(settings.accent)
     hermesTheme(palette)(dev.hermeskotlin.ui.darkStyleScheme(settings)) {
         CompositionLocalProvider(LocalAccentPalette provides palette) {
-            ProvideAppWords { IncomingCallView(caller, why, onAnswer, onDecline) }
+            ProvideAppWords { IncomingCallView(caller, why, onAnswer, onDecline, onDeclineNote, typedNote) }
         }
     }
 }
 
 /** The screen itself, stateless so previews can draw it. */
 @Composable
-internal fun IncomingCallView(caller: String, why: String, onAnswer: () -> Unit, onDecline: () -> Unit) {
+internal fun IncomingCallView(
+    caller: String,
+    why: String,
+    onAnswer: () -> Unit,
+    onDecline: () -> Unit,
+    onDeclineNote: ((String) -> Unit)? = null,
+    typedNote: Boolean = false,
+) {
     Box(
         Modifier.fillMaxSize().background(Theme[colors][background]).windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
@@ -110,6 +125,7 @@ internal fun IncomingCallView(caller: String, why: String, onAnswer: () -> Unit,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(why, style = Theme[typography][body], color = Theme[colors][textSecondary], textAlign = TextAlign.Center)
+            if (onDeclineNote != null) dev.hermeskotlin.ui.approvals3.Approvals3DeclineNotes(typedNote, onDeclineNote)
         }
         Row(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = 72.dp),

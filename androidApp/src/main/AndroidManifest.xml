@@ -723,6 +723,29 @@
             android:resizeableActivity="true"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Round 3 approvals and calls: a notification's Allow behind the fingerprint, and the emergency stop's
+             Quick Settings tile (one tap stops all agent work; resuming is in the app). -->
+        <activity
+            android:name=".approvals3.Approvals3ConfirmActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.HermesKotlin" />
+        <service
+            android:name=".approvals3.Approvals3StopTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_stop"
+            android:label="@string/approvals3_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
         <!-- A call for an answer, full screen over the lock screen; out of Herald's task, so Back leaves it. -->
         <activity
             android:name=".notify.IncomingCallActivity"

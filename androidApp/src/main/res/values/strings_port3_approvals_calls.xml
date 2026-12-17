@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 approvals and calls: approval notification buttons, the reminder, missed calls, the emergency stop tile. -->
+<resources>
+    <string name="approvals3_reason_language">en</string>
+    <string name="approvals3_channel_reminder">Approval reminders</string>
+    <string name="approvals3_channel_missed">Missed calls from Hermes</string>
+    <string name="approvals3_channel_calls_tone">Calls from Hermes (own ringtone)</string>
+    <string name="approvals3_n_allow_once">Allow once</string>
+    <string name="approvals3_n_allow_session">Allow for chat</string>
+    <string name="approvals3_n_deny">Deny</string>
+    <string name="approvals3_n_deny_note">Deny with a note</string>
+    <string name="approvals3_n_note_label">What should it do instead?</string>
+    <string name="approvals3_n_note_not_sent">Denied, but the note couldn’t be sent: open the chat.</string>
+    <string name="approvals3_n_snooze">Snooze</string>
+    <string name="approvals3_n_reminder_title">Still waiting for your approval</string>
+    <string name="approvals3_n_reminder_text">%1$s: denied by itself in two minutes</string>
+    <string name="approvals3_n_missed_title">Missed call from Hermes</string>
+    <string name="approvals3_n_missed_text">%1$s: %2$s</string>
+    <string name="approvals3_n_call_back">Call back</string>
+    <string name="approvals3_n_decline_note">Decline with a note</string>
+    <string name="approvals3_n_busy">Busy right now.</string>
+    <string name="approvals3_n_outside">I’m outside and can’t talk.</string>
+    <string name="approvals3_n_text">Let’s text instead.</string>
+    <string name="approvals3_n_confirm_title">Confirm it’s you</string>
+    <string name="approvals3_n_confirm_detail">Hermes will run this command on your computer</string>
+    <string name="approvals3_tile_label">Emergency stop</string>
+    <string name="approvals3_tile_off">Tap to stop all agent work</string>
+    <string name="approvals3_tile_on">On: resume in Kyllene’s settings</string>
+</resources>

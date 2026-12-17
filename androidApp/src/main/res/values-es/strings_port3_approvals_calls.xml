@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="approvals3_reason_language">es</string>
+    <string name="approvals3_channel_reminder">Recordatorios de aprobación</string>
+    <string name="approvals3_channel_missed">Llamadas perdidas de Hermes</string>
+    <string name="approvals3_channel_calls_tone">Llamadas de Hermes (tono propio)</string>
+    <string name="approvals3_n_allow_once">Permitir una vez</string>
+    <string name="approvals3_n_allow_session">Permitir en el chat</string>
+    <string name="approvals3_n_deny">Denegar</string>
+    <string name="approvals3_n_deny_note">Denegar con nota</string>
+    <string name="approvals3_n_note_label">¿Qué hacer en su lugar?</string>
+    <string name="approvals3_n_note_not_sent">Denegada, pero la nota no se envió: abre el chat.</string>
+    <string name="approvals3_n_snooze">Posponer</string>
+    <string name="approvals3_n_reminder_title">Sigue esperando tu aprobación</string>
+    <string name="approvals3_n_reminder_text">%1$s: se deniega sola en dos minutos</string>
+    <string name="approvals3_n_missed_title">Llamada perdida de Hermes</string>
+    <string name="approvals3_n_missed_text">%1$s: %2$s</string>
+    <string name="approvals3_n_call_back">Devolver llamada</string>
+    <string name="approvals3_n_decline_note">Rechazar con nota</string>
+    <string name="approvals3_n_busy">Ahora estoy ocupado.</string>
+    <string name="approvals3_n_outside">Estoy fuera y no puedo hablar.</string>
+    <string name="approvals3_n_text">Mejor por texto.</string>
+    <string name="approvals3_n_confirm_title">Confirma que eres tú</string>
+    <string name="approvals3_n_confirm_detail">Hermes ejecutará este comando en tu ordenador</string>
+    <string name="approvals3_tile_label">Parada de emergencia</string>
+    <string name="approvals3_tile_off">Toca para detener todo el trabajo del agente</string>
+    <string name="approvals3_tile_on">Activa: reanuda en los ajustes de Kyllene</string>
+</resources>

@@ -176,6 +176,17 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] **Secret** env-var prompt (masked)
 - [x] Desktop-only requests (`preview.*`, `terminal.read`, `window.read`, `tour`) are left unanswered for another client: an error reply would settle them for every client
 - [x] Vault prompts: the password manager's master password (`vault.unlock_prompt`, masked), a sign-in code (`vault.code`, with one-time-code autofill) and a login to save for the page the agent is on (`vault.save_login`, with username and password autofill); Skip and Don't save send an empty value, and the notification opens the chat instead of answering inline
+- [x] Approval deadline: a live "denied by itself in 4:32" countdown on waiting approvals and questions (the gateway's `approvals.timeout` / `clarify_timeout`, or a prompt's own `timeout_s`), and one reminder notification two minutes before an unanswered approval is denied, through the round-3 notification rules (Settings › Chat › Approvals and calls)
+- [x] Waiting approvals and questions answered by voice in a voice chat ("list questions", "read 1", "approve 1", "answer 2 option 1"): each answer is read back and goes only on a clear yes; allow once or deny only (off by default)
+- [x] Emergency stop: one control (Settings › Approvals and calls, and a Quick Settings tile) refuses and stops the agent's phone actions at once, even offline, then interrupts every running turn and pauses every routine on the gateway; held across restarts until Resume (after a confirm), which starts only the routines it paused; a log of each step
+- [x] Fingerprint or screen lock before an Allow (off, first Allow in each chat, or every Allow; in the app and from a notification; Deny never asks), also before turning approvals Off, signing out and removing a gateway; and the app lock on screen off
+- [x] Approval notification: Deny with a note (the note goes to the chat once the run settles) and Snooze (back in 10 minutes, or a minute before the deadline); Edit on the approval card denies and puts the command in the composer
+- [x] Always-allow rules page: the profile's `command_allowlist` with what each rule lets through, add a rule, remove one after a confirm; notes and expiry dates with the kyllene-approval-rules gateway plugin
+- [x] Calls from Hermes: answer by itself after 5, 10 or 20 s (off by default), a ringtone for all calls and one per bot, Decline with a quick note (Busy, Outside, Let's text, or typed once unlocked) that the agent hears, missed calls as "Missed call · bot: reason" with Call back, a recent calls list, and "Ring me when it's done" after a call
+- [x] Needs-you board: an approval's Deny and Allow once on its card, bots working now with Stop, and a quick brief to any bot
+- [x] Slide to approve: Allow once as a drag-to-the-end slider (off by default), with a plain Approve action for screen readers
+- [x] Approval reasons in Chinese with the app in Chinese (Hermes's dangerous-command descriptions; what's sent back doesn't change)
+- [x] The chat's approval-mode shield asks before turning approvals Off, saying what Off allows
 
 ### 7. Settings (MVP)
 - [x] Model picker in the composer (`model.options`), switched per chat (`config.set model … --session`; on the session authority, which refuses that, a `session.mutate` `model` fenced by the session's revision and execution generation, confirmed with the gateway's `confirm` token; picks before the first send go into `session.create`), with a confirm for expensive models

@@ -53,6 +53,11 @@ class AppLockTimer(private val timeoutMillis: Long = DEFAULT_TIMEOUT_MILLIS) {
         if (enabled && now - left >= timeoutMillis) _locked.value = true
     }
 
+    /** Locks now, when the lock is on: the screen turned off (Settings › Approvals and calls › Lock on screen off). */
+    fun lockNow() {
+        if (enabled) _locked.value = true
+    }
+
     /** The user proved it's them. */
     fun onUnlocked() {
         _locked.value = false

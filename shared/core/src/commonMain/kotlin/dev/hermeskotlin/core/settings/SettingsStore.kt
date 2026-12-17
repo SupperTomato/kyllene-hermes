@@ -678,6 +678,11 @@ data class AppSettings(
     val proactive: dev.hermeskotlin.core.proactive.ProactiveSettings = dev.hermeskotlin.core.proactive.ProactiveSettings(),
     /** Gateway and turn status in the chat: stalled-turn notice, asking again after a limit, host warnings (GatewayEventsSettings.kt). */
     val gatewayEvents: GatewayEventsSettings = GatewayEventsSettings(),
+    /** Approvals and calls, round 3: countdown, reminder, slide to approve, answering by voice (Approvals3Settings.kt). */
+    val approvals3: Approvals3Settings = Approvals3Settings(),
+    /** This phone's approvals and calls: fingerprint before Allow, lock on screen off, auto-answer, ringtones. */
+    @DeviceLocal
+    val approvals3Phone: Approvals3PhoneSettings = Approvals3PhoneSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

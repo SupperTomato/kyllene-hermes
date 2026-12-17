@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.ui.approvals3.Approvals3ModeOffDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -46,6 +47,8 @@ internal fun ApprovalModeButton() {
     }
     val shown = mode ?: return
     var open by remember { mutableStateOf(false) }
+    // Off lets Hermes run commands without asking: it asks first (approvals3), Manual and Smart stay one tap.
+    var askOff by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val label = stringResource(Res.string.port2_approval_mode_button, approvalModeLabel(shown))
     val manual = approvalModeLabel(ApprovalMode.Manual)
@@ -58,7 +61,11 @@ internal fun ApprovalModeButton() {
             for ((choice, text) in listOf(ApprovalMode.Manual to manual, ApprovalMode.Smart to smart, ApprovalMode.Off to off)) {
                 MenuChoice(text, approvalModeIcon(choice), selected = choice == shown, onClick = {
                     open = false
-                    if (choice != shown) scope.launch { chat.writeApprovalMode(choice)?.let { mode = it } }
+                    when {
+                        choice == shown -> Unit
+                        choice == ApprovalMode.Off -> askOff = true
+                        else -> scope.launch { chat.writeApprovalMode(choice)?.let { mode = it } }
+                    }
                 })
             }
         },
@@ -69,6 +76,9 @@ internal fun ApprovalModeButton() {
             onClick = { open = true },
             tint = if (shown == ApprovalMode.Off) Theme[colors][warning] else Theme[colors][textSecondary],
         )
+    }
+    Approvals3ModeOffDialog(askOff, onDismiss = { askOff = false }) {
+        chat.writeApprovalMode(ApprovalMode.Off)?.let { mode = it }
     }
 }
 

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="approvals3_reason_language">de</string>
+    <string name="approvals3_channel_reminder">Freigabe-Erinnerungen</string>
+    <string name="approvals3_channel_missed">Verpasste Anrufe von Hermes</string>
+    <string name="approvals3_channel_calls_tone">Anrufe von Hermes (eigener Klingelton)</string>
+    <string name="approvals3_n_allow_once">Einmal erlauben</string>
+    <string name="approvals3_n_allow_session">Für den Chat erlauben</string>
+    <string name="approvals3_n_deny">Ablehnen</string>
+    <string name="approvals3_n_deny_note">Ablehnen mit Notiz</string>
+    <string name="approvals3_n_note_label">Was stattdessen?</string>
+    <string name="approvals3_n_note_not_sent">Abgelehnt, aber die Notiz ging nicht raus: öffne den Chat.</string>
+    <string name="approvals3_n_snooze">Später</string>
+    <string name="approvals3_n_reminder_title">Wartet noch auf deine Freigabe</string>
+    <string name="approvals3_n_reminder_text">%1$s: wird in zwei Minuten selbst abgelehnt</string>
+    <string name="approvals3_n_missed_title">Verpasster Anruf von Hermes</string>
+    <string name="approvals3_n_missed_text">%1$s: %2$s</string>
+    <string name="approvals3_n_call_back">Zurückrufen</string>
+    <string name="approvals3_n_decline_note">Mit Notiz ablehnen</string>
+    <string name="approvals3_n_busy">Gerade beschäftigt.</string>
+    <string name="approvals3_n_outside">Bin unterwegs und kann nicht reden.</string>
+    <string name="approvals3_n_text">Lass uns lieber schreiben.</string>
+    <string name="approvals3_n_confirm_title">Bestätige, dass du es bist</string>
+    <string name="approvals3_n_confirm_detail">Hermes führt diesen Befehl auf deinem Computer aus</string>
+    <string name="approvals3_tile_label">Notstopp</string>
+    <string name="approvals3_tile_off">Tippen, um alle Agentenarbeit zu stoppen</string>
+    <string name="approvals3_tile_on">An: in den Kyllene-Einstellungen fortsetzen</string>
+</resources>

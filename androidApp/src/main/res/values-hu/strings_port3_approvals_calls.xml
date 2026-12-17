@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="approvals3_reason_language">hu</string>
+    <string name="approvals3_channel_reminder">Jóváhagyási emlékeztetők</string>
+    <string name="approvals3_channel_missed">Hermes nem fogadott hívásai</string>
+    <string name="approvals3_channel_calls_tone">Hermes hívásai (saját csengőhang)</string>
+    <string name="approvals3_n_allow_once">Egyszer</string>
+    <string name="approvals3_n_allow_session">A csevegésre</string>
+    <string name="approvals3_n_deny">Elutasítás</string>
+    <string name="approvals3_n_deny_note">Elutasítás üzenettel</string>
+    <string name="approvals3_n_note_label">Mi legyen helyette?</string>
+    <string name="approvals3_n_note_not_sent">Elutasítva, de az üzenet nem ment el: nyisd meg a csevegést.</string>
+    <string name="approvals3_n_snooze">Később</string>
+    <string name="approvals3_n_reminder_title">Még várja a jóváhagyásod</string>
+    <string name="approvals3_n_reminder_text">%1$s: két perc múlva magától elutasítva</string>
+    <string name="approvals3_n_missed_title">Nem fogadott hívás a Hermestől</string>
+    <string name="approvals3_n_missed_text">%1$s: %2$s</string>
+    <string name="approvals3_n_call_back">Visszahívás</string>
+    <string name="approvals3_n_decline_note">Elutasítás üzenettel</string>
+    <string name="approvals3_n_busy">Most elfoglalt vagyok.</string>
+    <string name="approvals3_n_outside">Úton vagyok, nem tudok beszélni.</string>
+    <string name="approvals3_n_text">Inkább írjunk.</string>
+    <string name="approvals3_n_confirm_title">Erősítsd meg, hogy te vagy</string>
+    <string name="approvals3_n_confirm_detail">A Hermes lefuttatja ezt a parancsot a gépeden</string>
+    <string name="approvals3_tile_label">Vészleállítás</string>
+    <string name="approvals3_tile_off">Koppints az ügynök minden munkájának leállításához</string>
+    <string name="approvals3_tile_on">Be: folytatás a Kyllene beállításaiban</string>
+</resources>
