@@ -864,6 +864,8 @@ internal fun SettingsView(
                     Chats3SettingsRows(settings, onUpdate)
                     // Stalled-turn notice, asking again after a limit, host warning, process cards (GatewayEventsSettingsRows.kt).
                     GatewayEventsSettingsRows(settings, onUpdate)
+                    // A bot starting to use its browser or screen (ScreenUseSettingsRows.kt).
+                    ScreenUseSettingsRows(settings, onUpdate)
                     Approvals3SettingsEntry()
                     Divider()
                     SwitchRow(

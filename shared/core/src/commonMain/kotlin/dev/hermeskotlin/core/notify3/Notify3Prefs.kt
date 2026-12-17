@@ -31,7 +31,7 @@ enum class Notify3Tone { Chime, Ding, Pop }
  * one; [System] the gateway going away and coming back; [Test] a notification the user asked for; [CheckIn] a
  * proactive check-in or the daily brief speaking up.
  */
-enum class Notify3Kind { Reply, Request, Bot, Room, Automation, System, Subagent, Kanban, Queued, Test, Other, CheckIn }
+enum class Notify3Kind { Reply, Request, Bot, Room, Automation, System, Subagent, Kanban, Queued, Test, Other, CheckIn, ScreenUse }
 
 /** How a notification is told. */
 enum class Notify3Verdict {
@@ -78,6 +78,8 @@ object Notify3Policy {
         Notify3Kind.Queued -> settings.notifyQueuedPrompts
         // A check-in's or the daily brief's run (core/proactive): a switch of its own.
         Notify3Kind.CheckIn -> settings.proactive.notifyCheckIns
+        // A bot starting to use its browser or screen (rooms-bots): off unless turned on.
+        Notify3Kind.ScreenUse -> settings.roomsBots.notifyScreenUse
         else -> true
     }
 

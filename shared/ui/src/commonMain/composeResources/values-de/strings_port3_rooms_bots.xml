@@ -67,4 +67,17 @@
     <string name="roomsbots_settings_failed">Raumeinstellungen konnten nicht gespeichert werden.</string>
     <string name="roomsbots_settings_title">Raumeinstellungen</string>
     <string name="roomsbots_too_long">Zu lang</string>
+    <string name="screenuse_browser">%1$s benutzt seinen Browser</string>
+    <string name="screenuse_default_bot">Standard</string>
+    <string name="screenuse_dismiss">Schließen</string>
+    <string name="screenuse_mute_bot">Nicht für diesen Bot</string>
+    <string name="screenuse_muted_bots">Hinweis aus für: %1$s</string>
+    <string name="screenuse_muted_bots_detail">Ausschalten, um wieder Hinweise zu ihnen zu bekommen.</string>
+    <string name="screenuse_notify_setting">Auch als Mitteilung</string>
+    <string name="screenuse_notify_setting_detail">Wenn Kyllene nicht im Blick ist. Ruhezeiten und Tageslimit gelten.</string>
+    <string name="screenuse_screen">%1$s benutzt den Bildschirm des Computers</string>
+    <string name="screenuse_setting">Melden, wenn ein Bot Browser oder Bildschirm benutzt</string>
+    <string name="screenuse_setting_detail">Ein Hinweis über dem Chat, wenn sein Bot ein Browser- oder Computer-Werkzeug startet, einmal pro Bot alle paar Minuten.</string>
+    <string name="screenuse_stop">Stopp</string>
+    <string name="screenuse_your_bot">Dein Bot</string>
 </resources>

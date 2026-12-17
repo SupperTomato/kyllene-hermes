@@ -67,4 +67,17 @@
     <string name="roomsbots_settings_failed">Impossible d’enregistrer les réglages du salon.</string>
     <string name="roomsbots_settings_title">Réglages du salon</string>
     <string name="roomsbots_too_long">Trop long</string>
+    <string name="screenuse_browser">%1$s utilise son navigateur</string>
+    <string name="screenuse_default_bot">par défaut</string>
+    <string name="screenuse_dismiss">Fermer</string>
+    <string name="screenuse_mute_bot">Pas pour ce bot</string>
+    <string name="screenuse_muted_bots">Avis désactivé pour : %1$s</string>
+    <string name="screenuse_muted_bots_detail">Désactivez pour être à nouveau prévenu pour eux.</string>
+    <string name="screenuse_notify_setting">Aussi en notification</string>
+    <string name="screenuse_notify_setting_detail">Quand Kyllene n’est pas à l’écran. Les heures calmes et la limite quotidienne s’appliquent.</string>
+    <string name="screenuse_screen">%1$s utilise l’écran de l’ordinateur</string>
+    <string name="screenuse_setting">Me prévenir quand un bot utilise son navigateur ou l’écran</string>
+    <string name="screenuse_setting_detail">Un avis au-dessus du chat quand son bot lance un outil de navigateur ou d’ordinateur, une fois par bot toutes les quelques minutes.</string>
+    <string name="screenuse_stop">Arrêter</string>
+    <string name="screenuse_your_bot">Votre bot</string>
 </resources>

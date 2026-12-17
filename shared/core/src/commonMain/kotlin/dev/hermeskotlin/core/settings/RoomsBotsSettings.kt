@@ -43,8 +43,15 @@ fun AppSettings.withRoomBotRounds(gateway: String, roomId: String, rounds: Int):
     return copy(roomsBots = roomsBots.copy(roomBotRounds = next.entries.toList().takeLast(MAX_ROOM_ROUNDS_KEPT).associate { it.key to it.value }))
 }
 
-/** Whether [bot]'s browser or screen use is told in its chat. */
+/** Whether [bot]'s browser or screen use is told in its chat; the launch profile (null) is kept as "". */
 fun AppSettings.screenUseTold(bot: String?): Boolean =
-    roomsBots.screenUseNotice && (bot == null || bot !in roomsBots.screenUseQuietBots)
+    roomsBots.screenUseNotice && bot.orEmpty() !in roomsBots.screenUseQuietBots
+
+/** [AppSettings] with [bot]'s screen-use notices off ([quiet]) or back on. */
+fun AppSettings.withScreenUseQuiet(bot: String?, quiet: Boolean): AppSettings {
+    val key = bot.orEmpty()
+    val set = if (quiet) roomsBots.screenUseQuietBots + key else roomsBots.screenUseQuietBots - key
+    return copy(roomsBots = roomsBots.copy(screenUseQuietBots = set))
+}
 
 private const val MAX_ROOM_ROUNDS_KEPT = 64

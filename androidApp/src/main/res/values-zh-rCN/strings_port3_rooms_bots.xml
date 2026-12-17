@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screenuse_channel">机器人使用浏览器或屏幕</string>
+    <string name="screenuse_notif_browser">%1$s 正在使用浏览器</string>
+    <string name="screenuse_notif_screen">%1$s 正在使用电脑屏幕</string>
+    <string name="screenuse_your_bot_android">你的机器人</string>
+</resources>

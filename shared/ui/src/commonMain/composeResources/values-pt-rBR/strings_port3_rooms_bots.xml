@@ -67,4 +67,17 @@
     <string name="roomsbots_settings_failed">Não foi possível salvar as configurações da sala.</string>
     <string name="roomsbots_settings_title">Configurações da sala</string>
     <string name="roomsbots_too_long">Longo demais</string>
+    <string name="screenuse_browser">%1$s está usando o navegador</string>
+    <string name="screenuse_default_bot">padrão</string>
+    <string name="screenuse_dismiss">Dispensar</string>
+    <string name="screenuse_mute_bot">Não para este bot</string>
+    <string name="screenuse_muted_bots">Aviso desativado para: %1$s</string>
+    <string name="screenuse_muted_bots_detail">Desative para voltar a receber avisos deles.</string>
+    <string name="screenuse_notify_setting">Também como notificação</string>
+    <string name="screenuse_notify_setting_detail">Quando o Kyllene não está à vista. Valem as horas de silêncio e o limite diário.</string>
+    <string name="screenuse_screen">%1$s está usando a tela do computador</string>
+    <string name="screenuse_setting">Avisar quando um bot usar o navegador ou a tela</string>
+    <string name="screenuse_setting_detail">Um aviso sobre o chat quando o bot inicia uma ferramenta de navegador ou de uso do computador, uma vez por bot a cada poucos minutos.</string>
+    <string name="screenuse_stop">Parar</string>
+    <string name="screenuse_your_bot">Seu bot</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screenuse_channel">Bot uses its browser or screen</string>
+    <string name="screenuse_notif_browser">%1$s is using its browser</string>
+    <string name="screenuse_notif_screen">%1$s is using the computer’s screen</string>
+    <string name="screenuse_your_bot_android">Your bot</string>
+</resources>

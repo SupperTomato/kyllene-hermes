@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screenuse_channel">Bot böngészőt vagy képernyőt használ</string>
+    <string name="screenuse_notif_browser">%1$s a böngészőjét használja</string>
+    <string name="screenuse_notif_screen">%1$s a számítógép képernyőjét használja</string>
+    <string name="screenuse_your_bot_android">A botod</string>
+</resources>

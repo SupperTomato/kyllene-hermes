@@ -1665,6 +1665,8 @@ internal fun ChatView(
                             )
                         }
                     }
+                    // Its bot started using its browser or the computer's screen (ScreenUseCapsule.kt).
+                    ScreenUseCapsule(state, profile, onStop = actions::interrupt)
                     if (isDesktop) reconnectBanner()
                     // A chat read from the device's copy says so, and how old it is, once the gateway is known to be away;
                     // while it's only being asked, the copy is replaced without a word.

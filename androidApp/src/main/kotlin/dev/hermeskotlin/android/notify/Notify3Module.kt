@@ -29,6 +29,8 @@ val notify3Module = module {
     single { Notify3GatewayStatus(androidContext(), get(), get(), get(), get(), get()) }
     single { Notify3KanbanWatch(androidContext(), get(), get(), get(), get(), get()) }
     single { Notify3HookListener(androidContext(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
+    // rooms-bots: a bot starting to use its browser or screen while the app is out of sight.
+    single { ScreenUseNotifier(androidContext(), get(), get(), get(), get()) }
 }
 
 /** Puts round 3's rules and watchers in place; once, at start-up, after the notifiers. */
@@ -45,4 +47,5 @@ fun startNotifications3(koin: Koin) {
     koin.get<Notify3GatewayStatus>().start()
     koin.get<Notify3KanbanWatch>().start()
     koin.get<Notify3HookListener>().start()
+    koin.get<ScreenUseNotifier>().start()
 }

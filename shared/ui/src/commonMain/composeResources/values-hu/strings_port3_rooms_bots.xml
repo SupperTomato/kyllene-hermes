@@ -67,4 +67,17 @@
     <string name="roomsbots_settings_failed">Nem sikerült menteni a szoba beállításait.</string>
     <string name="roomsbots_settings_title">Szoba beállításai</string>
     <string name="roomsbots_too_long">Túl hosszú</string>
+    <string name="screenuse_browser">%1$s a böngészőjét használja</string>
+    <string name="screenuse_default_bot">alapértelmezett</string>
+    <string name="screenuse_dismiss">Bezárás</string>
+    <string name="screenuse_mute_bot">Ennél a botnál ne</string>
+    <string name="screenuse_muted_bots">Értesítés kikapcsolva: %1$s</string>
+    <string name="screenuse_muted_bots_detail">Kapcsold ki, hogy újra szóljon róluk.</string>
+    <string name="screenuse_notify_setting">Értesítésként is</string>
+    <string name="screenuse_notify_setting_detail">Amikor a Kyllene nincs előtérben. A csendes órák és a napi korlát érvényes.</string>
+    <string name="screenuse_screen">%1$s a számítógép képernyőjét használja</string>
+    <string name="screenuse_setting">Szólj, ha egy bot a böngészőjét vagy a képernyőt használja</string>
+    <string name="screenuse_setting_detail">Értesítés a csevegés felett, amikor a bot böngésző- vagy számítógép-eszközt indít, botonként néhány percenként egyszer.</string>
+    <string name="screenuse_stop">Leállítás</string>
+    <string name="screenuse_your_bot">A botod</string>
 </resources>
