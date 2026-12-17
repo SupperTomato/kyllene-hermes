@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_phone_mic">Telefonmikrofon távirányító</string>
+    <string name="wear3_phone_mic_detail">Beszéd a telefon mikrofonján át</string>
+    <string name="wear3_ptt_hold">Tartsd: telefonmikrofon</string>
+    <string name="wear3_ptt_release">Engedd el a küldéshez</string>
+    <string name="wear3_ptt_recording">A telefon figyel</string>
+    <string name="wear3_ptt_starting">Hang indul a telefonon</string>
+    <string name="wear3_ptt_sending">Elküldve a telefonról</string>
+    <string name="wear3_ptt_no_voice_chat">Előbb nyiss hangos csevegést a telefonon</string>
+    <string name="wear3_ptt_busy">A telefon hangja foglalt</string>
+    <string name="wear3_ptt_no_answer">Nincs válasz. Frissítsd a Kyllene-t a telefonon.</string>
+    <string name="wear3_haptics">Rezgés</string>
+    <string name="wear3_haptics_detail">Rezgés minden eseménynél</string>
+    <string name="wear3_strong_haptics">Erős rezgés</string>
+    <string name="wear3_strong_haptics_detail">Teljes erővel rezeg</string>
+</resources>

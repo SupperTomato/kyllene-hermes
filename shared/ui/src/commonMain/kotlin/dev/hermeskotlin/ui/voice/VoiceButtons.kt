@@ -90,6 +90,9 @@ object VoiceButton {
     /** A chat is on screen to take a gesture. */
     val bound: Boolean get() = targets.value.isNotEmpty()
 
+    /** The bound chat's voice and how it starts, for the watch's remote (Wear3PttRemote); null when none is bound. */
+    internal fun boundVoice(): Pair<VoiceController, () -> Unit>? = targets.value.lastOrNull()?.let { it.voice to it.start }
+
     /**
      * A hands-free gesture (looking at the phone, a shake): Talk where the bound chat waits for it, or a voice chat
      * where none is on (not when [talkOnly]); false when it did nothing, so hands-free listening isn't cut short.

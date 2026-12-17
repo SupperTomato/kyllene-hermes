@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_phone_mic">手机麦克风遥控</string>
+    <string name="wear3_phone_mic_detail">通过手机麦克风说话</string>
+    <string name="wear3_ptt_hold">按住：手机麦克风</string>
+    <string name="wear3_ptt_release">松开即发送</string>
+    <string name="wear3_ptt_recording">手机正在聆听</string>
+    <string name="wear3_ptt_starting">正在手机上启动语音</string>
+    <string name="wear3_ptt_sending">已从手机发送</string>
+    <string name="wear3_ptt_no_voice_chat">请先在手机上打开语音聊天</string>
+    <string name="wear3_ptt_busy">手机语音正忙</string>
+    <string name="wear3_ptt_no_answer">没有回应。请在手机上更新 Kyllene。</string>
+    <string name="wear3_haptics">触感反馈</string>
+    <string name="wear3_haptics_detail">每个事件振动一次</string>
+    <string name="wear3_strong_haptics">强力触感</string>
+    <string name="wear3_strong_haptics_detail">以全强度振动</string>
+</resources>
