@@ -9,7 +9,6 @@ import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 /**
@@ -33,7 +32,7 @@ class WatchEarphonesGuard(
     }
 
     val job: Job = scope.launch {
-        speaking.distinctUntilChanged().collect { on -> listen(on) }
+        speaking.collect { on -> listen(on) }
     }
 
     private fun listen(on: Boolean) {
