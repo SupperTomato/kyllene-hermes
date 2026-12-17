@@ -73,4 +73,6 @@
     <string name="settings_chat_swipe_new_chat">New chat</string>
     <string name="settings_chat_swipe_off">Off</string>
     <string name="settings_turn_stats_detail">Replies read back take their tokens and time from the gateway’s turn-stats plugin, when it has one.</string>
+    <string name="settings_long_sections_in_details">Long sections in a details view</string>
+    <string name="settings_long_sections_in_details_detail">Long reasoning, routine and system-message sections open beside the chat on a desktop, full screen on a phone. Off: they open in place, with a Close button while you read them.</string>
 </resources>

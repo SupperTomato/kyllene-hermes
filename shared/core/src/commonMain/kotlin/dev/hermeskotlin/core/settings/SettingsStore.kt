@@ -434,6 +434,12 @@ data class AppSettings(
      */
     @PhoneOnly
     val readLaterRepliesAloud: Boolean = false,
+    /**
+     * Long reasoning, routine and system-message sections open in a details view (beside the chat on a desktop, full
+     * screen on a phone); off, they open in place, with a floating Close while they're read. This device's own pick.
+     */
+    @DeviceLocal
+    val longSectionsInDetails: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -21,6 +21,7 @@ class TranscriptPortSettingsTest {
         val loaded = SettingsStore(disk, backgroundScope).settings.filterNotNull().first()
         assertEquals(ThemeMode.Dark, loaded.theme)
         assertTrue(loaded.showRoutines)
+        assertTrue(loaded.longSectionsInDetails)
         assertTrue(loaded.showContextBar)
         assertFalse(loaded.replyTimingsFromGateway)
         assertEquals(ChatSwipeAction.DoNothing, loaded.chatSwipeLeft)
@@ -38,5 +39,18 @@ class TranscriptPortSettingsTest {
         first.update { it.copy(showRoutines = true) }
         advanceUntilIdle()
         assertTrue(SettingsStore(disk, backgroundScope).settings.filterNotNull().first().showRoutines)
+    }
+
+    @Test
+    fun longSectionsInDetailsPersistsBothChoices() = runTest {
+        val disk = InMemoryKeyValueStore()
+        val first = SettingsStore(disk, backgroundScope)
+        first.settings.filterNotNull().first()
+        first.update { it.copy(longSectionsInDetails = false) }
+        advanceUntilIdle()
+        assertFalse(SettingsStore(disk, backgroundScope).settings.filterNotNull().first().longSectionsInDetails)
+        first.update { it.copy(longSectionsInDetails = true) }
+        advanceUntilIdle()
+        assertTrue(SettingsStore(disk, backgroundScope).settings.filterNotNull().first().longSectionsInDetails)
     }
 }

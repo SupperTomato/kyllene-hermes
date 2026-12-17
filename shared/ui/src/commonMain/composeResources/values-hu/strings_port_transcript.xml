@@ -73,4 +73,6 @@
     <string name="settings_chat_swipe_new_chat">Új csevegés</string>
     <string name="settings_chat_swipe_off">Ki</string>
     <string name="settings_turn_stats_detail">A visszaolvasott válaszok a gateway turn-stats bővítményéből veszik a tokeneket és az időt, ha van ilyen.</string>
+    <string name="settings_long_sections_in_details">Hosszú szakaszok részletes nézetben</string>
+    <string name="settings_long_sections_in_details_detail">A hosszú gondolatmenetek, rutinok és rendszerüzenetek asztali gépen a csevegés mellett, telefonon teljes képernyőn nyílnak meg. Kikapcsolva helyben nyílnak meg, olvasás közben Bezárás gombbal.</string>
 </resources>

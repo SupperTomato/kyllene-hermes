@@ -73,4 +73,6 @@
     <string name="settings_chat_swipe_new_chat">Chat nuevo</string>
     <string name="settings_chat_swipe_off">Desactivado</string>
     <string name="settings_turn_stats_detail">Las respuestas releídas toman sus tokens y su tiempo del plugin turn-stats del gateway, si lo tiene.</string>
+    <string name="settings_long_sections_in_details">Secciones largas en una vista de detalles</string>
+    <string name="settings_long_sections_in_details_detail">Los razonamientos, rutinas y mensajes del sistema largos se abren junto al chat en el escritorio y a pantalla completa en el teléfono. Desactivado: se abren en el mismo chat, con un botón Cerrar mientras los lees.</string>
 </resources>

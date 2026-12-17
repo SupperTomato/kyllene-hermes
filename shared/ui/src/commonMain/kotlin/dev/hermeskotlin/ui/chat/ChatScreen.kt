@@ -1489,6 +1489,7 @@ internal fun ChatView(
                     }
                     if (state.historyLoaded && state.messages.isNotEmpty()) {
                         val viewport = with(density) { galleryPaneHeight.toDp() } - listInset
+                        val longSectionsInDetails = LocalAppSettings.current.longSectionsInDetails
                         CompositionLocalProvider(
                             LocalGalleryViewport provides viewport,
                             LocalMediaLoader provides actions::loadMedia,
@@ -1538,12 +1539,13 @@ internal fun ChatView(
                                 onOpenToolDetails()
                                 toolSelection = replyKey to toolId
                             },
-                            LocalOpenTranscriptPreview provides { selected ->
+                            // Off in Settings: long sections open in place instead, with a floating Close.
+                            LocalOpenTranscriptPreview provides { selected: TranscriptPreview ->
                                 closeSubagents()
                                 toolSelection = null
                                 onOpenToolDetails()
                                 transcriptPreview = selected
-                            },
+                            }.takeIf { longSectionsInDetails },
                         ) {
                             key(conversationKey) {
                                 val commandDraft by remember(actions.composer) {

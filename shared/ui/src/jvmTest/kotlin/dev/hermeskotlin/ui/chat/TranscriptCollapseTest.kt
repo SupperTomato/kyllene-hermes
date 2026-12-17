@@ -1,6 +1,8 @@
 package dev.hermeskotlin.ui.chat
 
 import androidx.compose.foundation.layout.Box
+import dev.hermeskotlin.ui.LocalAppSettings
+import dev.hermeskotlin.core.settings.AppSettings
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -195,12 +197,15 @@ internal fun CollapseConversation(reasoning: String, system: TranscriptEvent.Sys
     val first = if (system == null) listOf(ChatMessage.Assistant("reply", text = "The following answer.", reasoning = reasoning, timestamp = 1793700001.0))
         else listOf(ChatMessage.Event("system", system, timestamp = 1793700001.0), ChatMessage.Assistant("answer", text = "The following answer.", timestamp = 1793700002.0))
     val messages = listOf(ChatMessage.User("prompt", "Review the options and explain the result.", timestamp = 1793700000.0)) + first + if (later) (1..8).map { ChatMessage.Assistant("later-$it", text = "Later answer $it.\n\n" + "The conversation continues here.\n\n".repeat(3), timestamp = 1793700002.0 + it) } else emptyList()
-    ChatView(
-        title = "Conversation", state = ChatState(messages = messages, storedSessionId = "sample", historyLoaded = true),
-        conversationKey = owner to "sample", picker = ModelPickerState(), connected = true,
-        attachments = emptyList(), attachmentError = null, voiceChat = VoiceChatState(), dictation = DictationState(),
-        suggestions = emptyList(), sprite = null, placeholder = "Message", notice = null, actions = PreviewChatActions(), readUpTo = 1793699000.0,
-        onOpenSidebar = {}, onNewChat = null, onOpenMenu = null, onOpenModels = {}, onAttach = {}, onDictate = {},
-        onVoiceChat = {}, onOpenPets = {}, onViewImage = {}, onNotice = {},
-    )
+    // The floating Close is for sections opened in place: Settings › Long sections in a details view off.
+    CompositionLocalProvider(LocalAppSettings provides AppSettings(longSectionsInDetails = false)) {
+        ChatView(
+            title = "Conversation", state = ChatState(messages = messages, storedSessionId = "sample", historyLoaded = true),
+            conversationKey = owner to "sample", picker = ModelPickerState(), connected = true,
+            attachments = emptyList(), attachmentError = null, voiceChat = VoiceChatState(), dictation = DictationState(),
+            suggestions = emptyList(), sprite = null, placeholder = "Message", notice = null, actions = PreviewChatActions(), readUpTo = 1793699000.0,
+            onOpenSidebar = {}, onNewChat = null, onOpenMenu = null, onOpenModels = {}, onAttach = {}, onDictate = {},
+            onVoiceChat = {}, onOpenPets = {}, onViewImage = {}, onNotice = {},
+        )
+    }
 }

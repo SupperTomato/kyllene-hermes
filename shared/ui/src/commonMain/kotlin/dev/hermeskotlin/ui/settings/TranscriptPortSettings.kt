@@ -22,6 +22,7 @@ import com.composables.icons.lucide.Gauge
 import com.composables.icons.lucide.KeyboardOff
 import com.composables.icons.lucide.Timer
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.PanelRight
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -39,6 +40,14 @@ internal fun TranscriptPortSettingsRows(settings: AppSettings, onUpdate: ((AppSe
         checked = settings.showRoutines,
         onCheckedChange = { on -> onUpdate { it.copy(showRoutines = on) } },
         icon = Lucide.AlarmClock,
+    )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.settings_long_sections_in_details),
+        detail = stringResource(Res.string.settings_long_sections_in_details_detail),
+        checked = settings.longSectionsInDetails,
+        onCheckedChange = { on -> onUpdate { it.copy(longSectionsInDetails = on) } },
+        icon = Lucide.PanelRight,
     )
     Divider()
     SwitchRow(

@@ -73,4 +73,6 @@
     <string name="settings_chat_swipe_new_chat">Nouveau chat</string>
     <string name="settings_chat_swipe_off">Désactivé</string>
     <string name="settings_turn_stats_detail">Les réponses relues prennent leurs jetons et leur durée dans le plugin turn-stats du gateway, s’il l’a.</string>
+    <string name="settings_long_sections_in_details">Longues sections dans une vue détaillée</string>
+    <string name="settings_long_sections_in_details_detail">Les longs raisonnements, routines et messages système s’ouvrent à côté du chat sur ordinateur, en plein écran sur téléphone. Désactivé : ils s’ouvrent sur place, avec un bouton Fermer pendant la lecture.</string>
 </resources>

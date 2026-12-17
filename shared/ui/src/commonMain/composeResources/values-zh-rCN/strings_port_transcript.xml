@@ -70,4 +70,6 @@
     <string name="settings_chat_swipe_new_chat">新聊天</string>
     <string name="settings_chat_swipe_off">关闭</string>
     <string name="settings_turn_stats_detail">回读的回复会从网关的 turn-stats 插件获取令牌和时间（如果有该插件）。</string>
+    <string name="settings_long_sections_in_details">在详情视图中打开长段落</string>
+    <string name="settings_long_sections_in_details_detail">较长的推理、例程和系统消息段落在电脑上于聊天旁打开，在手机上全屏打开。关闭后在原处展开，阅读时显示“关闭”按钮。</string>
 </resources>
