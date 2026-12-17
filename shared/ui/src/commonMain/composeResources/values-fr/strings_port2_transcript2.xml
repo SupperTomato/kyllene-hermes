@@ -13,4 +13,6 @@
     <string name="port2_process_wakes_on_end">Hermes reprend quand il se termine</string>
     <string name="port2_process_wakes_on_match">Hermes reprend quand la sortie affiche %1$s</string>
     <string name="port2_process_wakes_on_match_or_end">Hermes reprend quand la sortie affiche %1$s, ou quand il se termine</string>
+    <!-- Steer a queued prompt now (its long-press menu) -->
+    <string name="port2_steer_queued_now">Réorienter maintenant</string>
 </resources>

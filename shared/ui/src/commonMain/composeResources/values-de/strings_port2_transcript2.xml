@@ -13,4 +13,6 @@
     <string name="port2_process_wakes_on_end">Hermes macht weiter, wenn er fertig ist</string>
     <string name="port2_process_wakes_on_match">Hermes macht weiter, wenn die Ausgabe %1$s zeigt</string>
     <string name="port2_process_wakes_on_match_or_end">Hermes macht weiter, wenn die Ausgabe %1$s zeigt oder er fertig ist</string>
+    <!-- Steer a queued prompt now (its long-press menu) -->
+    <string name="port2_steer_queued_now">Jetzt einlenken</string>
 </resources>

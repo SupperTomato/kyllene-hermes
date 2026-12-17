@@ -339,6 +339,7 @@ import dev.hermeskotlin.core.chat.TurnOutcome
 import dev.hermeskotlin.core.chat.compactCount
 import dev.hermeskotlin.core.chat.canEdit
 import dev.hermeskotlin.core.chat.canEditQueued
+import dev.hermeskotlin.core.chat.canSteerQueued
 import dev.hermeskotlin.core.chat.discardedAfter
 import dev.hermeskotlin.core.chat.regenerateTarget
 import dev.hermeskotlin.core.connection.ConnectionState
@@ -2878,6 +2879,7 @@ private fun Messages(
                                     .takeIf { message.key == lastPrompt && !message.pending && message.check == null }
                             }.takeIf { editing != message.key },
                             onBranch = ask(MessageChange.Branch, message.key).takeIf { !message.pending && message.check == null },
+                            onSteerNow = { actions.steerQueued(message.key) }.takeIf { connected && chat.canSteerQueued(message.key) },
                             editing = editing == message.key,
                             unfold = message.key == found,
                         )
@@ -3334,6 +3336,8 @@ internal fun UserBubble(
     onBranch: (() -> Unit)?,
     /** It's in the composer being edited. */
     editing: Boolean,
+    /** Queued behind the running turn: hand it to that turn now (SteerQueuedAction.kt). */
+    onSteerNow: (() -> Unit)? = null,
     /** Find in chat shows this prompt: a long one opens in full, its top brought into view as for any tall message. */
     unfold: Boolean = false,
 ) {
@@ -3378,6 +3382,7 @@ internal fun UserBubble(
             val commentLabel = stringResource(Res.string.chat_select_comment)
             val plainEditLabel = stringResource(Res.string.chat_edit)
             val branchLabel = stringResource(Res.string.chat_branch_here)
+            val steerNow = steerQueuedMenuItem(onSteerNow)
             val menuItems = {
                 listOfNotNull(
                     RowMenuItem(copyLabel, Lucide.Copy) { scope.launch { clipboard.setClipEntry(plainTextClipEntry(message.text)) } }
@@ -3395,6 +3400,7 @@ internal fun UserBubble(
                     RowMenuItem(plainEditLabel, Lucide.Pencil) { actions.editMessage(message.key) }
                         .takeIf { onEdit == null && message.check == SendCheck.Unknown },
                     onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
+                    steerNow,
                 )
             }
             // A right-click's menu opens at the pointer, as a desktop's context menus do.

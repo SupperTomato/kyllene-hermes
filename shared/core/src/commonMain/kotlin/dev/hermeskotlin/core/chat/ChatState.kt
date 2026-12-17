@@ -378,6 +378,11 @@ data class ChatState(
      * (PromptCache.kt); null while unknown, as on gateways before the deadline was sent.
      */
     val promptCacheWarmUntil: Double? = null,
+    /**
+     * The session authority's queued admissions it offers `steer` for (`prompt.steer_queued`), from the `pending` of
+     * its latest `session.info` or `session.resume` (SteerQueued.kt); none on an owner older than that verb.
+     */
+    val steerableAdmissions: Set<String> = emptySet(),
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 

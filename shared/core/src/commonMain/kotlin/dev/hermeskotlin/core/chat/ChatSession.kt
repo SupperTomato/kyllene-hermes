@@ -2588,6 +2588,78 @@ class ChatSession(
     }
 
     /**
+     * Steers queued prompt [key] into the running turn now (`prompt.steer_queued`, session authority only, where the
+     * gateway [offers it][canSteerQueued]): the agent reads it after its current step instead of when the turn ends.
+     * Like a steer sent from the composer, its bubble moves below what the turn has said so far. False, with the reason
+     * in [ChatState.error], when it couldn't be; it then stays queued.
+     */
+    suspend fun steerQueued(key: String): Boolean {
+        val prompt = _state.value.messages.firstOrNull { it.key == key } as? ChatMessage.User
+        val admission = prompt?.admissionId
+        val client = connectedClient()
+        val runtimeId = client?.let(::liveRuntimeId)
+        if (prompt == null || !prompt.queued || admission == null) {
+            _state.update { it.copy(error = "The queued message is no longer waiting, so it wasn’t steered.") }
+            return false
+        }
+        if (client == null || runtimeId == null || !client.sessionAuthority) {
+            _state.update { it.copy(error = "Not connected to the gateway, so the queued message wasn’t steered.") }
+            return false
+        }
+        val afterRow = maxOf(
+            rows.maxOfOrNull { it.id ?: 0L } ?: 0L,
+            latestSavedRows?.first?.maxOfOrNull { it.id ?: 0L } ?: 0L,
+            _state.value.messages.maxOfOrNull { message ->
+                when (message) {
+                    is ChatMessage.User -> message.agentReactionRowId
+                    is ChatMessage.Assistant -> message.reactionRowId
+                    else -> null
+                } ?: message.firstStoredRowId() ?: 0L
+            } ?: 0L,
+        )
+        try {
+            client.request(
+                "prompt.steer_queued",
+                buildJsonObject {
+                    put("session_id", runtimeId)
+                    put("admission_id", admission)
+                },
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: RpcException) {
+            val missing = e.code == METHOD_NOT_FOUND
+            // Not offered again where it can't be: the gateway lacks the verb, or the prompt is past the queue.
+            val gone = missing || e.reason == "unsupported_control" || e.reason == "admission_started"
+            _state.update {
+                it.copy(
+                    error = steerQueuedRefusal(e.reason, missing),
+                    steerableAdmissions = if (gone) it.steerableAdmissions - admission else it.steerableAdmissions,
+                )
+            }
+            return false
+        } catch (e: Exception) {
+            _state.update { it.copy(error = "The gateway didn’t answer, so the queued message may not have been steered.") }
+            return false
+        }
+        _state.update { state ->
+            val current = state.messages.firstOrNull { it.key == key } as? ChatMessage.User ?: return@update state
+            // Its own turn took it meanwhile: it ran as a prompt, and shows as one.
+            if (!current.queued || current.admissionId != admission) return@update state
+            val baseline = maxOf(afterRow, rows.lastPlainPromptId())
+            val marker = if (baseline == 0L && !state.historyLoaded) BEFORE_HISTORY else baseline
+            val steered = current.copy(queued = false, steerAfter = marker, steerInTurn = state.running, queuedAfter = null)
+            state.copy(
+                messages = (state.messages.filterNot { it.key == key } + steered).withoutStoredSteers(rows),
+                steerableAdmissions = state.steerableAdmissions - admission,
+                replaceableAdmissions = state.replaceableAdmissions - admission,
+            ).sealReplyBefore(key)
+        }
+        saveSteers()
+        return true
+    }
+
+    /**
      * Withdraws queued prompt [key] before its turn starts (`prompt.cancel` on the session authority, which retires
      * the admission; one its turn took already is stopped by that call too). Its text comes back, to keep or drop;
      * null when it couldn't be withdrawn, with the reason in [ChatState.error].

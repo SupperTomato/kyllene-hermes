@@ -13,4 +13,6 @@
     <string name="port2_process_wakes_on_end">结束后 Hermes 会自动继续</string>
     <string name="port2_process_wakes_on_match">输出出现 %1$s 时 Hermes 会自动继续</string>
     <string name="port2_process_wakes_on_match_or_end">输出出现 %1$s 或结束时 Hermes 会自动继续</string>
+    <!-- Steer a queued prompt now (its long-press menu) -->
+    <string name="port2_steer_queued_now">立即插入引导</string>
 </resources>
