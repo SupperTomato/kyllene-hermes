@@ -55,7 +55,7 @@
     <string name="ea3_gestures_detail">Az oldalsó gomb nyomva tartása hallgatózva nyitja az asszisztenst (vagy a hangos csevegést, az Asszisztens indítása szerint); a sarokból csúsztatás csendben nyitja, gépeléshez, mikrofon nélkül.</string>
     <string name="ea3_side_key_screen">Az oldalsó gombos kérdések viszik a képernyőt</string>
     <string name="ea3_side_key_screen_detail">Az oldalsó gomb nyomva tartása után kimondott kérdés a képernyő szövegét is elküldi, jelszómezők és kódok nélkül.</string>
-    <string name="ea3_panel_chips">Összefoglalás és Magyarázd el a panelen</string>
+    <string name="ea3_panel_chips">Összefoglalás, Magyarázat és Válasz a panelen</string>
     <string name="ea3_panel_chips_detail">Két gomb egy koppintással kérdez a képernyőről; a képernyő csak velük megy.</string>
     <string name="ea3_chip_summarize">Összefoglalás</string>
     <string name="ea3_chip_explain">Magyarázd el</string>

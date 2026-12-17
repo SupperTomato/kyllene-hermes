@@ -55,7 +55,7 @@
     <string name="ea3_gestures_detail">Segurar a tecla lateral abre o assistente ouvindo (ou o chat de voz, conforme Início do assistente); deslizar de um canto o abre em silêncio, para digitar, sem microfone.</string>
     <string name="ea3_side_key_screen">Perguntas pela tecla lateral levam a tela</string>
     <string name="ea3_side_key_screen_detail">Uma pergunta falada após segurar a tecla lateral envia o texto da tela, sem campos de senha nem códigos.</string>
-    <string name="ea3_panel_chips">Resumir e Explicar no painel</string>
+    <string name="ea3_panel_chips">Resumir, Explicar e Responder no painel</string>
     <string name="ea3_panel_chips_detail">Dois botões perguntam sobre a tela com um toque; a tela só vai com eles.</string>
     <string name="ea3_chip_summarize">Resumir</string>
     <string name="ea3_chip_explain">Explique isto</string>

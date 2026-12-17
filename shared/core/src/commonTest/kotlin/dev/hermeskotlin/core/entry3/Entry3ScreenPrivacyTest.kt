@@ -24,7 +24,7 @@ class Entry3ScreenPrivacyTest {
     fun linesAreMaskedAgainstWhatWasOnScreenAboveThemDeduplicatedAndCapped() {
         val lines = listOf("Bank", "Bank", "", "Security code", "771204", "Balance 1200", "Balance 1200")
         assertEquals(listOf("Bank", "Security code", "••••••", "Balance 1200"), Entry3ScreenPrivacy.clean(lines))
-        val long = List(200) { "line number $it with some text" }
+        val long = List(1_000) { "line number $it with some text" }
         val capped = Entry3ScreenPrivacy.clean(long)
         assertTrue(capped.joinToString("\n").length <= Entry3ScreenPrivacy.MAX_CHARS)
         assertTrue(capped.size < long.size)

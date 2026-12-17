@@ -55,7 +55,7 @@
     <string name="ea3_gestures_detail">Maintenir la touche latérale ouvre l’assistant à l’écoute (ou le chat vocal, selon Lancement de l’assistant) ; balayer depuis un coin l’ouvre en silence, pour écrire, sans micro.</string>
     <string name="ea3_side_key_screen">Les questions par la touche latérale emportent l’écran</string>
     <string name="ea3_side_key_screen_detail">Une question dite après avoir maintenu la touche latérale envoie le texte de l’écran, sans champs de mot de passe ni codes.</string>
-    <string name="ea3_panel_chips">Résumer et Expliquer dans le panneau</string>
+    <string name="ea3_panel_chips">Résumer, Expliquer et Répondre dans le panneau</string>
     <string name="ea3_panel_chips_detail">Deux boutons interrogent sur l’écran en un appui ; l’écran ne part qu’avec eux.</string>
     <string name="ea3_chip_summarize">Résumer</string>
     <string name="ea3_chip_explain">Explique-moi</string>

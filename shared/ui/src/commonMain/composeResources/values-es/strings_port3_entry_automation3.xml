@@ -55,7 +55,7 @@
     <string name="ea3_gestures_detail">Mantener el botón lateral abre el asistente escuchando (o el chat de voz, según Inicio del asistente); deslizar desde una esquina lo abre en silencio, para escribir, sin micrófono.</string>
     <string name="ea3_side_key_screen">Las preguntas con el botón lateral llevan la pantalla</string>
     <string name="ea3_side_key_screen_detail">Una pregunta dicha tras mantener el botón lateral envía el texto de la pantalla, sin campos de contraseña ni códigos.</string>
-    <string name="ea3_panel_chips">Resumir y Explicar en el panel</string>
+    <string name="ea3_panel_chips">Resumir, Explicar y Responder en el panel</string>
     <string name="ea3_panel_chips_detail">Dos botones preguntan por la pantalla de un toque; la pantalla solo va con ellos.</string>
     <string name="ea3_chip_summarize">Resumir</string>
     <string name="ea3_chip_explain">Explícalo</string>

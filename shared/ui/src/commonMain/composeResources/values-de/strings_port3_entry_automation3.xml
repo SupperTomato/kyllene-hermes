@@ -55,7 +55,7 @@
     <string name="ea3_gestures_detail">Halten der Seitentaste öffnet den Assistenten zuhörend (oder den Sprachchat, wie beim Assistentenstart eingestellt); Wischen aus einer Ecke öffnet ihn leise zum Tippen, ohne Mikrofon.</string>
     <string name="ea3_side_key_screen">Fragen per Seitentaste nehmen den Bildschirm mit</string>
     <string name="ea3_side_key_screen_detail">Eine nach dem Halten der Seitentaste gesprochene Frage sendet den Bildschirmtext mit, ohne Passwortfelder und Codes.</string>
-    <string name="ea3_panel_chips">Zusammenfassen und Erklären im Panel</string>
+    <string name="ea3_panel_chips">Zusammenfassen, Erklären und Antworten im Panel</string>
     <string name="ea3_panel_chips_detail">Zwei Tasten fragen mit einem Tippen nach dem Bildschirm; der Bildschirm geht nur mit ihnen mit.</string>
     <string name="ea3_chip_summarize">Zusammenfassen</string>
     <string name="ea3_chip_explain">Erklär das</string>

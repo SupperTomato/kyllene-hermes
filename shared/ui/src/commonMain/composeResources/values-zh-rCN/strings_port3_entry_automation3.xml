@@ -55,7 +55,7 @@
     <string name="ea3_gestures_detail">按住侧键会打开正在聆听的助理（或按“助理启动方式”打开语音聊天）；从角落滑动会安静打开以便打字，不开麦克风。</string>
     <string name="ea3_side_key_screen">侧键提问附带屏幕内容</string>
     <string name="ea3_side_key_screen_detail">按住侧键后说出的问题会附带屏幕文字，不含密码字段和验证码。</string>
-    <string name="ea3_panel_chips">面板中的“总结”和“解释”</string>
+    <string name="ea3_panel_chips">面板中的“总结”“解释”和“回复”</string>
     <string name="ea3_panel_chips_detail">两个按钮一键询问屏幕内容；只有点按它们时才会发送屏幕。</string>
     <string name="ea3_chip_summarize">总结</string>
     <string name="ea3_chip_explain">解释一下</string>

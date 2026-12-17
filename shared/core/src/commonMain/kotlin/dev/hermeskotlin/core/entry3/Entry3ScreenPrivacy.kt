@@ -6,8 +6,13 @@ package dev.hermeskotlin.core.entry3
  * after another go once, and the whole is capped. After hermes-mobile-build's AssistTextExtractor (Apache-2.0).
  */
 object Entry3ScreenPrivacy {
-    /** Cap on the screen's text: a dense page runs to thousands of characters, and a prompt isn't free. */
-    const val MAX_CHARS = 4000
+    /**
+     * Cap on the screen's text: a dense page runs to thousands of characters, and a prompt isn't free. The same as the
+     * assistant panel's own cap (ScreenContext.MAX_TEXT_CHARS in shared/ui), so screen privacy, on by default, hides
+     * passwords and codes without also cutting what the panel reads of a long page (the source app's 4,000 would have
+     * left Summarize a fifth of what it reads today).
+     */
+    const val MAX_CHARS = 20_000
 
     private val CODE_CONTEXT = Regex(
         "verification|verify|one[- ]?time|\\botp\\b|\\b2fa\\b|passcode|pass code|security code|auth(?:entication)? code|" +
