@@ -896,6 +896,17 @@ private fun SettingsScreen(link: WatchLink, store: WatchStore) {
                 val phoneMic by wear3.phoneMic.collectAsState()
                 VoiceSwitch(stringResource(R.string.wear3_phone_mic), stringResource(R.string.wear3_phone_mic_detail), phoneMic, wear3::setPhoneMic)
             }
+            item {
+                val wear3 = remember(context) { Wear3WatchPrefs.of(context) }
+                val haptics by wear3.haptics.collectAsState()
+                VoiceSwitch(stringResource(R.string.wear3_haptics), stringResource(R.string.wear3_haptics_detail), haptics, wear3::setHaptics)
+            }
+            item {
+                val wear3 = remember(context) { Wear3WatchPrefs.of(context) }
+                val haptics by wear3.haptics.collectAsState()
+                val strong by wear3.strongHaptics.collectAsState()
+                if (haptics) VoiceSwitch(stringResource(R.string.wear3_strong_haptics), stringResource(R.string.wear3_strong_haptics_detail), strong, wear3::setStrongHaptics)
+            }
             // Not a switch: the system's picker decides it, and it can be taken away there too.
             if (canBeAssistant && assistantRequest != null) {
                 item {

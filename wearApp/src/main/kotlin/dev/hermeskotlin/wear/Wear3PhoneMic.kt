@@ -116,6 +116,7 @@ internal fun Wear3PhoneMic(link: WatchLink) {
     var pending by remember { mutableStateOf<String?>(null) }
     var noAnswer by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
+    val haptics = Wear3Haptics.of(LocalContext.current)
 
     LaunchedEffect(link) {
         link.wear3Messages.collect { (path, data) ->
@@ -124,6 +125,7 @@ internal fun Wear3PhoneMic(link: WatchLink) {
             if (state.id != pending) return@collect
             noAnswer = false
             phase = state.phase
+            haptics.forPtt(state.phase)
             if (state.phase != Wear3PttPhase.Recording && state.phase != Wear3PttPhase.Starting) {
                 gesture.reset()
                 on = false
