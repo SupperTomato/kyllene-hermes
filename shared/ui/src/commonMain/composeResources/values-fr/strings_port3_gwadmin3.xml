@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gwa3_run">Exécuter</string>
+    <string name="gwa3_clear">Effacer</string>
+    <string name="gwa3_cli">Ligne de commande Hermes</string>
+    <string name="gwa3_cli_detail">Lancer une commande hermes et voir sa sortie</string>
+    <string name="gwa3_cli_intro">Tapez ce qui suit hermes, ex. status, skills list ou cron list. Ça s’exécute sur la machine de la passerelle sans terminal, deux minutes au plus. Les commandes qui demandent une saisie au terminal sont refusées.</string>
+    <string name="gwa3_cli_run_title">Exécuter sur la passerelle ?</string>
+    <string name="gwa3_cli_run_detail">Exécute %1$s sur la machine de la passerelle. Les commandes peuvent modifier les réglages et données de Hermes.</string>
+    <string name="gwa3_cli_exit">Code de sortie</string>
+    <string name="gwa3_cli_blocked">Refusé</string>
+    <string name="gwa3_browser">Navigateur via CDP</string>
+    <string name="gwa3_browser_detail">Laisser l’agent piloter un Chrome déjà ouvert</string>
+    <string name="gwa3_browser_intro">L’outil navigateur de Hermes lance d’ordinaire son propre navigateur. Relié à un Chrome démarré en débogage distant, il travaille dans celui-ci, avec ses connexions.</string>
+    <string name="gwa3_browser_state">Navigateur</string>
+    <string name="gwa3_browser_attached">Relié à %1$s</string>
+    <string name="gwa3_browser_own">Son propre navigateur</string>
+    <string name="gwa3_browser_connect">Relier à Chrome</string>
+    <string name="gwa3_browser_connect_detail">L’adresse DevTools d’un Chrome côté passerelle, lancé avec --remote-debugging-port. L’agent verra et utilisera ses onglets et connexions.</string>
+    <string name="gwa3_browser_endpoint">Adresse DevTools</string>
+    <string name="gwa3_browser_bad_url">Cela ne ressemble pas à une adresse DevTools (http://hôte:9222 ou ws://…).</string>
+    <string name="gwa3_browser_connected">Le navigateur de l’agent est relié.</string>
+    <string name="gwa3_browser_not_connected">La passerelle n’a pas pu se relier. Voir ses messages.</string>
+    <string name="gwa3_browser_disconnect">Détacher</string>
+    <string name="gwa3_browser_disconnect_detail">L’agent revient à son propre navigateur. Chrome reste ouvert.</string>
+    <string name="gwa3_browser_disconnected">Détaché.</string>
+    <string name="gwa3_browser_how">Pour en lancer un : chrome --remote-debugging-port=9222</string>
+</resources>

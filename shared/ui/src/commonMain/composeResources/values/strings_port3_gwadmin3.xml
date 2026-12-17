@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gwa3_run">Run</string>
+    <string name="gwa3_clear">Clear</string>
+    <string name="gwa3_cli">Hermes command line</string>
+    <string name="gwa3_cli_detail">Run one hermes command and see its output</string>
+    <string name="gwa3_cli_intro">Type what follows hermes, e.g. status, skills list or cron list. It runs on the gateway’s machine without a terminal, for up to two minutes. Commands that need typing in a terminal are refused.</string>
+    <string name="gwa3_cli_run_title">Run on the gateway?</string>
+    <string name="gwa3_cli_run_detail">Runs %1$s on the gateway’s machine. Commands can change Hermes’s settings and data.</string>
+    <string name="gwa3_cli_exit">Exit code</string>
+    <string name="gwa3_cli_blocked">Refused</string>
+    <string name="gwa3_browser">Browser over CDP</string>
+    <string name="gwa3_browser_detail">Let the agent drive a Chrome that’s already open</string>
+    <string name="gwa3_browser_intro">Hermes’s browser tool normally starts its own browser. Attached to a Chrome started with remote debugging, it works in that browser, with its sign-ins.</string>
+    <string name="gwa3_browser_state">Browser</string>
+    <string name="gwa3_browser_attached">Attached to %1$s</string>
+    <string name="gwa3_browser_own">Its own browser</string>
+    <string name="gwa3_browser_connect">Attach to Chrome</string>
+    <string name="gwa3_browser_connect_detail">The DevTools address of a Chrome on the gateway’s side, started with --remote-debugging-port. The agent will see and use that browser’s tabs and sign-ins.</string>
+    <string name="gwa3_browser_endpoint">DevTools address</string>
+    <string name="gwa3_browser_bad_url">That doesn’t look like a DevTools address (http://host:9222 or ws://…).</string>
+    <string name="gwa3_browser_connected">The agent’s browser is attached.</string>
+    <string name="gwa3_browser_not_connected">The gateway couldn’t attach. See its messages.</string>
+    <string name="gwa3_browser_disconnect">Detach</string>
+    <string name="gwa3_browser_disconnect_detail">The agent goes back to its own browser. Chrome stays open.</string>
+    <string name="gwa3_browser_disconnected">Detached.</string>
+    <string name="gwa3_browser_how">To start one: chrome --remote-debugging-port=9222</string>
+</resources>

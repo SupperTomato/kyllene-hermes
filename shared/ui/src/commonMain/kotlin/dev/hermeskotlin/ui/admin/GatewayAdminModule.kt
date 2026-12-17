@@ -18,4 +18,6 @@ val gatewayAdminModule = module {
     viewModel { HousekeepingViewModel(get(), get(), getOrNull()) }
     viewModel { ConsoleViewModel(get(), getOrNull()) }
     viewModel { CronBlueprintsViewModel(get(), getOrNull()) }
+    viewModel { CliViewModel(get(), getOrNull()) }
+    viewModel { BrowserCdpViewModel(get(), getOrNull()) }
 }

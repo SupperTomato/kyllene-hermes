@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gwa3_run">Futtatás</string>
+    <string name="gwa3_clear">Törlés</string>
+    <string name="gwa3_cli">Hermes parancssor</string>
+    <string name="gwa3_cli_detail">Egy hermes parancs futtatása és a kimenete</string>
+    <string name="gwa3_cli_intro">Írd be, ami a hermes után jön, pl. status, skills list vagy cron list. Terminál nélkül fut az átjáró gépén, legfeljebb két percig. A terminálos bevitelt igénylő parancsokat elutasítja.</string>
+    <string name="gwa3_cli_run_title">Futtatod az átjárón?</string>
+    <string name="gwa3_cli_run_detail">Lefuttatja ezt az átjáró gépén: %1$s. A parancsok módosíthatják a Hermes beállításait és adatait.</string>
+    <string name="gwa3_cli_exit">Kilépési kód</string>
+    <string name="gwa3_cli_blocked">Elutasítva</string>
+    <string name="gwa3_browser">Böngésző CDP-n át</string>
+    <string name="gwa3_browser_detail">Az ügynök egy már nyitott Chrome-ot vezérelhet</string>
+    <string name="gwa3_browser_intro">A Hermes böngészőeszköze általában saját böngészőt indít. Távoli hibakereséssel indított Chrome-hoz kapcsolva abban dolgozik, annak bejelentkezéseivel.</string>
+    <string name="gwa3_browser_state">Böngésző</string>
+    <string name="gwa3_browser_attached">Csatlakoztatva: %1$s</string>
+    <string name="gwa3_browser_own">Saját böngésző</string>
+    <string name="gwa3_browser_connect">Csatlakozás Chrome-hoz</string>
+    <string name="gwa3_browser_connect_detail">Egy az átjáró oldalán, --remote-debugging-port kapcsolóval indított Chrome DevTools-címe. Az ügynök látja és használja a lapjait és bejelentkezéseit.</string>
+    <string name="gwa3_browser_endpoint">DevTools-cím</string>
+    <string name="gwa3_browser_bad_url">Ez nem DevTools-címnek tűnik (http://gép:9222 vagy ws://…).</string>
+    <string name="gwa3_browser_connected">Az ügynök böngészője csatlakoztatva.</string>
+    <string name="gwa3_browser_not_connected">Az átjáró nem tudott csatlakozni. Lásd az üzeneteit.</string>
+    <string name="gwa3_browser_disconnect">Leválasztás</string>
+    <string name="gwa3_browser_disconnect_detail">Az ügynök visszatér a saját böngészőjéhez. A Chrome nyitva marad.</string>
+    <string name="gwa3_browser_disconnected">Leválasztva.</string>
+    <string name="gwa3_browser_how">Indítás: chrome --remote-debugging-port=9222</string>
+</resources>

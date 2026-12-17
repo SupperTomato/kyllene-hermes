@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gwa3_run">Ausführen</string>
+    <string name="gwa3_clear">Leeren</string>
+    <string name="gwa3_cli">Hermes-Befehlszeile</string>
+    <string name="gwa3_cli_detail">Einen hermes-Befehl ausführen und die Ausgabe sehen</string>
+    <string name="gwa3_cli_intro">Gib ein, was nach hermes kommt, z. B. status, skills list oder cron list. Läuft ohne Terminal bis zu zwei Minuten auf dem Gateway-Rechner. Befehle, die Eingaben im Terminal brauchen, werden abgelehnt.</string>
+    <string name="gwa3_cli_run_title">Auf dem Gateway ausführen?</string>
+    <string name="gwa3_cli_run_detail">Führt %1$s auf dem Gateway-Rechner aus. Befehle können Einstellungen und Daten von Hermes ändern.</string>
+    <string name="gwa3_cli_exit">Exit-Code</string>
+    <string name="gwa3_cli_blocked">Abgelehnt</string>
+    <string name="gwa3_browser">Browser über CDP</string>
+    <string name="gwa3_browser_detail">Den Agenten einen bereits offenen Chrome steuern lassen</string>
+    <string name="gwa3_browser_intro">Das Browser-Werkzeug von Hermes startet sonst einen eigenen Browser. Mit einem Chrome im Remote-Debugging verbunden, arbeitet es darin, mit dessen Anmeldungen.</string>
+    <string name="gwa3_browser_state">Browser</string>
+    <string name="gwa3_browser_attached">Verbunden mit %1$s</string>
+    <string name="gwa3_browser_own">Eigener Browser</string>
+    <string name="gwa3_browser_connect">Mit Chrome verbinden</string>
+    <string name="gwa3_browser_connect_detail">Die DevTools-Adresse eines Chrome auf Gateway-Seite, gestartet mit --remote-debugging-port. Der Agent sieht und nutzt dessen Tabs und Anmeldungen.</string>
+    <string name="gwa3_browser_endpoint">DevTools-Adresse</string>
+    <string name="gwa3_browser_bad_url">Das sieht nicht nach einer DevTools-Adresse aus (http://host:9222 oder ws://…).</string>
+    <string name="gwa3_browser_connected">Der Browser des Agenten ist verbunden.</string>
+    <string name="gwa3_browser_not_connected">Das Gateway konnte sich nicht verbinden. Siehe Meldungen.</string>
+    <string name="gwa3_browser_disconnect">Trennen</string>
+    <string name="gwa3_browser_disconnect_detail">Der Agent nutzt wieder seinen eigenen Browser. Chrome bleibt offen.</string>
+    <string name="gwa3_browser_disconnected">Getrennt.</string>
+    <string name="gwa3_browser_how">Zum Starten: chrome --remote-debugging-port=9222</string>
+</resources>

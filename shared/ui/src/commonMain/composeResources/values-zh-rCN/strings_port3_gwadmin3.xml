@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gwa3_run">运行</string>
+    <string name="gwa3_clear">清除</string>
+    <string name="gwa3_cli">Hermes 命令行</string>
+    <string name="gwa3_cli_detail">运行一条 hermes 命令并查看输出</string>
+    <string name="gwa3_cli_intro">输入 hermes 后面的部分，例如 status、skills list 或 cron list。它会在网关机器上无终端运行，最长两分钟。需要在终端中输入的命令会被拒绝。</string>
+    <string name="gwa3_cli_run_title">在网关上运行？</string>
+    <string name="gwa3_cli_run_detail">在网关机器上运行 %1$s。命令可能会更改 Hermes 的设置和数据。</string>
+    <string name="gwa3_cli_exit">退出码</string>
+    <string name="gwa3_cli_blocked">已拒绝</string>
+    <string name="gwa3_browser">通过 CDP 连接浏览器</string>
+    <string name="gwa3_browser_detail">让智能体操控已打开的 Chrome</string>
+    <string name="gwa3_browser_intro">Hermes 的浏览器工具通常会启动自己的浏览器。连接到以远程调试方式启动的 Chrome 后，它会在那个浏览器中工作，并使用其登录状态。</string>
+    <string name="gwa3_browser_state">浏览器</string>
+    <string name="gwa3_browser_attached">已连接到 %1$s</string>
+    <string name="gwa3_browser_own">使用自己的浏览器</string>
+    <string name="gwa3_browser_connect">连接到 Chrome</string>
+    <string name="gwa3_browser_connect_detail">网关一侧以 --remote-debugging-port 启动的 Chrome 的 DevTools 地址。智能体将能看到并使用该浏览器的标签页和登录状态。</string>
+    <string name="gwa3_browser_endpoint">DevTools 地址</string>
+    <string name="gwa3_browser_bad_url">这看起来不像 DevTools 地址（http://主机:9222 或 ws://…）。</string>
+    <string name="gwa3_browser_connected">智能体的浏览器已连接。</string>
+    <string name="gwa3_browser_not_connected">网关无法连接，请查看其消息。</string>
+    <string name="gwa3_browser_disconnect">断开</string>
+    <string name="gwa3_browser_disconnect_detail">智能体将改回使用自己的浏览器，Chrome 保持打开。</string>
+    <string name="gwa3_browser_disconnected">已断开。</string>
+    <string name="gwa3_browser_how">启动方式：chrome --remote-debugging-port=9222</string>
+</resources>

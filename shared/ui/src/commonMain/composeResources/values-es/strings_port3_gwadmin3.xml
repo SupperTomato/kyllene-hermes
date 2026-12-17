@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gwa3_run">Ejecutar</string>
+    <string name="gwa3_clear">Borrar</string>
+    <string name="gwa3_cli">Línea de comandos de Hermes</string>
+    <string name="gwa3_cli_detail">Ejecuta un comando hermes y ve su salida</string>
+    <string name="gwa3_cli_intro">Escribe lo que va tras hermes, p. ej. status, skills list o cron list. Se ejecuta en la máquina de la pasarela sin terminal, hasta dos minutos. Se rechazan los comandos que piden escribir en un terminal.</string>
+    <string name="gwa3_cli_run_title">¿Ejecutar en la pasarela?</string>
+    <string name="gwa3_cli_run_detail">Ejecuta %1$s en la máquina de la pasarela. Los comandos pueden cambiar ajustes y datos de Hermes.</string>
+    <string name="gwa3_cli_exit">Código de salida</string>
+    <string name="gwa3_cli_blocked">Rechazado</string>
+    <string name="gwa3_browser">Navegador por CDP</string>
+    <string name="gwa3_browser_detail">Deja que el agente maneje un Chrome ya abierto</string>
+    <string name="gwa3_browser_intro">La herramienta de navegador de Hermes suele abrir su propio navegador. Conectada a un Chrome iniciado con depuración remota, trabaja en ese navegador, con sus sesiones iniciadas.</string>
+    <string name="gwa3_browser_state">Navegador</string>
+    <string name="gwa3_browser_attached">Conectado a %1$s</string>
+    <string name="gwa3_browser_own">Su propio navegador</string>
+    <string name="gwa3_browser_connect">Conectar a Chrome</string>
+    <string name="gwa3_browser_connect_detail">La dirección DevTools de un Chrome del lado de la pasarela, iniciado con --remote-debugging-port. El agente verá y usará sus pestañas y sesiones.</string>
+    <string name="gwa3_browser_endpoint">Dirección DevTools</string>
+    <string name="gwa3_browser_bad_url">Eso no parece una dirección DevTools (http://host:9222 o ws://…).</string>
+    <string name="gwa3_browser_connected">El navegador del agente está conectado.</string>
+    <string name="gwa3_browser_not_connected">La pasarela no pudo conectarse. Mira sus mensajes.</string>
+    <string name="gwa3_browser_disconnect">Desconectar</string>
+    <string name="gwa3_browser_disconnect_detail">El agente vuelve a su propio navegador. Chrome sigue abierto.</string>
+    <string name="gwa3_browser_disconnected">Desconectado.</string>
+    <string name="gwa3_browser_how">Para iniciarlo: chrome --remote-debugging-port=9222</string>
+</resources>
