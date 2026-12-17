@@ -3,4 +3,7 @@
     <string name="port2_automation_selection_label">Preguntar a Hermes</string>
     <string name="port2_automation_ask_bar_label">Preguntar a Hermes</string>
     <string name="port2_automation_voice_command_label">Chat de voz con Hermes</string>
+    <string name="port2_automation_tasker_label">Prompt de Hermes</string>
+    <string name="port2_automation_channel">Automatizaciones</string>
+    <string name="port2_automation_running">Respondiendo a una automatización</string>
 </resources>

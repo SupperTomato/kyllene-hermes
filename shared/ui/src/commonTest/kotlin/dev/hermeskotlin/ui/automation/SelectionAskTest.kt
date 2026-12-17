@@ -47,4 +47,12 @@ class SelectionAskTest {
         val prompt = selectionPrompt(SelectionAction.Explain, "%1\$s", "x".repeat(SELECTION_ASK_MAX + 500), "English")
         assertEquals(SELECTION_ASK_MAX, prompt.length)
     }
+
+    @Test
+    fun theTaskerWaitIsANumberWithinItsBounds() {
+        assertEquals(90, taskerTimeoutFrom(" 90 ", 60))
+        assertEquals(5, taskerTimeoutFrom("1", 60))
+        assertEquals(1800, taskerTimeoutFrom("99999", 60))
+        assertEquals(60, taskerTimeoutFrom("soon", 60))
+    }
 }

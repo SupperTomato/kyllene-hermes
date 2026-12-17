@@ -5,6 +5,7 @@ import com.composables.icons.lucide.Headphones
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquareText
 import com.composables.icons.lucide.TextSelect
+import com.composables.icons.lucide.Workflow
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
@@ -12,8 +13,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Settings › Phone rows for the ways in for automations (phone only), each off until turned on, since each lets
- * something outside Herald start it: the headset's voice-command button, "Ask Hermes" in the text-selection menu and the
- * ask bar other apps may open.
+ * something outside Herald start it: the headset's voice-command button, "Ask Hermes" in the text-selection menu, the
+ * ask bar other apps may open, and Tasker's action, which sends without the user seeing it.
  */
 @Composable
 internal fun AutomationEntrySettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
@@ -41,5 +42,13 @@ internal fun AutomationEntrySettingsRows(settings: AppSettings, onUpdate: ((AppS
         checked = settings.automationAskBar,
         onCheckedChange = { on -> onUpdate { it.copy(automationAskBar = on) } },
         icon = Lucide.MessageSquareText,
+    )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port2_automation_tasker),
+        detail = stringResource(Res.string.port2_automation_tasker_detail),
+        checked = settings.automationTasker,
+        onCheckedChange = { on -> onUpdate { it.copy(automationTasker = on) } },
+        icon = Lucide.Workflow,
     )
 }

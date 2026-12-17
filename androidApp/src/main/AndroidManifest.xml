@@ -133,6 +133,13 @@
             <action android:name="org.unifiedpush.android.distributor.REGISTER" />
         </intent>
     </queries>
+    <!-- The Tasker action checks the signing certificate of the automation app it approved (TaskerHosts). -->
+    <queries>
+        <package android:name="net.dinglisch.android.taskerm" />
+        <package android:name="com.twofortyfouram.locale" />
+        <package android:name="com.arlosoft.macrodroid" />
+        <package android:name="com.llamalab.automate" />
+    </queries>
 
     <!--
         Self-hosted gateways are commonly plain HTTP on a LAN or Tailnet, so cleartext is allowed;
@@ -617,5 +624,40 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+        <!--
+            Tasker's (Locale plugin) action: a prompt sent in the background, its reply given back. The settings screen
+            approves the host that opened it; the receiver drops every fire without an approved host's token.
+        -->
+        <activity
+            android:name=".automation.tasker.TaskerConfigActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/port2_automation_tasker_label"
+            android:theme="@style/Theme.HermesKotlin"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".automation.tasker.TaskerFireReceiver"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/port2_automation_tasker_label"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.FIRE_SETTING" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".automation.tasker.AutomationPromptService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the connection to the user's self-hosted agent gateway open while it answers a prompt an automation app the user approved (a Tasker action) sent, and hands the reply back to that app." />
+        </service>
     </application>
 </manifest>

@@ -450,6 +450,9 @@ data class AppSettings(
     /** Android: other apps (Tasker, Bixby Routines, adb) may open the ask bar, filled in and listening; sending takes a tap. */
     @PhoneOnly
     val automationAskBar: Boolean = false,
+    /** Android: Tasker's action, for apps approved when it's set up, sends prompts in the background and gets the replies. */
+    @PhoneOnly
+    val automationTasker: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */
