@@ -1326,6 +1326,16 @@ private fun Home(
         )
     }
 
+    // The notes inbox's prompt, opened in a new chat's composer (Dictation3Nav.kt).
+    androidx.compose.runtime.DisposableEffect(app) {
+        dev.hermeskotlin.ui.chat.Dictation3Nav.handler = { text ->
+            settingsOpen = false
+            closeDrawerToChat()
+            app.newChat(draft = dev.hermeskotlin.core.chat.ComposeDraft(text = text))
+        }
+        onDispose { dev.hermeskotlin.ui.chat.Dictation3Nav.handler = null }
+    }
+
     // A chat's dictation going on away from it, floating over every screen (Dictation3Pill.kt).
     dev.hermeskotlin.ui.chat.Dictation3Host(chat, route.target, inFront = chatShown && !drawerOver) { origin ->
         settingsOpen = false

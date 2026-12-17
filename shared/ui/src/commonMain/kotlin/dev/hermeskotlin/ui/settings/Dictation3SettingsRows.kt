@@ -12,7 +12,7 @@ import org.jetbrains.compose.resources.stringResource
  * on, as the composer's mic is.
  */
 @Composable
-internal fun Dictation3SettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+internal fun Dictation3SettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit, gatewayUrl: String? = null) {
     if (!settings.dictation) return
     val d3 = settings.dictation3
     fun change(block: (Dictation3Settings) -> Dictation3Settings) = onUpdate { it.copy(dictation3 = block(it.dictation3)) }
@@ -61,4 +61,6 @@ internal fun Dictation3SettingsRows(settings: AppSettings, onUpdate: ((AppSettin
             onCheckedChange = { on -> change { it.copy(memoSendOnRelease = on) } },
         )
     }
+    // Notes captured now, put together into one prompt later (Dictation3NotesInbox.kt).
+    Dictation3NotesRow(gatewayUrl)
 }
