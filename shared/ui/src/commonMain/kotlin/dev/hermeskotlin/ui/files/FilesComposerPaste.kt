@@ -61,12 +61,13 @@ internal fun filesAttachUrl(composer: TextFieldState, offer: FilesUrlOffer): Boo
 
 /**
  * Watches what goes into the composer in one go (a paste, a shared link, a keyboard's suggestion): a bare web link
- * gets a line above the field offering to send it as a page Hermes reads (`@url:`), with the page's title, or to
- * keep it as typed. Settings › Chat turns the offer off.
+ * gets a line above the field offering to send it as a page Hermes reads (`@url:`), with the page's title while link
+ * previews are on (filesUrlOfferTitle), or to keep it as typed. Settings › Chat turns the offer off.
  */
 @Composable
 internal fun FilesComposerPaste(actions: ChatActions) {
-    val settings = LocalAppSettings.current.filesAttachments
+    val appSettings = LocalAppSettings.current
+    val settings = appSettings.filesAttachments
     val composer = actions.composer
     val own = remember(composer) { FilesOwnEdits() }
     var offer by remember(composer) { mutableStateOf<FilesUrlOffer?>(null) }
@@ -123,6 +124,7 @@ internal fun FilesComposerPaste(actions: ChatActions) {
         FilesUrlOfferLine(
             shown,
             load = actions::loadLinkPreview,
+            previewsOn = appSettings.showLinkPreviews,
             onAttach = {
                 own.skip = true
                 if (!filesAttachUrl(composer, shown)) own.skip = false
@@ -134,10 +136,16 @@ internal fun FilesComposerPaste(actions: ChatActions) {
 }
 
 @Composable
-private fun FilesUrlOfferLine(offer: FilesUrlOffer, load: suspend (String) -> dev.hermeskotlin.core.media.LinkPreview?, onAttach: () -> Unit, onKeep: () -> Unit) {
-    // Best effort, through the link-preview fetcher (no gateway cookies go along); the host while it loads or fails.
-    val title by produceState<String?>(null, offer.url) {
-        value = runCatching { load(offer.url) }.getOrNull()?.title?.takeIf { it.isNotBlank() }
+private fun FilesUrlOfferLine(
+    offer: FilesUrlOffer,
+    load: suspend (String) -> dev.hermeskotlin.core.media.LinkPreview?,
+    previewsOn: Boolean,
+    onAttach: () -> Unit,
+    onKeep: () -> Unit,
+) {
+    // The host while the title loads or fails, and whenever it isn't read (link previews off).
+    val title by produceState<String?>(null, offer.url, previewsOn) {
+        value = filesUrlOfferTitle(offer.url, previewsOn, load)
     }
     val host = offer.url.substringAfter("://").substringBefore('/')
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
@@ -160,3 +168,15 @@ private fun FilesUrlOfferLine(offer: FilesUrlOffer, load: suspend (String) -> de
         }
     }
 }
+
+/**
+ * The title shown for a pasted or shared link, read through the link-preview fetcher (no gateway cookies go along)
+ * only while link previews are on (Settings › Chat, off by default), as for links in replies: fetching a pasted link
+ * on its own could use up a one-time link (a sign-in or password-reset link) or tell its site the user has it. Null
+ * shows the link's host.
+ */
+internal suspend fun filesUrlOfferTitle(
+    url: String,
+    previewsOn: Boolean,
+    load: suspend (String) -> dev.hermeskotlin.core.media.LinkPreview?,
+): String? = if (!previewsOn) null else runCatching { load(url) }.getOrNull()?.title?.takeIf { it.isNotBlank() }

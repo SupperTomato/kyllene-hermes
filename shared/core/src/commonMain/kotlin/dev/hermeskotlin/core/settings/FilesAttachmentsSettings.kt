@@ -8,7 +8,10 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class FilesAttachmentsSettings(
-    /** A pasted or shared bare link offers to go as an `@url:` reference Hermes reads, with the page's title. */
+    /**
+     * A pasted or shared bare link offers to go as an `@url:` reference Hermes reads, with the page's title while link
+     * previews are on (nothing is fetched while they're off).
+     */
     val urlPasteOffer: Boolean = true,
     /** A paste of this many characters or more goes as a `paste.txt` attachment; 0 keeps every paste inline. */
     val longPasteChars: Int = FILES_LONG_PASTE_DEFAULT,
