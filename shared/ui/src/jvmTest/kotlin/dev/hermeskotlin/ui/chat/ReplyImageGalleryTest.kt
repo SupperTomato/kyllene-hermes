@@ -593,7 +593,7 @@ class ReplyImageGalleryTest {
         val diagram = ReplyMedia("/diagram.svg", "diagram.svg", isImage = true)
         setContent {
             HermesTheme {
-                CompositionLocalProvider(LocalMediaLoader provides { "<svg/>".encodeToByteArray() }) {
+                CompositionLocalProvider(LocalMediaLoader provides { "not a picture".encodeToByteArray() }) {
                     ReplyMediaList(listOf(diagram))
                 }
             }
@@ -614,7 +614,7 @@ class ReplyImageGalleryTest {
         setContent {
             HermesTheme {
                 CompositionLocalProvider(LocalMediaLoader provides {
-                    if (it == coast.source) png else "<svg/>".encodeToByteArray()
+                    if (it == coast.source) png else "not a picture".encodeToByteArray()
                 }) {
                     ImageViewer(request, onDismiss = {})
                 }
