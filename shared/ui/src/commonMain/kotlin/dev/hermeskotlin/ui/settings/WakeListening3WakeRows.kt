@@ -52,6 +52,13 @@ import org.koin.mp.KoinPlatform
 internal fun WakeListening3WakeRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
     WakeListening3TeachRow(settings, onUpdate)
     WakeListening3ResumeRows(settings, onUpdate)
+    SwitchRow(
+        title = stringResource(Res.string.wl3_charging_title),
+        detail = stringResource(Res.string.wl3_charging_detail),
+        checked = settings.wakeListening3.wakeWhileCharging,
+        onCheckedChange = { on -> wakeListening3Update(onUpdate) { it.copy(wakeWhileCharging = on) } },
+    )
+    Divider()
 }
 
 /** The resume phrase: on or off (off by default), and its phrases. */

@@ -65,4 +65,6 @@
     <string name="wl3_resume_phrases">Fortsetzen-Phrasen</string>
     <string name="wl3_resume_phrases_detail">Durch Kommas getrennt, in der Diktiersprache.</string>
     <string name="wl3_resume_none">Auf diesem Gateway und Profil gibt es noch keinen Sprachchat zum Fortsetzen.</string>
+    <string name="wl3_charging_title">Beim Laden</string>
+    <string name="wl3_charging_detail">Am Ladegerät wird ständig auf das Weckwort gehört, ob der Bildschirm an ist oder nicht, über die Benachrichtigung fürs Zuhören im Hintergrund. Ohne Ladegerät hört es nicht mehr zu (außer Im Hintergrund zuhören ist an): dann kein Akkuverbrauch. Standardmäßig aus.</string>
 </resources>

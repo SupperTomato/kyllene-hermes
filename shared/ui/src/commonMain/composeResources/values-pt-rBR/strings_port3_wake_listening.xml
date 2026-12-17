@@ -65,4 +65,6 @@
     <string name="wl3_resume_phrases">Frases para retomar</string>
     <string name="wl3_resume_phrases_detail">Separadas por vírgulas, no idioma do ditado.</string>
     <string name="wl3_resume_none">Ainda não há conversa de voz para retomar neste gateway e perfil.</string>
+    <string name="wl3_charging_title">Enquanto carrega</string>
+    <string name="wl3_charging_detail">No carregador, a frase de ativação é ouvida o tempo todo, com a tela ligada ou desligada, pela notificação de escuta em segundo plano. Fora do carregador para de ouvir (a não ser que Ouvir em segundo plano esteja ligado): sem gasto de bateria. Desligado por padrão.</string>
 </resources>

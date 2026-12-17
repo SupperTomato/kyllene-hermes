@@ -65,4 +65,6 @@
     <string name="wl3_resume_phrases">Folytató kifejezések</string>
     <string name="wl3_resume_phrases_detail">Vesszővel elválasztva, a diktálás nyelvén.</string>
     <string name="wl3_resume_none">Ezen az átjárón és profilon még nincs folytatható hangcsevegés.</string>
+    <string name="wl3_charging_title">Töltés közben</string>
+    <string name="wl3_charging_detail">Töltőn az ébresztő kifejezést folyamatosan figyeli, akár be van kapcsolva a képernyő, akár nem, a háttérben figyelés értesítésén keresztül. Töltő nélkül nem figyel (hacsak a Figyelés a háttérben nincs bekapcsolva): akkor nincs akkufogyasztás. Alapból ki.</string>
 </resources>

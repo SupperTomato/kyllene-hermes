@@ -65,4 +65,6 @@
     <string name="wl3_resume_phrases">Resume phrases</string>
     <string name="wl3_resume_phrases_detail">Separated by commas, in the dictation language.</string>
     <string name="wl3_resume_none">There’s no voice chat to resume yet on this gateway and profile.</string>
+    <string name="wl3_charging_title">While charging</string>
+    <string name="wl3_charging_detail">On a charger, the wake phrase is listened for all the time, screen on or off, through the background listening notification. Off the charger it stops listening (unless Listen in the background is on): no battery cost then. Off by default.</string>
 </resources>

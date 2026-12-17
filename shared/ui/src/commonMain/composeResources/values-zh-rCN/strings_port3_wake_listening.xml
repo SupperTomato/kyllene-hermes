@@ -65,4 +65,6 @@
     <string name="wl3_resume_phrases">继续对话唤醒词列表</string>
     <string name="wl3_resume_phrases_detail">用逗号分隔，使用听写语言。</string>
     <string name="wl3_resume_none">此网关和配置下还没有可继续的语音聊天。</string>
+    <string name="wl3_charging_title">充电时</string>
+    <string name="wl3_charging_detail">接上充电器时，无论屏幕亮灭都会通过后台收听通知一直监听唤醒词。拔掉充电器后停止收听（除非开启了后台收听）：不耗电。默认关闭。</string>
 </resources>

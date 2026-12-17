@@ -45,6 +45,11 @@ data class WakeListening3Settings(
     val wakeResumePhrases: String = WAKE_RESUME_PHRASES_DEFAULT,
     /** Per gateway and profile (`gateway#profile`), the stored chat of the last voice chat that ended cleanly. */
     val resumeBookmarks: Map<String, String> = emptyMap(),
+    /**
+     * The wake phrase is listened for whenever the phone is on a charger, screen on or off, through the background
+     * standby's notification (started from in sight). Off.
+     */
+    val wakeWhileCharging: Boolean = false,
 )
 
 /** What the resume phrase starts with. */

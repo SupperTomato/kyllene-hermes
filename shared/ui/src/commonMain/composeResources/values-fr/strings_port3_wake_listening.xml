@@ -65,4 +65,6 @@
     <string name="wl3_resume_phrases">Phrases de reprise</string>
     <string name="wl3_resume_phrases_detail">Séparées par des virgules, dans la langue de dictée.</string>
     <string name="wl3_resume_none">Il n’y a pas encore de conversation vocale à reprendre sur cette passerelle et ce profil.</string>
+    <string name="wl3_charging_title">Pendant la charge</string>
+    <string name="wl3_charging_detail">Sur un chargeur, la phrase d’activation est écoutée en permanence, écran allumé ou éteint, via la notification d’écoute en arrière-plan. Débranché, il cesse d’écouter (sauf si Écouter en arrière-plan est activé) : aucun coût en batterie. Désactivé par défaut.</string>
 </resources>

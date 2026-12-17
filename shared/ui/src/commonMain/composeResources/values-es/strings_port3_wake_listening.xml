@@ -65,4 +65,6 @@
     <string name="wl3_resume_phrases">Frases para reanudar</string>
     <string name="wl3_resume_phrases_detail">Separadas por comas, en el idioma del dictado.</string>
     <string name="wl3_resume_none">Todavía no hay conversación de voz para reanudar en este gateway y perfil.</string>
+    <string name="wl3_charging_title">Mientras carga</string>
+    <string name="wl3_charging_detail">Con el cargador, se escucha la frase de activación todo el tiempo, con la pantalla encendida o apagada, mediante la notificación de escucha en segundo plano. Sin cargador deja de escuchar (salvo que Escuchar en segundo plano esté activado): sin gasto de batería. Desactivado por defecto.</string>
 </resources>

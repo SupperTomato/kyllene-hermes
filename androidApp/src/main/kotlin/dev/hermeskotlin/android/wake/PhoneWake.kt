@@ -52,6 +52,8 @@ internal data class WakeWanted(
     val standby: Boolean,
     /** The resume phrases, while the resume phrase is on (WakeListening3Phrases). */
     val resume: List<String> = emptyList(),
+    /** Listening on a charger, screen on or off (Wake phrase › While charging). */
+    val whileCharging: Boolean = false,
 ) {
     companion object {
         fun of(settings: AppSettings) = WakeWanted(
@@ -61,12 +63,13 @@ internal data class WakeWanted(
             language = dictationLanguageFor(settings.dictationLanguage)?.tag,
             standby = settings.wakeStandby,
             resume = WakeListening3Phrases.resume(settings),
+            whileCharging = settings.wakeListening3.wakeWhileCharging,
         )
     }
 }
 
 /** Where the phone stands for the wake phrase: on screen, the screen on, background standby up, the microphone allowed. */
-internal data class WakeScene(val app: Boolean, val screen: Boolean, val standby: Boolean, val microphone: Boolean)
+internal data class WakeScene(val app: Boolean, val screen: Boolean, val standby: Boolean, val microphone: Boolean, val charging: Boolean = false)
 
 /** What the wake phrase does in a [WakeScene]. */
 internal enum class WakeMode { Off, Window, Standby }
@@ -78,9 +81,11 @@ internal enum class WakeMode { Off, Window, Standby }
  * foreground service is up, again and again.
  */
 internal fun wakeMode(wanted: WakeWanted, scene: WakeScene): WakeMode = when {
-    !wanted.on || wanted.phrases.isEmpty() || !scene.microphone || !scene.screen -> WakeMode.Off
+    !wanted.on || wanted.phrases.isEmpty() || !scene.microphone -> WakeMode.Off
+    // On a charger with While charging on, it listens with the screen off too (the standby service up).
+    !scene.screen -> if (wanted.whileCharging && scene.charging && scene.standby) WakeMode.Standby else WakeMode.Off
     scene.app -> WakeMode.Window
-    wanted.standby && scene.standby -> WakeMode.Standby
+    (wanted.standby || wanted.whileCharging && scene.charging) && scene.standby -> WakeMode.Standby
     else -> WakeMode.Off
 }
 
@@ -104,6 +109,9 @@ class PhoneWake(
     private val audio = app.getSystemService(AudioManager::class.java)
     private val screen = MutableStateFlow(app.getSystemService(PowerManager::class.java)?.isInteractive != false)
 
+    /** On a charger, for While charging (WakeCharging.kt). */
+    private val charging = WakeCharging(app)
+
     /** Bumped when the microphone may have been allowed since (the app came on screen): read again. */
     private val microphone = MutableStateFlow(microphoneAllowed())
 
@@ -122,17 +130,20 @@ class PhoneWake(
             },
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
+        charging.start()
         scope.launch(Dispatchers.Main) {
             val wanted = settings.settings.filterNotNull().map(WakeWanted::of).distinctUntilChanged()
-            combine(wanted, visibility.visible, screen, WakeStandbyService.running, microphone) { want, visible, on, standby, mic ->
+            val power = combine(screen, charging.plugged) { on, plugged -> on to plugged }
+            combine(wanted, visibility.visible, power, WakeStandbyService.running, microphone) { want, visible, (on, plugged), standby, mic ->
                 if (visible) microphone.value = microphoneAllowed()
-                // The standby service is started from in sight only: Android lets a microphone service start then.
-                if (want.on && want.standby && mic) {
+                // The standby service is started from in sight only: Android lets a microphone service start then. With
+                // While charging it stays up off the charger too (listening only on it), to be there when it's plugged in.
+                if (want.on && (want.standby || want.whileCharging) && mic) {
                     if (visible) WakeStandbyService.start(app)
                 } else {
                     WakeStandbyService.stop(app)
                 }
-                want to wakeMode(want, WakeScene(visible, on, standby, mic))
+                want to wakeMode(want, WakeScene(visible, on, standby, mic, plugged))
             }.distinctUntilChanged().collectLatest { (want, mode) ->
                 when (mode) {
                     WakeMode.Off -> Unit
