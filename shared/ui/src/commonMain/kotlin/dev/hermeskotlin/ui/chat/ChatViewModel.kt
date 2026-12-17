@@ -1407,7 +1407,13 @@ class ChatViewModel(
         val text = withoutEmptyListItem(composer.text)
         val attachments = _attachments.value
         val comments = _comments.value
-        if (text.isBlank() && attachments.isEmpty() && comments.isEmpty()) return
+        // A queued prompt's edit sent empty withdraws it (`prompt.cancel`): it never runs.
+        if (text.isBlank() && attachments.isEmpty() && comments.isEmpty()) {
+            val key = _editing.value?.takeIf { _editingQueued.value } ?: return
+            cancelEdit()
+            viewModelScope.launch { chat.cancelQueued(key) }
+            return
+        }
         _editing.value?.let { key ->
             return if (_editingQueued.value) sendQueuedEdit(chat, key, text, comments) else sendEdit(chat, key, text, comments)
         }
@@ -1426,14 +1432,14 @@ class ChatViewModel(
         val outgoing = if (comments.isEmpty()) text else formatReview(comments, text)
         val running = sendModeFor(state.value.running, mode, settings.settings.value?.runningSend, attachments.isNotEmpty())
         viewModelScope.launch {
+            // The gateway out of reach: kept in the outbox to go once it's back (OfflineOutbox), not failed.
+            if (attachments.isEmpty() && offlineOutbox?.offer(chat, outgoing) == true) return@launch
             val outcome = when (running) {
                 null -> chat.submit(outgoing, attachments)
                 RunningSend.Steer -> chat.steer(outgoing)
                 RunningSend.Queue -> chat.submit(outgoing, attachments, queue = true)
                 RunningSend.StopAndSend -> {
                     val result = chat.stopAndSubmit(outgoing, attachments)
-            // The gateway out of reach: kept in the outbox to go once it's back (OfflineOutbox), not failed.
-            if (attachments.isEmpty() && offlineOutbox?.offer(chat, outgoing) == true) return@launch
                     restorePrompts(chat, result.dropped)
                     result.outcome
                 }
@@ -1473,13 +1479,13 @@ class ChatViewModel(
         if (text.isBlank()) return
         val running = sendModeFor(state.value.running, null, settings.settings.value?.runningSend, withAttachments = false)
         viewModelScope.launch {
+            if (offlineOutbox?.offer(chat, text) == true) return@launch
             val outcome = when (running) {
                 null -> chat.submit(text, emptyList())
                 RunningSend.Steer -> chat.steer(text)
                 // Stopping someone's run from a box in another app is too much; it waits its turn instead.
                 RunningSend.Queue, RunningSend.StopAndSend -> chat.submit(text, emptyList(), queue = true)
             }
-            if (offlineOutbox?.offer(chat, text) == true) return@launch
             if (outcome == SendOutcome.NotSent) returnDraft(chat, text)
         }
     }
