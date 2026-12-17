@@ -15,4 +15,7 @@
     <string name="port2_process_wakes_on_match_or_end">Hermes folytatja, amikor a kimenetben megjelenik: %1$s, vagy amikor befejeződik</string>
     <!-- Steer a queued prompt now (its long-press menu) -->
     <string name="port2_steer_queued_now">Terelés most</string>
+    <!-- Export a chat as Hermes JSON (chat menu) -->
+    <string name="port2_export_hermes_json">Exportálás Hermes JSON-ként</string>
+    <string name="port2_export_hermes_json_failed">Nem sikerült exportálni a csevegést: %1$s</string>
 </resources>

@@ -15,4 +15,7 @@
     <string name="port2_process_wakes_on_match_or_end">输出出现 %1$s 或结束时 Hermes 会自动继续</string>
     <!-- Steer a queued prompt now (its long-press menu) -->
     <string name="port2_steer_queued_now">立即插入引导</string>
+    <!-- Export a chat as Hermes JSON (chat menu) -->
+    <string name="port2_export_hermes_json">导出为 Hermes JSON</string>
+    <string name="port2_export_hermes_json_failed">无法导出对话：%1$s</string>
 </resources>

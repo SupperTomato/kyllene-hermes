@@ -709,6 +709,12 @@ class SessionsViewModel(
         onSuccess = { onRenamed() },
     )
 
+    /** The gateway's own JSON export of chat [sessionId] (Export as Hermes JSON); null before a gateway is bound. */
+    suspend fun exportHermesJson(sessionId: String): ApiResult<ByteArray>? {
+        val (url, profile) = bound.value ?: return null
+        return api.export(url, sessionId, profile)
+    }
+
     fun togglePinned(session: SessionSummary) = mutate(
         apply = { list -> list.map { if (it.id == session.id) it.copy(pinned = !session.pinned) else it } },
         call = { url, profile -> api.setPinned(url, session.id, !session.pinned, profile) },

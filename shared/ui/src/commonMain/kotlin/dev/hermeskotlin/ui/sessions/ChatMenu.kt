@@ -90,8 +90,8 @@ internal fun ChatMenu(
     val media = rememberMediaActions()
     val scope = rememberCoroutineScope()
     var exported by remember { mutableStateOf<SaveOutcome?>(null) }
-    // A phone shares the export instead, so it has nothing to say here.
-    if (isDesktop) ExportedToast(exported, onDismiss = { exported = null })
+    // A phone shares the export instead, so only a failed one (the JSON export's) has something to say here.
+    ExportedToast(exported, onDismiss = { exported = null })
 
     // The listed row knows pinned/archived; a chat not loaded in the list yet falls back to its id and title.
     val session = sessionId?.let { id ->
@@ -120,7 +120,10 @@ internal fun ChatMenu(
         onControl = onControl?.let { open -> { _: SessionSummary -> open() } },
         onStartFresh = onStartFresh?.let { start -> { _: SessionSummary -> start() } }
             ?: thread?.let { t -> { _: SessionSummary -> freshThread = t } },
-        extraActions = extraActions,
+        extraActions = { dismiss ->
+            extraActions?.invoke(dismiss)
+            HermesJsonExportAction(sessionId, title, viewModel, dismiss) { exported = it }
+        },
     )
     StartThreadFreshDialog(freshThread, onDismiss = { freshThread = null }) { t ->
         viewModel.startFresh(t) { fresh -> onOpenChat(fresh.sessionId, fresh.title) }

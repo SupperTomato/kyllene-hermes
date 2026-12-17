@@ -15,4 +15,7 @@
     <string name="port2_process_wakes_on_match_or_end">Hermes macht weiter, wenn die Ausgabe %1$s zeigt oder er fertig ist</string>
     <!-- Steer a queued prompt now (its long-press menu) -->
     <string name="port2_steer_queued_now">Jetzt einlenken</string>
+    <!-- Export a chat as Hermes JSON (chat menu) -->
+    <string name="port2_export_hermes_json">Als Hermes-JSON exportieren</string>
+    <string name="port2_export_hermes_json_failed">Der Chat konnte nicht exportiert werden: %1$s</string>
 </resources>
