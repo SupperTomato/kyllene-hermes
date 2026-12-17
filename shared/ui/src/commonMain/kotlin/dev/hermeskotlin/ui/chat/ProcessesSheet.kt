@@ -257,6 +257,8 @@ internal fun ProcessesSheetView(
                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                // Holding back new subagents gateway-wide, and the limits (GatewayEvents3Delegation.kt).
+                item("gev-delegation") { GevDelegationControls() }
                 if (subagents.isNotEmpty()) {
                     item("subagents") { SectionLabel(stringResource(Res.string.chat_processes_subagents), count = subagents.sumOf { it.count() }) }
                     items(subagents, key = { "subagent:${it.key}" }) { SubagentCard(it) }
