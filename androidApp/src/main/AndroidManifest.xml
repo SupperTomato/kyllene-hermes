@@ -456,6 +456,17 @@
             </intent-filter>
         </service>
 
+        <!-- Settings › Voice › Read notifications aloud (off by default): bound once the user grants notification access. -->
+        <service
+            android:name=".voice.NoticeReaderService"
+            android:exported="true"
+            android:label="@string/port2_vo_notif_service"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <service
             android:name=".notify.VoiceCallService"
             android:exported="false"
