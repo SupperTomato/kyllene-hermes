@@ -5,6 +5,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import dev.hermeskotlin.core.chat.ChatMessage
 import dev.hermeskotlin.core.chat.ChatState
 import dev.hermeskotlin.core.chat.ControlAction
+import dev.hermeskotlin.core.chat.ConnectionRequest
 import dev.hermeskotlin.core.chat.InputRequest
 import dev.hermeskotlin.core.chat.SessionControl
 import dev.hermeskotlin.core.chat.TodoList
@@ -61,6 +62,7 @@ interface ChatActions {
     /** Starts a `/btw` side question about the selection in the composer. */
     fun askAside(source: CommentSource, anchor: SelectionAnchor)
 
+    fun answerConnection(request: ConnectionRequest, name: String?, allow: Boolean, values: Map<String, String>)
     fun answer(request: InputRequest, result: JsonObject)
 
     fun pickSuggestion(suggestion: SlashSuggestion)
@@ -91,6 +93,12 @@ interface ChatActions {
     suspend fun loadLinkPreview(url: String): LinkPreview? = null
 
     fun stopSubagent(subagentId: String)
+
+    /** Steers a running subagent; throws the gateway's refusal. False when the chat isn't attached. */
+    suspend fun steerSubagent(subagentId: String, text: String): Boolean = false
+
+    /** A running subagent's latest output, or null when it can't be read. */
+    suspend fun tailSubagent(subagentId: String): dev.hermeskotlin.core.admin.SubagentTail? = null
 
     /**
      * `/undo`: takes the last prompt and its reply off the chat and puts the prompt back in the composer.

@@ -44,6 +44,21 @@ data class VaultLogin(
 }
 
 /**
+ * Where logins can come from (`vault.sources`): the gateway's own vault, or a password manager whose CLI is on the
+ * gateway's machine. A manager must be [enabled] and, when it [needsUnlock], unlocked before its logins list.
+ */
+data class VaultSource(
+    val name: String,
+    val displayName: String,
+    val enabled: Boolean,
+    val needsUnlock: Boolean,
+    val unlocked: Boolean,
+    val installed: Boolean,
+) {
+    val local: Boolean get() = name == VaultApi.LOCAL
+}
+
+/**
  * The gateway's credential vault for one profile (`vault.*`, tui_gateway/methods_vault.py): the logins Hermes
  * signs in with. Passwords only ever go to the gateway; no answer carries one back. Every call names the gateway
  * it's meant for and is refused when the connection is to another one, so a password typed for one gateway
@@ -106,6 +121,56 @@ class VaultApi(private val connection: GatewayConnection) {
         return reply.boolean("removed") == true
     }
 
+    /** `vault.sources`: the gateway's own vault and every password manager it knows, with whether each is unlocked. */
+    suspend fun sources(gateway: GatewayUrl, profile: String?): List<VaultSource> =
+        parseSources(client(gateway).request("vault.sources", buildJsonObject { profile?.let { put("profile", it) } }))
+
+    /** `vault.source.set`: lets the agent use password manager [name] or not; turning it off also locks it. */
+    suspend fun setSource(gateway: GatewayUrl, profile: String?, name: String, enabled: Boolean) {
+        client(gateway).request("vault.source.set", buildJsonObject {
+            profile?.let { put("profile", it) }
+            put("name", name)
+            put("enabled", enabled)
+        })
+    }
+
+    /**
+     * `vault.unlock`: unlocks password manager [name] with its master password, which goes to the gateway only
+     * (its CLI reads it on stdin) and is never kept here. A wrong one is a [VAULT_ERROR] saying so.
+     */
+    suspend fun unlock(gateway: GatewayUrl, profile: String?, name: String, masterPassword: String) {
+        client(gateway).request("vault.unlock", buildJsonObject {
+            profile?.let { put("profile", it) }
+            put("name", name)
+            put("password", masterPassword)
+        }, timeoutMs = UNLOCK_TIMEOUT_MS)
+    }
+
+    /** `vault.lock`: forgets [name]'s session, or every manager's with null. */
+    suspend fun lock(gateway: GatewayUrl, profile: String?, name: String?) {
+        client(gateway).request("vault.lock", buildJsonObject {
+            profile?.let { put("profile", it) }
+            name?.let { put("name", it) }
+        })
+    }
+
+    /**
+     * `vault.update`: changes a login in the gateway's own vault. Only what's given changes: a blank [password] keeps
+     * the stored one.
+     */
+    suspend fun update(gateway: GatewayUrl, profile: String?, id: String, label: String?, identifier: String?, password: String?) {
+        client(gateway).request("vault.update", buildJsonObject {
+            profile?.let { put("profile", it) }
+            put("id", id)
+            label?.let { put("label", it) }
+            val secret = buildJsonObject {
+                identifier?.let { put("identifier", it) }
+                password?.takeIf { it.isNotEmpty() }?.let { put("password", it) }
+            }
+            if (secret.isNotEmpty()) put("secret", secret)
+        })
+    }
+
     private fun client(gateway: GatewayUrl): JsonRpcClient =
         (connection.state.value as? ConnectionState.Connected)?.takeIf { it.gateway == gateway }?.client
             ?: throw RpcException(0, "Not connected to the gateway.")
@@ -117,6 +182,23 @@ class VaultApi(private val connection: GatewayConnection) {
         const val VAULT_ERROR = 5095
 
         private const val LIST_TIMEOUT_MS = 60_000L
+
+        /** A password manager's CLI can take a while to sign in. */
+        private const val UNLOCK_TIMEOUT_MS = 90_000L
+
+        /** The rows of a `vault.sources` answer; the gateway's own vault comes first. */
+        internal fun parseSources(reply: JsonElement?): List<VaultSource> =
+            (reply as? JsonObject)?.get("sources").asObjectList().mapNotNull { row ->
+                val name = row.string("name")?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                VaultSource(
+                    name = name,
+                    displayName = row.string("display_name")?.takeIf { it.isNotBlank() } ?: name,
+                    enabled = row.boolean("enabled") == true,
+                    needsUnlock = row.boolean("needs_unlock") == true,
+                    unlocked = row.boolean("unlocked") == true,
+                    installed = row.boolean("installed") != false,
+                )
+            }
 
         /** The logins in a `vault.list` answer; cards and addresses, and rows without an id, are left out. */
         internal fun parseLogins(reply: JsonElement?): List<VaultLogin> =

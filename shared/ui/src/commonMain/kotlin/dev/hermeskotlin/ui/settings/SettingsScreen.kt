@@ -130,6 +130,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import dev.hermeskotlin.ui.gateways.savedLabel
 import dev.hermeskotlin.ui.LanguagePageReturn
 import dev.hermeskotlin.ui.rememberLanguageChoice
+import com.composables.icons.lucide.History
 import com.composables.icons.lucide.Lightbulb
 import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.LogOut
@@ -223,6 +224,9 @@ import dev.hermeskotlin.ui.backup.turnedBackOn
 import dev.hermeskotlin.ui.bots.BotFaces
 import dev.hermeskotlin.ui.bots.BotAvatar
 import dev.hermeskotlin.ui.LocalAppVersion
+import dev.hermeskotlin.ui.admin.GatewayAdminOverlays
+import dev.hermeskotlin.ui.admin.GatewayAdminSettingsRows
+import dev.hermeskotlin.ui.admin.rememberGatewayAdminPages
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.hasVoice
 import dev.hermeskotlin.ui.windowControlsHeight
@@ -310,6 +314,7 @@ fun SettingsScreen(
     var creditsOpen by remember { mutableStateOf(false) }
     // Saveable (only the flag, never the form): rotation or night-mode keeps Saved logins open with the view model's form.
     var vaultOpen by rememberSaveable { mutableStateOf(false) }
+    val admin = rememberGatewayAdminPages()
     // Read again when the App icon page closes, so its row names the icon just applied.
     val appIcons = key(appIconOpen) { rememberAppIcons() }
     val language = rememberLanguageChoice()
@@ -323,10 +328,10 @@ fun SettingsScreen(
     val importBackup = rememberBackupFilePicker(onPicked = backup::openFile, onError = backup::openFailed)
     // Notifications anywhere asked for from a restore's summary: the same question its switch asks.
     var pushAsked by remember { mutableStateOf(false) }
-    PlatformBackHandler(enabled = !checkOpen && !phoneToolsOpen && !appIconOpen && !startInstructionOpen && !callTargetOpen && !languageOpen && !connectedDevicesOpen && !sidebarPagesOpen && !creditsOpen && !vaultOpen && !backupOpen, onBack = onBack)
+    PlatformBackHandler(enabled = !checkOpen && !phoneToolsOpen && !appIconOpen && !startInstructionOpen && !callTargetOpen && !languageOpen && !connectedDevicesOpen && !sidebarPagesOpen && !creditsOpen && !vaultOpen && !backupOpen && !admin.open, onBack = onBack)
     // A page opened over Settings takes the keyboard from the search, so nothing typed there lands in a hidden query.
     val focus = LocalFocusManager.current
-    val pageOver = phoneToolsOpen || appIconOpen || startInstructionOpen || callTargetOpen || languageOpen || connectedDevicesOpen || sidebarPagesOpen || creditsOpen || vaultOpen || backupOpen
+    val pageOver = phoneToolsOpen || appIconOpen || startInstructionOpen || callTargetOpen || languageOpen || connectedDevicesOpen || sidebarPagesOpen || creditsOpen || vaultOpen || backupOpen || admin.open
     LaunchedEffect(pageOver) { if (pageOver) focus.clearFocus() }
     // The desktop lists the sections beside the page; they say here where they start.
     val anchors = remember { mutableStateMapOf<String, Int>() }
@@ -366,6 +371,7 @@ fun SettingsScreen(
         onOpenSidebarPages = { sidebarPagesOpen = true },
         onOpenCredits = { creditsOpen = true },
         onOpenVault = { vaultOpen = true },
+        gatewayAdminRows = { GatewayAdminSettingsRows(admin) },
         suggestions = suggestions,
         onInstallSuggestions = viewModel::installSuggestions,
         onCheckSuggestions = viewModel::checkSuggestions,
@@ -397,6 +403,7 @@ fun SettingsScreen(
     if (languageOpen) LanguageScreen(onBack = { languageOpen = false })
     if (creditsOpen) CreditsScreen(onBack = { creditsOpen = false })
     if (vaultOpen) VaultScreen(gateway, profile, onBack = { vaultOpen = false }, onRegisterClose = onRegisterVaultClose)
+    GatewayAdminOverlays(admin, gateway, profile)
     BackupPages(
         backup,
         gatewayName = gateway.savedLabel(),
@@ -556,6 +563,8 @@ internal fun SettingsView(
     onOpenSidebarPages: () -> Unit = {},
     onOpenCredits: () -> Unit = {},
     onOpenVault: () -> Unit = {},
+    /** Gateway admin and the diagnostics log, under Account. */
+    gatewayAdminRows: @Composable () -> Unit = {},
     /** Where the Next Prompt plugin behind Suggested replies stands on the gateway. */
     suggestions: SuggestionsPlugin = SuggestionsPlugin.Checking,
     onInstallSuggestions: () -> Unit = {},
@@ -862,6 +871,14 @@ internal fun SettingsView(
                         Divider()
                         ActionRow(stringResource(Res.string.common_check_again), Lucide.RefreshCw, onClick = onCheckSuggestions)
                     }
+                    Divider()
+                    SwitchRow(
+                        title = stringResource(Res.string.gwadmin_prompt_history),
+                        detail = stringResource(Res.string.gwadmin_prompt_history_detail),
+                        checked = settings.promptHistory,
+                        onCheckedChange = { on -> onUpdate { it.copy(promptHistory = on) } },
+                        icon = Lucide.History,
+                    )
                 }
 
                 if (hasVoice) Section(stringResource(Res.string.settings_section_voice)) {
@@ -1159,6 +1176,8 @@ internal fun SettingsView(
                         icon = Lucide.KeyRound,
                         onClick = onOpenVault,
                     )
+                    Divider()
+                    gatewayAdminRows()
                     Divider()
                     ActionRow(stringResource(Res.string.common_check_connection), Lucide.Activity, onCheckConnection)
                     Divider()

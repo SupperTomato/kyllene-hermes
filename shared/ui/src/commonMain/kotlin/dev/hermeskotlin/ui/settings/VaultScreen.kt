@@ -1,5 +1,18 @@
 package dev.hermeskotlin.ui.settings
 
+import com.composables.icons.lucide.Pencil
+import com.composables.icons.lucide.LockOpen
+import com.composables.icons.lucide.Lock
+import dev.hermeskotlin.ui.admin.rememberAdminForm
+import dev.hermeskotlin.ui.admin.rememberAdminConfirm
+import dev.hermeskotlin.ui.admin.AdminItemRow
+import dev.hermeskotlin.ui.admin.AdminHint
+import dev.hermeskotlin.ui.admin.AdminConfirmDialog
+import dev.hermeskotlin.ui.admin.AdminFormDialog
+import dev.hermeskotlin.ui.admin.AdminForm
+import dev.hermeskotlin.ui.admin.AdminField
+import dev.hermeskotlin.ui.admin.AdminAsk
+import dev.hermeskotlin.core.vault.VaultSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -106,6 +119,10 @@ fun VaultScreen(
         onIdentifierType = viewModel::setIdentifierType,
         onSave = viewModel::save,
         onRemove = viewModel::remove,
+        onSetSource = viewModel::setSource,
+        onUnlock = viewModel::unlock,
+        onLock = viewModel::lock,
+        onEditLogin = viewModel::updateLogin,
     )
 }
 
@@ -121,8 +138,20 @@ internal fun VaultView(
     onIdentifierType: (LoginIdentifier) -> Unit = {},
     onSave: () -> Unit = {},
     onRemove: (VaultLogin) -> Unit = {},
+    onSetSource: (String, Boolean) -> Unit = { _, _ -> },
+    onUnlock: (String, String) -> Unit = { _, _ -> },
+    onLock: (String?) -> Unit = {},
+    onEditLogin: (VaultLogin, String, String, String) -> Unit = { _, _, _, _ -> },
 ) {
     var confirm by remember { mutableStateOf<VaultLogin?>(null) }
+    val forms = rememberAdminForm()
+    val asks = rememberAdminConfirm()
+    val editWords = VaultEditWords.current()
+    val sourceActions = VaultSourceActions(
+        onToggle = { source, on -> asks.ask(editWords.toggleAsk(source, on) { onSetSource(source.name, on) }) },
+        onUnlock = { source -> forms.open(editWords.unlockForm(source) { pw -> onUnlock(source.name, pw) }) },
+        onLock = { source -> onLock(source.name) },
+    )
     Box(
         Modifier
             .fillMaxSize()
@@ -146,7 +175,11 @@ internal fun VaultView(
             val logins = state.logins
             when {
                 state.adding -> LoginForm(state, form, onIdentifierType, onSave)
-                logins != null -> LoginList(state, logins, onAdd, onAskRemove = { confirm = it })
+                logins != null -> LoginList(
+                    state, logins, onAdd, onAskRemove = { confirm = it },
+                    onEdit = { login -> forms.open(editWords.editForm(login) { label, id, pw -> onEditLogin(login, label, id, pw) }) },
+                    sourceActions = sourceActions,
+                )
                 state.error != null -> EmptyState(Lucide.CloudOff, stringResource(Res.string.vault_load_failed), state.error, error = true) {
                     Button(stringResource(Res.string.vault_try_again), onClick = onRetry, variant = ButtonVariant.Secondary, leadingIcon = Lucide.RefreshCw, loading = state.loading)
                 }
@@ -155,10 +188,123 @@ internal fun VaultView(
         }
     }
     RemoveLoginDialog(confirm, onDismiss = { confirm = null }, onRemove = onRemove)
+    AdminFormDialog(forms.form, forms::dismiss)
+    AdminConfirmDialog(asks)
+}
+
+/** What the Password managers section can ask for. */
+internal class VaultSourceActions(
+    val onToggle: (VaultSource, Boolean) -> Unit,
+    val onUnlock: (VaultSource) -> Unit,
+    val onLock: (VaultSource) -> Unit,
+)
+
+/** The words the vault's forms and questions need, read in composition so they can be built in a click. */
+private class VaultEditWords(
+    val editTitle: String, val label: String, val account: String, val password: String, val passwordKeep: String, val save: String,
+    val unlockDetail: String, val masterPassword: String, val unlock: String,
+    val enableDetail: String, val disableDetail: String, val turnOn: String, val turnOff: String,
+    val unlockTitle: String, val sourceTitle: String,
+) {
+    fun editForm(login: VaultLogin, onSave: (String, String, String) -> Unit) = AdminForm(
+        title = editTitle,
+        message = null,
+        fields = listOf(
+            AdminField("label", label, initial = login.label),
+            AdminField("identifier", account, initial = login.identifier.orEmpty(), required = false),
+            AdminField("password", password, password = true, required = false, supporting = passwordKeep),
+        ),
+        confirm = save,
+    ) { v -> onSave(v["label"].orEmpty(), v["identifier"].orEmpty(), v["password"].orEmpty()) }
+
+    fun unlockForm(source: VaultSource, onUnlock: (String) -> Unit) = AdminForm(
+        title = unlockTitle.replace("%1\$s", source.displayName),
+        message = unlockDetail,
+        fields = listOf(AdminField("password", masterPassword, password = true)),
+        confirm = unlock,
+    ) { v -> onUnlock(v["password"].orEmpty()) }
+
+    fun toggleAsk(source: VaultSource, on: Boolean, run: () -> Unit) = AdminAsk(
+        title = sourceTitle.replace("%1\$s", source.displayName),
+        message = (if (on) enableDetail else disableDetail).replace("%1\$s", source.displayName),
+        confirm = if (on) turnOn else turnOff,
+        destructive = !on,
+        run = run,
+    )
+
+    companion object {
+        @Composable
+        fun current() = VaultEditWords(
+            editTitle = stringResource(Res.string.gwadmin_vault_edit),
+            label = stringResource(Res.string.gwadmin_field_name),
+            account = stringResource(Res.string.gwadmin_vault_account),
+            password = stringResource(Res.string.gwadmin_vault_new_password),
+            passwordKeep = stringResource(Res.string.gwadmin_memory_secret_keep),
+            save = stringResource(Res.string.app_save),
+            unlockDetail = stringResource(Res.string.gwadmin_vault_unlock_detail),
+            masterPassword = stringResource(Res.string.gwadmin_vault_master_password),
+            unlock = stringResource(Res.string.gwadmin_vault_unlock),
+            enableDetail = stringResource(Res.string.gwadmin_vault_source_on_detail),
+            disableDetail = stringResource(Res.string.gwadmin_vault_source_off_detail),
+            turnOn = stringResource(Res.string.common_turn_on),
+            turnOff = stringResource(Res.string.gwadmin_turn_off),
+            unlockTitle = stringResource(Res.string.gwadmin_vault_unlock_named),
+            sourceTitle = stringResource(Res.string.gwadmin_vault_source_use),
+        )
+    }
+}
+
+/** The password managers on the gateway's machine: whether the agent may use each, and unlocking it. */
+@Composable
+private fun SourcesSection(sources: List<VaultSource>, busy: String?, actions: VaultSourceActions) {
+    val managers = sources.filterNot { it.local }
+    if (managers.isEmpty()) return
+    Section(stringResource(Res.string.gwadmin_vault_sources)) {
+        AdminHint(stringResource(Res.string.gwadmin_vault_sources_intro))
+        managers.forEach { source ->
+            Divider()
+            AdminItemRow(
+                title = source.displayName,
+                icon = Lucide.KeyRound,
+                detail = stringResource(
+                    when {
+                        !source.installed -> Res.string.gwadmin_vault_not_installed
+                        !source.enabled -> Res.string.gwadmin_vault_off
+                        source.unlocked || !source.needsUnlock -> Res.string.gwadmin_vault_unlocked
+                        else -> Res.string.gwadmin_vault_locked
+                    },
+                ),
+            ) {
+                when {
+                    busy == source.name -> Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) { Spinner(Modifier.size(18.dp)) }
+                    source.enabled && source.needsUnlock && !source.unlocked ->
+                        IconButton(Lucide.LockOpen, contentDescription = stringResource(Res.string.gwadmin_vault_unlock_named, source.displayName), onClick = { actions.onUnlock(source) }, enabled = busy == null)
+                    source.enabled && source.unlocked ->
+                        IconButton(Lucide.Lock, contentDescription = stringResource(Res.string.gwadmin_vault_lock_named, source.displayName), onClick = { actions.onLock(source) }, enabled = busy == null)
+                }
+            }
+            if (source.installed) {
+                SwitchRow(
+                    stringResource(Res.string.gwadmin_vault_source_use, source.displayName),
+                    null,
+                    source.enabled,
+                    { on -> actions.onToggle(source, on) },
+                    enabled = busy == null,
+                )
+            }
+        }
+    }
 }
 
 @Composable
-private fun LoginList(state: VaultUiState, logins: List<VaultLogin>, onAdd: () -> Unit, onAskRemove: (VaultLogin) -> Unit) {
+private fun LoginList(
+    state: VaultUiState,
+    logins: List<VaultLogin>,
+    onAdd: () -> Unit,
+    onAskRemove: (VaultLogin) -> Unit,
+    onEdit: (VaultLogin) -> Unit = {},
+    sourceActions: VaultSourceActions? = null,
+) {
     Column(
         Modifier.fillMaxSize().verticalScrollWithBar().padding(start = 14.dp, end = 14.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(22.dp),
@@ -187,15 +333,17 @@ private fun LoginList(state: VaultUiState, logins: List<VaultLogin>, onAdd: () -
             }
             for (login in logins) {
                 Divider()
-                LoginRow(login, removing = login.id in state.removing, onRemove = { onAskRemove(login) })
+                LoginRow(login, removing = login.id in state.removing || state.sourceBusy == login.id, onRemove = { onAskRemove(login) }, onEdit = { onEdit(login) }.takeIf { sourceActions != null })
             }
         }
+        val sources = state.sources
+        if (sources != null && sourceActions != null) SourcesSection(sources, state.sourceBusy, sourceActions)
     }
 }
 
 /** One login: its name, then the account and site; a password manager's says where to change it instead of a Remove. */
 @Composable
-private fun LoginRow(login: VaultLogin, removing: Boolean, onRemove: () -> Unit) {
+private fun LoginRow(login: VaultLogin, removing: Boolean, onRemove: () -> Unit, onEdit: (() -> Unit)? = null) {
     val label = login.label.lines().joinToString(" ")
     Row(
         Modifier.fillMaxWidth().heightIn(min = PageRowHeight).padding(start = 14.dp, end = if (login.removable || removing) 4.dp else 14.dp, top = 8.dp, bottom = 8.dp),
@@ -221,7 +369,10 @@ private fun LoginRow(login: VaultLogin, removing: Boolean, onRemove: () -> Unit)
         }
         when {
             removing -> Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) { Spinner(Modifier.size(18.dp)) }
-            login.removable -> IconButton(Lucide.Trash2, contentDescription = stringResource(Res.string.vault_remove, label), onClick = onRemove)
+            login.removable -> Row {
+                if (onEdit != null) IconButton(Lucide.Pencil, contentDescription = stringResource(Res.string.gwadmin_vault_edit_named, label), onClick = onEdit)
+                IconButton(Lucide.Trash2, contentDescription = stringResource(Res.string.vault_remove, label), onClick = onRemove)
+            }
         }
     }
 }

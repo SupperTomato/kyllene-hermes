@@ -956,7 +956,7 @@ internal fun ChatView(
 ) {
     val composerFocus = remember { FocusRequester() }
     var focusComment by remember { mutableStateOf<Long?>(null) }
-    val composerShown = state.inputRequests.isEmpty() && voiceChat.phase == VoicePhase.Off
+    val composerShown = !state.needsAnswer && voiceChat.phase == VoicePhase.Off
     val commentHost = remember(comments, actions, composerShown) {
         if (!composerShown) return@remember null
         object : CommentHost {
@@ -1010,6 +1010,8 @@ internal fun ChatView(
                         runtimeId = state.runtimeSessionId.takeIf { connected },
                         load = loadSubagentTranscript,
                         onStop = actions::stopSubagent,
+                        onSteer = actions::steerSubagent,
+                        onTail = actions::tailSubagent,
                         onDismiss = ::closeSubagents,
                         desktop = isDesktop,
                         modifier = Modifier.fillMaxSize(),
@@ -1553,7 +1555,7 @@ internal fun ChatView(
                     )
                 }
                 // The pet sits on the composer's top edge, over the conversation rather than in the dock's height.
-                if (sprite != null && LocalAppSettings.current.showPet && state.inputRequests.isEmpty()) {
+                if (sprite != null && LocalAppSettings.current.showPet && !state.needsAnswer) {
                     PetView(
                         sprite = sprite,
                         state = rememberPetState(state),
@@ -1772,7 +1774,15 @@ private fun ColumnScope.Dock(
         if (state.inputRequests.isNotEmpty()) {
             // The task's Stop is on the live task card above.
             InputRequestPanel(state.inputRequests, connected, onAnswer = actions::answer, onStop = null)
-        } else if (voiceChat.phase != VoicePhase.Off) {
+        } else if (!state.connectionRequest?.installs.isNullOrEmpty()) {
+            // Measure the composer first when a tall, read-only card shares a short screen.
+            Box(Modifier.weight(1f, fill = false)) {
+                key(actions, state.runtimeSessionId) {
+                    ConnectionPanel(requireNotNull(state.connectionRequest), connected && state.runtimeSessionId != null, actions::answerConnection)
+                }
+            }
+        }
+        if (!state.needsAnswer && voiceChat.phase != VoicePhase.Off) {
             // Full screen, the voice screen has these; the panel would only animate unseen beneath it.
             if (!voiceFull) {
                 VoicePanel(
@@ -1785,7 +1795,7 @@ private fun ColumnScope.Dock(
                     onSendNow = actions::sendVoiceNow,
                 )
             }
-        } else {
+        } else if (composerShown) {
             Column(Modifier.onSizeChanged { onReferenceListsHeight(it.height) }) {
                 AnimatedVisibility(visible = mentions.isNotEmpty() && suggestions.isEmpty() && !listsAway, enter = fadeIn(), exit = fadeOut()) {
                     var shown by remember { mutableStateOf(mentions) }
@@ -1925,11 +1935,16 @@ internal data class ChatStatusPick(val text: Words, val tone: StatusTone)
 internal fun chatStatus(state: ChatState, connected: Boolean, connectionLabel: String, place: String?): BarStatus =
     chatStatusPick(state, connected, connectionLabel, place).let { BarStatus(it.text.text(), it.tone) }
 
+private val ChatState.needsAnswer: Boolean
+    get() = inputRequests.isNotEmpty() || connectionRequest?.let { request ->
+        request.sending == null && request.installs.any { it.actionable }
+    } == true
+
 /** [chatStatus]'s choice. */
 internal fun chatStatusPick(state: ChatState, connected: Boolean, connectionLabel: String, place: String?): ChatStatusPick = when {
     !connected -> ChatStatusPick(Words.Said(connectionLabel), StatusTone.Trouble)
     state.attachment is Attachment.Attaching -> ChatStatusPick(Words.Of(Res.string.chat_screen_opening), StatusTone.Busy)
-    state.inputRequests.isNotEmpty() -> ChatStatusPick(Words.Of(Res.string.chat_status_needs_answer), StatusTone.Waiting)
+    state.needsAnswer -> ChatStatusPick(Words.Of(Res.string.chat_status_needs_answer), StatusTone.Waiting)
     state.running -> {
         // Once every step is done the agent is wrapping up, not on a step.
         val plan = state.livePlan()
@@ -4044,6 +4059,7 @@ private fun SlashSuggestions(
     onMark: ((Int) -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+    val historyWord = stringResource(Res.string.gwadmin_prompt_history_group)
     val list = rememberLazyListState()
     // The marked row kept in sight as Up and Down move past the list's edge; a group's heading counts as an item.
     LaunchedEffect(marked, suggestions) {
@@ -4079,7 +4095,7 @@ private fun SlashSuggestions(
             if (group != null && group != suggestions.getOrNull(index - 1)?.group) {
                 item(key = "group-$index-$group") {
                     Text(
-                        group.uppercase(),
+                        (if (group == PROMPT_HISTORY_GROUP) historyWord else group).uppercase(),
                         style = Theme[typography][caption].copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.06.em),
                         color = Theme[colors][textTertiary],
                         modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = if (index == 0) 4.dp else 10.dp, bottom = 2.dp),
@@ -4390,7 +4406,7 @@ internal data class LiveStep(val title: Words, val detail: String? = null, val t
 
 /** [currentAction] in its two parts, for the live task card. */
 internal fun currentStep(state: ChatState): LiveStep {
-    if (state.inputRequests.isNotEmpty()) return LiveStep(Words.Of(Res.string.chat_screen_waiting))
+    if (state.needsAnswer) return LiveStep(Words.Of(Res.string.chat_screen_waiting))
     state.runningTool()?.let { tool ->
         if (tool.name == "delegate_task") {
             // The same rows the delegation's cards show, tasks not started yet included.

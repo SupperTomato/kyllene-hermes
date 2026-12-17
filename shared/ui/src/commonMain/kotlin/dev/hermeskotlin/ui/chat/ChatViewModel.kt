@@ -24,6 +24,7 @@ import dev.hermeskotlin.core.chat.ComposeDraft
 import dev.hermeskotlin.core.chat.ControlAction
 import dev.hermeskotlin.core.chat.DraftStart
 import dev.hermeskotlin.core.chat.DraftStore
+import dev.hermeskotlin.core.chat.ConnectionRequest
 import dev.hermeskotlin.core.chat.InputRequest
 import dev.hermeskotlin.core.chat.SessionControl
 import dev.hermeskotlin.core.chat.TodoList
@@ -270,6 +271,8 @@ class ChatViewModel(
     magpie: MagpieApi? = null,
     /** Where the chat's audio and video play from; without it they keep their file card. */
     private val mediaSources: MediaSources? = null,
+    /** The gateway's prompt history, for the composer's suggestions when Settings turns them on; none without it. */
+    private val promptHistory: dev.hermeskotlin.core.admin.PromptHistoryApi? = null,
 ) : ViewModel(), ChatActions {
 
     /** Dictation, voice chat and Read aloud for the open chat. */
@@ -538,10 +541,16 @@ class ChatViewModel(
 
     /** Rows for the `/` list above the composer; empty hides it. */
     val suggestions: StateFlow<List<SlashSuggestion>> = snapshotFlow { composer.text.toString() }
-        .map { it.takeIf(::isSlashQuery) }
+        .map { text -> text.takeIf(::isSlashQuery) ?: text.takeIf(::isHistoryQuery)?.let { HISTORY_MARK + it } }
         .distinctUntilChanged()
         .debounce { if (it == null || it == "/") 0 else COMPLETION_DEBOUNCE_MS }
-        .mapLatest { query -> query?.let { completions(it) }.orEmpty() }
+        .mapLatest { query ->
+            when {
+                query == null -> emptyList()
+                query.startsWith(HISTORY_MARK) -> historySuggestions(query.removePrefix(HISTORY_MARK))
+                else -> completions(query)
+            }
+        }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     init {
@@ -1188,6 +1197,30 @@ class ChatViewModel(
 
     override fun dismissSuggestedReply() = nextPrompt.dismiss()
 
+    /** Prompt history is suggested for a one-line prompt of a few characters, when Settings turns it on. */
+    private fun isHistoryQuery(text: String): Boolean =
+        promptHistory != null && settings.settings.value?.promptHistory == true && '\n' !in text && text.trim().length >= 3
+
+    /** The gateway's history, read once per gateway and profile; a gateway without it suggests nothing. */
+    private var historyCache: Pair<String, List<String>>? = null
+
+    private suspend fun historySuggestions(typed: String): List<SlashSuggestion> {
+        val api = promptHistory ?: return emptyList()
+        val gateway = (connection.state.value as? ConnectionState.Connected)?.gateway ?: return emptyList()
+        val profile = target?.profile
+        val key = "$gateway|$profile"
+        val entries = historyCache?.takeIf { it.first == key }?.second ?: try {
+            api.list(gateway, profile)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            emptyList()
+        }.also { historyCache = key to it }
+        return dev.hermeskotlin.core.admin.PromptHistoryApi.suggestions(entries, typed).map {
+            SlashSuggestion(text = it, label = it.lineSequence().first().take(80), kind = SlashKind.Option, group = PROMPT_HISTORY_GROUP)
+        }
+    }
+
     private fun isSlashQuery(text: String): Boolean = '\n' !in text && SlashCommand.looksLikeCommand(text) || text == "/"
 
     private suspend fun completions(query: String): List<SlashSuggestion> = try {
@@ -1682,6 +1715,17 @@ class ChatViewModel(
         viewModelScope.launch { chat.stopSubagent(subagentId) }
     }
 
+    override suspend fun steerSubagent(subagentId: String, text: String): Boolean =
+        session.value?.steerSubagent(subagentId, text) ?: false
+
+    override suspend fun tailSubagent(subagentId: String): dev.hermeskotlin.core.admin.SubagentTail? =
+        session.value?.tailSubagent(subagentId)
+
+    override fun answerConnection(request: ConnectionRequest, name: String?, allow: Boolean, values: Map<String, String>) {
+        val chat = session.value ?: return
+        viewModelScope.launch { chat.answerConnection(request, name, allow, values) }
+    }
+
     override fun answer(request: InputRequest, result: JsonObject) {
         val chat = session.value ?: return
         viewModelScope.launch { chat.answer(request, result) }
@@ -1881,3 +1925,9 @@ internal fun fileError(result: ApiResult<*>, whole: Boolean = false): FileProble
     is ApiResult.Unavailable -> FileProblem.Unreachable
     else -> FileProblem.CouldNotOpen
 }
+
+/** Marks a composer query as one for the prompt history, apart from a slash query. */
+private const val HISTORY_MARK = "\u0000"
+
+/** The group the composer's prompt-history suggestions show under; the list names it in the user's language. */
+internal const val PROMPT_HISTORY_GROUP = "\u0000prompt-history"
