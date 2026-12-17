@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -286,8 +288,9 @@ fun MagpieStatGrid(stats: List<MagpieStat>, modifier: Modifier = Modifier, minTi
         val perRow = (maxWidth / minTileWidth).toInt().coerceIn(2, 4).coerceAtMost(stats.size.coerceAtLeast(2))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             stats.chunked(perRow).forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { MagpieStatTile(it, Modifier.weight(1f)) }
+                // Tiles in a row end level, however their captions wrap.
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { MagpieStatTile(it, Modifier.weight(1f).fillMaxHeight()) }
                     repeat(perRow - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
@@ -361,7 +364,8 @@ fun MagpieDot(tone: MagpieTone, modifier: Modifier = Modifier, size: Dp = 8.dp) 
 @Composable
 fun MagpieMeter(fraction: Double?, modifier: Modifier = Modifier, tone: MagpieTone = magpieUsedTone(fraction), height: Dp = 6.dp) {
     val filled = (fraction ?: 0.0).coerceIn(0.0, 1.0).toFloat()
-    val track = Theme[colors][well]
+    // The hairline colour, which stays visible on a dark surface.
+    val track = Theme[colors][stroke]
     val fill = tone.color()
     Canvas(modifier.fillMaxWidth().height(height)) {
         val radius = CornerRadius(size.height / 2, size.height / 2)
