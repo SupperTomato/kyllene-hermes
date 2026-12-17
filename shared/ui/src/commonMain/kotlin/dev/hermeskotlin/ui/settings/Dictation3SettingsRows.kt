@@ -63,4 +63,6 @@ internal fun Dictation3SettingsRows(settings: AppSettings, onUpdate: ((AppSettin
     }
     // Notes captured now, put together into one prompt later (Dictation3NotesInbox.kt).
     Dictation3NotesRow(gatewayUrl)
+    // Dictations kept with their audio to play back and correct (Dictation3Review.kt).
+    Dictation3ReviewRows(settings, onUpdate)
 }

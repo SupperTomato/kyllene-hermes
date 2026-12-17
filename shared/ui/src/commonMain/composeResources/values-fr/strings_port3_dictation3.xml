@@ -48,4 +48,45 @@
     <string name="dict3_oneway_off">Envoyé comme un message normal</string>
     <string name="dict3_oneway_setting">Notes vocales à sens unique</string>
     <string name="dict3_oneway_setting_detail">Un message parlé indique à l’agent que vous ne pouvez pas répondre aux questions : il fait ce qui est réversible avec des choix raisonnables, note l’irréversible comme tâche pour plus tard et répond brièvement. Ses approbations sont refusées et les questions passées. Une puce le désactive pour un message.</string>
+    <string name="dict3_notes_title">Boîte à notes</string>
+    <string name="dict3_notes_detail">Notes dictées ou tapées, gardées sur cet appareil, à réunir plus tard en un seul prompt</string>
+    <plurals name="dict3_notes_count">
+        <item quantity="one">%1$d note sur cet appareil</item>
+        <item quantity="other">%1$d notes sur cet appareil</item>
+    </plurals>
+    <plurals name="dict3_notes_add_to_prompt">
+        <item quantity="one">Ajouter %1$d au prompt</item>
+        <item quantity="other">Ajouter %1$d au prompt</item>
+    </plurals>
+    <string name="dict3_notes_empty">Pas encore de notes. Écrivez-en une ci-dessus, ou enregistrez-en une à transcrire plus tard.</string>
+    <string name="dict3_notes_write">Écrire une note…</string>
+    <string name="dict3_notes_add">Ajouter la note</string>
+    <string name="dict3_notes_record">Enregistrer une note</string>
+    <string name="dict3_notes_stop_recording">Arrêter · %1$s</string>
+    <string name="dict3_notes_pending">Enregistrement vocal : pas encore transcrit</string>
+    <string name="dict3_notes_write_down">Transcrire</string>
+    <string name="dict3_notes_delete">Supprimer</string>
+    <string name="dict3_notes_delete_selected">Supprimer la sélection</string>
+    <string name="dict3_prompts_saved">Prompts enregistrés</string>
+    <string name="dict3_builder_title">Composeur de prompt</string>
+    <string name="dict3_builder_open">Composeur de prompt</string>
+    <string name="dict3_builder_placeholder">Choisissez des notes, ou écrivez le prompt ici</string>
+    <string name="dict3_builder_preview">Aperçu</string>
+    <string name="dict3_builder_edit">Modifier</string>
+    <string name="dict3_builder_save">Enregistrer</string>
+    <string name="dict3_builder_run">Ouvrir dans une nouvelle discussion</string>
+    <string name="dict3_review_keep">Garder les dictées à revoir</string>
+    <string name="dict3_review_keep_detail">Les dictées de la passerelle sont gardées avec leur enregistrement sur cet appareil pendant 7 jours, à réécouter et corriger. Les corrections enrichissent les mots appris. Rien n’est envoyé.</string>
+    <string name="dict3_review_title">Revoir les dictées</string>
+    <string name="dict3_review_none">Aucune pour l’instant</string>
+    <plurals name="dict3_review_count">
+        <item quantity="one">%1$d dictée des 7 derniers jours</item>
+        <item quantity="other">%1$d dictées des 7 derniers jours</item>
+    </plurals>
+    <string name="dict3_review_empty">Les dictées transcrites par la passerelle apparaissent ici avec leur enregistrement.</string>
+    <string name="dict3_review_play">Écouter l’enregistrement</string>
+    <string name="dict3_review_fix">Corriger</string>
+    <string name="dict3_review_save">Enregistrer la correction</string>
+    <string name="dict3_review_clear">Tout supprimer</string>
+    <string name="dict3_review_clear_detail">Toutes les dictées gardées et leurs enregistrements sont supprimés de cet appareil.</string>
 </resources>

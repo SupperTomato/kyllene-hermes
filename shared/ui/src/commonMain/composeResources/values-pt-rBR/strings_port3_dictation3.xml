@@ -48,4 +48,45 @@
     <string name="dict3_oneway_off">Enviada como mensagem normal</string>
     <string name="dict3_oneway_setting">Recados de voz só de ida</string>
     <string name="dict3_oneway_setting_detail">Uma mensagem falada avisa o agente que você não pode responder perguntas: ele faz o que pode ser desfeito com padrões sensatos, anota o que não pode como tarefa para depois e responde curto. Aprovações são negadas e perguntas puladas. Um chip desliga para uma mensagem.</string>
+    <string name="dict3_notes_title">Caixa de notas</string>
+    <string name="dict3_notes_detail">Notas faladas e digitadas, guardadas neste dispositivo, para juntar depois num único prompt</string>
+    <plurals name="dict3_notes_count">
+        <item quantity="one">%1$d nota neste dispositivo</item>
+        <item quantity="other">%1$d notas neste dispositivo</item>
+    </plurals>
+    <plurals name="dict3_notes_add_to_prompt">
+        <item quantity="one">Adicionar %1$d ao prompt</item>
+        <item quantity="other">Adicionar %1$d ao prompt</item>
+    </plurals>
+    <string name="dict3_notes_empty">Ainda não há notas. Escreva uma acima ou grave uma para transcrever depois.</string>
+    <string name="dict3_notes_write">Escreva uma nota…</string>
+    <string name="dict3_notes_add">Adicionar nota</string>
+    <string name="dict3_notes_record">Gravar uma nota</string>
+    <string name="dict3_notes_stop_recording">Parar · %1$s</string>
+    <string name="dict3_notes_pending">Gravação de voz: ainda não transcrita</string>
+    <string name="dict3_notes_write_down">Transcrever</string>
+    <string name="dict3_notes_delete">Excluir</string>
+    <string name="dict3_notes_delete_selected">Excluir seleção</string>
+    <string name="dict3_prompts_saved">Prompts salvos</string>
+    <string name="dict3_builder_title">Montador de prompt</string>
+    <string name="dict3_builder_open">Montador de prompt</string>
+    <string name="dict3_builder_placeholder">Escolha notas ou escreva o prompt aqui</string>
+    <string name="dict3_builder_preview">Prévia</string>
+    <string name="dict3_builder_edit">Editar</string>
+    <string name="dict3_builder_save">Salvar</string>
+    <string name="dict3_builder_run">Abrir em nova conversa</string>
+    <string name="dict3_review_keep">Guardar ditados para revisar</string>
+    <string name="dict3_review_keep_detail">Os ditados do gateway ficam com a gravação neste dispositivo por 7 dias, para ouvir e corrigir. As correções ensinam as palavras aprendidas. Nada é enviado.</string>
+    <string name="dict3_review_title">Revisar ditados</string>
+    <string name="dict3_review_none">Nenhum ainda</string>
+    <plurals name="dict3_review_count">
+        <item quantity="one">%1$d ditado dos últimos 7 dias</item>
+        <item quantity="other">%1$d ditados dos últimos 7 dias</item>
+    </plurals>
+    <string name="dict3_review_empty">Os ditados transcritos pelo gateway aparecem aqui com a gravação.</string>
+    <string name="dict3_review_play">Ouvir gravação</string>
+    <string name="dict3_review_fix">Corrigir</string>
+    <string name="dict3_review_save">Salvar correção</string>
+    <string name="dict3_review_clear">Excluir tudo</string>
+    <string name="dict3_review_clear_detail">Todos os ditados guardados e suas gravações são excluídos deste dispositivo.</string>
 </resources>

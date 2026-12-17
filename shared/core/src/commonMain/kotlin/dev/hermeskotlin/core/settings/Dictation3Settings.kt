@@ -35,4 +35,6 @@ data class Dictation3Settings(
      * nobody will answer follow-up questions, and the turn's approvals are denied and questions skipped for the person.
      */
     val oneWay: Boolean = false,
+    /** Gateway dictations are kept with their recordings on the device for seven days, to play back and correct. */
+    val keepForReview: Boolean = false,
 )

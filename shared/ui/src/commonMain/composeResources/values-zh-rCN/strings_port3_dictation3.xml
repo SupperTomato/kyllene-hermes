@@ -48,4 +48,42 @@
     <string name="dict3_oneway_off">作为普通消息发送</string>
     <string name="dict3_oneway_setting">单向语音便条</string>
     <string name="dict3_oneway_setting_detail">语音消息会告诉智能体你无法回答追问：可撤销的事按合理默认直接做，不可撤销的记成待办留待以后，回复保持简短。该轮的审批一律拒绝、提问一律跳过。可用标签对单条消息关闭。</string>
+    <string name="dict3_notes_title">笔记收件箱</string>
+    <string name="dict3_notes_detail">保存在此设备上的语音和文字笔记，稍后可合并成一个提示词</string>
+    <plurals name="dict3_notes_count">
+        <item quantity="other">此设备上有 %1$d 条笔记</item>
+    </plurals>
+    <plurals name="dict3_notes_add_to_prompt">
+        <item quantity="other">将 %1$d 条加入提示词</item>
+    </plurals>
+    <string name="dict3_notes_empty">还没有笔记。在上方写一条，或录一条稍后再转写。</string>
+    <string name="dict3_notes_write">写一条笔记…</string>
+    <string name="dict3_notes_add">添加笔记</string>
+    <string name="dict3_notes_record">录制笔记</string>
+    <string name="dict3_notes_stop_recording">停止 · %1$s</string>
+    <string name="dict3_notes_pending">录音：尚未转写</string>
+    <string name="dict3_notes_write_down">转写</string>
+    <string name="dict3_notes_delete">删除</string>
+    <string name="dict3_notes_delete_selected">删除所选</string>
+    <string name="dict3_prompts_saved">已保存的提示词</string>
+    <string name="dict3_builder_title">提示词编辑器</string>
+    <string name="dict3_builder_open">提示词编辑器</string>
+    <string name="dict3_builder_placeholder">选择要加入的笔记，或在此编写提示词</string>
+    <string name="dict3_builder_preview">预览</string>
+    <string name="dict3_builder_edit">编辑</string>
+    <string name="dict3_builder_save">保存</string>
+    <string name="dict3_builder_run">在新对话中打开</string>
+    <string name="dict3_review_keep">保留听写以便复查</string>
+    <string name="dict3_review_keep_detail">网关听写会连同录音在此设备上保留 7 天，方便回放和更正。更正会用于学习词汇。不会上传任何内容。</string>
+    <string name="dict3_review_title">复查听写</string>
+    <string name="dict3_review_none">暂无保留</string>
+    <plurals name="dict3_review_count">
+        <item quantity="other">最近 7 天的 %1$d 条听写</item>
+    </plurals>
+    <string name="dict3_review_empty">网关转写的听写会连同录音显示在这里。</string>
+    <string name="dict3_review_play">播放录音</string>
+    <string name="dict3_review_fix">更正</string>
+    <string name="dict3_review_save">保存更正</string>
+    <string name="dict3_review_clear">全部删除</string>
+    <string name="dict3_review_clear_detail">所有保留的听写及录音都将从此设备删除。</string>
 </resources>

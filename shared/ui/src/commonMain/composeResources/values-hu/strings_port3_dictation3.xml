@@ -48,4 +48,45 @@
     <string name="dict3_oneway_off">Normál üzenetként megy el</string>
     <string name="dict3_oneway_setting">Egyirányú hangjegyzetek</string>
     <string name="dict3_oneway_setting_detail">A kimondott üzenet jelzi az ügynöknek, hogy nem tudsz visszakérdezésre válaszolni: a visszavonhatót észszerű alapértékekkel elvégzi, a visszavonhatatlant feladatként feljegyzi későbbre, és röviden válaszol. A jóváhagyásokat elutasítja, a kérdéseket kihagyja. Egy címke egy üzenetre kikapcsolja.</string>
+    <string name="dict3_notes_title">Jegyzetek</string>
+    <string name="dict3_notes_detail">Kimondott és begépelt jegyzetek ezen az eszközön, hogy később egy promptba fűzd őket</string>
+    <plurals name="dict3_notes_count">
+        <item quantity="one">%1$d jegyzet ezen az eszközön</item>
+        <item quantity="other">%1$d jegyzet ezen az eszközön</item>
+    </plurals>
+    <plurals name="dict3_notes_add_to_prompt">
+        <item quantity="one">%1$d hozzáadása a prompthoz</item>
+        <item quantity="other">%1$d hozzáadása a prompthoz</item>
+    </plurals>
+    <string name="dict3_notes_empty">Még nincs jegyzet. Írj egyet fent, vagy vegyél fel egyet, és később leírod.</string>
+    <string name="dict3_notes_write">Írj egy jegyzetet…</string>
+    <string name="dict3_notes_add">Jegyzet hozzáadása</string>
+    <string name="dict3_notes_record">Jegyzet felvétele</string>
+    <string name="dict3_notes_stop_recording">Leállítás · %1$s</string>
+    <string name="dict3_notes_pending">Hangfelvétel: még nincs leírva</string>
+    <string name="dict3_notes_write_down">Leírás</string>
+    <string name="dict3_notes_delete">Törlés</string>
+    <string name="dict3_notes_delete_selected">Kijelöltek törlése</string>
+    <string name="dict3_prompts_saved">Mentett promptok</string>
+    <string name="dict3_builder_title">Promptszerkesztő</string>
+    <string name="dict3_builder_open">Promptszerkesztő</string>
+    <string name="dict3_builder_placeholder">Válassz jegyzeteket, vagy írd ide a promptot</string>
+    <string name="dict3_builder_preview">Előnézet</string>
+    <string name="dict3_builder_edit">Szerkesztés</string>
+    <string name="dict3_builder_save">Mentés</string>
+    <string name="dict3_builder_run">Megnyitás új csevegésben</string>
+    <string name="dict3_review_keep">Diktálások megőrzése átnézéshez</string>
+    <string name="dict3_review_keep_detail">Az átjárós diktálások felvételükkel együtt 7 napig ezen az eszközön maradnak, hogy meghallgathasd és javíthasd őket. A javításokból tanul a szótár. Semmi nem töltődik fel.</string>
+    <string name="dict3_review_title">Diktálások átnézése</string>
+    <string name="dict3_review_none">Még nincs megőrzött</string>
+    <plurals name="dict3_review_count">
+        <item quantity="one">%1$d diktálás az elmúlt 7 napból</item>
+        <item quantity="other">%1$d diktálás az elmúlt 7 napból</item>
+    </plurals>
+    <string name="dict3_review_empty">Az átjáró által leírt diktálások itt jelennek meg a felvételükkel.</string>
+    <string name="dict3_review_play">Felvétel lejátszása</string>
+    <string name="dict3_review_fix">Javítás</string>
+    <string name="dict3_review_save">Javítás mentése</string>
+    <string name="dict3_review_clear">Összes törlése</string>
+    <string name="dict3_review_clear_detail">Minden megőrzött diktálás és felvétele törlődik erről az eszközről.</string>
 </resources>

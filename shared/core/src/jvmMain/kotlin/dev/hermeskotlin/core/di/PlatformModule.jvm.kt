@@ -57,6 +57,10 @@ actual val platformModule: Module = module {
     single { dev.hermeskotlin.core.settings.AppMarkStore(FileBlobFile(File(appDataDir, "app-mark.png")), get()) }
     // Gateway dictations' recordings, kept until they're written down (Retry and Delete over the composer).
     single { dev.hermeskotlin.core.voice.DictationClips(dev.hermeskotlin.core.voice.DictationClipStore({ FileBlobFile(File(File(appDataDir, "dictation-clips"), "$it.wav")) }, get())) }
+    // Round 3's notes inbox, each recording in a file of its own; on the device only.
+    single { dev.hermeskotlin.core.voice.VoiceNotesInbox({ FileBlobFile(File(File(appDataDir, "voice-notes"), "$it.wav")) }, get()) }
+    // Dictations kept to review with their recordings (Settings › Voice, off); on the device only.
+    single { dev.hermeskotlin.core.voice.DictationReviewStore({ FileBlobFile(File(File(appDataDir, "dictation-review"), "$it.wav")) }, get()) }
     // The voice message being recorded in parts, kept until it's sent or discarded.
     single { dev.hermeskotlin.core.voice.VoiceDraftStore(FileBlobFile(File(appDataDir, "voice-draft.pcm")), get()) }
     // Native recording and playback are Linux and Windows backends; live calls remain separate.

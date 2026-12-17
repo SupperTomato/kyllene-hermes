@@ -48,4 +48,45 @@
     <string name="dict3_oneway_off">Als normale Nachricht gesendet</string>
     <string name="dict3_oneway_setting">Einseitige Sprachnotizen</string>
     <string name="dict3_oneway_setting_detail">Eine gesprochene Nachricht sagt dem Agenten, dass du keine Rückfragen beantworten kannst: Er erledigt Umkehrbares mit sinnvollen Vorgaben, notiert Unumkehrbares als Aufgabe für später und antwortet kurz. Freigaben werden abgelehnt, Fragen übersprungen. Ein Chip schaltet es für eine Nachricht ab.</string>
+    <string name="dict3_notes_title">Notizen-Eingang</string>
+    <string name="dict3_notes_detail">Gesprochene und getippte Notizen, auf diesem Gerät gespeichert, um sie später zu einem Prompt zusammenzufügen</string>
+    <plurals name="dict3_notes_count">
+        <item quantity="one">%1$d Notiz auf diesem Gerät</item>
+        <item quantity="other">%1$d Notizen auf diesem Gerät</item>
+    </plurals>
+    <plurals name="dict3_notes_add_to_prompt">
+        <item quantity="one">%1$d zum Prompt hinzufügen</item>
+        <item quantity="other">%1$d zum Prompt hinzufügen</item>
+    </plurals>
+    <string name="dict3_notes_empty">Noch keine Notizen. Schreib oben eine oder nimm eine auf, um sie später aufzuschreiben.</string>
+    <string name="dict3_notes_write">Notiz schreiben…</string>
+    <string name="dict3_notes_add">Notiz hinzufügen</string>
+    <string name="dict3_notes_record">Notiz aufnehmen</string>
+    <string name="dict3_notes_stop_recording">Stopp · %1$s</string>
+    <string name="dict3_notes_pending">Sprachaufnahme: Worte noch nicht aufgeschrieben</string>
+    <string name="dict3_notes_write_down">Aufschreiben</string>
+    <string name="dict3_notes_delete">Löschen</string>
+    <string name="dict3_notes_delete_selected">Auswahl löschen</string>
+    <string name="dict3_prompts_saved">Gespeicherte Prompts</string>
+    <string name="dict3_builder_title">Prompt-Baukasten</string>
+    <string name="dict3_builder_open">Prompt-Baukasten</string>
+    <string name="dict3_builder_placeholder">Notizen auswählen oder den Prompt hier schreiben</string>
+    <string name="dict3_builder_preview">Vorschau</string>
+    <string name="dict3_builder_edit">Bearbeiten</string>
+    <string name="dict3_builder_save">Speichern</string>
+    <string name="dict3_builder_run">In neuem Chat öffnen</string>
+    <string name="dict3_review_keep">Diktate zum Überprüfen behalten</string>
+    <string name="dict3_review_keep_detail">Gateway-Diktate werden mit ihren Aufnahmen 7 Tage auf diesem Gerät behalten, zum Anhören und Korrigieren. Korrekturen lehren die gelernten Wörter. Nichts wird hochgeladen.</string>
+    <string name="dict3_review_title">Diktate überprüfen</string>
+    <string name="dict3_review_none">Noch keine behalten</string>
+    <plurals name="dict3_review_count">
+        <item quantity="one">%1$d Diktat der letzten 7 Tage</item>
+        <item quantity="other">%1$d Diktate der letzten 7 Tage</item>
+    </plurals>
+    <string name="dict3_review_empty">Vom Gateway aufgeschriebene Diktate erscheinen hier mit ihren Aufnahmen.</string>
+    <string name="dict3_review_play">Aufnahme abspielen</string>
+    <string name="dict3_review_fix">Korrigieren</string>
+    <string name="dict3_review_save">Korrektur speichern</string>
+    <string name="dict3_review_clear">Alle löschen</string>
+    <string name="dict3_review_clear_detail">Alle behaltenen Diktate und ihre Aufnahmen werden von diesem Gerät gelöscht.</string>
 </resources>
