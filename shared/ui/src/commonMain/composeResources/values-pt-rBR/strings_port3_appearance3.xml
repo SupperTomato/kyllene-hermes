@@ -83,4 +83,11 @@
     <string name="a3_preview_bubble">Valeu!</string>
     <string name="a3_preview_button">Enviar</string>
     <string name="a3_preview_error">Falhou</string>
+    <string name="a3_hc">Alto contraste</string>
+    <string name="a3_hc_detail">Texto a 7:1 ou mais sobre qualquer fundo e contornos nítidos (WCAG AAA): para sol forte na tela externa e para quem precisar. Tem prioridade sobre as outras cores.</string>
+    <string name="a3_hc_none">Não</string>
+    <string name="a3_hc_obsidian">Obsidiana</string>
+    <string name="a3_hc_cobalt">Cobalto</string>
+    <string name="a3_hc_amber">Âmbar</string>
+    <string name="a3_hc_emerald">Esmeralda</string>
 </resources>

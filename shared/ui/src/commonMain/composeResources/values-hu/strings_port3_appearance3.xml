@@ -83,4 +83,11 @@
     <string name="a3_preview_bubble">Köszi!</string>
     <string name="a3_preview_button">Küldés</string>
     <string name="a3_preview_error">Sikertelen</string>
+    <string name="a3_hc">Magas kontraszt</string>
+    <string name="a3_hc_detail">Legalább 7:1 kontrasztú szöveg minden háttéren és jól látható körvonalak (WCAG AAA): erős napfényhez a külső kijelzőn, és bárkinek, akinek kell. Felülírja a többi színt.</string>
+    <string name="a3_hc_none">Ki</string>
+    <string name="a3_hc_obsidian">Obszidián</string>
+    <string name="a3_hc_cobalt">Kobalt</string>
+    <string name="a3_hc_amber">Borostyán</string>
+    <string name="a3_hc_emerald">Smaragd</string>
 </resources>

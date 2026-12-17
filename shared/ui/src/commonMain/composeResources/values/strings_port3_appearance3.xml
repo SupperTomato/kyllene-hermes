@@ -83,4 +83,11 @@
     <string name="a3_preview_bubble">Thanks!</string>
     <string name="a3_preview_button">Send</string>
     <string name="a3_preview_error">Failed</string>
+    <string name="a3_hc">High contrast</string>
+    <string name="a3_hc_detail">Text at 7:1 or more on every background and clear outlines (WCAG AAA): for bright sunlight on the cover screen, and for anyone who needs it. Overrides the other colours.</string>
+    <string name="a3_hc_none">Off</string>
+    <string name="a3_hc_obsidian">Obsidian</string>
+    <string name="a3_hc_cobalt">Cobalt</string>
+    <string name="a3_hc_amber">Amber</string>
+    <string name="a3_hc_emerald">Emerald</string>
 </resources>

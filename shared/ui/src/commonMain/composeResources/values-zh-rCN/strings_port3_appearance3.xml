@@ -83,4 +83,11 @@
     <string name="a3_preview_bubble">谢谢！</string>
     <string name="a3_preview_button">发送</string>
     <string name="a3_preview_error">失败</string>
+    <string name="a3_hc">高对比度</string>
+    <string name="a3_hc_detail">任何背景上的文字对比度均不低于 7:1，轮廓清晰（WCAG AAA）：适合强光下的外屏，也适合有需要的人。优先于其他颜色。</string>
+    <string name="a3_hc_none">关闭</string>
+    <string name="a3_hc_obsidian">黑曜石</string>
+    <string name="a3_hc_cobalt">钴蓝</string>
+    <string name="a3_hc_amber">琥珀</string>
+    <string name="a3_hc_emerald">翡翠</string>
 </resources>

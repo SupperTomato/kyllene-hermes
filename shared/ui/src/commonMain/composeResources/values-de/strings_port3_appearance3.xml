@@ -83,4 +83,11 @@
     <string name="a3_preview_bubble">Danke!</string>
     <string name="a3_preview_button">Senden</string>
     <string name="a3_preview_error">Fehlgeschlagen</string>
+    <string name="a3_hc">Hoher Kontrast</string>
+    <string name="a3_hc_detail">Text mit mindestens 7:1 auf jedem Hintergrund und klare Umrisse (WCAG AAA): für helles Sonnenlicht auf dem Außendisplay und für alle, die es brauchen. Hat Vorrang vor den anderen Farben.</string>
+    <string name="a3_hc_none">Aus</string>
+    <string name="a3_hc_obsidian">Obsidian</string>
+    <string name="a3_hc_cobalt">Kobalt</string>
+    <string name="a3_hc_amber">Bernstein</string>
+    <string name="a3_hc_emerald">Smaragd</string>
 </resources>
