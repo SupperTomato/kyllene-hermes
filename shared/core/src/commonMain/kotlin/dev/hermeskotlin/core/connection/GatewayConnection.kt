@@ -2,6 +2,7 @@ package dev.hermeskotlin.core.connection
 
 import dev.hermeskotlin.core.auth.AuthApi
 import dev.hermeskotlin.core.chat.InputRequest
+import dev.hermeskotlin.core.chat.PreviewBridge
 import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.network.DeviceNetwork
@@ -217,7 +218,7 @@ class GatewayConnection(
      * dies. Never returns normally.
      */
     private suspend fun runSession(gateway: GatewayUrl, transport: RpcTransport, onConnected: () -> Unit): Nothing = coroutineScope {
-        val client = JsonRpcClient(transport, answers = InputRequest.METHODS::contains)
+        val client = JsonRpcClient(transport, answers = { it in InputRequest.METHODS || it in PreviewBridge.METHODS })
         // Followed for the socket's whole life, the wait for gateway.ready included: a change made then isn't lost.
         launch { idle.collect { client.setIdle(it) } }
         val pump = async { client.run() }

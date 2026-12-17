@@ -76,6 +76,8 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.composables.icons.lucide.Download
+import dev.hermeskotlin.core.media.GatewayFileKind
+import com.composables.icons.lucide.ExternalLink
 import com.composables.icons.lucide.File
 import com.composables.icons.lucide.Image
 import com.composables.icons.lucide.ImageOff
@@ -86,6 +88,7 @@ import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.chat.ReplyMedia
+import dev.hermeskotlin.core.media.MediaType
 import dev.hermeskotlin.designsystem.bodySmall
 import dev.hermeskotlin.designsystem.caption
 import dev.hermeskotlin.designsystem.colors
@@ -153,8 +156,11 @@ internal fun ReplyMediaList(
         // Keyed, so a picture's loaded bytes never show under another one when the list changes.
         media.forEach { item -> key(item.source) {
             val file = widgetFile(item)
+            val type = item.mediaType
+            val playable = type != null && LocalChatMediaPlayer.current.available && LocalMediaSources.current != null
             when {
                 file != null && files != null -> InlineWidget(item, file, files, messageKey)
+                item.isSvgDrawing() -> ReplySvg(item)
                 item.isImage && item.source in gallerySources -> {
                     if (showGallery && reveal != null && item.source == gallery.first().source) {
                         Box(reveal.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -167,6 +173,7 @@ internal fun ReplyMediaList(
                     webImageAllowed = imageState.isAllowed(item.source),
                     onAllowWebImage = { imageState.allow(item.source) },
                 )
+                playable -> ReplyClip(item, type)
                 else -> ReplyFile(item)
             }
         } }
@@ -367,6 +374,18 @@ internal fun InlineFilePreviewFrame(
     }
 }
 
+/** Audio or video a reply delivered, played in the chat; Save and Share fetch it as the file card does. */
+@Composable
+private fun ReplyClip(item: ReplyMedia, type: MediaType) {
+    val load = LocalMediaLoader.current
+    val message = LocalMessageKey.current.takeIf { type == MediaType.Video }
+    // Two replies can deliver the same file; only the tapped message owns its inline picture.
+    val media = remember(item.source, type, message) {
+        PlayableMedia(key = "reply|${item.source}" + (message?.let { "|$it" } ?: ""), source = item.source, name = item.name, type = type)
+    }
+    MediaCard(media, save = { load(item.source) }, failure = stringResource(Res.string.portmedia_media_get_failed_gateway, item.name))
+}
+
 /** A delivered file: its name, with Save and Share. */
 @Composable
 internal fun ReplyFile(
@@ -381,9 +400,14 @@ internal fun ReplyFile(
     val notify = LocalNotice.current
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
+    var preview by remember(item) { mutableStateOf<ChatPreview?>(null) }
+    // Asked when the chat opens, not remembered, so a copy deleted from Files gets Save back.
+    var onPhone by remember(item) { mutableStateOf(false) }
+    LaunchedEffect(item) { onPhone = actions.onPhone(item.name) }
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
     val imageActions = insidePreview && item.isImage
     val enabled = !imageActions || imageBytes != null
+    val openNamed = stringResource(Res.string.portmedia_open_named, item.name)
 
     fun withBytes(action: suspend (ByteArray, String) -> Unit) {
         if (busy || !enabled) return
@@ -421,7 +445,11 @@ internal fun ReplyFile(
         .background(Theme[colors][surface])
     val verticalPadding = if (insidePreview) 0.dp else 6.dp
     Row(
-        container.padding(start = 14.dp, end = 4.dp, top = verticalPadding, bottom = verticalPadding),
+        container
+            .clickable(enabled = enabled && !busy, onClickLabel = openNamed) {
+                withBytes { bytes, name -> preview = ChatPreview(name, bytes) }
+            }
+            .padding(start = 14.dp, end = 4.dp, top = verticalPadding, bottom = verticalPadding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(if (insidePreview) 0.dp else 10.dp),
     ) {
@@ -440,16 +468,26 @@ internal fun ReplyFile(
             val slot = if (insidePreview) Modifier.size(MinTouchTarget * 2, MinTouchTarget) else Modifier.size(40.dp)
             Box(slot, contentAlignment = Alignment.Center) { Spinner(Modifier.size(18.dp)) }
         } else {
-            IconButton(
-                Lucide.Download, contentDescription = stringResource(Res.string.chat_save_named, item.name), enabled = enabled,
-                onClick = { withBytes { bytes, name -> notify(actions.save(bytes, name)) } },
-            )
+            // An office document has no preview here: Open hands it straight to the phone's own viewer.
+            if (!insidePreview && GatewayFileKind.opensInOtherApp(item.name)) {
+                IconButton(
+                    Lucide.ExternalLink, contentDescription = openNamed, enabled = enabled,
+                    onClick = { withBytes { bytes, name -> actions.open(bytes, name)?.let(notify) } },
+                )
+            }
+            if (!onPhone) {
+                IconButton(
+                    Lucide.Download, contentDescription = stringResource(Res.string.chat_save_named, item.name), enabled = enabled,
+                    onClick = { withBytes { bytes, name -> notify(actions.save(bytes, name)); onPhone = actions.onPhone(name) } },
+                )
+            }
             IconButton(
                 shareIcon, contentDescription = shareNamed(item.name), enabled = enabled,
                 onClick = { withBytes { bytes, name -> actions.shareFailure(bytes, name)?.let(notify) } },
             )
         }
     }
+    preview?.let { ChatFilePreview(it, onDismiss = { preview = null }) }
 }
 
 /** Shows a short message over the chat (a save result, a failed download). */

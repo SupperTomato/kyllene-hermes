@@ -345,6 +345,10 @@ data class ChatState(
     val responseStart: ResponseStart? = null,
     /** Source of unique keys for messages created on this device. */
     val keySeq: Int = 0,
+    /** The folder the agent works in on the gateway (`session.info`'s `cwd`); null until the gateway says. */
+    val workingFolder: String? = null,
+    /** What the agent asked to show beside the chat (`preview.open`), until it or the user closes it. */
+    val preview: PreviewTarget? = null,
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 

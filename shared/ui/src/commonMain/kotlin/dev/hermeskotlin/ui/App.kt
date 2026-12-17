@@ -1,5 +1,8 @@
 package dev.hermeskotlin.ui
 
+import dev.hermeskotlin.ui.chat.rememberChatFilesPanels
+import dev.hermeskotlin.ui.chat.ChatFilesOverlays
+import dev.hermeskotlin.ui.chat.ChatFilesMenuActions
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -1092,6 +1095,7 @@ private fun Home(
         unreadIds = shareUnread,
     )
 
+    val chatFiles = rememberChatFilesPanels()
     ChatMenu(
         visible = menuOpen && openSessionId != null,
         anchor = menuAnchor.takeIf { isDesktop },
@@ -1110,7 +1114,9 @@ private fun Home(
         onStartFresh = openBot?.let { bot -> { startOver = bot } },
         onOpenChat = app::openSession,
         shownChats = shownChats,
+        extraActions = { dismiss -> ChatFilesMenuActions(chatFiles, dismiss) },
     )
+    ChatFilesOverlays(chatFiles, route.target.gateway.gatewayUrl, route.target.profile, chatState, onOpenChat = app::openSession)
     StartOverDialog(startOver, onDismiss = { startOver = null }) { bot ->
         bots.startFresh(bot) { id -> app.openBotChat(bot, id) }
     }

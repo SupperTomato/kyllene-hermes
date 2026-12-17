@@ -73,6 +73,8 @@ internal fun ChatMenu(
     anchor: Rect? = null,
     /** The chats as the sidebar lists them, for the one to open in a deleted chat's place. */
     shownChats: ShownChats? = null,
+    /** More rows for the menu (the chat's files, its working folder), given the menu's dismiss. */
+    extraActions: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
     viewModel: SessionsViewModel = koinViewModel(),
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
@@ -115,6 +117,7 @@ internal fun ChatMenu(
         onControl = onControl?.let { open -> { _: SessionSummary -> open() } },
         onStartFresh = onStartFresh?.let { start -> { _: SessionSummary -> start() } }
             ?: thread?.let { t -> { _: SessionSummary -> freshThread = t } },
+        extraActions = extraActions,
     )
     StartThreadFreshDialog(freshThread, onDismiss = { freshThread = null }) { t ->
         viewModel.startFresh(t) { fresh -> onOpenChat(fresh.sessionId, fresh.title) }

@@ -2,14 +2,17 @@ package dev.hermeskotlin.core.media
 
 import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.network.ApiResult
+import dev.hermeskotlin.core.network.HermesJson
 import dev.hermeskotlin.core.network.apiCall
 import dev.hermeskotlin.core.network.map
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.request.prepareGet
+import io.ktor.client.statement.HttpStatement
 import io.ktor.client.statement.bodyAsChannel
 import io.ktor.utils.io.readRemaining
 import kotlinx.coroutines.CancellationException
@@ -52,14 +55,36 @@ class MediaApi(
     /**
      * Any file on the gateway by absolute path (`GET /api/files/download`, what Desktop opens remote
      * `MEDIA:` files with), falling back to [image] for pictures when managed files are locked down.
+     *
+     * Streamed and capped at [maxDownloadBytes] like [download]: this is also the path an inline
+     * `MEDIA:`/`@image:` link in a chat message uses to auto-load its preview, with no user-initiated
+     * "too large" dialog to stop it first — left unbounded, one big attachment reliably OOMs the app.
      */
     suspend fun file(url: GatewayUrl, path: String): ApiResult<ByteArray> {
-        val download = apiCall {
-            client.get(url.resolve("api/files/download")) { parameter("path", path) }
-        }.map { it.body<ByteArray>() }
+        val download = client.prepareGet(url.resolve("api/files/download")) { parameter("path", path) }.readBounded()
         if (download is ApiResult.Success) return download
         val isImage = path.substringAfterLast('.', "").lowercase() in setOf("png", "jpg", "jpeg", "gif", "webp", "bmp")
         return if (isImage) image(url, path) else download
+    }
+
+    /**
+     * Reads a prepared request's body capped at [maxDownloadBytes], the same way [download] already did:
+     * reject by `Content-Length` up front when the server reports one, then stop reading mid-stream if it
+     * didn't (chunked, or an understated header) rather than buffering an unbounded response into memory.
+     */
+    private suspend fun HttpStatement.readBounded(): ApiResult<ByteArray> = execute { response ->
+        apiCall { response }.let { checked ->
+            if (checked !is ApiResult.Success) return@execute checked.map { ByteArray(0) }
+            if ((response.contentLength() ?: 0) > maxDownloadBytes) return@execute ApiResult.Failed(413, TOO_LARGE)
+            val bytes = try {
+                response.bodyAsChannel().readRemaining(maxDownloadBytes + 1).readByteArray()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                return@execute ApiResult.Unavailable(e.message ?: "Download failed")
+            }
+            if (bytes.size > maxDownloadBytes) ApiResult.Failed(413, TOO_LARGE) else ApiResult.Success(bytes)
+        }
     }
 
     /**
@@ -86,20 +111,7 @@ class MediaApi(
         client.prepareGet(url.resolve("api/fs/download")) {
             parameter("path", path)
             profile?.let { parameter("profile", it) }
-        }.execute { response ->
-            apiCall { response }.let { checked ->
-                if (checked !is ApiResult.Success) return@execute checked.map { ByteArray(0) }
-                if ((response.contentLength() ?: 0) > maxDownloadBytes) return@execute ApiResult.Failed(413, TOO_LARGE)
-                val bytes = try {
-                    response.bodyAsChannel().readRemaining(maxDownloadBytes + 1).readByteArray()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    return@execute ApiResult.Unavailable(e.message ?: "Download failed")
-                }
-                if (bytes.size > maxDownloadBytes) ApiResult.Failed(413, TOO_LARGE) else ApiResult.Success(bytes)
-            }
-        }
+        }.readBounded()
 
     /**
      * Makes the folder [path] on the gateway's machine, and any folders above it that are missing
@@ -112,6 +124,16 @@ class MediaApi(
             setBody(buildJsonObject { put("path", path) })
         }
     }.map { }
+
+    /**
+     * Whether the gateway streams [path] for a player (`GET /api/files/stream`): asks for its first byte only, so
+     * nothing more crosses the network, and an expired sign-in is renewed on the way, as on any call. See
+     * [streamPlan] for what each answer means.
+     */
+    suspend fun probeStream(url: GatewayUrl, path: String, profile: String? = null): ApiResult<Unit> =
+        client.prepareGet(mediaStreamUrl(url, path, profile)) { header("Range", "bytes=0-0") }.execute { response ->
+            apiCall { response }.map { }
+        }
 
     /** A reply's picture from the web (`![alt](https://...)`). */
     suspend fun remote(url: String): ApiResult<ByteArray> = apiCall { web.get(url) }.map { response ->
@@ -128,12 +150,17 @@ class MediaApi(
         const val TOO_LARGE = "It's over 64 MB, too large to fetch to the phone from the chat."
     }
 
-    /** The image's bytes, decoded from the `data_url` the gateway answers with (media folders only). */
+    /**
+     * The image's bytes, decoded from the `data_url` the gateway answers with (media folders only).
+     *
+     * The JSON body itself carries the base64 payload, ~33% bigger than the decoded bytes, so this reads
+     * it through the same [readBounded] cap rather than `.body<MediaResponse>()`, which would buffer
+     * a response of any size before `image()` ever got a chance to say no.
+     */
     @OptIn(ExperimentalEncodingApi::class)
-    suspend fun image(url: GatewayUrl, path: String): ApiResult<ByteArray> = apiCall {
-        client.get(url.resolve("api/media")) { parameter("path", path) }
-    }.map { response ->
-        val dataUrl = response.body<MediaResponse>().dataUrl
-        Base64.decode(dataUrl.substringAfter("base64,"))
-    }
+    suspend fun image(url: GatewayUrl, path: String): ApiResult<ByteArray> =
+        client.prepareGet(url.resolve("api/media")) { parameter("path", path) }.readBounded().map { bytes ->
+            val dataUrl = HermesJson.decodeFromString(MediaResponse.serializer(), bytes.decodeToString()).dataUrl
+            Base64.decode(dataUrl.substringAfter("base64,"))
+        }
 }

@@ -75,6 +75,10 @@ internal fun ProjectActionsSheet(
     onRename: (Project) -> Unit,
     onDelete: (Project) -> Unit,
     onSave: (Project) -> Unit,
+    /** Looks at the project's folder on the gateway; null leaves the action out. */
+    onOpenFiles: ((Project) -> Unit)? = null,
+    /** Whether an auto grouping can be saved as a project here; false hides that action. */
+    canSave: Boolean = true,
     /** The options button it opened from, on the desktop; null opens it at the pointer. */
     anchor: Rect? = null,
 ) {
@@ -84,10 +88,13 @@ internal fun ProjectActionsSheet(
     ActionSheet(visible = project != null, onDismiss = onDismiss, anchor = anchor) {
         SheetHeader(p.label, subtitle = p.path)
         val act = { action: (Project) -> Unit -> { onDismiss(); action(p) } }
+        if (p.path != null && onOpenFiles != null) {
+            SheetAction(stringResource(Res.string.portmedia_project_files), Lucide.FolderOpen, act(onOpenFiles))
+        }
         if (p.isUserMade) {
             SheetAction(stringResource(Res.string.sessions_rename), Lucide.Pencil, act(onRename))
             SheetAction(stringResource(Res.string.sessions_delete_project), Lucide.Trash2, act(onDelete), destructive = true)
-        } else if (p.path != null) {
+        } else if (p.path != null && canSave) {
             SheetAction(stringResource(Res.string.sessions_save_as_project), Lucide.FolderPlus, act(onSave))
         }
     }

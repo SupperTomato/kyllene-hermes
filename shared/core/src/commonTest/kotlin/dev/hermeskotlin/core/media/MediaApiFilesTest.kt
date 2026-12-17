@@ -120,4 +120,65 @@ class MediaApiFilesTest {
         val api = MediaApi(createHttpClient(MockEngine { respond("x".repeat(1_000), HttpStatusCode.OK) }), maxDownloadBytes = 1_000)
         assertEquals(1_000, assertIs<ApiResult.Success<ByteArray>>(api.download(url, "/ok.bin")).value.size)
     }
+
+    // `file()` backs an inline `MEDIA:`/`@image:` preview that loads with no user-facing "too large"
+    // prompt first; unbounded, it was the path that reliably OOMed the app on a big attachment.
+
+    @Test
+    fun aManagedFileOverTheCapIsRefusedWhileItStreams() = runTest {
+        val api = MediaApi(createHttpClient(MockEngine { respond("x".repeat(2_000), HttpStatusCode.OK) }), maxDownloadBytes = 1_000)
+
+        val result = assertIs<ApiResult.Failed>(api.file(url, "/big.bin"))
+
+        assertEquals(413, result.status)
+        assertEquals(MediaApi.TOO_LARGE, result.message)
+    }
+
+    @Test
+    fun aManagedFileAtTheCapComesWhole() = runTest {
+        val api = MediaApi(createHttpClient(MockEngine { respond("x".repeat(1_000), HttpStatusCode.OK) }), maxDownloadBytes = 1_000)
+        assertEquals(1_000, assertIs<ApiResult.Success<ByteArray>>(api.file(url, "/ok.bin")).value.size)
+    }
+
+    @Test
+    fun aLockedDownManagedPictureFallsBackToTheMediaRoute() = runTest {
+        val paths = mutableListOf<String>()
+        val api = MediaApi(createHttpClient(MockEngine { request ->
+            paths += request.url.encodedPath
+            when (request.url.encodedPath) {
+                "/api/files/download" -> respond("""{"detail":"Not Found"}""", HttpStatusCode.NotFound, json)
+                else -> respond("""{"data_url":"data:image/png;base64,aGk="}""", HttpStatusCode.OK, json)
+            }
+        }))
+
+        val result = assertIs<ApiResult.Success<ByteArray>>(api.file(url, "/a.png"))
+
+        assertEquals(listOf("/api/files/download", "/api/media"), paths)
+        assertEquals("hi", result.value.decodeToString())
+    }
+
+    // `image()` decoded whatever `data_url` JSON the gateway sent with no size check at all; now it
+    // reads through the same cap as `download()`/`file()` before touching the base64 payload.
+
+    @Test
+    fun anImageOverTheCapIsRefusedWhileItStreams() = runTest {
+        val api = MediaApi(
+            createHttpClient(MockEngine { respond("""{"data_url":"data:image/png;base64,${"x".repeat(2_000)}"}""", HttpStatusCode.OK, json) }),
+            maxDownloadBytes = 1_000,
+        )
+
+        val result = assertIs<ApiResult.Failed>(api.image(url, "/big.png"))
+
+        assertEquals(413, result.status)
+        assertEquals(MediaApi.TOO_LARGE, result.message)
+    }
+
+    @Test
+    fun anImageUnderTheCapDecodes() = runTest {
+        val api = MediaApi(createHttpClient(MockEngine { respond("""{"data_url":"data:image/png;base64,aGk="}""", HttpStatusCode.OK, json) }), maxDownloadBytes = 1_000)
+
+        val result = assertIs<ApiResult.Success<ByteArray>>(api.image(url, "/ok.png"))
+
+        assertEquals("hi", result.value.decodeToString())
+    }
 }

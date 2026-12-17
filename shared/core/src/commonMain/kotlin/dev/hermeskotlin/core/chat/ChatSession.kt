@@ -5,12 +5,14 @@ import dev.hermeskotlin.core.cache.SavedSteer
 import dev.hermeskotlin.core.connection.ConnectionState
 import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.core.gateway.GatewayUrl
+import dev.hermeskotlin.core.media.mediaTypeOf
 import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.network.errorMessage
 import dev.hermeskotlin.core.rpc.GatewayEvent
 import dev.hermeskotlin.core.rpc.JsonRpcClient
 import dev.hermeskotlin.core.rpc.ResumeBoundary
 import dev.hermeskotlin.core.rpc.RpcException
+import dev.hermeskotlin.core.rpc.ServerRequest
 import dev.hermeskotlin.core.rpc.RpcTimeoutException
 import dev.hermeskotlin.core.rpc.TransportClosedException
 import dev.hermeskotlin.core.sessions.ActiveSessions
@@ -1102,8 +1104,19 @@ class ChatSession(
             ) as? JsonObject
             // `uploaded: false` is a file referenced where it is (in the chat's workspace), which has to stay.
             usedInPlace = result.boolean("uploaded")?.not() ?: (result.string("path") == staged.path)
-            return result.string("ref_text")?.takeIf { result.boolean("attached") == true }
+            val ref = result.string("ref_text")?.takeIf { result.boolean("attached") == true }
                 ?: throw RpcException(0, "Couldn't attach ${attachment.name}")
+            // Audio or video too large to keep here plays from where the gateway now keeps it, as from history.
+            result.string("path")?.takeIf { it.isNotEmpty() && mediaTypeOf(attachment.name, attachment.mimeType) != null }?.let { path ->
+                _state.update { state ->
+                    state.copy(
+                        messages = state.messages.updateUser(key) { user ->
+                            user.copy(attachments = user.attachments.map { if (it.key == attachment.id) it.storedAt(path) else it })
+                        },
+                    )
+                }
+            }
+            return ref
         } finally {
             if (!usedInPlace) {
                 withContext(NonCancellable) {
@@ -2929,6 +2942,70 @@ class ChatSession(
         return true
     }
 
+    /**
+     * Moves the chat to [folder] on the gateway (`session.cwd.set`, what Desktop's folder picker sends); a chat not
+     * made yet starts there instead ([startIn]). Null when it moved, else why not (the gateway refuses while a
+     * turn runs).
+     */
+    suspend fun setWorkingFolder(folder: String): String? {
+        if (startIn(folder)) {
+            _state.update { it.copy(workingFolder = folder) }
+            return null
+        }
+        val client = connectedClient() ?: return NOT_CONNECTED
+        return try {
+            val result = client.request(
+                "session.cwd.set",
+                buildJsonObject {
+                    put("session_id", ensureAttached(client))
+                    put("cwd", folder)
+                },
+            ) as? JsonObject
+            _state.update { it.withInfo(result).copy(workingFolder = result.string("cwd") ?: folder) }
+            null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            e.message?.takeIf { it.isNotBlank() } ?: "The gateway didn't move the chat."
+        }
+    }
+
+    /** The page the preview shows now, while it is on screen; set by the screen that draws it. */
+    @kotlin.concurrent.Volatile private var previewHost: PreviewHost? = null
+
+    fun attachPreview(host: PreviewHost?) {
+        previewHost = host
+    }
+
+    /** The user closed the page the agent opened. */
+    fun closePreview() = _state.update { it.copy(preview = null) }
+
+    /**
+     * Answers a `preview.read` or `preview.act` with the page on screen. With nothing of the agent's on screen the
+     * request is declined, not answered, so a Desktop window showing the same chat can still answer it.
+     */
+    private suspend fun answerPreview(request: ServerRequest) {
+        val client = connectedClient() ?: return
+        val answer = try {
+            previewHost.takeIf { _state.value.preview != null }?.let { answerPreviewRequest(it, request.method, request.params) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+        if (answer == null) {
+            runCatching { client.decline(request.id, request.method) }
+            return
+        }
+        try {
+            client.respond(request.id, buildJsonObject { put("value", answer) })
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // The gateway drops an answer that arrives after the agent stopped waiting.
+        }
+    }
+
     /** Not made on the gateway yet, nor being made: [startIn] can still move it. */
     val unstarted: Boolean
         get() = _state.value.let { !rowExists && it.storedSessionId == null && it.attachment == Attachment.Detached }
@@ -3472,6 +3549,11 @@ class ChatSession(
     private suspend fun followServerRequests() {
         connection.serverRequests.collect { request ->
             val sessionId = request.sessionId ?: return@collect
+            if (request.method in PreviewBridge.METHODS) {
+                if (sessionId == _state.value.runtimeSessionId) scope.launch { answerPreview(request) }
+                else connectedClient()?.let { client -> scope.launch { runCatching { client.decline(request.id, request.method) } } }
+                return@collect
+            }
             val parsed = InputRequest.parse(request.id, request.method, request.params) ?: return@collect
             if (sessionId == _state.value.runtimeSessionId) {
                 _state.update { it.copy(inputRequests = it.inputRequests.plusNew(listOf(parsed))) }
