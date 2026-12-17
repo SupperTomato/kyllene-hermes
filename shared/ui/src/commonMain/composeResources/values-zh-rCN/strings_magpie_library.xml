@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Magpie page’s Library tab, in Simplified Chinese. -->
+<resources>
+    <string name="magpie_library_unreadable">无法读取 Magpie 的资料库。</string>
+    <string name="magpie_library_intro">Magpie 资料库在 MCP 服务器之外为你的智能体提供的内容</string>
+    <plurals name="magpie_library_items">
+        <item quantity="other">%1$d 项</item>
+    </plurals>
+    <string name="magpie_library_search">搜索整个资料库</string>
+    <plurals name="magpie_library_agents">
+        <item quantity="other">%1$d 个智能体</item>
+    </plurals>
+    <string name="magpie_library_tile_given">提供给智能体</string>
+    <string name="magpie_library_connected">已连接 %1$s</string>
+    <string name="magpie_library_given_none">还没有技能、规则或命令 · %1$s 可以使用</string>
+    <string name="magpie_library_tile_memory">Magpie Memory</string>
+    <string name="magpie_library_in_use">使用中</string>
+    <string name="magpie_library_tidied">整理于 %1$s</string>
+    <string name="magpie_library_sem_words">按词搜索</string>
+    <string name="magpie_library_sem_not_installed">语义模型未安装</string>
+    <string name="magpie_library_sem_indexed">语义搜索（已索引 %1$d / %2$d）</string>
+    <string name="magpie_library_sem_meaning">语义搜索</string>
+    <string name="magpie_library_tile_plugins">插件</string>
+    <string name="magpie_library_plugin_origins">应用内 %1$d 个 · 来自资料库 %2$d 个</string>
+    <string name="magpie_library_tile_artifacts">产物</string>
+    <string name="magpie_library_artifacts_some">智能体制作的页面和文档</string>
+    <string name="magpie_library_artifacts_none">尚未制作</string>
+    <string name="magpie_library_matches">所有分区中的匹配项</string>
+    <string name="magpie_library_no_match">资料库中没有与“%1$s”匹配的内容。</string>
+    <plurals name="magpie_library_found_skills">
+        <item quantity="other">Magpie 在智能体自己的文件夹中找到 %1$d 个可接管的技能。</item>
+    </plurals>
+    <plurals name="magpie_library_agents_can">
+        <item quantity="other">%1$d 个智能体可以使用这些。</item>
+    </plurals>
+    <string name="magpie_library_empty_section">这里还没有内容</string>
+    <string name="magpie_library_mem_untagged">无标签的%1$s</string>
+    <plurals name="magpie_library_used_times">
+        <item quantity="other">已使用 %1$d 次</item>
+    </plurals>
+    <string name="magpie_library_not_used">尚未使用</string>
+    <string name="magpie_library_only">仅 %1$s</string>
+    <string name="magpie_library_one_agent">一个智能体</string>
+    <string name="magpie_library_one_project">一个项目</string>
+    <string name="magpie_library_saved_by">由 %1$s 保存</string>
+    <string name="magpie_library_pinned">已置顶</string>
+    <string name="magpie_library_agent">智能体</string>
+    <string name="magpie_library_from_library">资料库</string>
+    <string name="magpie_library_off">已关闭</string>
+    <string name="magpie_library_update">有更新</string>
+    <string name="magpie_library_chip_instructions">指令</string>
+    <string name="magpie_library_chip_rule">规则</string>
+    <string name="magpie_library_folder_missing">文件夹缺失</string>
+    <string name="magpie_library_own_instructions">自有指令</string>
+    <string name="magpie_library_global_set">使用全局设置</string>
+    <plurals name="magpie_library_problems">
+        <item quantity="other">%1$d 个问题</item>
+    </plurals>
+    <string name="magpie_library_linked">已链接</string>
+    <string name="magpie_library_shared_chip">已共享</string>
+    <plurals name="magpie_library_versions">
+        <item quantity="other">%1$d 个版本</item>
+    </plurals>
+    <string name="magpie_library_imported">已导入</string>
+    <string name="magpie_library_all">全部</string>
+    <string name="magpie_library_sem_words_only">仅按词搜索</string>
+    <string name="magpie_library_sem_meaning_missing">语义搜索：模型未安装</string>
+    <string name="magpie_library_sem_meaning_size">语义搜索（%1$d MB 模型）</string>
+    <string name="magpie_library_sem_meaning_on">语义搜索</string>
+    <string name="magpie_library_distill_off">整理已关闭</string>
+    <string name="magpie_library_distill_on">整理已开启</string>
+    <string name="magpie_library_with">使用 %1$s</string>
+    <plurals name="magpie_library_suggestions">
+        <item quantity="other">%1$d 条建议待处理</item>
+    </plurals>
+    <plurals name="magpie_library_claudemem">
+        <item quantity="other">%1$d 条 claude-mem 记忆待导入</item>
+    </plurals>
+    <string name="magpie_library_memory_about">Magpie Memory 是 Magpie 为任何智能体提供的记忆服务器（与 Hermes 的记忆 OpenViking 分开）；整理是它在后台合并和淘汰记忆的过程。</string>
+    <string name="magpie_library_agent_files">各智能体自己的指令文件</string>
+    <string name="magpie_library_agent_files_on">%2$d 个中有 %1$d 个使用共享指令</string>
+    <string name="magpie_library_shared_on">共享已开启</string>
+    <string name="magpie_library_own_only">仅自有</string>
+    <string name="magpie_library_by_kind">按类型</string>
+    <string name="magpie_library_by_where">安装位置</string>
+    <string name="magpie_library_by_type">按类别</string>
+    <string name="magpie_library_by_sharing">共享情况</string>
+    <string name="magpie_library_by_agent">提供给</string>
+    <string name="magpie_library_most_used">最常用</string>
+    <string name="magpie_library_latest">最新</string>
+    <plurals name="magpie_library_uses">
+        <item quantity="other">%1$d 次使用</item>
+    </plurals>
+    <string name="magpie_library_pick_hint">选择一项即可阅读。只有这时才会获取其文本，并隐藏邮箱地址和密钥。</string>
+    <string name="magpie_library_chars">%1$s 个字符</string>
+    <string name="magpie_library_copy">复制文本</string>
+    <string name="magpie_library_close">关闭预览</string>
+    <string name="magpie_library_open_magpie">在 Magpie 中打开</string>
+    <string name="magpie_library_given_to">提供给</string>
+    <string name="magpie_library_no_text">此项没有文本。</string>
+    <string name="magpie_library_truncated">已截短：仅显示 %1$s 个字符中的前 50 KB。打开 Magpie 查看其余部分。</string>
+    <string name="magpie_library_foot">Magpie 资料库的只读视图。MCP 服务器在“工具”标签页。</string>
+    <string name="magpie_library_foot_agents">面向 %1$s 的 Magpie 资料库只读视图。MCP 服务器在“工具”标签页。</string>
+    <string name="magpie_library_open_tools">打开工具</string>
+    <string name="magpie_library_magpie_library">Magpie 资料库</string>
+    <string name="magpie_library_instruction_sets">指令集</string>
+    <string name="magpie_library_only_here">仅在此处</string>
+    <string name="magpie_library_skills">技能</string>
+    <string name="magpie_library_skills_what">指令文件夹（一个 SKILL.md 及辅助文件），智能体在任务需要时加载。</string>
+    <string name="magpie_library_skills_next">在 Magpie › Library › Skills 中添加技能。</string>
+    <string name="magpie_library_subagents">子智能体</string>
+    <string name="magpie_library_subagents_what">拥有自己的提示词、模型和工具的助手，智能体可以把任务交给它们。</string>
+    <string name="magpie_library_subagents_next">在 Magpie › Library › Subagents 中添加。</string>
+    <string name="magpie_library_commands">斜杠命令</string>
+    <string name="magpie_library_commands_short">命令</string>
+    <string name="magpie_library_commands_what">输入 /名称 时智能体运行的已保存提示词。</string>
+    <string name="magpie_library_commands_next">在 Magpie › Library › Commands 中添加斜杠命令。</string>
+    <string name="magpie_library_rules">规则与指令</string>
+    <string name="magpie_library_rules_short">规则</string>
+    <string name="magpie_library_rules_what">每个选定智能体都会读取的共享文本，以及针对部分文件的规则。</string>
+    <string name="magpie_library_rules_next">在 Magpie › Library › Instructions 中添加指令或规则。</string>
+    <string name="magpie_library_hooks">钩子</string>
+    <string name="magpie_library_hooks_what">智能体在特定时刻（会话开始、调用工具前……）运行的命令。</string>
+    <string name="magpie_library_hooks_next">在 Magpie › Library › Hooks 中添加钩子。</string>
+    <string name="magpie_library_projects">项目</string>
+    <string name="magpie_library_projects_what">在全局设置之上拥有自己技能、服务器和指令的文件夹。</string>
+    <string name="magpie_library_projects_next">在 Magpie › Library › Projects 中添加项目。</string>
+    <string name="magpie_library_plugins">插件</string>
+    <string name="magpie_library_plugins_what">技能、命令、钩子和服务器的组合包，来自资料库或直接安装在智能体中。</string>
+    <string name="magpie_library_plugins_next">在 Magpie › Library › Plugins 中安装插件。</string>
+    <string name="magpie_library_artifacts">产物</string>
+    <string name="magpie_library_artifacts_what">智能体用 Magpie Artifacts 制作的页面和文档，包含每个版本。</string>
+    <string name="magpie_library_artifacts_next">获得 Magpie Artifacts 服务器的智能体会制作它们。</string>
+    <string name="magpie_library_memory">记忆</string>
+    <string name="magpie_library_memory_what">Magpie Memory 保存并提供给智能体的事实和偏好（与 OpenViking 分开）。</string>
+    <string name="magpie_library_memory_next">获得 Magpie Memory 服务器的智能体会在工作时保存记忆。</string>
+    <string name="magpie_library_shared">共享</string>
+    <string name="magpie_library_shared_what">从这里分享到 Magpie 市场或从市场导入的规则和指令。</string>
+    <string name="magpie_library_shared_next">在 Magpie › Library 中分享或导入。</string>
+    <plurals name="magpie_library_n_skills">
+        <item quantity="other">%1$d 个技能</item>
+    </plurals>
+    <plurals name="magpie_library_n_subagents">
+        <item quantity="other">%1$d 个子智能体</item>
+    </plurals>
+    <plurals name="magpie_library_n_commands">
+        <item quantity="other">%1$d 个命令</item>
+    </plurals>
+    <plurals name="magpie_library_n_rules">
+        <item quantity="other">%1$d 条规则</item>
+    </plurals>
+    <plurals name="magpie_library_n_hooks">
+        <item quantity="other">%1$d 个钩子</item>
+    </plurals>
+    <plurals name="magpie_library_n_projects">
+        <item quantity="other">%1$d 个项目</item>
+    </plurals>
+    <plurals name="magpie_library_n_plugins">
+        <item quantity="other">%1$d 个插件</item>
+    </plurals>
+    <plurals name="magpie_library_n_artifacts">
+        <item quantity="other">%1$d 个产物</item>
+    </plurals>
+    <plurals name="magpie_library_n_memories">
+        <item quantity="other">%1$d 条记忆</item>
+    </plurals>
+    <plurals name="magpie_library_n_shared">
+        <item quantity="other">%1$d 个共享项</item>
+    </plurals>
+    <plurals name="magpie_library_n_servers">
+        <item quantity="other">%1$d 个 MCP 服务器</item>
+    </plurals>
+    <string name="magpie_library_mem_preference">偏好</string>
+    <string name="magpie_library_mem_fact">事实</string>
+    <string name="magpie_library_mem_project">项目</string>
+    <string name="magpie_library_mem_person">人物</string>
+    <string name="magpie_library_mem_event">事件</string>
+    <string name="magpie_library_mem_note">笔记</string>
+    <string name="magpie_library_mem_procedure">操作方法</string>
+    <string name="magpie_library_mem_decision">决定</string>
+</resources>

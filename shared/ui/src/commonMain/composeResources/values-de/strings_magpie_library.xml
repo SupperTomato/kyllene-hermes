@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Magpie page’s Library tab, in German. -->
+<resources>
+    <string name="magpie_library_unreadable">Magpies Bibliothek konnte nicht gelesen werden.</string>
+    <string name="magpie_library_intro">Was Magpies Bibliothek deinen Agenten über MCP-Server hinaus gibt</string>
+    <plurals name="magpie_library_items">
+        <item quantity="one">%1$d Eintrag</item>
+        <item quantity="other">%1$d Einträge</item>
+    </plurals>
+    <string name="magpie_library_search">Ganze Bibliothek durchsuchen</string>
+    <plurals name="magpie_library_agents">
+        <item quantity="one">%1$d Agent</item>
+        <item quantity="other">%1$d Agenten</item>
+    </plurals>
+    <string name="magpie_library_tile_given">An Agenten gegeben</string>
+    <string name="magpie_library_connected">%1$s verbunden</string>
+    <string name="magpie_library_given_none">Noch keine Skills, Regeln oder Befehle · %1$s könnten sie nutzen</string>
+    <string name="magpie_library_tile_memory">Magpie Memory</string>
+    <string name="magpie_library_in_use">in Gebrauch</string>
+    <string name="magpie_library_tidied">aufgeräumt %1$s</string>
+    <string name="magpie_library_sem_words">Suche nach Wörtern</string>
+    <string name="magpie_library_sem_not_installed">Bedeutungsmodell nicht installiert</string>
+    <string name="magpie_library_sem_indexed">Suche nach Bedeutung (%1$d von %2$d indiziert)</string>
+    <string name="magpie_library_sem_meaning">Suche nach Bedeutung</string>
+    <string name="magpie_library_tile_plugins">Plugins</string>
+    <string name="magpie_library_plugin_origins">%1$d in den Apps · %2$d aus der Bibliothek</string>
+    <string name="magpie_library_tile_artifacts">Artefakte</string>
+    <string name="magpie_library_artifacts_some">von Agenten erstellte Seiten und Dokumente</string>
+    <string name="magpie_library_artifacts_none">noch keine erstellt</string>
+    <string name="magpie_library_matches">Treffer in allen Bereichen</string>
+    <string name="magpie_library_no_match">Nichts in der Bibliothek passt zu „%1$s“.</string>
+    <plurals name="magpie_library_found_skills">
+        <item quantity="one">Magpie fand %1$d Skill in den Ordnern der Agenten, den es übernehmen kann.</item>
+        <item quantity="other">Magpie fand %1$d Skills in den Ordnern der Agenten, die es übernehmen kann.</item>
+    </plurals>
+    <plurals name="magpie_library_agents_can">
+        <item quantity="one">%1$d Agent kann diese nutzen.</item>
+        <item quantity="other">%1$d Agenten können diese nutzen.</item>
+    </plurals>
+    <string name="magpie_library_empty_section">Noch nichts hier</string>
+    <string name="magpie_library_mem_untagged">%1$s ohne Tags</string>
+    <plurals name="magpie_library_used_times">
+        <item quantity="one">%1$d-mal genutzt</item>
+        <item quantity="other">%1$d-mal genutzt</item>
+    </plurals>
+    <string name="magpie_library_not_used">noch nicht genutzt</string>
+    <string name="magpie_library_only">nur %1$s</string>
+    <string name="magpie_library_one_agent">ein Agent</string>
+    <string name="magpie_library_one_project">ein Projekt</string>
+    <string name="magpie_library_saved_by">gespeichert von %1$s</string>
+    <string name="magpie_library_pinned">angeheftet</string>
+    <string name="magpie_library_agent">Agent</string>
+    <string name="magpie_library_from_library">Bibliothek</string>
+    <string name="magpie_library_off">aus</string>
+    <string name="magpie_library_update">Update</string>
+    <string name="magpie_library_chip_instructions">Anweisungen</string>
+    <string name="magpie_library_chip_rule">Regel</string>
+    <string name="magpie_library_folder_missing">Ordner fehlt</string>
+    <string name="magpie_library_own_instructions">eigene Anweisungen</string>
+    <string name="magpie_library_global_set">Nutzt die globale Auswahl</string>
+    <plurals name="magpie_library_problems">
+        <item quantity="one">%1$d Problem</item>
+        <item quantity="other">%1$d Probleme</item>
+    </plurals>
+    <string name="magpie_library_linked">verknüpft</string>
+    <string name="magpie_library_shared_chip">geteilt</string>
+    <plurals name="magpie_library_versions">
+        <item quantity="one">%1$d Version</item>
+        <item quantity="other">%1$d Versionen</item>
+    </plurals>
+    <string name="magpie_library_imported">importiert</string>
+    <string name="magpie_library_all">Alle</string>
+    <string name="magpie_library_sem_words_only">Nur Suche nach Wörtern</string>
+    <string name="magpie_library_sem_meaning_missing">Suche nach Bedeutung: Modell nicht installiert</string>
+    <string name="magpie_library_sem_meaning_size">Suche nach Bedeutung (%1$d-MB-Modell)</string>
+    <string name="magpie_library_sem_meaning_on">Suche nach Bedeutung</string>
+    <string name="magpie_library_distill_off">Aufräumen aus</string>
+    <string name="magpie_library_distill_on">Aufräumen an</string>
+    <string name="magpie_library_with">mit %1$s</string>
+    <plurals name="magpie_library_suggestions">
+        <item quantity="one">%1$d Vorschlag wartet</item>
+        <item quantity="other">%1$d Vorschläge warten</item>
+    </plurals>
+    <plurals name="magpie_library_claudemem">
+        <item quantity="one">%1$d claude-mem-Erinnerung zu importieren</item>
+        <item quantity="other">%1$d claude-mem-Erinnerungen zu importieren</item>
+    </plurals>
+    <string name="magpie_library_memory_about">Magpie Memory ist Magpies eigener Gedächtnisserver für jeden Agenten (getrennt von OpenViking, dem Gedächtnis von Hermes); Aufräumen ist sein Hintergrundlauf, der Erinnerungen zusammenführt und ausmustert.</string>
+    <string name="magpie_library_agent_files">Die eigene Anweisungsdatei jedes Agenten</string>
+    <string name="magpie_library_agent_files_on">%1$d von %2$d übernehmen die gemeinsamen Anweisungen</string>
+    <string name="magpie_library_shared_on">gemeinsame an</string>
+    <string name="magpie_library_own_only">nur eigene</string>
+    <string name="magpie_library_by_kind">Nach Art</string>
+    <string name="magpie_library_by_where">Wo installiert</string>
+    <string name="magpie_library_by_type">Nach Typ</string>
+    <string name="magpie_library_by_sharing">Freigabe</string>
+    <string name="magpie_library_by_agent">Gegeben an</string>
+    <string name="magpie_library_most_used">Meistgenutzt</string>
+    <string name="magpie_library_latest">Neueste</string>
+    <plurals name="magpie_library_uses">
+        <item quantity="one">%1$d Nutzung</item>
+        <item quantity="other">%1$d Nutzungen</item>
+    </plurals>
+    <string name="magpie_library_pick_hint">Wähle einen Eintrag, um ihn zu lesen. Sein Text wird erst dann geladen, E-Mail-Adressen und Schlüssel verborgen.</string>
+    <string name="magpie_library_chars">%1$s Zeichen</string>
+    <string name="magpie_library_copy">Text kopieren</string>
+    <string name="magpie_library_close">Vorschau schließen</string>
+    <string name="magpie_library_open_magpie">In Magpie öffnen</string>
+    <string name="magpie_library_given_to">Gegeben an</string>
+    <string name="magpie_library_no_text">Dieser Eintrag hat keinen Text.</string>
+    <string name="magpie_library_truncated">Gekürzt: Die ersten 50 KB von %1$s Zeichen werden gezeigt. Öffne Magpie für den Rest.</string>
+    <string name="magpie_library_foot">Nur-Lese-Ansicht von Magpies Bibliothek. MCP-Server stehen im Tab „Werkzeuge“.</string>
+    <string name="magpie_library_foot_agents">Nur-Lese-Ansicht von Magpies Bibliothek für %1$s. MCP-Server stehen im Tab „Werkzeuge“.</string>
+    <string name="magpie_library_open_tools">Werkzeuge öffnen</string>
+    <string name="magpie_library_magpie_library">Magpie-Bibliothek</string>
+    <string name="magpie_library_instruction_sets">Anweisungssätze</string>
+    <string name="magpie_library_only_here">Nur hier</string>
+    <string name="magpie_library_skills">Skills</string>
+    <string name="magpie_library_skills_what">Anweisungsordner (eine SKILL.md und Hilfsdateien), die ein Agent lädt, wenn eine Aufgabe sie braucht.</string>
+    <string name="magpie_library_skills_next">Füge Skills in Magpie › Library › Skills hinzu.</string>
+    <string name="magpie_library_subagents">Subagenten</string>
+    <string name="magpie_library_subagents_what">Helfer mit eigenem Prompt, Modell und Werkzeugen, an die ein Agent eine Aufgabe abgeben kann.</string>
+    <string name="magpie_library_subagents_next">Füge einen in Magpie › Library › Subagents hinzu.</string>
+    <string name="magpie_library_commands">Slash-Befehle</string>
+    <string name="magpie_library_commands_short">Befehle</string>
+    <string name="magpie_library_commands_what">Gespeicherte Prompts, die ein Agent ausführt, wenn du /name tippst.</string>
+    <string name="magpie_library_commands_next">Füge einen Slash-Befehl in Magpie › Library › Commands hinzu.</string>
+    <string name="magpie_library_rules">Regeln &amp; Anweisungen</string>
+    <string name="magpie_library_rules_short">Regeln</string>
+    <string name="magpie_library_rules_what">Gemeinsamer Text, den jeder gewählte Agent liest, und Regeln für bestimmte Dateien.</string>
+    <string name="magpie_library_rules_next">Füge Anweisungen oder Regeln in Magpie › Library › Instructions hinzu.</string>
+    <string name="magpie_library_hooks">Hooks</string>
+    <string name="magpie_library_hooks_what">Befehle, die ein Agent zu festen Zeitpunkten ausführt (Sitzungsstart, vor einem Werkzeugaufruf …).</string>
+    <string name="magpie_library_hooks_next">Füge Hooks in Magpie › Library › Hooks hinzu.</string>
+    <string name="magpie_library_projects">Projekte</string>
+    <string name="magpie_library_projects_what">Ordner mit eigenen Skills, Servern und Anweisungen zusätzlich zur globalen Auswahl.</string>
+    <string name="magpie_library_projects_next">Füge ein Projekt in Magpie › Library › Projects hinzu.</string>
+    <string name="magpie_library_plugins">Plugins</string>
+    <string name="magpie_library_plugins_what">Bündel aus Skills, Befehlen, Hooks und Servern, aus der Bibliothek oder direkt im Agenten installiert.</string>
+    <string name="magpie_library_plugins_next">Installiere Plugins in Magpie › Library › Plugins.</string>
+    <string name="magpie_library_artifacts">Artefakte</string>
+    <string name="magpie_library_artifacts_what">Seiten und Dokumente, die Agenten mit Magpie Artifacts erstellt haben, mit jeder Version.</string>
+    <string name="magpie_library_artifacts_next">Agenten mit dem Server Magpie Artifacts erstellen sie.</string>
+    <string name="magpie_library_memory">Gedächtnis</string>
+    <string name="magpie_library_memory_what">Fakten und Vorlieben, die Magpie Memory speichert und an Agenten gibt (getrennt von OpenViking).</string>
+    <string name="magpie_library_memory_next">Agenten mit dem Server Magpie Memory speichern beim Arbeiten Erinnerungen.</string>
+    <string name="magpie_library_shared">Geteilt</string>
+    <string name="magpie_library_shared_what">Regeln und Anweisungen, die von hier im Magpie-Markt geteilt oder daraus importiert wurden.</string>
+    <string name="magpie_library_shared_next">Teilen oder importieren in Magpie › Library.</string>
+    <plurals name="magpie_library_n_skills">
+        <item quantity="one">%1$d Skill</item>
+        <item quantity="other">%1$d Skills</item>
+    </plurals>
+    <plurals name="magpie_library_n_subagents">
+        <item quantity="one">%1$d Subagent</item>
+        <item quantity="other">%1$d Subagenten</item>
+    </plurals>
+    <plurals name="magpie_library_n_commands">
+        <item quantity="one">%1$d Befehl</item>
+        <item quantity="other">%1$d Befehle</item>
+    </plurals>
+    <plurals name="magpie_library_n_rules">
+        <item quantity="one">%1$d Regel</item>
+        <item quantity="other">%1$d Regeln</item>
+    </plurals>
+    <plurals name="magpie_library_n_hooks">
+        <item quantity="one">%1$d Hook</item>
+        <item quantity="other">%1$d Hooks</item>
+    </plurals>
+    <plurals name="magpie_library_n_projects">
+        <item quantity="one">%1$d Projekt</item>
+        <item quantity="other">%1$d Projekte</item>
+    </plurals>
+    <plurals name="magpie_library_n_plugins">
+        <item quantity="one">%1$d Plugin</item>
+        <item quantity="other">%1$d Plugins</item>
+    </plurals>
+    <plurals name="magpie_library_n_artifacts">
+        <item quantity="one">%1$d Artefakt</item>
+        <item quantity="other">%1$d Artefakte</item>
+    </plurals>
+    <plurals name="magpie_library_n_memories">
+        <item quantity="one">%1$d Erinnerung</item>
+        <item quantity="other">%1$d Erinnerungen</item>
+    </plurals>
+    <plurals name="magpie_library_n_shared">
+        <item quantity="one">%1$d geteilter Eintrag</item>
+        <item quantity="other">%1$d geteilte Einträge</item>
+    </plurals>
+    <plurals name="magpie_library_n_servers">
+        <item quantity="one">%1$d MCP-Server</item>
+        <item quantity="other">%1$d MCP-Server</item>
+    </plurals>
+    <string name="magpie_library_mem_preference">Vorliebe</string>
+    <string name="magpie_library_mem_fact">Fakt</string>
+    <string name="magpie_library_mem_project">Projekt</string>
+    <string name="magpie_library_mem_person">Person</string>
+    <string name="magpie_library_mem_event">Ereignis</string>
+    <string name="magpie_library_mem_note">Notiz</string>
+    <string name="magpie_library_mem_procedure">Anleitung</string>
+    <string name="magpie_library_mem_decision">Entscheidung</string>
+</resources>
