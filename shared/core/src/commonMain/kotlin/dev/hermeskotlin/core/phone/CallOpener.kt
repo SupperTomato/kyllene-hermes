@@ -10,6 +10,7 @@ import dev.hermeskotlin.core.voice.VoiceLiveStatus
 import dev.hermeskotlin.core.voice.speechChunks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -189,13 +190,16 @@ class CallOpenerPrefetch(
         val job = Job(scope.coroutineContext[Job])
         val work = CoroutineScope(scope.coroutineContext + job)
         lateinit var prepared: PreparedOpener
-        val first = work.async {
+        // Started only once [prepared] exists: a quick answer (a request that fails at once, a fake gateway in tests)
+        // would otherwise reach `prepared.status` before it's set, and the opener would fail.
+        val first = work.async(start = CoroutineStart.LAZY) {
             val status = (audio.voiceLiveStatus(gateway, profile) as? ApiResult.Success)?.value
             prepared.status = status
             // A live call opens in the voice model's own words: no speech is made for it.
             if (status?.live == true) null else (audio.speak(gateway, chunk, profile) as? ApiResult.Success)?.value
         }
         prepared = PreparedOpener(gateway, profile, text, chunk, job, first)
+        first.start()
         job.complete()
         job.invokeOnCompletion { active.update { it - 1 } }
         scope.launch {
