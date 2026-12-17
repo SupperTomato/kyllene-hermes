@@ -46,4 +46,6 @@
     <string name="files3_url_keep">保留为链接</string>
     <string name="files3_settings_url">将粘贴的链接作为网页附加</string>
     <string name="files3_settings_url_detail">单独粘贴或分享的链接可以作为 @url: 发送，让 Hermes 读取网页内容，而不只是看到链接。</string>
+    <string name="files3_settings_frames">将视频帧作为图片发送</string>
+    <string name="files3_settings_frames_detail">附加视频时，还会把其中三帧（10%、50% 和 90% 处）作为图片添加，让不能看视频的模型也能看到内容。</string>
 </resources>

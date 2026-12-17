@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.files
 
 import androidx.compose.runtime.Composable
+import com.composables.icons.lucide.Film
 import com.composables.icons.lucide.Link
 import com.composables.icons.lucide.Lucide
 import dev.hermeskotlin.core.settings.AppSettings
@@ -20,5 +21,13 @@ internal fun FilesAttachmentsSettingsRows(settings: AppSettings, onUpdate: ((App
         checked = files.urlPasteOffer,
         onCheckedChange = { on -> onUpdate { it.copy(filesAttachments = it.filesAttachments.copy(urlPasteOffer = on)) } },
         icon = Lucide.Link,
+    )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.files3_settings_frames),
+        detail = stringResource(Res.string.files3_settings_frames_detail),
+        checked = files.videoFrames,
+        onCheckedChange = { on -> onUpdate { it.copy(filesAttachments = it.filesAttachments.copy(videoFrames = on)) } },
+        icon = Lucide.Film,
     )
 }

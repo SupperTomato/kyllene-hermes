@@ -46,4 +46,6 @@
     <string name="files3_url_keep">Garder le lien</string>
     <string name="files3_settings_url">Proposer les liens collés comme pages</string>
     <string name="files3_settings_url_detail">Un lien collé ou partagé seul peut partir en @url:, pour que Hermes lise la page au lieu de ne voir que le lien.</string>
+    <string name="files3_settings_frames">Envoyer des images de la vidéo</string>
+    <string name="files3_settings_frames_detail">Une vidéo jointe ajoute aussi trois de ses images (à 10, 50 et 90 %), pour qu’un modèle qui ne lit pas la vidéo voie son contenu.</string>
 </resources>

@@ -577,7 +577,8 @@ fun ChatScreen(
     }
     // Cancel unfinished file reads before their results can land in another chat's composer.
     val attachmentPicker = key(conversationKey, target.nonce) {
-        rememberAttachmentPicker(onPicked = viewModel::addAttachments, onError = viewModel::showAttachmentError)
+        // A video also brings three of its frames as pictures (files/FilesVideoFrames.kt).
+        rememberAttachmentPicker(onPicked = dev.hermeskotlin.ui.files.rememberFilesVideoFrames(viewModel::addAttachments), onError = viewModel::showAttachmentError)
     }
     // Voice mode's camera: the photo goes with the next thing said, not just to the composer.
     val voicePhotoPicker = key(conversationKey, target.nonce) {

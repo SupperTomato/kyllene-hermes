@@ -46,4 +46,6 @@
     <string name="files3_url_keep">Keep as link</string>
     <string name="files3_settings_url">Offer pasted links as pages</string>
     <string name="files3_settings_url_detail">A link pasted or shared on its own can go as @url:, so Hermes reads the page instead of just seeing the link.</string>
+    <string name="files3_settings_frames">Send video frames as pictures</string>
+    <string name="files3_settings_frames_detail">An attached video also adds three of its frames (at 10, 50 and 90%) as pictures, so a model that can’t watch video still sees what’s in it.</string>
 </resources>

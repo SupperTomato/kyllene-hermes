@@ -46,4 +46,6 @@
     <string name="files3_url_keep">Dejar como enlace</string>
     <string name="files3_settings_url">Ofrecer enlaces pegados como páginas</string>
     <string name="files3_settings_url_detail">Un enlace pegado o compartido solo puede ir como @url:, para que Hermes lea la página en vez de ver solo el enlace.</string>
+    <string name="files3_settings_frames">Enviar fotogramas del vídeo como imágenes</string>
+    <string name="files3_settings_frames_detail">Un vídeo adjunto añade también tres de sus fotogramas (al 10, 50 y 90 %) como imágenes, para que un modelo que no ve vídeo sepa qué contiene.</string>
 </resources>

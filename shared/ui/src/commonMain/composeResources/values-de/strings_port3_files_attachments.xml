@@ -46,4 +46,6 @@
     <string name="files3_url_keep">Als Link lassen</string>
     <string name="files3_settings_url">Eingefügte Links als Seiten anbieten</string>
     <string name="files3_settings_url_detail">Ein allein eingefügter oder geteilter Link kann als @url: gehen, damit Hermes die Seite liest statt nur den Link zu sehen.</string>
+    <string name="files3_settings_frames">Videobilder als Fotos senden</string>
+    <string name="files3_settings_frames_detail">Ein angehängtes Video fügt auch drei seiner Bilder (bei 10, 50 und 90 %) als Fotos hinzu, damit ein Modell ohne Video sieht, was darin ist.</string>
 </resources>

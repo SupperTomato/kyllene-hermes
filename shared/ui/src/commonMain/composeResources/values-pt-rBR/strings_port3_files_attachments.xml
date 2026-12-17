@@ -46,4 +46,6 @@
     <string name="files3_url_keep">Manter como link</string>
     <string name="files3_settings_url">Oferecer links colados como páginas</string>
     <string name="files3_settings_url_detail">Um link colado ou compartilhado sozinho pode ir como @url:, para o Hermes ler a página em vez de só ver o link.</string>
+    <string name="files3_settings_frames">Enviar quadros do vídeo como imagens</string>
+    <string name="files3_settings_frames_detail">Um vídeo anexado também adiciona três quadros (em 10, 50 e 90%) como imagens, para um modelo que não vê vídeo saber o que há nele.</string>
 </resources>
