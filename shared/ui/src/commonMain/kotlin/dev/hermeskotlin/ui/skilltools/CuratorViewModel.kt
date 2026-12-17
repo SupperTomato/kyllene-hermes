@@ -38,11 +38,20 @@ class CuratorViewModel(private val api: CuratorApi, diagnostics: DiagnosticsLog?
     val state: StateFlow<CuratorUiState> = _state.asStateFlow()
     private var follower: Job? = null
 
+    /**
+     * A pass is being followed and its end not told yet: set when Run now starts one or a follower sees one running.
+     * The follower that sees it end clears it, and only that one tells. Two followers can overlap (the quiet one from the
+     * last refresh, still reading, when Run now starts another; on a multi-threaded dispatcher both carry on past a
+     * cancel), so this is a compare-and-set, not a read of the state.
+     */
+    private val passOpen = MutableStateFlow(false)
+
     /** Called when a pass ended, so the skills list can be read again. */
     var onRunEnded: () -> Unit = {}
 
     override fun reset() {
         follower?.cancel()
+        passOpen.value = false
         _state.value = CuratorUiState()
     }
 
@@ -80,6 +89,7 @@ class CuratorViewModel(private val api: CuratorApi, diagnostics: DiagnosticsLog?
                 notify(AdminNotice(raw = started.error ?: started.message, error = true))
                 return@act
             }
+            passOpen.value = true
             _state.update { it.copy(run = CuratorRun(running = true)) }
             follow(quietIfNone = false)
         }
@@ -100,10 +110,11 @@ class CuratorViewModel(private val api: CuratorApi, diagnostics: DiagnosticsLog?
                     is ApiResult.Success -> {
                         val st = read.value
                         if (st.running) {
+                            passOpen.value = true
                             _state.update { it.copy(run = CuratorRun(running = true, lines = st.lines.tail())) }
                         } else {
-                            val wasFollowing = _state.value.run?.running == true
-                            if (wasFollowing || !quietIfNone) {
+                            // Told once per pass, by whichever follower sees the end first.
+                            if (passOpen.compareAndSet(true, false)) {
                                 refreshStatusOnly()
                                 onRunEnded()
                                 notify(
@@ -119,7 +130,10 @@ class CuratorViewModel(private val api: CuratorApi, diagnostics: DiagnosticsLog?
                     is ApiResult.Failed -> {
                         // 404: no pass on record (never run since the gateway started).
                         if (read.status == 404) {
-                            if (!quietIfNone) _state.update { it.copy(run = null) }
+                            if (!quietIfNone) {
+                                passOpen.value = false
+                                _state.update { it.copy(run = null) }
+                            }
                             return@launch
                         }
                         if (++misses > 3) return@launch
