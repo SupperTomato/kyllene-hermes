@@ -6,4 +6,26 @@
     <string name="settings_assistant_launch_voice">Azonnal új hangos beszélgetést indít, vagy visszatér a már futóhoz.</string>
     <string name="settings_assistant_mode_panel">Panel</string>
     <string name="settings_assistant_mode_voice">Hangos chat</string>
+    <string name="port_ae_assistant_chat">A digitális asszisztens csevegése</string>
+    <string name="port_ae_assistant_chat_detail">Hol válaszol a telefon asszisztense. Az itt választott csevegés nyílik meg minden alkalommal.</string>
+    <string name="port_ae_assistant_chat_new">Minden alkalommal új csevegés</string>
+    <string name="port_ae_assistant_chat_new_detail">Minden előhíváskor új csevegés, abban a profilban, amelyben a Kyllene éppen van.</string>
+    <string name="port_ae_assistant_chat_existing_detail">Mindig ezt a csevegést nyitja meg, és figyelni kezd. Keress címre vagy benne lévő szavakra.</string>
+    <string name="port_ae_assistant_chat_bot_detail">Minden előhíváskor új csevegés ezzel a bottal.</string>
+    <string name="port_ae_search_chats">Csevegések keresése</string>
+    <string name="port_ae_setup_title">Hangasszisztens beállítása</string>
+    <string name="port_ae_setup_card_detail">Beszédre hangolt botot hoz létre: rövid, kimondott válaszok és kevés eszköz.</string>
+    <string name="port_ae_setup_detail">Botot hoz létre az asszisztensnek rövid, beszélt stílusú SOUL-lal és csak az alábbi eszközökkel. Ugyanazt a modellt használja, mint egy új bot; később bármit módosíthatsz a Botok között.</string>
+    <string name="port_ae_setup_name">Profilnév</string>
+    <string name="port_ae_setup_tools">Eszközök</string>
+    <string name="port_ae_setup_tools_required">Válassz legalább egy eszközt.</string>
+    <string name="port_ae_setup_make">Asszisztens létrehozása</string>
+    <string name="port_ae_tool_web">Webes keresés</string>
+    <string name="port_ae_tool_memory">Memória</string>
+    <string name="port_ae_tool_session_search">Korábbi csevegések</string>
+    <string name="port_ae_tool_todo">Teendőlista</string>
+    <string name="port_ae_tool_clarify">Kérdések</string>
+    <string name="port_ae_tool_skills">Skillek</string>
+    <string name="port_ae_tool_vision">Képek és a képernyő</string>
+    <string name="port_ae_tool_cronjob">Emlékeztetők és ütemezett feladatok</string>
 </resources>

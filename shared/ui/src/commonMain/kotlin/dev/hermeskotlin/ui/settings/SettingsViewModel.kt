@@ -136,6 +136,10 @@ class SettingsViewModel(
     suspend fun callSessions(gateway: SavedGateway, offset: Int) =
         sessionsApi.list(gateway.gatewayUrl, offset = offset)
 
+    /** The chats the phone's assistant can be pointed at: the latest, or those [query] finds by title or words in them. */
+    suspend fun assistantChats(gateway: SavedGateway, query: String) =
+        assistantEntryChats(sessionsApi, gateway, query)
+
     fun update(transform: (AppSettings) -> AppSettings) = store.update(transform)
 
     /** Looks again whether the gateway has the plugin and serves it (after a restart, say). */

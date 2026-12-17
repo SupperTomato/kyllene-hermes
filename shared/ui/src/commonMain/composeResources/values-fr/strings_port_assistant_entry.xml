@@ -6,4 +6,26 @@
     <string name="settings_assistant_launch_voice">Lance aussitôt une nouvelle conversation vocale, ou revient à celle déjà en cours.</string>
     <string name="settings_assistant_mode_panel">Panneau</string>
     <string name="settings_assistant_mode_voice">Chat vocal</string>
+    <string name="port_ae_assistant_chat">Conversation de l’assistant numérique</string>
+    <string name="port_ae_assistant_chat_detail">Où répond l’assistant du téléphone. Une conversation choisie ici s’ouvre à chaque fois.</string>
+    <string name="port_ae_assistant_chat_new">Une nouvelle conversation à chaque fois</string>
+    <string name="port_ae_assistant_chat_new_detail">Une nouvelle conversation à chaque appel, avec le profil où se trouve Kyllene.</string>
+    <string name="port_ae_assistant_chat_existing_detail">Ouvre toujours cette conversation et commence à écouter. Cherchez par titre ou par mots qu’elle contient.</string>
+    <string name="port_ae_assistant_chat_bot_detail">Une nouvelle conversation avec ce bot à chaque appel.</string>
+    <string name="port_ae_search_chats">Rechercher des conversations</string>
+    <string name="port_ae_setup_title">Configurer un assistant vocal</string>
+    <string name="port_ae_setup_card_detail">Crée un bot adapté à la voix : réponses parlées courtes et quelques outils.</string>
+    <string name="port_ae_setup_detail">Crée un bot pour l’assistant avec un SOUL court, au style parlé, et seulement les outils ci-dessous. Il utilise le même modèle qu’un nouveau bot ; tout se modifie ensuite dans Bots.</string>
+    <string name="port_ae_setup_name">Nom du profil</string>
+    <string name="port_ae_setup_tools">Outils</string>
+    <string name="port_ae_setup_tools_required">Choisissez au moins un outil.</string>
+    <string name="port_ae_setup_make">Créer l’assistant</string>
+    <string name="port_ae_tool_web">Recherche web</string>
+    <string name="port_ae_tool_memory">Mémoire</string>
+    <string name="port_ae_tool_session_search">Conversations passées</string>
+    <string name="port_ae_tool_todo">Liste de tâches</string>
+    <string name="port_ae_tool_clarify">Questions</string>
+    <string name="port_ae_tool_skills">Skills</string>
+    <string name="port_ae_tool_vision">Images et écran</string>
+    <string name="port_ae_tool_cronjob">Rappels et tâches planifiées</string>
 </resources>

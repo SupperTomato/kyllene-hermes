@@ -44,6 +44,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -200,6 +201,9 @@ class AssistantPanelModel(
 
     private var gateway: SavedGateway? = null
     private var profile: String? = null
+
+    /** Where the assistant answers on the bound gateway (Settings › Voice › Digital assistant chat); see [assistantRoute]. */
+    private var route = AssistantRoute(null, null)
     private var sessionScope: CoroutineScope? = null
 
     /** Kyllene picked another profile on the panel's gateway since [bind] read it: the next call-up takes it up. */
@@ -259,12 +263,18 @@ class AssistantPanelModel(
         // Kyllene moved to another gateway while this one was read, or a call-up came that may follow a pick saved
         // meanwhile: start again from what's current now.
         if (gateways.current()?.url != saved.url || seen != callUps.value) return bind()
-        profile = picked
+        route = assistantRoute(loadedSettings(), saved.url, picked)
+        profile = route.profile
         // Already running when Kyllene is open; otherwise the panel brings the socket up while the user speaks.
         connection.start(saved.gatewayUrl)
-        newChat()
+        newChat(route.sessionId)
         _phase.value = AssistantPhase.Ready
         readSpeaker(saved, profile)
+    }
+
+    /** The app's settings once read from storage (a moment at most), for where the assistant answers. */
+    private suspend fun loadedSettings(): AppSettings? = settings?.let { store ->
+        store.settings.value ?: withTimeoutOrNull(SETTINGS_WAIT_MS) { store.settings.filterNotNull().first() }
     }
 
     /** What [read] gives, or [fallback] when the store can't be read. */
@@ -376,7 +386,8 @@ class AssistantPanelModel(
                     val bound = gateway
                     val picked = bound?.let { readPick(it, profile) }
                     // Still the gateway and profile picked now, read after the wait: anything else takes the new ones up.
-                    val same = bound != null && bound.url == gateways.list.value.current?.url && !profileMoved.value && picked == profile
+                    val same = bound != null && bound.url == gateways.list.value.current?.url && !profileMoved.value &&
+                        assistantRoute(loadedSettings(), bound.url, picked) == route
                     if (same) {
                         keepChat()
                         _phase.value = AssistantPhase.Ready
@@ -392,7 +403,8 @@ class AssistantPanelModel(
     /** A call-up on the gateway and profile the panel holds: the chat goes on unless it was used. */
     private fun keepChat() {
         // The last call-up's chat goes on in the sessions list; an unused one is simply kept.
-        if (_session.value?.state?.value?.hasConversation == true) newChat()
+        // A chat picked for the assistant goes on: it is the one the assistant always opens.
+        if (route.sessionId == null && _session.value?.state?.value?.hasConversation == true) newChat()
         // Couldn't tell last time which bot answers, or get its picture (offline, say): ask again now.
         gateway?.takeIf { !speakerSettled && speakerJob?.isActive != true }?.let { readSpeaker(it, profile) }
     }
@@ -624,14 +636,14 @@ class AssistantPanelModel(
         scope.cancel()
     }
 
-    private fun newChat() {
+    private fun newChat(storedId: String? = null) {
         val saved = gateway ?: return
         _session.value?.stop()
         sessionScope?.cancel()
         val childScope = CoroutineScope(scope.coroutineContext + SupervisorJob(scope.coroutineContext[Job]))
         sessionScope = childScope
         _session.value = ChatSession(
-            saved.gatewayUrl, null, null, connection, sessions, childScope, profile,
+            saved.gatewayUrl, storedId, null, connection, sessions, childScope, profile,
             startInstruction = { settings?.startInstruction() },
         ).also { it.start() }
     }
@@ -655,5 +667,8 @@ class AssistantPanelModel(
 
         /** How long the panel waits for the socket before it leaves the replies to "Hermes". */
         private const val SPEAKER_WAIT_MS = 15_000L
+
+        /** How long a call-up waits for the settings to be read from storage before going on without them. */
+        private const val SETTINGS_WAIT_MS = 1_000L
     }
 }

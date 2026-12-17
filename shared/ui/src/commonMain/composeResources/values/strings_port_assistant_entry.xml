@@ -6,4 +6,26 @@
     <string name="settings_assistant_launch_voice">Starts a fresh voice conversation right away, or returns to one already on.</string>
     <string name="settings_assistant_mode_panel">Panel</string>
     <string name="settings_assistant_mode_voice">Voice chat</string>
+    <string name="port_ae_assistant_chat">Digital assistant chat</string>
+    <string name="port_ae_assistant_chat_detail">Where the phone’s assistant answers. A chat picked here opens every time.</string>
+    <string name="port_ae_assistant_chat_new">New chat each time</string>
+    <string name="port_ae_assistant_chat_new_detail">A fresh chat on every call-up, as the profile Kyllene is on.</string>
+    <string name="port_ae_assistant_chat_existing_detail">Always opens this chat and starts listening. Search by title or words in it.</string>
+    <string name="port_ae_assistant_chat_bot_detail">A new chat with this bot on every call-up.</string>
+    <string name="port_ae_search_chats">Search chats</string>
+    <string name="port_ae_setup_title">Set up a voice assistant</string>
+    <string name="port_ae_setup_card_detail">Makes a bot tuned for speech: short spoken answers and a few tools.</string>
+    <string name="port_ae_setup_detail">Makes a bot for the assistant with a short spoken-style SOUL and only the tools below. It uses the same model as a new bot; change any of it later in Bots.</string>
+    <string name="port_ae_setup_name">Profile name</string>
+    <string name="port_ae_setup_tools">Tools</string>
+    <string name="port_ae_setup_tools_required">Pick at least one tool.</string>
+    <string name="port_ae_setup_make">Make assistant</string>
+    <string name="port_ae_tool_web">Web search</string>
+    <string name="port_ae_tool_memory">Memory</string>
+    <string name="port_ae_tool_session_search">Past chats</string>
+    <string name="port_ae_tool_todo">To-do list</string>
+    <string name="port_ae_tool_clarify">Questions</string>
+    <string name="port_ae_tool_skills">Skills</string>
+    <string name="port_ae_tool_vision">Pictures and the screen</string>
+    <string name="port_ae_tool_cronjob">Reminders and scheduled jobs</string>
 </resources>

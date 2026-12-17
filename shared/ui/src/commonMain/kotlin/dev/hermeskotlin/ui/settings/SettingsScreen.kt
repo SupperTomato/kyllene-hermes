@@ -352,6 +352,7 @@ fun SettingsScreen(
             viewModel.removeWallpaper()
         },
         onOpenPhoneTools = { phoneToolsOpen = true },
+        assistantEntryChat = { AssistantEntryChatSetting(gateway, settings, viewModel, botFaces) },
         desktopAgentCards = {
             if (agentScreenRendererAvailable()) DesktopAgentCardsSetting(settings, viewModel::update)
         },
@@ -542,6 +543,8 @@ internal fun SettingsView(
     onRemoveWallpaper: () -> Unit = {},
     onOpenPhoneTools: () -> Unit = {},
     desktopAgentCards: @Composable () -> Unit = {},
+    /** The Digital assistant chat row, with its picker (AssistantEntrySettings.kt); phone only. */
+    assistantEntryChat: @Composable () -> Unit = {},
     quickEntryAvailable: Boolean = !macKeys,
     trayAvailable: Boolean = systemTraySupported,
     botFaces: BotFaces = BotFaces(),
@@ -867,7 +870,7 @@ internal fun SettingsView(
                 if (hasVoice) Section(stringResource(Res.string.settings_section_voice)) {
                     CallTargetRow(settings.callTargets[gatewayUrl] ?: CallTarget(), botFaces, onChooseCallTarget)
                     Divider()
-                    AssistantEntrySettingsRows(settings, gatewayUrl, onUpdate)
+                    AssistantEntrySettingsRows(settings, gatewayUrl, onUpdate, assistantEntryChat)
                     SwitchRow(
                         title = stringResource(Res.string.settings_dictation),
                         detail = stringResource(Res.string.settings_dictation_detail),

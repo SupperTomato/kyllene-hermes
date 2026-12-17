@@ -6,4 +6,26 @@
     <string name="settings_assistant_launch_voice">立即开始新的语音对话，或回到正在进行的语音对话。</string>
     <string name="settings_assistant_mode_panel">面板</string>
     <string name="settings_assistant_mode_voice">语音对话</string>
+    <string name="port_ae_assistant_chat">数字助手对话</string>
+    <string name="port_ae_assistant_chat_detail">手机助手在哪里回答。在此选择的对话每次都会打开。</string>
+    <string name="port_ae_assistant_chat_new">每次新对话</string>
+    <string name="port_ae_assistant_chat_new_detail">每次唤起都新建对话，使用 Kyllene 当前的配置文件。</string>
+    <string name="port_ae_assistant_chat_existing_detail">始终打开此对话并开始聆听。可按标题或其中的文字搜索。</string>
+    <string name="port_ae_assistant_chat_bot_detail">每次唤起都与此机器人新建对话。</string>
+    <string name="port_ae_search_chats">搜索对话</string>
+    <string name="port_ae_setup_title">设置语音助手</string>
+    <string name="port_ae_setup_card_detail">创建一个为语音优化的机器人：简短的口语回答和少量工具。</string>
+    <string name="port_ae_setup_detail">为助手创建一个机器人：简短的口语风格 SOUL，只开启下面的工具。它使用与新机器人相同的模型；之后可在“机器人”中修改任何设置。</string>
+    <string name="port_ae_setup_name">配置文件名称</string>
+    <string name="port_ae_setup_tools">工具</string>
+    <string name="port_ae_setup_tools_required">请至少选择一个工具。</string>
+    <string name="port_ae_setup_make">创建助手</string>
+    <string name="port_ae_tool_web">网页搜索</string>
+    <string name="port_ae_tool_memory">记忆</string>
+    <string name="port_ae_tool_session_search">过往对话</string>
+    <string name="port_ae_tool_todo">待办清单</string>
+    <string name="port_ae_tool_clarify">提问</string>
+    <string name="port_ae_tool_skills">技能</string>
+    <string name="port_ae_tool_vision">图片和屏幕</string>
+    <string name="port_ae_tool_cronjob">提醒和定时任务</string>
 </resources>

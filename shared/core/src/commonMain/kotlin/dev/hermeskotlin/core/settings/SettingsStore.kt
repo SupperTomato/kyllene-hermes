@@ -275,6 +275,13 @@ data class AppSettings(
     /** Android: what invoking the digital assistant opens; defaults to the overlay panel. */
     @PhoneOnly
     val assistantLaunch: AssistantLaunch = AssistantLaunch.Panel,
+    /**
+     * Android: the chat or bot the digital assistant answers in, per saved gateway (its URL). Absent, or a new chat: a
+     * new chat each call-up as the profile Kyllene is on. A bot (the voice assistant profile set up in Settings is one)
+     * answers in a new chat as that profile; a stored chat is opened every time.
+     */
+    @PhoneOnly
+    val assistantTargets: Map<String, CallTarget> = emptyMap(),
 )
 
 /** The Pebble's prompts until they're edited. */
