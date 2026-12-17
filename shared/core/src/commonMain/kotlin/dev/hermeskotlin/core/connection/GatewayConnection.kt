@@ -109,6 +109,9 @@ class GatewayConnection(
     private val wake = Channel<Unit>(Channel.CONFLATED)
     private val idle = MutableStateFlow(false)
 
+    /** The gateway to open again when [setPaused] ends its pause: where, for whose session, from which saved one. */
+    private var resume: Triple<GatewayUrl, GatewayUrl, SavedGateway?>? = null
+
     // The saved gateway behind [session], when it was started from one: a new network picks its address again.
     private var saved: SavedGateway? = null
 
@@ -139,6 +142,7 @@ class GatewayConnection(
         (state.value as? ConnectionState.Connected)?.gateway?.value == gatewayUrl
 
     fun stop() {
+        resume = null
         job?.cancel()
         job = null
         (_state.value as? ConnectionState.Connected)?.client?.let { client -> scope.launch { runCatching { client.close() } } }
@@ -148,6 +152,25 @@ class GatewayConnection(
     /** Nobody is looking: the socket's heartbeat slows down ([JsonRpcClient.setIdle]), for this socket and the next. */
     fun setIdle(idle: Boolean) {
         this.idle.value = idle
+    }
+
+    /**
+     * Closes the socket without forgetting the gateway, so nothing is checked in the background; unpausing opens it
+     * again. [start] and [stop] end a pause (the user, or something that needs the socket, decided instead), and a
+     * [retry] while paused connects.
+     */
+    fun setPaused(paused: Boolean) {
+        if (paused) {
+            val current = url?.takeIf { job?.isActive == true } ?: return
+            val held = Triple(current, session ?: current, saved)
+            stop()
+            resume = held
+        } else {
+            val (connect, session, gateway) = resume ?: return
+            resume = null
+            // From the saved gateway its address is picked again: the network may have changed during the pause.
+            if (gateway != null) start(gateway) else start(connect, session)
+        }
     }
 
     /** Skip the current backoff wait, or restart after [ConnectionState.Failed]. */
