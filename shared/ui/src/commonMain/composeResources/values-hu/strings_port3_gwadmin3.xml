@@ -8,6 +8,8 @@
     <string name="gwa3_saved">Mentve.</string>
     <string name="gwa3_run">Futtatás</string>
     <string name="gwa3_clear">Törlés</string>
+    <string name="gwa3_close">Bezárás</string>
+    <string name="gwa3_more">Továbbiak betöltése</string>
     <string name="gwa3_on">Be</string>
     <string name="gwa3_off">Ki</string>
     <string name="gwa3_comma_separated">Többet vesszővel válassz el.</string>
@@ -153,6 +155,19 @@
     <string name="gwa3_browser_disconnect_detail">Az ügynök visszatér a saját böngészőjéhez. A Chrome nyitva marad.</string>
     <string name="gwa3_browser_disconnected">Leválasztva.</string>
     <string name="gwa3_browser_how">Indítás: chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_import">Claude Code- és Codex-csevegések</string>
+    <string name="gwa3_import_detail">Másik ügynök csevegésének átvétele a Hermesbe</string>
+    <string name="gwa3_import_all">Mind</string>
+    <string name="gwa3_import_search">Keresés címben, mappában, szövegben</string>
+    <string name="gwa3_import_found">Az átjáró gépén talált</string>
+    <string name="gwa3_import_open">%1$s megnyitása</string>
+    <string name="gwa3_import_preview">%1$s előnézete</string>
+    <string name="gwa3_import_preview_of">Előnézet: %1$s</string>
+    <string name="gwa3_import_folder">Mappa</string>
+    <string name="gwa3_import_already_hint">Már importálva: az újabb importálás ugyanazt a Hermes-csevegést nyitja meg.</string>
+    <string name="gwa3_import_tail">Az utolsó %1$d a(z) %2$d körből.</string>
+    <string name="gwa3_import_unreadable">%1$d naplót nem sikerült beolvasni.</string>
+    <string name="gwa3_import_you">Te</string>
     <string name="gwa3_presets">Delegálási előbeállítások</string>
     <string name="gwa3_presets_detail">Az alügynökök irányításának váltása</string>
     <string name="gwa3_presets_intro">Az advanced-delegation bővítményből: minden előbeállítás egy mentett delegálási beállítás (melyik modellt vagy profilt használja egy-egy alügynök-útvonal). Csak a nevek jutnak el az appba.</string>

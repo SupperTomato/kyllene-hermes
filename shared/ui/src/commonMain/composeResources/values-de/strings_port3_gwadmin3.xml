@@ -8,6 +8,8 @@
     <string name="gwa3_saved">Gespeichert.</string>
     <string name="gwa3_run">Ausführen</string>
     <string name="gwa3_clear">Leeren</string>
+    <string name="gwa3_close">Schließen</string>
+    <string name="gwa3_more">Mehr laden</string>
     <string name="gwa3_on">An</string>
     <string name="gwa3_off">Aus</string>
     <string name="gwa3_comma_separated">Mehrere mit Kommas trennen.</string>
@@ -153,6 +155,19 @@
     <string name="gwa3_browser_disconnect_detail">Der Agent nutzt wieder seinen eigenen Browser. Chrome bleibt offen.</string>
     <string name="gwa3_browser_disconnected">Getrennt.</string>
     <string name="gwa3_browser_how">Zum Starten: chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_import">Chats aus Claude Code und Codex</string>
+    <string name="gwa3_import_detail">Den Chat eines anderen Agenten in Hermes holen</string>
+    <string name="gwa3_import_all">Alle</string>
+    <string name="gwa3_import_search">Titel, Ordner und Text durchsuchen</string>
+    <string name="gwa3_import_found">Auf dem Gateway-Rechner gefunden</string>
+    <string name="gwa3_import_open">%1$s öffnen</string>
+    <string name="gwa3_import_preview">Vorschau von %1$s</string>
+    <string name="gwa3_import_preview_of">Vorschau: %1$s</string>
+    <string name="gwa3_import_folder">Ordner</string>
+    <string name="gwa3_import_already_hint">Bereits importiert: erneut importieren öffnet denselben Hermes-Chat.</string>
+    <string name="gwa3_import_tail">Die letzten %1$d von %2$d Beiträgen.</string>
+    <string name="gwa3_import_unreadable">%1$d Logs waren nicht lesbar.</string>
+    <string name="gwa3_import_you">Du</string>
     <string name="gwa3_presets">Delegations-Vorlagen</string>
     <string name="gwa3_presets_detail">Umschalten, wie Subagenten geroutet werden</string>
     <string name="gwa3_presets_intro">Aus dem Plugin advanced-delegation: Jede Vorlage ist eine gespeicherte Delegations-Einrichtung (welches Modell oder Profil jede Subagenten-Route nutzt). Nur die Namen kommen in die App.</string>

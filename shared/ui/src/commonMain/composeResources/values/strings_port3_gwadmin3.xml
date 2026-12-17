@@ -8,6 +8,8 @@
     <string name="gwa3_saved">Saved.</string>
     <string name="gwa3_run">Run</string>
     <string name="gwa3_clear">Clear</string>
+    <string name="gwa3_close">Close</string>
+    <string name="gwa3_more">Load more</string>
     <string name="gwa3_on">On</string>
     <string name="gwa3_off">Off</string>
     <string name="gwa3_comma_separated">Separate several with commas.</string>
@@ -153,6 +155,19 @@
     <string name="gwa3_browser_disconnect_detail">The agent goes back to its own browser. Chrome stays open.</string>
     <string name="gwa3_browser_disconnected">Detached.</string>
     <string name="gwa3_browser_how">To start one: chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_import">Claude Code and Codex chats</string>
+    <string name="gwa3_import_detail">Bring another agent’s chat into Hermes</string>
+    <string name="gwa3_import_all">All</string>
+    <string name="gwa3_import_search">Search titles, folders and text</string>
+    <string name="gwa3_import_found">Found on the gateway’s machine</string>
+    <string name="gwa3_import_open">Open %1$s</string>
+    <string name="gwa3_import_preview">Preview %1$s</string>
+    <string name="gwa3_import_preview_of">Preview: %1$s</string>
+    <string name="gwa3_import_folder">Folder</string>
+    <string name="gwa3_import_already_hint">Already imported: importing again opens the same Hermes chat.</string>
+    <string name="gwa3_import_tail">The last %1$d of %2$d turns.</string>
+    <string name="gwa3_import_unreadable">%1$d logs couldn’t be read.</string>
+    <string name="gwa3_import_you">You</string>
     <string name="gwa3_presets">Delegation presets</string>
     <string name="gwa3_presets_detail">Switch how subagents are routed</string>
     <string name="gwa3_presets_intro">From the advanced-delegation plugin: each preset is a saved delegation setup (which model or profile each subagent route uses). Only the names come to the app.</string>

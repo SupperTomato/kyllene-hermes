@@ -8,6 +8,8 @@
     <string name="gwa3_saved">Guardado.</string>
     <string name="gwa3_run">Ejecutar</string>
     <string name="gwa3_clear">Borrar</string>
+    <string name="gwa3_close">Cerrar</string>
+    <string name="gwa3_more">Cargar más</string>
     <string name="gwa3_on">Activado</string>
     <string name="gwa3_off">Desactivado</string>
     <string name="gwa3_comma_separated">Separa varios con comas.</string>
@@ -153,6 +155,19 @@
     <string name="gwa3_browser_disconnect_detail">El agente vuelve a su propio navegador. Chrome sigue abierto.</string>
     <string name="gwa3_browser_disconnected">Desconectado.</string>
     <string name="gwa3_browser_how">Para iniciarlo: chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_import">Chats de Claude Code y Codex</string>
+    <string name="gwa3_import_detail">Trae a Hermes el chat de otro agente</string>
+    <string name="gwa3_import_all">Todos</string>
+    <string name="gwa3_import_search">Buscar títulos, carpetas y texto</string>
+    <string name="gwa3_import_found">Encontrados en la máquina de la pasarela</string>
+    <string name="gwa3_import_open">Abrir %1$s</string>
+    <string name="gwa3_import_preview">Vista previa de %1$s</string>
+    <string name="gwa3_import_preview_of">Vista previa: %1$s</string>
+    <string name="gwa3_import_folder">Carpeta</string>
+    <string name="gwa3_import_already_hint">Ya importado: importarlo de nuevo abre el mismo chat de Hermes.</string>
+    <string name="gwa3_import_tail">Los últimos %1$d de %2$d turnos.</string>
+    <string name="gwa3_import_unreadable">No se pudieron leer %1$d registros.</string>
+    <string name="gwa3_import_you">Tú</string>
     <string name="gwa3_presets">Ajustes de delegación</string>
     <string name="gwa3_presets_detail">Cambia cómo se enrutan los subagentes</string>
     <string name="gwa3_presets_intro">Del plugin advanced-delegation: cada ajuste es una configuración de delegación guardada (qué modelo o perfil usa cada ruta de subagente). A la app solo llegan los nombres.</string>

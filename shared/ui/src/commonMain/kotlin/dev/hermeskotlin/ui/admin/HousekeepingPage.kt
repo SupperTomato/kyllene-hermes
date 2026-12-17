@@ -12,13 +12,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Eraser
 import com.composables.icons.lucide.History
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessagesSquare
 import com.composables.icons.lucide.Search
-import dev.hermeskotlin.core.admin.ForeignSession
 import dev.hermeskotlin.core.admin.ForeignSessionsApi
 import dev.hermeskotlin.core.admin.HousekeepingApi
 import dev.hermeskotlin.core.admin.PruneResult
@@ -30,7 +28,6 @@ import dev.hermeskotlin.designsystem.components.Button
 import dev.hermeskotlin.designsystem.components.ButtonSize
 import dev.hermeskotlin.designsystem.components.ButtonVariant
 import dev.hermeskotlin.designsystem.components.Chip
-import dev.hermeskotlin.designsystem.components.IconButton
 import dev.hermeskotlin.ui.resources.*
 import dev.hermeskotlin.ui.settings.Divider
 import dev.hermeskotlin.ui.settings.Section
@@ -50,13 +47,12 @@ data class HousekeepingUiState(
     val pruneDays: Int = 90,
     /** What a dry run found for [pruneDays]; a prune is only offered once it's known. */
     val preview: PruneResult? = null,
-    val foreign: List<ForeignSession>? = null,
 )
 
-/** Counts, deleting empty chats, pruning old ones (previewed first), and bringing in other agents' chats. */
+/** Counts, deleting empty chats and pruning old ones (previewed first). Other agents' chats have their own page. */
 class HousekeepingViewModel(
     private val api: HousekeepingApi,
-    private val foreign: ForeignSessionsApi,
+    @Suppress("unused") private val foreign: ForeignSessionsApi,
     diagnostics: DiagnosticsLog?,
 ) : AdminViewModel(diagnostics) {
     private val _state = MutableStateFlow(HousekeepingUiState())
@@ -98,16 +94,19 @@ class HousekeepingViewModel(
         }
     }
 
-    fun listForeign() = actRpc("foreign", { url, p -> foreign.list(url, p) }) { found -> _state.update { it.copy(foreign = found.sessions) } }
-
-    fun importForeign(session: ForeignSession) = actRpc("import:${session.id}", { url, p -> foreign.import(url, p, session.id) }) { (_, already) ->
-        notify(AdminNotice(res = if (already) Res.string.gwadmin_foreign_already else Res.string.gwadmin_foreign_imported, args = listOf(session.title)))
-    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun HousekeepingPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, onSessionExpired: () -> Unit, model: HousekeepingViewModel = koinViewModel()) {
+internal fun HousekeepingPage(
+    gateway: GatewayUrl,
+    profile: String?,
+    onBack: () -> Unit,
+    onSessionExpired: () -> Unit,
+    /** Opens the page for other agents' chats (filter, search, preview, import). */
+    onOpenImport: () -> Unit = {},
+    model: HousekeepingViewModel = koinViewModel(),
+) {
     LaunchedEffect(gateway, profile) { model.bind(gateway, profile) }
     AdminSessionExpiry(model, onSessionExpired)
     val state by model.state.collectAsStateWithLifecycle()
@@ -158,20 +157,7 @@ internal fun HousekeepingPage(gateway: GatewayUrl, profile: String?, onBack: () 
             }
         }
         Section(stringResource(Res.string.gwadmin_foreign)) {
-            AdminHint(stringResource(Res.string.gwadmin_foreign_intro))
-            AdminButtons {
-                Button(stringResource(Res.string.gwadmin_foreign_find), onClick = model::listForeign, size = ButtonSize.Small, variant = ButtonVariant.Secondary, leadingIcon = Lucide.Search, enabled = busy == null, loading = busy == "foreign")
-            }
-            val found = state.foreign
-            if (found != null && found.isEmpty()) AdminHint(stringResource(Res.string.gwadmin_foreign_none))
-            found?.forEach { session ->
-                Divider()
-                AdminItemRow(title = session.title, detail = session.excerpt.lines().firstOrNull(), icon = Lucide.MessagesSquare, extra = "${session.label} · ${stringResource(Res.string.gwadmin_foreign_turns, session.turns)}") {
-                    val import = stringResource(Res.string.gwadmin_foreign_import)
-                    val ask = AdminAsk(import, stringResource(Res.string.gwadmin_foreign_import_detail, session.title, session.label), import) { model.importForeign(session) }
-                    IconButton(Lucide.Download, contentDescription = stringResource(Res.string.gwadmin_foreign_import_named, session.title), onClick = { confirm.ask(ask) }, enabled = busy == null)
-                }
-            }
+            dev.hermeskotlin.ui.settings.NavRow(stringResource(Res.string.gwa3_import), stringResource(Res.string.gwa3_import_detail), Lucide.MessagesSquare, onClick = onOpenImport)
         }
     }
     AdminConfirmDialog(confirm)

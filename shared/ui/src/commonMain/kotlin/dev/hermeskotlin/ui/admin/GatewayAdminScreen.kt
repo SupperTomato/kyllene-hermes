@@ -18,6 +18,7 @@ import com.composables.icons.lucide.Webhook
 import com.composables.icons.lucide.Route
 import com.composables.icons.lucide.SquareKanban
 import com.composables.icons.lucide.Chrome
+import com.composables.icons.lucide.Import
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircle
 import com.composables.icons.lucide.MessagesSquare
@@ -55,6 +56,7 @@ enum class AdminSection(val title: StringResource, val detail: StringResource, v
     Kanban(Res.string.gwa3_kanban, Res.string.gwa3_kanban_detail, Lucide.SquareKanban),
     Browser(Res.string.gwa3_browser, Res.string.gwa3_browser_detail, Lucide.Chrome),
     Sessions(Res.string.gwadmin_sessions, Res.string.gwadmin_sessions_detail, Lucide.MessagesSquare),
+    Import(Res.string.gwa3_import, Res.string.gwa3_import_detail, Lucide.Import),
 }
 
 /**
@@ -62,7 +64,7 @@ enum class AdminSection(val title: StringResource, val detail: StringResource, v
  * ([profile], null for the launch profile). Back goes from a page to this list, then out.
  */
 @Composable
-fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Unit) {
+fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Unit, onOpenSession: ((String, String?) -> Unit)? = null) {
     var open by rememberSaveable(gateway.url) { mutableStateOf<String?>(null) }
     val section = open?.let { name -> AdminSection.entries.firstOrNull { it.name == name } }
     val back = { if (section != null) open = null else onBack() }
@@ -89,7 +91,7 @@ fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Un
         AdminSection.Memory -> MemoryPage(url, profile, back, expired)
         AdminSection.Messaging -> MessagingPage(url, profile, back, expired)
         AdminSection.Plugins -> PluginMarketPage(url, profile, back, expired)
-        AdminSection.Sessions -> HousekeepingPage(url, profile, back, expired)
+        AdminSection.Sessions -> HousekeepingPage(url, profile, back, expired, onOpenImport = { open = AdminSection.Import.name })
         AdminSection.Cli -> CliPage(url, profile, back, expired)
         AdminSection.Operations -> OperationsPage(url, profile, back, expired)
         AdminSection.Hooks -> ShellHooksPage(url, profile, back, expired)
@@ -97,6 +99,7 @@ fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Un
         AdminSection.Presets -> DelegationPresetsPage(url, profile, back, expired)
         AdminSection.Kanban -> KanbanFleetPage(url, profile, back, expired)
         AdminSection.Browser -> BrowserCdpPage(url, profile, back, expired)
+        AdminSection.Import -> ForeignImportPage(url, profile, back, expired, onOpenSession?.let { open -> { id, title -> onBack(); open(id, title) } })
     }
 }
 
@@ -126,7 +129,7 @@ fun GatewayAdminSettingsRows(pages: GatewayAdminPages) {
 
 /** The pages themselves, drawn over Settings when open. */
 @Composable
-fun GatewayAdminOverlays(pages: GatewayAdminPages, gateway: SavedGateway, profile: String?) {
-    if (pages.admin) GatewayAdminScreen(gateway, profile, onBack = { pages.admin = false })
+fun GatewayAdminOverlays(pages: GatewayAdminPages, gateway: SavedGateway, profile: String?, onOpenSession: ((String, String?) -> Unit)? = null) {
+    if (pages.admin) GatewayAdminScreen(gateway, profile, onBack = { pages.admin = false }, onOpenSession = onOpenSession)
     if (pages.diagnostics) DiagnosticsPage(onBack = { pages.diagnostics = false })
 }

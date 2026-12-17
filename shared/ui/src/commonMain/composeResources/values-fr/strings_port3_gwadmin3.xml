@@ -8,6 +8,8 @@
     <string name="gwa3_saved">Enregistré.</string>
     <string name="gwa3_run">Exécuter</string>
     <string name="gwa3_clear">Effacer</string>
+    <string name="gwa3_close">Fermer</string>
+    <string name="gwa3_more">Charger plus</string>
     <string name="gwa3_on">Activé</string>
     <string name="gwa3_off">Désactivé</string>
     <string name="gwa3_comma_separated">Séparez-en plusieurs par des virgules.</string>
@@ -153,6 +155,19 @@
     <string name="gwa3_browser_disconnect_detail">L’agent revient à son propre navigateur. Chrome reste ouvert.</string>
     <string name="gwa3_browser_disconnected">Détaché.</string>
     <string name="gwa3_browser_how">Pour en lancer un : chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_import">Discussions Claude Code et Codex</string>
+    <string name="gwa3_import_detail">Importer dans Hermes la discussion d’un autre agent</string>
+    <string name="gwa3_import_all">Tous</string>
+    <string name="gwa3_import_search">Chercher titres, dossiers et texte</string>
+    <string name="gwa3_import_found">Trouvées sur la machine de la passerelle</string>
+    <string name="gwa3_import_open">Ouvrir %1$s</string>
+    <string name="gwa3_import_preview">Aperçu de %1$s</string>
+    <string name="gwa3_import_preview_of">Aperçu : %1$s</string>
+    <string name="gwa3_import_folder">Dossier</string>
+    <string name="gwa3_import_already_hint">Déjà importée : l’importer à nouveau ouvre la même discussion Hermes.</string>
+    <string name="gwa3_import_tail">Les %1$d derniers échanges sur %2$d.</string>
+    <string name="gwa3_import_unreadable">%1$d journaux n’ont pas pu être lus.</string>
+    <string name="gwa3_import_you">Vous</string>
     <string name="gwa3_presets">Préréglages de délégation</string>
     <string name="gwa3_presets_detail">Changer le routage des sous-agents</string>
     <string name="gwa3_presets_intro">Du plugin advanced-delegation : chaque préréglage est une configuration de délégation enregistrée (quel modèle ou profil utilise chaque route de sous-agent). Seuls les noms arrivent dans l’app.</string>
