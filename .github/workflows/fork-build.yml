@@ -40,8 +40,8 @@ jobs:
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
 
-      # Memory headroom, as in fork-tests.yml: 8 GB more swap and each JVM test task's heap capped at 3 GB (alone,
-      # :shared:ui:jvmTest left 274 MB of the runner's 16 GB free).
+      # Memory headroom, as in fork-tests.yml: 8 GB more swap, and each JVM test task in one test JVM with a 3 GB heap
+      # (alone, :shared:ui:jvmTest's two JVMs left 274 MB of the runner's 16 GB free, and with the cap still lost a runner).
       - name: Memory headroom
         run: |
           if sudo fallocate -l 8G /mnt/ci.swap && sudo chmod 600 /mnt/ci.swap && sudo mkswap /mnt/ci.swap >/dev/null \
@@ -49,7 +49,13 @@ jobs:
           free -m
           cat > "$RUNNER_TEMP/ci.init.gradle" <<'EOF'
           allprojects {
-              tasks.withType(Test).matching { it.name == 'jvmTest' }.configureEach { maxHeapSize = '3g' }
+              // After the build script, whose own maxParallelForks (2 for :shared:ui on 4 cores) would win otherwise.
+              afterEvaluate {
+                  tasks.withType(Test).matching { it.name == 'jvmTest' }.configureEach {
+                      maxHeapSize = '3g'
+                      maxParallelForks = 1
+                  }
+              }
           }
           EOF
 

@@ -56,10 +56,12 @@ jobs:
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
 
-      # Memory headroom: 8 GB more swap on the runner (16 GB of memory, 3 GB of swap), and each JVM test task's heap
-      # capped at 3 GB (with no cap the JVM takes up to a quarter of the machine). merge/round3t's jvm part outgrew the
-      # runner twice, ~2 min into :shared:ui:jvmTest ("The runner has received a shutdown signal", exit code 143): the
-      # Gradle daemon (6 GB), the Kotlin daemon and two ui test forks of 3-4 GB each; ui's tests alone left 274 MB free.
+      # Memory headroom: 8 GB more swap on the runner (16 GB of memory, 3 GB of swap), and each JVM test task run in one
+      # test JVM whose heap is capped at 3 GB. merge/round3t's jvm part outgrew the runner twice, ~2 min into
+      # :shared:ui:jvmTest ("The runner has received a shutdown signal", exit code 143): the Gradle daemon (6 GB), the
+      # Kotlin daemon and two ui test JVMs; ui's tests alone left 274 MB free. With the heap cap each ui test JVM still
+      # reached 4.2-4.9 GB (Skia's native memory), and a lone ui jvmTest lost a runner once more ("lost communication
+      # with the server"), so ui's tests now run in one JVM instead of two (~2 min slower).
       - name: Memory headroom
         run: |
           if sudo fallocate -l 8G /mnt/ci.swap && sudo chmod 600 /mnt/ci.swap && sudo mkswap /mnt/ci.swap >/dev/null \
@@ -67,7 +69,13 @@ jobs:
           free -m
           cat > "$RUNNER_TEMP/ci.init.gradle" <<'EOF'
           allprojects {
-              tasks.withType(Test).matching { it.name == 'jvmTest' }.configureEach { maxHeapSize = '3g' }
+              // After the build script, whose own maxParallelForks (2 for :shared:ui on 4 cores) would win otherwise.
+              afterEvaluate {
+                  tasks.withType(Test).matching { it.name == 'jvmTest' }.configureEach {
+                      maxHeapSize = '3g'
+                      maxParallelForks = 1
+                  }
+              }
           }
           EOF
 
