@@ -13,6 +13,11 @@ on:
       ref:
         description: Branch to test
         required: true
+      # kci passes the commit it pushed, so all four parts test the same code even if the branch moves meanwhile.
+      sha:
+        description: Commit to test (empty for the branch's head when each part starts)
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -54,7 +59,7 @@ jobs:
       # Pinned to commits, as upstream's CI.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ inputs.sha || inputs.ref }}
           persist-credentials: false
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
