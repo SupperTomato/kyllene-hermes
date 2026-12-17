@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 appearance port. -->
+<resources>
+    <string name="a3_skin">Színek a gatewayről</string>
+    <string name="a3_skin_detail">A gateway Hermes-skinjének követése (a /skin állítja), ahogy a Hermes Desktop teszi.</string>
+    <string name="a3_skin_off">Ki</string>
+    <string name="a3_skin_accent">Kiemelés</string>
+    <string name="a3_skin_full">Minden szín</string>
+    <string name="a3_skin_following">A gateway „%1$s” skinjét követi. A /skin változtatja.</string>
+    <string name="a3_skin_waiting">A gateway még nem jelezte a skinjét; addig az app a saját színeit használja.</string>
+</resources>

@@ -47,10 +47,10 @@ enum class DarkStyle(val key: String, val scheme: ColorScheme?) {
 
 /** Adds every [DarkStyle]'s scheme to a theme drawn in [palette]. */
 @Composable
-internal fun ThemeBuilderV2.darkStyleSchemes(palette: AccentPalette) {
+internal fun ThemeBuilderV2.darkStyleSchemes(palette: AccentPalette, overrides: Map<String, Color> = emptyMap()) {
     DarkStyle.entries.forEach { style ->
         val scheme = style.scheme ?: return@forEach
-        colorScheme(scheme) { ownColors(style.colorsFor(palette.dark)!!) }
+        colorScheme(scheme) { ownColors(lookColors(style.colorsFor(palette.dark)!!, overrides)) }
     }
 }
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 appearance port. -->
+<resources>
+    <string name="a3_skin">Couleurs de la passerelle</string>
+    <string name="a3_skin_detail">Suivre le skin Hermes de votre passerelle (réglé avec /skin), comme Hermes Desktop.</string>
+    <string name="a3_skin_off">Non</string>
+    <string name="a3_skin_accent">Accent</string>
+    <string name="a3_skin_full">Toutes</string>
+    <string name="a3_skin_following">Suit le skin « %1$s » de la passerelle. Change avec /skin.</string>
+    <string name="a3_skin_waiting">La passerelle n’a pas encore indiqué son skin ; l’app garde ses couleurs d’ici là.</string>
+</resources>

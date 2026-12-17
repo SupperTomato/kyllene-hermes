@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 appearance port. -->
+<resources>
+    <string name="a3_skin">Cores do gateway</string>
+    <string name="a3_skin_detail">Seguir o skin do Hermes no seu gateway (definido com /skin), como o Hermes Desktop.</string>
+    <string name="a3_skin_off">Não</string>
+    <string name="a3_skin_accent">Destaque</string>
+    <string name="a3_skin_full">Todas</string>
+    <string name="a3_skin_following">Seguindo o skin “%1$s” do gateway. Muda com /skin.</string>
+    <string name="a3_skin_waiting">O gateway ainda não disse qual skin usa; o app mantém as próprias cores até lá.</string>
+</resources>

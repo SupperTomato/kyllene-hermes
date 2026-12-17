@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 appearance port. -->
+<resources>
+    <string name="a3_skin">来自网关的主题颜色</string>
+    <string name="a3_skin_detail">跟随网关使用的 Hermes 皮肤（用 /skin 设置），与 Hermes Desktop 一致。</string>
+    <string name="a3_skin_off">关闭</string>
+    <string name="a3_skin_accent">强调色</string>
+    <string name="a3_skin_full">全部颜色</string>
+    <string name="a3_skin_following">正在跟随网关皮肤“%1$s”。用 /skin 更改。</string>
+    <string name="a3_skin_waiting">网关尚未告知所用皮肤；在此之前应用保持自身颜色。</string>
+</resources>

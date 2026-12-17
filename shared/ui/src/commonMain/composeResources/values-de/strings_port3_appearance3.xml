@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 appearance port. -->
+<resources>
+    <string name="a3_skin">Designfarben vom Gateway</string>
+    <string name="a3_skin_detail">Dem Hermes-Skin des Gateways folgen (mit /skin gesetzt), wie Hermes Desktop.</string>
+    <string name="a3_skin_off">Aus</string>
+    <string name="a3_skin_accent">Akzent</string>
+    <string name="a3_skin_full">Alle Farben</string>
+    <string name="a3_skin_following">Folgt dem Gateway-Skin „%1$s“. Ändert sich mit /skin.</string>
+    <string name="a3_skin_waiting">Das Gateway hat seinen Skin noch nicht genannt; bis dahin bleiben die eigenen Farben.</string>
+</resources>

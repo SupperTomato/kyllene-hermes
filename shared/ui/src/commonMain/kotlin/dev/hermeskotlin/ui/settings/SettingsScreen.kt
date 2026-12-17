@@ -687,6 +687,8 @@ internal fun SettingsView(
                         )
                     }
                     PortAppearanceRows(settings, onUpdate)
+                    // Typeface, the gateway's skin, palette editor and saved themes, high contrast, blob faces, pet, wallpaper.
+                    dev.hermeskotlin.ui.appearance3.Appearance3SettingsRows(settings, onUpdate)
                     Divider()
                     // The launcher's icon is the phone's; the desktop keeps Herald's own.
                     if (!isDesktop) NavRow(title = stringResource(Res.string.settings_app_icon), detail = stringResource(appIcon.labelRes), icon = Lucide.LayoutGrid, onClick = onOpenAppIcon)
