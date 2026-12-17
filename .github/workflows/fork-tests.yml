@@ -1,0 +1,113 @@
+# Full test runs for this fork's work branches on GitHub's own runners, which are free and unlimited for a public
+# repository (4 cores, 16 GB each). Upstream's CI runs on a paid runner service (namespace-profile-*) that this fork
+# can't use, so those workflows stay disabled here. This runs the fork's "full set" (every test task upstream's CI and
+# Linux checks run, plus the dev APK), split over four parallel runners, on whichever branch it's given:
+#   gh workflow run fork-tests.yml -R SupperTomato/kyllene-hermes -f ref=<branch>
+# The kyllene-fork skill's scripts/kci pushes a branch, starts this, waits and reports the totals and failures.
+name: Fork tests
+run-name: Tests on ${{ inputs.ref }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch to test
+        required: true
+
+permissions:
+  contents: read
+
+# A newer run for the same branch replaces the older one.
+concurrency:
+  group: fork-tests-${{ inputs.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Under Xvfb, as upstream's Linux checks, for the display-dependent desktop tests.
+          - part: jvm
+            gradle: >-
+              xvfb-run -a ./gradlew :shared:core:jvmTest :shared:designsystem:jvmTest :shared:ui:jvmTest
+              :shared:wearlink:jvmTest :desktopApp:jvmTest
+          - part: android-core
+            gradle: >-
+              ./gradlew :shared:core:testAndroidHostTest :shared:designsystem:testAndroidHostTest
+              :shared:wearlink:testAndroidHostTest
+          - part: android-ui
+            gradle: ./gradlew :shared:ui:testAndroidHostTest
+          - part: apps
+            gradle: >-
+              ./gradlew :androidApp:testFullDebugUnitTest :androidApp:testFossDebugUnitTest :wearApp:testDebugUnitTest
+              :androidApp:assembleFullDev
+    steps:
+      # Room on the runner's 14 GB disk for Gradle's caches and an Android build's outputs.
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+
+      # Pinned to commits, as upstream's CI.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: jetbrains
+          java-version: "25"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Gradle
+        run: >-
+          ${{ matrix.gradle }} --no-daemon --continue --max-workers=4
+          -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+          -Dkotlin.daemon.jvmargs="-Xmx3g"
+
+      - name: Totals
+        if: always()
+        run: |
+          python3 - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import glob
+          import xml.etree.ElementTree as ET
+          tests = failures = errors = skipped = 0
+          failed = []
+          for path in glob.glob('**/build/test-results/**/TEST-*.xml', recursive=True):
+              root = ET.parse(path).getroot()
+              tests += int(root.get('tests', 0))
+              failures += int(root.get('failures', 0))
+              errors += int(root.get('errors', 0))
+              skipped += int(root.get('skipped', 0))
+              for case in root.iter('testcase'):
+                  if case.find('failure') is not None or case.find('error') is not None:
+                      failed.append(f"{case.get('classname')}.{case.get('name')}")
+          print(f'tests {tests}, failures {failures}, errors {errors}, skipped {skipped}')
+          for name in failed[:60]:
+              print(f'- {name}')
+          EOF
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-${{ matrix.part }}
+          path: "**/build/test-results/**/TEST-*.xml"
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload the dev APK
+        if: matrix.part == 'apps' && success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apk-full-dev
+          path: androidApp/build/outputs/apk/full/dev/androidApp-full-dev.apk
+          retention-days: 3
+          if-no-files-found: ignore
