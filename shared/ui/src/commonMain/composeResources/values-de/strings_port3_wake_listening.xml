@@ -60,4 +60,9 @@
     <string name="wl3_teach_nothing">Nichts gehört. Versuch es etwas näher noch einmal.</string>
     <string name="wl3_teach_already">„%1$s“ gehört: wird schon erkannt.</string>
     <string name="wl3_teach_added">„%1$s“ gehört: hinzugefügt.</string>
+    <string name="wl3_resume_title">Fortsetzen-Phrase</string>
+    <string name="wl3_resume_detail">Eine zweite Phrase („resume Hermes“) öffnet den Chat deines letzten Sprachchats wieder und spricht weiter. Sie wird gehört, wann immer das Weckwort gehört wird, ohne Mehrkosten. Nur die ID dieses Chats wird gespeichert, pro Gateway und Profil. Standardmäßig aus.</string>
+    <string name="wl3_resume_phrases">Fortsetzen-Phrasen</string>
+    <string name="wl3_resume_phrases_detail">Durch Kommas getrennt, in der Diktiersprache.</string>
+    <string name="wl3_resume_none">Auf diesem Gateway und Profil gibt es noch keinen Sprachchat zum Fortsetzen.</string>
 </resources>

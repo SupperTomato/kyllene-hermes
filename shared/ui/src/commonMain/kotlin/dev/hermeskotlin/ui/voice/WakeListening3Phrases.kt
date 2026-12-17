@@ -36,6 +36,16 @@ object WakeListening3Phrases {
             .filter { WakePhrases.normalize(it).isNotEmpty() }
             .distinctBy { WakePhrases.normalize(it) }
 
+    /** The resume phrases while the resume phrase is on; none otherwise. */
+    fun resume(settings: AppSettings): List<String> =
+        if (settings.wakeListening3.wakeResume) WakePhrases.parse(settings.wakeListening3.wakeResumePhrases) else emptyList()
+
+    /**
+     * Whether [heard] (what the wake listen matched) was a resume phrase. Asked first: "resume Hermes" also holds
+     * "Hermes" near its start, which the plain wake phrase would take.
+     */
+    fun isResume(heard: String, resume: List<String>): Boolean = resume.isNotEmpty() && WakePhrases.heard(heard, resume)
+
     /**
      * What a teaching listen that heard [heard] adds to [learned], given the [phrases] already listened for: nothing when
      * nothing was heard or it's already matched; otherwise the recognizer's words, trimmed, kept as one more phrase.

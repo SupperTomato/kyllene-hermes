@@ -60,4 +60,9 @@
     <string name="wl3_teach_nothing">Nem hallott semmit. Próbáld újra kicsit közelebbről.</string>
     <string name="wl3_teach_already">Hallotta: „%1$s” – már felismeri.</string>
     <string name="wl3_teach_added">Hallotta: „%1$s” – hozzáadva.</string>
+    <string name="wl3_resume_title">Folytató kifejezés</string>
+    <string name="wl3_resume_detail">Egy második kifejezés („resume Hermes”) újra megnyitja a legutóbbi hangcsevegésed csevegését, és folytatja a beszélgetést. Akkor figyel rá, amikor az ébresztő kifejezésre is, többletköltség nélkül. Csak a csevegés azonosítóját őrzi meg, átjárónként és profilonként. Alapból ki.</string>
+    <string name="wl3_resume_phrases">Folytató kifejezések</string>
+    <string name="wl3_resume_phrases_detail">Vesszővel elválasztva, a diktálás nyelvén.</string>
+    <string name="wl3_resume_none">Ezen az átjárón és profilon még nincs folytatható hangcsevegés.</string>
 </resources>

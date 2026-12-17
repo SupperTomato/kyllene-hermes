@@ -32,6 +32,8 @@ data class ChatLink(
      * only on the user's Send. For a new chat, [profile] is the profile it starts in and [title] its name.
      */
     val confirmSend: Boolean = false,
+    /** The resume phrase: the last voice chat's chat, its voice started again (the app looks it up). */
+    val resumeVoice: Boolean = false,
 )
 
 /**
@@ -98,6 +100,11 @@ class ChatLinks {
     /** Opens a fresh chat in the active gateway and profile and starts a voice conversation immediately. */
     fun startFreshVoiceChat() {
         _pending.value = ChatLink(storedSessionId = null, title = null, draft = ComposeDraft(start = DraftStart.FreshVoiceChat))
+    }
+
+    /** The resume phrase was heard: reopen the last voice chat on the gateway and profile on screen, voice on. */
+    fun resumeVoiceChat() {
+        _pending.value = ChatLink(storedSessionId = null, title = null, resumeVoice = true)
     }
 
     /** Opens [bot]'s permanent chat with [draft] (shared from another app) added to its composer. */

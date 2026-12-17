@@ -926,6 +926,8 @@ class ChatViewModel(
             chat, target.gateway.gatewayUrl, target.profile, now.voicePause.millis, ringback = ringback,
             extras = now.liveCallExtras(callName = target.bot?.label),
         )
+        // Kept for the resume phrase once it ends cleanly (WakeListening3Resume.kt).
+        wakeListening3BookmarkVoiceChat(viewModelScope, voice.chat, chat.state, settings, target.gateway.url, target.profile)
     }
 
     /** What dictation last left in the composer, to tell a spoken request from a typed one when it's sent. */

@@ -39,4 +39,13 @@ data class WakeListening3Settings(
     val voiceMatchThreshold: Float = 0.5f,
     /** How the phone's recognizer writes the wake phrase down as this user says it (taught in Settings), heard too. */
     val wakeLearned: List<String> = emptyList(),
+    /** A second wake phrase ([wakeResumePhrases]) reopens the last voice chat and starts its voice again. Off. */
+    val wakeResume: Boolean = false,
+    /** The resume phrases, comma-separated, as typed in Settings. */
+    val wakeResumePhrases: String = WAKE_RESUME_PHRASES_DEFAULT,
+    /** Per gateway and profile (`gateway#profile`), the stored chat of the last voice chat that ended cleanly. */
+    val resumeBookmarks: Map<String, String> = emptyMap(),
 )
+
+/** What the resume phrase starts with. */
+const val WAKE_RESUME_PHRASES_DEFAULT = "resume Hermes, continue Hermes"

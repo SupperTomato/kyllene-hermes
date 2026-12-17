@@ -20,7 +20,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import dev.hermeskotlin.core.settings.AppSettings
+import dev.hermeskotlin.core.settings.WAKE_RESUME_PHRASES_DEFAULT
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import dev.hermeskotlin.core.voice.DeviceDictation
 import dev.hermeskotlin.core.voice.dictationLanguageFor
 import dev.hermeskotlin.designsystem.*
@@ -44,7 +51,39 @@ import org.koin.mp.KoinPlatform
 @Composable
 internal fun WakeListening3WakeRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
     WakeListening3TeachRow(settings, onUpdate)
+    WakeListening3ResumeRows(settings, onUpdate)
 }
+
+/** The resume phrase: on or off (off by default), and its phrases. */
+@OptIn(kotlinx.coroutines.FlowPreview::class)
+@Composable
+private fun WakeListening3ResumeRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    val prefs = settings.wakeListening3
+    SwitchRow(
+        title = stringResource(Res.string.wl3_resume_title),
+        detail = stringResource(Res.string.wl3_resume_detail),
+        checked = prefs.wakeResume,
+        onCheckedChange = { on ->
+            // Off forgets the bookmarks too: nothing is kept for a phrase that isn't listened for.
+            wakeListening3Update(onUpdate) { it.copy(wakeResume = on, resumeBookmarks = if (on) it.resumeBookmarks else emptyMap()) }
+        },
+    )
+    Divider()
+    if (!prefs.wakeResume) return
+    val phrases = rememberTextFieldState(prefs.wakeResumePhrases)
+    val saved by rememberUpdatedState(prefs.wakeResumePhrases)
+    LaunchedEffect(phrases) {
+        snapshotFlow { phrases.text.toString() }.distinctUntilChanged().debounce(RESUME_SETTLE_MS).collect { typed ->
+            if (typed != saved) wakeListening3Update(onUpdate) { it.copy(wakeResumePhrases = typed) }
+        }
+    }
+    Field(stringResource(Res.string.wl3_resume_phrases), detail = stringResource(Res.string.wl3_resume_phrases_detail)) {
+        TextField(phrases, Modifier.fillMaxWidth(), placeholder = WAKE_RESUME_PHRASES_DEFAULT)
+    }
+    Divider()
+}
+
+private const val RESUME_SETTLE_MS = 300L
 
 @Composable
 private fun WakeListening3TeachRow(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {

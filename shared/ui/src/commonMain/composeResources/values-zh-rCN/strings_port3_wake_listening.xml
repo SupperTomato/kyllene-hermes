@@ -60,4 +60,9 @@
     <string name="wl3_teach_nothing">什么也没听到。请靠近一点再试。</string>
     <string name="wl3_teach_already">听到“%1$s”：已能识别。</string>
     <string name="wl3_teach_added">听到“%1$s”：已添加。</string>
+    <string name="wl3_resume_title">继续对话唤醒词</string>
+    <string name="wl3_resume_detail">第二个唤醒词（“resume Hermes”）会重新打开你上次语音聊天的对话并继续交谈。它和唤醒词一起被监听，不额外耗电。只按网关和配置保存该对话的 ID。默认关闭。</string>
+    <string name="wl3_resume_phrases">继续对话唤醒词列表</string>
+    <string name="wl3_resume_phrases_detail">用逗号分隔，使用听写语言。</string>
+    <string name="wl3_resume_none">此网关和配置下还没有可继续的语音聊天。</string>
 </resources>

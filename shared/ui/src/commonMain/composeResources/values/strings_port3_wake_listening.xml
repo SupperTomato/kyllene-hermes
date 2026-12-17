@@ -60,4 +60,9 @@
     <string name="wl3_teach_nothing">Nothing was heard. Try again a little closer.</string>
     <string name="wl3_teach_already">Heard “%1$s”: already recognized.</string>
     <string name="wl3_teach_added">Heard “%1$s”: added.</string>
+    <string name="wl3_resume_title">Resume phrase</string>
+    <string name="wl3_resume_detail">A second phrase (“resume Hermes”) reopens the chat of your last voice chat and starts talking again. It’s heard whenever the wake phrase is listened for, at no extra cost. Only that chat’s id is kept, per gateway and profile. Off by default.</string>
+    <string name="wl3_resume_phrases">Resume phrases</string>
+    <string name="wl3_resume_phrases_detail">Separated by commas, in the dictation language.</string>
+    <string name="wl3_resume_none">There’s no voice chat to resume yet on this gateway and profile.</string>
 </resources>

@@ -45,7 +45,14 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** What the wake phrase settings ask for, as far as listening goes. */
-internal data class WakeWanted(val on: Boolean, val phrases: List<String>, val language: String?, val standby: Boolean) {
+internal data class WakeWanted(
+    val on: Boolean,
+    val phrases: List<String>,
+    val language: String?,
+    val standby: Boolean,
+    /** The resume phrases, while the resume phrase is on (WakeListening3Phrases). */
+    val resume: List<String> = emptyList(),
+) {
     companion object {
         fun of(settings: AppSettings) = WakeWanted(
             on = settings.wakePhrase,
@@ -53,6 +60,7 @@ internal data class WakeWanted(val on: Boolean, val phrases: List<String>, val l
             phrases = WakeListening3Phrases.all(settings),
             language = dictationLanguageFor(settings.dictationLanguage)?.tag,
             standby = settings.wakeStandby,
+            resume = WakeListening3Phrases.resume(settings),
         )
     }
 }
@@ -129,10 +137,16 @@ class PhoneWake(
                 when (mode) {
                     WakeMode.Off -> Unit
                     WakeMode.Window -> {
-                        val heard = listener.listen(want.phrases, want.language, WakePhraseListener.SCREEN_WINDOW_MS, ::busy)
-                        if (heard == WakeListen.Heard && wakeListening3VoiceOk(heardAudio)) links.follow(AppLink.VoiceChat)
+                        val heard = listener.listen(want.phrases + want.resume, want.language, WakePhraseListener.SCREEN_WINDOW_MS, ::busy)
+                        if (heard == WakeListen.Heard && wakeListening3VoiceOk(heardAudio)) {
+                            if (WakeListening3Phrases.isResume(listener.lastWords, want.resume)) links.resumeVoiceChat() else links.follow(AppLink.VoiceChat)
+                        }
                     }
-                    WakeMode.Standby -> listener.watch(want.phrases, want.language, keepOn = { true }, busy = ::busy, onHeard = { if (wakeListening3VoiceOk(heardAudio)) heardInBackground() })
+                    WakeMode.Standby -> listener.watch(want.phrases + want.resume, want.language, keepOn = { true }, busy = ::busy, onHeard = {
+                        if (wakeListening3VoiceOk(heardAudio)) {
+                            if (WakeListening3Phrases.isResume(listener.lastWords, want.resume)) heardResumeInBackground() else heardInBackground()
+                        }
+                    })
                 }
             }
         }
@@ -148,15 +162,22 @@ class PhoneWake(
         notifyHeard()
     }
 
+    /** The resume phrase out of sight: the last voice chat waits to be opened, a tap away (over the lock screen too). */
+    private fun heardResumeInBackground() {
+        links.resumeVoiceChat()
+        notifyHeard(resume = true)
+    }
+
     /** Kyllene isn't the phone's assistant: a tap away from Call Hermes, popping up over the lock screen when it can. */
-    private fun notifyHeard() {
+    private fun notifyHeard(resume: Boolean = false) {
         val manager = app.getSystemService(NotificationManager::class.java) ?: return
         manager.createNotificationChannel(
             NotificationChannel(HEARD_CHANNEL, app.getString(R.string.port_assistant_entry_wake_heard_channel), NotificationManager.IMPORTANCE_HIGH),
         )
         val call = PendingIntent.getActivity(
             app, HEARD_REQUEST,
-            Intent(Intent.ACTION_VIEW, "hermes://voice-chat".toUri(), app, HeraldActivity::class.java)
+            // The resume phrase's chat is already asked for: the app only has to come up.
+            (if (resume) Intent(app, HeraldActivity::class.java) else Intent(Intent.ACTION_VIEW, "hermes://voice-chat".toUri(), app, HeraldActivity::class.java))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

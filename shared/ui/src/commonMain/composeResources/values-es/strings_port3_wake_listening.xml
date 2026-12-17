@@ -60,4 +60,9 @@
     <string name="wl3_teach_nothing">No se oyó nada. Inténtalo otra vez un poco más cerca.</string>
     <string name="wl3_teach_already">Se oyó «%1$s»: ya se reconoce.</string>
     <string name="wl3_teach_added">Se oyó «%1$s»: añadido.</string>
+    <string name="wl3_resume_title">Frase para reanudar</string>
+    <string name="wl3_resume_detail">Una segunda frase («resume Hermes») vuelve a abrir el chat de tu última conversación de voz y sigue hablando. Se escucha siempre que se escucha la frase de activación, sin coste extra. Solo se guarda el id de ese chat, por gateway y perfil. Desactivada por defecto.</string>
+    <string name="wl3_resume_phrases">Frases para reanudar</string>
+    <string name="wl3_resume_phrases_detail">Separadas por comas, en el idioma del dictado.</string>
+    <string name="wl3_resume_none">Todavía no hay conversación de voz para reanudar en este gateway y perfil.</string>
 </resources>

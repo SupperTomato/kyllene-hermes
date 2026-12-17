@@ -366,6 +366,11 @@ class AppViewModel(
                     links.consume(link)
                     if (!link.current()) return@collect
                     cancelPendingCall()
+                    // The resume phrase (WakeListening3Resume.kt).
+                    if (link.resumeVoice) {
+                        resumeLastVoiceChat()
+                        return@collect
+                    }
                     if (link.draft?.start == DraftStart.VoiceChat) {
                         openDefaultCall()
                         return@collect
@@ -400,6 +405,37 @@ class AppViewModel(
                         }
                     }
                 }
+        }
+    }
+
+    /**
+     * The resume phrase: the chat of the last voice chat on this gateway and profile, its voice started again. None
+     * kept, or one that won't load, is said (as a call error) instead of opening a new chat.
+     */
+    private fun resumeLastVoiceChat() {
+        val route = _route.value as? Route.Chat ?: return
+        if (voiceCallActive()) return
+        dismissCallError()
+        val profile = currentProfile()
+        val id = settings.settings.value?.wakeListening3?.resumeBookmarks?.get(dev.hermeskotlin.ui.chat.wakeListening3ResumeKey(route.gateway.url, profile))
+        viewModelScope.launch {
+            if (id == null) {
+                _callError.value = CallError.Failed(getString(Res.string.wl3_resume_none))
+                return@launch
+            }
+            val page = sessions.messages(route.gateway.gatewayUrl, id, limit = 1, profile = profile)
+            if (page !is ApiResult.Success) {
+                if (_route.value === route) _callError.value = CallError.OpenFailed(page.errorMessage.orEmpty())
+                return@launch
+            }
+            if (_route.value !== route) return@launch
+            _route.value = Route.Chat(
+                newChatTarget(route.gateway, profile).copy(
+                    storedSessionId = id,
+                    title = getString(Res.string.app_chat_fallback_title),
+                    draft = ComposeDraft(start = DraftStart.VoiceChat),
+                ),
+            )
         }
     }
 

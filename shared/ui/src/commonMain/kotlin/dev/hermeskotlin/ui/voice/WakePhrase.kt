@@ -115,6 +115,9 @@ object WakePhraseMic {
  * they come so a phrase starts the action without waiting for the speaker to finish.
  */
 class WakePhraseListener(private val dictation: DeviceDictation) {
+    /** What the last listen that heard a phrase heard, so the caller can tell which phrase it was. */
+    @kotlin.concurrent.Volatile var lastWords: String = ""
+        private set
 
     /**
      * One listen, at most [windowMs] long, for [phrases] in [language] (null: the phone's language). Lets go as soon as
@@ -138,11 +141,15 @@ class WakePhraseListener(private val dictation: DeviceDictation) {
                         val said = dictation.listen(language, onPartial = { words ->
                             if (!heard.value && WakePhrases.heard(words, phrases)) {
                                 heard.value = true
+                                lastWords = words
                                 // Heard: what comes after it isn't the wake listen's to hear.
                                 dictation.finish()
                             }
                         })
-                        if (WakePhrases.heard(said, phrases)) heard.value = true
+                        if (!heard.value && WakePhrases.heard(said, phrases)) {
+                            heard.value = true
+                            lastWords = said
+                        }
                     }
                     if (heard.value) WakeListen.Heard else WakeListen.NotHeard
                 } catch (e: CancellationException) {

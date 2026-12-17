@@ -60,4 +60,9 @@
     <string name="wl3_teach_nothing">Rien n’a été entendu. Réessayez un peu plus près.</string>
     <string name="wl3_teach_already">Entendu « %1$s » : déjà reconnu.</string>
     <string name="wl3_teach_added">Entendu « %1$s » : ajouté.</string>
+    <string name="wl3_resume_title">Phrase de reprise</string>
+    <string name="wl3_resume_detail">Une seconde phrase (« resume Hermes ») rouvre le chat de votre dernière conversation vocale et reprend la parole. Elle est écoutée en même temps que la phrase d’activation, sans coût en plus. Seul l’identifiant de ce chat est gardé, par passerelle et profil. Désactivée par défaut.</string>
+    <string name="wl3_resume_phrases">Phrases de reprise</string>
+    <string name="wl3_resume_phrases_detail">Séparées par des virgules, dans la langue de dictée.</string>
+    <string name="wl3_resume_none">Il n’y a pas encore de conversation vocale à reprendre sur cette passerelle et ce profil.</string>
 </resources>
