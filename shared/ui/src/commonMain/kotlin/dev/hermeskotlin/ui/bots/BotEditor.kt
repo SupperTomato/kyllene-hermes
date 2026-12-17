@@ -481,6 +481,8 @@ fun BotEditor(
                                     } ?: stringResource(Res.string.bots_model_default),
                                     onClick = onPickModel,
                                 )
+                                // Test the model with one real turn, after a yes (BotModelCheck.kt).
+                                BotModelCheckRow(bot.name, now.model, now.provider)
                                 Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
                                 SettingRow(
                                     Lucide.Blocks,

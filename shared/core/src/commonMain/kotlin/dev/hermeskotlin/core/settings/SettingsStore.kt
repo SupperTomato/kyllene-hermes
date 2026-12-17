@@ -440,6 +440,11 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    /** Models and usage: custom model ids, spend budgets, reply length, quick questions (ModelsUsageSettings.kt). */
+    val modelsUsage: ModelsUsageSettings = ModelsUsageSettings(),
+    /** Android: the model the digital assistant's chats answer with; null keeps the chat's own (AssistantModel.kt). */
+    @PhoneOnly
+    val assistantModel: AssistantModelChoice? = null,
 )
 
 /** The Pebble's prompts until they're edited. */
@@ -472,7 +477,8 @@ fun AppSettings.withSidebarPage(name: String, shown: Boolean): AppSettings =
     copy(sidebarNavHidden = if (shown) sidebarNavHidden - name else (sidebarNavHidden + name).distinct())
 
 /** The [AppSettings.startInstruction] a new chat starts with, trimmed; null when there is none or the settings aren't read yet. */
-fun SettingsStore.startInstruction(): String? = settings.value?.startInstruction?.trim()?.takeIf { it.isNotEmpty() }
+fun SettingsStore.startInstruction(): String? =
+    withReplyLength(settings.value?.startInstruction?.trim()?.takeIf { it.isNotEmpty() })
 
 /**
  * Holds [AppSettings]: null until the stored copy is read, so the first frame can wait for the

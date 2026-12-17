@@ -208,6 +208,10 @@ sealed interface ChatMessage {
         val generationSeconds: Double? = null,
         /** How long until the turn's first token (text or reasoning) arrived, in seconds; null when unwatched. */
         val firstTokenSeconds: Double? = null,
+        /** The model that wrote it (`message.complete` `usage.model`); null for one read back, which carries none. */
+        val answeredBy: String? = null,
+        /** A fallback model wrote it, not the chat's own ([ModelFallbackMark]). */
+        val answeredByFallback: Boolean = false,
     ) : ChatMessage
 
     /**
@@ -373,6 +377,8 @@ data class ChatState(
     val replyStartedAt: Double? = null,
     /** When the open turn's first token arrived (epoch seconds), for its time to first token. */
     val replyFirstTokenAt: Double? = null,
+    /** A fallback model serves the live session ([activeModelFallback] reads it). */
+    val modelFallback: ModelFallbackMark? = null,
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 

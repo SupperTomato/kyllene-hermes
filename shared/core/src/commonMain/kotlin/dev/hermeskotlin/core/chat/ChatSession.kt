@@ -22,6 +22,8 @@ import dev.hermeskotlin.core.sessions.SessionMessage
 import dev.hermeskotlin.core.sessions.SessionsApi
 import dev.hermeskotlin.core.sessions.distinctCommentary
 import dev.hermeskotlin.core.sessions.putStartInstruction
+import dev.hermeskotlin.core.settings.REPLY_LENGTH_TAG
+import dev.hermeskotlin.core.settings.ReplyLengthMeter
 import dev.hermeskotlin.core.slash.SlashCommand
 import dev.hermeskotlin.core.slash.SlashResult
 import kotlinx.coroutines.CancellationException
@@ -118,6 +120,9 @@ class ChatSession(
 ) {
     /** This chat's turns as the gateway's turn-stats plugin kept them; empty without it. */
     @kotlin.concurrent.Volatile private var turnStats: List<TurnStat> = emptyList()
+
+    /** Whether this chat, made here, was told a reply length ([ReplyLengthMeter]); null for one made elsewhere. */
+    @kotlin.concurrent.Volatile private var toldReplyLength: Boolean? = null
 
     /** Consumed once an idle resume or any turn lifecycle event supersedes the stashed start time. */
     @kotlin.concurrent.Volatile private var stashedTurnStartedAtMillis: Long? = initialTurnStartedAtMillis
@@ -2952,7 +2957,8 @@ class ChatSession(
             _state.update { it.copy(model = model, provider = provider) }
             return ModelSwitch.Done
         }
-        _state.update { it.copy(model = model, provider = provider) }
+        // A pick is the session's own model from now on, so a fallback mark ends with it.
+        _state.update { it.copy(model = model, provider = provider, modelFallback = null) }
         return try {
             val client = connectedClient() ?: throw RpcException(0, "Not connected to the gateway.")
             // --session: a pick on the phone must not quietly rewrite the profile default (config.yaml).
@@ -3748,6 +3754,7 @@ class ChatSession(
                 })
             }
         }
+        if (event.type == "message.complete") toldReplyLength?.let { ReplyLengthMeter.turnEnded(_state.value, it) }
         when (event.type) {
             // Timed here, not on screen, so it ends on time even while the chat isn't showing. A notice that
             // replaced this one by the time it runs out has its own timer.
@@ -4732,6 +4739,7 @@ class ChatSession(
         _state.update { it.copy(attachment = Attachment.Attaching) }
         val picks = _state.value
         val instruction = startInstruction()
+        toldReplyLength = instruction.orEmpty().contains(REPLY_LENGTH_TAG)
         val result = client.request(
             "session.create",
             buildJsonObject {

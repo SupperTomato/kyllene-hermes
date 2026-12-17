@@ -125,6 +125,8 @@ internal fun InsightsPage(
     onBack: () -> Unit,
     onSessionExpired: () -> Unit,
     viewModel: InsightsViewModel = koinViewModel(),
+    /** Opens a chat the extras list (InsightsExtras.kt); null leaves the rows untappable. */
+    onOpenChat: ((id: String, title: String?) -> Unit)? = null,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
     LaunchedEffect(gateway, profile) { viewModel.bind(gateway, profile) }
@@ -137,7 +139,9 @@ internal fun InsightsPage(
             onSessionExpired()
         }
     }
-    InsightsView(state, place = gateway.savedLabel(), onBack = onBack, onSelectPeriod = viewModel::selectPeriod, onRetry = viewModel::refresh)
+    ProvideInsightsExtras(gateway, profile, state, onOpenChat) { shown ->
+        InsightsView(shown, place = gateway.savedLabel(), onBack = onBack, onSelectPeriod = viewModel::selectPeriod, onRetry = viewModel::refresh)
+    }
 }
 
 /** The Insights page's layout, apart from its view model, so previews can draw it from sample data. */
@@ -174,6 +178,7 @@ internal fun InsightsView(
                 modifier = Modifier.widthIn(max = 228.dp).weight(1f, fill = false),
             )
         }
+        InsightsAllProfilesChip()
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
                 report == null && state.error != null -> EmptyState(Lucide.CloudOff, stringResource(Res.string.sessions_insights_load_failed), state.error, error = true) {
@@ -206,12 +211,16 @@ private fun ReportBody(report: UsageReport, days: List<UsageDay>, scroll: Scroll
         if (isDesktop && maxWidth >= TWO_COLUMNS_FROM) {
             Row(padding.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
                 Column(Modifier.weight(1.2f), verticalArrangement = Arrangement.spacedBy(18.dp)) { Summary(report, days) }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(18.dp)) { Breakdown(report) }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                    Breakdown(report)
+                    InsightsExtras(report, days)
+                }
             }
         } else {
             Column(padding.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                 Summary(report, days)
                 Breakdown(report)
+                InsightsExtras(report, days)
             }
         }
     }

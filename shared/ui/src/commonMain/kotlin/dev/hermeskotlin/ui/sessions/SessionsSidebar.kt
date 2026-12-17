@@ -892,6 +892,7 @@ fun SessionsSidebar(
                 profile = profile,
                 onBack = ::backFromPage,
                 onSessionExpired = onSessionExpired,
+                onOpenChat = { id, title -> onOpenSession(SessionSummary(id, title = title), null) },
             )
             magpieOpen -> MagpiePage(
                 gateway = gateway,

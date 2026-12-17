@@ -719,6 +719,8 @@ fun ChatScreen(
             { text: String, onResult: (SendOutcome) -> Unit -> viewModel.sendCardAnswer(chat, drawnState, text, onResult) }
         }
     }
+    // Retry or compare a reply on another model (ReplyModelActions.kt).
+    val replyModelActions = rememberReplyModelActions(transcript.session)
     // Settings › Swipe left in a chat: on a phone, a left swipe opens the next chat with something new, or a new one.
     ChatSwipeLeftHost(
         enabled = swipeEnabled && !dialogOpen,
@@ -729,6 +731,7 @@ fun ChatScreen(
     ) {
     Box(Modifier.fillMaxSize().onSizeChanged { paneWidth = with(density) { it.width.toDp() } }) {
     CompositionLocalProvider(
+        LocalReplyModelActions provides replyModelActions,
         LocalModelPillBounds provides modelPillBounds,
         LocalAgentScreens provides rememberAgentScreenContext(),
         LocalResultSession provides results,
@@ -902,6 +905,7 @@ fun ChatScreen(
         }
     }
     CompositionLocalProvider(LocalChatMediaPlayer provides mediaPlayer) { VideoViewer() }
+    ReplyModelActionsDialogs(replyModelActions, state, picker, onRefresh = { viewModel.loadModels(withPrices = true) })
     ModelSheet(
         visible = modelsOpen,
         onDismiss = { modelsOpen = false },
@@ -4016,6 +4020,8 @@ internal fun AssistantReply(
                 CopyableOnDesktop { Text(warningText, style = Theme[typography][bodySmall], color = Theme[colors][warning]) }
             }
         }
+        // Which model wrote it, when the gateway said so; marked when a fallback did.
+        ReplyModelLabel(message)
         // What the turn took: its steps, the wait for its first token, its speed and how long it worked.
         ReplyTimingLine(message)
         val usage = message.usage?.takeIf { settings.showUsage && !message.streaming }
@@ -4024,7 +4030,7 @@ internal fun AssistantReply(
             onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
             onRegenerate?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
-        ) else emptyList()
+        ) + replyModelItems(message) else emptyList()
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }
         val hasMore = actions.isNotEmpty() || react != null
