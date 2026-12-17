@@ -33,6 +33,11 @@ data class ModelOption(
     val fast: Boolean = false,
     /** Formatted price per million tokens, e.g. "$1.25 / $10", "Free", or null when unknown. */
     val price: String? = null,
+    /**
+     * The levels the model declares it accepts (`capabilities.reasoning_efforts`, wire names), when it declares
+     * them; null when it doesn't say, and every level is offered.
+     */
+    val reasoningEfforts: List<String>? = null,
 )
 
 data class ModelProvider(
@@ -142,6 +147,8 @@ data class ModelCatalog(
                         canDisableReasoning = caps.boolean("can_disable_reasoning") == true,
                         fast = caps.boolean("fast") == true,
                         price = (pricing?.get(id) as? JsonObject).formatPrice(),
+                        reasoningEfforts = caps?.strings("reasoning_efforts")
+                            ?.map { it.trim().lowercase() }?.filter { it.isNotEmpty() }?.takeIf { it.isNotEmpty() },
                     )
                 }
                 if (models.isEmpty()) return@mapNotNull null
@@ -182,11 +189,18 @@ enum class ReasoningEffort(val wire: String, val label: String) {
 
         fun fromWire(value: String?): ReasoningEffort? = entries.firstOrNull { it.wire == value?.trim()?.lowercase() }
 
-        /** What [model] can be set to; Off only where reasoning can be disabled. */
-        fun choicesFor(model: ModelOption?): List<ReasoningEffort> = when {
-            model == null || !model.reasoning -> emptyList()
-            model.canDisableReasoning -> entries
-            else -> entries - Off
+        /**
+         * What [model] can be set to; Off only where reasoning can be disabled. A model that declares its levels
+         * (`reasoning_efforts`) offers only those, as Hermes Desktop's picker does; one whose declaration names none
+         * of ours is offered every level, as before.
+         */
+        fun choicesFor(model: ModelOption?): List<ReasoningEffort> {
+            if (model == null || !model.reasoning) return emptyList()
+            val all = if (model.canDisableReasoning) entries else entries - Off
+            val declared = model.reasoningEfforts?.toSet() ?: return all
+            val levels = all.filter { it != Off && it.wire in declared }
+            if (levels.isEmpty()) return all
+            return if (model.canDisableReasoning) listOf(Off) + levels else levels
         }
     }
 }

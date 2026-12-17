@@ -750,7 +750,11 @@ class AssistantPanelModel(
         _session.value = ChatSession(
             saved.gatewayUrl, storedId, null, connection, sessions, childScope, profile,
             startInstruction = { settings?.startInstruction() },
-        ).also { it.start() }
+        ).also {
+            it.start()
+            // A new chat answers on the assistant's own model, when one is set (AssistantModel.kt).
+            if (storedId == null) it.applyAssistantModel(settings?.settings?.value?.assistantModel, childScope)
+        }
     }
 
     /** The screen once the platform has handed it all over, or as much as came within a moment. */

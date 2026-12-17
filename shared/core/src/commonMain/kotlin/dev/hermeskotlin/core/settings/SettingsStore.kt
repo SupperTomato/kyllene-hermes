@@ -560,6 +560,11 @@ data class AppSettings(
     /** Android: Tasker's action, for apps approved when it's set up, sends prompts in the background and gets the replies. */
     @PhoneOnly
     val automationTasker: Boolean = false,
+    /** Models and usage: custom model ids, spend budgets, reply length, quick questions (ModelsUsageSettings.kt). */
+    val modelsUsage: ModelsUsageSettings = ModelsUsageSettings(),
+    /** Android: the model the digital assistant's chats answer with; null keeps the chat's own (AssistantModel.kt). */
+    @PhoneOnly
+    val assistantModel: AssistantModelChoice? = null,
 )
 
 /** The Pebble's prompts until they're edited. */
@@ -591,8 +596,12 @@ fun AppSettings.showsSidebarPage(name: String): Boolean = sidebarNav && name !in
 fun AppSettings.withSidebarPage(name: String, shown: Boolean): AppSettings =
     copy(sidebarNavHidden = if (shown) sidebarNavHidden - name else (sidebarNavHidden + name).distinct())
 
-/** The [AppSettings.startInstruction] a new chat starts with, trimmed; null when there is none or the settings aren't read yet. */
-fun SettingsStore.startInstruction(): String? = settings.value?.let { withVoiceMoodHint(it.startInstruction.trim(), it.voiceMoodTags) }
+/**
+ * The instruction a new chat starts with: [AppSettings.startInstruction] trimmed, then the mood-tag hint and the
+ * reply-length line while they're on; null when there's none or the settings aren't read yet.
+ */
+fun SettingsStore.startInstruction(): String? =
+    withReplyLength(settings.value?.let { withVoiceMoodHint(it.startInstruction.trim(), it.voiceMoodTags) })
 
 /**
  * Holds [AppSettings]: null until the stored copy is read, so the first frame can wait for the

@@ -1413,6 +1413,8 @@ class ChatViewModel(
     /** A command typed in the composer: answered here when this app has its own control for it, else run on the gateway. */
     private fun runCommand(chat: ChatSession, command: SlashCommand) {
         viewModelScope.launch {
+            // `/quick`: a fast model answers without the agent (QuickQuestion.kt).
+            if (command.name in QUICK_COMMANDS) return@launch runQuickQuestion(chat, command)
             val arg = command.arg
             suspend fun onGateway() = chat.runCommand(command)?.let { text ->
                 restorePrompts(chat, listOf(text))

@@ -158,7 +158,8 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
         "message.complete" -> if (event.isQueuedSettlement(startedAdmissions)) {
             this
         } else {
-            complete(payload, now).withPromptRow(payload?.get("persisted_turn") as? JsonObject).withoutAgentNotices()
+            complete(payload, now).withAnsweringModel(this, payload)
+                .withPromptRow(payload?.get("persisted_turn") as? JsonObject).withoutAgentNotices()
         }
         "message.reaction" -> {
             if (payload.string("role") != "user") return this
@@ -184,7 +185,7 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
                 copy(status = null, statusKind = null)
             } else {
                 copy(status = text, statusKind = kind.takeIf { text != null })
-            }
+            }.withModelStatusLine(kind, text)
         }
         // A turn cancelled while the agent was still being built ends with only an error, and no clear.
         "error" -> copy(error = payload.string("message")).withoutAgentNotices()
@@ -278,7 +279,8 @@ private val PROVIDER_WAIT = Regex(
 internal fun ChatState.withInfo(info: JsonObject?): ChatState {
     if (info == null) return this
     return copy(
-        model = info.string("model")?.takeIf { it.isNotBlank() } ?: model,
+        // While a fallback serves the session, a snapshot may name the fallback: the session's own model stands.
+        model = info.string("model")?.takeIf { it.isNotBlank() && activeModelFallback == null } ?: model,
         provider = info.string("provider")?.takeIf { it.isNotBlank() } ?: provider,
         // "" means the profile default, which is worth showing as such rather than as a stale pick.
         reasoningEffort = info.string("reasoning_effort")?.let { it.ifBlank { null } } ?: reasoningEffort.takeIf { "reasoning_effort" !in info },

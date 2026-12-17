@@ -139,6 +139,8 @@ val coreModule = module {
     single { PluginsApi(get()) }
     single { NextPromptApi(get(), get(), get()) }
     single { InsightsApi(get()) }
+    single { dev.hermeskotlin.core.insights.UsageExtrasApi(get()) }
+    single { dev.hermeskotlin.core.admin.ModelsAdminApi(get()) }
     single { MagpieApi(get(), get()) }
     single { ConfigApi(get()) }
     single { LastChatStore(get()) }

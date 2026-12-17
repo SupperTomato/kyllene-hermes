@@ -113,6 +113,8 @@ data class UsageSheetState(
      * sheet up; null without the plugin, or when the plugin doesn't list the chat.
      */
     val magpie: ChatsMatch? = null,
+    /** The models that wrote this chat's replies watched on this device, and a fallback serving it now. */
+    val answering: UsageAnswering = UsageAnswering(),
 )
 
 /**
@@ -132,7 +134,7 @@ class UsageController(private val sessions: SessionsApi, private val scope: Coro
         this.chat = chat
         refresh?.cancel()
         throughMagpie?.cancel()
-        _state.value = UsageSheetState(loading = true)
+        _state.value = UsageSheetState(loading = true, answering = usageAnswering(chat))
         // A new chat has no stored row until its first prompt.
         val stored = sessionId?.let { scope.async { sessions.totals(gateway, it, profile) } }
         refresh = scope.launch {
@@ -147,6 +149,7 @@ class UsageController(private val sessions: SessionsApi, private val scope: Coro
                     // Empty when the gateway gave no reason; the sheet then says it in the app's words.
                     error = totals?.takeIf { it !is ApiResult.Success }?.let { it.errorMessage.orEmpty() },
                     magpie = it.magpie,
+                    answering = usageAnswering(chat),
                 )
             }
         }
@@ -203,6 +206,7 @@ internal fun UsageSheetView(visible: Boolean, state: UsageSheetState, live: Sess
                 else -> {
                     val totals = state.totals
                     if (totals != null) Totals(totals) else WhoseUsage(model = null)
+                    UsageAnsweredBy(state.answering)
                     state.error?.let { Text(it.ifEmpty { stringResource(Res.string.chat_usage_load_failed) }, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary]) }
                     val hasContext = state.breakdown != null || (live?.contextMax != null && live.contextUsed != null)
                     if (totals != null && hasContext) HairlineDivider()

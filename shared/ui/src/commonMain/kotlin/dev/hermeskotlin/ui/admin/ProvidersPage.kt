@@ -311,6 +311,8 @@ internal fun ProvidersPage(gateway: GatewayUrl, profile: String?, onBack: () -> 
                 }
             }
         }
+        // Mixture-of-agents presets and per-model capabilities (ModelsAdminSections.kt).
+        ModelsAdminSections(gateway, profile, endpoints.current.provider, endpoints.current.model)
         state.pool?.let { pools ->
             Section(stringResource(Res.string.gwadmin_pool)) {
                 AdminHint(stringResource(Res.string.gwadmin_pool_intro))

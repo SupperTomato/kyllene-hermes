@@ -14,6 +14,7 @@ import dev.hermeskotlin.ui.voice.VoiceListening
 import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.ui.chat.ReplySpeakerSource
 import dev.hermeskotlin.ui.connect.ConnectViewModel
+import dev.hermeskotlin.ui.sessions.InsightsExtrasViewModel
 import dev.hermeskotlin.ui.sessions.CapabilitiesViewModel
 import dev.hermeskotlin.ui.sessions.SkillsHubViewModel
 import dev.hermeskotlin.ui.sessions.ConfigViewModel
@@ -56,6 +57,7 @@ val uiModule = module {
     viewModelOf(::ConfigViewModel)
     viewModelOf(::PluginsViewModel)
     viewModelOf(::InsightsViewModel)
+    viewModelOf(::InsightsExtrasViewModel)
     viewModelOf(::MagpieViewModel)
     // Spelled out: past 22 parameters viewModelOf has no overload, and the last two are optional.
     viewModel {

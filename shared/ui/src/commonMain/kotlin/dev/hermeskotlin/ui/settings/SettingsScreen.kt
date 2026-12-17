@@ -821,6 +821,7 @@ internal fun SettingsView(
                         onClick = onOpenStartInstruction,
                         detailLines = 2,
                     )
+                    ModelsUsageChatRows(settings, onUpdate)
                     Divider()
                     SwitchRow(
                         title = stringResource(Res.string.settings_use_last_project),
@@ -936,6 +937,7 @@ internal fun SettingsView(
                     CallTargetRow(settings.callTargets[gatewayUrl] ?: CallTarget(), botFaces, onChooseCallTarget)
                     Divider()
                     AssistantEntrySettingsRows(settings, gatewayUrl, onUpdate, assistantEntryChat)
+                    AssistantModelRow(settings, onUpdate)
                     SwitchRow(
                         title = stringResource(Res.string.settings_dictation),
                         detail = stringResource(Res.string.settings_dictation_detail),

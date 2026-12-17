@@ -78,6 +78,9 @@ import dev.hermeskotlin.core.models.offersAny
 import dev.hermeskotlin.core.models.pickerModels
 import dev.hermeskotlin.core.models.pickerScope
 import dev.hermeskotlin.core.models.pickerSections
+import dev.hermeskotlin.core.models.customModelCandidate
+import dev.hermeskotlin.core.models.withCustomModel
+import dev.hermeskotlin.core.models.withCustomModels
 import dev.hermeskotlin.core.models.starKey
 import dev.hermeskotlin.core.models.toggleStar
 import dev.hermeskotlin.core.models.withRecent
@@ -371,7 +374,9 @@ private fun ColumnScope.ModelList(
     val starred = settings.starredModels
     val recent = settings.recentModels
     // Only what you can run: the providers you set up, local and custom endpoints, and free models elsewhere.
-    val usable = remember(catalog) { catalog.usable() }
+    val customModels = settings.modelsUsage.customModels
+    val usable = remember(catalog, customModels) { catalog.usable().withCustomModels(customModels) }
+    var typingId by remember { mutableStateOf(false) }
     val hasYours = remember(usable, starred, recent) { usable.offersAny(starred + recent) }
     val needle = query.text.toString().trim()
     val scope = pickerScope(chosen, hasYours, searching = needle.isNotEmpty())
@@ -389,7 +394,10 @@ private fun ColumnScope.ModelList(
     val searchable = usable.providers.sumOf { it.models.size } > SEARCH_THRESHOLD
     val focus = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
-    if (searchable) {
+    // A model id the catalog doesn't list can be typed and used (ModelCustomRows.kt).
+    val customCandidate = remember(usable, needle, scope, selection.provider) { usable.customModelCandidate(needle, scope, selection.provider) }
+    if (typingId && !searchable) LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    if (searchable || typingId) {
         // With a keyboard, the picker opens ready for a model's name to be typed, and Enter takes the best match.
         if (isDesktop) LaunchedEffect(Unit) { focus.requestFocus() }
         TextField(
@@ -475,6 +483,10 @@ private fun ColumnScope.ModelList(
             }
             if (scope == PickerScope.Yours) {
                 item(key = "all") { BrowseAllRow(allCount, onClick = { onChoose(PickerScope.All) }) }
+            }
+            modelCustomRows(customCandidate, canType = !searchable && !typingId, providerNames, onType = { typingId = true }) { pick ->
+                onSettings { it.copy(modelsUsage = it.modelsUsage.copy(customModels = it.modelsUsage.customModels.withCustomModel(pick, catalog))) }
+                onPick(pick)
             }
             if (sections.isEmpty()) {
                 item(key = "empty") {
