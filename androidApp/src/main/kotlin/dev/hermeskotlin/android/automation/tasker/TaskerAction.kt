@@ -6,7 +6,8 @@ import dev.hermeskotlin.core.automation.AutomationPrompt
 /**
  * The Locale plugin API and Tasker's extensions to it, as Herald's action uses them: Tasker opens the action's settings
  * with [ACTION_EDIT] and fires it with [ACTION_FIRE]; a host that runs actions synchronously waits for the reply
- * ([RESULT_PENDING], then the completion intent) and gets it back as local variables.
+ * ([RESULT_PENDING], then the completion intent) and gets it back as local variables. The values are TaskerPlugin.java's
+ * (joaomgcd/TaskerPluginSample, taskerpluginlibrary).
  */
 internal object TaskerContract {
     const val ACTION_EDIT = "com.twofortyfouram.locale.intent.action.EDIT_SETTING"
@@ -16,7 +17,7 @@ internal object TaskerContract {
 
     private const val TASKER = "net.dinglisch.android.tasker."
     const val EXTRA_HOST_CAPABILITIES = TASKER + "extras.HOST_CAPABILITIES"
-    const val CAPABILITY_RETURN_VARIABLES = 4
+    const val CAPABILITY_RETURN_VARIABLES = 2
     const val CAPABILITY_VARIABLE_REPLACEMENT = 8
     const val CAPABILITY_RELEVANT_VARIABLES = 16
     const val CAPABILITY_SYNCHRONOUS = 32
@@ -26,6 +27,12 @@ internal object TaskerContract {
     const val EXTRA_COMPLETION_INTENT = TASKER + "extras.COMPLETION_INTENT"
     const val EXTRA_RESULT_CODE = TASKER + "extras.RESULT_CODE"
     const val EXTRA_VARIABLES = TASKER + "extras.VARIABLES"
+
+    // Tasker on Android 8 and later names a service of its own in the completion intent, to be started with the
+    // outcome instead of a broadcast (TaskerPlugin.Setting.signalFinish).
+    const val EXTRA_CALL_SERVICE_PACKAGE = TASKER + "EXTRA_CALL_SERVICE_PACKAGE"
+    const val EXTRA_CALL_SERVICE = TASKER + "EXTRA_CALL_SERVICE"
+    const val EXTRA_CALL_SERVICE_FOREGROUND = TASKER + "EXTRA_CALL_SERVICE_FOREGROUND"
 
     /** Activity.RESULT_OK: the action ran; how it went is in [VAR_EXIT]. */
     const val RESULT_OK = -1

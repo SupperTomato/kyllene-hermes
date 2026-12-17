@@ -4,9 +4,11 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
 import android.util.Log
@@ -135,10 +137,12 @@ class AutomationPromptService : Service() {
         /** Tells the waiting host how it went: the action always ran, and its outcome is in the variables. */
         private fun finish(context: Context, completion: String, result: AutomationResult) {
             try {
-                val intent = Intent.parseUri(completion, Intent.URI_INTENT_SCHEME)
-                intent.putExtra(TaskerContract.EXTRA_RESULT_CODE, TaskerContract.RESULT_OK)
-                intent.putExtra(TaskerContract.EXTRA_VARIABLES, taskerVariables(result))
-                context.sendBroadcast(intent)
+                val (intent, delivery) = taskerCompletion(completion, result)
+                when (delivery) {
+                    CompletionDelivery.ForegroundService -> ContextCompat.startForegroundService(context, intent)
+                    CompletionDelivery.Service -> context.startService(intent)
+                    CompletionDelivery.Broadcast -> context.sendBroadcast(intent)
+                }
             } catch (e: Exception) {
                 Log.w(TAG, "Couldn't answer the automation app", e)
             }
@@ -166,4 +170,31 @@ internal fun taskerVariables(result: AutomationResult): Bundle = Bundle().apply 
     putString(TaskerContract.VAR_RESULT, result.text)
     putString(TaskerContract.VAR_EXIT, result.exit.code.toString())
     putString(TaskerContract.VAR_CHAT, result.chatId.orEmpty())
+}
+
+/** How a host takes the outcome back: a service of its own (in the foreground or not), or a broadcast. */
+internal enum class CompletionDelivery { ForegroundService, Service, Broadcast }
+
+/**
+ * The host's [completion] intent with [result] in it, and how to deliver it, as TaskerPlugin.Setting.signalFinish does:
+ * a host that names a service of its own in the intent (Tasker on Android 8 and later) has that service started, in the
+ * foreground when it asks; any other host gets a broadcast.
+ */
+internal fun taskerCompletion(
+    completion: String,
+    result: AutomationResult,
+    sdk: Int = Build.VERSION.SDK_INT,
+): Pair<Intent, CompletionDelivery> {
+    val intent = Intent.parseUri(completion, Intent.URI_INTENT_SCHEME)
+        .putExtra(TaskerContract.EXTRA_RESULT_CODE, TaskerContract.RESULT_OK)
+        .putExtra(TaskerContract.EXTRA_VARIABLES, taskerVariables(result))
+    val servicePackage = intent.getStringExtra(TaskerContract.EXTRA_CALL_SERVICE_PACKAGE)
+    val service = intent.getStringExtra(TaskerContract.EXTRA_CALL_SERVICE)
+    if (servicePackage == null || service == null || !intent.hasExtra(TaskerContract.EXTRA_CALL_SERVICE_FOREGROUND)) {
+        return intent to CompletionDelivery.Broadcast
+    }
+    intent.setComponent(ComponentName(servicePackage, service))
+    val foreground = intent.getBooleanExtra(TaskerContract.EXTRA_CALL_SERVICE_FOREGROUND, false) && sdk >= 26
+    val delivery = if (foreground) CompletionDelivery.ForegroundService else CompletionDelivery.Service
+    return intent to delivery
 }
