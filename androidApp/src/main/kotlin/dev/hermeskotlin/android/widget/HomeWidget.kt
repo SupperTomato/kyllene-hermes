@@ -108,6 +108,8 @@ class HomeWidget : AppWidgetProvider(), KoinComponent {
                 // With room for one row only, the one in use is still on it.
                 val shown = list.shortlist(fit.gatewayRows * GATEWAYS_PER_ROW)
                 ACTION_LABELS.forEach { setViewVisibility(it, if (fit.labels) View.VISIBLE else View.GONE) }
+                // Camera and Photos straight into a new chat (entry3/Entry3WidgetButtons.kt).
+                dev.hermeskotlin.android.entry3.Entry3WidgetButtons.apply(context, this, fit.labels)
                 setViewVisibility(R.id.widget_gateways, if (shown.isEmpty()) View.GONE else View.VISIBLE)
                 setViewVisibility(R.id.widget_gateways_more, if (shown.size > GATEWAYS_PER_ROW) View.VISIBLE else View.GONE)
                 GATEWAY_VIEWS.forEachIndexed { i, id ->
