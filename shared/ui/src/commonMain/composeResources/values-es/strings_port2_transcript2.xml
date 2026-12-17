@@ -18,4 +18,20 @@
     <!-- Export a chat as Hermes JSON (chat menu) -->
     <string name="port2_export_hermes_json">Exportar como JSON de Hermes</string>
     <string name="port2_export_hermes_json_failed">No se pudo exportar el chat: %1$s</string>
+    <!-- Approval history (Settings) -->
+    <string name="port2_approval_history">Historial de aprobaciones</string>
+    <string name="port2_approval_history_detail_empty">Las aprobaciones que respondas en este dispositivo se guardan aquí para consultarlas.</string>
+    <plurals name="port2_approval_history_detail">
+        <item quantity="one">%1$d aprobación respondida en este dispositivo</item>
+        <item quantity="other">%1$d aprobaciones respondidas en este dispositivo</item>
+    </plurals>
+    <string name="port2_approval_history_empty">Aún no se ha respondido ninguna aprobación en este dispositivo.</string>
+    <string name="port2_approval_history_export">Exportar</string>
+    <string name="port2_approval_history_clear">Borrar</string>
+    <string name="port2_approval_history_clear_title">¿Borrar el historial de aprobaciones?</string>
+    <string name="port2_approval_history_clear_detail">Esto solo borra el registro de este dispositivo. Los permisos dados con Permitir siempre siguen en el gateway.</string>
+    <string name="port2_approval_once">Permitido una vez</string>
+    <string name="port2_approval_session">Permitido en el chat</string>
+    <string name="port2_approval_always">Permitido siempre</string>
+    <string name="port2_approval_deny">Denegado</string>
 </resources>

@@ -18,4 +18,20 @@
     <!-- Export a chat as Hermes JSON (chat menu) -->
     <string name="port2_export_hermes_json">Exportálás Hermes JSON-ként</string>
     <string name="port2_export_hermes_json_failed">Nem sikerült exportálni a csevegést: %1$s</string>
+    <!-- Approval history (Settings) -->
+    <string name="port2_approval_history">Jóváhagyási előzmények</string>
+    <string name="port2_approval_history_detail_empty">Az ezen az eszközön megválaszolt jóváhagyások itt maradnak visszanézésre.</string>
+    <plurals name="port2_approval_history_detail">
+        <item quantity="one">%1$d jóváhagyás megválaszolva ezen az eszközön</item>
+        <item quantity="other">%1$d jóváhagyás megválaszolva ezen az eszközön</item>
+    </plurals>
+    <string name="port2_approval_history_empty">Ezen az eszközön még nem válaszoltál jóváhagyásra.</string>
+    <string name="port2_approval_history_export">Exportálás</string>
+    <string name="port2_approval_history_clear">Törlés</string>
+    <string name="port2_approval_history_clear_title">Törlöd a jóváhagyási előzményeket?</string>
+    <string name="port2_approval_history_clear_detail">Ez csak erről az eszközről törli a nyilvántartást. A „Mindig engedélyez” engedélyek a gatewayen maradnak.</string>
+    <string name="port2_approval_once">Egyszer engedélyezve</string>
+    <string name="port2_approval_session">Engedélyezve a csevegésre</string>
+    <string name="port2_approval_always">Mindig engedélyezve</string>
+    <string name="port2_approval_deny">Elutasítva</string>
 </resources>

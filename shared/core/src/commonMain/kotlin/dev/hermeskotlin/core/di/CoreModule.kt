@@ -163,8 +163,9 @@ val coreModule = module {
                 if (settings.settings.value?.replyTimingsFromGateway != true) emptyList()
                 else (stats.turns(url, id, profile) as? dev.hermeskotlin.core.network.ApiResult.Success)?.value.orEmpty()
             },
-        )
+        ).also { it.approvals = get() }
     }
+    single { dev.hermeskotlin.core.chat.ApprovalDecisionLog(get()) }
     single(createdAtStart = true) {
         val settings = get<SettingsStore>()
         AttentionTracker(get(), get(), get(), get(), backgroundEnabled = settings.settings.map { it?.backgroundWorkIndicators != false })

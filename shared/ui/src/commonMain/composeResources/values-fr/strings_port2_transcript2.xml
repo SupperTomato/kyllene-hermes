@@ -18,4 +18,20 @@
     <!-- Export a chat as Hermes JSON (chat menu) -->
     <string name="port2_export_hermes_json">Exporter en JSON Hermes</string>
     <string name="port2_export_hermes_json_failed">Impossible d’exporter la discussion : %1$s</string>
+    <!-- Approval history (Settings) -->
+    <string name="port2_approval_history">Historique des approbations</string>
+    <string name="port2_approval_history_detail_empty">Les approbations auxquelles tu réponds sur cet appareil sont gardées ici pour les relire.</string>
+    <plurals name="port2_approval_history_detail">
+        <item quantity="one">%1$d approbation répondue sur cet appareil</item>
+        <item quantity="other">%1$d approbations répondues sur cet appareil</item>
+    </plurals>
+    <string name="port2_approval_history_empty">Aucune approbation répondue sur cet appareil pour l’instant.</string>
+    <string name="port2_approval_history_export">Exporter</string>
+    <string name="port2_approval_history_clear">Effacer</string>
+    <string name="port2_approval_history_clear_title">Effacer l’historique des approbations ?</string>
+    <string name="port2_approval_history_clear_detail">Cela ne supprime l’historique que de cet appareil. Les accès donnés avec Toujours autoriser restent sur la passerelle.</string>
+    <string name="port2_approval_once">Autorisé une fois</string>
+    <string name="port2_approval_session">Autorisé pour la discussion</string>
+    <string name="port2_approval_always">Toujours autorisé</string>
+    <string name="port2_approval_deny">Refusé</string>
 </resources>

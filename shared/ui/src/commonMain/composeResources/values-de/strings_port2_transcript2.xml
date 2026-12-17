@@ -18,4 +18,20 @@
     <!-- Export a chat as Hermes JSON (chat menu) -->
     <string name="port2_export_hermes_json">Als Hermes-JSON exportieren</string>
     <string name="port2_export_hermes_json_failed">Der Chat konnte nicht exportiert werden: %1$s</string>
+    <!-- Approval history (Settings) -->
+    <string name="port2_approval_history">Freigabeverlauf</string>
+    <string name="port2_approval_history_detail_empty">Die Freigaben, die du auf diesem Gerät beantwortest, werden hier zum Nachlesen aufbewahrt.</string>
+    <plurals name="port2_approval_history_detail">
+        <item quantity="one">%1$d Freigabe auf diesem Gerät beantwortet</item>
+        <item quantity="other">%1$d Freigaben auf diesem Gerät beantwortet</item>
+    </plurals>
+    <string name="port2_approval_history_empty">Auf diesem Gerät wurden noch keine Freigaben beantwortet.</string>
+    <string name="port2_approval_history_export">Exportieren</string>
+    <string name="port2_approval_history_clear">Leeren</string>
+    <string name="port2_approval_history_clear_title">Freigabeverlauf leeren?</string>
+    <string name="port2_approval_history_clear_detail">Das entfernt den Verlauf nur von diesem Gerät. Mit „Immer erlauben“ erteilte Freigaben bleiben auf dem Gateway.</string>
+    <string name="port2_approval_once">Einmal erlaubt</string>
+    <string name="port2_approval_session">Für den Chat erlaubt</string>
+    <string name="port2_approval_always">Immer erlaubt</string>
+    <string name="port2_approval_deny">Abgelehnt</string>
 </resources>

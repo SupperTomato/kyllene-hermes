@@ -18,4 +18,20 @@
     <!-- Export a chat as Hermes JSON (chat menu) -->
     <string name="port2_export_hermes_json">Export as Hermes JSON</string>
     <string name="port2_export_hermes_json_failed">Couldn’t export the chat: %1$s</string>
+    <!-- Approval history (Settings) -->
+    <string name="port2_approval_history">Approval history</string>
+    <string name="port2_approval_history_detail_empty">The approvals you answer on this device are kept here to look back on.</string>
+    <plurals name="port2_approval_history_detail">
+        <item quantity="one">%1$d approval answered on this device</item>
+        <item quantity="other">%1$d approvals answered on this device</item>
+    </plurals>
+    <string name="port2_approval_history_empty">No approvals answered on this device yet.</string>
+    <string name="port2_approval_history_export">Export</string>
+    <string name="port2_approval_history_clear">Clear</string>
+    <string name="port2_approval_history_clear_title">Clear the approval history?</string>
+    <string name="port2_approval_history_clear_detail">This removes the record from this device only. Grants given with Always allow stay on the gateway.</string>
+    <string name="port2_approval_once">Allowed once</string>
+    <string name="port2_approval_session">Allowed for chat</string>
+    <string name="port2_approval_always">Always allowed</string>
+    <string name="port2_approval_deny">Denied</string>
 </resources>

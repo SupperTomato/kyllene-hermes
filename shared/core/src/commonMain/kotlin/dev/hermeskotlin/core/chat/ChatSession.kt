@@ -231,6 +231,9 @@ class ChatSession(
      */
     private val receivedRequests = ArrayDeque<String>()
 
+    /** Where answered approvals are kept on this device (ApprovalDecisionLog.kt); set by whoever opens the chat. */
+    var approvalLog: ApprovalDecisionLog? = null
+
     /** The stored rows loaded so far, oldest first: the newest page and any older ones scrolled back to. */
     private var rows: List<SessionMessage> = emptyList()
 
@@ -3321,6 +3324,20 @@ class ChatSession(
                 client.respond(request.id, result)
             }
             _state.update { state -> state.copy(inputRequests = state.inputRequests.filterNot { it.id == request.id }) }
+            if (request is InputRequest.Approval) approvalLog?.let { log ->
+                (result["choice"] as? JsonPrimitive)?.contentOrNull?.let(ApprovalChoice::fromWire)?.let { choice ->
+                    val shown = _state.value
+                    scope.launch {
+                        try {
+                            log.record(request, choice, shown.title, shown.storedSessionId, gateway.host)
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            // A full disk loses the entry, never the answer.
+                        }
+                    }
+                }
+            }
             true
         } catch (e: CancellationException) {
             throw e

@@ -18,4 +18,19 @@
     <!-- Export a chat as Hermes JSON (chat menu) -->
     <string name="port2_export_hermes_json">导出为 Hermes JSON</string>
     <string name="port2_export_hermes_json_failed">无法导出对话：%1$s</string>
+    <!-- Approval history (Settings) -->
+    <string name="port2_approval_history">审批记录</string>
+    <string name="port2_approval_history_detail_empty">在此设备上回复的审批会保存在这里，方便回看。</string>
+    <plurals name="port2_approval_history_detail">
+        <item quantity="other">在此设备上已回复 %1$d 项审批</item>
+    </plurals>
+    <string name="port2_approval_history_empty">此设备上还没有回复过审批。</string>
+    <string name="port2_approval_history_export">导出</string>
+    <string name="port2_approval_history_clear">清除</string>
+    <string name="port2_approval_history_clear_title">清除审批记录？</string>
+    <string name="port2_approval_history_clear_detail">这只会删除此设备上的记录。用“始终允许”授予的权限仍保留在网关上。</string>
+    <string name="port2_approval_once">允许一次</string>
+    <string name="port2_approval_session">本次对话允许</string>
+    <string name="port2_approval_always">始终允许</string>
+    <string name="port2_approval_deny">已拒绝</string>
 </resources>

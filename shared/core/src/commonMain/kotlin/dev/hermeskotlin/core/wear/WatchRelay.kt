@@ -817,6 +817,8 @@ class WatchRelay(
         sessionGateway = gateway
         sessionProfile = profile
         return ChatSession(gateway, chatId, null, connection, sessions, childScope, profile, startInstruction = host.startInstruction).also {
+            // An approval answered from the watch is kept with the others.
+            it.approvalLog = host.approvals
             it.start()
             _session.value = it
         }

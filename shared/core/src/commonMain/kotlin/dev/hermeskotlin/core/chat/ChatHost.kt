@@ -40,6 +40,9 @@ class ChatHost(
     /** What a new chat started on this device tells the agent first: the setting, read when the chat is created. */
     val startInstruction: () -> String? = { settings?.startInstruction() }
 
+    /** Where every chat it opens keeps the approvals answered on this device (Settings › Approval history). */
+    var approvals: ApprovalDecisionLog? = null
+
     private val _session = MutableStateFlow<ChatSession?>(null)
     val session: StateFlow<ChatSession?> = _session.asStateFlow()
 
@@ -114,6 +117,7 @@ class ChatHost(
             initialTurnStartedAtMillis = key?.let(runningTurnStarts::get),
             turnStatsLookup = turnStatsLookup,
         )
+            .also { it.approvalLog = approvals }
             .also { it.start() }
             .also { _session.value = it }
     }
