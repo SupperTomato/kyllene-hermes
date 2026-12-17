@@ -200,6 +200,12 @@ fun Chats3ChatFrame(
         } else if (temporary) {
             Note(Lucide.Timer, stringResource(Res.string.chats3_temporary_banner))
         }
+        // Incognito: a temporary chat the agent's memory is also kept out of (memorybots/IncognitoChatRow.kt).
+        dev.hermeskotlin.ui.memorybots.IncognitoChatRow(
+            target.gateway.gatewayUrl, target.profile, target.nonce,
+            newChat = target.storedSessionId == null && !chatState.hasConversation && target.bot == null,
+            temporaryArmed = armed == target.nonce, openSessionId = openSessionId,
+        )
         if (keptNote) Note(Lucide.Timer, stringResource(Res.string.chats3_temporary_kept), onClose = { keptNote = false })
         pausedFrom?.let { from ->
             Note(Lucide.Clock, stringResource(Res.string.chats3_fresh_after_pause), action = stringResource(Res.string.chats3_fresh_back)) {
