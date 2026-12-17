@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ways into the app by voice: the cover-screen widget and the Quick Settings tile. -->
+<resources>
+    <!-- The cover-screen widget, as the widget picker describes it -->
+    <string name="port_assistant_entry_cover_widget_description">在封面屏上呼叫 Hermes、听写和新对话</string>
+    <!-- The cover-screen widget's name in the widget picker -->
+    <string name="port_assistant_entry_cover_widget_label">封面屏上的 Hermes</string>
+</resources>

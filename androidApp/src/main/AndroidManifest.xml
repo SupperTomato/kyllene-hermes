@@ -355,6 +355,62 @@
             android:name=".notify.NotificationActionReceiver"
             android:exported="false" />
 
+        <!--
+            A gateway tapped on the home-screen widget comes in here (HomeWidget.gatewayAsked). Not exported: only
+            the widget's own PendingIntent can start it, so no other app can switch the gateway.
+        -->
+        <activity-alias
+            android:name=".WidgetGatewaySwitch"
+            android:exported="false"
+            android:targetActivity=".HeraldActivity" />
+
+        <!-- The home-screen widget: New chat, Dictate, Call Hermes and the gateways to switch to (HomeWidget). -->
+        <receiver
+            android:name=".widget.HomeWidget"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/home_widget_info" />
+        </receiver>
+
+        <!--
+            The flip phone's cover-screen widget (CoverWidget): Call Hermes, Dictate and New chat. The Samsung meta-data
+            puts it on the Galaxy Z Flip's Flex Window (Settings › Cover screen › Widgets).
+        -->
+        <receiver
+            android:name=".widget.CoverWidget"
+            android:exported="false"
+            android:label="@string/port_assistant_entry_cover_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cover_widget_info" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+        </receiver>
+
+        <!-- The Quick Settings tile: Call Hermes from the notification shade (CallHermesTile). -->
+        <service
+            android:name=".widget.CallHermesTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_call"
+            android:label="@string/shortcut_voice_chat"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="false" />
+        </service>
+
         <!-- Android's proximity alert for a place the agent watches (the Watched places phone tool). -->
         <receiver
             android:name=".phone.GeofenceReceiver"

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The cover-screen widget (CoverWidget). Samsung's Flex Window takes a widget with these four: the cover screen's size
+    as minWidth/minHeight, resizable both ways, and the keyguard category (developer.samsung.com/galaxy-z/flex_window.html).
+    The Samsung meta-data next to it (cover_widget_samsung.xml) puts it on the cover screen. No timed updates.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/port_assistant_entry_cover_widget_description"
+    android:initialLayout="@layout/cover_widget"
+    android:minWidth="352dp"
+    android:minHeight="339dp"
+    android:previewLayout="@layout/cover_widget"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="keyguard" />
