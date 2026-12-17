@@ -95,4 +95,10 @@
     <string name="files3_download_saved">Gespeichert unter %1$s</string>
     <string name="files3_download_failed">Angehalten: %1$s. „Wiederholen“ macht dort weiter.</string>
     <string name="files3_download_cancelled">Abgebrochen</string>
+    <string name="files3_pdf_export">Als PDF exportieren</string>
+    <string name="files3_pdf_reply">Als PDF speichern</string>
+    <string name="files3_pdf_reply_title">Antwort von Hermes</string>
+    <string name="files3_pdf_you">Du</string>
+    <string name="files3_pdf_attached">Angehängt:</string>
+    <string name="files3_pdf_failed">PDF konnte nicht erstellt werden: %1$s</string>
 </resources>

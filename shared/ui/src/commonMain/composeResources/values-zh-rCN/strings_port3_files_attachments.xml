@@ -95,4 +95,10 @@
     <string name="files3_download_saved">已保存到 %1$s</string>
     <string name="files3_download_failed">已停止：%1$s。重试会从那里继续。</string>
     <string name="files3_download_cancelled">已取消</string>
+    <string name="files3_pdf_export">导出为 PDF</string>
+    <string name="files3_pdf_reply">存为 PDF</string>
+    <string name="files3_pdf_reply_title">Hermes 的回复</string>
+    <string name="files3_pdf_you">你</string>
+    <string name="files3_pdf_attached">附件：</string>
+    <string name="files3_pdf_failed">无法生成 PDF：%1$s</string>
 </resources>

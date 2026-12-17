@@ -95,4 +95,10 @@
     <string name="files3_download_saved">Saved to %1$s</string>
     <string name="files3_download_failed">Stopped: %1$s. Retry goes on from there.</string>
     <string name="files3_download_cancelled">Cancelled</string>
+    <string name="files3_pdf_export">Export as PDF</string>
+    <string name="files3_pdf_reply">Save as PDF</string>
+    <string name="files3_pdf_reply_title">Hermes reply</string>
+    <string name="files3_pdf_you">You</string>
+    <string name="files3_pdf_attached">Attached:</string>
+    <string name="files3_pdf_failed">Couldn’t make the PDF: %1$s</string>
 </resources>

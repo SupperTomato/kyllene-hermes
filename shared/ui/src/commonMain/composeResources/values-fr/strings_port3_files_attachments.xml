@@ -95,4 +95,10 @@
     <string name="files3_download_saved">Enregistré dans %1$s</string>
     <string name="files3_download_failed">Arrêté : %1$s. Réessayer reprend à cet endroit.</string>
     <string name="files3_download_cancelled">Annulé</string>
+    <string name="files3_pdf_export">Exporter en PDF</string>
+    <string name="files3_pdf_reply">Enregistrer en PDF</string>
+    <string name="files3_pdf_reply_title">Réponse de Hermes</string>
+    <string name="files3_pdf_you">Vous</string>
+    <string name="files3_pdf_attached">Pièce jointe :</string>
+    <string name="files3_pdf_failed">Impossible de créer le PDF : %1$s</string>
 </resources>

@@ -95,4 +95,10 @@
     <string name="files3_download_saved">Guardado en %1$s</string>
     <string name="files3_download_failed">Detenida: %1$s. Reintentar sigue desde ahí.</string>
     <string name="files3_download_cancelled">Cancelada</string>
+    <string name="files3_pdf_export">Exportar como PDF</string>
+    <string name="files3_pdf_reply">Guardar como PDF</string>
+    <string name="files3_pdf_reply_title">Respuesta de Hermes</string>
+    <string name="files3_pdf_you">Tú</string>
+    <string name="files3_pdf_attached">Adjunto:</string>
+    <string name="files3_pdf_failed">No se pudo crear el PDF: %1$s</string>
 </resources>

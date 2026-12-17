@@ -127,6 +127,8 @@ internal fun ChatMenu(
             extraActions?.invoke(dismiss)
             if (!botChat) ChatFolderActions(chatLens, sessionId, dismiss) { folderPick = it }
             HermesJsonExportAction(sessionId, title, viewModel, dismiss) { exported = it }
+            // The chat as a PDF (files/FilesPdfActions.kt).
+            dev.hermeskotlin.ui.files.FilesPdfExportAction(title, messages, dismiss) { exported = it }
         },
     )
     ChatFolderPickerSheet(chatLens, folderPick, title, onDismiss = { folderPick = null })

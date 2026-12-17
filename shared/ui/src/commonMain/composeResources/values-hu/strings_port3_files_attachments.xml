@@ -95,4 +95,10 @@
     <string name="files3_download_saved">Mentve ide: %1$s</string>
     <string name="files3_download_failed">Leállt: %1$s. Az Újra innen folytatja.</string>
     <string name="files3_download_cancelled">Megszakítva</string>
+    <string name="files3_pdf_export">Exportálás PDF-be</string>
+    <string name="files3_pdf_reply">Mentés PDF-ként</string>
+    <string name="files3_pdf_reply_title">Hermes válasza</string>
+    <string name="files3_pdf_you">Te</string>
+    <string name="files3_pdf_attached">Csatolva:</string>
+    <string name="files3_pdf_failed">Nem sikerült a PDF: %1$s</string>
 </resources>
