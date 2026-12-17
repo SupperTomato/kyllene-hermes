@@ -16,10 +16,13 @@ import kotlin.test.assertEquals
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class AssistantEdgeShapeTest {
+    // The build fetches Robolectric's Android 11, 13 and 15 only (gradle/robolectric.gradle.kts): the levels around
+    // API 28 are checked on the rule itself.
     @Test
-    @Config(sdk = [26, 27, 28, 29, 35])
+    @Config(sdk = [30, 35])
     fun smoothFalloffRequiresNestedHardwareShaderSupport() {
         assertEquals(android.os.Build.VERSION.SDK_INT >= 28, supportsSmoothEdgeFalloff())
+        assertEquals(listOf(false, false, true, true), listOf(26, 27, 28, 29).map(::smoothEdgeFalloffOn))
         checkContour(null, Offset.Zero, FloatArray(8) { 36f })
     }
 

@@ -16,7 +16,10 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
-internal actual fun supportsSmoothEdgeFalloff(): Boolean = Build.VERSION.SDK_INT >= 28
+internal actual fun supportsSmoothEdgeFalloff(): Boolean = smoothEdgeFalloffOn(Build.VERSION.SDK_INT)
+
+/** Whether Android [sdk] draws the smooth falloff: it needs nested hardware shaders, from Android 9 (API 28). */
+internal fun smoothEdgeFalloffOn(sdk: Int): Boolean = sdk >= 28
 
 @Composable
 internal actual fun assistantEdgeShape(): Shape {
