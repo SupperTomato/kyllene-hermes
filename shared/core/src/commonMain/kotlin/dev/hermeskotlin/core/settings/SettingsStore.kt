@@ -648,6 +648,9 @@ data class AppSettings(
     /** Short buzzes as a turn goes (starts, tools, finishes, fails, needs you), in sight. */
     @PhoneOnly
     val turnHaptics: Boolean = false,
+    /** The terminal may open a shell on the gateway computer from this device (Gateway admin › Terminal). Off by default. */
+    @DeviceLocal
+    val terminalHostShell: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

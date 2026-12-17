@@ -1153,6 +1153,7 @@ private fun Home(
 
     val chatFiles = rememberChatFilesPanels()
     val liveNotes = dev.hermeskotlin.ui.livenotes.rememberLiveNotesPanel()
+    val chatTerminal = dev.hermeskotlin.ui.terminal.rememberTerminalPanel()
     ChatMenu(
         visible = menuOpen && openSessionId != null,
         anchor = menuAnchor.takeIf { isDesktop },
@@ -1174,6 +1175,7 @@ private fun Home(
         extraActions = { dismiss ->
             ChatFilesMenuActions(chatFiles, dismiss)
             dev.hermeskotlin.ui.livenotes.LiveNotesMenuAction(liveNotes, dismiss)
+            dev.hermeskotlin.ui.terminal.ChatTerminalMenuAction(chatTerminal, openSessionId, dismiss)
         },
         onFind = { findRequest = FindRequest(openSessionId) },
     )
@@ -1315,6 +1317,8 @@ private fun Home(
             onOpenSession = { id, title -> settingsOpen = false; app.openSession(id, title) },
         )
     }
+    // The terminal (chat menu, Gateway admin): a selection sent to a chat closes Settings so the chat shows.
+    dev.hermeskotlin.ui.terminal.TerminalOverlay(chatTerminal, route.gateway.gatewayUrl, chatsProfile, onSentToChat = { settingsOpen = false })
 
     val openPluginUrl = pluginUrl
     val openPluginTitle = pluginLabel

@@ -27,6 +27,7 @@ import com.composables.icons.lucide.Puzzle
 import com.composables.icons.lucide.ScrollText
 import com.composables.icons.lucide.ServerCog
 import com.composables.icons.lucide.SquareTerminal
+import com.composables.icons.lucide.Terminal
 import dev.hermeskotlin.core.gateway.SavedGateway
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.gateways.savedLabel
@@ -57,6 +58,7 @@ enum class AdminSection(val title: StringResource, val detail: StringResource, v
     Browser(Res.string.gwa3_browser, Res.string.gwa3_browser_detail, Lucide.Chrome),
     Sessions(Res.string.gwadmin_sessions, Res.string.gwadmin_sessions_detail, Lucide.MessagesSquare),
     Import(Res.string.gwa3_import, Res.string.gwa3_import_detail, Lucide.Import),
+    Terminal(Res.string.port3term_title, Res.string.port3term_detail, Lucide.Terminal),
 }
 
 /**
@@ -100,6 +102,7 @@ fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Un
         AdminSection.Kanban -> KanbanFleetPage(url, profile, back, expired)
         AdminSection.Browser -> BrowserCdpPage(url, profile, back, expired)
         AdminSection.Import -> ForeignImportPage(url, profile, back, expired, onOpenSession?.let { open -> { id, title -> onBack(); open(id, title) } })
+        AdminSection.Terminal -> dev.hermeskotlin.ui.terminal.TerminalPage(url, profile, back)
     }
 }
 
