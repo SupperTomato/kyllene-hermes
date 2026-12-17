@@ -129,6 +129,7 @@
     <string name="settings_dictate_with">Ditar com</string>
     <string name="settings_dictate_device">O reconhecimento de voz do celular escreve enquanto você fala. Usa o Gateway em um celular que não tenha um.</string>
     <string name="settings_dictate_gateway">A transcrição de voz do perfil no Gateway, quando você para de falar.</string>
+    <string name="settings_dictation_language">Idioma do ditado</string>
     <string name="dictation_device">Aparelho</string>
     <string name="dictation_gateway">Gateway</string>
     <string name="settings_voice_pause">Pausa antes de enviar</string>

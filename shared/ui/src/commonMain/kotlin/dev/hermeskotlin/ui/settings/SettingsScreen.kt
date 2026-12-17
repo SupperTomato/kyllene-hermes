@@ -178,6 +178,12 @@ import dev.hermeskotlin.designsystem.code
 import dev.hermeskotlin.designsystem.colors
 import dev.hermeskotlin.designsystem.components.BottomSheet
 import dev.hermeskotlin.designsystem.components.Button
+import dev.hermeskotlin.designsystem.components.DropdownMenu
+import dev.hermeskotlin.designsystem.components.MenuChoice
+import dev.hermeskotlin.core.voice.DictationLanguage
+import dev.hermeskotlin.core.voice.DictationLanguages
+import dev.hermeskotlin.core.voice.dictationLanguageFor
+import com.composables.icons.lucide.ChevronDown
 import dev.hermeskotlin.designsystem.components.VerticalScrollbar
 import androidx.compose.foundation.layout.fillMaxHeight
 import dev.hermeskotlin.designsystem.components.ButtonSize
@@ -886,6 +892,14 @@ internal fun SettingsView(
                             )
                         }
                         Divider()
+                        // Only the phone's recognizer takes it: the gateway listens for the profile's stt.language.
+                        if (settings.dictationEngine == DictationEngine.Device) {
+                            DictationLanguageRow(
+                                selected = dictationLanguageFor(settings.dictationLanguage),
+                                onSelect = { language -> onUpdate { it.copy(dictationLanguage = language?.tag) } },
+                            )
+                            Divider()
+                        }
                     }
                     Field(stringResource(Res.string.settings_voice_pause), detail = stringResource(Res.string.settings_voice_pause_detail)) {
                         // The control takes its labels as a plain lambda, so the words are resolved first.
@@ -1786,6 +1800,43 @@ private fun textSizeLabel(size: TextSize): String = stringResource(
         TextSize.Largest -> Res.string.text_size_largest
     },
 )
+
+/**
+ * What the phone's speech recognizer listens for, picked from a menu under the row: System default (the phone's
+ * own language) first, then [DictationLanguages] by their own names, so anyone finds theirs whatever the app is in.
+ */
+@Composable
+private fun DictationLanguageRow(selected: DictationLanguage?, onSelect: (DictationLanguage?) -> Unit) {
+    val title = stringResource(Res.string.settings_dictation_language)
+    val system = stringResource(Res.string.settings_language_system)
+    val detail = selected?.endonym ?: system
+    if (!settingShown(title, detail)) return
+    var open by remember { mutableStateOf(false) }
+    DropdownMenu(
+        expanded = open,
+        onExpandedChange = { open = it },
+        maxHeight = 420.dp,
+        items = {
+            MenuChoice(system, Lucide.Smartphone, selected = selected == null, onClick = { onSelect(null) })
+            for (language in DictationLanguages) {
+                MenuChoice(language.endonym, Lucide.Languages, selected = language == selected, onClick = { onSelect(language) })
+            }
+        },
+    ) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable { open = true }.padding(horizontal = 14.dp, vertical = 13.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconTile(Lucide.Languages)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(title, style = Theme[typography][body], color = Theme[colors][text])
+                Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+            }
+            UnstyledIcon(Lucide.ChevronDown, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
+        }
+    }
+}
 
 /** Who writes down dictation, as the Dictate with control names it. */
 @Composable

@@ -137,11 +137,12 @@ interface DeviceDictation {
 
     /**
      * Listens until the speaker is done, [finish] is called, or the caller is cancelled (which discards
-     * it). [onPartial] gets the words so far, [onLevel] the input level, 0..1. Returns what was said,
-     * blank when nothing was heard; throws [DeviceDictationUnavailable] when no recognizer could start,
+     * it). [language] is the BCP 47 tag to listen for; null, the device's own language. [onPartial] gets
+     * the words so far, [onLevel] the input level, 0..1. Returns what was said, blank when nothing was
+     * heard; throws [DeviceDictationUnavailable] when no recognizer could start (none has [language], say),
      * and otherwise with a readable message when the recognizer fails.
      */
-    suspend fun listen(onPartial: (String) -> Unit = {}, onLevel: (Float) -> Unit = {}): String
+    suspend fun listen(language: String? = null, onPartial: (String) -> Unit = {}, onLevel: (Float) -> Unit = {}): String
 
     /** Ends the listening in progress now and keeps what was said. */
     fun finish()
@@ -153,7 +154,7 @@ class DeviceDictationUnavailable : Exception("No speech recognizer on this phone
 /** A device without a speech recognizer: dictation always goes to the gateway. */
 object NoDeviceDictation : DeviceDictation {
     override fun available() = false
-    override suspend fun listen(onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String = throw DeviceDictationUnavailable()
+    override suspend fun listen(language: String?, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String = throw DeviceDictationUnavailable()
     override fun finish() = Unit
 }
 

@@ -1212,12 +1212,15 @@ class VoiceController(
      * Starts dictating; the transcript goes to [onText]. Call [finishDictation] to stop early. With
      * [DictationEngine.Device] and a recognizer on this device, the phone writes it down and [onPartial]
      * gets the words so far as they are said; otherwise the gateway transcribes the recording.
-     * [onCancelled] runs when the dictation is cancelled rather than finished, so partial words can go.
+     * [language] is what the device's recognizer listens for (a BCP 47 tag; null, the device's own language); the
+     * gateway uses the profile's own. [onCancelled] runs when the dictation is cancelled rather than finished, so
+     * partial words can go.
      */
     fun startDictation(
         gateway: GatewayUrl,
         profile: String?,
         engine: DictationEngine = DictationEngine.Gateway,
+        language: String? = null,
         onPartial: (String) -> Unit = {},
         onCancelled: () -> Unit = {},
         onText: (String) -> Unit,
@@ -1244,6 +1247,7 @@ class VoiceController(
                 if (device != null) {
                     val text = try {
                         device.listen(
+                            language = language,
                             onPartial = onPartial,
                             onLevel = { level -> _dictation.update { it.copy(level = level) } },
                         ).trim()

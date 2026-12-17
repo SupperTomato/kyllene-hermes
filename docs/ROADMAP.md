@@ -219,6 +219,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 ### Voice
 - [x] Dictation into the composer (phone mic → `POST /api/audio/transcribe`)
 - [x] Dictation with the phone's own speech recognizer (Settings → Voice → Dictate with: Device or Gateway), words appear as you talk; falls back to the gateway when no recognizer can start
+- [x] Dictation language (Settings → Voice, with Device): the language the phone's recognizer listens for (`RecognizerIntent.EXTRA_LANGUAGE`), so English dictation works on a phone set to another language; System default keeps the phone's own. The watch still uses its own voice input language
 - [x] Dictation switch (Settings → Voice): off, the mic leaves the composer and the empty chat's pills, so the model name has room on a narrow phone; a dictation already running (the New chat with voice shortcut) keeps its mic to finish it
 - [x] An empty chat offers "Attach" and "Dictate" under the wordmark, as one split capsule as wide as the lettering
 - [x] Voice chat: listen, transcribe, send, read the reply aloud (`/api/audio/speak`, `tts-lease`), say "stop" to end; `/voice`. One at a time across the app: one started on another screen ends the first, which says why, and waits up to 2 s for it to let the microphone go; it also stops dictation and Read aloud on other screens, and while one is on, dictation says a call is on and Read aloud doesn't start

@@ -129,6 +129,7 @@
     <string name="settings_dictate_with">Diktálás ezzel</string>
     <string name="settings_dictate_device">A telefon beszédfelismerője beszéd közben ír. Ha a telefonon nincs ilyen, a Gateway-t használja.</string>
     <string name="settings_dictate_gateway">A profil beszédfelismerése a Gateway-en, amikor abbahagyod a beszédet.</string>
+    <string name="settings_dictation_language">Diktálás nyelve</string>
     <string name="dictation_device">Készülék</string>
     <string name="dictation_gateway">Gateway</string>
     <string name="settings_voice_pause">Szünet küldés előtt</string>

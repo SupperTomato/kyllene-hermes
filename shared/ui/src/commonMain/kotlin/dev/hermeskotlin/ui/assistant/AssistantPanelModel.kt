@@ -23,6 +23,7 @@ import dev.hermeskotlin.core.settings.startInstruction
 import dev.hermeskotlin.core.voice.AudioApi
 import dev.hermeskotlin.core.voice.DeviceDictation
 import dev.hermeskotlin.core.voice.SpeechPlayer
+import dev.hermeskotlin.core.voice.dictationLanguageFor
 import dev.hermeskotlin.core.voice.VoiceRecorder
 import dev.hermeskotlin.ui.bots.BotFaces
 import dev.hermeskotlin.ui.chat.ReplySpeaker
@@ -394,7 +395,8 @@ class AssistantPanelModel(
     fun toggleDictation() {
         val saved = gateway ?: return
         if (voice.dictation.value.recording) return voice.finishDictation()
-        val engine = settings?.let { (it.settings.value ?: AppSettings()).dictationEngine } ?: DictationEngine.Gateway
+        val picked = settings?.let { it.settings.value ?: AppSettings() }
+        val engine = picked?.dictationEngine ?: DictationEngine.Gateway
         val typed = composer.text.toString()
         // The words so far show in the composer as they're said, unless the person edits it meanwhile.
         var shown = typed
@@ -403,6 +405,7 @@ class AssistantPanelModel(
             saved.gatewayUrl,
             profile,
             engine,
+            language = dictationLanguageFor(picked?.dictationLanguage)?.tag,
             onPartial = { partial ->
                 if (composer.text.toString() == shown) {
                     shown = withSpoken(typed, partial)

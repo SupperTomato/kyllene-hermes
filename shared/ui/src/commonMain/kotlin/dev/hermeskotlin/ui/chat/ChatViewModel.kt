@@ -71,6 +71,7 @@ import dev.hermeskotlin.core.voice.SpeechStreams
 import dev.hermeskotlin.core.voice.VoiceRecorder
 import dev.hermeskotlin.core.voice.DeviceDictation
 import dev.hermeskotlin.core.voice.DeviceLock
+import dev.hermeskotlin.core.voice.dictationLanguageFor
 import dev.hermeskotlin.ui.voice.VoiceController
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.CoroutineScope
@@ -851,7 +852,8 @@ class ChatViewModel(
     fun toggleDictation() {
         val target = target ?: return
         if (voice.dictation.value.recording) return voice.finishDictation()
-        val engine = (settings.settings.value ?: AppSettings()).dictationEngine
+        val picked = settings.settings.value ?: AppSettings()
+        val engine = picked.dictationEngine
         val typed = composer.text.toString()
         // The words so far show in the composer as they're said, unless the person edits it meanwhile.
         var shown = typed
@@ -860,6 +862,7 @@ class ChatViewModel(
             target.gateway.gatewayUrl,
             target.profile,
             engine,
+            language = dictationLanguageFor(picked.dictationLanguage)?.tag,
             onPartial = { partial ->
                 if (composer.text.toString() == shown) {
                     shown = withSpoken(typed, partial)
