@@ -10,4 +10,12 @@
     <string name="pt3_alarms_allow_full_screen">Autoriser les alarmes en plein écran</string>
     <string name="pt3_tool_speak">Parler à voix haute</string>
     <string name="pt3_tool_speak_detail">Dit une courte phrase à voix haute sur le téléphone, sans appel ni chat ouvert, avec la voix qui lit les réponses, dans les écouteurs s’ils sont branchés. Jamais pendant les heures calmes ni en Ne pas déranger.</string>
+    <string name="pt3_tool_intent">Intents et broadcasts</string>
+    <string name="pt3_tool_intent_detail">Lance une action d’une app ou envoie un broadcast, pour Tasker, MacroDroid ou le lien profond d’une app : seulement vers les actions et apps listées ici, jamais réglages, installations, appels ou SMS, et demande à chaque fois en montrant tout.</string>
+    <string name="pt3_intent_allow_empty">Rien d’autorisé pour l’instant : ajoute les actions d’intent ou les paquets d’apps vers lesquels l’agent peut envoyer.</string>
+    <string name="pt3_intent_allow_intro">L’agent ne peut envoyer qu’à ces actions et apps :</string>
+    <string name="pt3_intent_allow_hint">net.dinglisch.android.tasker.ACTION_TASK</string>
+    <string name="pt3_intent_allow_wrong">Ce n’est ni une action d’intent ni un paquet d’app.</string>
+    <string name="pt3_intent_allow_add">Ajouter</string>
+    <string name="pt3_intent_allow_remove">Retirer %1$s</string>
 </resources>

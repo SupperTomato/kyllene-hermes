@@ -10,4 +10,14 @@
     <string name="pt3_alarm_channel">Hermes ébresztői</string>
     <string name="pt3_alarm_channel_detail">Az ágens által beállított ébresztők és időzítők, amelyek leállításig szólnak.</string>
     <string name="pt3_alarm_cancel_question">Törlöd ezt, amit az ágens állított be: %1$s?</string>
+    <string name="pt3_intent_title">Elküldöd ezt egy alkalmazásnak?</string>
+    <string name="pt3_intent_activity">Megnyitás egy alkalmazásban</string>
+    <string name="pt3_intent_broadcast">Broadcast küldése</string>
+    <string name="pt3_intent_action">Művelet</string>
+    <string name="pt3_intent_app">Alkalmazás</string>
+    <string name="pt3_intent_any_app">bármely alkalmazás, amely fogadja</string>
+    <string name="pt3_intent_component">Komponens</string>
+    <string name="pt3_intent_data">Adat</string>
+    <string name="pt3_intent_type">Típus</string>
+    <string name="pt3_intent_extra">Extra</string>
 </resources>

@@ -10,4 +10,12 @@
     <string name="pt3_alarms_allow_full_screen">允许全屏闹钟</string>
     <string name="pt3_tool_speak">朗读出声</string>
     <string name="pt3_tool_speak_detail">在手机上朗读一句简短的话，无需通话或打开聊天，使用朗读回复的声音，戴着耳机时从耳机播放。安静时段或勿扰模式下从不朗读。</string>
+    <string name="pt3_tool_intent">Intent 与广播</string>
+    <string name="pt3_tool_intent_detail">启动应用的操作或发送广播，用于 Tasker、MacroDroid 或应用深层链接：仅限此处列出的操作和应用，绝不涉及设置、安装、通话或短信，并且每次都会询问并显示全部内容。</string>
+    <string name="pt3_intent_allow_empty">尚未允许任何内容：添加智能体可以发送的 intent 操作或应用包名。</string>
+    <string name="pt3_intent_allow_intro">智能体只能发送到以下操作和应用：</string>
+    <string name="pt3_intent_allow_hint">net.dinglisch.android.tasker.ACTION_TASK</string>
+    <string name="pt3_intent_allow_wrong">这不是 intent 操作或应用包名。</string>
+    <string name="pt3_intent_allow_add">添加</string>
+    <string name="pt3_intent_allow_remove">移除 %1$s</string>
 </resources>

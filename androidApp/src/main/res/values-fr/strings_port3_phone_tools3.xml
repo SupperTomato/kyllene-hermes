@@ -10,4 +10,14 @@
     <string name="pt3_alarm_channel">Alarmes de Hermes</string>
     <string name="pt3_alarm_channel_detail">Alarmes et minuteurs réglés par l’agent ; ils sonnent jusqu’à ce que tu les arrêtes.</string>
     <string name="pt3_alarm_cancel_question">Annuler ceci, réglé par l’agent : %1$s ?</string>
+    <string name="pt3_intent_title">Envoyer ceci à une app ?</string>
+    <string name="pt3_intent_activity">Ouvrir dans une app</string>
+    <string name="pt3_intent_broadcast">Envoyer un broadcast</string>
+    <string name="pt3_intent_action">Action</string>
+    <string name="pt3_intent_app">App</string>
+    <string name="pt3_intent_any_app">toute app qui l’accepte</string>
+    <string name="pt3_intent_component">Composant</string>
+    <string name="pt3_intent_data">Données</string>
+    <string name="pt3_intent_type">Type</string>
+    <string name="pt3_intent_extra">Extra</string>
 </resources>

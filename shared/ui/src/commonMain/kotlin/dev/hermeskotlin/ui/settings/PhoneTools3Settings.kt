@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Zap
 import com.composables.icons.lucide.Megaphone
 import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.ShieldCheck
@@ -33,6 +34,7 @@ internal val PhoneTool.tools3TitleRes: StringResource
     get() = when (this) {
         PhoneTool.Media -> Res.string.pt3_tool_media
         PhoneTool.Speak -> Res.string.pt3_tool_speak
+        PhoneTool.Intent -> Res.string.pt3_tool_intent
         else -> Res.string.settings_phone_tools
     }
 
@@ -40,6 +42,7 @@ internal val PhoneTool.tools3DetailRes: StringResource
     get() = when (this) {
         PhoneTool.Media -> Res.string.pt3_tool_media_detail
         PhoneTool.Speak -> Res.string.pt3_tool_speak_detail
+        PhoneTool.Intent -> Res.string.pt3_tool_intent_detail
         else -> Res.string.settings_phone_tools
     }
 
@@ -47,6 +50,7 @@ internal val PhoneTool.tools3Icon: ImageVector
     get() = when (this) {
         PhoneTool.Media -> Lucide.Play
         PhoneTool.Speak -> Lucide.Megaphone
+        PhoneTool.Intent -> Lucide.Zap
         else -> Lucide.Wrench
     }
 
@@ -72,6 +76,10 @@ internal fun PhoneTools3ToolRows(tool: PhoneTool, settings: AppSettings, onSetti
                 NeedRow(platform, PhoneTools3Need.ExactAlarms, Res.string.pt3_alarms_allow_exact)
                 NeedRow(platform, PhoneTools3Need.FullScreen, Res.string.pt3_alarms_allow_full_screen)
             }
+        }
+        PhoneTool.Intent -> {
+            Divider()
+            PhoneTools3Allowlist(mine.intentAllow) { list -> change { it.copy(intentAllow = list) } }
         }
         else -> Unit
     }

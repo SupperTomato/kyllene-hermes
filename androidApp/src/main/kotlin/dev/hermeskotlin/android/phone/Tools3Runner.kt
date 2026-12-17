@@ -18,10 +18,12 @@ internal class Tools3Runner(
 ) {
     private val media = Tools3Media(context)
     private val speak = Tools3Speak(context)
+    private val intent = Tools3Intent(context, confirmations)
 
     suspend fun run(tool: PhoneTool, args: JsonObject, session: String): JsonElement = when (tool) {
         PhoneTool.Media -> media.run(args)
         PhoneTool.Speak -> speak.run(args)
+        PhoneTool.Intent -> intent.run(args)
         else -> throw PhoneToolException(PhoneToolsBridge.UNKNOWN_TOOL)
     }
 }

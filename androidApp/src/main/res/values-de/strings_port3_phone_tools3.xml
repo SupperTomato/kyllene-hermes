@@ -10,4 +10,14 @@
     <string name="pt3_alarm_channel">Wecker von Hermes</string>
     <string name="pt3_alarm_channel_detail">Wecker und Timer, die der Agent gestellt hat; sie klingeln, bis du sie stoppst.</string>
     <string name="pt3_alarm_cancel_question">Das hier löschen, das der Agent gestellt hat: %1$s?</string>
+    <string name="pt3_intent_title">Das an eine App senden?</string>
+    <string name="pt3_intent_activity">In einer App öffnen</string>
+    <string name="pt3_intent_broadcast">Broadcast senden</string>
+    <string name="pt3_intent_action">Aktion</string>
+    <string name="pt3_intent_app">App</string>
+    <string name="pt3_intent_any_app">jede App, die es annimmt</string>
+    <string name="pt3_intent_component">Komponente</string>
+    <string name="pt3_intent_data">Daten</string>
+    <string name="pt3_intent_type">Typ</string>
+    <string name="pt3_intent_extra">Extra</string>
 </resources>

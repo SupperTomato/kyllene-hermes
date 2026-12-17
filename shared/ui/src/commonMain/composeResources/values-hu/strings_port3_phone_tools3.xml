@@ -10,4 +10,12 @@
     <string name="pt3_alarms_allow_full_screen">Teljes képernyős ébresztők engedélyezése</string>
     <string name="pt3_tool_speak">Hangos beszéd</string>
     <string name="pt3_tool_speak_detail">Kimond egy rövid mondatot a telefonon, hívás vagy nyitott csevegés nélkül, a válaszokat felolvasó hangon, fülhallgatón át, ha be van dugva. Csendes órákban és Ne zavarjanak módban soha.</string>
+    <string name="pt3_tool_intent">Intentek és broadcastok</string>
+    <string name="pt3_tool_intent_detail">Elindít egy alkalmazásműveletet vagy broadcastot küld a Taskernek, a MacroDroidnak vagy egy alkalmazás mélylinkjének: csak az itt felsorolt műveletekhez és alkalmazásokhoz, soha beállításokhoz, telepítéshez, híváshoz vagy SMS-hez, és mindig rákérdez, mindent megmutatva.</string>
+    <string name="pt3_intent_allow_empty">Még semmi sincs engedélyezve: add hozzá azokat az intent-műveleteket vagy alkalmazáscsomagokat, amelyekre az ágens küldhet.</string>
+    <string name="pt3_intent_allow_intro">Az ágens csak ezekre a műveletekre és alkalmazásokra küldhet:</string>
+    <string name="pt3_intent_allow_hint">net.dinglisch.android.tasker.ACTION_TASK</string>
+    <string name="pt3_intent_allow_wrong">Ez nem intent-művelet és nem alkalmazáscsomag.</string>
+    <string name="pt3_intent_allow_add">Hozzáadás</string>
+    <string name="pt3_intent_allow_remove">%1$s eltávolítása</string>
 </resources>

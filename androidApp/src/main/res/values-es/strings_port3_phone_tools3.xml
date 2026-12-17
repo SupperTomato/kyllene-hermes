@@ -10,4 +10,14 @@
     <string name="pt3_alarm_channel">Alarmas de Hermes</string>
     <string name="pt3_alarm_channel_detail">Alarmas y temporizadores que puso el agente; suenan hasta que los detengas.</string>
     <string name="pt3_alarm_cancel_question">¿Cancelar esto que puso el agente: %1$s?</string>
+    <string name="pt3_intent_title">¿Enviar esto a una app?</string>
+    <string name="pt3_intent_activity">Abrir en una app</string>
+    <string name="pt3_intent_broadcast">Enviar un broadcast</string>
+    <string name="pt3_intent_action">Acción</string>
+    <string name="pt3_intent_app">App</string>
+    <string name="pt3_intent_any_app">cualquier app que lo acepte</string>
+    <string name="pt3_intent_component">Componente</string>
+    <string name="pt3_intent_data">Datos</string>
+    <string name="pt3_intent_type">Tipo</string>
+    <string name="pt3_intent_extra">Extra</string>
 </resources>

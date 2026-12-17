@@ -79,7 +79,7 @@ private class AndroidPhoneToolAccess(
 ) : PhoneToolAccess {
 
     override fun missing(tool: PhoneTool): StringResource? = when {
-        tool in ASKS && !notificationsOn() -> Res.string.phone_need_notifications
+        (tool in ASKS || dev.hermeskotlin.core.phone.tools3.PhoneTools3.confirms(tool)) && !notificationsOn() -> Res.string.phone_need_notifications
         tool == PhoneTool.Sound && !policyAccess() -> Res.string.phone_need_dnd
         tool == PhoneTool.ScreenTime && !usageAccess() -> Res.string.phone_need_usage
         tool == PhoneTool.Location && !granted(FINE) && !granted(COARSE) -> Res.string.phone_need_location
@@ -110,7 +110,7 @@ private class AndroidPhoneToolAccess(
     override fun request(tool: PhoneTool) {
         when {
             tool == PhoneTool.CallMe -> requestRings()
-            tool in ASKS && !notificationsOn() -> requestNotifications()
+            (tool in ASKS || dev.hermeskotlin.core.phone.tools3.PhoneTools3.confirms(tool)) && !notificationsOn() -> requestNotifications()
             // Both, so the prompt offers precise or approximate: the user picks.
             tool == PhoneTool.Location && !granted(FINE) && !granted(COARSE) -> prompt(FINE, COARSE)
             // Precise first: Android only offers "all the time" once Kyllene has location while in use.

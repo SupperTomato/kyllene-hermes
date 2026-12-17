@@ -9,12 +9,13 @@ import dev.hermeskotlin.core.phone.PhoneTool
  */
 object PhoneTools3 {
     /** The round-3 tools, in the order Settings lists them. */
-    val TOOLS: List<PhoneTool> = listOf(PhoneTool.Media, PhoneTool.Speak)
+    val TOOLS: List<PhoneTool> = listOf(PhoneTool.Media, PhoneTool.Speak, PhoneTool.Intent)
 
     /** Whether [tool] asks before it acts (its approval switch shows under it). */
     fun confirms(tool: PhoneTool): Boolean = when (tool) {
         PhoneTool.Media -> false
         PhoneTool.Speak -> false
+        PhoneTool.Intent -> true
         else -> false
     }
 
@@ -22,7 +23,9 @@ object PhoneTools3 {
      * Whether every use of [tool] asks, whatever was allowed for a while, with no switch to stop it asking: it reaches
      * other people or apps (a call, a text, an email, an intent) or records the screen.
      */
-    fun alwaysAsks(tool: PhoneTool): Boolean = false
+    fun alwaysAsks(tool: PhoneTool): Boolean = tool in ALWAYS_ASK
+
+    private val ALWAYS_ASK: Set<PhoneTool> get() = setOf(PhoneTool.Intent)
 
     /** The grant an agent the user set up on the Agents' access page needs for [tool]; herald-push only. */
     fun grantFor(tool: PhoneTool): String? = if (tool in TOOLS) GRANT_PREFIX + tool.id.removePrefix("phone_") else null

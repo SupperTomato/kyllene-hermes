@@ -10,4 +10,14 @@
     <string name="pt3_alarm_channel">Hermes 的闹钟</string>
     <string name="pt3_alarm_channel_detail">智能体设置的闹钟和计时器，会一直响到你停止。</string>
     <string name="pt3_alarm_cancel_question">取消智能体设置的这个：%1$s？</string>
+    <string name="pt3_intent_title">将此发送给应用？</string>
+    <string name="pt3_intent_activity">在应用中打开</string>
+    <string name="pt3_intent_broadcast">发送广播</string>
+    <string name="pt3_intent_action">操作</string>
+    <string name="pt3_intent_app">应用</string>
+    <string name="pt3_intent_any_app">任何接受它的应用</string>
+    <string name="pt3_intent_component">组件</string>
+    <string name="pt3_intent_data">数据</string>
+    <string name="pt3_intent_type">类型</string>
+    <string name="pt3_intent_extra">附加项</string>
 </resources>

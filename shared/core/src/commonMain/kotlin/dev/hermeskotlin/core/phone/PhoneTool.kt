@@ -35,6 +35,7 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     // Round 3 (core/phone/tools3): each off until switched on, like the rest.
     Media("phone_media", "Media controls", "Play, pause, skip or go back in whatever plays now, as a headset's buttons do."),
     Speak("phone_speak", "Speak aloud", "Says a short line aloud on the phone, in the voice replies are read with; never in quiet hours or Do Not Disturb."),
+    Intent("phone_intent", "Intents and broadcasts", "Starts an app's action or sends a broadcast (Tasker, deep links), only to actions and apps you allowed; asks every time."),
 
     /** Shown under Calls, not with the tools: it rings, as an approval does with [AppSettings.phoneRings]. */
     CallMe(

@@ -57,6 +57,7 @@ class PhoneApprovalGrants(store: KeyValueStore, scope: CoroutineScope, private v
 
     companion object {
         /** Tools whose every use asks, whatever was allowed before: they record the user or their surroundings. */
-        fun alwaysAsks(tool: PhoneTool): Boolean = tool == PhoneTool.Camera || tool == PhoneTool.Record
+        fun alwaysAsks(tool: PhoneTool): Boolean = tool == PhoneTool.Camera || tool == PhoneTool.Record ||
+            dev.hermeskotlin.core.phone.tools3.PhoneTools3.alwaysAsks(tool)
     }
 }
