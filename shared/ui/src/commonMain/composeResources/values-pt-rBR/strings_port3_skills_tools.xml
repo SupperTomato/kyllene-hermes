@@ -154,6 +154,14 @@
     <string name="st3_bundle_reserved">É um comando do próprio Hermes</string>
     <string name="st3_bundle_taken">Um pacote ou habilidade já usa esse comando</string>
     <string name="st3_bundle_no_skills">Escolha pelo menos uma habilidade</string>
+    <string name="st3_quick_menu">Ferramentas e MCP</string>
+    <string name="st3_quick_title">Ferramentas e MCP</string>
+    <string name="st3_quick_detail">Chaves deste perfil; valem também para os outros chats</string>
+    <string name="st3_quick_toolsets">Conjuntos de ferramentas</string>
+    <string name="st3_quick_servers">Servidores MCP</string>
+    <string name="st3_quick_mcp_hint">Um servidor MCP alterado aqui inicia ou para após recarregar o MCP (Recursos › MCP).</string>
+    <string name="st3_quick_on_failed">Não foi possível ligar %1$s. %2$s</string>
+    <string name="st3_quick_off_failed">Não foi possível desligar %1$s. %2$s</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">a cada %1$d dia</item>
         <item quantity="other">a cada %1$d dias</item>

@@ -154,6 +154,14 @@
     <string name="st3_bundle_reserved">这是 Hermes 自带的命令</string>
     <string name="st3_bundle_taken">已有技能包或技能使用该命令</string>
     <string name="st3_bundle_no_skills">请至少选择一个技能</string>
+    <string name="st3_quick_menu">工具和 MCP</string>
+    <string name="st3_quick_title">工具和 MCP</string>
+    <string name="st3_quick_detail">此配置的开关，对其他对话同样生效</string>
+    <string name="st3_quick_toolsets">工具集</string>
+    <string name="st3_quick_servers">MCP 服务器</string>
+    <string name="st3_quick_mcp_hint">在此切换的 MCP 服务器会在重新加载 MCP 后启动或停止（能力 › MCP）。</string>
+    <string name="st3_quick_on_failed">无法开启 %1$s。%2$s</string>
+    <string name="st3_quick_off_failed">无法关闭 %1$s。%2$s</string>
     <plurals name="st3_curator_every_days">
         <item quantity="other">每 %1$d 天</item>
     </plurals>

@@ -154,6 +154,14 @@
     <string name="st3_bundle_reserved">C’est une commande de Hermes</string>
     <string name="st3_bundle_taken">Un lot ou une compétence utilise déjà cette commande</string>
     <string name="st3_bundle_no_skills">Choisissez au moins une compétence</string>
+    <string name="st3_quick_menu">Outils et MCP</string>
+    <string name="st3_quick_title">Outils et MCP</string>
+    <string name="st3_quick_detail">Interrupteurs de ce profil ; ils valent aussi pour ses autres discussions</string>
+    <string name="st3_quick_toolsets">Ensembles d’outils</string>
+    <string name="st3_quick_servers">Serveurs MCP</string>
+    <string name="st3_quick_mcp_hint">Un serveur MCP basculé ici démarre ou s’arrête après un rechargement MCP (Capacités › MCP).</string>
+    <string name="st3_quick_on_failed">Impossible d’activer %1$s. %2$s</string>
+    <string name="st3_quick_off_failed">Impossible de désactiver %1$s. %2$s</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">tous les %1$d jour</item>
         <item quantity="other">tous les %1$d jours</item>
