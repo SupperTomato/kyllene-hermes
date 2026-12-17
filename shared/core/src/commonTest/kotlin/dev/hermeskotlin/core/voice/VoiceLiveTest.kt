@@ -2,12 +2,15 @@ package dev.hermeskotlin.core.voice
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class VoiceLiveTest {
 
@@ -101,5 +104,98 @@ class VoiceLiveTest {
         assertEquals("User: Book the table for Friday.\nVoice assistant: Sure, for Friday?\nUser: Thursday, not Friday.", ask.context)
         // Nothing the person said: the tail of the exchange stands in.
         assertEquals("Voice assistant: Hello", delegationPrompt(listOf(voice("Hello", 0))).prompt)
+    }
+
+    @Test
+    fun theFramelessDialectIsReadToo() {
+        // The shapes of a gpt-live-1.1-codex call's frames (OpenAI Codex's frameless bidi protocol).
+        val heard = assertIs<LiveEvent.Transcript>(
+            parseLiveEvent("""{"type":"input_transcript.added","start_ms":7400,"end_ms":7600,"item":{"id":"item_1","text":" Hey","type":"input_transcript"}}"""),
+        )
+        assertEquals(LiveFragment(LiveFragment.Speaker.User, " Hey", 7400, 7600), heard.fragment)
+        val said = assertIs<LiveEvent.Transcript>(
+            parseLiveEvent("""{"type":"output_transcript.added","start_ms":12200,"end_ms":12400,"item":{"id":"item_2","text":" Sure,","type":"output_transcript"}}"""),
+        )
+        assertEquals(LiveFragment(LiveFragment.Speaker.Assistant, " Sure,", 12200, 12400), said.fragment)
+        assertEquals(
+            LiveEvent.Delegation("item_3"),
+            parseLiveEvent(
+                """{"type":"delegation.created","item":{"id":"item_3","type":"delegation","target":"client","handoff_id":"h1","content":[{"type":"input_text","text":"check the time"}]}}""",
+            ),
+        )
+        // A hand-off that isn't the client's isn't Hermes's to answer.
+        assertNull(parseLiveEvent("""{"type":"delegation.created","item":{"id":"item_4","type":"delegation","target":"server"}}"""))
+        assertNull(parseLiveEvent("""{"type":"delegation.created"}"""))
+        assertNull(parseLiveEvent("""{"type":"turn.done","turn":{"role":"user","transcript":"hi"}}"""))
+        // Both dialects open the call the same way.
+        assertEquals(LiveEvent.Started, parseLiveEvent("""{"type":"session.started","session":{"id":"rtc_1"}}"""))
+    }
+
+    @Test
+    fun theLiveApiDialectGoesOutAsItIs() {
+        for (event in listOf(LiveCommands.commentary("say_1", "d1", "Done."), LiveCommands.mute("m", true), LiveCommands.close())) {
+            assertEquals(listOf(event), encodeLiveEvent(LiveWireProtocol.Live, event))
+        }
+    }
+
+    @Test
+    fun framelessAppendsGoOnTheirChannelAndNeverAsSessionAppends() {
+        fun frames(event: String) = encodeLiveEvent(LiveWireProtocol.FramelessBidi, event).map { Json.parseToJsonElement(it).jsonObject }
+        fun JsonObject.text(key: String) = this[key]?.jsonPrimitive?.content
+
+        val say = frames(LiveCommands.commentary("say_1", "d1", "It is 11:42 PM.")).single()
+        assertEquals("delegation.context.append", say.text("type"))
+        assertEquals("d1", say.text("delegation_item_id"))
+        assertEquals("speakable", say.text("channel"))
+        assertEquals("say_1", say.text("event_id"))
+        val content = say["content"]!!.jsonArray.single().jsonObject
+        assertEquals("input_text", content.text("type"))
+        assertEquals("It is 11:42 PM.", content.text("text"))
+
+        val think = frames(LiveCommands.thinking("think_2", "d1", "Hermes is reading the clock.")).single()
+        assertEquals("delegation.context.append", think.text("type"))
+        assertEquals("commentary", think.text("channel"))
+
+        val steer = frames(LiveCommands.instructions("steer_3", "Keep replies short.")).single()
+        assertEquals("session.context.append", steer.text("type"))
+        assertEquals("commentary", steer.text("channel"))
+        assertNull(steer["delegation_item_id"])
+
+        val aside = frames(LiveCommands.commentary("say_4", null, "Hello.")).single()
+        assertEquals("session.context.append", aside.text("type"))
+        assertEquals("speakable", aside.text("channel"))
+
+        assertEquals("input_audio.pause", frames(LiveCommands.mute("m", true)).single().text("type"))
+        assertEquals("input_audio.resume", frames(LiveCommands.mute("u", false)).single().text("type"))
+        assertEquals("session.close", frames(LiveCommands.close()).single().text("type"))
+
+        // Only what the frameless call accepts goes out (its own error lists these).
+        val accepted = setOf("session.context.append", "delegation.context.append", "input_audio.pause", "input_audio.resume", "session.close")
+        val sent = listOf(
+            LiveCommands.commentary("a", "d", "x"), LiveCommands.thinking("b", "d", "y"), LiveCommands.instructions("c", "z"),
+            LiveCommands.mute("d", true), LiveCommands.mute("e", false), LiveCommands.close(),
+        ).flatMap(::frames).mapNotNull { it.text("type") }
+        assertEquals(emptyList(), sent.filterNot { it in accepted })
+    }
+
+    @Test
+    fun aLongFramelessAppendSplitsAtTheByteLimitWithoutCuttingACharacter() {
+        val answer = "Ünïcödé 🎉 done, 好的. ".repeat(40)
+        val frames = encodeLiveEvent(LiveWireProtocol.FramelessBidi, LiveCommands.commentary("say_9", "d1", answer))
+            .map { Json.parseToJsonElement(it).jsonObject }
+        assertTrue(frames.size > 1)
+        val pieces = frames.map { it["content"]!!.jsonArray.single().jsonObject["text"]!!.jsonPrimitive.content }
+        assertEquals(answer, pieces.joinToString(""))
+        assertTrue(pieces.all { it.encodeToByteArray().size <= FRAMELESS_APPEND_MAX_BYTES })
+        assertEquals(listOf("say_9", "say_9_1"), frames.take(2).map { it["event_id"]!!.jsonPrimitive.content })
+        assertEquals(listOf("a", "b"), chunkUtf8("ab", limit = 1))
+        assertEquals(listOf("🎉", "🎉"), chunkUtf8("🎉🎉", limit = 5))
+    }
+
+    @Test
+    fun theGatewayNamesTheDialect() {
+        assertEquals(LiveWireProtocol.FramelessBidi, LiveWireProtocol.parse("frameless_bidi"))
+        assertEquals(LiveWireProtocol.Live, LiveWireProtocol.parse(null))
+        assertEquals(LiveWireProtocol.Live, LiveWireProtocol.parse("live"))
     }
 }

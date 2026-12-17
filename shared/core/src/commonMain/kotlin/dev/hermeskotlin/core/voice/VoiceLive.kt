@@ -6,6 +6,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
@@ -61,6 +63,19 @@ fun parseLiveEvent(raw: String): LiveEvent? {
             ),
         )
         "session.delegation.created" -> (event["delegation"] as? JsonObject)?.text("id")?.let(LiveEvent::Delegation)
+        // The frameless dialect (see [LiveWireProtocol]): its names don't overlap the Live API's, so both are read.
+        "input_transcript.added", "output_transcript.added" -> LiveEvent.Transcript(
+            LiveFragment(
+                if (type == "input_transcript.added") LiveFragment.Speaker.User else LiveFragment.Speaker.Assistant,
+                (event["item"] as? JsonObject)?.text("text").orEmpty(),
+                event.number("start_ms")?.toLong() ?: 0,
+                event.number("end_ms")?.toLong() ?: 0,
+            ),
+        )
+        // Only a hand-off to the client is Hermes's to answer.
+        "delegation.created" -> (event["item"] as? JsonObject)
+            ?.takeIf { it.text("type") == "delegation" && it.text("target") == "client" }
+            ?.text("id")?.let(LiveEvent::Delegation)
         "error" -> {
             val error = event["error"] as? JsonObject
             // A late append after the call was closed is expected noise.
@@ -96,6 +111,96 @@ object LiveCommands {
         put("delegation_id", delegationId)
         put("content", content)
     }.toString()
+}
+
+/**
+ * The call's data-channel dialect, named by the gateway's session answer (`protocol`). An OpenAI key's Live API
+ * (`POST /v1/live/sessions`) speaks the `session.*` events [LiveCommands] makes. A ChatGPT sign-in's call (and a
+ * gateway that runs the call on one, behind an API-style key) speaks OpenAI Codex's frameless bidi protocol, which
+ * rejects every `session.*.append`. Desktop translates the same way (apps/desktop/src/lib/voice-live-wire.ts).
+ */
+enum class LiveWireProtocol {
+    Live,
+    FramelessBidi,
+    ;
+
+    companion object {
+        fun parse(value: String?): LiveWireProtocol = if (value == "frameless_bidi") FramelessBidi else Live
+    }
+}
+
+/** Codex's per-append cap on the frameless protocol (CONTEXT_APPEND_MAX_BYTES). */
+const val FRAMELESS_APPEND_MAX_BYTES = 500
+
+/** Live API append → frameless channel: quiet status goes on `commentary`, words to say on `speakable`. */
+private val FRAMELESS_APPEND_CHANNEL = mapOf(
+    "session.commentary.append" to "speakable",
+    "session.instructions.append" to "commentary",
+    "session.thinking.append" to "commentary",
+)
+
+private val FRAMELESS_RENAMED = mapOf(
+    "session.input_audio.mute" to "input_audio.pause",
+    "session.input_audio.unmute" to "input_audio.resume",
+)
+
+/**
+ * The wire frames for one event [LiveCommands] made, in [protocol]'s dialect; a long append splits into several.
+ * Anything that can't be read goes out as it is.
+ */
+fun encodeLiveEvent(protocol: LiveWireProtocol, event: String): List<String> {
+    if (protocol == LiveWireProtocol.Live) return listOf(event)
+    val parsed = runCatching { eventJson.parseToJsonElement(event).jsonObject }.getOrNull() ?: return listOf(event)
+    val type = (parsed["type"] as? JsonPrimitive)?.contentOrNull.orEmpty()
+    FRAMELESS_APPEND_CHANNEL[type]?.let { channel ->
+        val eventId = (parsed["event_id"] as? JsonPrimitive)?.contentOrNull
+        val delegation = (parsed["delegation_id"] as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotEmpty() }
+        val content = (parsed["content"] as? JsonPrimitive)?.contentOrNull.orEmpty()
+        return chunkUtf8(content).mapIndexed { index, piece ->
+            buildJsonObject {
+                if (eventId != null) put("event_id", if (index == 0) eventId else "${eventId}_$index")
+                if (delegation != null) {
+                    put("type", "delegation.context.append")
+                    put("delegation_item_id", delegation)
+                } else {
+                    put("type", "session.context.append")
+                }
+                put("channel", channel)
+                put("content", buildJsonArray { add(buildJsonObject { put("type", "input_text"); put("text", piece) }) })
+            }.toString()
+        }
+    }
+    val renamed = FRAMELESS_RENAMED[type] ?: return listOf(event)
+    return listOf(JsonObject(parsed + ("type" to JsonPrimitive(renamed))).toString())
+}
+
+/** [text] in pieces of at most [limit] UTF-8 bytes, never cutting a character. */
+fun chunkUtf8(text: String, limit: Int = FRAMELESS_APPEND_MAX_BYTES): List<String> {
+    val chunks = mutableListOf<String>()
+    val current = StringBuilder()
+    var bytes = 0
+    var i = 0
+    while (i < text.length) {
+        val high = text[i]
+        val pair = high.isHighSurrogate() && i + 1 < text.length && text[i + 1].isLowSurrogate()
+        val char = if (pair) text.substring(i, i + 2) else high.toString()
+        val size = when {
+            pair -> 4
+            high.code < 0x80 -> 1
+            high.code < 0x800 -> 2
+            else -> 3
+        }
+        if (bytes + size > limit && current.isNotEmpty()) {
+            chunks += current.toString()
+            current.clear()
+            bytes = 0
+        }
+        current.append(char)
+        bytes += size
+        i += char.length
+    }
+    if (current.isNotEmpty()) chunks += current.toString()
+    return chunks
 }
 
 /** The vendor takes at most 500 tokens per append; about four characters a token, with room to spare. */

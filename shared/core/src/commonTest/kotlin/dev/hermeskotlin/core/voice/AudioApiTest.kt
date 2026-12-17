@@ -1,6 +1,7 @@
 package dev.hermeskotlin.core.voice
 
 import dev.hermeskotlin.core.gateway.GatewayUrl
+import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.network.createHttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -11,6 +12,7 @@ import io.ktor.http.headersOf
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
@@ -40,5 +42,18 @@ class AudioApiTest {
             val socket = assertNotNull(timeout.socketTimeoutMillis, path)
             assertTrue(socket >= request, "$path: silence cut off after $socket ms of $request ms")
         }
+    }
+
+    @Test
+    fun theLiveAnswerCarriesTheDialectTheGatewayNamed() = runTest {
+        var body = """{"ok":true,"engine":"gpt-live","protocol":"frameless_bidi","session":{"id":"rtc_1"},"transport":{"type":"webrtc","sdp":"v=0\r\n"}}"""
+        val api = AudioApi(createHttpClient(MockEngine { respond(body, headers = headersOf(HttpHeaders.ContentType, "application/json")) }))
+
+        val frameless = assertIs<ApiResult.Success<LiveAnswer>>(api.startVoiceLive(url, "offer", emptyList(), null)).value
+        assertEquals(LiveAnswer("v=0\r\n", LiveWireProtocol.FramelessBidi), frameless)
+
+        // A gateway that names no dialect runs the Live API's.
+        body = """{"ok":true,"session":{"id":"s"},"transport":{"type":"webrtc","sdp":"v=0\r\n"}}"""
+        assertEquals(LiveWireProtocol.Live, assertIs<ApiResult.Success<LiveAnswer>>(api.startVoiceLive(url, "offer", emptyList(), null)).value.protocol)
     }
 }
