@@ -577,7 +577,8 @@ fun ChatScreen(
     }
     // Cancel unfinished file reads before their results can land in another chat's composer.
     val attachmentPicker = key(conversationKey, target.nonce) {
-        rememberAttachmentPicker(onPicked = viewModel::addAttachments, onError = viewModel::showAttachmentError)
+        // A video also brings three of its frames as pictures (files/FilesVideoFrames.kt).
+        rememberAttachmentPicker(onPicked = dev.hermeskotlin.ui.files.rememberFilesVideoFrames(viewModel::addAttachments), onError = viewModel::showAttachmentError)
     }
     // Voice mode's camera: the photo goes with the next thing said, not just to the composer.
     val voicePhotoPicker = key(conversationKey, target.nonce) {
@@ -727,6 +728,8 @@ fun ChatScreen(
     }
     // Retry or compare a reply on another model (ReplyModelActions.kt).
     val replyModelActions = rememberReplyModelActions(transcript.session)
+    // The chat for its replies' PDF, picture, canvas and picture-edit tools (ui/files).
+    val filesChat = dev.hermeskotlin.ui.files.rememberFilesChat(viewModel, state.title ?: target.title)
     // Settings › Swipe left in a chat: on a phone, a left swipe opens the next chat with something new, or a new one.
     ChatSwipeLeftHost(
         enabled = swipeEnabled && !dialogOpen,
@@ -749,6 +752,8 @@ fun ChatScreen(
         dev.hermeskotlin.ui.proactive.LocalProactiveChat provides dev.hermeskotlin.ui.proactive.ProactiveChatRef(target.gateway.gatewayUrl, target.profile, target.bot?.label, state.storedSessionId),
         // Approving a staged memory write from its tool row (memorybots/MemoryToolBadge.kt).
         dev.hermeskotlin.ui.memorybots.LocalMemoryBotsCommand provides remember(viewModel) { viewModel::runGatewayCommand },
+        // The chat for its replies' PDF, picture, canvas and picture-edit tools (ui/files).
+        dev.hermeskotlin.ui.files.LocalFilesChat provides filesChat,
     ) {
     val previewPane = rememberAgentPreviewPane(state.preview, target.gateway.gatewayUrl.host, onOpenFile = { previewing = it })
     ChatView(
@@ -916,7 +921,7 @@ fun ChatScreen(
         saver = rememberChatFileSaver(target),
     )
     viewing?.let { image ->
-        CompositionLocalProvider(LocalMediaLoader provides viewModel::loadMedia) {
+        CompositionLocalProvider(LocalMediaLoader provides viewModel::loadMedia, dev.hermeskotlin.ui.files.LocalFilesChat provides filesChat) {
             ImageViewer(image, onDismiss = { viewing = null })
         }
     }
@@ -4100,7 +4105,8 @@ internal fun AssistantReply(
             onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
             onRegenerate?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
-        ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) + dev.hermeskotlin.ui.proactive.miniAppReplyItems(text) else emptyList()
+        ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) + dev.hermeskotlin.ui.proactive.miniAppReplyItems(text) +
+            dev.hermeskotlin.ui.files.filesReplyItems(message, text) else emptyList()
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }
         val hasMore = actions.isNotEmpty() || react != null
@@ -5031,13 +5037,17 @@ private fun Composer(
                     if (comments.isNotEmpty()) {
                         CommentTray(comments, focusComment = focusComment, onFocused = onCommentFocused, onRemove = actions::removeComment)
                     }
-                    if (attachments.isNotEmpty()) ComposerTray(attachments, onRemove = actions::removeAttachment)
+                    // A tap on a picture draws on it before it goes (files/FilesMarkup.kt).
+                    val markup = dev.hermeskotlin.ui.files.rememberFilesMarkup(actions)
+                    if (attachments.isNotEmpty()) ComposerTray(attachments, onRemove = actions::removeAttachment, onOpen = markup)
                     VoiceDraftPanel(actions.voiceDraft, onWriteDown = actions::sendVoiceDraft)
                     DictationClipsStrip(actions.dictationClips)
                     // A voice memo recording, and memos in the tray to play back (Dictation3MemoViews.kt).
                     Dictation3MemoPanel(actions)
                     Dictation3OneWayChip(actions)
                     TidyChip(actions.tidy, actions.composer, onTidy = actions::tidyDictation)
+                    // A pasted link offered as @url:, a long paste as paste.txt (files/FilesComposerPaste.kt).
+                    dev.hermeskotlin.ui.files.FilesComposerPaste(actions)
                     ComposerTextInput(
                         state = actions.composer,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 12.dp).focusRequester(focus)

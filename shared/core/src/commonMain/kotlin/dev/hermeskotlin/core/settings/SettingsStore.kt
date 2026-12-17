@@ -686,6 +686,8 @@ data class AppSettings(
     /** Hands-free listening, round 3: neural end of speech, Voice Match, the wake phrase's extras, look and shake to talk. */
     @PhoneOnly
     val wakeListening3: WakeListening3Settings = WakeListening3Settings(),
+    /** Pasted links as `@url:`, long pastes as `paste.txt`, video frames as pictures (FilesAttachmentsSettings.kt). */
+    val filesAttachments: FilesAttachmentsSettings = FilesAttachmentsSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

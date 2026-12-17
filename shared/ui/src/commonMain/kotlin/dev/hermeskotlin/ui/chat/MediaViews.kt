@@ -697,6 +697,8 @@ internal fun ImageViewer(request: ViewerImage, onDismiss: () -> Unit) = key(requ
                         enabled = ready != null && !opening,
                         tint = Color.White,
                     )
+                    // In a chat: ask the model to edit the picture (files/FilesImageEdit.kt).
+                    dev.hermeskotlin.ui.files.FilesImageEditButton(ready, image.name, onSent = onDismiss)
                 } else Spacer(Modifier.height(MinTouchTarget))
             }
         }

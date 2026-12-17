@@ -865,6 +865,8 @@ internal fun SettingsView(
                     // Stalled-turn notice, asking again after a limit, host warning, process cards (GatewayEventsSettingsRows.kt).
                     GatewayEventsSettingsRows(settings, onUpdate)
                     Approvals3SettingsEntry()
+                    // Pasted links, long pastes, video frames (files/FilesSettingsRows.kt).
+                    dev.hermeskotlin.ui.files.FilesAttachmentsSettingsRows(settings, onUpdate)
                     Divider()
                     SwitchRow(
                         title = stringResource(Res.string.settings_show_usage),
