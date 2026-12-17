@@ -46,7 +46,7 @@ data class SelectionAnchor(val blocks: List<String>, val startBlock: Int, val st
 }
 
 /** What the selection menu offers besides Copy. */
-enum class SelectionAction { Comment, Explain, AskAside }
+enum class SelectionAction { AskAside, Comment, Explain }
 
 /** A comment waiting in the composer for the next send; [note] is what's typed on it. */
 class PendingComment(
