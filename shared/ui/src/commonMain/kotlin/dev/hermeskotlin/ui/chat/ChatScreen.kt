@@ -355,6 +355,7 @@ import dev.hermeskotlin.ui.keysLabel
 import androidx.compose.foundation.layout.BoxWithConstraints
 import dev.hermeskotlin.ui.pet.rememberPetState
 import dev.hermeskotlin.ui.voice.VoiceDraftPanel
+import dev.hermeskotlin.ui.voice.DictationClipsStrip
 import dev.hermeskotlin.ui.voice.TidyChip
 import dev.hermeskotlin.ui.voice.DictationState
 import dev.hermeskotlin.ui.voice.ReadAloudState
@@ -4954,6 +4955,7 @@ private fun Composer(
                     }
                     if (attachments.isNotEmpty()) ComposerTray(attachments, onRemove = actions::removeAttachment)
                     VoiceDraftPanel(actions.voiceDraft, onWriteDown = actions::sendVoiceDraft)
+                    DictationClipsStrip(actions.dictationClips)
                     TidyChip(actions.tidy, actions.composer, onTidy = actions::tidyDictation)
                     ComposerTextInput(
                         state = actions.composer,

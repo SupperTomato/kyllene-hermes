@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- How dictation listens, round 2: kept recordings, gestures, pause, clean-up, learned words, submit mode (listen2_). -->
 <resources>
+    <string name="listen2_clip_title">Dictation not written down</string>
+    <string name="listen2_clip_kept">%1$s recorded, kept on this device</string>
+    <string name="listen2_clip_retrying">Writing it down…</string>
+    <string name="listen2_clip_no_words">No words were heard in it.</string>
+    <string name="listen2_clip_failed">Couldn’t write it down: %1$s</string>
+    <string name="listen2_clip_retry">Retry</string>
+    <string name="listen2_clip_delete">Delete</string>
+    <string name="listen2_clip_more">%1$d more kept</string>
     <string name="listen2_pause_short">Short (1.25 s)</string>
     <string name="listen2_pause_normal">Normal (2 s)</string>
     <string name="listen2_pause_long">Long (3 s)</string>

@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- How dictation listens, round 2: kept recordings, gestures, pause, clean-up, learned words, submit mode (listen2_). -->
 <resources>
+    <string name="listen2_clip_title">听写未转写</string>
+    <string name="listen2_clip_kept">已录制 %1$s，保存在本设备上</string>
+    <string name="listen2_clip_retrying">正在转写…</string>
+    <string name="listen2_clip_no_words">其中没有听到任何字词。</string>
+    <string name="listen2_clip_failed">无法转写：%1$s</string>
+    <string name="listen2_clip_retry">重试</string>
+    <string name="listen2_clip_delete">删除</string>
+    <string name="listen2_clip_more">另有 %1$d 条已保存</string>
     <string name="listen2_pause_short">短（1.25 秒）</string>
     <string name="listen2_pause_normal">正常（2 秒）</string>
     <string name="listen2_pause_long">长（3 秒）</string>

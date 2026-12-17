@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- How dictation listens, round 2: kept recordings, gestures, pause, clean-up, learned words, submit mode (listen2_). -->
 <resources>
+    <string name="listen2_clip_title">Ditado não transcrito</string>
+    <string name="listen2_clip_kept">%1$s gravado, guardado neste aparelho</string>
+    <string name="listen2_clip_retrying">Transcrevendo…</string>
+    <string name="listen2_clip_no_words">Nenhuma palavra foi ouvida.</string>
+    <string name="listen2_clip_failed">Não foi possível transcrever: %1$s</string>
+    <string name="listen2_clip_retry">Tentar de novo</string>
+    <string name="listen2_clip_delete">Excluir</string>
+    <string name="listen2_clip_more">Mais %1$d guardados</string>
     <string name="listen2_pause_short">Curta (1,25 s)</string>
     <string name="listen2_pause_normal">Normal (2 s)</string>
     <string name="listen2_pause_long">Longa (3 s)</string>

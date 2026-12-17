@@ -46,6 +46,7 @@ import dev.hermeskotlin.core.voice.DeviceLock
 import dev.hermeskotlin.core.voice.VoiceRecorder
 import dev.hermeskotlin.core.voice.isTtsEcho
 import dev.hermeskotlin.core.voice.isVoiceStopCommand
+import dev.hermeskotlin.core.voice.DictationClips
 import dev.hermeskotlin.core.voice.readAloudText
 import dev.hermeskotlin.core.voice.speakableText
 import dev.hermeskotlin.core.voice.speechChunks
@@ -298,6 +299,9 @@ class VoiceController(
      * prompt, or a live call's next request handed to Hermes. Set by the chat; none by default.
      */
     var voicePhotos: VoicePhotos = VoicePhotos.None
+
+    /** A gateway dictation's recording is kept here until it's written down (DictationClips); none, it isn't kept. */
+    var dictationClips: DictationClips? = Listening2.clips()
 
     /** Live call mute: this app's, and Android's call controls', apart; the call is muted while either is. */
     private var liveAppMuted = false
@@ -1917,17 +1921,28 @@ class VoiceController(
                     return@launch
                 }
                 _dictation.value = DictationState(transcribing = true)
-                live?.await()?.let { words ->
-                    _dictation.value = DictationState(error = if (words.isBlank()) getString(Res.string.voice_error_nothing_heard) else null)
-                    if (words.isNotBlank()) onText(words)
-                    return@launch
-                }
-                when (val result = audio.transcribe(gateway, recording.bytes, recording.mimeType, profile)) {
-                    is ApiResult.Success -> {
-                        _dictation.value = DictationState(error = if (result.value.isBlank()) getString(Res.string.voice_error_nothing_heard) else null)
-                        if (result.value.isNotBlank()) onText(result.value)
+                // Kept on the device until its words are in the draft: a dropped or timed-out upload, or the app
+                // stopped meanwhile, leaves it over the composer with Retry and Delete (DictationClips).
+                val clips = dictationClips
+                val kept = clips?.keep(recording.bytes, recording.mimeType, gateway.value, profile)
+                try {
+                    live?.await()?.let { words ->
+                        _dictation.value = DictationState(error = if (words.isBlank()) getString(Res.string.voice_error_nothing_heard) else null)
+                        if (words.isNotBlank()) onText(words)
+                        if (kept != null) clips?.settle(kept, words)
+                        return@launch
                     }
-                    else -> _dictation.value = DictationState(error = result.errorMessage ?: getString(Res.string.voice_error_transcribe))
+                    val upload = suspend { audio.transcribe(gateway, recording.bytes, recording.mimeType, profile) }
+                    when (val result = clips?.transcribe(kept, upload) ?: upload()) {
+                        is ApiResult.Success -> {
+                            _dictation.value = DictationState(error = if (result.value.isBlank()) getString(Res.string.voice_error_nothing_heard) else null)
+                            if (result.value.isNotBlank()) onText(result.value)
+                            if (kept != null) clips?.settle(kept, result.value)
+                        }
+                        else -> _dictation.value = DictationState(error = result.errorMessage ?: getString(Res.string.voice_error_transcribe))
+                    }
+                } finally {
+                    if (kept != null) clips?.release(kept)
                 }
             } catch (e: CancellationException) {
                 _dictation.value = DictationState()

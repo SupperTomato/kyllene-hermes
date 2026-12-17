@@ -81,6 +81,7 @@ import dev.hermeskotlin.core.voice.DeviceLock
 import dev.hermeskotlin.core.voice.dictationLanguageFor
 import dev.hermeskotlin.ui.voice.SpokenReplies
 import dev.hermeskotlin.ui.voice.DictationTidy
+import dev.hermeskotlin.ui.voice.DictationClipsModel
 import dev.hermeskotlin.ui.voice.VoiceDraftController
 import dev.hermeskotlin.ui.voice.TypedInputs
 import dev.hermeskotlin.ui.voice.VoiceChats
@@ -1996,6 +1997,22 @@ class ChatViewModel(
     override val voiceDraft: VoiceDraftController? = VoiceDraftController.fromApp(viewModelScope)
 
     override val tidy: DictationTidy = DictationTidy.fromApp(composer, viewModelScope)
+
+    // Kept dictations written down by Retry go into the draft as a dictation's words do (DictationClipsModel).
+    override val dictationClips = DictationClipsModel.fromApp(
+        viewModelScope,
+        target = { session.value?.let { it.gateway to it.profile } },
+        prefs = { settings.settings.value ?: AppSettings() },
+    ) { words -> listening2Dictated(words) }
+
+    /** [words] said and written down outside a dictation's own run (a kept recording retried): into the draft. */
+    private fun listening2Dictated(words: String) {
+        val current = composer.text.toString()
+        composer.setTextAndPlaceCursorAtEnd(if (current.isBlank()) words else "${current.trimEnd()} $words")
+        spokenReplies.dictated(words)
+        tidy.offer()
+        dictated = composer.text.toString()
+    }
 
     override fun tidyDictation() {
         val chat = session.value ?: return

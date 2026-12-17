@@ -55,6 +55,8 @@ actual val platformModule: Module = module {
     single<LoopbackReceiver> { LoopbackHttpReceiver(returnUri = null) }
     single { WallpaperStore(FileBlobFile(File(appDataDir, "wallpaper.jpg")), get()) }
     single { dev.hermeskotlin.core.settings.AppMarkStore(FileBlobFile(File(appDataDir, "app-mark.png")), get()) }
+    // Gateway dictations' recordings, kept until they're written down (Retry and Delete over the composer).
+    single { dev.hermeskotlin.core.voice.DictationClips(dev.hermeskotlin.core.voice.DictationClipStore({ FileBlobFile(File(File(appDataDir, "dictation-clips"), "$it.wav")) }, get())) }
     // The voice message being recorded in parts, kept until it's sent or discarded.
     single { dev.hermeskotlin.core.voice.VoiceDraftStore(FileBlobFile(File(appDataDir, "voice-draft.pcm")), get()) }
     // Native recording and playback are Linux and Windows backends; live calls remain separate.
