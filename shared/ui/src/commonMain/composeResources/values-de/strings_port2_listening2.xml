@@ -27,4 +27,6 @@
     <string name="listen2_heard_detail">Die letzten %1$d Diktate, die die Bereinigung oder gelernte Wörter geändert haben, so wie sie gehört wurden.</string>
     <string name="listen2_heard_copy">Kopieren</string>
     <string name="listen2_heard_clear">Leeren</string>
+    <string name="listen2_submit_mode">Diktat senden, wie das Profil es sagt</string>
+    <string name="listen2_submit_mode_detail">Steht voice.submit_mode im Profil auf direct, wird ein Chat-Diktat gesendet, sobald es aufgeschrieben ist; draft lässt es zum Bearbeiten stehen.</string>
 </resources>

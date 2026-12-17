@@ -1,21 +1,30 @@
 package dev.hermeskotlin.ui.voice
 
+import dev.hermeskotlin.core.config.ConfigApi
 import dev.hermeskotlin.core.gateway.GatewayUrl
+import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.storage.KeyValueStore
 import dev.hermeskotlin.core.voice.DictationBiasing
 import dev.hermeskotlin.core.voice.DictationClips
 import dev.hermeskotlin.core.voice.DictationHeardLog
 import dev.hermeskotlin.core.voice.DictationVocabulary
+import dev.hermeskotlin.core.voice.VoiceGatewaySettings
+import dev.hermeskotlin.core.voice.VoiceStopPhrases
 import dev.hermeskotlin.core.voice.applyDictationVocabulary
 import dev.hermeskotlin.core.voice.cleanDictation
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import org.koin.mp.KoinPlatform
 import kotlin.concurrent.Volatile
+import kotlin.time.Clock
 
 /**
  * How dictation and the voice chat listen, round 2: the dictation recordings kept until they're written down
- * ([clips]) and the words a dictation is finished with ([finish]: the clean-up rules, learned and known words). The
- * app's stores, from Koin; none in tests and previews, where everything here does nothing.
+ * ([clips]), the words a dictation is finished with ([finish]: the clean-up rules, learned and known words), and the
+ * profile's own voice settings ([gatewaySettings]: stop phrases, submit mode, longest recording). The app's stores,
+ * from Koin; none in tests and previews, where everything here does nothing.
  */
 object Listening2 {
     @Volatile
@@ -80,4 +89,48 @@ object Listening2 {
         runCatching { vocabulary.learn(dictated, sent) }
         DictationBiasing.terms = vocabulary.terms(knownWords(prefs.listen2KnownWords))
     }
+
+    private class Read(val at: Long, val settings: VoiceGatewaySettings)
+
+    private val read = MutableStateFlow<Map<String, Read>>(emptyMap())
+
+    private fun keyOf(gateway: GatewayUrl, profile: String?) = "${gateway.value}\n${profile.orEmpty()}"
+
+    /** The profile's voice settings as last read; null before they have been. */
+    fun gatewaySettings(gateway: GatewayUrl, profile: String?): VoiceGatewaySettings? = read.value[keyOf(gateway, profile)]?.settings
+
+    /**
+     * Reads the profile's voice settings unless they were read in the last minute, and takes its stop phrases for the
+     * voice chat ([VoiceStopPhrases]). Where they can't be read (offline, an old gateway), what was read before stays,
+     * and with nothing read, Hermes's defaults hold.
+     */
+    suspend fun refreshGatewaySettings(gateway: GatewayUrl, profile: String?, api: ConfigApi? = configApi()): VoiceGatewaySettings? {
+        val key = keyOf(gateway, profile)
+        val now = Clock.System.now().toEpochMilliseconds()
+        val known = read.value[key]
+        val settings = if (known != null && now - known.at < FRESH_MS) {
+            known.settings
+        } else {
+            val fetched = try {
+                (api?.values(gateway, profile) as? ApiResult.Success)?.value?.let(VoiceGatewaySettings::fromConfig)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+            fetched?.also { read.update { all -> all + (key to Read(now, it)) } } ?: known?.settings
+        }
+        VoiceStopPhrases.configure(settings?.stopPhrases)
+        return settings
+    }
+
+    private fun configApi(): ConfigApi? = runCatching { KoinPlatform.getKoinOrNull()?.getOrNull<ConfigApi>() }.getOrNull()
+
+    /** For tests: what was read is forgotten. */
+    internal fun forgetGatewaySettings() {
+        read.value = emptyMap()
+        VoiceStopPhrases.configure(null)
+    }
+
+    private const val FRESH_MS = 60_000L
 }

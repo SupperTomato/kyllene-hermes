@@ -453,6 +453,8 @@ data class AppSettings(
     val listen2KnownWords: String = "",
     /** Every dictation goes through fixed word rules: fillers, spoken self-corrections, numbers (cleanDictation). Off by default. */
     val listen2CleanUp: Boolean = false,
+    /** A chat's dictation is sent once it's written down where the profile's `voice.submit_mode` is `direct`. Off by default. */
+    val listen2FollowSubmitMode: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

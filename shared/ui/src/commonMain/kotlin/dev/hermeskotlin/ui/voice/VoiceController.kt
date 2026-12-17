@@ -47,6 +47,8 @@ import dev.hermeskotlin.core.voice.VoiceRecorder
 import dev.hermeskotlin.core.voice.isTtsEcho
 import dev.hermeskotlin.core.voice.isVoiceStopCommand
 import dev.hermeskotlin.core.voice.DictationClips
+import dev.hermeskotlin.core.voice.VoiceControlPhrase
+import dev.hermeskotlin.core.voice.voiceControlPhrase
 import dev.hermeskotlin.core.voice.readAloudText
 import dev.hermeskotlin.core.voice.speakableText
 import dev.hermeskotlin.core.voice.speechChunks
@@ -396,6 +398,11 @@ class VoiceController(
                 } else null
                 // Asked while the live check goes on: a chained chat needs it before its first listen.
                 val talkOver = async { audio.bargeIn(gateway, profile) }
+                // The words the phone's recognizer expects, and the profile's stop phrases (Listening2).
+                launch {
+                    Listening2.prepare(gateway, profile, listening.prefs)
+                    Listening2.refreshGatewaySettings(gateway, profile)
+                }
                 // Settings › Voice › Live calls off: the chained chat, whatever the profile picked.
                 if (options.liveCalls && startLive(session, gateway, profile, opener, extras) { ringing?.cancelAndJoin() }) {
                     talkOver.cancel()
@@ -896,7 +903,14 @@ class VoiceController(
             Heard.Broken -> return Turn.End
             Heard.Silence -> return Turn.Quiet
             Heard.Unclear -> return Turn.Failed
-            is Heard.Words -> heard.text.also { if (isVoiceStopCommand(it)) return Turn.End }
+            is Heard.Words -> heard.text.also {
+                if (isVoiceStopCommand(it)) return Turn.End
+                // "Stop talking" with nothing to stop, or "cancel that task": the chat listens again (VoiceControlPhrase).
+                voiceControlPhrase(it)?.let { control ->
+                    if (control == VoiceControlPhrase.CancelTask && session.state.value.running) appScope.launch { session.interrupt() }
+                    return Turn.Done
+                }
+            }
         }
 
         _chat.update { it.copy(phase = VoicePhase.Thinking, caption = transcript.trim(), captionIsVoice = false) }
@@ -1100,7 +1114,12 @@ class VoiceController(
                 val chat = chatJob
                 if (heard != null) scope.launch {
                     val words = (audio.transcribe(gateway, heard.bytes, heard.mimeType, profile) as? ApiResult.Success)?.value.orEmpty()
-                    if (isVoiceStopCommand(words) && chat != null && chatJob === chat) stopChat()
+                    if (chat == null || chatJob !== chat) return@launch
+                    if (isVoiceStopCommand(words)) return@launch stopChat()
+                    // "Stop talking" or "cancel that task", over before the voice held: it stops all the same.
+                    val control = voiceControlPhrase(words) ?: return@launch
+                    if (control == VoiceControlPhrase.CancelTask && session.state.value.running) appScope.launch { session.interrupt() }
+                    skipSpeech()
                 }
                 _chat.update { it.copy(phase = phase, level = 0f, hearing = false) }
                 return null
@@ -1114,11 +1133,13 @@ class VoiceController(
             // "Stop" said over the voice can come after some of its own words, and be over before it held.
             val stop = isVoiceStopCommand(transcript) ||
                 isVoiceStopCommand(transcript.substringAfterLast(' ')) && echo(transcript.substringBeforeLast(' '))
+            // "Stop talking" or "cancel that task" said over it: the voice stops and the chat goes on (VoiceControlPhrase).
+            val control = if (stop) null else voiceControlPhrase(transcript)
             // A voice that held stops its echo with it, so someone went on talking; one that couldn't hold is told by
             // its words.
-            val someone = !stop && transcript.isNotBlank() && (held || !echo(transcript))
+            val someone = !stop && control == null && transcript.isNotBlank() && (held || !echo(transcript))
             // Muted while it was written down: dropped, as in any other listen, and the voice goes on.
-            if (!stop && !someone || _chat.value.muted) {
+            if (!stop && !someone && control == null || _chat.value.muted) {
                 _chat.update { it.copy(phase = phase, level = 0f, hearing = false) }
                 return null
             }
@@ -1127,8 +1148,12 @@ class VoiceController(
             _chat.update { it.copy(working = null) }
             // A cut-in's prompt stops the turn itself (stopAndSubmit), in order: a second stop sent alongside could land
             // after it and stop the new turn, or drop the prompt where it was queued behind the old one.
-            if (stop && session.state.value.running) appScope.launch { session.interrupt() }
-            return if (stop) Turn.End else Turn.CutIn(transcript)
+            if ((stop || control == VoiceControlPhrase.CancelTask) && session.state.value.running) appScope.launch { session.interrupt() }
+            return when {
+                stop -> Turn.End
+                control != null -> Turn.Done
+                else -> Turn.CutIn(transcript)
+            }
         } finally {
             // Ended mid-hold (the chat stopped): the voice stops first, so letting go of it doesn't play a moment more.
             if (!currentCoroutineContext().isActive) withContext(NonCancellable) { reply.cancelAndJoin() }
@@ -1862,8 +1887,9 @@ class VoiceController(
         dictationFinished = false
         dictationJob = scope.launch {
             try {
-                // The words the phone's recognizer expects (Listening2).
+                // The words the phone's recognizer expects (Listening2); the profile's voice settings are read meanwhile.
                 Listening2.prepare(gateway, profile, listening.prefs)
+                appScope.launch { Listening2.refreshGatewaySettings(gateway, profile) }
                 if (device != null) {
                     val text = try {
                         device.listen(
@@ -1897,7 +1923,12 @@ class VoiceController(
                 // Pauses to think are fine here; a long quiet spell still ends it.
                 val recording = try {
                     recorder.recordLive(
-                        VoiceActivity(silenceMs = DICTATION_SILENCE_MS, idleMs = DICTATION_IDLE_MS, maxMs = DICTATION_MAX_MS),
+                        // The profile's longest recording (`voice.max_recording_seconds`), where it sets one.
+                        VoiceActivity(
+                            silenceMs = DICTATION_SILENCE_MS,
+                            idleMs = DICTATION_IDLE_MS,
+                            maxMs = Listening2.gatewaySettings(gateway, profile)?.maxRecordingMs ?: DICTATION_MAX_MS,
+                        ),
                         onLevel = { level ->
                             // A recorder forgets a Finish that came while it started, so it's passed on once it listens.
                             if (dictationFinished) recorder.finish()

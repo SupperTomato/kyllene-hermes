@@ -50,6 +50,9 @@ class Listening2Test {
     private val gateway = GatewayUrl.parse("https://hermes.example.ts.net")
     private val json = headersOf(HttpHeaders.ContentType, "application/json")
 
+    @AfterTest
+    fun forget() = Listening2.forgetGatewaySettings()
+
     private class SilentPlayer : SpeechPlayer {
         override suspend fun play(audio: SpokenAudio) = Unit
     }
@@ -137,6 +140,58 @@ class Listening2Test {
         // A dictation of nothing but fillers keeps what was said rather than writing nothing.
         assertEquals("Um.", Listening2.finish("Um.", AppSettings(listen2CleanUp = true)))
         assertEquals(listOf("Grafana", "Kubeflow"), Listening2.knownWords(" Grafana ,Kubeflow,, "))
+    }
+
+    @Test
+    fun theProfilesStopPhrasesAndSubmitModeAreRead() = runTest {
+        var reads = 0
+        val config = ConfigApi(
+            createHttpClient(
+                MockEngine {
+                    reads++
+                    respond("""{"voice":{"stop_phrases":["отбой"],"submit_mode":"direct","max_recording_seconds":30}}""", HttpStatusCode.OK, json)
+                },
+                PersistentCookiesStorage(InMemoryKeyValueStore()),
+            ),
+        )
+        assertNull(Listening2.gatewaySettings(gateway, "work"))
+        assertFalse(isVoiceStopCommand("Отбой!"))
+
+        val read = assertNotNull(Listening2.refreshGatewaySettings(gateway, "work", config))
+        assertTrue(read.submitDirect)
+        assertEquals(30_000L, Listening2.gatewaySettings(gateway, "work")?.maxRecordingMs)
+        assertTrue(isVoiceStopCommand("Отбой!"))
+        // Read again within the minute: from what was read.
+        Listening2.refreshGatewaySettings(gateway, "work", config)
+        assertEquals(1, reads)
+    }
+
+    /** "Cancel that task" and "stop talking" keep the chat listening; nothing is sent, and "stop" then ends it. */
+    @Test
+    fun theControlPhrasesKeepTheVoiceChatGoing() = runTest {
+        val said = ArrayDeque(listOf("Cancel that task.", "Stop talking!", "Stop."))
+        var listens = 0
+        val device = object : DeviceDictation {
+            override fun available() = true
+            override suspend fun listen(language: String?, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String {
+                listens++
+                return said.removeFirst()
+            }
+
+            override fun finish() = Unit
+        }
+        val voice = VoiceController(
+            audio(HttpStatusCode.OK to """{"ok":true,"transcript":"unused"}"""), SpeakingRecorder(), SilentPlayer(),
+            backgroundScope, backgroundScope, deviceDictation = device,
+            listening = listening(AppSettings(listenVoiceChatOnDevice = true)),
+        )
+
+        voice.startChat(offlineSession(), gateway, null)
+
+        val ended = voice.chat.first { it.phase == VoicePhase.Off }
+        assertEquals(3, listens)
+        // An offline chat would have failed to send either one.
+        assertNull(ended.error)
     }
 
     /** A chat that never connects: a prompt sent to it fails. */

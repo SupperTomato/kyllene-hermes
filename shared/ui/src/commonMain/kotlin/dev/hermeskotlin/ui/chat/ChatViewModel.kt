@@ -948,6 +948,8 @@ class ChatViewModel(
             // One tap can have the model tidy it before it's sent (DictationTidy).
             tidy.offer()
             dictated = composer.text.toString()
+            // The profile's voice.submit_mode direct, where Settings follows it: sent as it's written down.
+            if (listening2SendsDictation(picked, target)) send(null)
         }
     }
 

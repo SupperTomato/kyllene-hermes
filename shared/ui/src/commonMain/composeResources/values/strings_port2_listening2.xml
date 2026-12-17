@@ -27,4 +27,6 @@
     <string name="listen2_heard_detail">The last %1$d dictations the clean-up or learned words changed, as they were heard.</string>
     <string name="listen2_heard_copy">Copy</string>
     <string name="listen2_heard_clear">Clear</string>
+    <string name="listen2_submit_mode">Send dictation as the profile says</string>
+    <string name="listen2_submit_mode_detail">Where the profile’s voice.submit_mode is direct, a chat’s dictation is sent once it’s written down; draft leaves it to edit.</string>
 </resources>

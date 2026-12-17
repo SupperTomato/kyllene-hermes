@@ -27,4 +27,6 @@
     <string name="listen2_heard_detail">Os últimos %1$d ditados que a limpeza ou as palavras aprendidas mudaram, como foram ouvidos.</string>
     <string name="listen2_heard_copy">Copiar</string>
     <string name="listen2_heard_clear">Limpar</string>
+    <string name="listen2_submit_mode">Enviar o ditado como o perfil diz</string>
+    <string name="listen2_submit_mode_detail">Se voice.submit_mode do perfil for direct, o ditado de um chat é enviado assim que transcrito; draft deixa para editar.</string>
 </resources>

@@ -27,4 +27,6 @@
     <string name="listen2_heard_detail">Az utolsó %1$d diktálás, amit a tisztítás vagy a megtanult szavak megváltoztattak, ahogy elhangzottak.</string>
     <string name="listen2_heard_copy">Másolás</string>
     <string name="listen2_heard_clear">Törlés</string>
+    <string name="listen2_submit_mode">Diktálás küldése a profil szerint</string>
+    <string name="listen2_submit_mode_detail">Ha a profil voice.submit_mode értéke direct, a csevegés diktálása leírás után azonnal elküldésre kerül; a draft szerkesztésre hagyja.</string>
 </resources>

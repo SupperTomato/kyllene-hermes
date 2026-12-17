@@ -27,4 +27,6 @@
     <string name="listen2_heard_detail">最近 %1$d 条被整理或已学词语改动过的听写，保留听到时的原样。</string>
     <string name="listen2_heard_copy">复制</string>
     <string name="listen2_heard_clear">清除</string>
+    <string name="listen2_submit_mode">按配置文件的方式发送听写</string>
+    <string name="listen2_submit_mode_detail">当配置文件的 voice.submit_mode 为 direct 时，聊天中的听写转写后立即发送；draft 则留待编辑。</string>
 </resources>

@@ -27,4 +27,6 @@
     <string name="listen2_heard_detail">Les %1$d dernières dictées modifiées par le nettoyage ou les mots appris, telles qu’elles ont été entendues.</string>
     <string name="listen2_heard_copy">Copier</string>
     <string name="listen2_heard_clear">Effacer</string>
+    <string name="listen2_submit_mode">Envoyer la dictée comme le dit le profil</string>
+    <string name="listen2_submit_mode_detail">Si voice.submit_mode du profil vaut direct, la dictée d’un chat part dès qu’elle est transcrite ; draft la laisse à modifier.</string>
 </resources>
