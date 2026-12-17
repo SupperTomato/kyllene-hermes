@@ -153,6 +153,8 @@ internal fun ToolDetailsContent(tool: ToolActivity, messageKey: String?, modifie
         tool.input?.let { Block(stringResource(Res.string.chat_tool_input), it, source = source("input")) }
         // An edit reads as GitHub shows a commit: each file with its counts, both sides' line numbers, the code coloured.
         tool.diff?.let { DiffView(it, title = stringResource(Res.string.chat_tool_changes), source = source("changes")) }
+        // A `ui` part or an MCP result drawn as a card, above the raw output (replycards/ToolResultCardView.kt).
+        dev.hermeskotlin.ui.replycards.ToolResultCardView(tool)
         tool.output?.let {
             Block(stringResource(if (tool.failed) Res.string.chat_tool_error else Res.string.chat_tool_output), it, source = source(if (tool.failed) "error" else "output"))
         }

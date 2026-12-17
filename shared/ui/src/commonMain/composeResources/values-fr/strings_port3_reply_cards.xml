@@ -39,8 +39,36 @@
     <string name="rcards_places">Lieux</string>
     <string name="rcards_contacts">Contacts</string>
     <string name="rcards_recommended">Recommandé</string>
+    <string name="rcards_tool_error">L’outil a signalé une erreur</string>
+    <string name="rcards_file_added">Ajouté</string>
+    <string name="rcards_file_deleted">Supprimé</string>
+    <string name="rcards_file_renamed">Renommé</string>
+    <string name="rcards_file_modified">Modifié</string>
+    <string name="rcards_file_from">depuis %1$s</string>
+    <string name="rcards_memory_notice_plain">Mémoire rappelée</string>
+    <string name="rcards_recalled_plain">Mémoire rappelée</string>
+    <string name="rcards_cli_claude">Claude Code</string>
+    <string name="rcards_cli_codex">Codex</string>
+    <string name="rcards_cli_delegated">Délégué à %1$s</string>
+    <string name="rcards_cli_prompt">Demande</string>
+    <string name="rcards_cli_answer">Réponse</string>
+    <string name="rcards_cli_failed">Terminé avec une erreur</string>
+    <string name="rcards_cli_running">%1$s travaille…</string>
+    <string name="rcards_cli_turns">%1$d tours</string>
     <plurals name="rcards_artifact_lines">
         <item quantity="one">%1$d ligne de code</item>
         <item quantity="other">%1$d lignes de code</item>
+    </plurals>
+    <plurals name="rcards_files_changed">
+        <item quantity="one">%1$d fichier modifié</item>
+        <item quantity="other">%1$d fichiers modifiés</item>
+    </plurals>
+    <plurals name="rcards_memory_notice">
+        <item quantity="one">Mémoire rappelée · %1$d élément</item>
+        <item quantity="other">Mémoire rappelée · %1$d éléments</item>
+    </plurals>
+    <plurals name="rcards_recalled">
+        <item quantity="one">%1$d souvenir rappelé</item>
+        <item quantity="other">%1$d souvenirs rappelés</item>
     </plurals>
 </resources>

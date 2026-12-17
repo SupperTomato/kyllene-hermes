@@ -39,8 +39,36 @@
     <string name="rcards_places">Helyek</string>
     <string name="rcards_contacts">Névjegyek</string>
     <string name="rcards_recommended">Ajánlott</string>
+    <string name="rcards_tool_error">Az eszköz hibát jelzett</string>
+    <string name="rcards_file_added">Hozzáadva</string>
+    <string name="rcards_file_deleted">Törölve</string>
+    <string name="rcards_file_renamed">Átnevezve</string>
+    <string name="rcards_file_modified">Módosítva</string>
+    <string name="rcards_file_from">innen: %1$s</string>
+    <string name="rcards_memory_notice_plain">Felidézett memória</string>
+    <string name="rcards_recalled_plain">Memória felidézve</string>
+    <string name="rcards_cli_claude">Claude Code</string>
+    <string name="rcards_cli_codex">Codex</string>
+    <string name="rcards_cli_delegated">Átadva: %1$s</string>
+    <string name="rcards_cli_prompt">Kérés</string>
+    <string name="rcards_cli_answer">Válasz</string>
+    <string name="rcards_cli_failed">Hibával ért véget</string>
+    <string name="rcards_cli_running">%1$s dolgozik…</string>
+    <string name="rcards_cli_turns">%1$d kör</string>
     <plurals name="rcards_artifact_lines">
         <item quantity="one">%1$d sor kód</item>
         <item quantity="other">%1$d sor kód</item>
+    </plurals>
+    <plurals name="rcards_files_changed">
+        <item quantity="one">%1$d fájl módosult</item>
+        <item quantity="other">%1$d fájl módosult</item>
+    </plurals>
+    <plurals name="rcards_memory_notice">
+        <item quantity="one">Felidézett memória · %1$d elem</item>
+        <item quantity="other">Felidézett memória · %1$d elem</item>
+    </plurals>
+    <plurals name="rcards_recalled">
+        <item quantity="one">%1$d emlék felidézve</item>
+        <item quantity="other">%1$d emlék felidézve</item>
     </plurals>
 </resources>
