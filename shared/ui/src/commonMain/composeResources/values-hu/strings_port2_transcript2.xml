@@ -49,4 +49,72 @@
     <string name="port2_review_saved">Önfejlesztési frissítések mentve</string>
     <string name="port2_review_open">Megnyitás</string>
     <string name="port2_config_label_memory_notifications">Önfejlesztési értesítések</string>
+    <!-- Tool runs in Hermes Desktop's words, and reasoning time -->
+    <string name="port2_run_lowercase_joins">no</string>
+    <plurals name="port2_run_edit">
+        <item quantity="one">%1$d fájl szerkesztve</item>
+        <item quantity="other">%1$d fájl szerkesztve</item>
+    </plurals>
+    <string name="port2_run_edit_named">%1$s szerkesztve</string>
+    <plurals name="port2_run_explore">
+        <item quantity="one">%1$d fájl átnézve</item>
+        <item quantity="other">%1$d fájl átnézve</item>
+    </plurals>
+    <string name="port2_run_explore_named">%1$s átnézve</string>
+    <plurals name="port2_run_search">
+        <item quantity="one">%1$d keresés</item>
+        <item quantity="other">%1$d keresés</item>
+    </plurals>
+    <string name="port2_run_search_named">Keresés: %1$s</string>
+    <plurals name="port2_run_read">
+        <item quantity="one">%1$d oldal elolvasva</item>
+        <item quantity="other">%1$d oldal elolvasva</item>
+    </plurals>
+    <string name="port2_run_read_named">%1$s elolvasva</string>
+    <plurals name="port2_run_browse">
+        <item quantity="one">%1$d oldal megnyitva</item>
+        <item quantity="other">%1$d oldal megnyitva</item>
+    </plurals>
+    <string name="port2_run_browse_named">%1$s megnyitva</string>
+    <plurals name="port2_run_interact">
+        <item quantity="one">%1$d böngészőművelet</item>
+        <item quantity="other">%1$d böngészőművelet</item>
+    </plurals>
+    <string name="port2_run_interact_named">%1$s végrehajtva</string>
+    <plurals name="port2_run_analyze">
+        <item quantity="one">%1$d kép elemezve</item>
+        <item quantity="other">%1$d kép elemezve</item>
+    </plurals>
+    <string name="port2_run_analyze_named">%1$s elemezve</string>
+    <plurals name="port2_run_run">
+        <item quantity="one">%1$d parancs lefuttatva</item>
+        <item quantity="other">%1$d parancs lefuttatva</item>
+    </plurals>
+    <string name="port2_run_run_named">%1$s lefuttatva</string>
+    <plurals name="port2_run_delegate">
+        <item quantity="one">%1$d feladat delegálva</item>
+        <item quantity="other">%1$d feladat delegálva</item>
+    </plurals>
+    <string name="port2_run_delegate_named">%1$s delegálva</string>
+    <plurals name="port2_run_other">
+        <item quantity="one">%1$d eszköz használva</item>
+        <item quantity="other">%1$d eszköz használva</item>
+    </plurals>
+    <string name="port2_run_other_named">%1$s használva</string>
+    <plurals name="port2_run_skills">
+        <item quantity="one">%1$d készség betöltve</item>
+        <item quantity="other">%1$d készség betöltve</item>
+    </plurals>
+    <string name="port2_run_skill_named">Készség betöltve: %1$s</string>
+    <string name="port2_run_skills_listed">Készségek listázva</string>
+    <plurals name="port2_run_failed">
+        <item quantity="one">%1$d hívás sikertelen</item>
+        <item quantity="other">%1$d hívás sikertelen</item>
+    </plurals>
+    <plurals name="port2_shell_more">
+        <item quantity="one">%1$s + %2$d parancs</item>
+        <item quantity="other">%1$s + %2$d parancs</item>
+    </plurals>
+    <string name="port2_thought_for">%1$s gondolkodott</string>
+    <string name="port2_thought_briefly">Röviden gondolkodott</string>
 </resources>

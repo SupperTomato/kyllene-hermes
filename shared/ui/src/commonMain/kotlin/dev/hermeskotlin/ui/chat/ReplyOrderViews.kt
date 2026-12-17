@@ -10,6 +10,7 @@ import dev.hermeskotlin.core.chat.MESSAGE_AGENT_TOOL
 import dev.hermeskotlin.core.chat.ReplyBlock
 import dev.hermeskotlin.core.chat.extractReplyMedia
 import dev.hermeskotlin.core.chat.linkFileUris
+import dev.hermeskotlin.core.chat.thoughtSeconds
 import dev.hermeskotlin.designsystem.components.MarkdownText
 
 /**
@@ -33,7 +34,11 @@ internal fun ReplyOrderBlocks(
     blocks.forEachIndexed { index, block ->
         when (block) {
             is ReplyBlock.Reasoning -> if (showReasoning) key("r$index") {
-                Reasoning(block.text, message.streaming && index == blocks.lastIndex)
+                Reasoning(
+                    block.text,
+                    message.streaming && index == blocks.lastIndex,
+                    seconds = message.thoughtSeconds(block.start, block.start + block.text.length),
+                )
             }
             is ReplyBlock.Tools -> {
                 // Messages to other bots get their own line below the reply, so they aren't listed again here.

@@ -89,9 +89,9 @@ private const val LIVE_TOOL_LIMIT = 4
 
 internal val LocalOpenToolDetails = staticCompositionLocalOf<((String, String) -> Unit)?> { null }
 
-/** Completed tools read like the other disclosures in the reply. The list itself is a flat timeline. */
+/** Completed tools read like the other disclosures in the reply. The list itself is a flat timeline. One run of them ([Tools] splits a reply's). */
 @Composable
-internal fun Tools(
+internal fun ToolsRun(
     tools: List<ToolActivity>, messageKey: String, inlineDetails: Boolean = false, silent: Boolean = false,
     routine: TranscriptEvent.Routine? = null, reasoning: String? = null,
 ) {
@@ -131,7 +131,8 @@ internal fun Tools(
                 when {
                     name != null -> pluralStringResource(Res.plurals.chat_silent_routine_tools, tools.size, name, tools.size)
                     silent -> pluralStringResource(Res.plurals.chat_silent_tools, tools.size, tools.size)
-                    else -> pluralStringResource(Res.plurals.chat_tools_ran, tools.size, tools.size)
+                    // Hermes Desktop's words: "Explored 3 files, ran 2 commands" (ToolRunText.kt).
+                    else -> toolRunTitle(tools)
                 },
                 modifier = Modifier.weight(1f, fill = false),
                 style = Theme[typography][caption],
@@ -239,7 +240,7 @@ internal fun LiveSteps(tools: List<ToolActivity>, messageKey: String) {
             key(tool.id) {
                 var expanded by rememberSaveable { mutableStateOf(false) }
                 val step = if (tool.running) null else toolDone(tool)
-                val title = if (step != null) listOfNotNull(step.title.text(), step.detail).joinToString(" ") else tool.title()
+                val title = if (step != null) listOfNotNull(step.title.text(), step.detail).joinToString(" ") else toolRowTitle(tool)
                 ToolTimelineRow(
                     tool, offsets[index], showOffsets, index > earlier, index < tools.lastIndex,
                     title = title,
@@ -319,7 +320,7 @@ private fun ToolTimelineRow(
     showOffsets: Boolean,
     hasPrevious: Boolean,
     hasNext: Boolean,
-    title: String = tool.title(),
+    title: String = toolRowTitle(tool),
     titleMaxLines: Int = 2,
     preview: String? = null,
     onCollapse: (() -> Unit)? = null,
@@ -501,7 +502,7 @@ private fun ToolComparisonRow(
                 style = Theme[typography][caption], color = Theme[colors][textSecondary],
             )
             Text(
-                tool.title(), Modifier.weight(1f), style = Theme[typography][label], color = Theme[colors][text],
+                toolRowTitle(tool), Modifier.weight(1f), style = Theme[typography][label], color = Theme[colors][text],
                 maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             ToolDuration(tool)

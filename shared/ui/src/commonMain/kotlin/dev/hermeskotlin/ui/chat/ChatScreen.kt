@@ -340,6 +340,7 @@ import dev.hermeskotlin.core.chat.compactCount
 import dev.hermeskotlin.core.chat.canEdit
 import dev.hermeskotlin.core.chat.canEditQueued
 import dev.hermeskotlin.core.chat.canSteerQueued
+import dev.hermeskotlin.core.chat.thoughtSeconds
 import dev.hermeskotlin.core.chat.discardedAfter
 import dev.hermeskotlin.core.chat.regenerateTarget
 import dev.hermeskotlin.core.connection.ConnectionState
@@ -3962,7 +3963,7 @@ internal fun AssistantReply(
             )
         }
         // What's happening now is said once, above the composer; the reply keeps only what it's made of.
-        if (ordered == null && showReasoning && (!showTools || routine == null)) Reasoning(message.reasoning, message.streaming, message.key)
+        if (ordered == null && showReasoning && (!showTools || routine == null)) Reasoning(message.reasoning, message.streaming, message.key, seconds = message.thoughtSeconds())
         message.commentary.forEach { update ->
             MarkdownText(remember(update) { linkFileUris(update) })
         }
@@ -4655,12 +4656,13 @@ internal fun Disclosure(
 
 /** The reply's reasoning, folded; live progress is the dock's to show. Opened, it stays open when the activity is made again. */
 @Composable
-internal fun Reasoning(text: String, streaming: Boolean, messageKey: String? = null) {
+internal fun Reasoning(text: String, streaming: Boolean, messageKey: String? = null, seconds: Double? = null) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     val icon: @Composable () -> Unit = {
         UnstyledIcon(Lucide.Brain, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
     }
-    val label = stringResource(Res.string.chat_usage_reasoning)
+    // "Thought for 12s" once a watched block is done (ToolRunText.kt).
+    val label = thoughtLabel(seconds, streaming) ?: stringResource(Res.string.chat_usage_reasoning)
     val body: @Composable () -> Unit = {
         PlatformCommentableSelection(onAction = null) {
             MarkdownText(text.trim(), streaming = streaming, textStyle = Theme[typography][bodySmall].copy(color = Theme[colors][textSecondary]))

@@ -48,4 +48,59 @@
     <string name="port2_review_saved">自我改进已保存</string>
     <string name="port2_review_open">打开</string>
     <string name="port2_config_label_memory_notifications">自我改进提示</string>
+    <!-- Tool runs in Hermes Desktop's words, and reasoning time -->
+    <string name="port2_run_lowercase_joins">no</string>
+    <plurals name="port2_run_edit">
+        <item quantity="other">编辑了 %1$d 个文件</item>
+    </plurals>
+    <string name="port2_run_edit_named">编辑了 %1$s</string>
+    <plurals name="port2_run_explore">
+        <item quantity="other">浏览了 %1$d 个文件</item>
+    </plurals>
+    <string name="port2_run_explore_named">浏览了 %1$s</string>
+    <plurals name="port2_run_search">
+        <item quantity="other">搜索了 %1$d 次</item>
+    </plurals>
+    <string name="port2_run_search_named">搜索了 %1$s</string>
+    <plurals name="port2_run_read">
+        <item quantity="other">阅读了 %1$d 个页面</item>
+    </plurals>
+    <string name="port2_run_read_named">阅读了 %1$s</string>
+    <plurals name="port2_run_browse">
+        <item quantity="other">打开了 %1$d 个页面</item>
+    </plurals>
+    <string name="port2_run_browse_named">打开了 %1$s</string>
+    <plurals name="port2_run_interact">
+        <item quantity="other">执行了 %1$d 个浏览器操作</item>
+    </plurals>
+    <string name="port2_run_interact_named">执行了 %1$s</string>
+    <plurals name="port2_run_analyze">
+        <item quantity="other">分析了 %1$d 张图片</item>
+    </plurals>
+    <string name="port2_run_analyze_named">分析了 %1$s</string>
+    <plurals name="port2_run_run">
+        <item quantity="other">运行了 %1$d 条命令</item>
+    </plurals>
+    <string name="port2_run_run_named">运行了 %1$s</string>
+    <plurals name="port2_run_delegate">
+        <item quantity="other">委派了 %1$d 个任务</item>
+    </plurals>
+    <string name="port2_run_delegate_named">委派了 %1$s</string>
+    <plurals name="port2_run_other">
+        <item quantity="other">使用了 %1$d 个工具</item>
+    </plurals>
+    <string name="port2_run_other_named">使用了 %1$s</string>
+    <plurals name="port2_run_skills">
+        <item quantity="other">加载了 %1$d 个技能</item>
+    </plurals>
+    <string name="port2_run_skill_named">加载了技能 %1$s</string>
+    <string name="port2_run_skills_listed">列出了技能</string>
+    <plurals name="port2_run_failed">
+        <item quantity="other">%1$d 次调用失败</item>
+    </plurals>
+    <plurals name="port2_shell_more">
+        <item quantity="other">%1$s + %2$d 条命令</item>
+    </plurals>
+    <string name="port2_thought_for">思考了 %1$s</string>
+    <string name="port2_thought_briefly">简短思考</string>
 </resources>

@@ -208,6 +208,8 @@ sealed interface ChatMessage {
         val generationSeconds: Double? = null,
         /** How long until the turn's first token (text or reasoning) arrived, in seconds; null when unwatched. */
         val firstTokenSeconds: Double? = null,
+        /** How long each block of [reasoning] took, where this device watched it written (ReasoningTime.kt). */
+        val reasoningSpans: List<ReasoningSpan> = emptyList(),
     ) : ChatMessage
 
     /**
@@ -383,6 +385,8 @@ data class ChatState(
      * its latest `session.info` or `session.resume` (SteerQueued.kt); none on an owner older than that verb.
      */
     val steerableAdmissions: Set<String> = emptySet(),
+    /** The reasoning block the live reply is writing now, for its "Thought for" time (ReasoningTime.kt). */
+    val openReasoning: OpenReasoning? = null,
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 

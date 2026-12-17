@@ -11,7 +11,8 @@ data class ToolAnchor(val id: String, val textAt: Int, val reasoningAt: Int, val
 
 /** One block of a reply in the order the model made it: what it thought, what it said, or a run of calls. */
 sealed interface ReplyBlock {
-    data class Reasoning(val text: String) : ReplyBlock
+    /** [start] is where it begins in the reply's reasoning, to find how long it took ([thoughtSeconds]). */
+    data class Reasoning(val text: String, val start: Int = 0) : ReplyBlock
 
     data class Text(val text: String) : ReplyBlock
 
@@ -80,7 +81,7 @@ fun ChatMessage.Assistant.replyBlocks(): List<ReplyBlock>? {
     var reasoningFrom = 0
     fun words(textTo: Int, reasoningTo: Int) {
         if (reasoningTo > reasoningFrom) {
-            reasoning.substring(reasoningFrom, reasoningTo).takeIf { it.isNotBlank() }?.let { blocks += ReplyBlock.Reasoning(it) }
+            reasoning.substring(reasoningFrom, reasoningTo).takeIf { it.isNotBlank() }?.let { blocks += ReplyBlock.Reasoning(it, reasoningFrom) }
             reasoningFrom = reasoningTo
         }
         if (textTo > textFrom) {

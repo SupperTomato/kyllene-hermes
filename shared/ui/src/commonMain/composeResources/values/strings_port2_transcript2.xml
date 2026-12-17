@@ -49,4 +49,72 @@
     <string name="port2_review_saved">Self-improvement updates saved</string>
     <string name="port2_review_open">Open</string>
     <string name="port2_config_label_memory_notifications">Self-improvement notes</string>
+    <!-- Tool runs in Hermes Desktop's words, and reasoning time -->
+    <string name="port2_run_lowercase_joins">yes</string>
+    <plurals name="port2_run_edit">
+        <item quantity="one">Edited %1$d file</item>
+        <item quantity="other">Edited %1$d files</item>
+    </plurals>
+    <string name="port2_run_edit_named">Edited %1$s</string>
+    <plurals name="port2_run_explore">
+        <item quantity="one">Explored %1$d file</item>
+        <item quantity="other">Explored %1$d files</item>
+    </plurals>
+    <string name="port2_run_explore_named">Explored %1$s</string>
+    <plurals name="port2_run_search">
+        <item quantity="one">Searched %1$d query</item>
+        <item quantity="other">Searched %1$d queries</item>
+    </plurals>
+    <string name="port2_run_search_named">Searched %1$s</string>
+    <plurals name="port2_run_read">
+        <item quantity="one">Read %1$d page</item>
+        <item quantity="other">Read %1$d pages</item>
+    </plurals>
+    <string name="port2_run_read_named">Read %1$s</string>
+    <plurals name="port2_run_browse">
+        <item quantity="one">Opened %1$d page</item>
+        <item quantity="other">Opened %1$d pages</item>
+    </plurals>
+    <string name="port2_run_browse_named">Opened %1$s</string>
+    <plurals name="port2_run_interact">
+        <item quantity="one">Performed %1$d browser action</item>
+        <item quantity="other">Performed %1$d browser actions</item>
+    </plurals>
+    <string name="port2_run_interact_named">Performed %1$s</string>
+    <plurals name="port2_run_analyze">
+        <item quantity="one">Analyzed %1$d image</item>
+        <item quantity="other">Analyzed %1$d images</item>
+    </plurals>
+    <string name="port2_run_analyze_named">Analyzed %1$s</string>
+    <plurals name="port2_run_run">
+        <item quantity="one">Ran %1$d command</item>
+        <item quantity="other">Ran %1$d commands</item>
+    </plurals>
+    <string name="port2_run_run_named">Ran %1$s</string>
+    <plurals name="port2_run_delegate">
+        <item quantity="one">Delegated %1$d task</item>
+        <item quantity="other">Delegated %1$d tasks</item>
+    </plurals>
+    <string name="port2_run_delegate_named">Delegated %1$s</string>
+    <plurals name="port2_run_other">
+        <item quantity="one">Used %1$d tool</item>
+        <item quantity="other">Used %1$d tools</item>
+    </plurals>
+    <string name="port2_run_other_named">Used %1$s</string>
+    <plurals name="port2_run_skills">
+        <item quantity="one">Loaded %1$d skill</item>
+        <item quantity="other">Loaded %1$d skills</item>
+    </plurals>
+    <string name="port2_run_skill_named">Loaded skill: %1$s</string>
+    <string name="port2_run_skills_listed">Listed skills</string>
+    <plurals name="port2_run_failed">
+        <item quantity="one">%1$d tool call failed</item>
+        <item quantity="other">%1$d tool calls failed</item>
+    </plurals>
+    <plurals name="port2_shell_more">
+        <item quantity="one">%1$s + %2$d command</item>
+        <item quantity="other">%1$s + %2$d commands</item>
+    </plurals>
+    <string name="port2_thought_for">Thought for %1$s</string>
+    <string name="port2_thought_briefly">Thought briefly</string>
 </resources>

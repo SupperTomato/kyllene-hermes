@@ -18,6 +18,7 @@ fun ChatState.reduce(event: GatewayEvent, now: Double? = null, toolStartedAt: Do
     val payload = event.payload as? JsonObject
     return retireCompactionDone(event.type, payload).fold(event, payload, now, toolStartedAt).withPromptCacheEvent(event.type, payload)
         .withReviewSummary(event.type, payload)
+        .withReasoningTime(event.type, payload, now)
 }
 
 /**
