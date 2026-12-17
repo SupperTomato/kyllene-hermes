@@ -24,6 +24,15 @@
     <string name="markdown3_confidence_medium">Medium confidence</string>
     <string name="markdown3_confidence_low">Low confidence</string>
     <string name="markdown3_from_memory">From memory</string>
+    <string name="markdown3_format_bold">Bold</string>
+    <string name="markdown3_format_italic">Italic</string>
+    <string name="markdown3_format_code">Code</string>
+    <string name="markdown3_format_list">Bulleted list</string>
+    <string name="markdown3_format_numbered">Numbered list</string>
+    <string name="markdown3_format_checklist">Checklist</string>
+    <string name="markdown3_format_quote">Quote</string>
+    <string name="markdown3_format_code_block">Code block</string>
+    <string name="markdown3_format_link">Link</string>
     <string name="markdown3_settings_reveal">Smooth streaming</string>
     <string name="markdown3_settings_reveal_detail">A reply being written flows in at an even pace instead of a chunk at a time. Text that has arrived never waits longer than 1.5 s (slow), 1 s (standard) or 0.5 s (fast); read-aloud and call captions aren’t held back.</string>
     <string name="markdown3_settings_reveal_off">Off</string>

@@ -3529,7 +3529,10 @@ internal fun UserBubble(
                                     }
                                     // What a waiting comment is about is marked, in the text color too.
                                     CommentableSelection(source.takeIf { !message.pending }, selection) {
-                                        Text(
+                                        // Markdown in my messages, drawn when it's on (Markdown3Prompts.kt); what was sent is unchanged.
+                                        if (markdown3PromptsOn(message.text)) {
+                                            Markdown3PromptText(message.text, onBubble, folded = !unfolded, foldLines = PROMPT_FOLD_LINES) { long = it }
+                                        } else Text(
                                             AnnotatedString(message.text).withHighlights(LocalTextHighlights.current, onBubble.copy(alpha = 0.24f)),
                                             style = Theme[typography][body],
                                             color = onBubble,
@@ -3539,6 +3542,8 @@ internal fun UserBubble(
                                         )
                                     }
                                 }
+                                message.text.isNotEmpty() && markdown3PromptsOn(message.text) ->
+                                    Markdown3PromptText(message.text, onBubble, folded = !unfolded, foldLines = PROMPT_FOLD_LINES) { long = it }
                                 message.text.isNotEmpty() -> Text(
                                     message.text,
                                     style = Theme[typography][body],
@@ -4937,6 +4942,8 @@ internal fun ComposerTextInput(
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         // A line break after `1. item` or `- item` starts the next item.
         inputTransformation = ContinueLists,
+        // Markdown styled as it's typed, when Markdown in my messages is on; the text itself is untouched (Markdown3Prompts.kt).
+        outputTransformation = markdown3ComposerStyle(),
         onTextLayout = onTextLayout,
         modifier = modifier.commitComposingOnEnter(state, ContinueLists).sendOnHardwareCtrlEnter(state, onSend).semantics(mergeDescendants = true) {},
         decorator = { innerTextField ->
@@ -5043,6 +5050,8 @@ private fun Composer(
                     Dictation3MemoPanel(actions)
                     Dictation3OneWayChip(actions)
                     TidyChip(actions.tidy, actions.composer, onTidy = actions::tidyDictation)
+                    // Bold, lists, code and the like, when Markdown in my messages is on (Markdown3Prompts.kt).
+                    Markdown3FormatBar(actions.composer, shown = isDesktop || actions.composer.text.isNotEmpty())
                     ComposerTextInput(
                         state = actions.composer,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 12.dp).focusRequester(focus)

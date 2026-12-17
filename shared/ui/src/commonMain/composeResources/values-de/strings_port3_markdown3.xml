@@ -24,6 +24,15 @@
     <string name="markdown3_confidence_medium">Mittlere Sicherheit</string>
     <string name="markdown3_confidence_low">Geringe Sicherheit</string>
     <string name="markdown3_from_memory">Aus dem Gedächtnis</string>
+    <string name="markdown3_format_bold">Fett</string>
+    <string name="markdown3_format_italic">Kursiv</string>
+    <string name="markdown3_format_code">Code</string>
+    <string name="markdown3_format_list">Aufzählung</string>
+    <string name="markdown3_format_numbered">Nummerierte Liste</string>
+    <string name="markdown3_format_checklist">Checkliste</string>
+    <string name="markdown3_format_quote">Zitat</string>
+    <string name="markdown3_format_code_block">Codeblock</string>
+    <string name="markdown3_format_link">Link</string>
     <string name="markdown3_settings_reveal">Gleichmäßiges Streaming</string>
     <string name="markdown3_settings_reveal_detail">Eine entstehende Antwort läuft gleichmäßig ein statt in Brocken. Angekommener Text wartet nie länger als 1,5 s (langsam), 1 s (normal) oder 0,5 s (schnell); Vorlesen und Untertitel werden nicht aufgehalten.</string>
     <string name="markdown3_settings_reveal_off">Aus</string>

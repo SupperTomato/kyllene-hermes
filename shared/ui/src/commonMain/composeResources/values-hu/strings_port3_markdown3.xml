@@ -24,6 +24,15 @@
     <string name="markdown3_confidence_medium">Közepes biztonság</string>
     <string name="markdown3_confidence_low">Kis biztonság</string>
     <string name="markdown3_from_memory">Emlékezetből</string>
+    <string name="markdown3_format_bold">Félkövér</string>
+    <string name="markdown3_format_italic">Dőlt</string>
+    <string name="markdown3_format_code">Kód</string>
+    <string name="markdown3_format_list">Felsorolás</string>
+    <string name="markdown3_format_numbered">Számozott lista</string>
+    <string name="markdown3_format_checklist">Ellenőrzőlista</string>
+    <string name="markdown3_format_quote">Idézet</string>
+    <string name="markdown3_format_code_block">Kódblokk</string>
+    <string name="markdown3_format_link">Hivatkozás</string>
     <string name="markdown3_settings_reveal">Egyenletes megjelenítés</string>
     <string name="markdown3_settings_reveal_detail">A készülő válasz egyenletes ütemben jelenik meg, nem darabokban. A megérkezett szöveg sosem vár tovább 1,5 mp-nél (lassú), 1 mp-nél (normál) vagy 0,5 mp-nél (gyors); a felolvasás és a feliratok nem késnek.</string>
     <string name="markdown3_settings_reveal_off">Ki</string>

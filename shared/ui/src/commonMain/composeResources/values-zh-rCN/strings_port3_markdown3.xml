@@ -24,6 +24,15 @@
     <string name="markdown3_confidence_medium">可信度中</string>
     <string name="markdown3_confidence_low">可信度低</string>
     <string name="markdown3_from_memory">来自记忆</string>
+    <string name="markdown3_format_bold">粗体</string>
+    <string name="markdown3_format_italic">斜体</string>
+    <string name="markdown3_format_code">代码</string>
+    <string name="markdown3_format_list">项目符号列表</string>
+    <string name="markdown3_format_numbered">编号列表</string>
+    <string name="markdown3_format_checklist">清单</string>
+    <string name="markdown3_format_quote">引用</string>
+    <string name="markdown3_format_code_block">代码块</string>
+    <string name="markdown3_format_link">链接</string>
     <string name="markdown3_settings_reveal">平滑输出</string>
     <string name="markdown3_settings_reveal_detail">正在生成的回复以均匀的速度显示，而不是一段一段地跳出。已收到的文字最多等待 1.5 秒（慢）、1 秒（标准）或 0.5 秒（快）；朗读和通话字幕不受影响。</string>
     <string name="markdown3_settings_reveal_off">关</string>

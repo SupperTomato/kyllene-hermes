@@ -24,6 +24,15 @@
     <string name="markdown3_confidence_medium">Confiança média</string>
     <string name="markdown3_confidence_low">Confiança baixa</string>
     <string name="markdown3_from_memory">Da memória</string>
+    <string name="markdown3_format_bold">Negrito</string>
+    <string name="markdown3_format_italic">Itálico</string>
+    <string name="markdown3_format_code">Código</string>
+    <string name="markdown3_format_list">Lista com marcadores</string>
+    <string name="markdown3_format_numbered">Lista numerada</string>
+    <string name="markdown3_format_checklist">Lista de verificação</string>
+    <string name="markdown3_format_quote">Citação</string>
+    <string name="markdown3_format_code_block">Bloco de código</string>
+    <string name="markdown3_format_link">Link</string>
     <string name="markdown3_settings_reveal">Exibição suave</string>
     <string name="markdown3_settings_reveal_detail">A resposta em andamento aparece em ritmo uniforme, não em blocos. O texto recebido nunca espera mais de 1,5 s (lento), 1 s (padrão) ou 0,5 s (rápido); a leitura em voz alta e as legendas não atrasam.</string>
     <string name="markdown3_settings_reveal_off">Desativado</string>
