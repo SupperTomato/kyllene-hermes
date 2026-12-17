@@ -264,7 +264,7 @@ class AndroidVoiceRecorder(
 
 /**
  * Plays each reply clip from a cache file with [MediaPlayer], and streamed speech straight into an
- * [AudioTrack] as it arrives, as assistant audio outside a chained voice chat.
+ * [AudioTrack] as it arrives, as speech on the media volume outside a chained voice chat ([spokenReplyAttributes]).
  */
 class AndroidSpeechPlayer(
     private val context: Context,
@@ -381,9 +381,9 @@ class AndroidSpeechPlayer(
         return true
     }
 
-    /** Call audio while a chained chat has call routing, assistant audio otherwise. */
+    /** Call audio while a chained chat has call routing, media speech otherwise ([spokenReplyAttributes]). */
     // A reply after a quiet spell finds call mode taken up again first.
-    private fun speechUsage() = if (callRoutingHeld()) AudioAttributes.USAGE_VOICE_COMMUNICATION else AudioAttributes.USAGE_ASSISTANT
+    private fun speechAttributes() = spokenReplyAttributes(callAudio = callRoutingHeld())
 
     override fun hold(on: Boolean): Boolean {
         synchronized(lock) {
@@ -403,12 +403,7 @@ class AndroidSpeechPlayer(
         // A frame is a 16-bit sample for each channel.
         val frameBytes = 2 * channels
         val track = AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(speechUsage())
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build(),
-            )
+            .setAudioAttributes(speechAttributes())
             .setAudioFormat(
                 AudioFormat.Builder()
                     .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
@@ -507,12 +502,7 @@ class AndroidSpeechPlayer(
         val player = MediaPlayer()
         try {
             suspendCancellableCoroutine { continuation ->
-                player.setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(speechUsage())
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                        .build(),
-                )
+                player.setAudioAttributes(speechAttributes())
                 player.setOnCompletionListener {
                     // Done: letting go of a hold mustn't start it over.
                     synchronized(lock) { if (clip === player) clip = null }
@@ -558,6 +548,19 @@ class AndroidSpeechPlayer(
         )
     }
 }
+
+/**
+ * How a spoken reply plays: as speech on the media volume, the one the volume keys turn while it plays (Read aloud's
+ * media session has the same), or as call audio while a chained chat holds call routing ([callAudio]).
+ *
+ * Not `USAGE_ASSISTANT`: from Android 17 (`streamAssistantNotAliasedToMusic`) that is a volume of its own, which the
+ * volume keys reach only for the phone's assistant app. It sat at 0 on a Galaxy's speaker and earpiece, so every reply
+ * played, started and finished in silence however far the volume was turned up.
+ */
+fun spokenReplyAttributes(callAudio: Boolean = false): AudioAttributes = AudioAttributes.Builder()
+    .setUsage(if (callAudio) AudioAttributes.USAGE_VOICE_COMMUNICATION else AudioAttributes.USAGE_MEDIA)
+    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+    .build()
 
 /**
  * Whether a chained chat holds call routing right now, shared by the [AndroidSpeechPlayer] that holds it and the
