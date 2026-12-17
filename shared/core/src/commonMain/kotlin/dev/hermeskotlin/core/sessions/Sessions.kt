@@ -80,7 +80,22 @@ data class SessionTotals(
     val model: String? = null,
     /** Also returned by this stored-row endpoint: the shared read watermark, not a message cursor. */
     @SerialName("last_read_at") val lastReadAt: Double? = null,
+    /** The session this one continues (a compression's earlier segment, a branch's source). */
+    @SerialName("parent_session_id") val parentSessionId: String? = null,
+    /** The first session of the chat's compression lineage, when the row is projected from it. */
+    @SerialName("_lineage_root_id") val lineageRootId: String? = null,
+    /** Every stored id of the chat's compression lineage, when the gateway lists them. */
+    @SerialName("_lineage_ids") val lineageIds: List<String>? = null,
 ) {
+    /**
+     * The ids this chat has had besides [sessionId], the earliest first: its lineage's root and segments, then
+     * its parent. Other views (the Magpie page's) may list the chat under one of them.
+     */
+    fun earlierIds(sessionId: String): List<String> =
+        (listOfNotNull(lineageRootId) + lineageIds.orEmpty() + listOfNotNull(parentSessionId))
+            .filter { it.isNotBlank() && it != sessionId }
+            .distinct()
+
     /** The billed amount when there is one, else the estimate. */
     val costUsd: Double? get() = actualCostUsd?.takeIf { it > 0 } ?: estimatedCostUsd
     val costIsEstimate: Boolean get() = actualCostUsd == null || actualCostUsd <= 0

@@ -54,6 +54,12 @@ import dev.hermeskotlin.core.chat.ContextFile
 import dev.hermeskotlin.core.chat.SessionUsage
 import dev.hermeskotlin.core.chat.compactCount
 import dev.hermeskotlin.core.gateway.GatewayUrl
+import dev.hermeskotlin.core.magpie.ChatsMatch
+import dev.hermeskotlin.core.magpie.ChatsReply
+import dev.hermeskotlin.core.magpie.MagpieApi
+import dev.hermeskotlin.core.magpie.chatsMatch
+import dev.hermeskotlin.core.magpie.decodeMagpie
+import dev.hermeskotlin.ui.magpie.MagpieChatsUsageSection
 import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.network.errorMessage
 import dev.hermeskotlin.core.sessions.SessionTotals
@@ -102,33 +108,57 @@ data class UsageSheetState(
     val breakdown: ContextBreakdown? = null,
     val loading: Boolean = false,
     val error: String? = null,
+    /**
+     * What the chat cost through Magpie, from the Magpie page plugin: read after the rest, so it never holds the
+     * sheet up; null without the plugin, or when the plugin doesn't list the chat.
+     */
+    val magpie: ChatsMatch? = null,
 )
 
-/** What the open chat has used: the stored session's totals and cost, and the account's limits. */
-class UsageController(private val sessions: SessionsApi, private val scope: CoroutineScope) {
+/**
+ * What the open chat has used: the stored session's totals and cost, the account's limits, and with [magpie] (the
+ * Magpie page plugin's API) what it cost through Magpie.
+ */
+class UsageController(private val sessions: SessionsApi, private val scope: CoroutineScope, private val magpie: MagpieApi? = null) {
 
     private val _state = MutableStateFlow(UsageSheetState())
     val state: StateFlow<UsageSheetState> = _state.asStateFlow()
 
     private var chat: ChatSession? = null
     private var refresh: Job? = null
+    private var throughMagpie: Job? = null
 
     fun load(gateway: GatewayUrl, sessionId: String?, profile: String?, chat: ChatSession?) {
         this.chat = chat
         refresh?.cancel()
+        throughMagpie?.cancel()
         _state.value = UsageSheetState(loading = true)
+        // A new chat has no stored row until its first prompt.
+        val stored = sessionId?.let { scope.async { sessions.totals(gateway, it, profile) } }
         refresh = scope.launch {
             val limits = async { chat?.accountLimits().orEmpty() }
             val breakdown = async { chat?.contextBreakdown()?.takeUnless { it.isEmpty } }
-            // A new chat has no stored row until its first prompt.
-            val totals = sessionId?.let { sessions.totals(gateway, it, profile) }
-            _state.value = UsageSheetState(
-                totals = (totals as? ApiResult.Success)?.value,
-                limits = limits.await(),
-                breakdown = breakdown.await(),
-                // Empty when the gateway gave no reason; the sheet then says it in the app's words.
-                error = totals?.takeIf { it !is ApiResult.Success }?.let { it.errorMessage.orEmpty() },
-            )
+            val totals = stored?.await()
+            _state.update {
+                UsageSheetState(
+                    totals = (totals as? ApiResult.Success)?.value,
+                    limits = limits.await(),
+                    breakdown = breakdown.await(),
+                    // Empty when the gateway gave no reason; the sheet then says it in the app's words.
+                    error = totals?.takeIf { it !is ApiResult.Success }?.let { it.errorMessage.orEmpty() },
+                    magpie = it.magpie,
+                )
+            }
+        }
+        val api = magpie ?: return
+        if (sessionId == null || stored == null) return
+        throughMagpie = scope.launch {
+            // Quietly nothing when the plugin isn't there, can't be read or doesn't list the chat.
+            val reply = (api.get(gateway, "chats", mapOf("days" to MAGPIE_DAYS), profile) as? ApiResult.Success)?.value ?: return@launch
+            val chats = runCatching { reply.decodeMagpie<ChatsReply>() }.getOrNull() ?: return@launch
+            val totals = (stored.await() as? ApiResult.Success)?.value
+            val match = chats.chatsMatch(listOf(sessionId) + totals?.earlierIds(sessionId).orEmpty()) ?: return@launch
+            _state.update { it.copy(magpie = match) }
         }
     }
 
@@ -181,7 +211,12 @@ internal fun UsageSheetView(visible: Boolean, state: UsageSheetState, live: Sess
                         else -> live?.takeIf { it.contextMax != null && it.contextUsed != null }?.let { Context(it) }
                     }
                     if (state.limits.isNotEmpty()) Limits(state.limits)
-                    if (state.totals == null && state.error == null && live == null && state.limits.isEmpty()) {
+                    // Last, as it arrives after the rest: what's above doesn't move when it does.
+                    state.magpie?.let { match ->
+                        HairlineDivider()
+                        MagpieChatsUsageSection(match)
+                    }
+                    if (state.totals == null && state.error == null && live == null && state.limits.isEmpty() && state.magpie == null) {
                         Text(stringResource(Res.string.chat_usage_nothing), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
                     }
                 }
@@ -619,3 +654,6 @@ internal fun usd(amount: Double): String {
 }
 
 private const val CONTEXT_WARNING = 0.8f
+
+/** The longest period the Magpie plugin's chats route covers, so an older chat is still found. */
+private const val MAGPIE_DAYS = "30"
