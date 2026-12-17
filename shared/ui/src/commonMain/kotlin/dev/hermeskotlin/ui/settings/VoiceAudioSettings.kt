@@ -1,0 +1,25 @@
+package dev.hermeskotlin.ui.settings
+
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.runtime.Composable
+import dev.hermeskotlin.core.settings.AppSettings
+import dev.hermeskotlin.ui.isDesktop
+import dev.hermeskotlin.ui.resources.*
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Settings › Voice: the voice's controls and output (how a voice chat listens, the buttons that drive it, where its
+ * audio goes, its sounds and spoken lines, the screen). Called from the Voice section with one line.
+ */
+@Composable
+internal fun ColumnScope.VoiceAudioSettings(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    if (!isDesktop) {
+        Divider()
+        SwitchRow(
+            title = stringResource(Res.string.port_voice_keep_screen_on),
+            detail = stringResource(Res.string.port_voice_keep_screen_on_detail),
+            checked = settings.voiceKeepScreenOn,
+            onCheckedChange = { on -> onUpdate { it.copy(voiceKeepScreenOn = on) } },
+        )
+    }
+}

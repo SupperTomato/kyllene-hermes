@@ -349,6 +349,7 @@ import dev.hermeskotlin.ui.voice.VoicePanel
 import dev.hermeskotlin.ui.voice.VoicePhase
 import dev.hermeskotlin.ui.voice.VoiceScreen
 import dev.hermeskotlin.ui.voice.briefError
+import dev.hermeskotlin.ui.voice.voiceKeepsScreenOn
 import dev.hermeskotlin.core.voice.readAloudText
 import dev.hermeskotlin.core.voice.speakableText
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -1067,7 +1068,7 @@ internal fun ChatView(
                 value = true
             }
         }
-        KeepScreenOn(readAloud.key != null && !pausedForGood)
+        KeepScreenOn(readAloud.key != null && !pausedForGood || voiceKeepsScreenOn(voiceChat, dictation, LocalAppSettings.current))
         // A chat whose transcript hasn't loaded yet hasn't lost it.
         LaunchedEffect(readAloud.key, state.messages, state.historyLoaded) {
             val key = readAloud.key ?: return@LaunchedEffect

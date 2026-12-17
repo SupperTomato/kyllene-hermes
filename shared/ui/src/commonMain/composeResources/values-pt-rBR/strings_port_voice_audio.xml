@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port_voice_keep_screen_on">Manter a tela ligada</string>
+    <string name="port_voice_keep_screen_on_detail">Enquanto um chat de voz estiver aberto, para acompanhá-lo com o celular num suporte. O ditado sempre a mantém ligada.</string>
+</resources>

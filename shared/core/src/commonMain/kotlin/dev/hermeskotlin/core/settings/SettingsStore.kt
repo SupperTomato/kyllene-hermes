@@ -271,6 +271,9 @@ data class AppSettings(
     /** Whether the docked sidebar was last left open on this device. */
     @DeviceLocal
     val dockedSidebarOpen: Boolean = true,
+    /** The screen stays on while a voice chat is open, so it can be followed from a car holder (dictation always does). */
+    @PhoneOnly
+    val voiceKeepScreenOn: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

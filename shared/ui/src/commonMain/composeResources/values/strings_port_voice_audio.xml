@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voice controls and output (port/voice-audio): input modes, headset buttons, audio routing, cues, narration. -->
+<resources>
+    <string name="port_voice_keep_screen_on">Keep the screen on</string>
+    <string name="port_voice_keep_screen_on_detail">While a voice chat is open, so you can follow it with the phone in a holder. Dictation always keeps it on.</string>
+</resources>

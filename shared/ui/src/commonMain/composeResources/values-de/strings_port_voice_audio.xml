@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port_voice_keep_screen_on">Bildschirm anlassen</string>
+    <string name="port_voice_keep_screen_on_detail">Solange ein Sprachchat offen ist, damit du ihn mit dem Handy in einer Halterung verfolgen kannst. Beim Diktieren bleibt er immer an.</string>
+</resources>

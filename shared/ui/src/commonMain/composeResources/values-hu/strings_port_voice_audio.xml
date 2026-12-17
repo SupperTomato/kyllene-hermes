@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port_voice_keep_screen_on">Képernyő ébren tartása</string>
+    <string name="port_voice_keep_screen_on_detail">Amíg hangcsevegés van nyitva, hogy tartóban is követhesd. Diktálás közben mindig ébren marad.</string>
+</resources>

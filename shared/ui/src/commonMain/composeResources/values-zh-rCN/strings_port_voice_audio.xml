@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port_voice_keep_screen_on">保持屏幕常亮</string>
+    <string name="port_voice_keep_screen_on_detail">语音聊天打开时保持常亮，方便手机放在支架上时查看。听写时始终保持常亮。</string>
+</resources>

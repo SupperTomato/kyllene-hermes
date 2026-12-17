@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port_voice_keep_screen_on">Garder l’écran allumé</string>
+    <string name="port_voice_keep_screen_on_detail">Pendant une conversation vocale, pour la suivre avec le téléphone sur un support. La dictée le garde toujours allumé.</string>
+</resources>

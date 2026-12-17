@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port_voice_keep_screen_on">Mantener la pantalla encendida</string>
+    <string name="port_voice_keep_screen_on_detail">Mientras haya un chat de voz abierto, para seguirlo con el teléfono en un soporte. El dictado siempre la mantiene encendida.</string>
+</resources>
