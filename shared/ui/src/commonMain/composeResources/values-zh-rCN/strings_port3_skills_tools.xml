@@ -66,6 +66,17 @@
     <string name="st3_done">完成</string>
     <string name="st3_lock_lock">锁定 %1$s，禁止智能体修改</string>
     <string name="st3_lock_unlock">解锁 %1$s，允许智能体修改</string>
+    <string name="st3_updates_open">更新</string>
+    <string name="st3_updates_title">技能中心更新</string>
+    <string name="st3_updates_detail">来源有新版本的已安装技能</string>
+    <string name="st3_updates_checking">正在检查各个来源…</string>
+    <string name="st3_updates_none">所有已安装的技能都是最新的</string>
+    <string name="st3_updates_check_again">重新检查</string>
+    <string name="st3_updates_ask">要从来源重新安装 %1$s 吗？每个技能都会再次经过技能中心的安全扫描。</string>
+    <string name="st3_updates_ask_profile">要从来源将 %1$s 重新安装到 %2$s 吗？每个技能都会再次经过安全扫描。</string>
+    <string name="st3_updates_confirm">更新</string>
+    <string name="st3_updates_done">技能已更新</string>
+    <string name="st3_updates_failed">无法更新技能</string>
     <plurals name="st3_curator_every_days">
         <item quantity="other">每 %1$d 天</item>
     </plurals>
@@ -77,5 +88,11 @@
     </plurals>
     <plurals name="st3_curator_archive_after">
         <item quantity="other">%1$d 天后归档</item>
+    </plurals>
+    <plurals name="st3_updates_count">
+        <item quantity="other">%1$d 个技能有更新</item>
+    </plurals>
+    <plurals name="st3_updates_update_n">
+        <item quantity="other">更新 %1$d 个</item>
     </plurals>
 </resources>

@@ -9,4 +9,5 @@ val skillToolsUiModule = module {
     includes(skillToolsCoreModule)
     viewModel { CuratorViewModel(get(), getOrNull()) }
     viewModel { SkillAuthoringViewModel(get(), getOrNull()) }
+    viewModel { HubUpdatesViewModel(get(), get(), getOrNull()) }
 }

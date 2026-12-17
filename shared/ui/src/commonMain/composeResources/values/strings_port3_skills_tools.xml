@@ -66,6 +66,17 @@
     <string name="st3_done">Done</string>
     <string name="st3_lock_lock">Lock %1$s against agent edits</string>
     <string name="st3_lock_unlock">Unlock %1$s so the agent may edit it</string>
+    <string name="st3_updates_open">Updates</string>
+    <string name="st3_updates_title">Hub skill updates</string>
+    <string name="st3_updates_detail">Installed hub skills whose source has a newer version</string>
+    <string name="st3_updates_checking">Checking every source…</string>
+    <string name="st3_updates_none">Every installed hub skill is up to date</string>
+    <string name="st3_updates_check_again">Check again</string>
+    <string name="st3_updates_ask">Reinstall %1$s from their sources? Each goes through the hub’s security scan again.</string>
+    <string name="st3_updates_ask_profile">Reinstall %1$s from their sources into %2$s? Each goes through the hub’s security scan again.</string>
+    <string name="st3_updates_confirm">Update</string>
+    <string name="st3_updates_done">Hub skills updated</string>
+    <string name="st3_updates_failed">Couldn’t update the hub skills</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">every %1$d day</item>
         <item quantity="other">every %1$d days</item>
@@ -81,5 +92,13 @@
     <plurals name="st3_curator_archive_after">
         <item quantity="one">archived after %1$d day</item>
         <item quantity="other">archived after %1$d days</item>
+    </plurals>
+    <plurals name="st3_updates_count">
+        <item quantity="one">%1$d skill has an update</item>
+        <item quantity="other">%1$d skills have updates</item>
+    </plurals>
+    <plurals name="st3_updates_update_n">
+        <item quantity="one">Update %1$d</item>
+        <item quantity="other">Update %1$d</item>
     </plurals>
 </resources>

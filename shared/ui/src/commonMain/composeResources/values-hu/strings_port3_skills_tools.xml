@@ -66,6 +66,17 @@
     <string name="st3_done">Kész</string>
     <string name="st3_lock_lock">%1$s zárolása az ügynök módosításai ellen</string>
     <string name="st3_lock_unlock">%1$s feloldása, hogy az ügynök módosíthassa</string>
+    <string name="st3_updates_open">Frissítések</string>
+    <string name="st3_updates_title">Hub-készségek frissítései</string>
+    <string name="st3_updates_detail">Telepített hub-készségek, amelyek forrásában újabb változat van</string>
+    <string name="st3_updates_checking">Minden forrás ellenőrzése…</string>
+    <string name="st3_updates_none">Minden telepített hub-készség naprakész</string>
+    <string name="st3_updates_check_again">Újraellenőrzés</string>
+    <string name="st3_updates_ask">Újratelepíted ezeket a forrásukból: %1$s? Mindegyik újra átmegy a hub biztonsági vizsgálatán.</string>
+    <string name="st3_updates_ask_profile">Újratelepíted ezeket ide (%2$s): %1$s? Mindegyik újra átmegy a biztonsági vizsgálaton.</string>
+    <string name="st3_updates_confirm">Frissítés</string>
+    <string name="st3_updates_done">Hub-készségek frissítve</string>
+    <string name="st3_updates_failed">Nem sikerült frissíteni a hub-készségeket</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">%1$d naponta</item>
         <item quantity="other">%1$d naponta</item>
@@ -81,5 +92,13 @@
     <plurals name="st3_curator_archive_after">
         <item quantity="one">%1$d nap után archiválva</item>
         <item quantity="other">%1$d nap után archiválva</item>
+    </plurals>
+    <plurals name="st3_updates_count">
+        <item quantity="one">%1$d készséghez van frissítés</item>
+        <item quantity="other">%1$d készséghez van frissítés</item>
+    </plurals>
+    <plurals name="st3_updates_update_n">
+        <item quantity="one">%1$d frissítése</item>
+        <item quantity="other">%1$d frissítése</item>
     </plurals>
 </resources>

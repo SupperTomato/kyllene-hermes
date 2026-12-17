@@ -66,6 +66,17 @@
     <string name="st3_done">Terminé</string>
     <string name="st3_lock_lock">Verrouiller %1$s contre les modifications de l’agent</string>
     <string name="st3_lock_unlock">Déverrouiller %1$s pour que l’agent puisse la modifier</string>
+    <string name="st3_updates_open">Mises à jour</string>
+    <string name="st3_updates_title">Mises à jour des compétences du hub</string>
+    <string name="st3_updates_detail">Compétences du hub installées dont la source a une version plus récente</string>
+    <string name="st3_updates_checking">Vérification de chaque source…</string>
+    <string name="st3_updates_none">Toutes les compétences du hub sont à jour</string>
+    <string name="st3_updates_check_again">Vérifier à nouveau</string>
+    <string name="st3_updates_ask">Réinstaller %1$s depuis leur source ? Chacune repasse l’analyse de sécurité du hub.</string>
+    <string name="st3_updates_ask_profile">Réinstaller %1$s depuis leur source dans %2$s ? Chacune repasse l’analyse de sécurité.</string>
+    <string name="st3_updates_confirm">Mettre à jour</string>
+    <string name="st3_updates_done">Compétences du hub mises à jour</string>
+    <string name="st3_updates_failed">Impossible de mettre à jour les compétences</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">tous les %1$d jour</item>
         <item quantity="other">tous les %1$d jours</item>
@@ -81,5 +92,13 @@
     <plurals name="st3_curator_archive_after">
         <item quantity="one">archivée après %1$d jour</item>
         <item quantity="other">archivée après %1$d jours</item>
+    </plurals>
+    <plurals name="st3_updates_count">
+        <item quantity="one">%1$d compétence a une mise à jour</item>
+        <item quantity="other">%1$d compétences ont une mise à jour</item>
+    </plurals>
+    <plurals name="st3_updates_update_n">
+        <item quantity="one">Mettre à jour %1$d</item>
+        <item quantity="other">Mettre à jour %1$d</item>
     </plurals>
 </resources>
