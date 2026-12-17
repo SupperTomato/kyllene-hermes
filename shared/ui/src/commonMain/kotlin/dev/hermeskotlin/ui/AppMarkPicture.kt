@@ -16,6 +16,9 @@ import org.koin.compose.koinInject
  */
 val LocalAppMarkPicture = staticCompositionLocalOf<ByteArray?> { null }
 
+/** The store behind Settings' App mark row; null (no row) where the app isn't running, as in previews and tests. */
+val LocalAppMarkStore = staticCompositionLocalOf<AppMarkStore?> { null }
+
 /** The stored mark picture, for [LocalAppMarkPicture]. */
 @Composable
 fun rememberAppMarkPicture(store: AppMarkStore = koinInject()): ByteArray? =

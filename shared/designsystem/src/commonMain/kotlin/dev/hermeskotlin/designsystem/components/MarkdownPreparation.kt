@@ -63,18 +63,17 @@ internal suspend fun prepareMarkdown(
     PreparedMarkdown(text, content)
 }
 
-/** Settled text up to this long is prepared as it's drawn, so short replies never change height after they show. */
-internal const val IMMEDIATE_MARKDOWN_LIMIT = 2_048
 
 private val markdownPreparations = MarkdownPreparationCache()
 
 /**
- * [text] prepared by [prepare] for the renderer. Short settled text is prepared at once; a streaming or long reply
- * off the main thread, keeping what was ready of it until the new text is, and reusing a recent preparation.
+ * [text] prepared by [prepare] for the renderer. Settled text is prepared at once (or taken from a recent
+ * preparation), so a reply never changes height after it shows and a chat opens where it should; a streaming reply
+ * off the main thread, keeping what was ready of it until the new text is.
  */
 @Composable
 internal fun rememberPreparedMarkdown(text: String, streaming: Boolean, prepare: (String) -> String): String {
-    val immediate = !streaming && text.length <= IMMEDIATE_MARKDOWN_LIMIT
+    val immediate = !streaming
     val exact = remember(text, immediate) {
         markdownPreparations.cached(text) ?: if (immediate) {
             PreparedMarkdown(text, prepare(text)).also(markdownPreparations::put)

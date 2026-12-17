@@ -191,6 +191,7 @@ fun App(
         CompositionLocalProvider(
             LocalAccentPalette provides palette,
             LocalAppMarkPicture provides rememberAppMarkPicture(),
+            LocalAppMarkStore provides koinInject(),
             LocalAppSettings provides settings,
             LocalCodeWrap provides settings.wrapCode,
             LocalGlow provides settings.glow,
@@ -301,6 +302,7 @@ fun HeraldTheme(content: @Composable () -> Unit) {
         CompositionLocalProvider(
             LocalAccentPalette provides palette,
             LocalAppMarkPicture provides rememberAppMarkPicture(),
+            LocalAppMarkStore provides koinInject(),
             LocalAppSettings provides settings,
             LocalCodeWrap provides settings.wrapCode,
             LocalGlow provides settings.glow,

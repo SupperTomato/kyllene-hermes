@@ -14,6 +14,7 @@ import dev.hermeskotlin.ui.resources.port_cover_compact_detail
 import dev.hermeskotlin.core.settings.AppMarkStore
 import dev.hermeskotlin.designsystem.danger
 import dev.hermeskotlin.ui.LocalAppMarkPicture
+import dev.hermeskotlin.ui.LocalAppMarkStore
 import dev.hermeskotlin.ui.bots.rememberBotPhotoPicker
 import dev.hermeskotlin.ui.chat.AppMark
 import dev.hermeskotlin.ui.resources.common_change
@@ -21,7 +22,6 @@ import dev.hermeskotlin.ui.resources.common_choose_photo
 import dev.hermeskotlin.ui.resources.common_remove
 import dev.hermeskotlin.ui.resources.port_app_mark
 import dev.hermeskotlin.ui.resources.port_app_mark_detail
-import org.koin.compose.koinInject
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -154,8 +154,10 @@ internal fun PortAppearanceRows(settings: AppSettings, onUpdate: ((AppSettings) 
             onUpdate { it.copy(darkStyle = style.key) }
         }
     }
-    Divider()
-    PortAppMarkRow()
+    if (LocalAppMarkStore.current != null) {
+        Divider()
+        PortAppMarkRow()
+    }
     if (!isDesktop) {
         Divider()
         SwitchRow(
@@ -340,7 +342,8 @@ internal fun sameAccentColor(a: Color, b: Color): Boolean =
 
 /** The app mark on an empty chat: the summit, or a square picture of the user's own, kept on this device. */
 @Composable
-private fun PortAppMarkRow(store: AppMarkStore = koinInject()) {
+private fun PortAppMarkRow() {
+    val store: AppMarkStore = LocalAppMarkStore.current ?: return
     val picture = store.picture.collectAsStateWithLifecycle().value?.image
     var error by remember { mutableStateOf<String?>(null) }
     val pick = rememberBotPhotoPicker(onPicked = { error = null; store.set(it) }, onError = { error = it })
