@@ -12,6 +12,8 @@ import dev.hermeskotlin.core.bots.Bot
 import dev.hermeskotlin.core.connection.ConnectionState
 import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.core.gateway.GatewayUrl
+import dev.hermeskotlin.core.media.MediaApi
+import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.rooms.Room
 import dev.hermeskotlin.core.rooms.RoomEvent
 import dev.hermeskotlin.core.rooms.RoomLine
@@ -29,7 +31,6 @@ import dev.hermeskotlin.core.rooms.lastTurn
 import dev.hermeskotlin.core.rooms.roomTurn
 import dev.hermeskotlin.core.rooms.rosterOf
 import dev.hermeskotlin.core.rooms.estimateContextTokens
-import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.sessions.SessionsApi
 import dev.hermeskotlin.core.rooms.isUnread
 import dev.hermeskotlin.core.rooms.mergeRoomEvents
@@ -57,6 +58,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlin.io.encoding.Base64
+import kotlin.io.encoding.ExperimentalEncodingApi
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -148,6 +151,7 @@ class RoomsViewModel(
     private val connection: GatewayConnection,
     private val seen: RoomSeenStore,
     private val sessions: SessionsApi,
+    private val media: MediaApi,
 ) : ViewModel(), RoomActions {
 
     private val _state = MutableStateFlow(RoomsUiState())
@@ -265,6 +269,32 @@ class RoomsViewModel(
     fun dismissNotice() = _state.update { it.copy(notice = null) }
 
     override fun dismissRoomNotice() = _opened.update { it?.copy(notice = null) }
+
+    /** Pictures and files bots' lines delivered, by gateway, speaking bot and source; the newest few. */
+    private val mediaCache = LinkedHashMap<Triple<GatewayUrl, String, String>, ByteArray>()
+
+    /**
+     * A picture or file a bot's line delivered, read through that bot's [profile] on the bound gateway, as
+     * its file links are: its path is on that bot's backend. Null when it can't be had, or when the line has
+     * no bot to read it through.
+     */
+    @OptIn(ExperimentalEncodingApi::class)
+    override suspend fun loadMedia(profile: String?, source: String): ByteArray? {
+        val url = gateway.value ?: return null
+        val owner = profile?.takeIf { it.isNotBlank() } ?: return null
+        val key = Triple(url, owner, source)
+        mediaCache[key]?.let { return it }
+        val bytes = when {
+            source.startsWith("data:") -> runCatching { Base64.decode(source.substringAfter("base64,")) }.getOrNull()
+            source.startsWith("http://") || source.startsWith("https://") -> (media.remote(source) as? ApiResult.Success)?.value
+            else -> (media.download(url, source.removePrefix("file://"), owner) as? ApiResult.Success)?.value
+        } ?: return null
+        // A gateway switch while it loaded: the bytes are another gateway's file.
+        if (gateway.value != url) return null
+        if (mediaCache.size >= MAX_CACHED_MEDIA) mediaCache.remove(mediaCache.keys.first())
+        mediaCache[key] = bytes
+        return bytes
+    }
 
     /**
      * Opens [room]'s conversation: reads it from the end of its log and follows it while it's on
@@ -955,6 +985,9 @@ class RoomsViewModel(
     }
 
     private companion object {
+        /** Bots' pictures kept in memory, as many as a chat keeps. */
+        const val MAX_CACHED_MEDIA = 24
+
         /** The roster's fallback read; rooms change on other clients too, and send no event here. */
         const val REFRESH_MS = 30_000L
 
