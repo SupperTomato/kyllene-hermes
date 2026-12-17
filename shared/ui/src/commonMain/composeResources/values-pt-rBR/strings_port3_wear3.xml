@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_section">Pingente de voz</string>
+    <string name="wear3_pendant">Pingente de voz Bluetooth</string>
+    <string name="wear3_pendant_detail">Um dispositivo Omi ou Hermes Buddy como microfone e tela de respostas. Mantém uma conexão Bluetooth enquanto ligado: um pouco de bateria o dia todo. Pede Bluetooth ao ligar.</string>
+    <string name="wear3_pendant_refused">O Bluetooth não foi permitido, então o pingente continua desligado.</string>
+    <string name="wear3_pendant_picked">Pingente</string>
+    <string name="wear3_pendant_none">Nenhum escolhido ainda</string>
+    <string name="wear3_pendant_state_listening">%1$s · ouvindo</string>
+    <string name="wear3_pendant_state_battery">%1$s · conectado · bateria %2$d%</string>
+    <string name="wear3_pendant_state_connected">%1$s · conectado</string>
+    <string name="wear3_pendant_state_searching">%1$s · aguardando ficar ao alcance</string>
+    <string name="wear3_pendant_find">Procurar um pingente por perto</string>
+    <string name="wear3_pendant_scanning">Procurando por 15 segundos…</string>
+    <string name="wear3_pendant_talk">Falar pelo pingente</string>
+    <string name="wear3_pendant_send">Enviar o que foi dito</string>
+    <string name="wear3_pendant_replies">Respostas na tela dele</string>
+    <string name="wear3_pendant_replies_detail">A resposta e o que o Hermes está fazendo, num pingente com tela</string>
+    <string name="wear3_pendant_heard">Último ouvido: %1$s</string>
+    <string name="wear3_pendant_heard_phone">Transcrito neste celular.</string>
+    <string name="wear3_pendant_heard_gateway">A gravação foi para o seu gateway para ser transcrita.</string>
+    <string name="wear3_pendant_no_opus">Este celular não consegue decodificar o áudio Opus do pingente.</string>
+    <string name="wear3_pendant_no_bluetooth">O Bluetooth está desligado ou ausente neste celular.</string>
+    <string name="wear3_vision_section">Câmera no modo de voz</string>
+    <string name="wear3_vision_asked">Foto quando você pedir</string>
+    <string name="wear3_vision_asked_detail">Num chat de voz, “olha isso” ou “leia isso” envia uma foto da câmera traseira com o que você disse. Pede a câmera ao ligar.</string>
+    <string name="wear3_vision_scenes">Também cenas novas</string>
+    <string name="wear3_vision_scenes_detail">Cada fala tira um quadro, enviado só se a vista mudou. Cada turno espera cerca de um segundo pela câmera.</string>
+    <string name="wear3_vision_refused">A câmera não foi permitida, então isto continua desligado.</string>
+    <string name="wear3_vision_glasses">Os quadros vêm da câmera traseira do celular. Câmeras de óculos inteligentes precisam do SDK do fabricante, que esta versão não inclui.</string>
+    <string name="wear3_pebble_speaker">Respostas no alto-falante do Pebble</string>
+    <string name="wear3_pebble_speaker_detail">A voz da resposta toca num Pebble com alto-falante (Time 2, Pebble 2 Duo, Round 2). Pausar, Parar e Repetir ficam no menu de segurar Select.</string>
+    <string name="wear3_pebble_speech">Perguntas feitas no Pebble</string>
+    <string name="wear3_pebble_speech_detail">Auto usa o ditado do Pebble e, quando não dá, grava no relógio e transcreve neste celular com o mecanismo escolhido em Voz.</string>
+    <string name="wear3_pebble_speech_detail_gateway">Auto usa o ditado do Pebble e, quando não dá, grava no relógio. Seu mecanismo de voz é o do gateway, então a gravação vai para o seu gateway para ser transcrita.</string>
+    <string name="wear3_pebble_speech_auto">Auto</string>
+    <string name="wear3_pebble_speech_pebble">Pebble</string>
+    <string name="wear3_pebble_speech_phone">Celular</string>
+    <string name="wear3_pebble_memos">Memos de voz do Pebble</string>
+    <string name="wear3_pebble_memos_detail">Memos gravados no relógio esperam lá até o celular estar ao alcance e então chegam à caixa de notas, transcritos neste celular.</string>
+    <string name="wear3_pebble_memos_detail_gateway">Memos gravados no relógio chegam à caixa de notas. Seu mecanismo de voz é o do gateway, então esperam lá até você transcrevê-los, o que os envia ao seu gateway.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_memo_channel">Pebble 备忘</string>
+    <string name="wear3_memo_title">来自 Pebble 的备忘</string>
+    <string name="wear3_memo_written">已存入笔记收件箱，并在此手机上转写。</string>
+    <string name="wear3_memo_gateway">已存入笔记收件箱。在那里转写会发送到你的网关（你的语音引擎）。</string>
+    <string name="wear3_pendant_channel">语音挂坠</string>
+    <string name="wear3_pendant_title">语音挂坠</string>
+    <string name="wear3_pendant_searching">正在等待挂坠</string>
+    <string name="wear3_pendant_listening">正在通过挂坠聆听</string>
+    <string name="wear3_pendant_connected">已连接</string>
+    <string name="wear3_pendant_connected_battery">已连接 · 电量 %1$d%%</string>
+    <string name="wear3_pendant_talk">说话</string>
+    <string name="wear3_pendant_send">发送</string>
+</resources>

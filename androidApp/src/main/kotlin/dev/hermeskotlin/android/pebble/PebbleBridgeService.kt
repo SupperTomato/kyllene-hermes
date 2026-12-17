@@ -48,11 +48,14 @@ class PebbleBridgeService : BasePebbleListenerService() {
     private val auth: AuthApi by inject()
     private val sessions: SessionsApi by inject()
     private val profiles: ProfileStore by inject()
+    private val audio: dev.hermeskotlin.android.wear3.Wear3PebbleAudioBridge by inject()
 
     // Called on the main thread.
     override suspend fun onMessageReceived(watchappUUID: UUID, data: PebbleDictionary, watch: WatchIdentifier): ReceiveResult {
         if (watchappUUID != PebbleOutbox.APP_UUID) return ReceiveResult.Nack
         val node = PebbleOutbox.nodeOf(watch)
+        // Memos, recorded questions and the speaker's pulls (wear3); a status request is only looked at there.
+        if (audio.take(node, data)) return ReceiveResult.Ack
         // One this phone doesn't understand is still taken, so the watch doesn't send it again and again.
         val dict = data.toPebbleLink()
         val incoming = PebbleLink.decode(dict) ?: return ReceiveResult.Ack
@@ -68,7 +71,8 @@ class PebbleBridgeService : BasePebbleListenerService() {
         when (incoming) {
             is PebbleIncoming.Ask -> {
                 requests.askedFrom(node)
-                relay.ask(node, incoming.toWatchAsk())
+                // The reply's voice too, for a Pebble with a speaker and the speaker switch on (wear3).
+                relay.ask(node, incoming.toWatchAsk().copy(speak = audio.speaks(node)))
                 // Started now, while the message is being delivered: the turn may outlast the watchapp's binding.
                 notifier.startServiceNow()
             }

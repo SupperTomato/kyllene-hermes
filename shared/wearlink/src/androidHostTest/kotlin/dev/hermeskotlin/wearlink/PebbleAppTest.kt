@@ -24,7 +24,8 @@ class PebbleAppTest {
     @Test
     fun theMessageKeysAreTheOnesThePhoneUses() {
         val keys = pebble.getValue("messageKeys").jsonObject.mapValues { it.value.jsonPrimitive.int }
-        assertEquals(PebbleKeys.byName, keys)
+        // Round 3's audio keys (wear3) follow the link's own.
+        assertEquals(PebbleKeys.byName + Wear3PebbleKeys.byName, keys)
     }
 
     @Test

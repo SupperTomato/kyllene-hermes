@@ -323,6 +323,7 @@ class MainActivity : ComponentActivity() {
         if (recordingJob?.isActive == true) return
         val generation = app.link.profileReset.value
         listening.value = Listening(recording = true)
+        Wear3Haptics.of(this).signal(WatchSignal.MicOpen)
         recordingJob = lifecycleScope.launch {
             recordAsk(listening, generation, { app.link.profileReset.value }, { onLevel -> recorder.record(onLevel) }, drop = { it.delete() }) { audio ->
                 app.link.ask(null, audio, WatchRecorder.MIME_TYPE)

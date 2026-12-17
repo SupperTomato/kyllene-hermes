@@ -130,6 +130,8 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.chats3.Chats3Android(this, koin.get(), koin.get()).start()
         // Context triggers, Tasker events, shortcuts, widgets, the floating chat: all off until turned on (entry3/Entry3Android.kt).
         dev.hermeskotlin.android.entry3.startEntryAutomation3(this, koin)
+        // Wearables (wear3): the Bluetooth voice pendant's link, off unless turned on in Settings › Connected devices.
+        koin.get<dev.hermeskotlin.android.wear3.Wear3Pendants>().start()
     }
 
     /** Mirrors the assistant launch preference for synchronous cold-start reads in HeraldAssistSession. */

@@ -701,6 +701,12 @@ data class AppSettings(
     /** Triggers, share actions, shortcuts, widgets, the assistant's gestures, Tasker events (EntryAutomation3Settings.kt). */
     @PhoneOnly
     val entryAutomation3: EntryAutomation3Settings = EntryAutomation3Settings(),
+    /** Watch and wearables, round 3: the Pebble's speaker, memos and questions, the camera in voice mode (Wear3Settings.kt). */
+    @PhoneOnly
+    val wear3: Wear3Settings = Wear3Settings(),
+    /** This phone's Bluetooth voice pendant, never in a backup (Wear3Settings.kt). */
+    @DeviceLocal
+    val wear3Device: Wear3DeviceSettings = Wear3DeviceSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

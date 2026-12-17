@@ -32,6 +32,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import org.koin.android.ext.android.get
 import org.koin.android.ext.android.inject
 
 /**
@@ -48,11 +49,14 @@ class WearBridgeService : WearableListenerService() {
     private val notifier: ChatNotifier by inject()
     private val ringer: WatchRinger by inject()
     private val pebbleRequests: PebbleRequests by inject()
+    // The watch as the phone microphone's push-to-talk remote (wear3).
+    private val ptt by lazy { Wear3WatchPtt(get<dev.hermeskotlin.core.wear.WatchOutbox>(wearOsOutbox), get(), get(), scope) }
 
     override fun onMessageReceived(event: MessageEvent) {
         val node = event.sourceNodeId
         ringer.heardFrom(node)
         when (event.path) {
+            dev.hermeskotlin.wearlink.Wear3PttPaths.START, dev.hermeskotlin.wearlink.Wear3PttPaths.STOP -> ptt.onMessage(node, event.path, event.data)
             WearPaths.ASK, WearPaths.BOT_ASK -> WearJson.decode<WatchAsk>(event.data)?.let {
                 if (event.path == WearPaths.BOT_ASK && it.botProfile.isNullOrBlank()) return
                 pebbleRequests.askedFrom(node)

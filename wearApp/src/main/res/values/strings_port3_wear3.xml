@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_phone_mic">Phone mic remote</string>
+    <string name="wear3_phone_mic_detail">Talk through the phone’s mic</string>
+    <string name="wear3_ptt_hold">Hold: phone mic</string>
+    <string name="wear3_ptt_release">Let go to send</string>
+    <string name="wear3_ptt_recording">The phone is listening</string>
+    <string name="wear3_ptt_starting">Starting voice on the phone</string>
+    <string name="wear3_ptt_sending">Sent from the phone</string>
+    <string name="wear3_ptt_no_voice_chat">Open a voice chat on the phone first</string>
+    <string name="wear3_ptt_busy">The phone’s voice is busy</string>
+    <string name="wear3_ptt_no_answer">No answer. Update Kyllene on the phone.</string>
+    <string name="wear3_haptics">Haptics</string>
+    <string name="wear3_haptics_detail">A buzz for each event</string>
+    <string name="wear3_strong_haptics">Strong haptics</string>
+    <string name="wear3_strong_haptics_detail">Buzz at full strength</string>
+</resources>

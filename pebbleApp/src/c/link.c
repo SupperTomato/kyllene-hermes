@@ -1,4 +1,5 @@
 #include "link.h"
+#include "audio3.h"
 
 // PebbleLink.WATCH_INBOX_BYTES: every message the phone sends fits.
 #define INBOX_SIZE 2048
@@ -103,7 +104,8 @@ static void prv_on_ring(DictionaryIterator *in) {
 }
 
 static void prv_inbox_received(DictionaryIterator *in, void *context) {
-  switch (prv_int(dict_find(in, MESSAGE_KEY_TYPE))) {
+  const int type = prv_int(dict_find(in, MESSAGE_KEY_TYPE));
+  switch (type) {
     case TYPE_REPLY: prv_on_reply(in); break;
     case TYPE_STATUS: prv_on_status(in); break;
     case TYPE_CHAT_ITEM: prv_on_chat_item(in); break;
@@ -125,7 +127,10 @@ static void prv_inbox_received(DictionaryIterator *in, void *context) {
       if (id && s_handlers.on_request_end) s_handlers.on_request_end(id, prv_text(in, MESSAGE_KEY_ERROR));
       break;
     }
-    default: break;
+    default:
+      // Memo acks and the reply's voice (wear3, audio3.c).
+      if (type >= 72 && type <= 74 && s_handlers.on_audio) s_handlers.on_audio(in, type);
+      break;
   }
 }
 
@@ -190,6 +195,8 @@ bool link_status_request(const char *accent_rev, const char *prompts_rev) {
   if (!prv_begin(&out, LINK_STATUS_REQ)) return false;
   if (accent_rev && accent_rev[0]) dict_write_cstring(out, MESSAGE_KEY_ACCENT_REV, accent_rev);
   if (prompts_rev && prompts_rev[0]) dict_write_cstring(out, MESSAGE_KEY_PROMPTS_REV, prompts_rev);
+  // What this watch can record and play (wear3): the phone offers memos and the speaker only then.
+  dict_write_int32(out, MESSAGE_KEY_ABILITIES, audio3_abilities());
   return prv_send();
 }
 

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_phone_mic">Controle do microfone do celular</string>
+    <string name="wear3_phone_mic_detail">Fale pelo microfone do celular</string>
+    <string name="wear3_ptt_hold">Segure: microfone do celular</string>
+    <string name="wear3_ptt_release">Solte para enviar</string>
+    <string name="wear3_ptt_recording">O celular está ouvindo</string>
+    <string name="wear3_ptt_starting">Iniciando a voz no celular</string>
+    <string name="wear3_ptt_sending">Enviado pelo celular</string>
+    <string name="wear3_ptt_no_voice_chat">Abra primeiro um chat de voz no celular</string>
+    <string name="wear3_ptt_busy">A voz do celular está ocupada</string>
+    <string name="wear3_ptt_no_answer">Sem resposta. Atualize o Kyllene no celular.</string>
+    <string name="wear3_haptics">Vibração</string>
+    <string name="wear3_haptics_detail">Uma vibração por evento</string>
+    <string name="wear3_strong_haptics">Vibração forte</string>
+    <string name="wear3_strong_haptics_detail">Vibrar com força total</string>
+</resources>

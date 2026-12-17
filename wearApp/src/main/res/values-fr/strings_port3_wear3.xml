@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_phone_mic">Télécommande du micro du téléphone</string>
+    <string name="wear3_phone_mic_detail">Parler via le micro du téléphone</string>
+    <string name="wear3_ptt_hold">Maintenir : micro du téléphone</string>
+    <string name="wear3_ptt_release">Relâcher pour envoyer</string>
+    <string name="wear3_ptt_recording">Le téléphone écoute</string>
+    <string name="wear3_ptt_starting">Démarrage de la voix sur le téléphone</string>
+    <string name="wear3_ptt_sending">Envoyé depuis le téléphone</string>
+    <string name="wear3_ptt_no_voice_chat">Ouvrez d’abord un chat vocal sur le téléphone</string>
+    <string name="wear3_ptt_busy">La voix du téléphone est occupée</string>
+    <string name="wear3_ptt_no_answer">Pas de réponse. Mettez Kyllene à jour sur le téléphone.</string>
+    <string name="wear3_haptics">Vibrations</string>
+    <string name="wear3_haptics_detail">Une vibration par événement</string>
+    <string name="wear3_strong_haptics">Vibrations fortes</string>
+    <string name="wear3_strong_haptics_detail">Vibrer à pleine puissance</string>
+</resources>

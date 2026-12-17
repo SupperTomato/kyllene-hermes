@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_memo_channel">Pebble-Notizen</string>
+    <string name="wear3_memo_title">Eine Notiz vom Pebble</string>
+    <string name="wear3_memo_written">Im Notizeingang, auf diesem Handy aufgeschrieben.</string>
+    <string name="wear3_memo_gateway">Im Notizeingang. Dort aufschreiben schickt sie an dein Gateway, deine Sprach-Engine.</string>
+    <string name="wear3_pendant_channel">Sprach-Anhänger</string>
+    <string name="wear3_pendant_title">Sprach-Anhänger</string>
+    <string name="wear3_pendant_searching">Wartet auf den Anhänger</string>
+    <string name="wear3_pendant_listening">Hört über den Anhänger zu</string>
+    <string name="wear3_pendant_connected">Verbunden</string>
+    <string name="wear3_pendant_connected_battery">Verbunden · Akku %1$d%%</string>
+    <string name="wear3_pendant_talk">Sprechen</string>
+    <string name="wear3_pendant_send">Senden</string>
+</resources>

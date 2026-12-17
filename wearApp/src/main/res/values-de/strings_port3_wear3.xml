@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_phone_mic">Handy-Mikro fernbedienen</string>
+    <string name="wear3_phone_mic_detail">Über das Mikro des Handys sprechen</string>
+    <string name="wear3_ptt_hold">Halten: Handy-Mikro</string>
+    <string name="wear3_ptt_release">Loslassen zum Senden</string>
+    <string name="wear3_ptt_recording">Das Handy hört zu</string>
+    <string name="wear3_ptt_starting">Sprache startet auf dem Handy</string>
+    <string name="wear3_ptt_sending">Vom Handy gesendet</string>
+    <string name="wear3_ptt_no_voice_chat">Öffne zuerst einen Sprachchat auf dem Handy</string>
+    <string name="wear3_ptt_busy">Die Sprache des Handys ist belegt</string>
+    <string name="wear3_ptt_no_answer">Keine Antwort. Aktualisiere Kyllene auf dem Handy.</string>
+    <string name="wear3_haptics">Vibration</string>
+    <string name="wear3_haptics_detail">Ein Summen pro Ereignis</string>
+    <string name="wear3_strong_haptics">Starke Vibration</string>
+    <string name="wear3_strong_haptics_detail">Mit voller Stärke vibrieren</string>
+</resources>

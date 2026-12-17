@@ -810,6 +810,8 @@ class WatchLink(
                     }
                 }
                 WearPaths.RING_END -> WearJson.decode<RingEnd>(data)?.let { rings.stop(it.requestId) }
+                // Round 3's own messages (the phone mic remote's answers), for their screens.
+                dev.hermeskotlin.wearlink.Wear3PttPaths.STATE -> wear3Messages.tryEmit(path to data)
                 WearPaths.STATUS -> WearJson.decode<PhoneStatus>(data)?.let { status ->
                     if (status.accent?.let(store::setAccent) == true) TileService.getUpdater(context).requestUpdate(AskTileService::class.java)
                     val pending = statusRequest
@@ -888,6 +890,12 @@ class WatchLink(
             if (now == null || now.askId != askId || !now.running) now else now.copy(update = now.update.copy(phase = ReplyPhase.Failed, error = message, activity = null))
         }
     }
+
+    /** Round 3's messages from the phone ([dev.hermeskotlin.wearlink.Wear3PttPaths.STATE]), path and data. */
+    val wear3Messages = kotlinx.coroutines.flow.MutableSharedFlow<Pair<String, ByteArray>>(extraBufferCapacity = 16)
+
+    /** Sends one of round 3's messages to Kyllene on the phone; null when it went, else what to tell the person. */
+    suspend fun sendWear3(path: String, data: ByteArray): String? = send(path, data)
 
     /** Sends a message to Herald on the phone; null when it went, else what to tell the person. */
     private suspend fun send(path: String, data: ByteArray, current: () -> Boolean = { true }): String? = reach(path, { data }, current) { node ->

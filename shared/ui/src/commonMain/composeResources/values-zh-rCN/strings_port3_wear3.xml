@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_section">语音挂坠</string>
+    <string name="wear3_pendant">蓝牙语音挂坠</string>
+    <string name="wear3_pendant_detail">将 Omi 或 Hermes Buddy 设备用作麦克风和回复屏幕。开启时保持蓝牙连接：全天会消耗少量电量。开启时会请求蓝牙权限。</string>
+    <string name="wear3_pendant_refused">未允许蓝牙，因此挂坠保持关闭。</string>
+    <string name="wear3_pendant_picked">挂坠</string>
+    <string name="wear3_pendant_none">尚未选择</string>
+    <string name="wear3_pendant_state_listening">%1$s · 正在聆听</string>
+    <string name="wear3_pendant_state_battery">%1$s · 已连接 · 电量 %2$d%</string>
+    <string name="wear3_pendant_state_connected">%1$s · 已连接</string>
+    <string name="wear3_pendant_state_searching">%1$s · 等待进入范围</string>
+    <string name="wear3_pendant_find">查找附近的挂坠</string>
+    <string name="wear3_pendant_scanning">正在查找 15 秒…</string>
+    <string name="wear3_pendant_talk">通过挂坠说话</string>
+    <string name="wear3_pendant_send">发送所说内容</string>
+    <string name="wear3_pendant_replies">在其屏幕上显示回复</string>
+    <string name="wear3_pendant_replies_detail">在带屏幕的挂坠上显示回复和 Hermes 的状态</string>
+    <string name="wear3_pendant_heard">最近听到：%1$s</string>
+    <string name="wear3_pendant_heard_phone">已在此手机上转写。</string>
+    <string name="wear3_pendant_heard_gateway">录音已发送到你的网关进行转写。</string>
+    <string name="wear3_pendant_no_opus">此手机无法解码挂坠的 Opus 音频。</string>
+    <string name="wear3_pendant_no_bluetooth">此手机的蓝牙已关闭或不可用。</string>
+    <string name="wear3_vision_section">语音模式中的相机</string>
+    <string name="wear3_vision_asked">按需拍照</string>
+    <string name="wear3_vision_asked_detail">在语音聊天中，说“看看这个”或“读一下”会随你的话发送一张后置摄像头照片。开启时会请求相机权限。</string>
+    <string name="wear3_vision_scenes">新场景也发送</string>
+    <string name="wear3_vision_scenes_detail">每句话都会拍一帧，只有画面变化时才发送。每轮会等待相机约一秒。</string>
+    <string name="wear3_vision_refused">未允许相机，因此保持关闭。</string>
+    <string name="wear3_vision_glasses">画面来自手机后置摄像头。智能眼镜的相机需要厂商 SDK，此版本未包含。</string>
+    <string name="wear3_pebble_speaker">在 Pebble 扬声器上播放回复</string>
+    <string name="wear3_pebble_speaker_detail">回复语音会在带扬声器的 Pebble（Time 2、Pebble 2 Duo、Round 2）上播放。暂停、停止和重播在长按 Select 菜单中。</string>
+    <string name="wear3_pebble_speech">在 Pebble 上提问</string>
+    <string name="wear3_pebble_speech_detail">自动：使用 Pebble 听写；不可用时在手表上录音，并用语音设置中选择的引擎在此手机上转写。</string>
+    <string name="wear3_pebble_speech_detail_gateway">自动：使用 Pebble 听写；不可用时在手表上录音。你的语音引擎是网关的，因此录音会发送到你的网关进行转写。</string>
+    <string name="wear3_pebble_speech_auto">自动</string>
+    <string name="wear3_pebble_speech_pebble">Pebble</string>
+    <string name="wear3_pebble_speech_phone">手机</string>
+    <string name="wear3_pebble_memos">来自 Pebble 的语音备忘</string>
+    <string name="wear3_pebble_memos_detail">手表上录制的备忘会留在手表上，直到手机可连接，然后进入笔记收件箱，并在此手机上转写。</string>
+    <string name="wear3_pebble_memos_detail_gateway">手表上录制的备忘会进入笔记收件箱。你的语音引擎是网关的，因此它们会在那里等你转写，转写时会发送到你的网关。</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_section">Voice pendant</string>
+    <string name="wear3_pendant">Bluetooth voice pendant</string>
+    <string name="wear3_pendant_detail">An Omi or Hermes Buddy device as a microphone and reply screen. Keeps a Bluetooth link while on: a little battery all day. Asks for Bluetooth when turned on.</string>
+    <string name="wear3_pendant_refused">Bluetooth wasn’t allowed, so the pendant stays off.</string>
+    <string name="wear3_pendant_picked">Pendant</string>
+    <string name="wear3_pendant_none">None picked yet</string>
+    <string name="wear3_pendant_state_listening">%1$s · listening</string>
+    <string name="wear3_pendant_state_battery">%1$s · connected · battery %2$d%</string>
+    <string name="wear3_pendant_state_connected">%1$s · connected</string>
+    <string name="wear3_pendant_state_searching">%1$s · waiting for it to come in range</string>
+    <string name="wear3_pendant_find">Find a pendant nearby</string>
+    <string name="wear3_pendant_scanning">Looking for 15 seconds…</string>
+    <string name="wear3_pendant_talk">Talk through the pendant</string>
+    <string name="wear3_pendant_send">Send what was said</string>
+    <string name="wear3_pendant_replies">Replies on its screen</string>
+    <string name="wear3_pendant_replies_detail">The reply and what Hermes is doing, on a pendant with a screen</string>
+    <string name="wear3_pendant_heard">Last heard: %1$s</string>
+    <string name="wear3_pendant_heard_phone">Written down on this phone.</string>
+    <string name="wear3_pendant_heard_gateway">The recording went to your gateway to be written down.</string>
+    <string name="wear3_pendant_no_opus">This phone can’t decode the pendant’s Opus audio.</string>
+    <string name="wear3_pendant_no_bluetooth">Bluetooth is off or missing on this phone.</string>
+    <string name="wear3_vision_section">Camera in voice mode</string>
+    <string name="wear3_vision_asked">Photo when you ask</string>
+    <string name="wear3_vision_asked_detail">In a voice chat, “look at this” or “read this” sends a photo from the back camera with what you said. Asks for the camera when turned on.</string>
+    <string name="wear3_vision_scenes">New scenes too</string>
+    <string name="wear3_vision_scenes_detail">Each thing said takes a frame, sent only when the view changed since the last one. Each turn waits about a second for the camera.</string>
+    <string name="wear3_vision_refused">The camera wasn’t allowed, so this stays off.</string>
+    <string name="wear3_vision_glasses">Frames come from the phone’s back camera. Smart-glasses cameras need their maker’s SDK, which this build doesn’t include.</string>
+    <string name="wear3_pebble_speaker">Replies on the Pebble’s speaker</string>
+    <string name="wear3_pebble_speaker_detail">The reply’s own voice plays on a Pebble with a speaker (Time 2, Pebble 2 Duo, Round 2). Pause, Stop and Replay are in the hold-Select menu.</string>
+    <string name="wear3_pebble_speech">Questions asked on the Pebble</string>
+    <string name="wear3_pebble_speech_detail">Auto uses Pebble’s dictation and, when that can’t be had, records on the watch and writes it down on this phone with the engine picked in Voice.</string>
+    <string name="wear3_pebble_speech_detail_gateway">Auto uses Pebble’s dictation and, when that can’t be had, records on the watch. Your speech engine is the gateway’s, so the recording goes to your gateway to be written down.</string>
+    <string name="wear3_pebble_speech_auto">Auto</string>
+    <string name="wear3_pebble_speech_pebble">Pebble</string>
+    <string name="wear3_pebble_speech_phone">Phone</string>
+    <string name="wear3_pebble_memos">Voice memos from the Pebble</string>
+    <string name="wear3_pebble_memos_detail">Memos recorded on the watch wait there until the phone is in reach, then land in the notes inbox, written down on this phone.</string>
+    <string name="wear3_pebble_memos_detail_gateway">Memos recorded on the watch land in the notes inbox. Your speech engine is the gateway’s, so they wait there until you write them down, which sends them to your gateway.</string>
+</resources>

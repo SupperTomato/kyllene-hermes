@@ -89,6 +89,8 @@ internal fun ConnectedDevicesView(settings: AppSettings, onUpdate: ((AppSettings
                             onCheckedChange = { on -> onUpdate { it.copy(pebbleAnswers = on) } },
                             icon = Lucide.ShieldAlert,
                         )
+                        // Round 3 (wear3): the Pebble's speaker, recorded questions and memos.
+                        Wear3PebbleRows(settings, onUpdate)
                     }
                 }
                 if (settings.pebble) {
@@ -110,6 +112,9 @@ internal fun ConnectedDevicesView(settings: AppSettings, onUpdate: ((AppSettings
                         modifier = Modifier.padding(14.dp),
                     )
                 }
+                // Round 3's wearables (wear3): the Bluetooth voice pendant.
+                Wear3PendantSection(settings, onUpdate)
+                Wear3VisionSection(settings, onUpdate)
             }
         }
     }

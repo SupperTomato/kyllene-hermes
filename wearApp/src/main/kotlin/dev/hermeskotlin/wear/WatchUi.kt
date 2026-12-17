@@ -306,6 +306,7 @@ private fun TalkScreen(
     ) + chat.contextPercent?.let { stringResource(R.string.wear_context_full, it) }.orEmpty()
     val chatTitle = chat.title ?: stringResource(if (chat.id == null) R.string.wear_new_chat else R.string.wear_chat)
     val captionLine = (if (call != null) callCaption(call) else caption(mood, current, mic, phone))?.text()
+    val phoneMic = wear3PhoneMicOn()
     val content: @Composable (PaddingValues) -> Unit = { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding, modifier = Modifier.fillMaxSize()) {
             item {
@@ -328,6 +329,8 @@ private fun TalkScreen(
             }
             item { ChatTitle(chatTitle, onChats) }
             item { Caption(captionLine, mood) }
+            // The watch as the phone microphone's push-to-talk remote (wear3), when it's on in Settings.
+            if (phoneMic && !mic.recording) item { Wear3PhoneMic(link) }
             val micError = mic.error
             if (micError != null) item { Notice(micError.text(), onClick = onDismissListeningError) }
             if (call == null && current != null && !mic.recording) {
@@ -886,6 +889,23 @@ private fun SettingsScreen(link: WatchLink, store: WatchStore) {
                 val motion = remember(context) { WatchMotionPrefs.of(context) }
                 val raise by motion.raise.collectAsState()
                 VoiceSwitch(stringResource(R.string.wl3_watch_raise), stringResource(R.string.wl3_watch_raise_detail), raise, motion::setRaise)
+            }
+            // Round 3 (wear3): the phone mic remote.
+            item {
+                val wear3 = remember(context) { Wear3WatchPrefs.of(context) }
+                val phoneMic by wear3.phoneMic.collectAsState()
+                VoiceSwitch(stringResource(R.string.wear3_phone_mic), stringResource(R.string.wear3_phone_mic_detail), phoneMic, wear3::setPhoneMic)
+            }
+            item {
+                val wear3 = remember(context) { Wear3WatchPrefs.of(context) }
+                val haptics by wear3.haptics.collectAsState()
+                VoiceSwitch(stringResource(R.string.wear3_haptics), stringResource(R.string.wear3_haptics_detail), haptics, wear3::setHaptics)
+            }
+            item {
+                val wear3 = remember(context) { Wear3WatchPrefs.of(context) }
+                val haptics by wear3.haptics.collectAsState()
+                val strong by wear3.strongHaptics.collectAsState()
+                if (haptics) VoiceSwitch(stringResource(R.string.wear3_strong_haptics), stringResource(R.string.wear3_strong_haptics_detail), strong, wear3::setStrongHaptics)
             }
             // Not a switch: the system's picker decides it, and it can be taken away there too.
             if (canBeAssistant && assistantRequest != null) {

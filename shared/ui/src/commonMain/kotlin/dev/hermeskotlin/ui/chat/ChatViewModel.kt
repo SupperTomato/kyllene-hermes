@@ -1280,6 +1280,10 @@ class ChatViewModel(
             return taken
         }
 
+        // None taken by hand: one from the camera when the words ask for it (wear3, off unless turned on).
+        override suspend fun forWords(transcript: String): List<OutgoingAttachment> =
+            take().ifEmpty { dev.hermeskotlin.ui.voice.Wear3Vision.photoFor(transcript) }
+
         override fun restore(photos: List<OutgoingAttachment>) {
             if (photos.isEmpty()) return
             _attachments.update { tray -> photos.filterNot { p -> tray.any { it.id == p.id } } + tray }
