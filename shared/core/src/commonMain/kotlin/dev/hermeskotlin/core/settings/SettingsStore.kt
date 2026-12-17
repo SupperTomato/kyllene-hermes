@@ -686,6 +686,9 @@ data class AppSettings(
     /** Hands-free listening, round 3: neural end of speech, Voice Match, the wake phrase's extras, look and shake to talk. */
     @PhoneOnly
     val wakeListening3: WakeListening3Settings = WakeListening3Settings(),
+    /** Triggers, share actions, shortcuts, widgets, the assistant's gestures, Tasker events (EntryAutomation3Settings.kt). */
+    @PhoneOnly
+    val entryAutomation3: EntryAutomation3Settings = EntryAutomation3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

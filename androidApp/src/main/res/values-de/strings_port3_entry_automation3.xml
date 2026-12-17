@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3, entry points and automation (generated from one table). -->
+<resources>
+    <string name="ea3_channel_triggers">Auslöser</string>
+    <string name="ea3_note_charging">Tagesabschluss</string>
+    <string name="ea3_note_car">Im Auto</string>
+    <string name="ea3_note_meeting">Nach dem Termin</string>
+    <string name="ea3_note_hidden">Hermes hat geantwortet.</string>
+    <string name="ea3_note_failed">Nicht beantwortet: %1$s</string>
+    <string name="ea3_note_car_connected">Auto verbunden</string>
+    <string name="ea3_note_car_tap">Tippen, um freihändig mit Hermes zu sprechen.</string>
+    <string name="ea3_note_car_start">Sprachchat starten</string>
+    <string name="ea3_settings_question_title">Hermes möchte eine Einstellung ändern</string>
+    <string name="ea3_settings_question">%1$s: %2$s → %3$s</string>
+    <string name="ea3_shortcut_remind">Erinnere mich…</string>
+    <string name="ea3_shortcut_watch">Beobachte…</string>
+    <string name="ea3_bot_needs_you">braucht dich</string>
+    <string name="ea3_bot_working">arbeitet</string>
+    <string name="ea3_bot_idle">ruht</string>
+    <string name="ea3_bot_as_of">Stand %1$s</string>
+    <string name="ea3_bot_empty">Öffne Kyllene einmal, um deine Bots anzuzeigen.</string>
+    <string name="ea3_bot_widget_label">Bot-Status</string>
+    <string name="ea3_bot_widget_description">Deine Bots: wer dich braucht, wer arbeitet.</string>
+    <string name="ea3_widget_camera_label">Kamera</string>
+    <string name="ea3_widget_photos_label">Fotos</string>
+    <string name="ea3_floating_head">Kyllene-Chat</string>
+    <string name="ea3_reader_label">Kyllene Assistent-Bildschirmleser</string>
+    <string name="ea3_reader_description">Liest den Bildschirm einmal, nur wenn du Kyllene als Assistenten aufrufst und Android ihm keinen Bildschirm gibt. Reagiert auf keine Ereignisse, überspringt Passwortfelder und speichert nichts.</string>
+    <string name="ea3_tasker_event_label">Kyllene-Ereignis</string>
+    <string name="ea3_pip_label">Chat im Bild im Bild</string>
+</resources>
