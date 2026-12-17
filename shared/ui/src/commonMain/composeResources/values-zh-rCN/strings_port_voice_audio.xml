@@ -24,4 +24,6 @@
     <string name="port_voice_input_talk_detail">一次一个请求：从点按开始录音直到发送，不会因停顿或时间限制而中断。读完回复后在“就绪”状态等待下一次点按，并释放音频。</string>
     <string name="port_voice_live_calls">实时通话</string>
     <string name="port_voice_live_calls_detail">当配置文件选择 GPT-Live 时，语音按钮会发起实时通话。关闭后始终使用上方的语音聊天。来电保持配置文件的语音。</string>
+    <string name="port_voice_background_button">后台使用耳机按键</string>
+    <string name="port_voice_background_button_detail">Herald 不在前台或手机锁屏时，按键说话或 Talk 仍等待耳机或车载按键。关闭后会结束，按键恢复控制音乐。</string>
 </resources>

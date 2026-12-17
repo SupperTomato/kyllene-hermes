@@ -24,4 +24,6 @@
     <string name="port_voice_input_talk_detail">Una petición cada vez: se graba desde el toque hasta Enviar, sin que una pausa o un límite de tiempo la corte. Se lee su respuesta y luego espera en Listo, sin ocupar el audio, el siguiente toque.</string>
     <string name="port_voice_live_calls">Llamadas en directo</string>
     <string name="port_voice_live_calls_detail">Cuando el perfil elige GPT-Live, el botón de voz abre una llamada en directo. Desactivado, siempre usa el chat de voz de arriba. Las llamadas entrantes mantienen la voz del perfil.</string>
+    <string name="port_voice_background_button">Botón de auriculares en segundo plano</string>
+    <string name="port_voice_background_button_detail">Pulsar para hablar o Talk sigue esperando el botón de tus auriculares o del coche con Herald fuera de la vista o el teléfono bloqueado. Desactivado, termina y el botón vuelve a la música.</string>
 </resources>

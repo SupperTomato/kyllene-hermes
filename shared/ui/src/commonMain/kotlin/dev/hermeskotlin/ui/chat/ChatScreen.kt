@@ -350,6 +350,7 @@ import dev.hermeskotlin.ui.voice.VoicePhase
 import dev.hermeskotlin.ui.voice.VoiceScreen
 import dev.hermeskotlin.ui.voice.briefError
 import dev.hermeskotlin.ui.voice.voiceKeepsScreenOn
+import dev.hermeskotlin.ui.voice.VoiceButtonBinding
 import dev.hermeskotlin.core.voice.readAloudText
 import dev.hermeskotlin.core.voice.speakableText
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -547,6 +548,8 @@ fun ChatScreen(
             viewModel.startVoiceChat(ringback)
         }
     }
+    // The earphones' and the car's buttons start this chat's voice, talk, send or end it (VoiceButton).
+    VoiceButtonBinding(viewModel.voice) { if (hasSpeechPlayback) startVoiceChat(false) }
     val toggleDictation = {
         microphone.withMicrophone(onDenied = { notice = dictationNeedsMic }) {
             viewModel.toggleDictation()
@@ -562,6 +565,7 @@ fun ChatScreen(
         viewModel.markLooked()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        viewModel.voice.onForeground()
         viewModel.onScreen(true)
         // The way back in sight is the only moment a chat that missed live events asks again: a socket that
         // never reported a drop leaves the connection Connected, so no attach catches up on its own.

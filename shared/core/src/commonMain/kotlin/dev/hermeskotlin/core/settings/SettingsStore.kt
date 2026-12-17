@@ -288,6 +288,12 @@ data class AppSettings(
      * chat (listen, send, read aloud) in [voiceInputMode]. Calls that ring keep the profile's voice.
      */
     val voiceLiveCalls: Boolean = true,
+    /**
+     * Push to talk or Talk waiting for a press keeps going with Herald out of sight, so the earphones' or the car's
+     * button still records with the phone locked or in a pocket. Off, it ends there and the button goes back to music.
+     */
+    @PhoneOnly
+    val voiceBackgroundButton: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

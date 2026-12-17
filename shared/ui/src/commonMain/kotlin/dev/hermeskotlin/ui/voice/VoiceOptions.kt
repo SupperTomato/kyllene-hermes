@@ -35,6 +35,11 @@ data class VoiceOptions(
     val inputMode: VoiceInputMode = VoiceInputMode.Automatic,
     /** A profile that picked GPT-Live gets a live call; off, the chained chat, whatever it picked. */
     val liveCalls: Boolean = true,
+    /**
+     * Push to talk or Talk waiting for a press keeps going with Herald out of sight, holding the earphones' button and
+     * the microphone service, so a press still records with the phone in a pocket or locked. Off, it ends there.
+     */
+    val backgroundButton: Boolean = false,
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
@@ -45,6 +50,7 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     // A call that rings has no button to press, and keeps the voice the profile picked.
     inputMode = if (phone) settings.voiceInputMode else VoiceInputMode.Automatic,
     liveCalls = !phone || settings.voiceLiveCalls,
+    backgroundButton = settings.voiceBackgroundButton,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */

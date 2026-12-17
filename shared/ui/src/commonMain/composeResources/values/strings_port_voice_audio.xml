@@ -25,4 +25,6 @@
     <string name="port_voice_input_talk_detail">One request at a time: recorded from the tap until Send, with no pause or time limit cutting it off. Its reply is read, then it waits at Ready, audio let go, for the next tap.</string>
     <string name="port_voice_live_calls">Live calls</string>
     <string name="port_voice_live_calls_detail">When the profile picks GPT-Live, the voice button opens a live call. Off, it always uses the voice chat above. Calls that ring keep the profile’s voice.</string>
+    <string name="port_voice_background_button">Earphone button in the background</string>
+    <string name="port_voice_background_button_detail">Push to talk or Talk keeps waiting for your earphones’ or car’s button when Herald is out of sight or the phone is locked. Off, it ends and the button goes back to music.</string>
 </resources>

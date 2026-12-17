@@ -182,6 +182,8 @@ class VoiceController(
     private val talkGate = VoiceTalkGate()
     /** Talk's request under way, from its press to its reply read; End drops it ([end]). */
     private var talkRequest: Job? = null
+    /** Herald is out of sight now (unlike [away], which stays set until the next chat). */
+    private var outOfSight = false
     /** Talk lets the chained chat's audio go while it waits at Ready, and takes it again on the press. */
     private var talkRoute: Pair<() -> Unit, () -> Unit>? = null
 
@@ -427,9 +429,18 @@ class VoiceController(
      */
     fun onBackground() {
         away = true
+        outOfSight = true
         cancelDictation()
         if (!readingHeld) stopReading()
         if (!held) stopChat()
+        // Push to talk or Talk waiting for a press goes with Herald, so the buttons go back to music, unless it's to keep
+        // them out of sight (Settings › Voice › Earphone button in the background).
+        else if (_chat.value.waitingToTalk && !options.backgroundButton) stopChat()
+    }
+
+    /** Herald is in sight again. */
+    fun onForeground() {
+        outOfSight = false
     }
 
     /**
@@ -551,6 +562,8 @@ class VoiceController(
     private suspend fun awaitTalk() {
         val letGo = _chat.value.inputMode == VoiceInputMode.Talk
         talkGate.awaitPress {
+            // Out of sight, waiting stays only to keep the earphones' button (Settings › Voice).
+            if (outOfSight && !options.backgroundButton) stopChat()
             if (letGo) talkRoute?.first?.invoke()
             _chat.update { it.copy(phase = VoicePhase.Listening, waitingToTalk = true, talking = false, level = 0f, hearing = false, working = null, bargeIn = false) }
         }

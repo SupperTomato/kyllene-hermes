@@ -71,6 +71,15 @@ internal fun ColumnScope.VoiceAudioSettings(settings: AppSettings, onUpdate: ((A
         onCheckedChange = { on -> onUpdate { it.copy(voiceShortReplies = on) } },
     )
     if (!isDesktop) {
+        if (settings.voiceInputMode != VoiceInputMode.Automatic) {
+            Divider()
+            SwitchRow(
+                title = stringResource(Res.string.port_voice_background_button),
+                detail = stringResource(Res.string.port_voice_background_button_detail),
+                checked = settings.voiceBackgroundButton,
+                onCheckedChange = { on -> onUpdate { it.copy(voiceBackgroundButton = on) } },
+            )
+        }
         Divider()
         SwitchRow(
             title = stringResource(Res.string.port_voice_device_speech),

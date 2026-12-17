@@ -24,4 +24,6 @@
     <string name="port_voice_input_talk_detail">Um pedido por vez: gravado do toque até Enviar, sem pausa ou limite de tempo cortando. A resposta é lida e então fica em Pronto, liberando o áudio, até o próximo toque.</string>
     <string name="port_voice_live_calls">Chamadas ao vivo</string>
     <string name="port_voice_live_calls_detail">Quando o perfil escolhe GPT-Live, o botão de voz abre uma chamada ao vivo. Desligado, usa sempre o chat de voz acima. Chamadas que tocam mantêm a voz do perfil.</string>
+    <string name="port_voice_background_button">Botão dos fones em segundo plano</string>
+    <string name="port_voice_background_button_detail">Apertar para falar ou Talk continua esperando o botão dos fones ou do carro com o Herald fora da tela ou o celular bloqueado. Desligado, termina e o botão volta para a música.</string>
 </resources>

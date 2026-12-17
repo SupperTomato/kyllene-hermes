@@ -24,4 +24,6 @@
     <string name="port_voice_input_talk_detail">Egyszerre egy kérés: a koppintástól a Küldésig rögzíti, szünet vagy időkorlát nem vágja el. A választ felolvassa, majd Kész állapotban, a hangot elengedve várja a következő koppintást.</string>
     <string name="port_voice_live_calls">Élő hívások</string>
     <string name="port_voice_live_calls_detail">Ha a profil GPT-Live-ot választ, a hang gomb élő hívást nyit. Kikapcsolva mindig a fenti hangcsevegést használja. A csörgő hívások a profil hangját tartják meg.</string>
+    <string name="port_voice_background_button">Fülhallgató gombja a háttérben</string>
+    <string name="port_voice_background_button_detail">A Nyomd és beszélj vagy a Talk akkor is várja a fülhallgató vagy az autó gombját, ha a Herald nincs előtérben vagy a telefon zárolva van. Kikapcsolva leáll, és a gomb újra a zenét vezérli.</string>
 </resources>

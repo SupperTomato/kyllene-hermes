@@ -8,6 +8,9 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.KeyEvent
+import dev.hermeskotlin.android.voice.VoiceMediaSession
+import dev.hermeskotlin.android.voice.voiceKeyEvent
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -84,6 +87,9 @@ class HeraldActivity : FragmentActivity() {
     /** Between onResume and onPause: what the user is looking at. */
     private val resumed = MutableStateFlow(false)
 
+    /** The earphones' and the car's buttons while the chat's voice is on, out of sight too. */
+    private var voiceButtons: VoiceMediaSession? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -104,6 +110,7 @@ class HeraldActivity : FragmentActivity() {
         )
         askPhoneQuestionsInApp()
         bots.republishIfIconChanged()
+        voiceButtons = VoiceMediaSession(this, lifecycleScope)
         setContent {
             val locked by appLock.locked.collectAsState()
             val asked by PhoneConfirmations.asking.collectAsState()
@@ -135,6 +142,17 @@ class HeraldActivity : FragmentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleIntent(intent)
+    }
+
+    // In front, the earphones' play/pause and the like come here before any media session: the chat's voice first.
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean = voiceKeyEvent(event, inFront = true) || super.onKeyDown(keyCode, event)
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean = voiceKeyEvent(event, inFront = true) || super.onKeyUp(keyCode, event)
+
+    override fun onDestroy() {
+        voiceButtons?.close()
+        voiceButtons = null
+        super.onDestroy()
     }
 
     /** A link, shortcut, notification or share, opened now or once App lock lets the user in. */

@@ -24,4 +24,6 @@
     <string name="port_voice_input_talk_detail">Une demande à la fois : enregistrée de l’appui jusqu’à Envoyer, sans pause ni limite de temps qui la coupe. Sa réponse est lue, puis elle attend en Prêt, l’audio libéré, le prochain appui.</string>
     <string name="port_voice_live_calls">Appels en direct</string>
     <string name="port_voice_live_calls_detail">Quand le profil choisit GPT-Live, le bouton vocal ouvre un appel en direct. Désactivé, il utilise toujours la conversation vocale ci-dessus. Les appels qui sonnent gardent la voix du profil.</string>
+    <string name="port_voice_background_button">Bouton des écouteurs en arrière-plan</string>
+    <string name="port_voice_background_button_detail">Appuyer pour parler ou Talk continue d’attendre le bouton de vos écouteurs ou de la voiture quand Herald n’est plus affiché ou que le téléphone est verrouillé. Désactivé, il s’arrête et le bouton revient à la musique.</string>
 </resources>

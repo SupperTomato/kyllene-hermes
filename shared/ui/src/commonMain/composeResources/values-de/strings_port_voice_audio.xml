@@ -24,4 +24,6 @@
     <string name="port_voice_input_talk_detail">Eine Anfrage nach der anderen: aufgenommen vom Tippen bis Senden, ohne dass eine Pause oder ein Zeitlimit sie abschneidet. Die Antwort wird vorgelesen, dann wartet er bereit, ohne Audio zu belegen, auf das nächste Tippen.</string>
     <string name="port_voice_live_calls">Live-Anrufe</string>
     <string name="port_voice_live_calls_detail">Wenn das Profil GPT-Live wählt, öffnet die Sprachtaste einen Live-Anruf. Aus: immer der Sprachchat oben. Eingehende Anrufe behalten die Stimme des Profils.</string>
+    <string name="port_voice_background_button">Kopfhörertaste im Hintergrund</string>
+    <string name="port_voice_background_button_detail">Drücken zum Sprechen oder Talk wartet weiter auf die Taste deiner Kopfhörer oder deines Autos, auch wenn Herald nicht im Vordergrund ist oder das Handy gesperrt ist. Aus: Es endet und die Taste steuert wieder die Musik.</string>
 </resources>
