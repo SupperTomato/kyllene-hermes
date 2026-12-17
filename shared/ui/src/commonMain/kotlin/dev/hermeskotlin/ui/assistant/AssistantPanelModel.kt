@@ -193,6 +193,11 @@ class AssistantPanelModel(
      */
     private var speakGeneration = 0
     private var answerJob: Job? = null
+    private val _instantNote = MutableStateFlow<String?>(null)
+
+    /** What the last instant phone command did ("Timer set for 5 min."), until the next question. */
+    val instantNote: StateFlow<String?> = _instantNote.asStateFlow()
+
     private val _answerPending = MutableStateFlow(false)
 
     /** A spoken question's answer is on its way to being read aloud; the screen stays on until it is. */
@@ -477,6 +482,13 @@ class AssistantPanelModel(
                 }
                 // What was shown alone still asks something.
                 val prompt = text.ifEmpty { if (circled != null) CIRCLED_PROMPT else if (attachments.isNotEmpty()) SCREEN_ONLY_PROMPT else return@launch }
+                _instantNote.value = null
+                // "Flashlight on": done on the phone at once, with nothing sent (Settings › Voice › Instant phone commands).
+                if (attachments.isEmpty()) dev.hermeskotlin.ui.voice.instantCommandReply(prompt)?.let { said ->
+                    _instantNote.value = said
+                    if (spoken) withContext(ui) { if (gen == speakGeneration) voice.readAloud(INSTANT_KEY, said, session.gateway, session.profile) }
+                    return@launch
+                }
                 // "Ask Codex …", "Switch to my trip chat": the bot or chat named by voice takes the question.
                 val routed = if (attachments.isEmpty()) routeAddressed(prompt, session) else VoiceRouted.Ask(session, prompt)
                 if (routed is VoiceRouted.Opened) {
@@ -738,6 +750,9 @@ class AssistantPanelModel(
         const val SCREEN_ONLY_PROMPT = "What's on my screen?"
         const val CIRCLED_PROMPT = "What's this?"
         private const val SCREEN_WAIT_MS = 2_000L
+
+        /** The reading key of an instant command's spoken confirmation: no reply of the chat's has it. */
+        private const val INSTANT_KEY = "instant-command"
 
         /** How long a spoken question's answer is waited for before it's left in writing (and the screen let go). */
         private const val ANSWER_WAIT_MS = 5 * 60_000L

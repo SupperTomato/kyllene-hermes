@@ -16,6 +16,8 @@
     <string name="pt2_approval_record">Jóváhagyás kérése hangfelvételhez</string>
     <string name="pt2_need_camera">Engedélyezd, hogy a Kyllene használja a kamerát.</string>
     <string name="pt2_need_microphone">Engedélyezd, hogy a Kyllene használja a mikrofont.</string>
+    <string name="pt2_instant_title">Azonnali telefonparancsok</string>
+    <string name="pt2_instant_detail">A hangos csevegésben vagy az asszisztens panelen angolul mondott egyszerű parancsok („set a timer for 5 minutes”, „flashlight on”, „call Sam”, „play jazz”) azonnal lefutnak a telefonon, Hermes megkérdezése nélkül.</string>
     <string name="pt2_context_section">Telefon környezete</string>
     <string name="pt2_context_title">A telefon környezetének küldése minden üzenettel</string>
     <string name="pt2_context_detail">A modell minden üzenetnél látja a telefon helyi idejét és időzónáját, az eszközt, a nyelvet, az akkumulátort és a hálózatot, csak arra a körre; a csevegésben nem marad meg. A legújabb bővítmény kell az átjárón.</string>

@@ -16,6 +16,8 @@
     <string name="pt2_approval_record">Pedir aprobación para grabar audio</string>
     <string name="pt2_need_camera">Permite que Kyllene use la cámara.</string>
     <string name="pt2_need_microphone">Permite que Kyllene use el micrófono.</string>
+    <string name="pt2_instant_title">Órdenes instantáneas en el teléfono</string>
+    <string name="pt2_instant_detail">Las órdenes sencillas dichas en el chat de voz o en el panel del asistente, en inglés («set a timer for 5 minutes», «flashlight on», «call Sam», «play jazz»), se hacen en el teléfono al momento, sin preguntar a Hermes.</string>
     <string name="pt2_context_section">Contexto del teléfono</string>
     <string name="pt2_context_title">Enviar el contexto del teléfono con cada mensaje</string>
     <string name="pt2_context_detail">El modelo ve con cada mensaje la hora local y la zona horaria, el dispositivo, el idioma, la batería y la red del teléfono, solo para ese turno; no se guarda en el chat. Necesita el plugin más reciente en el gateway.</string>

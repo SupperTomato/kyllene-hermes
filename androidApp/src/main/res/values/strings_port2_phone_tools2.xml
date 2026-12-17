@@ -39,4 +39,23 @@
     <string name="pt2_camera_stop">Stop</string>
     <string name="pt2_camera_taking">Taking the photo…</string>
     <string name="pt2_camera_recording">Recording… %1$d s left</string>
+    <string name="pt2_instant_timer">Timer set for %1$s.</string>
+    <string name="pt2_instant_timer_label">Timer set for %1$s: %2$s.</string>
+    <string name="pt2_instant_alarm">Alarm set for %1$s.</string>
+    <string name="pt2_instant_alarm_label">Alarm set for %1$s: %2$s.</string>
+    <string name="pt2_instant_dismiss_timer">Stopping the timer.</string>
+    <string name="pt2_instant_dismiss_alarm">Stopping the alarm.</string>
+    <string name="pt2_instant_torch_on">Flashlight on.</string>
+    <string name="pt2_instant_torch_off">Flashlight off.</string>
+    <string name="pt2_instant_muted">Muted.</string>
+    <string name="pt2_instant_unmuted">Sound on.</string>
+    <string name="pt2_instant_volume">Volume %1$d%%.</string>
+    <string name="pt2_instant_media_play">Playing.</string>
+    <string name="pt2_instant_media_pause">Paused.</string>
+    <string name="pt2_instant_media_next">Next track.</string>
+    <string name="pt2_instant_media_previous">Previous track.</string>
+    <string name="pt2_instant_call">Dialing %1$s.</string>
+    <string name="pt2_instant_navigate">Directions to %1$s.</string>
+    <string name="pt2_instant_play">Playing %1$s.</string>
+    <string name="pt2_instant_open">Opening %1$s.</string>
 </resources>

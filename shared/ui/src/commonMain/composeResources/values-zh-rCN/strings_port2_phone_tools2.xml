@@ -16,6 +16,8 @@
     <string name="pt2_approval_record">录音前需要批准</string>
     <string name="pt2_need_camera">允许 Kyllene 使用相机。</string>
     <string name="pt2_need_microphone">允许 Kyllene 使用麦克风。</string>
+    <string name="pt2_instant_title">手机即时指令</string>
+    <string name="pt2_instant_detail">在语音聊天或助手面板中用英语说出的简单指令（“set a timer for 5 minutes”、“flashlight on”、“call Sam”、“play jazz”）会立即在手机上执行，无需询问 Hermes。</string>
     <string name="pt2_context_section">手机上下文</string>
     <string name="pt2_context_title">每条消息附带手机上下文</string>
     <string name="pt2_context_detail">模型会在每条消息中看到手机的本地时间和时区、设备、语言、电量和网络，仅用于该轮；不会保存在聊天中。需要网关上的最新插件。</string>

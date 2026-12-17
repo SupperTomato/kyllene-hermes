@@ -243,6 +243,8 @@ internal data class AssistantCardState(
     val includeScreen: Boolean = false,
     val circled: ScreenContext? = null,
     val dictation: DictationState = DictationState(),
+    /** What an instant phone command just did, instead of a question to Hermes. */
+    val instantNote: String? = null,
 )
 
 /**
@@ -289,6 +291,7 @@ private fun Card(
     val sending by model.sending.collectAsState()
     val reading by model.voice.reading.collectAsState()
     val answerPending by model.answerPending.collectAsState()
+    val instantNote by model.instantNote.collectAsState()
     // Also while a spoken question's answer is on its way or read aloud. An approval or a question asked on the way
     // ends the wait for the answer, so it lets the screen time out here too. Paused for a minute, the reading may wait
     // for good, so the screen goes dark as usual, as in the chat; a moment of other audio pausing it doesn't.
@@ -324,6 +327,7 @@ private fun Card(
         AssistantCard(
             state = AssistantCardState(
                 phase, chat, connection is ConnectionState.Connected, connectionLabel(connection), screen, includeScreen, circled, dictation,
+                instantNote = instantNote,
             ),
             actions = actions,
             microphoneAllowed = microphoneAllowed,
@@ -483,6 +487,7 @@ private fun ColumnScope.Ready(
             Text(currentAction(chat), style = Theme[typography][caption], color = Theme[colors][textSecondary], maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
+    dev.hermeskotlin.ui.voice.InstantCommandNote(state.instantNote)
     (chat.error ?: state.dictation.error?.let(::briefError))?.let {
         Text(it, style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 10.dp))
     }

@@ -16,6 +16,8 @@
     <string name="pt2_approval_record">Demander l’accord pour enregistrer l’audio</string>
     <string name="pt2_need_camera">Autorise Kyllene à utiliser l’appareil photo.</string>
     <string name="pt2_need_microphone">Autorise Kyllene à utiliser le micro.</string>
+    <string name="pt2_instant_title">Commandes instantanées sur le téléphone</string>
+    <string name="pt2_instant_detail">Les commandes simples dites dans le chat vocal ou le panneau de l’assistant, en anglais (« set a timer for 5 minutes », « flashlight on », « call Sam », « play jazz »), s’exécutent aussitôt sur le téléphone, sans demander à Hermes.</string>
     <string name="pt2_context_section">Contexte du téléphone</string>
     <string name="pt2_context_title">Envoyer le contexte du téléphone avec chaque message</string>
     <string name="pt2_context_detail">Le modèle voit avec chaque message l’heure locale et le fuseau, l’appareil, la langue, la batterie et le réseau du téléphone, pour ce tour seulement ; rien n’est gardé dans le chat. Il faut le plugin le plus récent sur la passerelle.</string>

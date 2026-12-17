@@ -133,13 +133,24 @@
         </intent>
         <!-- The Health phone tool: Health Connect, an app of its own before Android 14. -->
         <package android:name="com.google.android.apps.healthdata" />
-        <!-- The Music phone tool: a music app that plays from a search, and Spotify's own search. -->
+        <!-- The Music phone tool and instant commands: a music app that plays from a search, and Spotify's own search. -->
         <intent>
             <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
         </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="spotify" />
+        </intent>
+        <!-- Instant commands: the dialer with a number in it, and stopping a timer or an alarm in the clock app. -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DISMISS_TIMER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DISMISS_ALARM" />
         </intent>
         <!-- Notifications anywhere lists the UnifiedPush distributors installed (the ntfy app, say). -->
         <intent>

@@ -39,4 +39,23 @@
     <string name="pt2_camera_stop">Arrêter</string>
     <string name="pt2_camera_taking">Prise de la photo…</string>
     <string name="pt2_camera_recording">Enregistrement… encore %1$d s</string>
+    <string name="pt2_instant_timer">Minuteur réglé sur %1$s.</string>
+    <string name="pt2_instant_timer_label">Minuteur réglé sur %1$s : %2$s.</string>
+    <string name="pt2_instant_alarm">Alarme réglée à %1$s.</string>
+    <string name="pt2_instant_alarm_label">Alarme réglée à %1$s : %2$s.</string>
+    <string name="pt2_instant_dismiss_timer">Arrêt du minuteur.</string>
+    <string name="pt2_instant_dismiss_alarm">Arrêt de l’alarme.</string>
+    <string name="pt2_instant_torch_on">Lampe allumée.</string>
+    <string name="pt2_instant_torch_off">Lampe éteinte.</string>
+    <string name="pt2_instant_muted">Son coupé.</string>
+    <string name="pt2_instant_unmuted">Son rétabli.</string>
+    <string name="pt2_instant_volume">Volume à %1$d %%.</string>
+    <string name="pt2_instant_media_play">Lecture.</string>
+    <string name="pt2_instant_media_pause">En pause.</string>
+    <string name="pt2_instant_media_next">Piste suivante.</string>
+    <string name="pt2_instant_media_previous">Piste précédente.</string>
+    <string name="pt2_instant_call">Appel de %1$s.</string>
+    <string name="pt2_instant_navigate">Itinéraire vers %1$s.</string>
+    <string name="pt2_instant_play">Lecture de %1$s.</string>
+    <string name="pt2_instant_open">Ouverture de %1$s.</string>
 </resources>

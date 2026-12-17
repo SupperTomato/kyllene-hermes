@@ -39,4 +39,23 @@
     <string name="pt2_camera_stop">停止</string>
     <string name="pt2_camera_taking">正在拍照…</string>
     <string name="pt2_camera_recording">录制中… 剩余 %1$d 秒</string>
+    <string name="pt2_instant_timer">已设置 %1$s 的计时器。</string>
+    <string name="pt2_instant_timer_label">已设置 %1$s 的计时器：%2$s。</string>
+    <string name="pt2_instant_alarm">已设置 %1$s 的闹钟。</string>
+    <string name="pt2_instant_alarm_label">已设置 %1$s 的闹钟：%2$s。</string>
+    <string name="pt2_instant_dismiss_timer">正在停止计时器。</string>
+    <string name="pt2_instant_dismiss_alarm">正在停止闹钟。</string>
+    <string name="pt2_instant_torch_on">手电筒已打开。</string>
+    <string name="pt2_instant_torch_off">手电筒已关闭。</string>
+    <string name="pt2_instant_muted">已静音。</string>
+    <string name="pt2_instant_unmuted">已取消静音。</string>
+    <string name="pt2_instant_volume">音量 %1$d%%。</string>
+    <string name="pt2_instant_media_play">正在播放。</string>
+    <string name="pt2_instant_media_pause">已暂停。</string>
+    <string name="pt2_instant_media_next">下一首。</string>
+    <string name="pt2_instant_media_previous">上一首。</string>
+    <string name="pt2_instant_call">正在拨打 %1$s。</string>
+    <string name="pt2_instant_navigate">前往 %1$s 的路线。</string>
+    <string name="pt2_instant_play">正在播放 %1$s。</string>
+    <string name="pt2_instant_open">正在打开 %1$s。</string>
 </resources>
