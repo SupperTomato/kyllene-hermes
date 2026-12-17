@@ -17,4 +17,24 @@
     <string name="af2_edit_discard_title">Elveted a módosításokat?</string>
     <string name="af2_edit_discard_detail">A(z) %1$s módosításai nincsenek mentve.</string>
     <string name="af2_edit_discard">Elvetés</string>
+    <string name="af2_cron_advanced">Speciális</string>
+    <string name="af2_cron_script">Szkript</string>
+    <string name="af2_cron_script_hint">Először fut, a profil szkriptmappájából. A kimenete a prompthoz kerül.</string>
+    <string name="af2_cron_script_only_hint">A kimenete a teljes üzenet. Ha nem ír ki semmit, semmi sem megy el.</string>
+    <string name="af2_cron_runs_agent">Az ügynök futtatása</string>
+    <string name="af2_cron_runs_agent_on">Az ügynök minden futáskor válaszol a promptra.</string>
+    <string name="af2_cron_runs_agent_off">Csak szkript: nincs ügynök, prompt és változásfigyelés.</string>
+    <string name="af2_cron_monitor">Változásfigyelés</string>
+    <string name="af2_cron_monitor_off">Ki</string>
+    <string name="af2_cron_monitor_script">Szkript</string>
+    <string name="af2_cron_monitor_url">Webcím</string>
+    <string name="af2_cron_monitor_hint">Minden futáskor először ez fut. Amíg a kimenete nem változik, az ügynök nem fut. Stabil kimenet kell.</string>
+    <string name="af2_cron_skills">Készségek</string>
+    <string name="af2_cron_skills_hint">A prompt előtt töltődnek be, vesszővel elválasztva.</string>
+    <string name="af2_cron_continuity">Az előző futás megjegyzése</string>
+    <string name="af2_cron_continuity_hint">Minden futás látja, mit írt az előző.</string>
+    <string name="af2_cron_needs_script">A csak szkriptes feladathoz szkript kell.</string>
+    <string name="af2_cron_monitor_needs_script">Add meg a változást ellenőrző szkriptet.</string>
+    <string name="af2_cron_monitor_needs_url">A változásfigyeléshez https://-sel kezdődő webcím kell.</string>
+    <string name="af2_cron_monitor_not_set">Ütemezve, de a változásfigyelés nem lett beállítva.</string>
 </resources>

@@ -202,6 +202,7 @@ internal fun ScheduledPage(
                 onSave = viewModel::saveJob,
                 onClose = { leaveEditor {} },
                 routineOf = owner?.label,
+                advanced = viewModel.advanced,
             )
         }
     }

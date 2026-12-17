@@ -17,4 +17,24 @@
     <string name="af2_edit_discard_title">Abandonner vos modifications ?</string>
     <string name="af2_edit_discard_detail">Vos modifications de %1$s n’ont pas été enregistrées.</string>
     <string name="af2_edit_discard">Abandonner</string>
+    <string name="af2_cron_advanced">Avancé</string>
+    <string name="af2_cron_script">Script</string>
+    <string name="af2_cron_script_hint">S’exécute d’abord, depuis le dossier de scripts du profil. Sa sortie rejoint le prompt.</string>
+    <string name="af2_cron_script_only_hint">Sa sortie est tout le message. S’il n’affiche rien, rien n’est envoyé.</string>
+    <string name="af2_cron_runs_agent">Lancer l’agent</string>
+    <string name="af2_cron_runs_agent_on">L’agent répond au prompt à chaque exécution.</string>
+    <string name="af2_cron_runs_agent_off">Script seul : ni agent, ni prompt, ni surveillance des changements.</string>
+    <string name="af2_cron_monitor">Surveillance des changements</string>
+    <string name="af2_cron_monitor_off">Non</string>
+    <string name="af2_cron_monitor_script">Script</string>
+    <string name="af2_cron_monitor_url">Adresse web</string>
+    <string name="af2_cron_monitor_hint">Vérifié d’abord à chaque exécution. Tant que sa sortie reste identique, l’agent ne s’exécute pas. Elle doit être stable.</string>
+    <string name="af2_cron_skills">Compétences</string>
+    <string name="af2_cron_skills_hint">Chargées avant le prompt, séparées par des virgules.</string>
+    <string name="af2_cron_continuity">Se souvenir de la dernière exécution</string>
+    <string name="af2_cron_continuity_hint">Chaque exécution voit ce que la précédente a écrit.</string>
+    <string name="af2_cron_needs_script">Une tâche script seul a besoin d’un script.</string>
+    <string name="af2_cron_monitor_needs_script">Indiquez le script qui vérifie les changements.</string>
+    <string name="af2_cron_monitor_needs_url">La surveillance a besoin d’une adresse web commençant par https://.</string>
+    <string name="af2_cron_monitor_not_set">Planifiée, mais sa surveillance des changements n’a pas été définie.</string>
 </resources>

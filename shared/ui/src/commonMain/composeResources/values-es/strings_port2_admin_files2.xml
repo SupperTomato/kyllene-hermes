@@ -17,4 +17,24 @@
     <string name="af2_edit_discard_title">¿Descartar los cambios?</string>
     <string name="af2_edit_discard_detail">Tus cambios en %1$s no se han guardado.</string>
     <string name="af2_edit_discard">Descartar</string>
+    <string name="af2_cron_advanced">Avanzado</string>
+    <string name="af2_cron_script">Script</string>
+    <string name="af2_cron_script_hint">Se ejecuta primero, desde la carpeta de scripts del perfil. Su salida se une al prompt.</string>
+    <string name="af2_cron_script_only_hint">Su salida es todo el mensaje. Si no imprime nada, no se envía nada.</string>
+    <string name="af2_cron_runs_agent">Ejecutar el agente</string>
+    <string name="af2_cron_runs_agent_on">El agente responde al prompt en cada ejecución.</string>
+    <string name="af2_cron_runs_agent_off">Solo script: sin agente, sin prompt, sin monitor de cambios.</string>
+    <string name="af2_cron_monitor">Monitor de cambios</string>
+    <string name="af2_cron_monitor_off">No</string>
+    <string name="af2_cron_monitor_script">Script</string>
+    <string name="af2_cron_monitor_url">Dirección web</string>
+    <string name="af2_cron_monitor_hint">Se comprueba primero en cada ejecución. Mientras su salida no cambie, el agente no se ejecuta. Debe ser estable.</string>
+    <string name="af2_cron_skills">Habilidades</string>
+    <string name="af2_cron_skills_hint">Se cargan antes del prompt, separadas por comas.</string>
+    <string name="af2_cron_continuity">Recordar la última ejecución</string>
+    <string name="af2_cron_continuity_hint">Cada ejecución ve lo que escribió la anterior.</string>
+    <string name="af2_cron_needs_script">Una tarea solo de script necesita un script.</string>
+    <string name="af2_cron_monitor_needs_script">Indica el script que comprueba los cambios.</string>
+    <string name="af2_cron_monitor_needs_url">El monitor de cambios necesita una dirección web que empiece por https://.</string>
+    <string name="af2_cron_monitor_not_set">Programada, pero su monitor de cambios no se configuró.</string>
 </resources>

@@ -17,4 +17,24 @@
     <string name="af2_edit_discard_title">Discard your changes?</string>
     <string name="af2_edit_discard_detail">Your edits to %1$s haven’t been saved.</string>
     <string name="af2_edit_discard">Discard</string>
+    <string name="af2_cron_advanced">Advanced</string>
+    <string name="af2_cron_script">Script</string>
+    <string name="af2_cron_script_hint">Runs first, from the profile’s scripts folder. Its output joins the prompt.</string>
+    <string name="af2_cron_script_only_hint">Its output is the whole message. When it prints nothing, nothing is sent.</string>
+    <string name="af2_cron_runs_agent">Run the agent</string>
+    <string name="af2_cron_runs_agent_on">The agent answers the prompt on every run.</string>
+    <string name="af2_cron_runs_agent_off">Script only: no agent, no prompt, no change monitor.</string>
+    <string name="af2_cron_monitor">Change monitor</string>
+    <string name="af2_cron_monitor_off">Off</string>
+    <string name="af2_cron_monitor_script">Script</string>
+    <string name="af2_cron_monitor_url">Web address</string>
+    <string name="af2_cron_monitor_hint">Checked first on every run. While its output stays the same, the agent doesn’t run. It must print stable output.</string>
+    <string name="af2_cron_skills">Skills</string>
+    <string name="af2_cron_skills_hint">Loaded before the prompt, separated by commas.</string>
+    <string name="af2_cron_continuity">Remember the last run</string>
+    <string name="af2_cron_continuity_hint">Each run sees what the previous one wrote.</string>
+    <string name="af2_cron_needs_script">A script-only job needs a script.</string>
+    <string name="af2_cron_monitor_needs_script">Name the script that checks for a change.</string>
+    <string name="af2_cron_monitor_needs_url">The change monitor needs a web address starting with https://.</string>
+    <string name="af2_cron_monitor_not_set">Scheduled, but its change monitor wasn’t set.</string>
 </resources>

@@ -17,4 +17,24 @@
     <string name="af2_edit_discard_title">Descartar suas alterações?</string>
     <string name="af2_edit_discard_detail">Suas edições em %1$s não foram salvas.</string>
     <string name="af2_edit_discard">Descartar</string>
+    <string name="af2_cron_advanced">Avançado</string>
+    <string name="af2_cron_script">Script</string>
+    <string name="af2_cron_script_hint">Roda primeiro, da pasta de scripts do perfil. A saída dele se junta ao prompt.</string>
+    <string name="af2_cron_script_only_hint">A saída dele é a mensagem inteira. Se não imprimir nada, nada é enviado.</string>
+    <string name="af2_cron_runs_agent">Executar o agente</string>
+    <string name="af2_cron_runs_agent_on">O agente responde ao prompt a cada execução.</string>
+    <string name="af2_cron_runs_agent_off">Só script: sem agente, sem prompt, sem monitor de mudanças.</string>
+    <string name="af2_cron_monitor">Monitor de mudanças</string>
+    <string name="af2_cron_monitor_off">Desligado</string>
+    <string name="af2_cron_monitor_script">Script</string>
+    <string name="af2_cron_monitor_url">Endereço web</string>
+    <string name="af2_cron_monitor_hint">Verificado primeiro a cada execução. Enquanto a saída não mudar, o agente não roda. Ela precisa ser estável.</string>
+    <string name="af2_cron_skills">Habilidades</string>
+    <string name="af2_cron_skills_hint">Carregadas antes do prompt, separadas por vírgulas.</string>
+    <string name="af2_cron_continuity">Lembrar a última execução</string>
+    <string name="af2_cron_continuity_hint">Cada execução vê o que a anterior escreveu.</string>
+    <string name="af2_cron_needs_script">Uma tarefa só de script precisa de um script.</string>
+    <string name="af2_cron_monitor_needs_script">Informe o script que verifica as mudanças.</string>
+    <string name="af2_cron_monitor_needs_url">O monitor de mudanças precisa de um endereço web começando com https://.</string>
+    <string name="af2_cron_monitor_not_set">Agendada, mas o monitor de mudanças não foi definido.</string>
 </resources>

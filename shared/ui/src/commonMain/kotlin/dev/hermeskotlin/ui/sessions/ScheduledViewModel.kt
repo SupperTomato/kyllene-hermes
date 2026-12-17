@@ -8,6 +8,8 @@ import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.core.cron.CronApi
 import dev.hermeskotlin.core.cron.CronJob
 import dev.hermeskotlin.core.cron.CronJobDraft
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
 import dev.hermeskotlin.core.cron.DeliveryTarget
 import dev.hermeskotlin.core.cron.Routines
 import dev.hermeskotlin.core.cron.isRoutineOf
@@ -97,6 +99,9 @@ class ScheduledViewModel(
     val prompt = TextFieldState()
     val schedule = TextFieldState()
 
+    /** The form's Advanced section: script, script-only, change monitor, skills, continuity. */
+    val advanced = CronAdvancedForm()
+
     /** The run last opened from the page, marked when it comes back (a desktop puts the page away for the run). */
     var lastOpenedRun by mutableStateOf<String?>(null)
 
@@ -184,6 +189,7 @@ class ScheduledViewModel(
         name.setTextAndPlaceCursorAtEnd("")
         prompt.setTextAndPlaceCursorAtEnd("")
         schedule.setTextAndPlaceCursorAtEnd("")
+        advanced.load(null)
         editorGeneration++
         // A bot's routine reports to the bot by default, which reads it and answers there.
         _state.update { it.copy(editor = JobEditor(deliver = if (owner != null) Routines.BOT_CHAT_DELIVERY else LOCAL_DELIVERY.id)) }
@@ -197,6 +203,7 @@ class ScheduledViewModel(
         name.setTextAndPlaceCursorAtEnd(if (Routines.taggedBot(job.name) != null) job.routineTitle else job.name)
         prompt.setTextAndPlaceCursorAtEnd(job.prompt)
         schedule.setTextAndPlaceCursorAtEnd(job.editableSchedule)
+        advanced.load(job)
         editorGeneration++
         // A provider or endpoint without a model still pins the job's runs, so the form shows it and can clear it.
         val editor = JobEditor(
@@ -223,6 +230,7 @@ class ScheduledViewModel(
     private fun formNow() = listOf(
         prompt.text.toString(), schedule.text.toString(), name.text.toString(),
         _state.value.editor?.deliver, _state.value.editor?.model, _state.value.editor?.provider, _state.value.editor?.baseUrl,
+        advanced.snapshot().toString(),
     )
 
     /** Whether the open form holds changes that leaving it would drop. */
@@ -284,19 +292,22 @@ class ScheduledViewModel(
         val title = name.text.toString().trim()
         // Whose routine it is, when it's one: kept from the job, or this page's bot for a new one.
         val routineOf = existing?.let { Routines.taggedBot(it.name) } ?: owner?.profile?.takeIf { existing == null }
-        val draft = CronJobDraft(
+        val extra = advanced.snapshot()
+        val typedPrompt = prompt.text.toString().trim()
+        val draft = extra.applyTo(CronJobDraft(
             name = if (routineOf != null && title.isNotEmpty()) Routines.name(routineOf, title) else title,
             prompt = prompt.text.toString().trim(),
             schedule = schedule.text.toString().trim(),
             deliver = editor.deliver,
             model = editor.model,
             provider = editor.provider,
-        )
+        ))
         val problem = when {
             // Removed elsewhere while the form was open; saving would quietly create it again.
             editor.jobId != null && existing == null -> said(Res.string.sessions_job_gone)
             routineOf != null && title.isEmpty() -> said(Res.string.sessions_job_needs_name)
-            draft.prompt.isEmpty() -> said(Res.string.sessions_job_needs_prompt)
+            // A script or skills can stand in for the prompt; a script-only job has none.
+            extra.problem(typedPrompt) != null -> said(extra.problem(typedPrompt)!!.message())
             draft.schedule.isEmpty() && (existing == null || existing.editableSchedule.isNotEmpty()) -> said(Res.string.sessions_job_needs_schedule)
             else -> null
         }
@@ -309,9 +320,21 @@ class ScheduledViewModel(
         val generation = editorGeneration
         val owner = owner
         viewModelScope.launch {
+            // Set when a new job's change monitor couldn't follow its create: the job exists without it.
+            var monitorFailure: String? = null
             val result = if (existing == null) {
                 // A bot's routine goes in the bot's own store, so it runs as the bot.
-                api.create(url, draft, profile = owner?.profile).withProfile(owner?.profile)
+                val created = api.create(url, draft, profile = owner?.profile).withProfile(owner?.profile)
+                // Create doesn't take a monitor: it follows as one edit once the job exists.
+                val followUp = extra.followUp()
+                if (created is ApiResult.Success && followUp != null) {
+                    when (val followed = api.updateFields(url, created.value.id, followUp, owner?.profile).withProfile(owner?.profile)) {
+                        is ApiResult.Success -> followed
+                        else -> created.also { monitorFailure = followed.errorMessage.orEmpty() }
+                    }
+                } else {
+                    created
+                }
             } else {
                 val changes = buildMap {
                     if (draft.name != existing.name) put("name", draft.name)
@@ -327,7 +350,8 @@ class ScheduledViewModel(
                         if (existingBaseUrl != null) put("base_url", editor.baseUrl.orEmpty())
                     }
                 }
-                if (changes.isEmpty()) ApiResult.Success(existing) else api.update(url, existing.id, changes, existing.profile).withProfile(existing.profile)
+                val fields: Map<String, JsonElement> = changes.mapValues { JsonPrimitive(it.value) } + extra.changes(advanced.opened)
+                if (fields.isEmpty()) ApiResult.Success(existing) else api.updateFields(url, existing.id, fields, existing.profile).withProfile(existing.profile)
             }
             // Signed in to a different gateway since; this result belongs to the old one.
             if (gateway != savedTo) return@launch
@@ -339,7 +363,7 @@ class ScheduledViewModel(
                         val saved = result.value
                         val known = state.jobs.any { it.id == saved.id }
                         val jobs = if (known) state.jobs.map { if (it.id == saved.id) saved else it } else listOf(saved) + state.jobs
-                        val message = said(
+                        val message = monitorFailure?.let { said(Res.string.af2_cron_monitor_not_set, detail = it.ifBlank { null }) } ?: said(
                             when {
                                 owner != null && existing == null -> Res.string.sessions_routine_scheduled
                                 owner != null -> Res.string.sessions_routine_saved

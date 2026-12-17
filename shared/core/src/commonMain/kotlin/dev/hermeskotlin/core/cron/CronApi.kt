@@ -69,6 +69,19 @@ data class CronJob(
      * but a hand-edited or legacy job may store a plain string.
      */
     val schedule: JsonElement? = null,
+    /** A pre-run script in the profile's scripts folder; its output joins the prompt, or is the message when [noAgent]. */
+    val script: String? = null,
+    /** Runs [script] only, with no agent: its output is delivered as it is. */
+    @SerialName("no_agent") val noAgent: Boolean? = null,
+    /** The skills loaded before the prompt runs, kept loose: a list, or a hand-edited single string. Read through `attachedSkills`. */
+    @SerialName("skills") val skillList: JsonElement? = null,
+    /** The single skill older jobs name. */
+    val skill: String? = null,
+    /** Jobs whose latest output joins each run (`self` is this job's own last run), kept loose like [skillList]. */
+    @SerialName("context_from") val contextFrom: JsonElement? = null,
+    /** A change monitor: a script, or a web address, checked first each tick; unchanged output skips the agent. */
+    @SerialName("monitor_script") val monitorScript: String? = null,
+    @SerialName("monitor_url") val monitorUrl: String? = null,
 ) {
     /** The job's name without a Bot Mode routine's `[bot:<profile>]` tag, else the start of its prompt. */
     val displayName: String get() = routineTitle.ifBlank { prompt.lineSequence().firstOrNull()?.take(50).orEmpty() }.ifBlank { id }
@@ -125,6 +138,11 @@ data class CronJobDraft(
     val deliver: String = "local",
     val model: String? = null,
     val provider: String? = null,
+    /** The advanced fields create takes ([CronAdvanced.applyTo]); left out when null. */
+    val script: String? = null,
+    @SerialName("no_agent") val noAgent: Boolean? = null,
+    val skills: List<String>? = null,
+    @SerialName("context_from") val contextFrom: List<String>? = null,
 )
 
 /** A place a job's replies can go, from `GET /api/cron/delivery-targets`. */
@@ -141,6 +159,9 @@ private data class DeliveryTargetsResponse(val targets: List<DeliveryTarget> = e
 
 @Serializable
 private data class JobUpdate(val updates: Map<String, String>)
+
+@Serializable
+private data class JobFieldsUpdate(val updates: Map<String, JsonElement>)
 
 @Serializable
 private data class RunsResponse(val runs: List<SessionSummary> = emptyList())
@@ -190,6 +211,15 @@ class CronApi(private val client: HttpClient) {
             parameter("profile", profile)
             contentType(ContentType.Application.Json)
             setBody(JobUpdate(changes))
+        }
+    }.map { it.body<CronJob>() }
+
+    /** As [update], for fields that aren't text (`no_agent`, `skills`, `context_from`) beside those that are. */
+    suspend fun updateFields(url: GatewayUrl, jobId: String, changes: Map<String, JsonElement>, profile: String? = null): ApiResult<CronJob> = apiCall {
+        client.put(url.resolve("api/cron/jobs/${jobId.encodeURLPathPart()}")) {
+            parameter("profile", profile)
+            contentType(ContentType.Application.Json)
+            setBody(JobFieldsUpdate(changes))
         }
     }.map { it.body<CronJob>() }
 

@@ -17,4 +17,24 @@
     <string name="af2_edit_discard_title">放弃更改？</string>
     <string name="af2_edit_discard_detail">你对 %1$s 的编辑尚未保存。</string>
     <string name="af2_edit_discard">放弃</string>
+    <string name="af2_cron_advanced">高级</string>
+    <string name="af2_cron_script">脚本</string>
+    <string name="af2_cron_script_hint">先运行，来自配置文件的脚本文件夹。其输出会附加到提示词中。</string>
+    <string name="af2_cron_script_only_hint">其输出就是整条消息。没有输出时不发送任何内容。</string>
+    <string name="af2_cron_runs_agent">运行智能体</string>
+    <string name="af2_cron_runs_agent_on">每次运行时智能体都会回应提示词。</string>
+    <string name="af2_cron_runs_agent_off">仅脚本：没有智能体、提示词和变更监视。</string>
+    <string name="af2_cron_monitor">变更监视</string>
+    <string name="af2_cron_monitor_off">关</string>
+    <string name="af2_cron_monitor_script">脚本</string>
+    <string name="af2_cron_monitor_url">网址</string>
+    <string name="af2_cron_monitor_hint">每次运行时先检查。只要其输出不变，智能体就不运行。输出必须稳定。</string>
+    <string name="af2_cron_skills">技能</string>
+    <string name="af2_cron_skills_hint">在提示词之前加载，用逗号分隔。</string>
+    <string name="af2_cron_continuity">记住上次运行</string>
+    <string name="af2_cron_continuity_hint">每次运行都能看到上一次的输出。</string>
+    <string name="af2_cron_needs_script">仅脚本任务需要一个脚本。</string>
+    <string name="af2_cron_monitor_needs_script">请填写检查变更的脚本。</string>
+    <string name="af2_cron_monitor_needs_url">变更监视需要以 https:// 开头的网址。</string>
+    <string name="af2_cron_monitor_not_set">已安排，但未能设置其变更监视。</string>
 </resources>

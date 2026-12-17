@@ -17,4 +17,24 @@
     <string name="af2_edit_discard_title">Änderungen verwerfen?</string>
     <string name="af2_edit_discard_detail">Deine Änderungen an %1$s sind nicht gespeichert.</string>
     <string name="af2_edit_discard">Verwerfen</string>
+    <string name="af2_cron_advanced">Erweitert</string>
+    <string name="af2_cron_script">Skript</string>
+    <string name="af2_cron_script_hint">Läuft zuerst, aus dem Skriptordner des Profils. Seine Ausgabe wird dem Prompt angefügt.</string>
+    <string name="af2_cron_script_only_hint">Seine Ausgabe ist die ganze Nachricht. Gibt es nichts aus, wird nichts gesendet.</string>
+    <string name="af2_cron_runs_agent">Agenten ausführen</string>
+    <string name="af2_cron_runs_agent_on">Der Agent beantwortet den Prompt bei jedem Lauf.</string>
+    <string name="af2_cron_runs_agent_off">Nur Skript: kein Agent, kein Prompt, keine Änderungsüberwachung.</string>
+    <string name="af2_cron_monitor">Änderungsüberwachung</string>
+    <string name="af2_cron_monitor_off">Aus</string>
+    <string name="af2_cron_monitor_script">Skript</string>
+    <string name="af2_cron_monitor_url">Webadresse</string>
+    <string name="af2_cron_monitor_hint">Wird bei jedem Lauf zuerst geprüft. Solange die Ausgabe gleich bleibt, läuft der Agent nicht. Sie muss stabil sein.</string>
+    <string name="af2_cron_skills">Skills</string>
+    <string name="af2_cron_skills_hint">Werden vor dem Prompt geladen, durch Kommas getrennt.</string>
+    <string name="af2_cron_continuity">Letzten Lauf berücksichtigen</string>
+    <string name="af2_cron_continuity_hint">Jeder Lauf sieht, was der vorige geschrieben hat.</string>
+    <string name="af2_cron_needs_script">Ein reiner Skript-Job braucht ein Skript.</string>
+    <string name="af2_cron_monitor_needs_script">Gib das Skript an, das auf Änderungen prüft.</string>
+    <string name="af2_cron_monitor_needs_url">Die Änderungsüberwachung braucht eine Webadresse, die mit https:// beginnt.</string>
+    <string name="af2_cron_monitor_not_set">Geplant, aber die Änderungsüberwachung wurde nicht gesetzt.</string>
 </resources>
