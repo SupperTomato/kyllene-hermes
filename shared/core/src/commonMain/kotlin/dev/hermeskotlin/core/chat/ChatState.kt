@@ -214,6 +214,8 @@ sealed interface ChatMessage {
         val answeredByFallback: Boolean = false,
         /** How long each block of [reasoning] took, where this device watched it written (ReasoningTime.kt). */
         val reasoningSpans: List<ReasoningSpan> = emptyList(),
+        /** The memory the gateway said it recalled for this turn (MemoryRecallState.kt); kept for showing only. */
+        val memoryRecall: dev.hermeskotlin.core.replycards.MemoryRecall.Note? = null,
     ) : ChatMessage
 
     /**

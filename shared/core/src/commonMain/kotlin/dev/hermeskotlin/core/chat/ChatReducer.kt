@@ -188,7 +188,7 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
                 copy(status = null, statusKind = null)
             } else {
                 copy(status = text, statusKind = kind.takeIf { text != null })
-            }.withModelStatusLine(kind, text)
+            }.withModelStatusLine(kind, text).withMemoryRecall(text)
         }
         // A turn cancelled while the agent was still being built ends with only an error, and no clear.
         "error" -> copy(error = payload.string("message")).withoutAgentNotices()
