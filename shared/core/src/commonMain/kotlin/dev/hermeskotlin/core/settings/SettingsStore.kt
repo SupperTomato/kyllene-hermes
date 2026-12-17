@@ -676,6 +676,8 @@ data class AppSettings(
     val phoneTools3: PhoneTools3Settings = PhoneTools3Settings(),
     /** The proactive assistant: recaps, the summary across bots, panels, the ideas feed (core/proactive). */
     val proactive: dev.hermeskotlin.core.proactive.ProactiveSettings = dev.hermeskotlin.core.proactive.ProactiveSettings(),
+    /** Gateway and turn status in the chat: stalled-turn notice, asking again after a limit, host warnings (GatewayEventsSettings.kt). */
+    val gatewayEvents: GatewayEventsSettings = GatewayEventsSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

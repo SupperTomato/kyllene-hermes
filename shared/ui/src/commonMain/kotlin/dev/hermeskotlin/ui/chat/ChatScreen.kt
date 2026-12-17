@@ -1958,6 +1958,8 @@ private fun ColumnScope.Dock(
         // The chat's automation sits here whether or not a turn runs: the goal works on its own between turns.
         SessionControlStrip(state.control.takeUnless { state.controlDismissed }, panelHaze, onOpenControl, actions::dismissControl)
         dev.hermeskotlin.ui.proactive.ProactiveRecapCard(state.messages.size)
+        // Stalls, restarts, reclaims, warnings, process output, terminal reads, usage limits (GatewayEvents3Chat.kt).
+        GevChatBanners(onStop = actions::interrupt, connected = connected)
         miniPlayer()
 
         if (state.inputRequests.isNotEmpty()) {
@@ -4784,6 +4786,8 @@ internal data class LiveStep(val title: Words, val detail: String? = null, val t
 /** [currentAction] in its two parts, for the live task card. */
 internal fun currentStep(state: ChatState): LiveStep {
     if (state.needsAnswer) return LiveStep(Words.Of(Res.string.chat_screen_waiting))
+    // A mixture-of-agents call says how far its models are (GatewayEvents3Chat.kt).
+    gevMoaStep(state)?.let { return it }
     state.runningTool()?.let { tool ->
         if (tool.name == "delegate_task") {
             // The same rows the delegation's cards show, tasks not started yet included.

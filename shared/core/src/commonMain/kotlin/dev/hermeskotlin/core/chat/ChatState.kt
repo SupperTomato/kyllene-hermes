@@ -393,6 +393,8 @@ data class ChatState(
     val steerableAdmissions: Set<String> = emptySet(),
     /** The reasoning block the live reply is writing now, for its "Thought for" time (ReasoningTime.kt). */
     val openReasoning: OpenReasoning? = null,
+    /** Gateway and turn status beyond the reply: stalls, restarts, reclaims, warnings, MoA, process output (GatewayEvents3.kt). */
+    val gev: GevState = GevState(),
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 

@@ -245,6 +245,8 @@ internal fun MaintenancePage(
         }
         AdminNoticeLine(notice)
         StatusSection(state)
+        // The host every few seconds while this page is in sight, with a pause (GatewayEvents3HostStats.kt).
+        GevLiveHostStats(gateway, profile)
         HostExtrasSection(gateway)
         UpdateSection(state, busy, confirm, model)
         val running = state.action?.running == true

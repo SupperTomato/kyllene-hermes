@@ -29,6 +29,8 @@ val adminCoreModule = module {
     single { DelegationPresetsApi(get()) }
     single { KanbanFleetApi(get()) }
     single { OpsRunner(get(), get()) }
+    // Host pressure, live host numbers and config issues for the chat and Maintenance (GatewayEvents3Host.kt).
+    single { GevHostApi(get()) }
     // One console per page that opens it.
     factory {
         val client = get<HttpClient>()
