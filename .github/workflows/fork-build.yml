@@ -53,10 +53,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      # Saves its own Gradle state at the end (after kbuild has its results), so the next build starts from this one's
-      # build cache: modules nobody changed come from the cache instead of compiling again. The first one starts from
-      # the newest fork-tests state.
+      # Starts from the newest Gradle state a fork-tests part saved (its dependencies and build cache: modules nobody
+      # changed since that merge come from the cache instead of compiling again) and never saves its own: every build
+      # saving hundreds of MB would push fork-tests' state out of the repository's 10 GB of cache, and as every build
+      # runs on the same master commit, the first one's state would shadow all newer ones.
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: true
 
       # The tasks as given, split as a shell would but never run through one. Under Xvfb, for the desktop UI tests. A
       # download refused or timed out (Maven Central's 429s when many runners start at once) is tried again, three
@@ -106,6 +109,14 @@ jobs:
           (out / 'exit_code').write_text(str(code))
           sys.exit(code)
           EOF
+
+      # For a build stopped from outside (exit code 143): the kernel's out-of-memory kills, if any, and what was left.
+      - name: Why it stopped
+        if: failure()
+        run: |
+          sudo dmesg -T 2>/dev/null | grep -iE 'killed process|out of memory|oom-kill' | tail -20 || true
+          free -m
+          df -h / | tail -1
 
       - name: Collect what goes back
         if: always()

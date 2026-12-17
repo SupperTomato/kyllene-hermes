@@ -91,6 +91,13 @@ jobs:
             exit "$code"
           done
 
+      - name: Why it stopped
+        if: failure()
+        run: |
+          sudo dmesg -T 2>/dev/null | grep -iE 'killed process|out of memory|oom-kill' | tail -20 || true
+          free -m
+          df -h / | tail -1
+
       - name: Check the signature
         env:
           CERT: ${{ inputs.cert }}

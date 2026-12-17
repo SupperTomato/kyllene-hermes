@@ -101,6 +101,15 @@ jobs:
             exit "$code"
           done
 
+      # For a part stopped from outside (exit code 143 with no failing test): the kernel's out-of-memory kills, if any,
+      # and the memory and disk left.
+      - name: Why it stopped
+        if: failure()
+        run: |
+          sudo dmesg -T 2>/dev/null | grep -iE 'killed process|out of memory|oom-kill' | tail -20 || true
+          free -m
+          df -h / | tail -1
+
       - name: Totals
         if: always()
         run: |
