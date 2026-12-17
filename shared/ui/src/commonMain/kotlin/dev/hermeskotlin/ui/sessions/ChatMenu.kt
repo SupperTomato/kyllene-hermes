@@ -93,8 +93,8 @@ internal fun ChatMenu(
     // The chat's folder and Done mark, kept on this device (ChatListLens.kt).
     val chatLens = viewModel.listedGatewayUrl?.let { rememberChatListLens(it) }
     var folderPick by remember { mutableStateOf<String?>(null) }
-    // A phone shares the export instead, so it has nothing to say here.
-    if (isDesktop) ExportedToast(exported, onDismiss = { exported = null })
+    // A phone shares the export instead, so only a failed one (the JSON export's) has something to say here.
+    ExportedToast(exported, onDismiss = { exported = null })
 
     // The listed row knows pinned/archived; a chat not loaded in the list yet falls back to its id and title.
     val session = sessionId?.let { id ->
@@ -126,6 +126,7 @@ internal fun ChatMenu(
         extraActions = { dismiss ->
             extraActions?.invoke(dismiss)
             if (!botChat) ChatFolderActions(chatLens, sessionId, dismiss) { folderPick = it }
+            HermesJsonExportAction(sessionId, title, viewModel, dismiss) { exported = it }
         },
     )
     ChatFolderPickerSheet(chatLens, folderPick, title, onDismiss = { folderPick = null })

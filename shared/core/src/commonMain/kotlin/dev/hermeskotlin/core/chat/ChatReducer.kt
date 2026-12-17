@@ -16,7 +16,9 @@ import kotlinx.serialization.json.contentOrNull
  */
 fun ChatState.reduce(event: GatewayEvent, now: Double? = null, toolStartedAt: Double? = now): ChatState {
     val payload = event.payload as? JsonObject
-    return retireCompactionDone(event.type, payload).fold(event, payload, now, toolStartedAt)
+    return retireCompactionDone(event.type, payload).fold(event, payload, now, toolStartedAt).withPromptCacheEvent(event.type, payload)
+        .withReviewSummary(event.type, payload)
+        .withReasoningTime(event.type, payload, now)
 }
 
 /**
@@ -278,7 +280,7 @@ private val PROVIDER_WAIT = Regex(
 /** The model fields of a `session.info` payload (also the `info` of `session.create`/`session.resume`). */
 internal fun ChatState.withInfo(info: JsonObject?): ChatState {
     if (info == null) return this
-    return copy(
+    return withPromptCache(promptCacheReading(info)).copy(
         // While a fallback serves the session, a snapshot may name the fallback: the session's own model stands.
         model = info.string("model")?.takeIf { it.isNotBlank() && activeModelFallback == null } ?: model,
         provider = info.string("provider")?.takeIf { it.isNotBlank() } ?: provider,

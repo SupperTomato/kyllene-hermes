@@ -53,6 +53,7 @@ import dev.hermeskotlin.core.chat.SendOutcome
 import dev.hermeskotlin.core.chat.QueuedEditOutcome
 import dev.hermeskotlin.core.chat.canEdit
 import dev.hermeskotlin.core.chat.canEditQueued
+import dev.hermeskotlin.core.chat.canSteerQueued
 import dev.hermeskotlin.core.chat.promptNow
 import dev.hermeskotlin.core.chat.regenerateTarget
 import dev.hermeskotlin.core.network.errorMessage
@@ -1763,6 +1764,12 @@ class ChatViewModel(
         _editingQueued.value = false
         _editing.value = key
         composer.setTextAndPlaceCursorAtEnd(prompt.text)
+    }
+
+    override fun steerQueued(key: String) {
+        val chat = session.value ?: return
+        if (connectionState.value !is ConnectionState.Connected || !state.value.canSteerQueued(key)) return
+        viewModelScope.launch { chat.steerQueued(key) }
     }
 
     override fun startQueuedEdit(key: String) {

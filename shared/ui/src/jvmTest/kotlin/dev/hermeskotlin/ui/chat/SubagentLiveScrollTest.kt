@@ -99,7 +99,7 @@ class SubagentLiveScrollTest {
             }
         }
 
-        onNodeWithText("Ran 1 tool").performClick()
+        onNodeWithText("Explored 1 file").performClick()
         onNodeWithText("read_file").performClick()
         onNodeWithText("The backup is complete.").assertIsDisplayed()
         onNodeWithText("Subagent transcript").assertIsDisplayed()

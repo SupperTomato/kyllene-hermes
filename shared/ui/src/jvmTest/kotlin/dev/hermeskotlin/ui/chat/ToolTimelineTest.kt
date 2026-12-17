@@ -74,7 +74,7 @@ class ToolTimelineTest {
         }
 
         onNodeWithText("Check backup snapshots").assertDoesNotExist()
-        onNodeWithText("Ran 2 tools").performClick()
+        onNodeWithText("Explored Read the backup log, ran 1 command, 1 tool call failed").performClick()
         onNodeWithText("+0.2s").assertExists()
         onNodeWithText("Read the backup log").assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Completion unconfirmed"))
         onNodeWithText("Check backup snapshots").assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Failed"))
@@ -140,7 +140,7 @@ class ToolTimelineTest {
             HermesTheme(ColorScheme.Dark) { Tools(calls, "many-tools") }
         }
 
-        onNodeWithText("Ran 12 tools").performClick()
+        onNodeWithText("Ran 12 commands").performClick()
         onAllNodes(opensToolDetails).assertCountEquals(10)
         onNodeWithText("Call 1").assertDoesNotExist()
         onNodeWithText("Call 2").assertDoesNotExist()
@@ -239,7 +239,7 @@ class ToolTimelineTest {
             }
         }
 
-        onNodeWithText("Ran 2 tools").performClick()
+        onNodeWithText("Explored Read the backup log, ran 1 command, 1 tool call failed").performClick()
         onNode(opensDetails("Check backup snapshots")).performClick()
         val reply = onNodeWithText("The backup can be retried.").assertIsDisplayed().getUnclippedBoundsInRoot()
         val details = onNodeWithText("Tool details").assertIsDisplayed().getUnclippedBoundsInRoot()

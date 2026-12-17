@@ -339,6 +339,8 @@ import dev.hermeskotlin.core.chat.TurnOutcome
 import dev.hermeskotlin.core.chat.compactCount
 import dev.hermeskotlin.core.chat.canEdit
 import dev.hermeskotlin.core.chat.canEditQueued
+import dev.hermeskotlin.core.chat.canSteerQueued
+import dev.hermeskotlin.core.chat.thoughtSeconds
 import dev.hermeskotlin.core.chat.discardedAfter
 import dev.hermeskotlin.core.chat.regenerateTarget
 import dev.hermeskotlin.core.connection.ConnectionState
@@ -870,6 +872,7 @@ fun ChatScreen(
         live = state.usage,
         onLoad = viewModel::loadUsage,
         onDismiss = { usageOpen = false },
+        promptCacheWarmUntil = state.promptCacheWarmUntil,
     )
     ProcessesSheet(
         visible = processesShown,
@@ -2205,6 +2208,7 @@ internal fun TopBar(
             if (trailing != null) {
                 trailing()
             } else {
+                ApprovalModeButton()
                 BarButton(Lucide.SquarePen, stringResource(Res.string.chat_new_chat), onClick = { onNewChat?.invoke() }, enabled = onNewChat != null, keys = "Ctrl+N")
                 // In a split screen, beside the menu: off rather than silently doing nothing when there's no room.
                 dev.hermeskotlin.ui.split.LocalSplitAction.current?.let { split ->
@@ -2890,6 +2894,7 @@ private fun Messages(
                                     .takeIf { message.key == lastPrompt && !message.pending && message.check == null }
                             }.takeIf { editing != message.key },
                             onBranch = ask(MessageChange.Branch, message.key).takeIf { !message.pending && message.check == null },
+                            onSteerNow = { actions.steerQueued(message.key) }.takeIf { connected && chat.canSteerQueued(message.key) },
                             editing = editing == message.key,
                             unfold = message.key == found,
                         )
@@ -2928,7 +2933,8 @@ private fun Messages(
                             TranscriptEventRow(message.event)
                         }
                         is ChatMessage.Command -> CommandOutput(message) { actions.dismissSideCard(message) }
-                        is ChatMessage.Notice -> NoticeLine(message)
+                        // Hermes's self-improvement review has a row of its own (ReviewSummaryRow.kt).
+                        is ChatMessage.Notice -> ReviewSummaryRow(message.text) ?: NoticeLine(message)
                     }
                     }
                     for (card in cardsByMessage[message.key].orEmpty()) {
@@ -2952,6 +2958,15 @@ private fun Messages(
                     }
                 },
         )
+        // Where there's room beside the reading column: a tick per prompt to jump to (PromptNavigatorRail.kt).
+        if (LocalAppSettings.current.promptNavigatorRail && maxWidth >= READING_WIDTH + 64.dp) {
+            PromptNavigatorRail(
+                messages, listState,
+                Modifier.align(Alignment.TopEnd).fillMaxHeight().padding(top = windowControlsHeight() + 12.dp, bottom = bottomInset + 12.dp, end = 16.dp),
+                onJump = { pinned = false; readerNavigated = true; collapse.navigated() },
+                onLoadOlder = actions::loadOlder.takeIf { olderMessages && !loadingOlder },
+            )
+        }
         val reduceMotion = !isDesktop && scope.coroutineContext[MotionDurationScale]?.scaleFactor == 0f
         AnimatedVisibility(
             // The floating Close takes the same spot while it shows.
@@ -3346,6 +3361,8 @@ internal fun UserBubble(
     onBranch: (() -> Unit)?,
     /** It's in the composer being edited. */
     editing: Boolean,
+    /** Queued behind the running turn: hand it to that turn now (SteerQueuedAction.kt). */
+    onSteerNow: (() -> Unit)? = null,
     /** Find in chat shows this prompt: a long one opens in full, its top brought into view as for any tall message. */
     unfold: Boolean = false,
 ) {
@@ -3390,6 +3407,7 @@ internal fun UserBubble(
             val commentLabel = stringResource(Res.string.chat_select_comment)
             val plainEditLabel = stringResource(Res.string.chat_edit)
             val branchLabel = stringResource(Res.string.chat_branch_here)
+            val steerNow = steerQueuedMenuItem(onSteerNow)
             val menuItems = {
                 listOfNotNull(
                     RowMenuItem(copyLabel, Lucide.Copy) { scope.launch { clipboard.setClipEntry(plainTextClipEntry(message.text)) } }
@@ -3407,6 +3425,7 @@ internal fun UserBubble(
                     RowMenuItem(plainEditLabel, Lucide.Pencil) { actions.editMessage(message.key) }
                         .takeIf { onEdit == null && message.check == SendCheck.Unknown },
                     onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
+                    steerNow,
                 )
             }
             // A right-click's menu opens at the pointer, as a desktop's context menus do.
@@ -3966,7 +3985,7 @@ internal fun AssistantReply(
             )
         }
         // What's happening now is said once, above the composer; the reply keeps only what it's made of.
-        if (ordered == null && showReasoning && (!showTools || routine == null)) Reasoning(message.reasoning, message.streaming, message.key)
+        if (ordered == null && showReasoning && (!showTools || routine == null)) Reasoning(message.reasoning, message.streaming, message.key, seconds = message.thoughtSeconds())
         message.commentary.forEach { update ->
             MarkdownText(remember(update) { linkFileUris(update) })
         }
@@ -3978,6 +3997,8 @@ internal fun AssistantReply(
                 reasoning = message.reasoning.takeIf { routine != null && showReasoning },
             )
         }
+        // "4 commands · 6.1 s · 1 failed", opening the run's command transcript (CommandTranscript.kt).
+        if (showTools && !message.streaming) CommandRunMarker(message)
         LocalResultSession.current?.let { session ->
             message.tools.forEach { tool ->
                 tool.eligiblePluginResult?.let { ref ->
@@ -4661,12 +4682,13 @@ internal fun Disclosure(
 
 /** The reply's reasoning, folded; live progress is the dock's to show. Opened, it stays open when the activity is made again. */
 @Composable
-internal fun Reasoning(text: String, streaming: Boolean, messageKey: String? = null) {
+internal fun Reasoning(text: String, streaming: Boolean, messageKey: String? = null, seconds: Double? = null) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     val icon: @Composable () -> Unit = {
         UnstyledIcon(Lucide.Brain, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
     }
-    val label = stringResource(Res.string.chat_usage_reasoning)
+    // "Thought for 12s" once a watched block is done (ToolRunText.kt).
+    val label = thoughtLabel(seconds, streaming) ?: stringResource(Res.string.chat_usage_reasoning)
     val body: @Composable () -> Unit = {
         PlatformCommentableSelection(onAction = null) {
             MarkdownText(text.trim(), streaming = streaming, textStyle = Theme[typography][bodySmall].copy(color = Theme[colors][textSecondary]))

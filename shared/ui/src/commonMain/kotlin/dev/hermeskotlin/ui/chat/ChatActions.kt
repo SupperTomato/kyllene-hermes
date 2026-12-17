@@ -127,6 +127,12 @@ interface ChatActions {
      */
     fun startQueuedEdit(key: String) {}
 
+    /**
+     * Hands prompt [key], still queued behind the running turn, to that turn now (`prompt.steer_queued`): it's read
+     * after the current step. Only where the gateway [offers that][dev.hermeskotlin.core.chat.canSteerQueued].
+     */
+    fun steerQueued(key: String) {}
+
     fun cancelEdit()
 
     /** Looks in the transcript again for a prompt whose delivery is unknown. */

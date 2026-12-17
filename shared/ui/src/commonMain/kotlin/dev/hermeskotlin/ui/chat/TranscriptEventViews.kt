@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -417,10 +418,10 @@ private fun Monospace(text: String) {
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
     val sideways = rememberScrollState()
     Box {
-        Text(
-            text,
-            style = Theme[typography][code],
-            color = Theme[colors][textSecondary],
+        // A finished process's output keeps the colours it printed (AnsiText.kt).
+        BasicText(
+            rememberAnsiText(text),
+            style = Theme[typography][code].copy(color = Theme[colors][textSecondary]),
             modifier = Modifier
                 .fillMaxWidth()
                 .background(Theme[colors][surface], shape)

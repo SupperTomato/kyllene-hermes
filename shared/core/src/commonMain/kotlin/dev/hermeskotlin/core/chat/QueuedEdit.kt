@@ -66,7 +66,8 @@ data class UnansweredQueuedEdit(val key: String, val replaced: String, val text:
  */
 internal fun ChatState.withPendingAdmissions(pending: JsonElement?): ChatState {
     val offered = replaceableAdmissions(pending) ?: return this
-    return (pending as JsonArray).fold(copy(replaceableAdmissions = offered)) { state, row ->
+    val steerable = steerableAdmissions(pending).orEmpty()
+    return (pending as JsonArray).fold(copy(replaceableAdmissions = offered, steerableAdmissions = steerable)) { state, row ->
         val admission = row as? JsonObject
         val submission = admission.string("input_id")
         val edit = submission?.let { state.unansweredQueuedEdits[it] }
@@ -152,11 +153,15 @@ internal fun ChatState.withQueuedEdit(
 private const val REPLACE_CONTROL = "replace"
 
 /**
- * A session authority `message.complete` that settles a queued admission cancelled before it ran: its own
- * `admission_id`, no execution generation, outcome `cancelled`, and no turn of it ever started. The turn running goes on.
+ * A session authority `message.complete` that settles a queued admission cancelled before it ran, or steered into a
+ * running turn (`prompt.steer_queued`): its own `admission_id`, no execution generation, outcome `cancelled` or
+ * `steered`, and no turn of it ever started. No turn ends with it.
  */
 internal fun GatewayEvent.isQueuedSettlement(startedAdmissions: List<String>): Boolean {
     val admission = admissionId ?: return false
     return executionGeneration == null && admission !in startedAdmissions &&
-        (payload as? JsonObject).string("outcome") == "cancelled"
+        (payload as? JsonObject).string("outcome") in QUEUED_SETTLEMENTS
 }
+
+/** The outcomes a queued admission settles with when it never ran as its own turn. */
+private val QUEUED_SETTLEMENTS = setOf("cancelled", "steered")

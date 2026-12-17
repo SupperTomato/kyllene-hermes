@@ -440,6 +440,7 @@ private fun RunningCard(process: BackgroundProcess, expanded: Boolean, stopping:
             Column(Modifier.weight(1f).padding(vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Command(process, maxLines = if (expanded) 6 else 2, color = Theme[colors][text])
                 ProcessMetadata(process, running = true, failed = false)
+                ProcessWakeNote(process)
             }
             StopButton(stopping, onKill)
             UnstyledIcon(

@@ -212,6 +212,8 @@ sealed interface ChatMessage {
         val answeredBy: String? = null,
         /** A fallback model wrote it, not the chat's own ([ModelFallbackMark]). */
         val answeredByFallback: Boolean = false,
+        /** How long each block of [reasoning] took, where this device watched it written (ReasoningTime.kt). */
+        val reasoningSpans: List<ReasoningSpan> = emptyList(),
     ) : ChatMessage
 
     /**
@@ -379,6 +381,18 @@ data class ChatState(
     val replyFirstTokenAt: Double? = null,
     /** A fallback model serves the live session ([activeModelFallback] reads it). */
     val modelFallback: ModelFallbackMark? = null,
+    /**
+     * When the provider's prompt cache goes cold (epoch seconds; past or 0: cold now), from the gateway's usage frames
+     * (PromptCache.kt); null while unknown, as on gateways before the deadline was sent.
+     */
+    val promptCacheWarmUntil: Double? = null,
+    /**
+     * The session authority's queued admissions it offers `steer` for (`prompt.steer_queued`), from the `pending` of
+     * its latest `session.info` or `session.resume` (SteerQueued.kt); none on an owner older than that verb.
+     */
+    val steerableAdmissions: Set<String> = emptySet(),
+    /** The reasoning block the live reply is writing now, for its "Thought for" time (ReasoningTime.kt). */
+    val openReasoning: OpenReasoning? = null,
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 

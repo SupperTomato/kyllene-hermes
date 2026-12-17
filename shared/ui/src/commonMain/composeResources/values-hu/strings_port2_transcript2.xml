@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round 2 transcript and composer additions (ported features). -->
+    <!-- Prompt cache live or cold (Usage sheet) -->
+    <string name="port2_prompt_cache_live">Gyorsítótár aktív · %1$s</string>
+    <string name="port2_prompt_cache_cold">Gyorsítótár hideg</string>
+    <string name="port2_prompt_cache_live_detail">A következő üzenet a szolgáltató gyorsítótárazott promptját használja, így olcsóbb és gyorsabban indul.</string>
+    <string name="port2_prompt_cache_cold_detail">A következő üzenet újra elküldi a teljes promptot a szolgáltatónak.</string>
+    <string name="port2_prompt_cache_under_minute">&lt;1 perc</string>
+    <string name="port2_prompt_cache_minutes">%1$d perc</string>
+    <string name="port2_prompt_cache_hours">%1$d óra %2$d perc</string>
+    <!-- A background process that wakes Hermes (Processes sheet) -->
+    <string name="port2_process_wakes_on_end">Hermes folytatja, amikor befejeződik</string>
+    <string name="port2_process_wakes_on_match">Hermes folytatja, amikor a kimenetben megjelenik: %1$s</string>
+    <string name="port2_process_wakes_on_match_or_end">Hermes folytatja, amikor a kimenetben megjelenik: %1$s, vagy amikor befejeződik</string>
+    <!-- Steer a queued prompt now (its long-press menu) -->
+    <string name="port2_steer_queued_now">Terelés most</string>
+    <!-- Export a chat as Hermes JSON (chat menu) -->
+    <string name="port2_export_hermes_json">Exportálás Hermes JSON-ként</string>
+    <string name="port2_export_hermes_json_failed">Nem sikerült exportálni a csevegést: %1$s</string>
+    <!-- Approval history (Settings) -->
+    <string name="port2_approval_history">Jóváhagyási előzmények</string>
+    <string name="port2_approval_history_detail_empty">Az ezen az eszközön megválaszolt jóváhagyások itt maradnak visszanézésre.</string>
+    <plurals name="port2_approval_history_detail">
+        <item quantity="one">%1$d jóváhagyás megválaszolva ezen az eszközön</item>
+        <item quantity="other">%1$d jóváhagyás megválaszolva ezen az eszközön</item>
+    </plurals>
+    <string name="port2_approval_history_empty">Ezen az eszközön még nem válaszoltál jóváhagyásra.</string>
+    <string name="port2_approval_history_export">Exportálás</string>
+    <string name="port2_approval_history_clear">Törlés</string>
+    <string name="port2_approval_history_clear_title">Törlöd a jóváhagyási előzményeket?</string>
+    <string name="port2_approval_history_clear_detail">Ez csak erről az eszközről törli a nyilvántartást. A „Mindig engedélyez” engedélyek a gatewayen maradnak.</string>
+    <string name="port2_approval_once">Egyszer engedélyezve</string>
+    <string name="port2_approval_session">Engedélyezve a csevegésre</string>
+    <string name="port2_approval_always">Mindig engedélyezve</string>
+    <string name="port2_approval_deny">Elutasítva</string>
+    <!-- Approval mode in the chat top bar -->
+    <string name="port2_approval_mode_button">Jóváhagyási mód: %1$s</string>
+    <string name="port2_approval_mode_manual">Kézi: mindig kérdez</string>
+    <string name="port2_approval_mode_smart">Okos: csak kockázatosnál kérdez</string>
+    <string name="port2_approval_mode_off">Ki: soha nem kérdez</string>
+    <string name="port2_settings_approval_mode_button">Jóváhagyási mód a felső sávban</string>
+    <string name="port2_settings_approval_mode_button_detail">Egy pajzs a csevegés felső sávjában mutatja, kérdez-e Hermes a kockázatos parancsok előtt, és egy koppintással vált.</string>
+    <!-- Self-improvement review rows -->
+    <string name="port2_review_memory">Memória frissítve</string>
+    <string name="port2_review_user_profile">Felhasználói profil frissítve</string>
+    <string name="port2_review_skill">Készség frissítve</string>
+    <string name="port2_review_memory_and_skills">Memória és készségek frissítve</string>
+    <string name="port2_review_saved">Önfejlesztési frissítések mentve</string>
+    <string name="port2_review_open">Megnyitás</string>
+    <string name="port2_config_label_memory_notifications">Önfejlesztési értesítések</string>
+    <!-- Tool runs in Hermes Desktop's words, and reasoning time -->
+    <string name="port2_run_lowercase_joins">no</string>
+    <plurals name="port2_run_edit">
+        <item quantity="one">%1$d fájl szerkesztve</item>
+        <item quantity="other">%1$d fájl szerkesztve</item>
+    </plurals>
+    <string name="port2_run_edit_named">%1$s szerkesztve</string>
+    <plurals name="port2_run_explore">
+        <item quantity="one">%1$d fájl átnézve</item>
+        <item quantity="other">%1$d fájl átnézve</item>
+    </plurals>
+    <string name="port2_run_explore_named">%1$s átnézve</string>
+    <plurals name="port2_run_search">
+        <item quantity="one">%1$d keresés</item>
+        <item quantity="other">%1$d keresés</item>
+    </plurals>
+    <string name="port2_run_search_named">Keresés: %1$s</string>
+    <plurals name="port2_run_read">
+        <item quantity="one">%1$d oldal elolvasva</item>
+        <item quantity="other">%1$d oldal elolvasva</item>
+    </plurals>
+    <string name="port2_run_read_named">%1$s elolvasva</string>
+    <plurals name="port2_run_browse">
+        <item quantity="one">%1$d oldal megnyitva</item>
+        <item quantity="other">%1$d oldal megnyitva</item>
+    </plurals>
+    <string name="port2_run_browse_named">%1$s megnyitva</string>
+    <plurals name="port2_run_interact">
+        <item quantity="one">%1$d böngészőművelet</item>
+        <item quantity="other">%1$d böngészőművelet</item>
+    </plurals>
+    <string name="port2_run_interact_named">%1$s végrehajtva</string>
+    <plurals name="port2_run_analyze">
+        <item quantity="one">%1$d kép elemezve</item>
+        <item quantity="other">%1$d kép elemezve</item>
+    </plurals>
+    <string name="port2_run_analyze_named">%1$s elemezve</string>
+    <plurals name="port2_run_run">
+        <item quantity="one">%1$d parancs lefuttatva</item>
+        <item quantity="other">%1$d parancs lefuttatva</item>
+    </plurals>
+    <string name="port2_run_run_named">%1$s lefuttatva</string>
+    <plurals name="port2_run_delegate">
+        <item quantity="one">%1$d feladat delegálva</item>
+        <item quantity="other">%1$d feladat delegálva</item>
+    </plurals>
+    <string name="port2_run_delegate_named">%1$s delegálva</string>
+    <plurals name="port2_run_other">
+        <item quantity="one">%1$d eszköz használva</item>
+        <item quantity="other">%1$d eszköz használva</item>
+    </plurals>
+    <string name="port2_run_other_named">%1$s használva</string>
+    <plurals name="port2_run_skills">
+        <item quantity="one">%1$d készség betöltve</item>
+        <item quantity="other">%1$d készség betöltve</item>
+    </plurals>
+    <string name="port2_run_skill_named">Készség betöltve: %1$s</string>
+    <string name="port2_run_skills_listed">Készségek listázva</string>
+    <plurals name="port2_run_failed">
+        <item quantity="one">%1$d hívás sikertelen</item>
+        <item quantity="other">%1$d hívás sikertelen</item>
+    </plurals>
+    <plurals name="port2_shell_more">
+        <item quantity="one">%1$s + %2$d parancs</item>
+        <item quantity="other">%1$s + %2$d parancs</item>
+    </plurals>
+    <string name="port2_thought_for">%1$s gondolkodott</string>
+    <string name="port2_thought_briefly">Röviden gondolkodott</string>
+    <!-- A reply's command transcript -->
+    <plurals name="port2_commands_count">
+        <item quantity="one">%1$d parancs</item>
+        <item quantity="other">%1$d parancs</item>
+    </plurals>
+    <plurals name="port2_commands_failed">
+        <item quantity="one">%1$d sikertelen</item>
+        <item quantity="other">%1$d sikertelen</item>
+    </plurals>
+    <string name="port2_commands_seconds">%1$s mp</string>
+    <string name="port2_commands_title">A válasz parancsai</string>
+    <string name="port2_commands_filter_commands">Parancsok</string>
+    <string name="port2_commands_filter_all">Minden eszköz</string>
+    <string name="port2_commands_running">Fut</string>
+    <string name="port2_commands_exit">Kilépési kód: %1$d</string>
+    <string name="port2_commands_failed_plain">Sikertelen</string>
+    <!-- Prompt navigator rail -->
+    <string name="port2_prompt_rail">A csevegés üzenetei</string>
+    <string name="port2_prompt_rail_older">Korábbi üzenetek betöltése</string>
+    <string name="port2_settings_prompt_rail">Üzenetsáv</string>
+    <string name="port2_settings_prompt_rail_detail">Hosszú csevegés mellett, ha az ablakban van hely, minden üzenetedhez egy jel: vidd fölé vagy nyomd meg a megtekintéshez, engedd el az ugráshoz.</string>
+</resources>

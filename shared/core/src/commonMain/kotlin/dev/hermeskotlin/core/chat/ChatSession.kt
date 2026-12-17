@@ -233,6 +233,15 @@ class ChatSession(
      */
     private val unclaimed = ArrayDeque<Pair<String, InputRequest>>()
 
+    /**
+     * Ids of the server requests this device received itself; a batch clarify that isn't one (it came back in a resume's
+     * `open_requests`) is answered with `clarify.lock` (ClarifyLock.kt). The newest few are enough.
+     */
+    private val receivedRequests = ArrayDeque<String>()
+
+    /** Where answered approvals are kept on this device (ApprovalDecisionLog.kt); set by whoever opens the chat. */
+    var approvalLog: ApprovalDecisionLog? = null
+
     /** The stored rows loaded so far, oldest first: the newest page and any older ones scrolled back to. */
     private var rows: List<SessionMessage> = emptyList()
 
@@ -2601,6 +2610,78 @@ class ChatSession(
     }
 
     /**
+     * Steers queued prompt [key] into the running turn now (`prompt.steer_queued`, session authority only, where the
+     * gateway [offers it][canSteerQueued]): the agent reads it after its current step instead of when the turn ends.
+     * Like a steer sent from the composer, its bubble moves below what the turn has said so far. False, with the reason
+     * in [ChatState.error], when it couldn't be; it then stays queued.
+     */
+    suspend fun steerQueued(key: String): Boolean {
+        val prompt = _state.value.messages.firstOrNull { it.key == key } as? ChatMessage.User
+        val admission = prompt?.admissionId
+        val client = connectedClient()
+        val runtimeId = client?.let(::liveRuntimeId)
+        if (prompt == null || !prompt.queued || admission == null) {
+            _state.update { it.copy(error = "The queued message is no longer waiting, so it wasn’t steered.") }
+            return false
+        }
+        if (client == null || runtimeId == null || !client.sessionAuthority) {
+            _state.update { it.copy(error = "Not connected to the gateway, so the queued message wasn’t steered.") }
+            return false
+        }
+        val afterRow = maxOf(
+            rows.maxOfOrNull { it.id ?: 0L } ?: 0L,
+            latestSavedRows?.first?.maxOfOrNull { it.id ?: 0L } ?: 0L,
+            _state.value.messages.maxOfOrNull { message ->
+                when (message) {
+                    is ChatMessage.User -> message.agentReactionRowId
+                    is ChatMessage.Assistant -> message.reactionRowId
+                    else -> null
+                } ?: message.firstStoredRowId() ?: 0L
+            } ?: 0L,
+        )
+        try {
+            client.request(
+                "prompt.steer_queued",
+                buildJsonObject {
+                    put("session_id", runtimeId)
+                    put("admission_id", admission)
+                },
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: RpcException) {
+            val missing = e.code == METHOD_NOT_FOUND
+            // Not offered again where it can't be: the gateway lacks the verb, or the prompt is past the queue.
+            val gone = missing || e.reason == "unsupported_control" || e.reason == "admission_started"
+            _state.update {
+                it.copy(
+                    error = steerQueuedRefusal(e.reason, missing),
+                    steerableAdmissions = if (gone) it.steerableAdmissions - admission else it.steerableAdmissions,
+                )
+            }
+            return false
+        } catch (e: Exception) {
+            _state.update { it.copy(error = "The gateway didn’t answer, so the queued message may not have been steered.") }
+            return false
+        }
+        _state.update { state ->
+            val current = state.messages.firstOrNull { it.key == key } as? ChatMessage.User ?: return@update state
+            // Its own turn took it meanwhile: it ran as a prompt, and shows as one.
+            if (!current.queued || current.admissionId != admission) return@update state
+            val baseline = maxOf(afterRow, rows.lastPlainPromptId())
+            val marker = if (baseline == 0L && !state.historyLoaded) BEFORE_HISTORY else baseline
+            val steered = current.copy(queued = false, steerAfter = marker, steerInTurn = state.running, queuedAfter = null)
+            state.copy(
+                messages = (state.messages.filterNot { it.key == key } + steered).withoutStoredSteers(rows),
+                steerableAdmissions = state.steerableAdmissions - admission,
+                replaceableAdmissions = state.replaceableAdmissions - admission,
+            ).sealReplyBefore(key)
+        }
+        saveSteers()
+        return true
+    }
+
+    /**
      * Withdraws queued prompt [key] before its turn starts (`prompt.cancel` on the session authority, which retires
      * the admission; one its turn took already is stopped by that call too). Its text comes back, to keep or drop;
      * null when it couldn't be withdrawn, with the reason in [ChatState.error].
@@ -3254,10 +3335,35 @@ class ChatSession(
                 InputRequest.pendingControlRefusal(request, result)?.let { throw IllegalArgumentException(it) }
                 val runtimeId = liveRuntimeId(client) ?: ensureAttached(client)
                 client.request(method, InputRequest.pendingControlParams(request, runtimeId, result))
+            } else if (locksClarify(request, result) && request.id !in receivedRequests) {
+                // Asked while another client held the chat: locked a question at a time, as Desktop answers a batch.
+                when (val locked = lockClarifyAnswers(client, request as InputRequest.Clarify, result["answers"] as JsonObject)) {
+                    ClarifyLockOutcome.Unsupported -> client.respond(request.id, result)
+                    is ClarifyLockOutcome.Remaining -> {
+                        val left = locked.questionIds.size
+                        _state.update { it.copy(error = if (left == 1) "1 question still needs an answer." else "$left questions still need an answer.") }
+                        return false
+                    }
+                    ClarifyLockOutcome.Done, ClarifyLockOutcome.Expired -> Unit
+                }
             } else {
                 client.respond(request.id, result)
             }
             _state.update { state -> state.copy(inputRequests = state.inputRequests.filterNot { it.id == request.id }) }
+            if (request is InputRequest.Approval) approvalLog?.let { log ->
+                (result["choice"] as? JsonPrimitive)?.contentOrNull?.let(ApprovalChoice::fromWire)?.let { choice ->
+                    val shown = _state.value
+                    scope.launch {
+                        try {
+                            log.record(request, choice, shown.title, shown.storedSessionId, gateway.host)
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            // A full disk loses the entry, never the answer.
+                        }
+                    }
+                }
+            }
             true
         } catch (e: CancellationException) {
             throw e
@@ -3881,6 +3987,8 @@ class ChatSession(
                 return@collect
             }
             val parsed = InputRequest.parse(request.id, request.method, request.params) ?: return@collect
+            receivedRequests.addLast(request.id)
+            if (receivedRequests.size > MAX_RECEIVED_REQUESTS) receivedRequests.removeFirst()
             if (sessionId == _state.value.runtimeSessionId) {
                 _state.update { it.copy(inputRequests = it.inputRequests.plusNew(listOf(parsed))) }
             } else {
@@ -4824,6 +4932,9 @@ class ChatSession(
         runtimeId
     }
 
+    /** This chat's gateway client while connected, for the chat's own calls kept in other files (ApprovalModeControl.kt). */
+    internal fun transcript2Client(): JsonRpcClient? = connectedClient()
+
     private fun connectedClient(): JsonRpcClient? =
         (connection.state.value as? ConnectionState.Connected)?.takeIf { it.gateway == gateway }?.client
 
@@ -4891,6 +5002,9 @@ class ChatSession(
         const val STOP_SETTLE_TIMEOUT_MS = 10_000L
 
         const val MAX_UNCLAIMED = 8
+
+        /** How many received server-request ids are remembered (ClarifyLock.kt). */
+        const val MAX_RECEIVED_REQUESTS = 64
         const val MAX_HELD_REACTIONS = 8
 
         /** Bounds [loadAllHistory]: 50 pages of the dashboard's most is 25,000 rows. */

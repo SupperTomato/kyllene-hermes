@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round 2 transcript and composer additions (ported features). -->
+    <!-- Prompt cache live or cold (Usage sheet) -->
+    <string name="port2_prompt_cache_live">缓存有效 · %1$s</string>
+    <string name="port2_prompt_cache_cold">缓存已失效</string>
+    <string name="port2_prompt_cache_live_detail">下一条消息会复用服务商缓存的提示，费用更低、开始更快。</string>
+    <string name="port2_prompt_cache_cold_detail">下一条消息会重新向服务商发送完整提示。</string>
+    <string name="port2_prompt_cache_under_minute">不到 1 分钟</string>
+    <string name="port2_prompt_cache_minutes">%1$d 分钟</string>
+    <string name="port2_prompt_cache_hours">%1$d 小时 %2$d 分钟</string>
+    <!-- A background process that wakes Hermes (Processes sheet) -->
+    <string name="port2_process_wakes_on_end">结束后 Hermes 会自动继续</string>
+    <string name="port2_process_wakes_on_match">输出出现 %1$s 时 Hermes 会自动继续</string>
+    <string name="port2_process_wakes_on_match_or_end">输出出现 %1$s 或结束时 Hermes 会自动继续</string>
+    <!-- Steer a queued prompt now (its long-press menu) -->
+    <string name="port2_steer_queued_now">立即插入引导</string>
+    <!-- Export a chat as Hermes JSON (chat menu) -->
+    <string name="port2_export_hermes_json">导出为 Hermes JSON</string>
+    <string name="port2_export_hermes_json_failed">无法导出对话：%1$s</string>
+    <!-- Approval history (Settings) -->
+    <string name="port2_approval_history">审批记录</string>
+    <string name="port2_approval_history_detail_empty">在此设备上回复的审批会保存在这里，方便回看。</string>
+    <plurals name="port2_approval_history_detail">
+        <item quantity="other">在此设备上已回复 %1$d 项审批</item>
+    </plurals>
+    <string name="port2_approval_history_empty">此设备上还没有回复过审批。</string>
+    <string name="port2_approval_history_export">导出</string>
+    <string name="port2_approval_history_clear">清除</string>
+    <string name="port2_approval_history_clear_title">清除审批记录？</string>
+    <string name="port2_approval_history_clear_detail">这只会删除此设备上的记录。用“始终允许”授予的权限仍保留在网关上。</string>
+    <string name="port2_approval_once">允许一次</string>
+    <string name="port2_approval_session">本次对话允许</string>
+    <string name="port2_approval_always">始终允许</string>
+    <string name="port2_approval_deny">已拒绝</string>
+    <!-- Approval mode in the chat top bar -->
+    <string name="port2_approval_mode_button">审批模式：%1$s</string>
+    <string name="port2_approval_mode_manual">手动：每次询问</string>
+    <string name="port2_approval_mode_smart">智能：仅对有风险的询问</string>
+    <string name="port2_approval_mode_off">关闭：从不询问</string>
+    <string name="port2_settings_approval_mode_button">顶部栏显示审批模式</string>
+    <string name="port2_settings_approval_mode_button_detail">对话顶部栏的盾牌图标显示 Hermes 是否在执行有风险的命令前询问，一点即可切换。</string>
+    <!-- Self-improvement review rows -->
+    <string name="port2_review_memory">记忆已更新</string>
+    <string name="port2_review_user_profile">用户资料已更新</string>
+    <string name="port2_review_skill">技能已更新</string>
+    <string name="port2_review_memory_and_skills">记忆和技能已更新</string>
+    <string name="port2_review_saved">自我改进已保存</string>
+    <string name="port2_review_open">打开</string>
+    <string name="port2_config_label_memory_notifications">自我改进提示</string>
+    <!-- Tool runs in Hermes Desktop's words, and reasoning time -->
+    <string name="port2_run_lowercase_joins">no</string>
+    <plurals name="port2_run_edit">
+        <item quantity="other">编辑了 %1$d 个文件</item>
+    </plurals>
+    <string name="port2_run_edit_named">编辑了 %1$s</string>
+    <plurals name="port2_run_explore">
+        <item quantity="other">浏览了 %1$d 个文件</item>
+    </plurals>
+    <string name="port2_run_explore_named">浏览了 %1$s</string>
+    <plurals name="port2_run_search">
+        <item quantity="other">搜索了 %1$d 次</item>
+    </plurals>
+    <string name="port2_run_search_named">搜索了 %1$s</string>
+    <plurals name="port2_run_read">
+        <item quantity="other">阅读了 %1$d 个页面</item>
+    </plurals>
+    <string name="port2_run_read_named">阅读了 %1$s</string>
+    <plurals name="port2_run_browse">
+        <item quantity="other">打开了 %1$d 个页面</item>
+    </plurals>
+    <string name="port2_run_browse_named">打开了 %1$s</string>
+    <plurals name="port2_run_interact">
+        <item quantity="other">执行了 %1$d 个浏览器操作</item>
+    </plurals>
+    <string name="port2_run_interact_named">执行了 %1$s</string>
+    <plurals name="port2_run_analyze">
+        <item quantity="other">分析了 %1$d 张图片</item>
+    </plurals>
+    <string name="port2_run_analyze_named">分析了 %1$s</string>
+    <plurals name="port2_run_run">
+        <item quantity="other">运行了 %1$d 条命令</item>
+    </plurals>
+    <string name="port2_run_run_named">运行了 %1$s</string>
+    <plurals name="port2_run_delegate">
+        <item quantity="other">委派了 %1$d 个任务</item>
+    </plurals>
+    <string name="port2_run_delegate_named">委派了 %1$s</string>
+    <plurals name="port2_run_other">
+        <item quantity="other">使用了 %1$d 个工具</item>
+    </plurals>
+    <string name="port2_run_other_named">使用了 %1$s</string>
+    <plurals name="port2_run_skills">
+        <item quantity="other">加载了 %1$d 个技能</item>
+    </plurals>
+    <string name="port2_run_skill_named">加载了技能 %1$s</string>
+    <string name="port2_run_skills_listed">列出了技能</string>
+    <plurals name="port2_run_failed">
+        <item quantity="other">%1$d 次调用失败</item>
+    </plurals>
+    <plurals name="port2_shell_more">
+        <item quantity="other">%1$s + %2$d 条命令</item>
+    </plurals>
+    <string name="port2_thought_for">思考了 %1$s</string>
+    <string name="port2_thought_briefly">简短思考</string>
+    <!-- A reply's command transcript -->
+    <plurals name="port2_commands_count">
+        <item quantity="other">%1$d 条命令</item>
+    </plurals>
+    <plurals name="port2_commands_failed">
+        <item quantity="other">%1$d 条失败</item>
+    </plurals>
+    <string name="port2_commands_seconds">%1$s 秒</string>
+    <string name="port2_commands_title">此回复运行的命令</string>
+    <string name="port2_commands_filter_commands">命令</string>
+    <string name="port2_commands_filter_all">所有工具</string>
+    <string name="port2_commands_running">运行中</string>
+    <string name="port2_commands_exit">退出码 %1$d</string>
+    <string name="port2_commands_failed_plain">失败</string>
+    <!-- Prompt navigator rail -->
+    <string name="port2_prompt_rail">此对话中的提问</string>
+    <string name="port2_prompt_rail_older">加载更早的提问</string>
+    <string name="port2_settings_prompt_rail">提问导航条</string>
+    <string name="port2_settings_prompt_rail_detail">在长对话旁（窗口有空间时）为你的每条提问显示一个刻度：悬停或按住可预览，松开即跳转。</string>
+</resources>

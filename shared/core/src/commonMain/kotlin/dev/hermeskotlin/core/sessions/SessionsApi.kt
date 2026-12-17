@@ -140,6 +140,16 @@ class SessionsApi(private val client: HttpClient) {
         }
     }.map { it.body<SessionTotals>() }
 
+    /**
+     * `GET /api/sessions/{id}/export`: the session row and every message, compacted ones included, as Hermes's own JSON,
+     * which Hermes Desktop's and the dashboard's Import read back. The bytes as the gateway streamed them.
+     */
+    suspend fun export(url: GatewayUrl, sessionId: String, profile: String? = null): ApiResult<ByteArray> = apiCall {
+        client.get(url.resolve("api/sessions/${sessionId.encodeURLPathPart()}/export")) {
+            profile?.let { parameter("profile", it) }
+        }
+    }.map { it.body<ByteArray>() }
+
     /** Sets a title; an empty [title] clears it. Titles are unique per profile, so a clash is a 400 with a message. */
     suspend fun rename(url: GatewayUrl, sessionId: String, title: String, profile: String? = null): ApiResult<Unit> =
         patch(url, sessionId, SessionPatch(title = title, profile = profile))

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round 2 transcript and composer additions (ported features). -->
+    <!-- Prompt cache live or cold (Usage sheet) -->
+    <string name="port2_prompt_cache_live">Cache actif · %1$s</string>
+    <string name="port2_prompt_cache_cold">Cache froid</string>
+    <string name="port2_prompt_cache_live_detail">Le prochain message réutilise le prompt mis en cache par le fournisseur : il coûte moins et démarre plus vite.</string>
+    <string name="port2_prompt_cache_cold_detail">Le prochain message renvoie tout le prompt au fournisseur.</string>
+    <string name="port2_prompt_cache_under_minute">&lt;1 min</string>
+    <string name="port2_prompt_cache_minutes">%1$d min</string>
+    <string name="port2_prompt_cache_hours">%1$d h %2$d min</string>
+    <!-- A background process that wakes Hermes (Processes sheet) -->
+    <string name="port2_process_wakes_on_end">Hermes reprend quand il se termine</string>
+    <string name="port2_process_wakes_on_match">Hermes reprend quand la sortie affiche %1$s</string>
+    <string name="port2_process_wakes_on_match_or_end">Hermes reprend quand la sortie affiche %1$s, ou quand il se termine</string>
+    <!-- Steer a queued prompt now (its long-press menu) -->
+    <string name="port2_steer_queued_now">Réorienter maintenant</string>
+    <!-- Export a chat as Hermes JSON (chat menu) -->
+    <string name="port2_export_hermes_json">Exporter en JSON Hermes</string>
+    <string name="port2_export_hermes_json_failed">Impossible d’exporter la discussion : %1$s</string>
+    <!-- Approval history (Settings) -->
+    <string name="port2_approval_history">Historique des approbations</string>
+    <string name="port2_approval_history_detail_empty">Les approbations auxquelles tu réponds sur cet appareil sont gardées ici pour les relire.</string>
+    <plurals name="port2_approval_history_detail">
+        <item quantity="one">%1$d approbation répondue sur cet appareil</item>
+        <item quantity="other">%1$d approbations répondues sur cet appareil</item>
+    </plurals>
+    <string name="port2_approval_history_empty">Aucune approbation répondue sur cet appareil pour l’instant.</string>
+    <string name="port2_approval_history_export">Exporter</string>
+    <string name="port2_approval_history_clear">Effacer</string>
+    <string name="port2_approval_history_clear_title">Effacer l’historique des approbations ?</string>
+    <string name="port2_approval_history_clear_detail">Cela ne supprime l’historique que de cet appareil. Les accès donnés avec Toujours autoriser restent sur la passerelle.</string>
+    <string name="port2_approval_once">Autorisé une fois</string>
+    <string name="port2_approval_session">Autorisé pour la discussion</string>
+    <string name="port2_approval_always">Toujours autorisé</string>
+    <string name="port2_approval_deny">Refusé</string>
+    <!-- Approval mode in the chat top bar -->
+    <string name="port2_approval_mode_button">Mode d’approbation : %1$s</string>
+    <string name="port2_approval_mode_manual">Manuel : demander à chaque fois</string>
+    <string name="port2_approval_mode_smart">Intelligent : demander seulement si c’est risqué</string>
+    <string name="port2_approval_mode_off">Désactivé : ne jamais demander</string>
+    <string name="port2_settings_approval_mode_button">Mode d’approbation dans la barre du haut</string>
+    <string name="port2_settings_approval_mode_button_detail">Un bouclier dans la barre du haut indique si Hermes demande avant les commandes risquées, et le change d’un geste.</string>
+    <!-- Self-improvement review rows -->
+    <string name="port2_review_memory">Mémoire mise à jour</string>
+    <string name="port2_review_user_profile">Profil utilisateur mis à jour</string>
+    <string name="port2_review_skill">Compétence mise à jour</string>
+    <string name="port2_review_memory_and_skills">Mémoire et compétences mises à jour</string>
+    <string name="port2_review_saved">Améliorations enregistrées</string>
+    <string name="port2_review_open">Ouvrir</string>
+    <string name="port2_config_label_memory_notifications">Notes d’auto-amélioration</string>
+    <!-- Tool runs in Hermes Desktop's words, and reasoning time -->
+    <string name="port2_run_lowercase_joins">yes</string>
+    <plurals name="port2_run_edit">
+        <item quantity="one">Modifié %1$d fichier</item>
+        <item quantity="other">Modifié %1$d fichiers</item>
+    </plurals>
+    <string name="port2_run_edit_named">Modifié %1$s</string>
+    <plurals name="port2_run_explore">
+        <item quantity="one">Exploré %1$d fichier</item>
+        <item quantity="other">Exploré %1$d fichiers</item>
+    </plurals>
+    <string name="port2_run_explore_named">Exploré %1$s</string>
+    <plurals name="port2_run_search">
+        <item quantity="one">Recherché %1$d requête</item>
+        <item quantity="other">Recherché %1$d requêtes</item>
+    </plurals>
+    <string name="port2_run_search_named">Recherché %1$s</string>
+    <plurals name="port2_run_read">
+        <item quantity="one">Lu %1$d page</item>
+        <item quantity="other">Lu %1$d pages</item>
+    </plurals>
+    <string name="port2_run_read_named">Lu %1$s</string>
+    <plurals name="port2_run_browse">
+        <item quantity="one">Ouvert %1$d page</item>
+        <item quantity="other">Ouvert %1$d pages</item>
+    </plurals>
+    <string name="port2_run_browse_named">Ouvert %1$s</string>
+    <plurals name="port2_run_interact">
+        <item quantity="one">Effectué %1$d action de navigateur</item>
+        <item quantity="other">Effectué %1$d actions de navigateur</item>
+    </plurals>
+    <string name="port2_run_interact_named">Effectué %1$s</string>
+    <plurals name="port2_run_analyze">
+        <item quantity="one">Analysé %1$d image</item>
+        <item quantity="other">Analysé %1$d images</item>
+    </plurals>
+    <string name="port2_run_analyze_named">Analysé %1$s</string>
+    <plurals name="port2_run_run">
+        <item quantity="one">Exécuté %1$d commande</item>
+        <item quantity="other">Exécuté %1$d commandes</item>
+    </plurals>
+    <string name="port2_run_run_named">Exécuté %1$s</string>
+    <plurals name="port2_run_delegate">
+        <item quantity="one">Délégué %1$d tâche</item>
+        <item quantity="other">Délégué %1$d tâches</item>
+    </plurals>
+    <string name="port2_run_delegate_named">Délégué %1$s</string>
+    <plurals name="port2_run_other">
+        <item quantity="one">Utilisé %1$d outil</item>
+        <item quantity="other">Utilisé %1$d outils</item>
+    </plurals>
+    <string name="port2_run_other_named">Utilisé %1$s</string>
+    <plurals name="port2_run_skills">
+        <item quantity="one">Chargé %1$d compétence</item>
+        <item quantity="other">Chargé %1$d compétences</item>
+    </plurals>
+    <string name="port2_run_skill_named">Chargé la compétence %1$s</string>
+    <string name="port2_run_skills_listed">Listé les compétences</string>
+    <plurals name="port2_run_failed">
+        <item quantity="one">%1$d appel a échoué</item>
+        <item quantity="other">%1$d appels ont échoué</item>
+    </plurals>
+    <plurals name="port2_shell_more">
+        <item quantity="one">%1$s + %2$d commande</item>
+        <item quantity="other">%1$s + %2$d commandes</item>
+    </plurals>
+    <string name="port2_thought_for">A réfléchi %1$s</string>
+    <string name="port2_thought_briefly">A réfléchi brièvement</string>
+    <!-- A reply's command transcript -->
+    <plurals name="port2_commands_count">
+        <item quantity="one">%1$d commande</item>
+        <item quantity="other">%1$d commandes</item>
+    </plurals>
+    <plurals name="port2_commands_failed">
+        <item quantity="one">%1$d a échoué</item>
+        <item quantity="other">%1$d ont échoué</item>
+    </plurals>
+    <string name="port2_commands_seconds">%1$s s</string>
+    <string name="port2_commands_title">Commandes de cette réponse</string>
+    <string name="port2_commands_filter_commands">Commandes</string>
+    <string name="port2_commands_filter_all">Tous les outils</string>
+    <string name="port2_commands_running">En cours</string>
+    <string name="port2_commands_exit">Code de sortie %1$d</string>
+    <string name="port2_commands_failed_plain">Échec</string>
+    <!-- Prompt navigator rail -->
+    <string name="port2_prompt_rail">Messages de cette discussion</string>
+    <string name="port2_prompt_rail_older">Charger les messages précédents</string>
+    <string name="port2_settings_prompt_rail">Barre des messages</string>
+    <string name="port2_settings_prompt_rail_detail">À côté d’une longue discussion, si la fenêtre a la place, un trait par message envoyé : survole ou appuie pour le voir, relâche pour y aller.</string>
+</resources>

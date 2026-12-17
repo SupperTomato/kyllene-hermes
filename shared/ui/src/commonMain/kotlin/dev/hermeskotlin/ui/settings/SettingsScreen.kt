@@ -847,6 +847,7 @@ internal fun SettingsView(
                         icon = Lucide.Wrench,
                     )
                     TranscriptPortSettingsRows(settings, onUpdate)
+                    Transcript2SettingsRows(settings, onUpdate)
                     Divider()
                     SwitchRow(
                         title = stringResource(Res.string.settings_show_usage),

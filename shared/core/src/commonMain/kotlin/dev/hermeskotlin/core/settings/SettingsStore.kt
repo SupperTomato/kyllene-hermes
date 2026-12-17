@@ -565,6 +565,11 @@ data class AppSettings(
     /** Android: the model the digital assistant's chats answer with; null keeps the chat's own (AssistantModel.kt). */
     @PhoneOnly
     val assistantModel: AssistantModelChoice? = null,
+    /** The chat's top bar has a switch for Hermes's approval mode (Manual, Smart, Off). */
+    val approvalModeButton: Boolean = true,
+    /** Beside a long chat, where there's room by the reading column, a rail with a tick per prompt to jump to. */
+    @DeviceLocal
+    val promptNavigatorRail: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */
