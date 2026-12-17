@@ -533,6 +533,8 @@ private val PUNCTUATION = Regex("""[\p{P}]+""")
  */
 fun isVoiceStopCommand(transcript: String): Boolean {
     var text = transcript.lowercase().replace(PUNCTUATION, " ").replace(WHITESPACE, " ").trim()
+    // The profile's own phrases first (VoiceStopPhrases): said whole, or addressed; turned off there, none count.
+    VoiceStopPhrases.decide(stopPhraseKey(transcript))?.takeIf { it }?.let { return true }
     ADDRESS_PREFIXES.firstOrNull { text.startsWith("$it ") }?.let { text = text.removePrefix(it).trim() }
-    return text in STOP_PHRASES
+    return VoiceStopPhrases.decide(text) ?: (text in STOP_PHRASES)
 }

@@ -54,6 +54,8 @@ actual val platformModule: Module = module {
     single<LoopbackReceiver> { LoopbackHttpReceiver("${androidContext().packageName}:/signed-in") }
     single { WallpaperStore(FileBlobFile(File(androidContext().filesDir, "wallpaper.jpg")), get()) }
     single { dev.hermeskotlin.core.settings.AppMarkStore(FileBlobFile(File(androidContext().filesDir, "app-mark.png")), get()) }
+    // Gateway dictations' recordings, kept until they're written down (Retry and Delete over the composer).
+    single { dev.hermeskotlin.core.voice.DictationClips(dev.hermeskotlin.core.voice.DictationClipStore({ FileBlobFile(File(File(androidContext().filesDir, "dictation-clips"), "$it.wav")) }, get())) }
     // The voice message being recorded in parts, kept until it's sent or discarded.
     single { dev.hermeskotlin.core.voice.VoiceDraftStore(FileBlobFile(File(androidContext().filesDir, "voice-draft.pcm")), get()) }
     // The recorder opens the call microphone while the player holds a chained chat's call routing (#408).

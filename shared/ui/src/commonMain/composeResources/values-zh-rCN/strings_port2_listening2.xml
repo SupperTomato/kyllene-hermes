@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How dictation listens, round 2: kept recordings, gestures, pause, clean-up, learned words, submit mode (listen2_). -->
+<resources>
+    <string name="listen2_clip_title">听写未转写</string>
+    <string name="listen2_clip_kept">已录制 %1$s，保存在本设备上</string>
+    <string name="listen2_clip_retrying">正在转写…</string>
+    <string name="listen2_clip_no_words">其中没有听到任何字词。</string>
+    <string name="listen2_clip_failed">无法转写：%1$s</string>
+    <string name="listen2_clip_retry">重试</string>
+    <string name="listen2_clip_delete">删除</string>
+    <string name="listen2_clip_more">另有 %1$d 条已保存</string>
+    <string name="listen2_gestures">麦克风手势</string>
+    <string name="listen2_gestures_detail">在聊天输入框中：按住麦克风说话，松开即结束；或点按开始、再点按停止；快速点按两次打开语音聊天。开启后按住不再录制语音消息。</string>
+    <string name="listen2_gestures_hint">按住说话，点按开始和停止，双击打开语音聊天</string>
+    <string name="listen2_gestures_voice_chat">语音聊天</string>
+    <string name="listen2_pause_short">短（1.25 秒）</string>
+    <string name="listen2_pause_normal">正常（2 秒）</string>
+    <string name="listen2_pause_long">长（3 秒）</string>
+    <string name="listen2_pause_patient">耐心（5 秒）</string>
+    <string name="listen2_pause_very_patient">非常耐心（8 秒）</string>
+    <string name="listen2_cleanup">整理听写</string>
+    <string name="listen2_cleanup_detail">在本设备上用固定规则处理，不用模型：去掉“um”等填充词，“at 2, actually 3”变成“at 3”，结巴的词只写一次，数字写成阿拉伯数字。仅限英文单词。</string>
+    <string name="listen2_learn">从我的更正中学习词语</string>
+    <string name="listen2_learn_detail">你在发送前更正的听写消息中的名称会保存在本设备上，更正两次后会按你的写法书写。</string>
+    <string name="listen2_learned_count">已学会 %1$d 个词</string>
+    <string name="listen2_forget">忘记已学词语</string>
+    <string name="listen2_known">需要认识的名称和词语</string>
+    <string name="listen2_known_detail">用逗号分隔。手机的识别器会留意它们，听写会按这里的写法书写。</string>
+    <string name="listen2_known_placeholder">Kubernetes, Grafana</string>
+    <string name="listen2_heard">听到的原始听写</string>
+    <string name="listen2_heard_detail">最近 %1$d 条被整理或已学词语改动过的听写，保留听到时的原样。</string>
+    <string name="listen2_heard_copy">复制</string>
+    <string name="listen2_heard_clear">清除</string>
+    <string name="listen2_submit_mode">按配置文件的方式发送听写</string>
+    <string name="listen2_submit_mode_detail">当配置文件的 voice.submit_mode 为 direct 时，聊天中的听写转写后立即发送；draft 则留待编辑。</string>
+</resources>

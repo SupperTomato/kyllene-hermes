@@ -189,3 +189,5 @@ internal fun recognizerIntent(callingPackage: String, language: String?): Intent
         .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
         .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, callingPackage)
         .apply { if (!language.isNullOrBlank()) putExtra(RecognizerIntent.EXTRA_LANGUAGE, language) }
+        // The names it should expect (DictationVocabulary).
+        .withDictationBiasing()

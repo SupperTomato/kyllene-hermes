@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How dictation listens, round 2: kept recordings, gestures, pause, clean-up, learned words, submit mode (listen2_). -->
+<resources>
+    <string name="listen2_clip_title">Dictation not written down</string>
+    <string name="listen2_clip_kept">%1$s recorded, kept on this device</string>
+    <string name="listen2_clip_retrying">Writing it down…</string>
+    <string name="listen2_clip_no_words">No words were heard in it.</string>
+    <string name="listen2_clip_failed">Couldn’t write it down: %1$s</string>
+    <string name="listen2_clip_retry">Retry</string>
+    <string name="listen2_clip_delete">Delete</string>
+    <string name="listen2_clip_more">%1$d more kept</string>
+    <string name="listen2_gestures">Mic gestures</string>
+    <string name="listen2_gestures_detail">In a chat’s composer: hold the mic to talk and let go to finish, or tap to start and tap again to stop; tap twice quickly for a voice chat. Holding it no longer records a voice message.</string>
+    <string name="listen2_gestures_hint">Hold to talk, tap to start and stop, double-tap for a voice chat</string>
+    <string name="listen2_gestures_voice_chat">Voice chat</string>
+    <string name="listen2_pause_short">Short (1.25 s)</string>
+    <string name="listen2_pause_normal">Normal (2 s)</string>
+    <string name="listen2_pause_long">Long (3 s)</string>
+    <string name="listen2_pause_patient">Patient (5 s)</string>
+    <string name="listen2_pause_very_patient">Very patient (8 s)</string>
+    <string name="listen2_cleanup">Clean up dictation</string>
+    <string name="listen2_cleanup_detail">Fixed word rules on this device, no model: fillers like “um” go, “at 2, actually 3” becomes “at 3”, a stuttered word is written once and numbers are written as digits. English words only.</string>
+    <string name="listen2_learn">Learn words from my corrections</string>
+    <string name="listen2_learn_detail">A name you put right in a dictated message before sending is remembered on this device, and written your way once you’ve put it right twice.</string>
+    <string name="listen2_learned_count">%1$d words learned</string>
+    <string name="listen2_forget">Forget learned words</string>
+    <string name="listen2_known">Names and words to know</string>
+    <string name="listen2_known_detail">Comma-separated. The phone’s recognizer listens for them, and dictation spells them as written here.</string>
+    <string name="listen2_known_placeholder">Kubernetes, Grafana</string>
+    <string name="listen2_heard">Dictations as heard</string>
+    <string name="listen2_heard_detail">The last %1$d dictations the clean-up or learned words changed, as they were heard.</string>
+    <string name="listen2_heard_copy">Copy</string>
+    <string name="listen2_heard_clear">Clear</string>
+    <string name="listen2_submit_mode">Send dictation as the profile says</string>
+    <string name="listen2_submit_mode_detail">Where the profile’s voice.submit_mode is direct, a chat’s dictation is sent once it’s written down; draft leaves it to edit.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How dictation listens, round 2: kept recordings, gestures, pause, clean-up, learned words, submit mode (listen2_). -->
+<resources>
+    <string name="listen2_clip_title">Diktat nicht aufgeschrieben</string>
+    <string name="listen2_clip_kept">%1$s aufgenommen, auf diesem Gerät behalten</string>
+    <string name="listen2_clip_retrying">Wird aufgeschrieben…</string>
+    <string name="listen2_clip_no_words">Darin wurden keine Wörter gehört.</string>
+    <string name="listen2_clip_failed">Konnte nicht aufgeschrieben werden: %1$s</string>
+    <string name="listen2_clip_retry">Erneut versuchen</string>
+    <string name="listen2_clip_delete">Löschen</string>
+    <string name="listen2_clip_more">%1$d weitere behalten</string>
+    <string name="listen2_gestures">Mikrofon-Gesten</string>
+    <string name="listen2_gestures_detail">Im Eingabefeld eines Chats: Mikrofon halten zum Sprechen und loslassen zum Beenden, oder tippen zum Starten und nochmal tippen zum Stoppen; zweimal schnell tippen öffnet einen Sprachchat. Halten nimmt dann keine Sprachnachricht mehr auf.</string>
+    <string name="listen2_gestures_hint">Halten zum Sprechen, tippen zum Starten und Stoppen, doppelt tippen für einen Sprachchat</string>
+    <string name="listen2_gestures_voice_chat">Sprachchat</string>
+    <string name="listen2_pause_short">Kurz (1,25 s)</string>
+    <string name="listen2_pause_normal">Normal (2 s)</string>
+    <string name="listen2_pause_long">Lang (3 s)</string>
+    <string name="listen2_pause_patient">Geduldig (5 s)</string>
+    <string name="listen2_pause_very_patient">Sehr geduldig (8 s)</string>
+    <string name="listen2_cleanup">Diktat bereinigen</string>
+    <string name="listen2_cleanup_detail">Feste Wortregeln auf diesem Gerät, ohne Modell: Füllwörter wie „um“ fallen weg, „at 2, actually 3“ wird zu „at 3“, ein gestottertes Wort steht einmal da und Zahlen werden als Ziffern geschrieben. Nur englische Wörter.</string>
+    <string name="listen2_learn">Wörter aus meinen Korrekturen lernen</string>
+    <string name="listen2_learn_detail">Ein Name, den du in einer diktierten Nachricht vor dem Senden korrigierst, wird auf diesem Gerät gemerkt und nach zwei Korrekturen so geschrieben, wie du ihn willst.</string>
+    <string name="listen2_learned_count">%1$d Wörter gelernt</string>
+    <string name="listen2_forget">Gelernte Wörter vergessen</string>
+    <string name="listen2_known">Namen und Wörter, die es kennen soll</string>
+    <string name="listen2_known_detail">Durch Kommas getrennt. Die Spracherkennung des Telefons achtet auf sie, und das Diktat schreibt sie wie hier.</string>
+    <string name="listen2_known_placeholder">Kubernetes, Grafana</string>
+    <string name="listen2_heard">Diktate wie gehört</string>
+    <string name="listen2_heard_detail">Die letzten %1$d Diktate, die die Bereinigung oder gelernte Wörter geändert haben, so wie sie gehört wurden.</string>
+    <string name="listen2_heard_copy">Kopieren</string>
+    <string name="listen2_heard_clear">Leeren</string>
+    <string name="listen2_submit_mode">Diktat senden, wie das Profil es sagt</string>
+    <string name="listen2_submit_mode_detail">Steht voice.submit_mode im Profil auf direct, wird ein Chat-Diktat gesendet, sobald es aufgeschrieben ist; draft lässt es zum Bearbeiten stehen.</string>
+</resources>

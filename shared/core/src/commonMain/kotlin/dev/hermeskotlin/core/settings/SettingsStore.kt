@@ -44,6 +44,9 @@ enum class VoicePause(val millis: Long) {
     Short(1_250),
     Normal(2_000),
     Long(3_000),
+    /** For thinking aloud: a pause mid-sentence doesn't send half of it. */
+    Patient(5_000),
+    VeryPatient(8_000),
 }
 
 /**
@@ -465,6 +468,20 @@ data class AppSettings(
     /** Android: with [phoneContext], roughly where the phone is (its last known place, to about 100 m). Off by default. */
     @PhoneOnly
     val phoneContextLocation: Boolean = false,
+    // How dictation listens, round 2 (Listening2Settings.kt).
+    /**
+     * A name put right in a dictated message before it's sent is remembered on the device, and written that way in
+     * later dictations once it's been put right twice (DictationVocabulary). Off by default.
+     */
+    val listen2LearnWords: Boolean = false,
+    /** Names and terms dictation should know, comma-separated: the phone's recognizer expects them, and they're spelled so. */
+    val listen2KnownWords: String = "",
+    /** Every dictation goes through fixed word rules: fillers, spoken self-corrections, numbers (cleanDictation). Off by default. */
+    val listen2CleanUp: Boolean = false,
+    /** The composer's mic: hold to talk, tap to start and stop, double-tap for a voice chat. Off by default. */
+    val listen2MicGestures: Boolean = false,
+    /** A chat's dictation is sent once it's written down where the profile's `voice.submit_mode` is `direct`. Off by default. */
+    val listen2FollowSubmitMode: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

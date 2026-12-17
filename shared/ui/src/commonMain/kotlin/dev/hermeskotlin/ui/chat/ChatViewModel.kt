@@ -81,6 +81,7 @@ import dev.hermeskotlin.core.voice.DeviceLock
 import dev.hermeskotlin.core.voice.dictationLanguageFor
 import dev.hermeskotlin.ui.voice.SpokenReplies
 import dev.hermeskotlin.ui.voice.DictationTidy
+import dev.hermeskotlin.ui.voice.DictationClipsModel
 import dev.hermeskotlin.ui.voice.VoiceDraftController
 import dev.hermeskotlin.ui.voice.TypedInputs
 import dev.hermeskotlin.ui.voice.VoiceChats
@@ -947,6 +948,8 @@ class ChatViewModel(
             // One tap can have the model tidy it before it's sent (DictationTidy).
             tidy.offer()
             dictated = composer.text.toString()
+            // The profile's voice.submit_mode direct, where Settings follows it: sent as it's written down.
+            if (listening2SendsDictation(picked, target)) send(null)
         }
     }
 
@@ -1615,6 +1618,8 @@ class ChatViewModel(
         if (settings.settings.value?.hideKeyboardAfterSend == true) viewModelScope.launch { _requests.send(ChatRequest.HideKeyboard) }
         // Sent as dictation left it: a spoken request (Read background results aloud); anything typed isn't.
         LaterRepliesInput.sent(chat, spoken = dictated == text)
+        // Names put right in a dictated draft are learned (Settings › Voice › Learn words).
+        listening2Learn(dictated, text, settings.settings.value)
         dictated = null
         val outgoing = if (comments.isEmpty()) text else formatReview(comments, text)
         // Dictated, its reply may be read aloud; typed, it quiets the voice (SpokenReplies).
@@ -1996,6 +2001,28 @@ class ChatViewModel(
     override val voiceDraft: VoiceDraftController? = VoiceDraftController.fromApp(viewModelScope)
 
     override val tidy: DictationTidy = DictationTidy.fromApp(composer, viewModelScope)
+
+    // Kept dictations written down by Retry go into the draft as a dictation's words do (DictationClipsModel).
+    override val dictationClips = DictationClipsModel.fromApp(
+        viewModelScope,
+        target = { session.value?.let { it.gateway to it.profile } },
+        prefs = { settings.settings.value ?: AppSettings() },
+    ) { words -> listening2Dictated(words) }
+
+    override val micGestures: StateFlow<Boolean> = settings.settings
+        .map { it?.listen2MicGestures == true }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, settings.settings.value?.listen2MicGestures == true)
+
+    override fun finishDictation() = voice.finishDictation()
+
+    /** [words] said and written down outside a dictation's own run (a kept recording retried): into the draft. */
+    private fun listening2Dictated(words: String) {
+        val current = composer.text.toString()
+        composer.setTextAndPlaceCursorAtEnd(if (current.isBlank()) words else "${current.trimEnd()} $words")
+        spokenReplies.dictated(words)
+        tidy.offer()
+        dictated = composer.text.toString()
+    }
 
     override fun tidyDictation() {
         val chat = session.value ?: return
