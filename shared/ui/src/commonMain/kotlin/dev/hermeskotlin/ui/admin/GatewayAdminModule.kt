@@ -14,6 +14,7 @@ val gatewayAdminModule = module {
     viewModel { MemoryViewModel(get(), getOrNull()) }
     viewModel { MessagingViewModel(get(), getOrNull()) }
     viewModel { PluginMarketViewModel(get(), getOrNull()) }
+    viewModel { PluginSettingsViewModel(get(), get(), getOrNull()) }
     viewModel { HousekeepingViewModel(get(), get(), getOrNull()) }
     viewModel { ConsoleViewModel(get(), getOrNull()) }
     viewModel { CronBlueprintsViewModel(get(), getOrNull()) }

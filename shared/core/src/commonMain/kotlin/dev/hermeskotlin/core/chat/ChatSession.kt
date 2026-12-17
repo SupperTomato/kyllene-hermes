@@ -189,6 +189,9 @@ class ChatSession(
     private var ownTurnsPending = 0
     private var foreignTurn = false
 
+    /** Finished subagent trees kept on the gateway: read back on attach, saved when a turn ends. */
+    private val spawnTrees = SpawnTreeArchive()
+
     /** Authority refusals a status transition cannot clear: a missing capability, a gone session, another profile. */
     private val durableRefusals = setOf("permission_denied", "not_found", "profile_mismatch")
 
@@ -2928,6 +2931,18 @@ class ChatSession(
     private suspend fun refreshSubagents(client: JsonRpcClient, runtimeId: String) {
         val snapshots = subagentSnapshots(client, runtimeId) ?: return
         if (snapshots.isNotEmpty()) _state.update { it.withSubagentSnapshots(snapshots) }
+        // Earlier turns' subagents, from the trees saved for this chat.
+        val restored = spawnTrees.restore({ method, params -> client.request(method, params) }, _state.value.storedSessionId, runtimeId)
+        if (restored.isNotEmpty() && connectedClient() === client && liveRuntimeId(client) == runtimeId) {
+            _state.update { it.withRestoredSubagents(restored) }
+        }
+    }
+
+    /** Keeps this turn's finished subagents on the gateway, so the chat shows them when it's opened again. */
+    private suspend fun saveSpawnTree() {
+        val client = connectedClient() ?: return
+        val stored = _state.value.storedSessionId ?: return
+        spawnTrees.save({ method, params -> client.request(method, params) }, stored, _state.value.subagents, nowSeconds())
     }
 
     private suspend fun subagentSnapshots(client: JsonRpcClient, runtimeId: String): List<JsonObject>? {
@@ -3794,6 +3809,7 @@ class ChatSession(
                 // Nothing can still wait on a person once the turn is over; this also clears a
                 // clarify answered on another client, which gets no request.cancel.
                 _state.update { it.copy(inputRequests = emptyList(), connectionRequest = null) }
+                if (_state.value.subagents.isNotEmpty()) scope.launch { saveSpawnTree() }
                 if (stoppedSteers) saveSteers()
                 // A steer already consumed before Stop can have a stored row even without a receipt.
                 val reread = foreignTurn || rewound || stoppedSteers || stoppedUnnamed(event.payload as? JsonObject)

@@ -119,6 +119,8 @@ internal fun JobEditorPage(
     onSave: () -> Unit,
     onClose: () -> Unit,
     routineOf: String? = null,
+    /** The Advanced section's fields; null leaves it out. */
+    advanced: CronAdvancedForm? = null,
 ) {
     val routine = routineOf != null
     // A job may deliver somewhere the target list doesn't name (a specific chat, or `origin`); keep it selectable.
@@ -152,7 +154,8 @@ internal fun JobEditorPage(
                 .padding(start = 16.dp, end = 16.dp, bottom = PageFoot),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            TextField(
+            // A script-only job runs no agent, so it has no prompt to ask for.
+            if (advanced?.runsAgent != false) TextField(
                 state = prompt,
                 label = stringResource(Res.string.sessions_job_prompt),
                 placeholder = stringResource(Res.string.sessions_job_prompt_example),
@@ -209,6 +212,7 @@ internal fun JobEditorPage(
                     )
                 }
             }
+            advanced?.let { CronAdvancedSection(it, enabled = !editor.saving) }
             editor.error?.let { error ->
                 val reason = error.text()
                 CopyableOnDesktop { Text(reason, style = Theme[typography][bodySmall], color = Theme[colors][danger]) }

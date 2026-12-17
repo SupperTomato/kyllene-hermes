@@ -256,6 +256,8 @@ internal fun FileViewer(
     download: suspend (GatewayFile) -> FileDownload,
     /** Drawn in place, in the desktop's rail beside the chat, rather than over it. */
     docked: Boolean = false,
+    /** Given, a text file gets Edit and Save, written back to the gateway. */
+    saver: FileSaver? = null,
 ) {
     if (file == null) return
     // The files opened from links, the one from the reply first.
@@ -297,6 +299,7 @@ internal fun FileViewer(
                 },
                 onOpenPicture = { picture = it },
                 pictures = pictures,
+                saver = saver,
             )
         }
     }
@@ -314,12 +317,14 @@ internal fun GatewayFileViewer(
     onDismiss: () -> Unit,
     load: suspend (GatewayFile) -> FileLoad,
     download: suspend (GatewayFile) -> FileDownload,
+    /** Given, a text file gets Edit and Save, written back to the gateway. */
+    saver: FileSaver? = null,
 ) {
     if (file?.kind == GatewayFileKind.Image) {
         val image = remember(file) { ViewerImage(file.name, fetch = { download(file) }) }
         ImageViewer(image, onDismiss)
     } else {
-        FileViewer(file, onDismiss, load, download)
+        FileViewer(file, onDismiss, load, download, saver = saver)
     }
 }
 
@@ -343,6 +348,8 @@ internal fun FileViewerPage(
     subtitle: String? = null,
     /** Given, the page hands the file to another app instead of offering Save again: it is saved already. */
     onOpenExternal: (() -> Unit)? = null,
+    /** Given, a text file gets Edit and Save, written back to the gateway. */
+    saver: FileSaver? = null,
 ) {
     val kind = file.kind
     // A PDF's whole bytes once fetched for its pages, so Save and Share don't fetch them again.
@@ -375,13 +382,15 @@ internal fun FileViewerPage(
     val pdf = result as? FileLoad.Pdf
     // Save and Share wait for the PDF the preview is already fetching, rather than fetch it a second time.
     val fetching = kind == GatewayFileKind.Pdf && result == FileLoad.Loading
-    val ready = (result as? FileLoad.Ready)?.text?.takeUnless { it.binary }
     var wrap by remember(file) { mutableStateOf(false) }
     var raw by remember(file) { mutableStateOf(false) }
     val actions = rememberMediaActions()
     val scope = rememberCoroutineScope()
     var busy by remember(file) { mutableStateOf(false) }
     var notice by remember(file) { mutableStateOf<Notice?>(null) }
+    val editor = rememberFileEditor(file, saver) { words, error -> notice = Notice(words, error) }
+    // After a save, the text as saved: what the gateway's file now holds.
+    val ready = editor.saved ?: (result as? FileLoad.Ready)?.text?.takeUnless { it.binary }
     val clipboard = LocalClipboard.current
     var copied by remember(file) { mutableStateOf(false) }
 
@@ -415,7 +424,7 @@ internal fun FileViewerPage(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            IconButton(Lucide.ArrowLeft, contentDescription = stringResource(if (canGoBack) Res.string.common_back else Res.string.chat_close), onClick = onDismiss, tint = Theme[colors][textColor])
+            IconButton(Lucide.ArrowLeft, contentDescription = stringResource(if (canGoBack) Res.string.common_back else Res.string.chat_close), onClick = { editor.leave(onDismiss) }, tint = Theme[colors][textColor])
             KindTile(kind)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
@@ -460,6 +469,9 @@ internal fun FileViewerPage(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
+                if (editor.editing) {
+                    FileEditToolbar(editor)
+                } else {
                 // The switch takes the room the buttons leave: it fills its width and would push them off screen.
                 if (kind == GatewayFileKind.Markdown || kind == GatewayFileKind.Table || kind == GatewayFileKind.Json || kind == GatewayFileKind.Html || kind == GatewayFileKind.Svg) {
                     val source = stringResource(Res.string.chat_file_source)
@@ -508,6 +520,8 @@ internal fun FileViewerPage(
                     },
                     tint = if (copied) Theme[colors][success] else Theme[colors][textSecondary],
                 )
+                FileEditButton(editor, ready)
+                }
             }
         }
 
@@ -543,13 +557,14 @@ internal fun FileViewerPage(
                             LocalFileLinks provides links,
                             LocalMarkdownPictures provides shown,
                         ) {
-                            FileBody(file, kind, ready, raw = raw, wrap = wrap)
+                            if (editor.editing) FileEditorField(editor, file.name) else FileBody(file, kind, ready, raw = raw, wrap = wrap)
                         }
                     }
                 }
             }
         }
     }
+    FileEditDialogs(editor, file.name)
 }
 
 /**

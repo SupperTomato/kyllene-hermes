@@ -838,7 +838,7 @@ fun ChatScreen(
         rail = railFile?.let { file ->
             {
                 FileViewer(file, onDismiss = { previewing = null }, load = { viewModel.previewFile(it, target) },
-                    download = { viewModel.downloadFile(it, target) }, docked = true)
+                    download = { viewModel.downloadFile(it, target) }, docked = true, saver = rememberChatFileSaver(target))
             }
         },
         previewPane = previewPane,
@@ -895,6 +895,7 @@ fun ChatScreen(
         onDismiss = { previewing = null },
         load = { viewModel.previewFile(it, target) },
         download = { viewModel.downloadFile(it, target) },
+        saver = rememberChatFileSaver(target),
     )
     viewing?.let { image ->
         CompositionLocalProvider(LocalMediaLoader provides viewModel::loadMedia) {

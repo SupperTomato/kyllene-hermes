@@ -86,7 +86,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun JourneySheet(visible: Boolean, controller: JourneyController, onLoad: () -> Unit, onDismiss: () -> Unit) {
     LaunchedEffect(visible) { if (visible) onLoad() }
-    JourneySheetView(visible, controller.state.collectAsStateWithLifecycle().value, controller::detail, onDismiss)
+    JourneySheetView(visible, controller.state.collectAsStateWithLifecycle().value, controller::detail, onDismiss, edits = controller)
 }
 
 /** The sheet's layout, apart from its controller, so previews can draw it from sample data. */
@@ -96,14 +96,27 @@ internal fun JourneySheetView(
     state: JourneyState,
     detail: suspend (JourneyNode) -> JourneyNodeDetail?,
     onDismiss: () -> Unit,
+    /** Given, a memory or skill can be rewritten or deleted from its page. */
+    edits: JourneyEdits? = null,
 ) {
     var open by remember { mutableStateOf<JourneyNode?>(null) }
-    LaunchedEffect(visible) { if (!visible) open = null }
+    // What the last change said (the gateway's words, or Done), over the list it went back to.
+    var changed by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(visible) {
+        if (!visible) {
+            open = null
+            changed = null
+        }
+    }
     // Escape on an item's page goes back to the list, as its Back does; on the list it closes the sheet.
     BottomSheet(visible = visible, onDismiss = onDismiss, onEscape = if (open != null) ({ open = null }) else null) {
         val node = open
         if (node != null) {
-            NodeDetail(node, detail, onBack = { open = null })
+            val done = stringResource(Res.string.af2_journey_changed)
+            NodeDetail(node, detail, onBack = { open = null }, edits = edits, onChanged = { words ->
+                changed = words ?: done
+                open = null
+            })
             return@BottomSheet
         }
         val graph = state.graph
@@ -117,6 +130,7 @@ internal fun JourneySheetView(
                 )
             },
         )
+        changed?.let { Note(it) }
         when {
             graph == null && state.loading -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Spinner() }
             graph == null -> Note(state.error ?: stringResource(Res.string.journey_error), error = true)
@@ -195,8 +209,16 @@ private fun NodeRow(node: JourneyNode, onClick: () -> Unit) {
 }
 
 @Composable
-private fun NodeDetail(node: JourneyNode, read: suspend (JourneyNode) -> JourneyNodeDetail?, onBack: () -> Unit) {
+private fun NodeDetail(
+    node: JourneyNode,
+    read: suspend (JourneyNode) -> JourneyNodeDetail?,
+    onBack: () -> Unit,
+    edits: JourneyEdits? = null,
+    onChanged: (String?) -> Unit = {},
+) {
     val detail by produceState<Result<JourneyNodeDetail?>?>(null, node.id) { value = runCatching { read(node) } }
+    val content = detail?.getOrNull()?.content
+    val editing = remember(node.id) { JourneyNodeEditing(node) }
     // The row that opened this page is gone, so on the desktop Back takes the focus: Escape then
     // still reaches the sheet and goes back to the list instead of closing it.
     val back = remember { FocusRequester() }
@@ -214,9 +236,11 @@ private fun NodeDetail(node: JourneyNode, read: suspend (JourneyNode) -> Journey
             )
             Text(node.detailLine(), style = Theme[typography][bodySmall].copy(fontSize = 13.sp), color = Theme[colors][textTertiary], maxLines = 1)
         }
+        if (edits != null) JourneyNodeActions(node, editing, content?.takeIf { it.isNotBlank() })
     }
-    val content = detail?.getOrNull()?.content
+    if (edits != null) JourneyNodeEditor(node, editing, edits, onChanged)
     when {
+        editing.editing -> Unit
         detail == null -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Spinner() }
         content.isNullOrBlank() -> Note(stringResource(Res.string.journey_unreadable), error = true)
         else -> Box(Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScrollWithBar().padding(horizontal = 20.dp, vertical = 12.dp)) {
