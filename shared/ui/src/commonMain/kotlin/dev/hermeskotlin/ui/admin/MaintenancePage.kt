@@ -245,6 +245,7 @@ internal fun MaintenancePage(
         }
         AdminNoticeLine(notice)
         StatusSection(state)
+        HostExtrasSection(gateway)
         UpdateSection(state, busy, confirm, model)
         val running = state.action?.running == true
         Section(stringResource(Res.string.gwadmin_section_gateway)) {
