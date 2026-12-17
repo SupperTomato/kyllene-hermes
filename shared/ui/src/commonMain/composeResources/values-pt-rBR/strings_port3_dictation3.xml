@@ -43,4 +43,9 @@
     <string name="dict3_zh_traditional">Tradicional (繁體)</string>
     <string name="dict3_zh_try">Testar</string>
     <string name="dict3_zh_unavailable">Este dispositivo não consegue converter entre as escritas</string>
+    <string name="dict3_oneway_chip">Só ida</string>
+    <string name="dict3_oneway_on">Sem perguntas de volta; aprovações negadas</string>
+    <string name="dict3_oneway_off">Enviada como mensagem normal</string>
+    <string name="dict3_oneway_setting">Recados de voz só de ida</string>
+    <string name="dict3_oneway_setting_detail">Uma mensagem falada avisa o agente que você não pode responder perguntas: ele faz o que pode ser desfeito com padrões sensatos, anota o que não pode como tarefa para depois e responde curto. Aprovações são negadas e perguntas puladas. Um chip desliga para uma mensagem.</string>
 </resources>

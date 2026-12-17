@@ -33,6 +33,13 @@ internal fun Dictation3SettingsRows(settings: AppSettings, onUpdate: ((AppSettin
     Dictation3ScriptRow(settings, onUpdate)
     Divider()
     SwitchRow(
+        title = stringResource(Res.string.dict3_oneway_setting),
+        detail = stringResource(Res.string.dict3_oneway_setting_detail),
+        checked = d3.oneWay,
+        onCheckedChange = { on -> change { it.copy(oneWay = on) } },
+    )
+    Divider()
+    SwitchRow(
         title = stringResource(Res.string.dict3_memo_hold),
         detail = stringResource(Res.string.dict3_memo_hold_detail),
         checked = d3.holdSendMemo,

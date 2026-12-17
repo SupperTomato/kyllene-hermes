@@ -43,4 +43,9 @@
     <string name="dict3_zh_traditional">Hagyományos (繁體)</string>
     <string name="dict3_zh_try">Kipróbálás</string>
     <string name="dict3_zh_unavailable">Ez az eszköz nem tud átalakítani az írásmódok között</string>
+    <string name="dict3_oneway_chip">Egyirányú</string>
+    <string name="dict3_oneway_on">Nincs visszakérdezés; jóváhagyások elutasítva</string>
+    <string name="dict3_oneway_off">Normál üzenetként megy el</string>
+    <string name="dict3_oneway_setting">Egyirányú hangjegyzetek</string>
+    <string name="dict3_oneway_setting_detail">A kimondott üzenet jelzi az ügynöknek, hogy nem tudsz visszakérdezésre válaszolni: a visszavonhatót észszerű alapértékekkel elvégzi, a visszavonhatatlant feladatként feljegyzi későbbre, és röviden válaszol. A jóváhagyásokat elutasítja, a kérdéseket kihagyja. Egy címke egy üzenetre kikapcsolja.</string>
 </resources>

@@ -43,4 +43,9 @@
     <string name="dict3_zh_traditional">繁體</string>
     <string name="dict3_zh_try">试一试</string>
     <string name="dict3_zh_unavailable">此设备无法在两种字体间转换</string>
+    <string name="dict3_oneway_chip">单向</string>
+    <string name="dict3_oneway_on">不追问；审批一律拒绝</string>
+    <string name="dict3_oneway_off">作为普通消息发送</string>
+    <string name="dict3_oneway_setting">单向语音便条</string>
+    <string name="dict3_oneway_setting_detail">语音消息会告诉智能体你无法回答追问：可撤销的事按合理默认直接做，不可撤销的记成待办留待以后，回复保持简短。该轮的审批一律拒绝、提问一律跳过。可用标签对单条消息关闭。</string>
 </resources>

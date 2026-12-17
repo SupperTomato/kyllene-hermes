@@ -30,4 +30,9 @@ data class Dictation3Settings(
      * converted with ICU. Cantonese stays as spoken.
      */
     val chineseScript: ChineseScript = ChineseScript.AsSpoken,
+    /**
+     * A spoken message (sent as dictation left it, or with a voice memo) goes as a one-way voice note: the agent is told
+     * nobody will answer follow-up questions, and the turn's approvals are denied and questions skipped for the person.
+     */
+    val oneWay: Boolean = false,
 )

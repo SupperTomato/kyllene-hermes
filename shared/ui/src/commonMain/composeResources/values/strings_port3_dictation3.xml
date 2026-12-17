@@ -43,4 +43,9 @@
     <string name="dict3_zh_traditional">Traditional (繁體)</string>
     <string name="dict3_zh_try">Try it</string>
     <string name="dict3_zh_unavailable">This device can’t convert between the scripts</string>
+    <string name="dict3_oneway_chip">One-way</string>
+    <string name="dict3_oneway_on">No follow-up questions; approvals denied</string>
+    <string name="dict3_oneway_off">Sent as a normal message</string>
+    <string name="dict3_oneway_setting">One-way voice notes</string>
+    <string name="dict3_oneway_setting_detail">A spoken message tells the agent you can’t answer follow-up questions: it does what can be undone with sensible defaults, notes what can’t as a task for later, and keeps the reply short. Its approvals are denied and questions skipped. A chip turns it off for one message.</string>
 </resources>

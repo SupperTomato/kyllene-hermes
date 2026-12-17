@@ -43,4 +43,9 @@
     <string name="dict3_zh_traditional">Traditionnel (繁體)</string>
     <string name="dict3_zh_try">Essayer</string>
     <string name="dict3_zh_unavailable">Cet appareil ne peut pas convertir entre les écritures</string>
+    <string name="dict3_oneway_chip">Sens unique</string>
+    <string name="dict3_oneway_on">Sans questions de suivi ; approbations refusées</string>
+    <string name="dict3_oneway_off">Envoyé comme un message normal</string>
+    <string name="dict3_oneway_setting">Notes vocales à sens unique</string>
+    <string name="dict3_oneway_setting_detail">Un message parlé indique à l’agent que vous ne pouvez pas répondre aux questions : il fait ce qui est réversible avec des choix raisonnables, note l’irréversible comme tâche pour plus tard et répond brièvement. Ses approbations sont refusées et les questions passées. Une puce le désactive pour un message.</string>
 </resources>

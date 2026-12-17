@@ -43,4 +43,9 @@
     <string name="dict3_zh_traditional">Traditionell (繁體)</string>
     <string name="dict3_zh_try">Ausprobieren</string>
     <string name="dict3_zh_unavailable">Dieses Gerät kann nicht zwischen den Schriften umwandeln</string>
+    <string name="dict3_oneway_chip">Einseitig</string>
+    <string name="dict3_oneway_on">Keine Rückfragen; Freigaben abgelehnt</string>
+    <string name="dict3_oneway_off">Als normale Nachricht gesendet</string>
+    <string name="dict3_oneway_setting">Einseitige Sprachnotizen</string>
+    <string name="dict3_oneway_setting_detail">Eine gesprochene Nachricht sagt dem Agenten, dass du keine Rückfragen beantworten kannst: Er erledigt Umkehrbares mit sinnvollen Vorgaben, notiert Unumkehrbares als Aufgabe für später und antwortet kurz. Freigaben werden abgelehnt, Fragen übersprungen. Ein Chip schaltet es für eine Nachricht ab.</string>
 </resources>

@@ -1002,6 +1002,8 @@ class ChatViewModel(
             dictation3MemoTray.take(it)
         },
         memoTray = dictation3MemoTray,
+        oneWay = Dictation3OneWay(viewModelScope, prefs = { settings.settings.value ?: AppSettings() }),
+        spoken = { text -> dictated != null && dictated == text },
     )
 
     /** Where the composer's dictation is going and what the floating pill shows (Dictation3Carry). */
@@ -1705,12 +1707,14 @@ class ChatViewModel(
         _attachments.value = emptyList()
         _comments.value = emptyList()
         if (settings.settings.value?.hideKeyboardAfterSend == true) viewModelScope.launch { _requests.send(ChatRequest.HideKeyboard) }
+        // Spoken (dictated as it went, or with a voice memo), it may go as a one-way voice note (Dictation3OneWay).
+        val oneWay = dictation3.oneWay?.take(spoken = dictated == text || dictation3MemoTray.anyIn(attachments.map { it.id })) == true
         // Sent as dictation left it: a spoken request (Read background results aloud); anything typed isn't.
         LaterRepliesInput.sent(chat, spoken = dictated == text)
         // Names put right in a dictated draft are learned (Settings › Voice › Learn words).
         listening2Learn(dictated, text, settings.settings.value)
         dictated = null
-        val outgoing = if (comments.isEmpty()) text else formatReview(comments, text)
+        val outgoing = (if (comments.isEmpty()) text else formatReview(comments, text)).let { if (oneWay) dictation3OneWayText(it) else it }
         // Dictated, its reply may be read aloud; typed, it quiets the voice (SpokenReplies).
         spokenReplies.sending(chat, text, chat.gateway, chat.profile)
         tidy.dismiss()
@@ -1728,6 +1732,8 @@ class ChatViewModel(
                     result.outcome
                 }
             }
+            // Nobody is there to answer a one-way note's questions: its turn's are answered for them.
+            if (oneWay && outcome != SendOutcome.NotSent) dictation3.oneWay?.watch(chat)
             // Give everything back if it never reached the gateway, so nothing typed or picked is lost. One
             // that may have arrived keeps its bubble to resend from instead, so it isn't in two places.
             if (outcome == SendOutcome.NotSent) {

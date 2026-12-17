@@ -4994,6 +4994,7 @@ private fun Composer(
                     DictationClipsStrip(actions.dictationClips)
                     // A voice memo recording, and memos in the tray to play back (Dictation3MemoViews.kt).
                     Dictation3MemoPanel(actions)
+                    Dictation3OneWayChip(actions)
                     TidyChip(actions.tidy, actions.composer, onTidy = actions::tidyDictation)
                     ComposerTextInput(
                         state = actions.composer,

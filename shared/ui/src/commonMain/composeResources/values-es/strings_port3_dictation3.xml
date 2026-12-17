@@ -43,4 +43,9 @@
     <string name="dict3_zh_traditional">Tradicional (繁體)</string>
     <string name="dict3_zh_try">Probar</string>
     <string name="dict3_zh_unavailable">Este dispositivo no puede convertir entre las escrituras</string>
+    <string name="dict3_oneway_chip">Unidireccional</string>
+    <string name="dict3_oneway_on">Sin preguntas de seguimiento; aprobaciones denegadas</string>
+    <string name="dict3_oneway_off">Se envía como mensaje normal</string>
+    <string name="dict3_oneway_setting">Notas de voz unidireccionales</string>
+    <string name="dict3_oneway_setting_detail">Un mensaje hablado le dice al agente que no puedes responder preguntas: hace lo reversible con valores razonables, anota lo irreversible como tarea para después y responde breve. Sus aprobaciones se deniegan y las preguntas se omiten. Un chip lo desactiva para un mensaje.</string>
 </resources>
