@@ -3627,7 +3627,8 @@ class ChatSession(
     /** Writes [saved] as the device's copy of chat [id], off the history lock; a newer copy replaces one still being written. */
     private fun saveCopy(id: String, saved: List<SessionMessage>, savedSessionId: String?, steersOnly: Boolean = false) {
         val cache = cache ?: return
-        val retained = OfflineCache.transcriptWindow(saved)
+        // Every row read is kept: the cache adds them to what it has (OfflineCache.mergeRows).
+        val retained = saved
         val reactions = retained.mapNotNull { row ->
             val user = row.userReaction
             val agent = row.agentReaction

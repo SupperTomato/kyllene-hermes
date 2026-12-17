@@ -58,6 +58,7 @@ import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.getString
 
@@ -410,12 +411,22 @@ class AppViewModel(
             // pending pick so none shadows a saved gateway's certificate.
             certs.clear()
             if (saved.clientCertAlias != null) certs.changed(saved.gatewayUrl.host)
+            // The chats saved on the device are the account's that signed in: its own come back, others' go aside.
+            bindSavedCopies(saved)
             sessionsChanged.update { it + 1 }
             connection.start(saved)
             _route.value = home(saved)
             // Only here, after a sign-in: a reconnect or a switch to a gateway still signed in to never asks.
             backupOffers.signedIn(saved.gatewayUrl)
         }
+    }
+
+    /** Gives [gateway]'s saved chats to the account the gateway says just signed in; unsure (no answer), as they are. */
+    private suspend fun bindSavedCopies(gateway: SavedGateway) {
+        val cache = cache ?: return
+        val user = withTimeoutOrNull(BIND_TIMEOUT_MS) { (auth.me(gateway.gatewayUrl) as? ApiResult.Success)?.value } ?: return
+        val account = (user.userId ?: user.email)?.let { "${user.provider.orEmpty()}/$it" } ?: return
+        cache.bindAccount(gateway.gatewayUrl, account)
     }
 
     /**
@@ -771,15 +782,16 @@ class AppViewModel(
         // A share waiting for its chat was for this account's chats.
         _sharePicker.value = null
         launchTransition {
-            // First, so the chats go even if what follows waits on an unreachable gateway and the app is closed.
-            cache?.forgetGateway(gateway.gatewayUrl)
+            // First, so the chats are put away even if what follows waits on an unreachable gateway and the app is
+            // closed: the account's copies stay on the device for when it signs in again (OfflineCache.setAside).
+            cache?.setAside(gateway.gatewayUrl)
             // While the socket is still up: the gateway forgets this phone's push identity.
             push.forget()
             connection.stop()
             host.close()
             auth.signOut(gateway.gatewayUrl)
-            // Again: a list read that was under way may have saved itself since.
-            cache?.forgetGateway(gateway.gatewayUrl)
+            // A list read that was under way may have saved itself since: that alone goes.
+            cache?.forgetCurrentCopies(gateway.gatewayUrl)
             sessionsChanged.update { it + 1 }
             _route.value = Route.SignIn(gateway)
         }
@@ -922,3 +934,6 @@ class AppViewModel(
 
     private fun currentGateway(): SavedGateway? = (_route.value as? Route.SignIn)?.gateway ?: signedInGateway()
 }
+
+/** How long a sign-in waits on the gateway saying whose account it is, for the saved chats. */
+private const val BIND_TIMEOUT_MS = 5_000L

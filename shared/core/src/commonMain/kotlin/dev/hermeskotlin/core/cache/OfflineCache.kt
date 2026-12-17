@@ -1,7 +1,6 @@
 package dev.hermeskotlin.core.cache
 
 import dev.hermeskotlin.core.chat.ToolTiming
-import dev.hermeskotlin.core.chat.fromFirstTurn
 import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.sessions.SessionListFilter
 import dev.hermeskotlin.core.sessions.SessionMessage
@@ -10,6 +9,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.CoroutineContext
+import kotlin.random.Random
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
@@ -35,10 +35,12 @@ data class SavedTranscript(
 )
 
 /**
- * The device's copy of the chat list and of the newest rows of recently read chats, so they still show while the
- * gateway can't be reached. The gateway's answer always replaces what's saved; nothing here is ever sent back.
- * Rows are sealed with a device key before they're written. A failure to read or write only means no saved copy:
- * the cache never stands in the way of the gateway.
+ * The device's copy of the chat list and of every chat read, so they still show while the gateway can't be reached.
+ * What the gateway sends is added to what's saved ([mergeRows], [mergeList]): no count of chats or rows makes a copy
+ * go, only deleting the chat, its bot, or the gateway. Copies belong to the account signed in ([bindAccount]): signing
+ * out sets them aside ([setAside]) and the same account signing in again gets them back. Nothing here is ever sent
+ * back. Rows are sealed with a device key before they're written. A failure to read or write only means no saved
+ * copy: the cache never stands in the way of the gateway.
  */
 class OfflineCache(
     private val dao: OfflineDao,
@@ -55,9 +57,13 @@ class OfflineCache(
         SavedList(sessions, rows.minOf { it.savedAt })
     }
 
+    /** Saves [sessions] in their order, then the saved chats they don't list, which stay ([mergeList]). */
     suspend fun saveList(gateway: GatewayUrl, profile: String?, filter: SessionListFilter, sessions: List<SessionSummary>) = quietly {
         val at = now()
-        val rows = sessions.take(MAX_LIST_ROWS).distinctBy { it.id }.mapIndexed { index, session ->
+        val saved = dao.list(gateway.value, profile.key, filter.name).map { open(it.row, SessionSummary.serializer()) }
+        // Rows that no longer open (the key was reset) can't be kept readable: the new list stands alone then.
+        val kept = if (saved.any { it == null }) emptyList() else saved.filterNotNull()
+        val rows = mergeList(kept, sessions).mapIndexed { index, session ->
             SavedListRow(gateway.value, profile.key, filter.name, session.id, index, at, seal(session, SessionSummary.serializer()))
         }
         dao.replaceList(gateway.value, profile.key, filter.name, rows)
@@ -86,8 +92,8 @@ class OfflineCache(
     }
 
     /**
-     * Saves the newest [MAX_TRANSCRIPT_ROWS] of [rows], from a turn's start, in place of what [sessionId] had saved,
-     * and drops the least recently saved chats past [MAX_TRANSCRIPTS].
+     * Adds [rows] to what [sessionId] has saved ([mergeRows]): the rows read replace their saved copies, and saved
+     * rows older than any read (pages read before, while scrolling back) stay. Every chat read is kept.
      */
     suspend fun saveTranscript(
         gateway: GatewayUrl,
@@ -99,9 +105,12 @@ class OfflineCache(
         steers: List<SavedSteer> = emptyList(),
         steersOnly: Boolean = false,
     ) = quietly {
-        val newest = transcriptWindow(rows)
+        // What's saved and still opens; rows that don't (the key was reset) leave the new rows standing alone.
+        val before = savedTranscript(gateway, profile, sessionId)
+        val newest = mergeRows(before?.rows.orEmpty(), rows)
+        val allTimings = before?.toolTimings.orEmpty() + toolTimings
         val sealed = newest.map { row ->
-            val timing = row.toolCallId?.takeIf { row.role == "tool" }?.let(toolTimings::get)
+            val timing = row.toolCallId?.takeIf { row.role == "tool" }?.let(allTimings::get)
             suspend fun sealRow(message: SessionMessage): ByteArray {
                 if (timing == null) return seal(message, SessionMessage.serializer())
                 // Extra fields in the sealed row are ignored by older Kyllene versions.
@@ -116,9 +125,9 @@ class OfflineCache(
                     displayReasoning = null, displayCommentary = null,
                 ))
         }
-        // Still too big (huge tool-call arguments): only the turns after it are kept.
-        val tooBig = sealed.indexOfLast { it.size > MAX_ROW_BYTES }
-        val kept = if (tooBig < 0) newest else newest.drop(tooBig + 1).fromFirstTurn()
+        // Still too big (huge tool-call arguments): that row alone isn't kept; the rest of the chat is.
+        val fits = sealed.map { it.size <= MAX_ROW_BYTES }
+        val kept = newest.filterIndexed { index, _ -> fits[index] }
         val pending = if (steers.isEmpty()) null else {
             seal(steers, ListSerializer(SavedSteer.serializer())).takeIf { it.size <= MAX_ROW_BYTES }
         }
@@ -130,10 +139,9 @@ class OfflineCache(
             rowsSessionId = rowsSessionId,
             savedAt = if (steersOnly) dao.transcript(gateway.value, profile.key, sessionId)?.savedAt ?: now() else now(),
         )
-        val saved = sealed.takeLast(kept.size).mapIndexed { index, row -> SavedMessageRow(gateway.value, profile.key, sessionId, index, row) }
+        val saved = sealed.filter { it.size <= MAX_ROW_BYTES }.mapIndexed { index, row -> SavedMessageRow(gateway.value, profile.key, sessionId, index, row) }
         val extra = pending?.let { SavedMessageRow(gateway.value, profile.key, sessionId, STEERS, it) }
         dao.replaceTranscript(transcript, saved + listOfNotNull(extra))
-        dao.transcriptsBeyond(MAX_TRANSCRIPTS).forEach { dao.forgetTranscript(it.gateway, it.profile, it.sessionId) }
     }
 
     /** Drops [sessionId] from the device: it was deleted, or the gateway no longer has it. */
@@ -142,8 +150,51 @@ class OfflineCache(
         dao.removeListRow(gateway.value, profile.key, sessionId)
     }
 
-    /** Drops everything saved from [gateway], e.g. on signing out of it. */
-    suspend fun forgetGateway(gateway: GatewayUrl) = quietly { dao.forgetGateway(gateway.value) }
+    /** Drops everything saved from [gateway], set-aside copies too: the gateway was removed. */
+    suspend fun forgetGateway(gateway: GatewayUrl) = quietly {
+        dao.forgetGateway(gateway.value)
+        dao.gatewayKeys().filter { isSetAside(it, gateway.value) }.forEach { dao.forgetGateway(it) }
+        dao.forgetGateway(ownerKey(gateway.value))
+    }
+
+    /** Drops only what is saved under [gateway] now, leaving copies set aside for an account. */
+    suspend fun forgetCurrentCopies(gateway: GatewayUrl) = quietly { dao.forgetGateway(gateway.value) }
+
+    /**
+     * Signing out of [gateway]: its copies go under a key no gateway reads, the account's they were saved for
+     * ([bindAccount]), or one nobody's when that isn't known. They stay on the device; the next account to sign in
+     * there doesn't see them. Null when it failed.
+     */
+    suspend fun setAside(gateway: GatewayUrl) = quietly {
+        val owner = owner(gateway.value)
+        moveAside(gateway.value, owner)
+        dao.forgetGateway(ownerKey(gateway.value))
+    }
+
+    /**
+     * [account] (as the gateway names it at sign-in) signed in to [gateway]: copies saved there for another, or for
+     * no known account, are set aside, and the ones set aside for [account] come back. Null when it failed.
+     */
+    suspend fun bindAccount(gateway: GatewayUrl, account: String) = quietly {
+        val current = owner(gateway.value)
+        if (current == account) return@quietly Unit
+        moveAside(gateway.value, current)
+        val mine = accountKey(account, gateway.value)
+        if (mine in dao.gatewayKeys()) dao.moveGateway(mine, gateway.value)
+        dao.forgetGateway(ownerKey(gateway.value))
+        dao.insertMessages(listOf(SavedMessageRow(ownerKey(gateway.value), "", "", 0, sealer.seal(account))))
+    }
+
+    private suspend fun moveAside(gateway: String, owner: String?) {
+        val keys = dao.gatewayKeys()
+        if (gateway !in keys) return
+        // An account key already in use (an earlier sign-out not taken back) isn't merged into: a key of nobody's.
+        val target = owner?.let { accountKey(it, gateway) }?.takeIf { it !in keys } ?: "$SET_ASIDE${now()}:${Random.nextLong().toULong()}:$gateway"
+        dao.moveGateway(gateway, target)
+    }
+
+    private suspend fun owner(gateway: String): String? =
+        dao.messages(ownerKey(gateway), "", "").firstOrNull()?.let { sealer.open(it.row) }
 
     /** Drops everything saved from [profile] on [gateway]: it was deleted (a bot, with its chats). */
     suspend fun forgetProfile(gateway: GatewayUrl, profile: String) = quietly { dao.forgetProfile(gateway.value, profile) }
@@ -165,17 +216,27 @@ class OfflineCache(
     private val String?.key: String get() = this ?: ""
 
     companion object {
-        /** Chats whose rows are kept; reading another drops the one read longest ago. */
-        const val MAX_TRANSCRIPTS = 50
+        /**
+         * [saved] with [received] laid over it. [received] is the chat's newest rows (with any earlier pages read), so
+         * a saved row with an id inside or past what it covers but missing from it was taken out on the gateway (a
+         * turn undone) and goes; saved rows older than all of it stay, in front. Without ids, [received] stands alone.
+         */
+        fun mergeRows(saved: List<SessionMessage>, received: List<SessionMessage>): List<SessionMessage> {
+            val first = received.mapNotNull { it.id }.minOrNull() ?: return received.ifEmpty { saved }
+            val older = saved.filter { row -> row.id.let { it != null && it < first } }
+            return older + received
+        }
 
-        /** Rows kept per chat: a few pages, enough to read back over the last turns. */
-        const val MAX_TRANSCRIPT_ROWS = 200
+        /** [received] in its order, then the saved chats it no longer lists, in theirs. */
+        fun mergeList(saved: List<SessionSummary>, received: List<SessionSummary>): List<SessionSummary> {
+            val ids = received.mapTo(HashSet()) { it.id }
+            return (received + saved.filter { it.id !in ids }).distinctBy { it.id }
+        }
 
-        internal fun transcriptWindow(rows: List<SessionMessage>): List<SessionMessage> =
-            if (rows.size > MAX_TRANSCRIPT_ROWS) rows.takeLast(MAX_TRANSCRIPT_ROWS).fromFirstTurn() else rows
-
-        /** Rows kept per list: what one refresh of the list reads at most. */
-        const val MAX_LIST_ROWS = 100
+        private const val SET_ASIDE = "set-aside:"
+        private fun accountKey(account: String, gateway: String) = "${SET_ASIDE}account:${account.length}:$account:$gateway"
+        private fun ownerKey(gateway: String) = "owner:$gateway"
+        private fun isSetAside(key: String, gateway: String) = key.startsWith(SET_ASIDE) && key.endsWith(":$gateway")
 
         /** Android reads a database row through a 2 MB window; a sealed row over this isn't saved. */
         const val MAX_ROW_BYTES = 1_000_000

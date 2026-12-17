@@ -237,7 +237,7 @@ class SessionsViewModelTest {
     }
 
     @Test
-    fun aListReadIsSavedAndReplacesTheSavedCopy() = runTest(dispatcher) {
+    fun aListReadIsSavedAheadOfTheChatsItNoLongerLists() = runTest(dispatcher) {
         val cache = OfflineCache(InMemoryOfflineDao(), PlainSealer, EmptyCoroutineContext) { 7_000L }
         cache.saveList(gateway.gatewayUrl, null, SessionListFilter.Recent, listOf(SessionSummary("old")))
         val vm = viewModel(cache = cache)
@@ -246,7 +246,8 @@ class SessionsViewModelTest {
 
         assertEquals(listOf("a", "b"), vm.state.value.sessions.map { it.id })
         assertEquals(null, vm.state.value.savedCopyAt)
-        assertEquals(listOf("a", "b"), cache.savedList(gateway.gatewayUrl, null, SessionListFilter.Recent)?.sessions?.map { it.id })
+        // The saved copy keeps a chat the gateway stops listing, after the ones it lists (OfflineCache.mergeList).
+        assertEquals(listOf("a", "b", "old"), cache.savedList(gateway.gatewayUrl, null, SessionListFilter.Recent)?.sessions?.map { it.id })
     }
 
     @Test

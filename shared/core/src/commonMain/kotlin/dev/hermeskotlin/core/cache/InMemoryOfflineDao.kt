@@ -81,6 +81,22 @@ class InMemoryOfflineDao : OfflineDao {
         messages.removeAll { it.gateway == gateway }
         Unit
     }
+
+    override suspend fun moveGatewayLists(from: String, to: String) = mutex.withLock {
+        lists.replaceAll { if (it.gateway == from) SavedListRow(to, it.profile, it.filter, it.id, it.position, it.savedAt, it.row) else it }
+    }
+
+    override suspend fun moveGatewayTranscripts(from: String, to: String) = mutex.withLock {
+        transcripts.replaceAll { if (it.gateway == from) SavedTranscriptRow(to, it.profile, it.sessionId, it.rowsSessionId, it.savedAt) else it }
+    }
+
+    override suspend fun moveGatewayMessages(from: String, to: String) = mutex.withLock {
+        messages.replaceAll { if (it.gateway == from) SavedMessageRow(to, it.profile, it.sessionId, it.position, it.row) else it }
+    }
+
+    override suspend fun gatewayKeys(): List<String> = mutex.withLock {
+        (transcripts.map { it.gateway } + lists.map { it.gateway }).distinct()
+    }
 }
 
 /** Keeps text as it is: for tests and previews only. */
