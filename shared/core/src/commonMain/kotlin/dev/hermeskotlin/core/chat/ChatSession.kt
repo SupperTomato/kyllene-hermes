@@ -25,7 +25,9 @@ import dev.hermeskotlin.core.sessions.putStartInstruction
 import dev.hermeskotlin.core.slash.SlashCommand
 import dev.hermeskotlin.core.slash.SlashResult
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.TimeoutCancellationException
@@ -111,7 +113,12 @@ class ChatSession(
     private val active: ActiveSessions? = null,
     /** When a running turn left behind on this device began (epoch ms), kept by [ChatHost] across chat switches. */
     initialTurnStartedAtMillis: Long? = null,
+    /** What the gateway's turn-stats plugin kept of a chat's turns, when Settings asks for it; null otherwise. */
+    private val turnStatsLookup: (suspend (GatewayUrl, String, String?) -> List<TurnStat>)? = null,
 ) {
+    /** This chat's turns as the gateway's turn-stats plugin kept them; empty without it. */
+    @kotlin.concurrent.Volatile private var turnStats: List<TurnStat> = emptyList()
+
     /** Consumed once an idle resume or any turn lifecycle event supersedes the stashed start time. */
     @kotlin.concurrent.Volatile private var stashedTurnStartedAtMillis: Long? = initialTurnStartedAtMillis
 
@@ -284,8 +291,23 @@ class ChatSession(
     /** The [turnStart] the loaded rows were last laid out with, so they're laid out again once it's known. */
     @kotlin.concurrent.Volatile private var rowsLaidOutFor: Double? = null
 
+    /** Collected while the owning tool result is on screen. */
+    fun pluginResults(tool: ToolActivity, parsing: CoroutineDispatcher = Dispatchers.Default) =
+        followPluginResult(tool, connection.state, parsing)
+
+    /** Reads the turn-stats plugin's numbers for this chat once, and gives the stored replies shown so far theirs. */
+    private suspend fun followTurnStats(lookup: suspend (GatewayUrl, String, String?) -> List<TurnStat>) {
+        val id = _state.value.storedSessionId ?: return
+        val stats = withTimeoutOrNull(TURN_STATS_WAIT_MS) { runCatching { lookup(gateway, id, profile) }.getOrNull() }.orEmpty()
+        if (stats.isEmpty()) return
+        turnStats = stats
+        _state.update { it.copy(messages = it.messages.withTurnStats(stats)) }
+    }
+
     fun start() {
         if (jobs.isNotEmpty()) return
+        // Stored replies get what their turns took from the gateway's turn-stats plugin, when asked for and there.
+        turnStatsLookup?.let { lookup -> scope.launch { followTurnStats(lookup) } }
         jobs = listOf(
             scope.launch { if (rowExists) loadHistory() else _state.update { it.copy(historyLoaded = true) } },
             scope.launch { followLiveSessions() },
@@ -4024,23 +4046,24 @@ class ChatSession(
 
     /**
      * Loads every older page, for what needs the whole transcript (counting rows to branch at). False when a page
-     * couldn't be read.
+     * couldn't be read. [quiet]: a page that couldn't be read puts no error over the chat (Find in chat's load, which
+     * shows what it found in what came).
      */
-    suspend fun loadAllHistory(): Boolean {
+    suspend fun loadAllHistory(quiet: Boolean = false): Boolean {
         // A saved copy says nothing of the rows before it; the gateway's transcript is needed first.
         if (_state.value.savedCopyAt != null) loadHistory()
         if (_state.value.savedCopyAt != null) {
-            _state.update { it.copy(error = "Couldn't read the whole conversation from Hermes. ${it.historyError.orEmpty()}".trim()) }
+            if (!quiet) _state.update { it.copy(error = "Couldn't read the whole conversation from Hermes. ${it.historyError.orEmpty()}".trim()) }
             return false
         }
         repeat(MAX_HISTORY_PAGES) {
             if (!_state.value.olderMessages) return true
-            if (!loadOlderPage(HISTORY_PAGE_MAX)) return false
+            if (!loadOlderPage(HISTORY_PAGE_MAX, quiet)) return false
         }
         return !_state.value.olderMessages
     }
 
-    private suspend fun loadOlderPage(limit: Int): Boolean {
+    private suspend fun loadOlderPage(limit: Int, quiet: Boolean = false): Boolean {
         val id = _state.value.storedSessionId ?: return false
         if (!_state.value.olderMessages) return true
         _state.update { it.copy(loadingOlder = true) }
@@ -4049,7 +4072,7 @@ class ChatSession(
                 // Counted back from the newest row, so it reads from just before the oldest one loaded.
                 val result = sessions.messages(gateway, id, limit = limit, profile = profile, offset = rows.size + olderSkew)
                 if (result !is ApiResult.Success) {
-                    _state.update { it.copy(error = "Couldn't load earlier messages. ${result.errorMessage}".trim()) }
+                    if (!quiet) _state.update { it.copy(error = "Couldn't load earlier messages. ${result.errorMessage}".trim()) }
                     return@withLock false
                 }
                 val page = result.value.messages
@@ -4070,6 +4093,7 @@ class ChatSession(
                         // The live reply took in the turn's saved steps, which this page brings again.
                         messages = (historyToMessages(rows, rowsSessionId, startedAt).withRisks(flagged)
                             .withToolTimings(state.messages.observedToolTimings())
+                            .keepWatchedTimings(state.messages).withTurnStats(turnStats)
                             .keepShownAgentReactions(state.messages) + state.messages.drop(stored).withoutStoredSteers(rows))
                             .withSavedStepsFolded(),
                         olderMessages = full,
@@ -4138,6 +4162,7 @@ class ChatSession(
         // The running turn's saved steps apart from the reply before them, to fold into its live reply below.
         val stored = historyToMessages(rows, rowsSessionId, startedAt).withRisks(flagged)
             .withToolTimings(cachedTimings + state.messages.observedToolTimings())
+            .keepWatchedTimings(state.messages).withTurnStats(turnStats)
             .keepShownAgentReactions(state.messages, freshRows, shownBeforeRead.orEmpty())
         // A prompt sent without a reply that the transcript now has arrived after all.
         val storedPrompts = stored.filterIsInstance<ChatMessage.User>().filterNot { it.hidden }.map { it.text }
@@ -4473,7 +4498,10 @@ class ChatSession(
             }
             val (nextTurnStart, nextSource) = resolveResumedTurnStart(state, running, resumable, nextMessages)
             state.copy(
-                attachment = Attachment.Attached(runtimeId),
+                // Only the authority's reply to this exact row can establish a rotation mapping.
+                attachment = Attachment.Attached(runtimeId, stored.takeIf {
+                    client.sessionAuthority && it != runtimeId && result.string("stored_session_id") == runtimeId
+                }),
                 running = running,
                 turnStartedAtMillis = nextTurnStart,
                 turnStartSource = nextSource,
@@ -5004,6 +5032,9 @@ internal fun List<ChatMessage>.withSavedStepsInLiveReply(
         } +
             live.tools.filter { tool -> saved.tools.none { it.id == tool.id } },
         repliedTo = live.repliedTo ?: saved.repliedTo,
+        // The saved calls' places, moved onto the live text (the same words, spaced as streamed); the live calls' own.
+        toolAnchors = saved.toolAnchors.movedOnto(saved.text, live.text) +
+            live.toolAnchors.filter { anchor -> saved.toolAnchors.none { it.id == anchor.id } },
     )
     return toMutableList().apply {
         set(liveAt, folded)
@@ -5284,3 +5315,6 @@ internal fun inferredTurnStartedAtMillis(messages: List<ChatMessage>, maxMillis:
     }
     return null
 }
+
+/** How long a chat waits for the gateway's turn stats before giving up on them. */
+private const val TURN_STATS_WAIT_MS = 8_000L

@@ -64,6 +64,9 @@ import dev.hermeskotlin.designsystem.components.Button
 import dev.hermeskotlin.ui.bots.StartOverDialog
 import dev.hermeskotlin.ui.bots.BotsViewModel
 import dev.hermeskotlin.ui.bots.LocalBotFaces
+import dev.hermeskotlin.ui.chat.FindRequest
+import dev.hermeskotlin.ui.chat.keepsFindRequest
+import dev.hermeskotlin.ui.chat.searchFindRequest
 import dev.hermeskotlin.ui.chat.ChatScreen
 import dev.hermeskotlin.ui.chat.ShareTargetSheet
 import dev.hermeskotlin.ui.chat.GreetingPlaces
@@ -555,11 +558,15 @@ private fun Home(
     var pluginUrl by rememberSaveable { mutableStateOf<String?>(null) }
     var pluginLabel by rememberSaveable { mutableStateOf<String?>(null) }
     var menuOpen by remember { mutableStateOf(false) }
+    /** Opens Find in chat over the open chat: from its options, or a chat-list search's result. */
+    var findRequest by remember { mutableStateOf<FindRequest?>(null) }
     // The chat bar's options button, which the desktop's menu hangs from when it opened the menu.
     var menuAnchor by remember { mutableStateOf<Rect?>(null) }
     val chatsProfile by app.chatsProfile.collectAsStateWithLifecycle()
     val bots: BotsViewModel = koinViewModel()
     val rooms: RoomsViewModel = koinViewModel()
+    /** The bot whose model `/model @member` in a room is picking, or null. */
+    var roomModelBot by remember { mutableStateOf<Bot?>(null) }
 
     // The hosted room filling the content area; null shows the chat. The view model owns it, so a
     // gateway switch (which closes the room) brings the chat back on its own.
@@ -583,6 +590,11 @@ private fun Home(
 
     // The open chat, once it exists on the gateway (a new chat gets its row with the first prompt).
     val openSessionId = chatState.storedSessionId?.takeIf { route.target.storedSessionId != null || chatState.hasConversation }
+    // A search result's Find waits for its chat; another chat asked for instead (a notification, Next chat) drops it, so
+    // it can't open the bar on old words when that chat is opened some other way later. The chat asked for, not the one
+    // showing: that one is still the last chat for a moment after the tap.
+    val askedFor = route.target.storedSessionId
+    LaunchedEffect(askedFor) { if (!keepsFindRequest(findRequest, askedFor)) findRequest = null }
 
     // The open bot's chat was started over elsewhere (Desktop, another phone): follow it to the new one,
     // as Desktop does. Never mid-turn. A chat that only moved on by compression is still this one.
@@ -883,6 +895,8 @@ private fun Home(
                 // would reach past its edge.
                 undoToast = drawerOver,
                 onOpenSession = { session, readUpTo ->
+                    // A chat found by what was said in it opens with Find on those words, at the newest match.
+                    findRequest = sessions.state.value.let { searchFindRequest(it.searchedFor, it.searchResults, session.id) }
                     if (session.id != openSessionId) app.openSession(session.id, session.displayTitle, readUpTo)
                     closeDrawerToChat()
                 },
@@ -965,7 +979,11 @@ private fun Home(
                     onOpenSidebar = { scope.launch { sidebar.toggle() } },
                     onBack = rooms::close,
                     onOpenFile = openRoomFile,
-                    keysEnabled = !settingsOpen && pluginUrl == null && editing == null,
+                    onPickModel = { member ->
+                        val profile = member.profile ?: member.memberId
+                        roster.all.firstOrNull { it.name == profile }?.let { roomModelBot = it } ?: rooms.noBotFor(member)
+                    },
+                    keysEnabled = !settingsOpen && pluginUrl == null && editing == null && roomModelBot == null,
                 )
                 desktopRoom != null -> DesktopRoomScreen(
                     room = desktopRoom,
@@ -1000,8 +1018,11 @@ private fun Home(
                         onOpenChat = app::openSession,
                         onSwitchProfile = app::switchProfile,
                         viewModel = chat,
+                        findRequest = findRequest,
+                        onFindTaken = { taken -> if (findRequest === taken) findRequest = null },
                         // Not while a page or the chat's menu covers it: typing there mustn't land in the composer.
                         keysEnabled = paneKeys && chatShown && !menuOpen,
+                        inFront = chatShown && !drawerOver,
                         sessionsBadge = if (alerts) sessionsBadge else SessionsBadge(),
                         otherChatBanner = banner.takeIf { alerts && settings.otherChatsBanner && !drawerOver },
                         onOpenOtherChat = { event: OtherChatEvent ->
@@ -1016,6 +1037,12 @@ private fun Home(
                                 openOther(next.id, next.title, next.bot)
                             }
                             return next != null
+                        },
+                        swipeEnabled = chatShown && !menuOpen && !drawerOver,
+                        peekNextChat = if (alerts) others::nextChat else null,
+                        onOpenNextChat = { next ->
+                            banner?.let(others::dismissBanner)
+                            openOther(next.id, next.title, next.bot)
                         },
                         greetingPlaces = greetingPlaces,
                     )
@@ -1135,6 +1162,7 @@ private fun Home(
         onOpenChat = app::openSession,
         shownChats = shownChats,
         extraActions = { dismiss -> ChatFilesMenuActions(chatFiles, dismiss) },
+        onFind = { findRequest = FindRequest(openSessionId) },
     )
     ChatFilesOverlays(chatFiles, route.target.gateway.gatewayUrl, route.target.profile, chatState, onOpenChat = app::openSession)
     StartOverDialog(startOver, onDismiss = { startOver = null }) { bot ->
@@ -1230,6 +1258,28 @@ private fun Home(
                 }
             }
         }
+    }
+
+    roomModelBot?.let { picked ->
+        val modelPicker by bots.modelPicker.collectAsStateWithLifecycle()
+        val bot = roster.all.firstOrNull { it.name == picked.name } ?: picked
+        ModelSheet(
+            visible = true,
+            onDismiss = { roomModelBot = null },
+            state = ChatState(model = bot.model, provider = bot.provider),
+            picker = modelPicker,
+            onRefresh = { bots.loadModels(bot) },
+            onSelectModel = { model -> bots.setModel(bot, model) { roomModelBot = null } },
+            onSelectEffort = {},
+            onFast = {},
+            modelOnly = true,
+            note = stringResource(Res.string.app_bot_model_note, bot.label),
+        )
+        ModelConfirmDialog(
+            modelPicker.confirm,
+            onConfirm = { model -> bots.setModel(bot, model, confirmed = true) { roomModelBot = null } },
+            onDismiss = bots::dismissModelConfirm,
+        )
     }
 
     if (settingsOpen) {

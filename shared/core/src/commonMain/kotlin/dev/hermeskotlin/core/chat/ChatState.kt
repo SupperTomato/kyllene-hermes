@@ -31,6 +31,8 @@ data class ToolActivity(
     val delegationIds: List<String> = emptyList(),
     /** For `image_generate`: the picture it made. */
     val generatedImage: GeneratedImage? = null,
+    /** Opaque handle only. The gateway registry identifies the plugin that owns this tool. */
+    val pluginResult: PluginResultRef? = null,
     /** For `phone_show_ui`: the screen the agent drew in the chat. */
     val agentScreen: AgentScreen? = null,
     /** Client receipt time for an observed live start. */
@@ -193,6 +195,19 @@ sealed interface ChatMessage {
         val commentary: List<String> = emptyList(),
         /** Stored tool activity closed by an explicit silence marker on a gateway background delivery. */
         val silentBackground: Boolean = false,
+        // The delivery stays in history even when the timeline shows it together with its tools.
+        val silentRoutine: ChatMessage.Event? = null,
+        /** Where each call sits in [text] and [reasoning], so the reply shows in the order it was made ([replyBlocks]). */
+        val toolAnchors: List<ToolAnchor> = emptyList(),
+        /**
+         * How long the turn took, in seconds: this device's own start to its end while it watched, or, for a reply read
+         * back from the transcript, its prompt to its last stored row (or the gateway's turn-stats plugin).
+         */
+        val seconds: Double? = null,
+        /** How long it wrote: its first token to its end, the span tokens a second count over; null when unwatched. */
+        val generationSeconds: Double? = null,
+        /** How long until the turn's first token (text or reasoning) arrived, in seconds; null when unwatched. */
+        val firstTokenSeconds: Double? = null,
     ) : ChatMessage
 
     /**
@@ -232,7 +247,11 @@ sealed interface Attachment {
 
     data object Attaching : Attachment
 
-    data class Attached(val runtimeSessionId: String) : Attachment
+    data class Attached(
+        val runtimeSessionId: String,
+        /** Physical row whose authenticated resume confirmed a different canonical conversation. */
+        internal val resumedFrom: String? = null,
+    ) : Attachment
 
     data class Failed(val message: String) : Attachment
 }
@@ -350,6 +369,10 @@ data class ChatState(
     val workingFolder: String? = null,
     /** What the agent asked to show beside the chat (`preview.open`), until it or the user closes it. */
     val preview: PreviewTarget? = null,
+    /** When this device heard the open turn start (epoch seconds), for the reply's length and tokens a second. */
+    val replyStartedAt: Double? = null,
+    /** When the open turn's first token arrived (epoch seconds), for its time to first token. */
+    val replyFirstTokenAt: Double? = null,
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 

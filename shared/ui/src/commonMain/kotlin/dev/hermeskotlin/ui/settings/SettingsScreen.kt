@@ -843,6 +843,7 @@ internal fun SettingsView(
                         onCheckedChange = { on -> onUpdate { it.copy(showToolActivity = on) } },
                         icon = Lucide.Wrench,
                     )
+                    TranscriptPortSettingsRows(settings, onUpdate)
                     Divider()
                     SwitchRow(
                         title = stringResource(Res.string.settings_show_usage),

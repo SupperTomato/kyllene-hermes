@@ -11,16 +11,23 @@ import dev.hermeskotlin.core.bots.Bot
 import dev.hermeskotlin.core.connection.ConnectionState
 import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.core.gateway.SavedGateway
+import dev.hermeskotlin.core.media.MediaApi
 import dev.hermeskotlin.core.network.createHttpClient
 import dev.hermeskotlin.core.rooms.Room
 import dev.hermeskotlin.core.rooms.RoomLine
 import dev.hermeskotlin.core.rooms.RoomPendingAction
 import dev.hermeskotlin.core.rooms.RoomSeenStore
 import dev.hermeskotlin.core.rooms.RoomsApi
+import dev.hermeskotlin.core.rooms.RoomTurn
+import dev.hermeskotlin.core.sessions.SessionsApi
+import dev.hermeskotlin.ui.resources.rooms_model_name_one
+import io.ktor.http.Url
 import dev.hermeskotlin.core.rpc.RpcTransport
 import dev.hermeskotlin.core.storage.InMemoryKeyValueStore
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockEngineConfig
+import io.ktor.client.engine.mock.MockRequestHandler
+import io.ktor.client.request.HttpRequestData
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
@@ -53,6 +60,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -110,16 +118,29 @@ class RoomsViewModelTest {
     /** What the user has seen in each room; shared by a test's view models, as the app's single store is. */
     private val seenStore = RoomSeenStore(InMemoryKeyValueStore())
 
-    private suspend fun viewModel(socket: RoomsGateway): RoomsViewModel {
+    /** The gateway's file routes, for bots' pictures: answers nothing unless a test says otherwise. */
+    private fun mediaApi(files: MockRequestHandler = { respond("", HttpStatusCode.NotFound) }): MediaApi {
         val config = MockEngineConfig()
         config.dispatcher = dispatcher
-        config.addHandler { respond("""{"ticket":"T","ttl_seconds":30}""", HttpStatusCode.OK, json) }
+        config.addHandler(files)
+        return MediaApi(createHttpClient(MockEngine(config), PersistentCookiesStorage(InMemoryKeyValueStore())))
+    }
+
+    private suspend fun viewModel(socket: RoomsGateway, media: MediaApi): RoomsViewModel = viewModel(socket, { null }, media)
+
+    /** A view model on [socket]; [rest] answers the gateway's REST routes it knows (the sessions'), by URL. */
+    private suspend fun viewModel(socket: RoomsGateway, rest: (Url) -> String? = { null }, media: MediaApi = mediaApi()): RoomsViewModel {
+        val config = MockEngineConfig()
+        config.dispatcher = dispatcher
+        config.addHandler { request ->
+            respond(rest(request.url) ?: """{"ticket":"T","ttl_seconds":30}""", HttpStatusCode.OK, json)
+        }
         val cookies = PersistentCookiesStorage(InMemoryKeyValueStore())
         val client = createHttpClient(MockEngine(config), cookies)
         val connection = GatewayConnection(AuthApi(client, cookies), { _, _ -> socket }, CoroutineScope(dispatcher))
         connection.start(gateway.gatewayUrl)
         connection.state.first { it is ConnectionState.Connected }
-        return RoomsViewModel(RoomsApi(connection), connection, seenStore)
+        return RoomsViewModel(RoomsApi(connection), connection, seenStore, SessionsApi(client), media)
     }
 
     /** The answers of a quiet room: empty state and log, whatever [roomId] is asked about. */
@@ -1194,5 +1215,213 @@ class RoomsViewModelTest {
         assertEquals(2, ids.size)
         assertEquals(ids[0], ids[1])
         assertEquals(ids[0], made?.roomId)
+    }
+
+    /** A room with two members, "ops" and "scribe", where ops is answering the user's newest message. */
+    private fun twoMemberRoom(method: String, params: JsonObject): String? = when (method) {
+        "groups.capabilities" -> """{"driver":true,"methods":["groups.send"]}"""
+        "groups.list" -> """{"rooms":[]}"""
+        "groups.state" -> """{"room":{"room_id":"${params["room_id"]!!.jsonPrimitive.content}","name":"Room A","latest_seq":2,"members":[
+            {"member_id":"ops","profile":"ops","handle":"ops","display_name":"Ops"},
+            {"member_id":"scribe","profile":"scribe","handle":"scribe","display_name":"Scribe"}]},
+            "driver_status":{"working":true,"pending_actions":[]}}"""
+        "groups.log" -> """{"events":[
+            {"room_id":"a","seq":1,"event_id":"e1","kind":"turn.failed","actor":{"kind":"system","id":"g"},"payload":{"member_id":"scribe","error":"Rate limited"}},
+            {"room_id":"a","seq":2,"event_id":"e2","kind":"message.user","actor":{"kind":"user","id":"u"},"payload":{"text":"next steps?"}}],
+            "cursor":2,"latest_seq":2,"has_more":false}"""
+        "groups.send" -> """{"event":{"room_id":"a","seq":3,"event_id":"x","kind":"message.user","actor":{"kind":"user","id":"u"},"payload":${params["payload"]}}}"""
+        // The driver's hidden room sessions, found by exact title: only ops has had a turn in room a.
+        "session.list" -> if (params["profile"]?.jsonPrimitive?.contentOrNull == "ops" && params["title"]?.jsonPrimitive?.contentOrNull == "Group: a")
+            """{"sessions":[{"id":"s0","resolved_id":"s1","title":"Group: a"}]}""" else """{"sessions":[]}"""
+        else -> null
+    }
+
+    /** The sessions' REST routes: ops's room session s1's stored row; every session read is kept in [read] as its path and profile. */
+    private fun sessionsRest(read: MutableList<Pair<String, String?>>): (Url) -> String? = { url ->
+        val path = url.encodedPath
+        if (path.startsWith("/api/sessions")) read += path to url.parameters["profile"]
+        when (path) {
+            "/api/sessions/s1" -> """{"input_tokens":4000,"output_tokens":300,"cache_read_tokens":500,"estimated_cost_usd":0.03,"model":"model-new"}"""
+            // Only what the model still holds: a compression's archived rows would make the estimate too big.
+            "/api/sessions/s1/messages" -> if (url.parameters["include_compacted"] == "false" && url.parameters["inline_images"] == "false")
+                """{"session_id":"s1","messages":[{"role":"user","content":"${"x".repeat(4000)}"},{"role":"assistant","content":"done"}]}"""
+                else """{"session_id":"s1","messages":[{"role":"user","content":"${"x".repeat(400000)}"}]}"""
+            else -> null
+        }
+    }
+
+    private suspend fun twoMemberVm(socket: RoomsGateway, rest: (Url) -> String?): RoomsViewModel = viewModel(socket, rest).apply {
+        bind(gateway.gatewayUrl); setVisible(true)
+        state.first { !it.loading }; open(roomA)
+        opened.first { it?.loading == false && it.room.members.isNotEmpty() }
+    }
+
+    @Test
+    fun statusIsAnsweredHereWithEachMembersTurnAndWhatItsTurnSessionsUsed() = runTest(dispatcher) {
+        val read = mutableListOf<Pair<String, String?>>()
+        val socket = RoomsGateway(CoroutineScope(dispatcher)) { m, p -> twoMemberRoom(m, p) ?: "{}" }
+        val vm = twoMemberVm(socket, sessionsRest(read))
+        try {
+            vm.composer.setTextAndPlaceCursorAtEnd("/status")
+            vm.send()
+            val rows = vm.opened.first { open -> open?.status?.none { it.usageLoading } == true }!!.status!!
+
+            assertTrue(socket.sent("groups.send").isEmpty())
+            assertEquals("", vm.composer.text.toString())
+            assertEquals(listOf("ops", "scribe"), rows.map { it.member.memberId })
+            val ops = rows[0]
+            assertEquals(RoomTurn.Replying, ops.turn)
+            // Its hidden room session, found by title and read under its own profile.
+            assertEquals(4000L, ops.usage!!.inputTokens)
+            assertEquals(300L, ops.usage!!.outputTokens)
+            assertEquals(500L, ops.usage!!.cacheReadTokens)
+            assertEquals("model-new", ops.usage!!.model)
+            assertEquals(1001L, ops.contextEstimate)
+            assertEquals(listOf<Pair<String, String?>>("/api/sessions/s1" to "ops", "/api/sessions/s1/messages" to "ops"), read)
+            val scribe = rows[1]
+            assertEquals(RoomTurn.Queued(1), scribe.turn)
+            assertEquals(null, scribe.usage)
+            assertEquals("Rate limited", scribe.lastTurn?.error)
+
+            vm.closeStatus()
+            assertEquals(null, vm.opened.value!!.status)
+        } finally { vm.close(); vm.setVisible(false) }
+    }
+
+    @Test
+    fun statusNamingAMemberReadsOnlyThatMember() = runTest(dispatcher) {
+        val read = mutableListOf<Pair<String, String?>>()
+        val vm = twoMemberVm(RoomsGateway(CoroutineScope(dispatcher)) { m, p -> twoMemberRoom(m, p) ?: "{}" }, sessionsRest(read))
+        try {
+            vm.composer.setTextAndPlaceCursorAtEnd("/status @Scribe")
+            vm.send()
+            val rows = vm.opened.first { open -> open?.status?.none { it.usageLoading } == true }!!.status!!
+            assertEquals(listOf("scribe"), rows.map { it.member.memberId })
+            // Scribe has had no turn here: nothing to read.
+            assertEquals(null, rows.single().usage)
+            assertTrue(read.isEmpty())
+        } finally { vm.close(); vm.setVisible(false) }
+    }
+
+    @Test
+    fun statusSaysWhyWhenTheTurnSessionsCantBeRead() = runTest(dispatcher) {
+        val rest: (Url) -> String? = { url -> if (url.encodedPath == "/api/sessions/s1") "not json" else null }
+        val vm = twoMemberVm(RoomsGateway(CoroutineScope(dispatcher)) { m, p -> twoMemberRoom(m, p) ?: "{}" }, rest)
+        try {
+            vm.composer.setTextAndPlaceCursorAtEnd("/status @ops")
+            vm.send()
+            val row = vm.opened.first { open -> open?.status?.none { it.usageLoading } == true }!!.status!!.single()
+            assertEquals(null, row.usage)
+            assertNotNull(row.usageError)
+        } finally { vm.close(); vm.setVisible(false) }
+    }
+
+    @Test
+    fun modelNamingOneMemberAsksForItsPickerAndPostsNothing() = runTest(dispatcher) {
+        val socket = RoomsGateway(CoroutineScope(dispatcher)) { m, p -> twoMemberRoom(m, p) ?: "{}" }
+        val vm = twoMemberVm(socket) { null }
+        try {
+            vm.composer.setTextAndPlaceCursorAtEnd("/model")
+            vm.send()
+            assertEquals(words(Res.string.rooms_model_name_one), vm.opened.value!!.notice)
+            assertEquals("/model", vm.composer.text.toString())
+            assertEquals(null, vm.opened.value!!.pickModelFor)
+
+            vm.composer.setTextAndPlaceCursorAtEnd("/model @ops")
+            vm.send()
+            assertEquals("ops", vm.opened.value!!.pickModelFor?.memberId)
+            assertEquals("", vm.composer.text.toString())
+            vm.modelPickerShown()
+            assertEquals(null, vm.opened.value!!.pickModelFor)
+            assertTrue(socket.sent("groups.send").isEmpty())
+        } finally { vm.close(); vm.setVisible(false) }
+    }
+
+    @Test
+    fun aSlashTheRoomDoesntTakeIsPostedAsTyped() = runTest(dispatcher) {
+        val socket = RoomsGateway(CoroutineScope(dispatcher)) { m, p -> twoMemberRoom(m, p) ?: "{}" }
+        val vm = twoMemberVm(socket) { null }
+        try {
+            vm.composer.setTextAndPlaceCursorAtEnd("/help")
+            vm.send(); runCurrent()
+            assertEquals("/help", socket.sent("groups.send").single()["payload"]!!.jsonObject["text"]!!.jsonPrimitive.content)
+        } finally { vm.close(); vm.setVisible(false) }
+    }
+
+    @Test
+    fun newMakesARoomWithTheSameNameAndMembersAndOpensIt() = runTest(dispatcher) {
+        val socket = RoomsGateway(CoroutineScope(dispatcher)) { m, p ->
+            when (m) {
+                "groups.create" -> """{"room":{"room_id":"${p["room_id"]!!.jsonPrimitive.content}","name":"Room A","members":${p["members"]}}}"""
+                else -> twoMemberRoom(m, p) ?: "{}"
+            }
+        }
+        val vm = twoMemberVm(socket) { null }
+        try {
+            vm.composer.setTextAndPlaceCursorAtEnd("/new")
+            vm.send()
+            val opened = vm.opened.first { it != null && it.room.roomId != "a" }!!
+            val asked = socket.sent("groups.create").single()
+            assertEquals("Room A", asked["name"]!!.jsonPrimitive.content)
+            assertEquals(listOf("ops", "scribe"), asked["members"]!!.let { it as kotlinx.serialization.json.JsonArray }
+                .map { it.jsonObject["profile"]!!.jsonPrimitive.content })
+            assertEquals(asked["room_id"]!!.jsonPrimitive.content, opened.room.roomId)
+            assertEquals("", vm.composer.text.toString())
+            // The old room stays, and nothing was posted to it.
+            assertTrue(socket.sent("groups.disband").isEmpty())
+            assertTrue(socket.sent("groups.send").isEmpty())
+        } finally { vm.close(); vm.setVisible(false) }
+    }
+
+    @Test
+    fun aNewRoomThatWasntMadeSaysWhyInTheRoom() = runTest(dispatcher) {
+        val socket = RoomsGateway(CoroutineScope(dispatcher)) { m, p ->
+            if (m == "groups.create") "!Too many rooms" else twoMemberRoom(m, p) ?: "{}"
+        }
+        val vm = twoMemberVm(socket) { null }
+        try {
+            vm.composer.setTextAndPlaceCursorAtEnd("/new")
+            vm.send()
+            val open = vm.opened.first { it?.notice?.mentions("Too many rooms") == true }!!
+            assertEquals("a", open.room.roomId)
+        } finally { vm.close(); vm.setVisible(false) }
+    }
+
+    @Test
+    fun aBotsPictureIsReadThroughThatBotsProfileOnTheBoundGateway() = runTest(dispatcher) {
+        val asked = mutableListOf<HttpRequestData>()
+        val png = byteArrayOf(1, 2, 3)
+        val media = mediaApi { request ->
+            asked += request
+            respond(png, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "image/png"))
+        }
+        val vm = viewModel(RoomsGateway(CoroutineScope(dispatcher)) { m, p -> attachmentReply(m, p) ?: "{}" }, media)
+        // No gateway bound yet: nothing to read it from.
+        assertNull(vm.loadMedia("ops", "/opt/data/out/chart.png"))
+        vm.bind(gateway.gatewayUrl)
+
+        assertTrue(png.contentEquals(vm.loadMedia("ops", "file:///opt/data/out/chart.png")))
+        val first = asked.single()
+        assertEquals("/api/fs/download", first.url.encodedPath)
+        assertEquals("/opt/data/out/chart.png", first.url.parameters["path"])
+        assertEquals("ops", first.url.parameters["profile"])
+
+        // Kept for the gallery and the viewer; another bot's same path is its own file.
+        vm.loadMedia("ops", "file:///opt/data/out/chart.png")
+        assertEquals(1, asked.size)
+        vm.loadMedia("scribe", "file:///opt/data/out/chart.png")
+        assertEquals(listOf("ops", "scribe"), asked.map { it.url.parameters["profile"] })
+
+        // A line with no bot to read it through asks for nothing.
+        assertNull(vm.loadMedia(null, "/opt/data/out/other.png"))
+        assertNull(vm.loadMedia(" ", "/opt/data/out/other.png"))
+        assertEquals(2, asked.size)
+    }
+
+    @Test
+    fun aBotsPictureTheGatewayCantServeIsNull() = runTest(dispatcher) {
+        val vm = viewModel(RoomsGateway(CoroutineScope(dispatcher)) { m, p -> attachmentReply(m, p) ?: "{}" })
+        vm.bind(gateway.gatewayUrl)
+        assertNull(vm.loadMedia("ops", "/opt/data/out/missing.png"))
     }
 }

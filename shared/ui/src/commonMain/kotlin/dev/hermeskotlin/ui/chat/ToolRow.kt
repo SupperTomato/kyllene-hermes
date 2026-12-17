@@ -149,7 +149,8 @@ internal fun ToolDetailsContent(tool: ToolActivity, messageKey: String?, modifie
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         tool.risk?.let { RiskNote(it) }
         tool.input?.let { Block(stringResource(Res.string.chat_tool_input), it, source = source("input")) }
-        tool.diff?.let { Block(stringResource(Res.string.chat_tool_changes), it, diff = true, source = source("changes")) }
+        // An edit reads as GitHub shows a commit: each file with its counts, both sides' line numbers, the code coloured.
+        tool.diff?.let { DiffView(it, title = stringResource(Res.string.chat_tool_changes), source = source("changes")) }
         tool.output?.let {
             Block(stringResource(if (tool.failed) Res.string.chat_tool_error else Res.string.chat_tool_output), it, source = source(if (tool.failed) "error" else "output"))
         }

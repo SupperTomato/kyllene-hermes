@@ -30,6 +30,8 @@ import dev.hermeskotlin.ui.frostedPanel
 import dev.hermeskotlin.ui.stepChat
 import dev.hermeskotlin.core.chat.SendOutcome
 import dev.hermeskotlin.core.chat.ChatSession
+import dev.hermeskotlin.core.chat.PluginResult
+import dev.hermeskotlin.core.chat.PluginResultRef
 import dev.hermeskotlin.core.phone.AgentScreens
 import dev.hermeskotlin.core.phone.desktopAgentScreenChat
 import dev.hermeskotlin.core.phone.gatewayAgentScreenChat
@@ -74,6 +76,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.mutableIntStateOf
@@ -202,7 +205,10 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -264,8 +270,11 @@ import dev.hermeskotlin.designsystem.surface2
 import com.composables.icons.lucide.CloudOff
 import com.composables.icons.lucide.Lightbulb
 import com.composables.icons.lucide.ListEnd
+import com.composables.icons.lucide.MessageSquareReply
 import com.composables.icons.lucide.Info
 import dev.hermeskotlin.core.chat.MESSAGE_AGENT_TOOL
+import dev.hermeskotlin.core.chat.interleaved
+import dev.hermeskotlin.core.chat.replyBlocks
 import dev.hermeskotlin.core.chat.toolInProgress
 import dev.hermeskotlin.core.bots.Bot
 import dev.hermeskotlin.core.bots.handle
@@ -358,6 +367,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import dev.hermeskotlin.ui.voice.rememberMicrophonePermission
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.composables.icons.lucide.AudioLines
 import com.composables.icons.lucide.Mic
 import com.composables.icons.lucide.Paperclip
@@ -432,9 +443,12 @@ import dev.hermeskotlin.ui.components.uses24HourClock
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.produceState
 import kotlin.time.Clock
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.yield
 import org.koin.compose.viewmodel.koinViewModel
 import dev.hermeskotlin.ui.sessions.OtherChatEvent
+import dev.hermeskotlin.ui.sessions.OtherChat
 import dev.hermeskotlin.ui.sessions.SessionsBadge
 import dev.hermeskotlin.ui.sessions.RowContextMenu
 import dev.hermeskotlin.ui.sessions.RowMenuItem
@@ -459,6 +473,8 @@ fun ChatScreen(
     viewModel: ChatViewModel = koinViewModel(),
     /** The desktop's keys reach the chat; off while something covers it. */
     keysEnabled: Boolean = true,
+    /** The chat is in front: no page, room or phone drawer over it, so its own Back (Find's) may take Back. */
+    inFront: Boolean = true,
     /** What the Sessions button says about the other chats. */
     sessionsBadge: SessionsBadge = SessionsBadge(),
     /** Something that just happened in another chat, for the banner; null shows none. */
@@ -469,6 +485,16 @@ fun ChatScreen(
     onNextChat: (() -> Boolean)? = null,
     /** The projects, profiles and gateways an empty new chat can start in instead, from its greeting. */
     greetingPlaces: GreetingPlaces? = null,
+    /** A left swipe may open another chat now (the chat is in front, no menu over it). */
+    swipeEnabled: Boolean = false,
+    /** The next chat with something new, for a left swipe; null when the app doesn't follow other chats. */
+    peekNextChat: (() -> OtherChat?)? = null,
+    /** Opens the chat a left swipe went to. */
+    onOpenNextChat: (OtherChat) -> Unit = {},
+    /** Opens Find in chat: from the chat's options, or a chat-list search's result. */
+    findRequest: FindRequest? = null,
+    /** [findRequest] has opened the bar, so it can be let go. */
+    onFindTaken: (FindRequest) -> Unit = {},
 ) {
     LaunchedEffect(target) { viewModel.open(target) }
     val transcript = viewModel.transcript.collectAsStateWithLifecycle().value
@@ -590,6 +616,7 @@ fun ChatScreen(
         viewModel.voice.dictation.collectAsStateWithLifecycle().value.active ||
         viewModel.voice.reading.collectAsStateWithLifecycle().value.key != null
     LaunchedEffect(voiceBusy) { if (voiceBusy) mediaPlayer.pause() }
+    val hideKeyboard = rememberHideKeyboard()
     LaunchedEffect(viewModel) {
         viewModel.requests.collect { request ->
             when (request) {
@@ -615,6 +642,7 @@ fun ChatScreen(
                 ChatRequest.StartCall -> if (hasVoice) startVoiceChat(true) else notice = noDesktopVoice
                 ChatRequest.StartDictation -> if (hasVoice) toggleDictation() else notice = noDesktopDictation
                 ChatRequest.FocusComposer -> focusComposer++
+                ChatRequest.HideKeyboard -> hideKeyboard()
             }
         }
     }
@@ -661,15 +689,37 @@ fun ChatScreen(
     // One per chat, so a streamed reply doesn't redraw every card; a tap is checked against the transcript last drawn.
     val drawnState by rememberUpdatedState(state)
     val cardChat = transcript.session?.takeIf { ownsTranscript }
+    // Dismissals survive a stop. Observations and media belong only to the visible attachment.
+    val dismissed = remember(cardChat, target.nonce) { mutableStateSetOf<PluginResultRef>() }
+    val link = connection as? ConnectionState.Connected
+    val ownerVersion by viewModel.chatOwnerVersion.collectAsStateWithLifecycle()
+    val results = if (screenShown && cardChat != null && cardChat === gatewayScreenOwner &&
+        cardChat.ownerVersion == ownerVersion && link?.gateway == cardChat.gateway && state.attachment is Attachment.Attached
+    ) {
+        val lifecycle = LocalLifecycleOwner.current.lifecycle
+        key(cardChat, target.nonce, link.client, state.attachment, state.storedSessionId, lifecycle) {
+            val scope = rememberCoroutineScope()
+            remember { ResultSession(cardChat, scope, lifecycle, dismissed) }
+        }
+    } else null
     val onCardAnswer = remember(viewModel, cardChat) {
         cardChat?.let { chat ->
             { text: String, onResult: (SendOutcome) -> Unit -> viewModel.sendCardAnswer(chat, drawnState, text, onResult) }
         }
     }
+    // Settings › Swipe left in a chat: on a phone, a left swipe opens the next chat with something new, or a new one.
+    ChatSwipeLeftHost(
+        enabled = swipeEnabled && !dialogOpen,
+        peekNext = peekNextChat,
+        onOpenNext = onOpenNextChat,
+        onNewChat = onNewChat.takeIf { target.storedSessionId != null || state.messages.isNotEmpty() },
+        resetKey = target,
+    ) {
     Box(Modifier.fillMaxSize().onSizeChanged { paneWidth = with(density) { it.width.toDp() } }) {
     CompositionLocalProvider(
         LocalModelPillBounds provides modelPillBounds,
         LocalAgentScreens provides rememberAgentScreenContext(),
+        LocalResultSession provides results,
     ) {
     val previewPane = rememberAgentPreviewPane(state.preview, target.gateway.gatewayUrl.host, onOpenFile = { previewing = it })
     ChatView(
@@ -682,6 +732,8 @@ fun ChatScreen(
         },
         state = if (readPosition == null || !ownsTranscript) state.copy(historyLoaded = false) else state,
         conversationKey = conversationKey,
+        // A new chat is told from the last new chat by its nonce, which the transcript's key leaves out.
+        chatKey = Triple(target.gateway.gatewayUrl, target.profile, target.storedSessionId ?: target.nonce),
         agentScreenChat = state.storedSessionId?.let {
             desktopAgentScreenChat(target.gateway.gatewayUrl.value, target.profile, it)
         },
@@ -759,8 +811,12 @@ fun ChatScreen(
         onOpenOtherChat = onOpenOtherChat,
         onDismissOtherChat = onDismissOtherChat,
         onNextChat = onNextChat?.let { next -> { if (!next()) notice = nothingWaiting } },
+        onOpenUsage = { usageOpen = true },
         focusComposer = focusComposer,
+        findRequest = findRequest,
+        onFindTaken = onFindTaken,
         keysEnabled = keysEnabled && !dialogOpen,
+        inFront = inFront,
         attachmentPicker = attachmentPicker.takeIf { isDesktop },
         imagePaste = imagePaste,
         onOpenToolDetails = { if (docked) previewing = null },
@@ -773,6 +829,7 @@ fun ChatScreen(
         },
         previewPane = previewPane,
     )
+    }
     }
     }
 
@@ -869,6 +926,8 @@ internal fun ChatView(
     state: ChatState,
     /** Isolates the transcript's scroll state across gateways, profiles and chats. */
     conversationKey: Any? = null,
+    /** Which chat this is, a new one apart from the last: what Find in chat closes on. */
+    chatKey: Any? = conversationKey,
     agentScreenChat: String? = state.storedSessionId,
     gatewayScreenChat: String? = null,
     gatewayScreenOwner: ChatSession? = null,
@@ -940,10 +999,18 @@ internal fun ChatView(
     onOpenOtherChat: (OtherChatEvent) -> Unit = {},
     onDismissOtherChat: (OtherChatEvent) -> Unit = {},
     onNextChat: (() -> Unit)? = null,
+    /** Opens the usage sheet, from the context bar. */
+    onOpenUsage: () -> Unit = {},
     /** Goes up each time the composer should take the keyboard (a chat opened to type in). */
     focusComposer: Int = 0,
+    /** Opens Find in chat from outside the chat (its options menu, a chat-list search). */
+    findRequest: FindRequest? = null,
+    /** [findRequest] has opened the bar: whoever holds it lets it go. */
+    onFindTaken: (FindRequest) -> Unit = {},
     /** The desktop's keys reach the chat; off while something covers it. */
     keysEnabled: Boolean = true,
+    /** The chat is in front: no page, room or phone drawer over it, so its own Back (Find's) may take Back. */
+    inFront: Boolean = true,
     /** Takes files dropped on the chat and pasted into it (the desktop's). */
     attachmentPicker: AttachmentPicker? = null,
     imagePaste: Modifier = Modifier,
@@ -1154,6 +1221,7 @@ internal fun ChatView(
                 sessionsBadge = sessionsBadge,
                 onNextChat = onNextChat,
             )
+            ChatContextBar(state, onOpenUsage)
             // The composer floats over the conversation, which scrolls on beneath it; its height pads the list.
             var dockHeight by remember { mutableIntStateOf(0) }
             val dockInset = with(LocalDensity.current) { dockHeight.toDp() }
@@ -1177,37 +1245,76 @@ internal fun ChatView(
             val greetingInset = with(LocalDensity.current) { (paneHeight - lerp(restingTop, (paneHeight - dockHeight).toFloat(), toFoot)).coerceAtLeast(0f).toDp() }
             // Reading back up the chat folds the composer to one line; nearing the end opens it again.
             val composerFold = remember { ComposerFold() }
-            // Ctrl+F: the matches for what's typed, from the newest back, each brought on screen and marked.
-            var findOpen by remember { mutableStateOf(false) }
+            // Ctrl+F: the matches for what's typed, from the newest back, each brought on screen and marked. Closed
+            // on another chat, which it would otherwise load whole and search for the last one's words.
+            var findOpen by remember(chatKey) { mutableStateOf(false) }
             val focusHeld = LocalFocusHeld.current
             // Closing the find bar hands the keyboard back to the composer rather than to nothing.
             var findClosed by remember { mutableStateOf(0) }
             LaunchedEffect(findClosed) {
                 if (findClosed > 0 && isDesktop) runCatching { composerFocus.requestFocus() }
             }
-            val findQuery = remember { TextFieldState() }
+            // Each chat's own: another chat's bar doesn't open on the last one's words.
+            val findQuery = remember(chatKey) { TextFieldState() }
+            // A search result's words, while the bar still holds them: those match where every word is, as the list's
+            // search found them. Words typed over them are found as typed.
+            var resultWords by remember(chatKey) { mutableStateOf<String?>(null) }
             val findFocus = remember { FocusRequester() }
             val findText = findQuery.text.toString()
+            val findEveryWord = resultWords != null && findText.trim() == resultWords
             // What the list shows; find and its scrolling count the same rows.
             val showReasoning = LocalAppSettings.current.showReasoning
             val showTools = LocalAppSettings.current.showToolActivity
             val showUsage = LocalAppSettings.current.showUsage
+            val showRoutines = LocalAppSettings.current.showRoutines
             val gatewayCards = LocalAgentScreens.current.gatewayCards.filter {
                 gatewayScreenOwner != null && it.owner === gatewayScreenOwner && it.call.chat == gatewayScreenChat && it.isCurrent()
             }
-            val listed = remember(state.messages, showReasoning, showTools, showUsage, gatewayCards) {
+            val listed = remember(state.messages, showReasoning, showTools, showUsage, gatewayCards, showRoutines) {
                 val anchors = gatewayCards.mapNotNull { it.anchor?.replyKey(state.messages) }
-                state.messages.withoutBlankReplies(showReasoning, showTools, anchors, showUsage)
+                state.messages.withoutBlankReplies(showReasoning, showTools, anchors, showUsage).withVisibleRoutines(showRoutines)
             }
             // The matched messages by key, so older history loading above them keeps the one shown; worked out only
             // while the bar is open, not on every streamed word.
             val settled = listed.takeIf { findOpen && !state.running }
-            val matches = remember(listed.size, listed.lastOrNull()?.key, settled, findText, findOpen) {
-                if (findOpen) findMatches(listed, findText).map { listed[it].key } else emptyList()
+            val matches = remember(listed.size, listed.lastOrNull()?.key, settled, findText, findOpen, findEveryWord) {
+                if (findOpen) findMatches(listed, findText, findEveryWord).map { listed[it].key } else emptyList()
             }
             var foundKey by remember { mutableStateOf<String?>(null) }
             LaunchedEffect(findText, findOpen) { foundKey = matches.lastOrNull() }
+            // Matches that come in later (older pages loading, a search result's chat still opening) give the bar one
+            // to show; the one shown stays while it's still a match.
             LaunchedEffect(matches) { if (foundKey !in matches) foundKey = matches.lastOrNull() }
+            // Find looks through the whole conversation, not only the newest pages loaded so far, once there are words to
+            // look for (two characters at least). Asked again as the chat comes up (its history read, a saved copy replaced, the link back), so a
+            // search result's chat, opened with the bar, is searched whole too. Never while the link is down: that would
+            // put an error over the chat.
+            val findLoads = findOpen && connected && findLoadsWholeChat(findText)
+            LaunchedEffect(findLoads, chatKey, state.storedSessionId, state.olderMessages, state.savedCopyAt == null) {
+                if (findLoads) actions.loadWholeChat()
+            }
+            // The load is the open bar's: closing it, emptying it, another chat or leaving the chat stops it.
+            DisposableEffect(findLoads, chatKey) {
+                onDispose { if (findLoads) actions.stopWholeChat() }
+            }
+            // The chat's options and a search result open the bar from outside; a result's words go in it, for its chat
+            // once that one is open. The keyboard stays down for a result, so the match it shows isn't covered.
+            var findTaken by remember { mutableStateOf<FindRequest?>(null) }
+            var findFocusOnOpen by remember { mutableStateOf(true) }
+            LaunchedEffect(findRequest, state.storedSessionId) {
+                if (!takesFindRequest(findRequest, findTaken, state.storedSessionId)) return@LaunchedEffect
+                val request = findRequest ?: return@LaunchedEffect
+                findTaken = request
+                // Taken: the screen holding it lets it go, so a chat view built again later (back from a room or a page)
+                // isn't opened by it a second time.
+                onFindTaken(request)
+                request.query?.let { findQuery.setTextAndPlaceCursorAtEnd(it) }
+                request.query?.let { resultWords = it.trim() }
+                findFocusOnOpen = request.query == null
+                // Already open (from a search result, without the keyboard): the menu's Find gives it the keyboard.
+                if (findOpen && request.query == null) runCatching { findFocus.requestFocus() }
+                findOpen = true
+            }
             val (activeFoundKey, match) = resolveFoundMatch(matches, foundKey)
             val found = activeFoundKey.takeIf { findOpen && match >= 0 }
             LaunchedEffect(found) {
@@ -1217,6 +1324,15 @@ internal fun ChatView(
                     composerFold.list?.animateScrollToItem(index)
                 }
             }
+            val closeFind: () -> Unit = {
+                findOpen = false
+                findFocusOnOpen = true
+                resultWords = null
+                findClosed++
+            }
+            // On a phone, Back closes the bar before the chat list behind the chat takes it (#560), as an edit's does;
+            // not under the drawer, whose search and pages take Back there.
+            PlatformBackHandler(enabled = !isDesktop && findOpen && inFront, onBack = closeFind)
             if (findOpen) {
                 FindBar(
                     query = findQuery,
@@ -1226,11 +1342,9 @@ internal fun ChatView(
                     onStep = { older ->
                         if (matches.isNotEmpty()) foundKey = matches[stepChat(match, matches.size, forward = !older)]
                     },
-                    onClose = {
-                        findOpen = false
-                        findClosed++
-                    },
+                    onClose = closeFind,
                     modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = READING_WIDTH).padding(horizontal = 16.dp, vertical = 6.dp),
+                    focusOnOpen = findFocusOnOpen,
                 )
             }
             // The list keeps the open composer's height below the last message, so folding it doesn't move the end
@@ -1259,6 +1373,7 @@ internal fun ChatView(
                 when (shortcut) {
                     Shortcut.FocusComposer -> composerShown.also { if (it) composerFocus.requestFocus() }
                     Shortcut.FindInChat -> true.also {
+                        findFocusOnOpen = true
                         // Again while it's open, the query is selected to type over, as a browser's Ctrl+F does.
                         if (findOpen) {
                             findFocus.requestFocus()
@@ -1287,10 +1402,7 @@ internal fun ChatView(
                     }
                     // Esc stops the reply, as its Stop does; with none running it leaves an edit.
                     Shortcut.Escape -> when {
-                        findOpen -> true.also {
-                            findOpen = false
-                            findClosed++
-                        }
+                        findOpen -> true.also { closeFind() }
                         state.running && connected -> true.also { actions.interrupt() }
                         editing != null -> true.also { actions.cancelEdit() }
                         else -> false
@@ -1414,6 +1526,9 @@ internal fun ChatView(
                             },
                         ) {
                             key(conversationKey) {
+                                val commandDraft by remember(actions.composer) {
+                                    derivedStateOf { SlashCommand.looksLikeCommand(actions.composer.text.trim().toString()) }
+                                }
                                 Messages(
                                     listed,
                                     transcript = state.messages,
@@ -1434,6 +1549,7 @@ internal fun ChatView(
                                     canReact = connected && state.replyReactionsSupported,
                                     canChange = state.canChangeChat(connected && state.savedCopyAt == null),
                                     editing = editing,
+                                    canReply = composerShown && editing == null && !(attachments.isEmpty() && commandDraft),
                                     replaceable = state.replaceableAdmissions - state.replacingAdmissions,
                                     readUpTo = readUpTo,
                                     onReadLatest = onReadLatest,
@@ -2311,6 +2427,7 @@ private fun Messages(
     canChange: Boolean,
     canReact: Boolean,
     editing: String?,
+    canReply: Boolean,
     /** The queued admissions the gateway offers to replace ([ChatState.replaceableAdmissions]). */
     replaceable: Set<String> = emptySet(),
     /** How far the chat had been read when it was opened (epoch seconds); later messages are marked new. */
@@ -2354,6 +2471,7 @@ private fun Messages(
     // Not saved with the screen: the view model has where the reader was, by message, which outlasts rows loaded
     // or replaced meanwhile where an index would not.
     val listState = remember { LazyListState(opening.index, opening.offset) }
+    val collapse = remember { TranscriptCollapseState() }
     // What the opening had worked out holds for the same read position (and the same saved copy or not) only.
     fun restored(sameCopy: Boolean) = saved?.takeIf { it.readUpTo == readUpTo && (!sameCopy || it.savedCopy == savedCopy) }
     val scope = rememberCoroutineScope()
@@ -2398,7 +2516,7 @@ private fun Messages(
     // The composer folds by how near the end the list stands; scrolling back up lets go of one opened by a tap.
     DisposableEffect(listState, fold, readUpTo) {
         fold.list = listState
-        fold.onNavigate = { readerNavigated = true }
+        fold.onNavigate = { readerNavigated = true; collapse.navigated() }
         onDispose {
             fold.list = null
             fold.onNavigate = {}
@@ -2556,6 +2674,8 @@ private fun Messages(
     val unservable = remember(messages) { unservableEchoes(messages) }
     val unreadLine = remember(messages, unreadFrom, readUpTo) { unreadLineKey(messages, unreadFrom, readUpTo) }
     val controlsPx = with(LocalDensity.current) { controlsInset.toPx() }
+    // Deep in a long opened reasoning or activity section, a Close above the composer folds it and goes back to its top.
+    TranscriptCollapseHost(bottomInset = controlsInset, state = collapse) {
     BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { coordinates ->
         // What can be read of the list: not the part under the composer.
         val top = coordinates.positionInWindow()
@@ -2570,11 +2690,12 @@ private fun Messages(
                 // The wheel, or a drag on the list, seen before children consume it. A tap on a link or an icon
                 // doesn't move the list, so it leaves the jump to the unread line alone.
                 when (event.type) {
-                    PointerEventType.Scroll -> readerNavigated = true
+                    PointerEventType.Scroll -> { readerNavigated = true; collapse.navigated() }
                     PointerEventType.Press -> down = change.position
                     PointerEventType.Release -> if (event.changes.none { it.pressed }) down = null
                     PointerEventType.Move -> if (change.pressed && down?.let { (change.position - it).getDistance() > viewConfiguration.touchSlop } == true) {
                         readerNavigated = true
+                        collapse.navigated()
                     }
                 }
             }
@@ -2733,6 +2854,7 @@ private fun Messages(
                             }.takeIf { editing != message.key },
                             onBranch = ask(MessageChange.Branch, message.key).takeIf { !message.pending && message.check == null },
                             editing = editing == message.key,
+                            unfold = message.key == found,
                         )
                         is ChatMessage.Assistant -> CompositionLocalProvider(LocalTranscriptInlineBudget provides inlineBudget) {
                             val reply = @Composable {
@@ -2756,6 +2878,7 @@ private fun Messages(
                                     onReact = if (canReact) {
                                         { reaction -> actions.reactToReply(message.key, reaction) }
                                     } else null,
+                                    onReply = if (canReply) ({ text -> actions.replyTo(message.key, text) }) else null,
                                     onPauseReading = actions::pauseReading,
                                     onResumeReading = actions::resumeReading,
                                 )
@@ -2787,14 +2910,15 @@ private fun Messages(
                 .pointerInput(readUpTo) {
                     awaitPointerEventScope {
                         while (true) {
-                            if (awaitPointerEvent(PointerEventPass.Initial).type == PointerEventType.Press) readerNavigated = true
+                            if (awaitPointerEvent(PointerEventPass.Initial).type == PointerEventType.Press) { readerNavigated = true; collapse.navigated() }
                         }
                     }
                 },
         )
         val reduceMotion = !isDesktop && scope.coroutineContext[MotionDurationScale]?.scaleFactor == 0f
         AnimatedVisibility(
-            visible = awayFromBottom,
+            // The floating Close takes the same spot while it shows.
+            visible = awayFromBottom && collapse.active == null,
             enter = if (reduceMotion) EnterTransition.None else fadeIn() + scaleIn(),
             exit = if (reduceMotion) ExitTransition.None else fadeOut() + scaleOut(),
             modifier = Modifier.align(Alignment.BottomCenter)
@@ -2847,6 +2971,7 @@ private fun Messages(
                 } }
             }
         }
+    }
     }
 }
 
@@ -3184,6 +3309,8 @@ internal fun UserBubble(
     onBranch: (() -> Unit)?,
     /** It's in the composer being edited. */
     editing: Boolean,
+    /** Find in chat shows this prompt: a long one opens in full, its top brought into view as for any tall message. */
+    unfold: Boolean = false,
 ) {
     if (message.hidden) {
         message.check?.let {
@@ -3192,6 +3319,15 @@ internal fun UserBubble(
         return
     }
     val shape = userBubbleShape()
+    // A long prompt (a reading pasted in, say) shows its first lines, with Show all to open it.
+    var unfolded by rememberSaveable(message.key) { mutableStateOf(false) }
+    // More hard lines than the fold shows is long from the first frame, so the row doesn't grow under the list a frame
+    // later; only a prompt that wraps past the fold is known once laid out.
+    var long by remember(message.text) { mutableStateOf(message.text.count { it == '\n' } >= PROMPT_FOLD_LINES) }
+    LaunchedEffect(unfold) { if (unfold) unfolded = true }
+    val promptLines = if (unfolded) Int.MAX_VALUE else PROMPT_FOLD_LINES
+    // Folded, whether lines were cut; opened, whether there are more than the fold shows (a turn of the phone can change it).
+    val measured: (TextLayoutResult) -> Unit = { long = if (unfolded) it.lineCount > PROMPT_FOLD_LINES else it.hasVisualOverflow }
     val clipboard = LocalClipboard.current
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
@@ -3305,10 +3441,35 @@ internal fun UserBubble(
                                             AnnotatedString(message.text).withHighlights(LocalTextHighlights.current, onBubble.copy(alpha = 0.24f)),
                                             style = Theme[typography][body],
                                             color = onBubble,
+                                            maxLines = promptLines,
+                                            overflow = TextOverflow.Ellipsis,
+                                            onTextLayout = measured,
                                         )
                                     }
                                 }
-                                message.text.isNotEmpty() -> Text(message.text, style = Theme[typography][body], color = onBubble)
+                                message.text.isNotEmpty() -> Text(
+                                    message.text,
+                                    style = Theme[typography][body],
+                                    color = onBubble,
+                                    maxLines = promptLines,
+                                    overflow = TextOverflow.Ellipsis,
+                                    onTextLayout = measured,
+                                )
+                            }
+                            if (long && review == null) {
+                                // A finger's worth to aim at, so a near miss doesn't land on the bubble.
+                                Box(
+                                    Modifier
+                                        .defaultMinSize(minWidth = MinTouchTarget, minHeight = MinTouchTarget)
+                                        .clickable(role = Role.Button) { unfolded = !unfolded },
+                                    contentAlignment = Alignment.CenterStart,
+                                ) {
+                                    Text(
+                                        stringResource(if (unfolded) Res.string.chat_show_less else Res.string.chat_show_all),
+                                        style = Theme[typography][caption],
+                                        color = onBubble.copy(alpha = 0.8f),
+                                    )
+                                }
                             }
                         }
                     }
@@ -3361,6 +3522,9 @@ internal fun userBubbleShape(): RoundedCornerShape {
 
 /** How much of the row a prompt's bubble may take. */
 private const val USER_BUBBLE_WIDTH = 0.84f
+
+/** How many lines of a long prompt show before its Show all. */
+internal const val PROMPT_FOLD_LINES = 12
 
 /** The design's glow: a soft shadow in the color of what casts it, a little below it. */
 internal fun bubbleGlow(color: Color) = Shadow(radius = 18.dp, color = color.copy(alpha = 0.4f), offset = DpOffset(0.dp, 6.dp))
@@ -3622,6 +3786,32 @@ internal fun replyReveal(
     }
 }
 
+private val ToolActivity.eligiblePluginResult: PluginResultRef?
+    get() = if (completed && risk == null && !failed && !earlier) pluginResult else null
+
+@Composable
+private fun PluginResultView(session: ResultSession, tool: ToolActivity, ref: PluginResultRef) {
+    if (ref in session.dismissed) return
+    val row = remember { Any() }
+    DisposableEffect(session, ref) {
+        session.attach(ref, tool, row)
+        onDispose { session.detach(ref, row) }
+    }
+    val entry = session.visible[ref] ?: return
+    if (entry.rows.isNotEmpty() && entry.rows.first() !== row) return
+    val snapshot = entry.snapshot ?: return
+    if (snapshot.text.isBlank() && snapshot.media.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(snapshot.owner, style = Theme[typography][caption], color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
+            IconButton(Lucide.X, contentDescription = stringResource(Res.string.chat_dismiss), onClick = { session.dismissed.add(ref) })
+        }
+        // Literal text cannot open a widget or ask the gateway for a file.
+        if (snapshot.text.isNotBlank()) Text(snapshot.text, style = Theme[typography][bodySmall])
+        if (snapshot.media.isNotEmpty()) ReplyMediaList(snapshot.media, imageState = entry.gallery)
+    }
+}
+
 @Composable
 internal fun AssistantReply(
     message: ChatMessage.Assistant,
@@ -3641,6 +3831,8 @@ internal fun AssistantReply(
     onStopReading: () -> Unit = {},
     /** Sets or clears the user's reaction on this stored reply; null when it can't be now. */
     onReact: ((ReplyReaction) -> Unit)? = null,
+    /** Quotes this reply in the composer, to answer it; null when it can't be now. */
+    onReply: ((String) -> Unit)? = null,
     onPauseReading: () -> Unit = {},
     onResumeReading: () -> Unit = {},
     galleryAtEnd: Boolean = last,
@@ -3654,6 +3846,7 @@ internal fun AssistantReply(
     // Messages to other bots get their own line below, so they aren't listed again among the tools.
     val listedTools = message.tools.filter { it.name != MESSAGE_AGENT_TOOL }
     val showTools = settings.showToolActivity && listedTools.isNotEmpty()
+    val routine = message.silentRoutine?.event as? TranscriptEvent.Routine
     // Pictures and files the reply delivered show as themselves, not as Markdown a renderer can't load.
     // Pictures image_generate made show where it ran, as on Desktop: the model may never name them.
     val generated = remember(message.tools) { message.tools.mapNotNull { it.generatedImage }.distinctBy { it.source } }
@@ -3675,6 +3868,9 @@ internal fun AssistantReply(
     val copyText = remember(message.commentary, text) { message.transcriptText(text) }
     val copyable = !message.streaming && copyText.isNotBlank()
     val canMenu = isDesktop && copyable
+    // Copy also offers the reply's pictures, by the gallery's sources, so a picture repeated is offered once.
+    val copyImages = if (message.streaming) emptyList() else gallery
+    val showCopy = copyable || copyImages.isNotEmpty()
     // A reply of only code or files has nothing to say, in either menu.
     val speakable = remember(text, actionable) { actionable && readAloudText(text).isNotEmpty() }
     // Said by the menu and the icons alike; read here, as the menu is built outside composition.
@@ -3685,9 +3881,11 @@ internal fun AssistantReply(
     val pauseReadingLabel = stringResource(Res.string.chat_pause_reading)
     val resumeReadingLabel = stringResource(Res.string.chat_resume_reading)
     val readAloudLabel = stringResource(Res.string.chat_read_aloud)
+    val replyLabel = stringResource(Res.string.chat_reply)
     if (canMenu) {
         RowContextMenu(contextMenuOpen, onDismiss = { contextMenuOpen = false }) {
             listOfNotNull(
+                onReply?.takeIf { actionable }?.let { reply -> RowMenuItem(replyLabel, Lucide.MessageSquareReply) { reply(text) } },
                 RowMenuItem(copyLabel, Lucide.Copy) { scope.launch { clipboard.setClipEntry(plainTextClipEntry(copyText)) } },
                 onRegenerate?.takeIf { actionable }?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
                 onBranch?.takeIf { actionable }?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
@@ -3711,30 +3909,51 @@ internal fun AssistantReply(
         verticalArrangement = Arrangement.spacedBy(ReplyGap),
     ) {
         if (!message.silentBackground) ReplyHeader(message.timestamp.takeUnless { message.streaming })
+        // Named the way the agent will know it: the newest reply, or an older one by its first words.
+        val source = remember(message.key, text, last) {
+            CommentSource(
+                messageKey = message.key,
+                label = if (last) LAST_REPLY else "your earlier reply that starts “${openingWords(text)}”",
+                markdown = text,
+            )
+        }
+        // The reply in the order the model worked in, when it said or thought something between its calls; a reply
+        // that only ran calls and then answered reads the same either way, and keeps the usual shape.
+        val ordered = remember(message.toolAnchors, message.text, message.reasoning, message.tools) { message.replyBlocks() }
+            ?.takeIf { routine == null && !message.silentBackground && text.isNotBlank() && it.interleaved() }
+        if (ordered != null) {
+            ReplyOrderBlocks(
+                ordered, message, showReasoning = settings.showReasoning, showTools = settings.showToolActivity,
+                media = generated + unservable, source = source, selection = selection,
+                lastParagraph = if (isDesktop) growth.paragraph.pointerHoverIcon(PointerIcon.Text) else growth.paragraph,
+            )
+        }
         // What's happening now is said once, above the composer; the reply keeps only what it's made of.
-        if (showReasoning) Reasoning(message.reasoning, message.streaming, message.key)
+        if (ordered == null && showReasoning && (!showTools || routine == null)) Reasoning(message.reasoning, message.streaming, message.key)
         message.commentary.forEach { update ->
             MarkdownText(remember(update) { linkFileUris(update) })
         }
         // While the turn runs its finished steps are listed as they land; once it ends they fold into the timeline.
-        if (showTools) {
+        if (ordered == null && showTools) {
             if (message.streaming && !LocalAppSettings.current.readingMode) LiveSteps(listedTools, message.key)
-            else Tools(listedTools, message.key, silent = message.silentBackground)
+            else Tools(
+                listedTools, message.key, silent = message.silentBackground, routine = routine,
+                reasoning = message.reasoning.takeIf { routine != null && showReasoning },
+            )
+        }
+        LocalResultSession.current?.let { session ->
+            message.tools.forEach { tool ->
+                tool.eligiblePluginResult?.let { ref ->
+                    key(session, tool.id, ref) { PluginResultView(session, tool, ref) }
+                }
+            }
         }
         if (generatedMedia.isNotEmpty()) ReplyMediaList(generatedMedia, gallery, imageState = imageState, messageKey = message.key, reveal = reveal)
         // Shown whatever the tool-activity setting: the work happens out of sight, in other agents.
         DelegationActivity(message.tools.filter { it.name == "delegate_task" }, message.key)
         // Messages to other bots, said whatever the tool-activity setting: they're part of the conversation.
         message.tools.filter { it.name == MESSAGE_AGENT_TOOL }.forEach { MessagedLine(it) }
-        if (text.isNotBlank()) {
-            // Named the way the agent will know it: the newest reply, or an older one by its first words.
-            val source = remember(message.key, text, last) {
-                CommentSource(
-                    messageKey = message.key,
-                    label = if (last) LAST_REPLY else "your earlier reply that starts “${openingWords(text)}”",
-                    markdown = text,
-                )
-            }
+        if (ordered == null && text.isNotBlank()) {
             // Not while it streams: the text and its blocks are still changing under the selection.
             CommentableSelection(source.takeUnless { message.streaming }, selection) {
                 MarkdownText(
@@ -3773,8 +3992,11 @@ internal fun AssistantReply(
                 CopyableOnDesktop { Text(warningText, style = Theme[typography][bodySmall], color = Theme[colors][warning]) }
             }
         }
+        // What the turn took: its steps, the wait for its first token, its speed and how long it worked.
+        ReplyTimingLine(message)
         val usage = message.usage?.takeIf { settings.showUsage && !message.streaming }
         val actions = if (actionable) listOfNotNull(
+            onReply?.let { reply -> RowMenuItem(replyLabel, Lucide.MessageSquareReply) { reply(text) } },
             onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
             onRegenerate?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
@@ -3782,7 +4004,7 @@ internal fun AssistantReply(
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }
         val hasMore = actions.isNotEmpty() || react != null
-        if (copyable || usage != null || react != null || reaction != null) {
+        if (showCopy || usage != null || react != null || reaction != null) {
             var keysInside by remember { mutableStateOf(false) }
             var moreOpen by remember { mutableStateOf(false) }
             LaunchedEffect(hasMore) { if (!hasMore) moreOpen = false }
@@ -3798,7 +4020,7 @@ internal fun AssistantReply(
             val usageText = usage?.let { replyUsage(it.input, it.output) }
             val usageStyle = Theme[typography][caption].copy(fontFamily = Theme[typography][code].fontFamily)
             BoxWithConstraints(Modifier.fillMaxWidth().trimEndTop(end = 0.dp, top = 4.dp)) {
-                val copyWidth = if (copyable) {
+                val copyWidth = if (showCopy) {
                     val size = ButtonSize.Small
                     maxOf(size.labelledIconWidth(copyLabel), size.labelledIconWidth(LocalDesignWords.current.copied)) + 2.dp
                 } else 0.dp
@@ -3842,9 +4064,8 @@ internal fun AssistantReply(
                         else ReplyAction(Lucide.Pause, pauseReadingLabel, onPauseReading, Modifier.size(iconSize))
                         ReplyAction(Lucide.Square, stopReadingLabel, onStopReading, Modifier.size(iconSize))
                     }
-                    if (copyable) Box(hidden.alpha(alpha)) {
-                        if (labelled) CopyButton(copyText, visibleLabel = copyLabel)
-                        else CopyButton(copyText, modifier = Modifier.size(iconSize), label = copyLabel)
+                    if (showCopy) Box(hidden.alpha(alpha)) {
+                        ReplyCopyButton(copyText, copyImages, imageState, copyLabel, labelled, Modifier.size(iconSize))
                     }
                     if (reaction != null) ReplyReactionBadge(reaction)
                     if (hasMore) Box(hidden.alpha(alpha)) {
@@ -3942,9 +4163,13 @@ internal fun List<ChatMessage>.withoutBlankReplies(
     cardAnchors: List<String> = emptyList(),
     showUsage: Boolean = true,
 ): List<ChatMessage> =
-    filterNot {
-        if (it is ChatMessage.User) {
-            return@filterNot it.hidden && it.check == null
+    filterIndexed { index, it ->
+        if (it is ChatMessage.User) return@filterIndexed !it.hidden || it.check != null
+        if (showTools && it is ChatMessage.Event && it.event is TranscriptEvent.Routine) {
+            val next = getOrNull(index + 1) as? ChatMessage.Assistant
+            if (next?.silentRoutine == it && next.tools.any { tool -> tool.name != MESSAGE_AGENT_TOOL }) {
+                return@filterIndexed false
+            }
         }
         // With tools hidden the progress panel is enough until there is something to read.
         if (!showTools && it is ChatMessage.Assistant && it.key !in cardAnchors && it.commentary.isEmpty() &&
@@ -3952,10 +4177,11 @@ internal fun List<ChatMessage>.withoutBlankReplies(
             (it.streaming || it.silentBackground || (it.outcome == TurnOutcome.Complete && it.tools.isNotEmpty())) &&
             (it.text.isBlank() || (it.streaming && TranscriptRows.mayBeSilence(it.text))) &&
             it.error == null && it.warning == null && (!showReasoning || it.reasoning.isBlank()) && it.tools.none { tool ->
-                tool.agentScreen != null || tool.generatedImage != null || tool.name == MESSAGE_AGENT_TOOL || tool.name == "delegate_task"
-            }) return@filterNot true
-        !showReasoning && it is ChatMessage.Assistant && !it.streaming && it.text.isBlank() && it.commentary.isEmpty() && it.tools.isEmpty() && it.error == null &&
-            it.warning == null && it.outcome != TurnOutcome.Error && it.outcome != TurnOutcome.Interrupted
+                tool.agentScreen != null || tool.generatedImage != null || tool.eligiblePluginResult != null ||
+                    tool.name == MESSAGE_AGENT_TOOL || tool.name == "delegate_task"
+            }) return@filterIndexed false
+        !(!showReasoning && it is ChatMessage.Assistant && !it.streaming && it.text.isBlank() && it.commentary.isEmpty() && it.tools.isEmpty() && it.error == null &&
+            it.warning == null && it.outcome != TurnOutcome.Error && it.outcome != TurnOutcome.Interrupted)
     }
 
 /**
@@ -4081,11 +4307,14 @@ private fun CommandOutput(message: ChatMessage.Command, onDismiss: () -> Unit) {
     }
 }
 
-/** The `/` list over the composer: commands, skills and argument choices, best match first. */
+/**
+ * The `/` list over a composer: commands, skills and argument choices, best match first. Frosted over [hazeState]'s
+ * content when there is one, else on a plain elevated surface.
+ */
 @Composable
-private fun SlashSuggestions(
+internal fun SlashSuggestions(
     suggestions: List<SlashSuggestion>,
-    hazeState: HazeState,
+    hazeState: HazeState?,
     marked: Int,
     onPick: (SlashSuggestion) -> Unit,
     onMark: ((Int) -> Unit)? = null,
@@ -4118,7 +4347,12 @@ private fun SlashSuggestions(
         Modifier
             .fillMaxWidth()
             .heightIn(max = 280.dp)
-            .frostedPanel(shape, Theme[colors][surfaceElevated].copy(alpha = 0.85f), Theme[colors][strokeStrong], Modifier.hazeBlur(input = HazeInput.Sources(hazeState), style = frosted)),
+            .frostedPanel(
+                shape,
+                Theme[colors][surfaceElevated].copy(alpha = if (hazeState != null) 0.85f else 1f),
+                Theme[colors][strokeStrong],
+                if (hazeState != null) Modifier.hazeBlur(input = HazeInput.Sources(hazeState), style = frosted) else Modifier,
+            ),
         state = list,
         contentPadding = PaddingValues(vertical = 6.dp),
     ) {
@@ -4389,13 +4623,25 @@ internal fun Disclosure(
 /** The reply's reasoning, folded; live progress is the dock's to show. Opened, it stays open when the activity is made again. */
 @Composable
 internal fun Reasoning(text: String, streaming: Boolean, messageKey: String? = null) {
-    AdaptiveTranscriptDisclosure(
-        icon = { UnstyledIcon(Lucide.Brain, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp)) },
-        label = stringResource(Res.string.chat_usage_reasoning),
-        disclosureKey = messageKey,
-    ) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val icon: @Composable () -> Unit = {
+        UnstyledIcon(Lucide.Brain, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
+    }
+    val label = stringResource(Res.string.chat_usage_reasoning)
+    val body: @Composable () -> Unit = {
         PlatformCommentableSelection(onAction = null) {
             MarkdownText(text.trim(), streaming = streaming, textStyle = Theme[typography][bodySmall].copy(color = Theme[colors][textSecondary]))
+        }
+    }
+    if (LocalOpenTranscriptPreview.current != null && LocalTranscriptInlineBudget.current > 0.dp) {
+        // Beside a details view a long section opens there; inline (the phone) it keeps the floating Close.
+        AdaptiveTranscriptDisclosure(icon = icon, label = label, disclosureKey = messageKey, content = body)
+        return
+    }
+    // Long and opened, it offers a floating Close once the reader is deep in it.
+    TranscriptCollapseSection(expanded, stringResource(Res.string.chat_close_reasoning), onClose = { expanded = false }) {
+        Disclosure(icon = icon, label = label, expanded = expanded, onToggle = { expanded = !expanded }) {
+            body()
         }
     }
 }
@@ -5198,6 +5444,46 @@ internal fun DictationButton(state: DictationState, onClick: () -> Unit, enabled
         )
     }
 }
+
+private class ResultSession(
+    private val chat: ChatSession,
+    private val scope: CoroutineScope,
+    private val lifecycle: Lifecycle,
+    val dismissed: MutableSet<PluginResultRef>,
+) {
+    inner class Entry(tool: ToolActivity) {
+        val rows = mutableStateListOf<Any>()
+        val gallery = ReplyImageGalleryState()
+        var snapshot by mutableStateOf<PluginResult?>(null)
+        val observation = scope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                chat.pluginResults(tool).collect { snapshot = it }
+            }
+        }
+    }
+
+    val visible = mutableStateMapOf<PluginResultRef, Entry>()
+
+    fun attach(ref: PluginResultRef, tool: ToolActivity, row: Any) {
+        visible.getOrPut(ref) { Entry(tool) }.rows.add(row)
+    }
+
+    fun detach(ref: PluginResultRef, row: Any) {
+        val entry = visible[ref] ?: return
+        entry.rows.remove(row)
+        if (entry.rows.isNotEmpty()) return
+        // A history replacement can dispose the live row before attaching its successor.
+        scope.launch {
+            yield()
+            if (entry.rows.isEmpty() && visible[ref] === entry) {
+                visible.remove(ref)
+                entry.observation.cancel()
+            }
+        }
+    }
+}
+
+private val LocalResultSession = staticCompositionLocalOf<ResultSession?> { null }
 
 /** Where the composer's model pill is in the window, for the desktop's model picker to open over. */
 private val LocalModelPillBounds = staticCompositionLocalOf<MutableState<Rect?>?> { null }

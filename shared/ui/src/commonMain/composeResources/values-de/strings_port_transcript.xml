@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chat transcript and composer additions (ported features). -->
+    <!-- Reply to a reply -->
+    <string name="chat_reply">Antworten</string>
+    <!-- A silent routine folded into one row with its tools -->
+    <plurals name="chat_silent_routine_tools">
+        <item quantity="one">Routine „%1$s“ lief · Kein Alarm · %2$d Werkzeug</item>
+        <item quantity="other">Routine „%1$s“ lief · Kein Alarm · %2$d Werkzeuge</item>
+    </plurals>
+    <string name="chat_copy_image">Bild kopieren</string>
+    <string name="chat_copy_image_failed">Das Bild konnte nicht in die Zwischenablage kopiert werden.</string>
+    <string name="chat_copy_text">Text kopieren</string>
+    <string name="chat_copy_image_named">%1$s kopieren</string>
+    <string name="chat_copy_image_numbered">Bild %1$d kopieren: %2$s</string>
+    <plurals name="chat_reply_steps">
+        <item quantity="one">%d Schritt</item>
+        <item quantity="other">%d Schritte</item>
+    </plurals>
+    <string name="chat_reply_first_token">Erstes Token %1$s</string>
+    <string name="chat_reply_worked">Gearbeitet %1$s</string>
+    <string name="settings_turn_stats">Antwortzeiten vom Gateway</string>
+    <string name="rooms_model_name_one">Nenne ein Mitglied, das du ändern willst: /model @name</string>
+    <string name="rooms_model_no_bot">Der Bot von %1$s ist nicht mehr auf diesem Gateway.</string>
+    <string name="rooms_status_title">Status</string>
+    <string name="rooms_status_close">Status schließen</string>
+    <string name="rooms_status_replying">Antwortet gerade</string>
+    <string name="rooms_status_queued">Wartet, %1$d davor</string>
+    <string name="rooms_status_idle">Nicht an der Reihe</string>
+    <string name="rooms_status_waiting_on_you">Wartet auf dich</string>
+    <string name="rooms_status_last_failed">Letzte Runde fehlgeschlagen: %1$s</string>
+    <string name="rooms_status_tokens">%1$s rein · %2$s raus · %3$s aus dem Cache</string>
+    <string name="rooms_status_cost_estimate">etwa %1$s</string>
+    <string name="rooms_status_no_turns">Hier noch keine Runden</string>
+    <string name="rooms_status_reading">Runden werden gelesen…</string>
+    <string name="rooms_status_usage_failed">Der Verbrauch der Runden ließ sich nicht lesen.</string>
+    <string name="rooms_slash_status">Modell, Tokens und Runde jedes Mitglieds</string>
+    <string name="rooms_slash_model">Modell eines Mitglieds ändern</string>
+    <string name="rooms_new_no_roster">Einem Mitglied dieses Raums fehlt sein Bot oder Handle, daher lässt er sich nicht neu anlegen.</string>
+    <string name="rooms_slash_new">Neu anfangen: ein neuer Raum mit denselben Mitgliedern</string>
+    <string name="rooms_status_context">≈ %1$s im Kontext (nur Nachrichten)</string>
+    <!-- Floating close for long expanded sections -->
+    <string name="chat_close_reasoning">Überlegungen schließen</string>
+    <string name="chat_close_system_messages">Systemmeldungen schließen</string>
+    <string name="chat_close_activity">Aktivität schließen</string>
+    <!-- Show routines switch -->
+    <string name="settings_show_routines">Routinen anzeigen</string>
+    <string name="settings_show_routines_detail">Routineläufe im Chat. Antworten und Benachrichtigungen erscheinen weiterhin.</string>
+    <!-- Context bar above the chat -->
+    <string name="settings_context_bar">Kontextleiste</string>
+    <string name="settings_context_bar_detail">Ein schmaler Streifen über dem Chat: wie voll das Kontextfenster ist, das Modell und was der Agent gerade tut. Antippen zeigt die Nutzung.</string>
+    <string name="chat_context_bar_open">Nutzung öffnen</string>
+    <string name="chat_context_bar_spoken">Kontextfenster %1$s.</string>
+    <string name="chat_context_bar_unknown">Kontextfenster noch nicht gemeldet.</string>
+    <string name="chat_context_bar_cache">Cache %1$s</string>
+    <string name="chat_context_bar_fast">schnell</string>
+    <string name="chat_context_bar_steps">Schritte %1$d/%2$d</string>
+    <plurals name="chat_context_bar_calls">
+        <item quantity="one">%1$d Aufruf</item>
+        <item quantity="other">%1$d Aufrufe</item>
+    </plurals>
+    <plurals name="chat_context_bar_agents">
+        <item quantity="one">%1$d Agent</item>
+        <item quantity="other">%1$d Agenten</item>
+    </plurals>
+    <!-- Hide the keyboard after Send -->
+    <string name="settings_hide_keyboard_after_send">Tastatur nach dem Senden ausblenden</string>
+    <string name="settings_hide_keyboard_after_send_detail">Nach dem Senden verschwindet die Tastatur, damit die Antwort den Bildschirm hat.</string>
+    <!-- Swipe left in a chat -->
+    <string name="settings_chat_swipe_left">Im Chat nach links wischen</string>
+    <string name="settings_chat_swipe_left_detail">Öffnet den nächsten Chat mit Neuem oder einen neuen Chat.</string>
+    <string name="settings_chat_swipe_next_unread">Nächster ungelesener</string>
+    <string name="settings_chat_swipe_new_chat">Neuer Chat</string>
+    <string name="settings_chat_swipe_off">Aus</string>
+    <string name="settings_turn_stats_detail">Zurückgelesene Antworten übernehmen Tokens und Zeit aus dem Turn-Stats-Plugin des Gateways, falls vorhanden.</string>
+</resources>

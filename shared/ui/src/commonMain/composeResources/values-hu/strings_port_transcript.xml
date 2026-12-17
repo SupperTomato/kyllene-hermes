@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chat transcript and composer additions (ported features). -->
+    <!-- Reply to a reply -->
+    <string name="chat_reply">Válasz</string>
+    <!-- A silent routine folded into one row with its tools -->
+    <plurals name="chat_silent_routine_tools">
+        <item quantity="one">Lefutott a(z) „%1$s” rutin · Nincs riasztás · %2$d eszköz</item>
+        <item quantity="other">Lefutott a(z) „%1$s” rutin · Nincs riasztás · %2$d eszköz</item>
+    </plurals>
+    <string name="chat_copy_image">Kép másolása</string>
+    <string name="chat_copy_image_failed">Nem sikerült a képet a vágólapra másolni.</string>
+    <string name="chat_copy_text">Szöveg másolása</string>
+    <string name="chat_copy_image_named">%1$s másolása</string>
+    <string name="chat_copy_image_numbered">%1$d. kép másolása: %2$s</string>
+    <plurals name="chat_reply_steps">
+        <item quantity="one">%d lépés</item>
+        <item quantity="other">%d lépés</item>
+    </plurals>
+    <string name="chat_reply_first_token">Első token %1$s</string>
+    <string name="chat_reply_worked">Munkavégzés %1$s</string>
+    <string name="settings_turn_stats">Válaszidők a gatewayről</string>
+    <string name="rooms_model_name_one">Nevezz meg egy tagot: /model @név</string>
+    <string name="rooms_model_no_bot">%1$s botja már nincs ezen a Gatewayen.</string>
+    <string name="rooms_status_title">Állapot</string>
+    <string name="rooms_status_close">Állapot bezárása</string>
+    <string name="rooms_status_replying">Most válaszol</string>
+    <string name="rooms_status_queued">Sorban, %1$d van előtte</string>
+    <string name="rooms_status_idle">Nincs soron</string>
+    <string name="rooms_status_waiting_on_you">Rád vár</string>
+    <string name="rooms_status_last_failed">Az utolsó köre nem sikerült: %1$s</string>
+    <string name="rooms_status_tokens">%1$s be · %2$s ki · %3$s gyorsítótárból</string>
+    <string name="rooms_status_cost_estimate">kb. %1$s</string>
+    <string name="rooms_status_no_turns">Itt még nem volt köre</string>
+    <string name="rooms_status_reading">Körök olvasása…</string>
+    <string name="rooms_status_usage_failed">Nem sikerült kiolvasni a körei fogyasztását.</string>
+    <string name="rooms_slash_status">Minden tag modellje, tokenjei és köre</string>
+    <string name="rooms_slash_model">Egy tag modelljének módosítása</string>
+    <string name="rooms_new_no_roster">A szoba egyik tagjának hiányzik a botja vagy az azonosítója, ezért nem hozható létre újra.</string>
+    <string name="rooms_slash_new">Újrakezdés: új szoba ugyanazokkal a tagokkal</string>
+    <string name="rooms_status_context">≈ %1$s a kontextusban (csak üzenetek)</string>
+    <!-- Floating close for long expanded sections -->
+    <string name="chat_close_reasoning">Gondolatmenet bezárása</string>
+    <string name="chat_close_system_messages">Rendszerüzenetek bezárása</string>
+    <string name="chat_close_activity">Tevékenység bezárása</string>
+    <!-- Show routines switch -->
+    <string name="settings_show_routines">Rutinok megjelenítése</string>
+    <string name="settings_show_routines_detail">A rutinfuttatások a csevegésben. A válaszok és az értesítések továbbra is megjelennek.</string>
+    <!-- Context bar above the chat -->
+    <string name="settings_context_bar">Kontextussáv</string>
+    <string name="settings_context_bar_detail">Vékony sáv a csevegés felett: mennyire telt meg a kontextusablak, a modell és hogy mit csinál az ügynök. Koppintson rá a használathoz.</string>
+    <string name="chat_context_bar_open">Használat megnyitása</string>
+    <string name="chat_context_bar_spoken">Kontextusablak: %1$s.</string>
+    <string name="chat_context_bar_unknown">A kontextusablakról még nincs adat.</string>
+    <string name="chat_context_bar_cache">gyorsítótár %1$s</string>
+    <string name="chat_context_bar_fast">gyors</string>
+    <string name="chat_context_bar_steps">lépések %1$d/%2$d</string>
+    <plurals name="chat_context_bar_calls">
+        <item quantity="one">%1$d hívás</item>
+        <item quantity="other">%1$d hívás</item>
+    </plurals>
+    <plurals name="chat_context_bar_agents">
+        <item quantity="one">%1$d ügynök</item>
+        <item quantity="other">%1$d ügynök</item>
+    </plurals>
+    <!-- Hide the keyboard after Send -->
+    <string name="settings_hide_keyboard_after_send">Billentyűzet elrejtése küldés után</string>
+    <string name="settings_hide_keyboard_after_send_detail">Küldés után a billentyűzet eltűnik, így a válasz kapja a képernyőt.</string>
+    <!-- Swipe left in a chat -->
+    <string name="settings_chat_swipe_left">Balra húzás a csevegésben</string>
+    <string name="settings_chat_swipe_left_detail">Megnyitja a következő újdonságot tartalmazó csevegést vagy egy újat.</string>
+    <string name="settings_chat_swipe_next_unread">Következő olvasatlan</string>
+    <string name="settings_chat_swipe_new_chat">Új csevegés</string>
+    <string name="settings_chat_swipe_off">Ki</string>
+    <string name="settings_turn_stats_detail">A visszaolvasott válaszok a gateway turn-stats bővítményéből veszik a tokeneket és az időt, ha van ilyen.</string>
+</resources>

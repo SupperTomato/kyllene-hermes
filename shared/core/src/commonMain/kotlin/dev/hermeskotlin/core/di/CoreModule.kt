@@ -148,7 +148,19 @@ val coreModule = module {
     single { ToolRiskStore(get()) }
     single { OfflineCache(get<OfflineDatabase>().dao(), get()) { getTimeMillis() } }
     single { ActiveSessions(get(), get(), profiles = get()) }
-    single { ChatHost(get(), get(), get(), get(), get(), get(), active = get()) }
+    single { dev.hermeskotlin.core.plugins.TurnStatsApi(get()) }
+    single {
+        val stats: dev.hermeskotlin.core.plugins.TurnStatsApi = get()
+        val settings: dev.hermeskotlin.core.settings.SettingsStore = get()
+        ChatHost(
+            get(), get(), get(), get(), get(), get(), active = get(),
+            // Only while Settings › Reply timings from the gateway is on: a gateway without the plugin answers 404.
+            turnStatsLookup = { url, id, profile ->
+                if (settings.settings.value?.replyTimingsFromGateway != true) emptyList()
+                else (stats.turns(url, id, profile) as? dev.hermeskotlin.core.network.ApiResult.Success)?.value.orEmpty()
+            },
+        )
+    }
     single(createdAtStart = true) {
         val settings = get<SettingsStore>()
         AttentionTracker(get(), get(), get(), get(), backgroundEnabled = settings.settings.map { it?.backgroundWorkIndicators != false })

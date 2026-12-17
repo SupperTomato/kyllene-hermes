@@ -314,6 +314,18 @@ data class AppSettings(
     val sideChatsCollapsed: Boolean = false,
     /** Reading mode: a quieter, top-aligned transcript without timestamps, usage, pet or wallpaper. */
     val readingMode: Boolean = false,
+    /** Scheduled routine runs show in chat transcripts; off hides them (display only: routines still run). */
+    val showRoutines: Boolean = true,
+    /** A thin strip above the chat: its context window, the model and what the agent is doing. */
+    val showContextBar: Boolean = true,
+    /** Stored replies take their tokens and time from the gateway's turn-stats plugin, when it has one. */
+    val replyTimingsFromGateway: Boolean = false,
+    /** Phone: a left swipe in the open chat opens the next chat with something new, or a new chat; off by default. */
+    @PhoneOnly
+    val chatSwipeLeft: ChatSwipeAction = ChatSwipeAction.DoNothing,
+    /** Phone: the keyboard goes down once a prompt is sent, so the reply has the screen. */
+    @PhoneOnly
+    val hideKeyboardAfterSend: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

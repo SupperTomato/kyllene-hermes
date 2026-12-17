@@ -59,6 +59,11 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -233,6 +238,8 @@ internal fun ReplyImage(
     val canOpen = !canAllowWeb && selected?.painter != null
     val canRetry = !canAllowWeb && selected?.loadFailed == true
     val readyImageBytes = selected?.takeUnless { it.loading }?.data?.bytes
+    // A long press on a shown picture offers to copy it.
+    val copy = rememberPictureCopy(request, selected?.data?.bytes?.takeIf { canOpen }, LocalNotice.current)
     val hover = remember { MutableInteractionSource() }
     val hovered by hover.collectIsHoveredAsState()
     var focused by remember { mutableStateOf(false) }
@@ -249,7 +256,7 @@ internal fun ReplyImage(
                 .gallerySwipe(viewerGallery)
                 // A file that cannot be displayed can still be saved from the keyboard.
                 .then(if (isDesktop && !canOpen && readyImageBytes != null) Modifier.focusable() else Modifier)
-                .clickable(enabled = canAllowWeb || canOpen || canRetry) {
+                .pictureClick(copy, enabled = canAllowWeb || canOpen || canRetry) {
                     when {
                         canAllowWeb -> onAllowWebImage()
                         canOpen -> {
@@ -288,6 +295,7 @@ internal fun ReplyImage(
                 else -> Box(Modifier.fillMaxWidth().height(200.dp), contentAlignment = Alignment.Center) { Spinner() }
             }
         }
+        copy?.Menu()
         if (thumbnails != null) {
             Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)) {
                 thumbnails()
@@ -551,11 +559,32 @@ internal fun ImageViewer(request: ViewerImage, onDismiss: () -> Unit) = key(requ
         Column(Modifier.fillMaxSize().background(Color.Black).viewerChromeInput(chrome, gallery, autoHide = true, focus = focus)) {
             val toggleLabel = stringResource(if (chrome.visible) Res.string.chat_picture_hide_controls else Res.string.chat_picture_show_controls)
             val toggle = Modifier.semantics { onClick(toggleLabel) { toggleControls(); true } }
-            val gestures = Modifier.pointerInput(gallery) {
-                detectTapGestures(onTap = { toggleControls() }, onDoubleTap = { zoomOnDoubleTap() })
+            // A long press on the picture offers to copy it; a tap or a zoom puts the offer away.
+            val copy = rememberPictureCopy(shownImage, shownPicture?.data?.bytes?.takeIf { remoteHost == null && canZoom }) { notice = it }
+            val latestCopy by rememberUpdatedState(copy)
+            LaunchedEffect(scale, offset) { copy?.dismiss() }
+            var area by remember { mutableStateOf(Rect.Zero) }
+            val copySemantics = if (copy != null) Modifier.semantics {
+                onLongClick(copy.label) {
+                    copy.open(fittedPictureBounds(area, shownPicture?.painter?.intrinsicSize ?: Size.Unspecified, scale, offset))
+                    true
+                }
+            } else Modifier
+            val gestures = Modifier.pointerInput(gallery, copy != null) {
+                val reach = 24.dp.toPx()
+                detectTapGestures(
+                    onTap = {
+                        latestCopy?.dismiss()
+                        toggleControls()
+                    },
+                    onDoubleTap = { zoomOnDoubleTap() },
+                    onLongPress = if (copy != null) ({ at -> latestCopy?.open(Rect(area.topLeft + at, reach)) }) else null,
+                )
             }
+            copy?.Menu()
             Box(
-                Modifier.weight(1f).fillMaxWidth().clipToBounds().then(toggle).then(gestures)
+                Modifier.weight(1f).fillMaxWidth().clipToBounds().onGloballyPositioned { area = it.boundsInWindow() }
+                    .then(toggle).then(copySemantics).then(gestures)
                     .gallerySwipe(gallery, consumeMoves = remoteHost != null) { scale <= fitZoom },
                 contentAlignment = Alignment.Center,
             ) {
@@ -753,7 +782,7 @@ private fun rememberAttachmentPicture(bytes: ByteArray, maxEdge: Int): Attachmen
 internal expect fun rememberGifPicture(bytes: ByteArray, maxEdge: Int): AttachmentPicture?
 
 /** History and replies don't always carry an extension ("Image"); sniff one so other apps open the file. */
-private fun String.withImageExtension(bytes: ByteArray): String {
+internal fun String.withImageExtension(bytes: ByteArray): String {
     if ('.' in this) return this
     val ext = when {
         bytes.size > 3 && bytes[0] == 0x89.toByte() && bytes[1] == 'P'.code.toByte() -> "png"

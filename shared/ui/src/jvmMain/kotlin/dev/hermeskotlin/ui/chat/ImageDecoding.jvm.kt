@@ -84,7 +84,8 @@ private object DecodedCache {
 
 /** [bytes] decoded by Skia, at most [maxEdge] px on its long side; null when Skia can't read it. */
 internal fun decodeScaled(bytes: ByteArray, maxEdge: Int): Bitmap? {
-    val image = runCatching { Image.makeFromEncoded(bytes) }.getOrNull() ?: return null
+    // Skia's raster decoders don't take SVG; its SVG renderer draws one instead.
+    val image = runCatching { Image.makeFromEncoded(bytes) }.getOrNull() ?: return decodeSvgScaled(bytes, maxEdge)
     val scale = minOf(1f, maxEdge.toFloat() / max(image.width, image.height))
     val width = (image.width * scale).roundToInt().coerceAtLeast(1)
     val height = (image.height * scale).roundToInt().coerceAtLeast(1)
@@ -114,3 +115,40 @@ internal fun decodeScaled(bytes: ByteArray, maxEdge: Int): Bitmap? {
 /** [this] as a JPEG at [quality]. */
 internal fun Bitmap.jpeg(quality: Int): ByteArray? =
     Image.makeFromBitmap(this).use { it.encodeToData(EncodedImageFormat.JPEG, quality)?.bytes }
+
+/**
+ * An SVG picture drawn by Skia's SVG renderer, its longer edge [maxEdge] (bounded): sized by its width and height,
+ * or its view box when those are relative. Null for anything else, or an SVG Skia can't read.
+ */
+internal fun decodeSvgScaled(bytes: ByteArray, maxEdge: Int): Bitmap? {
+    if (!isSvg(bytes)) return null
+    return runCatching {
+        org.jetbrains.skia.Data.makeFromBytes(bytes).use { data ->
+            org.jetbrains.skia.svg.SVGDOM(data).use { dom ->
+                val root = dom.root ?: return@use null
+                val box = root.viewBox
+                val relative = root.width.unit == org.jetbrains.skia.svg.SVGLengthUnit.PERCENTAGE ||
+                    root.height.unit == org.jetbrains.skia.svg.SVGLengthUnit.PERCENTAGE
+                val own = root.getIntrinsicSize(org.jetbrains.skia.svg.SVGLengthContext(SVG_FALLBACK_EDGE, SVG_FALLBACK_EDGE, 96f))
+                val (width, height) = when {
+                    relative && box != null && box.width > 0 && box.height > 0 -> box.width to box.height
+                    own.x > 0 && own.y > 0 -> own.x to own.y
+                    else -> SVG_FALLBACK_EDGE to SVG_FALLBACK_EDGE
+                }
+                val (outWidth, outHeight) = svgRasterSize(width, height, maxEdge) ?: return@use null
+                dom.setContainerSize(width, height)
+                val bitmap = Bitmap()
+                if (!bitmap.allocN32Pixels(outWidth, outHeight)) {
+                    bitmap.close()
+                    return@use null
+                }
+                Canvas(bitmap).use { canvas ->
+                    canvas.scale(outWidth / width, outHeight / height)
+                    dom.render(canvas)
+                }
+                bitmap.setImmutable()
+                bitmap
+            }
+        }
+    }.getOrNull()
+}

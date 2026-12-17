@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chat transcript and composer additions (ported features). -->
+    <!-- Reply to a reply -->
+    <string name="chat_reply">回复</string>
+    <!-- A silent routine folded into one row with its tools -->
+    <plurals name="chat_silent_routine_tools">
+        <item quantity="other">已运行例程“%1$s” · 无提醒 · %2$d 个工具</item>
+    </plurals>
+    <string name="chat_copy_image">复制图片</string>
+    <string name="chat_copy_image_failed">无法将图片复制到剪贴板。</string>
+    <string name="chat_copy_text">复制文字</string>
+    <string name="chat_copy_image_named">复制 %1$s</string>
+    <string name="chat_copy_image_numbered">复制图片 %1$d：%2$s</string>
+    <plurals name="chat_reply_steps">
+        <item quantity="one">%d 步</item>
+        <item quantity="other">%d 步</item>
+    </plurals>
+    <string name="chat_reply_first_token">首 token %1$s</string>
+    <string name="chat_reply_worked">耗时 %1$s</string>
+    <string name="settings_turn_stats">来自网关的回复耗时</string>
+    <string name="rooms_model_name_one">请指定一个成员：/model @名字</string>
+    <string name="rooms_model_no_bot">%1$s 的机器人已不在这个网关上。</string>
+    <string name="rooms_status_title">状态</string>
+    <string name="rooms_status_close">关闭状态</string>
+    <string name="rooms_status_replying">正在回复</string>
+    <string name="rooms_status_queued">排队中，前面还有 %1$d 个</string>
+    <string name="rooms_status_idle">不在回合中</string>
+    <string name="rooms_status_waiting_on_you">在等你</string>
+    <string name="rooms_status_last_failed">上一回合没有完成：%1$s</string>
+    <string name="rooms_status_tokens">输入 %1$s · 输出 %2$s · 缓存 %3$s</string>
+    <string name="rooms_status_cost_estimate">约 %1$s</string>
+    <string name="rooms_status_no_turns">这里还没有回合</string>
+    <string name="rooms_status_reading">正在读取回合…</string>
+    <string name="rooms_status_usage_failed">无法读取它的回合用量。</string>
+    <string name="rooms_slash_status">每个成员的模型、token 和回合</string>
+    <string name="rooms_slash_model">更改成员的模型</string>
+    <string name="rooms_new_no_roster">这个房间有成员缺少机器人或标识，无法重新创建。</string>
+    <string name="rooms_slash_new">重新开始：用相同成员新建房间</string>
+    <string name="rooms_status_context">上下文约 %1$s（仅消息）</string>
+    <!-- Floating close for long expanded sections -->
+    <string name="chat_close_reasoning">收起推理</string>
+    <string name="chat_close_system_messages">收起系统消息</string>
+    <string name="chat_close_activity">收起活动</string>
+    <!-- Show routines switch -->
+    <string name="settings_show_routines">显示例程</string>
+    <string name="settings_show_routines_detail">在聊天中显示例程运行。回复和通知仍会显示。</string>
+    <!-- Context bar above the chat -->
+    <string name="settings_context_bar">上下文栏</string>
+    <string name="settings_context_bar_detail">聊天上方的一条细栏：上下文窗口的占用、模型以及智能体正在做什么。点按查看用量。</string>
+    <string name="chat_context_bar_open">打开用量</string>
+    <string name="chat_context_bar_spoken">上下文窗口 %1$s。</string>
+    <string name="chat_context_bar_unknown">尚未报告上下文窗口。</string>
+    <string name="chat_context_bar_cache">缓存 %1$s</string>
+    <string name="chat_context_bar_fast">快速</string>
+    <string name="chat_context_bar_steps">步骤 %1$d/%2$d</string>
+    <plurals name="chat_context_bar_calls">
+        <item quantity="other">%1$d 次调用</item>
+    </plurals>
+    <plurals name="chat_context_bar_agents">
+        <item quantity="other">%1$d 个智能体</item>
+    </plurals>
+    <!-- Hide the keyboard after Send -->
+    <string name="settings_hide_keyboard_after_send">发送后隐藏键盘</string>
+    <string name="settings_hide_keyboard_after_send_detail">消息发送后收起键盘，让回复占据屏幕。</string>
+    <!-- Swipe left in a chat -->
+    <string name="settings_chat_swipe_left">在聊天中向左滑动</string>
+    <string name="settings_chat_swipe_left_detail">打开下一个有新消息的聊天，或新建聊天。</string>
+    <string name="settings_chat_swipe_next_unread">下一个未读</string>
+    <string name="settings_chat_swipe_new_chat">新聊天</string>
+    <string name="settings_chat_swipe_off">关闭</string>
+    <string name="settings_turn_stats_detail">回读的回复会从网关的 turn-stats 插件获取令牌和时间（如果有该插件）。</string>
+</resources>

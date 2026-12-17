@@ -48,6 +48,9 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
             val stampedStart = now?.let { (it * 1000.0).toLong() }
             fresh.withOpenReply { it }.copy(
                 running = true,
+                // A correction continues its turn, so its start stands; a fresh turn starts the clock here.
+                replyStartedAt = before.replyStartedAt.takeIf { before.running } ?: now,
+                replyFirstTokenAt = before.replyFirstTokenAt.takeIf { before.running },
                 turnStartedAtMillis = if (keepExistingStart) before.turnStartedAtMillis else stampedStart,
                 turnStartSource = when {
                     keepExistingStart -> before.turnStartSource
@@ -74,7 +77,8 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
                 appendText(payload.string("text")?.let { "$it\n\n" }, now).let { if (atResponseStart) it.markResponseStart(afterTool = false) else it }
             }
         "reasoning.delta", "reasoning.available" -> payload.string("text")?.let { chunk ->
-            withOpenReply { it.copy(reasoning = it.reasoning + chunk) }
+            // Reasoning is the turn's first tokens too, so the wait for them ends with it.
+            withOpenReply { it.copy(reasoning = it.reasoning + chunk) }.copy(replyFirstTokenAt = replyFirstTokenAt ?: now)
         } ?: this
         // Not reasoning: each frame is the TUI's spinner rewritten ("(>∀<☆)☆ musing..."), so the latest one
         // labels the live activity. An explained provider wait goes to the status line, like Desktop.
@@ -94,7 +98,7 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
             ).let { if (it.name == DELEGATE_TOOL) it.copy(tasks = delegatedTasks(payload?.get("args"), null)) else it }
             val stampedStart = turnStartedAtMillis ?: now?.let { (it * 1000.0).toLong() }
             val nextSource = if (turnStartedAtMillis != null) turnStartSource else if (stampedStart != null) TurnStartSource.Authoritative else TurnStartSource.None
-            withOpenReply { reply -> reply.copy(tools = reply.tools.filterNot { it.id == id } + tool) }
+            withOpenReply { reply -> reply.copy(tools = reply.tools.filterNot { it.id == id } + tool).withToolAnchor(id) }
                 .copy(running = true, turnStartedAtMillis = stampedStart, turnStartSource = nextSource, thinkingFrame = null)
                 .markResponseStart(afterTool = true)
         }
@@ -120,6 +124,9 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
                         ),
                         delegationIds = if (it.name != DELEGATE_TOOL) it.delegationIds else delegationIds(payload?.get("result") ?: payload?.get("result_text")),
                         generatedImage = if (it.name != IMAGE_GENERATE_TOOL) null else GeneratedImage.from(payload?.get("result")),
+                        pluginResult = pluginResultId(payload?.get("result") ?: payload?.get("result_text"))?.let { id ->
+                            PluginResultRef(it.name, id)
+                        },
                         agentScreen = it.agentScreen ?: AgentScreen.from(it.name, payload?.get("args")),
                     )
                 })
@@ -289,7 +296,7 @@ private fun ChatState.appendText(chunk: String?, now: Double?): ChatState {
     val stampedStart = turnStartedAtMillis ?: now?.let { (it * 1000.0).toLong() }
     val nextSource = if (turnStartedAtMillis != null) turnStartSource else if (stampedStart != null) TurnStartSource.Authoritative else TurnStartSource.None
     return withOpenReply { it.copy(text = it.text + chunk) }
-        .copy(running = true, turnStartedAtMillis = stampedStart, turnStartSource = nextSource)
+        .copy(running = true, turnStartedAtMillis = stampedStart, turnStartSource = nextSource, replyFirstTokenAt = replyFirstTokenAt ?: now)
 }
 
 private fun ChatState.complete(payload: JsonObject?, now: Double?): ChatState {
@@ -324,6 +331,8 @@ private fun ChatState.complete(payload: JsonObject?, now: Double?): ChatState {
     }
     val finalReasoning = payload.string("reasoning").orEmpty().takeIf { correctedReplyKey == null }.orEmpty()
     val finalUsage = SessionUsage.parse(payload?.get("usage") as? JsonObject)
+    val turnUsage = finalUsage?.let { end -> turnStartUsage?.let { end - it } }
+    val timing = replyTiming(replyStartedAt, replyFirstTokenAt, now)
     val index = messages.openReplyIndex().takeIf { it >= 0 }
         ?: if (finalText.isBlank() && error == null && warning == null) return endTurn(messages, finalUsage) else messages.size
     val base = messages.getOrNull(index) as? ChatMessage.Assistant ?: ChatMessage.Assistant(key = "live-$keySeq")
@@ -351,13 +360,18 @@ private fun ChatState.complete(payload: JsonObject?, now: Double?): ChatState {
         streaming = false,
         outcome = outcome,
         error = error.takeIf { outcome == TurnOutcome.Error },
-        usage = finalUsage?.let { end -> turnStartUsage?.let { end - it } }?.takeIf { it.any },
+        usage = turnUsage?.takeIf { it.any },
+        seconds = timing.seconds ?: base.seconds,
+        generationSeconds = timing.generationSeconds ?: base.generationSeconds,
+        firstTokenSeconds = timing.firstTokenSeconds ?: base.firstTokenSeconds,
         warning = warning,
         timestamp = now ?: base.timestamp,
         // The completion receipt names the committed row even after the session rotates.
         reactionRowId = if (silent) null else (payload?.get("persisted_turn") as? JsonObject)
             .long("final_assistant_row_id")?.takeIf { it > 0 } ?: base.reactionRowId,
     )
+    // The final text may differ from what streamed: the calls keep their places only where the text before them stands.
+        .let { it.copy(toolAnchors = base.toolAnchors.keptAcross(base.text, it.text)) }
     // A turn that ended with nothing to show (e.g. interrupted at once) leaves no bubble, unless it failed or warns.
     val empty = reply.text.isBlank() && (silent || reply.reasoning.isBlank()) && reply.commentary.isEmpty() && reply.tools.isEmpty() && reply.error == null && warning == null
     val removedEmpty = index < messages.size && empty && outcome != TurnOutcome.Error
@@ -399,6 +413,8 @@ private fun ChatState.endTurn(messages: List<ChatMessage>, finalUsage: SessionUs
     todosLive = false,
     usage = finalUsage ?: usage,
     turnStartUsage = null,
+    replyStartedAt = null,
+    replyFirstTokenAt = null,
 )
 
 /**
@@ -645,23 +661,28 @@ private val CORRECTION_FRAME = Regex("""^\[OUT-OF-BAND USER MESSAGE[^\]]*]\s*([\
 /** A correction's stored row → what the person typed; anything else unchanged. */
 internal fun unwrapCorrection(text: String): String = CORRECTION_FRAME.find(text)?.groupValues?.get(1) ?: text
 
-// A partial page or a tool-only turn without the final marker says nothing about that decision.
+// A failed tool still has a result. Only the final silence marker confirms there was no reply.
 private fun List<SessionMessage>.silentActivityAfter(prompt: Int): IntRange {
+    if (this[prompt].stopped) return IntRange.EMPTY
     val pending = mutableSetOf<String>()
+    var firstCall: Int? = null
     for (index in prompt + 1 until size) {
         val row = this[index]
-        if (row.isHidden || row.stopped || row.displayKind == "failed_turn" || row.sessionId != this[prompt].sessionId) break
+        if (row.stopped || row.displayKind == "failed_turn" || row.sessionId != this[prompt].sessionId) break
+        if (TranscriptRows.isCompactionContext(row)) continue
+        if (row.isHidden) break
         when (row.role) {
-            "tool" -> if (!pending.remove(row.toolCallId) || ToolDetails.failed(row.content)) break
+            "tool" -> if (!pending.remove(row.toolCallId)) break
             "assistant" -> {
                 if (row.commentary.isNotEmpty() || row.imageCount > 0) break
                 val calls = row.storedToolCalls
                 if (calls.isEmpty()) {
-                    if (index > prompt + 1 && pending.isEmpty() && TranscriptRows.isSilence(row.text)) {
-                        return prompt + 1..index
+                    if (firstCall != null && pending.isEmpty() && TranscriptRows.isSilence(row.text)) {
+                        return firstCall..index
                     }
                     break
                 }
+                if (firstCall == null) firstCall = index
                 if (row.text.isNotBlank() || calls.any { it.id == null || !pending.add(it.id) }) break
             }
             else -> break
@@ -690,6 +711,9 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
     val messagedSinceUser = mutableSetOf<String>()
     var replyingTo: String? = null
     var silentActivity = IntRange.EMPTY
+    var silentRoutine: ChatMessage.Event? = null
+    // When the prompt a reply answers was written, so a stored turn keeps the time it took.
+    var promptAt: Double? = null
     val shownRequestTextsByUid = mutableMapOf<String, MutableSet<String>>()
     val shownRequestTexts = mutableSetOf<String>()
     val shownLegacyRequestTexts = mutableSetOf<String>()
@@ -703,6 +727,10 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
     }
     rows.forEachIndexed { index, row ->
         val key = row.id?.let { "row-$it" } ?: "h$index"
+        if (row.role == "user") {
+            if (!silentActivity.isEmpty() && index <= silentActivity.last) return@forEachIndexed // Only verified compaction context can intervene.
+            silentRoutine = null
+        }
         val reaction = row.isHiddenReactionPrompt()
         if (reaction || row.isHiddenSubmission()) {
             if (!reaction) silentActivity = rows.silentActivityAfter(index)
@@ -731,12 +759,12 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
         when (row.role) {
             "user" -> {
                 // Hermes gateway/response_filters.py: machinery deliveries can intentionally end without a reply.
+                val displayText = TranscriptRows.promptText(row).trim()
+                val recovered = TranscriptRows.compactedDelivery(row, displayText)
                 silentActivity = when (row.displayKind) {
                     "internal_notification", "process_complete", "async_delegation_complete" -> rows.silentActivityAfter(index)
-                    else -> IntRange.EMPTY
+                    else -> if (recovered) rows.silentActivityAfter(index) else IntRange.EMPTY
                 }
-                // Without the task list compaction may fold into the last prompt (or a bot's message), which is for the agent.
-                val displayText = TranscriptRows.promptText(row).trim()
                 val noise = TranscriptRows.isNoise(displayText, row.displayKind, row.displayMetadata)
                 val restated = if (noise) TranscriptRows.restatedRequest(displayText) else null
                 val shownText = restated ?: displayText
@@ -763,7 +791,11 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                 TranscriptRows.classify(shownText, row.displayKind, deliveries, row.displayMetadata)?.let { events ->
                     events.forEachIndexed { i, event ->
                         if (event is TranscriptEvent.FromBot) rememberRequest(row, shownText)
-                        messages += ChatMessage.Event(if (events.size == 1) key else "$key-$i", event, timestamp = row.timestamp)
+                        val entry = ChatMessage.Event(if (events.size == 1) key else "$key-$i", event, timestamp = row.timestamp)
+                        messages += entry
+                        if (event is TranscriptEvent.Routine && !event.result && !event.failed && !event.name.isNullOrBlank()) {
+                            silentRoutine = entry
+                        }
                         // After "[no reply needed]" hermes sends nothing back to that sender (gateway/session_bot_outcome.py),
                         // so a reply still owed to an earlier bot stays owed.
                         if ((event as? TranscriptEvent.FromBot)?.noReplyNeeded != true) {
@@ -772,6 +804,11 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                             }?.sender
                         }
                     }
+                    return@forEachIndexed
+                }
+                if (recovered && !silentActivity.isEmpty()) {
+                    messages += ChatMessage.User(key, "", timestamp = row.timestamp, hidden = true)
+                    replyingTo = null
                     return@forEachIndexed
                 }
                 messagedSinceUser.clear()
@@ -784,6 +821,7 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                     (liveSessionId == null || row.sessionId == null || row.sessionId == liveSessionId)
                 if (text.isNotEmpty() || attachments.isNotEmpty()) {
                     rememberRequest(row, shownText)
+                    promptAt = row.timestamp
                     messages += ChatMessage.User(
                         key,
                         text,
@@ -822,10 +860,13 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                         completed = resultRow != null,
                         input = ToolDetails.input(call.arguments),
                         output = ToolDetails.output(result),
+                        // A stored edit keeps its diff beside the row, not in the result text.
+                        diff = storedToolDiff(resultRow),
                         failed = ToolDetails.failed(result),
                         tasks = if (call.name == DELEGATE_TOOL) delegatedTasks(call.arguments, result) else emptyList(),
                         delegationIds = if (call.name == DELEGATE_TOOL) delegationIds(result) else emptyList(),
                         generatedImage = if (storedToolName(call.name, call.arguments) == IMAGE_GENERATE_TOOL) GeneratedImage.from(result) else null,
+                        pluginResult = pluginResultId(result)?.let { PluginResultRef(storedToolName(call.name, call.arguments), it) },
                         agentScreen = AgentScreen.from(call.name, call.arguments),
                         earlier = earlier,
                     )
@@ -833,6 +874,8 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                 val reasoning = row.reasoningText
                 val commentary = row.commentary
                 val quiet = index in silentActivity
+                // The stored rows keep no timings of their own, but the prompt and the last step date the turn.
+                val length = turnLength(promptAt, row.timestamp)
                 val previous = (messages.lastOrNull() as? ChatMessage.Assistant)?.takeUnless { before ->
                     // The internal prompt may itself be hidden. Keep its tools off the preceding reply.
                     if ((quiet && index == silentActivity.first) || before.silentBackground != quiet) return@takeUnless true
@@ -859,11 +902,13 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                         outcome = if (row.stopped) TurnOutcome.Interrupted else previous.outcome,
                         // The reply is dated by its last step, when it finished.
                         timestamp = row.timestamp ?: previous.timestamp,
-                    )
+                        seconds = length ?: previous.seconds,
+                    ).withToolAnchors(tools.map { it.id })
                 } else if (text.isNotEmpty() || (reasoning.isNotEmpty() && !silent) || commentary.isNotEmpty() || tools.isNotEmpty()) {
                     messages += ChatMessage.Assistant(
                         key,
                         silentBackground = quiet,
+                        silentRoutine = silentRoutine.takeIf { quiet },
                         text = text,
                         reasoning = reasoning,
                         reactionRowId = reactionRow,
@@ -872,9 +917,10 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                         tools = tools,
                         repliedTo = replyingTo.takeUnless { quiet },
                         timestamp = row.timestamp,
+                        seconds = length,
                         // Still reads as stopped once the transcript replaces the live copy.
                         outcome = TurnOutcome.Interrupted.takeIf { row.stopped },
-                    )
+                    ).withToolAnchors(tools.map { it.id })
                 }
             }
         }

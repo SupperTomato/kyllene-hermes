@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chat transcript and composer additions (ported features). -->
+    <!-- Reply to a reply -->
+    <string name="chat_reply">Reply</string>
+    <!-- A silent routine folded into one row with its tools -->
+    <plurals name="chat_silent_routine_tools">
+        <item quantity="one">Routine “%1$s” ran · No alert · %2$d tool</item>
+        <item quantity="other">Routine “%1$s” ran · No alert · %2$d tools</item>
+    </plurals>
+    <string name="chat_copy_image">Copy image</string>
+    <string name="chat_copy_image_failed">Couldn’t copy the image to the clipboard.</string>
+    <string name="chat_copy_text">Copy text</string>
+    <string name="chat_copy_image_named">Copy %1$s</string>
+    <string name="chat_copy_image_numbered">Copy image %1$d: %2$s</string>
+    <plurals name="chat_reply_steps">
+        <item quantity="one">%d step</item>
+        <item quantity="other">%d steps</item>
+    </plurals>
+    <string name="chat_reply_first_token">First token %1$s</string>
+    <string name="chat_reply_worked">Worked %1$s</string>
+    <string name="settings_turn_stats">Reply timings from the gateway</string>
+    <string name="rooms_model_name_one">Name one member to change: /model @name</string>
+    <string name="rooms_model_no_bot">%1$s’s bot isn’t on this gateway any more.</string>
+    <string name="rooms_status_title">Status</string>
+    <string name="rooms_status_close">Close the status</string>
+    <string name="rooms_status_replying">Replying now</string>
+    <string name="rooms_status_queued">In line, %1$d ahead</string>
+    <string name="rooms_status_idle">Not in a turn</string>
+    <string name="rooms_status_waiting_on_you">Waiting on you</string>
+    <string name="rooms_status_last_failed">Last turn didn’t go through: %1$s</string>
+    <string name="rooms_status_tokens">%1$s in · %2$s out · %3$s cached</string>
+    <string name="rooms_status_cost_estimate">about %1$s</string>
+    <string name="rooms_status_no_turns">No turns here yet</string>
+    <string name="rooms_status_reading">Reading its turns…</string>
+    <string name="rooms_status_usage_failed">Couldn’t read what its turns used.</string>
+    <string name="rooms_slash_status">Model, tokens and turn of each member</string>
+    <string name="rooms_slash_model">Change a member’s model</string>
+    <string name="rooms_new_no_roster">A member of this room is missing its bot or handle, so it can’t be made again.</string>
+    <string name="rooms_slash_new">Start over: a new room with the same members</string>
+    <string name="rooms_status_context">≈ %1$s in context (messages only)</string>
+    <!-- Floating close for long expanded sections -->
+    <string name="chat_close_reasoning">Close reasoning</string>
+    <string name="chat_close_system_messages">Close system messages</string>
+    <string name="chat_close_activity">Close activity</string>
+    <!-- Show routines switch -->
+    <string name="settings_show_routines">Show routines</string>
+    <string name="settings_show_routines_detail">Routine runs in the chat. Replies and notifications still show.</string>
+    <!-- Context bar above the chat -->
+    <string name="settings_context_bar">Context bar</string>
+    <string name="settings_context_bar_detail">A thin strip above the chat: how full its context window is, the model and what the agent is doing. Tap it for usage.</string>
+    <string name="chat_context_bar_open">Open usage</string>
+    <string name="chat_context_bar_spoken">Context window %1$s.</string>
+    <string name="chat_context_bar_unknown">Context window not reported yet.</string>
+    <string name="chat_context_bar_cache">cache %1$s</string>
+    <string name="chat_context_bar_fast">fast</string>
+    <string name="chat_context_bar_steps">steps %1$d/%2$d</string>
+    <plurals name="chat_context_bar_calls">
+        <item quantity="one">%1$d call</item>
+        <item quantity="other">%1$d calls</item>
+    </plurals>
+    <plurals name="chat_context_bar_agents">
+        <item quantity="one">%1$d agent</item>
+        <item quantity="other">%1$d agents</item>
+    </plurals>
+    <!-- Hide the keyboard after Send -->
+    <string name="settings_hide_keyboard_after_send">Hide the keyboard after sending</string>
+    <string name="settings_hide_keyboard_after_send_detail">The keyboard goes down once a message is sent, so the reply has the screen.</string>
+    <!-- Swipe left in a chat -->
+    <string name="settings_chat_swipe_left">Swipe left in a chat</string>
+    <string name="settings_chat_swipe_left_detail">Opens the next chat with something new, or a new chat.</string>
+    <string name="settings_chat_swipe_next_unread">Next unread</string>
+    <string name="settings_chat_swipe_new_chat">New chat</string>
+    <string name="settings_chat_swipe_off">Off</string>
+    <string name="settings_turn_stats_detail">Replies read back take their tokens and time from the gateway’s turn-stats plugin, when it has one.</string>
+</resources>

@@ -10,7 +10,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.SaverScope
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
@@ -34,9 +33,11 @@ internal actual fun PlatformCommentableSelection(
     val host = LocalCommentHost.current
     val latestOnAction by rememberUpdatedState(onAction)
     val labels = SelectionAction.entries.associateWith { stringResource(it.label) }
+    val otherApps = rememberOtherAppTextActions()
     SelectionContainer(
         state = state,
-        modifier = Modifier.appendTextContextMenuComponents {
+        // Other apps' actions come after the app's own: Compose would put them first.
+        modifier = otherApps.dropDefaults.appendTextContextMenuComponents {
             // They act on the selection: a desktop's right-click on text with nothing selected offers only Select
             // all. A phone's toolbar shows only for a selection, as it always has.
             if (isDesktop && state.selectedTexts.none { it.text.isNotEmpty() }) return@appendTextContextMenuComponents
@@ -48,6 +49,7 @@ internal actual fun PlatformCommentableSelection(
                     close()
                 }
             }
+            with(otherApps) { addAfter(state.selectedTexts.map { it.text }.filter { it.isNotEmpty() }.joinToString("\n")) }
         },
         content = content,
     )

@@ -44,6 +44,9 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import dev.hermeskotlin.ui.chat.ComposerKey
@@ -59,6 +62,13 @@ import dev.hermeskotlin.core.rooms.mentionable
 import dev.hermeskotlin.core.rooms.mentionsEveryone
 import dev.hermeskotlin.core.rooms.roomRecipients
 import dev.hermeskotlin.core.rooms.RoomMember
+import dev.hermeskotlin.core.rooms.RoomCommand
+import dev.hermeskotlin.core.rooms.RoomTurn
+import dev.hermeskotlin.core.chat.compactCount
+import dev.hermeskotlin.core.slash.SlashSuggestion
+import dev.hermeskotlin.designsystem.components.verticalScrollWithBar
+import dev.hermeskotlin.ui.chat.SlashSuggestions
+import dev.hermeskotlin.ui.chat.usd
 import dev.hermeskotlin.ui.inbox.Words
 import dev.hermeskotlin.ui.inbox.text
 import dev.hermeskotlin.ui.inbox.words
@@ -71,6 +81,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -109,6 +120,14 @@ import dev.hermeskotlin.ui.chat.rememberAttachmentPicker
 import dev.hermeskotlin.ui.chat.AttachSheet
 import dev.hermeskotlin.ui.chat.ComposerTray
 import dev.hermeskotlin.ui.chat.SentAttachments
+import dev.hermeskotlin.ui.chat.ImageViewer
+import dev.hermeskotlin.ui.chat.LocalGalleryViewport
+import dev.hermeskotlin.ui.chat.LocalMediaLoader
+import dev.hermeskotlin.ui.chat.LocalNotice
+import dev.hermeskotlin.ui.chat.LocalOpenImage
+import dev.hermeskotlin.ui.chat.ReplyImageGalleryState
+import dev.hermeskotlin.ui.chat.ReplyMediaList
+import dev.hermeskotlin.ui.chat.ViewerImage
 import dev.hermeskotlin.ui.LocalFocusHeld
 import dev.hermeskotlin.ui.Shortcut
 import dev.hermeskotlin.ui.ShortcutHandler
@@ -179,12 +198,15 @@ fun RoomScreen(
     onOpenSidebar: () -> Unit,
     onBack: () -> Unit,
     onOpenFile: (String?, GatewayFile) -> Unit = { _, _ -> },
+    /** `/model @member` was sent: opens the model picker of that member's bot. */
+    onPickModel: (RoomMember) -> Unit = {},
     /** Off while a page covers the room (Settings, the bot editor, a plugin), so its keys don't type in it unseen. */
     keysEnabled: Boolean = true,
 ) {
     val open by viewModel.opened.collectAsStateWithLifecycle()
     val room = open ?: return
-    RoomView(room, viewModel, LocalBotFaces.current, onOpenSidebar = onOpenSidebar, onBack = onBack, onOpenFile = onOpenFile, keysEnabled = keysEnabled)
+    RoomView(room, viewModel, LocalBotFaces.current, onOpenSidebar = onOpenSidebar, onBack = onBack, onOpenFile = onOpenFile,
+        onPickModel = onPickModel, keysEnabled = keysEnabled)
 }
 
 /** What an open room can ask for; [RoomsViewModel] does it all, previews nothing. */
@@ -202,7 +224,26 @@ interface RoomActions {
     fun renameRoom(room: Room, name: String)
     fun deleteRoom(room: Room)
     fun dismissRoomNotice()
+    /** The model picker `/model` asked for is up: [OpenRoom.pickModelFor] goes back to null. */
+    fun modelPickerShown() {}
+    fun closeStatus() {}
+
+    /** A picture or file a bot's line delivered, read through that bot's [profile]; null when it can't be had. */
+    suspend fun loadMedia(profile: String?, source: String): ByteArray? = null
 }
+
+/**
+ * What a bot's line needs to show the pictures and files it delivered: [load] reads one through the speaking
+ * bot's profile, [open] shows a picture in the viewer read the same way, [notify] says how a Save or Share went.
+ */
+internal class RoomMedia(
+    val load: suspend (profile: String?, source: String) -> ByteArray?,
+    val open: (profile: String?, image: ViewerImage) -> Unit,
+    val notify: (String) -> Unit,
+)
+
+/** The open room's [RoomMedia]; null where lines carry none (a Desktop room's copy). */
+internal val LocalRoomMedia = staticCompositionLocalOf<RoomMedia?> { null }
 
 /** An open room's layout, apart from the view model, so previews can draw it from sample data. */
 @Composable
@@ -213,10 +254,24 @@ internal fun RoomView(
     onOpenSidebar: () -> Unit,
     onBack: () -> Unit,
     onOpenFile: (String?, GatewayFile) -> Unit = { _, _ -> },
+    onPickModel: (RoomMember) -> Unit = {},
     keysEnabled: Boolean = true,
 ) {
     var ask by remember { mutableStateOf<RoomAsk?>(null) }
+    val pickModel by rememberUpdatedState(onPickModel)
+    LaunchedEffect(room.pickModelFor) {
+        val member = room.pickModelFor ?: return@LaunchedEffect
+        pickModel(member)
+        viewModel.modelPickerShown()
+    }
     RoomAskDialogs(ask, onDismiss = { ask = null }, onRename = viewModel::renameRoom, onDelete = viewModel::deleteRoom)
+    // A bot's picture open in the viewer, with the bot it is read through; another room's never carries over.
+    var viewing by remember(room.room.roomId) { mutableStateOf<Pair<String?, ViewerImage>?>(null) }
+    // How a Save or Share of a bot's file went, said as the room's own notices are.
+    var said by remember(room.room.roomId) { mutableStateOf<String?>(null) }
+    val media = remember(viewModel) { RoomMedia(load = viewModel::loadMedia, open = { profile, image -> viewing = profile to image }, notify = { said = it }) }
+    var transcriptHeight by remember { mutableIntStateOf(0) }
+    val density = LocalDensity.current
     Box(
         Modifier
             .fillMaxSize()
@@ -257,10 +312,16 @@ internal fun RoomView(
                     BarButton(Lucide.X, stringResource(Res.string.rooms_close), onClick = onBack)
                 },
             )
-            Box(Modifier.weight(1f).fillMaxWidth()) {
+            Box(Modifier.weight(1f).fillMaxWidth().onSizeChanged { transcriptHeight = it.height }) {
                 // One transcript per room: another room's place and first jump don't carry over to this one.
                 key(room.room.roomId) {
-                    Transcript(room, faces, onLoadEarlier = viewModel::loadEarlier, onOpenFile = onOpenFile)
+                    CompositionLocalProvider(
+                        LocalRoomMedia provides media,
+                        // A bot's pictures fit the transcript, as a chat's do, also in a short landscape window.
+                        LocalGalleryViewport provides with(density) { transcriptHeight.toDp() },
+                    ) {
+                        Transcript(room, faces, onLoadEarlier = viewModel::loadEarlier, onOpenFile = onOpenFile)
+                    }
                 }
             }
             // A failed read in full, above whatever waits on the user; the loop keeps trying.
@@ -283,12 +344,22 @@ internal fun RoomView(
                     )
                 }
             }
+            room.status?.let { rows -> StatusCard(rows, faces, onClose = viewModel::closeStatus) }
             val mentions = rememberRoomMentions(room, viewModel, faces)
+            val commands = rememberRoomCommands(room, viewModel)
             RoomMentions(room, mentions)
-            RoomComposer(room, viewModel, mentions, keysEnabled)
+            RoomCommands(room, commands)
+            RoomComposer(room, viewModel, mentions, commands, keysEnabled)
         }
         room.notice?.let { message ->
             MessageBanner(message.text(), onDismiss = viewModel::dismissRoomNotice, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 120.dp))
+        } ?: said?.let { message ->
+            MessageBanner(message, onDismiss = { said = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 120.dp))
+        }
+    }
+    viewing?.let { (profile, image) ->
+        CompositionLocalProvider(LocalMediaLoader provides { source -> viewModel.loadMedia(profile, source) }) {
+            ImageViewer(image, onDismiss = { viewing = null })
         }
     }
 }
@@ -451,8 +522,9 @@ internal fun MemberLine(line: RoomLine.Message, continued: Boolean, faces: BotFa
                     MessageTimeLabel(line.createdAt)
                 }
             }
-            // Copy sits beside the bubble, at its foot, so a bot's run of lines stays packed.
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.Bottom) {
+            // Copy sits beside the bubble, at its foot, so a bot's run of lines stays packed. A line of only
+            // pictures or files has no bubble.
+            if (line.body.isNotBlank()) Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.Bottom) {
                 Box(
                     Modifier
                         .weight(1f, fill = false)
@@ -463,14 +535,31 @@ internal fun MemberLine(line: RoomLine.Message, continued: Boolean, faces: BotFa
                 ) {
                     SelectionContainer {
                         CompositionLocalProvider(LocalFileLinks provides fileLinks) {
-                            MarkdownText(remember(line.text) { linkFileUris(line.text) })
+                            MarkdownText(remember(line.body) { linkFileUris(line.body) })
                         }
                     }
                 }
                 // Copy keeps the message as the bot wrote it, not with its paths turned into links.
                 if (copyable(line.text)) CopyButton(line.text, label = copyLabel(name).text())
             }
+            if (line.media.isNotEmpty()) MemberMedia(line)
         }
+    }
+}
+
+/**
+ * The pictures and files a bot's line delivered, under what it said, as a chat's reply shows them: pictures
+ * in a gallery, other files as chips. Each is read through the speaking bot's profile, as its file links are.
+ */
+@Composable
+private fun MemberMedia(line: RoomLine.Message) {
+    val media = LocalRoomMedia.current ?: return
+    val profile = line.profile
+    val load = remember<suspend (String) -> ByteArray?>(media, profile) { { source -> media.load(profile, source) } }
+    val open = remember(media, profile) { { image: ViewerImage -> media.open(profile, image) } }
+    val imageState = remember(line.eventId) { ReplyImageGalleryState() }
+    CompositionLocalProvider(LocalMediaLoader provides load, LocalOpenImage provides open, LocalNotice provides media.notify) {
+        ReplyMediaList(line.media, imageState = imageState, messageKey = line.eventId)
     }
 }
 
@@ -572,7 +661,7 @@ private fun PendingActions(room: OpenRoom, onApprove: (RoomPendingAction, String
  * typed meanwhile).
  */
 @Composable
-private fun RoomComposer(room: OpenRoom, viewModel: RoomActions, mentions: RoomMentionList, keysEnabled: Boolean) {
+private fun RoomComposer(room: OpenRoom, viewModel: RoomActions, mentions: RoomMentionList, commands: RoomCommandList, keysEnabled: Boolean) {
     val hasText = viewModel.composer.text.isNotBlank() || room.attachments.isNotEmpty()
     var attachOpen by remember(room.draftKey) { mutableStateOf(false) }
     // A file read belongs to this opening, even if another room opens while it finishes.
@@ -648,12 +737,12 @@ private fun RoomComposer(room: OpenRoom, viewModel: RoomActions, mentions: RoomM
             inputTransformation = ContinueLists,
             modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 12.dp).focusRequester(focus).then(
                 // The desktop's keys, as the chat's composer has them: Enter sends, Shift+Enter starts a line,
-                // and with the `@` list up, Up and Down mark a member and Enter or Tab takes it.
+                // and with the `@` or `/` list up, Up and Down mark a row and Enter or Tab takes it.
                 if (!isDesktop) {
                     Modifier.commitComposingOnEnter(viewModel.composer, ContinueLists)
                 } else {
                     Modifier.onPreviewKeyEvent { event ->
-                        mentions.onKey(event) || (composerKey(event) == ComposerKey.Send).also { send ->
+                        mentions.onKey(event) || commands.onKey(event) || (composerKey(event) == ComposerKey.Send).also { send ->
                             if (send && hasText && !room.sending) viewModel.send()
                         }
                     }
@@ -755,6 +844,146 @@ private fun rememberRoomMentions(room: OpenRoom, viewModel: RoomActions, faces: 
         }
         RoomMentionList(choices) { choice ->
             if (!retry && typed != null) viewModel.composer.edit { replace(typed.start, typed.end, "@${choice.handle} ") }
+        }
+    }
+}
+
+/**
+ * The `/` list over the room's composer: the commands a room takes ([RoomCommand]), while what's typed is a
+ * command's name and nothing after it.
+ */
+@Composable
+private fun RoomCommands(room: OpenRoom, commands: RoomCommandList) {
+    val choices = commands.choices
+    AnimatedVisibility(visible = !room.attachmentRetry && choices.isNotEmpty(), enter = fadeIn(), exit = fadeOut()) {
+        // Kept through the fade-out, so the list doesn't empty before it leaves.
+        var shown by remember { mutableStateOf(choices) }
+        if (choices.isNotEmpty()) shown = choices
+        SlashSuggestions(shown, hazeState = null, marked = if (isDesktop) commands.marked.coerceAtLeast(0) else -1, onPick = commands::pick)
+    }
+}
+
+/** The room commands what's typed can mean, the one Up and Down have marked on the desktop, and the pick. */
+@Stable
+private class RoomCommandList(val choices: List<SlashSuggestion>, private val pickAt: (SlashSuggestion) -> Unit) {
+    var marked by mutableIntStateOf(-1)
+
+    fun pick(choice: SlashSuggestion) = pickAt(choice)
+
+    fun onKey(event: KeyEvent): Boolean {
+        if (choices.isEmpty()) return false
+        suggestionStep(event)?.let { step -> return true.also { marked = moveHighlight(marked, step, choices.size) } }
+        if (!isPickKey(event)) return false
+        pick(choices[marked.coerceIn(choices.indices)])
+        return true
+    }
+}
+
+@Composable
+private fun rememberRoomCommands(room: OpenRoom, viewModel: RoomActions): RoomCommandList {
+    // Only a command's name so far: `/`, then letters, nothing after them.
+    val typed by remember(viewModel) {
+        derivedStateOf { viewModel.composer.text.toString().takeIf { ROOM_COMMAND_NAME.matches(it) }?.drop(1)?.lowercase() }
+    }
+    val retry = room.attachmentRetry || room.attachments.isNotEmpty()
+    val status = stringResource(Res.string.rooms_slash_status)
+    val model = stringResource(Res.string.rooms_slash_model)
+    val new = stringResource(Res.string.rooms_slash_new)
+    return remember(typed, retry, status, model, new) {
+        val query = typed
+        val choices = if (query == null || retry) emptyList() else RoomCommand.NAMES.filter { it.startsWith(query) }.map { name ->
+            SlashSuggestion(text = "/$name ", label = "/$name", description = when (name) {
+                "status" -> status
+                "model" -> model
+                else -> new
+            })
+        }
+        RoomCommandList(choices) { choice -> viewModel.composer.setTextAndPlaceCursorAtEnd(choice.text) }
+    }
+}
+
+private val ROOM_COMMAND_NAME = Regex("/[A-Za-z]*")
+
+/**
+ * What `/status` found, over the composer until it's closed: each member's face and name, where it stands, its
+ * model, and what its turns in this room have used. Scrolls within a short window's height.
+ */
+@Composable
+private fun StatusCard(rows: List<RoomMemberStatus>, faces: BotFaces, onClose: () -> Unit) {
+    Surface(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), elevated = true) {
+        Column(Modifier.padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(Res.string.rooms_status_title),
+                    style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold),
+                    color = Theme[colors][text],
+                    modifier = Modifier.weight(1f),
+                )
+                BarButton(Lucide.X, stringResource(Res.string.rooms_status_close), onClick = onClose)
+            }
+            Column(
+                Modifier.fillMaxWidth().heightIn(max = 220.dp).verticalScrollWithBar().padding(end = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                rows.forEach { row -> StatusRow(row, faces) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatusRow(row: RoomMemberStatus, faces: BotFaces) {
+    val bot = remember(row.member, faces) { faces.roomBot(row.member.profile ?: row.member.memberId) }
+    val quiet = Theme[typography][caption]
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        RoomMemberFace(bot, faces, 24.dp)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                listOfNotNull(row.member.label, when (val turn = row.turn) {
+                    RoomTurn.Replying -> stringResource(Res.string.rooms_status_replying)
+                    is RoomTurn.Queued -> stringResource(Res.string.rooms_status_queued, turn.ahead)
+                    RoomTurn.Idle -> stringResource(Res.string.rooms_status_idle)
+                }).joinToString(" · "),
+                style = Theme[typography][bodySmall],
+                color = Theme[colors][text],
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (row.waitingOnYou > 0) Text(stringResource(Res.string.rooms_status_waiting_on_you), style = quiet, color = Theme[colors][warning])
+            // The model its newest turn ran, else the one its bot is set to.
+            (row.usage?.model ?: bot.model)?.takeIf { it.isNotBlank() }?.let { model ->
+                Text(model, style = quiet, color = Theme[colors][textSecondary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            val usage = row.usage
+            when {
+                row.usageLoading -> Text(stringResource(Res.string.rooms_status_reading), style = quiet, color = Theme[colors][textTertiary])
+                row.usageError != null -> Text(row.usageError.text(), style = quiet, color = Theme[colors][textTertiary])
+                usage == null -> Text(stringResource(Res.string.rooms_status_no_turns), style = quiet, color = Theme[colors][textTertiary])
+                else -> {
+                    val tokens = stringResource(
+                        Res.string.rooms_status_tokens,
+                        compactCount(usage.inputTokens),
+                        compactCount(usage.outputTokens),
+                        compactCount(usage.cacheReadTokens),
+                    )
+                    val cost = usage.costUsd?.let { amount ->
+                        if (usage.costIsEstimate) stringResource(Res.string.rooms_status_cost_estimate, usd(amount)) else usd(amount)
+                    }
+                    Text(listOfNotNull(tokens, cost).joinToString(" · "), style = quiet, color = Theme[colors][textSecondary])
+                    row.contextEstimate?.let { context ->
+                        Text(stringResource(Res.string.rooms_status_context, compactCount(context)), style = quiet, color = Theme[colors][textSecondary])
+                    }
+                }
+            }
+            row.lastTurn?.takeIf { it.failed }?.let { last ->
+                Text(
+                    stringResource(Res.string.rooms_status_last_failed, last.error ?: stringResource(Res.string.rooms_note_unknown_error)),
+                    style = quiet,
+                    color = Theme[colors][warning],
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }
