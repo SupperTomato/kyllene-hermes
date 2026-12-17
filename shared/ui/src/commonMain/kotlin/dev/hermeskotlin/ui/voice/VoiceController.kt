@@ -12,6 +12,7 @@ import dev.hermeskotlin.core.network.errorMessage
 import dev.hermeskotlin.core.phone.CallReason
 import dev.hermeskotlin.core.phone.liveOpener
 import dev.hermeskotlin.core.phone.spokenOpener
+import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.settings.DictationEngine
 import dev.hermeskotlin.core.voice.AudioApi
 import dev.hermeskotlin.core.voice.BargeIn
@@ -45,6 +46,12 @@ import dev.hermeskotlin.core.voice.readAloudText
 import dev.hermeskotlin.core.voice.speakableText
 import dev.hermeskotlin.core.voice.speechChunks
 import dev.hermeskotlin.core.voice.speakableSoFar
+import dev.hermeskotlin.core.voice.HeardAudio
+import dev.hermeskotlin.core.voice.LIVE_SAMPLE_RATE
+import dev.hermeskotlin.core.voice.LiveTranscriptPurpose
+import dev.hermeskotlin.core.voice.LiveTranscriptions
+import dev.hermeskotlin.core.voice.TurnEndpoint
+import dev.hermeskotlin.core.voice.dictationLanguageFor
 import dev.hermeskotlin.ui.resources.*
 import kotlin.concurrent.Volatile
 import org.jetbrains.compose.resources.getString
@@ -161,6 +168,8 @@ class VoiceController(
     private val deviceLock: DeviceLock = DeviceLock.None,
     /** Holds Read aloud up while Herald is out of sight; without it, leaving the app stops the reading. */
     private val readAloudKeepAlive: ReadAloudKeepAlive? = null,
+    /** How this device listens: the gateway's live words and the listening settings ([VoiceListening]). */
+    private val listening: VoiceListening = VoiceListening.fromApp(),
     /** Live call transcripts kept on the device, and given to the session's next call (LiveTranscripts). */
     private val liveTranscripts: LiveTranscripts? = null,
     /** The monotonic clock live calls measure silence on; tests give theirs. */
@@ -178,6 +187,13 @@ class VoiceController(
     val reading: StateFlow<ReadAloudState> = _reading.asStateFlow()
 
     private var chatJob: Job? = null
+    /** The gateway of the chat running, for a typed message to tell whether it's this chat's ([onTyped]). */
+    private var chatGateway: GatewayUrl? = null
+    /** The chat was ended by a typed message ([onTyped]), which its panel says. */
+    private var endedByTyping = false
+    /** The reading in progress was started by [SpokenReplies], not pressed: a typed message stops it. */
+    private var automaticReading = false
+    private var readingGateway: GatewayUrl? = null
     private var stoppedByUser = false
     /** The chat was ended by one started on another screen ([VoiceChats.endOthers]), which its panel says. */
     private var endedElsewhere = false
@@ -190,6 +206,27 @@ class VoiceController(
             stopReading()
         }
         scope.coroutineContext[Job]?.invokeOnCompletion { quiet() }
+        // A typed message quiets automatic speech, and ends a voice chat where Settings says so.
+        val typed = TypedInputs.listen(::onTyped)
+        scope.coroutineContext[Job]?.invokeOnCompletion { typed() }
+    }
+
+    /**
+     * A message was typed and sent in [gateway] (null: not known), here or elsewhere in the app. What's being read
+     * aloud automatically stops, Read aloud pressed by hand doesn't; a chained chat's voice stops where it is, as Skip
+     * does, and the chat goes on listening, unless Settings › Voice has typing end it, which a live call always needs
+     * to fall quiet.
+     */
+    private fun onTyped(gateway: GatewayUrl?) {
+        if (automaticReading && (gateway == null || gateway == readingGateway)) stopReading()
+        if (chatJob?.isActive != true || gateway != null && chatGateway != null && gateway != chatGateway) return
+        // A live call can't be quieted a turn at a time: typing hangs it up, and its panel says why.
+        if (listening.prefs.listenTypingEndsCall || _chat.value.live) {
+            endedByTyping = true
+            stopChat()
+        } else {
+            skipSpeech()
+        }
     }
     private var speechJob: Job? = null
     /** The gateway whose speech socket couldn't open in this chat; its replies are read out once they're done. */
@@ -241,8 +278,8 @@ class VoiceController(
     private var voiced = ""
     /** The chained chat's barge-in settings, read once per chat; null outside one. */
     private var bargeIn: Deferred<BargeInSettings>? = null
-    /** The microphone wouldn't listen over the voice in this chat; it isn't asked again. */
-    private var cantListenOver = false
+    /** This turn's listen over the voice wouldn't open the microphone; the next turn asks it again. */
+    private var micRefusedOver = false
     /** The last hold was one nobody talked through, the voice's own echo or a knock ([heardOver]). */
     private var echoHeld = false
     /**
@@ -250,6 +287,11 @@ class VoiceController(
      * reply that moves from the speech socket to being read out doesn't start over.
      */
     private var echoHolds = 0
+
+    /** The phone's own recognizer listening in the voice chat now ([hearOnDevice]), for Send now. */
+    @Volatile private var chatRecognizer: DeviceDictation? = null
+    /** No recognizer on the phone could start in this chat: it listens with the recording from here. */
+    private var chatRecognizerFailed = false
 
     /** The chained chat running, whose microphone Mute holds shut; null outside one. */
     private var chained: Job? = null
@@ -278,10 +320,13 @@ class VoiceController(
         stoppedByUser = false
         endedElsewhere = false
         endNotice = null
+        endedByTyping = false
+        chatGateway = gateway
         roomFloor = 0f
         noSpeechStream = null
         // A new chat listens over its replies afresh, even one that starts by answering a question already asked.
         echoHolds = 0
+        chatRecognizerFailed = false
         away = false
         var windingDown = emptyList<Job>()
         val job = scope.launch(start = CoroutineStart.LAZY) {
@@ -320,7 +365,11 @@ class VoiceController(
                 // another screen says so. A newer chat keeps its own.
                 // Looked up past the cancel that ended it, before it's known whose panel this is. Without the catalogue
                 // (Android host tests have no resources) it ends as if hung up, as before.
-                val why = if (endedElsewhere) withContext(NonCancellable) { runCatching { getString(Res.string.voice_error_ended_elsewhere) }.getOrNull() } else null
+                val why = when {
+                    endedElsewhere -> withContext(NonCancellable) { runCatching { getString(Res.string.voice_error_ended_elsewhere) }.getOrNull() }
+                    endedByTyping -> withContext(NonCancellable) { runCatching { getString(Res.string.listen_ended_typed) }.getOrNull() }
+                    else -> null
+                }
                 if (chatJob == null || chatJob === coroutineContext.job) {
                     _chat.update { VoiceChatState(error = why ?: it.error.takeUnless { stoppedByUser } ?: endNotice) }
                 }
@@ -370,11 +419,14 @@ class VoiceController(
         // talk-over on, so it gets call audio.
         val closeAudio: () -> Unit = if (settings.await().enabled) player.chainedChatAudio() else ({})
         chainedAudio = closeAudio
+        // Music or a podcast stays paused from the first listen to the end, not only while the microphone is open.
+        val focus = recorder.holdAudioFocus()
         appScope.launch { audio.ttsLease(gateway, active = true, profile) }
         // The first listen needs speech-to-text: a local model loads now rather than inside its timeout.
         appScope.launch { runCatching { audio.sttLease(gateway, profile) } }
         bargeIn = settings
-        cantListenOver = false
+        micRefusedOver = false
+        ListeningMeters.started(this)
         val running = coroutineContext.job
         chained = running
         // Not a live call after all: it's this chat, and Mute is offered from here.
@@ -410,11 +462,13 @@ class VoiceController(
             }
         } finally {
             bargeIn = null
+            ListeningMeters.ended(this)
             // A newer chat may have started while this one wound down; it keeps its own.
             if (chained === running) chained = null
             appScope.launch { audio.ttsLease(gateway, active = false, profile) }
             if (chainedAudio === closeAudio) chainedAudio = null
             closeAudio()
+            focus()
         }
         settings.cancel()
     }
@@ -593,7 +647,8 @@ class VoiceController(
     fun sendNow() {
         // As the button shows: once it has heard you, so the recording is under way and has something to send.
         if (!canSendNow(_chat.value) || chatJob?.isActive != true) return
-        recorder.finish()
+        // The phone's own recognizer, where the chat listens with it ([VoiceListening]), or the recording.
+        chatRecognizer?.finish() ?: recorder.finish()
     }
 
     fun dismissChatError() = _chat.update { it.copy(error = null) }
@@ -611,6 +666,9 @@ class VoiceController(
     ): Turn {
         // Each turn listens over its reply afresh, a turn that starts on a question already asked included.
         echoHolds = 0
+        // The microphone that wouldn't open last turn is asked again: a single failure costs its own turn, never the
+        // rest of the chat.
+        micRefusedOver = false
         // Hermes already waits on an answer (the chat opened from a call for one): that comes first, then the rest of
         // its turn, whose reply follows the last prompt.
         if (cutIn == null && session.state.value.inputRequests.any(VoiceAnswers::canAsk)) {
@@ -636,7 +694,12 @@ class VoiceController(
             val sent = try {
                 // What was said over a reply replaces it: a turn still running stops first.
                 val photos = voicePhotos.take()
-                val went = if (cutIn != null) session.stopAndSubmit(transcript, photos).outcome == SendOutcome.Sent else session.send(transcript, photos)
+                // Said aloud, so it runs on the profile's voice chat model (`voice_turn`).
+                val went = if (cutIn != null) {
+                    session.stopAndSubmit(transcript, photos, voiceTurn = true).outcome == SendOutcome.Sent
+                } else {
+                    session.submit(transcript, photos, voiceTurn = true) == SendOutcome.Sent
+                }
                 // Not sent: the photos go back to the tray for the next try.
                 if (!went) voicePhotos.restore(photos)
                 went
@@ -716,7 +779,7 @@ class VoiceController(
                     false
                 }
                 tripped.onAwait { true }
-                // A microphone that couldn't listen over the voice won't on the next try either.
+                // The microphone wouldn't open over the voice: this turn is heard without barge-in.
                 over.onAwait { heard -> heard != null }
             }
             // Null when it was its own voice, or a knock: the voice went on where it held; listen again.
@@ -739,11 +802,14 @@ class VoiceController(
      */
     private suspend fun listenOver(activity: VoiceActivity, tripped: CompletableDeferred<Unit>): Recording? {
         val settings = bargeIn?.await() ?: return null
-        if (!settings.enabled || cantListenOver) return null
+        // This phone's own say, beside the profile's: Settings › Voice, or the voice chat's sliders.
+        if (!settings.enabled || !listening.prefs.listenCutIn || micRefusedOver) return null
         while (true) {
             // Muted: the microphone stays shut over the reply too, and listens again once unmuted.
             _chat.first { !it.muted }
-            val detector = BargeIn(settings, activity.silenceMs, roomFloor)
+            // What the user's own speech sounds like on this phone, so the bar stops where they can still clear it; and
+            // this phone's noise line, which talking has to reach.
+            val detector = BargeIn(settings.copy(gate = listening.prefs.listenNoiseLine), activity.silenceMs, roomFloor, recorder.speechLevel)
             var cut = false
             val heard = try {
                 unlessMuted({ cut = true; null }) {
@@ -754,6 +820,13 @@ class VoiceController(
                         onListening = { _chat.update { it.copy(bargeIn = true) } },
                         onTrip = { tripped.complete(Unit) },
                         onLevel = { level -> _chat.update { if (it.phase == VoicePhase.Listening) it.copy(level = level) else it } },
+                        // On the recorder's thread, before the frame goes to the detector: the line as the sliders
+                        // set it now (cutting in turned off mid-reply holds it out of reach), and the meter.
+                        onMeter = { level ->
+                            val prefs = listening.prefs
+                            detector.gate = if (prefs.listenCutIn) prefs.listenNoiseLine else Float.MAX_VALUE
+                            ListeningMeters.frame(this, level, detector.trigger(playing.value).takeIf { prefs.listenCutIn }, quiet = !playing.value && !detector.tripped && !_chat.value.muted)
+                        },
                     )
                 }
             } catch (e: CancellationException) {
@@ -761,6 +834,7 @@ class VoiceController(
             } catch (_: Exception) {
                 null
             } finally {
+                ListeningMeters.frame(this, 0f, null, quiet = false)
                 if (detector.roomFloor > 0f) roomFloor = detector.roomFloor
                 // Not offered once the microphone is closed again, as while a question is asked aloud.
                 _chat.update { it.copy(bargeIn = false) }
@@ -770,9 +844,9 @@ class VoiceController(
                 if (tripped.isCompleted) return null
                 continue
             }
-            // The microphone wouldn't listen over the voice: the reply goes on as without barge-in, and doesn't offer
-            // it, this turn or the next.
-            if (heard == null) cantListenOver = true
+            // The microphone wouldn't listen over the voice: this reply goes on as without barge-in, and doesn't offer
+            // it. Only until the next turn, which asks again.
+            if (heard == null) micRefusedOver = true
             return heard
         }
     }
@@ -928,37 +1002,153 @@ class VoiceController(
             _chat.update { it.copy(phase = VoicePhase.Listening, level = 0f, hearing = false) }
             // Muted: the microphone stays shut until it's unmuted, between turns and for a question asked aloud alike.
             _chat.first { !it.muted }
-            val recording = try {
-                unlessMuted({ null }) {
-                    recorder.record(
-                        activity,
-                        onLevel = { level -> _chat.update { it.copy(level = level) } },
-                        onSpeech = { _chat.update { it.copy(hearing = true) } },
-                    )
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                _chat.update { it.copy(error = e.message ?: getString(Res.string.voice_error_microphone)) }
-                return Heard.Broken
-            }
             // Cut off by Mute: the sentence is dropped, and it listens afresh once unmuted.
-            if (recording == null) continue
-            if (!recording.heardSpeech) return Heard.Silence
-            _chat.update { it.copy(phase = VoicePhase.Transcribing, level = 0f, hearing = false) }
-            val transcript = when (val result = audio.transcribe(gateway, recording.bytes, recording.mimeType, profile)) {
-                is ApiResult.Success -> result.value
-                else -> {
-                    _chat.update { it.copy(error = result.errorMessage ?: getString(Res.string.voice_error_transcribe)) }
-                    return Heard.Unclear
-                }
-            }
-            // Muted while it was written down: dropped too, since nothing has gone yet.
-            if (_chat.value.muted) continue
-            // From here, an error on show is this turn's own.
-            _chat.update { it.copy(error = null) }
-            return if (transcript.isBlank()) Heard.Silence else Heard.Words(transcript)
+            return listenOnce(gateway, profile, activity) ?: continue
         }
+    }
+
+    /**
+     * One listen, as [hear] takes it; null when Mute cut it off, or muted it while it was written down.
+     *
+     * Where the gateway can, what's said is written down while it's said ([VoiceListening.transcriptions]): the socket
+     * opens at the first word, with the second before it, so a listen nobody speaks in costs nothing; the words show
+     * as the caption as they come, and the pause that sends the turn follows them ([TurnEndpoint]). Where it can't, or
+     * that fails, the recording goes up whole once it's done, as before.
+     */
+    private suspend fun listenOnce(gateway: GatewayUrl, profile: String?, activity: VoiceActivity): Heard? = coroutineScope {
+        val prefs = listening.prefs
+        chatRecognizerFor(prefs)?.let { device ->
+            // Null for Mute; or, where no recognizer could start, the recording takes this listen and the rest.
+            return@coroutineScope hearOnDevice(device, prefs) ?: if (chatRecognizerFailed) listenOnce(gateway, profile, activity) else null
+        }
+        val transcriptions = listening.transcriptions?.takeIf { prefs.listenLiveWords }
+        val endpoint = if (transcriptions != null && prefs.listenSmartPause) TurnEndpoint() else null
+        val heard = HeardAudio(LIVE_PRE_ROLL_BYTES)
+        var live: Deferred<String?>? = null
+        val open = OpenFlag()
+        val recording = try {
+            unlessMuted({ null }) {
+                recorder.recordLive(
+                    activity.copy(endpoint = endpoint),
+                    onLevel = { level -> _chat.update { it.copy(level = level) } },
+                    onSpeech = {
+                        _chat.update { it.copy(hearing = true) }
+                        if (transcriptions != null && live == null) {
+                            heard.start()
+                            live = async {
+                                writeDown(
+                                    transcriptions, gateway, profile, LiveTranscriptPurpose.Conversation, heard,
+                                    onPartial = { words ->
+                                        endpoint?.heard(words)
+                                        _chat.update {
+                                            if (it.phase == VoicePhase.Listening || it.phase == VoicePhase.Transcribing) it.copy(caption = words, captionIsVoice = false) else it
+                                        }
+                                    },
+                                    // The gateway heard the speaker finish: the recording ends there, noise or not.
+                                    onEnd = { if (open.on) recorder.finish() },
+                                )
+                            }
+                        }
+                    },
+                    onAudio = heard::add,
+                )
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            live?.cancel()
+            _chat.update { it.copy(error = e.message ?: getString(Res.string.voice_error_microphone)) }
+            return@coroutineScope Heard.Broken
+        } finally {
+            open.on = false
+            heard.end()
+        }
+        if (recording == null) {
+            live?.cancel()
+            return@coroutineScope null
+        }
+        if (!recording.heardSpeech) {
+            live?.cancel()
+            return@coroutineScope Heard.Silence
+        }
+        _chat.update { it.copy(phase = VoicePhase.Transcribing, level = 0f, hearing = false) }
+        val transcript = live?.await() ?: when (val result = audio.transcribe(gateway, recording.bytes, recording.mimeType, profile)) {
+            is ApiResult.Success -> result.value
+            else -> {
+                _chat.update { it.copy(error = result.errorMessage ?: getString(Res.string.voice_error_transcribe)) }
+                return@coroutineScope Heard.Unclear
+            }
+        }
+        // Muted while it was written down: dropped too, since nothing has gone yet.
+        if (_chat.value.muted) return@coroutineScope null
+        // From here, an error on show is this turn's own.
+        _chat.update { it.copy(error = null) }
+        if (transcript.isBlank()) Heard.Silence else Heard.Words(transcript)
+    }
+
+    /**
+     * Writes down what [heard] hears while it's said: the words once the listen is over, or null where the gateway
+     * couldn't (no socket, no live speech-to-text, only display words, a provider error), so the recording goes up
+     * whole instead. [onPartial] gets the words so far meanwhile.
+     */
+    private suspend fun writeDown(
+        transcriptions: LiveTranscriptions,
+        gateway: GatewayUrl,
+        profile: String?,
+        purpose: LiveTranscriptPurpose,
+        heard: HeardAudio,
+        onPartial: (String) -> Unit,
+        onEnd: () -> Unit = {},
+    ): String? {
+        val stream = transcriptions.open(gateway, profile, LIVE_SAMPLE_RATE, purpose, onPartial, onEnd) ?: return null
+        try {
+            for (pcm in heard.out) stream.send(pcm)
+            return stream.finish()
+        } finally {
+            withContext(NonCancellable) { runCatching { stream.close() } }
+        }
+    }
+
+    /**
+     * The phone's own recognizer, where the voice chat is set to listen with it and it can; null for the recording
+     * and the gateway. One that couldn't start isn't asked again in this chat.
+     */
+    private fun chatRecognizerFor(prefs: AppSettings): DeviceDictation? =
+        deviceDictation?.takeIf { prefs.listenVoiceChatOnDevice && !chatRecognizerFailed && it.available() }
+
+    /**
+     * A listen with the phone's own recognizer, in the dictation language: the words show as they come, and it ends
+     * when the speaker stops. Null when Mute cut it off, or when no recognizer could start, which leaves the rest of
+     * the chat to the recording ([chatRecognizerFailed]).
+     */
+    private suspend fun hearOnDevice(device: DeviceDictation, prefs: AppSettings): Heard? {
+        chatRecognizer = device
+        val text = try {
+            unlessMuted({ null }) {
+                device.listen(
+                    language = dictationLanguageFor(prefs.dictationLanguage)?.tag,
+                    onPartial = { words ->
+                        _chat.update {
+                            if (it.phase == VoicePhase.Listening) it.copy(hearing = words.isNotBlank() || it.hearing, caption = words, captionIsVoice = false) else it
+                        }
+                    },
+                    onLevel = { level -> _chat.update { it.copy(level = level) } },
+                )
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: DeviceDictationUnavailable) {
+            chatRecognizerFailed = true
+            return null
+        } catch (e: Exception) {
+            _chat.update { it.copy(error = e.message ?: getString(Res.string.voice_error_transcribe)) }
+            return Heard.Unclear
+        } finally {
+            chatRecognizer = null
+        }
+        if (text == null || _chat.value.muted) return null
+        _chat.update { it.copy(error = null, level = 0f, hearing = false) }
+        return if (text.isBlank()) Heard.Silence else Heard.Words(text.trim())
     }
 
     /**
@@ -1278,12 +1468,15 @@ class VoiceController(
      * without its code, links, pictures and files. A reply already being read stops first. Not while a voice chat
      * or dictation runs: they have the speaker and the microphone.
      */
-    fun readAloud(key: String, reply: String, gateway: GatewayUrl, profile: String?) {
+    fun readAloud(key: String, reply: String, gateway: GatewayUrl, profile: String?, automatic: Boolean = false) {
         // A chat on another screen listens too: its open microphone would take the reading for the person talking.
         if (chatJob?.isActive == true || dictationJob?.isActive == true || VoiceChats.on) return
         stopReading()
         val text = readAloudText(reply)
         if (text.isEmpty()) return
+        // Started by a dictated message's reply arriving ([SpokenReplies]): a typed message stops it.
+        automaticReading = automatic
+        readingGateway = gateway
         // Another screen's or window's reading stops: the player and its Pause are one for all, and so is the hold.
         Readings.current?.takeIf { it !== this }?.stopReading()
         Readings.current = this
@@ -1310,6 +1503,7 @@ class VoiceController(
                 // Stopped, or another reply started: that one keeps its own state.
                 if (readingJob === coroutineContext.job) {
                     readingJob = null
+                    automaticReading = false
                     letGoOfPause()
                     releaseReading()
                     _reading.value = ReadAloudState(error = error)
@@ -1322,6 +1516,7 @@ class VoiceController(
 
     /** Stops the reply being read aloud, and clears why the last one couldn't be. */
     fun stopReading() {
+        automaticReading = false
         readingJob?.cancel()
         readingJob = null
         letGoOfPause()
@@ -1422,20 +1617,45 @@ class VoiceController(
                 }
                 // The gateway writes it down: a local speech-to-text model loads while this records.
                 appScope.launch { runCatching { audio.sttLease(gateway, profile) } }
+                // Written down live where the gateway can: the words so far show in the composer as they're said, and
+                // the text is ready moments after the end. Otherwise the recording goes up whole, as before.
+                val transcriptions = listening.transcriptions?.takeIf { listening.prefs.listenLiveWords }
+                val heard = HeardAudio(LIVE_PRE_ROLL_BYTES)
+                var live: Deferred<String?>? = null
                 // Pauses to think are fine here; a long quiet spell still ends it.
-                val recording = recorder.record(
-                    VoiceActivity(silenceMs = DICTATION_SILENCE_MS, idleMs = DICTATION_IDLE_MS, maxMs = DICTATION_MAX_MS),
-                    onLevel = { level ->
-                        // A recorder forgets a Finish that came while it started, so it's passed on once it listens.
-                        if (dictationFinished) recorder.finish()
-                        _dictation.update { it.copy(level = level) }
-                    },
-                )
+                val recording = try {
+                    recorder.recordLive(
+                        VoiceActivity(silenceMs = DICTATION_SILENCE_MS, idleMs = DICTATION_IDLE_MS, maxMs = DICTATION_MAX_MS),
+                        onLevel = { level ->
+                            // A recorder forgets a Finish that came while it started, so it's passed on once it listens.
+                            if (dictationFinished) recorder.finish()
+                            _dictation.update { it.copy(level = level) }
+                        },
+                        onSpeech = {
+                            if (transcriptions != null && live == null) {
+                                heard.start()
+                                live = async { writeDown(transcriptions, gateway, profile, LiveTranscriptPurpose.Dictation, heard, onPartial) }
+                            }
+                        },
+                        onAudio = heard::add,
+                    )
+                } catch (e: Throwable) {
+                    live?.cancel()
+                    throw e
+                } finally {
+                    heard.end()
+                }
                 if (!recording.heardSpeech) {
+                    live?.cancel()
                     _dictation.value = DictationState(error = getString(Res.string.voice_error_nothing_heard))
                     return@launch
                 }
                 _dictation.value = DictationState(transcribing = true)
+                live?.await()?.let { words ->
+                    _dictation.value = DictationState(error = if (words.isBlank()) getString(Res.string.voice_error_nothing_heard) else null)
+                    if (words.isNotBlank()) onText(words)
+                    return@launch
+                }
                 when (val result = audio.transcribe(gateway, recording.bytes, recording.mimeType, profile)) {
                     is ApiResult.Success -> {
                         _dictation.value = DictationState(error = if (result.value.isBlank()) getString(Res.string.voice_error_nothing_heard) else null)
@@ -1488,6 +1708,8 @@ class VoiceController(
         const val LOCK_CHECK_MS = 1_000L
         const val RETRY_PAUSE_MS = 1_000L
         const val TURN_START_MS = 15_000L
+        /** What a live transcript gets of the moment before the first word was heard: a second of it. */
+        const val LIVE_PRE_ROLL_BYTES = LIVE_SAMPLE_RATE * 2
         const val DICTATION_SILENCE_MS = 3_000L
         const val DICTATION_IDLE_MS = 15_000L
         const val DICTATION_MAX_MS = 120_000L
@@ -1551,6 +1773,11 @@ internal object VoiceChats {
         quieting.value.filter { it.owner !== owner }.forEach { it.quiet() }
         return now.map { it.job }
     }
+}
+
+/** Whether a listen's recording is still going, read on the socket's thread. */
+private class OpenFlag {
+    @Volatile var on = true
 }
 
 /** Whether a reply was voiced as it was written. */

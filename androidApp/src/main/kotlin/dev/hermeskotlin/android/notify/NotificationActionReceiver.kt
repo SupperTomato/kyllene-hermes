@@ -55,6 +55,8 @@ class NotificationActionReceiver : BroadcastReceiver(), KoinComponent {
     private suspend fun handle(intent: Intent) {
         val session = host.session.value
         val text = RemoteInput.getResultsFromIntent(intent)?.getCharSequence(KEY_TEXT)?.toString()?.trim()
+        // A reply typed into a notification: the voice falls quiet rather than talking over it (TypedInputs).
+        if (!text.isNullOrEmpty()) withContext(Dispatchers.Main) { dev.hermeskotlin.ui.voice.TypedInputs.sent(null) }
         when (intent.action) {
             ACTION_DISCONNECT -> {
                 // Notifications anywhere is what keeps the quiet notification up between turns.

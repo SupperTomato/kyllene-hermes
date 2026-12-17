@@ -79,6 +79,10 @@ import dev.hermeskotlin.core.voice.VoiceRecorder
 import dev.hermeskotlin.core.voice.DeviceDictation
 import dev.hermeskotlin.core.voice.DeviceLock
 import dev.hermeskotlin.core.voice.dictationLanguageFor
+import dev.hermeskotlin.ui.voice.SpokenReplies
+import dev.hermeskotlin.ui.voice.DictationTidy
+import dev.hermeskotlin.ui.voice.VoiceDraftController
+import dev.hermeskotlin.ui.voice.TypedInputs
 import dev.hermeskotlin.ui.voice.VoiceController
 import dev.hermeskotlin.ui.voice.liveCallExtras
 import kotlinx.coroutines.CoroutineStart
@@ -296,6 +300,9 @@ class ChatViewModel(
         readAloudKeepAlive = readAloudKeepAlive,
         liveTranscripts = liveTranscripts,
     )
+
+    /** Replies to dictated messages read aloud, and typed ones quieting the voice (Settings › Voice). */
+    internal val spokenReplies = SpokenReplies(voice, viewModelScope)
 
     /** The profile's pet and its gallery. */
     val pets = PetController(petApi, viewModelScope)
@@ -914,8 +921,13 @@ class ChatViewModel(
             // Cancelled (another chat, the app went away): the half-said words go, what was typed stays.
             onCancelled = { if (shown != typed && composer.text.toString() == shown) composer.setTextAndPlaceCursorAtEnd(typed) },
         ) { text ->
+            // Said alone, a voice command does it instead of being written down (Settings › Voice).
+            if (runDictationCommand(text) { if (composer.text.toString() == shown) composer.setTextAndPlaceCursorAtEnd(typed) }) return@startDictation
+            spokenReplies.dictated(text)
             val current = composer.text.toString()
             composer.setTextAndPlaceCursorAtEnd(withSpoken(if (current == shown) typed else current, text))
+            // One tap can have the model tidy it before it's sent (DictationTidy).
+            tidy.offer()
         }
     }
 
@@ -1219,6 +1231,7 @@ class ChatViewModel(
         // One tap asks right away, unless it would sweep up a message being put together.
         if (idle && _comments.value.isEmpty() && composer.text.isBlank() && _attachments.value.isEmpty()) {
             val comment = newComment(++lastCommentId, source, anchor, note = EXPLAIN_NOTE)
+            TypedInputs.sent(chat.gateway)
             viewModelScope.launch {
                 if (chat.submit(formatReview(listOf(comment), ""), emptyList(), queue = false) == SendOutcome.NotSent) {
                     returnDraft(chat, "", comments = listOf(comment))
@@ -1563,6 +1576,7 @@ class ChatViewModel(
             text.trimEnd() == quote.prefix.trimEnd()
         ) return
         _editing.value?.let { key ->
+            TypedInputs.sent(chat.gateway)
             return if (_editingQueued.value) sendQueuedEdit(chat, key, text, comments) else sendEdit(chat, key, text, comments)
         }
         val command = SlashCommand.parse(text.trim()).takeIf { attachments.isEmpty() }
@@ -1581,6 +1595,9 @@ class ChatViewModel(
         _comments.value = emptyList()
         if (settings.settings.value?.hideKeyboardAfterSend == true) viewModelScope.launch { _requests.send(ChatRequest.HideKeyboard) }
         val outgoing = if (comments.isEmpty()) text else formatReview(comments, text)
+        // Dictated, its reply may be read aloud; typed, it quiets the voice (SpokenReplies).
+        spokenReplies.sending(chat, text, chat.gateway, chat.profile)
+        tidy.dismiss()
         val running = sendModeFor(state.value.running, mode, settings.settings.value?.runningSend, attachments.isNotEmpty())
         viewModelScope.launch {
             // The gateway out of reach: kept in the outbox to go once it's back (OfflineOutbox), not failed.
@@ -1638,6 +1655,7 @@ class ChatViewModel(
     override fun sendPrompt(text: String) {
         val chat = session.value ?: return
         if (text.isBlank()) return
+        TypedInputs.sent(chat.gateway)
         val running = sendModeFor(state.value.running, null, settings.settings.value?.runningSend, withAttachments = false)
         viewModelScope.launch {
             if (offlineOutbox?.offer(chat, text) == true) return@launch
@@ -1951,6 +1969,38 @@ class ChatViewModel(
     override fun skipSpeech() = voice.skipSpeech()
 
     override fun sendVoiceNow() = voice.sendNow()
+
+    override val voiceDraft: VoiceDraftController? = VoiceDraftController.fromApp(viewModelScope)
+
+    override val tidy: DictationTidy = DictationTidy.fromApp(composer, viewModelScope)
+
+    override fun tidyDictation() {
+        val chat = session.value ?: return
+        tidy.tidy(chat.gateway, chat.profile, state.value.runtimeSessionId)
+    }
+
+    /** The chat a voice message is kept for: its stored session, or the new chat on this gateway. */
+    private fun voiceDraftKey(): String? {
+        val chat = session.value ?: return null
+        return state.value.storedSessionId ?: "new:${chat.gateway}"
+    }
+
+    override fun openVoiceDraft() {
+        val key = voiceDraftKey() ?: return
+        voiceDraft?.open(key)
+    }
+
+    override fun sendVoiceDraft() {
+        val chat = session.value ?: return
+        voiceDraft?.writeDown(chat.gateway, chat.profile) { words ->
+            // Spoken, so its reply may be read aloud as a dictated message's is (SpokenReplies).
+            val typed = composer.text.toString()
+            val text = if (typed.isBlank()) words else "${typed.trimEnd()} $words"
+            spokenReplies.dictated(words)
+            composer.setTextAndPlaceCursorAtEnd(text)
+            send(null)
+        }
+    }
 
     override fun stopVoiceChat() = voice.stopChat()
 

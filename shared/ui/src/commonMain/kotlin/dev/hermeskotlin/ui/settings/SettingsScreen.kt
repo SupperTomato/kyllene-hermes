@@ -979,6 +979,7 @@ internal fun SettingsView(
                     }
                     Divider()
                     LiveCallSettings(settings, onUpdate, callControls = liveCallControlsAvailable(), watch = !isDesktop)
+                    VoiceListeningSettings(settings, onUpdate)
                 }
 
                 if (isDesktop) Section(stringResource(Res.string.settings_section_desktop)) {

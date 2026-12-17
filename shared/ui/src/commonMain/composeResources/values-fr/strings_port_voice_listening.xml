@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How the app listens: live words, end of turn, cutting in, dictation commands and voice message drafts (listen_). -->
+<resources>
+    <string name="listen_live_words">Mots en direct</string>
+    <string name="listen_live_words_detail">Le chat vocal et la dictée de la passerelle envoient ce que vous dites à sa reconnaissance vocale pendant que vous parlez : les mots s’affichent au fil de la parole. Une passerelle sans reconnaissance en direct reçoit l’enregistrement à la fin, comme avant.</string>
+    <string name="listen_smart_pause">Pause qui suit vos mots</string>
+    <string name="listen_smart_pause_detail">Avec les mots en direct, une phrase finie part après une pause plus courte, et une phrase en suspens (« et… », « euh ») attend plus longtemps.</string>
+    <string name="listen_cut_in">Interrompre en parlant</string>
+    <string name="listen_cut_in_detail">Parler par-dessus une réponse l’arrête, si le profil le permet aussi. En voiture, réglez une ligne de bruit depuis les curseurs du chat vocal.</string>
+    <string name="listen_cut_in_detail_line">Parler par-dessus une réponse l’arrête dès que c’est plus fort que la ligne de bruit réglée dans le chat vocal.</string>
+    <string name="listen_read_spoken">Lire les réponses aux messages dictés</string>
+    <string name="listen_read_spoken_detail">La réponse à un message dicté est lue à voix haute une fois terminée. Taper le message suivant l’arrête.</string>
+    <string name="listen_typing_ends">Taper met fin au chat vocal</string>
+    <string name="listen_typing_ends_detail">Envoyer un message tapé raccroche le chat vocal ou l’appel en direct en cours. Désactivé, taper ne fait que taire la lecture.</string>
+    <string name="listen_commands">Commandes vocales pendant la dictée</string>
+    <string name="listen_commands_detail">Dire seulement « envoyer », « effacer », « nouvelle discussion », « relire » ou « stop » l’exécute au lieu d’écrire les mots.</string>
+    <string name="listen_on_device">Chat vocal avec la reconnaissance du téléphone</string>
+    <string name="listen_on_device_detail">Le chat vocal transcrit ce que vous dites avec la reconnaissance vocale du téléphone, dans la langue de dictée, plutôt que celle de la passerelle. Parler par-dessus une réponse passe toujours par la passerelle.</string>
+    <string name="listen_tuning_show">Réglages d’écoute</string>
+    <string name="listen_tuning_hide">Masquer les réglages d’écoute</string>
+    <string name="listen_meter_title">Ce que le micro entend</string>
+    <string name="listen_meter_hint">Pour interrompre, la voix doit atteindre la ligne. Faites-la glisser juste au-dessus du bruit, ou réglez-la d’après le bruit entendu récemment.</string>
+    <string name="listen_noise_line_from_room">Régler d’après le bruit</string>
+    <string name="listen_noise_line_clear">Pas de ligne de bruit</string>
+    <string name="listen_noise_line_waiting">Écoute de la pièce…</string>
+    <string name="listen_noise_line">Ligne de bruit</string>
+    <string name="listen_ended_typed">Le chat vocal s’est terminé : vous avez envoyé un message tapé.</string>
+    <string name="listen_tidy">Mettre au propre</string>
+    <string name="listen_tidy_working">Mise au propre…</string>
+    <string name="listen_tidy_undo">Annuler la mise au propre</string>
+    <string name="listen_tidy_failed">Impossible de mettre le brouillon au propre.</string>
+    <string name="listen_draft_record">Enregistrer un message vocal</string>
+    <string name="listen_draft_title">Message vocal</string>
+    <string name="listen_draft_parts">%1$d parties · %2$s</string>
+    <string name="listen_draft_recording">Enregistrement · %1$s</string>
+    <string name="listen_draft_pause">Pause</string>
+    <string name="listen_draft_continue">Enregistrer la suite</string>
+    <string name="listen_draft_play">Réécouter</string>
+    <string name="listen_draft_stop">Arrêter la lecture</string>
+    <string name="listen_draft_done">Transcrire</string>
+    <string name="listen_draft_discard">Supprimer</string>
+    <string name="listen_draft_writing">Transcription…</string>
+    <string name="listen_draft_failed">Impossible de transcrire le message vocal. Il est conservé : réessayez.</string>
+</resources>

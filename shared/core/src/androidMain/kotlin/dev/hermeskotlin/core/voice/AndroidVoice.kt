@@ -15,6 +15,7 @@ import android.media.audiofx.AcousticEchoCanceler
 import android.media.audiofx.AudioEffect
 import android.media.audiofx.NoiseSuppressor
 import android.os.Build
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancelAndJoin
@@ -45,12 +46,36 @@ class AndroidVoiceRecorder(
     private val noAudioMs: Long = NO_AUDIO_MS,
     /** Whether a chained chat holds call routing, which changes the microphone [record] opens. */
     private val route: ChatAudioRoute? = null,
+    /** For the audio focus the microphone holds while it's open ([MicAudioFocus]); none without it. */
+    private val context: Context? = null,
 ) : VoiceRecorder {
 
     @Volatile private var finishRequested = false
 
+    /** What the user's own voice sounds like on this phone, for the levels barge-in works in ([MicLevel]). */
+    private val levels = MicLevel()
+
+    override val speechLevel: Float get() = levels.speechLevel
+
+    /**
+     * What the phone gave the last barge-in microphone it opened: whether echo cancelling and noise suppression were
+     * offered and switched on. Null until one has listened; logged under [EFFECTS_TAG].
+     */
+    @Volatile var lastEffects: VoiceEffects? = null
+        private set
+
+    override fun holdAudioFocus(): () -> Unit = MicAudioFocus.take(context)
+
+    override suspend fun record(activity: VoiceActivity, onLevel: (Float) -> Unit, onSpeech: () -> Unit): Recording =
+        recordLive(activity, onLevel, onSpeech) {}
+
     @SuppressLint("MissingPermission") // The UI asks for RECORD_AUDIO before starting.
-    override suspend fun record(activity: VoiceActivity, onLevel: (Float) -> Unit, onSpeech: () -> Unit): Recording = withContext(Dispatchers.IO) {
+    override suspend fun recordLive(
+        activity: VoiceActivity,
+        onLevel: (Float) -> Unit,
+        onSpeech: () -> Unit,
+        onAudio: (ByteArray) -> Unit,
+    ): Recording = withContext(Dispatchers.IO) {
         finishRequested = false
         // Under a chained chat's call routing, a speech-recognition stream can be given another microphone (the back
         // one on Samsung's speakerphone route) that hears next to nothing until the idle wait ends it (#408). The call
@@ -75,7 +100,11 @@ class AndroidVoiceRecorder(
         val frame = ShortArray(FRAME_SAMPLES)
         val bytes = ByteBuffer.allocate(FRAME_SAMPLES * 2).order(ByteOrder.LITTLE_ENDIAN)
         val endOfSpeech = EndOfSpeech(activity)
+        // The spectrum of each frame, so music, a TV or a fan's hiss don't pass for someone talking.
+        val features = VoiceFrameFeatures(SAMPLE_RATE)
         var elapsed = 0L
+        // Whatever was playing pauses while the microphone is open, and goes on once it's closed.
+        val focus = MicAudioFocus.take(context)
         try {
             // Inside the try, so the recorder is let go whatever they do; one that won't switch on is done without.
             if (callAudio && AcousticEchoCanceler.isAvailable()) runCatching { AcousticEchoCanceler.create(record.audioSessionId) }.getOrNull()?.let(effects::add)
@@ -93,12 +122,17 @@ class AndroidVoiceRecorder(
                     sum += sample.toDouble() * sample
                 }
                 pcm.write(bytes.array())
+                // A copy: the frame's buffer is filled again with the next one.
+                onAudio(bytes.array().copyOf())
                 elapsed += FRAME_MS
                 // Desktop measures 8-bit samples (±128) against 42; 16-bit samples are 256 times larger.
-                val level = min(1.0, sqrt(sum / frame.size) / 256.0 / 42.0).toFloat()
+                val rms = sqrt(sum / frame.size).toFloat()
+                val level = min(1.0, rms / 256.0 / 42.0).toFloat()
                 onLevel(level)
                 val heardBefore = endOfSpeech.heardSpeech
-                val done = endOfSpeech.onFrame(level, elapsed)
+                val done = endOfSpeech.onFrame(features.of(frame, frame.size, level), elapsed)
+                // What the user's own voice sounds like here, where barge-in's levels are measured from.
+                if (endOfSpeech.speaking) levels.heard(rms)
                 if (endOfSpeech.heardSpeech && !heardBefore) onSpeech()
                 if (done) break
             }
@@ -106,6 +140,7 @@ class AndroidVoiceRecorder(
             runCatching { record.stop() }
             effects.forEach { runCatching { it.release() } }
             record.release()
+            focus()
             onLevel(0f)
         }
         Recording(wav(pcm.toByteArray()), "audio/wav", endOfSpeech.heardSpeech || finishRequested && pcm.size() > SAMPLE_RATE / 2)
@@ -127,6 +162,7 @@ class AndroidVoiceRecorder(
         onTrip: () -> Unit,
         onLevel: (Float) -> Unit,
         onListening: () -> Unit,
+        onMeter: (Float) -> Unit,
     ): Recording? =
         withContext(Dispatchers.IO) {
             finishRequested = false
@@ -155,11 +191,26 @@ class AndroidVoiceRecorder(
             val pcm = ByteArrayOutputStream()
             var elapsed = 0L
             var tripped = false
+            /** The loudest since the trip, as RMS: if they went on talking, it's what their voice sounds like. */
+            var peakRms = 0f
+            val focus = MicAudioFocus.take(context)
             try {
                 // Inside the try, so the recorder is let go whatever they do; one that won't switch on is done without.
-                if (AcousticEchoCanceler.isAvailable()) runCatching { AcousticEchoCanceler.create(record.audioSessionId) }.getOrNull()?.let(effects::add)
-                if (NoiseSuppressor.isAvailable()) runCatching { NoiseSuppressor.create(record.audioSessionId) }.getOrNull()?.let(effects::add)
+                val echoOffered = AcousticEchoCanceler.isAvailable()
+                val echo = if (echoOffered) runCatching { AcousticEchoCanceler.create(record.audioSessionId) }.getOrNull() else null
+                echo?.let(effects::add)
+                val suppressOffered = NoiseSuppressor.isAvailable()
+                val suppress = if (suppressOffered) runCatching { NoiseSuppressor.create(record.audioSessionId) }.getOrNull() else null
+                suppress?.let(effects::add)
                 effects.forEach { runCatching { it.enabled = true } }
+                // Best-effort on every phone: whether a cut-in competes with the voice or only with its echo.
+                lastEffects = VoiceEffects(
+                    echoCancelAvailable = echoOffered,
+                    echoCancelEnabled = runCatching { echo?.enabled }.getOrNull() == true,
+                    noiseSuppressAvailable = suppressOffered,
+                    noiseSuppressEnabled = runCatching { suppress?.enabled }.getOrNull() == true,
+                )
+                if (runCatching { Log.isLoggable(EFFECTS_TAG, Log.DEBUG) }.getOrDefault(false)) Log.d(EFFECTS_TAG, "barge-in microphone: $lastEffects")
                 record.startRecording()
                 if (record.recordingState != AudioRecord.RECORDSTATE_RECORDING) return@withContext null
                 onListening()
@@ -173,8 +224,13 @@ class AndroidVoiceRecorder(
                         sum += sample.toDouble() * sample
                     }
                     elapsed += FRAME_MS
-                    val level = min(1.0, sqrt(sum / frame.size) / 256.0 / 42.0).toFloat()
+                    val rms = sqrt(sum / frame.size).toFloat()
+                    // Against what this microphone gives, not a fixed count of full scale: quiet speech from a phone
+                    // lying on a table reads under every bar there is on the old scale, and never cuts in.
+                    val level = levels.level(rms)
+                    onMeter(level)
                     if (tripped) {
+                        if (rms > peakRms) peakRms = rms
                         pcm.write(bytes.array())
                         onLevel(level)
                     } else {
@@ -196,11 +252,15 @@ class AndroidVoiceRecorder(
                     // Send now, once it has heard them.
                     if (tripped && finishRequested) break
                 }
+                // Someone who went on talking once the voice held was really there: on this microphone, that is what
+                // their voice sounds like, and the bar is measured against it from here on.
+                if (bargeIn.spoke) levels.heard(peakRms)
             } finally {
                 runCatching { record.stop() }
                 // One that throws mustn't keep the microphone from being let go.
                 effects.forEach { runCatching { it.release() } }
                 record.release()
+                focus()
                 onLevel(0f)
             }
             Recording(wav(pcm.toByteArray()), "audio/wav", heardSpeech = bargeIn.spoke || finishRequested)
@@ -252,8 +312,10 @@ class AndroidVoiceRecorder(
     }
 
     private companion object {
-        const val SAMPLE_RATE = 16_000
+        const val SAMPLE_RATE = LIVE_SAMPLE_RATE
         const val NANOS_PER_MS = 1_000_000L
+        /** logcat tag for what the phone gave the microphone: `adb shell setprop log.tag.HeraldVoice DEBUG`. */
+        const val EFFECTS_TAG = "HeraldVoice"
         const val NO_AUDIO_MS = 5_000L
 
         /** 20 ms frames: fine-grained enough for the silence timer. */

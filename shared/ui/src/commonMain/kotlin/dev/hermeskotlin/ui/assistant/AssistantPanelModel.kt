@@ -334,6 +334,8 @@ class AssistantPanelModel(
             }
             // What was shown alone still asks something.
             val prompt = text.ifEmpty { if (circled != null) CIRCLED_PROMPT else if (attachments.isNotEmpty()) SCREEN_ONLY_PROMPT else return@launch }
+            // Typed: the voice falls quiet rather than talking over it (TypedInputs).
+            dev.hermeskotlin.ui.voice.TypedInputs.sent(null)
             val sent = session.send(prompt, attachments)
             // Not sent: the words go back where they were typed, and what was shown stays for the retry.
             if (!sent && composer.text.isEmpty()) composer.setTextAndPlaceCursorAtEnd(text)

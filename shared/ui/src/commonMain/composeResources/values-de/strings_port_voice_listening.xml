@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How the app listens: live words, end of turn, cutting in, dictation commands and voice message drafts (listen_). -->
+<resources>
+    <string name="listen_live_words">Live-Wörter</string>
+    <string name="listen_live_words_detail">Sprachchat und Gateway-Diktat schicken das Gesagte schon beim Sprechen an die Spracherkennung, so erscheinen die Wörter, während du redest. Ein Gateway ohne Live-Spracherkennung bekommt die Aufnahme wie bisher am Ende.</string>
+    <string name="listen_smart_pause">Pause, die deinen Worten folgt</string>
+    <string name="listen_smart_pause_detail">Mit Live-Wörtern geht ein fertiger Satz nach einer kürzeren Pause raus, ein abbrechender („und…“, „äh“) wartet länger.</string>
+    <string name="listen_cut_in">Durch Sprechen unterbrechen</string>
+    <string name="listen_cut_in_detail">Wer über eine Antwort spricht, stoppt sie, sofern das Profil es auch erlaubt. Im Auto eine Rauschgrenze über die Regler im Sprachchat setzen.</string>
+    <string name="listen_cut_in_detail_line">Wer über eine Antwort spricht, stoppt sie, sobald es lauter ist als die im Sprachchat gesetzte Rauschgrenze.</string>
+    <string name="listen_read_spoken">Antworten auf diktierte Nachrichten vorlesen</string>
+    <string name="listen_read_spoken_detail">Eine Antwort auf eine diktierte Nachricht wird vorgelesen, sobald sie fertig ist. Tippst du die nächste Nachricht, hört es auf.</string>
+    <string name="listen_typing_ends">Tippen beendet den Sprachchat</string>
+    <string name="listen_typing_ends_detail">Eine getippte Nachricht legt einen laufenden Sprachchat oder Live-Anruf auf. Aus: Tippen bringt nur das Vorlesen zum Schweigen.</string>
+    <string name="listen_commands">Sprachbefehle beim Diktieren</string>
+    <string name="listen_commands_detail">Sagst du nur „senden“, „löschen“, „neuer Chat“, „nochmal vorlesen“ oder „stopp“, passiert das, statt dass die Wörter geschrieben werden.</string>
+    <string name="listen_on_device">Sprachchat mit der Erkennung des Handys</string>
+    <string name="listen_on_device_detail">Der Sprachchat schreibt das Gesagte mit der Spracherkennung des Handys in der Diktiersprache mit statt mit der des Gateways. Reinreden während einer Antwort geht weiter ans Gateway.</string>
+    <string name="listen_tuning_show">Zuhören-Einstellungen</string>
+    <string name="listen_tuning_hide">Zuhören-Einstellungen ausblenden</string>
+    <string name="listen_meter_title">Was das Mikrofon hört</string>
+    <string name="listen_meter_hint">Zum Unterbrechen muss das Sprechen die Linie erreichen. Zieh sie knapp über das Rauschen oder setz sie aus dem zuletzt gehörten Rauschen.</string>
+    <string name="listen_noise_line_from_room">Aus dem Rauschen setzen</string>
+    <string name="listen_noise_line_clear">Keine Rauschgrenze</string>
+    <string name="listen_noise_line_waiting">Hört dem Raum zu…</string>
+    <string name="listen_noise_line">Rauschgrenze</string>
+    <string name="listen_ended_typed">Der Sprachchat wurde beendet: Du hast eine getippte Nachricht gesendet.</string>
+    <string name="listen_tidy">Aufräumen</string>
+    <string name="listen_tidy_working">Räumt auf…</string>
+    <string name="listen_tidy_undo">Aufräumen rückgängig</string>
+    <string name="listen_tidy_failed">Der Entwurf konnte nicht aufgeräumt werden.</string>
+    <string name="listen_draft_record">Sprachnachricht aufnehmen</string>
+    <string name="listen_draft_title">Sprachnachricht</string>
+    <string name="listen_draft_parts">%1$d Teile · %2$s</string>
+    <string name="listen_draft_recording">Aufnahme · %1$s</string>
+    <string name="listen_draft_pause">Pause</string>
+    <string name="listen_draft_continue">Weiter aufnehmen</string>
+    <string name="listen_draft_play">Abspielen</string>
+    <string name="listen_draft_stop">Wiedergabe stoppen</string>
+    <string name="listen_draft_done">Aufschreiben</string>
+    <string name="listen_draft_discard">Verwerfen</string>
+    <string name="listen_draft_writing">Wird aufgeschrieben…</string>
+    <string name="listen_draft_failed">Die Sprachnachricht konnte nicht aufgeschrieben werden. Sie bleibt erhalten: versuch es nochmal.</string>
+</resources>

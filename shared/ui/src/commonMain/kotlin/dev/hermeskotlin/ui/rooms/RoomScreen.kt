@@ -230,6 +230,9 @@ interface RoomActions {
 
     /** A picture or file a bot's line delivered, read through that bot's [profile]; null when it can't be had. */
     suspend fun loadMedia(profile: String?, source: String): ByteArray? = null
+
+    /** The mic beside Send ([RoomDictation]); none where the app has no microphone to give it. */
+    val dictation: RoomDictation? get() = null
 }
 
 /**
@@ -786,6 +789,7 @@ private fun RoomComposer(room: OpenRoom, viewModel: RoomActions, mentions: RoomM
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).padding(start = 4.dp, end = 8.dp),
             )
+            RoomDictationButton(viewModel.dictation, enabled = !room.sending && !room.attachmentRetry) { viewModel.attachmentError(it, room.draftKey) }
             if (room.working) {
                 if (hasText) SendButton(SendIcon.Send, onClick = viewModel::send, enabled = !room.sending)
                 SendButton(SendIcon.Stop, onClick = viewModel::stop, enabled = true)

@@ -10,6 +10,8 @@ import dev.hermeskotlin.ui.backup.BackupViewModel
 import dev.hermeskotlin.ui.backup.EngineBackupOps
 import dev.hermeskotlin.ui.bots.BotsViewModel
 import dev.hermeskotlin.ui.chat.ChatViewModel
+import dev.hermeskotlin.ui.voice.VoiceListening
+import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.ui.chat.ReplySpeakerSource
 import dev.hermeskotlin.ui.connect.ConnectViewModel
 import dev.hermeskotlin.ui.sessions.CapabilitiesViewModel
@@ -36,6 +38,8 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val uiModule = module {
+    // How every screen's voice listens: the gateway's live words and this device's listening settings.
+    single { VoiceListening(getOrNull(), get<SettingsStore>().settings) }
     viewModelOf(::AppViewModel)
     viewModelOf(::ConnectViewModel)
     viewModelOf(::SignInViewModel)

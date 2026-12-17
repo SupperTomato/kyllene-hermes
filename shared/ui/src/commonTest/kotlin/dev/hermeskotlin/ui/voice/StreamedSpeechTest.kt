@@ -159,6 +159,7 @@ class StreamedSpeechTest {
             onTrip: () -> Unit,
             onLevel: (Float) -> Unit,
             onListening: () -> Unit,
+            onMeter: (Float) -> Unit,
         ): Recording? {
             listening.update { it + 1 }
             onListening()
@@ -191,6 +192,7 @@ class StreamedSpeechTest {
             onTrip: () -> Unit,
             onLevel: (Float) -> Unit,
             onListening: () -> Unit,
+            onMeter: (Float) -> Unit,
         ): Recording? {
             val n = listening.updateAndGet { it + 1 }
             onListening()
@@ -224,6 +226,7 @@ class StreamedSpeechTest {
             onTrip: () -> Unit,
             onLevel: (Float) -> Unit,
             onListening: () -> Unit,
+            onMeter: (Float) -> Unit,
         ): Recording? {
             val n = listening.updateAndGet { it + 1 }
             onListening()
@@ -403,6 +406,10 @@ class StreamedSpeechTest {
                 if (openAtFirstListen == null) openAtFirstListen = player.audioOpen
                 return heard.record(activity, onLevel, onSpeech)
             }
+
+            // Delegation would hand the chat's listens straight to [heard], past the check above.
+            override suspend fun recordLive(activity: VoiceActivity, onLevel: (Float) -> Unit, onSpeech: () -> Unit, onAudio: (ByteArray) -> Unit) =
+                record(activity, onLevel, onSpeech)
         }
         val setup = chat(player = player, recorder = recorder) { Stream() }
         assertEquals(true, openAtFirstListen)
@@ -557,6 +564,8 @@ class StreamedSpeechTest {
         // What was said over it goes as the next prompt, without listening first.
         setup.socket.submits.first { it.size == 2 }
         assertEquals("Wait, what about tomorrow?", setup.socket.submits.value[1]["params"]!!.jsonObject["text"]!!.jsonPrimitive.content)
+        // Both were said, so both run on the profile's voice chat model.
+        assertTrue(setup.socket.submits.value.all { it["params"]!!.jsonObject["voice_turn"]?.jsonPrimitive?.content == "true" })
         assertEquals(1, recorder.recordings)
         // The finished reply isn't read out after all.
         assertTrue(setup.spoken.isEmpty())

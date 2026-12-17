@@ -1,6 +1,10 @@
 package dev.hermeskotlin.ui.voice
 
 import androidx.compose.animation.AnimatedVisibility
+import dev.hermeskotlin.ui.isDesktop
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
@@ -87,6 +91,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Mic
 import com.composables.icons.lucide.MicOff
 import com.composables.icons.lucide.SkipForward
+import com.composables.icons.lucide.SlidersHorizontal
 import com.composables.icons.lucide.X
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
@@ -151,6 +156,9 @@ internal fun VoiceScreen(
     photos: Int = 0,
 ) {
     PlatformBackHandler(enabled = active, onBack = onMinimize)
+    // This phone's cutting in and noise line, tuned while the chat runs (ListeningTuning).
+    var tuning by rememberSaveable { mutableStateOf(false) }
+    val tunable = listeningTunable(state) && !isDesktop
     val glow = Theme[colors][accent].copy(alpha = 0.22f)
     BoxWithConstraints(
         Modifier
@@ -182,6 +190,8 @@ internal fun VoiceScreen(
                 val routes = output?.state?.collectAsState()?.value
                 RingButton(Lucide.ChevronDown, stringResource(Res.string.voice_show_chat), onMinimize)
                 if ((routes?.routes?.size ?: 0) >= 2) Spacer(Modifier.size(MinTouchTarget))
+                // Keeps the title centred over the sliders on the other side.
+                if (tunable) Spacer(Modifier.size(MinTouchTarget))
                 Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }, horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(stringResource(Res.string.voice_chat), style = Theme[typography][body].copy(fontSize = 14.sp, lineHeight = 18.sp), fontWeight = FontWeight.SemiBold, color = Theme[colors][textColor], maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(chatTitle, style = Theme[typography][caption].copy(fontSize = 12.sp, lineHeight = 16.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -189,7 +199,11 @@ internal fun VoiceScreen(
                 CallAudioOutputButton(output) { description, icon, open ->
                     RingButton(icon, description, open)
                 }
+                if (tunable) RingButton(Lucide.SlidersHorizontal, stringResource(if (tuning) Res.string.listen_tuning_hide else Res.string.listen_tuning_show)) { tuning = !tuning }
                 RingButton(if (captions) Lucide.Captions else Lucide.CaptionsOff, stringResource(if (captions) Res.string.voice_hide_captions else Res.string.voice_show_captions), onToggleCaptions)
+            }
+            AnimatedVisibility(tuning && tunable, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+                ListeningTuning(state, Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp))
             }
             Transcript(
                 state,

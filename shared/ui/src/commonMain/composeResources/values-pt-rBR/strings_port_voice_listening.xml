@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How the app listens: live words, end of turn, cutting in, dictation commands and voice message drafts (listen_). -->
+<resources>
+    <string name="listen_live_words">Palavras ao vivo</string>
+    <string name="listen_live_words_detail">O chat de voz e o ditado pelo gateway enviam o que você diz ao reconhecimento de fala enquanto fala, então as palavras aparecem na hora. Um gateway sem reconhecimento ao vivo recebe a gravação no fim, como antes.</string>
+    <string name="listen_smart_pause">Pausa que segue suas palavras</string>
+    <string name="listen_smart_pause_detail">Com palavras ao vivo, uma frase terminada é enviada após uma pausa mais curta, e uma que fica no ar (“e…”, “hum”) espera mais.</string>
+    <string name="listen_cut_in">Interromper falando</string>
+    <string name="listen_cut_in_detail">Falar por cima de uma resposta a interrompe, se o perfil também permitir. No carro, defina uma linha de ruído nos controles do chat de voz.</string>
+    <string name="listen_cut_in_detail_line">Falar por cima de uma resposta a interrompe quando passa da linha de ruído definida no chat de voz.</string>
+    <string name="listen_read_spoken">Ler respostas a mensagens ditadas</string>
+    <string name="listen_read_spoken_detail">A resposta a uma mensagem que você ditou é lida em voz alta quando termina. Digitar a próxima mensagem a interrompe.</string>
+    <string name="listen_typing_ends">Digitar encerra o chat de voz</string>
+    <string name="listen_typing_ends_detail">Enviar uma mensagem digitada encerra o chat de voz ou a chamada ao vivo em andamento. Desligado, digitar só silencia o que está sendo lido.</string>
+    <string name="listen_commands">Comandos de voz ao ditar</string>
+    <string name="listen_commands_detail">Dizer só “enviar”, “limpar”, “novo chat”, “ler de novo” ou “parar” faz isso em vez de escrever as palavras.</string>
+    <string name="listen_on_device">Chat de voz com o reconhecimento do celular</string>
+    <string name="listen_on_device_detail">O chat de voz transcreve o que você diz com o reconhecimento de fala do próprio celular, no idioma do ditado, em vez do gateway. Falar por cima de uma resposta continua indo para o gateway.</string>
+    <string name="listen_tuning_show">Ajustes de escuta</string>
+    <string name="listen_tuning_hide">Ocultar ajustes de escuta</string>
+    <string name="listen_meter_title">O que o microfone ouve</string>
+    <string name="listen_meter_hint">Para interromper, a fala precisa alcançar a linha. Arraste-a logo acima do ruído ou defina-a pelo ruído ouvido há pouco.</string>
+    <string name="listen_noise_line_from_room">Definir pelo ruído</string>
+    <string name="listen_noise_line_clear">Sem linha de ruído</string>
+    <string name="listen_noise_line_waiting">Ouvindo o ambiente…</string>
+    <string name="listen_noise_line">Linha de ruído</string>
+    <string name="listen_ended_typed">O chat de voz terminou: você enviou uma mensagem digitada.</string>
+    <string name="listen_tidy">Arrumar</string>
+    <string name="listen_tidy_working">Arrumando…</string>
+    <string name="listen_tidy_undo">Desfazer</string>
+    <string name="listen_tidy_failed">Não foi possível arrumar o rascunho.</string>
+    <string name="listen_draft_record">Gravar mensagem de voz</string>
+    <string name="listen_draft_title">Mensagem de voz</string>
+    <string name="listen_draft_parts">%1$d partes · %2$s</string>
+    <string name="listen_draft_recording">Gravando · %1$s</string>
+    <string name="listen_draft_pause">Pausar</string>
+    <string name="listen_draft_continue">Gravar mais</string>
+    <string name="listen_draft_play">Ouvir</string>
+    <string name="listen_draft_stop">Parar</string>
+    <string name="listen_draft_done">Transcrever</string>
+    <string name="listen_draft_discard">Descartar</string>
+    <string name="listen_draft_writing">Transcrevendo…</string>
+    <string name="listen_draft_failed">Não foi possível transcrever a mensagem de voz. Ela foi mantida: tente de novo.</string>
+</resources>

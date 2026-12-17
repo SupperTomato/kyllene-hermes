@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How the app listens: live words, end of turn, cutting in, dictation commands and voice message drafts (listen_). -->
+<resources>
+    <string name="listen_live_words">Élő szavak</string>
+    <string name="listen_live_words_detail">A hangcsevegés és az átjárós diktálás beszéd közben küldi a hangot a beszédfelismerésnek, így a szavak már beszéd közben megjelennek. Élő beszédfelismerés nélküli átjáró a végén kapja meg a felvételt, mint eddig.</string>
+    <string name="listen_smart_pause">A szavaidhoz igazodó szünet</string>
+    <string name="listen_smart_pause_detail">Élő szavakkal a befejezett mondat rövidebb szünet után megy el, a félbehagyott („és…”, „öö”) tovább vár.</string>
+    <string name="listen_cut_in">Közbeszólás beszéddel</string>
+    <string name="listen_cut_in_detail">Ha a válaszba beszélsz, az leáll, ha a profil is engedi. Autóban állíts be zajhatárt a hangcsevegés csúszkáinál.</string>
+    <string name="listen_cut_in_detail_line">Ha a válaszba beszélsz, az leáll, amint hangosabb a hangcsevegésben beállított zajhatárnál.</string>
+    <string name="listen_read_spoken">Diktált üzenetekre adott válaszok felolvasása</string>
+    <string name="listen_read_spoken_detail">A diktált üzenetre adott válasz elkészülte után felolvasásra kerül. Ha a következő üzenetet begépeled, leáll.</string>
+    <string name="listen_typing_ends">A gépelés befejezi a hangcsevegést</string>
+    <string name="listen_typing_ends_detail">Egy begépelt üzenet elküldése bontja a folyamatban lévő hangcsevegést vagy élő hívást. Kikapcsolva a gépelés csak a felolvasást némítja el.</string>
+    <string name="listen_commands">Hangparancsok diktálás közben</string>
+    <string name="listen_commands_detail">Ha csak annyit mondasz: „küldés”, „törlés”, „új csevegés”, „olvasd újra” vagy „állj”, az megtörténik ahelyett, hogy leírná.</string>
+    <string name="listen_on_device">Hangcsevegés a telefon felismerőjével</string>
+    <string name="listen_on_device_detail">A hangcsevegés a telefon saját beszédfelismerőjével, a diktálás nyelvén írja le, amit mondasz, nem az átjáróéval. A válaszba beszélés továbbra is az átjáróhoz megy.</string>
+    <string name="listen_tuning_show">Hallgatási beállítások</string>
+    <string name="listen_tuning_hide">Hallgatási beállítások elrejtése</string>
+    <string name="listen_meter_title">Amit a mikrofon hall</string>
+    <string name="listen_meter_hint">A közbeszóláshoz a beszédnek el kell érnie a vonalat. Húzd épp a zaj fölé, vagy állítsd be a nemrég hallott zajból.</string>
+    <string name="listen_noise_line_from_room">Beállítás a zajból</string>
+    <string name="listen_noise_line_clear">Nincs zajhatár</string>
+    <string name="listen_noise_line_waiting">Hallgatja a környezetet…</string>
+    <string name="listen_noise_line">Zajhatár</string>
+    <string name="listen_ended_typed">A hangcsevegés véget ért: begépelt üzenetet küldtél.</string>
+    <string name="listen_tidy">Rendbe tétel</string>
+    <string name="listen_tidy_working">Rendbe teszi…</string>
+    <string name="listen_tidy_undo">Rendbe tétel visszavonása</string>
+    <string name="listen_tidy_failed">A piszkozatot nem sikerült rendbe tenni.</string>
+    <string name="listen_draft_record">Hangüzenet felvétele</string>
+    <string name="listen_draft_title">Hangüzenet</string>
+    <string name="listen_draft_parts">%1$d rész · %2$s</string>
+    <string name="listen_draft_recording">Felvétel · %1$s</string>
+    <string name="listen_draft_pause">Szünet</string>
+    <string name="listen_draft_continue">Folytatás</string>
+    <string name="listen_draft_play">Visszajátszás</string>
+    <string name="listen_draft_stop">Lejátszás leállítása</string>
+    <string name="listen_draft_done">Leírás</string>
+    <string name="listen_draft_discard">Elvetés</string>
+    <string name="listen_draft_writing">Leírás folyamatban…</string>
+    <string name="listen_draft_failed">A hangüzenetet nem sikerült leírni. Megmaradt: próbáld újra.</string>
+</resources>
