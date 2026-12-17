@@ -83,7 +83,7 @@ class HermesApplication : Application() {
         super.onCreate()
         val koin = startKoin {
             androidContext(this@HermesApplication)
-            modules(sharedModules + notifyModule + notify3Module + wearModule + wearPlatformModule + speechEnginesPlatformModule)
+            modules(sharedModules + notifyModule + notify3Module + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule)
         }.koin
         // Crashes kept on the phone for the next launch to show (AndroidCrashCatcher.kt); first, to catch the rest.
         installAndroidCrashCatcher(this, koin, BuildConfig.VERSION_NAME)

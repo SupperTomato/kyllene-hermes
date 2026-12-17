@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_app_ask_allow">Erlauben</string>
+    <string name="proactive_app_ask_deny">Jetzt nicht</string>
+    <string name="proactive_app_ask_detail">Sie schickt Fragen an deinen Bot und bekommt die Antworten. Jede Frage ist ein kostenpflichtiger Modellaufruf. Du wirst für diese App einmal gefragt.</string>
+    <string name="proactive_app_ask_title">Darf %1$s deinen Bot fragen?</string>
+    <string name="proactive_app_missing">Diese Mini-App gibt es nicht mehr.</string>
+    <string name="proactive_channel_checkins">Check-ins</string>
+    <string name="proactive_channel_checkins_detail">Ein Check-in oder das tägliche Briefing meldet sich</string>
+    <string name="proactive_widget_brief_description">Dein Tag auf einen Blick, aus dem täglichen Briefing</string>
+    <string name="proactive_widget_brief_empty">Noch kein Briefing: unter Hub › Heute einrichten</string>
+    <string name="proactive_widget_brief_label">Tägliches Briefing</string>
+    <string name="proactive_widget_panel_description">Ein Panel, das deine Agenten veröffentlichen</string>
+    <string name="proactive_widget_panel_empty">Ein Panel unter Hub › Heute › Panels anheften</string>
+    <string name="proactive_widget_panel_label">Hermes-Panel</string>
+    <string name="proactive_widget_panel_stale">Veraltet</string>
+</resources>

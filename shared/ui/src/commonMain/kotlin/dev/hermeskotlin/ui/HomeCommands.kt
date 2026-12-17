@@ -161,6 +161,7 @@ private val PAGE_ICONS = listOf(
     SidebarPage.Insights to Lucide.ChartColumn,
     SidebarPage.SubscriptionUsage to Lucide.ChartPie,
     SidebarPage.Magpie to Lucide.Bird,
+    SidebarPage.Today to Lucide.Sun,
 )
 
 internal fun quickEntryKeys(keys: String, enabled: Boolean, mac: Boolean, taken: Boolean, status: QuickEntryHotkey.Status?): String? =

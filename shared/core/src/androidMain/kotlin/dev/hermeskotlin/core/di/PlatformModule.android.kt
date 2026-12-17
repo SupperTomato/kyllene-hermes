@@ -54,6 +54,7 @@ actual val platformModule: Module = module {
     // The browser sign-in comes back through this link; the app's manifest gives it to HeraldActivity.
     single<LoopbackReceiver> { LoopbackHttpReceiver("${androidContext().packageName}:/signed-in") }
     single { WallpaperStore(FileBlobFile(File(androidContext().filesDir, "wallpaper.jpg")), get()) }
+    single { dev.hermeskotlin.core.proactive.ProactiveFiles { name -> FileBlobFile(File(File(androidContext().filesDir, "mini-apps"), name)) } }
     single { dev.hermeskotlin.core.settings.AppMarkStore(FileBlobFile(File(androidContext().filesDir, "app-mark.png")), get()) }
     // Gateway dictations' recordings, kept until they're written down (Retry and Delete over the composer).
     single { dev.hermeskotlin.core.voice.DictationClips(dev.hermeskotlin.core.voice.DictationClipStore({ FileBlobFile(File(File(androidContext().filesDir, "dictation-clips"), "$it.wav")) }, get())) }

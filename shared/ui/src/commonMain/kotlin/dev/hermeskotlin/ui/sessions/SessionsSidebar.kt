@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.sessions
 
+import com.composables.icons.lucide.Sun
 import dev.hermeskotlin.ui.chat.ProjectFilesPage
 import com.composables.icons.lucide.Bird
 import dev.hermeskotlin.ui.magpie.MagpiePage
@@ -476,6 +477,8 @@ fun SessionsSidebar(
     var magpieOpen by remember { mutableStateOf(false) }
     /** Every profile's chats, or the saved messages, in place of the list (chats3/ChatsPages.kt). */
     var chats3Page by remember { mutableStateOf<dev.hermeskotlin.ui.chats3.Chats3Page?>(null) }
+    // Hub › Today: the proactive assistant's page (ui/proactive/TodayPage.kt).
+    var todayOpen by remember { mutableStateOf(false) }
     val pageInMain = mainPage?.enabled == true
     // Restore only quota when it was on screen; leave the drawer and other Hub pages at their usual defaults.
     var subscriptionUsageOpen by rememberSaveable(stateSaver = Saver(
@@ -565,6 +568,7 @@ fun SessionsSidebar(
         magpieOpen = false
         subscriptionUsageOpen = false
         chats3Page = null
+        todayOpen = false
     }
     LaunchedEffect(inboxLink) {
         val link = inboxLink ?: return@LaunchedEffect
@@ -574,7 +578,7 @@ fun SessionsSidebar(
         inboxOpenKey = link.key
         onInboxLinkTaken(link)
     }
-    val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || magpieOpen || subscriptionUsageOpen || filesProject != null || chats3Page != null
+    val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || magpieOpen || subscriptionUsageOpen || filesProject != null || chats3Page != null || todayOpen
 
     val showHubTab = navPages.isNotEmpty()
     LaunchedEffect(showHubTab) { if (!showHubTab) hubOpen = false }
@@ -776,6 +780,7 @@ fun SessionsSidebar(
                     SidebarPage.Insights -> insightsOpen = true
                     SidebarPage.SubscriptionUsage -> subscriptionUsageOpen = true
                     SidebarPage.Magpie -> magpieOpen = true
+                    SidebarPage.Today -> todayOpen = true
                 }
             }
             else -> false
@@ -823,6 +828,7 @@ fun SessionsSidebar(
         magpieOpen -> "magpie"
         subscriptionUsageOpen -> "subscription-usage"
         chats3Page != null -> "chats3:${chats3Page?.name}"
+        todayOpen -> "today"
         else -> null
     }
     // Switching gateway, profile, filter, side, Hub or opening a subpage ends selection so ids from one view never act on another.
@@ -919,6 +925,10 @@ fun SessionsSidebar(
                 onSessionExpired = onSessionExpired,
             )
             chats3Page != null -> dev.hermeskotlin.ui.chats3.Chats3PageView(chats3Page!!, gateway, profile, roster, chats3Opener, statuses, onBack = ::backFromPage)
+            todayOpen -> dev.hermeskotlin.ui.proactive.ProactiveTodayPage(
+                gateway.gatewayUrl, profile, pageVisible, ::backFromPage,
+                remember(gateway, profile) { dev.hermeskotlin.ui.proactive.ProactiveOpener(gateway.gatewayUrl, profile, { onOpenSession(it, null) }, onOpenReportChat) },
+            )
         }
     }
     LaunchedEffect(returnDockFocus, pageOpen, state.filter, sidebarTab, sidebarTabs, visible, searchOpen, selection.active) {
@@ -951,6 +961,7 @@ fun SessionsSidebar(
                 SidebarPage.SubscriptionUsage -> subscriptionUsageOpen = true
                 SidebarPage.Magpie -> magpieOpen = true
                 SidebarPage.Config -> configOpen = true
+                SidebarPage.Today -> todayOpen = true
                 SidebarPage.Chats, SidebarPage.Bots -> Unit
             }
         }
@@ -1042,6 +1053,11 @@ fun SessionsSidebar(
                     BackupOfferBanner(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp))
                     SupportBanner(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp))
                     UpdateBanner(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp))
+                    // The summary across bots, when it's on (ui/proactive/OverviewStrip.kt).
+                    if (sidebarTab == MobileSidebarTab.Chats) dev.hermeskotlin.ui.proactive.ProactiveOverviewStrip(
+                        gateway.gatewayUrl, profile, state.sessions.filter { statuses[it.id]?.waiting != null }.map { it.displayTitle },
+                        Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp),
+                    )
                 }
             }
 
@@ -2168,6 +2184,7 @@ private class ListFocus {
 /** The pages available in Hub, in the order they are listed within each group. */
 internal val NAV_PAGES = listOf(
     SidebarPage.Inbox,
+    SidebarPage.Today,
     SidebarPage.Scheduled,
     SidebarPage.Insights,
     SidebarPage.SubscriptionUsage,
@@ -2199,6 +2216,7 @@ internal fun navIcon(page: SidebarPage): ImageVector = when (page) {
     SidebarPage.Plugins -> Lucide.Puzzle
     SidebarPage.Config -> Lucide.SlidersHorizontal
     SidebarPage.Archived -> Lucide.Archive
+    SidebarPage.Today -> Lucide.Sun
 }
 
 /** A sidebar page's name on its button and in Settings › Sidebar pages. */
@@ -2214,6 +2232,7 @@ internal fun navLabel(page: SidebarPage): StringResource = when (page) {
     SidebarPage.Plugins -> Res.string.sessions_nav_plugins
     SidebarPage.Config -> Res.string.sessions_nav_config
     SidebarPage.Archived -> Res.string.sessions_nav_archived
+    SidebarPage.Today -> Res.string.proactive_today_title
 }
 
 /** The sidebar's [footer], with the archive's Undo toast above it when [undo] is given ([SidebarUndoToast]). */

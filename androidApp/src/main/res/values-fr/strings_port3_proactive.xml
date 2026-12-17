@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_app_ask_allow">Autoriser</string>
+    <string name="proactive_app_ask_deny">Pas maintenant</string>
+    <string name="proactive_app_ask_detail">Elle envoie des questions à votre bot et reçoit les réponses. Chaque question est un tour de modèle payant. Cette demande n’est faite qu’une fois pour cette app.</string>
+    <string name="proactive_app_ask_title">Autoriser %1$s à interroger votre bot ?</string>
+    <string name="proactive_app_missing">Cette mini-app n’existe plus.</string>
+    <string name="proactive_channel_checkins">Points d’étape</string>
+    <string name="proactive_channel_checkins_detail">Un point d’étape ou le brief quotidien a quelque chose à dire</string>
+    <string name="proactive_widget_brief_description">Votre journée en un coup d’œil, d’après le brief quotidien</string>
+    <string name="proactive_widget_brief_empty">Pas encore de brief : configurez-le dans Hub › Aujourd’hui</string>
+    <string name="proactive_widget_brief_label">Brief quotidien</string>
+    <string name="proactive_widget_panel_description">Un panneau publié par vos agents</string>
+    <string name="proactive_widget_panel_empty">Épinglez un panneau dans Hub › Aujourd’hui › Panneaux</string>
+    <string name="proactive_widget_panel_label">Panneau Hermes</string>
+    <string name="proactive_widget_panel_stale">Périmé</string>
+</resources>

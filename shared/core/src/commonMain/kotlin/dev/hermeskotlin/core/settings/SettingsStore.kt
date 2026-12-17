@@ -674,6 +674,8 @@ data class AppSettings(
     /** Round-3 phone tools: alarms kept in the app, direct calls and texts, the intents allowlist, action tiles. */
     @DeviceLocal
     val phoneTools3: PhoneTools3Settings = PhoneTools3Settings(),
+    /** The proactive assistant: recaps, the summary across bots, panels, the ideas feed (core/proactive). */
+    val proactive: dev.hermeskotlin.core.proactive.ProactiveSettings = dev.hermeskotlin.core.proactive.ProactiveSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */
