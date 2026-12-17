@@ -125,6 +125,8 @@ internal fun ToolRow(tool: ToolActivity, messageKey: String? = null) {
                 }
                 // A memory write's outcome: saved, waiting for you (approve here), full (memorybots/MemoryToolBadge.kt).
                 dev.hermeskotlin.ui.memorybots.MemoryToolOutcomeLine(tool.name, tool.output)
+                // `claude -p` / `codex exec` run through the terminal, as a delegation card (replycards/CliDelegationCard.kt).
+                dev.hermeskotlin.ui.replycards.CliDelegationCard(tool)
             }
             if (hasDetails) {
                 UnstyledIcon(
