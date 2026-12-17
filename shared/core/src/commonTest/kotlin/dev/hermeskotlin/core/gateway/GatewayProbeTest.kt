@@ -201,7 +201,9 @@ class GatewayProbeTest {
         val engine = MockEngine {
             throw javax.net.ssl.SSLHandshakeException("PKIX path building failed: unable to find valid certification path")
         }
-        assertIs<ProbeResult.Unreachable>(probeWith(engine).probe(url))
+        // Named as the certificate it is (reach/), so the connect screen offers to review it; not a client-cert demand.
+        val result = assertIs<ProbeResult.Untrusted>(probeWith(engine).probe(url))
+        assertFalse(result.changed)
     }
 
     @Test
