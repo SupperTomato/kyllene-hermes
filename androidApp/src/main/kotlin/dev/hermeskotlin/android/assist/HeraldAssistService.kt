@@ -40,6 +40,15 @@ class HeraldAssistService : VoiceInteractionService() {
         fun reopen() {
             running?.showSession(Bundle().apply { putBoolean(EXTRA_RESUME, true) }, 0)
         }
+
+        /**
+         * Calls the assistant up as its gesture does, for the wake phrase heard in the background (PhoneWake). False
+         * when Herald isn't the phone's assistant, so the caller can offer the call another way.
+         */
+        fun wake(): Boolean {
+            val service = running ?: return false
+            return runCatching { service.showSession(Bundle(), 0) }.isSuccess
+        }
     }
 }
 

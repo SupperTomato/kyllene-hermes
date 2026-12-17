@@ -28,4 +28,10 @@
     <string name="port_ae_tool_skills">Skills</string>
     <string name="port_ae_tool_vision">Images et écran</string>
     <string name="port_ae_tool_cronjob">Rappels et tâches planifiées</string>
+    <string name="port_ae_wake">Phrase d’activation</string>
+    <string name="port_ae_wake_detail">Dites-la pour lancer Appeler Hermes sans les mains. Écoute quelques secondes quand Kyllene arrive à l’écran, avec la reconnaissance vocale du téléphone dans la langue de dictée ; rien de ce qu’elle entend ne quitte le téléphone.</string>
+    <string name="port_ae_wake_phrases">Phrases</string>
+    <string name="port_ae_wake_phrases_detail">Séparez-les par des virgules. Une salutation avant (« Hey ») convient.</string>
+    <string name="port_ae_wake_standby">Écouter en arrière-plan</string>
+    <string name="port_ae_wake_standby_detail">Aussi quand Kyllene n’est pas affiché et que l’écran est allumé, avec une notification ; consomme plus de batterie. Entendue là, elle appelle l’assistant numérique, ou propose l’appel dans une notification si Kyllene n’est pas l’assistant du téléphone.</string>
 </resources>

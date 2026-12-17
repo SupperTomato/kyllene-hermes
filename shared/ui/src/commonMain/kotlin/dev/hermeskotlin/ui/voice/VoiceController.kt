@@ -1239,6 +1239,8 @@ class VoiceController(
         // The microphone would hear it, and another screen's or window's reading too (the assistant called up over it).
         stopReading()
         Readings.current?.takeIf { it !== this }?.stopReading()
+        // A wake phrase listen under way lets go of the microphone.
+        WakePhraseMic.claim()
         _dictation.value = DictationState(recording = true)
         val device = deviceDictation?.takeIf { engine == DictationEngine.Device && it.available() }
         dictating = device
@@ -1363,7 +1365,11 @@ internal object VoiceChats {
     private val running = MutableStateFlow(emptyList<Chat>())
     private val pendingStarts = MutableStateFlow(emptyList<Job>())
 
-    fun started(job: Job, owner: Any, stop: () -> Unit) = running.update { it + Chat(job, owner, stop) }
+    fun started(job: Job, owner: Any, stop: () -> Unit) {
+        // The call has the microphone: a wake phrase listen lets go of it.
+        WakePhraseMic.claim()
+        running.update { it + Chat(job, owner, stop) }
+    }
 
     fun ended(job: Job) = running.update { chats -> chats.filterNot { it.job === job } }
 

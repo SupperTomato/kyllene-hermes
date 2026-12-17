@@ -28,4 +28,10 @@
     <string name="port_ae_tool_skills">技能</string>
     <string name="port_ae_tool_vision">图片和屏幕</string>
     <string name="port_ae_tool_cronjob">提醒和定时任务</string>
+    <string name="port_ae_wake">唤醒短语</string>
+    <string name="port_ae_wake_detail">说出它即可免手动开始呼叫 Hermes。Kyllene 出现在屏幕上时会聆听几秒，使用手机自带的语音识别和听写语言；听到的内容不会离开手机。</string>
+    <string name="port_ae_wake_phrases">短语</string>
+    <string name="port_ae_wake_phrases_detail">用逗号分隔。前面加问候语（“嘿”）也可以。</string>
+    <string name="port_ae_wake_standby">在后台聆听</string>
+    <string name="port_ae_wake_standby_detail">Kyllene 不在前台且屏幕亮着时也会聆听，并显示一条通知；更耗电。此时听到后会唤起数字助手；若 Kyllene 不是手机的助手，则在通知中提供通话。</string>
 </resources>

@@ -26,6 +26,7 @@ import dev.hermeskotlin.android.wear.wearModule
 import dev.hermeskotlin.android.wear.wearPlatformModule
 import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.android.widget.HomeWidgets
+import dev.hermeskotlin.android.wake.PhoneWake
 import dev.hermeskotlin.core.phone.PhoneToolsBridge
 import dev.hermeskotlin.core.push.PushSetup
 import dev.hermeskotlin.core.settings.AppLockTimer
@@ -94,6 +95,8 @@ class HermesApplication : Application() {
         // Android forgets proximity alerts on a restart; a restart or an update wakes Herald to arm them again.
         koin.get<Geofences>().start()
         HomeWidgets(this, koin.get(), koin.get()).start()
+        // The wake phrase: off unless turned on in Settings › Voice.
+        PhoneWake(this, koin.get(), koin.get(), koin.get(), koin.get()).start()
         followLanguageSetting(koin.get(), koin.get())
         followAssistantLaunchSetting(koin.get(), koin.get())
     }

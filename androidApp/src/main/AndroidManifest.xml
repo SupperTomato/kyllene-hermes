@@ -451,6 +451,12 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <!-- Wake phrase › Listen in the background: hears the wake phrase with the app out of sight (WakeStandbyService). -->
+        <service
+            android:name=".wake.WakeStandbyService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
         <!-- Herald as the phone's digital assistant: the assist gesture opens a panel over the current app. -->
         <service
             android:name=".assist.HeraldAssistService"

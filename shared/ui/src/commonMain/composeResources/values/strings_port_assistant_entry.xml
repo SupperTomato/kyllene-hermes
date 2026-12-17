@@ -28,4 +28,10 @@
     <string name="port_ae_tool_skills">Skills</string>
     <string name="port_ae_tool_vision">Pictures and the screen</string>
     <string name="port_ae_tool_cronjob">Reminders and scheduled jobs</string>
+    <string name="port_ae_wake">Wake phrase</string>
+    <string name="port_ae_wake_detail">Say it to start Call Hermes hands-free. Listens for a few seconds when Kyllene comes on screen, with the phone’s own speech recognizer in the dictation language; nothing it hears leaves the phone.</string>
+    <string name="port_ae_wake_phrases">Phrases</string>
+    <string name="port_ae_wake_phrases_detail">Separate them with commas. A greeting first (“Hey”) is fine.</string>
+    <string name="port_ae_wake_standby">Listen in the background</string>
+    <string name="port_ae_wake_standby_detail">Also while Kyllene is out of sight and the screen is on, with a notification; uses more battery. Heard there, it calls up the digital assistant, or offers the call in a notification when Kyllene isn’t the phone’s assistant.</string>
 </resources>

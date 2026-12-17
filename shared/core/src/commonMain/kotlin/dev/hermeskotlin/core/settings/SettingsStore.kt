@@ -282,6 +282,15 @@ data class AppSettings(
      */
     @PhoneOnly
     val assistantTargets: Map<String, CallTarget> = emptyMap(),
+    /** Android: saying one of [wakePhrases] starts the voice action hands-free (on-device recognizer). Off by default. */
+    @PhoneOnly
+    val wakePhrase: Boolean = false,
+    /** The wake phrases, comma-separated, as typed in Settings. */
+    @PhoneOnly
+    val wakePhrases: String = WAKE_PHRASES_DEFAULT,
+    /** Android: the wake phrase is listened for with the app out of sight too, while the screen is on. Off by default. */
+    @PhoneOnly
+    val wakeStandby: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

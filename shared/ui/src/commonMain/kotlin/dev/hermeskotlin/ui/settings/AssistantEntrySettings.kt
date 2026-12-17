@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.coroutines.FlowPreview::class)
+
 package dev.hermeskotlin.ui.settings
 
 import androidx.compose.foundation.clickable
@@ -21,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -56,6 +59,7 @@ import dev.hermeskotlin.core.sessions.SessionSummary
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.settings.AssistantLaunch
 import dev.hermeskotlin.core.settings.CallTarget
+import dev.hermeskotlin.core.settings.WAKE_PHRASES_DEFAULT
 import dev.hermeskotlin.designsystem.accent
 import dev.hermeskotlin.designsystem.accentSoft
 import dev.hermeskotlin.designsystem.accentText
@@ -121,6 +125,39 @@ internal fun AssistantEntrySettingsRows(
     }
     Divider()
     chat()
+    WakePhraseRows(settings, onUpdate)
+}
+
+/** The wake phrase: on or off, its phrases, and listening in the background too. */
+@Composable
+private fun WakePhraseRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    SwitchRow(
+        title = stringResource(Res.string.port_ae_wake),
+        detail = stringResource(Res.string.port_ae_wake_detail),
+        checked = settings.wakePhrase,
+        onCheckedChange = { on -> onUpdate { it.copy(wakePhrase = on) } },
+    )
+    Divider()
+    if (!settings.wakePhrase) return
+    val phrases = rememberTextFieldState(settings.wakePhrases)
+    val saved by rememberUpdatedState(settings.wakePhrases)
+    LaunchedEffect(phrases) {
+        // Saved as typed, once typing rests; what's heard is read from it as phrases.
+        snapshotFlow { phrases.text.toString() }.distinctUntilChanged().debounce(SEARCH_SETTLE_MS).collect { typed ->
+            if (typed != saved) onUpdate { it.copy(wakePhrases = typed) }
+        }
+    }
+    Field(stringResource(Res.string.port_ae_wake_phrases), detail = stringResource(Res.string.port_ae_wake_phrases_detail)) {
+        TextField(phrases, Modifier.fillMaxWidth(), placeholder = WAKE_PHRASES_DEFAULT)
+    }
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port_ae_wake_standby),
+        detail = stringResource(Res.string.port_ae_wake_standby_detail),
+        checked = settings.wakeStandby,
+        onCheckedChange = { on -> onUpdate { it.copy(wakeStandby = on) } },
+    )
+    Divider()
 }
 
 @Composable

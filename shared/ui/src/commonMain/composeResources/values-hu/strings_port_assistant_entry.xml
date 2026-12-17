@@ -28,4 +28,10 @@
     <string name="port_ae_tool_skills">Skillek</string>
     <string name="port_ae_tool_vision">Képek és a képernyő</string>
     <string name="port_ae_tool_cronjob">Emlékeztetők és ütemezett feladatok</string>
+    <string name="port_ae_wake">Ébresztő kifejezés</string>
+    <string name="port_ae_wake_detail">Mondd ki, és kézmentesen indul a Hermes hívása. Néhány másodpercig figyel, amikor a Kyllene előtérbe kerül, a telefon saját beszédfelismerőjével a diktálás nyelvén; semmi, amit hall, nem hagyja el a telefont.</string>
+    <string name="port_ae_wake_phrases">Kifejezések</string>
+    <string name="port_ae_wake_phrases_detail">Vesszővel válaszd el őket. Előtte egy köszönés („Hey”) is mehet.</string>
+    <string name="port_ae_wake_standby">Figyelés a háttérben</string>
+    <string name="port_ae_wake_standby_detail">Akkor is, ha a Kyllene nem látható és a képernyő be van kapcsolva, értesítéssel; több akkumulátort használ. Ilyenkor a digitális asszisztenst hívja elő, vagy értesítésben ajánlja fel a hívást, ha nem a Kyllene a telefon asszisztense.</string>
 </resources>

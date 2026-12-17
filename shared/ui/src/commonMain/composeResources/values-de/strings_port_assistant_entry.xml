@@ -28,4 +28,10 @@
     <string name="port_ae_tool_skills">Skills</string>
     <string name="port_ae_tool_vision">Bilder und Bildschirm</string>
     <string name="port_ae_tool_cronjob">Erinnerungen und geplante Aufgaben</string>
+    <string name="port_ae_wake">Aktivierungsphrase</string>
+    <string name="port_ae_wake_detail">Sag sie, um Hermes anrufen freihändig zu starten. Hört ein paar Sekunden zu, wenn Kyllene in den Vordergrund kommt, mit der Spracherkennung des Telefons in der Diktiersprache; nichts Gehörtes verlässt das Telefon.</string>
+    <string name="port_ae_wake_phrases">Phrasen</string>
+    <string name="port_ae_wake_phrases_detail">Mit Kommas trennen. Eine Begrüßung davor („Hey“) ist in Ordnung.</string>
+    <string name="port_ae_wake_standby">Im Hintergrund zuhören</string>
+    <string name="port_ae_wake_standby_detail">Auch wenn Kyllene nicht sichtbar und der Bildschirm an ist, mit einer Benachrichtigung; braucht mehr Akku. Dort gehört, ruft sie den digitalen Assistenten auf oder bietet den Anruf in einer Benachrichtigung an, wenn Kyllene nicht der Assistent des Telefons ist.</string>
 </resources>
