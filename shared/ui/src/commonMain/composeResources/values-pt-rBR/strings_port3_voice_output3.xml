@@ -24,4 +24,9 @@
     <string name="vo3_player_seek">Posição na resposta</string>
     <string name="vo3_follow_title">Acompanhar a leitura</string>
     <string name="vo3_follow_detail">Enquanto uma resposta é lida, o player mostra a linha lida, com a anterior e a seguinte.</string>
+    <string name="vo3_unplayed">Uma resposta falada não terminou de tocar.</string>
+    <string name="vo3_unplayed_replay">Reproduzir de novo</string>
+    <string name="vo3_unplayed_dismiss">Dispensar</string>
+    <string name="vo3_unplayed_title">Repetir respostas que não tocaram</string>
+    <string name="vo3_unplayed_detail">Uma resposta cuja leitura foi interrompida (fones removidos, um erro, o app fechado) fica um dia neste aparelho para o chat oferecer repetir. Nunca é enviada a lugar nenhum.</string>
 </resources>

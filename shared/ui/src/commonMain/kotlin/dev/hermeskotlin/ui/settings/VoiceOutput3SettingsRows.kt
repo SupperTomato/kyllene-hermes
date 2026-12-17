@@ -25,6 +25,13 @@ internal fun ColumnScope.VoiceOutput3SettingsRows(settings: AppSettings, onUpdat
         checked = settings.voiceOutput3.followAlong,
         onCheckedChange = { on -> onUpdate { s -> s.withVoiceOutput3 { it.copy(followAlong = on) } } },
     )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.vo3_unplayed_title),
+        detail = stringResource(Res.string.vo3_unplayed_detail),
+        checked = settings.voiceOutput3.keepUnplayed,
+        onCheckedChange = { on -> onUpdate { s -> s.withVoiceOutput3 { it.copy(keepUnplayed = on) } } },
+    )
 }
 
 /** The rows only a platform with a speech engine of its own has (Android): voices per language, and the rest. */

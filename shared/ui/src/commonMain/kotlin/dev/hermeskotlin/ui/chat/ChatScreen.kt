@@ -2036,7 +2036,7 @@ private fun ColumnScope.Dock(
                 )
             }
             // The reply being read aloud: pause, 5 s back and on, speed, seek, the line read (VoiceOutput3Chat.kt).
-            VoiceOutput3ChatStrip(actions, readAloud)
+            VoiceOutput3ChatStrip(actions, readAloud, state)
             Composer(
                 // A queued prompt's edit cuts nothing, so it isn't held for the turn's end as a rewind is.
                 editing = editing && !editingQueued,

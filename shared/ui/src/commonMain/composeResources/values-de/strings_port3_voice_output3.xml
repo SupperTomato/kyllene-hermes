@@ -24,4 +24,9 @@
     <string name="vo3_player_seek">Position in der Antwort</string>
     <string name="vo3_follow_title">Mitlesen</string>
     <string name="vo3_follow_detail">Während eine Antwort vorgelesen wird, zeigt der Player die gelesene Zeile mit der davor und danach.</string>
+    <string name="vo3_unplayed">Eine gesprochene Antwort wurde nicht zu Ende abgespielt.</string>
+    <string name="vo3_unplayed_replay">Erneut abspielen</string>
+    <string name="vo3_unplayed_dismiss">Verwerfen</string>
+    <string name="vo3_unplayed_title">Nicht abgespielte Antworten wiederholen</string>
+    <string name="vo3_unplayed_detail">Eine Antwort, deren Vorlesen abbrach (Kopfhörer weg, ein Fehler, App geschlossen), bleibt einen Tag auf diesem Gerät, damit der Chat sie erneut abspielen kann. Sie wird nirgendwohin gesendet.</string>
 </resources>

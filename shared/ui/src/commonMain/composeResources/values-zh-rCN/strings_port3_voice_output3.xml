@@ -24,4 +24,9 @@
     <string name="vo3_player_seek">在回复中的位置</string>
     <string name="vo3_follow_title">跟读显示</string>
     <string name="vo3_follow_detail">朗读回复时，播放器会显示正在朗读的那一行及其前后各一行。</string>
+    <string name="vo3_unplayed">有一条朗读的回复没有播放完。</string>
+    <string name="vo3_unplayed_replay">重新播放</string>
+    <string name="vo3_unplayed_dismiss">忽略</string>
+    <string name="vo3_unplayed_title">重播未播完的回复</string>
+    <string name="vo3_unplayed_detail">朗读中断的回复（耳机断开、出错、应用被关闭）会在本机保留一天，以便在聊天中重新播放。它不会被发送到任何地方。</string>
 </resources>

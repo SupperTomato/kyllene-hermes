@@ -24,4 +24,9 @@
     <string name="vo3_player_seek">Position in the reply</string>
     <string name="vo3_follow_title">Follow along</string>
     <string name="vo3_follow_detail">While a reply is read aloud, its player shows the line being read, with the one before and after it.</string>
+    <string name="vo3_unplayed">A spoken reply didn’t finish playing.</string>
+    <string name="vo3_unplayed_replay">Replay</string>
+    <string name="vo3_unplayed_dismiss">Dismiss</string>
+    <string name="vo3_unplayed_title">Replay replies that didn’t play</string>
+    <string name="vo3_unplayed_detail">A reply whose reading broke off (earphones gone, an error, the app closed) is kept on this device for a day, so the chat can offer a Replay. It’s never sent anywhere.</string>
 </resources>

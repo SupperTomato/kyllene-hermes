@@ -24,4 +24,9 @@
     <string name="vo3_player_seek">Hely a válaszban</string>
     <string name="vo3_follow_title">Követés</string>
     <string name="vo3_follow_detail">Felolvasás közben a lejátszó mutatja az éppen olvasott sort az előtte és utána lévővel együtt.</string>
+    <string name="vo3_unplayed">Egy felolvasott válasz nem ért végig.</string>
+    <string name="vo3_unplayed_replay">Újrajátszás</string>
+    <string name="vo3_unplayed_dismiss">Elvetés</string>
+    <string name="vo3_unplayed_title">Le nem játszott válaszok újrajátszása</string>
+    <string name="vo3_unplayed_detail">A megszakadt felolvasású válasz (kivett fülhallgató, hiba, bezárt alkalmazás) egy napig ezen az eszközön marad, hogy a csevegés újrajátszhassa. Sehová nem kerül elküldésre.</string>
 </resources>

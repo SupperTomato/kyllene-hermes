@@ -24,4 +24,9 @@
     <string name="vo3_player_seek">Posición en la respuesta</string>
     <string name="vo3_follow_title">Seguir la lectura</string>
     <string name="vo3_follow_detail">Mientras se lee una respuesta, el reproductor muestra la línea que se lee, con la anterior y la siguiente.</string>
+    <string name="vo3_unplayed">Una respuesta hablada no terminó de reproducirse.</string>
+    <string name="vo3_unplayed_replay">Volver a reproducir</string>
+    <string name="vo3_unplayed_dismiss">Descartar</string>
+    <string name="vo3_unplayed_title">Repetir respuestas que no se reprodujeron</string>
+    <string name="vo3_unplayed_detail">Una respuesta cuya lectura se cortó (auriculares desconectados, un error, la app cerrada) se guarda un día en este dispositivo para poder repetirla en el chat. Nunca se envía a ningún sitio.</string>
 </resources>

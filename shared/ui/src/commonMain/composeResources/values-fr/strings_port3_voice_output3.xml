@@ -24,4 +24,9 @@
     <string name="vo3_player_seek">Position dans la réponse</string>
     <string name="vo3_follow_title">Suivre la lecture</string>
     <string name="vo3_follow_detail">Pendant la lecture d’une réponse, le lecteur affiche la ligne lue, avec celle d’avant et celle d’après.</string>
+    <string name="vo3_unplayed">Une réponse lue à voix haute ne s’est pas terminée.</string>
+    <string name="vo3_unplayed_replay">Rejouer</string>
+    <string name="vo3_unplayed_dismiss">Ignorer</string>
+    <string name="vo3_unplayed_title">Rejouer les réponses non lues</string>
+    <string name="vo3_unplayed_detail">Une réponse dont la lecture a été interrompue (écouteurs retirés, erreur, application fermée) est gardée un jour sur cet appareil pour que le chat propose de la rejouer. Elle n’est envoyée nulle part.</string>
 </resources>

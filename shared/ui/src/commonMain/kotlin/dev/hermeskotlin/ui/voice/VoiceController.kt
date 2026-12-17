@@ -254,6 +254,8 @@ class VoiceController(
         // Read aloud too. Told for as long as this controller's scope lives.
         val quiet = VoiceChats.quietWith(this) {
             cancelDictation()
+            // Cut off by a voice chat: kept for a Replay.
+            readingTicket?.interrupted = true
             stopReading()
         }
         scope.coroutineContext[Job]?.invokeOnCompletion { quiet() }
@@ -290,6 +292,11 @@ class VoiceController(
     private var readingJob: Job? = null
     /** The reading in progress is held up by [readAloudKeepAlive], so it carries on out of sight. */
     private var readingHeld = false
+    /** The reading in progress, for whether it's kept for a Replay when it ends (VoiceOutput3Unplayed.kt). */
+    private var readingTicket: VoiceOutput3ReadingTicket? = null
+
+    /** The stored chat the screen shows, which a reading is kept under for its Replay; set by the chat. */
+    var readingSession: () -> String? = { null }
     /** What the platform's controls do to the reading in progress. */
     private val readAloudControls = object : ReadAloudControls {
         override fun pause() = pauseReading()
@@ -1828,6 +1835,8 @@ class VoiceController(
     fun readAloud(key: String, reply: String, gateway: GatewayUrl, profile: String?, automatic: Boolean = false) {
         // A chat on another screen listens too: its open microphone would take the reading for the person talking.
         if (chatJob?.isActive == true || dictationJob?.isActive == true || VoiceChats.on) return
+        // The reading this one takes over from didn't play to its end: it stays kept for a Replay.
+        readingTicket?.interrupted = true
         stopReading()
         val text = readAloudText(reply)
         if (text.isEmpty()) return
@@ -1855,15 +1864,18 @@ class VoiceController(
         readingWatch?.invoke()
         readingWatch = (player as? VoiceHeadsetAudio)?.watchOutput { scope.launch { if (Readings.current === this@VoiceController) pauseReading() } }
         val keptAs = "$gateway\n${profile.orEmpty()}\n$text"
+        val ticket = VoiceOutput3ReadingTicket(key).also { readingTicket = it }
+        voiceOutput3KeepUnplayed(appScope, listening.prefs, key, reply, gateway, profile, readingSession())
         // Started once it's [readingJob], so its end can tell whether a newer one took over.
         val job = scope.launch(start = CoroutineStart.LAZY) {
             var error: String? = null
+            var whole = false
             try {
                 // The first thing that went wrong says why; what follows from it says less. Read through the player, so
                 // it can be moved in and sped up; what the gateway can't voice, the phone's own voice says.
                 val device = (player as? DeviceSpeech)?.takeIf { options.deviceSpeech }
                 val speed = listening.prefs.voiceOutput3.readAloudSpeed
-                readAloudPlayer.read(
+                whole = readAloudPlayer.read(
                     key, text, gateway, profile, keptAs, speed,
                     onError = { if (error == null) error = it },
                     onDevice = device?.let { phone ->
@@ -1878,6 +1890,8 @@ class VoiceController(
                     },
                 )
             } finally {
+                // Heard, or stopped on purpose: no Replay. Broken off (an error, another reading, the app closed): kept.
+                voiceOutput3ReadingEnded(appScope, ticket, whole, coroutineContext.job.isCancelled)
                 // Stopped, or another reply started: that one keeps its own state.
                 if (readingJob === coroutineContext.job) {
                     readingJob = null
