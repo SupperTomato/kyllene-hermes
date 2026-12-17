@@ -132,6 +132,8 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.entry3.startEntryAutomation3(this, koin)
         // Wearables (wear3): the Bluetooth voice pendant's link, off unless turned on in Settings › Connected devices.
         koin.get<dev.hermeskotlin.android.wear3.Wear3Pendants>().start()
+        // Settings › Appearance › Pet over other apps: starts the floating pet only once it is turned on.
+        dev.hermeskotlin.android.appearance3.Appearance3PetOverlay(this, koin.get(), koin.get()).start()
     }
 
     /** Mirrors the assistant launch preference for synchronous cold-start reads in HeraldAssistSession. */

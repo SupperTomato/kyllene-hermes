@@ -1,13 +1,10 @@
 package dev.hermeskotlin.android.notify
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
-import android.provider.Settings
 import android.util.TypedValue
 import android.view.Gravity
-import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.widget.ImageView
@@ -23,7 +20,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import kotlin.math.abs
 
 /**
  * The floating voice-chat bubble (Settings › Voice › Floating voice bubble): while a voice chat runs and none of
@@ -52,7 +48,7 @@ internal class VoiceChatBubble(
         job?.cancel()
         job = CoroutineScope(Dispatchers.Main.immediate).launch {
             combine(notice, visible, settings.settings) { now, inSight, prefs ->
-                val wanted = prefs?.voiceChatBubble == true && !inSight && runCatching { Settings.canDrawOverlays(context) }.getOrDefault(false)
+                val wanted = prefs?.voiceChatBubble == true && !inSight && dev.hermeskotlin.ui.overlay.OverlayPermission.granted(context)
                 if (wanted) now?.line.orEmpty() else null
             }.distinctUntilChanged().collect { line -> if (line == null) hide() else show(line) }
         }
@@ -136,42 +132,9 @@ internal class VoiceChatBubble(
         return pill
     }
 
-    /** Dragged by its body; a tap that doesn't move opens the chat. */
-    @SuppressLint("ClickableViewAccessibility")
+    /** Dragged by its body; a tap that doesn't move opens the chat (the overlay plumbing the floating pet shares). */
     private fun draggable(pill: View, params: WindowManager.LayoutParams) {
-        var downX = 0f
-        var downY = 0f
-        var startX = 0
-        var startY = 0
-        var moved = false
-        pill.setOnClickListener { onOpen() }
-        pill.setOnTouchListener { _, event ->
-            when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    downX = event.rawX
-                    downY = event.rawY
-                    startX = params.x
-                    startY = params.y
-                    moved = false
-                    false
-                }
-                MotionEvent.ACTION_MOVE -> {
-                    val dx = event.rawX - downX
-                    val dy = event.rawY - downY
-                    if (!moved && abs(dx) + abs(dy) < dp(8)) return@setOnTouchListener false
-                    moved = true
-                    // Gravity END: x counts from the right edge.
-                    params.x = (startX - dx).toInt().coerceAtLeast(0)
-                    params.y = (startY + dy).toInt().coerceAtLeast(0)
-                    x = params.x
-                    y = params.y
-                    runCatching { windows.updateViewLayout(pill, params) }
-                    true
-                }
-                MotionEvent.ACTION_UP -> moved
-                else -> false
-            }
-        }
+        dev.hermeskotlin.ui.overlay.OverlayDrag.attach(pill, params, windows, fromRight = true, onTap = onOpen, onMoved = { nx, ny -> x = nx; y = ny })
     }
 
     private fun dp(value: Int): Int = (value * context.resources.displayMetrics.density).toInt()

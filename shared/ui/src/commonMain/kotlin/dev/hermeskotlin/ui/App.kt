@@ -185,14 +185,16 @@ fun App(
     val dark = isDark(settings)
     LaunchedEffect(dark) { onDarkTheme(dark) }
     val density = LocalDensity.current
-    val palette = rememberAppAccent(settings.accent)
+    // The typeface and colours of Settings › Appearance (appearance3/Appearance3Theme.kt): the accent picked there otherwise.
+    val appTheme = dev.hermeskotlin.ui.appearance3.rememberAppearance3Theme(settings, rememberAppAccent(settings.accent))
+    val palette = appTheme.palette
     // The desktop's zoom (Ctrl+= and Ctrl+-), saved with the settings.
     ShortcutHandler { shortcut ->
         val zoom = zoomAfter(shortcut, settings.zoom) ?: return@ShortcutHandler false
         settingsStore.update { it.copy(zoom = zoom) }
         true
     }
-    ProvideAppLanguage(settings.language) { hermesTheme(palette)(schemeFor(settings, dark)) {
+    ProvideAppLanguage(settings.language) { hermesTheme(palette, appTheme.look)(schemeFor(settings, dark)) {
         val ground = Theme[colors][background]
         LaunchedEffect(ground) { onBackground(ground) }
         CompositionLocalProvider(
@@ -311,11 +313,12 @@ private fun schemeFor(settings: AppSettings, dark: Boolean): ColorScheme = when 
 @Composable
 fun HeraldTheme(content: @Composable () -> Unit) {
     val settings = koinInject<SettingsStore>().settings.collectAsStateWithLifecycle().value ?: return
-    val palette = rememberAppAccent(settings.accent)
+    val appTheme = dev.hermeskotlin.ui.appearance3.rememberAppearance3Theme(settings, rememberAppAccent(settings.accent))
+    val palette = appTheme.palette
     val density = LocalDensity.current
     // Each window's own count of its open dialogs.
     val modals = remember { OpenModals() }
-    ProvideAppLanguage(settings.language) { hermesTheme(palette)(schemeFor(settings, isDark(settings))) {
+    ProvideAppLanguage(settings.language) { hermesTheme(palette, appTheme.look)(schemeFor(settings, isDark(settings))) {
         // As the app's own window has them: text size, code wrap, glow and the desktop's layout. The zoom is the
         // caller's to put under its title bar.
         CompositionLocalProvider(

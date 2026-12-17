@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 appearance port: the floating pet and the live wallpaper. -->
+<resources>
+    <string name="a3_overlay_channel">Pet sobre outros apps</string>
+    <string name="a3_overlay_notice">Seu pet está à solta</string>
+    <string name="a3_overlay_notice_text">Flutuando sobre outros apps. Toque para abrir o Kyllene.</string>
+    <string name="a3_overlay_stop">Parar</string>
+    <string name="a3_overlay_pet">O pet do Kyllene. Toque para abrir o app.</string>
+    <string name="a3_wallpaper_label">Atividade do agente Kyllene</string>
+    <string name="a3_wallpaper_description">Um campo de estrelas que ondula a cada ação do seu agente. Parado enquanto o Kyllene não está conectado.</string>
+</resources>

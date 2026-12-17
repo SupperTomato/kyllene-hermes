@@ -707,6 +707,11 @@ data class AppSettings(
     /** This phone's Bluetooth voice pendant, never in a backup (Wear3Settings.kt). */
     @DeviceLocal
     val wear3Device: Wear3DeviceSettings = Wear3DeviceSettings(),
+    /** Appearance, round 3: typeface, the gateway's skin, the palette editor and saved themes, high contrast, blob faces. */
+    val appearance3: Appearance3Settings = Appearance3Settings(),
+    /** This device's appearance: an installed Galaxy font, the pet over other apps (Appearance3Settings.kt). */
+    @DeviceLocal
+    val appearance3Device: Appearance3DeviceSettings = Appearance3DeviceSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

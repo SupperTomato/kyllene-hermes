@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.EyeOff
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Sparkles
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.chat.ChatMessage
@@ -165,6 +166,7 @@ fun PetSheet(visible: Boolean, controller: PetController, onDismiss: () -> Unit,
     val scope = rememberCoroutineScope()
     LaunchedEffect(visible) { if (visible) controller.loadGallery() }
     val search = rememberPetGallerySearch(visible)
+    var generating by remember { mutableStateOf(false) }
     val query = search.text.toString().trim()
     BottomSheet(visible = visible, onDismiss = onDismiss) {
         SheetHeader(stringResource(Res.string.pet_title), stringResource(Res.string.pet_detail))
@@ -195,10 +197,13 @@ fun PetSheet(visible: Boolean, controller: PetController, onDismiss: () -> Unit,
             }
         }
         state.error?.let { Note(it, error = true) }
+        // Desktop's pet generator (appearance3/Appearance3PetSheet.kt), in a sheet of its own.
+        SheetAction(stringResource(Res.string.a3_pet_open), Lucide.Sparkles, onClick = { generating = true; onDismiss() })
         if (gallery?.enabled == true) {
             SheetAction(stringResource(Res.string.pet_hide), Lucide.EyeOff, onClick = { scope.launch { runCatching { controller.hide() } } })
         }
     }
+    dev.hermeskotlin.ui.appearance3.Appearance3PetGenerateSheet(generating, controller, onDismiss = { generating = false }, onAdopted = onAdopted)
 }
 
 @Composable

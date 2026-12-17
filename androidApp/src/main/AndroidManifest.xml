@@ -540,6 +540,30 @@
                 android:value="Keeps a WebSocket to the user's self-hosted agent gateway open so running turns, approvals and replies reach the device." />
         </service>
 
+        <!-- Settings › Appearance › Pet over other apps (off by default): the pet in a small window over other apps. -->
+        <service
+            android:name=".appearance3.Appearance3PetOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Shows the user's chosen animated pet in a small overlay window over other apps, which the user turned on in settings." />
+        </service>
+
+        <!-- The live wallpaper, offered only in the system's wallpaper picker. -->
+        <service
+            android:name=".appearance3.Appearance3WallpaperService"
+            android:exported="true"
+            android:label="@string/a3_wallpaper_label"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/a3_wallpaper" />
+        </service>
+
         <receiver
             android:name=".notify.NotificationActionReceiver"
             android:exported="false" />

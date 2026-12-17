@@ -49,6 +49,15 @@ fun DecodedBotAvatar(bot: Bot, bitmap: ImageBitmap?, modifier: Modifier = Modifi
         )
         return
     }
+    // Settings › Appearance › Blob faces: Desktop's generated face for a bot without a picture (bots/blobatar).
+    if (dev.hermeskotlin.ui.LocalAppSettings.current.appearance3.blobFaces) {
+        val blob = remember(bot.name, bot.uiMeta) { dev.hermeskotlin.ui.bots.blobatar.appearance3BlobShape(bot) }
+        if (blob != null) {
+            val working = bot.name in dev.hermeskotlin.ui.bots.blobatar.LocalAppearance3WorkingBots.current
+            dev.hermeskotlin.ui.bots.blobatar.Appearance3BlobFace(blob, size, working, modifier)
+            return
+        }
+    }
     val look = remember(bot.name, bot.uiMeta) { botLook(bot) }
     val fill = Color(0xFF000000 or look.color.toLong())
     Box(modifier.size(size)) {
