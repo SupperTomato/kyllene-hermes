@@ -345,6 +345,8 @@ private val WHITESPACE = Regex("""\s+""")
  * tables and emoji are silence rather than read out symbol by symbol.
  */
 fun speakableText(markdown: String): String = markdown
+    // OpenAI's private-use citation markers are junk to a voice (CitationMarkers.kt).
+    .let { dev.hermeskotlin.core.chat.withoutCitationMarkers(it) }
     .replace(FENCED_CODE, "")
     // Narrated actions, delivery directives and mood tags are shown, not said (SpokenAsides.kt).
     .let { withoutSpokenAsides(it) }

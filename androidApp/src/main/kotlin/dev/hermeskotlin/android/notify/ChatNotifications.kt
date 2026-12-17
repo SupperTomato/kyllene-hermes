@@ -1266,7 +1266,7 @@ private val ApprovalChoice.label: Int
 private val MARKDOWN_IMAGE = Regex("!\\[[^]]*]\\([^)]+\\)")
 
 /** Markdown reads badly in the shade; keep the words, drop the markup. */
-internal fun String.toPlainText(): String = this
+internal fun String.toPlainText(): String = dev.hermeskotlin.core.chat.withoutCitationMarkers(this)
     .replace(Regex("```[^\\n]*\\n?"), "")
     .replace(Regex("(?m)^#{1,6}\\s+"), "")
     .replace(Regex("(\\*\\*|__)(.+?)\\1"), "$2")
