@@ -51,6 +51,13 @@ object ReplyMarkdown {
         return text
     }
 
+    /**
+     * [prepare] for drawing: a pass that fails on something no test foresaw leaves the reply as written (no chips,
+     * no repairs) instead of crashing the screen that draws it. Every reply goes through here, so this stays cheap.
+     */
+    fun prepareOrKeep(markdown: String, options: ReplyMarkdownOptions = ReplyMarkdownOptions()): String =
+        runCatching { prepare(markdown, options) }.getOrDefault(markdown)
+
     // ── OpenAI citation markers ────────────────────────────────────────────────────────────────────────────────────
 
     private val CITATION = Regex("""[ \t]?\uE200[A-Za-z_]*(?:\uE202[^\uE200\uE201\uE202\n]*)*\uE201""")
@@ -756,7 +763,12 @@ internal fun replaceOutside(text: String, pattern: Regex, transform: (String) ->
     return out.toString()
 }
 
-private val LINK_OR_IMAGE = Regex("""!?\[(?:[^\[\]\n]|\[[^\[\]\n]*])*]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"\n]*")?\)""")
+// Possessive (`++`, `*+`): with plain greedy loops Java's regex engine recursed once per character of a link's text
+// or address, so one line of about 5,000 characters after a `[` (minified JSON, a long link) threw StackOverflowError
+// on desktop and crashed the reply. Each loop's two alternatives start with different characters and neither can
+// start what follows the loop, so giving characters back never found a match this form misses (300,000 random
+// strings matched the same, scratch merge/probe/LinkRegexFix.java).
+private val LINK_OR_IMAGE = Regex("""!?\[(?:[^\[\]\n]++|\[[^\[\]\n]*+])*+]\((?:[^()\s]++|\([^()\s]*+\))*+(?:\s+"[^"\n]*")?\)""")
 private val AUTOLINK = Regex("""<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*>""")
 private val BARE_URL = Regex("""(?<![A-Za-z0-9])[A-Za-z][A-Za-z0-9+.-]*://[^\s<>]+""")
 private val HTML_COMMENT = Regex("""<!--[\s\S]*?-->""")
@@ -771,12 +783,12 @@ internal fun codeSpans(block: String): List<IntRange> {
             i++
             continue
         }
-        val run = block.substring(i).takeWhile { it == '`' }.length
+        val run = backtickRun(block, i)
         var j = i + run
         var close = -1
         while (j < block.length) {
             if (block[j] == '`') {
-                val other = block.substring(j).takeWhile { it == '`' }.length
+                val other = backtickRun(block, j)
                 if (other == run) {
                     close = j
                     break
@@ -792,6 +804,14 @@ internal fun codeSpans(block: String): List<IntRange> {
         i = close + run
     }
     return spans
+}
+
+/** How many backticks in a row start at [at] in [block], counted in place (a substring per backtick copied the rest of
+ * a long reply each time). */
+private fun backtickRun(block: String, at: Int): Int {
+    var k = at
+    while (k < block.length && block[k] == '`') k++
+    return k - at
 }
 
 /** Links, images and autolinks in [block] (a link whose text is a code span included). */

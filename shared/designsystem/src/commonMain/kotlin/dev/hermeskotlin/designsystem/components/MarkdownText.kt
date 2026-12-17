@@ -181,7 +181,7 @@ fun MarkdownText(
     val options = LocalReplyMarkdownOptions.current
     // Streaming replies are prepared off the main thread, settled ones reuse it (MarkdownPreparation.kt).
     val prepared = rememberPreparedMarkdown(text, streaming, variant = options) { source ->
-        val parsed = Bidi.isolateInlineCode(MathMarkup.prepare(ReplyMarkdown.prepare(source, options)), rightToLeft = rtl)
+        val parsed = Bidi.isolateInlineCode(MathMarkup.prepare(ReplyMarkdown.prepareOrKeep(source, options)), rightToLeft = rtl)
         // An Arabic sentence also needs the dates, amounts, identifiers and URLs inside it kept whole.
         if (rtl) Bidi.isolateLtrRuns(parsed) else parsed
     }
