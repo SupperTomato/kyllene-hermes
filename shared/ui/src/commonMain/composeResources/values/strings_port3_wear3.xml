@@ -28,4 +28,15 @@
     <string name="wear3_vision_scenes_detail">Each thing said takes a frame, sent only when the view changed since the last one. Each turn waits about a second for the camera.</string>
     <string name="wear3_vision_refused">The camera wasn’t allowed, so this stays off.</string>
     <string name="wear3_vision_glasses">Frames come from the phone’s back camera. Smart-glasses cameras need their maker’s SDK, which this build doesn’t include.</string>
+    <string name="wear3_pebble_speaker">Replies on the Pebble’s speaker</string>
+    <string name="wear3_pebble_speaker_detail">The reply’s own voice plays on a Pebble with a speaker (Time 2, Pebble 2 Duo, Round 2). Pause, Stop and Replay are in the hold-Select menu.</string>
+    <string name="wear3_pebble_speech">Questions asked on the Pebble</string>
+    <string name="wear3_pebble_speech_detail">Auto uses Pebble’s dictation and, when that can’t be had, records on the watch and writes it down on this phone with the engine picked in Voice.</string>
+    <string name="wear3_pebble_speech_detail_gateway">Auto uses Pebble’s dictation and, when that can’t be had, records on the watch. Your speech engine is the gateway’s, so the recording goes to your gateway to be written down.</string>
+    <string name="wear3_pebble_speech_auto">Auto</string>
+    <string name="wear3_pebble_speech_pebble">Pebble</string>
+    <string name="wear3_pebble_speech_phone">Phone</string>
+    <string name="wear3_pebble_memos">Voice memos from the Pebble</string>
+    <string name="wear3_pebble_memos_detail">Memos recorded on the watch wait there until the phone is in reach, then land in the notes inbox, written down on this phone.</string>
+    <string name="wear3_pebble_memos_detail_gateway">Memos recorded on the watch land in the notes inbox. Your speech engine is the gateway’s, so they wait there until you write them down, which sends them to your gateway.</string>
 </resources>

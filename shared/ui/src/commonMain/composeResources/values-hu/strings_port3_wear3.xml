@@ -28,4 +28,15 @@
     <string name="wear3_vision_scenes_detail">Minden mondatnál készül egy kép, csak akkor megy el, ha változott a látvány. Minden kör kb. egy másodpercet vár a kamerára.</string>
     <string name="wear3_vision_refused">A kamera nem lett engedélyezve, így ez kikapcsolva marad.</string>
     <string name="wear3_vision_glasses">A képek a telefon hátsó kamerájából jönnek. Az okosszemüvegek kamerájához a gyártó SDK-ja kell, ami ebben a verzióban nincs benne.</string>
+    <string name="wear3_pebble_speaker">Válaszok a Pebble hangszóróján</string>
+    <string name="wear3_pebble_speaker_detail">A válasz hangja szól a hangszórós Pebble-ön (Time 2, Pebble 2 Duo, Round 2). Szünet, Leállítás és Újrajátszás a Select nyomva tartásának menüjében.</string>
+    <string name="wear3_pebble_speech">A Pebble-ön feltett kérdések</string>
+    <string name="wear3_pebble_speech_detail">Az Auto a Pebble diktálását használja, és ha az nem érhető el, az órán rögzít, és ezen a telefonon írja le a Hangnál választott motorral.</string>
+    <string name="wear3_pebble_speech_detail_gateway">Az Auto a Pebble diktálását használja, és ha az nem érhető el, az órán rögzít. A beszédmotorod az átjáróé, így a felvétel az átjáródra megy leírásra.</string>
+    <string name="wear3_pebble_speech_auto">Auto</string>
+    <string name="wear3_pebble_speech_pebble">Pebble</string>
+    <string name="wear3_pebble_speech_phone">Telefon</string>
+    <string name="wear3_pebble_memos">Hangjegyzetek a Pebble-ről</string>
+    <string name="wear3_pebble_memos_detail">Az órán rögzített jegyzetek ott várnak, amíg a telefon elérhető, aztán a jegyzetek közé kerülnek, ezen a telefonon leírva.</string>
+    <string name="wear3_pebble_memos_detail_gateway">Az órán rögzített jegyzetek a jegyzetek közé kerülnek. A beszédmotorod az átjáróé, így ott várnak, amíg leíratod őket, ami az átjáródra küldi őket.</string>
 </resources>

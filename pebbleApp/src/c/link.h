@@ -96,6 +96,8 @@ typedef struct {
   void (*on_send_failed)(int type);
   // A message the phone took, by its type.
   void (*on_sent)(int type);
+  // An audio message from the phone (wear3: memo acks, the reply's voice), by its type; see audio3.h.
+  void (*on_audio)(DictionaryIterator *in, int type);
 } LinkHandlers;
 
 enum {

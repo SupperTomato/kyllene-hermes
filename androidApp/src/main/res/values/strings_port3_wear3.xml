@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wear3_memo_channel">Pebble memos</string>
+    <string name="wear3_memo_title">A memo from the Pebble</string>
+    <string name="wear3_memo_written">In the notes inbox, written down on this phone.</string>
+    <string name="wear3_memo_gateway">In the notes inbox. Writing it down there sends it to your gateway, your speech engine.</string>
     <string name="wear3_pendant_channel">Voice pendant</string>
     <string name="wear3_pendant_title">Voice pendant</string>
     <string name="wear3_pendant_searching">Waiting for the pendant</string>

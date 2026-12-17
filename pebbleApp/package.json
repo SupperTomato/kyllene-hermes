@@ -43,7 +43,15 @@
       "ANSWERING": 29,
       "PROMPTS_REV": 30,
       "PROMPTS": 31,
-      "SCOPE": 32
+      "SCOPE": 32,
+      "AUDIO": 33,
+      "AUDIO_OFFSET": 34,
+      "AUDIO_TOTAL": 35,
+      "AUDIO_CRC": 36,
+      "MEMO_ID": 37,
+      "MEMO_FLAGS": 38,
+      "RECORDED_AT": 39,
+      "ABILITIES": 40
     },
     "companionApp": {
       "android": {

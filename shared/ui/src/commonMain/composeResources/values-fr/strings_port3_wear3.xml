@@ -28,4 +28,15 @@
     <string name="wear3_vision_scenes_detail">Chaque phrase prend une image, envoyée seulement si la vue a changé. Chaque tour attend environ une seconde la caméra.</string>
     <string name="wear3_vision_refused">La caméra n’a pas été autorisée, cela reste désactivé.</string>
     <string name="wear3_vision_glasses">Les images viennent de la caméra arrière du téléphone. Les caméras de lunettes connectées exigent le SDK du fabricant, absent de cette version.</string>
+    <string name="wear3_pebble_speaker">Réponses sur le haut-parleur du Pebble</string>
+    <string name="wear3_pebble_speaker_detail">La voix de la réponse joue sur un Pebble avec haut-parleur (Time 2, Pebble 2 Duo, Round 2). Pause, Arrêt et Rejouer sont dans le menu Select maintenu.</string>
+    <string name="wear3_pebble_speech">Questions posées sur le Pebble</string>
+    <string name="wear3_pebble_speech_detail">Auto utilise la dictée du Pebble et, si elle est indisponible, enregistre sur la montre et transcrit sur ce téléphone avec le moteur choisi dans Voix.</string>
+    <string name="wear3_pebble_speech_detail_gateway">Auto utilise la dictée du Pebble et, si elle est indisponible, enregistre sur la montre. Votre moteur vocal est celui de la passerelle : l’enregistrement y est envoyé pour être transcrit.</string>
+    <string name="wear3_pebble_speech_auto">Auto</string>
+    <string name="wear3_pebble_speech_pebble">Pebble</string>
+    <string name="wear3_pebble_speech_phone">Téléphone</string>
+    <string name="wear3_pebble_memos">Mémos vocaux du Pebble</string>
+    <string name="wear3_pebble_memos_detail">Les mémos enregistrés sur la montre y attendent que le téléphone soit à portée, puis arrivent dans la boîte de notes, transcrits sur ce téléphone.</string>
+    <string name="wear3_pebble_memos_detail_gateway">Les mémos enregistrés sur la montre arrivent dans la boîte de notes. Votre moteur vocal est celui de la passerelle : ils y attendent que vous les transcriviez, ce qui les envoie à votre passerelle.</string>
 </resources>

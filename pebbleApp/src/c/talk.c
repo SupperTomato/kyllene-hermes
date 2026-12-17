@@ -3,6 +3,7 @@
 #include "request.h"
 #include "ring.h"
 #include "dictate.h"
+#include "audio3.h"
 #include "layout.h"
 
 // PebbleLink.MAX_REPLY_BYTES: the phone never sends more.
@@ -431,6 +432,38 @@ static void prv_dictated(const char *text) {
   prv_ask(text);
 }
 
+// A question recorded here for the phone to write down (wear3): it never reached the phone.
+static void prv_question_dropped(void) {
+  if (s_phase != PHASE_TRANSCRIBING) return;
+  s_phase = PHASE_FAILED;
+  prv_copy(s_error, sizeof(s_error), "Not sent.");
+  prv_redraw();
+}
+
+// A question recorded here and written down on the phone (wear3), when it does that or dictation can't be had.
+static void prv_record_question(void) {
+  char id[sizeof(s_ask_id)];
+  snprintf(id, sizeof(id), "p%lx%d", (unsigned long)time(NULL), ++s_ask_count);
+  if (!audio3_record_question(id, s_chat_id, prv_question_dropped)) {
+    vibes_double_pulse();
+    return;
+  }
+  prv_set_ask(id);
+  s_has_turn = true;
+  prv_copy(s_said, sizeof(s_said), "...");
+  s_reply[0] = '\0';
+  s_reply_len = 0;
+  s_activity[0] = '\0';
+  s_error[0] = '\0';
+  s_phase = PHASE_TRANSCRIBING;
+  scroll_layer_set_content_offset(s_scroll_layer, GPointZero, false);
+  prv_redraw();
+}
+
+static void prv_dictation_unavailable(void) {
+  if (audio3_questions_fallback()) prv_record_question();
+}
+
 static void prv_select(ClickRecognizerRef recognizer, void *context) {
   if (!link_phone_connected()) {
     s_phone = PHONE_NOT_CONNECTED;
@@ -438,7 +471,12 @@ static void prv_select(ClickRecognizerRef recognizer, void *context) {
     prv_redraw();
     return;
   }
-  dictate(prv_dictated);
+  // Written down on the phone (wear3): always when it says so, or when Pebble's dictation can't start.
+  if (audio3_questions_on_phone()) {
+    prv_record_question();
+    return;
+  }
+  if (!dictate(prv_dictated) && audio3_questions_fallback()) prv_record_question();
 }
 
 static void prv_menu_new_chat(ActionMenu *menu, const ActionMenuItem *item, void *context) {
@@ -472,12 +510,26 @@ static void prv_menu_check_phone(ActionMenu *menu, const ActionMenuItem *item, v
   prv_redraw();
 }
 
+static void prv_menu_memo(ActionMenu *menu, const ActionMenuItem *item, void *context) {
+  audio3_record_memo();
+}
+
+static void prv_menu_voice(ActionMenu *menu, const ActionMenuItem *item, void *context) {
+  if (!audio3_speaker_active()) audio3_speaker_replay();
+  else if (audio3_speaker_paused()) audio3_speaker_resume();
+  else audio3_speaker_pause();
+}
+
+static void prv_menu_voice_stop(ActionMenu *menu, const ActionMenuItem *item, void *context) {
+  audio3_speaker_stop();
+}
+
 static void prv_menu_closed(ActionMenu *menu, const ActionMenuItem *performed, void *context) {
   action_menu_hierarchy_destroy(action_menu_get_root_level(menu), NULL, NULL);
 }
 
 static void prv_menu(ClickRecognizerRef recognizer, void *context) {
-  ActionMenuLevel *root = action_menu_level_create(5);
+  ActionMenuLevel *root = action_menu_level_create(8);
   if (prv_running()) action_menu_level_add_action(root, "Stop", prv_menu_stop, NULL);
   if (!prv_running() && s_prompt_count > 0) {
     ActionMenuLevel *prompts = action_menu_level_create(s_prompt_count);
@@ -489,6 +541,14 @@ static void prv_menu(ClickRecognizerRef recognizer, void *context) {
   action_menu_level_add_action(root, "New chat", prv_menu_new_chat, NULL);
   action_menu_level_add_action(root, "Chats", prv_menu_chats, NULL);
   action_menu_level_add_action(root, "Check phone", prv_menu_check_phone, NULL);
+  // wear3: voice memos, and the reply's voice on the speaker.
+  if (audio3_memos_available()) action_menu_level_add_action(root, "Voice memo", prv_menu_memo, NULL);
+  if (audio3_speaker_active()) {
+    action_menu_level_add_action(root, audio3_speaker_paused() ? "Resume voice" : "Pause voice", prv_menu_voice, NULL);
+    action_menu_level_add_action(root, "Stop voice", prv_menu_voice_stop, NULL);
+  } else if (audio3_speaker_has_audio()) {
+    action_menu_level_add_action(root, "Replay voice", prv_menu_voice, NULL);
+  }
   ActionMenuConfig config = {
     .root_level = root,
     .colors = { .background = s_fill, .foreground = s_on_fill },
@@ -619,6 +679,8 @@ static void prv_glance(AppGlanceReloadSession *session, size_t limit, void *cont
 #endif
 
 void talk_init(void) {
+  // wear3: a question is recorded for the phone when Pebble's dictation can't be had.
+  dictate_on_unavailable(prv_dictation_unavailable);
   // Kyllene blue on white until the phone tells its accent.
   s_fill = PBL_IF_COLOR_ELSE(GColorFromHEX(0x2F6BF5), GColorBlack);
   s_on_fill = GColorWhite;
@@ -656,6 +718,7 @@ void talk_deinit(void) {
 #endif
   connection_service_unsubscribe();
   dictate_deinit();
+  dictate_on_unavailable(NULL);
   window_destroy(s_window);
   s_window = NULL;
 }

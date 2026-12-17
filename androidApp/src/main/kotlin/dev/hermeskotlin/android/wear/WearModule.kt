@@ -29,7 +29,13 @@ val wearOsOutbox = named("wearOsOutbox")
  * link under them, and its request notifications.
  */
 val wearModule = module {
-    single { PebbleOutbox(androidContext(), get(), get(), get()) }
+    single { PebbleOutbox(androidContext(), get(), get(), get(), audio = { getOrNull() }) }
+    // Pebble audio (wear3): memos into the notes inbox, recorded questions, the reply's voice on the speaker.
+    single {
+        dev.hermeskotlin.android.wear3.Wear3PebbleAudioBridge(
+            androidContext(), get(), get(), relay = { get() }, inbox = { getOrNull() }, engines = { getOrNull() }, gateways = { getOrNull() },
+        )
+    }
     single<WatchOutbox> { RoutingOutbox(get(wearOsOutbox), get(), get<dev.hermeskotlin.android.wear3.Wear3Pendants>()) }
     // The Bluetooth voice pendant (wear3): off until turned on; Settings reaches it as a Wear3PendantControl.
     single { dev.hermeskotlin.android.wear3.Wear3Pendants(androidContext(), get(), get(), relay = { get() }, engines = { getOrNull() }) }

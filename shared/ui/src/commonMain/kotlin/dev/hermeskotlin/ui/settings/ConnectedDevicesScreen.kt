@@ -89,6 +89,8 @@ internal fun ConnectedDevicesView(settings: AppSettings, onUpdate: ((AppSettings
                             onCheckedChange = { on -> onUpdate { it.copy(pebbleAnswers = on) } },
                             icon = Lucide.ShieldAlert,
                         )
+                        // Round 3 (wear3): the Pebble's speaker, recorded questions and memos.
+                        Wear3PebbleRows(settings, onUpdate)
                     }
                 }
                 if (settings.pebble) {

@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wear3_memo_channel">Notas del Pebble</string>
+    <string name="wear3_memo_title">Una nota del Pebble</string>
+    <string name="wear3_memo_written">En la bandeja de notas, transcrita en este móvil.</string>
+    <string name="wear3_memo_gateway">En la bandeja de notas. Transcribirla allí la envía a tu gateway, tu motor de voz.</string>
     <string name="wear3_pendant_channel">Colgante de voz</string>
     <string name="wear3_pendant_title">Colgante de voz</string>
     <string name="wear3_pendant_searching">Esperando al colgante</string>

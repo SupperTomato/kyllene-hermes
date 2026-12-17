@@ -42,6 +42,8 @@ class PebbleOutbox(
     private val scope: CoroutineScope,
     private val notifications: ChatNotifications,
     private val settings: SettingsStore,
+    /** Pebble audio (wear3): the status's audio flags and the reply's voice for the speaker. */
+    private val audio: () -> dev.hermeskotlin.android.wear3.Wear3PebbleAudioBridge? = { null },
 ) : WatchOutbox {
 
     private val sender by lazy { DefaultPebbleSender(context) }
@@ -63,7 +65,11 @@ class PebbleOutbox(
         val watch = watch(node)
         when (path) {
             WearPaths.REPLY -> watch.reply(WearJson.decode<ReplyUpdate>(data) ?: return false)
-            WearPaths.STATUS -> watch.message(PebbleLink.status(WearJson.decode<PhoneStatus>(data) ?: return false))
+            WearPaths.STATUS -> {
+                val status = PebbleLink.status(WearJson.decode<PhoneStatus>(data) ?: return false)
+                val flags = audio()?.statusFlags(settings.settings.value) ?: 0
+                watch.message(dev.hermeskotlin.wearlink.Wear3PebbleAudio.withFlags(status, flags))
+            }
             WearPaths.CHATS -> {
                 val list = WearJson.decode<ChatList>(data) ?: return false
                 PebbleLink.chats(list, System.currentTimeMillis() / 1000.0).forEach(watch::message)
@@ -81,7 +87,8 @@ class PebbleOutbox(
         return result == TransmissionResult.Success
     }
 
-    override suspend fun stream(node: String, path: String, data: ByteArray): Boolean = false
+    /** The reply's voice goes only to a Pebble with a speaker, with Settings' speaker switch on (wear3). */
+    override suspend fun stream(node: String, path: String, data: ByteArray): Boolean = audio()?.stream(node, path, data) ?: false
 
     private suspend fun deliver(node: String, dict: PebbleDict): PebbleSent {
         val watch = watchOf(node)

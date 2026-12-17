@@ -28,4 +28,15 @@
     <string name="wear3_vision_scenes_detail">Zu allem Gesagten wird ein Bild aufgenommen, gesendet nur wenn sich die Ansicht geändert hat. Jeder Zug wartet etwa eine Sekunde auf die Kamera.</string>
     <string name="wear3_vision_refused">Die Kamera wurde nicht erlaubt, das bleibt aus.</string>
     <string name="wear3_vision_glasses">Bilder kommen von der Rückkamera des Handys. Kameras von Smart Glasses brauchen das SDK des Herstellers, das dieser Build nicht enthält.</string>
+    <string name="wear3_pebble_speaker">Antworten über den Pebble-Lautsprecher</string>
+    <string name="wear3_pebble_speaker_detail">Die Stimme der Antwort spielt auf einem Pebble mit Lautsprecher (Time 2, Pebble 2 Duo, Round 2). Pause, Stopp und Wiederholen sind im Halten-Select-Menü.</string>
+    <string name="wear3_pebble_speech">Auf dem Pebble gestellte Fragen</string>
+    <string name="wear3_pebble_speech_detail">Auto nutzt das Diktat des Pebble und nimmt, wenn das nicht geht, auf der Uhr auf und schreibt es auf diesem Handy mit der in Sprache gewählten Engine auf.</string>
+    <string name="wear3_pebble_speech_detail_gateway">Auto nutzt das Diktat des Pebble und nimmt, wenn das nicht geht, auf der Uhr auf. Deine Sprach-Engine ist die des Gateways, also geht die Aufnahme zum Aufschreiben an dein Gateway.</string>
+    <string name="wear3_pebble_speech_auto">Auto</string>
+    <string name="wear3_pebble_speech_pebble">Pebble</string>
+    <string name="wear3_pebble_speech_phone">Handy</string>
+    <string name="wear3_pebble_memos">Sprachnotizen vom Pebble</string>
+    <string name="wear3_pebble_memos_detail">Auf der Uhr aufgenommene Notizen warten dort, bis das Handy erreichbar ist, und landen dann im Notizeingang, auf diesem Handy aufgeschrieben.</string>
+    <string name="wear3_pebble_memos_detail_gateway">Auf der Uhr aufgenommene Notizen landen im Notizeingang. Deine Sprach-Engine ist die des Gateways, also warten sie dort, bis du sie aufschreiben lässt, was sie an dein Gateway schickt.</string>
 </resources>

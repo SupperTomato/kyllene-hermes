@@ -5,11 +5,20 @@
 
 static DictationSession *s_session;
 static Dictated s_dictated;
+static void (*s_unavailable)(void);
 
 static void prv_status(DictationSession *session, DictationSessionStatus status, char *transcription, void *context) {
   Dictated dictated = s_dictated;
   s_dictated = NULL;
   if (status == DictationSessionStatusSuccess && dictated) dictated(transcription);
+  else if (dictated && s_unavailable && (status == DictationSessionStatusFailureConnectivityError ||
+                                       status == DictationSessionStatusFailureDisabled ||
+                                       status == DictationSessionStatusFailureInternalError ||
+                                       status == DictationSessionStatusFailureRecognizerError)) s_unavailable();
+}
+
+void dictate_on_unavailable(void (*unavailable)(void)) {
+  s_unavailable = unavailable;
 }
 
 bool dictate(Dictated dictated) {

@@ -13,4 +13,8 @@ bool dictate(Dictated dictated);
 // [dictated] no longer wants a result (its screen closed): one still coming goes nowhere.
 void dictate_forget(Dictated dictated);
 
+// Called when dictation can't be had (no connection, the speech service down or turned off), not when the
+// person cancels or says nothing (wear3: the question is then recorded for the phone to write down).
+void dictate_on_unavailable(void (*unavailable)(void));
+
 void dictate_deinit(void);
