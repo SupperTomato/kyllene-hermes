@@ -440,6 +440,10 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    /** Live notes: what the sessions are about (course, topic, level, language), kept for the next one. */
+    val liveNotesContext: String = "",
+    /** Live notes: seconds between insight cards. */
+    val liveNotesCardSeconds: Int = 15,
 )
 
 /** The Pebble's prompts until they're edited. */

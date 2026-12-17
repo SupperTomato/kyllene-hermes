@@ -51,6 +51,7 @@ val notifyModule = module {
     // The call's notification is rewritten as the chat goes; looked up when it is, as it's made after this.
     single { val koin = getKoin(); VoiceCallKeeper(androidContext(), get()) { koin.getOrNull<ChatNotifications>() } } bind VoiceKeepAlive::class
     single { ReadAloudKeeper(androidContext()) } bind ReadAloudKeepAlive::class
+    single { LiveNotesKeeper(androidContext()) } bind dev.hermeskotlin.core.livenotes.LiveNotesKeepAlive::class
     single { ChatServiceKeeper(androidContext()) }
     single { SignInKeeper(androidContext(), get()) } bind SignInKeepAlive::class
     single { LiveUpdateNotifier(get(), get(), get(), get(), get(), get()) }

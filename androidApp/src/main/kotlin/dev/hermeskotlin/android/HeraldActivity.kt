@@ -177,6 +177,8 @@ class HeraldActivity : FragmentActivity() {
             VoiceCallTaps.tap()
             return
         }
+        // Live notes' notification: its page shows.
+        if (dev.hermeskotlin.android.notify.LiveNotesService.opened(intent)) return
         // A call's Answer: it stops ringing at once, App lock or not; the chat it names opens below.
         intent.getStringExtra(ChatNotifications.EXTRA_ANSWERED_CALL)?.let {
             notifications.answered(it)

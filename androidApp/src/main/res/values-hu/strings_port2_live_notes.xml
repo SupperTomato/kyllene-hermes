@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live notes (port2/live-notes): its listening notification. -->
+    <string name="port2_live_notes_notification_title">Az élő jegyzetek figyel</string>
+    <string name="port2_live_notes_notification_text">Koppints a jegyzetek megtekintéséhez</string>
+    <string name="port2_live_notes_notification_stop">Leállítás</string>
+    <string name="port2_live_notes_notification_channel">Élő jegyzetek</string>
+</resources>
