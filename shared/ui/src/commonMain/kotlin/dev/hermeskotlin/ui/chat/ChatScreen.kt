@@ -726,6 +726,8 @@ fun ChatScreen(
     }
     // Retry or compare a reply on another model (ReplyModelActions.kt).
     val replyModelActions = rememberReplyModelActions(transcript.session)
+    // The chat for its replies' PDF, picture, canvas and picture-edit tools (ui/files).
+    val filesChat = dev.hermeskotlin.ui.files.rememberFilesChat(viewModel, state.title ?: target.title)
     // Settings › Swipe left in a chat: on a phone, a left swipe opens the next chat with something new, or a new one.
     ChatSwipeLeftHost(
         enabled = swipeEnabled && !dialogOpen,
@@ -746,6 +748,8 @@ fun ChatScreen(
         LocalResultSession provides results,
         // The chat a "where we left off" recap is about (ui/proactive/RecapCard.kt).
         dev.hermeskotlin.ui.proactive.LocalProactiveChat provides dev.hermeskotlin.ui.proactive.ProactiveChatRef(target.gateway.gatewayUrl, target.profile, target.bot?.label, state.storedSessionId),
+        // The chat for its replies' PDF, picture, canvas and picture-edit tools (ui/files).
+        dev.hermeskotlin.ui.files.LocalFilesChat provides filesChat,
     ) {
     val previewPane = rememberAgentPreviewPane(state.preview, target.gateway.gatewayUrl.host, onOpenFile = { previewing = it })
     ChatView(
@@ -913,7 +917,7 @@ fun ChatScreen(
         saver = rememberChatFileSaver(target),
     )
     viewing?.let { image ->
-        CompositionLocalProvider(LocalMediaLoader provides viewModel::loadMedia) {
+        CompositionLocalProvider(LocalMediaLoader provides viewModel::loadMedia, dev.hermeskotlin.ui.files.LocalFilesChat provides filesChat) {
             ImageViewer(image, onDismiss = { viewing = null })
         }
     }
@@ -4090,7 +4094,8 @@ internal fun AssistantReply(
             onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
             onRegenerate?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
-        ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) + dev.hermeskotlin.ui.proactive.miniAppReplyItems(text) else emptyList()
+        ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) + dev.hermeskotlin.ui.proactive.miniAppReplyItems(text) +
+            dev.hermeskotlin.ui.files.filesReplyItems(message, text) else emptyList()
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }
         val hasMore = actions.isNotEmpty() || react != null

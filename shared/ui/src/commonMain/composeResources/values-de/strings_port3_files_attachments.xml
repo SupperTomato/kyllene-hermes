@@ -63,4 +63,23 @@
     <string name="files3_settings_paste_detail">Eine so lange Einfügung geht als paste.txt, damit Eingabefeld und Chat lesbar bleiben; was du drumherum tippst, bleibt. Du kannst sie wieder einfügen.</string>
     <string name="files3_settings_paste_off">Aus</string>
     <string name="files3_settings_paste_chars">%1$s+</string>
+    <string name="files3_edit_button">Mit KI bearbeiten</string>
+    <string name="files3_edit_title">Dieses Bild bearbeiten</string>
+    <string name="files3_edit_detail">Sendet das Bild und deine Bitte als neuen Zug in diesem Chat an %1$s. Dein Anbieter berechnet das wie jeden Zug.</string>
+    <string name="files3_edit_model">Modell: %1$s</string>
+    <string name="files3_edit_model_default">das Modell des Chats</string>
+    <string name="files3_edit_model_note">Die Wahl ändert das Modell dieses Chats. Wähle eines, das Bilder erzeugen kann.</string>
+    <string name="files3_edit_placeholder">Oder sag, was sich ändern soll…</string>
+    <string name="files3_edit_send">Bearbeitung senden</string>
+    <string name="files3_edit_prompt">Bearbeite das angehängte Bild: %1$s. Schick das bearbeitete Bild als Bild zurück.</string>
+    <string name="files3_edit_s_background">Hintergrund entfernen</string>
+    <string name="files3_edit_s_comic">Als Comic</string>
+    <string name="files3_edit_s_brighter">Heller machen</string>
+    <string name="files3_edit_s_text">Beschriftung hinzufügen</string>
+    <string name="files3_edit_s_watercolour">Als Aquarell</string>
+    <string name="files3_edit_s_extend">Bild nach außen erweitern</string>
+    <string name="files3_edit_compare">Mit Original vergleichen</string>
+    <string name="files3_edit_before">Vorher</string>
+    <string name="files3_edit_after">Nachher</string>
+    <string name="files3_edit_in_draft">Bild und Bitte stehen in deinem Entwurf: Sende ihn, wenn er fertig ist.</string>
 </resources>

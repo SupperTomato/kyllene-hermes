@@ -63,4 +63,23 @@
     <string name="files3_settings_paste_detail">Az ilyen hosszú beillesztés paste.txt fájlként megy, így a szövegmező és a csevegés olvasható marad; amit köré írtál, megmarad. Visszateheted a szövegbe.</string>
     <string name="files3_settings_paste_off">Ki</string>
     <string name="files3_settings_paste_chars">%1$s+</string>
+    <string name="files3_edit_button">Szerkesztés MI-vel</string>
+    <string name="files3_edit_title">Kép szerkesztése</string>
+    <string name="files3_edit_detail">Új körként elküldi a képet és a kérésed ebben a csevegésben a következőnek: %1$s. A szolgáltató úgy számláz érte, mint bármely körért.</string>
+    <string name="files3_edit_model">Modell: %1$s</string>
+    <string name="files3_edit_model_default">a csevegés modellje</string>
+    <string name="files3_edit_model_note">A választás a csevegés modelljét módosítja. Válassz olyat, amely képet tud készíteni.</string>
+    <string name="files3_edit_placeholder">Vagy írd le, mit változtasson…</string>
+    <string name="files3_edit_send">Kérés küldése</string>
+    <string name="files3_edit_prompt">Szerkeszd a csatolt képet: %1$s. A szerkesztett képet képként küldd vissza.</string>
+    <string name="files3_edit_s_background">Háttér eltávolítása</string>
+    <string name="files3_edit_s_comic">Képregény stílus</string>
+    <string name="files3_edit_s_brighter">Világosabbra</string>
+    <string name="files3_edit_s_text">Felirat hozzáadása</string>
+    <string name="files3_edit_s_watercolour">Akvarell stílus</string>
+    <string name="files3_edit_s_extend">Kép kiterjesztése kifelé</string>
+    <string name="files3_edit_compare">Összevetés az eredetivel</string>
+    <string name="files3_edit_before">Előtte</string>
+    <string name="files3_edit_after">Utána</string>
+    <string name="files3_edit_in_draft">A kép és a kérés a piszkozatodban van: küldd el, ha kész.</string>
 </resources>

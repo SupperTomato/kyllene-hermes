@@ -63,4 +63,23 @@
     <string name="files3_settings_paste_detail">达到此长度的粘贴内容将作为 paste.txt 发送，使输入框和聊天保持清晰；你在周围输入的文字会保留。也可以把它放回文本中。</string>
     <string name="files3_settings_paste_off">关闭</string>
     <string name="files3_settings_paste_chars">%1$s+</string>
+    <string name="files3_edit_button">用 AI 编辑</string>
+    <string name="files3_edit_title">编辑这张图片</string>
+    <string name="files3_edit_detail">将图片和你的要求作为新一轮对话发送给本聊天中的 %1$s。服务商会像其他对话一样计费。</string>
+    <string name="files3_edit_model">模型：%1$s</string>
+    <string name="files3_edit_model_default">本聊天的模型</string>
+    <string name="files3_edit_model_note">选择模型会更改本聊天的模型。请选择能生成图片的模型。</string>
+    <string name="files3_edit_placeholder">或者说明要改什么…</string>
+    <string name="files3_edit_send">发送编辑请求</string>
+    <string name="files3_edit_prompt">编辑附带的图片：%1$s。请把编辑后的图片作为图片发回。</string>
+    <string name="files3_edit_s_background">去除背景</string>
+    <string name="files3_edit_s_comic">变成漫画风格</string>
+    <string name="files3_edit_s_brighter">调亮一些</string>
+    <string name="files3_edit_s_text">添加文字说明</string>
+    <string name="files3_edit_s_watercolour">变成水彩画</string>
+    <string name="files3_edit_s_extend">向外扩展画面</string>
+    <string name="files3_edit_compare">与原图对比</string>
+    <string name="files3_edit_before">之前</string>
+    <string name="files3_edit_after">之后</string>
+    <string name="files3_edit_in_draft">图片和要求已放入草稿：准备好后再发送。</string>
 </resources>

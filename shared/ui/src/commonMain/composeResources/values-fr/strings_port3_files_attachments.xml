@@ -63,4 +63,23 @@
     <string name="files3_settings_paste_detail">Un collage aussi long part en paste.txt pour garder la saisie et la conversation lisibles ; ce que vous avez tapé autour reste. Vous pouvez le remettre dans le texte.</string>
     <string name="files3_settings_paste_off">Non</string>
     <string name="files3_settings_paste_chars">%1$s+</string>
+    <string name="files3_edit_button">Modifier avec l’IA</string>
+    <string name="files3_edit_title">Modifier cette image</string>
+    <string name="files3_edit_detail">Envoie l’image et votre demande à %1$s dans cette conversation, comme un nouveau tour. Votre fournisseur le facture comme tout tour.</string>
+    <string name="files3_edit_model">Modèle : %1$s</string>
+    <string name="files3_edit_model_default">le modèle de la conversation</string>
+    <string name="files3_edit_model_note">Choisir un modèle change celui de cette conversation. Prenez-en un qui sait créer des images.</string>
+    <string name="files3_edit_placeholder">Ou dites quoi changer…</string>
+    <string name="files3_edit_send">Envoyer la demande</string>
+    <string name="files3_edit_prompt">Modifie l’image jointe : %1$s. Renvoie l’image modifiée en tant qu’image.</string>
+    <string name="files3_edit_s_background">Retirer l’arrière-plan</string>
+    <string name="files3_edit_s_comic">En bande dessinée</string>
+    <string name="files3_edit_s_brighter">Plus lumineuse</string>
+    <string name="files3_edit_s_text">Ajouter une légende</string>
+    <string name="files3_edit_s_watercolour">En aquarelle</string>
+    <string name="files3_edit_s_extend">Agrandir l’image vers l’extérieur</string>
+    <string name="files3_edit_compare">Comparer à l’original</string>
+    <string name="files3_edit_before">Avant</string>
+    <string name="files3_edit_after">Après</string>
+    <string name="files3_edit_in_draft">L’image et la demande sont dans votre brouillon : envoyez-le quand il est prêt.</string>
 </resources>

@@ -63,4 +63,23 @@
     <string name="files3_settings_paste_detail">A paste this long goes as paste.txt, keeping the composer and the chat readable; what you typed around it stays. You can put it back inline.</string>
     <string name="files3_settings_paste_off">Off</string>
     <string name="files3_settings_paste_chars">%1$s+</string>
+    <string name="files3_edit_button">Edit with AI</string>
+    <string name="files3_edit_title">Edit this picture</string>
+    <string name="files3_edit_detail">Sends the picture and your request to %1$s in this chat, as a new turn. Your provider charges for it as for any turn.</string>
+    <string name="files3_edit_model">Model: %1$s</string>
+    <string name="files3_edit_model_default">the chat’s model</string>
+    <string name="files3_edit_model_note">Picking a model changes this chat’s model. Pick one that can make pictures.</string>
+    <string name="files3_edit_placeholder">Or say what to change…</string>
+    <string name="files3_edit_send">Send edit request</string>
+    <string name="files3_edit_prompt">Edit the attached picture: %1$s. Send the edited picture back as an image.</string>
+    <string name="files3_edit_s_background">Remove the background</string>
+    <string name="files3_edit_s_comic">Make it a comic</string>
+    <string name="files3_edit_s_brighter">Make it brighter</string>
+    <string name="files3_edit_s_text">Add a caption</string>
+    <string name="files3_edit_s_watercolour">Turn it into a watercolour</string>
+    <string name="files3_edit_s_extend">Extend the picture outward</string>
+    <string name="files3_edit_compare">Compare with original</string>
+    <string name="files3_edit_before">Before</string>
+    <string name="files3_edit_after">After</string>
+    <string name="files3_edit_in_draft">The picture and request are in your draft: send it when it’s ready.</string>
 </resources>

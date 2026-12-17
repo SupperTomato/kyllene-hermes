@@ -63,4 +63,23 @@
     <string name="files3_settings_paste_detail">Un pegado así de largo va como paste.txt, para que el editor y el chat sigan legibles; lo que escribiste alrededor se queda. Puedes volver a ponerlo en el texto.</string>
     <string name="files3_settings_paste_off">No</string>
     <string name="files3_settings_paste_chars">%1$s+</string>
+    <string name="files3_edit_button">Editar con IA</string>
+    <string name="files3_edit_title">Editar esta imagen</string>
+    <string name="files3_edit_detail">Envía la imagen y tu petición a %1$s en este chat, como un turno nuevo. Tu proveedor lo cobra como cualquier turno.</string>
+    <string name="files3_edit_model">Modelo: %1$s</string>
+    <string name="files3_edit_model_default">el modelo del chat</string>
+    <string name="files3_edit_model_note">Elegir un modelo cambia el modelo de este chat. Elige uno que pueda crear imágenes.</string>
+    <string name="files3_edit_placeholder">O di qué cambiar…</string>
+    <string name="files3_edit_send">Enviar edición</string>
+    <string name="files3_edit_prompt">Edita la imagen adjunta: %1$s. Devuelve la imagen editada como imagen.</string>
+    <string name="files3_edit_s_background">Quitar el fondo</string>
+    <string name="files3_edit_s_comic">Convertir en cómic</string>
+    <string name="files3_edit_s_brighter">Más luminosa</string>
+    <string name="files3_edit_s_text">Añadir un texto</string>
+    <string name="files3_edit_s_watercolour">Como acuarela</string>
+    <string name="files3_edit_s_extend">Ampliar la imagen hacia fuera</string>
+    <string name="files3_edit_compare">Comparar con el original</string>
+    <string name="files3_edit_before">Antes</string>
+    <string name="files3_edit_after">Después</string>
+    <string name="files3_edit_in_draft">La imagen y la petición están en tu borrador: envíalo cuando esté listo.</string>
 </resources>
