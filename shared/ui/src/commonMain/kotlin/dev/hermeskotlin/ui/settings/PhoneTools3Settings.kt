@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.settings
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -7,7 +8,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Play
+import com.composables.icons.lucide.ShieldCheck
 import com.composables.icons.lucide.Wrench
+import dev.hermeskotlin.core.settings.PhoneTools3Settings
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.phone.PhoneTool
@@ -46,9 +49,44 @@ internal val PhoneTool.tools3Icon: ImageVector
 /** What [tool] lets the user choose under its switch, once it's on (an empty call for a tool with nothing more). */
 @Composable
 internal fun PhoneTools3ToolRows(tool: PhoneTool, settings: AppSettings, onSettings: ((AppSettings) -> AppSettings) -> Unit) {
+    val platform = rememberPhoneTools3Platform()
+    fun change(edit: (PhoneTools3Settings) -> PhoneTools3Settings) = onSettings { it.copy(phoneTools3 = edit(it.phoneTools3)) }
+    val mine = settings.phoneTools3
     when (tool) {
+        PhoneTool.Alarms -> {
+            Divider()
+            SubSwitch(
+                title = stringResource(Res.string.pt3_alarms_in_app_title),
+                detail = stringResource(Res.string.pt3_alarms_in_app_detail),
+                checked = mine.alarmsInApp,
+            ) { on ->
+                change { it.copy(alarmsInApp = on) }
+                // Asked for only now, when the user chose it.
+                if (on && platform.missing(PhoneTools3Need.ExactAlarms)) platform.request(PhoneTools3Need.ExactAlarms)
+            }
+            if (mine.alarmsInApp) {
+                NeedRow(platform, PhoneTools3Need.ExactAlarms, Res.string.pt3_alarms_allow_exact)
+                NeedRow(platform, PhoneTools3Need.FullScreen, Res.string.pt3_alarms_allow_full_screen)
+            }
+        }
         else -> Unit
     }
+}
+
+/** A choice under a tool's switch, set in like the approval switch. */
+@Composable
+private fun SubSwitch(title: String, detail: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Box(Modifier.padding(start = 46.dp)) {
+        SwitchRow(title = title, titleColor = Theme[colors][textSecondary], detail = detail, checked = checked, onCheckedChange = onChange)
+    }
+}
+
+/** Allow [need], while Android still needs it. */
+@Composable
+private fun NeedRow(platform: PhoneTools3Platform, need: PhoneTools3Need, label: StringResource) {
+    if (!platform.missing(need)) return
+    Divider()
+    ActionRow(stringResource(label), Lucide.ShieldCheck) { platform.request(need) }
 }
 
 /** The page's round-3 sections, under the tools. */

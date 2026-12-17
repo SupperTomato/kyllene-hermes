@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_alarm_alarm">Ébresztő</string>
+    <string name="pt3_alarm_timer">Időzítő</string>
+    <string name="pt3_alarm_from_agent">A Hermes állította be</string>
+    <string name="pt3_alarm_stop">Leállítás</string>
+    <string name="pt3_alarm_snooze">Szundi 10 percig</string>
+    <string name="pt3_alarm_cancel">Törlés</string>
+    <string name="pt3_alarm_none">A Kyllene most nem tárol ébresztőt vagy időzítőt.</string>
+    <string name="pt3_alarm_channel">Hermes ébresztői</string>
+    <string name="pt3_alarm_channel_detail">Az ágens által beállított ébresztők és időzítők, amelyek leállításig szólnak.</string>
+    <string name="pt3_alarm_cancel_question">Törlöd ezt, amit az ágens állított be: %1$s?</string>
+</resources>

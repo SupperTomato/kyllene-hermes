@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_alarm_alarm">Alarme</string>
+    <string name="pt3_alarm_timer">Timer</string>
+    <string name="pt3_alarm_from_agent">Definido pelo Hermes</string>
+    <string name="pt3_alarm_stop">Parar</string>
+    <string name="pt3_alarm_snooze">Soneca de 10 min</string>
+    <string name="pt3_alarm_cancel">Cancelar</string>
+    <string name="pt3_alarm_none">O Kyllene não guarda alarmes nem timers agora.</string>
+    <string name="pt3_alarm_channel">Alarmes do Hermes</string>
+    <string name="pt3_alarm_channel_detail">Alarmes e timers que o agente definiu; tocam até você parar.</string>
+    <string name="pt3_alarm_cancel_question">Cancelar isto, que o agente definiu: %1$s?</string>
+</resources>

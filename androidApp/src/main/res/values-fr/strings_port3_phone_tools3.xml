@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_alarm_alarm">Alarme</string>
+    <string name="pt3_alarm_timer">Minuteur</string>
+    <string name="pt3_alarm_from_agent">Réglé par Hermes</string>
+    <string name="pt3_alarm_stop">Arrêter</string>
+    <string name="pt3_alarm_snooze">Répéter dans 10 min</string>
+    <string name="pt3_alarm_cancel">Annuler</string>
+    <string name="pt3_alarm_none">Kyllene ne garde aucune alarme ni minuteur pour l’instant.</string>
+    <string name="pt3_alarm_channel">Alarmes de Hermes</string>
+    <string name="pt3_alarm_channel_detail">Alarmes et minuteurs réglés par l’agent ; ils sonnent jusqu’à ce que tu les arrêtes.</string>
+    <string name="pt3_alarm_cancel_question">Annuler ceci, réglé par l’agent : %1$s ?</string>
+</resources>

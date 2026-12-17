@@ -4,4 +4,8 @@
     <string name="pt3_tool_media_detail">Reproduce, pausa, salta o retrocede en lo que suena ahora, como los botones de unos auriculares. Nunca pregunta: lo oyes.</string>
     <string name="pt3_agent_section">Herramientas propias de Kyllene</string>
     <string name="pt3_agent_note">Estas llegan al agente solo mediante el plugin herald-push de Kyllene, nunca por el conector oficial.</string>
+    <string name="pt3_alarms_in_app_title">Kyllene las guarda y las hace sonar</string>
+    <string name="pt3_alarms_in_app_detail">En lugar de la app de reloj: Kyllene las hace sonar sobre la pantalla de bloqueo y a través de No molestar, con Detener y Posponer, y el agente puede listarlas y cancelarlas.</string>
+    <string name="pt3_alarms_allow_exact">Permitir alarmas y recordatorios</string>
+    <string name="pt3_alarms_allow_full_screen">Permitir alarmas a pantalla completa</string>
 </resources>

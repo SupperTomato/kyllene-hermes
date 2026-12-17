@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_alarm_alarm">Alarm</string>
+    <string name="pt3_alarm_timer">Timer</string>
+    <string name="pt3_alarm_from_agent">Set by Hermes</string>
+    <string name="pt3_alarm_stop">Stop</string>
+    <string name="pt3_alarm_snooze">Snooze 10 min</string>
+    <string name="pt3_alarm_cancel">Cancel</string>
+    <string name="pt3_alarm_none">Kyllene keeps no alarms or timers right now.</string>
+    <string name="pt3_alarm_channel">Alarms from Hermes</string>
+    <string name="pt3_alarm_channel_detail">Alarms and timers the agent set, ringing until you stop them.</string>
+    <string name="pt3_alarm_cancel_question">Cancel this, which the agent set: %1$s?</string>
+</resources>

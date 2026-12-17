@@ -4,4 +4,8 @@
     <string name="pt3_tool_media_detail">Lejátssza, szünetelteti, lépteti vagy visszalépteti, ami most szól, mint egy headset gombjai. Sosem kérdez: hallod.</string>
     <string name="pt3_agent_section">Kyllene saját telefoneszközei</string>
     <string name="pt3_agent_note">Ezek csak Kyllene herald-push bővítményén át jutnak el az ágenshez, a hivatalos csatolón soha.</string>
+    <string name="pt3_alarms_in_app_title">A Kyllene tárolja és szólaltatja meg őket</string>
+    <string name="pt3_alarms_in_app_detail">Az óra alkalmazás helyett: a Kyllene a zárolási képernyő fölött és a Ne zavarjanak módon át csörög, Leállítás és Szundi gombbal, az ágens pedig listázhatja és törölheti őket.</string>
+    <string name="pt3_alarms_allow_exact">Ébresztők és emlékeztetők engedélyezése</string>
+    <string name="pt3_alarms_allow_full_screen">Teljes képernyős ébresztők engedélyezése</string>
 </resources>

@@ -4,4 +4,8 @@
     <string name="pt3_tool_media_detail">像耳机按钮一样，播放、暂停、跳过或返回当前播放的内容。从不询问：你能听到。</string>
     <string name="pt3_agent_section">Kyllene 自己的手机工具</string>
     <string name="pt3_agent_note">这些工具只通过 Kyllene 的 herald-push 插件提供给智能体，从不通过官方连接器。</string>
+    <string name="pt3_alarms_in_app_title">由 Kyllene 保存并响铃</string>
+    <string name="pt3_alarms_in_app_detail">代替时钟应用：Kyllene 会在锁屏上方响铃并穿透勿扰模式，带有停止和稍后提醒，智能体还可以列出和取消它们。</string>
+    <string name="pt3_alarms_allow_exact">允许闹钟和提醒</string>
+    <string name="pt3_alarms_allow_full_screen">允许全屏闹钟</string>
 </resources>

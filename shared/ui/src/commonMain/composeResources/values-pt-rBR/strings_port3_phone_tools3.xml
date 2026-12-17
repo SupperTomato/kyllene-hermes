@@ -4,4 +4,8 @@
     <string name="pt3_tool_media_detail">Toca, pausa, pula ou volta no que está tocando, como os botões de um fone. Nunca pergunta: você ouve.</string>
     <string name="pt3_agent_section">Ferramentas próprias do Kyllene</string>
     <string name="pt3_agent_note">Estas chegam ao agente só pelo plugin herald-push do Kyllene, nunca pelo conector oficial.</string>
+    <string name="pt3_alarms_in_app_title">O Kyllene guarda e toca</string>
+    <string name="pt3_alarms_in_app_detail">Em vez do app de relógio: o Kyllene toca sobre a tela de bloqueio e mesmo com Não perturbe, com Parar e Soneca, e o agente pode listar e cancelar.</string>
+    <string name="pt3_alarms_allow_exact">Permitir alarmes e lembretes</string>
+    <string name="pt3_alarms_allow_full_screen">Permitir alarmes em tela cheia</string>
 </resources>

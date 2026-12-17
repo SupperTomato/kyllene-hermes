@@ -33,6 +33,8 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- The Alarms phone tool hands an alarm or a timer to the clock app. -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <!-- Round-3 phone tools (Settings › Phone tools): each asked for only when the user turns its tool on. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <!-- The Camera phone tool takes a photo or a short video, from its own capture screen with a countdown. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature
@@ -428,6 +430,23 @@
         <receiver
             android:name=".notify.CronAlarmReceiver"
             android:exported="false" />
+
+        <!-- Alarms the agent set that Kyllene keeps and rings (Settings › Phone tools › Alarms; off until chosen). -->
+        <receiver
+            android:name=".phone.Tools3AlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name=".phone.Tools3AlarmActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity="dev.herald.alarm"
+            android:theme="@style/Theme.HermesKotlin" />
 
         <!-- Wakes the app after a reboot or an update, so Notifications anywhere listens again. -->
         <receiver
