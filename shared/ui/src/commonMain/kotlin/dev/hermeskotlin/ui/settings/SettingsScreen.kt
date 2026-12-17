@@ -854,6 +854,8 @@ internal fun SettingsView(
                     TranscriptPortSettingsRows(settings, onUpdate)
                     Transcript2SettingsRows(settings, onUpdate)
                     Chats3SettingsRows(settings, onUpdate)
+                    // Stalled-turn notice, asking again after a limit, host warning, process cards (GatewayEventsSettingsRows.kt).
+                    GatewayEventsSettingsRows(settings, onUpdate)
                     Divider()
                     SwitchRow(
                         title = stringResource(Res.string.settings_show_usage),

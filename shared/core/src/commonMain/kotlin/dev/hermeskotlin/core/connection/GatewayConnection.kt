@@ -312,7 +312,7 @@ class GatewayConnection(
      * dies. Never returns normally.
      */
     private suspend fun runSession(session: GatewayUrl, at: GatewayUrl, transport: RpcTransport, clockOffsetMillis: Long, onConnected: () -> Unit): Nothing = coroutineScope {
-        val client = JsonRpcClient(transport, answers = { it in InputRequest.METHODS || it in PreviewBridge.METHODS })
+        val client = JsonRpcClient(transport, answers = { it in InputRequest.METHODS || it in PreviewBridge.METHODS || it == dev.hermeskotlin.core.chat.GEV_TERMINAL_READ })
         // Followed for the socket's whole life, the wait for gateway.ready included: a change made then isn't lost.
         launch { idle.collect { client.setIdle(it) } }
         val pump = async { client.run() }

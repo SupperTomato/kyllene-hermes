@@ -3177,6 +3177,53 @@ class ChatSession(
     }
 
     /** Retries the transcript load or a failed attach. */
+    // ---- gateway-events (GatewayEvents3Session.kt): its own requests on this chat's live link. ----
+
+    /** Asking again after a usage limit, while it waits; cancelled with a new one or a cancel. */
+    internal var gevAskAgainJob: Job? = null
+
+    internal fun gevUpdate(change: (ChatState) -> ChatState) = _state.update(change)
+
+    internal fun gevLaunch(block: suspend () -> Unit): Job = scope.launch { block() }
+
+    /** Whether the link is up and runs on the session authority; null when there's no link. */
+    internal fun gevAuthority(): Boolean? = connectedClient()?.sessionAuthority
+
+    /** [method] for this chat's runtime (attached first when needed), its params from [build]. */
+    internal suspend fun gevCall(method: String, build: kotlinx.serialization.json.JsonObjectBuilder.() -> Unit = {}): JsonElement {
+        val client = connectedClient() ?: throw IllegalStateException(NOT_CONNECTED)
+        val runtimeId = liveRuntimeId(client) ?: ensureAttached(client)
+        return client.request(method, buildJsonObject {
+            put("session_id", runtimeId)
+            build()
+        })
+    }
+
+    /** [method] for the gateway as a whole (the chat's profile named), not one chat. */
+    internal suspend fun gevGlobalCall(method: String, build: kotlinx.serialization.json.JsonObjectBuilder.() -> Unit = {}): JsonElement {
+        val client = connectedClient() ?: throw IllegalStateException(NOT_CONNECTED)
+        return client.request(method, buildJsonObject {
+            profile?.let { put("profile", it) }
+            build()
+        })
+    }
+
+    /** Answers server request [id] on the live link. */
+    internal suspend fun gevRespond(id: String, result: JsonObject) {
+        val client = connectedClient() ?: throw IllegalStateException(NOT_CONNECTED)
+        client.respond(id, result)
+    }
+
+    /** `session.reclaimed` named this chat's runtime: open the stored session again at once, as after a drop. */
+    private suspend fun gevResumeReclaimed(client: JsonRpcClient, event: GatewayEvent) {
+        _state.update { it.copy(gev = it.gev.copy(reclaim = GevReclaim(gevReclaimReason(event)))) }
+        val outcome = if (rowExists) runCatchingAttach(client, reconnected = true) else AttachOutcome.Refused(permanent = false)
+        _state.update { state ->
+            val reclaim = state.gev.reclaim ?: return@update state
+            state.copy(gev = state.gev.copy(reclaim = if (outcome == AttachOutcome.Attached) null else reclaim.copy(resuming = false, failed = true)))
+        }
+    }
+
     fun retry() {
         scope.launch { if (rowExists) loadHistory() }
         val client = connectedClient() ?: return connection.retry()
@@ -3610,6 +3657,11 @@ class ChatSession(
             val client = (state as? ConnectionState.Connected)?.client ?: return@collectLatest
             client.events.collect { event ->
                 val received = ReceivedEvent(event, if (event.type == "tool.start") nowSeconds() else null)
+                // A broadcast with no session of its own: the gateway freed this chat's live session (GatewayEvents3.kt).
+                if (event.type == GEV_SESSION_RECLAIMED) {
+                    if (connectedClient() === client && gevReclaimedHere(event, liveRuntimeId(client))) scope.launch { gevResumeReclaimed(client, event) }
+                    return@collect
+                }
                 val runtimeId = event.sessionId ?: return@collect
                 val replayGap = streamMutex.withLock {
                     if (connectedClient() !== client) return@collect
@@ -3987,6 +4039,13 @@ class ChatSession(
     private suspend fun followServerRequests() {
         connection.serverRequests.collect { request ->
             val sessionId = request.sessionId ?: return@collect
+            // The agent asks for the in-app terminal's text: a card shows it, nothing goes without a tap (GatewayEvents3.kt).
+            // Another chat's is left alone, not declined: a decline from this socket could settle it before the chat
+            // it's for (open beside this one, on the same socket) answers.
+            if (request.method == GEV_TERMINAL_READ) {
+                if (sessionId == _state.value.runtimeSessionId) _state.update { it.gevWithTerminalRead(request.id, request.params, nowMillis()) }
+                return@collect
+            }
             if (request.method in PreviewBridge.METHODS) {
                 if (sessionId == _state.value.runtimeSessionId) scope.launch { answerPreview(request) }
                 else connectedClient()?.let { client -> scope.launch { runCatching { client.decline(request.id, request.method) } } }
@@ -4698,6 +4757,8 @@ class ChatSession(
                 .let { if (running || resumable) it else it.withoutAgentNotices() }
                 // Not picked up, so what the turn did since the compaction is lost: its "complete" line is out of date.
                 .let { if (resumable) it else it.withoutCompactionDone() }
+                // Lost turns, a held queue, an open terminal read, a turn that stopped while away (GatewayEvents3.kt).
+                .gevWithSnapshot(result, client.sessionAuthority, reconnected, before = state)
         }
         // Once the gateway confirmed idle (or a newer/authoritative start took over), don't reuse the old stashed time.
         connectionCard?.let(::expireConnection)

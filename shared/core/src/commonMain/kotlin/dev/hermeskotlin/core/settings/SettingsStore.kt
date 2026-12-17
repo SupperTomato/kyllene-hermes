@@ -674,6 +674,8 @@ data class AppSettings(
     /** Round-3 phone tools: alarms kept in the app, direct calls and texts, the intents allowlist, action tiles. */
     @DeviceLocal
     val phoneTools3: PhoneTools3Settings = PhoneTools3Settings(),
+    /** Gateway and turn status in the chat: stalled-turn notice, asking again after a limit, host warnings (GatewayEventsSettings.kt). */
+    val gatewayEvents: GatewayEventsSettings = GatewayEventsSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */
