@@ -97,6 +97,10 @@ interface OfflineDao {
         clearMessages(gateway, profile, sessionId)
     }
 
+    /** The chats saved from [profile] on [gateway], the newest saved first (on-device search, background prefetch). */
+    @Query("SELECT * FROM saved_transcript WHERE gateway = :gateway AND profile = :profile ORDER BY savedAt DESC")
+    suspend fun transcriptsOf(gateway: String, profile: String): List<SavedTranscriptRow>
+
     /** The saved chats past the newest [keep], to drop. */
     @Query("SELECT * FROM saved_transcript ORDER BY savedAt DESC LIMIT -1 OFFSET :keep")
     suspend fun transcriptsBeyond(keep: Int): List<SavedTranscriptRow>

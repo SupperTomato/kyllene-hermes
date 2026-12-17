@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 聊天、配置文件和搜索（移植的功能，第 3 轮）。 -->
+    <string name="chats3_all_profiles">所有配置文件</string>
+    <string name="chats3_all_profiles_empty">这里没有聊天。</string>
+    <string name="chats3_all_profiles_error">无法加载所有配置文件的聊天</string>
+    <string name="chats3_all_profiles_failed">无法读取：%1$s</string>
+    <string name="chats3_refresh">刷新</string>
+    <string name="chats3_filter_all">全部</string>
+    <string name="chats3_filter_active">进行中</string>
+    <string name="chats3_filter_unread">未读</string>
+    <string name="chats3_state_working">工作中</string>
+    <string name="chats3_state_needs_you">等你回应</string>
+    <string name="chats3_state_new_reply">新回复</string>
+    <string name="chats3_state_ready">就绪</string>
+    <string name="chats3_saved">已保存</string>
+    <string name="chats3_saved_detail">仅保存在此设备上</string>
+    <string name="chats3_saved_empty">还没有保存任何内容</string>
+    <string name="chats3_saved_empty_detail">在消息的菜单中保存它，就会在这里保留一份副本。即使聊天改变或被删除，副本也会保留。</string>
+    <string name="chats3_saved_removed">已从“已保存”中移除</string>
+    <string name="chats3_saved_untitled">无标题聊天</string>
+    <string name="chats3_save_message">保存消息</string>
+    <string name="chats3_unsave_message">从“已保存”中移除</string>
+    <string name="chats3_pin_message">在聊天中置顶</string>
+    <string name="chats3_unpin_message">取消置顶</string>
+    <string name="chats3_pinned_count">已置顶（%1$d）</string>
+    <string name="chats3_pinned_toggle">显示置顶消息</string>
+    <string name="chats3_pinned_not_loaded">在更早处：向上滚动以加载</string>
+    <string name="chats3_undo">撤销</string>
+    <string name="chats3_copy">复制</string>
+    <string name="chats3_remove">移除</string>
+    <string name="chats3_open_in_chat">在聊天中打开</string>
+    <string name="chats3_search_saved">已保存的消息</string>
+    <string name="chats3_search_on_device">此设备上</string>
+    <string name="chats3_temporary_toggle">临时聊天</string>
+    <string name="chats3_temporary_explained">一旦你打开另一个聊天，它就会从网关和此设备上删除。在此之前，网关会像其他聊天一样保存它，模型提供商也照常看到它。你保存的消息会留在此设备上。</string>
+    <string name="chats3_temporary_banner">临时聊天：离开时会从网关和此设备上删除。</string>
+    <string name="chats3_temporary_kept">一个临时聊天暂时无法删除。应用下次连接时会再试。</string>
+    <string name="chats3_fresh_after_pause">暂停后开始新聊天。</string>
+    <string name="chats3_fresh_back">回到原聊天</string>
+    <string name="chats3_close">关闭</string>
+    <string name="chats3_close_tab">关闭标签页</string>
+    <string name="chats3_new_tab">新聊天</string>
+    <string name="chats3_rail_empty">没有聊天</string>
+    <string name="chats3_folder_star">收藏文件夹</string>
+    <string name="chats3_folder_unstar">取消收藏</string>
+    <string name="chats3_folder_recent">最近</string>
+    <string name="chats3_open_dashboard">在仪表板中继续</string>
+    <string name="chats3_brief_menu">项目说明…</string>
+    <string name="chats3_brief_title">说明：%1$s</string>
+    <string name="chats3_brief_detail">保存在此设备上。此文件夹中的每个聊天都会收到这些说明；在这里开始的新聊天会使用该模型。不支持逐轮说明的网关会在聊天开始时收到一次。</string>
+    <string name="chats3_brief_instructions">说明</string>
+    <string name="chats3_brief_model">模型（提供商/模型）</string>
+    <string name="chats3_brief_skills">技能</string>
+    <string name="chats3_cancel">取消</string>
+    <string name="chats3_save">保存</string>
+    <plurals name="chats3_bulk_archive_title">
+        <item quantity="other">归档 %1$d 个聊天？</item>
+    </plurals>
+    <plurals name="chats3_bulk_unarchive_title">
+        <item quantity="other">取消归档 %1$d 个聊天？</item>
+    </plurals>
+    <plurals name="chats3_bulk_move_title">
+        <item quantity="other">将 %1$d 个聊天移到…</item>
+    </plurals>
+    <string name="chats3_bulk_move">移动</string>
+    <string name="chats3_bulk_archive_detail">它们会离开聊天列表。你可以在“已归档”中找到并取消归档。</string>
+    <string name="chats3_bulk_unarchive_detail">它们会回到聊天列表。</string>
+    <string name="chats3_bulk_move_none">没有带文件夹的项目可供移动。</string>
+    <string name="chats3_settings_pause">暂停后开始新聊天</string>
+    <string name="chats3_settings_pause_detail">在当前聊天最后一条消息之后隔了这么久再回到应用，就会开始一个新聊天。旧聊天仍在列表中。</string>
+    <string name="chats3_settings_tabs">聊天标签页</string>
+    <string name="chats3_settings_tabs_detail">最近打开的聊天以标签页显示在聊天上方。关闭标签页不会删除聊天。</string>
+    <string name="chats3_settings_rail">聊天侧栏</string>
+    <string name="chats3_settings_rail_detail">屏幕足够宽时，在当前聊天旁显示一列窄窄的聊天。</string>
+    <string name="chats3_settings_private">私密配置文件</string>
+    <string name="chats3_settings_private_detail">配置文件名称，用逗号分隔。它们的聊天照常保存在网关上，但不保存在此设备上；它们的通知不显示标题和文字，手机锁屏时当前聊天会关闭。</string>
+    <string name="chats3_settings_private_placeholder">default, work</string>
+    <string name="chats3_settings_prefetch_wifi">在 Wi-Fi 下后台刷新聊天</string>
+    <string name="chats3_settings_prefetch_detail">在设备上保留这些聊天的最新消息，以便离线打开。</string>
+    <string name="chats3_settings_prefetch_mobile">使用移动数据时</string>
+    <string name="chats3_prefetch_pinned">置顶的</string>
+    <string name="chats3_prefetch_pinned_recent">置顶的和最近的</string>
+    <string name="chats3_off">关闭</string>
+    <string name="chats3_minutes">%1$d 分钟</string>
+    <string name="chats3_hours">%1$d 小时</string>
+</resources>

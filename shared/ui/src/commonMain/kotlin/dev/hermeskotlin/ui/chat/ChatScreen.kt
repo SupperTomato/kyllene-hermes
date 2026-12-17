@@ -736,6 +736,10 @@ fun ChatScreen(
     Box(Modifier.fillMaxSize().onSizeChanged { paneWidth = with(density) { it.width.toDp() } }) {
     CompositionLocalProvider(
         LocalReplyModelActions provides replyModelActions,
+        // Saving and pinning messages (chats3/MessageMarks.kt).
+        dev.hermeskotlin.ui.chats3.LocalChats3MessageMarks provides dev.hermeskotlin.ui.chats3.rememberChats3MessageMarks(
+            target.gateway.gatewayUrl.value, target.profile, state.storedSessionId, state.title ?: target.title,
+        ),
         LocalModelPillBounds provides modelPillBounds,
         LocalAgentScreens provides rememberAgentScreenContext(),
         LocalResultSession provides results,
@@ -2958,6 +2962,11 @@ private fun Messages(
                     }
                 },
         )
+        // The chat's pinned messages, over the top of the transcript (chats3/MessageMarks.kt).
+        dev.hermeskotlin.ui.chats3.Chats3PinnedStrip(
+            messages, listState, Modifier.align(Alignment.TopCenter).padding(top = windowControlsHeight()),
+            onJump = { pinned = false; readerNavigated = true; collapse.navigated() },
+        )
         // Where there's room beside the reading column: a tick per prompt to jump to (PromptNavigatorRail.kt).
         if (LocalAppSettings.current.promptNavigatorRail && maxWidth >= READING_WIDTH + 64.dp) {
             PromptNavigatorRail(
@@ -3408,8 +3417,9 @@ internal fun UserBubble(
             val plainEditLabel = stringResource(Res.string.chat_edit)
             val branchLabel = stringResource(Res.string.chat_branch_here)
             val steerNow = steerQueuedMenuItem(onSteerNow)
+            val chats3Marks = dev.hermeskotlin.ui.chats3.chats3MessageItems(message).takeIf { !message.pending }.orEmpty()
             val menuItems = {
-                listOfNotNull(
+                chats3Marks + listOfNotNull(
                     RowMenuItem(copyLabel, Lucide.Copy) { scope.launch { clipboard.setClipEntry(plainTextClipEntry(message.text)) } }
                         .takeIf { message.text.isNotBlank() },
                     // From here the comment is on all of the prompt; a desktop selection's menu comments on part of it.
@@ -4060,7 +4070,7 @@ internal fun AssistantReply(
             onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
             onRegenerate?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
-        ) + replyModelItems(message) else emptyList()
+        ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) else emptyList()
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }
         val hasMore = actions.isNotEmpty() || react != null

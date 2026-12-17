@@ -570,6 +570,11 @@ data class AppSettings(
     /** Beside a long chat, where there's room by the reading column, a rail with a tick per prompt to jump to. */
     @DeviceLocal
     val promptNavigatorRail: Boolean = true,
+    /** Chats, profiles and search (chats3): fresh chat after a pause, private profiles, tabs, session rail. */
+    val chats3: Chats3Settings = Chats3Settings(),
+    /** Background refresh of pinned and recent chats, on Wi-Fi and on mobile data. */
+    @PhoneOnly
+    val chats3Prefetch: Chats3PrefetchSettings = Chats3PrefetchSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

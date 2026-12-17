@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 chats, profiles and search port: every profile's chats, saved and pinned messages, temporary chats,
+     a fresh chat after a pause, tags, tabs, the session rail, project briefs, favourite folders, prefetch. -->
+<resources>
+    <string name="chats3_all_profiles">All profiles</string>
+    <string name="chats3_all_profiles_empty">No chats here.</string>
+    <string name="chats3_all_profiles_error">Couldn\'t load every profile\'s chats</string>
+    <string name="chats3_all_profiles_failed">Couldn\'t read: %1$s</string>
+    <string name="chats3_refresh">Refresh</string>
+    <string name="chats3_filter_all">All</string>
+    <string name="chats3_filter_active">Active</string>
+    <string name="chats3_filter_unread">Unread</string>
+    <string name="chats3_state_working">Working</string>
+    <string name="chats3_state_needs_you">Needs you</string>
+    <string name="chats3_state_new_reply">New reply</string>
+    <string name="chats3_state_ready">Ready</string>
+
+    <string name="chats3_saved">Saved</string>
+    <string name="chats3_saved_detail">Kept on this device only</string>
+    <string name="chats3_saved_empty">Nothing saved yet</string>
+    <string name="chats3_saved_empty_detail">Save a message from its menu to keep a copy here. It stays even if the chat changes or is deleted.</string>
+    <string name="chats3_saved_removed">Removed from Saved</string>
+    <string name="chats3_saved_untitled">Untitled chat</string>
+    <string name="chats3_save_message">Save message</string>
+    <string name="chats3_unsave_message">Remove from Saved</string>
+    <string name="chats3_pin_message">Pin in chat</string>
+    <string name="chats3_unpin_message">Unpin</string>
+    <string name="chats3_pinned_count">Pinned (%1$d)</string>
+    <string name="chats3_pinned_toggle">Show pinned messages</string>
+    <string name="chats3_pinned_not_loaded">Further back: scroll up to load it</string>
+    <string name="chats3_undo">Undo</string>
+    <string name="chats3_copy">Copy</string>
+    <string name="chats3_remove">Remove</string>
+    <string name="chats3_open_in_chat">Open in chat</string>
+    <string name="chats3_search_saved">Saved messages</string>
+    <string name="chats3_search_on_device">On this device</string>
+
+    <string name="chats3_temporary_toggle">Temporary chat</string>
+    <string name="chats3_temporary_explained">Deleted from the gateway and this device as soon as you open another chat. Until then the gateway keeps it like any chat, and its model provider sees it as usual. Messages you save stay on this device.</string>
+    <string name="chats3_temporary_banner">Temporary chat: deleted from the gateway and this device when you leave it.</string>
+    <string name="chats3_temporary_kept">A temporary chat couldn\'t be deleted yet. It will be tried again the next time the app connects.</string>
+    <string name="chats3_fresh_after_pause">New chat after a pause.</string>
+    <string name="chats3_fresh_back">Back to it</string>
+    <string name="chats3_close">Close</string>
+    <string name="chats3_close_tab">Close tab</string>
+    <string name="chats3_new_tab">New chat</string>
+    <string name="chats3_rail_empty">No chats</string>
+
+    <string name="chats3_folder_star">Star folder</string>
+    <string name="chats3_folder_unstar">Unstar</string>
+    <string name="chats3_folder_recent">Recent</string>
+
+    <string name="chats3_open_dashboard">Continue on the dashboard</string>
+    <string name="chats3_brief_menu">Project brief…</string>
+    <string name="chats3_brief_title">Brief: %1$s</string>
+    <string name="chats3_brief_detail">Kept on this device. Every chat in this folder gets these instructions; a new chat here starts on the model. Gateways without per-turn instructions get them once, when the chat starts.</string>
+    <string name="chats3_brief_instructions">Instructions</string>
+    <string name="chats3_brief_model">Model (provider/model)</string>
+    <string name="chats3_brief_skills">Skills</string>
+    <string name="chats3_cancel">Cancel</string>
+    <string name="chats3_save">Save</string>
+
+    <plurals name="chats3_bulk_archive_title">
+        <item quantity="one">Archive %1$d chat?</item>
+        <item quantity="other">Archive %1$d chats?</item>
+    </plurals>
+    <plurals name="chats3_bulk_unarchive_title">
+        <item quantity="one">Unarchive %1$d chat?</item>
+        <item quantity="other">Unarchive %1$d chats?</item>
+    </plurals>
+    <plurals name="chats3_bulk_move_title">
+        <item quantity="one">Move %1$d chat to…</item>
+        <item quantity="other">Move %1$d chats to…</item>
+    </plurals>
+    <string name="chats3_bulk_move">Move</string>
+    <string name="chats3_bulk_archive_detail">They leave the chat list. You can find and unarchive them under Archived.</string>
+    <string name="chats3_bulk_unarchive_detail">They go back to the chat list.</string>
+    <string name="chats3_bulk_move_none">No project with a folder to move them to.</string>
+
+    <string name="chats3_settings_pause">New chat after a pause</string>
+    <string name="chats3_settings_pause_detail">Coming back to the app this long after the open chat\'s last message starts a new chat. The old one stays in the list.</string>
+    <string name="chats3_settings_tabs">Chat tabs</string>
+    <string name="chats3_settings_tabs_detail">The chats you opened lately as tabs above the chat. Closing a tab doesn\'t delete the chat.</string>
+    <string name="chats3_settings_rail">Session rail</string>
+    <string name="chats3_settings_rail_detail">A narrow column of chats beside the open one, where the screen is wide enough.</string>
+    <string name="chats3_settings_private">Private profiles</string>
+    <string name="chats3_settings_private_detail">Profile names, separated by commas. Their chats are kept on the gateway as usual, but not on this device; their notifications show no title or text, and the open chat closes when the phone locks.</string>
+    <string name="chats3_settings_private_placeholder">default, work</string>
+    <string name="chats3_settings_prefetch_wifi">Refresh chats in the background on Wi-Fi</string>
+    <string name="chats3_settings_prefetch_detail">Keeps the newest messages of these chats on the device, so they open offline.</string>
+    <string name="chats3_settings_prefetch_mobile">On mobile data</string>
+    <string name="chats3_prefetch_pinned">Pinned</string>
+    <string name="chats3_prefetch_pinned_recent">Pinned and recent</string>
+    <string name="chats3_off">Off</string>
+    <string name="chats3_minutes">%1$d min</string>
+    <string name="chats3_hours">%1$d h</string>
+</resources>

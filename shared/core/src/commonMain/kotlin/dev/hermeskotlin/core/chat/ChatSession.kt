@@ -117,6 +117,8 @@ class ChatSession(
     initialTurnStartedAtMillis: Long? = null,
     /** What the gateway's turn-stats plugin kept of a chat's turns, when Settings asks for it; null otherwise. */
     private val turnStatsLookup: (suspend (GatewayUrl, String, String?) -> List<TurnStat>)? = null,
+    /** The brief of the project whose folder the chat runs in (ProjectBriefs.kt); null where it has none. */
+    private val projectBrief: (folder: String?) -> dev.hermeskotlin.core.chats3.ProjectBrief? = { null },
 ) {
     /** This chat's turns as the gateway's turn-stats plugin kept them; empty without it. */
     @kotlin.concurrent.Volatile private var turnStats: List<TurnStat> = emptyList()
@@ -577,6 +579,10 @@ class ChatSession(
                     // Like Desktop: the file references first, then what was typed.
                     put("text", (refs + visible).filter { it.isNotEmpty() }.joinToString("\n\n"))
                     if (hidden) put("display_kind", "hidden")
+                    if (client.sessionInstructions) {
+                        dev.hermeskotlin.core.chats3.projectBriefInstruction(projectBrief(_state.value.workingFolder ?: cwd))
+                            ?.let { put("instructions", it) }
+                    }
                     if (client.sessionAuthority && stagedImages.isNotEmpty()) {
                         putJsonArray("attachments") {
                             stagedImages.forEach { (image, _) ->
@@ -4876,7 +4882,12 @@ class ChatSession(
         liveRuntimeId(client)?.let { return@withLock it }
         _state.update { it.copy(attachment = Attachment.Attaching) }
         val picks = _state.value
-        val instruction = startInstruction()
+        // A project's brief rides with every turn where the gateway takes it; elsewhere it's seeded once, here.
+        val brief = projectBrief(cwd)
+        val instruction = dev.hermeskotlin.core.chats3.joinInstructions(
+            startInstruction(),
+            dev.hermeskotlin.core.chats3.projectBriefInstruction(brief).takeUnless { client.sessionInstructions },
+        )
         toldReplyLength = instruction.orEmpty().contains(REPLY_LENGTH_TAG)
         val result = client.request(
             "session.create",
@@ -4893,6 +4904,9 @@ class ChatSession(
                 if (picks.model != null && picks.provider != null) {
                     put("model", picks.model)
                     put("provider", picks.provider)
+                } else if (brief?.model != null && brief.provider != null) {
+                    put("model", brief.model)
+                    put("provider", brief.provider)
                 }
                 picks.reasoningEffort?.let { put("reasoning_effort", it) }
                 picks.fast?.let { put("fast", it) }

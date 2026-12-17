@@ -48,6 +48,10 @@ class InMemoryOfflineDao : OfflineDao {
         Unit
     }
 
+    override suspend fun transcriptsOf(gateway: String, profile: String) = mutex.withLock {
+        transcripts.filter { it.gateway == gateway && it.profile == profile }.sortedByDescending { it.savedAt }
+    }
+
     override suspend fun transcriptsBeyond(keep: Int) = mutex.withLock {
         transcripts.sortedByDescending { it.savedAt }.drop(keep)
     }

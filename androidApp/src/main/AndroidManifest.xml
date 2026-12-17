@@ -507,6 +507,12 @@
             </intent-filter>
         </service>
 
+        <!-- Background refresh of pinned and recent chats (chats3; off unless set in Settings › Chats). -->
+        <service
+            android:name=".chats3.Chats3PrefetchJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <service
             android:name=".notify.VoiceCallService"
             android:exported="false"

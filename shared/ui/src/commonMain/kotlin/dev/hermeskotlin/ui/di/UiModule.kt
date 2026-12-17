@@ -108,4 +108,4 @@ val uiModule = module {
 const val CHAT_WINDOW = "chat-window"
 
 /** Every shared module, in dependency order. */
-val sharedModules = listOf(platformModule, coreModule, uiModule, dev.hermeskotlin.ui.admin.gatewayAdminModule)
+val sharedModules = listOf(platformModule, coreModule, uiModule, dev.hermeskotlin.ui.admin.gatewayAdminModule, dev.hermeskotlin.core.chats3.chats3CoreModule)

@@ -81,12 +81,15 @@ internal fun ProjectActionsSheet(
     canSave: Boolean = true,
     /** The options button it opened from, on the desktop; null opens it at the pointer. */
     anchor: Rect? = null,
+    /** The gateway the project is on, for its brief (chats3); null leaves Project brief out. */
+    gateway: dev.hermeskotlin.core.gateway.GatewayUrl? = null,
 ) {
     var shown by remember { mutableStateOf(project) }
     if (project != null) shown = project
     val p = shown ?: return
     ActionSheet(visible = project != null, onDismiss = onDismiss, anchor = anchor) {
         SheetHeader(p.label, subtitle = p.path)
+        gateway?.let { dev.hermeskotlin.ui.chats3.Chats3ProjectBriefAction(it, p, onDismiss) }
         val act = { action: (Project) -> Unit -> { onDismiss(); action(p) } }
         if (p.path != null && onOpenFiles != null) {
             SheetAction(stringResource(Res.string.portmedia_project_files), Lucide.FolderOpen, act(onOpenFiles))

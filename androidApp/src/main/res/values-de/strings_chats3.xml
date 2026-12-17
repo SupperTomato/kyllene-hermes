@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chats3: what a notification says of a temporary chat, or of a private profile's. -->
+<resources>
+    <string name="chats3_notification_temporary">Temporärer Chat</string>
+    <string name="chats3_notification_private">Neue Nachricht</string>
+</resources>
