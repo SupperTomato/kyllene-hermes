@@ -90,6 +90,8 @@
     <string name="a3_hc_cobalt">Kobalt</string>
     <string name="a3_hc_amber">Borostyán</string>
     <string name="a3_hc_emerald">Smaragd</string>
+    <string name="a3_blob_faces">Blob-arcok a botoknak</string>
+    <string name="a3_blob_faces_detail">A kép nélküli botok a nevükből generált arcot kapnak, mint a Hermes Desktopon; a saját forma megmarad.</string>
     <string name="a3_vscode_open">Importálás VS Code-ból</string>
     <string name="a3_vscode_title">VS Code színtémák</string>
     <string name="a3_vscode_detail">Keress a Visual Studio Code Marketplace-en, és használd egy téma színeit az appban.</string>

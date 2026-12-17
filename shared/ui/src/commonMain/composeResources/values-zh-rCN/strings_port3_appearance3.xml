@@ -90,6 +90,8 @@
     <string name="a3_hc_cobalt">钴蓝</string>
     <string name="a3_hc_amber">琥珀</string>
     <string name="a3_hc_emerald">翡翠</string>
+    <string name="a3_blob_faces">机器人的团子脸</string>
+    <string name="a3_blob_faces_detail">没有图片的机器人会使用由名称生成的脸，与 Hermes Desktop 相同；已有的形状保持不变。</string>
     <string name="a3_vscode_open">从 VS Code 导入</string>
     <string name="a3_vscode_title">VS Code 颜色主题</string>
     <string name="a3_vscode_detail">搜索 Visual Studio Code 市场，并将主题颜色用于应用。</string>

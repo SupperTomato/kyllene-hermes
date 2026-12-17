@@ -90,6 +90,8 @@
     <string name="a3_hc_cobalt">Cobalto</string>
     <string name="a3_hc_amber">Âmbar</string>
     <string name="a3_hc_emerald">Esmeralda</string>
+    <string name="a3_blob_faces">Rostos blob para os bots</string>
+    <string name="a3_blob_faces_detail">Bots sem imagem usam um rosto gerado a partir do nome, como no Hermes Desktop; uma forma própria continua.</string>
     <string name="a3_vscode_open">Importar do VS Code</string>
     <string name="a3_vscode_title">Temas de cores do VS Code</string>
     <string name="a3_vscode_detail">Busque no Marketplace do Visual Studio Code e use as cores de um tema no app.</string>
