@@ -92,6 +92,10 @@
     <string name="a3_hc_emerald">翡翠</string>
     <string name="a3_blob_faces">机器人的团子脸</string>
     <string name="a3_blob_faces_detail">没有图片的机器人会使用由名称生成的脸，与 Hermes Desktop 相同；已有的形状保持不变。</string>
+    <string name="a3_pet_overlay">宠物悬浮在其他应用上</string>
+    <string name="a3_pet_overlay_detail">聊天中的宠物会在一个小窗口里悬浮在其他应用上，模仿智能体的动作；点按即可打开 Kyllene。通知中有“停止”。它不会出现在锁屏上，屏幕关闭时暂停。电量：显示时每秒约重绘 8 次。</string>
+    <string name="a3_overlay_permission">允许显示在其他应用上层</string>
+    <string name="a3_overlay_permission_detail">Android 需要此权限宠物才能悬浮。将打开系统页面。</string>
     <string name="a3_vscode_open">从 VS Code 导入</string>
     <string name="a3_vscode_title">VS Code 颜色主题</string>
     <string name="a3_vscode_detail">搜索 Visual Studio Code 市场，并将主题颜色用于应用。</string>

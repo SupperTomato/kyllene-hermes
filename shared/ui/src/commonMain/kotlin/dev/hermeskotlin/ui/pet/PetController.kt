@@ -57,6 +57,7 @@ class PetController(private val api: PetApi, private val scope: CoroutineScope) 
         refreshJob = scope.launch {
             try {
                 _sprite.value = api.active(profile, _sprite.value)
+                dev.hermeskotlin.ui.appearance3.Appearance3PetShare.offer(_sprite.value)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -100,6 +101,7 @@ class PetController(private val api: PetApi, private val scope: CoroutineScope) 
                 state.copy(adopting = null, gallery = state.gallery?.copy(enabled = true, active = pet.slug))
             }
             _sprite.value = api.active(profile, null)
+            dev.hermeskotlin.ui.appearance3.Appearance3PetShare.offer(_sprite.value)
             return name
         } catch (e: CancellationException) {
             throw e
@@ -122,6 +124,7 @@ class PetController(private val api: PetApi, private val scope: CoroutineScope) 
     suspend fun hide() {
         api.disable(profile)
         _sprite.value = null
+        dev.hermeskotlin.ui.appearance3.Appearance3PetShare.hidden()
         _gallery.update { it.copy(gallery = it.gallery?.copy(enabled = false)) }
     }
 }

@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Round 3 appearance port: the floating pet and the live wallpaper. -->
 <resources>
+    <string name="a3_overlay_channel">Animal par-dessus les autres apps</string>
+    <string name="a3_overlay_notice">Votre animal est sorti</string>
+    <string name="a3_overlay_notice_text">Flotte au-dessus des autres apps. Touchez pour ouvrir Kyllene.</string>
+    <string name="a3_overlay_stop">Arrêter</string>
+    <string name="a3_overlay_pet">L’animal de Kyllene. Touchez pour ouvrir l’app.</string>
 </resources>

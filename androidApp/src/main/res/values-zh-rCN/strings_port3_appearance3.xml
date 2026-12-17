@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Round 3 appearance port: the floating pet and the live wallpaper. -->
 <resources>
+    <string name="a3_overlay_channel">悬浮宠物</string>
+    <string name="a3_overlay_notice">你的宠物出来了</string>
+    <string name="a3_overlay_notice_text">悬浮在其他应用上。点按打开 Kyllene。</string>
+    <string name="a3_overlay_stop">停止</string>
+    <string name="a3_overlay_pet">Kyllene 的宠物。点按打开应用。</string>
 </resources>

@@ -92,6 +92,10 @@
     <string name="a3_hc_emerald">Emerald</string>
     <string name="a3_blob_faces">Blob faces for bots</string>
     <string name="a3_blob_faces_detail">Bots without a picture wear a face generated from their name, as on Hermes Desktop; a bot’s own shape stays.</string>
+    <string name="a3_pet_overlay">Pet over other apps</string>
+    <string name="a3_pet_overlay_detail">Your chat’s pet floats in a small window over other apps, acting out what the agent does; tap it to open Kyllene. A notification has Stop. It never shows on the lock screen and pauses while the screen is off. Battery: it redraws about 8 times a second while shown.</string>
+    <string name="a3_overlay_permission">Allow display over other apps</string>
+    <string name="a3_overlay_permission_detail">Android needs this before the pet can float. Opens the system page.</string>
     <string name="a3_vscode_open">Import from VS Code</string>
     <string name="a3_vscode_title">VS Code colour themes</string>
     <string name="a3_vscode_detail">Search the Visual Studio Code Marketplace and use a theme’s colours for the app.</string>

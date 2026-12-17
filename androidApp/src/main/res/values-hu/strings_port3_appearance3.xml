@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Round 3 appearance port: the floating pet and the live wallpaper. -->
 <resources>
+    <string name="a3_overlay_channel">Kisállat más appok felett</string>
+    <string name="a3_overlay_notice">Kint van a kisállatod</string>
+    <string name="a3_overlay_notice_text">Más appok felett lebeg. Koppints a Kyllene megnyitásához.</string>
+    <string name="a3_overlay_stop">Leállítás</string>
+    <string name="a3_overlay_pet">A Kyllene kisállata. Koppints az app megnyitásához.</string>
 </resources>
