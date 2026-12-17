@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Magpie page’s Live tab, in Hungarian. -->
+<resources>
+    <string name="magpie_live_now">Most élőben</string>
+    <string name="magpie_live_now_detail">Amit Hermes éppen most kér a Magpie-től.</string>
+    <string name="magpie_live_refresh">Frissítés most</string>
+    <string name="magpie_live_show_others">Más appok mutatása</string>
+    <string name="magpie_live_every">%1$d mp-enként</string>
+    <string name="magpie_live_not_configured">Hermes Magpie-végpontja nincs beállítva.</string>
+    <string name="magpie_live_looping">Hermes hurokba került</string>
+    <string name="magpie_live_idle">Hermes tétlen</string>
+    <string name="magpie_live_idle_detail">Most semmi sem vár modellre Hermestől.</string>
+    <string name="magpie_live_no_problems">Nem volt gond az elmúlt órában</string>
+    <string name="magpie_live_whole_gateway">Teljes átjáró</string>
+    <string name="magpie_live_whole_gateway_sub">folyamatban, minden app</string>
+    <string name="magpie_live_queue">Sor</string>
+    <string name="magpie_live_queue_waiting">fiókra várnak</string>
+    <string name="magpie_live_queue_empty">senki sem vár</string>
+    <string name="magpie_live_rate_limit">Sebességkorlát</string>
+    <string name="magpie_live_limited">Korlátozva</string>
+    <string name="magpie_live_ok">Rendben</string>
+    <string name="magpie_live_key">%1$s kulcs</string>
+    <string name="magpie_live_hermes_key">Hermes kulcsa</string>
+    <string name="magpie_live_tools">Eszközök</string>
+    <string name="magpie_live_tools_sub">futó MCP-hívások</string>
+    <string name="magpie_live_needs_look">Figyelmet kér</string>
+    <string name="magpie_live_needs_look_detail">Ami most rossz vagy az elmúlt órában elromlott, a legsúlyosabb elöl.</string>
+    <string name="magpie_live_quoted">„%1$s”</string>
+    <string name="magpie_live_problem_loop_text">A Magpie az elmúlt %1$d percben leállította az önmagukat ismétlő válaszokat.</string>
+    <string name="magpie_live_problem_limit">Hermes kulcsa sebességkorlátozás alatt áll</string>
+    <string name="magpie_live_problem_limit_text">A Magpie visszafogja Hermest, mert túl sokat küld túl gyorsan; a kérések várnak vagy hibáznak, amíg enyhül.</string>
+    <string name="magpie_live_problem_queue_text">Minden fiók, amely kiszolgálhatná őket, foglalt; akkor indulnak, ha valamelyikben lesz hely.</string>
+    <string name="magpie_live_problem_slow_text">A modell még nem kezdett válaszolni. Nagy feladatnál a hosszú gondolkodás normális, a beragadt fiók nem.</string>
+    <string name="magpie_live_problem_errors_text">Hermes válasz helyett hibát kapott; az alábbi lista megmondja, miért.</string>
+    <string name="magpie_live_problem_loops_earlier_text">A Magpie leállított egy önmagát ismétlő választ; most semmi sincs hurokban.</string>
+    <string name="magpie_live_problem_retries_text">Egy próbálkozás hibázott, a Magpie újrapróbálta vagy továbbadta; Hermes így is megkapta a választ.</string>
+    <string name="magpie_live_problem_canceled_text">Hermes korán bontott, általában a Leállítás gomb vagy egy véget ért alügynök miatt.</string>
+    <string name="magpie_live_see_requests">Kérések megtekintése</string>
+    <string name="magpie_live_in_flight">Folyamatban</string>
+    <string name="magpie_live_in_flight_detail">Minden nyitott kérés egy idővel növő sáv; a színe azt mutatja, mit csinál most.</string>
+    <string name="magpie_live_nothing_hermes">Most nincs folyamatban semmi Hermesnek. Az új kérések itt jelennek meg futás közben növő sávként.</string>
+    <string name="magpie_live_nothing_gateway">Most nincs folyamatban semmi az átjárón.</string>
+    <string name="magpie_live_show_all">Mind a(z) %1$d mutatása</string>
+    <string name="magpie_live_show_longest">A %1$d leghosszabb mutatása</string>
+    <string name="magpie_live_no_model">Még nincs modell kiválasztva</string>
+    <string name="magpie_live_try">%1$d. próbálkozás</string>
+    <string name="magpie_live_fallback">Tartalék</string>
+    <string name="magpie_live_slow_start">Lassú indulás</string>
+    <string name="magpie_live_first_word">első szó %1$s</string>
+    <string name="magpie_live_same_chat">↑ ugyanaz a csevegés</string>
+    <string name="magpie_live_measuring">mérés</string>
+    <string name="magpie_live_rolling">Az elmúlt 10 perc</string>
+    <string name="magpie_live_rolling_peak">Hermes csúcs %1$d · átlag %2$s</string>
+    <string name="magpie_live_ten_min_ago">10 perce</string>
+    <string name="magpie_live_hermes">Hermes</string>
+    <string name="magpie_live_collecting">Mérések gyűjtése: a grafikon kitöltődik, amíg ez az oldal nyitva van.</string>
+    <string name="magpie_live_chats">Aktív csevegések</string>
+    <string name="magpie_live_chats_detail">Hermes-csevegések, amelyek az elmúlt 10 percben kérést küldtek, átlagos kimeneti sebességükkel.</string>
+    <string name="magpie_live_chats_empty">Az elmúlt 10 percben egy Hermes-csevegés sem volt aktív.</string>
+    <string name="magpie_live_looping_chat">Hurokban: %1$s</string>
+    <string name="magpie_live_caught">%1$d elkapva és újrakérve</string>
+    <string name="magpie_live_chat_short">Csevegés %1$s</string>
+    <string name="magpie_live_chat_unnamed">Névtelen csevegés</string>
+    <string name="magpie_live_chat_in_flight">%1$d folyamatban</string>
+    <string name="magpie_live_chat_working">a modellre vár</string>
+    <string name="magpie_live_chat_tool">eszközt futtat</string>
+    <string name="magpie_live_chat_between">kérések között</string>
+    <string name="magpie_live_chat_idle">csendes</string>
+    <string name="magpie_live_lanes">Foglalt fiókok · minden app</string>
+    <string name="magpie_live_lanes_detail">Fiókok, amelyekre a Magpie most kéréseket küld, és hány vár mindegyikre.</string>
+    <string name="magpie_live_lanes_empty">Most egy fiók sem foglalt.</string>
+    <string name="magpie_live_account">Fiók</string>
+    <string name="magpie_live_lane_waiting">%1$d vár</string>
+    <string name="magpie_live_lane_busy">%1$d foglalt</string>
+    <string name="magpie_live_lane_busy_of">%1$d/%2$d foglalt</string>
+    <string name="magpie_live_hour">Az elmúlt óra</string>
+    <string name="magpie_live_since">%1$s óta · a Magpie egész órákat számol</string>
+    <string name="magpie_live_hour_requests">Kérések</string>
+    <string name="magpie_live_hour_retried">Újrapróbálva</string>
+    <string name="magpie_live_hour_handed_on">Továbbadva</string>
+    <string name="magpie_live_hour_failed">Sikertelen</string>
+    <string name="magpie_live_hour_canceled">Megszakítva</string>
+    <string name="magpie_live_hour_loops">Hurkok</string>
+    <string name="magpie_live_hermes_only">csak Hermes</string>
+    <string name="magpie_live_gateway_count">átjáró %1$s</string>
+    <string name="magpie_live_hour_partial">Forgalmas óra: a „Továbbadva” és az alábbi lista Hermes legújabb %1$d kérését számolja.</string>
+    <string name="magpie_live_went_wrong">Mi romlott el</string>
+    <string name="magpie_live_went_wrong_none">Ebben az órában nem volt újrapróbálás, hiba, megszakítás vagy hurok Hermesnél.</string>
+    <string name="magpie_live_kind_loop">Hurok</string>
+    <string name="magpie_live_kind_error">Hiba</string>
+    <string name="magpie_live_kind_canceled">Megszakítva</string>
+    <string name="magpie_live_kind_handed_on">Továbbadva</string>
+    <string name="magpie_live_kind_retried">Újrapróbálva</string>
+    <string name="magpie_live_a_request">Egy kérés</string>
+    <string name="magpie_live_tries">%1$d próbálkozás</string>
+    <string name="magpie_live_status">állapot %1$d</string>
+    <string name="magpie_live_latest">legutóbb %1$s</string>
+    <string name="magpie_live_health">Állapot</string>
+    <string name="magpie_live_health_detail_days">Milyen gyakran hibáztak, kellett újrapróbálni, szakadtak meg vagy kerültek hurokba a kérések · az elmúlt %1$d nap, naponta</string>
+    <string name="magpie_live_health_detail_hours">Milyen gyakran hibáztak, kellett újrapróbálni, szakadtak meg vagy kerültek hurokba a kérések · az elmúlt 24 óra, óránként</string>
+    <string name="magpie_live_range_day">24 óra</string>
+    <string name="magpie_live_range_days">%1$d nap</string>
+    <string name="magpie_live_health_none_data">Nincs állapotadat ehhez a nézethez.</string>
+    <string name="magpie_live_health_failed">Sikertelen</string>
+    <string name="magpie_live_health_retried">Újrapróbálva</string>
+    <string name="magpie_live_health_canceled">Megszakítva</string>
+    <string name="magpie_live_health_loops">Hurkok</string>
+    <string name="magpie_live_health_failed_text">Az app válasz helyett hibát kapott.</string>
+    <string name="magpie_live_health_retried_text">Egy próbálkozás hibázott, egy másik válaszolt; az app ezt nem látta.</string>
+    <string name="magpie_live_health_canceled_text">Az app korán bontott, pl. megnyomták a Leállítást.</string>
+    <string name="magpie_live_health_loops_text">A Magpie leállított egy választ, amelynek érvelése ismétlődött.</string>
+    <string name="magpie_live_rate_of">%1$s / %2$s</string>
+    <string name="magpie_live_other_side">%1$s: %2$s · %3$s</string>
+    <string name="magpie_live_by_day">Naponta</string>
+    <string name="magpie_live_by_hour">Óránként</string>
+    <string name="magpie_live_apps">Honnan jönnek a gondok</string>
+    <string name="magpie_live_apps_detail">Az átjáró appjai a legtöbb hurokkal és hibával ebben az időszakban.</string>
+    <string name="magpie_live_health_one_day">Minden gond ekkor volt: %1$s.</string>
+    <string name="magpie_live_health_clean">Ebben az időszakban nem volt hiba, újrapróbálás, megszakítás vagy hurok.</string>
+    <string name="magpie_live_apps_empty">Egy appnak sem volt gondja ebben az időszakban.</string>
+    <string name="magpie_live_n_failed">%1$s sikertelen</string>
+    <string name="magpie_live_n_retried">%1$s újrapróbálva</string>
+    <string name="magpie_live_n_canceled">%1$s megszakítva</string>
+    <string name="magpie_live_of">/ %1$s</string>
+    <string name="magpie_live_pct_failed">%1$s sikertelen</string>
+    <string name="magpie_live_phase_waiting">Várakozik</string>
+    <string name="magpie_live_phase_thinking">Gondolkodik</string>
+    <string name="magpie_live_phase_answering">Válaszol</string>
+    <string name="magpie_live_phase_tool">Eszközt használ</string>
+    <string name="magpie_live_phase_working">Dolgozik</string>
+    <plurals name="magpie_live_requests_in_flight">
+        <item quantity="one">%1$d kérés folyamatban</item>
+        <item quantity="other">%1$d kérés folyamatban</item>
+    </plurals>
+    <plurals name="magpie_live_requests">
+        <item quantity="one">%1$s kérés</item>
+        <item quantity="other">%1$s kérés</item>
+    </plurals>
+    <plurals name="magpie_live_looping_detail">
+        <item quantity="one">A Magpie ismétlődő válaszokat fogott el %1$d csevegésben.</item>
+        <item quantity="other">A Magpie ismétlődő válaszokat fogott el %1$d csevegésben.</item>
+    </plurals>
+    <plurals name="magpie_live_things_to_look_at">
+        <item quantity="one">%1$d dolog lent figyelmet kér</item>
+        <item quantity="other">%1$d dolog lent figyelmet kér</item>
+    </plurals>
+    <plurals name="magpie_live_others_hidden">
+        <item quantity="one">%1$d kérés más appokból elrejtve · kapcsold be a „Más appok mutatása” opciót</item>
+        <item quantity="other">%1$d kérés más appokból elrejtve · kapcsold be a „Más appok mutatása” opciót</item>
+    </plurals>
+    <plurals name="magpie_live_problem_loop">
+        <item quantity="one">Hurok %1$d csevegésben</item>
+        <item quantity="other">Hurok %1$d csevegésben</item>
+    </plurals>
+    <plurals name="magpie_live_problem_queue">
+        <item quantity="one">%1$d kérés sorban áll</item>
+        <item quantity="other">%1$d kérés sorban áll</item>
+    </plurals>
+    <plurals name="magpie_live_problem_slow">
+        <item quantity="one">%1$d kérés 3+ perce első szó nélkül</item>
+        <item quantity="other">%1$d kérés 3+ perce első szó nélkül</item>
+    </plurals>
+    <plurals name="magpie_live_problem_errors">
+        <item quantity="one">%1$d kérés hibázott az elmúlt órában</item>
+        <item quantity="other">%1$d kérés hibázott az elmúlt órában</item>
+    </plurals>
+    <plurals name="magpie_live_problem_loops_earlier">
+        <item quantity="one">%1$d hurok korábban ebben az órában</item>
+        <item quantity="other">%1$d hurok korábban ebben az órában</item>
+    </plurals>
+    <plurals name="magpie_live_problem_retries">
+        <item quantity="one">%1$d kérésnek kellett még egy próbálkozás</item>
+        <item quantity="other">%1$d kérésnek kellett még egy próbálkozás</item>
+    </plurals>
+    <plurals name="magpie_live_problem_canceled">
+        <item quantity="one">%1$d kérés megszakítva</item>
+        <item quantity="other">%1$d kérés megszakítva</item>
+    </plurals>
+    <plurals name="magpie_live_replies_stopped">
+        <item quantity="one">%1$d válasz leállítva</item>
+        <item quantity="other">%1$d válasz leállítva</item>
+    </plurals>
+    <plurals name="magpie_live_chat_requests">
+        <item quantity="one">%1$d kérés 10 perc alatt</item>
+        <item quantity="other">%1$d kérés 10 perc alatt</item>
+    </plurals>
+    <plurals name="magpie_live_loops">
+        <item quantity="one">%1$d hurok</item>
+        <item quantity="other">%1$d hurok</item>
+    </plurals>
+</resources>

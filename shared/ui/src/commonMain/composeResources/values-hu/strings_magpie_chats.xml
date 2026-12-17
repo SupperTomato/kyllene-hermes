@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Magpie page’s Chats tab, and the Through Magpie part of a chat’s usage sheet. -->
+<resources>
+    <string name="magpie_chats_period_today">Ma</string>
+    <string name="magpie_chats_period_7">7 nap</string>
+    <string name="magpie_chats_period_30">30 nap</string>
+    <string name="magpie_chats_sort_cost">Legdrágább elöl</string>
+    <string name="magpie_chats_sort_recent">Legújabb elöl</string>
+    <string name="magpie_chats_sort_tokens">Legtöbb token</string>
+    <string name="magpie_chats_sort_requests">Legtöbb kérés</string>
+    <string name="magpie_chats_stat_chats">Csevegések</string>
+    <string name="magpie_chats_stat_chats_split">%1$s párosítva · %2$s becsült</string>
+    <string name="magpie_chats_stat_chats_all">mind kérésekhez párosítva</string>
+    <string name="magpie_chats_stat_cost">Költség</string>
+    <string name="magpie_chats_stat_cost_estimated">+ ≈%1$s becsült</string>
+    <string name="magpie_chats_stat_cost_prices">Magpie-árakon</string>
+    <string name="magpie_chats_stat_requests">Kérések</string>
+    <string name="magpie_chats_stat_failed">%1$s sikertelen</string>
+    <string name="magpie_chats_stat_none_failed">egy sem sikertelen</string>
+    <string name="magpie_chats_stat_tokens">Tokenek</string>
+    <string name="magpie_chats_stat_tokens_detail">prompt és kimenet</string>
+    <string name="magpie_chats_outside_explained">Csevegésen kívül: %1$s (%2$s). %3$s nem hordoz csevegési munkamenetet, %4$s olyan munkamenethez tartozik, amelyet ez a Hermes nem ismer.</string>
+    <string name="magpie_chats_day_title">Az utolsó 24 óra</string>
+    <string name="magpie_chats_day_hint">Csevegésenként egy sor; minden jel %1$d perc, több kérésnél sötétebb.</string>
+    <string name="magpie_chats_day_now">most</string>
+    <string name="magpie_chats_day_legend_model">Szín: a csevegés fő modellje</string>
+    <string name="magpie_chats_day_legend_failed">Sikertelen kérést tartalmazó szakasz</string>
+    <string name="magpie_chats_day_legend_hatched">Sraffozott: nincs megjelölt kérés</string>
+    <string name="magpie_chats_day_empty">Az utolsó 24 órában egy Hermes-csevegés sem volt aktív.</string>
+    <string name="magpie_chats_mix_cost">Költség modellenként</string>
+    <string name="magpie_chats_mix_requests">Kérések modellenként</string>
+    <string name="magpie_chats_mix_hint">Az időszak csevegéseire összesítve</string>
+    <string name="magpie_chats_mix_empty">Még nincs felosztható modellhasználat.</string>
+    <string name="magpie_chats_list_title">Csevegések</string>
+    <string name="magpie_chats_span_today">Az utolsó 24 óra</string>
+    <string name="magpie_chats_span_days">Az utolsó %1$d nap</string>
+    <string name="magpie_chats_empty_today">Nincs Hermes-csevegés az utolsó 24 órában.</string>
+    <string name="magpie_chats_empty_days">Nincs Hermes-csevegés az utolsó %1$d napban.</string>
+    <string name="magpie_chats_showing">%1$s / %2$s csevegés látható</string>
+    <string name="magpie_chats_show_more">További %1$d megjelenítése</string>
+    <string name="magpie_chats_untitled">Névtelen csevegés</string>
+    <string name="magpie_chats_source_desktop">Asztali</string>
+    <string name="magpie_chats_source_terminal">Terminál</string>
+    <string name="magpie_chats_source_oneshot">Egyszeri</string>
+    <string name="magpie_chats_source_scheduled">Ütemezett</string>
+    <string name="magpie_chats_source_subagent">Alügynök</string>
+    <string name="magpie_chats_source_tool">Eszköz</string>
+    <string name="magpie_chats_source_chat">Csevegés</string>
+    <string name="magpie_chats_row_by_hermes">%1$s · Hermes szerint</string>
+    <string name="magpie_chats_row_requests_failed">%1$s kérés · %2$s sikertelen</string>
+    <string name="magpie_chats_requests_short">%1$s kérés</string>
+    <string name="magpie_chats_est">≈ becsült</string>
+    <string name="magpie_chats_no_price">nincs ár</string>
+    <string name="magpie_chats_tokens_line">%1$s új · %2$s gyorsítótár · %3$s ki</string>
+    <string name="magpie_chats_tokens_fresh">Új prompt</string>
+    <string name="magpie_chats_tokens_cached">Gyorsítótárazott prompt</string>
+    <string name="magpie_chats_tokens_cache_write">Gyorsítótárba írva</string>
+    <string name="magpie_chats_tokens_output">Kimenet</string>
+    <string name="magpie_chats_bars_note">Négyzetgyökös skálájú sávok, hogy a kis csevegések is látszódjanak.</string>
+    <string name="magpie_chats_how_title">Hogyan párosulnak a csevegések</string>
+    <string name="magpie_chats_how_text">Minden Magpie-kérés hordozza a csevegése munkamenetét; az alügynökök a csevegésükhöz számítanak. A megjelölt kérések nélküli csevegések a Hermes saját számait mutatják becslésként. Csevegésen kívül: jelöletlen kérések és olyan munkamenetek, amelyeket ez a Hermes nem ismer.</string>
+    <string name="magpie_chats_truncated">A kérésnapló a sorkorlátnál le lett vágva; a régebbi kérések nem számítanak bele.</string>
+    <string name="magpie_chats_source_magpie">A csevegés Magpie-kéréseinek összege.</string>
+    <string name="magpie_chats_source_hermes">A Hermes saját becslése: egy Magpie-kérés sem hordozza ezt a csevegést.</string>
+    <string name="magpie_chats_source_price">A Hermes tokenjei a Magpie listaárain: egy Magpie-kérés sem hordozza ezt a csevegést.</string>
+    <string name="magpie_chats_source_none">Nincs Magpie-kérés és ismert ár sem.</string>
+    <string name="magpie_chats_detail_started">kezdés: %1$s</string>
+    <string name="magpie_chats_detail_last">utoljára aktív: %1$s</string>
+    <string name="magpie_chats_detail_failed">Sikertelen</string>
+    <string name="magpie_chats_detail_share">Költségrész</string>
+    <string name="magpie_chats_detail_models">Válaszoló modellek</string>
+    <string name="magpie_chats_detail_no_activity">Nincs kérés az utolsó 24 órában.</string>
+    <string name="magpie_chats_detail_activity">%1$s az utolsó 24 órában</string>
+    <string name="magpie_chats_sheet_title">Magpie-n keresztül</string>
+    <string name="magpie_chats_sheet_billed">Magpie számolta el</string>
+    <string name="magpie_chats_sheet_estimated">Hermes becslése</string>
+    <string name="magpie_chats_sheet_priced">Listaáron</string>
+    <string name="magpie_chats_sheet_unpriced">Nincs ár</string>
+    <string name="magpie_chats_sheet_cost_spoken">Költség a Magpie-n keresztül: %1$s</string>
+    <string name="magpie_chats_sheet_requests">Magpie-kérés</string>
+    <string name="magpie_chats_sheet_calls">modellhívás (Hermes)</string>
+    <string name="magpie_chats_sheet_continues">Annak a csevegésnek a részeként számolva, amelyet ez folytat.</string>
+    <string name="magpie_chats_sheet_model_hermes">A Hermes modellje</string>
+    <plurals name="magpie_chats_n_chats">
+        <item quantity="one">%1$s csevegés</item>
+        <item quantity="other">%1$s csevegés</item>
+    </plurals>
+    <plurals name="magpie_chats_n_requests">
+        <item quantity="one">%1$s kérés</item>
+        <item quantity="other">%1$s kérés</item>
+    </plurals>
+    <plurals name="magpie_chats_n_calls">
+        <item quantity="one">%1$s hívás</item>
+        <item quantity="other">%1$s hívás</item>
+    </plurals>
+    <plurals name="magpie_chats_n_subagents">
+        <item quantity="one">%1$d alügynök</item>
+        <item quantity="other">%1$d alügynök</item>
+    </plurals>
+    <plurals name="magpie_chats_n_more_models">
+        <item quantity="one">további %1$d modell</item>
+        <item quantity="other">további %1$d modell</item>
+    </plurals>
+    <plurals name="magpie_chats_n_plus_models">
+        <item quantity="one">+%1$d modell</item>
+        <item quantity="other">+%1$d modell</item>
+    </plurals>
+    <plurals name="magpie_chats_n_quieter">
+        <item quantity="one">%1$d csendesebb csevegés nincs megjelenítve</item>
+        <item quantity="other">%1$d csendesebb csevegés nincs megjelenítve</item>
+    </plurals>
+</resources>

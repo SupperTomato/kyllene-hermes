@@ -31,8 +31,12 @@ internal fun magpieUsd(amount: Double?): String = when {
     else -> usd(amount)
 }
 
-/** A count, compact past a thousand: "950", "12.4K", "3.1M". */
-internal fun magpieCount(n: Long?): String = n?.let(::compactCount) ?: "—"
+/** A count, compact past a thousand: "950", "12.4k", "3.1M", "20.9B". */
+internal fun magpieCount(n: Long?): String = when {
+    n == null -> "—"
+    abs(n) >= 1_000_000_000 -> magpieFixed(n / 1_000_000_000.0, if (abs(n) >= 100_000_000_000) 0 else 1).removeSuffix(".0") + "B"
+    else -> compactCount(n)
+}
 
 internal fun magpieCount(n: Int?): String = magpieCount(n?.toLong())
 

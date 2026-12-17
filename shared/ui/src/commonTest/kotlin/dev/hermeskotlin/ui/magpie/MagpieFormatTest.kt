@@ -29,6 +29,10 @@ class MagpieFormatTest {
         assertEquals("3 min 5 s", magpieDuration(185_000.0))
         assertEquals("2 h 10 min", magpieDuration(7_800_000.0))
         assertEquals("12.4 KB", magpieBytes(12_700))
+        assertEquals("950", magpieCount(950L))
+        assertEquals("20.9B", magpieCount(20_948_000_000L))
+        assertEquals("10B", magpieCount(9_970_000_000L))
+        assertEquals("—", magpieCount(null as Long?))
     }
 
     @OptIn(ExperimentalTime::class)

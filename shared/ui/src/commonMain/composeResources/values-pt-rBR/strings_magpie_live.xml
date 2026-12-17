@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Magpie page’s Live tab, in Brazilian Portuguese. -->
+<resources>
+    <string name="magpie_live_now">Ao vivo agora</string>
+    <string name="magpie_live_now_detail">O que o Hermes está pedindo ao Magpie agora.</string>
+    <string name="magpie_live_refresh">Atualizar agora</string>
+    <string name="magpie_live_show_others">Mostrar outros apps</string>
+    <string name="magpie_live_every">A cada %1$d s</string>
+    <string name="magpie_live_not_configured">O endpoint do Magpie do Hermes não está configurado.</string>
+    <string name="magpie_live_looping">O Hermes está em loop</string>
+    <string name="magpie_live_idle">O Hermes está ocioso</string>
+    <string name="magpie_live_idle_detail">Nada do Hermes está esperando um modelo agora.</string>
+    <string name="magpie_live_no_problems">Nenhum problema na última hora</string>
+    <string name="magpie_live_whole_gateway">Gateway inteiro</string>
+    <string name="magpie_live_whole_gateway_sub">em andamento, todos os apps</string>
+    <string name="magpie_live_queue">Fila</string>
+    <string name="magpie_live_queue_waiting">esperando uma conta</string>
+    <string name="magpie_live_queue_empty">ninguém esperando</string>
+    <string name="magpie_live_rate_limit">Limite de taxa</string>
+    <string name="magpie_live_limited">Limitado</string>
+    <string name="magpie_live_ok">OK</string>
+    <string name="magpie_live_key">chave %1$s</string>
+    <string name="magpie_live_hermes_key">a chave do Hermes</string>
+    <string name="magpie_live_tools">Ferramentas</string>
+    <string name="magpie_live_tools_sub">chamadas MCP em andamento</string>
+    <string name="magpie_live_needs_look">Precisa de atenção</string>
+    <string name="magpie_live_needs_look_detail">O que está errado agora ou deu errado na última hora, o pior primeiro.</string>
+    <string name="magpie_live_quoted">“%1$s”</string>
+    <string name="magpie_live_problem_loop_text">O Magpie interrompeu respostas que ficavam se repetindo nos últimos %1$d minutos.</string>
+    <string name="magpie_live_problem_limit">A chave do Hermes está limitada</string>
+    <string name="magpie_live_problem_limit_text">O Magpie segura o Hermes por enviar demais rápido demais; as requisições esperam ou falham até aliviar.</string>
+    <string name="magpie_live_problem_queue_text">Todas as contas que poderiam atendê-las estão ocupadas; elas começam quando uma tiver espaço.</string>
+    <string name="magpie_live_problem_slow_text">O modelo ainda não começou a responder. Pensar muito é normal em tarefas grandes; uma conta travada não é.</string>
+    <string name="magpie_live_problem_errors_text">O Hermes recebeu um erro em vez de uma resposta; a lista abaixo diz por quê.</string>
+    <string name="magpie_live_problem_loops_earlier_text">O Magpie interrompeu uma resposta que se repetia; nada está em loop agora.</string>
+    <string name="magpie_live_problem_retries_text">Uma tentativa falhou e o Magpie tentou de novo ou repassou; o Hermes ainda recebeu a resposta.</string>
+    <string name="magpie_live_problem_canceled_text">O Hermes desligou cedo, geralmente Parar foi pressionado ou um subagente terminou.</string>
+    <string name="magpie_live_see_requests">Ver requisições</string>
+    <string name="magpie_live_in_flight">Em andamento</string>
+    <string name="magpie_live_in_flight_detail">Cada requisição aberta como uma barra que cresce com o tempo; a cor é o que ela faz agora.</string>
+    <string name="magpie_live_nothing_hermes">Nada em andamento para o Hermes agora. Novas requisições aparecem aqui como barras que crescem enquanto rodam.</string>
+    <string name="magpie_live_nothing_gateway">Nada em andamento no gateway agora.</string>
+    <string name="magpie_live_show_all">Mostrar todas as %1$d</string>
+    <string name="magpie_live_show_longest">Mostrar as %1$d mais longas</string>
+    <string name="magpie_live_no_model">Modelo ainda não escolhido</string>
+    <string name="magpie_live_try">Tentativa %1$d</string>
+    <string name="magpie_live_fallback">Alternativa</string>
+    <string name="magpie_live_slow_start">Início lento</string>
+    <string name="magpie_live_first_word">primeira palavra %1$s</string>
+    <string name="magpie_live_same_chat">↑ mesmo chat</string>
+    <string name="magpie_live_measuring">medindo</string>
+    <string name="magpie_live_rolling">Últimos 10 minutos</string>
+    <string name="magpie_live_rolling_peak">Pico do Hermes %1$d · média %2$s</string>
+    <string name="magpie_live_ten_min_ago">há 10 min</string>
+    <string name="magpie_live_hermes">Hermes</string>
+    <string name="magpie_live_collecting">Coletando leituras: o gráfico se preenche enquanto esta página estiver aberta.</string>
+    <string name="magpie_live_chats">Chats ativos</string>
+    <string name="magpie_live_chats_detail">Chats do Hermes que enviaram uma requisição nos últimos 10 minutos, com a velocidade média de saída.</string>
+    <string name="magpie_live_chats_empty">Nenhum chat do Hermes ficou ativo nos últimos 10 minutos.</string>
+    <string name="magpie_live_looping_chat">Em loop: %1$s</string>
+    <string name="magpie_live_caught">%1$d capturadas e refeitas</string>
+    <string name="magpie_live_chat_short">Chat %1$s</string>
+    <string name="magpie_live_chat_unnamed">Chat sem nome</string>
+    <string name="magpie_live_chat_in_flight">%1$d em andamento</string>
+    <string name="magpie_live_chat_working">esperando o modelo</string>
+    <string name="magpie_live_chat_tool">executando uma ferramenta</string>
+    <string name="magpie_live_chat_between">entre requisições</string>
+    <string name="magpie_live_chat_idle">quieto</string>
+    <string name="magpie_live_lanes">Contas ocupadas · todos os apps</string>
+    <string name="magpie_live_lanes_detail">Contas para as quais o Magpie envia requisições agora e quantas esperam em cada uma.</string>
+    <string name="magpie_live_lanes_empty">Nenhuma conta está ocupada agora.</string>
+    <string name="magpie_live_account">Conta</string>
+    <string name="magpie_live_lane_waiting">%1$d esperando</string>
+    <string name="magpie_live_lane_busy">%1$d ocupadas</string>
+    <string name="magpie_live_lane_busy_of">%1$d/%2$d ocupadas</string>
+    <string name="magpie_live_hour">Última hora</string>
+    <string name="magpie_live_since">Desde %1$s · o Magpie conta horas cheias</string>
+    <string name="magpie_live_hour_requests">Requisições</string>
+    <string name="magpie_live_hour_retried">Repetidas</string>
+    <string name="magpie_live_hour_handed_on">Repassadas</string>
+    <string name="magpie_live_hour_failed">Falharam</string>
+    <string name="magpie_live_hour_canceled">Canceladas</string>
+    <string name="magpie_live_hour_loops">Loops</string>
+    <string name="magpie_live_hermes_only">só Hermes</string>
+    <string name="magpie_live_gateway_count">gateway %1$s</string>
+    <string name="magpie_live_hour_partial">Hora movimentada: “Repassadas” e a lista abaixo contam as %1$d requisições mais recentes do Hermes.</string>
+    <string name="magpie_live_went_wrong">O que deu errado</string>
+    <string name="magpie_live_went_wrong_none">Nenhuma repetição, falha, cancelamento ou loop para o Hermes nesta hora.</string>
+    <string name="magpie_live_kind_loop">Loop</string>
+    <string name="magpie_live_kind_error">Falhou</string>
+    <string name="magpie_live_kind_canceled">Cancelada</string>
+    <string name="magpie_live_kind_handed_on">Repassada</string>
+    <string name="magpie_live_kind_retried">Repetida</string>
+    <string name="magpie_live_a_request">Uma requisição</string>
+    <string name="magpie_live_tries">%1$d tentativas</string>
+    <string name="magpie_live_status">status %1$d</string>
+    <string name="magpie_live_latest">a última %1$s</string>
+    <string name="magpie_live_health">Saúde</string>
+    <string name="magpie_live_health_detail_days">Com que frequência as requisições falharam, foram repetidas, canceladas ou entraram em loop · últimos %1$d dias, por dia</string>
+    <string name="magpie_live_health_detail_hours">Com que frequência as requisições falharam, foram repetidas, canceladas ou entraram em loop · últimas 24 horas, por hora</string>
+    <string name="magpie_live_range_day">24 h</string>
+    <string name="magpie_live_range_days">%1$d dias</string>
+    <string name="magpie_live_health_none_data">Sem dados de saúde para esta visão.</string>
+    <string name="magpie_live_health_failed">Falharam</string>
+    <string name="magpie_live_health_retried">Repetidas</string>
+    <string name="magpie_live_health_canceled">Canceladas</string>
+    <string name="magpie_live_health_loops">Loops</string>
+    <string name="magpie_live_health_failed_text">O app recebeu um erro em vez de uma resposta.</string>
+    <string name="magpie_live_health_retried_text">Uma tentativa falhou e outra respondeu; o app nunca viu.</string>
+    <string name="magpie_live_health_canceled_text">O app desligou cedo, por ex. Parar foi pressionado.</string>
+    <string name="magpie_live_health_loops_text">O Magpie interrompeu uma resposta cujo raciocínio se repetia.</string>
+    <string name="magpie_live_rate_of">%1$s de %2$s</string>
+    <string name="magpie_live_other_side">%1$s: %2$s · %3$s</string>
+    <string name="magpie_live_by_day">Por dia</string>
+    <string name="magpie_live_by_hour">Por hora</string>
+    <string name="magpie_live_apps">De onde vêm os problemas</string>
+    <string name="magpie_live_apps_detail">Apps no gateway com mais loops e falhas neste período.</string>
+    <string name="magpie_live_health_one_day">Todos os problemas foram em %1$s.</string>
+    <string name="magpie_live_health_clean">Nenhuma falha, repetição, cancelamento ou loop neste período.</string>
+    <string name="magpie_live_apps_empty">Nenhum app teve problemas neste período.</string>
+    <string name="magpie_live_n_failed">%1$s falharam</string>
+    <string name="magpie_live_n_retried">%1$s repetidas</string>
+    <string name="magpie_live_n_canceled">%1$s canceladas</string>
+    <string name="magpie_live_of">de %1$s</string>
+    <string name="magpie_live_pct_failed">%1$s falharam</string>
+    <string name="magpie_live_phase_waiting">Esperando</string>
+    <string name="magpie_live_phase_thinking">Pensando</string>
+    <string name="magpie_live_phase_answering">Respondendo</string>
+    <string name="magpie_live_phase_tool">Usando uma ferramenta</string>
+    <string name="magpie_live_phase_working">Trabalhando</string>
+    <plurals name="magpie_live_requests_in_flight">
+        <item quantity="one">%1$d requisição em andamento</item>
+        <item quantity="other">%1$d requisições em andamento</item>
+    </plurals>
+    <plurals name="magpie_live_requests">
+        <item quantity="one">%1$s requisição</item>
+        <item quantity="other">%1$s requisições</item>
+    </plurals>
+    <plurals name="magpie_live_looping_detail">
+        <item quantity="one">O Magpie pegou respostas repetindo em %1$d chat.</item>
+        <item quantity="other">O Magpie pegou respostas repetindo em %1$d chats.</item>
+    </plurals>
+    <plurals name="magpie_live_things_to_look_at">
+        <item quantity="one">%1$d coisa para ver abaixo</item>
+        <item quantity="other">%1$d coisas para ver abaixo</item>
+    </plurals>
+    <plurals name="magpie_live_others_hidden">
+        <item quantity="one">%1$d requisição de outros apps oculta · ative “Mostrar outros apps” para vê-la</item>
+        <item quantity="other">%1$d requisições de outros apps ocultas · ative “Mostrar outros apps” para vê-las</item>
+    </plurals>
+    <plurals name="magpie_live_problem_loop">
+        <item quantity="one">Em loop em %1$d chat</item>
+        <item quantity="other">Em loop em %1$d chats</item>
+    </plurals>
+    <plurals name="magpie_live_problem_queue">
+        <item quantity="one">%1$d requisição na fila</item>
+        <item quantity="other">%1$d requisições na fila</item>
+    </plurals>
+    <plurals name="magpie_live_problem_slow">
+        <item quantity="one">%1$d requisição sem primeira palavra há 3+ minutos</item>
+        <item quantity="other">%1$d requisições sem primeira palavra há 3+ minutos</item>
+    </plurals>
+    <plurals name="magpie_live_problem_errors">
+        <item quantity="one">%1$d requisição falhou na última hora</item>
+        <item quantity="other">%1$d requisições falharam na última hora</item>
+    </plurals>
+    <plurals name="magpie_live_problem_loops_earlier">
+        <item quantity="one">%1$d loop mais cedo nesta hora</item>
+        <item quantity="other">%1$d loops mais cedo nesta hora</item>
+    </plurals>
+    <plurals name="magpie_live_problem_retries">
+        <item quantity="one">%1$d requisição precisou de outra tentativa</item>
+        <item quantity="other">%1$d requisições precisaram de outra tentativa</item>
+    </plurals>
+    <plurals name="magpie_live_problem_canceled">
+        <item quantity="one">%1$d requisição cancelada</item>
+        <item quantity="other">%1$d requisições canceladas</item>
+    </plurals>
+    <plurals name="magpie_live_replies_stopped">
+        <item quantity="one">%1$d resposta interrompida</item>
+        <item quantity="other">%1$d respostas interrompidas</item>
+    </plurals>
+    <plurals name="magpie_live_chat_requests">
+        <item quantity="one">%1$d requisição em 10 min</item>
+        <item quantity="other">%1$d requisições em 10 min</item>
+    </plurals>
+    <plurals name="magpie_live_loops">
+        <item quantity="one">%1$d loop</item>
+        <item quantity="other">%1$d loops</item>
+    </plurals>
+</resources>
