@@ -14,4 +14,17 @@
     <string name="listen2_pause_long">Hosszú (3 mp)</string>
     <string name="listen2_pause_patient">Türelmes (5 mp)</string>
     <string name="listen2_pause_very_patient">Nagyon türelmes (8 mp)</string>
+    <string name="listen2_cleanup">Diktálás tisztítása</string>
+    <string name="listen2_cleanup_detail">Rögzített szószabályok ezen az eszközön, modell nélkül: a töltelékszavak, mint az „um”, eltűnnek, az „at 2, actually 3” „at 3” lesz, a dadogott szó egyszer szerepel, a számok számjeggyel. Csak angol szavak.</string>
+    <string name="listen2_learn">Szavak tanulása a javításaimból</string>
+    <string name="listen2_learn_detail">Egy név, amit egy diktált üzenetben küldés előtt kijavítasz, megmarad ezen az eszközön, és két javítás után a te módodon íródik.</string>
+    <string name="listen2_learned_count">%1$d megtanult szó</string>
+    <string name="listen2_forget">Megtanult szavak elfelejtése</string>
+    <string name="listen2_known">Ismerendő nevek és szavak</string>
+    <string name="listen2_known_detail">Vesszővel elválasztva. A telefon beszédfelismerője számít rájuk, a diktálás pedig így írja őket.</string>
+    <string name="listen2_known_placeholder">Kubernetes, Grafana</string>
+    <string name="listen2_heard">Diktálások, ahogy hallatszottak</string>
+    <string name="listen2_heard_detail">Az utolsó %1$d diktálás, amit a tisztítás vagy a megtanult szavak megváltoztattak, ahogy elhangzottak.</string>
+    <string name="listen2_heard_copy">Másolás</string>
+    <string name="listen2_heard_clear">Törlés</string>
 </resources>

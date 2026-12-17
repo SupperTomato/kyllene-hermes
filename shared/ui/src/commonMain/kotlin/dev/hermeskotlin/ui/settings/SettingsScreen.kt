@@ -975,6 +975,7 @@ internal fun SettingsView(
                     Divider()
                     LiveCallSettings(settings, onUpdate, callControls = liveCallControlsAvailable(), watch = !isDesktop)
                     VoiceListeningSettings(settings, onUpdate)
+                    Listening2Settings(settings, onUpdate)
                     VoiceAudioSettings(settings, onUpdate)
                 }
 

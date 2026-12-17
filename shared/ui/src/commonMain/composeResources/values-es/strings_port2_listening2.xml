@@ -14,4 +14,17 @@
     <string name="listen2_pause_long">Larga (3 s)</string>
     <string name="listen2_pause_patient">Paciente (5 s)</string>
     <string name="listen2_pause_very_patient">Muy paciente (8 s)</string>
+    <string name="listen2_cleanup">Limpiar el dictado</string>
+    <string name="listen2_cleanup_detail">Reglas fijas de palabras en este dispositivo, sin modelo: se quitan muletillas como “um”, “at 2, actually 3” pasa a “at 3”, una palabra tartamudeada se escribe una vez y los números se escriben con cifras. Solo palabras en inglés.</string>
+    <string name="listen2_learn">Aprender palabras de mis correcciones</string>
+    <string name="listen2_learn_detail">Un nombre que corriges en un mensaje dictado antes de enviarlo se recuerda en este dispositivo y, tras corregirlo dos veces, se escribe a tu manera.</string>
+    <string name="listen2_learned_count">%1$d palabras aprendidas</string>
+    <string name="listen2_forget">Olvidar palabras aprendidas</string>
+    <string name="listen2_known">Nombres y palabras que conocer</string>
+    <string name="listen2_known_detail">Separados por comas. El reconocedor del teléfono los espera y el dictado los escribe como aquí.</string>
+    <string name="listen2_known_placeholder">Kubernetes, Grafana</string>
+    <string name="listen2_heard">Dictados tal como se oyeron</string>
+    <string name="listen2_heard_detail">Los últimos %1$d dictados que cambió la limpieza o las palabras aprendidas, tal como se oyeron.</string>
+    <string name="listen2_heard_copy">Copiar</string>
+    <string name="listen2_heard_clear">Borrar</string>
 </resources>

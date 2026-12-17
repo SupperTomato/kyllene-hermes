@@ -128,6 +128,17 @@ class Listening2Test {
         assertTrue(clips.clips.value.isEmpty())
     }
 
+    @Test
+    fun dictationIsFinishedWithTheRulesAndTheKnownWordsSettingsAskFor() = runTest {
+        val raw = "um, restart grafana at 2, actually 3"
+        assertEquals(raw, Listening2.finish(raw, AppSettings()))
+        assertEquals("Restart grafana at 3", Listening2.finish(raw, AppSettings(listen2CleanUp = true)))
+        assertEquals("Restart Grafana at 3", Listening2.finish(raw, AppSettings(listen2CleanUp = true, listen2KnownWords = "Grafana, Kubeflow")))
+        // A dictation of nothing but fillers keeps what was said rather than writing nothing.
+        assertEquals("Um.", Listening2.finish("Um.", AppSettings(listen2CleanUp = true)))
+        assertEquals(listOf("Grafana", "Kubeflow"), Listening2.knownWords(" Grafana ,Kubeflow,, "))
+    }
+
     /** A chat that never connects: a prompt sent to it fails. */
     private fun TestScope.offlineSession(): ChatSession {
         val cookies = PersistentCookiesStorage(InMemoryKeyValueStore())

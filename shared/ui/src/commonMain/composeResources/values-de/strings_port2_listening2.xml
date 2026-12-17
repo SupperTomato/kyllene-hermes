@@ -14,4 +14,17 @@
     <string name="listen2_pause_long">Lang (3 s)</string>
     <string name="listen2_pause_patient">Geduldig (5 s)</string>
     <string name="listen2_pause_very_patient">Sehr geduldig (8 s)</string>
+    <string name="listen2_cleanup">Diktat bereinigen</string>
+    <string name="listen2_cleanup_detail">Feste Wortregeln auf diesem Gerät, ohne Modell: Füllwörter wie „um“ fallen weg, „at 2, actually 3“ wird zu „at 3“, ein gestottertes Wort steht einmal da und Zahlen werden als Ziffern geschrieben. Nur englische Wörter.</string>
+    <string name="listen2_learn">Wörter aus meinen Korrekturen lernen</string>
+    <string name="listen2_learn_detail">Ein Name, den du in einer diktierten Nachricht vor dem Senden korrigierst, wird auf diesem Gerät gemerkt und nach zwei Korrekturen so geschrieben, wie du ihn willst.</string>
+    <string name="listen2_learned_count">%1$d Wörter gelernt</string>
+    <string name="listen2_forget">Gelernte Wörter vergessen</string>
+    <string name="listen2_known">Namen und Wörter, die es kennen soll</string>
+    <string name="listen2_known_detail">Durch Kommas getrennt. Die Spracherkennung des Telefons achtet auf sie, und das Diktat schreibt sie wie hier.</string>
+    <string name="listen2_known_placeholder">Kubernetes, Grafana</string>
+    <string name="listen2_heard">Diktate wie gehört</string>
+    <string name="listen2_heard_detail">Die letzten %1$d Diktate, die die Bereinigung oder gelernte Wörter geändert haben, so wie sie gehört wurden.</string>
+    <string name="listen2_heard_copy">Kopieren</string>
+    <string name="listen2_heard_clear">Leeren</string>
 </resources>

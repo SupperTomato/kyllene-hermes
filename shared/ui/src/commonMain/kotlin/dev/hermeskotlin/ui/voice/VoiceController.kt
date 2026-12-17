@@ -1862,6 +1862,8 @@ class VoiceController(
         dictationFinished = false
         dictationJob = scope.launch {
             try {
+                // The words the phone's recognizer expects (Listening2).
+                Listening2.prepare(gateway, profile, listening.prefs)
                 if (device != null) {
                     val text = try {
                         device.listen(
@@ -1876,7 +1878,7 @@ class VoiceController(
                     }
                     if (text != null) {
                         _dictation.value = DictationState(error = if (text.isEmpty()) getString(Res.string.voice_error_nothing_heard) else null)
-                        if (text.isNotEmpty()) onText(text)
+                        if (text.isNotEmpty()) onText(Listening2.finish(text, listening.prefs))
                         return@launch
                     }
                 }
@@ -1928,7 +1930,7 @@ class VoiceController(
                 try {
                     live?.await()?.let { words ->
                         _dictation.value = DictationState(error = if (words.isBlank()) getString(Res.string.voice_error_nothing_heard) else null)
-                        if (words.isNotBlank()) onText(words)
+                        if (words.isNotBlank()) onText(Listening2.finish(words, listening.prefs))
                         if (kept != null) clips?.settle(kept, words)
                         return@launch
                     }
@@ -1936,7 +1938,7 @@ class VoiceController(
                     when (val result = clips?.transcribe(kept, upload) ?: upload()) {
                         is ApiResult.Success -> {
                             _dictation.value = DictationState(error = if (result.value.isBlank()) getString(Res.string.voice_error_nothing_heard) else null)
-                            if (result.value.isNotBlank()) onText(result.value)
+                            if (result.value.isNotBlank()) onText(Listening2.finish(result.value, listening.prefs))
                             if (kept != null) clips?.settle(kept, result.value)
                         }
                         else -> _dictation.value = DictationState(error = result.errorMessage ?: getString(Res.string.voice_error_transcribe))

@@ -14,4 +14,17 @@
     <string name="listen2_pause_long">Longue (3 s)</string>
     <string name="listen2_pause_patient">Patiente (5 s)</string>
     <string name="listen2_pause_very_patient">Très patiente (8 s)</string>
+    <string name="listen2_cleanup">Nettoyer la dictée</string>
+    <string name="listen2_cleanup_detail">Règles de mots fixes sur cet appareil, sans modèle : les hésitations comme « um » disparaissent, « at 2, actually 3 » devient « at 3 », un mot bégayé est écrit une fois et les nombres en chiffres. Mots anglais uniquement.</string>
+    <string name="listen2_learn">Apprendre de mes corrections</string>
+    <string name="listen2_learn_detail">Un nom que vous corrigez dans un message dicté avant de l’envoyer est retenu sur cet appareil, puis écrit à votre façon après deux corrections.</string>
+    <string name="listen2_learned_count">%1$d mots appris</string>
+    <string name="listen2_forget">Oublier les mots appris</string>
+    <string name="listen2_known">Noms et mots à connaître</string>
+    <string name="listen2_known_detail">Séparés par des virgules. La reconnaissance du téléphone les attend, et la dictée les écrit comme ici.</string>
+    <string name="listen2_known_placeholder">Kubernetes, Grafana</string>
+    <string name="listen2_heard">Dictées telles qu’entendues</string>
+    <string name="listen2_heard_detail">Les %1$d dernières dictées modifiées par le nettoyage ou les mots appris, telles qu’elles ont été entendues.</string>
+    <string name="listen2_heard_copy">Copier</string>
+    <string name="listen2_heard_clear">Effacer</string>
 </resources>

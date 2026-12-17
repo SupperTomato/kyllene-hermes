@@ -1616,6 +1616,8 @@ class ChatViewModel(
         if (settings.settings.value?.hideKeyboardAfterSend == true) viewModelScope.launch { _requests.send(ChatRequest.HideKeyboard) }
         // Sent as dictation left it: a spoken request (Read background results aloud); anything typed isn't.
         LaterRepliesInput.sent(chat, spoken = dictated == text)
+        // Names put right in a dictated draft are learned (Settings › Voice › Learn words).
+        listening2Learn(dictated, text, settings.settings.value)
         dictated = null
         val outgoing = if (comments.isEmpty()) text else formatReview(comments, text)
         // Dictated, its reply may be read aloud; typed, it quiets the voice (SpokenReplies).

@@ -443,6 +443,16 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    // How dictation listens, round 2 (Listening2Settings.kt).
+    /**
+     * A name put right in a dictated message before it's sent is remembered on the device, and written that way in
+     * later dictations once it's been put right twice (DictationVocabulary). Off by default.
+     */
+    val listen2LearnWords: Boolean = false,
+    /** Names and terms dictation should know, comma-separated: the phone's recognizer expects them, and they're spelled so. */
+    val listen2KnownWords: String = "",
+    /** Every dictation goes through fixed word rules: fillers, spoken self-corrections, numbers (cleanDictation). Off by default. */
+    val listen2CleanUp: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

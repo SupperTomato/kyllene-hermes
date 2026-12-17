@@ -14,4 +14,17 @@
     <string name="listen2_pause_long">长（3 秒）</string>
     <string name="listen2_pause_patient">耐心（5 秒）</string>
     <string name="listen2_pause_very_patient">非常耐心（8 秒）</string>
+    <string name="listen2_cleanup">整理听写</string>
+    <string name="listen2_cleanup_detail">在本设备上用固定规则处理，不用模型：去掉“um”等填充词，“at 2, actually 3”变成“at 3”，结巴的词只写一次，数字写成阿拉伯数字。仅限英文单词。</string>
+    <string name="listen2_learn">从我的更正中学习词语</string>
+    <string name="listen2_learn_detail">你在发送前更正的听写消息中的名称会保存在本设备上，更正两次后会按你的写法书写。</string>
+    <string name="listen2_learned_count">已学会 %1$d 个词</string>
+    <string name="listen2_forget">忘记已学词语</string>
+    <string name="listen2_known">需要认识的名称和词语</string>
+    <string name="listen2_known_detail">用逗号分隔。手机的识别器会留意它们，听写会按这里的写法书写。</string>
+    <string name="listen2_known_placeholder">Kubernetes, Grafana</string>
+    <string name="listen2_heard">听到的原始听写</string>
+    <string name="listen2_heard_detail">最近 %1$d 条被整理或已学词语改动过的听写，保留听到时的原样。</string>
+    <string name="listen2_heard_copy">复制</string>
+    <string name="listen2_heard_clear">清除</string>
 </resources>

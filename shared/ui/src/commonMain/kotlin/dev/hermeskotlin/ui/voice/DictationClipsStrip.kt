@@ -81,7 +81,7 @@ class DictationClipsModel(
                 return@launch
             }
             // Into the draft first, then the recording goes.
-            onWords(result.value)
+            onWords(Listening2.finish(result.value, prefs()))
             clips.delete(clip.id)
         }
     }
