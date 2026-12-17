@@ -1909,6 +1909,8 @@ private fun ColumnScope.Dock(
     // One solid backing from the reconnect banner down to the composer, so no transcript shows between the panels.
     ComposerBackdrop(opaqueHaze) {
         reconnectBanner?.invoke()
+        // What fixes a link that's down: the local network, Tailscale, waking the PC, a certificate (reach/ReachHooks.kt).
+        dev.hermeskotlin.ui.reach.ReachChatHelp()
         // One place says what's happening: the current action, with the status text and plan folded beneath.
         AnimatedVisibility(
             visible = state.running,

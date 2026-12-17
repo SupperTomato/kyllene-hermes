@@ -452,6 +452,12 @@ data class AppSettings(
      */
     @PhoneOnly
     val cronAlarms: Boolean = false,
+    /**
+     * Android: when a gateway on the tailnet stops answering and the Tailscale VPN is down, ask Tailscale to connect and
+     * retry until the gateway answers (reach/ReachWatcher.kt). Off by default.
+     */
+    @PhoneOnly
+    val tailscaleAutoConnect: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

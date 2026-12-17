@@ -36,6 +36,8 @@ fun createHttpClient(
     bearer: NativeTokens? = null,
     /** Deployment session tokens, each sent to its own gateway in `X-Hermes-Session-Token`. */
     sessionTokens: SessionTokens? = null,
+    /** Each gateway's own extra headers for its reverse proxy (reach/ExtraHeaders.kt); the gateway client's only. */
+    gatewayHeaders: Boolean = false,
 ): HttpClient {
     val config: HttpClientConfig<*>.() -> Unit = {
         expectSuccess = false
@@ -51,6 +53,7 @@ fun createHttpClient(
         if (access != null) install(cloudflareAccess(access))
         if (bearer != null) install(nativeBearer(bearer))
         if (sessionTokens != null) install(hermesSessionToken(sessionTokens))
+        if (gatewayHeaders) install(dev.hermeskotlin.core.reach.reachExtraHeaders())
     }
     return if (engine != null) HttpClient(engine, config) else HttpClient(config)
 }

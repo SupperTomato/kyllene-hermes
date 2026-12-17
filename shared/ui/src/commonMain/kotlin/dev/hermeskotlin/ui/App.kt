@@ -219,6 +219,8 @@ fun App(
                         PhoneQuestionDialog(phoneQuestion)
                         // Bedside mode over everything while it's open (bedside/BedsideMode.kt).
                         dev.hermeskotlin.ui.bedside.BedsideOverlay(settings)
+                        // Reaching the gateway: the local-network ask and this area's pages (reach/ReachOverlay.kt).
+                        dev.hermeskotlin.ui.reach.ReachOverlay()
                     }
                 }
             }

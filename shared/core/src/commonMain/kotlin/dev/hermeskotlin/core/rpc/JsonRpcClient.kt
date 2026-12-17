@@ -226,6 +226,9 @@ class JsonRpcClient(
     /** Completed with the `gateway.ready` payload. */
     val ready = CompletableDeferred<JsonObject>()
 
+    /** How long the gateway takes to answer this socket (its pings), for the connection indicator. */
+    val roundTrip = dev.hermeskotlin.core.reach.ReachRoundTrip(clock)
+
     /**
      * The gateway runs this socket's chats on its session authority (`gateway.ready` `session_authority`), which
      * takes requests in its own shape; [request] rewrites them ([AuthorityRequests]). Known once [ready] is.
@@ -353,6 +356,7 @@ class JsonRpcClient(
             method == "event" -> handleEvent(frame["params"] as? JsonObject ?: return, scope)
             method != null && id != null -> handleServerRequest(id, method, frame["params"])
             id != null -> {
+                roundTrip.answered(id)
                 val error = frame["error"] as? JsonObject
                 val result = frame["result"] ?: JsonNull
                 val call = pendingMutex.withLock {
@@ -382,10 +386,12 @@ class JsonRpcClient(
             val readyPayload = payload as? JsonObject ?: JsonObject(emptyMap())
             scope.launch {
                 runCatching {
+                    val asked = clock()
                     val reply = request("client.capabilities", buildJsonObject {
                         put("server_requests", true)
                         put("client", clientLabel.toJson())
                     }) as? JsonObject
+                    roundTrip.sample(clock() - asked)
                     declinesNotShown = reply?.get("declines_not_shown")?.jsonPrimitive?.booleanOrNull == true
                 }
             }
@@ -465,9 +471,11 @@ class JsonRpcClient(
                 if (woken && idle) continue
                 // Fire-and-forget: any inbound frame (including the pong) counts as liveness.
                 runCatching {
+                    val pingId = "ping${++nextPing}"
+                    roundTrip.sent(pingId)
                     send(buildJsonObject {
                         put("jsonrpc", "2.0")
-                        put("id", "ping${++nextPing}")
+                        put("id", pingId)
                         put("method", "gateway.ping")
                         put("params", JsonObject(emptyMap()))
                     })

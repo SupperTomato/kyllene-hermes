@@ -306,6 +306,13 @@ internal fun checkNoteText(note: CheckNote): String {
         CheckNote.Kind.FixHttps -> Res.string.check_fix_https
         CheckNote.Kind.FixLocalNetwork -> Res.string.check_fix_local_network
         CheckNote.Kind.FixReachable -> Res.string.check_fix_reachable
+        // Reaching the gateway (reach/): Android 17's local network, the round trip, certificates.
+        CheckNote.Kind.LocalNetworkBlocked -> Res.string.reach_check_lnp_blocked
+        CheckNote.Kind.FixAllowLocalNetwork -> Res.string.reach_check_fix_lnp
+        CheckNote.Kind.LiveReadyRoundTrip -> Res.string.reach_check_live_ready_rtt
+        CheckNote.Kind.CertUntrusted -> Res.string.reach_check_cert_untrusted
+        CheckNote.Kind.CertChanged -> Res.string.reach_check_cert_changed
+        CheckNote.Kind.FixReviewCertificate -> Res.string.reach_check_fix_cert
     }
     return stringResource(res, *note.args.toTypedArray())
 }

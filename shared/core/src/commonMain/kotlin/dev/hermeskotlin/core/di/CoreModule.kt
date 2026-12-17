@@ -103,6 +103,8 @@ internal const val UNDO_WALLPAPER_FILE = "backup.undo.wallpaper"
 expect val platformModule: Module
 
 val coreModule = module {
+    // Reaching the gateway: Android 17's local network, certificates, proxies, Tailscale, waking it (reach/ReachModule.kt).
+    includes(dev.hermeskotlin.core.reach.reachModule(named(OUTSIDE_CLIENT)))
     single { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
     single { PersistentCookiesStorage(get()) }
     single { WebCookieJar(get(), get(), get(), get()) }
@@ -111,11 +113,11 @@ val coreModule = module {
     single { dev.hermeskotlin.core.auth.SessionTokens(get()) }
     single { dev.hermeskotlin.core.sessions.ChatFolders(get()) }
     single { dev.hermeskotlin.core.sessions.SessionActivityApi(get()) }
-    single { dev.hermeskotlin.core.gateway.LanGatewaySearch(get()) }
+    single { dev.hermeskotlin.core.gateway.LanGatewaySearch(get(), localNetwork = get()) }
     single { ClientCertAliases() }
     // One engine for the REST calls and the /api/ws upgrade, presenting each gateway's client certificate.
-    single { createHttpClient(engine = mtlsEngine(get(), get(), get()), cookies = get<PersistentCookiesStorage>(), access = get(), bearer = get(), sessionTokens = get()) }
-    single { GatewayProbe(get()) }
+    single { createHttpClient(engine = mtlsEngine(get(), get(), get()), cookies = get<PersistentCookiesStorage>(), access = get(), bearer = get(), sessionTokens = get(), gatewayHeaders = true) }
+    single { GatewayProbe(get(), get()) }
     single {
         val client = get<HttpClient>()
         ConnectionCheck(get(), get(), openSocket = { url, ticket -> client.openGatewaySocket(url, ticket) })
@@ -152,6 +154,7 @@ val coreModule = module {
             scope = get(),
             network = get(),
             endpoints = GatewayEndpoints(get<LocalNetwork>()),
+            localNetwork = get(),
         )
     }
     single { ToolRiskStore(get()) }

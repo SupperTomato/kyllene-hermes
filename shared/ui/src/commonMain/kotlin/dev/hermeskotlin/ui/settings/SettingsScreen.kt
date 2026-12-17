@@ -650,6 +650,8 @@ internal fun SettingsView(
                         onRemove = onRemoveGateway,
                     )
                 }
+                // The gateway's connection options, troubleshooting, the phone's setup, what works (reach/ReachHooks.kt).
+                dev.hermeskotlin.ui.reach.ReachSettingsSection(gateway)
 
                 Section(stringResource(Res.string.settings_section_appearance)) {
                     Field(stringResource(Res.string.settings_theme)) {
@@ -1125,6 +1127,8 @@ internal fun SettingsView(
                     )
                     // Battery Saver, the ntfy server, a UnifiedPush distributor, quick replies: ConnectNotifySettings.kt.
                     ConnectNotifyPushRows(settings, pushAvailable, onUpdate)
+                    // Whether Android may put the app to sleep in the background (reach/ReachDevice.kt).
+                    dev.hermeskotlin.ui.reach.ReachBatteryRow()
                     val pushUpdate = push.update
                     if (pushAvailable && settings.pushAnywhere && pushUpdate != null) {
                         Divider()

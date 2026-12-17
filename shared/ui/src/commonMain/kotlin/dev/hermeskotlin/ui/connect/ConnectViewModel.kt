@@ -103,7 +103,11 @@ class ConnectViewModel(
         val search = lanSearch ?: return
         if (_lan.value == LanSearchUi.Searching) return
         _lan.value = LanSearchUi.Searching
-        viewModelScope.launch { _lan.value = LanSearchUi.Found(search.search()) }
+        viewModelScope.launch {
+            // Android 17: the search reaches every address on the network, so the permission is asked first.
+            dev.hermeskotlin.ui.reach.ReachLocalNetworkPrompt.ensure(null)
+            _lan.value = LanSearchUi.Found(search.search())
+        }
     }
 
     fun pickLan(gateway: LanGateway) {
@@ -187,6 +191,9 @@ class ConnectViewModel(
                 accessClientSecret.clearText()
             }
             certJob?.join()
+            // Android 17: a LAN or Tailscale address needs the local-network permission; asked here, the first time it's
+            // needed. Refused, the probe says so at once instead of timing out.
+            dev.hermeskotlin.ui.reach.ReachLocalNetworkPrompt.ensure(gatewayUrl.host)
             val result = probe.probe(gatewayUrl)
             _state.update { it.copy(testing = false, result = result) }
         }
