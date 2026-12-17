@@ -33,8 +33,12 @@ data class VoiceOutput3PhoneSettings(
     val languageVoices: Map<String, String> = emptyMap(),
     /** `gateway|profile` → the phone voice that reads that bot's replies ([voiceOutput3BotKey]). */
     val botVoices: Map<String, String> = emptyMap(),
-    /** Streamed speech waits for a measured cushion before each sentence, so a slow voice doesn't stutter. */
-    val streamCushion: Boolean = true,
+    /**
+     * Streamed speech waits for a measured cushion before each sentence, so a slow voice doesn't stutter. Off by
+     * default: it plays streamed replies through a new path (48 kHz stereo, its own start threshold) that hasn't been
+     * heard on a phone yet, while the default path is the one the voice fixes were made on.
+     */
+    val streamCushion: Boolean = false,
     /** Kokoro (downloaded) reads in place of the phone's own voice for the languages it has (English, Chinese). */
     val kokoro: Boolean = false,
     /** Kokoro's speaker for English. */
