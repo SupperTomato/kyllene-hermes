@@ -202,6 +202,9 @@ interface RoomActions {
     fun renameRoom(room: Room, name: String)
     fun deleteRoom(room: Room)
     fun dismissRoomNotice()
+
+    /** The mic beside Send ([RoomDictation]); none where the app has no microphone to give it. */
+    val dictation: RoomDictation? get() = null
 }
 
 /** An open room's layout, apart from the view model, so previews can draw it from sample data. */
@@ -697,6 +700,7 @@ private fun RoomComposer(room: OpenRoom, viewModel: RoomActions, mentions: RoomM
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).padding(start = 4.dp, end = 8.dp),
             )
+            RoomDictationButton(viewModel.dictation, enabled = !room.sending && !room.attachmentRetry) { viewModel.attachmentError(it, room.draftKey) }
             if (room.working) {
                 if (hasText) SendButton(SendIcon.Send, onClick = viewModel::send, enabled = !room.sending)
                 SendButton(SendIcon.Stop, onClick = viewModel::stop, enabled = true)

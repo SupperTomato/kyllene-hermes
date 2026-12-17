@@ -135,6 +135,9 @@ class RoomsViewModel(
 
     private val gateway = MutableStateFlow<GatewayUrl?>(null)
 
+    /** Dictation into the composer, with the gateway's default profile's speech-to-text where it writes it down. */
+    override val dictation: RoomDictation? = RoomDictation.fromApp(viewModelScope, composer) { gateway.value }
+
     /** Whether the sidebar is on screen; it stays composed while closed. */
     private val visible = MutableStateFlow(false)
 
@@ -262,6 +265,8 @@ class RoomsViewModel(
 
     /** Leaves the open room; its polling stops. */
     fun close() {
+        // The microphone belongs to the room that was open, not to the next one.
+        dictation?.cancel()
         // A file send stops with its room, so a late answer can't retire a retry restored in a newer opening.
         // What it carried is kept for that opening, uploads and all: always while it's on its way (Send was
         // tapped, whatever is typed since), otherwise while the composer still holds it.
