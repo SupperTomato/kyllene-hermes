@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.voice
 
 import dev.hermeskotlin.core.settings.AppSettings
+import dev.hermeskotlin.core.settings.VoiceInputMode
 import dev.hermeskotlin.core.voice.DeviceSpeech
 import dev.hermeskotlin.core.voice.SpeechPlayer
 import dev.hermeskotlin.core.voice.VOICE_CUE_SAMPLE_RATE
@@ -30,6 +31,10 @@ data class VoiceOptions(
     val shortReplies: Boolean = false,
     /** What the gateway can't voice, the device's own text-to-speech says ([DeviceSpeech]), where it has one. */
     val deviceSpeech: Boolean = false,
+    /** How the chained chat takes what's said: hands-free, push to talk, or Talk ([VoiceInputMode]). */
+    val inputMode: VoiceInputMode = VoiceInputMode.Automatic,
+    /** A profile that picked GPT-Live gets a live call; off, the chained chat, whatever it picked. */
+    val liveCalls: Boolean = true,
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
@@ -37,6 +42,9 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     cues = settings.voiceCues,
     shortReplies = settings.voiceShortReplies,
     deviceSpeech = settings.voiceDeviceSpeech,
+    // A call that rings has no button to press, and keeps the voice the profile picked.
+    inputMode = if (phone) settings.voiceInputMode else VoiceInputMode.Automatic,
+    liveCalls = !phone || settings.voiceLiveCalls,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */

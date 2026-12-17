@@ -9,4 +9,19 @@
     <string name="port_voice_short_replies_detail">En conversation vocale, une longue réponse est lue jusqu’au premier élément d’une liste, puis il est dit que la suite est dans la conversation. Une question finale est toujours posée.</string>
     <string name="port_voice_device_speech">Voix du téléphone en secours</string>
     <string name="port_voice_device_speech_detail">Quand la passerelle ne peut pas lire une réponse (synthèse vocale en panne, non configurée ou hors ligne), le téléphone la lit avec sa propre voix.</string>
+    <string name="port_voice_talk">Parler</string>
+    <string name="port_voice_send">Envoyer</string>
+    <string name="port_voice_ready">Prêt</string>
+    <string name="port_voice_hint_ready">Touchez le micro ou appuyez sur le bouton de vos écouteurs pour parler.</string>
+    <string name="port_voice_hint_tap_send">Prenez votre temps ; touchez Envoyer quand vous avez fini.</string>
+    <string name="port_voice_hint_tap_to_talk_over">Touchez le micro pour couper la parole à Hermes.</string>
+    <string name="port_voice_input">La conversation vocale écoute</string>
+    <string name="port_voice_input_automatic">Mains libres</string>
+    <string name="port_voice_input_push_to_talk">Appuyer pour parler</string>
+    <string name="port_voice_input_talk">Talk</string>
+    <string name="port_voice_input_automatic_detail">Elle écoute d’elle-même et envoie dès que vous marquez une pause ; parler par-dessus la réponse l’interrompt.</string>
+    <string name="port_voice_input_push_to_talk_detail">Elle n’écoute qu’entre un appui sur le micro (ou le bouton de vos écouteurs) et l’appui sur Envoyer : le bruit ne peut ni envoyer ni interrompre. Un appui pendant que Hermes parle le met en pause pour que vous interveniez.</string>
+    <string name="port_voice_input_talk_detail">Une demande à la fois : enregistrée de l’appui jusqu’à Envoyer, sans pause ni limite de temps qui la coupe. Sa réponse est lue, puis elle attend en Prêt, l’audio libéré, le prochain appui.</string>
+    <string name="port_voice_live_calls">Appels en direct</string>
+    <string name="port_voice_live_calls_detail">Quand le profil choisit GPT-Live, le bouton vocal ouvre un appel en direct. Désactivé, il utilise toujours la conversation vocale ci-dessus. Les appels qui sonnent gardent la voix du profil.</string>
 </resources>

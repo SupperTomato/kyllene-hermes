@@ -9,4 +9,19 @@
     <string name="port_voice_short_replies_detail">Hangcsevegésben a hosszú válasznak csak az eleje és egy lista első pontja hangzik el, majd hogy a többi a csevegésben van. A végén feltett kérdés így is elhangzik.</string>
     <string name="port_voice_device_speech">A telefon hangja tartalékként</string>
     <string name="port_voice_device_speech_detail">Ha az átjáró nem tudja felolvasni a választ (a felolvasója nem működik, nincs beállítva, vagy nincs kapcsolat), a telefon a saját hangján olvassa fel.</string>
+    <string name="port_voice_talk">Beszéd</string>
+    <string name="port_voice_send">Küldés</string>
+    <string name="port_voice_ready">Kész</string>
+    <string name="port_voice_hint_ready">Koppints a mikrofonra, vagy nyomd meg a fülhallgató gombját a beszédhez.</string>
+    <string name="port_voice_hint_tap_send">Nyugodtan; koppints a Küldésre, ha végeztél.</string>
+    <string name="port_voice_hint_tap_to_talk_over">Koppints a mikrofonra, hogy közbeszólj Hermesnek.</string>
+    <string name="port_voice_input">A hangcsevegés figyel</string>
+    <string name="port_voice_input_automatic">Kihangosítva</string>
+    <string name="port_voice_input_push_to_talk">Nyomd és beszélj</string>
+    <string name="port_voice_input_talk">Talk</string>
+    <string name="port_voice_input_automatic_detail">Magától figyel, és küld, amint szünetet tartasz; ha a válaszba beszélsz, közbeszólsz.</string>
+    <string name="port_voice_input_push_to_talk_detail">Csak a mikrofonra (vagy a fülhallgató gombjára) koppintástól a Küldésig figyel, így a zaj nem küld és nem szól közbe. Ha Hermes beszéde közben koppintasz, megáll, és közbeszólhatsz.</string>
+    <string name="port_voice_input_talk_detail">Egyszerre egy kérés: a koppintástól a Küldésig rögzíti, szünet vagy időkorlát nem vágja el. A választ felolvassa, majd Kész állapotban, a hangot elengedve várja a következő koppintást.</string>
+    <string name="port_voice_live_calls">Élő hívások</string>
+    <string name="port_voice_live_calls_detail">Ha a profil GPT-Live-ot választ, a hang gomb élő hívást nyit. Kikapcsolva mindig a fenti hangcsevegést használja. A csörgő hívások a profil hangját tartják meg.</string>
 </resources>

@@ -159,8 +159,17 @@ internal fun VoicePanel(
             horizontalArrangement = Arrangement.spacedBy(40.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Mute in a call and a chained chat alike; empty slots keep End in the middle.
-            if (state.phase != VoicePhase.Connecting) {
+            // Mute in a call and a chained chat alike, or push to talk's button; empty slots keep End in the middle.
+            val talk = talkButton(state)
+            if (talk != null) {
+                RoundButton(
+                    talk.icon,
+                    contentDescription = stringResource(talk.label),
+                    fill = if (talk == TalkButton.Send) Theme[colors][textColor] else Theme[colors][textColor].copy(alpha = 0.08f),
+                    tint = if (talk == TalkButton.Send) Theme[colors][background] else Theme[colors][textColor],
+                    onClick = onSendNow,
+                )
+            } else if (canMuteVoice(state)) {
                 RoundButton(
                     if (state.muted) Lucide.MicOff else Lucide.Mic,
                     contentDescription = stringResource(if (state.muted) Res.string.voice_unmute else Res.string.voice_mute),
@@ -194,7 +203,7 @@ internal fun VoicePanel(
 }
 
 @Composable
-internal fun label(state: VoiceChatState): String = when (state.phase) {
+internal fun label(state: VoiceChatState): String = talkLabel(state)?.let { stringResource(it) } ?: when (state.phase) {
     VoicePhase.Connecting -> stringResource(Res.string.voice_connecting)
     VoicePhase.Listening -> stringResource(
         if (state.muted) Res.string.voice_muted else if (state.hearing) Res.string.voice_hearing else Res.string.voice_listening,
@@ -223,7 +232,7 @@ internal fun hint(state: VoiceChatState) = when {
 
 @Composable
 internal fun hintText(state: VoiceChatState): String = stringResource(
-    when (hint(state)) {
+    talkHint(state) ?: when (hint(state)) {
         VoiceHint.Unmute -> Res.string.voice_hint_unmute
         VoiceHint.Connecting -> Res.string.voice_hint_connecting
         VoiceHint.Working -> Res.string.voice_hint_working

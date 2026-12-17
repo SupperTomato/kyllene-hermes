@@ -10,4 +10,19 @@
     <string name="port_voice_short_replies_detail">In a voice chat, a long reply is read as its start and the first item of a list, then that the rest is in the chat. A question at the end is still asked.</string>
     <string name="port_voice_device_speech">Phone’s voice as a fallback</string>
     <string name="port_voice_device_speech_detail">When the gateway can’t voice a reply (its text-to-speech is down or not set up, or you’re offline), the phone reads it with its own voice.</string>
+    <string name="port_voice_talk">Talk</string>
+    <string name="port_voice_send">Send</string>
+    <string name="port_voice_ready">Ready</string>
+    <string name="port_voice_hint_ready">Tap the mic or press your earphones’ button to talk.</string>
+    <string name="port_voice_hint_tap_send">Take your time; tap Send when you’re done.</string>
+    <string name="port_voice_hint_tap_to_talk_over">Tap the mic to talk over Hermes.</string>
+    <string name="port_voice_input">Voice chat listens</string>
+    <string name="port_voice_input_automatic">Hands-free</string>
+    <string name="port_voice_input_push_to_talk">Push to talk</string>
+    <string name="port_voice_input_talk">Talk</string>
+    <string name="port_voice_input_automatic_detail">It listens on its own and sends once you pause; talking over the reply cuts in.</string>
+    <string name="port_voice_input_push_to_talk_detail">It listens only from a tap on the mic (or your earphones’ button) to the tap on Send, so noise can’t send or cut in. A tap while Hermes talks holds it so you can cut in.</string>
+    <string name="port_voice_input_talk_detail">One request at a time: recorded from the tap until Send, with no pause or time limit cutting it off. Its reply is read, then it waits at Ready, audio let go, for the next tap.</string>
+    <string name="port_voice_live_calls">Live calls</string>
+    <string name="port_voice_live_calls_detail">When the profile picks GPT-Live, the voice button opens a live call. Off, it always uses the voice chat above. Calls that ring keep the profile’s voice.</string>
 </resources>

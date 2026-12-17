@@ -9,4 +9,19 @@
     <string name="port_voice_short_replies_detail">Im Sprachchat wird bei langen Antworten nur der Anfang und der erste Listenpunkt vorgelesen, dann der Hinweis, dass der Rest im Chat steht. Eine Frage am Ende wird trotzdem gestellt.</string>
     <string name="port_voice_device_speech">Handystimme als Ersatz</string>
     <string name="port_voice_device_speech_detail">Wenn das Gateway eine Antwort nicht vertonen kann (Sprachausgabe gestört, nicht eingerichtet oder du bist offline), liest das Handy sie mit seiner eigenen Stimme vor.</string>
+    <string name="port_voice_talk">Sprechen</string>
+    <string name="port_voice_send">Senden</string>
+    <string name="port_voice_ready">Bereit</string>
+    <string name="port_voice_hint_ready">Tippe aufs Mikro oder drücke die Taste deiner Kopfhörer, um zu sprechen.</string>
+    <string name="port_voice_hint_tap_send">Lass dir Zeit; tippe auf Senden, wenn du fertig bist.</string>
+    <string name="port_voice_hint_tap_to_talk_over">Tippe aufs Mikro, um Hermes zu unterbrechen.</string>
+    <string name="port_voice_input">Sprachchat hört zu</string>
+    <string name="port_voice_input_automatic">Freihändig</string>
+    <string name="port_voice_input_push_to_talk">Drücken zum Sprechen</string>
+    <string name="port_voice_input_talk">Talk</string>
+    <string name="port_voice_input_automatic_detail">Er hört von selbst zu und sendet, sobald du eine Pause machst; wer in die Antwort spricht, unterbricht sie.</string>
+    <string name="port_voice_input_push_to_talk_detail">Er hört nur von einem Tipp aufs Mikro (oder die Kopfhörertaste) bis zum Tipp auf Senden zu, damit Lärm nichts sendet oder unterbricht. Ein Tipp, während Hermes spricht, hält ihn an, damit du dazwischenreden kannst.</string>
+    <string name="port_voice_input_talk_detail">Eine Anfrage nach der anderen: aufgenommen vom Tippen bis Senden, ohne dass eine Pause oder ein Zeitlimit sie abschneidet. Die Antwort wird vorgelesen, dann wartet er bereit, ohne Audio zu belegen, auf das nächste Tippen.</string>
+    <string name="port_voice_live_calls">Live-Anrufe</string>
+    <string name="port_voice_live_calls_detail">Wenn das Profil GPT-Live wählt, öffnet die Sprachtaste einen Live-Anruf. Aus: immer der Sprachchat oben. Eingehende Anrufe behalten die Stimme des Profils.</string>
 </resources>

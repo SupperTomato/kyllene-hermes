@@ -9,4 +9,19 @@
     <string name="port_voice_short_replies_detail">No chat de voz, de uma resposta longa é lido o início e o primeiro item de uma lista, e depois que o resto está no chat. Uma pergunta no final ainda é feita.</string>
     <string name="port_voice_device_speech">Voz do celular como alternativa</string>
     <string name="port_voice_device_speech_detail">Quando o gateway não consegue dar voz a uma resposta (a conversão de texto em fala caiu, não está configurada ou você está offline), o celular a lê com a própria voz.</string>
+    <string name="port_voice_talk">Falar</string>
+    <string name="port_voice_send">Enviar</string>
+    <string name="port_voice_ready">Pronto</string>
+    <string name="port_voice_hint_ready">Toque no microfone ou aperte o botão dos fones para falar.</string>
+    <string name="port_voice_hint_tap_send">Sem pressa; toque em Enviar quando terminar.</string>
+    <string name="port_voice_hint_tap_to_talk_over">Toque no microfone para falar por cima do Hermes.</string>
+    <string name="port_voice_input">O chat de voz escuta</string>
+    <string name="port_voice_input_automatic">Mãos livres</string>
+    <string name="port_voice_input_push_to_talk">Apertar para falar</string>
+    <string name="port_voice_input_talk">Talk</string>
+    <string name="port_voice_input_automatic_detail">Escuta sozinho e envia quando você pausa; falar por cima da resposta a interrompe.</string>
+    <string name="port_voice_input_push_to_talk_detail">Só escuta do toque no microfone (ou no botão dos fones) até o toque em Enviar, então o barulho não envia nem interrompe. Um toque enquanto o Hermes fala o pausa para você interromper.</string>
+    <string name="port_voice_input_talk_detail">Um pedido por vez: gravado do toque até Enviar, sem pausa ou limite de tempo cortando. A resposta é lida e então fica em Pronto, liberando o áudio, até o próximo toque.</string>
+    <string name="port_voice_live_calls">Chamadas ao vivo</string>
+    <string name="port_voice_live_calls_detail">Quando o perfil escolhe GPT-Live, o botão de voz abre uma chamada ao vivo. Desligado, usa sempre o chat de voz acima. Chamadas que tocam mantêm a voz do perfil.</string>
 </resources>

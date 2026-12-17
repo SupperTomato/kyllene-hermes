@@ -210,11 +210,13 @@ internal fun VoiceScreen(
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    // Mute on the left in a call and a chained chat alike; an empty slot keeps End in the middle.
-                    if (state.phase != VoicePhase.Connecting) {
-                        SideButton(Lucide.Mic.takeUnless { state.muted } ?: Lucide.MicOff, stringResource(Res.string.voice_mute), onMute, on = state.muted, toggle = true)
-                    } else {
-                        Spacer(Modifier.size(52.dp))
+                    // Mute on the left in a call and a chained chat alike, or push to talk's button; an empty slot keeps End in the middle.
+                    val talk = talkButton(state)
+                    when {
+                        talk != null -> SideButton(talk.icon, stringResource(talk.label), onSendNow, on = talk == TalkButton.Send)
+                        canMuteVoice(state) ->
+                            SideButton(Lucide.Mic.takeUnless { state.muted } ?: Lucide.MicOff, stringResource(Res.string.voice_mute), onMute, on = state.muted, toggle = true)
+                        else -> Spacer(Modifier.size(52.dp))
                     }
                     EndButton(onEnd)
                     // Skip and Send now are only there for a moment, so they stand in for Type instead meanwhile.

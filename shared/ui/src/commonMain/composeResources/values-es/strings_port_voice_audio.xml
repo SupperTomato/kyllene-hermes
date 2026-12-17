@@ -9,4 +9,19 @@
     <string name="port_voice_short_replies_detail">En un chat de voz, de una respuesta larga se lee el principio y el primer punto de una lista, y luego que el resto está en el chat. Una pregunta final se sigue haciendo.</string>
     <string name="port_voice_device_speech">Voz del teléfono como respaldo</string>
     <string name="port_voice_device_speech_detail">Cuando la pasarela no puede dar voz a una respuesta (su texto a voz falla, no está configurado o no tienes conexión), el teléfono la lee con su propia voz.</string>
+    <string name="port_voice_talk">Hablar</string>
+    <string name="port_voice_send">Enviar</string>
+    <string name="port_voice_ready">Listo</string>
+    <string name="port_voice_hint_ready">Toca el micro o pulsa el botón de tus auriculares para hablar.</string>
+    <string name="port_voice_hint_tap_send">Tómate tu tiempo; toca Enviar cuando termines.</string>
+    <string name="port_voice_hint_tap_to_talk_over">Toca el micro para hablar por encima de Hermes.</string>
+    <string name="port_voice_input">El chat de voz escucha</string>
+    <string name="port_voice_input_automatic">Manos libres</string>
+    <string name="port_voice_input_push_to_talk">Pulsar para hablar</string>
+    <string name="port_voice_input_talk">Talk</string>
+    <string name="port_voice_input_automatic_detail">Escucha por sí solo y envía cuando haces una pausa; hablar encima de la respuesta la interrumpe.</string>
+    <string name="port_voice_input_push_to_talk_detail">Solo escucha desde que tocas el micro (o el botón de tus auriculares) hasta que tocas Enviar, así el ruido no envía ni interrumpe. Tocar mientras Hermes habla lo detiene para que intervengas.</string>
+    <string name="port_voice_input_talk_detail">Una petición cada vez: se graba desde el toque hasta Enviar, sin que una pausa o un límite de tiempo la corte. Se lee su respuesta y luego espera en Listo, sin ocupar el audio, el siguiente toque.</string>
+    <string name="port_voice_live_calls">Llamadas en directo</string>
+    <string name="port_voice_live_calls_detail">Cuando el perfil elige GPT-Live, el botón de voz abre una llamada en directo. Desactivado, siempre usa el chat de voz de arriba. Las llamadas entrantes mantienen la voz del perfil.</string>
 </resources>

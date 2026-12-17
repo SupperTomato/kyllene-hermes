@@ -281,6 +281,13 @@ data class AppSettings(
     /** Read aloud and the voice chat fall back to the phone's own text-to-speech when the gateway can't voice a reply. */
     @PhoneOnly
     val voiceDeviceSpeech: Boolean = true,
+    /** How the voice chat started from a chat takes what's said: hands-free, push to talk or Talk ([VoiceInputMode]). */
+    val voiceInputMode: VoiceInputMode = VoiceInputMode.Automatic,
+    /**
+     * A voice chat started from a chat is a live call when the profile picks GPT-Live. Off, it's always the chained
+     * chat (listen, send, read aloud) in [voiceInputMode]. Calls that ring keep the profile's voice.
+     */
+    val voiceLiveCalls: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -9,4 +9,19 @@
     <string name="port_voice_short_replies_detail">语音聊天中，长回复只朗读开头和列表的第一项，然后提示其余内容在聊天中。结尾的问题仍会读出。</string>
     <string name="port_voice_device_speech">以手机语音作为备用</string>
     <string name="port_voice_device_speech_detail">当网关无法朗读回复（其语音合成故障、未设置或你处于离线状态）时，手机会用自身语音朗读。</string>
+    <string name="port_voice_talk">说话</string>
+    <string name="port_voice_send">发送</string>
+    <string name="port_voice_ready">就绪</string>
+    <string name="port_voice_hint_ready">点按麦克风或按耳机按键开始说话。</string>
+    <string name="port_voice_hint_tap_send">慢慢说，说完后点按发送。</string>
+    <string name="port_voice_hint_tap_to_talk_over">点按麦克风即可打断 Hermes 说话。</string>
+    <string name="port_voice_input">语音聊天聆听方式</string>
+    <string name="port_voice_input_automatic">免提</string>
+    <string name="port_voice_input_push_to_talk">按键说话</string>
+    <string name="port_voice_input_talk">Talk</string>
+    <string name="port_voice_input_automatic_detail">自动聆听，你停顿后发送；在回复时说话即可打断。</string>
+    <string name="port_voice_input_push_to_talk_detail">只在点按麦克风（或耳机按键）到点按发送之间聆听，噪音不会触发发送或打断。Hermes 说话时点按可暂停它，让你插话。</string>
+    <string name="port_voice_input_talk_detail">一次一个请求：从点按开始录音直到发送，不会因停顿或时间限制而中断。读完回复后在“就绪”状态等待下一次点按，并释放音频。</string>
+    <string name="port_voice_live_calls">实时通话</string>
+    <string name="port_voice_live_calls_detail">当配置文件选择 GPT-Live 时，语音按钮会发起实时通话。关闭后始终使用上方的语音聊天。来电保持配置文件的语音。</string>
 </resources>

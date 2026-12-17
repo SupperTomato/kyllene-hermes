@@ -1748,7 +1748,8 @@ class ChatViewModel(
 
     override fun sendVoiceNow() = voice.sendNow()
 
-    override fun stopVoiceChat() = voice.stopChat()
+    // In Talk, End drops the request under way and the chat waits for the next; otherwise it ends the chat.
+    override fun stopVoiceChat() = voice.end()
 
     override fun toggleVoiceMute() = voice.toggleMute()
 
