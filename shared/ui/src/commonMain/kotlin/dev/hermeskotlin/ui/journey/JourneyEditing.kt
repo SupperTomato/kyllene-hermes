@@ -60,6 +60,12 @@ interface JourneyEdits {
     suspend fun save(node: JourneyNode, content: String): JourneyEditOutcome
 
     suspend fun delete(node: JourneyNode): JourneyEditOutcome
+
+    /** The node's text on the gateway now, so a save over a change made meanwhile is refused; null when unknown. */
+    suspend fun current(node: JourneyNode): String? = null
+
+    /** The gateway and profile the list was read from, which versions of its nodes are kept under; null keeps none. */
+    val versionScope: Pair<dev.hermeskotlin.core.gateway.GatewayUrl, String?>? get() = null
 }
 
 /** What a node's page is asking before it changes the gateway. */
@@ -88,11 +94,16 @@ internal class JourneyNodeEditing(private val node: JourneyNode) {
     }
 
     val dirty: Boolean get() = editing && draft.text.toString() != opened
+
+    /** The node's earlier versions are shown (memorybots/DocReview.kt). */
+    var history by mutableStateOf(false)
 }
 
 /** The Edit and Delete buttons by a node's title; shown once its text has come. */
 @Composable
-internal fun JourneyNodeActions(node: JourneyNode, editing: JourneyNodeEditing, content: String?) {
+internal fun JourneyNodeActions(node: JourneyNode, editing: JourneyNodeEditing, content: String?, edits: JourneyEdits? = null) {
+    // Earlier versions kept on this device, restored into the editor (memorybots/JourneyHooks.kt).
+    if (content != null && edits != null) dev.hermeskotlin.ui.memorybots.JourneyNodeHistory(node, editing, content, edits)
     if (content == null || editing.editing) return
     IconButton(
         Lucide.Pencil,
@@ -116,12 +127,17 @@ internal fun JourneyNodeActions(node: JourneyNode, editing: JourneyNodeEditing, 
 internal fun JourneyNodeEditor(node: JourneyNode, editing: JourneyNodeEditing, edits: JourneyEdits, onChanged: (String?) -> Unit) {
     val scope = rememberCoroutineScope()
     val emptyMemory = stringResource(Res.string.af2_journey_empty_memory)
+    // Save goes through a review of the line diff, refused when the node changed since it was read; what it
+    // replaces is kept on this device (memorybots/JourneyHooks.kt).
+    var savedWords by remember { mutableStateOf<String?>(null) }
+    val review = dev.hermeskotlin.ui.memorybots.rememberJourneySaveFlow(node, edits) { savedWords = it }
+    androidx.compose.runtime.LaunchedEffect(review.error) { review.error?.let { editing.error = it } }
     fun requestSave() {
         if (editing.busy) return
         when {
             !editing.dirty -> editing.editing = false
             node.isMemory && editing.draft.text.isBlank() -> editing.error = emptyMemory
-            else -> editing.ask = JourneyAsk.Save
+            !review.request(editing.opened, editing.draft.text.toString()) -> editing.editing = false
         }
     }
 
@@ -191,16 +207,11 @@ internal fun JourneyNodeEditor(node: JourneyNode, editing: JourneyNodeEditing, e
     }
 
     val dismiss = { editing.ask = null }
-    Dialog(
-        visible = editing.ask == JourneyAsk.Save,
-        onDismissRequest = dismiss,
-        title = stringResource(Res.string.af2_journey_save_title, node.title),
-        message = stringResource(if (node.isMemory) Res.string.af2_journey_save_memory_detail else Res.string.af2_journey_save_skill_detail),
-        actions = {
-            Button(stringResource(Res.string.common_cancel), onClick = dismiss, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-            Button(stringResource(Res.string.af2_journey_save), onClick = { perform { edits.save(node, editing.draft.text.toString()) } }, size = ButtonSize.Small)
-        },
-    )
+    dev.hermeskotlin.ui.memorybots.DocReviewDialog(review, node.title) {
+        editing.editing = false
+        editing.error = null
+        onChanged(savedWords)
+    }
     val source = node.memorySource?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: "MEMORY.md"
     Dialog(
         visible = editing.ask == JourneyAsk.Delete,

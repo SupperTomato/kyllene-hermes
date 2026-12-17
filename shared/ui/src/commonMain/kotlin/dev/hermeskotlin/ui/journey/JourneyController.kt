@@ -56,6 +56,10 @@ class JourneyController(private val api: JourneyApi, private val scope: Coroutin
         return (api.node(gateway, node.id, profile) as? ApiResult.Success)?.value
     }
 
+    override suspend fun current(node: JourneyNode): String? = detail(node)?.content
+
+    override val versionScope: Pair<GatewayUrl, String?>? get() = gateway?.let { it to profile }
+
     override suspend fun save(node: JourneyNode, content: String): JourneyEditOutcome =
         change { gateway, profile -> api.update(gateway, node.id, content, profile) }
 
