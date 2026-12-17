@@ -3,7 +3,6 @@ package dev.hermeskotlin.android.notify
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
-import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.content.Context
@@ -22,6 +21,7 @@ import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.voice.FocusPause
 import dev.hermeskotlin.core.voice.ReadAloudControls
 import dev.hermeskotlin.core.voice.ReadAloudKeepAlive
+import dev.hermeskotlin.core.voice.spokenReplyAttributes
 import org.koin.android.ext.android.inject
 
 /**
@@ -142,12 +142,8 @@ class ReadAloudService : Service() {
     private fun requestFocus() {
         if (focusRequest != null) return
         val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ASSISTANT)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build(),
-            )
+            // The attributes the reading plays with, so the focus is asked for what actually sounds.
+            .setAudioAttributes(spokenReplyAttributes())
             .setOnAudioFocusChangeListener(focusChanged)
             .build()
         if (getSystemService(AudioManager::class.java).requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) focusRequest = request
