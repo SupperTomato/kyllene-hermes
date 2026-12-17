@@ -194,7 +194,8 @@ private fun Block(title: String, content: String, diff: Boolean = false, source:
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(title, style = Theme[typography][caption], color = Theme[colors][textSecondary], modifier = Modifier.weight(1f))
-            CopyButton(content)
+            // Copy takes the words, without the terminal's colour codes.
+            CopyButton(stripAnsi(content))
         }
         val sideways = rememberScrollState()
         Box {
@@ -211,7 +212,7 @@ private fun Block(title: String, content: String, diff: Boolean = false, source:
         ) {
             CommentableSelection(source) {
                 BasicText(
-                    (if (diff) diffText(content) else AnnotatedString(content)).withHighlights(LocalTextHighlights.current, highlightColor()),
+                    (if (diff) diffText(content) else rememberAnsiText(content)).withHighlights(LocalTextHighlights.current, highlightColor()),
                     style = Theme[typography][code].copy(color = Theme[colors][text]),
                     softWrap = false,
                 )
