@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Media and files port: players, file actions, documents, project files, preview pane. -->
+<resources>
+    <!-- Widgets in a reply: an old WebView -->
+    <string name="portmedia_widget_needs_webview">This widget needs a newer Android System WebView.</string>
+    <string name="portmedia_widget_update_action">Update WebView</string>
+    <string name="portmedia_widget_update_unavailable">Check your app store or system settings for a WebView update.</string>
+</resources>

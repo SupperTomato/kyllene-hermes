@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Media and files port: players, file actions, documents, project files, preview pane. -->
+<resources>
+    <!-- Widgets in a reply: an old WebView -->
+    <string name="portmedia_widget_needs_webview">Ehhez a widgethez újabb Android System WebView kell.</string>
+    <string name="portmedia_widget_update_action">WebView frissítése</string>
+    <string name="portmedia_widget_update_unavailable">Keress WebView-frissítést az alkalmazásboltban vagy a rendszerbeállításokban.</string>
+</resources>

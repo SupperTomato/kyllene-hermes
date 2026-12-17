@@ -17,9 +17,11 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -34,14 +36,16 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal actual fun WidgetWebView(html: String, theme: WidgetTheme, name: String, modifier: Modifier, onReport: (WidgetReport) -> Unit, onFailure: (String) -> Unit) {
     val context = LocalContext.current
-    val failure = rememberUpdatedState(onFailure)
-    val report = rememberUpdatedState(onReport)
-    val supported = remember { supportsWidgetIsolation(WebView.getCurrentWebViewPackage()?.versionName) }
-    if (!supported) {
-        val update = stringResource(Res.string.android_widget_update_webview)
-        LaunchedEffect(Unit) { failure.value(update) }
+    var provider by remember { mutableStateOf(WebView.getCurrentWebViewPackage()) }
+    if (!supportsWidgetIsolation(provider?.versionName)) {
+        WidgetWebViewRecovery(
+            openUpdate = { openWebViewUpdate(context, provider?.packageName) },
+            onRetry = { provider = WebView.getCurrentWebViewPackage() },
+        )
         return
     }
+    val failure = rememberUpdatedState(onFailure)
+    val report = rememberUpdatedState(onReport)
     val failed = rememberUpdatedState(stringResource(Res.string.android_widget_failed))
     val font = remember { widgetFont(context) }
     val document = remember(html, theme, font) { widgetDocument(html, theme, font) }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Media and files port: players, file actions, documents, project files, preview pane. -->
+<resources>
+    <!-- Widgets in a reply: an old WebView -->
+    <string name="portmedia_widget_needs_webview">此小组件需要更新版本的 Android System WebView。</string>
+    <string name="portmedia_widget_update_action">更新 WebView</string>
+    <string name="portmedia_widget_update_unavailable">请在应用商店或系统设置中查找 WebView 更新。</string>
+</resources>
