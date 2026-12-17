@@ -500,7 +500,12 @@ class VoiceController(
             val opening = async { openSpeech(gateway, profile) }
             val sent = try {
                 // What was said over a reply replaces it: a turn still running stops first.
-                if (cutIn != null) session.stopAndSubmit(transcript).outcome == SendOutcome.Sent else session.send(transcript)
+                // Said aloud, so it runs on the profile's voice chat model (`voice_turn`).
+                if (cutIn != null) {
+                    session.stopAndSubmit(transcript, voiceTurn = true).outcome == SendOutcome.Sent
+                } else {
+                    session.submit(transcript, voiceTurn = true) == SendOutcome.Sent
+                }
             } catch (e: Throwable) {
                 closeUnused(opening)
                 throw e
