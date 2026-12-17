@@ -9,6 +9,10 @@
     <string name="listen2_clip_retry">Tentar de novo</string>
     <string name="listen2_clip_delete">Excluir</string>
     <string name="listen2_clip_more">Mais %1$d guardados</string>
+    <string name="listen2_gestures">Gestos do microfone</string>
+    <string name="listen2_gestures_detail">Na caixa de texto de um chat: segure o microfone para falar e solte para terminar, ou toque para começar e toque de novo para parar; dois toques rápidos abrem um chat de voz. Segurar não grava mais uma mensagem de voz.</string>
+    <string name="listen2_gestures_hint">Segure para falar, toque para começar e parar, toque duas vezes para um chat de voz</string>
+    <string name="listen2_gestures_voice_chat">Chat de voz</string>
     <string name="listen2_pause_short">Curta (1,25 s)</string>
     <string name="listen2_pause_normal">Normal (2 s)</string>
     <string name="listen2_pause_long">Longa (3 s)</string>

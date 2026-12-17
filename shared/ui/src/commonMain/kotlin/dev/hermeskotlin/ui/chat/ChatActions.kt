@@ -190,6 +190,12 @@ interface ChatActions {
     /** Gateway dictations not written down, offered over the composer with Retry and Delete; none without a store. */
     val dictationClips: dev.hermeskotlin.ui.voice.DictationClipsModel? get() = null
 
+    /** Settings › Voice › Mic gestures: the composer's mic is held to talk, tapped twice for a voice chat. */
+    val micGestures: StateFlow<Boolean>? get() = null
+
+    /** Ends the dictation running and keeps what was said (a held mic let go). */
+    fun finishDictation() {}
+
     /** Tidy up for what a dictation just wrote into the composer; none where nothing can tidy it. */
     val tidy: dev.hermeskotlin.ui.voice.DictationTidy? get() = null
 

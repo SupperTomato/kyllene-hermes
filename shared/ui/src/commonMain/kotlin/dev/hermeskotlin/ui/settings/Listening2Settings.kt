@@ -91,13 +91,20 @@ internal fun listening2PauseLabel(pause: VoicePause): StringResource = when (pau
 }
 
 /**
- * Settings › Voice, round 2 of how dictation listens: the clean-up rules and what was heard before them, learned and
- * known words, and following the profile's submit mode. Starts with a divider. Rows reading the
+ * Settings › Voice, round 2 of how dictation listens: the composer's mic gestures, the clean-up rules and what was heard
+ * before them, learned and known words, and following the profile's submit mode. Starts with a divider. Rows reading the
  * app's stores (learned words, dictations as heard) show only where the app has them, never in a test without Koin.
  */
 @Composable
 internal fun Listening2Settings(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
     if (!settings.dictation) return
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.listen2_gestures),
+        detail = stringResource(Res.string.listen2_gestures_detail),
+        checked = settings.listen2MicGestures,
+        onCheckedChange = { on -> onUpdate { it.copy(listen2MicGestures = on) } },
+    )
     Divider()
     SwitchRow(
         title = stringResource(Res.string.listen2_cleanup),

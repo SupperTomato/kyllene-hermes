@@ -2009,6 +2009,12 @@ class ChatViewModel(
         prefs = { settings.settings.value ?: AppSettings() },
     ) { words -> listening2Dictated(words) }
 
+    override val micGestures: StateFlow<Boolean> = settings.settings
+        .map { it?.listen2MicGestures == true }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, settings.settings.value?.listen2MicGestures == true)
+
+    override fun finishDictation() = voice.finishDictation()
+
     /** [words] said and written down outside a dictation's own run (a kept recording retried): into the draft. */
     private fun listening2Dictated(words: String) {
         val current = composer.text.toString()

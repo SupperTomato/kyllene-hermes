@@ -9,6 +9,10 @@
     <string name="listen2_clip_retry">重试</string>
     <string name="listen2_clip_delete">删除</string>
     <string name="listen2_clip_more">另有 %1$d 条已保存</string>
+    <string name="listen2_gestures">麦克风手势</string>
+    <string name="listen2_gestures_detail">在聊天输入框中：按住麦克风说话，松开即结束；或点按开始、再点按停止；快速点按两次打开语音聊天。开启后按住不再录制语音消息。</string>
+    <string name="listen2_gestures_hint">按住说话，点按开始和停止，双击打开语音聊天</string>
+    <string name="listen2_gestures_voice_chat">语音聊天</string>
     <string name="listen2_pause_short">短（1.25 秒）</string>
     <string name="listen2_pause_normal">正常（2 秒）</string>
     <string name="listen2_pause_long">长（3 秒）</string>

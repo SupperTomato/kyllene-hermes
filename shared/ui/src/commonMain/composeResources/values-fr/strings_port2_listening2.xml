@@ -9,6 +9,10 @@
     <string name="listen2_clip_retry">Réessayer</string>
     <string name="listen2_clip_delete">Supprimer</string>
     <string name="listen2_clip_more">%1$d autres gardées</string>
+    <string name="listen2_gestures">Gestes du micro</string>
+    <string name="listen2_gestures_detail">Dans la zone de saisie d’un chat : maintenez le micro pour parler et relâchez pour finir, ou touchez pour commencer et touchez encore pour arrêter ; deux touches rapides ouvrent un chat vocal. Le maintenir n’enregistre plus de message vocal.</string>
+    <string name="listen2_gestures_hint">Maintenir pour parler, toucher pour commencer et arrêter, double toucher pour un chat vocal</string>
+    <string name="listen2_gestures_voice_chat">Chat vocal</string>
     <string name="listen2_pause_short">Courte (1,25 s)</string>
     <string name="listen2_pause_normal">Normale (2 s)</string>
     <string name="listen2_pause_long">Longue (3 s)</string>

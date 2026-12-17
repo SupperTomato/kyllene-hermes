@@ -9,6 +9,10 @@
     <string name="listen2_clip_retry">Retry</string>
     <string name="listen2_clip_delete">Delete</string>
     <string name="listen2_clip_more">%1$d more kept</string>
+    <string name="listen2_gestures">Mic gestures</string>
+    <string name="listen2_gestures_detail">In a chat’s composer: hold the mic to talk and let go to finish, or tap to start and tap again to stop; tap twice quickly for a voice chat. Holding it no longer records a voice message.</string>
+    <string name="listen2_gestures_hint">Hold to talk, tap to start and stop, double-tap for a voice chat</string>
+    <string name="listen2_gestures_voice_chat">Voice chat</string>
     <string name="listen2_pause_short">Short (1.25 s)</string>
     <string name="listen2_pause_normal">Normal (2 s)</string>
     <string name="listen2_pause_long">Long (3 s)</string>

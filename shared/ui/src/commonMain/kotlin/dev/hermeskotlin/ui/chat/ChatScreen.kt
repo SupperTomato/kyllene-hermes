@@ -5018,8 +5018,19 @@ private fun Composer(
                         }
                         if (showMic(dictation)) {
                             Snug {
-                                // A long press records a voice message in parts instead (VoiceDraftPanel).
-                                DictationButton(dictation, onClick = onDictate, enabled = connected, onLongClick = actions.voiceDraft?.let { { actions.openVoiceDraft() } })
+                                if (actions.micGestures?.collectAsStateWithLifecycle()?.value == true) {
+                                    // Hold to talk, tap and tap, double-tap for a voice chat (Settings › Voice › Mic gestures).
+                                    MicGestureButton(
+                                        dictation,
+                                        enabled = connected,
+                                        onToggle = onDictate,
+                                        onFinish = actions::finishDictation,
+                                        onVoiceChat = onVoiceChat.takeIf { hasSpeechPlayback && !state.running && connected },
+                                    )
+                                } else {
+                                    // A long press records a voice message in parts instead (VoiceDraftPanel).
+                                    DictationButton(dictation, onClick = onDictate, enabled = connected, onLongClick = actions.voiceDraft?.let { { actions.openVoiceDraft() } })
+                                }
                             }
                         }
                         // Voice chat waits for the task to end, so while one runs its place goes to the ways to send.
