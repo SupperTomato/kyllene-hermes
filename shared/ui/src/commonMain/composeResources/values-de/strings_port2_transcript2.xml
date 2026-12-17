@@ -9,4 +9,8 @@
     <string name="port2_prompt_cache_under_minute">&lt;1 Min.</string>
     <string name="port2_prompt_cache_minutes">%1$d Min.</string>
     <string name="port2_prompt_cache_hours">%1$d Std. %2$d Min.</string>
+    <!-- A background process that wakes Hermes (Processes sheet) -->
+    <string name="port2_process_wakes_on_end">Hermes macht weiter, wenn er fertig ist</string>
+    <string name="port2_process_wakes_on_match">Hermes macht weiter, wenn die Ausgabe %1$s zeigt</string>
+    <string name="port2_process_wakes_on_match_or_end">Hermes macht weiter, wenn die Ausgabe %1$s zeigt oder er fertig ist</string>
 </resources>

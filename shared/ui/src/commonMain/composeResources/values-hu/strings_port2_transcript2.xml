@@ -9,4 +9,8 @@
     <string name="port2_prompt_cache_under_minute">&lt;1 perc</string>
     <string name="port2_prompt_cache_minutes">%1$d perc</string>
     <string name="port2_prompt_cache_hours">%1$d óra %2$d perc</string>
+    <!-- A background process that wakes Hermes (Processes sheet) -->
+    <string name="port2_process_wakes_on_end">Hermes folytatja, amikor befejeződik</string>
+    <string name="port2_process_wakes_on_match">Hermes folytatja, amikor a kimenetben megjelenik: %1$s</string>
+    <string name="port2_process_wakes_on_match_or_end">Hermes folytatja, amikor a kimenetben megjelenik: %1$s, vagy amikor befejeződik</string>
 </resources>

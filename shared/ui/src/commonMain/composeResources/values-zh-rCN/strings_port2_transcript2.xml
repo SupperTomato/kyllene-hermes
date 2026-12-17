@@ -9,4 +9,8 @@
     <string name="port2_prompt_cache_under_minute">不到 1 分钟</string>
     <string name="port2_prompt_cache_minutes">%1$d 分钟</string>
     <string name="port2_prompt_cache_hours">%1$d 小时 %2$d 分钟</string>
+    <!-- A background process that wakes Hermes (Processes sheet) -->
+    <string name="port2_process_wakes_on_end">结束后 Hermes 会自动继续</string>
+    <string name="port2_process_wakes_on_match">输出出现 %1$s 时 Hermes 会自动继续</string>
+    <string name="port2_process_wakes_on_match_or_end">输出出现 %1$s 或结束时 Hermes 会自动继续</string>
 </resources>

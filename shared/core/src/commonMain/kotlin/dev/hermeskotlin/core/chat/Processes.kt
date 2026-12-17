@@ -18,9 +18,16 @@ data class BackgroundProcess(
     val exitCode: Int?,
     /** The last few thousand characters of its output. */
     val output: String,
+    /** Started with `notify_on_complete`: when it ends, Hermes is told and carries on by itself. */
+    val notifyOnComplete: Boolean = false,
+    /** Started with `watch_patterns`: output matching one wakes Hermes. */
+    val watchPatterns: List<String> = emptyList(),
 ) {
     /** Ended by a signal (a negative exit code, -15 after `process.kill`) rather than on its own. */
     val stopped: Boolean get() = !running && (exitCode ?: 0) < 0
+
+    /** Still running, and Hermes will come back to the chat by itself when it ends or its output matches. */
+    val wakesHermes: Boolean get() = running && (notifyOnComplete || watchPatterns.any { it.isNotBlank() })
 
     companion object {
         fun parseList(result: JsonObject?): List<BackgroundProcess> =
@@ -36,6 +43,10 @@ data class BackgroundProcess(
                     uptimeSeconds = row.double("uptime_seconds")?.toLong(),
                     exitCode = row.int("exit_code"),
                     output = row.string("output_tail") ?: row.string("output_preview").orEmpty(),
+                    // `ProcessEntry` (tui_gateway/contracts/tools_commands.py); older gateways leave them out.
+                    notifyOnComplete = row.boolean("notify_on_complete") == true,
+                    watchPatterns = (row["watch_patterns"] as? JsonArray).orEmpty()
+                        .mapNotNull { (it as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { p -> p.isString }?.content },
                 )
             }.sortedByDescending { it.running }
     }
