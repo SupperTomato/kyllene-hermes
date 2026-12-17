@@ -8,4 +8,6 @@
     <string name="pt3_alarms_in_app_detail">Em vez do app de relógio: o Kyllene toca sobre a tela de bloqueio e mesmo com Não perturbe, com Parar e Soneca, e o agente pode listar e cancelar.</string>
     <string name="pt3_alarms_allow_exact">Permitir alarmes e lembretes</string>
     <string name="pt3_alarms_allow_full_screen">Permitir alarmes em tela cheia</string>
+    <string name="pt3_tool_speak">Falar em voz alta</string>
+    <string name="pt3_tool_speak_detail">Diz uma frase curta em voz alta no telefone, sem chamada nem chat aberto, com a voz que lê as respostas, pelos fones se estiverem conectados. Nunca nas horas de silêncio nem com Não perturbe.</string>
 </resources>

@@ -10,6 +10,7 @@ import org.koin.dsl.module
 /** The round-3 phone tools' long-lived pieces on Android: one line in NotifyModule includes it. */
 val phoneTools3AndroidModule = module {
     single { Tools3AlarmBook(get(), AndroidTools3AlarmRinger(androidContext())) }
+    single { Tools3Speaker(getKoin()) }
 }
 
 /** Starts them with the app: one line in HermesApplication. */

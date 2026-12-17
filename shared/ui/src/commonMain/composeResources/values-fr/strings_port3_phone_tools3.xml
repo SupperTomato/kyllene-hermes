@@ -8,4 +8,6 @@
     <string name="pt3_alarms_in_app_detail">Au lieu de l’app Horloge : Kyllene sonne par-dessus l’écran de verrouillage et malgré Ne pas déranger, avec Arrêter et Répéter, et l’agent peut les lister et les annuler.</string>
     <string name="pt3_alarms_allow_exact">Autoriser alarmes et rappels</string>
     <string name="pt3_alarms_allow_full_screen">Autoriser les alarmes en plein écran</string>
+    <string name="pt3_tool_speak">Parler à voix haute</string>
+    <string name="pt3_tool_speak_detail">Dit une courte phrase à voix haute sur le téléphone, sans appel ni chat ouvert, avec la voix qui lit les réponses, dans les écouteurs s’ils sont branchés. Jamais pendant les heures calmes ni en Ne pas déranger.</string>
 </resources>

@@ -8,4 +8,6 @@
     <string name="pt3_alarms_in_app_detail">Instead of the clock app: Kyllene rings them over the lock screen and through Do Not Disturb, with Stop and Snooze, and the agent can list and cancel them.</string>
     <string name="pt3_alarms_allow_exact">Allow alarms and reminders</string>
     <string name="pt3_alarms_allow_full_screen">Allow full-screen alarms</string>
+    <string name="pt3_tool_speak">Speak aloud</string>
+    <string name="pt3_tool_speak_detail">Says a short line aloud on the phone, without a call or an open chat, in the voice replies are read with, through earphones when they’re in. Never in quiet hours or Do Not Disturb.</string>
 </resources>

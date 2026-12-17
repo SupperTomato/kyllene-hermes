@@ -9,11 +9,12 @@ import dev.hermeskotlin.core.phone.PhoneTool
  */
 object PhoneTools3 {
     /** The round-3 tools, in the order Settings lists them. */
-    val TOOLS: List<PhoneTool> = listOf(PhoneTool.Media)
+    val TOOLS: List<PhoneTool> = listOf(PhoneTool.Media, PhoneTool.Speak)
 
     /** Whether [tool] asks before it acts (its approval switch shows under it). */
     fun confirms(tool: PhoneTool): Boolean = when (tool) {
         PhoneTool.Media -> false
+        PhoneTool.Speak -> false
         else -> false
     }
 

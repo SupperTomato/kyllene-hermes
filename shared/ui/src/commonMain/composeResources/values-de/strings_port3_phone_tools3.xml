@@ -8,4 +8,6 @@
     <string name="pt3_alarms_in_app_detail">Statt der Uhr-App: Kyllene klingelt über dem Sperrbildschirm und trotz Nicht stören, mit Stopp und Schlummern, und der Agent kann sie auflisten und löschen.</string>
     <string name="pt3_alarms_allow_exact">Wecker und Erinnerungen erlauben</string>
     <string name="pt3_alarms_allow_full_screen">Vollbild-Wecker erlauben</string>
+    <string name="pt3_tool_speak">Laut sprechen</string>
+    <string name="pt3_tool_speak_detail">Sagt eine kurze Zeile laut auf dem Telefon, ohne Anruf oder offenen Chat, mit der Stimme, die Antworten vorliest, über Kopfhörer, wenn sie drin sind. Nie in Ruhezeiten oder bei Nicht stören.</string>
 </resources>

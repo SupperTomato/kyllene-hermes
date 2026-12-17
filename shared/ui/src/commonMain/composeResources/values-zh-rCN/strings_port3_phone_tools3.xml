@@ -8,4 +8,6 @@
     <string name="pt3_alarms_in_app_detail">代替时钟应用：Kyllene 会在锁屏上方响铃并穿透勿扰模式，带有停止和稍后提醒，智能体还可以列出和取消它们。</string>
     <string name="pt3_alarms_allow_exact">允许闹钟和提醒</string>
     <string name="pt3_alarms_allow_full_screen">允许全屏闹钟</string>
+    <string name="pt3_tool_speak">朗读出声</string>
+    <string name="pt3_tool_speak_detail">在手机上朗读一句简短的话，无需通话或打开聊天，使用朗读回复的声音，戴着耳机时从耳机播放。安静时段或勿扰模式下从不朗读。</string>
 </resources>

@@ -8,4 +8,6 @@
     <string name="pt3_alarms_in_app_detail">En lugar de la app de reloj: Kyllene las hace sonar sobre la pantalla de bloqueo y a través de No molestar, con Detener y Posponer, y el agente puede listarlas y cancelarlas.</string>
     <string name="pt3_alarms_allow_exact">Permitir alarmas y recordatorios</string>
     <string name="pt3_alarms_allow_full_screen">Permitir alarmas a pantalla completa</string>
+    <string name="pt3_tool_speak">Hablar en voz alta</string>
+    <string name="pt3_tool_speak_detail">Dice una frase corta en voz alta en el teléfono, sin llamada ni chat abierto, con la voz que lee las respuestas, por los auriculares si están puestos. Nunca en horas de silencio ni con No molestar.</string>
 </resources>

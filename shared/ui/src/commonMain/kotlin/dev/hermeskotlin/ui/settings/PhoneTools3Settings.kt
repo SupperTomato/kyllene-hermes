@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Megaphone
 import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.ShieldCheck
 import com.composables.icons.lucide.Wrench
@@ -31,18 +32,21 @@ import org.jetbrains.compose.resources.stringResource
 internal val PhoneTool.tools3TitleRes: StringResource
     get() = when (this) {
         PhoneTool.Media -> Res.string.pt3_tool_media
+        PhoneTool.Speak -> Res.string.pt3_tool_speak
         else -> Res.string.settings_phone_tools
     }
 
 internal val PhoneTool.tools3DetailRes: StringResource
     get() = when (this) {
         PhoneTool.Media -> Res.string.pt3_tool_media_detail
+        PhoneTool.Speak -> Res.string.pt3_tool_speak_detail
         else -> Res.string.settings_phone_tools
     }
 
 internal val PhoneTool.tools3Icon: ImageVector
     get() = when (this) {
         PhoneTool.Media -> Lucide.Play
+        PhoneTool.Speak -> Lucide.Megaphone
         else -> Lucide.Wrench
     }
 

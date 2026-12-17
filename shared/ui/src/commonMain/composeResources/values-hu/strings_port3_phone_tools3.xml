@@ -8,4 +8,6 @@
     <string name="pt3_alarms_in_app_detail">Az óra alkalmazás helyett: a Kyllene a zárolási képernyő fölött és a Ne zavarjanak módon át csörög, Leállítás és Szundi gombbal, az ágens pedig listázhatja és törölheti őket.</string>
     <string name="pt3_alarms_allow_exact">Ébresztők és emlékeztetők engedélyezése</string>
     <string name="pt3_alarms_allow_full_screen">Teljes képernyős ébresztők engedélyezése</string>
+    <string name="pt3_tool_speak">Hangos beszéd</string>
+    <string name="pt3_tool_speak_detail">Kimond egy rövid mondatot a telefonon, hívás vagy nyitott csevegés nélkül, a válaszokat felolvasó hangon, fülhallgatón át, ha be van dugva. Csendes órákban és Ne zavarjanak módban soha.</string>
 </resources>

@@ -17,9 +17,11 @@ internal class Tools3Runner(
     private val uploads: PhoneToolUploads?,
 ) {
     private val media = Tools3Media(context)
+    private val speak = Tools3Speak(context)
 
     suspend fun run(tool: PhoneTool, args: JsonObject, session: String): JsonElement = when (tool) {
         PhoneTool.Media -> media.run(args)
+        PhoneTool.Speak -> speak.run(args)
         else -> throw PhoneToolException(PhoneToolsBridge.UNKNOWN_TOOL)
     }
 }
