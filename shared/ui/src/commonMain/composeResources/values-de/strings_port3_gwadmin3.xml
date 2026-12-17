@@ -3,6 +3,7 @@
     <string name="gwa3_copy">Kopieren</string>
     <string name="gwa3_done">Fertig</string>
     <string name="gwa3_delete">Löschen</string>
+    <string name="gwa3_rename">Umbenennen</string>
     <string name="gwa3_run">Ausführen</string>
     <string name="gwa3_clear">Leeren</string>
     <string name="gwa3_on">An</string>
@@ -150,4 +151,23 @@
     <string name="gwa3_browser_disconnect_detail">Der Agent nutzt wieder seinen eigenen Browser. Chrome bleibt offen.</string>
     <string name="gwa3_browser_disconnected">Getrennt.</string>
     <string name="gwa3_browser_how">Zum Starten: chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_presets">Delegations-Vorlagen</string>
+    <string name="gwa3_presets_detail">Umschalten, wie Subagenten geroutet werden</string>
+    <string name="gwa3_presets_intro">Aus dem Plugin advanced-delegation: Jede Vorlage ist eine gespeicherte Delegations-Einrichtung (welches Modell oder Profil jede Subagenten-Route nutzt). Nur die Namen kommen in die App.</string>
+    <string name="gwa3_presets_missing">Das Plugin advanced-delegation ist auf diesem Gateway nicht vorhanden.</string>
+    <string name="gwa3_presets_none">Noch keine Vorlagen gespeichert.</string>
+    <string name="gwa3_presets_active">In Verwendung</string>
+    <string name="gwa3_presets_use">Verwenden</string>
+    <string name="gwa3_presets_use_title">%1$s verwenden</string>
+    <string name="gwa3_presets_use_detail">Subagenten werden ab der nächsten Delegation nach %1$s geroutet. Die aktuelle Einrichtung wird ersetzt (vorher speichern, um sie zu behalten).</string>
+    <string name="gwa3_presets_used">Jetzt wird %1$s verwendet.</string>
+    <string name="gwa3_presets_save">Aktuelle Einrichtung speichern</string>
+    <string name="gwa3_presets_save_detail">Speichert die aktuelle Delegations-Einrichtung des Profils unter diesem Namen.</string>
+    <string name="gwa3_presets_overwrite_hint">Eine Vorlage gleichen Namens wird ersetzt.</string>
+    <string name="gwa3_presets_saved">Als %1$s gespeichert.</string>
+    <string name="gwa3_presets_name">Name</string>
+    <string name="gwa3_presets_renamed">In %1$s umbenannt.</string>
+    <string name="gwa3_presets_delete_title">%1$s löschen?</string>
+    <string name="gwa3_presets_delete_detail">Die gespeicherte Einrichtung %1$s wird gelöscht. Die aktuell verwendete ändert sich nicht.</string>
+    <string name="gwa3_presets_deleted">%1$s gelöscht.</string>
 </resources>

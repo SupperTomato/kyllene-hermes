@@ -3,6 +3,7 @@
     <string name="gwa3_copy">Másolás</string>
     <string name="gwa3_done">Kész</string>
     <string name="gwa3_delete">Törlés</string>
+    <string name="gwa3_rename">Átnevezés</string>
     <string name="gwa3_run">Futtatás</string>
     <string name="gwa3_clear">Törlés</string>
     <string name="gwa3_on">Be</string>
@@ -150,4 +151,23 @@
     <string name="gwa3_browser_disconnect_detail">Az ügynök visszatér a saját böngészőjéhez. A Chrome nyitva marad.</string>
     <string name="gwa3_browser_disconnected">Leválasztva.</string>
     <string name="gwa3_browser_how">Indítás: chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_presets">Delegálási előbeállítások</string>
+    <string name="gwa3_presets_detail">Az alügynökök irányításának váltása</string>
+    <string name="gwa3_presets_intro">Az advanced-delegation bővítményből: minden előbeállítás egy mentett delegálási beállítás (melyik modellt vagy profilt használja egy-egy alügynök-útvonal). Csak a nevek jutnak el az appba.</string>
+    <string name="gwa3_presets_missing">Az advanced-delegation bővítmény nincs ezen az átjárón.</string>
+    <string name="gwa3_presets_none">Még nincs mentett előbeállítás.</string>
+    <string name="gwa3_presets_active">Használatban</string>
+    <string name="gwa3_presets_use">Használat</string>
+    <string name="gwa3_presets_use_title">%1$s használata</string>
+    <string name="gwa3_presets_use_detail">A következő delegálástól az alügynökök a(z) %1$s szerint lesznek irányítva. A jelenlegi beállítás lecserélődik (mentsd el előbb, ha meg akarod tartani).</string>
+    <string name="gwa3_presets_used">Most ez van használatban: %1$s.</string>
+    <string name="gwa3_presets_save">Jelenlegi beállítás mentése</string>
+    <string name="gwa3_presets_save_detail">A profil jelenlegi delegálási beállítását menti ezen a néven.</string>
+    <string name="gwa3_presets_overwrite_hint">Az azonos nevű előbeállítás lecserélődik.</string>
+    <string name="gwa3_presets_saved">Mentve ezen a néven: %1$s.</string>
+    <string name="gwa3_presets_name">Név</string>
+    <string name="gwa3_presets_renamed">Átnevezve erre: %1$s.</string>
+    <string name="gwa3_presets_delete_title">Törlöd: %1$s?</string>
+    <string name="gwa3_presets_delete_detail">A(z) %1$s mentett beállítás törlődik. A most használt nem változik.</string>
+    <string name="gwa3_presets_deleted">%1$s törölve.</string>
 </resources>

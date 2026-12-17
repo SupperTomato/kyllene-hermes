@@ -26,6 +26,7 @@ val adminCoreModule = module {
     single { WebhooksApi(get()) }
     single { ShellHooksApi(get()) }
     single { HostExtrasApi(get()) }
+    single { DelegationPresetsApi(get()) }
     // One console per page that opens it.
     factory {
         val client = get<HttpClient>()

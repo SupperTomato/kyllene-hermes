@@ -3,6 +3,7 @@
     <string name="gwa3_copy">Copiar</string>
     <string name="gwa3_done">Listo</string>
     <string name="gwa3_delete">Eliminar</string>
+    <string name="gwa3_rename">Renombrar</string>
     <string name="gwa3_run">Ejecutar</string>
     <string name="gwa3_clear">Borrar</string>
     <string name="gwa3_on">Activado</string>
@@ -150,4 +151,23 @@
     <string name="gwa3_browser_disconnect_detail">El agente vuelve a su propio navegador. Chrome sigue abierto.</string>
     <string name="gwa3_browser_disconnected">Desconectado.</string>
     <string name="gwa3_browser_how">Para iniciarlo: chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_presets">Ajustes de delegación</string>
+    <string name="gwa3_presets_detail">Cambia cómo se enrutan los subagentes</string>
+    <string name="gwa3_presets_intro">Del plugin advanced-delegation: cada ajuste es una configuración de delegación guardada (qué modelo o perfil usa cada ruta de subagente). A la app solo llegan los nombres.</string>
+    <string name="gwa3_presets_missing">El plugin advanced-delegation no está en esta pasarela.</string>
+    <string name="gwa3_presets_none">Aún no hay ajustes guardados.</string>
+    <string name="gwa3_presets_active">En uso</string>
+    <string name="gwa3_presets_use">Usar</string>
+    <string name="gwa3_presets_use_title">Usar %1$s</string>
+    <string name="gwa3_presets_use_detail">Los subagentes se enrutarán según %1$s desde la próxima delegación. La configuración actual se reemplaza (guárdala antes para conservarla).</string>
+    <string name="gwa3_presets_used">Ahora se usa %1$s.</string>
+    <string name="gwa3_presets_save">Guardar la configuración actual</string>
+    <string name="gwa3_presets_save_detail">Guarda la configuración de delegación actual del perfil con este nombre.</string>
+    <string name="gwa3_presets_overwrite_hint">Un ajuste con el mismo nombre se reemplaza.</string>
+    <string name="gwa3_presets_saved">Guardado como %1$s.</string>
+    <string name="gwa3_presets_name">Nombre</string>
+    <string name="gwa3_presets_renamed">Renombrado a %1$s.</string>
+    <string name="gwa3_presets_delete_title">¿Eliminar %1$s?</string>
+    <string name="gwa3_presets_delete_detail">Se elimina la configuración guardada %1$s. La que está en uso no cambia.</string>
+    <string name="gwa3_presets_deleted">%1$s eliminado.</string>
 </resources>

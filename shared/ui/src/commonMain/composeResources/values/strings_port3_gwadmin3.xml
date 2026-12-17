@@ -3,6 +3,7 @@
     <string name="gwa3_copy">Copy</string>
     <string name="gwa3_done">Done</string>
     <string name="gwa3_delete">Delete</string>
+    <string name="gwa3_rename">Rename</string>
     <string name="gwa3_run">Run</string>
     <string name="gwa3_clear">Clear</string>
     <string name="gwa3_on">On</string>
@@ -150,4 +151,23 @@
     <string name="gwa3_browser_disconnect_detail">The agent goes back to its own browser. Chrome stays open.</string>
     <string name="gwa3_browser_disconnected">Detached.</string>
     <string name="gwa3_browser_how">To start one: chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_presets">Delegation presets</string>
+    <string name="gwa3_presets_detail">Switch how subagents are routed</string>
+    <string name="gwa3_presets_intro">From the advanced-delegation plugin: each preset is a saved delegation setup (which model or profile each subagent route uses). Only the names come to the app.</string>
+    <string name="gwa3_presets_missing">The advanced-delegation plugin isn’t on this gateway.</string>
+    <string name="gwa3_presets_none">No presets saved yet.</string>
+    <string name="gwa3_presets_active">In use</string>
+    <string name="gwa3_presets_use">Use it</string>
+    <string name="gwa3_presets_use_title">Use %1$s</string>
+    <string name="gwa3_presets_use_detail">Subagents will be routed as %1$s says, from the next delegation on. The current setup is replaced (save it first to keep it).</string>
+    <string name="gwa3_presets_used">Now using %1$s.</string>
+    <string name="gwa3_presets_save">Save current setup</string>
+    <string name="gwa3_presets_save_detail">Saves the profile’s delegation setup as it is now under this name.</string>
+    <string name="gwa3_presets_overwrite_hint">A preset with the same name is replaced.</string>
+    <string name="gwa3_presets_saved">Saved as %1$s.</string>
+    <string name="gwa3_presets_name">Name</string>
+    <string name="gwa3_presets_renamed">Renamed to %1$s.</string>
+    <string name="gwa3_presets_delete_title">Delete %1$s?</string>
+    <string name="gwa3_presets_delete_detail">The saved setup %1$s is deleted. The setup in use now doesn’t change.</string>
+    <string name="gwa3_presets_deleted">%1$s deleted.</string>
 </resources>

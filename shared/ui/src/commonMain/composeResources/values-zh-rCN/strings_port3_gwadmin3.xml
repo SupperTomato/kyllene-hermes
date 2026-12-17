@@ -3,6 +3,7 @@
     <string name="gwa3_copy">复制</string>
     <string name="gwa3_done">完成</string>
     <string name="gwa3_delete">删除</string>
+    <string name="gwa3_rename">重命名</string>
     <string name="gwa3_run">运行</string>
     <string name="gwa3_clear">清除</string>
     <string name="gwa3_on">开</string>
@@ -150,4 +151,23 @@
     <string name="gwa3_browser_disconnect_detail">智能体将改回使用自己的浏览器，Chrome 保持打开。</string>
     <string name="gwa3_browser_disconnected">已断开。</string>
     <string name="gwa3_browser_how">启动方式：chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_presets">委派预设</string>
+    <string name="gwa3_presets_detail">切换子智能体的路由方式</string>
+    <string name="gwa3_presets_intro">来自 advanced-delegation 插件：每个预设都是一份已保存的委派设置（每条子智能体路由使用哪个模型或配置文件）。应用只会收到名称。</string>
+    <string name="gwa3_presets_missing">此网关没有安装 advanced-delegation 插件。</string>
+    <string name="gwa3_presets_none">还没有保存的预设。</string>
+    <string name="gwa3_presets_active">使用中</string>
+    <string name="gwa3_presets_use">使用</string>
+    <string name="gwa3_presets_use_title">使用 %1$s</string>
+    <string name="gwa3_presets_use_detail">从下一次委派开始，子智能体将按 %1$s 路由。当前设置会被替换（如需保留请先保存）。</string>
+    <string name="gwa3_presets_used">现在使用 %1$s。</string>
+    <string name="gwa3_presets_save">保存当前设置</string>
+    <string name="gwa3_presets_save_detail">以此名称保存该配置文件当前的委派设置。</string>
+    <string name="gwa3_presets_overwrite_hint">同名预设会被替换。</string>
+    <string name="gwa3_presets_saved">已另存为 %1$s。</string>
+    <string name="gwa3_presets_name">名称</string>
+    <string name="gwa3_presets_renamed">已重命名为 %1$s。</string>
+    <string name="gwa3_presets_delete_title">删除 %1$s？</string>
+    <string name="gwa3_presets_delete_detail">将删除已保存的设置 %1$s，当前正在使用的设置不变。</string>
+    <string name="gwa3_presets_deleted">已删除 %1$s。</string>
 </resources>

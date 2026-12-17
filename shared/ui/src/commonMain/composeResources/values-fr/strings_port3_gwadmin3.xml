@@ -3,6 +3,7 @@
     <string name="gwa3_copy">Copier</string>
     <string name="gwa3_done">Terminé</string>
     <string name="gwa3_delete">Supprimer</string>
+    <string name="gwa3_rename">Renommer</string>
     <string name="gwa3_run">Exécuter</string>
     <string name="gwa3_clear">Effacer</string>
     <string name="gwa3_on">Activé</string>
@@ -150,4 +151,23 @@
     <string name="gwa3_browser_disconnect_detail">L’agent revient à son propre navigateur. Chrome reste ouvert.</string>
     <string name="gwa3_browser_disconnected">Détaché.</string>
     <string name="gwa3_browser_how">Pour en lancer un : chrome --remote-debugging-port=9222</string>
+    <string name="gwa3_presets">Préréglages de délégation</string>
+    <string name="gwa3_presets_detail">Changer le routage des sous-agents</string>
+    <string name="gwa3_presets_intro">Du plugin advanced-delegation : chaque préréglage est une configuration de délégation enregistrée (quel modèle ou profil utilise chaque route de sous-agent). Seuls les noms arrivent dans l’app.</string>
+    <string name="gwa3_presets_missing">Le plugin advanced-delegation n’est pas sur cette passerelle.</string>
+    <string name="gwa3_presets_none">Aucun préréglage enregistré.</string>
+    <string name="gwa3_presets_active">Utilisé</string>
+    <string name="gwa3_presets_use">Utiliser</string>
+    <string name="gwa3_presets_use_title">Utiliser %1$s</string>
+    <string name="gwa3_presets_use_detail">Les sous-agents seront routés selon %1$s dès la prochaine délégation. La configuration actuelle est remplacée (enregistrez-la d’abord pour la garder).</string>
+    <string name="gwa3_presets_used">%1$s est maintenant utilisé.</string>
+    <string name="gwa3_presets_save">Enregistrer la configuration actuelle</string>
+    <string name="gwa3_presets_save_detail">Enregistre la configuration de délégation actuelle du profil sous ce nom.</string>
+    <string name="gwa3_presets_overwrite_hint">Un préréglage du même nom est remplacé.</string>
+    <string name="gwa3_presets_saved">Enregistré sous %1$s.</string>
+    <string name="gwa3_presets_name">Nom</string>
+    <string name="gwa3_presets_renamed">Renommé en %1$s.</string>
+    <string name="gwa3_presets_delete_title">Supprimer %1$s ?</string>
+    <string name="gwa3_presets_delete_detail">La configuration enregistrée %1$s est supprimée. Celle en cours ne change pas.</string>
+    <string name="gwa3_presets_deleted">%1$s supprimé.</string>
 </resources>
