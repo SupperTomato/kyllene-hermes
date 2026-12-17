@@ -7,6 +7,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Workflow
 import dev.hermeskotlin.core.replycards.MermaidParser
 import dev.hermeskotlin.core.replycards.ReplyArtifacts
+import dev.hermeskotlin.core.replycards.ReplyDataCards
 import dev.hermeskotlin.designsystem.components.DefaultReplyFenceRenderers
 import dev.hermeskotlin.designsystem.components.ReplyFence
 import dev.hermeskotlin.designsystem.components.ReplyFenceRenderer
@@ -32,6 +33,12 @@ internal val ReplyCardsFenceRenderers: List<ReplyFenceRenderer> = listOf(
         if (fence.streaming) return@ReplyFenceRenderer null
         val artifact = ReplyArtifacts.artifact(fence.language, fence.code) ?: return@ReplyFenceRenderer null
         { ArtifactCard(artifact, fence) }
+    },
+    // ```chart, ```timeline, ```progress, ```swatch and ```card (a typed card's JSON too: stats, steps, weather…).
+    ReplyFenceRenderer { fence ->
+        if (fence.streaming) return@ReplyFenceRenderer null
+        val card = ReplyDataCards.parse(fence.language, fence.code) ?: return@ReplyFenceRenderer null
+        { DataCardFence(card, fence) }
     },
     // A file tree, drawn with folders and files.
     ReplyFenceRenderer { fence ->

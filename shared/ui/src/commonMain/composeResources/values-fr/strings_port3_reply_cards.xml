@@ -25,7 +25,22 @@
     <string name="rcards_diagram_pie">Camembert</string>
     <string name="rcards_artifact_html">Page HTML</string>
     <string name="rcards_artifact_svg">Dessin SVG</string>
-    <string name="rcards_artifact_lines">%1$d lignes de code</string>
     <string name="rcards_artifact_sandbox">S’ouvre isolé : ni fichiers, ni connexion, ni réseau.</string>
     <string name="rcards_viewer_unavailable">Cet appareil ne peut pas l’afficher ici ; le code est dans la carte.</string>
+    <string name="rcards_chart">Graphique</string>
+    <string name="rcards_timeline">Frise</string>
+    <string name="rcards_progress">Progression</string>
+    <string name="rcards_swatches">Couleurs (touchez pour copier)</string>
+    <string name="rcards_card">Carte</string>
+    <string name="rcards_stats">Chiffres</string>
+    <string name="rcards_steps">Étapes</string>
+    <string name="rcards_comparison">Comparaison</string>
+    <string name="rcards_weather">Météo</string>
+    <string name="rcards_places">Lieux</string>
+    <string name="rcards_contacts">Contacts</string>
+    <string name="rcards_recommended">Recommandé</string>
+    <plurals name="rcards_artifact_lines">
+        <item quantity="one">%1$d ligne de code</item>
+        <item quantity="other">%1$d lignes de code</item>
+    </plurals>
 </resources>

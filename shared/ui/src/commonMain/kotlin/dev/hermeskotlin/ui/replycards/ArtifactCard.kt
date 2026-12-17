@@ -58,7 +58,7 @@ internal fun ArtifactCard(artifact: ReplyArtifacts.Artifact, fence: ReplyFence) 
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(kindName, style = Theme[typography][bodySmall], color = Theme[colors][text])
-                Text(stringResource(Res.string.rcards_artifact_lines, artifact.lines), style = Theme[typography][caption], color = Theme[colors][textTertiary])
+                Text(org.jetbrains.compose.resources.pluralStringResource(Res.plurals.rcards_artifact_lines, artifact.lines, artifact.lines), style = Theme[typography][caption], color = Theme[colors][textTertiary])
                 Text(stringResource(Res.string.rcards_artifact_sandbox), style = Theme[typography][caption], color = Theme[colors][textTertiary])
             }
             Button(stringResource(Res.string.rcards_open), onClick = { open = true }, size = ButtonSize.Small, variant = ButtonVariant.Secondary, leadingIcon = Lucide.Play)

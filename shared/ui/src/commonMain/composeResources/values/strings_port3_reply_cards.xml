@@ -25,7 +25,22 @@
     <string name="rcards_diagram_pie">Pie chart</string>
     <string name="rcards_artifact_html">HTML page</string>
     <string name="rcards_artifact_svg">SVG drawing</string>
-    <string name="rcards_artifact_lines">%1$d lines of code</string>
     <string name="rcards_artifact_sandbox">Opens in a sandbox: no files, no sign-in, no network.</string>
     <string name="rcards_viewer_unavailable">This device can’t show it here; the code is in the card.</string>
+    <string name="rcards_chart">Chart</string>
+    <string name="rcards_timeline">Timeline</string>
+    <string name="rcards_progress">Progress</string>
+    <string name="rcards_swatches">Colours (tap one to copy it)</string>
+    <string name="rcards_card">Card</string>
+    <string name="rcards_stats">Figures</string>
+    <string name="rcards_steps">Steps</string>
+    <string name="rcards_comparison">Comparison</string>
+    <string name="rcards_weather">Weather</string>
+    <string name="rcards_places">Places</string>
+    <string name="rcards_contacts">Contacts</string>
+    <string name="rcards_recommended">Recommended</string>
+    <plurals name="rcards_artifact_lines">
+        <item quantity="one">%1$d line of code</item>
+        <item quantity="other">%1$d lines of code</item>
+    </plurals>
 </resources>

@@ -25,7 +25,22 @@
     <string name="rcards_diagram_pie">Kreisdiagramm</string>
     <string name="rcards_artifact_html">HTML-Seite</string>
     <string name="rcards_artifact_svg">SVG-Zeichnung</string>
-    <string name="rcards_artifact_lines">%1$d Zeilen Code</string>
     <string name="rcards_artifact_sandbox">Öffnet sich abgeschottet: keine Dateien, keine Anmeldung, kein Netz.</string>
     <string name="rcards_viewer_unavailable">Dieses Gerät kann es hier nicht zeigen; der Code steht in der Karte.</string>
+    <string name="rcards_chart">Diagramm</string>
+    <string name="rcards_timeline">Zeitleiste</string>
+    <string name="rcards_progress">Fortschritt</string>
+    <string name="rcards_swatches">Farben (zum Kopieren tippen)</string>
+    <string name="rcards_card">Karte</string>
+    <string name="rcards_stats">Kennzahlen</string>
+    <string name="rcards_steps">Schritte</string>
+    <string name="rcards_comparison">Vergleich</string>
+    <string name="rcards_weather">Wetter</string>
+    <string name="rcards_places">Orte</string>
+    <string name="rcards_contacts">Kontakte</string>
+    <string name="rcards_recommended">Empfohlen</string>
+    <plurals name="rcards_artifact_lines">
+        <item quantity="one">%1$d Zeile Code</item>
+        <item quantity="other">%1$d Zeilen Code</item>
+    </plurals>
 </resources>

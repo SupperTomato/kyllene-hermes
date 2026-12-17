@@ -25,7 +25,21 @@
     <string name="rcards_diagram_pie">饼图</string>
     <string name="rcards_artifact_html">HTML 页面</string>
     <string name="rcards_artifact_svg">SVG 图形</string>
-    <string name="rcards_artifact_lines">%1$d 行代码</string>
     <string name="rcards_artifact_sandbox">在沙盒中打开：无文件、无登录、无网络。</string>
     <string name="rcards_viewer_unavailable">此设备无法在此显示；代码在卡片中。</string>
+    <string name="rcards_chart">图表</string>
+    <string name="rcards_timeline">时间线</string>
+    <string name="rcards_progress">进度</string>
+    <string name="rcards_swatches">颜色（点按即复制）</string>
+    <string name="rcards_card">卡片</string>
+    <string name="rcards_stats">数据</string>
+    <string name="rcards_steps">步骤</string>
+    <string name="rcards_comparison">对比</string>
+    <string name="rcards_weather">天气</string>
+    <string name="rcards_places">地点</string>
+    <string name="rcards_contacts">联系人</string>
+    <string name="rcards_recommended">推荐</string>
+    <plurals name="rcards_artifact_lines">
+        <item quantity="other">%1$d 行代码</item>
+    </plurals>
 </resources>

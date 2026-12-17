@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
@@ -82,7 +83,7 @@ internal fun MermaidDrawing(diagram: MermaidDiagram, fit: Boolean = true) {
         val scale = if (fit && natural.width > room) max(0.6f, room / natural.width) else 1f
         val w = with(density) { (natural.width * scale).toDp() }
         val h = with(density) { (natural.height * scale).toDp() }
-        Box(Modifier.horizontalScroll(rememberScrollState())) {
+        Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), contentAlignment = androidx.compose.ui.Alignment.Center) {
             Canvas(Modifier.size(w, h)) {
                 drawContext.transform.scale(scale, scale, Offset.Zero)
                 picture.draw(this)
@@ -126,20 +127,32 @@ private fun flowPicture(flow: MermaidDiagram.Flow, measurer: TextMeasurer, style
             placed.lines.forEachIndexed { i, line ->
                 val effect = if (line.edge.dotted) PathEffect.dashPathEffect(floatArrayOf(6f, 5f)) else null
                 val width = if (line.edge.thick) 3f else 1.4f
-                if (line.x1 == line.x2 && line.back && line.y1 != line.y2 && line.edge.from == line.edge.to) {
+                val (mx, my) = edgeMiddle(line, pad)
+                if (line.edge.from == line.edge.to) {
                     val path = Path().apply {
                         moveTo(line.x1, line.y1)
                         cubicTo(line.x1 + pad * 3, line.y1 - pad * 2, line.x2 + pad * 3, line.y2 + pad * 2, line.x2, line.y2)
                     }
                     drawPath(path, ink.line, style = Stroke(width, pathEffect = effect))
+                    if (line.edge.arrow) arrowHead(ink.line, line.x2 + pad, line.y2 + pad / 2, line.x2, line.y2, pad)
+                } else if (line.back) {
+                    // A way back bows out to the side, so it doesn't lie on the way there.
+                    val cx = 2 * mx - (line.x1 + line.x2) / 2
+                    val cy = 2 * my - (line.y1 + line.y2) / 2
+                    val path = Path().apply { moveTo(line.x1, line.y1); quadraticTo(cx, cy, line.x2, line.y2) }
+                    drawPath(path, ink.line, style = Stroke(width, pathEffect = effect))
+                    if (line.edge.arrow) arrowHead(ink.line, cx, cy, line.x2, line.y2, pad)
+                    if (line.edge.bothEnds) arrowHead(ink.line, cx, cy, line.x1, line.y1, pad)
                 } else {
                     drawLine(ink.line, Offset(line.x1, line.y1), Offset(line.x2, line.y2), width, pathEffect = effect)
+                    if (line.edge.arrow) arrowHead(ink.line, line.x1, line.y1, line.x2, line.y2, pad)
+                    if (line.edge.bothEnds) arrowHead(ink.line, line.x2, line.y2, line.x1, line.y1, pad)
                 }
-                if (line.edge.arrow) arrowHead(ink.line, line.x1, line.y1, line.x2, line.y2, pad)
-                if (line.edge.bothEnds) arrowHead(ink.line, line.x2, line.y2, line.x1, line.y1, pad)
+            }
+            // Labels after every line, so no line crosses one.
+            placed.lines.forEachIndexed { i, line ->
                 edgeLabels[i]?.let { t ->
-                    val cx = (line.x1 + line.x2) / 2
-                    val cy = (line.y1 + line.y2) / 2
+                    val (cx, cy) = edgeMiddle(line, pad)
                     val tl = Offset(cx - t.size.width / 2f, cy - t.size.height / 2f)
                     drawRoundRect(ink.ground, tl - Offset(3f, 1f), Size(t.size.width + 6f, t.size.height + 2f), CornerRadius(4f))
                     drawText(t, topLeft = tl)
@@ -148,6 +161,18 @@ private fun flowPicture(flow: MermaidDiagram.Flow, measurer: TextMeasurer, style
             placed.boxes.forEach { box -> nodeShape(box, ink, pad); labels[box.node.id]?.let { t -> if (box.node.label.isNotEmpty()) drawText(t, topLeft = Offset(box.cx - t.size.width / 2f, box.cy - t.size.height / 2f)) } }
         }
     }
+}
+
+/** Where an edge's label goes: its middle, or for a way back the top of its bow. */
+private fun edgeMiddle(line: MermaidLayout.Line, pad: Float): Pair<Float, Float> {
+    val mx = (line.x1 + line.x2) / 2
+    val my = (line.y1 + line.y2) / 2
+    if (!line.back || line.edge.from == line.edge.to) return mx to my
+    val dx = line.x2 - line.x1
+    val dy = line.y2 - line.y1
+    val len = kotlin.math.sqrt(dx * dx + dy * dy).coerceAtLeast(1f)
+    // Perpendicular, a fixed distance out.
+    return (mx - dy / len * pad * 4) to (my + dx / len * pad * 4)
 }
 
 private inline fun DrawScope.translate(by: Float, block: DrawScope.() -> Unit) {

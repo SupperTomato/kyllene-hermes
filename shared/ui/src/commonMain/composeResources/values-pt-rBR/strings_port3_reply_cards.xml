@@ -25,7 +25,22 @@
     <string name="rcards_diagram_pie">Gráfico de pizza</string>
     <string name="rcards_artifact_html">Página HTML</string>
     <string name="rcards_artifact_svg">Desenho SVG</string>
-    <string name="rcards_artifact_lines">%1$d linhas de código</string>
     <string name="rcards_artifact_sandbox">Abre isolado: sem arquivos, sem login, sem rede.</string>
     <string name="rcards_viewer_unavailable">Este dispositivo não consegue mostrar aqui; o código está no cartão.</string>
+    <string name="rcards_chart">Gráfico</string>
+    <string name="rcards_timeline">Linha do tempo</string>
+    <string name="rcards_progress">Progresso</string>
+    <string name="rcards_swatches">Cores (toque para copiar)</string>
+    <string name="rcards_card">Cartão</string>
+    <string name="rcards_stats">Números</string>
+    <string name="rcards_steps">Passos</string>
+    <string name="rcards_comparison">Comparação</string>
+    <string name="rcards_weather">Clima</string>
+    <string name="rcards_places">Lugares</string>
+    <string name="rcards_contacts">Contatos</string>
+    <string name="rcards_recommended">Recomendado</string>
+    <plurals name="rcards_artifact_lines">
+        <item quantity="one">%1$d linha de código</item>
+        <item quantity="other">%1$d linhas de código</item>
+    </plurals>
 </resources>

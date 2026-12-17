@@ -25,7 +25,22 @@
     <string name="rcards_diagram_pie">Gráfico circular</string>
     <string name="rcards_artifact_html">Página HTML</string>
     <string name="rcards_artifact_svg">Dibujo SVG</string>
-    <string name="rcards_artifact_lines">%1$d líneas de código</string>
     <string name="rcards_artifact_sandbox">Se abre aislado: sin archivos, sin sesión, sin red.</string>
     <string name="rcards_viewer_unavailable">Este dispositivo no puede mostrarlo aquí; el código está en la tarjeta.</string>
+    <string name="rcards_chart">Gráfico</string>
+    <string name="rcards_timeline">Línea de tiempo</string>
+    <string name="rcards_progress">Progreso</string>
+    <string name="rcards_swatches">Colores (toca uno para copiarlo)</string>
+    <string name="rcards_card">Tarjeta</string>
+    <string name="rcards_stats">Cifras</string>
+    <string name="rcards_steps">Pasos</string>
+    <string name="rcards_comparison">Comparación</string>
+    <string name="rcards_weather">Tiempo</string>
+    <string name="rcards_places">Lugares</string>
+    <string name="rcards_contacts">Contactos</string>
+    <string name="rcards_recommended">Recomendado</string>
+    <plurals name="rcards_artifact_lines">
+        <item quantity="one">%1$d línea de código</item>
+        <item quantity="other">%1$d líneas de código</item>
+    </plurals>
 </resources>

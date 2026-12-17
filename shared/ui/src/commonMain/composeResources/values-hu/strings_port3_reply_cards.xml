@@ -25,7 +25,22 @@
     <string name="rcards_diagram_pie">Kördiagram</string>
     <string name="rcards_artifact_html">HTML-oldal</string>
     <string name="rcards_artifact_svg">SVG-rajz</string>
-    <string name="rcards_artifact_lines">%1$d sor kód</string>
     <string name="rcards_artifact_sandbox">Elkülönítve nyílik meg: nincs fájl, bejelentkezés vagy hálózat.</string>
     <string name="rcards_viewer_unavailable">Ez az eszköz itt nem tudja megjeleníteni; a kód a kártyán van.</string>
+    <string name="rcards_chart">Grafikon</string>
+    <string name="rcards_timeline">Idővonal</string>
+    <string name="rcards_progress">Haladás</string>
+    <string name="rcards_swatches">Színek (koppints a másoláshoz)</string>
+    <string name="rcards_card">Kártya</string>
+    <string name="rcards_stats">Számok</string>
+    <string name="rcards_steps">Lépések</string>
+    <string name="rcards_comparison">Összehasonlítás</string>
+    <string name="rcards_weather">Időjárás</string>
+    <string name="rcards_places">Helyek</string>
+    <string name="rcards_contacts">Névjegyek</string>
+    <string name="rcards_recommended">Ajánlott</string>
+    <plurals name="rcards_artifact_lines">
+        <item quantity="one">%1$d sor kód</item>
+        <item quantity="other">%1$d sor kód</item>
+    </plurals>
 </resources>
