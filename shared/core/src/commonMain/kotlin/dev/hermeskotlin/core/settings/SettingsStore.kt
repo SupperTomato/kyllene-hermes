@@ -440,6 +440,44 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    // How replies are spoken and played (VoiceOutputSettings.kt).
+    /** Spoken lines that come out quiet (a whisper tag, a soft voice) are raised to a normal loudness on this device. */
+    val voiceLevelQuiet: Boolean = true,
+    /** In the voice chat, a soft short tone now and then while the agent works in silence, so it doesn't feel dropped. */
+    val voiceWaitingTone: Boolean = false,
+    /** The voice chat tells the agent when its last spoken line wasn't heard to the end, or was played again. */
+    val voicePlaybackFeedback: Boolean = true,
+    /** Android: the text-to-speech engine the phone's own voice uses (its package); empty, the device's default. */
+    @PhoneOnly
+    val deviceSpeechEngine: String = "",
+    /** Android: the phone's own voice's speaking rate, 1 being normal. */
+    @PhoneOnly
+    val deviceSpeechRate: Float = 1f,
+    /** Android: the phone's own voice's pitch, 1 being normal. */
+    @PhoneOnly
+    val deviceSpeechPitch: Float = 1f,
+    /** New chats let the model tag replies with a mood, which tints the voice's orb; the tags are never shown or said. */
+    val voiceMoodTags: Boolean = false,
+    /** Android: a small bubble floats over other apps while a voice chat runs with Herald out of sight. */
+    @PhoneOnly
+    val voiceChatBubble: Boolean = false,
+    /** Android: new notifications from the apps picked ([readNotificationsApps]) are read aloud. Off by default. */
+    @PhoneOnly
+    val readNotificationsAloud: Boolean = false,
+    /** Android: the apps (package names) whose notifications are read aloud. */
+    @PhoneOnly
+    val readNotificationsApps: List<String> = emptyList(),
+    /** Android: only while the screen is off. */
+    @PhoneOnly
+    val readNotificationsScreenOff: Boolean = true,
+    /** Android: only while headphones or earbuds are connected. */
+    @PhoneOnly
+    val readNotificationsHeadphones: Boolean = true,
+    /** Android: nothing is read between these minutes of the day (start, end); equal, no quiet hours. */
+    @PhoneOnly
+    val readNotificationsQuietStart: Int = 22 * 60,
+    @PhoneOnly
+    val readNotificationsQuietEnd: Int = 7 * 60,
 )
 
 /** The Pebble's prompts until they're edited. */
@@ -472,7 +510,7 @@ fun AppSettings.withSidebarPage(name: String, shown: Boolean): AppSettings =
     copy(sidebarNavHidden = if (shown) sidebarNavHidden - name else (sidebarNavHidden + name).distinct())
 
 /** The [AppSettings.startInstruction] a new chat starts with, trimmed; null when there is none or the settings aren't read yet. */
-fun SettingsStore.startInstruction(): String? = settings.value?.startInstruction?.trim()?.takeIf { it.isNotEmpty() }
+fun SettingsStore.startInstruction(): String? = settings.value?.let { withVoiceMoodHint(it.startInstruction.trim(), it.voiceMoodTags) }
 
 /**
  * Holds [AppSettings]: null until the stored copy is read, so the first frame can wait for the

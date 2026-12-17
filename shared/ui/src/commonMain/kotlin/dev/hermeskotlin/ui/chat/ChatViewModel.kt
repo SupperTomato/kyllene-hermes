@@ -1993,6 +1993,8 @@ class ChatViewModel(
 
     override fun sendVoiceNow() = voice.sendNow()
 
+    override fun repeatVoice() = voice.repeatLast()
+
     override val voiceDraft: VoiceDraftController? = VoiceDraftController.fromApp(viewModelScope)
 
     override val tidy: DictationTidy = DictationTidy.fromApp(composer, viewModelScope)

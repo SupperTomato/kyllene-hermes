@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_vo_repeat">重复</string>
+    <string name="port2_vo_low_volume">音量几乎为零，可能听不到回复。</string>
+    <string name="port2_vo_low_volume_raise">调高</string>
+    <string name="port2_vo_level">均衡偏小声的回复</string>
+    <string name="port2_vo_level_detail">偏小声的语音回复（例如耳语）会在本设备上提升到正常音量。</string>
+    <string name="port2_vo_tone">“仍在处理”提示音</string>
+    <string name="port2_vo_tone_detail">语音聊天中，Hermes 默默处理时不时响起一声轻柔短音，免得像是掉线。</string>
+    <string name="port2_vo_feedback">告诉 Hermes 你漏听了什么</string>
+    <string name="port2_vo_feedback_detail">语音回复被打断、跳过或重播时，你下一句话会告知 Hermes，让它更简短地再说一遍。</string>
+    <string name="port2_vo_mood">情绪标签</string>
+    <string name="port2_vo_mood_detail">新聊天中，模型可以标注回复的情绪，用来给语音光球着色。标签不会显示，也不会读出。</string>
+    <string name="port2_vo_tts_engine">手机语音引擎</string>
+    <string name="port2_vo_tts_engine_detail">网关无法朗读回复时由它来读。</string>
+    <string name="port2_vo_tts_default">设备默认</string>
+    <string name="port2_vo_tts_rate">语速</string>
+    <string name="port2_vo_tts_pitch">音调</string>
+    <string name="port2_vo_tts_sample">播放示例</string>
+    <string name="port2_vo_tts_sample_text">这就是手机朗读回复时的声音。</string>
+    <string name="port2_vo_tts_install">安装语音数据</string>
+    <string name="port2_vo_tts_withheld">本机默认引擎（%1$s）拒绝其他应用使用，因此这里无法使用。选择“设备默认”时由 %2$s 代读。</string>
+    <string name="port2_vo_tts_withheld_other">本机默认引擎（%1$s）拒绝其他应用使用，因此这里无法使用。选择“设备默认”时由系统另选的引擎代读。</string>
+    <string name="port2_vo_bubble">悬浮语音气泡</string>
+    <string name="port2_vo_bubble_detail">语音聊天进行而 Herald 不在前台时，其他应用上方会浮现一个小气泡，显示状态，可打开或结束聊天。</string>
+    <string name="port2_vo_bubble_permission">允许显示在其他应用上层</string>
+    <string name="port2_vo_notif">朗读通知</string>
+    <string name="port2_vo_notif_detail">所选应用的新通知会用手机自带的语音朗读，不会发送到网关。</string>
+    <string name="port2_vo_notif_access">允许访问通知</string>
+    <string name="port2_vo_notif_apps">要朗读的应用</string>
+    <string name="port2_vo_notif_apps_count">已选 %1$d 个</string>
+    <string name="port2_vo_notif_screen_off">仅在屏幕关闭时</string>
+    <string name="port2_vo_notif_headphones">仅在连接耳机时</string>
+    <string name="port2_vo_notif_quiet">安静时段</string>
+    <string name="port2_vo_notif_quiet_detail">这段时间内不朗读任何内容。</string>
+    <string name="port2_vo_notif_quiet_off">关闭</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_vo_repeat">Repeat</string>
+    <string name="port2_vo_low_volume">The volume is nearly off, so replies may not be heard.</string>
+    <string name="port2_vo_low_volume_raise">Turn up</string>
+    <string name="port2_vo_level">Even out quiet replies</string>
+    <string name="port2_vo_level_detail">A spoken reply that comes out quiet, such as a whisper, is raised to a normal loudness on this device.</string>
+    <string name="port2_vo_tone">Still-working tone</string>
+    <string name="port2_vo_tone_detail">In a voice chat, a soft short tone now and then while Hermes works in silence, so it doesn’t feel like a dropped call.</string>
+    <string name="port2_vo_feedback">Tell Hermes what you missed</string>
+    <string name="port2_vo_feedback_detail">When a spoken reply is cut off, skipped or played again, the next thing you say tells Hermes, so it can say it again more briefly.</string>
+    <string name="port2_vo_mood">Mood tags</string>
+    <string name="port2_vo_mood_detail">New chats let the model mark a reply’s mood, which colours the voice orb. The tags are never shown or read out.</string>
+    <string name="port2_vo_tts_engine">Phone voice engine</string>
+    <string name="port2_vo_tts_engine_detail">Reads replies when the gateway can’t voice them.</string>
+    <string name="port2_vo_tts_default">Device default</string>
+    <string name="port2_vo_tts_rate">Speaking rate</string>
+    <string name="port2_vo_tts_pitch">Pitch</string>
+    <string name="port2_vo_tts_sample">Play a sample</string>
+    <string name="port2_vo_tts_sample_text">This is how replies sound when the phone reads them.</string>
+    <string name="port2_vo_tts_install">Install voice data</string>
+    <string name="port2_vo_tts_withheld">This phone’s default engine (%1$s) turns other apps away, so it can’t be used here. With Device default, %2$s reads instead.</string>
+    <string name="port2_vo_tts_withheld_other">This phone’s default engine (%1$s) turns other apps away, so it can’t be used here. With Device default, another engine the system picks reads instead.</string>
+    <string name="port2_vo_bubble">Floating voice bubble</string>
+    <string name="port2_vo_bubble_detail">While a voice chat runs with Herald out of sight, a small bubble over other apps shows how it’s going, opens it and stops it.</string>
+    <string name="port2_vo_bubble_permission">Allow display over other apps</string>
+    <string name="port2_vo_notif">Read notifications aloud</string>
+    <string name="port2_vo_notif_detail">New notifications from the apps you pick are read aloud with the phone’s own voice. Nothing is sent to the gateway.</string>
+    <string name="port2_vo_notif_access">Allow notification access</string>
+    <string name="port2_vo_notif_apps">Apps to read</string>
+    <string name="port2_vo_notif_apps_count">%1$d picked</string>
+    <string name="port2_vo_notif_screen_off">Only with the screen off</string>
+    <string name="port2_vo_notif_headphones">Only with headphones connected</string>
+    <string name="port2_vo_notif_quiet">Quiet hours</string>
+    <string name="port2_vo_notif_quiet_detail">Nothing is read between these times.</string>
+    <string name="port2_vo_notif_quiet_off">Off</string>
+</resources>

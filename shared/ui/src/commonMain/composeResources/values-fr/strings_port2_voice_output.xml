@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_vo_repeat">Répéter</string>
+    <string name="port2_vo_low_volume">Le volume est presque coupé : les réponses risquent de ne pas s’entendre.</string>
+    <string name="port2_vo_low_volume_raise">Monter</string>
+    <string name="port2_vo_level">Égaliser les réponses faibles</string>
+    <string name="port2_vo_level_detail">Une réponse parlée qui sort faible, comme un murmure, est remontée à un volume normal sur cet appareil.</string>
+    <string name="port2_vo_tone">Tonalité « toujours au travail »</string>
+    <string name="port2_vo_tone_detail">Dans un chat vocal, une tonalité douce et brève de temps en temps pendant que Hermes travaille en silence, pour que l’appel ne semble pas coupé.</string>
+    <string name="port2_vo_feedback">Dire à Hermes ce qui a été manqué</string>
+    <string name="port2_vo_feedback_detail">Quand une réponse parlée est coupée, passée ou rejouée, ce que vous dites ensuite le signale à Hermes, qui peut la redire plus brièvement.</string>
+    <string name="port2_vo_mood">Balises d’humeur</string>
+    <string name="port2_vo_mood_detail">Dans les nouveaux chats, le modèle peut marquer l’humeur d’une réponse, qui colore l’orbe vocal. Les balises ne sont jamais affichées ni lues.</string>
+    <string name="port2_vo_tts_engine">Moteur vocal du téléphone</string>
+    <string name="port2_vo_tts_engine_detail">Lit les réponses quand la passerelle ne peut pas les dire.</string>
+    <string name="port2_vo_tts_default">Par défaut de l’appareil</string>
+    <string name="port2_vo_tts_rate">Débit de parole</string>
+    <string name="port2_vo_tts_pitch">Hauteur</string>
+    <string name="port2_vo_tts_sample">Écouter un extrait</string>
+    <string name="port2_vo_tts_sample_text">Voici comment sonnent les réponses lues par le téléphone.</string>
+    <string name="port2_vo_tts_install">Installer les données vocales</string>
+    <string name="port2_vo_tts_withheld">Le moteur par défaut de ce téléphone (%1$s) refuse les autres apps : il n’est pas utilisable ici. Avec « Par défaut de l’appareil », %2$s lit à sa place.</string>
+    <string name="port2_vo_tts_withheld_other">Le moteur par défaut de ce téléphone (%1$s) refuse les autres apps : il n’est pas utilisable ici. Avec « Par défaut de l’appareil », un autre moteur choisi par le système lit à sa place.</string>
+    <string name="port2_vo_bubble">Bulle vocale flottante</string>
+    <string name="port2_vo_bubble_detail">Pendant un chat vocal avec Herald hors de vue, une petite bulle au-dessus des autres apps montre où il en est, l’ouvre et l’arrête.</string>
+    <string name="port2_vo_bubble_permission">Autoriser l’affichage par-dessus les autres apps</string>
+    <string name="port2_vo_notif">Lire les notifications à voix haute</string>
+    <string name="port2_vo_notif_detail">Les nouvelles notifications des apps choisies sont lues avec la voix du téléphone. Rien n’est envoyé à la passerelle.</string>
+    <string name="port2_vo_notif_access">Autoriser l’accès aux notifications</string>
+    <string name="port2_vo_notif_apps">Apps à lire</string>
+    <string name="port2_vo_notif_apps_count">%1$d choisies</string>
+    <string name="port2_vo_notif_screen_off">Seulement écran éteint</string>
+    <string name="port2_vo_notif_headphones">Seulement avec un casque connecté</string>
+    <string name="port2_vo_notif_quiet">Heures calmes</string>
+    <string name="port2_vo_notif_quiet_detail">Rien n’est lu entre ces heures.</string>
+    <string name="port2_vo_notif_quiet_off">Non</string>
+</resources>

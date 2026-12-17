@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_vo_repeat">Repetir</string>
+    <string name="port2_vo_low_volume">El volumen está casi apagado y puede que no se oigan las respuestas.</string>
+    <string name="port2_vo_low_volume_raise">Subir</string>
+    <string name="port2_vo_level">Igualar respuestas bajas</string>
+    <string name="port2_vo_level_detail">Una respuesta hablada que sale baja, como un susurro, se sube a un volumen normal en este dispositivo.</string>
+    <string name="port2_vo_tone">Tono de «sigue trabajando»</string>
+    <string name="port2_vo_tone_detail">En un chat de voz, un tono suave y breve de vez en cuando mientras Hermes trabaja en silencio, para que no parezca una llamada cortada.</string>
+    <string name="port2_vo_feedback">Decir a Hermes lo que no oíste</string>
+    <string name="port2_vo_feedback_detail">Si una respuesta hablada se corta, se salta o se repite, lo siguiente que digas se lo hace saber a Hermes para que lo repita más breve.</string>
+    <string name="port2_vo_mood">Etiquetas de ánimo</string>
+    <string name="port2_vo_mood_detail">En los chats nuevos el modelo puede marcar el ánimo de una respuesta, que colorea el orbe de voz. Las etiquetas nunca se muestran ni se leen.</string>
+    <string name="port2_vo_tts_engine">Motor de voz del teléfono</string>
+    <string name="port2_vo_tts_engine_detail">Lee las respuestas cuando la pasarela no puede ponerles voz.</string>
+    <string name="port2_vo_tts_default">Predeterminado del dispositivo</string>
+    <string name="port2_vo_tts_rate">Velocidad de habla</string>
+    <string name="port2_vo_tts_pitch">Tono</string>
+    <string name="port2_vo_tts_sample">Reproducir una muestra</string>
+    <string name="port2_vo_tts_sample_text">Así suenan las respuestas cuando las lee el teléfono.</string>
+    <string name="port2_vo_tts_install">Instalar datos de voz</string>
+    <string name="port2_vo_tts_withheld">El motor predeterminado de este teléfono (%1$s) rechaza otras apps, así que aquí no se puede usar. Con «Predeterminado del dispositivo» lee %2$s.</string>
+    <string name="port2_vo_tts_withheld_other">El motor predeterminado de este teléfono (%1$s) rechaza otras apps, así que aquí no se puede usar. Con «Predeterminado del dispositivo» lee otro que elige el sistema.</string>
+    <string name="port2_vo_bubble">Burbuja de voz flotante</string>
+    <string name="port2_vo_bubble_detail">Mientras un chat de voz sigue con Herald fuera de la vista, una burbuja sobre otras apps muestra cómo va, lo abre y lo detiene.</string>
+    <string name="port2_vo_bubble_permission">Permitir mostrar sobre otras apps</string>
+    <string name="port2_vo_notif">Leer notificaciones en voz alta</string>
+    <string name="port2_vo_notif_detail">Las notificaciones nuevas de las apps que elijas se leen con la voz del propio teléfono. No se envía nada a la pasarela.</string>
+    <string name="port2_vo_notif_access">Permitir acceso a notificaciones</string>
+    <string name="port2_vo_notif_apps">Apps que leer</string>
+    <string name="port2_vo_notif_apps_count">%1$d elegidas</string>
+    <string name="port2_vo_notif_screen_off">Solo con la pantalla apagada</string>
+    <string name="port2_vo_notif_headphones">Solo con auriculares conectados</string>
+    <string name="port2_vo_notif_quiet">Horas de silencio</string>
+    <string name="port2_vo_notif_quiet_detail">No se lee nada entre estas horas.</string>
+    <string name="port2_vo_notif_quiet_off">No</string>
+</resources>

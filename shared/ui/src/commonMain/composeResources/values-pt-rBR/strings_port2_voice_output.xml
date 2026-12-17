@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_vo_repeat">Repetir</string>
+    <string name="port2_vo_low_volume">O volume está quase desligado, e as respostas podem não ser ouvidas.</string>
+    <string name="port2_vo_low_volume_raise">Aumentar</string>
+    <string name="port2_vo_level">Equilibrar respostas baixas</string>
+    <string name="port2_vo_level_detail">Uma resposta falada que sai baixa, como um sussurro, é elevada a um volume normal neste dispositivo.</string>
+    <string name="port2_vo_tone">Tom de “ainda trabalhando”</string>
+    <string name="port2_vo_tone_detail">Num chat de voz, um tom suave e curto de vez em quando enquanto o Hermes trabalha em silêncio, para não parecer uma chamada caída.</string>
+    <string name="port2_vo_feedback">Dizer ao Hermes o que você perdeu</string>
+    <string name="port2_vo_feedback_detail">Quando uma resposta falada é cortada, pulada ou repetida, a próxima coisa que você disser avisa o Hermes, que pode repeti-la mais curta.</string>
+    <string name="port2_vo_mood">Etiquetas de humor</string>
+    <string name="port2_vo_mood_detail">Em chats novos, o modelo pode marcar o humor de uma resposta, que colore o orbe de voz. As etiquetas nunca são mostradas nem lidas.</string>
+    <string name="port2_vo_tts_engine">Mecanismo de voz do telefone</string>
+    <string name="port2_vo_tts_engine_detail">Lê as respostas quando o gateway não consegue dar voz a elas.</string>
+    <string name="port2_vo_tts_default">Padrão do dispositivo</string>
+    <string name="port2_vo_tts_rate">Velocidade da fala</string>
+    <string name="port2_vo_tts_pitch">Tom</string>
+    <string name="port2_vo_tts_sample">Tocar uma amostra</string>
+    <string name="port2_vo_tts_sample_text">É assim que as respostas soam quando o telefone as lê.</string>
+    <string name="port2_vo_tts_install">Instalar dados de voz</string>
+    <string name="port2_vo_tts_withheld">O mecanismo padrão deste telefone (%1$s) recusa outros apps, então não pode ser usado aqui. Com “Padrão do dispositivo”, %2$s lê no lugar.</string>
+    <string name="port2_vo_tts_withheld_other">O mecanismo padrão deste telefone (%1$s) recusa outros apps, então não pode ser usado aqui. Com “Padrão do dispositivo”, outro mecanismo escolhido pelo sistema lê no lugar.</string>
+    <string name="port2_vo_bubble">Bolha de voz flutuante</string>
+    <string name="port2_vo_bubble_detail">Enquanto um chat de voz roda com o Herald fora de vista, uma pequena bolha sobre outros apps mostra o andamento, abre e encerra o chat.</string>
+    <string name="port2_vo_bubble_permission">Permitir exibir sobre outros apps</string>
+    <string name="port2_vo_notif">Ler notificações em voz alta</string>
+    <string name="port2_vo_notif_detail">Notificações novas dos apps escolhidos são lidas com a voz do próprio telefone. Nada é enviado ao gateway.</string>
+    <string name="port2_vo_notif_access">Permitir acesso às notificações</string>
+    <string name="port2_vo_notif_apps">Apps para ler</string>
+    <string name="port2_vo_notif_apps_count">%1$d escolhidos</string>
+    <string name="port2_vo_notif_screen_off">Só com a tela desligada</string>
+    <string name="port2_vo_notif_headphones">Só com fones conectados</string>
+    <string name="port2_vo_notif_quiet">Horário silencioso</string>
+    <string name="port2_vo_notif_quiet_detail">Nada é lido entre esses horários.</string>
+    <string name="port2_vo_notif_quiet_off">Não</string>
+</resources>

@@ -131,6 +131,16 @@ class AudioApi(private val client: HttpClient) {
         SpokenAudio(Base64.decode(body.dataUrl.substringAfter("base64,")), mime)
     }
 
+    /**
+     * Whether the gateway takes a spoken turn's `voice_playback` note (`GET /api/audio/playback-feedback`, which a
+     * gateway change adds alongside it). A gateway without it would refuse the field, so it's only sent where this is true.
+     */
+    suspend fun playbackFeedback(url: GatewayUrl, profile: String?): Boolean = apiCall {
+        client.get(url.resolve("api/audio/playback-feedback")) {
+            profile?.let { parameter("profile", it) }
+        }
+    } is ApiResult.Success
+
     /** The profile's voice chat mode; a failed read means chained. */
     suspend fun voiceLiveStatus(url: GatewayUrl, profile: String?): ApiResult<VoiceLiveStatus> = apiCall {
         client.get(url.resolve("api/audio/voice-live/status")) {
