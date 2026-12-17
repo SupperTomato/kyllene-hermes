@@ -341,11 +341,22 @@ class AndroidSpeechPlayer(
     route: ChatAudioRoute = ChatAudioRoute(),
     /** How the phone's own voice speaks (Settings › Voice): its engine, rate and pitch. */
     tuning: () -> DeviceSpeechTuning = { DeviceSpeechTuning() },
-) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume {
+) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume, PhrasedDeviceSpeech, DeviceVoiceList, CushionedSpeechPlayer, ClipTransport {
     /** The phone's own voice, for when the gateway can't voice a reply; it plays where the gateway's would. */
     private val deviceSpeech = AndroidDeviceSpeech(context, tuning) { speechAttributes() }
 
     override suspend fun speakOnDevice(text: String): Boolean = deviceSpeech.speakOnDevice(text)
+
+    // Each phrase in a voice for its language, and the voices to pick from (DeviceSpeechPhrases.kt).
+    override suspend fun speakPhrases(plan: DeviceSpeechPlan): Boolean = deviceSpeech.speakPhrases(plan)
+
+    override fun spokenLanguages(): List<String> = deviceSpeech.spokenLanguages()
+
+    override suspend fun detectLanguages(texts: List<String>): List<String?> = deviceSpeech.detectLanguages(texts)
+
+    override suspend fun voices(engine: String?): List<DeviceVoiceInfo> = deviceSpeech.voices(engine)
+
+    override suspend fun preview(text: String, name: String, engine: String?): Boolean = deviceSpeech.preview(text, name, engine)
 
     // The volume the next reply plays at, where it plays (AndroidSpokenVolume.kt).
     override fun spokenVolume(): Float? = spokenVolumeOf(audioManager, callRoutingHeld())
@@ -427,6 +438,34 @@ class AndroidSpeechPlayer(
     private var track: AudioTrack? = null
     /** A clip once it's ready to play. */
     private var clip: MediaPlayer? = null
+    /** Read aloud's speed for clips (ClipTransport), 1 being normal. */
+    @Volatile private var clipSpeed = 1f
+    /** Where the next clip starts, in ms ([startNextClipAt]); 0 from its start. */
+    private var nextClipStart = 0L
+
+    override fun clipPosition(): ClipPosition? = synchronized(lock) {
+        clip?.let { player -> runCatching { ClipPosition(player.currentPosition.toLong(), player.duration.toLong()) }.getOrNull() }?.takeIf { it.durationMs > 0 }
+    }
+
+    override fun seekClip(positionMs: Long): Boolean = synchronized(lock) {
+        clip?.let { player -> runCatching { player.seekTo(positionMs.coerceAtLeast(0).toInt()) }.isSuccess } ?: false
+    }
+
+    override fun startNextClipAt(positionMs: Long) = synchronized(lock) { nextClipStart = positionMs.coerceAtLeast(0) }
+
+    override fun setClipSpeed(speed: Float): Boolean {
+        clipSpeed = speed.coerceIn(0.5f, 2f)
+        synchronized(lock) { clip?.let { if (it.isPlaying) applySpeed(it) } }
+        return true
+    }
+
+    /**
+     * The clip at [clipSpeed], pitch kept; only on one that's playing, as setting a speed on a paused player starts it.
+     * Under [lock].
+     */
+    private fun applySpeed(player: MediaPlayer) {
+        runCatching { player.playbackParams = player.playbackParams.setSpeed(clipSpeed) }
+    }
 
     /** Lets [muted] go once nothing silenced can still sound. Under [lock]. */
     private fun releaseMute() {
@@ -612,16 +651,29 @@ class AndroidSpeechPlayer(
             // Silenced, a let-go hold stays silent.
             if (muted && !on) return true
             track?.let { runCatching { if (on) it.pause() else it.play() } }
-            clip?.let { runCatching { if (on) { if (it.isPlaying) it.pause() } else if (!it.isPlaying) it.start() } }
+            clip?.let { runCatching { if (on) { if (it.isPlaying) it.pause() } else if (!it.isPlaying) { it.start(); if (clipSpeed != 1f) applySpeed(it) } } }
         }
         return true
     }
 
+    /** The text sent to the voice so far, for the next stream to cushion itself by ([cushionNextStream]). */
+    @Volatile private var nextStreamText: (() -> Int)? = null
+
+    override fun cushionNextStream(textChars: () -> Int) {
+        nextStreamText = textChars
+    }
+
     override suspend fun playPcm(sampleRate: Int, channels: Int, chunks: ReceiveChannel<ByteArray>, onSound: (Boolean) -> Unit) {
+        // Only the stream it was asked for: cues and tones after it play as they always did.
+        val cushionText = nextStreamText.also { nextStreamText = null }
         // Counted while it runs, so the silence outlasts it; silenced already, it plays nothing.
         if (!synchronized(lock) { playing++; !muted }) return synchronized(lock) { playing--; releaseMute() }
         try {
-            streamPcm(sampleRate, channels, chunks, onSound)
+            if (cushionText != null && channels in 1..2 && StreamedPcmUpsampler.trackRate(sampleRate) % sampleRate == 0) {
+                streamCushioned(sampleRate, channels, chunks, onSound, cushionText)
+            } else {
+                streamPcm(sampleRate, channels, chunks, onSound)
+            }
         } finally {
             synchronized(lock) { playing--; releaseMute() }
         }
@@ -727,6 +779,113 @@ class AndroidSpeechPlayer(
         }
     }
 
+    /**
+     * A streamed reply as keryx's PcmPlayer plays one (measured on a Galaxy): converted to the 48 kHz (or 44.1 kHz)
+     * stereo music apps feed the audio server, a small standard buffer, the start threshold set to the opening cushion
+     * (Android 12+; a stream track otherwise waits for its whole buffer, and a short reply was never heard), play()
+     * before the first write, and each stretch's opening held until there's enough to play through
+     * ([StreamedSpeechCushion]), the cushion sized from the pace learned so far and the text still to be voiced.
+     */
+    private suspend fun streamCushioned(
+        sampleRate: Int,
+        channels: Int,
+        chunks: ReceiveChannel<ByteArray>,
+        onSound: (Boolean) -> Unit,
+        textChars: () -> Int,
+    ) = coroutineScope {
+        val trackRate = StreamedPcmUpsampler.trackRate(sampleRate)
+        val upsampler = StreamedPcmUpsampler(sampleRate, trackRate, channels)
+        val cushion = StreamedSpeechCushion(sampleRate * channels * 2, textChars) { android.os.SystemClock.elapsedRealtime() }
+        val minimum = AudioTrack.getMinBufferSize(trackRate, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_16BIT)
+        val track = AudioTrack.Builder()
+            .setAudioAttributes(speechAttributes())
+            .setAudioFormat(
+                AudioFormat.Builder()
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .setSampleRate(trackRate)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
+                    .build(),
+            )
+            // Small and standard, like a music player's (at least 200 ms): the pacing is the cushion's, not the buffer's.
+            .setBufferSizeInBytes(maxOf(minimum * 2, trackRate * 4 / 5))
+            .setTransferMode(AudioTrack.MODE_STREAM)
+            .build()
+        if (Build.VERSION.SDK_INT >= 31) {
+            runCatching { track.setStartThresholdInFrames(minOf(track.bufferSizeInFrames, (trackRate * StreamedSpeechCushion.PREBUFFER_MS / 1000).toInt())) }
+        }
+        // Frames handed to the track (stereo: 4 bytes a frame); the head position counts the ones already heard.
+        val written = AtomicLong()
+        fun played(): Long = track.playbackHeadPosition.toLong() and 0xFFFF_FFFFL
+        fun queuedMs(): Long = (written.get() - played()).coerceAtLeast(0) * 1000 / trackRate
+        val sound = launch(Dispatchers.Default) {
+            var on = false
+            var quietSince = 0L
+            while (true) {
+                val now = System.currentTimeMillis()
+                val pending = played() < written.get()
+                if (pending && !on) {
+                    on = true
+                    onSound(true)
+                } else if (!pending && on) {
+                    if (quietSince == 0L) quietSince = now
+                    if (now - quietSince >= QUIET_MS) {
+                        on = false
+                        onSound(false)
+                    }
+                }
+                if (pending) quietSince = 0L
+                delay(POLL_MS)
+            }
+        }
+        suspend fun write(input: ByteArray) {
+            val bytes = upsampler.convert(input)
+            var offset = 0
+            while (offset < bytes.size) {
+                ensureActive()
+                val n = track.write(bytes, offset, bytes.size - offset, AudioTrack.WRITE_NON_BLOCKING)
+                if (n < 0) error("Couldn't play the reply ($n).")
+                offset += n
+                written.addAndGet(n.toLong() / 4)
+                if (n == 0) delay(WRITE_WAIT_MS)
+            }
+        }
+        try {
+            withContext(Dispatchers.IO) {
+                // play() first, then the cushion: a write into a track not yet started can park in the HAL.
+                synchronized(lock) {
+                    this@AndroidSpeechPlayer.track = track
+                    if (!holding && !muted) track.play()
+                }
+                for (chunk in chunks) {
+                    if (synchronized(lock) { muted }) break
+                    cushion.offer(chunk, queuedMs())?.let { write(it) }
+                }
+                if (synchronized(lock) { muted }) return@withContext
+                cushion.finish()?.let { write(it) }
+                cushion.learn(textChars())
+                val left = (written.get() - played()).coerceAtLeast(0)
+                sound.cancelAndJoin()
+                track.stop()
+                var draining = left * 1000 / trackRate + DRAIN_SLACK_MS
+                while (draining > 0) {
+                    val step = min(draining, DRAIN_STEP_MS)
+                    delay(step)
+                    if (synchronized(lock) { muted }) break
+                    if (!synchronized(lock) { holding }) draining -= step
+                }
+            }
+        } finally {
+            withContext(NonCancellable) { sound.cancelAndJoin() }
+            onSound(false)
+            synchronized(lock) { if (this@AndroidSpeechPlayer.track === track) this@AndroidSpeechPlayer.track = null }
+            runCatching {
+                track.pause()
+                track.flush()
+            }
+            track.release()
+        }
+    }
+
     override suspend fun play(audio: SpokenAudio) {
         // Counted while it runs, so the silence outlasts it; silenced already, it plays nothing.
         if (!synchronized(lock) { playing++; !muted }) return synchronized(lock) { playing--; releaseMute() }
@@ -768,9 +927,16 @@ class AndroidSpeechPlayer(
                         // A clip that's done already (silenced, or cancelled) is never started by a late callback.
                         if (!continuation.isActive) return@synchronized
                         clip = it
+                        // Read aloud's jump back or on starts this clip part of the way in.
+                        val at = nextClipStart
+                        nextClipStart = 0
+                        if (at > 0) runCatching { it.seekTo(at.toInt()) }
                         when {
                             muted -> endQuietly()
-                            !holding -> it.start()
+                            !holding -> {
+                                it.start()
+                                if (clipSpeed != 1f) applySpeed(it)
+                            }
                         }
                     }
                 }

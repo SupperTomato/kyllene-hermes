@@ -20,6 +20,7 @@ import dev.hermeskotlin.core.voice.BargeIn
 import dev.hermeskotlin.core.voice.BargeInSettings
 import dev.hermeskotlin.core.voice.DeviceDictation
 import dev.hermeskotlin.core.voice.DeviceSpeech
+import dev.hermeskotlin.core.voice.CushionedSpeechPlayer
 import dev.hermeskotlin.core.voice.DeviceDictationUnavailable
 import dev.hermeskotlin.core.voice.LiveAudioOutput
 import dev.hermeskotlin.core.voice.LiveCalls
@@ -255,6 +256,8 @@ class VoiceController(
         // Read aloud too. Told for as long as this controller's scope lives.
         val quiet = VoiceChats.quietWith(this) {
             cancelDictation()
+            // Cut off by a voice chat: kept for a Replay.
+            readingTicket?.interrupted = true
             stopReading()
         }
         scope.coroutineContext[Job]?.invokeOnCompletion { quiet() }
@@ -294,6 +297,11 @@ class VoiceController(
     private var readingJob: Job? = null
     /** The reading in progress is held up by [readAloudKeepAlive], so it carries on out of sight. */
     private var readingHeld = false
+    /** The reading in progress, for whether it's kept for a Replay when it ends (VoiceOutput3Unplayed.kt). */
+    private var readingTicket: VoiceOutput3ReadingTicket? = null
+
+    /** The stored chat the screen shows, which a reading is kept under for its Replay; set by the chat. */
+    var readingSession: () -> String? = { null }
     /** What the platform's controls do to the reading in progress. */
     private val readAloudControls = object : ReadAloudControls {
         override fun pause() = pauseReading()
@@ -301,7 +309,15 @@ class VoiceController(
         override fun resume() = resumeReading()
 
         override fun stop() = stopReading()
+
+        override fun skipBy(deltaMs: Long) = readAloudPlayer.skipBy(deltaMs)
     }
+
+    /**
+     * Read aloud's player: seek, 5 s back and forward, speed and the line being read (ReadAloudPlayback.kt), shown under
+     * the chat by ReadAloudMiniPlayer.
+     */
+    val readAloudPlayer: ReadAloudPlayback by lazy { ReadAloudPlayback(audio, player, readAloudVoices, output, playing) }
     /** The recognizer the dictation in progress listens with; null when the gateway transcribes it. */
     private var dictating: DeviceDictation? = null
     /**
@@ -1741,6 +1757,8 @@ class VoiceController(
     private suspend fun playStreamed(format: SpeechStreamEvent.Start, audio: Channel<ByteArray>): Boolean = try {
         // The reply's own voice cuts the narration off.
         stopNarration()
+        // Held back as much as the measured pace says, so a slow voice doesn't stutter (StreamedSpeechCushion.kt).
+        if (listening.prefs.voiceOutput3Phone.streamCushion) (player as? CushionedSpeechPlayer)?.cushionNextStream { voicedSoFar.length }
         player.playPcm(format.sampleRate, format.channels, audio, ::onSound)
         true
     } catch (e: CancellationException) {
@@ -1869,14 +1887,17 @@ class VoiceController(
         } finally {
             output.end(whole, text)
         }
-        onDevice?.let { (rest, why) -> speakOnDevice(device, rest, why, onError) }
+        onDevice?.let { (rest, why) -> speakOnDevice(device, rest, why, onError, gateway, profile) }
     }
 
-    /** The phone's own voice says [rest], which the gateway couldn't voice ([why]); only if that fails too is it said. */
-    private suspend fun speakOnDevice(device: DeviceSpeech?, rest: String, why: String, onError: (String) -> Unit) {
+    /**
+     * The phone's own voice says [rest], which the gateway couldn't voice ([why]), each sentence in a voice for its
+     * language and the bot's ([voiceOutput3SayOnDevice]); only if that fails too is it said.
+     */
+    private suspend fun speakOnDevice(device: DeviceSpeech?, rest: String, why: String, onError: (String) -> Unit, gateway: GatewayUrl? = null, profile: String? = null) {
         val said = try {
             playing.value = true
-            device?.speakOnDevice(rest) == true
+            device?.let { voiceOutput3SayOnDevice(it, rest, listening.prefs, gateway, profile) } == true
         } finally {
             playing.value = false
         }
@@ -1891,6 +1912,8 @@ class VoiceController(
     fun readAloud(key: String, reply: String, gateway: GatewayUrl, profile: String?, automatic: Boolean = false) {
         // A chat on another screen listens too: its open microphone would take the reading for the person talking.
         if (chatJob?.isActive == true || dictationJob?.isActive == true || VoiceChats.on) return
+        // The reading this one takes over from didn't play to its end: it stays kept for a Replay.
+        readingTicket?.interrupted = true
         stopReading()
         val text = readAloudText(reply)
         if (text.isEmpty()) return
@@ -1918,13 +1941,37 @@ class VoiceController(
         readingWatch?.invoke()
         readingWatch = (player as? VoiceHeadsetAudio)?.watchOutput { scope.launch { if (Readings.current === this@VoiceController) pauseReading() } }
         val keptAs = "$gateway\n${profile.orEmpty()}\n$text"
+        val ticket = VoiceOutput3ReadingTicket(key).also { readingTicket = it }
+        voiceOutput3KeepUnplayed(appScope, listening.prefs, key, reply, gateway, profile, readingSession())
         // Started once it's [readingJob], so its end can tell whether a newer one took over.
         val job = scope.launch(start = CoroutineStart.LAZY) {
             var error: String? = null
+            var whole = false
             try {
-                // The first thing that went wrong says why; what follows from it says less.
-                voice(text, gateway, profile, keptAs) { if (error == null) error = it }
+                // The first thing that went wrong says why; what follows from it says less. Read through the player, so
+                // it can be moved in and sped up; what the gateway can't voice, the phone's own voice says.
+                val device = (player as? DeviceSpeech)?.takeIf { options.deviceSpeech }
+                val speed = listening.prefs.voiceOutput3.readAloudSpeed
+                // Parts in a language the gateway's voice can't speak go to the phone's voice (VoiceOutput3Speech.kt).
+                val route = voiceOutput3ReadAloudRoute(listening.prefs, device, gateway, profile)
+                whole = readAloudPlayer.read(
+                    key, text, gateway, profile, keptAs, speed,
+                    onError = { if (error == null) error = it },
+                    onDevice = device?.let { phone ->
+                        { rest, _ ->
+                            playing.value = true
+                            try {
+                                voiceOutput3SayOnDevice(phone, rest, listening.prefs, gateway, profile, speed)
+                            } finally {
+                                playing.value = false
+                            }
+                        }
+                    },
+                    route = route,
+                )
             } finally {
+                // Heard, or stopped on purpose: no Replay. Broken off (an error, another reading, the app closed): kept.
+                voiceOutput3ReadingEnded(appScope, ticket, whole, coroutineContext.job.isCancelled)
                 // Stopped, or another reply started: that one keeps its own state.
                 if (readingJob === coroutineContext.job) {
                     readingJob = null

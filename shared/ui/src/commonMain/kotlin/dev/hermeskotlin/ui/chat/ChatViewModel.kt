@@ -306,7 +306,11 @@ class ChatViewModel(
         readAloudVoices = readAloudVoices ?: InMemoryReadAloudVoices(),
         readAloudKeepAlive = readAloudKeepAlive,
         liveTranscripts = liveTranscripts,
-    ).also { it.followOptions(settings.settings, viewModelScope) }
+    ).also {
+        it.followOptions(settings.settings, viewModelScope)
+        // A reply whose reading breaks off is kept for this chat's Replay (VoiceOutput3Chat.kt).
+        it.readingSession = { state.value.storedSessionId }
+    }
 
     /** Replies to dictated messages read aloud, and typed ones quieting the voice (Settings › Voice). */
     internal val spokenReplies = SpokenReplies(voice, viewModelScope)
@@ -2170,6 +2174,8 @@ class ChatViewModel(
     }
 
     override fun stopReading() = voice.stopReading()
+
+    override val readAloudPlayer: dev.hermeskotlin.ui.voice.ReadAloudPlayback get() = voice.readAloudPlayer
 
     override fun pauseReading() = voice.pauseReading()
 

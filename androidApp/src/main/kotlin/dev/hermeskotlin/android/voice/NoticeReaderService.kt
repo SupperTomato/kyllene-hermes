@@ -17,7 +17,9 @@ import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.core.settings.deviceSpeechTuning
 import dev.hermeskotlin.core.voice.AndroidDeviceSpeech
 import dev.hermeskotlin.core.voice.DeviceSpeechTuning
+import dev.hermeskotlin.core.voice.NoticePrivacy
 import dev.hermeskotlin.core.voice.NoticeSpeech
+import dev.hermeskotlin.core.voice.phrasedDeviceSpeechPlan
 import dev.hermeskotlin.core.voice.spokenReplyAttributes
 import dev.hermeskotlin.ui.voice.isVoiceChatActiveOrStarting
 import kotlinx.coroutines.CoroutineScope
@@ -84,7 +86,8 @@ class NoticeReaderService : NotificationListenerService() {
         if (NoticeSpeech.skip(prefs, notice, situation()) != null) return
         // A voice chat has the speaker and the microphone.
         if (isVoiceChatActiveOrStarting()) return
-        val said = NoticeSpeech.phrase(notice)
+        // Who it's from and nothing more, where Settings says so (NoticePrivacy.kt).
+        val said = if (prefs.voiceOutput3Phone.noticeSenderOnly) NoticePrivacy.senderOnly(notice.appLabel, notice.title) else NoticeSpeech.phrase(notice)
         if (!recent.fresh(sbn.key, said, SystemClock.elapsedRealtime())) return
         queue.trySend(said)
     }
@@ -102,7 +105,8 @@ class NoticeReaderService : NotificationListenerService() {
             .setAudioAttributes(spokenReplyAttributes())
             .build()
         runCatching { audio.requestAudioFocus(focus) }
-        val job = scope.launch { runCatching { speech.speakOnDevice(said) } }
+        // In a voice for its language (Settings › Voice › Reply language); a language no voice speaks is left unsaid.
+        val job = scope.launch { runCatching { speech.speakPhrases(phrasedDeviceSpeechPlan(speech, said, settings.settings.value, null, null, onScreen = "")) } }
         speaking = job
         try {
             job.join()

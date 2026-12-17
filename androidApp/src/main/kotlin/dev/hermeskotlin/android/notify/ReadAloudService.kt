@@ -86,8 +86,16 @@ class ReadAloudService : Service() {
                 override fun onStop() = keeper.stop()
 
                 override fun onCustomAction(action: String, extras: Bundle?) {
-                    if (action == CUSTOM_STOP) keeper.stop()
+                    when (action) {
+                        CUSTOM_STOP -> keeper.stop()
+                        CUSTOM_BACK -> keeper.skipBy(-SKIP_MS)
+                        CUSTOM_FORWARD -> keeper.skipBy(SKIP_MS)
+                    }
                 }
+
+                override fun onRewind() = keeper.skipBy(-SKIP_MS)
+
+                override fun onFastForward() = keeper.skipBy(SKIP_MS)
             })
             it.setMetadata(
                 MediaMetadata.Builder()
@@ -186,7 +194,16 @@ class ReadAloudService : Service() {
      * or Pause from the actions, and Stop only as a custom action (the standard stop has no button there).
      */
     private fun state(paused: Boolean) = PlaybackState.Builder()
-        .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_STOP)
+        .setActions(
+            PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_STOP or
+                PlaybackState.ACTION_REWIND or PlaybackState.ACTION_FAST_FORWARD,
+        )
+        .addCustomAction(
+            PlaybackState.CustomAction.Builder(CUSTOM_BACK, getString(R.string.vo3_read_aloud_back), R.drawable.ic_vo3_read_aloud_back).build(),
+        )
+        .addCustomAction(
+            PlaybackState.CustomAction.Builder(CUSTOM_FORWARD, getString(R.string.vo3_read_aloud_forward), R.drawable.ic_vo3_read_aloud_forward).build(),
+        )
         .addCustomAction(
             PlaybackState.CustomAction.Builder(CUSTOM_STOP, getString(R.string.notification_read_aloud_stop), R.drawable.ic_read_aloud_stop).build(),
         )
@@ -208,6 +225,9 @@ class ReadAloudService : Service() {
         const val ACTION_STOP = "dev.hermeskotlin.readaloud.STOP"
         const val ACTION_TOGGLE = "dev.hermeskotlin.readaloud.TOGGLE"
         const val CUSTOM_STOP = "dev.hermeskotlin.readaloud.CUSTOM_STOP"
+        const val CUSTOM_BACK = "dev.hermeskotlin.readaloud.CUSTOM_BACK"
+        const val CUSTOM_FORWARD = "dev.hermeskotlin.readaloud.CUSTOM_FORWARD"
+        const val SKIP_MS = 5_000L
     }
 }
 
@@ -283,6 +303,9 @@ class ReadAloudKeeper(private val context: Context) : ReadAloudKeepAlive {
 
     /** The notification's Stop. */
     internal fun stop() = act { it.stop() }
+
+    /** The media session's 5 s back or on. */
+    internal fun skipBy(deltaMs: Long) = act { it.skipBy(deltaMs) }
 
     /** A control pressed with nothing holding the reading (the app was restarted): the service has no use. */
     private fun act(what: (ReadAloudControls) -> Unit) {

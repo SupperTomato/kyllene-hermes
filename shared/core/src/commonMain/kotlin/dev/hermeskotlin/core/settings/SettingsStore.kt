@@ -661,6 +661,11 @@ data class AppSettings(
     val liveCalls3: LiveCalls3Settings = LiveCalls3Settings(),
     /** Dictation and voice capture in the composer, round 3 (Dictation3Settings.kt). */
     val dictation3: Dictation3Settings = Dictation3Settings(),
+    /** Read aloud: language per reply or sentence, the player, Replay, waveforms (VoiceOutput3Settings.kt). */
+    val voiceOutput3: VoiceOutput3Settings = VoiceOutput3Settings(),
+    /** Android: voices per language and bot, streamed-speech cushion, Kokoro, private notifications (VoiceOutput3Settings.kt). */
+    @PhoneOnly
+    val voiceOutput3Phone: VoiceOutput3PhoneSettings = VoiceOutput3PhoneSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

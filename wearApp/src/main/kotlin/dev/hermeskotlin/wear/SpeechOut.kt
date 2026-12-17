@@ -180,7 +180,6 @@ class SpeechOut(private val context: Context) {
         if (text.isEmpty()) return
         val last = UUID.randomUUID().toString()
         _speaking.value = true
-        engine.language = Locale.getDefault()
         engine.setAudioAttributes(watchSpeechAttributes())
         engine.setOnUtteranceProgressListener(
             object : UtteranceProgressListener() {
@@ -204,12 +203,15 @@ class SpeechOut(private val context: Context) {
                 }
             },
         )
-        // The engine takes at most getMaxSpeechInputLength() at a time; the rest of a long reply waits in its queue.
+        // Each sentence in a voice for its own language (an English reply isn't read by the watch's Chinese voice);
+        // the engine keeps the language each piece was queued with. It takes at most getMaxSpeechInputLength() at a
+        // time; the rest of a long reply waits in its queue.
         val most = TextToSpeech.getMaxSpeechInputLength().coerceAtMost(MAX_TTS_PIECE)
-        val pieces = text.chunked(most)
-        pieces.forEachIndexed { i, piece ->
+        val pieces = watchSpokenPieces(text, most)
+        pieces.forEachIndexed { i, (piece, language) ->
             val id = if (i == pieces.lastIndex) last else "reply-$i"
             val mode = if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+            runCatching { engine.language = watchSpeechLocale(language) { engine.isLanguageAvailable(it) } }
             if (engine.speak(piece, mode, null, id) == TextToSpeech.ERROR && id == last) _speaking.value = false
         }
     }

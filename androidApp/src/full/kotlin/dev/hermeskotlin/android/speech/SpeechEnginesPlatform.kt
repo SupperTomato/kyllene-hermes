@@ -3,7 +3,9 @@ package dev.hermeskotlin.android.speech
 import android.content.Context
 import android.net.ConnectivityManager
 import dev.hermeskotlin.core.voice.engines.AndroidSpeechRecognizerServices
+import dev.hermeskotlin.core.voice.engines.KokoroVoice
 import dev.hermeskotlin.core.voice.engines.OnDeviceSpeech
+import dev.hermeskotlin.core.voice.engines.phoneKokoroVoice
 import dev.hermeskotlin.core.voice.engines.SpeechRecognizerServices
 import dev.hermeskotlin.core.voice.engines.phoneSpeechModels
 import kotlinx.coroutines.CoroutineScope
@@ -25,6 +27,11 @@ val speechEnginesPlatformModule = module {
             scope = get<CoroutineScope>(),
             isMetered = { context.metered() },
         )
+    }
+    // Kokoro's offline voice pack, downloaded only when asked (Settings › Voice › Kokoro offline voice).
+    single<KokoroVoice> {
+        val context = androidContext()
+        phoneKokoroVoice(File(context.filesDir, "speech-models/kokoro-multi-lang-v1_1"), SherpaKokoroSynth(), get<CoroutineScope>()) { context.metered() }
     }
 }
 

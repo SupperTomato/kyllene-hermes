@@ -160,6 +160,8 @@ internal fun MediaCard(
     // The dock stands in for audio and video only once their row has left the readable viewport.
     val message = LocalMessageKey.current
     val row = remember { Any() }
+    // An audio clip's waveform and measured length (VoiceOutput3Waves.kt).
+    val wave = if (media.type == MediaType.Audio) rememberAudioWave(media, resolve, started = state.key != null) else null
 
     if (rows != null) DisposableEffect(rows, row) { onDispose { rows.forget(row) } }
     Column(
@@ -223,10 +225,13 @@ internal fun MediaCard(
                 if ((media.type == MediaType.Audio || inlineCard && shown?.mode == VideoMode.Inline) &&
                     state.key != null && state.phase != PlaybackPhase.Failed
                 ) {
-                    SeekBar(state, onSeek = { player.seekTo(media.key, it) })
+                    val peaks = wave?.peaks
+                    if (peaks != null) AudioWaveBar(peaks, state, wave.durationMs, onSeek = { player.seekTo(media.key, it) }) else SeekBar(state, onSeek = { player.seekTo(media.key, it) })
+                } else if (state.key == null) {
+                    wave?.peaks?.let { peaks -> AudioWaveBar(peaks, state, wave.durationMs, onSeek = null) }
                 }
                 Text(
-                    statusLine(media, state, canPlay, shown?.mode, failed = state.failure?.text()),
+                    statusWithLength(statusLine(media, state, canPlay, shown?.mode, failed = state.failure?.text()), state, wave),
                     style = Theme[typography][caption],
                     color = if (state.phase == PlaybackPhase.Failed) Theme[colors][danger] else Theme[colors][textTertiary],
                     maxLines = 2,

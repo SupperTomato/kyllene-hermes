@@ -233,6 +233,9 @@ interface ChatActions {
     fun resumeReading() {}
 
     fun dismissReadAloudError() {}
+
+    /** Read aloud's player for the chat's mini player (ReadAloudMiniPlayer.kt); null without one. */
+    val readAloudPlayer: dev.hermeskotlin.ui.voice.ReadAloudPlayback? get() = null
 }
 
 /**

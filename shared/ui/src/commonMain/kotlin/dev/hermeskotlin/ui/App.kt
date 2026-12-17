@@ -1158,6 +1158,7 @@ private fun Home(
     val chatFiles = rememberChatFilesPanels()
     val liveNotes = dev.hermeskotlin.ui.livenotes.rememberLiveNotesPanel()
     val chatTerminal = dev.hermeskotlin.ui.terminal.rememberTerminalPanel()
+    val recentAudio = dev.hermeskotlin.ui.voice.rememberRecentAudioPanel()
     ChatMenu(
         visible = menuOpen && openSessionId != null,
         anchor = menuAnchor.takeIf { isDesktop },
@@ -1180,11 +1181,13 @@ private fun Home(
             ChatFilesMenuActions(chatFiles, dismiss)
             dev.hermeskotlin.ui.livenotes.LiveNotesMenuAction(liveNotes, dismiss)
             dev.hermeskotlin.ui.terminal.ChatTerminalMenuAction(chatTerminal, openSessionId, dismiss)
+            dev.hermeskotlin.ui.voice.RecentAudioMenuAction(recentAudio, dismiss)
         },
         onFind = { findRequest = FindRequest(openSessionId) },
     )
     ChatFilesOverlays(chatFiles, route.target.gateway.gatewayUrl, route.target.profile, chatState, onOpenChat = app::openSession)
     dev.hermeskotlin.ui.livenotes.LiveNotesOverlay(liveNotes, route.target.gateway.gatewayUrl, route.target.profile)
+    dev.hermeskotlin.ui.voice.RecentAudioOverlay(recentAudio, route.target.gateway.gatewayUrl, route.target.profile) { id, title -> app.openSession(id, title) }
     StartOverDialog(startOver, onDismiss = { startOver = null }) { bot ->
         bots.startFresh(bot) { id -> app.openBotChat(bot, id) }
     }

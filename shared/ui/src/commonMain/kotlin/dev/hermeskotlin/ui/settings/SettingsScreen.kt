@@ -992,6 +992,7 @@ internal fun SettingsView(
                     InstantCommandsSettings(settings, onUpdate)
                     SpeechEnginesSettings(settings, onUpdate, gatewayUrl)
                     VoiceOutputSettings(settings, onUpdate)
+                    VoiceOutput3SettingsRows(settings, onUpdate, gatewayUrl)
                 }
 
                 if (isDesktop) Section(stringResource(Res.string.settings_section_desktop)) {
