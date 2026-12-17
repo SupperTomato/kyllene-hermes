@@ -7,17 +7,20 @@ import dev.hermeskotlin.core.chat.InputAnswers
 import dev.hermeskotlin.core.chat.InputRequest
 import dev.hermeskotlin.core.chat.SendOutcome
 import dev.hermeskotlin.core.chat.VoiceLiveTurn
+import dev.hermeskotlin.core.voice.LiveAnswer
 import dev.hermeskotlin.core.voice.LiveCall
 import dev.hermeskotlin.core.voice.LiveCommands
 import dev.hermeskotlin.core.voice.LiveEvent
 import dev.hermeskotlin.core.voice.LiveFragment
 import dev.hermeskotlin.core.voice.LiveHistoryMessage
+import dev.hermeskotlin.core.voice.LiveWireProtocol
 import dev.hermeskotlin.core.voice.VoiceAnswers
 import dev.hermeskotlin.core.voice.DeviceLock
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.job
 import dev.hermeskotlin.core.voice.commentaryChunks
 import dev.hermeskotlin.core.voice.delegationPrompt
+import dev.hermeskotlin.core.voice.encodeLiveEvent
 import dev.hermeskotlin.core.voice.isVoiceStopCommand
 import dev.hermeskotlin.core.voice.liveHistory
 import dev.hermeskotlin.core.voice.parseLiveEvent
@@ -36,6 +39,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.concurrent.Volatile
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.getString
 
@@ -90,6 +94,14 @@ internal class LiveConversation(
     private val heldBack = mutableSetOf<String>()
     /** The voice was told how to ask for Hermes. */
     private var steered = false
+    /** The dialect the call's events speak, named by the gateway's answer to the offer ([answered]). */
+    @Volatile private var wire = LiveWireProtocol.Live
+
+    /** Takes the gateway's [answer] to the offer: its events' dialect is kept for what's sent; the SDP is returned. */
+    fun answered(answer: LiveAnswer): String {
+        wire = answer.protocol
+        return answer.sdp
+    }
 
     /** The chat so far, for the voice to open with. */
     fun history(): List<LiveHistoryMessage> = liveHistory(
@@ -257,14 +269,14 @@ internal class LiveConversation(
             reader.cancel()
             taking?.cancel()
             delegation?.cancel()
-            call.send(LiveCommands.close())
+            send(LiveCommands.close())
             call.close()
         }
     }
 
     fun setMuted(muted: Boolean) {
         call.setMuted(muted)
-        call.send(LiveCommands.mute(nextId(if (muted) "mute" else "unmute"), muted))
+        send(LiveCommands.mute(nextId(if (muted) "mute" else "unmute"), muted))
     }
 
     /** Shows [fragment] as captions: the speaker's words so far, or theirs anew once the other one spoke. */
@@ -531,8 +543,9 @@ internal class LiveConversation(
         return chunks.isNotEmpty()
     }
 
+    /** Sends [event] in the dialect the call speaks: a long append can go out as several frames. */
     private fun send(event: String) {
-        call.send(event)
+        for (frame in encodeLiveEvent(wire, event)) call.send(frame)
     }
 
     private fun nextId(prefix: String) = "${prefix}_${++eventSeq}"

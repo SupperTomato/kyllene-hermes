@@ -49,7 +49,9 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import dev.hermeskotlin.ui.JvmOnly
@@ -132,7 +134,7 @@ class LiveConversationTest {
             val sent = Json.parseToJsonElement(event).jsonObject
             this.sent.update { it + sent }
             // The voice asks what Hermes asks: its words come back as the call's transcript.
-            val content = sent["content"]?.jsonPrimitive?.contentOrNull.orEmpty()
+            val content = (sent["content"] as? JsonPrimitive)?.contentOrNull.orEmpty()
             if (content.startsWith("Hermes needs an answer")) {
                 val at = spokenAt?.let { ""","start_ms":$it,"end_ms":${it + 900}""" }.orEmpty()
                 val asked = asks ?: if ("approval" in content) "Should I go ahead, yes or no?" else "Which one would you like?"
@@ -172,7 +174,7 @@ class LiveConversationTest {
         override suspend fun play(audio: SpokenAudio) = Unit
     }
 
-    private fun http(mode: String, offers: MutableList<String>, testDispatcher: CoroutineDispatcher? = null) = createHttpClient(
+    private fun http(mode: String, offers: MutableList<String>, testDispatcher: CoroutineDispatcher? = null, protocol: String? = null) = createHttpClient(
         MockEngine(MockEngineConfig().apply {
             testDispatcher?.let { dispatcher = it }
             addHandler { request ->
@@ -181,7 +183,8 @@ class LiveConversationTest {
                     "/api/audio/voice-live/status" -> respond("""{"ok":true,"mode":"$mode","available":true,"reason":null,"model":"gpt-live-1","voice":"marin"}""", HttpStatusCode.OK, json)
                     "/api/audio/voice-live/session" -> {
                         offers += request.body.toByteArray().decodeToString()
-                        respond("""{"ok":true,"session":{"id":"live-1"},"transport":{"type":"webrtc","sdp":"v=0 answer\r\n"}}""", HttpStatusCode.OK, json)
+                        val named = protocol?.let { """"protocol":"$it",""" }.orEmpty()
+                        respond("""{"ok":true,$named"session":{"id":"live-1"},"transport":{"type":"webrtc","sdp":"v=0 answer\r\n"}}""", HttpStatusCode.OK, json)
                     }
                     else -> respond("""{"ok":true}""", HttpStatusCode.OK, json)
                 }
@@ -319,6 +322,54 @@ class LiveConversationTest {
 
         voice.stopChat()
         voice.chat.first { it.phase == VoicePhase.Off }
+        assertTrue(call.closed)
+    }
+
+    /**
+     * A gateway that runs the call on a ChatGPT sign-in names the frameless dialect: the call's own events are read,
+     * and what goes back to the voice is translated, since that call refuses every `session.*.append`.
+     */
+    @Test
+    fun aFramelessCallIsReadAndAnsweredInItsOwnDialect() = runTest {
+        val client = http("gpt-live", mutableListOf(), protocol = "frameless_bidi")
+        val socket = Socket()
+        val connection = GatewayConnection(AuthApi(client, PersistentCookiesStorage(InMemoryKeyValueStore())), { _, _ -> socket }, backgroundScope)
+        connection.start(gateway)
+        connection.state.first { it is ConnectionState.Connected }
+        val session = ChatSession(gateway, null, null, connection, SessionsApi(client), backgroundScope)
+        session.start()
+        val call = FakeCall()
+        val voice = VoiceController(AudioApi(client), NoRecorder, Silent, backgroundScope, backgroundScope) { call }
+
+        voice.startChat(session, gateway, "work")
+        voice.chat.first { it.live && it.phase == VoicePhase.Listening }
+        assertEquals("v=0 answer\r\n", call.answer)
+
+        call.receive("""{"type":"session.started","session":{"id":"rtc_1"}}""")
+        call.receive("""{"type":"input_transcript.added","start_ms":0,"end_ms":900,"item":{"id":"i1","text":"What's the weather","type":"input_transcript"}}""")
+        call.receive("""{"type":"input_transcript.added","start_ms":900,"end_ms":1500,"item":{"id":"i2","text":" in Chicago?","type":"input_transcript"}}""")
+        call.receive(
+            """{"type":"delegation.created","item":{"id":"item_d1","type":"delegation","target":"client","handoff_id":"h1","content":[{"type":"input_text","text":"weather in Chicago"}]}}""",
+        )
+
+        val submit = socket.submits.first { it.isNotEmpty() }.single()["params"]!!.jsonObject
+        assertEquals("What's the weather in Chicago?", submit["text"]!!.jsonPrimitive.content)
+        assertEquals("voice-live", submit["surface"]!!.jsonPrimitive.content)
+
+        socket.event("message.start")
+        socket.event("message.delta", """{"text":"It's **sunny** and 34 degrees. "}""")
+        fun JsonObject.type() = this["type"]?.jsonPrimitive?.contentOrNull
+        val spoken = call.sent.first { sent -> sent.any { it.type() == "delegation.context.append" && it["channel"]?.jsonPrimitive?.contentOrNull == "speakable" } }
+            .first { it.type() == "delegation.context.append" && it["channel"]?.jsonPrimitive?.contentOrNull == "speakable" }
+        assertEquals("item_d1", spoken["delegation_item_id"]!!.jsonPrimitive.content)
+        assertEquals("It's sunny and 34 degrees.", spoken["content"]!!.jsonArray.single().jsonObject["text"]!!.jsonPrimitive.content)
+
+        voice.stopChat()
+        voice.chat.first { it.phase == VoicePhase.Off }
+        // Nothing the frameless call refuses went out, the hang-up included.
+        val accepted = setOf("session.context.append", "delegation.context.append", "input_audio.pause", "input_audio.resume", "session.close")
+        assertEquals(emptyList(), call.sent.value.mapNotNull { it.type() }.filterNot { it in accepted })
+        assertTrue(call.sent.value.any { it.type() == "session.close" })
         assertTrue(call.closed)
     }
 
