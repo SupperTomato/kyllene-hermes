@@ -4053,11 +4053,14 @@ internal fun AssistantReply(
         if (ordered == null && text.isNotBlank()) {
             // Not while it streams: the text and its blocks are still changing under the selection.
             CommentableSelection(source.takeUnless { message.streaming }, selection) {
-                MarkdownText(
-                    remember(text) { linkFileUris(text) },
-                    modifier = if (isDesktop) growth.paragraph.pointerHoverIcon(PointerIcon.Text) else growth.paragraph,
-                    streaming = message.streaming,
-                )
+                // Streamed text flows in at the user's pace, when they chose one (Markdown3Reveal.kt).
+                Markdown3Revealed(text, message.streaming, message.key) { shown, revealing ->
+                    MarkdownText(
+                        remember(shown) { linkFileUris(shown) },
+                        modifier = if (isDesktop) growth.paragraph.pointerHoverIcon(PointerIcon.Text) else growth.paragraph,
+                        streaming = message.streaming || revealing,
+                    )
+                }
             }
         }
         if (!message.streaming) PhoneActionTilesRow(message.text, tilesOn)
