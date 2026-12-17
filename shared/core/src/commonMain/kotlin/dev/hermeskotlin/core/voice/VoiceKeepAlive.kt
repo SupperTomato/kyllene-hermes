@@ -44,6 +44,9 @@ interface VoiceKeepAlive {
      */
     fun controls(onMute: (Boolean) -> Unit, onOpen: () -> Unit) {}
 
+    /** Whether a notification shows the call ([show]): only then is its notice worded as the chat goes. */
+    val showsNotices: Boolean get() = false
+
     /** What the call's ongoing notification says now; called as the chat changes, at most every couple of seconds. */
     fun show(notice: VoiceCallNotice) {}
 }

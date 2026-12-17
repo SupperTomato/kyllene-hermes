@@ -441,9 +441,12 @@ class VoiceController(
         // The call's notification says how the chat is going, and its Mute and tap work it (VoiceCallNotice).
         if (held && keepAlive != null) {
             keepAlive.controls(onMute = { on -> if (_chat.value.muted != on) toggleMute() }, onOpen = { VoiceCallTaps.tap() })
-            val startedAt = Clock.System.now().toEpochMilliseconds()
-            val notices = scope.launch { showVoiceCallNotices(chat, session.state, keepAlive, startedAt) }
-            job.invokeOnCompletion { notices.cancel() }
+            // Worded only where a notification shows it (Android's call service), not for every keep-alive.
+            if (keepAlive.showsNotices) {
+                val startedAt = Clock.System.now().toEpochMilliseconds()
+                val notices = scope.launch { showVoiceCallNotices(chat, session.state, keepAlive, startedAt) }
+                job.invokeOnCompletion { notices.cancel() }
+            }
         }
         // After the hold, so a chat that can't start (its screen closing) still lets it go.
         job.invokeOnCompletion {

@@ -181,6 +181,8 @@ class VoiceCallKeeper(
         this.onOpen = onOpen
     }
 
+    override val showsNotices: Boolean get() = true
+
     override fun show(notice: VoiceCallNotice) {
         this.notice = notice
         if (foreground && wanted) notifications()?.updateVoiceCall(notification())
