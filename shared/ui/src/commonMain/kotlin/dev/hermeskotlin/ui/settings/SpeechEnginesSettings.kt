@@ -35,6 +35,7 @@ import dev.hermeskotlin.core.voice.engines.SpeechModelCatalogue
 import dev.hermeskotlin.core.voice.engines.SpeechModelProblem
 import dev.hermeskotlin.core.voice.engines.SpeechModelSpec
 import dev.hermeskotlin.core.voice.engines.SpeechModelState
+import dev.hermeskotlin.core.voice.engines.SpeechRecognizerServices
 import dev.hermeskotlin.core.voice.engines.WyomingAddress
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
@@ -52,6 +53,7 @@ import org.koin.mp.KoinPlatform
 /** The app objects the speech engine rows work with; any may be missing (no Koin in a screenshot test, the desktop). */
 private class SpeechEngineObjects(
     val engines: SpeechEngines?,
+    val recognizers: SpeechRecognizerServices?,
 )
 
 @Composable
@@ -60,12 +62,13 @@ private fun rememberSpeechEngineObjects(): SpeechEngineObjects = remember {
     fun <T> safe(get: () -> T?): T? = runCatching(get).getOrNull()
     SpeechEngineObjects(
         engines = safe { koin?.getOrNull<SpeechEngines>() },
+        recognizers = safe { koin?.getOrNull<SpeechRecognizerServices>() },
     )
 }
 
 /**
  * Settings › Voice: which engines write recordings down and voice replies (the gateway's, self-hosted Wyoming
- * servers, a speech model on the phone).
+ * servers, a speech model on the phone), and which of the phone's recognizers dictation uses.
  * Starts with a divider, after the rows above it.
  */
 @Composable
@@ -78,6 +81,11 @@ internal fun SpeechEnginesSettings(settings: AppSettings, onUpdate: ((AppSetting
     SpeechInputRows(settings, onUpdate, gateway, onDevice)
     Divider()
     SpeechOutputRows(settings, onUpdate, gateway)
+    val recognizers = objects.recognizers
+    if (recognizers != null && !isDesktop) {
+        Divider()
+        SpeechRecognizerRows(settings, onUpdate, recognizers)
+    }
 }
 
 @Composable

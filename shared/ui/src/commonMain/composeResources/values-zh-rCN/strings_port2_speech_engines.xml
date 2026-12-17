@@ -38,4 +38,18 @@
     <string name="speng_download_metered">你正在使用移动数据。</string>
     <string name="speng_delete_title">删除 %1$s？</string>
     <string name="speng_delete_message">它的 %1$s 将从本机移除。之后可以再次下载。</string>
+    <string name="speng_recognizer_title">语音识别器</string>
+    <string name="speng_recognizer_detail">由手机上的哪个识别器转写听写。一个无法启动时由下一个接手。</string>
+    <string name="speng_recognizer_default">设备默认</string>
+    <string name="speng_recognizer_on_device">Android 设备端</string>
+    <string name="speng_offline_title">识别保留在手机上</string>
+    <string name="speng_offline_detail">请求识别器离线工作，让音频留在手机上。设备端识别器会这样做；其他识别器不一定。</string>
+    <string name="speng_pack_title">离线语言包</string>
+    <string name="speng_pack_installed">%1$s 已安装，可用于设备端识别。</string>
+    <string name="speng_pack_downloadable">%1$s 尚未安装，暂不能用于设备端识别。</string>
+    <string name="speng_pack_downloading">%1$s 正在下载。</string>
+    <string name="speng_pack_unsupported">设备端识别器不支持 %1$s。</string>
+    <string name="speng_pack_unknown">本机无法告知（需要 Android 13 或更高版本）。</string>
+    <string name="speng_pack_download">下载语言包</string>
+    <string name="speng_pack_asked">已请求手机下载。它可能会先询问你。</string>
 </resources>

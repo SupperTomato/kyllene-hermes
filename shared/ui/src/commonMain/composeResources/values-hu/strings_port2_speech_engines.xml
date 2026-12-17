@@ -38,4 +38,18 @@
     <string name="speng_download_metered">Mobiladatot használsz.</string>
     <string name="speng_delete_title">Törlöd: %1$s?</string>
     <string name="speng_delete_message">A hozzá tartozó %1$s törlődik a telefonról. Később újra letöltheted.</string>
+    <string name="speng_recognizer_title">Beszédfelismerő</string>
+    <string name="speng_recognizer_detail">A telefon melyik beszédfelismerője írja le a diktálást. Ha az egyik nem tud elindulni, a következő veszi át.</string>
+    <string name="speng_recognizer_default">Eszköz alapértelmezése</string>
+    <string name="speng_recognizer_on_device">Android, az eszközön</string>
+    <string name="speng_offline_title">A felismerés maradjon a telefonon</string>
+    <string name="speng_offline_detail">Megkéri a felismerőt, hogy offline dolgozzon, így a hang a telefonon marad. Az eszközön futó felismerő ezt teszi; a többi talán nem.</string>
+    <string name="speng_pack_title">Offline nyelvi csomag</string>
+    <string name="speng_pack_installed">%1$s telepítve van az eszközön futó felismeréshez.</string>
+    <string name="speng_pack_downloadable">%1$s még nincs telepítve az eszközön futó felismeréshez.</string>
+    <string name="speng_pack_downloading">%1$s letöltése folyamatban.</string>
+    <string name="speng_pack_unsupported">Az eszközön futó felismerő nem ismeri ezt: %1$s.</string>
+    <string name="speng_pack_unknown">Ez a telefon nem árulja el (Android 13 vagy újabb kell hozzá).</string>
+    <string name="speng_pack_download">Nyelvi csomag letöltése</string>
+    <string name="speng_pack_asked">A telefon megkapta a kérést a letöltésre. Lehet, hogy előbb rákérdez.</string>
 </resources>

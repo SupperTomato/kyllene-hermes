@@ -38,4 +38,18 @@
     <string name="speng_download_metered">Du nutzt mobile Daten.</string>
     <string name="speng_delete_title">%1$s löschen?</string>
     <string name="speng_delete_message">Seine %1$s werden von diesem Telefon entfernt. Du kannst es später erneut laden.</string>
+    <string name="speng_recognizer_title">Spracherkennung</string>
+    <string name="speng_recognizer_detail">Welche Spracherkennung des Telefons das Diktat aufschreibt. Kann eine nicht starten, übernimmt die nächste.</string>
+    <string name="speng_recognizer_default">Gerätestandard</string>
+    <string name="speng_recognizer_on_device">Android auf dem Gerät</string>
+    <string name="speng_offline_title">Erkennung auf dem Telefon halten</string>
+    <string name="speng_offline_detail">Bittet die Spracherkennung, offline zu arbeiten, damit der Ton auf dem Telefon bleibt. Die Erkennung auf dem Gerät tut das; andere vielleicht nicht.</string>
+    <string name="speng_pack_title">Offline-Sprachpaket</string>
+    <string name="speng_pack_installed">%1$s ist für die Erkennung auf dem Gerät installiert.</string>
+    <string name="speng_pack_downloadable">%1$s ist für die Erkennung auf dem Gerät noch nicht installiert.</string>
+    <string name="speng_pack_downloading">%1$s wird geladen.</string>
+    <string name="speng_pack_unsupported">Die Erkennung auf dem Gerät hat %1$s nicht.</string>
+    <string name="speng_pack_unknown">Dieses Telefon sagt es nicht (dafür braucht es Android 13 oder neuer).</string>
+    <string name="speng_pack_download">Sprachpaket laden</string>
+    <string name="speng_pack_asked">Das Telefon wurde gebeten, es zu laden. Es fragt dich vielleicht zuerst.</string>
 </resources>

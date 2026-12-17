@@ -38,4 +38,18 @@
     <string name="speng_download_metered">You’re on mobile data.</string>
     <string name="speng_delete_title">Delete %1$s?</string>
     <string name="speng_delete_message">Its %1$s are removed from this phone. You can download it again later.</string>
+    <string name="speng_recognizer_title">Speech recognizer</string>
+    <string name="speng_recognizer_detail">Which of the phone’s recognizers writes dictation down. One that can’t start hands over to the next.</string>
+    <string name="speng_recognizer_default">Device default</string>
+    <string name="speng_recognizer_on_device">Android on-device</string>
+    <string name="speng_offline_title">Keep recognition on the phone</string>
+    <string name="speng_offline_detail">Asks the recognizer to work offline, so the audio stays on the phone. The on-device recognizer does; others may not.</string>
+    <string name="speng_pack_title">Offline language pack</string>
+    <string name="speng_pack_installed">%1$s is installed for on-device recognition.</string>
+    <string name="speng_pack_downloadable">%1$s isn’t installed for on-device recognition yet.</string>
+    <string name="speng_pack_downloading">%1$s is downloading.</string>
+    <string name="speng_pack_unsupported">The on-device recognizer doesn’t have %1$s.</string>
+    <string name="speng_pack_unknown">This phone doesn’t say (it takes Android 13 or later).</string>
+    <string name="speng_pack_download">Download language pack</string>
+    <string name="speng_pack_asked">Asked the phone to download it. It may ask you first.</string>
 </resources>

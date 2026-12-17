@@ -11,6 +11,8 @@ import android.speech.RecognitionListener
 import android.speech.RecognitionService
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import dev.hermeskotlin.core.voice.engines.ON_DEVICE_RECOGNIZER
+import dev.hermeskotlin.core.voice.engines.SpeechRecognizerChoice
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -22,8 +24,13 @@ import kotlin.coroutines.resumeWithException
  * where Android has it, then the installed recognition services, Google's app first — and the next one
  * takes over when one can't start (its language pack is missing, say). Never Herald's own: as the
  * digital assistant it becomes the system's default recognizer, and that one only turns requests away.
+ *
+ * [choice] is what Settings › Voice picked: a recognizer to try first, and whether to ask for offline recognition.
  */
-class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
+class AndroidDeviceDictation(
+    private val context: Context,
+    private val choice: () -> SpeechRecognizerChoice = { SpeechRecognizerChoice() },
+) : DeviceDictation {
 
     private val main = Handler(Looper.getMainLooper())
 
@@ -39,11 +46,13 @@ class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
         // The music or video that was playing pauses here, and picks itself back up once the recognizer is done.
         val focus = MicAudioFocus.take(context)
         try {
-            val recognizers = buildList<() -> SpeechRecognizer> {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) {
-                    add { SpeechRecognizer.createOnDeviceSpeechRecognizer(context) }
+            val picked = choice()
+            val recognizers = recognizerOrder(picked.service, onDevice(), services().map { it.flattenToString() }).map { id ->
+                if (id == ON_DEVICE_RECOGNIZER) {
+                    { SpeechRecognizer.createOnDeviceSpeechRecognizer(context) }
+                } else {
+                    { SpeechRecognizer.createSpeechRecognizer(context, ComponentName.unflattenFromString(id)) }
                 }
-                services().forEach { component -> add { SpeechRecognizer.createSpeechRecognizer(context, component) } }
             }
             for (create in recognizers) {
                 // Stopped before anything was heard.
@@ -54,7 +63,7 @@ class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
                     continue
                 }
                 try {
-                    return@withContext listenWith(recognizer, language, onPartial, onLevel)
+                    return@withContext listenWith(recognizer, language, picked.offline, onPartial, onLevel)
                 } catch (_: CantStart) {
                     // Nothing was heard yet: the next recognizer may manage.
                 }
@@ -72,7 +81,7 @@ class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
         main.post { if (active === recognizer) recognizer.stopListening() }
     }
 
-    private suspend fun listenWith(recognizer: SpeechRecognizer, language: String?, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String =
+    private suspend fun listenWith(recognizer: SpeechRecognizer, language: String?, offline: Boolean, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String =
         try {
             active = recognizer
             suspendCancellableCoroutine { continuation ->
@@ -120,7 +129,7 @@ class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
                     }
                 })
                 try {
-                    recognizer.startListening(recognizerIntent(context.packageName, language))
+                    recognizer.startListening(recognizerIntent(context.packageName, language, offline))
                 } catch (_: RuntimeException) {
                     continuation.resumeWithException(CantStart())
                 }
@@ -183,9 +192,25 @@ class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
  * With a [language] it listens for that one; without, a recognizer takes the phone's own language. A recognizer
  * that doesn't have [language] (an on-device pack not downloaded, say) can't start, and the next one is tried.
  */
-internal fun recognizerIntent(callingPackage: String, language: String?): Intent =
+internal fun recognizerIntent(callingPackage: String, language: String?, offline: Boolean = false): Intent =
     Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
         .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
         .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
         .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, callingPackage)
         .apply { if (!language.isNullOrBlank()) putExtra(RecognizerIntent.EXTRA_LANGUAGE, language) }
+        // Asked, not promised: a recognizer may still use the network; only the on-device one is sure to stay here.
+        .apply { if (offline) putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true) }
+
+/**
+ * The recognizers to try, by id ([ON_DEVICE_RECOGNIZER] or a service's flattened component), in order: the device's own
+ * order (the on-device one where [onDevice], then [services]), with the one [picked] in Settings first. A pick that
+ * isn't on the phone any more leaves the device's order as it is.
+ */
+internal fun recognizerOrder(picked: String, onDevice: Boolean, services: List<String>): List<String> {
+    val order = buildList {
+        if (onDevice) add(ON_DEVICE_RECOGNIZER)
+        addAll(services)
+    }
+    if (picked.isBlank() || picked !in order) return order
+    return listOf(picked) + (order - picked)
+}

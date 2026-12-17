@@ -454,6 +454,15 @@ data class AppSettings(
     /** Android: which downloaded speech model writes recordings down with [SpeechInputSource.OnDevice]. */
     @PhoneOnly
     val onDeviceSpeechModel: String = "whisper-tiny-int8",
+    /**
+     * Android: the speech recognition service the phone's recognizer is: blank, the device's default order; `on-device`,
+     * Android's on-device recognizer; otherwise a service's flattened component name.
+     */
+    @PhoneOnly
+    val speechRecognizerService: String = "",
+    /** Android: the phone's recognizer is asked to keep the audio on the phone (offline recognition). Off by default. */
+    @PhoneOnly
+    val speechRecognizerOffline: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

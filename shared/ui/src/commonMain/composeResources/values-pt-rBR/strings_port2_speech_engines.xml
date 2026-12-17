@@ -38,4 +38,18 @@
     <string name="speng_download_metered">Você está usando dados móveis.</string>
     <string name="speng_delete_title">Excluir %1$s?</string>
     <string name="speng_delete_message">Os %1$s dele são removidos deste celular. Você pode baixá-lo de novo depois.</string>
+    <string name="speng_recognizer_title">Reconhecedor de fala</string>
+    <string name="speng_recognizer_detail">Qual reconhecedor do celular transcreve o ditado. Se um não consegue começar, o próximo assume.</string>
+    <string name="speng_recognizer_default">Padrão do dispositivo</string>
+    <string name="speng_recognizer_on_device">Android no dispositivo</string>
+    <string name="speng_offline_title">Manter o reconhecimento no celular</string>
+    <string name="speng_offline_detail">Pede ao reconhecedor para funcionar offline, para o áudio ficar no celular. O reconhecedor do dispositivo faz isso; outros talvez não.</string>
+    <string name="speng_pack_title">Pacote de idioma offline</string>
+    <string name="speng_pack_installed">%1$s está instalado para o reconhecimento no dispositivo.</string>
+    <string name="speng_pack_downloadable">%1$s ainda não está instalado para o reconhecimento no dispositivo.</string>
+    <string name="speng_pack_downloading">%1$s está sendo baixado.</string>
+    <string name="speng_pack_unsupported">O reconhecedor do dispositivo não tem %1$s.</string>
+    <string name="speng_pack_unknown">Este celular não informa (precisa do Android 13 ou mais recente).</string>
+    <string name="speng_pack_download">Baixar pacote de idioma</string>
+    <string name="speng_pack_asked">O celular recebeu o pedido para baixar. Ele pode perguntar antes.</string>
 </resources>

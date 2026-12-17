@@ -62,7 +62,11 @@ actual val platformModule: Module = module {
     single<SpeechPlayer> { AndroidSpeechPlayer(androidContext(), get()) }
     single<ReadAloudVoices> { FileReadAloudVoices(File(androidContext().cacheDir, "read-aloud")) }
     // One per screen, like the recorder: the chat and the assistant panel each stop only their own.
-    factory<DeviceDictation> { AndroidDeviceDictation(androidContext()) }
+    factory<DeviceDictation> {
+        // The recognizer Settings › Voice picked (SpeechRecognizerServices.kt).
+        val settings = getOrNull<dev.hermeskotlin.core.settings.SettingsStore>()
+        AndroidDeviceDictation(androidContext()) { dev.hermeskotlin.core.voice.engines.SpeechRecognizerChoice.of(settings?.settings?.value ?: dev.hermeskotlin.core.settings.AppSettings()) }
+    }
     single { LiveCalls { AndroidLiveCall(androidContext()) } }
     single {
         val keyguard = androidContext().getSystemService(KeyguardManager::class.java)
