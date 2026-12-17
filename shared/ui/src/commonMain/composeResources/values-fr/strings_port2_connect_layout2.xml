@@ -6,4 +6,23 @@
     <string name="port2_connect_token_help">Le HERMES_DASHBOARD_SESSION_TOKEN de la passerelle, comme l’utilise la connexion par jeton de Hermes Desktop. Il est chiffré sur cet appareil.</string>
     <string name="port2_connect_token_sign_in">Se connecter avec le jeton</string>
     <string name="port2_connect_token_detail">Collez le jeton de session de %1$s pour vous connecter.</string>
+    <string name="port2_sources_all">Tous</string>
+    <string name="port2_sources_app">App</string>
+    <string name="port2_sources_terminal">Terminal</string>
+    <string name="port2_sources_machine">Planifiés</string>
+    <string name="port2_folders_done">Terminés</string>
+    <string name="port2_folders_in_progress">En cours</string>
+    <string name="port2_folders_mark_done">Marquer comme terminé</string>
+    <string name="port2_folders_mark_not_done">Marquer comme non terminé</string>
+    <string name="port2_folders_move">Déplacer dans un dossier…</string>
+    <string name="port2_folders_current">%1$s (ici maintenant)</string>
+    <string name="port2_folders_none">Aucun dossier</string>
+    <string name="port2_folders_new">Nouveau dossier</string>
+    <string name="port2_folders_new_placeholder">Nom, p. ex. Travail</string>
+    <string name="port2_folders_options">Dossier « %1$s »</string>
+    <string name="port2_folders_delete_detail">Les dossiers sont gardés sur cet appareil. En supprimer un laisse ses discussions en place, sans dossier.</string>
+    <string name="port2_folders_delete">Supprimer le dossier</string>
+    <string name="port2_folders_rename">Renommer</string>
+    <string name="port2_folders_name">Nom</string>
+    <string name="port2_folders_none_match">Aucune discussion ici ne correspond aux filtres choisis.</string>
 </resources>

@@ -6,4 +6,23 @@
     <string name="port2_connect_token_help">网关的 HERMES_DASHBOARD_SESSION_TOKEN，与 Hermes Desktop 的令牌连接所用相同。它在本设备上加密保存。</string>
     <string name="port2_connect_token_sign_in">使用令牌登录</string>
     <string name="port2_connect_token_detail">粘贴 %1$s 的会话令牌以登录。</string>
+    <string name="port2_sources_all">全部</string>
+    <string name="port2_sources_app">应用</string>
+    <string name="port2_sources_terminal">终端</string>
+    <string name="port2_sources_machine">定时</string>
+    <string name="port2_folders_done">已完成</string>
+    <string name="port2_folders_in_progress">进行中</string>
+    <string name="port2_folders_mark_done">标记为已完成</string>
+    <string name="port2_folders_mark_not_done">标记为未完成</string>
+    <string name="port2_folders_move">移到文件夹…</string>
+    <string name="port2_folders_current">%1$s（当前所在）</string>
+    <string name="port2_folders_none">不放入文件夹</string>
+    <string name="port2_folders_new">新建文件夹</string>
+    <string name="port2_folders_new_placeholder">文件夹名称，例如 工作</string>
+    <string name="port2_folders_options">文件夹“%1$s”</string>
+    <string name="port2_folders_delete_detail">文件夹保存在本设备上。删除文件夹不会删除其中的聊天，它们只是不再属于任何文件夹。</string>
+    <string name="port2_folders_delete">删除文件夹</string>
+    <string name="port2_folders_rename">重命名</string>
+    <string name="port2_folders_name">名称</string>
+    <string name="port2_folders_none_match">这里没有符合所选筛选条件的聊天。</string>
 </resources>

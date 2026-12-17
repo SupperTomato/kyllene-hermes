@@ -6,4 +6,23 @@
     <string name="port2_connect_token_help">The gateway’s HERMES_DASHBOARD_SESSION_TOKEN, as Hermes Desktop’s token connection uses it. It is kept encrypted on this device.</string>
     <string name="port2_connect_token_sign_in">Sign in with the token</string>
     <string name="port2_connect_token_detail">Paste the session token of %1$s to sign in.</string>
+    <string name="port2_sources_all">All</string>
+    <string name="port2_sources_app">App</string>
+    <string name="port2_sources_terminal">Terminal</string>
+    <string name="port2_sources_machine">Scheduled</string>
+    <string name="port2_folders_done">Done</string>
+    <string name="port2_folders_in_progress">In progress</string>
+    <string name="port2_folders_mark_done">Mark done</string>
+    <string name="port2_folders_mark_not_done">Mark not done</string>
+    <string name="port2_folders_move">Move to folder…</string>
+    <string name="port2_folders_current">%1$s (here now)</string>
+    <string name="port2_folders_none">No folder</string>
+    <string name="port2_folders_new">New folder</string>
+    <string name="port2_folders_new_placeholder">Folder name, e.g. Work</string>
+    <string name="port2_folders_options">Folder “%1$s”</string>
+    <string name="port2_folders_delete_detail">Folders are kept on this device. Deleting one leaves its chats where they are, in no folder.</string>
+    <string name="port2_folders_delete">Delete folder</string>
+    <string name="port2_folders_rename">Rename</string>
+    <string name="port2_folders_name">Name</string>
+    <string name="port2_folders_none_match">No chats here match the chips picked.</string>
 </resources>

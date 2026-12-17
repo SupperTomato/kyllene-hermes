@@ -305,6 +305,9 @@ class SessionsViewModel(
 
     private var gateway: SavedGateway? = null
 
+    /** The address of the gateway whose chats are listed, for the chat list's folders (ChatListLens.kt). */
+    val listedGatewayUrl: String? get() = gateway?.url
+
     /** The profile whose sessions are listed; null is the gateway's launch profile. */
     private var profile: String? = null
     private var loadJob: Job? = null

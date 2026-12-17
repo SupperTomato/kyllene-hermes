@@ -6,4 +6,23 @@
     <string name="port2_connect_token_help">Das HERMES_DASHBOARD_SESSION_TOKEN des Gateways, wie es die Token-Verbindung von Hermes Desktop nutzt. Es wird verschlüsselt auf diesem Gerät gespeichert.</string>
     <string name="port2_connect_token_sign_in">Mit dem Token anmelden</string>
     <string name="port2_connect_token_detail">Füge das Sitzungstoken von %1$s ein, um dich anzumelden.</string>
+    <string name="port2_sources_all">Alle</string>
+    <string name="port2_sources_app">App</string>
+    <string name="port2_sources_terminal">Terminal</string>
+    <string name="port2_sources_machine">Geplant</string>
+    <string name="port2_folders_done">Erledigt</string>
+    <string name="port2_folders_in_progress">In Arbeit</string>
+    <string name="port2_folders_mark_done">Als erledigt markieren</string>
+    <string name="port2_folders_mark_not_done">Als nicht erledigt markieren</string>
+    <string name="port2_folders_move">In Ordner verschieben…</string>
+    <string name="port2_folders_current">%1$s (jetzt hier)</string>
+    <string name="port2_folders_none">Kein Ordner</string>
+    <string name="port2_folders_new">Neuer Ordner</string>
+    <string name="port2_folders_new_placeholder">Ordnername, z. B. Arbeit</string>
+    <string name="port2_folders_options">Ordner „%1$s“</string>
+    <string name="port2_folders_delete_detail">Ordner werden auf diesem Gerät gespeichert. Wird einer gelöscht, bleiben seine Chats, nur ohne Ordner.</string>
+    <string name="port2_folders_delete">Ordner löschen</string>
+    <string name="port2_folders_rename">Umbenennen</string>
+    <string name="port2_folders_name">Name</string>
+    <string name="port2_folders_none_match">Keine Chats hier passen zu den gewählten Filtern.</string>
 </resources>

@@ -6,4 +6,23 @@
     <string name="port2_connect_token_help">O HERMES_DASHBOARD_SESSION_TOKEN do gateway, como a conexão por token do Hermes Desktop o usa. Fica guardado criptografado neste aparelho.</string>
     <string name="port2_connect_token_sign_in">Entrar com o token</string>
     <string name="port2_connect_token_detail">Cole o token de sessão de %1$s para entrar.</string>
+    <string name="port2_sources_all">Todos</string>
+    <string name="port2_sources_app">App</string>
+    <string name="port2_sources_terminal">Terminal</string>
+    <string name="port2_sources_machine">Agendados</string>
+    <string name="port2_folders_done">Concluídos</string>
+    <string name="port2_folders_in_progress">Em andamento</string>
+    <string name="port2_folders_mark_done">Marcar como concluído</string>
+    <string name="port2_folders_mark_not_done">Marcar como não concluído</string>
+    <string name="port2_folders_move">Mover para pasta…</string>
+    <string name="port2_folders_current">%1$s (aqui agora)</string>
+    <string name="port2_folders_none">Sem pasta</string>
+    <string name="port2_folders_new">Nova pasta</string>
+    <string name="port2_folders_new_placeholder">Nome, p. ex. Trabalho</string>
+    <string name="port2_folders_options">Pasta “%1$s”</string>
+    <string name="port2_folders_delete_detail">As pastas ficam neste aparelho. Excluir uma deixa as conversas onde estão, sem pasta.</string>
+    <string name="port2_folders_delete">Excluir pasta</string>
+    <string name="port2_folders_rename">Renomear</string>
+    <string name="port2_folders_name">Nome</string>
+    <string name="port2_folders_none_match">Nenhuma conversa aqui corresponde aos filtros escolhidos.</string>
 </resources>

@@ -6,4 +6,23 @@
     <string name="port2_connect_token_help">Az átjáró HERMES_DASHBOARD_SESSION_TOKEN értéke, ahogy a Hermes Desktop token-kapcsolata használja. Titkosítva tárolódik ezen az eszközön.</string>
     <string name="port2_connect_token_sign_in">Bejelentkezés a tokennel</string>
     <string name="port2_connect_token_detail">Illeszd be a(z) %1$s munkamenet-tokenjét a bejelentkezéshez.</string>
+    <string name="port2_sources_all">Mind</string>
+    <string name="port2_sources_app">App</string>
+    <string name="port2_sources_terminal">Terminál</string>
+    <string name="port2_sources_machine">Ütemezett</string>
+    <string name="port2_folders_done">Kész</string>
+    <string name="port2_folders_in_progress">Folyamatban</string>
+    <string name="port2_folders_mark_done">Késznek jelölés</string>
+    <string name="port2_folders_mark_not_done">Nem késznek jelölés</string>
+    <string name="port2_folders_move">Áthelyezés mappába…</string>
+    <string name="port2_folders_current">%1$s (most itt)</string>
+    <string name="port2_folders_none">Nincs mappa</string>
+    <string name="port2_folders_new">Új mappa</string>
+    <string name="port2_folders_new_placeholder">Mappa neve, pl. Munka</string>
+    <string name="port2_folders_options">„%1$s” mappa</string>
+    <string name="port2_folders_delete_detail">A mappák ezen az eszközön tárolódnak. Egy mappa törlésekor a csevegései megmaradnak, mappa nélkül.</string>
+    <string name="port2_folders_delete">Mappa törlése</string>
+    <string name="port2_folders_rename">Átnevezés</string>
+    <string name="port2_folders_name">Név</string>
+    <string name="port2_folders_none_match">Egyetlen csevegés sem felel meg a kiválasztott szűrőknek.</string>
 </resources>

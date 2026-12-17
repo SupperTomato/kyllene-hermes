@@ -491,6 +491,12 @@ fun SessionsSidebar(
     var deleteTarget by remember { mutableStateOf<SessionSummary?>(null) }
     var selection by remember { mutableStateOf(SelectionState()) }
     var deleteManyTarget by remember { mutableStateOf<List<SessionSummary>>(emptyList()) }
+    // The list's source, folder and Done chips, and the chat whose folder is being picked (ChatListLens.kt).
+    val chatLens = rememberChatListLens(gateway.url)
+    var folderPick by remember { mutableStateOf<String?>(null) }
+    val markDoneWord = stringResource(Res.string.port2_folders_mark_done)
+    val markNotDoneWord = stringResource(Res.string.port2_folders_mark_not_done)
+    val moveFolderWord = stringResource(Res.string.port2_folders_move)
     // Row swipes: Recent and search pin (right) and archive (left); Archived unarchives (right) and deletes
     // (left), which asks first, as the actions sheet's Delete does.
     val pinWord = stringResource(Res.string.sessions_pin)
@@ -642,8 +648,9 @@ fun SessionsSidebar(
     }
 
     val projectIndex = remember(state.projects) { ProjectIndex(state.projects) }
-    val sections = remember(threads, state.listed, state.sessions, state.project, projectIndex) {
-        threadSections(threads, state.listed, state.sessions, state.project, projectIndex)
+    val lensListed = chatLens.kept(state.listed)
+    val sections = remember(threads, lensListed, state.sessions, state.project, projectIndex) {
+        threadSections(threads, lensListed, state.sessions, state.project, projectIndex)
     }
     // The thread rows as the section shows them; moving one goes past its neighbour here, not in the whole list.
     val shownThreads = sections.threads.filter { attentionFilter.keeps(statuses[it.session.id]) }
@@ -782,6 +789,7 @@ fun SessionsSidebar(
                 }
             },
             RowMenuItem(renameWord, Lucide.Pencil, key = Key.F2) { renameTarget = s },
+        ) + chatFolderMenuItems(chatLens, s.id, markDoneWord, markNotDoneWord, moveFolderWord) { folderPick = it } + listOfNotNull(
             // Only where another project has a folder to move it into.
             RowMenuItem(moveProjectWord, Lucide.FolderInput) { moveTarget = s }
                 .takeIf { canMoveSessionToProject(s, state.projects) },
@@ -1230,6 +1238,7 @@ fun SessionsSidebar(
                                     projectsAsChips = isDesktop && !projectsAsDropdown,
                                 )
                             }
+                            item(key = "chat-lens") { ChatListLensRow(chatLens, state.listed, shown = lensListed.size) }
                         }
                     }
                     state.loading -> ListSkeleton()
@@ -1336,7 +1345,9 @@ fun SessionsSidebar(
             actionTarget?.let { s -> !s.archived && threads.none { t -> t.holds(s) } } == true
         },
         onMoveToProject = moveToProjectActionFor(actionTarget, state.projects) { moveTarget = it },
+        extraActions = { dismiss -> ChatFolderActions(chatLens, actionTarget?.id, dismiss) { folderPick = it } },
     )
+    ChatFolderPickerSheet(chatLens, folderPick, state.sessions.find { it.id == folderPick }?.displayTitle, onDismiss = { folderPick = null })
     MoveToProjectSheet(
         session = moveTarget,
         projects = state.projects,
@@ -3306,6 +3317,7 @@ private fun SessionRowContent(
     } else null
     val hasDiscTap = !selectionMode && !thread && onDiscClick != null
     val mobileDiscTarget = !isDesktop && hasDiscTap
+    val done = chatIsDone(session.id)
     Row(
         modifier
             .fillMaxWidth()
@@ -3367,7 +3379,7 @@ private fun SessionRowContent(
                 else -> StatusDisc(tone, toneColor)
             }
         }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        Column(Modifier.weight(1f).chatDoneFaint(done), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 TitleAndProject(projectLabel, Modifier.weight(1f, fill = false)) {
                     Text(
@@ -3385,6 +3397,7 @@ private fun SessionRowContent(
                 if (marked && (!pinOnly || selectionMode)) {
                     UnstyledIcon(mark, contentDescription = markLabel, tint = Theme[colors][textMuted], modifier = Modifier.size(12.dp))
                 }
+                ChatDoneCheck(done)
             }
             // Said in words as well as by the disc.
             line?.let {

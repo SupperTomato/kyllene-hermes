@@ -6,4 +6,23 @@
     <string name="port2_connect_token_help">El HERMES_DASHBOARD_SESSION_TOKEN de la pasarela, como lo usa la conexión por token de Hermes Desktop. Se guarda cifrado en este dispositivo.</string>
     <string name="port2_connect_token_sign_in">Iniciar sesión con el token</string>
     <string name="port2_connect_token_detail">Pega el token de sesión de %1$s para iniciar sesión.</string>
+    <string name="port2_sources_all">Todos</string>
+    <string name="port2_sources_app">App</string>
+    <string name="port2_sources_terminal">Terminal</string>
+    <string name="port2_sources_machine">Programados</string>
+    <string name="port2_folders_done">Hechos</string>
+    <string name="port2_folders_in_progress">En curso</string>
+    <string name="port2_folders_mark_done">Marcar como hecho</string>
+    <string name="port2_folders_mark_not_done">Marcar como no hecho</string>
+    <string name="port2_folders_move">Mover a carpeta…</string>
+    <string name="port2_folders_current">%1$s (aquí ahora)</string>
+    <string name="port2_folders_none">Sin carpeta</string>
+    <string name="port2_folders_new">Nueva carpeta</string>
+    <string name="port2_folders_new_placeholder">Nombre, p. ej. Trabajo</string>
+    <string name="port2_folders_options">Carpeta «%1$s»</string>
+    <string name="port2_folders_delete_detail">Las carpetas se guardan en este dispositivo. Al borrar una, sus chats se quedan, sin carpeta.</string>
+    <string name="port2_folders_delete">Borrar carpeta</string>
+    <string name="port2_folders_rename">Renombrar</string>
+    <string name="port2_folders_name">Nombre</string>
+    <string name="port2_folders_none_match">Ningún chat de aquí coincide con los filtros elegidos.</string>
 </resources>
