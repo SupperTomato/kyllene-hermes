@@ -198,7 +198,11 @@ internal fun ConfigPage(
     }
     // Back steps out of a section or the file before it leaves the page.
     PlatformBackHandler(enabled = visible && state.view != ConfigPlace.Overview) { viewModel.back() }
-    ConfigView(state, viewModel.query, viewModel.yaml, viewModel, onBack = onBack, title = title, note = note)
+    Box(Modifier.fillMaxSize()) {
+        ConfigView(state, viewModel.query, viewModel.yaml, viewModel, onBack = onBack, title = title, note = note)
+        // A bot's setting just saved, offered to its other bots (memorybots/ApplyToBots.kt).
+        if (profile != null) dev.hermeskotlin.ui.memorybots.ApplyToBotsBar(gateway.gatewayUrl, profile, state.lastSaved, viewModel::clearLastSaved, Modifier.align(Alignment.BottomCenter))
+    }
 }
 
 /** What the Config page can ask for; [ConfigViewModel] does it all, previews nothing. */
