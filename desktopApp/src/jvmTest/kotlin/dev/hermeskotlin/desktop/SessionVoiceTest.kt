@@ -187,6 +187,11 @@ class SessionVoiceTest {
             assertEquals(1, owned.closes.get())
             if (relogin) {
                 runOnIdle { shown = true; app.onSignedIn(gateway) }
+                // The window is still hidden: App collects the route only while the window is started
+                // (collectAsStateWithLifecycle), and a sign-in first waits on the gateway naming the account
+                // (bindSavedCopies), so Home can arrive after the new root's first frame. Showing the window opens it.
+                waitUntil(timeoutMillis = 10_000) { app.route.value is Route.Chat }
+                runOnIdle { owner.lifecycle.currentState = Lifecycle.State.RESUMED }
                 waitUntil(timeoutMillis = 10_000) { app.route.value is Route.Chat && koin.get<ChatHost>().session.value != null }
                 runOnIdle { chat.startVoiceChat() }
                 var next: OwnedCall? = null
