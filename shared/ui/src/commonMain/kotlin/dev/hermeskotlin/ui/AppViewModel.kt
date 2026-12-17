@@ -394,6 +394,9 @@ class AppViewModel(
                             link.profile != null || link.title != null -> newChatFromLink(link)
                             else -> newChat(link.draft)
                         }
+                        // A share into a stored chat (entry3's chat shortcuts): that chat, with the share in its composer.
+                        link.draft != null && link.profile == null ->
+                            openSession(stored, link.title ?: getString(Res.string.app_chat_fallback_title), lastLook(stored, currentProfile()), draft = link.draft)
                         // Another profile's chat, from its notification: that chat, in its profile (not its bot chat).
                         link.profile != null && link.profile != currentProfile() -> openProfileChat(stored, link)
                         open != stored -> openSession(stored, link.title ?: getString(Res.string.app_chat_fallback_title), lastLook(stored, currentProfile()))
