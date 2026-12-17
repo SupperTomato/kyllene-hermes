@@ -1503,6 +1503,15 @@ class ChatViewModel(
         }
     }
 
+    /**
+     * Runs `/[name] [arg]` on the gateway in the open chat, its output shown in the chat as a typed command's is: for
+     * pickers that act through a command (the personality sheet, approving a staged memory write).
+     */
+    fun runGatewayCommand(name: String, arg: String) {
+        val chat = session.value ?: return
+        viewModelScope.launch { chat.runCommand(SlashCommand(name, arg)) }
+    }
+
     /** A command typed in the composer: answered here when this app has its own control for it, else run on the gateway. */
     private fun runCommand(chat: ChatSession, command: SlashCommand) {
         viewModelScope.launch {

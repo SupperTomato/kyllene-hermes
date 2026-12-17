@@ -743,6 +743,8 @@ fun ChatScreen(
         LocalModelPillBounds provides modelPillBounds,
         LocalAgentScreens provides rememberAgentScreenContext(),
         LocalResultSession provides results,
+        // Approving a staged memory write from its tool row (memorybots/MemoryToolBadge.kt).
+        dev.hermeskotlin.ui.memorybots.LocalMemoryBotsCommand provides remember(viewModel) { viewModel::runGatewayCommand },
     ) {
     val previewPane = rememberAgentPreviewPane(state.preview, target.gateway.gatewayUrl.host, onOpenFile = { previewing = it })
     ChatView(

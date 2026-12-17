@@ -3,6 +3,7 @@ package dev.hermeskotlin.ui.admin
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.Brain
 import com.composables.icons.lucide.Check
@@ -93,6 +94,12 @@ class MemoryViewModel(private val api: MemoryAdminApi, diagnostics: DiagnosticsL
 @Composable
 internal fun MemoryPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, onSessionExpired: () -> Unit, model: MemoryViewModel = koinViewModel()) {
     LaunchedEffect(gateway, profile) { model.bind(gateway, profile) }
+    // Staged memory and skill writes waiting for a yes (memorybots/PendingWritesPage.kt); the sizes are read again after.
+    var waitingOpen by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    if (waitingOpen) {
+        dev.hermeskotlin.ui.memorybots.PendingWritesPage(gateway, profile, onBack = { waitingOpen = false; model.refresh() }, onSessionExpired = onSessionExpired)
+        return
+    }
     AdminSessionExpiry(model, onSessionExpired)
     val state by model.state.collectAsStateWithLifecycle()
     val busy by model.busy.collectAsStateWithLifecycle()
@@ -151,16 +158,8 @@ internal fun MemoryPage(gateway: GatewayUrl, profile: String?, onBack: () -> Uni
                 ProviderRow(provider, active = provider.name == status.active, busy = busy, confirm = confirm, model = model)
             }
         }
-        Section(stringResource(Res.string.gwadmin_memory_builtin)) {
-            AdminValueRow("MEMORY.md", bytesText(status.builtinFiles["memory"] ?: 0))
-            Divider()
-            AdminValueRow("USER.md", bytesText(status.builtinFiles["user"] ?: 0))
-            AdminButtons {
-                val erase = stringResource(Res.string.gwadmin_memory_reset)
-                val ask = AdminAsk(erase, stringResource(Res.string.gwadmin_memory_reset_detail), erase, destructive = true) { model.eraseBuiltin("all") }
-                Button(erase, onClick = { confirm.ask(ask) }, size = ButtonSize.Small, variant = ButtonVariant.Danger, leadingIcon = Lucide.Eraser, enabled = busy == null, loading = busy == "reset")
-            }
-        }
+        // The waiting-for-you row, fill gauges, learning switches and a scoped reset (memorybots/MemoryLearningSections.kt).
+        dev.hermeskotlin.ui.memorybots.MemoryBotsMemorySections(gateway, profile, status, resetting = busy == "reset", onReset = model::eraseBuiltin, onOpenWaiting = { waitingOpen = true })
     }
     AdminFormDialog(forms.form) {
         forms.dismiss()

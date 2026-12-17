@@ -123,6 +123,8 @@ internal fun ToolRow(tool: ToolActivity, messageKey: String? = null) {
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                // A memory write's outcome: saved, waiting for you (approve here), full (memorybots/MemoryToolBadge.kt).
+                dev.hermeskotlin.ui.memorybots.MemoryToolOutcomeLine(tool.name, tool.output)
             }
             if (hasDetails) {
                 UnstyledIcon(
