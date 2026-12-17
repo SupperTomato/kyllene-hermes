@@ -280,6 +280,9 @@ data class AppSettings(
     /** Phone: a left swipe in the open chat opens the next chat with something new, or a new chat; off by default. */
     @PhoneOnly
     val chatSwipeLeft: ChatSwipeAction = ChatSwipeAction.DoNothing,
+    /** Phone: the keyboard goes down once a prompt is sent, so the reply has the screen. */
+    @PhoneOnly
+    val hideKeyboardAfterSend: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

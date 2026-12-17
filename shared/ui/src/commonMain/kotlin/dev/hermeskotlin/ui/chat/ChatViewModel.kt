@@ -155,6 +155,9 @@ sealed interface ChatRequest {
     /** A chat opened to type in: the composer takes the keyboard. */
     data object FocusComposer : ChatRequest
 
+    /** A prompt went out and Settings › Hide the keyboard after sending is on: the keyboard goes down. */
+    data object HideKeyboard : ChatRequest
+
     /** [profile] null is the gateway's launch profile. */
     data class SwitchProfile(val profile: String?) : ChatRequest
 }
@@ -1463,6 +1466,7 @@ class ChatViewModel(
         composer.clearText()
         _attachments.value = emptyList()
         _comments.value = emptyList()
+        if (settings.settings.value?.hideKeyboardAfterSend == true) viewModelScope.launch { _requests.send(ChatRequest.HideKeyboard) }
         val outgoing = if (comments.isEmpty()) text else formatReview(comments, text)
         val running = sendModeFor(state.value.running, mode, settings.settings.value?.runningSend, attachments.isNotEmpty())
         viewModelScope.launch {

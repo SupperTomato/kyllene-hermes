@@ -63,6 +63,9 @@
         <item quantity="one">%1$d agent</item>
         <item quantity="other">%1$d agents</item>
     </plurals>
+    <!-- Hide the keyboard after Send -->
+    <string name="settings_hide_keyboard_after_send">Masquer le clavier après l’envoi</string>
+    <string name="settings_hide_keyboard_after_send_detail">Le clavier se ferme une fois le message envoyé, pour laisser l’écran à la réponse.</string>
     <!-- Swipe left in a chat -->
     <string name="settings_chat_swipe_left">Balayer vers la gauche dans un chat</string>
     <string name="settings_chat_swipe_left_detail">Ouvre le prochain chat avec du nouveau, ou un nouveau chat.</string>

@@ -19,6 +19,7 @@ import dev.hermeskotlin.designsystem.typography
 import dev.hermeskotlin.ui.isDesktop
 import com.composables.icons.lucide.AlarmClock
 import com.composables.icons.lucide.Gauge
+import com.composables.icons.lucide.KeyboardOff
 import com.composables.icons.lucide.Timer
 import com.composables.icons.lucide.Lucide
 import dev.hermeskotlin.core.settings.AppSettings
@@ -56,6 +57,14 @@ internal fun TranscriptPortSettingsRows(settings: AppSettings, onUpdate: ((AppSe
         icon = Lucide.Timer,
     )
     if (!isDesktop) {
+        Divider()
+        SwitchRow(
+            title = stringResource(Res.string.settings_hide_keyboard_after_send),
+            detail = stringResource(Res.string.settings_hide_keyboard_after_send_detail),
+            checked = settings.hideKeyboardAfterSend,
+            onCheckedChange = { on -> onUpdate { it.copy(hideKeyboardAfterSend = on) } },
+            icon = Lucide.KeyboardOff,
+        )
         Divider()
         ChatSwipeLeftField(settings.chatSwipeLeft) { action -> onUpdate { it.copy(chatSwipeLeft = action) } }
     }

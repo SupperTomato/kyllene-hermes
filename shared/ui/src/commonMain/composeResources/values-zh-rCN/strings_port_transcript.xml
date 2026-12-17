@@ -60,6 +60,9 @@
     <plurals name="chat_context_bar_agents">
         <item quantity="other">%1$d 个智能体</item>
     </plurals>
+    <!-- Hide the keyboard after Send -->
+    <string name="settings_hide_keyboard_after_send">发送后隐藏键盘</string>
+    <string name="settings_hide_keyboard_after_send_detail">消息发送后收起键盘，让回复占据屏幕。</string>
     <!-- Swipe left in a chat -->
     <string name="settings_chat_swipe_left">在聊天中向左滑动</string>
     <string name="settings_chat_swipe_left_detail">打开下一个有新消息的聊天，或新建聊天。</string>

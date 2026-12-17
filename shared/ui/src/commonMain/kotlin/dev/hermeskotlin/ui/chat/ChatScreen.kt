@@ -600,6 +600,7 @@ fun ChatScreen(
             if (!changingConfigurations()) viewModel.stopReading()
         }
     }
+    val hideKeyboard = rememberHideKeyboard()
     LaunchedEffect(viewModel) {
         viewModel.requests.collect { request ->
             when (request) {
@@ -625,6 +626,7 @@ fun ChatScreen(
                 ChatRequest.StartCall -> if (hasVoice) startVoiceChat(true) else notice = noDesktopVoice
                 ChatRequest.StartDictation -> if (hasVoice) toggleDictation() else notice = noDesktopDictation
                 ChatRequest.FocusComposer -> focusComposer++
+                ChatRequest.HideKeyboard -> hideKeyboard()
             }
         }
     }

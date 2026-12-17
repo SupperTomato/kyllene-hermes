@@ -63,6 +63,9 @@
         <item quantity="one">%1$d ügynök</item>
         <item quantity="other">%1$d ügynök</item>
     </plurals>
+    <!-- Hide the keyboard after Send -->
+    <string name="settings_hide_keyboard_after_send">Billentyűzet elrejtése küldés után</string>
+    <string name="settings_hide_keyboard_after_send_detail">Küldés után a billentyűzet eltűnik, így a válasz kapja a képernyőt.</string>
     <!-- Swipe left in a chat -->
     <string name="settings_chat_swipe_left">Balra húzás a csevegésben</string>
     <string name="settings_chat_swipe_left_detail">Megnyitja a következő újdonságot tartalmazó csevegést vagy egy újat.</string>
