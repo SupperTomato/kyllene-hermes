@@ -297,7 +297,15 @@ class VoiceController(
         override fun resume() = resumeReading()
 
         override fun stop() = stopReading()
+
+        override fun skipBy(deltaMs: Long) = readAloudPlayer.skipBy(deltaMs)
     }
+
+    /**
+     * Read aloud's player: seek, 5 s back and forward, speed and the line being read (ReadAloudPlayback.kt), shown under
+     * the chat by ReadAloudMiniPlayer.
+     */
+    val readAloudPlayer: ReadAloudPlayback by lazy { ReadAloudPlayback(audio, player, readAloudVoices, output, playing) }
     /** The recognizer the dictation in progress listens with; null when the gateway transcribes it. */
     private var dictating: DeviceDictation? = null
     /**
@@ -1851,8 +1859,24 @@ class VoiceController(
         val job = scope.launch(start = CoroutineStart.LAZY) {
             var error: String? = null
             try {
-                // The first thing that went wrong says why; what follows from it says less.
-                voice(text, gateway, profile, keptAs) { if (error == null) error = it }
+                // The first thing that went wrong says why; what follows from it says less. Read through the player, so
+                // it can be moved in and sped up; what the gateway can't voice, the phone's own voice says.
+                val device = (player as? DeviceSpeech)?.takeIf { options.deviceSpeech }
+                val speed = listening.prefs.voiceOutput3.readAloudSpeed
+                readAloudPlayer.read(
+                    key, text, gateway, profile, keptAs, speed,
+                    onError = { if (error == null) error = it },
+                    onDevice = device?.let { phone ->
+                        { rest, _ ->
+                            playing.value = true
+                            try {
+                                voiceOutput3SayOnDevice(phone, rest, listening.prefs, gateway, profile, speed)
+                            } finally {
+                                playing.value = false
+                            }
+                        }
+                    },
+                )
             } finally {
                 // Stopped, or another reply started: that one keeps its own state.
                 if (readingJob === coroutineContext.job) {

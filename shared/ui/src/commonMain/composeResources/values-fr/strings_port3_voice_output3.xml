@@ -14,4 +14,14 @@
     <string name="vo3_voice_network">%1$s (en ligne)</string>
     <string name="vo3_cushion_title">Voix en flux sans à-coups</string>
     <string name="vo3_cushion_detail">Une réponse lue au fil de son arrivée attend un instant avant chaque phrase, autant que le rythme mesuré de la voix l’exige, au lieu de hacher.</string>
+    <string name="vo3_player_back">Reculer de 5 secondes</string>
+    <string name="vo3_player_forward">Avancer de 5 secondes</string>
+    <string name="vo3_player_pause">Mettre la lecture en pause</string>
+    <string name="vo3_player_resume">Reprendre la lecture</string>
+    <string name="vo3_player_stop">Arrêter la lecture</string>
+    <string name="vo3_player_speed">Vitesse de lecture %1$s</string>
+    <string name="vo3_player_line">Ligne %1$d sur %2$d</string>
+    <string name="vo3_player_seek">Position dans la réponse</string>
+    <string name="vo3_follow_title">Suivre la lecture</string>
+    <string name="vo3_follow_detail">Pendant la lecture d’une réponse, le lecteur affiche la ligne lue, avec celle d’avant et celle d’après.</string>
 </resources>

@@ -14,4 +14,14 @@
     <string name="vo3_voice_network">%1$s (en línea)</string>
     <string name="vo3_cushion_title">Voz en streaming sin cortes</string>
     <string name="vo3_cushion_detail">Una respuesta que se lee mientras llega espera un momento antes de cada frase, lo que pida el ritmo medido de la voz, en lugar de cortarse.</string>
+    <string name="vo3_player_back">Retroceder 5 segundos</string>
+    <string name="vo3_player_forward">Avanzar 5 segundos</string>
+    <string name="vo3_player_pause">Pausar la lectura</string>
+    <string name="vo3_player_resume">Reanudar la lectura</string>
+    <string name="vo3_player_stop">Detener la lectura</string>
+    <string name="vo3_player_speed">Velocidad de lectura %1$s</string>
+    <string name="vo3_player_line">Línea %1$d de %2$d</string>
+    <string name="vo3_player_seek">Posición en la respuesta</string>
+    <string name="vo3_follow_title">Seguir la lectura</string>
+    <string name="vo3_follow_detail">Mientras se lee una respuesta, el reproductor muestra la línea que se lee, con la anterior y la siguiente.</string>
 </resources>

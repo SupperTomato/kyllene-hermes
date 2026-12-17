@@ -14,4 +14,14 @@
     <string name="vo3_voice_network">%1$s (online)</string>
     <string name="vo3_cushion_title">Akadásmentes élő felolvasás</string>
     <string name="vo3_cushion_detail">Az érkezés közben felolvasott válasz minden mondat előtt annyit vár, amennyit a hang mért tempója kíván, akadozás helyett.</string>
+    <string name="vo3_player_back">5 másodperccel vissza</string>
+    <string name="vo3_player_forward">5 másodperccel előre</string>
+    <string name="vo3_player_pause">Felolvasás szüneteltetése</string>
+    <string name="vo3_player_resume">Felolvasás folytatása</string>
+    <string name="vo3_player_stop">Felolvasás leállítása</string>
+    <string name="vo3_player_speed">Felolvasási sebesség: %1$s</string>
+    <string name="vo3_player_line">%1$d. sor / %2$d</string>
+    <string name="vo3_player_seek">Hely a válaszban</string>
+    <string name="vo3_follow_title">Követés</string>
+    <string name="vo3_follow_detail">Felolvasás közben a lejátszó mutatja az éppen olvasott sort az előtte és utána lévővel együtt.</string>
 </resources>

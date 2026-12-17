@@ -14,4 +14,14 @@
     <string name="vo3_voice_network">%1$s (online)</string>
     <string name="vo3_cushion_title">Gestreamte Sprache ohne Stocken</string>
     <string name="vo3_cushion_detail">Eine Antwort, die beim Eintreffen gesprochen wird, wartet vor jedem Satz kurz so lange, wie das gemessene Tempo der Stimme braucht, statt zu stocken.</string>
+    <string name="vo3_player_back">5 Sekunden zurück</string>
+    <string name="vo3_player_forward">5 Sekunden vor</string>
+    <string name="vo3_player_pause">Vorlesen pausieren</string>
+    <string name="vo3_player_resume">Vorlesen fortsetzen</string>
+    <string name="vo3_player_stop">Vorlesen beenden</string>
+    <string name="vo3_player_speed">Lesegeschwindigkeit %1$s</string>
+    <string name="vo3_player_line">Zeile %1$d von %2$d</string>
+    <string name="vo3_player_seek">Position in der Antwort</string>
+    <string name="vo3_follow_title">Mitlesen</string>
+    <string name="vo3_follow_detail">Während eine Antwort vorgelesen wird, zeigt der Player die gelesene Zeile mit der davor und danach.</string>
 </resources>

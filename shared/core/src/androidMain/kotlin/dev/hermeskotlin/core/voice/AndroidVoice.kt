@@ -341,7 +341,7 @@ class AndroidSpeechPlayer(
     route: ChatAudioRoute = ChatAudioRoute(),
     /** How the phone's own voice speaks (Settings › Voice): its engine, rate and pitch. */
     tuning: () -> DeviceSpeechTuning = { DeviceSpeechTuning() },
-) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume, PhrasedDeviceSpeech, DeviceVoiceList, CushionedSpeechPlayer {
+) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume, PhrasedDeviceSpeech, DeviceVoiceList, CushionedSpeechPlayer, ClipTransport {
     /** The phone's own voice, for when the gateway can't voice a reply; it plays where the gateway's would. */
     private val deviceSpeech = AndroidDeviceSpeech(context, tuning) { speechAttributes() }
 
@@ -438,6 +438,34 @@ class AndroidSpeechPlayer(
     private var track: AudioTrack? = null
     /** A clip once it's ready to play. */
     private var clip: MediaPlayer? = null
+    /** Read aloud's speed for clips (ClipTransport), 1 being normal. */
+    @Volatile private var clipSpeed = 1f
+    /** Where the next clip starts, in ms ([startNextClipAt]); 0 from its start. */
+    private var nextClipStart = 0L
+
+    override fun clipPosition(): ClipPosition? = synchronized(lock) {
+        clip?.let { player -> runCatching { ClipPosition(player.currentPosition.toLong(), player.duration.toLong()) }.getOrNull() }?.takeIf { it.durationMs > 0 }
+    }
+
+    override fun seekClip(positionMs: Long): Boolean = synchronized(lock) {
+        clip?.let { player -> runCatching { player.seekTo(positionMs.coerceAtLeast(0).toInt()) }.isSuccess } ?: false
+    }
+
+    override fun startNextClipAt(positionMs: Long) = synchronized(lock) { nextClipStart = positionMs.coerceAtLeast(0) }
+
+    override fun setClipSpeed(speed: Float): Boolean {
+        clipSpeed = speed.coerceIn(0.5f, 2f)
+        synchronized(lock) { clip?.let { if (it.isPlaying) applySpeed(it) } }
+        return true
+    }
+
+    /**
+     * The clip at [clipSpeed], pitch kept; only on one that's playing, as setting a speed on a paused player starts it.
+     * Under [lock].
+     */
+    private fun applySpeed(player: MediaPlayer) {
+        runCatching { player.playbackParams = player.playbackParams.setSpeed(clipSpeed) }
+    }
 
     /** Lets [muted] go once nothing silenced can still sound. Under [lock]. */
     private fun releaseMute() {
@@ -623,7 +651,7 @@ class AndroidSpeechPlayer(
             // Silenced, a let-go hold stays silent.
             if (muted && !on) return true
             track?.let { runCatching { if (on) it.pause() else it.play() } }
-            clip?.let { runCatching { if (on) { if (it.isPlaying) it.pause() } else if (!it.isPlaying) it.start() } }
+            clip?.let { runCatching { if (on) { if (it.isPlaying) it.pause() } else if (!it.isPlaying) { it.start(); if (clipSpeed != 1f) applySpeed(it) } } }
         }
         return true
     }
@@ -899,9 +927,16 @@ class AndroidSpeechPlayer(
                         // A clip that's done already (silenced, or cancelled) is never started by a late callback.
                         if (!continuation.isActive) return@synchronized
                         clip = it
+                        // Read aloud's jump back or on starts this clip part of the way in.
+                        val at = nextClipStart
+                        nextClipStart = 0
+                        if (at > 0) runCatching { it.seekTo(at.toInt()) }
                         when {
                             muted -> endQuietly()
-                            !holding -> it.start()
+                            !holding -> {
+                                it.start()
+                                if (clipSpeed != 1f) applySpeed(it)
+                            }
                         }
                     }
                 }

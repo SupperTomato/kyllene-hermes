@@ -3,6 +3,8 @@ package dev.hermeskotlin.ui.settings
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import dev.hermeskotlin.ui.resources.*
+import org.jetbrains.compose.resources.stringResource
 import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.settings.VoiceOutput3PhoneSettings
@@ -16,6 +18,13 @@ import dev.hermeskotlin.core.settings.VoiceOutput3Settings
 internal fun ColumnScope.VoiceOutput3SettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit, gatewayUrl: String) {
     val gateway = remember(gatewayUrl) { GatewayUrl.parseOrNull(gatewayUrl) }
     VoiceOutput3PlatformRows(settings, onUpdate, gateway)
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.vo3_follow_title),
+        detail = stringResource(Res.string.vo3_follow_detail),
+        checked = settings.voiceOutput3.followAlong,
+        onCheckedChange = { on -> onUpdate { s -> s.withVoiceOutput3 { it.copy(followAlong = on) } } },
+    )
 }
 
 /** The rows only a platform with a speech engine of its own has (Android): voices per language, and the rest. */

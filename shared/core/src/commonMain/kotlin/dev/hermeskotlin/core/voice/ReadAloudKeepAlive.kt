@@ -26,4 +26,7 @@ interface ReadAloudControls {
     fun resume()
 
     fun stop()
+
+    /** Moves the reading [deltaMs] back (negative) or on, from the media session's buttons. */
+    fun skipBy(deltaMs: Long) {}
 }

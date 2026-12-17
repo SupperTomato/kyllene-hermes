@@ -2079,6 +2079,8 @@ class ChatViewModel(
 
     override fun stopReading() = voice.stopReading()
 
+    override val readAloudPlayer: dev.hermeskotlin.ui.voice.ReadAloudPlayback get() = voice.readAloudPlayer
+
     override fun pauseReading() = voice.pauseReading()
 
     override fun resumeReading() = voice.resumeReading()

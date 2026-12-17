@@ -14,4 +14,14 @@
     <string name="vo3_voice_network">%1$s (online)</string>
     <string name="vo3_cushion_title">Smooth streamed speech</string>
     <string name="vo3_cushion_detail">A reply spoken as it streams in waits a moment before each sentence, as long as the voice’s measured pace needs, instead of stuttering.</string>
+    <string name="vo3_player_back">Back 5 seconds</string>
+    <string name="vo3_player_forward">Forward 5 seconds</string>
+    <string name="vo3_player_pause">Pause reading</string>
+    <string name="vo3_player_resume">Resume reading</string>
+    <string name="vo3_player_stop">Stop reading</string>
+    <string name="vo3_player_speed">Reading speed %1$s</string>
+    <string name="vo3_player_line">Line %1$d of %2$d</string>
+    <string name="vo3_player_seek">Position in the reply</string>
+    <string name="vo3_follow_title">Follow along</string>
+    <string name="vo3_follow_detail">While a reply is read aloud, its player shows the line being read, with the one before and after it.</string>
 </resources>
