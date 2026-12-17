@@ -1,5 +1,10 @@
 package dev.hermeskotlin.ui.sessions
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.composables.icons.lucide.CircleStop
+import com.composables.icons.lucide.LayoutTemplate
+import dev.hermeskotlin.ui.admin.CronBlueprintsViewModel
+import dev.hermeskotlin.ui.admin.BlueprintsPage
 import dev.hermeskotlin.ui.PageFoot
 import dev.hermeskotlin.ui.arrowFocus
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -174,7 +179,10 @@ internal fun ScheduledPage(
         }
     }
 
-    PlatformBackHandler(enabled = visible && job != null && state.editor == null) { viewModel.closeJob() }
+    var blueprintsOpen by rememberSaveable { mutableStateOf(false) }
+    var stoppingRun by remember { mutableStateOf(false) }
+    val blueprints: CronBlueprintsViewModel = koinViewModel()
+    PlatformBackHandler(enabled = visible && job != null && state.editor == null && !blueprintsOpen) { viewModel.closeJob() }
     PlatformBackHandler(enabled = visible && state.editor != null) { leaveEditor {} }
 
     // The model picker over the open form; it closes with the form.
@@ -218,6 +226,8 @@ internal fun ScheduledPage(
                         popOut(run)
                     }
                 },
+                onBlueprints = { blueprintsOpen = true }.takeIf { owner == null },
+                onStopRun = { stoppingRun = true },
             )
         }
         state.message?.let { MessageBanner(it.text(), onDismiss = viewModel::dismissMessage, modifier = Modifier.padding(bottom = PageFoot)) }
@@ -240,6 +250,33 @@ internal fun ScheduledPage(
             note = stringResource(Res.string.sessions_job_model_note),
         )
     }
+    if (blueprintsOpen) {
+        BlueprintsPage(
+            gateway.gatewayUrl,
+            profile = null,
+            onBack = { blueprintsOpen = false },
+            onMade = { made ->
+                blueprintsOpen = false
+                viewModel.refresh()
+                viewModel.openJob(made.id)
+            },
+            onSessionExpired = onSessionExpired,
+        )
+    }
+    Dialog(
+        visible = stoppingRun,
+        onDismissRequest = { stoppingRun = false },
+        title = stringResource(Res.string.gwadmin_run_cancel),
+        message = stringResource(Res.string.gwadmin_run_cancel_detail, job?.displayName.orEmpty()),
+        actions = {
+            Button(stringResource(Res.string.common_cancel), onClick = { stoppingRun = false }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+            Button(stringResource(Res.string.gwadmin_run_cancel), onClick = {
+                stoppingRun = false
+                val open = job ?: return@Button
+                blueprints.cancelRun(gateway.gatewayUrl, open) { viewModel.refresh() }
+            }, variant = ButtonVariant.Danger, size = ButtonSize.Small)
+        },
+    )
     Dialog(
         visible = leaving != null,
         onDismissRequest = { leaving = null },
@@ -285,9 +322,14 @@ internal fun ScheduledView(
     /** Runs what leaves the editor (another job picked, a new one started) once it's put away. */
     leaveEditor: (() -> Unit) -> Unit = { it() },
     onPopOutRun: ((SessionSummary) -> Unit)? = null,
+    /** Opens the gateway's ready-made automations, to start a job from one. */
+    onBlueprints: (() -> Unit)? = null,
+    /** Stops the open job's run that's going now; asks first. */
+    onStopRun: (() -> Unit)? = null,
 ) {
     val job = state.openJob
     val routines = owner != null
+    val stopRun = onStopRun?.takeIf { state.runs.any { it.isActive } }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // A desktop page wide enough for both lists the jobs on the left and the open one on the right, as a
         // desktop mail or task app does, so a job is a click away from the next one without a trip back. With no
@@ -295,7 +337,7 @@ internal fun ScheduledView(
         val split = isDesktop && maxWidth >= SPLIT_WIDTH && !state.loading && state.error == null && state.jobs.isNotEmpty()
         if (split) {
             Column(Modifier.fillMaxSize()) {
-                JobsHeader(state, actions, owner, onBack, leaveEditor)
+                JobsHeader(state, actions, owner, onBack, leaveEditor, onBlueprints)
                 Row(Modifier.weight(1f).fillMaxWidth()) {
                     Box(Modifier.width(SPLIT_LIST_WIDTH).fillMaxHeight()) {
                         // A new job being written isn't the one that was open: nothing in the list is marked.
@@ -332,7 +374,7 @@ internal fun ScheduledView(
                                             Text(it, style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp), color = Theme[colors][textTertiary], maxLines = 1)
                                         }
                                     }
-                                    JobActions(routines, state.busy, actions)
+                                    JobActions(routines, state.busy, actions, stopRun)
                                 }
                                 // Each job's runs scroll from their own top.
                                 key(job.id) {
@@ -347,13 +389,13 @@ internal fun ScheduledView(
             editorPane()
         } else if (job == null) {
             Column(Modifier.fillMaxSize()) {
-                JobsHeader(state, actions, owner, onBack, leaveEditor)
+                JobsHeader(state, actions, owner, onBack, leaveEditor, onBlueprints)
                 Box(Modifier.weight(1f).fillMaxWidth()) { JobsList(state, actions, owner, openId = null, leaveEditor = leaveEditor) }
             }
         } else {
             Column(Modifier.fillMaxSize()) {
                 SubpageHeader(job.displayName, onBack = actions::closeJob, subtitle = job.statusLine().ifEmpty { null }) {
-                    JobActions(routines, state.busy, actions)
+                    JobActions(routines, state.busy, actions, stopRun)
                 }
                 JobDetail(job, state, actions, owner, selectedId, onOpenRun, onPopOutRun, Modifier.weight(1f).fillMaxWidth())
             }
@@ -379,7 +421,14 @@ private val SPLIT_WIDTH = 720.dp
 private val SPLIT_LIST_WIDTH = 320.dp
 
 @Composable
-private fun JobsHeader(state: ScheduledUiState, actions: ScheduledActions, owner: RoutineOwner?, onBack: () -> Unit, leaveEditor: (() -> Unit) -> Unit) {
+private fun JobsHeader(
+    state: ScheduledUiState,
+    actions: ScheduledActions,
+    owner: RoutineOwner?,
+    onBack: () -> Unit,
+    leaveEditor: (() -> Unit) -> Unit,
+    onBlueprints: (() -> Unit)? = null,
+) {
     val count = state.jobs.size
     SubpageHeader(
         owner?.let { stringResource(Res.string.sessions_bot_routines, it.label) } ?: stringResource(Res.string.sessions_nav_scheduled),
@@ -390,6 +439,14 @@ private fun JobsHeader(state: ScheduledUiState, actions: ScheduledActions, owner
             else -> pluralStringResource(Res.plurals.sessions_jobs_count, count, count)
         },
     ) {
+        if (onBlueprints != null && owner == null) {
+            IconButton(
+                Lucide.LayoutTemplate,
+                contentDescription = stringResource(Res.string.gwadmin_blueprints),
+                onClick = { leaveEditor(onBlueprints) },
+                tint = Theme[colors][textSecondary],
+            )
+        }
         Button(
             stringResource(if (owner != null) Res.string.sessions_new_routine else Res.string.sessions_new_job),
             onClick = { leaveEditor(actions::newJob) },
@@ -401,7 +458,10 @@ private fun JobsHeader(state: ScheduledUiState, actions: ScheduledActions, owner
 }
 
 @Composable
-private fun JobActions(routine: Boolean, busy: Boolean, actions: ScheduledActions) {
+private fun JobActions(routine: Boolean, busy: Boolean, actions: ScheduledActions, onStopRun: (() -> Unit)? = null) {
+    if (onStopRun != null) {
+        IconButton(Lucide.CircleStop, contentDescription = stringResource(Res.string.gwadmin_run_cancel), onClick = onStopRun, enabled = !busy, tint = Theme[colors][textSecondary])
+    }
     IconButton(
         Lucide.Pencil,
         contentDescription = stringResource(if (routine) Res.string.sessions_edit_routine else Res.string.sessions_edit_job),
