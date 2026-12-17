@@ -25,7 +25,8 @@ class PhoneTools3ReadAndComposeTest {
             assertTrue(tool !in all.enabledPhoneTools(), tool.id)
             assertEquals(tool, PhoneTools3.toolForGrant(PhoneTools3.grantFor(tool)!!))
         }
-        assertEquals(10, PhoneTools3.TOOLS.size)
+        // Eight tools; alarms Kyllene keeps and the reply tiles are choices, not tools.
+        assertEquals(8, PhoneTools3.TOOLS.size)
         assertEquals(PhoneTools3.TOOLS.size, PhoneTools3.GRANTS.toSet().size)
     }
 
