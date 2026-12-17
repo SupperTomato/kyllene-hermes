@@ -477,6 +477,8 @@ fun SessionsSidebar(
     var magpieOpen by remember { mutableStateOf(false) }
     /** Every profile's chats, or the saved messages, in place of the list (chats3/ChatsPages.kt). */
     var chats3Page by remember { mutableStateOf<dev.hermeskotlin.ui.chats3.Chats3Page?>(null) }
+    /** The fleet board or the Bot Arena, in place of the list (roomsbots/RoomsBotsPages.kt). */
+    var roomsBotsPage by remember { mutableStateOf<dev.hermeskotlin.ui.roomsbots.RoomsBotsPage?>(null) }
     // Hub › Today: the proactive assistant's page (ui/proactive/TodayPage.kt).
     var todayOpen by remember { mutableStateOf(false) }
     val pageInMain = mainPage?.enabled == true
@@ -568,6 +570,7 @@ fun SessionsSidebar(
         magpieOpen = false
         subscriptionUsageOpen = false
         chats3Page = null
+        roomsBotsPage = null
         todayOpen = false
     }
     LaunchedEffect(inboxLink) {
@@ -578,7 +581,7 @@ fun SessionsSidebar(
         inboxOpenKey = link.key
         onInboxLinkTaken(link)
     }
-    val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || magpieOpen || subscriptionUsageOpen || filesProject != null || chats3Page != null || todayOpen
+    val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || magpieOpen || subscriptionUsageOpen || filesProject != null || chats3Page != null || roomsBotsPage != null || todayOpen
 
     val showHubTab = navPages.isNotEmpty()
     LaunchedEffect(showHubTab) { if (!showHubTab) hubOpen = false }
@@ -828,6 +831,7 @@ fun SessionsSidebar(
         magpieOpen -> "magpie"
         subscriptionUsageOpen -> "subscription-usage"
         chats3Page != null -> "chats3:${chats3Page?.name}"
+        roomsBotsPage != null -> "roomsbots:${roomsBotsPage?.name}"
         todayOpen -> "today"
         else -> null
     }
@@ -925,6 +929,7 @@ fun SessionsSidebar(
                 onSessionExpired = onSessionExpired,
             )
             chats3Page != null -> dev.hermeskotlin.ui.chats3.Chats3PageView(chats3Page!!, gateway, profile, roster, chats3Opener, statuses, onBack = ::backFromPage)
+            roomsBotsPage != null -> dev.hermeskotlin.ui.roomsbots.RoomsBotsPageView(roomsBotsPage!!, gateway, roster, chats3Opener, statuses, onBack = ::backFromPage)
             todayOpen -> dev.hermeskotlin.ui.proactive.ProactiveTodayPage(
                 gateway.gatewayUrl, profile, pageVisible, ::backFromPage,
                 remember(gateway, profile) { dev.hermeskotlin.ui.proactive.ProactiveOpener(gateway.gatewayUrl, profile, { onOpenSession(it, null) }, onOpenReportChat) },
@@ -1276,6 +1281,7 @@ fun SessionsSidebar(
                             }
                             item(key = "chat-lens") {
                                 dev.hermeskotlin.ui.chats3.Chats3ListEntries(gateway, roster) { closePages(); chats3Page = it }
+                                dev.hermeskotlin.ui.roomsbots.RoomsBotsListEntries(roster) { closePages(); roomsBotsPage = it }
                                 ChatListLensRow(chatLens, state.listed, shown = lensListed.size)
                             }
                         }
