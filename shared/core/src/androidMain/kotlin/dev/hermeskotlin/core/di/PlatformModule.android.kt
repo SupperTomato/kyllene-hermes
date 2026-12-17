@@ -47,6 +47,7 @@ actual val platformModule: Module = module {
     // The browser sign-in comes back through this link; the app's manifest gives it to HeraldActivity.
     single<LoopbackReceiver> { LoopbackHttpReceiver("${androidContext().packageName}:/signed-in") }
     single { WallpaperStore(FileBlobFile(File(androidContext().filesDir, "wallpaper.jpg")), get()) }
+    single { dev.hermeskotlin.core.settings.AppMarkStore(FileBlobFile(File(androidContext().filesDir, "app-mark.png")), get()) }
     // The recorder opens the call microphone while the player holds a chained chat's call routing (#408).
     single { ChatAudioRoute() }
     factory<VoiceRecorder> { AndroidVoiceRecorder(route = get()) }
