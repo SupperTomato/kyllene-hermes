@@ -482,6 +482,29 @@ data class AppSettings(
     val listen2MicGestures: Boolean = false,
     /** A chat's dictation is sent once it's written down where the profile's `voice.submit_mode` is `direct`. Off by default. */
     val listen2FollowSubmitMode: Boolean = false,
+    // Speech engines (SpeechEngineSettings.kt, SpeechEnginesSettings.kt).
+    /** Who writes down recordings: the gateway, a self-hosted Wyoming Whisper server, or a model on this phone. */
+    val speechInputSource: SpeechInputSource = SpeechInputSource.Hermes,
+    /** Who voices replies: the gateway, or a self-hosted Wyoming Piper server. */
+    val speechOutputSource: SpeechOutputSource = SpeechOutputSource.Hermes,
+    /** The Wyoming Whisper server, `host[:port]`; blank: the gateway's host on [WYOMING_STT_PORT]. */
+    val wyomingSttAddress: String = "",
+    /** The Wyoming Piper server, `host[:port]`; blank: the gateway's host on [WYOMING_TTS_PORT]. */
+    val wyomingTtsAddress: String = "",
+    /** The Piper voice to ask for by name; blank: the server's own. */
+    val wyomingTtsVoice: String = "",
+    /** Android: which downloaded speech model writes recordings down with [SpeechInputSource.OnDevice]. */
+    @PhoneOnly
+    val onDeviceSpeechModel: String = "whisper-tiny-int8",
+    /**
+     * Android: the speech recognition service the phone's recognizer is: blank, the device's default order; `on-device`,
+     * Android's on-device recognizer; otherwise a service's flattened component name.
+     */
+    @PhoneOnly
+    val speechRecognizerService: String = "",
+    /** Android: the phone's recognizer is asked to keep the audio on the phone (offline recognition). Off by default. */
+    @PhoneOnly
+    val speechRecognizerOffline: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

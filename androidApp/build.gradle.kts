@@ -102,7 +102,17 @@ android {
     }
 
     // WebRTC's native library is 7–16 MB per ABI; compressed in the APK it is about a third of that.
-    packaging { jniLibs.useLegacyPackaging = true }
+    packaging {
+        jniLibs.useLegacyPackaging = true
+        // sherpa-onnx (on-phone speech-to-text, `full`) runs its downloaded models on 64-bit ARM phones only: its
+        // 26 MB library for the other ABIs would be dead weight, so only arm64-v8a's ships (about 10 MB compressed).
+        jniLibs.excludes += listOf(
+            "lib/armeabi-v7a/libsherpa-onnx-jni.so",
+            "lib/x86/libsherpa-onnx-jni.so",
+            "lib/x86/libonnxruntime.so",
+            "lib/x86_64/libsherpa-onnx-jni.so",
+        )
+    }
 
     // A published GitHub release gets one APK per ABI beside the universal one; an F-Droid ABI split build
     // (-PabiFilter=...) emits only that ABI; other builds stay a single universal APK.
@@ -186,6 +196,8 @@ dependencies {
     "fullImplementation"(libs.play.services.code.scanner)
     // Android Auto lists the app as a calling app, so its live calls show in the car (AutoCallService).
     "fullImplementation"(libs.androidx.car.app)
+    // On-phone speech-to-text with downloaded models (SherpaSpeechDecoder): a prebuilt native library, so `full` only.
+    "fullImplementation"("com.k2fsa.sherpa.onnx:sherpa-onnx:${libs.versions.sherpaOnnx.get()}@aar")
     // The Pebble companion's link to Kyllene's Pebble watchapp (pebbleApp), through the Pebble phone app.
     implementation(libs.pebblekit2.client)
     debugImplementation(libs.compose.ui.tooling)

@@ -81,6 +81,9 @@ import dev.hermeskotlin.core.voice.GatewaySpeechStreams
 import dev.hermeskotlin.core.voice.GatewayLiveTranscriptions
 import dev.hermeskotlin.core.voice.LiveTranscriptions
 import dev.hermeskotlin.core.voice.SpeechStreams
+import dev.hermeskotlin.core.voice.engines.SpeechEngineLiveTranscriptions
+import dev.hermeskotlin.core.voice.engines.SpeechEngineSpeechStreams
+import dev.hermeskotlin.core.voice.engines.speechEngines
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -202,9 +205,11 @@ val coreModule = module {
     }
     single { SidebarModeStore(get()) }
     single { JourneyApi(get()) }
-    single { AudioApi(get()) }
-    single<SpeechStreams> { GatewaySpeechStreams(get(), get()) }
-    single<LiveTranscriptions> { GatewayLiveTranscriptions(get(), get()) }
+    // Speech engines picked in Settings › Voice (SpeechEngines.kt): the gateway's own unless another is picked.
+    single { speechEngines(get(), getOrNull()) }
+    single { AudioApi(get(), get()) }
+    single<SpeechStreams> { SpeechEngineSpeechStreams(GatewaySpeechStreams(get(), get()), get()) }
+    single<LiveTranscriptions> { SpeechEngineLiveTranscriptions(GatewayLiveTranscriptions(get(), get()), get()) }
     single { dev.hermeskotlin.core.voice.DictationTidyApi(get()) }
     // Outside requests (pictures from the web, GitHub) get a client without the gateway's cookies.
     single(named(OUTSIDE_CLIENT)) { createHttpClient() }

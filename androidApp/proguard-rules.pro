@@ -25,6 +25,11 @@
 -keep class org.jni_zero.** { *; }
 -dontwarn org.jni_zero.**
 
+# sherpa-onnx (on-phone speech-to-text, `full`): its native code reads the config classes' fields and builds its
+# results by name, so they keep their names.
+-keep class com.k2fsa.sherpa.onnx.** { *; }
+-dontwarn com.k2fsa.sherpa.onnx.**
+
 # TeX environments expand through NewCommandMacro, loaded and invoked by name in MacroInfo.
 -keep class org.scilab.forge.jlatexmath.NewCommandMacro {
     public <init>();
