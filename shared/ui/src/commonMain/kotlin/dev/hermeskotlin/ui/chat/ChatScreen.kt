@@ -3928,7 +3928,10 @@ internal fun AssistantReply(
     // Pictures and files the reply delivered show as themselves, not as Markdown a renderer can't load.
     // Pictures image_generate made show where it ran, as on Desktop: the model may never name them.
     val generated = remember(message.tools) { message.tools.mapNotNull { it.generatedImage }.distinctBy { it.source } }
-    val visibleText = if (message.streaming && TranscriptRows.mayBeSilence(message.text)) "" else message.text
+    val shownText = if (message.streaming && TranscriptRows.mayBeSilence(message.text)) "" else message.text
+    // Phone actions the agent proposed show as tiles under the reply, not as text (PhoneActionTilesRow.kt).
+    val tilesOn = settings.phoneTools3.actionTiles
+    val visibleText = remember(shownText, tilesOn) { phoneTilesText(shownText, tilesOn) }
     val (text, media) = remember(visibleText, generated, unservable) { extractReplyMedia(visibleText, generated + unservable) }
     val generatedMedia = remember(generated) { generated.map { it.asMedia() } }
     val gallery = remember(generatedMedia, media) { replyGalleryImages(generatedMedia + media) }
@@ -4043,6 +4046,7 @@ internal fun AssistantReply(
                 )
             }
         }
+        if (!message.streaming) PhoneActionTilesRow(message.text, tilesOn)
         // Screens the agent drew, under what it said and whatever the tool-activity setting: they're for the user to answer.
         val screens = LocalScreenViews.current
         message.tools.forEach { call ->

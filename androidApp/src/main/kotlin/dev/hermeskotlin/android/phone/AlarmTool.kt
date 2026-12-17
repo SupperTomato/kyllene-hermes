@@ -24,13 +24,22 @@ import java.util.Locale
  */
 internal class AlarmTool(private val context: Context, private val confirmations: PhoneConfirmations) {
 
-    suspend fun run(args: JsonObject): JsonObject = when (args.string("kind")) {
-        "alarm" -> alarm(args)
-        "timer" -> timer(args)
-        else -> throw PhoneToolException("kind must be alarm or timer.")
+    /** Alarms Kyllene keeps itself, when the user chose that (Tools3Alarms.kt). */
+    private val kept = Tools3Alarms(context, confirmations)
+
+    /** [profile]: the agent that asked, on the connector path (alarms Kyllene keeps are listed per agent there). */
+    suspend fun run(args: JsonObject, profile: String? = null): JsonObject = when (args.string("action") ?: "set") {
+        "list" -> kept.list(profile)
+        "cancel" -> kept.cancel(args.string("id"), profile)
+        "set" -> when (args.string("kind")) {
+            "alarm" -> alarm(args, profile)
+            "timer" -> timer(args, profile)
+            else -> throw PhoneToolException("kind must be alarm or timer.")
+        }
+        else -> throw PhoneToolException("action is set, list or cancel.")
     }
 
-    private suspend fun alarm(args: JsonObject): JsonObject {
+    private suspend fun alarm(args: JsonObject, profile: String?): JsonObject {
         val hour = args.int("hour") ?: throw PhoneToolException("An alarm needs hour and minute.")
         val minute = args.int("minute") ?: throw PhoneToolException("An alarm needs hour and minute.")
         if (hour !in 0..23 || minute !in 0..59) throw PhoneToolException("hour is 0 to 23 and minute 0 to 59.")
@@ -43,6 +52,7 @@ internal class AlarmTool(private val context: Context, private val confirmations
             label == null -> confirmations.text(R.string.phone_alarm_question_repeats, time, repeats(days))
             else -> confirmations.text(R.string.phone_alarm_question_repeats_label, time, repeats(days), label)
         }
+        if (kept.inApp()) return kept.setClock(hour, minute, days, label, profile, what)
         val intent = Intent(AlarmClock.ACTION_SET_ALARM)
             .putExtra(AlarmClock.EXTRA_HOUR, hour)
             .putExtra(AlarmClock.EXTRA_MINUTES, minute)
@@ -59,7 +69,7 @@ internal class AlarmTool(private val context: Context, private val confirmations
         }
     }
 
-    private suspend fun timer(args: JsonObject): JsonObject {
+    private suspend fun timer(args: JsonObject, profile: String?): JsonObject {
         val seconds = args.int("seconds") ?: throw PhoneToolException("A timer needs seconds.")
         if (seconds !in 1..86_400) throw PhoneToolException("seconds is 1 to 86400.")
         val label = label(args)
@@ -68,6 +78,7 @@ internal class AlarmTool(private val context: Context, private val confirmations
         } else {
             confirmations.text(R.string.phone_timer_question_label, length(seconds), label)
         }
+        if (kept.inApp()) return kept.setTimer(seconds, label, profile, what)
         val intent = Intent(AlarmClock.ACTION_SET_TIMER)
             .putExtra(AlarmClock.EXTRA_LENGTH, seconds)
             .putExtra(AlarmClock.EXTRA_SKIP_UI, true)

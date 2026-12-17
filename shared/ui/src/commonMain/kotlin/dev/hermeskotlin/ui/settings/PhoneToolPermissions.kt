@@ -73,5 +73,5 @@ private val PhoneTool.approvalTitle: StringResource?
         PhoneTool.Music -> Res.string.pt2_approval_music
         PhoneTool.Camera -> Res.string.pt2_approval_camera
         PhoneTool.Record -> Res.string.pt2_approval_record
-        else -> null
+        else -> tools3ApprovalTitle(this)
     }

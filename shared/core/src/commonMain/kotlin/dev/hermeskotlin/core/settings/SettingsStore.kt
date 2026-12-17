@@ -671,6 +671,9 @@ data class AppSettings(
     /** Background refresh of pinned and recent chats, on Wi-Fi and on mobile data. */
     @PhoneOnly
     val chats3Prefetch: Chats3PrefetchSettings = Chats3PrefetchSettings(),
+    /** Round-3 phone tools: alarms kept in the app, direct calls and texts, the intents allowlist, action tiles. */
+    @DeviceLocal
+    val phoneTools3: PhoneTools3Settings = PhoneTools3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

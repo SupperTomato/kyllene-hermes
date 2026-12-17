@@ -81,7 +81,8 @@ object PhoneAccessOps {
         PhoneTool.Location, PhoneTool.Geofences -> setOf(LOCATION_READ)
         PhoneTool.Health -> setOf(HEALTH_READ, HEALTH_WRITE)
         PhoneTool.Alarms -> setOf(ALARMS)
-        else -> emptySet()
+        // Round 3's tools: a grant of their own each, on this phone only (PhoneTools3).
+        else -> setOfNotNull(dev.hermeskotlin.core.phone.tools3.PhoneTools3.grantFor(tool))
     }
 }
 

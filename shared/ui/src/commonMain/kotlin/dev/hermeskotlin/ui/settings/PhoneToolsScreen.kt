@@ -326,8 +326,11 @@ internal fun PhoneToolsView(
                                     if (required) onPermission(t, true) else unapproving = t
                                 }
                             }
+                            // Round 3: a tool's own choices under it (PhoneTools3Settings.kt).
+                            if (on) PhoneTools3ToolRows(tool, settings, onSettings)
                         }
                     }
+                    PhoneTools3Sections(settings, onSettings)
                     Section(stringResource(Res.string.phone_section_calls)) {
                         val callsMe = PhoneTool.CallMe.id in settings.phoneToolsOn
                         val callNeeds = if (callsMe) ringsMissing() else null
@@ -706,6 +709,7 @@ internal val PhoneTool.titleRes: StringResource
         PhoneTool.Sensors -> Res.string.pt2_tool_sensors
         PhoneTool.ShowUi -> Res.string.phone_tool_show_ui
         PhoneTool.CallMe -> Res.string.phone_tool_call_me
+        else -> tools3TitleRes
     }
 
 /** What the tool does, under its switch. */
@@ -732,6 +736,7 @@ internal val PhoneTool.detailRes: StringResource
         PhoneTool.Sensors -> Res.string.pt2_tool_sensors_detail
         PhoneTool.ShowUi -> Res.string.phone_tool_show_ui_detail
         PhoneTool.CallMe -> Res.string.phone_tool_call_me_detail
+        else -> tools3DetailRes
     }
 
 internal val PhoneTool.icon: ImageVector
@@ -757,4 +762,5 @@ internal val PhoneTool.icon: ImageVector
         PhoneTool.Sensors -> Lucide.Gauge
         PhoneTool.ShowUi -> Lucide.LayoutPanelTop
         PhoneTool.CallMe -> Lucide.PhoneCall
+        else -> tools3Icon
     }

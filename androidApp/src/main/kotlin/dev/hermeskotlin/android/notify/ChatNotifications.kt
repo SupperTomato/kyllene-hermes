@@ -826,7 +826,8 @@ class ChatNotifications(
                 return postVeiledReply(storedSessionId, str(R.string.chats3_notification_private), profile, failed, again)
             dev.hermeskotlin.core.chats3.ChatNotificationVeil.Veil.None -> Unit
         }
-        val preview = text.toPlainText().take(MAX_PREVIEW)
+        // Phone-action markers aren't text: they're buttons here (Tools3TileActions.kt).
+        val preview = dev.hermeskotlin.android.phone.Tools3TileActions.text(text).toPlainText().take(MAX_PREVIEW)
             // A reply that is only a picture is still a reply; other markup that renders as nothing isn't.
             .ifBlank {
                 when {
@@ -855,6 +856,7 @@ class ChatNotifications(
                     },
                 ).addRemoteInput(input).setAllowGeneratedReplies(true).setAuthenticationRequired(true).build(),
             )
+            .apply { if (!failed) dev.hermeskotlin.android.phone.Tools3TileActions.add(context, this, text, storedSessionId) }
             .build()
         post(storedSessionId, REPLY_ID, notification)
     }

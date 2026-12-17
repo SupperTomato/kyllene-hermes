@@ -32,6 +32,15 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     Record("phone_record_audio", "Record audio", "Records from the microphone, with a notification while it does, up to 30 minutes, for a meeting or a voice note."),
     Sensors("phone_sensors", "Sensors", "Reads the motion, light, pressure, proximity and step sensors once."),
     ShowUi("phone_show_ui", "Screens in the chat (experiment)", "The agent draws a small screen under its reply, with buttons, choices or a form, and waits up to 5 minutes for your tap."),
+    // Round 3 (core/phone/tools3): each off until switched on, like the rest.
+    Media("phone_media", "Media controls", "Play, pause, skip or go back in whatever plays now, as a headset's buttons do."),
+    Speak("phone_speak", "Speak aloud", "Says a short line aloud on the phone, in the voice replies are read with; never in quiet hours or Do Not Disturb."),
+    Intent("phone_intent", "Intents and broadcasts", "Starts an app's action or sends a broadcast (Tasker, deep links), only to actions and apps you allowed; asks every time."),
+    Photos("phone_photos", "Latest photos", "Lists the newest photos and screenshots, and can send up to three as small previews; asks first."),
+    CallLog("phone_call_log", "Call log", "Your recent calls, with the number, name, when and how long; asks first."),
+    Compose("phone_compose", "Calls, texts and emails", "Fills in the phone, messages or mail app for you to press Call or Send; asks every time."),
+    Wifi("phone_wifi", "Wi-Fi details", "The Wi-Fi network the phone is on and the networks nearby."),
+    ScreenRecord("phone_screen_record", "Screen recording", "Records up to 30 seconds of the screen for the agent; asks every time."),
 
     /** Shown under Calls, not with the tools: it rings, as an approval does with [AppSettings.phoneRings]. */
     CallMe(
@@ -59,11 +68,12 @@ val PhoneTool.hasWriteConfirmation: Boolean
         PhoneTool.Battery, PhoneTool.Network, PhoneTool.ScreenTime, PhoneTool.Location,
         PhoneTool.Contacts, PhoneTool.ShowUi, PhoneTool.CallMe, PhoneTool.Torch, PhoneTool.Find,
         PhoneTool.Notify, PhoneTool.Sensors -> false
+        else -> dev.hermeskotlin.core.phone.tools3.PhoneTools3.confirms(this)
     }
 
 /** Whether this tool's existing write/action prompt is required. Stale overrides for other tools are ignored. */
 fun AppSettings.requiresPhoneToolPermission(tool: PhoneTool): Boolean =
-    tool.hasWriteConfirmation && (phoneToolsAsk[tool.id] ?: true)
+    tool.hasWriteConfirmation && (dev.hermeskotlin.core.phone.tools3.PhoneTools3.alwaysAsks(tool) || phoneToolsAsk[tool.id] ?: true)
 
 /** [tool]'s approval set to [required]; unchanged for a tool that's off or has nothing to approve. */
 fun AppSettings.withPhoneToolApproval(tool: PhoneTool, required: Boolean): AppSettings =

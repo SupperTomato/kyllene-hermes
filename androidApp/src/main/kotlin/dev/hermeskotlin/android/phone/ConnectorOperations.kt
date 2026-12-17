@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.CalendarContract
+import dev.hermeskotlin.android.R
 import androidx.core.content.ContextCompat
 import dev.hermeskotlin.core.phone.PhoneToolException
 import dev.hermeskotlin.core.phone.access.ConnectorCalendar
@@ -48,6 +49,9 @@ class ConnectorOperations(
     private val contacts = ContactsTool(context)
     private val location = LocationTool(context)
     private val alarms = AlarmTool(context, confirmations)
+
+    /** Alarms Kyllene keeps (round 3), which the agent can list and cancel. */
+    private val kept = Tools3Alarms(context, confirmations)
     private val healthRead = HealthConnectSummary(context)
     private val healthLog = HealthConnectLog(context, confirmations)
 
@@ -61,11 +65,11 @@ class ConnectorOperations(
                 // The names the connector's apps use, beside the tool's own.
                 JsonObject(place + mapOf("timestamp" to (place["measured_at"] ?: JsonNull), "accuracy" to (place["accuracy_m"] ?: JsonNull)))
             }
-            "alarms.create" -> alarmCreate(arguments)
-            "timers.start" -> timerStart(arguments)
-            "alarms.list", "alarms.cancel" -> throw ConnectorUnavailable(
-                "Alarms and timers live in the phone's clock app, which Android doesn't let other apps list or cancel; the user can do it there.",
-            )
+            "alarms.create" -> alarmCreate(arguments, access.profile)
+            "timers.start" -> timerStart(arguments, access.profile)
+            // Answered from the alarms Kyllene keeps; unavailable as before while they go to the clock app.
+            "alarms.list" -> kept.connectorList(access.profile)
+            "alarms.cancel" -> kept.connectorCancel(arguments, access.profile)
             "health.summary" -> {
                 val asked = (arguments["metrics"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.content }
                 val metrics = (asked?.takeIf { it.isNotEmpty() } ?: access.healthRead.toList()).filter { it in access.healthRead }
@@ -126,9 +130,20 @@ class ConnectorOperations(
         }
     }
 
-    private suspend fun alarmCreate(arguments: JsonObject): JsonObject {
+    private suspend fun alarmCreate(arguments: JsonObject, profile: String): JsonObject {
         val label = (arguments["label"] as? JsonPrimitive)?.takeIf { it.isString }?.content
         val time = (arguments["time"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+        // Kept by Kyllene, an alarm can be for any date: it rings at that moment, not at a time of day.
+        if (time == null && kept.inApp()) {
+            val at = (arguments["at"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+                ?.let { runCatching { OffsetDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull() }
+                ?: throw PhoneToolException("at is an ISO 8601 date and time with timezone.")
+            val shown = DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT)
+                .withZone(ZoneId.systemDefault()).format(java.time.Instant.ofEpochMilli(at))
+            val question = if (label == null) confirmations.text(R.string.phone_alarm_question, shown)
+            else confirmations.text(R.string.phone_alarm_question_label, shown, label)
+            return kept.setAt(at, label?.takeIf { it.isNotBlank() }, profile, question)
+        }
         val (hour, minute) = if (time != null) {
             val parts = time.split(":")
             val h = parts.getOrNull(0)?.toIntOrNull()
@@ -153,10 +168,11 @@ class ConnectorOperations(
                 if (!days.isNullOrEmpty()) put("days", JsonArray(days.map(::JsonPrimitive)))
                 if (label != null) put("label", label)
             },
+            profile,
         )
     }
 
-    private suspend fun timerStart(arguments: JsonObject): JsonObject {
+    private suspend fun timerStart(arguments: JsonObject, profile: String): JsonObject {
         val seconds = (arguments["duration_seconds"] as? JsonPrimitive)?.takeIf { !it.isString }?.doubleOrNull?.toInt()
             ?: throw PhoneToolException("A timer needs duration_seconds between 1 and 86400.")
         val label = (arguments["label"] as? JsonPrimitive)?.takeIf { it.isString }?.content
@@ -166,6 +182,7 @@ class ConnectorOperations(
                 put("seconds", seconds)
                 if (label != null) put("label", label)
             },
+            profile,
         )
     }
 

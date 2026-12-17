@@ -326,6 +326,8 @@ private fun AgentPage(
                 )
             }
         }
+        // Round 3's tools (PhoneTools3Settings.kt).
+        PhoneTools3AgentGrants(agent, enabled) { viewModel.setAgent(it) }
         val calendarGrant = PhoneAccessOps.CALENDAR_READ in agent.grants || PhoneAccessOps.CALENDAR_WRITE in agent.grants
         if (calendarGrant) {
             Section(stringResource(Res.string.p3access_section_calendars)) {
