@@ -50,6 +50,11 @@ data class WakeListening3Settings(
      * standby's notification (started from in sight). Off.
      */
     val wakeWhileCharging: Boolean = false,
+    /**
+     * Looking at the phone presses Talk while a voice chat on screen waits for it: the front camera, only then, frames
+     * looked at on the phone and never kept or sent. Off.
+     */
+    val lookToTalk: Boolean = false,
 )
 
 /** What the resume phrase starts with. */

@@ -64,6 +64,33 @@ internal fun WakeListening3SettingsRows(settings: AppSettings, onUpdate: ((AppSe
     )
     // Only your voice wakes it or cuts in (WakeListening3VoiceMatch.kt).
     WakeListening3VoiceMatchRows(settings, onUpdate, models?.speaker)
+    WakeListening3LookRow(settings, onUpdate)
+}
+
+/** Look to talk: on or off (off by default); turning it on asks for the camera. */
+@Composable
+private fun WakeListening3LookRow(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    val camera = dev.hermeskotlin.ui.voice.rememberWakeListening3CameraPermission()
+    var refused by remember { mutableStateOf(false) }
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.wl3_look_title),
+        detail = stringResource(Res.string.wl3_look_detail),
+        checked = settings.wakeListening3.lookToTalk,
+        onCheckedChange = { on ->
+            if (!on) wakeListening3Update(onUpdate) { it.copy(lookToTalk = false) }
+            else camera.withMicrophone(onDenied = { refused = true }) {
+                refused = false
+                wakeListening3Update(onUpdate) { it.copy(lookToTalk = true) }
+            }
+        },
+    )
+    if (refused) Text(
+        stringResource(Res.string.wl3_look_camera_needed),
+        modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
+        style = Theme[typography][bodySmall],
+        color = Theme[colors][warning],
+    )
 }
 
 @Composable

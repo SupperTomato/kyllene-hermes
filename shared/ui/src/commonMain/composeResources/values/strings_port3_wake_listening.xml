@@ -67,4 +67,7 @@
     <string name="wl3_resume_none">There’s no voice chat to resume yet on this gateway and profile.</string>
     <string name="wl3_charging_title">While charging</string>
     <string name="wl3_charging_detail">On a charger, the wake phrase is listened for all the time, screen on or off, through the background listening notification. Off the charger it stops listening (unless Listen in the background is on): no battery cost then. Off by default.</string>
+    <string name="wl3_look_title">Look to talk</string>
+    <string name="wl3_look_detail">While a voice chat on screen waits for Talk, looking at the phone presses it. The front camera is on only then, with Kyllene in sight; its frames are looked at on the phone a few times a second for a face and never kept or sent, and Android’s camera dot shows it. Some battery while it watches. Off by default.</string>
+    <string name="wl3_look_camera_needed">Look to talk needs the camera. Allow it to turn this on.</string>
 </resources>

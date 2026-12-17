@@ -67,4 +67,7 @@
     <string name="wl3_resume_none">Todavía no hay conversación de voz para reanudar en este gateway y perfil.</string>
     <string name="wl3_charging_title">Mientras carga</string>
     <string name="wl3_charging_detail">Con el cargador, se escucha la frase de activación todo el tiempo, con la pantalla encendida o apagada, mediante la notificación de escucha en segundo plano. Sin cargador deja de escuchar (salvo que Escuchar en segundo plano esté activado): sin gasto de batería. Desactivado por defecto.</string>
+    <string name="wl3_look_title">Mirar para hablar</string>
+    <string name="wl3_look_detail">Mientras un chat de voz en pantalla espera a Hablar, mirar el teléfono lo pulsa. La cámara frontal solo se enciende entonces, con Kyllene a la vista; sus imágenes se revisan en el teléfono unas veces por segundo buscando una cara y nunca se guardan ni se envían, y el punto de cámara de Android lo indica. Algo de batería mientras mira. Desactivado por defecto.</string>
+    <string name="wl3_look_camera_needed">Mirar para hablar necesita la cámara. Permítela para activarlo.</string>
 </resources>

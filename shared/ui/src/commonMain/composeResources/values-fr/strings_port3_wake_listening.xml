@@ -67,4 +67,7 @@
     <string name="wl3_resume_none">Il n’y a pas encore de conversation vocale à reprendre sur cette passerelle et ce profil.</string>
     <string name="wl3_charging_title">Pendant la charge</string>
     <string name="wl3_charging_detail">Sur un chargeur, la phrase d’activation est écoutée en permanence, écran allumé ou éteint, via la notification d’écoute en arrière-plan. Débranché, il cesse d’écouter (sauf si Écouter en arrière-plan est activé) : aucun coût en batterie. Désactivé par défaut.</string>
+    <string name="wl3_look_title">Regarder pour parler</string>
+    <string name="wl3_look_detail">Quand un chat vocal à l’écran attend Parler, regarder le téléphone appuie dessus. La caméra frontale n’est allumée qu’à ce moment-là, Kyllene à l’écran ; ses images sont examinées sur le téléphone quelques fois par seconde pour trouver un visage, jamais gardées ni envoyées, et le point caméra d’Android le signale. Un peu de batterie pendant qu’elle regarde. Désactivé par défaut.</string>
+    <string name="wl3_look_camera_needed">Regarder pour parler a besoin de la caméra. Autorisez-la pour l’activer.</string>
 </resources>

@@ -67,4 +67,7 @@
     <string name="wl3_resume_none">Ezen az átjárón és profilon még nincs folytatható hangcsevegés.</string>
     <string name="wl3_charging_title">Töltés közben</string>
     <string name="wl3_charging_detail">Töltőn az ébresztő kifejezést folyamatosan figyeli, akár be van kapcsolva a képernyő, akár nem, a háttérben figyelés értesítésén keresztül. Töltő nélkül nem figyel (hacsak a Figyelés a háttérben nincs bekapcsolva): akkor nincs akkufogyasztás. Alapból ki.</string>
+    <string name="wl3_look_title">Nézz rá és beszélj</string>
+    <string name="wl3_look_detail">Amíg egy képernyőn lévő hangcsevegés a Beszéd gombra vár, a telefonra nézés megnyomja. Az előlapi kamera csak ilyenkor van bekapcsolva, a Kyllene előtérben; a képeit a telefon másodpercenként néhányszor arcot keresve nézi át, soha nem tárolja vagy küldi el, és az Android kamerajelzője mutatja. Amíg figyel, némi akku. Alapból ki.</string>
+    <string name="wl3_look_camera_needed">A funkcióhoz kamera kell. Engedélyezd a bekapcsoláshoz.</string>
 </resources>

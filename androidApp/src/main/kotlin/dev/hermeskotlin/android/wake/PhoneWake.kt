@@ -131,6 +131,8 @@ class PhoneWake(
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
         charging.start()
+        // Look to talk and shake to talk, off until turned on (WakeListening3Gestures.kt).
+        WakeListening3Gestures.start(app, settings, visibility, links, scope)
         scope.launch(Dispatchers.Main) {
             val wanted = settings.settings.filterNotNull().map(WakeWanted::of).distinctUntilChanged()
             val power = combine(screen, charging.plugged) { on, plugged -> on to plugged }

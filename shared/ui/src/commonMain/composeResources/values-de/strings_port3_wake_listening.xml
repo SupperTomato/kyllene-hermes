@@ -67,4 +67,7 @@
     <string name="wl3_resume_none">Auf diesem Gateway und Profil gibt es noch keinen Sprachchat zum Fortsetzen.</string>
     <string name="wl3_charging_title">Beim Laden</string>
     <string name="wl3_charging_detail">Am Ladegerät wird ständig auf das Weckwort gehört, ob der Bildschirm an ist oder nicht, über die Benachrichtigung fürs Zuhören im Hintergrund. Ohne Ladegerät hört es nicht mehr zu (außer Im Hintergrund zuhören ist an): dann kein Akkuverbrauch. Standardmäßig aus.</string>
+    <string name="wl3_look_title">Hinschauen zum Sprechen</string>
+    <string name="wl3_look_detail">Während ein Sprachchat auf dem Bildschirm auf Sprechen wartet, drückt ein Blick aufs Telefon die Taste. Die Frontkamera ist nur dann an, mit Kyllene im Blick; ihre Bilder werden ein paar Mal pro Sekunde auf dem Telefon nach einem Gesicht durchsucht und nie gespeichert oder gesendet, und Androids Kamerapunkt zeigt es an. Etwas Akku, solange sie schaut. Standardmäßig aus.</string>
+    <string name="wl3_look_camera_needed">Hinschauen zum Sprechen braucht die Kamera. Erlaube sie, um es einzuschalten.</string>
 </resources>
