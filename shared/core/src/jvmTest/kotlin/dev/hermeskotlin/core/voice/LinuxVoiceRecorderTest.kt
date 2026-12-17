@@ -65,7 +65,8 @@ class LinuxVoiceRecorderTest {
 
     @Test fun speechAndSilenceUseTheSharedActivityDetector() = checkRecording {
         var speechEvents = 0
-        val run = begin(VoiceActivity(silenceMs = 20)) { speechEvents++ }
+        // A blip counts as speech here: the 300 ms a voice must hold is EndOfSpeech's own concern (SpeechTest).
+        val run = begin(VoiceActivity(silenceMs = 20, confirmMs = 0)) { speechEvents++ }
         run.microphone.ready.await()
         repeat(30) { run.feed(0) }
         repeat(3) { run.feed(5_000) }

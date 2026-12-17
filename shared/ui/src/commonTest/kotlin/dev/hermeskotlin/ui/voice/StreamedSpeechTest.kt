@@ -406,6 +406,10 @@ class StreamedSpeechTest {
                 if (openAtFirstListen == null) openAtFirstListen = player.audioOpen
                 return heard.record(activity, onLevel, onSpeech)
             }
+
+            // Delegation would hand the chat's listens straight to [heard], past the check above.
+            override suspend fun recordLive(activity: VoiceActivity, onLevel: (Float) -> Unit, onSpeech: () -> Unit, onAudio: (ByteArray) -> Unit) =
+                record(activity, onLevel, onSpeech)
         }
         val setup = chat(player = player, recorder = recorder) { Stream() }
         assertEquals(true, openAtFirstListen)

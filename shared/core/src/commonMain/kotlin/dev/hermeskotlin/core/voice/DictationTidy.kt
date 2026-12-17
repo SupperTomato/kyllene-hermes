@@ -46,7 +46,10 @@ fun tidiedText(reply: String): String? {
     var text = reply.trim()
     if (text.startsWith("```")) text = text.removePrefix("```").substringAfter('\n', "").removeSuffix("```").trim()
     val quotes = listOf("\"" to "\"", "“" to "”", "「" to "」")
-    quotes.firstOrNull { (open, close) -> text.length > 1 && text.startsWith(open) && text.endsWith(close) && text.count { it == open[0] } == 1 }
+    // Only quotes around the whole of it: one opening quote, or for a straight quote, the pair.
+    quotes.firstOrNull { (open, close) ->
+        text.length > 1 && text.startsWith(open) && text.endsWith(close) && text.count { it == open[0] } == (if (open == close) 2 else 1)
+    }
         ?.let { text = text.substring(1, text.length - 1).trim() }
     return text.takeIf { it.isNotEmpty() }
 }

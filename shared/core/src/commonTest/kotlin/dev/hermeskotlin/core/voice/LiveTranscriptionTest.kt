@@ -60,7 +60,8 @@ class LiveTranscriptionTest {
         incoming.close()
 
         stream.begin(16_000, endpoint = false)
-        testScheduler.advanceUntilIdle()
+        // Runs the reader too: advanceUntilIdle leaves backgroundScope alone.
+        testScheduler.runCurrent()
         stream.send(byteArrayOf(1, 2))
 
         assertTrue(stream.failedEarly)
@@ -130,7 +131,8 @@ class LiveTranscriptionTest {
 
         stream.send(byteArrayOf(1))
         incoming.send(Frame.Text("""{"type":"error","message":"no live STT for the configured provider"}"""))
-        testScheduler.advanceUntilIdle()
+        // Runs the reader too: advanceUntilIdle leaves backgroundScope alone.
+        testScheduler.runCurrent()
         stream.send(byteArrayOf(2))
         stream.send(byteArrayOf(3))
 
@@ -149,7 +151,8 @@ class LiveTranscriptionTest {
         val stream = FallbackTranscription(live, 16_000, refused = {}, fallback = { opened++; RecordingTranscription() })
 
         incoming.send(Frame.Text("""{"type":"partial","text":"hi"}"""))
-        testScheduler.advanceUntilIdle()
+        // Runs the reader too: advanceUntilIdle leaves backgroundScope alone.
+        testScheduler.runCurrent()
         stream.send(byteArrayOf(1))
         incoming.send(Frame.Text("""{"type":"final","transcript":"Hi."}"""))
 
