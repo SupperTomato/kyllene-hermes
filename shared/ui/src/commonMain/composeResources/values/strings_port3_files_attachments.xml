@@ -105,4 +105,16 @@
     <string name="files3_share_title">Reply as a picture</string>
     <string name="files3_share_send">Share</string>
     <string name="files3_share_save">Save picture</string>
+    <string name="files3_canvas_open">Open in canvas</string>
+    <string name="files3_canvas_choose">Edit it full screen, then send it back to the composer.</string>
+    <string name="files3_canvas_code">Code · %1$s (%2$d lines)</string>
+    <string name="files3_canvas_table">Table · %1$d rows × %2$d columns</string>
+    <string name="files3_canvas_document">The whole reply</string>
+    <string name="files3_canvas_send">Send back</string>
+    <string name="files3_canvas_edit">Edit</string>
+    <string name="files3_canvas_preview">Preview</string>
+    <string name="files3_canvas_add_row">Add row</string>
+    <string name="files3_canvas_add_column">Add column</string>
+    <string name="files3_canvas_remove_row">Remove last row</string>
+    <string name="files3_canvas_remove_column">Remove last column</string>
 </resources>

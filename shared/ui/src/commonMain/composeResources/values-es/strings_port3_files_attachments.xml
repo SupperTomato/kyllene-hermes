@@ -105,4 +105,16 @@
     <string name="files3_share_title">Respuesta como imagen</string>
     <string name="files3_share_send">Compartir</string>
     <string name="files3_share_save">Guardar imagen</string>
+    <string name="files3_canvas_open">Abrir en el lienzo</string>
+    <string name="files3_canvas_choose">Edítalo a pantalla completa y devuélvelo al editor.</string>
+    <string name="files3_canvas_code">Código · %1$s (%2$d líneas)</string>
+    <string name="files3_canvas_table">Tabla · %1$d filas × %2$d columnas</string>
+    <string name="files3_canvas_document">Toda la respuesta</string>
+    <string name="files3_canvas_send">Devolver</string>
+    <string name="files3_canvas_edit">Editar</string>
+    <string name="files3_canvas_preview">Vista previa</string>
+    <string name="files3_canvas_add_row">Añadir fila</string>
+    <string name="files3_canvas_add_column">Añadir columna</string>
+    <string name="files3_canvas_remove_row">Quitar última fila</string>
+    <string name="files3_canvas_remove_column">Quitar última columna</string>
 </resources>

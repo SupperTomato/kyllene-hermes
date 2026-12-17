@@ -105,4 +105,16 @@
     <string name="files3_share_title">Válasz képként</string>
     <string name="files3_share_send">Megosztás</string>
     <string name="files3_share_save">Kép mentése</string>
+    <string name="files3_canvas_open">Megnyitás vásznon</string>
+    <string name="files3_canvas_choose">Szerkeszd teljes képernyőn, majd küldd vissza a szövegmezőbe.</string>
+    <string name="files3_canvas_code">Kód · %1$s (%2$d sor)</string>
+    <string name="files3_canvas_table">Táblázat · %1$d sor × %2$d oszlop</string>
+    <string name="files3_canvas_document">A teljes válasz</string>
+    <string name="files3_canvas_send">Visszaküldés</string>
+    <string name="files3_canvas_edit">Szerkesztés</string>
+    <string name="files3_canvas_preview">Előnézet</string>
+    <string name="files3_canvas_add_row">Sor hozzáadása</string>
+    <string name="files3_canvas_add_column">Oszlop hozzáadása</string>
+    <string name="files3_canvas_remove_row">Utolsó sor törlése</string>
+    <string name="files3_canvas_remove_column">Utolsó oszlop törlése</string>
 </resources>

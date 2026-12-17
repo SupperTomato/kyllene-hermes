@@ -105,4 +105,16 @@
     <string name="files3_share_title">回复图片</string>
     <string name="files3_share_send">分享</string>
     <string name="files3_share_save">保存图片</string>
+    <string name="files3_canvas_open">在画布中打开</string>
+    <string name="files3_canvas_choose">全屏编辑，然后放回输入框。</string>
+    <string name="files3_canvas_code">代码 · %1$s（%2$d 行）</string>
+    <string name="files3_canvas_table">表格 · %1$d 行 × %2$d 列</string>
+    <string name="files3_canvas_document">整条回复</string>
+    <string name="files3_canvas_send">放回输入框</string>
+    <string name="files3_canvas_edit">编辑</string>
+    <string name="files3_canvas_preview">预览</string>
+    <string name="files3_canvas_add_row">添加行</string>
+    <string name="files3_canvas_add_column">添加列</string>
+    <string name="files3_canvas_remove_row">删除最后一行</string>
+    <string name="files3_canvas_remove_column">删除最后一列</string>
 </resources>
