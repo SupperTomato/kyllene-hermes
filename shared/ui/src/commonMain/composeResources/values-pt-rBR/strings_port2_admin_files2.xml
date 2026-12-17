@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 2 gateway admin and files port: file editing, scheduled-job advanced fields, plugin settings,
+     memory and skill editing, subagent tree restore, terminal keys. -->
+<resources>
+    <string name="af2_edit">Editar</string>
+    <string name="af2_edit_save">Salvar</string>
+    <string name="af2_edit_saved">%1$s salvo no gateway.</string>
+    <string name="af2_edit_too_large">É mais do que o gateway salva (8 MB).</string>
+    <string name="af2_edit_failed">Não foi possível salvar %1$s: %2$s</string>
+    <string name="af2_edit_field">Conteúdo de %1$s</string>
+    <string name="af2_edit_save_title">Salvar %1$s no gateway?</string>
+    <string name="af2_edit_save_detail">Sua versão substitui o arquivo no gateway.</string>
+    <string name="af2_edit_conflict_title">%1$s mudou no gateway</string>
+    <string name="af2_edit_conflict_detail">Algo o alterou desde que você o abriu, talvez o agente. Substituir pela sua versão?</string>
+    <string name="af2_edit_overwrite">Substituir</string>
+    <string name="af2_edit_keep_editing">Continuar editando</string>
+    <string name="af2_edit_discard_title">Descartar suas alterações?</string>
+    <string name="af2_edit_discard_detail">Suas edições em %1$s não foram salvas.</string>
+    <string name="af2_edit_discard">Descartar</string>
+</resources>

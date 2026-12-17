@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 2 gateway admin and files port: file editing, scheduled-job advanced fields, plugin settings,
+     memory and skill editing, subagent tree restore, terminal keys. -->
+<resources>
+    <string name="af2_edit">Szerkesztés</string>
+    <string name="af2_edit_save">Mentés</string>
+    <string name="af2_edit_saved">%1$s mentve az átjárón.</string>
+    <string name="af2_edit_too_large">Ez több, mint amennyit az átjáró ment (8 MB).</string>
+    <string name="af2_edit_failed">Nem sikerült menteni: %1$s – %2$s</string>
+    <string name="af2_edit_field">%1$s tartalma</string>
+    <string name="af2_edit_save_title">Menti a(z) %1$s fájlt az átjárón?</string>
+    <string name="af2_edit_save_detail">A te változatod lecseréli a fájlt az átjárón.</string>
+    <string name="af2_edit_conflict_title">A(z) %1$s megváltozott az átjárón</string>
+    <string name="af2_edit_conflict_detail">Azóta valami megváltoztatta, hogy megnyitottad, talán az ügynök. Felülírod a saját változatoddal?</string>
+    <string name="af2_edit_overwrite">Felülírás</string>
+    <string name="af2_edit_keep_editing">Szerkesztés folytatása</string>
+    <string name="af2_edit_discard_title">Elveted a módosításokat?</string>
+    <string name="af2_edit_discard_detail">A(z) %1$s módosításai nincsenek mentve.</string>
+    <string name="af2_edit_discard">Elvetés</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 2 gateway admin and files port: file editing, scheduled-job advanced fields, plugin settings,
+     memory and skill editing, subagent tree restore, terminal keys. -->
+<resources>
+    <string name="af2_edit">编辑</string>
+    <string name="af2_edit_save">保存</string>
+    <string name="af2_edit_saved">已在网关上保存 %1$s。</string>
+    <string name="af2_edit_too_large">超出了网关可保存的大小（8 MB）。</string>
+    <string name="af2_edit_failed">无法保存 %1$s：%2$s</string>
+    <string name="af2_edit_field">%1$s 的内容</string>
+    <string name="af2_edit_save_title">在网关上保存 %1$s？</string>
+    <string name="af2_edit_save_detail">你的版本将替换网关上的文件。</string>
+    <string name="af2_edit_conflict_title">%1$s 已在网关上更改</string>
+    <string name="af2_edit_conflict_detail">自你打开后它已被更改，可能是智能体所为。要用你的版本覆盖吗？</string>
+    <string name="af2_edit_overwrite">覆盖</string>
+    <string name="af2_edit_keep_editing">继续编辑</string>
+    <string name="af2_edit_discard_title">放弃更改？</string>
+    <string name="af2_edit_discard_detail">你对 %1$s 的编辑尚未保存。</string>
+    <string name="af2_edit_discard">放弃</string>
+</resources>

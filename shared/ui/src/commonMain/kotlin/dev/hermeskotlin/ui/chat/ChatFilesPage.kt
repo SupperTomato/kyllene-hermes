@@ -115,6 +115,7 @@ internal fun ChatFilesPage(
                 onDismiss = { viewing = null },
                 load = { media.fileLoad(gateway, it, profile) },
                 download = { media.fileDownload(gateway, it, profile) },
+                saver = remember(media, gateway, profile) { media.fileSaver(gateway, profile) },
             )
         }
     }

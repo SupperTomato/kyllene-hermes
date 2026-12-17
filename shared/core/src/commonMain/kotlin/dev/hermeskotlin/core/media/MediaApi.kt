@@ -40,6 +40,9 @@ private data class ReadTextResponse(
     val language: String? = null,
 )
 
+@Serializable
+private data class WriteTextResponse(val byteSize: Long? = null)
+
 /**
  * Gateway-side images for a remote client (hermes_cli/web_routers/files.py `GET /api/media`), e.g. the
  * photos a stored prompt refers to with `@image:<path>`. Limited by the gateway to its media roots.
@@ -101,6 +104,22 @@ class MediaApi(
         val body = response.body<ReadTextResponse>()
         FileText(body.text, body.byteSize, body.truncated, body.binary, body.language?.takeIf { it.isNotBlank() && it != "text" })
     }
+
+    /**
+     * Writes [content] over the gateway text file [path] (`POST /api/fs/write-text`, Desktop's spot editor):
+     * created if missing, but only in a folder that exists, and refused for sensitive files and over 8 MB.
+     * Resolved as [readText] resolves it, through [profile]; gives back the bytes written.
+     */
+    suspend fun writeText(url: GatewayUrl, path: String, content: String, profile: String? = null): ApiResult<Long> = apiCall {
+        client.post(url.resolve("api/fs/write-text")) {
+            profile?.let { parameter("profile", it) }
+            contentType(ContentType.Application.Json)
+            setBody(buildJsonObject {
+                put("path", path)
+                put("content", content)
+            })
+        }
+    }.map { response -> response.body<WriteTextResponse>().byteSize ?: content.encodeToByteArray().size.toLong() }
 
     /**
      * A whole gateway file a reply linked to (`GET /api/fs/download`, which reads through the profile's

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 2 gateway admin and files port: file editing, scheduled-job advanced fields, plugin settings,
+     memory and skill editing, subagent tree restore, terminal keys. -->
+<resources>
+    <string name="af2_edit">Modifier</string>
+    <string name="af2_edit_save">Enregistrer</string>
+    <string name="af2_edit_saved">%1$s enregistré sur la passerelle.</string>
+    <string name="af2_edit_too_large">C’est plus que ce que la passerelle enregistre (8 Mo).</string>
+    <string name="af2_edit_failed">Impossible d’enregistrer %1$s : %2$s</string>
+    <string name="af2_edit_field">Contenu de %1$s</string>
+    <string name="af2_edit_save_title">Enregistrer %1$s sur la passerelle ?</string>
+    <string name="af2_edit_save_detail">Votre version remplace le fichier sur la passerelle.</string>
+    <string name="af2_edit_conflict_title">%1$s a changé sur la passerelle</string>
+    <string name="af2_edit_conflict_detail">Il a été modifié depuis son ouverture, peut-être par l’agent. L’écraser avec votre version ?</string>
+    <string name="af2_edit_overwrite">Écraser</string>
+    <string name="af2_edit_keep_editing">Continuer</string>
+    <string name="af2_edit_discard_title">Abandonner vos modifications ?</string>
+    <string name="af2_edit_discard_detail">Vos modifications de %1$s n’ont pas été enregistrées.</string>
+    <string name="af2_edit_discard">Abandonner</string>
+</resources>
