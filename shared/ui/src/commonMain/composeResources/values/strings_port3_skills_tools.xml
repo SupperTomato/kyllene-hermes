@@ -130,6 +130,30 @@
     <string name="st3_mcp_reload_ask">The running gateway will load its MCP config again (%1$s): servers switched on start and connect, servers switched off stop. Chats in progress get the new tools on their next turn.</string>
     <string name="st3_mcp_reloaded">MCP servers reloaded</string>
     <string name="st3_mcp_reloaded_some">Reloaded, but these didn’t connect: %1$s</string>
+    <string name="st3_bundles_open">Bundles</string>
+    <string name="st3_bundles_title">Skill bundles</string>
+    <string name="st3_bundles_intro">A bundle is one /command that loads several skills at once, typed or spoken in any chat.</string>
+    <string name="st3_bundles_none">No bundles yet</string>
+    <string name="st3_bundles_none_hint">New bundle picks the skills and the command</string>
+    <string name="st3_bundle_new">New bundle</string>
+    <string name="st3_bundle_name">Name</string>
+    <string name="st3_bundle_command">Runs as %1$s</string>
+    <string name="st3_bundle_description">Description (optional)</string>
+    <string name="st3_bundle_instruction">Instruction (optional)</string>
+    <string name="st3_bundle_instruction_hint">Said to the agent with the skills each time</string>
+    <string name="st3_bundle_create">Create</string>
+    <string name="st3_bundle_create_ask">Create %1$s on the gateway? It loads: %2$s.</string>
+    <string name="st3_bundle_create_ask_profile">Create %1$s in %3$s? It loads: %2$s.</string>
+    <string name="st3_bundle_created">Created %1$s</string>
+    <string name="st3_bundle_delete">Delete bundle</string>
+    <string name="st3_bundle_delete_named">Delete %1$s</string>
+    <string name="st3_bundle_delete_ask">Delete %1$s? Its skills stay; only the command goes.</string>
+    <string name="st3_bundle_deleted">Deleted %1$s</string>
+    <string name="st3_bundle_no_name">Give it a name</string>
+    <string name="st3_bundle_bad_name">Use letters or digits (up to 64)</string>
+    <string name="st3_bundle_reserved">That’s one of Hermes’s own commands</string>
+    <string name="st3_bundle_taken">A bundle or skill already has that command</string>
+    <string name="st3_bundle_no_skills">Pick at least one skill</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">every %1$d day</item>
         <item quantity="other">every %1$d days</item>
@@ -157,5 +181,9 @@
     <plurals name="st3_mcp_pending">
         <item quantity="one">%1$d server isn’t running as configured</item>
         <item quantity="other">%1$d servers aren’t running as configured</item>
+    </plurals>
+    <plurals name="st3_bundle_pick">
+        <item quantity="one">Skills to load (%1$d picked)</item>
+        <item quantity="other">Skills to load (%1$d picked)</item>
     </plurals>
 </resources>

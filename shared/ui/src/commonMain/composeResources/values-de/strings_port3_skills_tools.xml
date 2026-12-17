@@ -130,6 +130,30 @@
     <string name="st3_mcp_reload_ask">Das laufende Gateway lädt seine MCP-Konfiguration neu (%1$s): eingeschaltete Server starten, ausgeschaltete stoppen. Laufende Chats bekommen die neuen Tools ab dem nächsten Zug.</string>
     <string name="st3_mcp_reloaded">MCP-Server neu geladen</string>
     <string name="st3_mcp_reloaded_some">Neu geladen, aber diese verbanden sich nicht: %1$s</string>
+    <string name="st3_bundles_open">Bündel</string>
+    <string name="st3_bundles_title">Skill-Bündel</string>
+    <string name="st3_bundles_intro">Ein Bündel ist ein /Befehl, der mehrere Skills auf einmal lädt, getippt oder gesprochen in jedem Chat.</string>
+    <string name="st3_bundles_none">Noch keine Bündel</string>
+    <string name="st3_bundles_none_hint">Neues Bündel wählt Skills und Befehl</string>
+    <string name="st3_bundle_new">Neues Bündel</string>
+    <string name="st3_bundle_name">Name</string>
+    <string name="st3_bundle_command">Läuft als %1$s</string>
+    <string name="st3_bundle_description">Beschreibung (optional)</string>
+    <string name="st3_bundle_instruction">Anweisung (optional)</string>
+    <string name="st3_bundle_instruction_hint">Wird dem Agenten jedes Mal mit den Skills gesagt</string>
+    <string name="st3_bundle_create">Erstellen</string>
+    <string name="st3_bundle_create_ask">%1$s auf dem Gateway erstellen? Es lädt: %2$s.</string>
+    <string name="st3_bundle_create_ask_profile">%1$s in %3$s erstellen? Es lädt: %2$s.</string>
+    <string name="st3_bundle_created">%1$s erstellt</string>
+    <string name="st3_bundle_delete">Bündel löschen</string>
+    <string name="st3_bundle_delete_named">%1$s löschen</string>
+    <string name="st3_bundle_delete_ask">%1$s löschen? Die Skills bleiben, nur der Befehl verschwindet.</string>
+    <string name="st3_bundle_deleted">%1$s gelöscht</string>
+    <string name="st3_bundle_no_name">Gib einen Namen ein</string>
+    <string name="st3_bundle_bad_name">Buchstaben oder Ziffern verwenden (bis 64)</string>
+    <string name="st3_bundle_reserved">Das ist ein eigener Befehl von Hermes</string>
+    <string name="st3_bundle_taken">Ein Bündel oder Skill hat diesen Befehl schon</string>
+    <string name="st3_bundle_no_skills">Mindestens einen Skill wählen</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">alle %1$d Tag</item>
         <item quantity="other">alle %1$d Tage</item>
@@ -157,5 +181,9 @@
     <plurals name="st3_mcp_pending">
         <item quantity="one">%1$d Server läuft nicht wie eingestellt</item>
         <item quantity="other">%1$d Server laufen nicht wie eingestellt</item>
+    </plurals>
+    <plurals name="st3_bundle_pick">
+        <item quantity="one">Zu ladende Skills (%1$d gewählt)</item>
+        <item quantity="other">Zu ladende Skills (%1$d gewählt)</item>
     </plurals>
 </resources>

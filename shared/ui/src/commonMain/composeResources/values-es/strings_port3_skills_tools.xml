@@ -130,6 +130,30 @@
     <string name="st3_mcp_reload_ask">El gateway recargará su configuración MCP (%1$s): los servidores activados se inician y los desactivados se detienen. Los chats en curso tendrán las herramientas en su próximo turno.</string>
     <string name="st3_mcp_reloaded">Servidores MCP recargados</string>
     <string name="st3_mcp_reloaded_some">Recargado, pero estos no conectaron: %1$s</string>
+    <string name="st3_bundles_open">Paquetes</string>
+    <string name="st3_bundles_title">Paquetes de habilidades</string>
+    <string name="st3_bundles_intro">Un paquete es un /comando que carga varias habilidades a la vez, escrito o dicho en cualquier chat.</string>
+    <string name="st3_bundles_none">Aún no hay paquetes</string>
+    <string name="st3_bundles_none_hint">Nuevo paquete elige las habilidades y el comando</string>
+    <string name="st3_bundle_new">Nuevo paquete</string>
+    <string name="st3_bundle_name">Nombre</string>
+    <string name="st3_bundle_command">Se usa como %1$s</string>
+    <string name="st3_bundle_description">Descripción (opcional)</string>
+    <string name="st3_bundle_instruction">Instrucción (opcional)</string>
+    <string name="st3_bundle_instruction_hint">Se le dice al agente con las habilidades cada vez</string>
+    <string name="st3_bundle_create">Crear</string>
+    <string name="st3_bundle_create_ask">¿Crear %1$s en el gateway? Carga: %2$s.</string>
+    <string name="st3_bundle_create_ask_profile">¿Crear %1$s en %3$s? Carga: %2$s.</string>
+    <string name="st3_bundle_created">%1$s creado</string>
+    <string name="st3_bundle_delete">Eliminar paquete</string>
+    <string name="st3_bundle_delete_named">Eliminar %1$s</string>
+    <string name="st3_bundle_delete_ask">¿Eliminar %1$s? Las habilidades se quedan; solo se va el comando.</string>
+    <string name="st3_bundle_deleted">%1$s eliminado</string>
+    <string name="st3_bundle_no_name">Ponle un nombre</string>
+    <string name="st3_bundle_bad_name">Usa letras o números (hasta 64)</string>
+    <string name="st3_bundle_reserved">Es un comando propio de Hermes</string>
+    <string name="st3_bundle_taken">Un paquete o habilidad ya usa ese comando</string>
+    <string name="st3_bundle_no_skills">Elige al menos una habilidad</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">cada %1$d día</item>
         <item quantity="other">cada %1$d días</item>
@@ -157,5 +181,9 @@
     <plurals name="st3_mcp_pending">
         <item quantity="one">%1$d servidor no funciona como está configurado</item>
         <item quantity="other">%1$d servidores no funcionan como están configurados</item>
+    </plurals>
+    <plurals name="st3_bundle_pick">
+        <item quantity="one">Habilidades a cargar (%1$d elegida)</item>
+        <item quantity="other">Habilidades a cargar (%1$d elegidas)</item>
     </plurals>
 </resources>

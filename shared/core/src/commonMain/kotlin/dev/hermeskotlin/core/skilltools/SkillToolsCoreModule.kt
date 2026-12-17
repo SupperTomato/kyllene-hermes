@@ -11,4 +11,5 @@ val skillToolsCoreModule = module {
     single { SkillImportApi(get()) }
     single { ToolsetSetupApi(get()) }
     single { McpRuntimeApi(SkillToolsRpc.over(get<GatewayConnection>())) }
+    single { SkillBundlesApi(get(), BundleCli.over(getOrNull<CliExecApi>() ?: CliExecApi(get()))) }
 }

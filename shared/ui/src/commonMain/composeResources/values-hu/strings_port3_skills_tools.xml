@@ -130,6 +130,30 @@
     <string name="st3_mcp_reload_ask">A futó átjáró újra betölti az MCP-beállításait (%1$s): a bekapcsolt szerverek elindulnak, a kikapcsoltak leállnak. A folyamatban lévő csevegések a következő körben kapják meg az eszközöket.</string>
     <string name="st3_mcp_reloaded">MCP-szerverek újratöltve</string>
     <string name="st3_mcp_reloaded_some">Újratöltve, de ezek nem kapcsolódtak: %1$s</string>
+    <string name="st3_bundles_open">Csomagok</string>
+    <string name="st3_bundles_title">Készségcsomagok</string>
+    <string name="st3_bundles_intro">A csomag egy /parancs, amely egyszerre több készséget tölt be, bármely csevegésben begépelve vagy kimondva.</string>
+    <string name="st3_bundles_none">Még nincs csomag</string>
+    <string name="st3_bundles_none_hint">Az Új csomag kiválasztja a készségeket és a parancsot</string>
+    <string name="st3_bundle_new">Új csomag</string>
+    <string name="st3_bundle_name">Név</string>
+    <string name="st3_bundle_command">Parancs: %1$s</string>
+    <string name="st3_bundle_description">Leírás (nem kötelező)</string>
+    <string name="st3_bundle_instruction">Utasítás (nem kötelező)</string>
+    <string name="st3_bundle_instruction_hint">Minden alkalommal a készségekkel együtt kapja az ügynök</string>
+    <string name="st3_bundle_create">Létrehozás</string>
+    <string name="st3_bundle_create_ask">Létrehozod a(z) %1$s parancsot az átjárón? Ezeket tölti be: %2$s.</string>
+    <string name="st3_bundle_create_ask_profile">Létrehozod a(z) %1$s parancsot itt: %3$s? Ezeket tölti be: %2$s.</string>
+    <string name="st3_bundle_created">%1$s létrehozva</string>
+    <string name="st3_bundle_delete">Csomag törlése</string>
+    <string name="st3_bundle_delete_named">%1$s törlése</string>
+    <string name="st3_bundle_delete_ask">Törlöd a(z) %1$s parancsot? A készségek maradnak, csak a parancs tűnik el.</string>
+    <string name="st3_bundle_deleted">%1$s törölve</string>
+    <string name="st3_bundle_no_name">Adj neki nevet</string>
+    <string name="st3_bundle_bad_name">Betűket vagy számjegyeket használj (legfeljebb 64)</string>
+    <string name="st3_bundle_reserved">Ez a Hermes saját parancsa</string>
+    <string name="st3_bundle_taken">Ezt a parancsot már használja egy csomag vagy készség</string>
+    <string name="st3_bundle_no_skills">Válassz legalább egy készséget</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">%1$d naponta</item>
         <item quantity="other">%1$d naponta</item>
@@ -157,5 +181,9 @@
     <plurals name="st3_mcp_pending">
         <item quantity="one">%1$d szerver nem a beállítás szerint fut</item>
         <item quantity="other">%1$d szerver nem a beállítás szerint fut</item>
+    </plurals>
+    <plurals name="st3_bundle_pick">
+        <item quantity="one">Betöltendő készségek (%1$d kiválasztva)</item>
+        <item quantity="other">Betöltendő készségek (%1$d kiválasztva)</item>
     </plurals>
 </resources>

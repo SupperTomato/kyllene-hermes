@@ -66,6 +66,7 @@ fun SkillUpkeepStrip(gateway: SavedGateway, profile: String?, pages: SkillToolsP
         CuratorCard(model)
         FlowRow(Modifier.padding(start = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(stringResource(Res.string.st3_teach_open), onClick = { pages.teach = true }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.GraduationCap)
+            Button(stringResource(Res.string.st3_bundles_open), onClick = { pages.bundles = true }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.Layers)
         }
     }
 }
@@ -162,6 +163,7 @@ private fun formatHours(h: Double): String = if (h % 1.0 == 0.0) h.toInt().toStr
 @Composable
 fun SkillToolsOverlays(pages: SkillToolsPages, gateway: SavedGateway, profile: String?, onSkillsChanged: () -> Unit, onToolsetsChanged: () -> Unit) {
     if (pages.teach) Overlay(onBack = { pages.teach = false }) { TeachSkillPage(gateway, profile, onBack = { pages.teach = false }, onSaved = onSkillsChanged) }
+    if (pages.bundles) Overlay(onBack = { pages.bundles = false }) { BundlesPage(gateway, profile, onBack = { pages.bundles = false }) }
     pages.toolset?.let { t -> Overlay(onBack = { pages.toolset = null }) { ToolsetSetupPage(gateway, profile, t, onBack = { pages.toolset = null }, onChanged = onToolsetsChanged) } }
 }
 

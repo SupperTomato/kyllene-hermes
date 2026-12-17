@@ -130,6 +130,30 @@
     <string name="st3_mcp_reload_ask">La passerelle rechargera sa configuration MCP (%1$s) : les serveurs activés démarrent, les désactivés s’arrêtent. Les discussions en cours auront les nouveaux outils au prochain tour.</string>
     <string name="st3_mcp_reloaded">Serveurs MCP rechargés</string>
     <string name="st3_mcp_reloaded_some">Rechargé, mais ceux-ci ne se sont pas connectés : %1$s</string>
+    <string name="st3_bundles_open">Lots</string>
+    <string name="st3_bundles_title">Lots de compétences</string>
+    <string name="st3_bundles_intro">Un lot est une /commande qui charge plusieurs compétences d’un coup, tapée ou dite dans n’importe quelle discussion.</string>
+    <string name="st3_bundles_none">Aucun lot pour l’instant</string>
+    <string name="st3_bundles_none_hint">Nouveau lot choisit les compétences et la commande</string>
+    <string name="st3_bundle_new">Nouveau lot</string>
+    <string name="st3_bundle_name">Nom</string>
+    <string name="st3_bundle_command">S’utilise avec %1$s</string>
+    <string name="st3_bundle_description">Description (facultatif)</string>
+    <string name="st3_bundle_instruction">Consigne (facultatif)</string>
+    <string name="st3_bundle_instruction_hint">Transmise à l’agent avec les compétences à chaque fois</string>
+    <string name="st3_bundle_create">Créer</string>
+    <string name="st3_bundle_create_ask">Créer %1$s sur la passerelle ? Il charge : %2$s.</string>
+    <string name="st3_bundle_create_ask_profile">Créer %1$s dans %3$s ? Il charge : %2$s.</string>
+    <string name="st3_bundle_created">%1$s créé</string>
+    <string name="st3_bundle_delete">Supprimer le lot</string>
+    <string name="st3_bundle_delete_named">Supprimer %1$s</string>
+    <string name="st3_bundle_delete_ask">Supprimer %1$s ? Les compétences restent ; seule la commande disparaît.</string>
+    <string name="st3_bundle_deleted">%1$s supprimé</string>
+    <string name="st3_bundle_no_name">Donnez-lui un nom</string>
+    <string name="st3_bundle_bad_name">Lettres ou chiffres (64 max.)</string>
+    <string name="st3_bundle_reserved">C’est une commande de Hermes</string>
+    <string name="st3_bundle_taken">Un lot ou une compétence utilise déjà cette commande</string>
+    <string name="st3_bundle_no_skills">Choisissez au moins une compétence</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">tous les %1$d jour</item>
         <item quantity="other">tous les %1$d jours</item>
@@ -157,5 +181,9 @@
     <plurals name="st3_mcp_pending">
         <item quantity="one">%1$d serveur ne tourne pas comme configuré</item>
         <item quantity="other">%1$d serveurs ne tournent pas comme configurés</item>
+    </plurals>
+    <plurals name="st3_bundle_pick">
+        <item quantity="one">Compétences à charger (%1$d choisie)</item>
+        <item quantity="other">Compétences à charger (%1$d choisies)</item>
     </plurals>
 </resources>

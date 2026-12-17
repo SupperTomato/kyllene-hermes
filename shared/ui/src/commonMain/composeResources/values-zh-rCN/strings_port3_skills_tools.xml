@@ -130,6 +130,30 @@
     <string name="st3_mcp_reload_ask">运行中的网关将重新加载 MCP 配置（%1$s）：已开启的服务器会启动并连接，已关闭的会停止。进行中的对话在下一轮获得新工具。</string>
     <string name="st3_mcp_reloaded">MCP 服务器已重新加载</string>
     <string name="st3_mcp_reloaded_some">已重新加载，但以下未连接：%1$s</string>
+    <string name="st3_bundles_open">技能包</string>
+    <string name="st3_bundles_title">技能包</string>
+    <string name="st3_bundles_intro">技能包是一个 /命令，可在任意对话中输入或说出，一次加载多个技能。</string>
+    <string name="st3_bundles_none">还没有技能包</string>
+    <string name="st3_bundles_none_hint">“新建技能包”可选择技能和命令</string>
+    <string name="st3_bundle_new">新建技能包</string>
+    <string name="st3_bundle_name">名称</string>
+    <string name="st3_bundle_command">命令为 %1$s</string>
+    <string name="st3_bundle_description">描述（可选）</string>
+    <string name="st3_bundle_instruction">说明（可选）</string>
+    <string name="st3_bundle_instruction_hint">每次与技能一起告诉智能体</string>
+    <string name="st3_bundle_create">创建</string>
+    <string name="st3_bundle_create_ask">在网关上创建 %1$s？它会加载：%2$s。</string>
+    <string name="st3_bundle_create_ask_profile">在 %3$s 中创建 %1$s？它会加载：%2$s。</string>
+    <string name="st3_bundle_created">已创建 %1$s</string>
+    <string name="st3_bundle_delete">删除技能包</string>
+    <string name="st3_bundle_delete_named">删除 %1$s</string>
+    <string name="st3_bundle_delete_ask">删除 %1$s？技能会保留，只删除该命令。</string>
+    <string name="st3_bundle_deleted">已删除 %1$s</string>
+    <string name="st3_bundle_no_name">请输入名称</string>
+    <string name="st3_bundle_bad_name">请使用字母或数字（最多 64 个）</string>
+    <string name="st3_bundle_reserved">这是 Hermes 自带的命令</string>
+    <string name="st3_bundle_taken">已有技能包或技能使用该命令</string>
+    <string name="st3_bundle_no_skills">请至少选择一个技能</string>
     <plurals name="st3_curator_every_days">
         <item quantity="other">每 %1$d 天</item>
     </plurals>
@@ -150,5 +174,8 @@
     </plurals>
     <plurals name="st3_mcp_pending">
         <item quantity="other">%1$d 个服务器未按配置运行</item>
+    </plurals>
+    <plurals name="st3_bundle_pick">
+        <item quantity="other">要加载的技能（已选 %1$d 个）</item>
     </plurals>
 </resources>
