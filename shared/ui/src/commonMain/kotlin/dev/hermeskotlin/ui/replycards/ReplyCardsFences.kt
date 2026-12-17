@@ -7,6 +7,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Workflow
 import dev.hermeskotlin.core.replycards.EmailDraft
 import dev.hermeskotlin.core.replycards.MermaidParser
+import dev.hermeskotlin.core.replycards.ReactComponents
 import dev.hermeskotlin.core.replycards.ReplyArtifacts
 import dev.hermeskotlin.core.replycards.ReplyDataCards
 import dev.hermeskotlin.designsystem.components.DefaultReplyFenceRenderers
@@ -40,6 +41,12 @@ internal val ReplyCardsFenceRenderers: List<ReplyFenceRenderer> = listOf(
         if (fence.streaming) return@ReplyFenceRenderer null
         val card = ReplyDataCards.parse(fence.language, fence.code) ?: return@ReplyFenceRenderer null
         { DataCardFence(card, fence) }
+    },
+    // A React component: a card that runs it in the sandbox on a tap.
+    ReplyFenceRenderer { fence ->
+        if (fence.streaming) return@ReplyFenceRenderer null
+        val component = ReactComponents.detect(fence.language, fence.code) ?: return@ReplyFenceRenderer null
+        { ReactCard(component, fence) }
     },
     // An email draft: a card whose Send opens the mail app filled in.
     ReplyFenceRenderer { fence ->

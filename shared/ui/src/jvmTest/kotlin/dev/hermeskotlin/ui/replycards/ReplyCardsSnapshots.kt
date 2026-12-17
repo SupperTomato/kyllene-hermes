@@ -69,12 +69,27 @@ class ReplyCardsSnapshots {
         ```html
         <!doctype html><html><head><title>Tip calculator</title></head><body><h1>Tips</h1></body></html>
         ```
+
+        ```email
+        To: Ann <ann@example.org>
+        Subject: Friday lunch
+
+        Hi Ann, see you at 12.
+        ```
+
+        ```tsx
+        import React, { useState } from "react";
+        export default function TipCalculator() {
+          const [n, setN] = useState(0);
+          return (<button onClick={() => setN(n + 1)}>{n}</button>);
+        }
+        ```
     """.trimIndent()
 
     @Test
     fun replyCards() {
         for (dark in listOf(false, true)) {
-            val file = magpieSnapshot("replycards-${if (dark) "dark" else "light"}", widthDp = 400, heightDp = 2300, dark = dark) {
+            val file = magpieSnapshot("replycards-${if (dark) "dark" else "light"}", widthDp = 400, heightDp = 2900, dark = dark) {
                 CompositionLocalProvider(LocalReplyFenceRenderers provides ReplyCardsFenceRenderers + dev.hermeskotlin.designsystem.components.DefaultReplyFenceRenderers) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { MarkdownText(reply) }
                 }
