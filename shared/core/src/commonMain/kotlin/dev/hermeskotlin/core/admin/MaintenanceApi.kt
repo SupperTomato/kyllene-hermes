@@ -116,6 +116,22 @@ class MaintenanceApi(client: HttpClient) : AdminRest(client) {
     suspend fun backup(url: GatewayUrl, profile: String?): ApiResult<AdminActionStart> =
         sendJson<JsonObject, AdminActionStart>(url, Verb.Post, "api/ops/backup", profile, buildJsonObject { })
 
+    /** `hermes prompt-size`: how many bytes each part of the system prompt and the tool schemas take. */
+    suspend fun promptSize(url: GatewayUrl, profile: String?): ApiResult<AdminActionStart> =
+        sendJson<JsonObject, AdminActionStart>(url, Verb.Post, "api/ops/prompt-size", profile, null)
+
+    /** `hermes config migrate`: moves retired settings in config.yaml to their current names. Changes the file. */
+    suspend fun configMigrate(url: GatewayUrl, profile: String?): ApiResult<AdminActionStart> =
+        sendJson<JsonObject, AdminActionStart>(url, Verb.Post, "api/ops/config-migrate", profile, null)
+
+    /** `hermes dump`: a support summary of the install (versions, settings with secrets left out). */
+    suspend fun dump(url: GatewayUrl, profile: String?): ApiResult<AdminActionStart> =
+        sendJson<JsonObject, AdminActionStart>(url, Verb.Post, "api/ops/dump", profile, null)
+
+    /** `hermes checkpoints prune`: deletes old `/rollback` checkpoints; their chats can't roll back past them after. */
+    suspend fun pruneCheckpoints(url: GatewayUrl, profile: String?): ApiResult<AdminActionStart> =
+        sendJson<JsonObject, AdminActionStart>(url, Verb.Post, "api/ops/checkpoints/prune", profile, null)
+
     /** [file] is one of [LOG_FILES]; [level] `ALL`, `DEBUG`, `INFO`, `WARNING` or `ERROR`. */
     suspend fun logs(url: GatewayUrl, profile: String?, file: String, lines: Int = 200, level: String? = null, search: String? = null): ApiResult<GatewayLog> =
         getJson(url, "api/logs", profile) {
@@ -137,5 +153,9 @@ class MaintenanceApi(client: HttpClient) : AdminRest(client) {
         const val ACTION_DOCTOR = "doctor"
         const val ACTION_AUDIT = "security-audit"
         const val ACTION_BACKUP = "backup"
+        const val ACTION_PROMPT_SIZE = "prompt-size"
+        const val ACTION_CONFIG_MIGRATE = "config-migrate"
+        const val ACTION_DUMP = "dump"
+        const val ACTION_CHECKPOINTS_PRUNE = "checkpoints-prune"
     }
 }

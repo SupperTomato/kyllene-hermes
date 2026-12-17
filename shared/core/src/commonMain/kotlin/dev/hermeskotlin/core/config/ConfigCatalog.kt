@@ -62,7 +62,10 @@ object ConfigCatalog {
         ConfigSection(
             "chat",
             "Chat",
-            listOf("display.personality", "timezone", "display.show_reasoning", "display.memory_notifications", "agent.image_input_mode"),
+            listOf(
+                "display.personality", "timezone", "display.show_reasoning", "display.memory_notifications",
+                "display.message_reactions", "agent.image_input_mode",
+            ),
         ),
         ConfigSection(
             "workspace",
@@ -241,7 +244,7 @@ object ConfigCatalog {
 
     fun entry(key: String, schema: ConfigSchema, values: JsonObject): ConfigEntry? {
         val value = values.at(key)
-        val field = schema.fields[key] ?: value?.takeIf { it !is JsonNull }?.let(::inferField) ?: return null
+        val field = schema.fields[key] ?: value?.takeIf { it !is JsonNull }?.let(::inferField) ?: KNOWN_FIELDS[key] ?: return null
         return ConfigEntry(key, label(key), description(key, field), value, control(key, field, value, values))
     }
 
@@ -419,6 +422,14 @@ object ConfigCatalog {
         "tts.neutts.device" to listOf("cpu", "cuda", "mps"),
     )
 
+    /**
+     * Settings the schema doesn't list and a config leaves unset until first changed, which Desktop still shows: the
+     * agent reads them from `display:` (Desktop's Appearance switches it mirrors onto the gateway).
+     */
+    private val KNOWN_FIELDS: Map<String, ConfigField> = mapOf(
+        "display.message_reactions" to ConfigField(type = "boolean", category = "display"),
+    )
+
     private val LABELS: Map<String, String> = mapOf(
         "model" to "Default model",
         "model_context_length" to "Context window override",
@@ -428,6 +439,7 @@ object ConfigCatalog {
         "display.personality" to "Personality",
         "display.show_reasoning" to "Reasoning blocks",
         "display.memory_notifications" to "Self-improvement notes",
+        "display.message_reactions" to "Hermes sees my reactions",
         "desktop.repo_scan_enabled" to "Find repositories",
         "desktop.repo_scan_roots" to "Folders to search for repositories",
         "desktop.repo_scan_exclude_paths" to "Folders to skip",
@@ -537,6 +549,7 @@ object ConfigCatalog {
         "display.personality" to "Default assistant style for new chats.",
         "display.show_reasoning" to "Show reasoning when the model provides it.",
         "display.memory_notifications" to "Whether the chat says when Hermes saved to its memory or changed a skill after a turn: off, on, or verbose (what it saved).",
+        "display.message_reactions" to "Your reactions on replies reach the agent on its next turn, and it may react back. Applies to every app on this Hermes.",
         "desktop.repo_scan_enabled" to "Look for Git repositories on the gateway to show as projects.",
         "desktop.repo_scan_roots" to "Folders to search. Empty searches the home folder.",
         "desktop.repo_scan_exclude_paths" to "Folders, and everything in them, left out of the search.",

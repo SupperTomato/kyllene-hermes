@@ -299,6 +299,8 @@ fun SettingsScreen(
     /** The profile the chats use, where Suggested replies looks for its plugin; null: the launch profile. */
     profile: String? = null,
     onRegisterVaultClose: ((() -> Unit)?) -> Unit = {},
+    /** Opens a chat by id and title (an imported one, from Gateway admin); null where Settings can't. */
+    onOpenSession: ((String, String?) -> Unit)? = null,
     viewModel: SettingsViewModel = koinViewModel(),
     backup: BackupViewModel = koinViewModel(),
 ) {
@@ -424,7 +426,7 @@ fun SettingsScreen(
     if (languageOpen) LanguageScreen(onBack = { languageOpen = false })
     if (creditsOpen) CreditsScreen(onBack = { creditsOpen = false })
     if (vaultOpen) VaultScreen(gateway, profile, onBack = { vaultOpen = false }, onRegisterClose = onRegisterVaultClose)
-    GatewayAdminOverlays(admin, gateway, profile)
+    GatewayAdminOverlays(admin, gateway, profile, onOpenSession)
     BackupPages(
         backup,
         gatewayName = gateway.savedLabel(),

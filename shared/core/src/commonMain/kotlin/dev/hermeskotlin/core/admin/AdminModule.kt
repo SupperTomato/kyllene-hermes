@@ -21,6 +21,14 @@ val adminCoreModule = module {
     single { CronBlueprintsApi(get()) }
     single { ForeignSessionsApi(get()) }
     single { PromptHistoryApi(get()) }
+    single { CliExecApi(get()) }
+    single { BrowserCdpApi(get()) }
+    single { WebhooksApi(get()) }
+    single { ShellHooksApi(get()) }
+    single { HostExtrasApi(get()) }
+    single { DelegationPresetsApi(get()) }
+    single { KanbanFleetApi(get()) }
+    single { OpsRunner(get(), get()) }
     // One console per page that opens it.
     factory {
         val client = get<HttpClient>()

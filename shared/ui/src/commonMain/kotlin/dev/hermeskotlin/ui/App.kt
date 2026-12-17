@@ -1310,6 +1310,7 @@ private fun Home(
             onRemoveGateway = app::removeGateway,
             profile = chatsProfile,
             onRegisterVaultClose = { closeVaultForm = it },
+            onOpenSession = { id, title -> settingsOpen = false; app.openSession(id, title) },
         )
     }
 

@@ -18,6 +18,8 @@ import com.composables.icons.lucide.Stethoscope
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.admin.AdminActionStart
 import dev.hermeskotlin.core.admin.AdminActionStatus
+import dev.hermeskotlin.core.admin.CliExecApi
+import dev.hermeskotlin.core.admin.CliExecResult
 import dev.hermeskotlin.core.admin.GatewayHealth
 import dev.hermeskotlin.core.admin.MaintenanceApi
 import dev.hermeskotlin.core.admin.SystemStats
@@ -59,9 +61,16 @@ data class MaintenanceUiState(
     val action: FollowedAction? = null,
     /** Where the last backup was written on the gateway. */
     val backupArchive: String? = null,
+    /** A doctor fix run as `hermes …` from its result, and what it printed. */
+    val remedyRun: Pair<String, CliExecResult>? = null,
 )
 
-class MaintenanceViewModel(private val api: MaintenanceApi, diagnostics: DiagnosticsLog?) : AdminViewModel(diagnostics) {
+class MaintenanceViewModel(
+    private val api: MaintenanceApi,
+    diagnostics: DiagnosticsLog?,
+    /** Runs a doctor finding's `hermes …` fix; without it the fix is only shown. */
+    private val cli: CliExecApi? = null,
+) : AdminViewModel(diagnostics) {
     private val _state = MutableStateFlow(MaintenanceUiState())
     val state: StateFlow<MaintenanceUiState> = _state.asStateFlow()
     private var follow: Job? = null
@@ -126,6 +135,31 @@ class MaintenanceViewModel(private val api: MaintenanceApi, diagnostics: Diagnos
 
     fun backup() = start("backup") { url, p -> api.backup(url, p) }
 
+    fun promptSize() = start("prompt-size") { url, p -> api.promptSize(url, p) }
+
+    fun dump() = start("dump") { url, p -> api.dump(url, p) }
+
+    fun configMigrate() = start("config-migrate") { url, p -> api.configMigrate(url, p) }
+
+    /** Whether a doctor finding's `hermes …` fix can be run from here. */
+    val canRunHermes: Boolean get() = cli != null
+
+    /** Runs `hermes [argv]` on the gateway (the page asked first) and keeps its output under the doctor's results. */
+    fun runHermes(argv: List<String>) {
+        val run = cli ?: return
+        val line = (listOf("hermes") + argv).joinToString(" ")
+        actRpc("remedy", { url, p -> run.run(url, p, argv) }) { result ->
+            _state.update { it.copy(remedyRun = line to result) }
+            notify(
+                when {
+                    result.blocked -> AdminNotice(raw = result.hint, error = true)
+                    result.code == 0 -> AdminNotice(res = Res.string.gwadmin_action_done)
+                    else -> AdminNotice(res = Res.string.gwadmin_action_failed, args = listOf(result.code.toString()), error = true)
+                },
+            )
+        }
+    }
+
     /** Starts a background action and follows its log until it ends. */
     private fun start(key: String, call: suspend (GatewayUrl, String?) -> ApiResult<AdminActionStart>) {
         if (_state.value.action?.running == true) return
@@ -149,7 +183,7 @@ class MaintenanceViewModel(private val api: MaintenanceApi, diagnostics: Diagnos
             var misses = 0
             while (true) {
                 val action = _state.value.action ?: return@launch
-                when (val read = api.actionStatus(url, action.name, p, actionId = action.actionId)) {
+                when (val read = api.actionStatus(url, action.name, p, lines = if (action.name == MaintenanceApi.ACTION_DOCTOR) 2000 else 200, actionId = action.actionId)) {
                     is ApiResult.Success -> {
                         misses = 0
                         _state.update { it.copy(action = action.copy(status = read.value)) }
@@ -188,7 +222,15 @@ class MaintenanceViewModel(private val api: MaintenanceApi, diagnostics: Diagnos
 }
 
 @Composable
-internal fun MaintenancePage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, onSessionExpired: () -> Unit, model: MaintenanceViewModel = koinViewModel()) {
+internal fun MaintenancePage(
+    gateway: GatewayUrl,
+    profile: String?,
+    onBack: () -> Unit,
+    onSessionExpired: () -> Unit,
+    /** Opens another admin page: a doctor finding's fix may be on it. */
+    onOpen: (AdminSection) -> Unit = {},
+    model: MaintenanceViewModel = koinViewModel(),
+) {
     LaunchedEffect(gateway, profile) { model.bind(gateway, profile) }
     AdminSessionExpiry(model, onSessionExpired)
     val state by model.state.collectAsStateWithLifecycle()
@@ -203,6 +245,7 @@ internal fun MaintenancePage(gateway: GatewayUrl, profile: String?, onBack: () -
         }
         AdminNoticeLine(notice)
         StatusSection(state)
+        HostExtrasSection(gateway)
         UpdateSection(state, busy, confirm, model)
         val running = state.action?.running == true
         Section(stringResource(Res.string.gwadmin_section_gateway)) {
@@ -225,12 +268,20 @@ internal fun MaintenancePage(gateway: GatewayUrl, profile: String?, onBack: () -
                 val backupAsk = AdminAsk(backup, stringResource(Res.string.gwadmin_backup_detail), backup, run = model::backup)
                 Button(backup, onClick = { confirm.ask(backupAsk) }, size = ButtonSize.Small, variant = ButtonVariant.Secondary, leadingIcon = Lucide.Archive, enabled = !running && busy == null, loading = busy == "backup")
             }
+            Divider()
+            MoreOperationsButtons(running, busy, confirm, model)
             state.backupArchive?.let {
                 Divider()
                 AdminValueRow(stringResource(Res.string.gwadmin_backup_where), it, mono = true)
             }
         }
-        state.action?.let { action -> ActionSection(action) }
+        state.action?.let { action ->
+            if (action.name == MaintenanceApi.ACTION_DOCTOR && action.status?.running == false) {
+                DoctorResultsSection(action, state.remedyRun, busy, confirm, model.canRunHermes, onRunHermes = model::runHermes, onOpen = onOpen)
+            } else {
+                FollowedActionSection(action)
+            }
+        }
     }
     AdminConfirmDialog(confirm)
 }
@@ -321,8 +372,9 @@ private fun UpdateSection(state: MaintenanceUiState, busy: String?, confirm: Adm
     }
 }
 
+/** A followed background action: running, done or failed, and the tail of its log. */
 @Composable
-private fun ActionSection(action: FollowedAction) {
+internal fun FollowedActionSection(action: FollowedAction) {
     Section(stringResource(Res.string.gwadmin_section_output, action.name)) {
         val status = action.status
         AdminValueRow(

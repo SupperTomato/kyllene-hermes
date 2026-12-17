@@ -31,9 +31,21 @@ data class ForeignSession(
     val title: String,
     val turns: Int,
     val excerpt: String,
+    /** `claude` or `codex`. */
+    val source: String = "",
+    /** The folder it ran in on the gateway's machine. */
+    val cwd: String? = null,
+    /** Last written, epoch seconds. */
+    val modified: Double? = null,
 )
 
-data class ForeignSessions(val sessions: List<ForeignSession>, val nextOffset: Int?)
+data class ForeignSessions(val sessions: List<ForeignSession>, val nextOffset: Int?, val unreadable: Int = 0)
+
+/** One turn of a foreign chat as `session.foreign.preview` shows it. */
+data class ForeignTurn(val role: String, val content: String)
+
+/** The tail of a foreign chat before it's imported; [alreadyImported] is the Hermes chat it became, if it was. */
+data class ForeignPreview(val turns: List<ForeignTurn>, val total: Int, val truncated: Boolean, val alreadyImported: String?, val cwd: String?)
 
 /**
  * Bringing other agents' chats on the gateway's machine into Hermes (`session.foreign.*`,
@@ -41,13 +53,24 @@ data class ForeignSessions(val sessions: List<ForeignSession>, val nextOffset: I
  */
 class ForeignSessionsApi(private val connection: GatewayConnection) {
 
-    suspend fun list(gateway: GatewayUrl, profile: String?, offset: Int = 0, limit: Int = 25): ForeignSessions {
+    /** One page; [source] `claude` or `codex` narrows it, null lists both. */
+    suspend fun list(gateway: GatewayUrl, profile: String?, offset: Int = 0, limit: Int = 25, source: String? = null): ForeignSessions {
         val reply = connection.clientFor(gateway).request("session.foreign.list", buildJsonObject {
             profile?.let { put("profile", it) }
+            source?.let { put("source", it) }
             put("offset", offset)
             put("limit", limit)
-        }) as? JsonObject
+        }, timeoutMs = 60_000) as? JsonObject
         return parseForeign(reply)
+    }
+
+    /** The last turns of [id] (at most 40, each cut at 8000 characters by the gateway). */
+    suspend fun preview(gateway: GatewayUrl, profile: String?, id: String): ForeignPreview {
+        val reply = connection.clientFor(gateway).request("session.foreign.preview", buildJsonObject {
+            profile?.let { put("profile", it) }
+            put("id", id)
+        }, timeoutMs = 60_000) as? JsonObject
+        return parsePreview(reply)
     }
 
     /** Imports [id]; answers the new chat's id and whether it had been imported before. */
@@ -69,10 +92,29 @@ class ForeignSessionsApi(private val connection: GatewayConnection) {
                     title = row.string("title").orEmpty().ifBlank { row.string("label").orEmpty() },
                     turns = row.int("turn_count") ?: 0,
                     excerpt = row.string("excerpt").orEmpty(),
+                    source = row.string("source").orEmpty(),
+                    cwd = row.string("cwd")?.takeIf { it.isNotBlank() },
+                    modified = (row["mtime"] as? JsonPrimitive)?.content?.toDoubleOrNull(),
                 )
             },
             nextOffset = reply.int("next_offset"),
+            unreadable = reply.int("unreadable") ?: 0,
         )
+
+        internal fun parsePreview(reply: JsonObject?): ForeignPreview = ForeignPreview(
+            turns = reply?.get("messages").asObjectList().map { ForeignTurn(it.string("role").orEmpty(), it.string("content").orEmpty()) },
+            total = reply.int("total") ?: 0,
+            truncated = reply.boolean("truncated") == true,
+            alreadyImported = reply.string("already_imported")?.takeIf { it.isNotBlank() },
+            cwd = reply.string("cwd")?.takeIf { it.isNotBlank() },
+        )
+
+        /** [sessions] whose title, label, folder or excerpt has [query] in it; all of them for a blank query. */
+        fun search(sessions: List<ForeignSession>, query: String): List<ForeignSession> {
+            val q = query.trim()
+            if (q.isEmpty()) return sessions
+            return sessions.filter { s -> listOf(s.title, s.label, s.cwd.orEmpty(), s.excerpt).any { it.contains(q, ignoreCase = true) } }
+        }
     }
 }
 
