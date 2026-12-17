@@ -865,6 +865,8 @@ internal fun SettingsView(
                         Divider()
                         ActionRow(stringResource(Res.string.common_check_again), Lucide.RefreshCw, onClick = onCheckSuggestions)
                     }
+                    // The outbox and background work: ConnectNotifySettings.kt.
+                    ConnectNotifyChatRows(settings, onUpdate)
                 }
 
                 if (hasVoice) Section(stringResource(Res.string.settings_section_voice)) {
@@ -1050,6 +1052,8 @@ internal fun SettingsView(
                         onCheckedChange = { on -> if (on) installAsked = true else onPushAnywhere(false) },
                         icon = Lucide.Globe,
                     )
+                    // Battery Saver, the ntfy server, a UnifiedPush distributor, quick replies: ConnectNotifySettings.kt.
+                    ConnectNotifyPushRows(settings, pushAvailable, onUpdate)
                     val pushUpdate = push.update
                     if (pushAvailable && settings.pushAnywhere && pushUpdate != null) {
                         Divider()

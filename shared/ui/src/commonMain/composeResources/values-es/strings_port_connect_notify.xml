@@ -7,4 +7,26 @@
     <string name="gateways_connected_at">Conectado por %1$s</string>
     <string name="gateways_via_home">dirección en casa</string>
     <string name="gateways_via_public">dirección pública</string>
+    <string name="settings_push_battery_saver">Ejecutar con el ahorro de batería</string>
+    <string name="settings_push_battery_saver_detail">Mantén Notificaciones en cualquier lugar activas mientras el ahorro de batería está activado. Desactivado, se pausa mientras Kyllene no está a la vista, conserva tu registro y se reanuda cuando termina el ahorro de batería o abres Kyllene.</string>
+    <string name="settings_push_server">Servidor ntfy</string>
+    <string name="settings_push_server_detail">Tu propio servidor ntfy para Notificaciones en cualquier lugar, como https://… Déjalo vacío para ntfy.sh. Al cambiarlo, este dispositivo se registra de nuevo.</string>
+    <string name="settings_push_server_invalid">Escribe una dirección https://, como https://ntfy.example.com</string>
+    <string name="settings_push_distributor">Conexión push</string>
+    <string name="settings_push_distributor_detail">Una app de UnifiedPush como ntfy puede mantener la única conexión push de todas tus apps, lo que ahorra batería. El plugin herald-push de tu gateway debe admitirlo; mientras tanto, Kyllene mantiene la suya.</string>
+    <string name="settings_push_distributor_own">La de Kyllene</string>
+    <string name="settings_notify_suggested_replies">Respuesta sugerida en las notificaciones</string>
+    <string name="settings_notify_suggested_replies_detail">La notificación de una respuesta terminada ofrece la sugerencia del plugin Next Prompt como respuesta de un toque.</string>
+    <string name="sessions_mute_notifications">Silenciar notificaciones</string>
+    <string name="sessions_unmute_notifications">Activar notificaciones</string>
+    <string name="sessions_mute_project">Silenciar las notificaciones de este proyecto</string>
+    <string name="sessions_unmute_project">Activar las notificaciones de este proyecto</string>
+    <string name="settings_offline_outbox">Enviar al volver la conexión</string>
+    <string name="settings_offline_outbox_detail">Un mensaje enviado mientras no se puede llegar a tu gateway espera en una bandeja de salida y se envía cuando vuelve. Desactivado, se queda en el redactor.</string>
+    <string name="settings_background_work">Trabajo en segundo plano</string>
+    <string name="settings_background_work_detail">Los chats con procesos en segundo plano o subagentes en marcha lo muestran en la lista, en En curso y con un punto en el botón de opciones del chat.</string>
+    <string name="sessions_status_background">En segundo plano</string>
+    <string name="chat_background_work">%1$d en segundo plano</string>
+    <string name="chat_outbox_waiting">%1$d en espera de enviarse al conectar</string>
+    <string name="chat_outbox_edit">Editar</string>
 </resources>
