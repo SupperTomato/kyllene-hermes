@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -28,6 +29,9 @@ import dev.hermeskotlin.core.settings.SpeechInputSource
 import dev.hermeskotlin.core.settings.SpeechOutputSource
 import dev.hermeskotlin.core.settings.WYOMING_STT_PORT
 import dev.hermeskotlin.core.settings.WYOMING_TTS_PORT
+import dev.hermeskotlin.core.voice.AudioApi
+import dev.hermeskotlin.core.voice.SpeechPlayer
+import dev.hermeskotlin.core.voice.VoiceRecorder
 import dev.hermeskotlin.core.voice.engines.OnDeviceSpeech
 import dev.hermeskotlin.core.voice.engines.OnDeviceSpeechUnsupported
 import dev.hermeskotlin.core.voice.engines.SpeechEngines
@@ -54,6 +58,9 @@ import org.koin.mp.KoinPlatform
 private class SpeechEngineObjects(
     val engines: SpeechEngines?,
     val recognizers: SpeechRecognizerServices?,
+    val audio: AudioApi?,
+    val recorder: VoiceRecorder?,
+    val player: SpeechPlayer?,
 )
 
 @Composable
@@ -63,16 +70,19 @@ private fun rememberSpeechEngineObjects(): SpeechEngineObjects = remember {
     SpeechEngineObjects(
         engines = safe { koin?.getOrNull<SpeechEngines>() },
         recognizers = safe { koin?.getOrNull<SpeechRecognizerServices>() },
+        audio = safe { koin?.getOrNull<AudioApi>() },
+        recorder = safe { koin?.getOrNull<VoiceRecorder>() },
+        player = safe { koin?.getOrNull<SpeechPlayer>() },
     )
 }
 
 /**
  * Settings › Voice: which engines write recordings down and voice replies (the gateway's, self-hosted Wyoming
- * servers, a speech model on the phone), and which of the phone's recognizers dictation uses.
+ * servers, a speech model on the phone), which of the phone's recognizers dictation uses, and a test of each way.
  * Starts with a divider, after the rows above it.
  */
 @Composable
-internal fun SpeechEnginesSettings(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit, gatewayUrl: String) {
+internal fun SpeechEnginesSettings(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit, gatewayUrl: String, profile: String? = null) {
     val objects = rememberSpeechEngineObjects()
     val gateway = remember(gatewayUrl) { GatewayUrl.parseOrNull(gatewayUrl) }
     val onDevice = objects.engines?.onDeviceSpeech()?.takeIf { !isDesktop }
@@ -85,6 +95,14 @@ internal fun SpeechEnginesSettings(settings: AppSettings, onUpdate: ((AppSetting
     if (recognizers != null && !isDesktop) {
         Divider()
         SpeechRecognizerRows(settings, onUpdate, recognizers)
+    }
+    val audio = objects.audio
+    if (audio != null && gateway != null) {
+        val scope = rememberCoroutineScope()
+        val tester = remember(audio) { SpeechEngineTester(audio, objects.recorder, objects.player, objects.engines, scope) }
+        DisposableEffect(tester) { onDispose { tester.stop() } }
+        Divider()
+        SpeechTestRows(tester, gateway, profile)
     }
 }
 
