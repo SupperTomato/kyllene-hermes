@@ -1421,7 +1421,7 @@ class VoiceController(
         val recording = try {
             unlessMuted({ null }) {
                 recorder.recordLive(
-                    if (held) talkActivity(activity) else activity.copy(endpoint = endpoint),
+                    if (held) talkActivity(activity) else activity.copy(endpoint = endpoint, neuralEnd = true),
                     onLevel = { level ->
                         if (held && talkGate.takeSend()) recorder.finish()
                         _chat.update { it.copy(level = level) }

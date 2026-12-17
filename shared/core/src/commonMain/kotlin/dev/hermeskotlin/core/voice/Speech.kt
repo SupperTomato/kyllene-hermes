@@ -39,9 +39,13 @@ data class VoiceActivity(
      * that trails off waits longer. Null keeps [silenceMs] as it is.
      */
     val endpoint: TurnEndpoint? = null,
+    /** A hands-free turn: the recorder may end it with the neural end of speech when that's on (NeuralTurnSource). */
+    val neuralEnd: Boolean = false,
+    /** The neural end of speech this recording runs (set by the recorder), which moves [holdMs] by what it hears. */
+    val neural: dev.hermeskotlin.core.voice.handsfree.NeuralTurn? = null,
 ) {
     /** How long quiet after speech has to last now to end the recording. */
-    fun holdMs(): Long = endpoint?.holdMs(silenceMs) ?: silenceMs
+    fun holdMs(): Long = (endpoint?.holdMs(silenceMs) ?: silenceMs).let { base -> neural?.holdMs(base) ?: base }
 }
 
 /**
@@ -96,7 +100,13 @@ class EndOfSpeech(private val activity: VoiceActivity) {
         }
         // Only what doesn't look like a voice teaches the detector what the room sounds like: a long sentence
         // would otherwise drag the bar up over the speaker's own head.
-        val speech = frame.level >= maxOf(activity.speechLevel, noise * SPEECH_OVER_NOISE) && voiceLike(frame)
+        // A neural detector's chance, where the recorder runs one, says it instead of the level and the spectrum.
+        val neural = frame.speech
+        val speech = if (neural != null) {
+            neural >= if (heardSpeech || runStart >= 0) NEURAL_STAY else NEURAL_START
+        } else {
+            frame.level >= maxOf(activity.speechLevel, noise * SPEECH_OVER_NOISE) && voiceLike(frame)
+        }
         speaking = speech
         if (!speech) remember(frame.level, elapsedMs)
         val measured = percentile()
@@ -110,7 +120,7 @@ class EndOfSpeech(private val activity: VoiceActivity) {
             // A gap inside a word is nothing; a gap this long means the voice stopped.
             runStart = -1
         }
-        if (heardSpeech && frame.level < quietBar) {
+        if (heardSpeech && (if (neural != null) neural < NEURAL_STAY else frame.level < quietBar)) {
             loudSince = -1
             if (silenceSince < 0) silenceSince = elapsedMs
             if (elapsedMs - silenceSince >= activity.holdMs()) return true
@@ -163,6 +173,9 @@ class EndOfSpeech(private val activity: VoiceActivity) {
         const val MURMUR_RUN_MS = 200L
         /** The longest gap inside one word: the closure before a "p" is shorter than this. */
         const val SPEECH_GAP_MS = 240L
+        /** A neural detector's bars: from nobody talking, and to go on talking. */
+        const val NEURAL_START = dev.hermeskotlin.core.voice.handsfree.NeuralTurn.START
+        const val NEURAL_STAY = dev.hermeskotlin.core.voice.handsfree.NeuralTurn.STAY
     }
 }
 

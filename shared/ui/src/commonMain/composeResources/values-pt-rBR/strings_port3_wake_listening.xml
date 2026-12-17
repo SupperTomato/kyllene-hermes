@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hands-free listening, round 3 (wake-listening). -->
+<resources>
+    <string name="wl3_end_title">Fim da fala</string>
+    <string name="wl3_end_loudness">Volume</string>
+    <string name="wl3_end_silero">Detector de voz</string>
+    <string name="wl3_end_smart">Smart Turn</string>
+    <string name="wl3_end_loudness_detail">Um turno mãos-livres termina após uma pausa no som, medida em relação ao ambiente. Nada para baixar.</string>
+    <string name="wl3_end_silero_detail">O Silero, um modelo pequeno no telefone, separa sua voz do ruído, então um ventilador ou uma estrada não mantêm um turno aberto. Só roda enquanto um chat de voz escuta: um pouco mais de bateria que o volume.</string>
+    <string name="wl3_end_smart_detail">O detector de voz e, a cada pausa, o Smart Turn ouve se sua frase soa terminada: uma terminada vai antes, uma cortada no meio espera. Só roda enquanto um chat de voz escuta: um pouco mais de bateria que o volume.</string>
+    <string name="wl3_end_models">Modelos de fim da fala</string>
+    <string name="wl3_end_models_detail">Silero VAD e Smart Turn, %1$s, rodam só neste telefone. Nada do que você diz sai dele por causa deles.</string>
+    <string name="wl3_models_not_in_build">Esta versão não tem modelos no aparelho (a do F-Droid): escuta pelo volume.</string>
+</resources>

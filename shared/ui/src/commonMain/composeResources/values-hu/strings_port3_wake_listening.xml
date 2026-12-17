@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hands-free listening, round 3 (wake-listening). -->
+<resources>
+    <string name="wl3_end_title">Beszéd vége</string>
+    <string name="wl3_end_loudness">Hangerő</string>
+    <string name="wl3_end_silero">Hangfelismerő</string>
+    <string name="wl3_end_smart">Smart Turn</string>
+    <string name="wl3_end_loudness_detail">A kihangosított kör a hang szünetével ér véget, a szobához mérve. Nincs mit letölteni.</string>
+    <string name="wl3_end_silero_detail">A Silero, egy kis modell a telefonon, megkülönbözteti a hangodat a zajtól, így egy ventilátor vagy egy út nem tartja nyitva a kört. Csak akkor fut, amikor egy hangcsevegés figyel: kicsit több akku, mint a hangerő.</string>
+    <string name="wl3_end_smart_detail">A hangfelismerő, és minden szünetnél a Smart Turn meghallja, befejezettnek hangzik-e a mondatod: a befejezett hamarabb megy, a félbehagyott vár. Csak akkor fut, amikor egy hangcsevegés figyel: kicsit több akku, mint a hangerő.</string>
+    <string name="wl3_end_models">Beszédvége-modellek</string>
+    <string name="wl3_end_models_detail">A Silero VAD és a Smart Turn, %1$s, csak ezen a telefonon fut. Semmi, amit mondasz, nem hagyja el miattuk.</string>
+    <string name="wl3_models_not_in_build">Ebben a kiadásban nincsenek eszközön futó modellek (F-Droid-kiadás): hangerő alapján figyel.</string>
+</resources>

@@ -55,6 +55,8 @@ class AndroidVoiceRecorder(
     private val route: ChatAudioRoute? = null,
     /** For the audio focus the microphone holds while it's open ([MicAudioFocus]); none without it. */
     private val context: Context? = null,
+    /** The neural end of speech for hands-free turns, when Settings › Voice has it on (handsfree/NeuralTurn.kt). */
+    private val neuralTurns: dev.hermeskotlin.core.voice.handsfree.NeuralTurnSource? = null,
 ) : VoiceRecorder {
 
     @Volatile private var finishRequested = false
@@ -106,7 +108,9 @@ class AndroidVoiceRecorder(
         val pcm = ByteArrayOutputStream()
         val frame = ShortArray(FRAME_SAMPLES)
         val bytes = ByteBuffer.allocate(FRAME_SAMPLES * 2).order(ByteOrder.LITTLE_ENDIAN)
-        val endOfSpeech = EndOfSpeech(activity)
+        // A hands-free turn with the neural end of speech on: Silero (and Smart Turn) decide; null goes by loudness.
+        val neural = if (activity.neuralEnd) runCatching { neuralTurns?.open() }.getOrNull()?.let { dev.hermeskotlin.core.voice.handsfree.NeuralTurnRun(it, this) } else null
+        val endOfSpeech = EndOfSpeech(if (neural != null) activity.copy(neural = neural.turn) else activity)
         // The spectrum of each frame, so music, a TV or a fan's hiss don't pass for someone talking.
         val features = VoiceFrameFeatures(SAMPLE_RATE)
         var elapsed = 0L
@@ -137,13 +141,14 @@ class AndroidVoiceRecorder(
                 val level = min(1.0, rms / 256.0 / 42.0).toFloat()
                 onLevel(level)
                 val heardBefore = endOfSpeech.heardSpeech
-                val done = endOfSpeech.onFrame(features.of(frame, frame.size, level), elapsed)
+                val done = endOfSpeech.onFrame(features.of(frame, frame.size, level).let { f -> neural?.frame(frame)?.let { f.copy(speech = it) } ?: f }, elapsed)
                 // What the user's own voice sounds like here, where barge-in's levels are measured from.
                 if (endOfSpeech.speaking) levels.heard(rms)
                 if (endOfSpeech.heardSpeech && !heardBefore) onSpeech()
                 if (done) break
             }
         } finally {
+            neural?.close()
             runCatching { record.stop() }
             effects.forEach { runCatching { it.release() } }
             record.release()

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hands-free listening, round 3 (wake-listening). -->
+<resources>
+    <string name="wl3_end_title">End of speech</string>
+    <string name="wl3_end_loudness">Loudness</string>
+    <string name="wl3_end_silero">Voice detector</string>
+    <string name="wl3_end_smart">Smart Turn</string>
+    <string name="wl3_end_loudness_detail">A hands-free turn ends after a pause in the sound, measured against the room. Nothing to download.</string>
+    <string name="wl3_end_silero_detail">Silero, a small model on the phone, tells your voice from noise, so a fan or a road doesn’t hold a turn open. It runs only while a voice chat listens: a little more battery than loudness.</string>
+    <string name="wl3_end_smart_detail">The voice detector, and at each pause Smart Turn hears whether your sentence sounds finished: a finished one goes sooner, one cut off mid-way waits. It runs only while a voice chat listens: a little more battery than loudness.</string>
+    <string name="wl3_end_models">End-of-speech models</string>
+    <string name="wl3_end_models_detail">Silero VAD and Smart Turn, %1$s, run on this phone only. Nothing you say leaves it for them.</string>
+    <string name="wl3_models_not_in_build">This build has no on-device models (the F-Droid build): it listens by loudness.</string>
+</resources>

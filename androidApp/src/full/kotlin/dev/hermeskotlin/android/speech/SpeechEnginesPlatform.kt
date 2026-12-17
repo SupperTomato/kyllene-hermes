@@ -9,6 +9,7 @@ import dev.hermeskotlin.core.voice.engines.phoneKokoroVoice
 import dev.hermeskotlin.core.voice.engines.SpeechRecognizerServices
 import dev.hermeskotlin.core.voice.engines.phoneSpeechModels
 import kotlinx.coroutines.CoroutineScope
+import dev.hermeskotlin.core.voice.handsfree.*
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import java.io.File
@@ -33,6 +34,18 @@ val speechEnginesPlatformModule = module {
         val context = androidContext()
         phoneKokoroVoice(File(context.filesDir, "speech-models/kokoro-multi-lang-v1_1"), SherpaKokoroSynth(), get<CoroutineScope>()) { context.metered() }
     }
+    // Hands-free listening's models (Settings › Voice), downloaded only when a feature that needs one is switched on.
+    single {
+        val context = androidContext()
+        val models = File(context.filesDir, "speech-models")
+        HandsFreeModels(
+            endOfSpeech = phoneHandsFreePack(HandsFreePacks.endOfSpeech, File(models, HandsFreePacks.endOfSpeech.id), get<CoroutineScope>(), { context.metered() }) {
+                (getOrNull<NeuralTurnSource>() as? LiteRtNeuralTurns)?.release()
+            },
+            speaker = null,
+        )
+    }
+    single<NeuralTurnSource> { LiteRtNeuralTurns(get<HandsFreeModels>().endOfSpeech!!, get()) }
 }
 
 private fun Context.metered(): Boolean = getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true

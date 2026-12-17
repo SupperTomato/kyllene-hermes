@@ -674,6 +674,9 @@ data class AppSettings(
     /** Round-3 phone tools: alarms kept in the app, direct calls and texts, the intents allowlist, action tiles. */
     @DeviceLocal
     val phoneTools3: PhoneTools3Settings = PhoneTools3Settings(),
+    /** Hands-free listening, round 3: neural end of speech, Voice Match, the wake phrase's extras, look and shake to talk. */
+    @PhoneOnly
+    val wakeListening3: WakeListening3Settings = WakeListening3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hands-free listening, round 3 (wake-listening). -->
+<resources>
+    <string name="wl3_end_title">说完判断</string>
+    <string name="wl3_end_loudness">音量</string>
+    <string name="wl3_end_silero">人声检测</string>
+    <string name="wl3_end_smart">Smart Turn</string>
+    <string name="wl3_end_loudness_detail">免提对话在声音停顿后结束，按房间底噪衡量。无需下载。</string>
+    <string name="wl3_end_silero_detail">Silero 是手机上的小模型，能把你的声音和噪声分开，风扇或马路声不会让对话一直不结束。只在语音聊天收听时运行：比音量方式稍费电。</string>
+    <string name="wl3_end_smart_detail">人声检测，加上 Smart Turn 在每次停顿时判断你的话是否说完：说完的更快发送，说到一半的会等待。只在语音聊天收听时运行：比音量方式稍费电。</string>
+    <string name="wl3_end_models">说完判断模型</string>
+    <string name="wl3_end_models_detail">Silero VAD 和 Smart Turn（%1$s）只在本机运行。你说的话不会因此离开手机。</string>
+    <string name="wl3_models_not_in_build">此版本没有设备端模型（F-Droid 版）：按音量判断。</string>
+</resources>
