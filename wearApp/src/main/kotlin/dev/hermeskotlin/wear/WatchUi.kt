@@ -11,6 +11,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -259,6 +260,7 @@ private fun TalkScreen(
     val speaking by speech.speaking.collectAsState()
     val mic by listening.collectAsState()
     val callState by link.call.collectAsState()
+    val replyPlaying by speech.sounding.collectAsState()
     val listState = rememberTransformingLazyColumnState()
     val current = turn
     val call = callState
@@ -275,6 +277,8 @@ private fun TalkScreen(
     }
     val onOrb = {
         when {
+    // The orb moves only with the microphone or speaker in use, on screen (OrbMotion).
+    val moving = orbMoves(talkMedia(mic, replyPlaying) + callMedia(call), orbShown())
             mic.recording -> onFinishRecording()
             running || speaking -> link.stop()
             else -> onMic()
@@ -286,7 +290,7 @@ private fun TalkScreen(
 
     if (inCall) {
         ScreenScaffold(modifier = Modifier.halo(mood, MaterialTheme.colorScheme.primaryContainer)) {
-            CallScreen(call, mood, title = chat.title ?: stringResource(if (chat.id == null) R.string.wear_new_chat else R.string.wear_chat), onMute = link::toggleMute, onEnd = link::endCall)
+            CallScreen(call, mood, moving, title = chat.title ?: stringResource(if (chat.id == null) R.string.wear_new_chat else R.string.wear_chat), onMute = link::toggleMute, onEnd = link::endCall)
         }
         return
     }
@@ -305,13 +309,14 @@ private fun TalkScreen(
             item {
                 // Smaller once there's more to show: a turn, or how a call ended.
                 val big = mic.recording || (call == null && current == null)
-                val orbSize by animateFloatAsState(if (big) 84f else 68f, tween(350), label = "orb")
+                val orbSize by animateFloatAsState(if (big) 84f else 68f, if (moving) tween(350) else snap(), label = "orb")
                 Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.Center) {
                     HeraldOrb(
                         mood = mood,
                         level = mic.level,
                         context = chat.contextPercent?.let { it / 100f },
                         modifier = Modifier
+                        moving = moving,
                             .size(orbSize.dp)
                             .clip(CircleShape)
                             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onOrb)
@@ -349,7 +354,7 @@ private fun TalkScreen(
  * the voice is heard, and the words land in the chat. Placed by fractions of the screen, as the system's is.
  */
 @Composable
-private fun CallScreen(call: WatchCallState, mood: OrbMood, title: String, onMute: () -> Unit, onEnd: () -> Unit) {
+private fun CallScreen(call: WatchCallState, mood: OrbMood, moving: Boolean, title: String, onMute: () -> Unit, onEnd: () -> Unit) {
     val context = LocalContext.current
     val picture = remember(call.id, call.scope, call.picture) {
         val bytes = call.scope?.let { call.picture?.bytesFor(call.id, it) }
@@ -388,6 +393,7 @@ private fun CallScreen(call: WatchCallState, mood: OrbMood, title: String, onMut
             level = call.level,
             picture = picture,
             // Where the system shows the caller's picture: a little above the buttons, clear of the time.
+            moving = moving,
             modifier = Modifier.size(w * 0.24f).align(Alignment.Center).offset(y = -h * 0.06f),
         )
         CallButton(
@@ -440,7 +446,8 @@ fun RingScreen(title: String, approval: Boolean, onDecline: () -> Unit, onAnswer
                 // Two lines end above the buttons beside the orb.
                 modifier = Modifier.align(Alignment.TopCenter).widthIn(max = w * 0.66f).offset(y = h * 0.11f),
             )
-            HeraldOrb(mood = OrbMood.Speaking, level = 0f, modifier = Modifier.size(w * 0.24f).align(Alignment.Center).offset(y = -h * 0.02f))
+            // Still: a ring is the system's vibration and sound, not the app's speaker.
+            HeraldOrb(mood = OrbMood.Speaking, level = 0f, moving = false, modifier = Modifier.size(w * 0.24f).align(Alignment.Center).offset(y = -h * 0.02f))
             CallButton(
                 icon = R.drawable.ic_call_end,
                 label = stringResource(R.string.wear_decline),
@@ -779,6 +786,7 @@ fun AssistPanel(
     MaterialTheme(colorScheme = watchColors(accent)) {
         val mood = when {
             listening.recording -> OrbMood.Listening
+    val replyPlaying by speech.sounding.collectAsState()
             listening.waiting -> OrbMood.Waiting
             turn?.update?.phase == ReplyPhase.WaitingOnPhone -> OrbMood.Waiting
             turn?.running == true -> OrbMood.Working
@@ -808,6 +816,7 @@ fun AssistPanel(
                 context = chat.contextPercent?.takeIf { showsLast }?.let { it / 100f },
                 modifier = Modifier
                     .size(84.dp)
+                moving = orbMoves(talkMedia(listening, replyPlaying), orbShown()),
                     .clip(CircleShape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },

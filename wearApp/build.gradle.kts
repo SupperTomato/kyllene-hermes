@@ -95,6 +95,8 @@ dependencies {
     implementation(libs.wear.compose.material3)
     implementation(libs.wear.compose.foundation)
     implementation(libs.wear.compose.navigation)
+    // The orb reads its screen's lifecycle (OrbMotion).
+    implementation(libs.lifecycle.runtime.compose)
     implementation(libs.wear.tiles)
     // The tile answers with a ListenableFuture.
     implementation(libs.androidx.concurrent.futures)
