@@ -129,6 +129,7 @@
     <string name="settings_dictate_with">Dictate with</string>
     <string name="settings_dictate_device">The phone’s speech recognizer writes as you talk. Falls back to the gateway on a phone without one.</string>
     <string name="settings_dictate_gateway">The profile’s speech-to-text on the gateway, once you stop talking.</string>
+    <string name="settings_dictation_language">Dictation language</string>
     <string name="dictation_device">Device</string>
     <string name="dictation_gateway">Gateway</string>
     <string name="settings_voice_pause">Pause before sending</string>

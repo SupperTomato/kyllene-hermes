@@ -34,7 +34,7 @@ class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
 
     override fun available(): Boolean = onDevice() || services().isNotEmpty()
 
-    override suspend fun listen(onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String = withContext(Dispatchers.Main) {
+    override suspend fun listen(language: String?, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String = withContext(Dispatchers.Main) {
         finishRequested = false
         val recognizers = buildList<() -> SpeechRecognizer> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) {
@@ -51,7 +51,7 @@ class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
                 continue
             }
             try {
-                return@withContext listenWith(recognizer, onPartial, onLevel)
+                return@withContext listenWith(recognizer, language, onPartial, onLevel)
             } catch (_: CantStart) {
                 // Nothing was heard yet: the next recognizer may manage.
             }
@@ -66,7 +66,7 @@ class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
         main.post { if (active === recognizer) recognizer.stopListening() }
     }
 
-    private suspend fun listenWith(recognizer: SpeechRecognizer, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String =
+    private suspend fun listenWith(recognizer: SpeechRecognizer, language: String?, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String =
         try {
             active = recognizer
             suspendCancellableCoroutine { continuation ->
@@ -114,12 +114,7 @@ class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
                     }
                 })
                 try {
-                    recognizer.startListening(
-                        Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                            .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-                            .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName),
-                    )
+                    recognizer.startListening(recognizerIntent(context.packageName, language))
                 } catch (_: RuntimeException) {
                     continuation.resumeWithException(CantStart())
                 }
@@ -176,3 +171,15 @@ class AndroidDeviceDictation(private val context: Context) : DeviceDictation {
         fun Bundle?.bestText(): String? = this?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
     }
 }
+
+/**
+ * What a recognizer is asked to do: free-form dictation with the words so far as they come, for [callingPackage].
+ * With a [language] it listens for that one; without, a recognizer takes the phone's own language. A recognizer
+ * that doesn't have [language] (an on-device pack not downloaded, say) can't start, and the next one is tried.
+ */
+internal fun recognizerIntent(callingPackage: String, language: String?): Intent =
+    Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+        .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+        .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, callingPackage)
+        .apply { if (!language.isNullOrBlank()) putExtra(RecognizerIntent.EXTRA_LANGUAGE, language) }

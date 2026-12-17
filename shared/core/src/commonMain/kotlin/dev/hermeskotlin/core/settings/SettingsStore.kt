@@ -135,6 +135,13 @@ data class AppSettings(
     val dictation: Boolean = true,
     @PhoneOnly
     val dictationEngine: DictationEngine = DictationEngine.Device,
+    /**
+     * What the phone's own speech recognizer listens for ([DictationEngine.Device]), as a BCP 47 tag from
+     * `DictationLanguages` (`en-US`); null listens for the phone's own language. The gateway's speech-to-text keeps
+     * the profile's `stt.language`.
+     */
+    @PhoneOnly
+    val dictationLanguage: String? = null,
     /** What tapping Send does while a reply is running; a long press on Send picks another for one message. */
     val runningSend: RunningSend = RunningSend.Steer,
     /**

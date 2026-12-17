@@ -145,11 +145,13 @@ class VoiceControllerTest {
 
     private class FakeDevice(private val available: Boolean = true, private val said: String = "open the logs") : DeviceDictation {
         var listens = 0
+        val languages = mutableListOf<String?>()
         val finished = CompletableDeferred<Unit>()
         var waitForFinish = false
         override fun available() = available
-        override suspend fun listen(onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String {
+        override suspend fun listen(language: String?, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String {
             listens++
+            languages += language
             onLevel(0.4f)
             onPartial("open the")
             if (waitForFinish) finished.await()
@@ -180,6 +182,23 @@ class VoiceControllerTest {
     }
 
     @Test
+    fun theDeviceRecognizerListensForThePickedLanguage() = runTest {
+        val device = FakeDevice()
+        val voice = VoiceController(audio("unused", Requests()), FakeRecorder(), FakePlayer(), backgroundScope, backgroundScope, deviceDictation = device)
+
+        val english = CompletableDeferred<String>()
+        voice.startDictation(gateway, null, DictationEngine.Device, language = "en-US") { english.complete(it) }
+        english.await()
+        voice.dictation.first { !it.active }
+        // None picked: the recognizer keeps the phone's own language.
+        val own = CompletableDeferred<String>()
+        voice.startDictation(gateway, null, DictationEngine.Device) { own.complete(it) }
+        own.await()
+
+        assertEquals(listOf("en-US", null), device.languages)
+    }
+
+    @Test
     fun deviceDictationFallsBackToTheGatewayWithoutARecognizer() = runTest {
         val requests = Requests()
         val device = FakeDevice(available = false)
@@ -198,7 +217,7 @@ class VoiceControllerTest {
         val recorder = FakeRecorder()
         val device = object : DeviceDictation {
             override fun available() = true
-            override suspend fun listen(onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String = throw DeviceDictationUnavailable()
+            override suspend fun listen(language: String?, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String = throw DeviceDictationUnavailable()
             override fun finish() = Unit
         }
         val voice = VoiceController(audio("deploy the site", requests), recorder, FakePlayer(), backgroundScope, backgroundScope, deviceDictation = device)
@@ -272,7 +291,7 @@ class VoiceControllerTest {
         val giveUp = CompletableDeferred<Unit>()
         val device = object : DeviceDictation {
             override fun available() = true
-            override suspend fun listen(onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String {
+            override suspend fun listen(language: String?, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String {
                 trying.complete(Unit)
                 giveUp.await()
                 throw DeviceDictationUnavailable()
