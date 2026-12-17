@@ -64,6 +64,9 @@ fun SkillUpkeepStrip(gateway: SavedGateway, profile: String?, pages: SkillToolsP
     }
     Column(Modifier.fillMaxWidth().padding(bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         CuratorCard(model)
+        FlowRow(Modifier.padding(start = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(stringResource(Res.string.st3_teach_open), onClick = { pages.teach = true }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.GraduationCap)
+        }
     }
 }
 
@@ -158,6 +161,7 @@ private fun formatHours(h: Double): String = if (h % 1.0 == 0.0) h.toInt().toStr
 /** The pages this area opens over Capabilities; each closes with Back. */
 @Composable
 fun SkillToolsOverlays(pages: SkillToolsPages, gateway: SavedGateway, profile: String?, onSkillsChanged: () -> Unit, onToolsetsChanged: () -> Unit) {
+    if (pages.teach) Overlay(onBack = { pages.teach = false }) { TeachSkillPage(gateway, profile, onBack = { pages.teach = false }, onSaved = onSkillsChanged) }
 }
 
 /** A page drawn over the one beneath, taking its taps and Back. */
