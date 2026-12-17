@@ -430,6 +430,10 @@ fun main(args: Array<String>) {
             askForAttention()
         }
         LaunchedEffect(Unit) { DesktopNotifier(koin.get(), settingsStore, focused, post) { linuxNotices?.reconcile() }.start(this) }
+        // The count of chats waiting on the user, on the dock's or taskbar's icon (DockBadge.kt).
+        LaunchedEffect(Unit) { followDockBadge(settingsStore, koin.get()) { frame } }
+        // Linux's PRIMARY selection and middle-click paste (PrimarySelection.kt).
+        LaunchedEffect(settings.primarySelection) { PrimarySelection.follow(settings.primarySelection) }
         // The global shortcut from any app, while the setting is on.
         DisposableEffect(settings.quickEntry) {
             var disposed = false
@@ -491,9 +495,11 @@ fun main(args: Array<String>) {
             icon = icon,
             state = windowState,
             // The app's shortcuts go before anything focused, so Ctrl+N is a new chat even from the composer.
-            onPreviewKeyEvent = { event -> Shortcut.of(event, mac)?.let(shortcuts::fire) ?: false },
+            onPreviewKeyEvent = { event -> !PrimarySelection.isSynthetic(event) && Shortcut.of(event, mac)?.let(shortcuts::fire) ?: false },
             onKeyEvent = { event ->
                 when {
+                    // PRIMARY's own Copy and Paste are for the focused text alone.
+                    PrimarySelection.isSynthetic(event) -> false
                     // Escape is the desktop's back; with nothing to close, it stops the reply.
                     event.type == KeyEventType.KeyDown && event.key == Key.Escape -> back.back() || shortcuts.fire(Shortcut.Escape)
                     // Typing or pasting that nothing focused took goes to the composer.

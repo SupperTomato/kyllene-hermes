@@ -99,9 +99,10 @@ fun ChatWindow(
         state = state,
         title = title,
         icon = icon,
-        onPreviewKeyEvent = { event -> Shortcut.of(event, mac)?.let(shortcuts::fire) ?: false },
+        onPreviewKeyEvent = { event -> !PrimarySelection.isSynthetic(event) && Shortcut.of(event, mac)?.let(shortcuts::fire) ?: false },
         onKeyEvent = { event ->
             when {
+                PrimarySelection.isSynthetic(event) -> false
                 event.type == KeyEventType.KeyDown && event.key == Key.Escape -> back.back() || shortcuts.fire(Shortcut.Escape)
                 else -> Shortcut.unhandled(event, mac)?.let(shortcuts::fire) ?: false
             }
