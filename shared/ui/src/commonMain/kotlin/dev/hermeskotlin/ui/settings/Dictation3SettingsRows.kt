@@ -30,6 +30,7 @@ internal fun Dictation3SettingsRows(settings: AppSettings, onUpdate: ((AppSettin
         checked = d3.autoSend,
         onCheckedChange = { on -> change { it.copy(autoSend = on) } },
     )
+    Dictation3ScriptRow(settings, onUpdate)
     Divider()
     SwitchRow(
         title = stringResource(Res.string.dict3_memo_hold),

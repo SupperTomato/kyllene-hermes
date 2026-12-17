@@ -941,7 +941,8 @@ class ChatViewModel(
             target.gateway.gatewayUrl,
             target.profile,
             engine,
-            language = dictationLanguageFor(picked.dictationLanguage)?.tag,
+            // Mandarin asked for in the script Settings wants (Settings › Voice › Chinese script).
+            language = dev.hermeskotlin.core.voice.chineseScriptLanguage(dictationLanguageFor(picked.dictationLanguage)?.tag, picked.dictation3.chineseScript),
             onPartial = { partial ->
                 if (dictation3Here(bound)) {
                     if (!bound.attached) bound.reattach(composer.text.toString())

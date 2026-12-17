@@ -36,4 +36,11 @@
     <string name="dict3_memo_words_setting_detail">Das Gateway schreibt die Worte einer Sprachnotiz in die Nachricht daneben, zum Durchsehen und Korrigieren vor dem Senden. Jede Notiz wird einmal aufgeschrieben.</string>
     <string name="dict3_memo_send_release">Sprachnotizen beim Loslassen senden</string>
     <string name="dict3_memo_send_release_detail">Aus: Eine Notiz wartet in der Nachricht, um sie vor dem Senden anzuhören und zu prüfen.</string>
+    <string name="dict3_zh_title">Chinesische Schrift</string>
+    <string name="dict3_zh_detail">Die Schrift, in der chinesisches Diktat geschrieben wird. Mandarin wird passend als zh-CN oder zh-TW erkannt und die Worte werden umgewandelt; Kantonesisch bleibt wie gesprochen.</string>
+    <string name="dict3_zh_as_spoken">Wie erkannt</string>
+    <string name="dict3_zh_simplified">Vereinfacht (简体)</string>
+    <string name="dict3_zh_traditional">Traditionell (繁體)</string>
+    <string name="dict3_zh_try">Ausprobieren</string>
+    <string name="dict3_zh_unavailable">Dieses Gerät kann nicht zwischen den Schriften umwandeln</string>
 </resources>

@@ -36,4 +36,11 @@
     <string name="dict3_memo_words_setting_detail">Az átjáró a hangjegyzet szavait az üzenetbe írja, hogy küldés előtt átnézhesd és javíthasd. Minden jegyzetet csak egyszer ír le.</string>
     <string name="dict3_memo_send_release">Hangjegyzetek küldése elengedéskor</string>
     <string name="dict3_memo_send_release_detail">Kikapcsolva a jegyzet az üzenetben vár, hogy küldés előtt meghallgathasd és ellenőrizhesd.</string>
+    <string name="dict3_zh_title">Kínai írás</string>
+    <string name="dict3_zh_detail">A kínai diktálás írásmódja. A mandarint ennek megfelelően zh-CN vagy zh-TW nyelvként ismeri fel, és átalakítja a szavakat; a kantoni marad, ahogy elhangzott.</string>
+    <string name="dict3_zh_as_spoken">Ahogy felismeri</string>
+    <string name="dict3_zh_simplified">Egyszerűsített (简体)</string>
+    <string name="dict3_zh_traditional">Hagyományos (繁體)</string>
+    <string name="dict3_zh_try">Kipróbálás</string>
+    <string name="dict3_zh_unavailable">Ez az eszköz nem tud átalakítani az írásmódok között</string>
 </resources>

@@ -1,5 +1,6 @@
 package dev.hermeskotlin.core.settings
 
+import dev.hermeskotlin.core.voice.ChineseScript
 import kotlinx.serialization.Serializable
 
 /**
@@ -24,4 +25,9 @@ data class Dictation3Settings(
     val memoWords: Boolean = true,
     /** A voice memo is sent as soon as the finger lets go (once its words are in); off, it waits in the tray. */
     val memoSendOnRelease: Boolean = false,
+    /**
+     * The script Chinese dictation is written in: Mandarin is asked for as zh-CN or zh-TW to match, and the words are
+     * converted with ICU. Cantonese stays as spoken.
+     */
+    val chineseScript: ChineseScript = ChineseScript.AsSpoken,
 )

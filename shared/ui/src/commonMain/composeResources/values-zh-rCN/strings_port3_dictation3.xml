@@ -36,4 +36,11 @@
     <string name="dict3_memo_words_setting_detail">网关会把备忘内容写入旁边的消息，方便你在发送前检查和修改。每条备忘只转写一次。</string>
     <string name="dict3_memo_send_release">松开即发送语音备忘</string>
     <string name="dict3_memo_send_release_detail">关闭时，备忘会留在消息中，方便你在发送前回放检查。</string>
+    <string name="dict3_zh_title">中文字体</string>
+    <string name="dict3_zh_detail">中文听写使用的字体。普通话会按对应的 zh-CN 或 zh-TW 识别并转换文字；粤语保持原样。</string>
+    <string name="dict3_zh_as_spoken">按识别结果</string>
+    <string name="dict3_zh_simplified">简体</string>
+    <string name="dict3_zh_traditional">繁體</string>
+    <string name="dict3_zh_try">试一试</string>
+    <string name="dict3_zh_unavailable">此设备无法在两种字体间转换</string>
 </resources>

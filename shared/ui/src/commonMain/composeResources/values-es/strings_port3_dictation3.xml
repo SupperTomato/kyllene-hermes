@@ -36,4 +36,11 @@
     <string name="dict3_memo_words_setting_detail">El gateway escribe las palabras de la nota en el mensaje, para revisarlas y corregirlas antes de enviar. Cada nota se transcribe una sola vez.</string>
     <string name="dict3_memo_send_release">Enviar notas de voz al soltar</string>
     <string name="dict3_memo_send_release_detail">Desactivado: la nota espera en el mensaje para escucharla y revisarla antes de enviar.</string>
+    <string name="dict3_zh_title">Escritura china</string>
+    <string name="dict3_zh_detail">La escritura del dictado en chino. El mandarín se reconoce como zh-CN o zh-TW según corresponda y las palabras se convierten; el cantonés queda como se dijo.</string>
+    <string name="dict3_zh_as_spoken">Como se reconozca</string>
+    <string name="dict3_zh_simplified">Simplificado (简体)</string>
+    <string name="dict3_zh_traditional">Tradicional (繁體)</string>
+    <string name="dict3_zh_try">Probar</string>
+    <string name="dict3_zh_unavailable">Este dispositivo no puede convertir entre las escrituras</string>
 </resources>

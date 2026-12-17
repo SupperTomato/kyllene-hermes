@@ -36,4 +36,11 @@
     <string name="dict3_memo_words_setting_detail">La passerelle écrit les mots du mémo dans le message, à relire et corriger avant l’envoi. Chaque mémo n’est transcrit qu’une fois.</string>
     <string name="dict3_memo_send_release">Envoyer les mémos vocaux au relâchement</string>
     <string name="dict3_memo_send_release_detail">Désactivé : le mémo attend dans le message, à réécouter et vérifier avant l’envoi.</string>
+    <string name="dict3_zh_title">Écriture chinoise</string>
+    <string name="dict3_zh_detail">L’écriture de la dictée en chinois. Le mandarin est reconnu en zh-CN ou zh-TW selon le cas et les mots sont convertis ; le cantonais reste tel que parlé.</string>
+    <string name="dict3_zh_as_spoken">Tel que reconnu</string>
+    <string name="dict3_zh_simplified">Simplifié (简体)</string>
+    <string name="dict3_zh_traditional">Traditionnel (繁體)</string>
+    <string name="dict3_zh_try">Essayer</string>
+    <string name="dict3_zh_unavailable">Cet appareil ne peut pas convertir entre les écritures</string>
 </resources>

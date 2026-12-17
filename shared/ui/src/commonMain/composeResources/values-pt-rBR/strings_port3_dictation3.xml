@@ -36,4 +36,11 @@
     <string name="dict3_memo_words_setting_detail">O gateway escreve as palavras do recado na mensagem, para revisar e corrigir antes de enviar. Cada recado é transcrito uma vez.</string>
     <string name="dict3_memo_send_release">Enviar recados de voz ao soltar</string>
     <string name="dict3_memo_send_release_detail">Desligado: o recado espera na mensagem para ouvir e conferir antes de enviar.</string>
+    <string name="dict3_zh_title">Escrita chinesa</string>
+    <string name="dict3_zh_detail">A escrita do ditado em chinês. O mandarim é reconhecido como zh-CN ou zh-TW conforme o caso e as palavras são convertidas; o cantonês fica como foi falado.</string>
+    <string name="dict3_zh_as_spoken">Como reconhecido</string>
+    <string name="dict3_zh_simplified">Simplificado (简体)</string>
+    <string name="dict3_zh_traditional">Tradicional (繁體)</string>
+    <string name="dict3_zh_try">Testar</string>
+    <string name="dict3_zh_unavailable">Este dispositivo não consegue converter entre as escritas</string>
 </resources>

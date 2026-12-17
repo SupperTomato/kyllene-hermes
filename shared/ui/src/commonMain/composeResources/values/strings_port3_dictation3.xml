@@ -36,4 +36,11 @@
     <string name="dict3_memo_words_setting_detail">The gateway writes a memo’s words into the message beside it, to look over and correct before you send. Each memo is written down once.</string>
     <string name="dict3_memo_send_release">Send voice memos when you let go</string>
     <string name="dict3_memo_send_release_detail">Off, a memo waits in the message to play back and check before Send.</string>
+    <string name="dict3_zh_title">Chinese script</string>
+    <string name="dict3_zh_detail">The script Chinese dictation is written in. Mandarin is recognized as zh-CN or zh-TW to match and the words are converted; Cantonese stays as spoken.</string>
+    <string name="dict3_zh_as_spoken">As recognized</string>
+    <string name="dict3_zh_simplified">Simplified (简体)</string>
+    <string name="dict3_zh_traditional">Traditional (繁體)</string>
+    <string name="dict3_zh_try">Try it</string>
+    <string name="dict3_zh_unavailable">This device can’t convert between the scripts</string>
 </resources>
