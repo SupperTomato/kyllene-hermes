@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reply text rendering (ported features, round 3). -->
+    <string name="markdown3_alert_note">Note</string>
+    <string name="markdown3_alert_tip">Tip</string>
+    <string name="markdown3_alert_important">Important</string>
+    <string name="markdown3_alert_warning">Warning</string>
+    <string name="markdown3_alert_caution">Caution</string>
+    <string name="markdown3_source">Source</string>
+    <string name="markdown3_sources">Sources</string>
+    <string name="markdown3_link_ask_title">Open this address?</string>
+    <string name="markdown3_link_ask_detail">It isn’t a web page, so it may open another app.</string>
+    <string name="markdown3_open">Open</string>
+    <string name="markdown3_cancel">Cancel</string>
+    <string name="markdown3_ok">OK</string>
+    <string name="markdown3_copy_address">Copy address</string>
+    <string name="markdown3_copy_table">Copy table</string>
+    <string name="markdown3_copy_table_tsv">Copy as TSV</string>
+    <string name="markdown3_expanded">Expanded</string>
+    <string name="markdown3_collapsed">Collapsed</string>
+    <string name="markdown3_app_missing_title">%1$s isn’t installed</string>
+    <string name="markdown3_app_missing_detail">This link opens a note in %1$s, which isn’t on this device.</string>
+    <string name="markdown3_settings_reveal">Smooth streaming</string>
+    <string name="markdown3_settings_reveal_detail">A reply being written flows in at an even pace instead of a chunk at a time. Text that has arrived never waits longer than 1.5 s (slow), 1 s (standard) or 0.5 s (fast); read-aloud and call captions aren’t held back.</string>
+    <string name="markdown3_settings_reveal_off">Off</string>
+    <string name="markdown3_settings_reveal_slow">Slow</string>
+    <string name="markdown3_settings_reveal_standard">Standard</string>
+    <string name="markdown3_settings_reveal_fast">Fast</string>
+    <string name="markdown3_settings_footnotes">Footnotes as source chips</string>
+    <string name="markdown3_settings_footnotes_detail">A reply’s footnotes show as small chips that list their sources on a tap, instead of a list at the end.</string>
+    <string name="markdown3_settings_reply_chips">Confidence and source chips</string>
+    <string name="markdown3_settings_reply_chips_detail">Under each finished reply: how sure it sounds, how many sources it gave, whether it used memory and which tools ran.</string>
+    <string name="markdown3_settings_prompts">Markdown in my messages</string>
+    <string name="markdown3_settings_prompts_detail">Your sent messages are drawn as Markdown, the composer styles it as you type and shows a format bar. What’s sent stays exactly what you typed.</string>
+    <string name="markdown3_settings_obsidian">Obsidian links</string>
+    <string name="markdown3_settings_obsidian_detail">[[Notes]] in replies open the note in the Obsidian app on a tap.</string>
+    <string name="markdown3_settings_vault">Obsidian vault</string>
+    <string name="markdown3_settings_vault_detail">The vault notes open in. Blank: Obsidian’s current vault.</string>
+    <string name="markdown3_settings_vault_placeholder">Vault name</string>
+    <string name="markdown3_settings_rules">Auto-link rules</string>
+    <string name="markdown3_settings_rules_detail">Turn identifiers in replies into links, such as owner/repo#123. A pattern (regular expression) and an https:// address, with $0 for the match and $1, $2… for its groups. Shown only: nothing opens until you tap.</string>
+    <string name="markdown3_settings_rule_pattern">Pattern, e.g. ([A-Za-z-]+/[A-Za-z.-]+)#([0-9]+)</string>
+    <string name="markdown3_settings_rule_url">Address, e.g. https://github.com/$1/issues/$2</string>
+    <string name="markdown3_settings_rule_add">Add rule</string>
+    <string name="markdown3_settings_rule_remove">Remove rule</string>
+    <string name="markdown3_settings_rule_bad_pattern">This pattern isn’t a valid regular expression, or matches nothing at all.</string>
+    <string name="markdown3_settings_rule_bad_url">The address must start with https://</string>
+</resources>

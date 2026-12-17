@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 回复文本显示（移植功能，第 3 轮）。 -->
+    <string name="markdown3_alert_note">注意</string>
+    <string name="markdown3_alert_tip">提示</string>
+    <string name="markdown3_alert_important">重要</string>
+    <string name="markdown3_alert_warning">警告</string>
+    <string name="markdown3_alert_caution">小心</string>
+    <string name="markdown3_source">来源</string>
+    <string name="markdown3_sources">来源</string>
+    <string name="markdown3_link_ask_title">打开这个地址？</string>
+    <string name="markdown3_link_ask_detail">这不是网页，可能会打开其他应用。</string>
+    <string name="markdown3_open">打开</string>
+    <string name="markdown3_cancel">取消</string>
+    <string name="markdown3_ok">好</string>
+    <string name="markdown3_copy_address">复制地址</string>
+    <string name="markdown3_copy_table">复制表格</string>
+    <string name="markdown3_copy_table_tsv">复制为 TSV</string>
+    <string name="markdown3_expanded">已展开</string>
+    <string name="markdown3_collapsed">已折叠</string>
+    <string name="markdown3_app_missing_title">未安装 %1$s</string>
+    <string name="markdown3_app_missing_detail">此链接会在 %1$s 中打开笔记，但此设备上没有它。</string>
+    <string name="markdown3_settings_reveal">平滑输出</string>
+    <string name="markdown3_settings_reveal_detail">正在生成的回复以均匀的速度显示，而不是一段一段地跳出。已收到的文字最多等待 1.5 秒（慢）、1 秒（标准）或 0.5 秒（快）；朗读和通话字幕不受影响。</string>
+    <string name="markdown3_settings_reveal_off">关</string>
+    <string name="markdown3_settings_reveal_slow">慢</string>
+    <string name="markdown3_settings_reveal_standard">标准</string>
+    <string name="markdown3_settings_reveal_fast">快</string>
+    <string name="markdown3_settings_footnotes">脚注显示为来源标签</string>
+    <string name="markdown3_settings_footnotes_detail">回复中的脚注显示为小标签，点按即可查看来源，而不是列在末尾。</string>
+    <string name="markdown3_settings_reply_chips">可信度和来源标签</string>
+    <string name="markdown3_settings_reply_chips_detail">在每条完成的回复下方显示：可信程度、来源数量、是否用到记忆以及运行了哪些工具。</string>
+    <string name="markdown3_settings_prompts">我的消息中使用 Markdown</string>
+    <string name="markdown3_settings_prompts_detail">已发送的消息以 Markdown 显示，输入框在输入时显示样式并提供格式栏。发送的内容与输入的完全一致。</string>
+    <string name="markdown3_settings_obsidian">Obsidian 链接</string>
+    <string name="markdown3_settings_obsidian_detail">回复中的 [[笔记]] 点按后会在 Obsidian 应用中打开。</string>
+    <string name="markdown3_settings_vault">Obsidian 仓库</string>
+    <string name="markdown3_settings_vault_detail">笔记在哪个仓库中打开。留空：使用 Obsidian 当前的仓库。</string>
+    <string name="markdown3_settings_vault_placeholder">仓库名称</string>
+    <string name="markdown3_settings_rules">自动链接规则</string>
+    <string name="markdown3_settings_rules_detail">把回复中的标识（如 owner/repo#123）变成链接。填写一个模式（正则表达式）和一个 https:// 地址，$0 表示匹配内容，$1、$2… 表示分组。仅用于显示：不点按就不会打开任何内容。</string>
+    <string name="markdown3_settings_rule_pattern">模式，例如 ([A-Za-z-]+/[A-Za-z.-]+)#([0-9]+)</string>
+    <string name="markdown3_settings_rule_url">地址，例如 https://github.com/$1/issues/$2</string>
+    <string name="markdown3_settings_rule_add">添加规则</string>
+    <string name="markdown3_settings_rule_remove">删除规则</string>
+    <string name="markdown3_settings_rule_bad_pattern">此模式不是有效的正则表达式，或会匹配空文本。</string>
+    <string name="markdown3_settings_rule_bad_url">地址必须以 https:// 开头</string>
+</resources>

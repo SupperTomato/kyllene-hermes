@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Válaszszöveg megjelenítése (átvett funkciók, 3. kör). -->
+    <string name="markdown3_alert_note">Megjegyzés</string>
+    <string name="markdown3_alert_tip">Tipp</string>
+    <string name="markdown3_alert_important">Fontos</string>
+    <string name="markdown3_alert_warning">Figyelem</string>
+    <string name="markdown3_alert_caution">Vigyázat</string>
+    <string name="markdown3_source">Forrás</string>
+    <string name="markdown3_sources">Források</string>
+    <string name="markdown3_link_ask_title">Megnyitod ezt a címet?</string>
+    <string name="markdown3_link_ask_detail">Ez nem weboldal, így egy másik alkalmazás nyílhat meg.</string>
+    <string name="markdown3_open">Megnyitás</string>
+    <string name="markdown3_cancel">Mégse</string>
+    <string name="markdown3_ok">OK</string>
+    <string name="markdown3_copy_address">Cím másolása</string>
+    <string name="markdown3_copy_table">Táblázat másolása</string>
+    <string name="markdown3_copy_table_tsv">Másolás TSV-ként</string>
+    <string name="markdown3_expanded">Kinyitva</string>
+    <string name="markdown3_collapsed">Becsukva</string>
+    <string name="markdown3_app_missing_title">A(z) %1$s nincs telepítve</string>
+    <string name="markdown3_app_missing_detail">Ez a hivatkozás egy jegyzetet nyit meg ebben: %1$s, ami nincs ezen az eszközön.</string>
+    <string name="markdown3_settings_reveal">Egyenletes megjelenítés</string>
+    <string name="markdown3_settings_reveal_detail">A készülő válasz egyenletes ütemben jelenik meg, nem darabokban. A megérkezett szöveg sosem vár tovább 1,5 mp-nél (lassú), 1 mp-nél (normál) vagy 0,5 mp-nél (gyors); a felolvasás és a feliratok nem késnek.</string>
+    <string name="markdown3_settings_reveal_off">Ki</string>
+    <string name="markdown3_settings_reveal_slow">Lassú</string>
+    <string name="markdown3_settings_reveal_standard">Normál</string>
+    <string name="markdown3_settings_reveal_fast">Gyors</string>
+    <string name="markdown3_settings_footnotes">Lábjegyzetek forráscímkeként</string>
+    <string name="markdown3_settings_footnotes_detail">A válasz lábjegyzetei kis címkékként jelennek meg, amelyek koppintásra mutatják a forrásokat, nem a végén listában.</string>
+    <string name="markdown3_settings_reply_chips">Biztonsági és forráscímkék</string>
+    <string name="markdown3_settings_reply_chips_detail">Minden kész válasz alatt: mennyire tűnik biztosnak, hány forrást adott, használta-e az emlékezetet és mely eszközök futottak.</string>
+    <string name="markdown3_settings_prompts">Markdown a saját üzeneteimben</string>
+    <string name="markdown3_settings_prompts_detail">Az elküldött üzeneteid Markdownként jelennek meg, a beviteli mező gépelés közben formáz és formázósávot mutat. Pontosan az megy el, amit beírtál.</string>
+    <string name="markdown3_settings_obsidian">Obsidian-hivatkozások</string>
+    <string name="markdown3_settings_obsidian_detail">A válaszokban lévő [[jegyzetek]] koppintásra megnyílnak az Obsidian alkalmazásban.</string>
+    <string name="markdown3_settings_vault">Obsidian-tároló</string>
+    <string name="markdown3_settings_vault_detail">A tároló, amelyben a jegyzetek megnyílnak. Üresen: az Obsidian aktuális tárolója.</string>
+    <string name="markdown3_settings_vault_placeholder">Tároló neve</string>
+    <string name="markdown3_settings_rules">Automatikus hivatkozási szabályok</string>
+    <string name="markdown3_settings_rules_detail">A válaszokban lévő azonosítókat hivatkozássá alakítja, például owner/repo#123. Egy minta (reguláris kifejezés) és egy https:// cím, ahol $0 a találat, $1, $2… a csoportjai. Csak megjelenítés: koppintás nélkül semmi sem nyílik meg.</string>
+    <string name="markdown3_settings_rule_pattern">Minta, pl. ([A-Za-z-]+/[A-Za-z.-]+)#([0-9]+)</string>
+    <string name="markdown3_settings_rule_url">Cím, pl. https://github.com/$1/issues/$2</string>
+    <string name="markdown3_settings_rule_add">Szabály hozzáadása</string>
+    <string name="markdown3_settings_rule_remove">Szabály törlése</string>
+    <string name="markdown3_settings_rule_bad_pattern">Ez a minta nem érvényes reguláris kifejezés, vagy üres szövegre is illeszkedik.</string>
+    <string name="markdown3_settings_rule_bad_url">A címnek https://-sel kell kezdődnie</string>
+</resources>

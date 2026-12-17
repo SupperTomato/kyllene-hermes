@@ -864,6 +864,8 @@ internal fun SettingsView(
                     Chats3SettingsRows(settings, onUpdate)
                     // Stalled-turn notice, asking again after a limit, host warning, process cards (GatewayEventsSettingsRows.kt).
                     GatewayEventsSettingsRows(settings, onUpdate)
+                    // How replies are drawn: smooth streaming, chips, Obsidian, auto-links, Markdown in my messages (Markdown3SettingsRows.kt).
+                    Markdown3SettingsRows(settings, onUpdate)
                     Approvals3SettingsEntry()
                     Divider()
                     SwitchRow(

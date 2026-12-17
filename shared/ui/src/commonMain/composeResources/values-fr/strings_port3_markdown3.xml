@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Affichage du texte des réponses (fonctions portées, tour 3). -->
+    <string name="markdown3_alert_note">Remarque</string>
+    <string name="markdown3_alert_tip">Astuce</string>
+    <string name="markdown3_alert_important">Important</string>
+    <string name="markdown3_alert_warning">Avertissement</string>
+    <string name="markdown3_alert_caution">Attention</string>
+    <string name="markdown3_source">Source</string>
+    <string name="markdown3_sources">Sources</string>
+    <string name="markdown3_link_ask_title">Ouvrir cette adresse ?</string>
+    <string name="markdown3_link_ask_detail">Ce n’est pas une page web : une autre app peut s’ouvrir.</string>
+    <string name="markdown3_open">Ouvrir</string>
+    <string name="markdown3_cancel">Annuler</string>
+    <string name="markdown3_ok">OK</string>
+    <string name="markdown3_copy_address">Copier l’adresse</string>
+    <string name="markdown3_copy_table">Copier le tableau</string>
+    <string name="markdown3_copy_table_tsv">Copier en TSV</string>
+    <string name="markdown3_expanded">Déplié</string>
+    <string name="markdown3_collapsed">Replié</string>
+    <string name="markdown3_app_missing_title">%1$s n’est pas installé</string>
+    <string name="markdown3_app_missing_detail">Ce lien ouvre une note dans %1$s, absent de cet appareil.</string>
+    <string name="markdown3_settings_reveal">Affichage fluide</string>
+    <string name="markdown3_settings_reveal_detail">La réponse en cours s’affiche à un rythme régulier plutôt que par blocs. Le texte reçu n’attend jamais plus de 1,5 s (lent), 1 s (normal) ou 0,5 s (rapide) ; la lecture à voix haute et les sous-titres ne sont pas retardés.</string>
+    <string name="markdown3_settings_reveal_off">Désactivé</string>
+    <string name="markdown3_settings_reveal_slow">Lent</string>
+    <string name="markdown3_settings_reveal_standard">Normal</string>
+    <string name="markdown3_settings_reveal_fast">Rapide</string>
+    <string name="markdown3_settings_footnotes">Notes de bas de page en pastilles de source</string>
+    <string name="markdown3_settings_footnotes_detail">Les notes d’une réponse deviennent de petites pastilles qui listent leurs sources d’un appui, au lieu d’une liste à la fin.</string>
+    <string name="markdown3_settings_reply_chips">Pastilles de confiance et de sources</string>
+    <string name="markdown3_settings_reply_chips_detail">Sous chaque réponse terminée : son degré d’assurance, le nombre de sources, l’usage de la mémoire et les outils lancés.</string>
+    <string name="markdown3_settings_prompts">Markdown dans mes messages</string>
+    <string name="markdown3_settings_prompts_detail">Vos messages envoyés sont affichés en Markdown ; la zone de saisie le met en forme pendant la frappe et montre une barre de format. Ce qui est envoyé reste exactement ce que vous tapez.</string>
+    <string name="markdown3_settings_obsidian">Liens Obsidian</string>
+    <string name="markdown3_settings_obsidian_detail">Les [[notes]] des réponses ouvrent la note dans l’app Obsidian d’un appui.</string>
+    <string name="markdown3_settings_vault">Coffre Obsidian</string>
+    <string name="markdown3_settings_vault_detail">Le coffre où s’ouvrent les notes. Vide : le coffre actuel d’Obsidian.</string>
+    <string name="markdown3_settings_vault_placeholder">Nom du coffre</string>
+    <string name="markdown3_settings_rules">Règles de liens automatiques</string>
+    <string name="markdown3_settings_rules_detail">Transforme des identifiants des réponses en liens, comme owner/repo#123. Un motif (expression régulière) et une adresse https://, avec $0 pour la correspondance et $1, $2… pour ses groupes. Affichage seul : rien ne s’ouvre sans appui.</string>
+    <string name="markdown3_settings_rule_pattern">Motif, p. ex. ([A-Za-z-]+/[A-Za-z.-]+)#([0-9]+)</string>
+    <string name="markdown3_settings_rule_url">Adresse, p. ex. https://github.com/$1/issues/$2</string>
+    <string name="markdown3_settings_rule_add">Ajouter la règle</string>
+    <string name="markdown3_settings_rule_remove">Supprimer la règle</string>
+    <string name="markdown3_settings_rule_bad_pattern">Ce motif n’est pas une expression régulière valide, ou correspond à du texte vide.</string>
+    <string name="markdown3_settings_rule_bad_url">L’adresse doit commencer par https://</string>
+</resources>

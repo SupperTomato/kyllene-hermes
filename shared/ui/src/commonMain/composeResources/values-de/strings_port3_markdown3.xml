@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Darstellung von Antworttext (portierte Funktionen, Runde 3). -->
+    <string name="markdown3_alert_note">Hinweis</string>
+    <string name="markdown3_alert_tip">Tipp</string>
+    <string name="markdown3_alert_important">Wichtig</string>
+    <string name="markdown3_alert_warning">Warnung</string>
+    <string name="markdown3_alert_caution">Vorsicht</string>
+    <string name="markdown3_source">Quelle</string>
+    <string name="markdown3_sources">Quellen</string>
+    <string name="markdown3_link_ask_title">Diese Adresse öffnen?</string>
+    <string name="markdown3_link_ask_detail">Das ist keine Webseite und öffnet vielleicht eine andere App.</string>
+    <string name="markdown3_open">Öffnen</string>
+    <string name="markdown3_cancel">Abbrechen</string>
+    <string name="markdown3_ok">OK</string>
+    <string name="markdown3_copy_address">Adresse kopieren</string>
+    <string name="markdown3_copy_table">Tabelle kopieren</string>
+    <string name="markdown3_copy_table_tsv">Als TSV kopieren</string>
+    <string name="markdown3_expanded">Ausgeklappt</string>
+    <string name="markdown3_collapsed">Eingeklappt</string>
+    <string name="markdown3_app_missing_title">%1$s ist nicht installiert</string>
+    <string name="markdown3_app_missing_detail">Dieser Link öffnet eine Notiz in %1$s, das auf diesem Gerät fehlt.</string>
+    <string name="markdown3_settings_reveal">Gleichmäßiges Streaming</string>
+    <string name="markdown3_settings_reveal_detail">Eine entstehende Antwort läuft gleichmäßig ein statt in Brocken. Angekommener Text wartet nie länger als 1,5 s (langsam), 1 s (normal) oder 0,5 s (schnell); Vorlesen und Untertitel werden nicht aufgehalten.</string>
+    <string name="markdown3_settings_reveal_off">Aus</string>
+    <string name="markdown3_settings_reveal_slow">Langsam</string>
+    <string name="markdown3_settings_reveal_standard">Normal</string>
+    <string name="markdown3_settings_reveal_fast">Schnell</string>
+    <string name="markdown3_settings_footnotes">Fußnoten als Quellen-Chips</string>
+    <string name="markdown3_settings_footnotes_detail">Fußnoten einer Antwort erscheinen als kleine Chips, die beim Tippen ihre Quellen zeigen, statt als Liste am Ende.</string>
+    <string name="markdown3_settings_reply_chips">Sicherheits- und Quellen-Chips</string>
+    <string name="markdown3_settings_reply_chips_detail">Unter jeder fertigen Antwort: wie sicher sie klingt, wie viele Quellen sie nennt, ob sie das Gedächtnis nutzte und welche Werkzeuge liefen.</string>
+    <string name="markdown3_settings_prompts">Markdown in meinen Nachrichten</string>
+    <string name="markdown3_settings_prompts_detail">Gesendete Nachrichten werden als Markdown dargestellt, das Eingabefeld formatiert beim Tippen und zeigt eine Formatleiste. Gesendet wird genau, was du tippst.</string>
+    <string name="markdown3_settings_obsidian">Obsidian-Links</string>
+    <string name="markdown3_settings_obsidian_detail">[[Notizen]] in Antworten öffnen die Notiz beim Tippen in der Obsidian-App.</string>
+    <string name="markdown3_settings_vault">Obsidian-Tresor</string>
+    <string name="markdown3_settings_vault_detail">Der Tresor, in dem Notizen öffnen. Leer: der aktuelle Tresor in Obsidian.</string>
+    <string name="markdown3_settings_vault_placeholder">Name des Tresors</string>
+    <string name="markdown3_settings_rules">Regeln für automatische Links</string>
+    <string name="markdown3_settings_rules_detail">Machen Kennungen in Antworten zu Links, etwa owner/repo#123. Ein Muster (regulärer Ausdruck) und eine https://-Adresse, mit $0 für den Treffer und $1, $2… für seine Gruppen. Nur Anzeige: nichts öffnet sich ohne Tippen.</string>
+    <string name="markdown3_settings_rule_pattern">Muster, z. B. ([A-Za-z-]+/[A-Za-z.-]+)#([0-9]+)</string>
+    <string name="markdown3_settings_rule_url">Adresse, z. B. https://github.com/$1/issues/$2</string>
+    <string name="markdown3_settings_rule_add">Regel hinzufügen</string>
+    <string name="markdown3_settings_rule_remove">Regel entfernen</string>
+    <string name="markdown3_settings_rule_bad_pattern">Dieses Muster ist kein gültiger regulärer Ausdruck oder passt auf leeren Text.</string>
+    <string name="markdown3_settings_rule_bad_url">Die Adresse muss mit https:// beginnen</string>
+</resources>

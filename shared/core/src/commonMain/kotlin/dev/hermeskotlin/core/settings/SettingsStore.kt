@@ -686,6 +686,8 @@ data class AppSettings(
     /** Hands-free listening, round 3: neural end of speech, Voice Match, the wake phrase's extras, look and shake to talk. */
     @PhoneOnly
     val wakeListening3: WakeListening3Settings = WakeListening3Settings(),
+    /** Reply text rendering, round 3: smooth streaming, footnote and reply chips, Obsidian links, auto-link rules (Markdown3Settings.kt). */
+    val markdown3: Markdown3Settings = Markdown3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */
