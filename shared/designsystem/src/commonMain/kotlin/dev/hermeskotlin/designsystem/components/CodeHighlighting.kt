@@ -1,5 +1,7 @@
 package dev.hermeskotlin.designsystem.components
 
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -167,3 +169,27 @@ fun highlightedCode(code: String, spans: List<CodeSpan>, colors: SyntaxColors): 
             addStyle(SpanStyle(color = color), span.start, span.end)
         }
     }.toAnnotatedString()
+
+/**
+ * One line of code as colored text: each stretch in its token's colour. For callers outside this module (a diff's
+ * rows), which can't name the highlighter's own language type.
+ */
+fun highlightedLine(line: String, language: String?, palette: SyntaxColors): AnnotatedString {
+    val syntax = CodeHighlighter.language(language) ?: return AnnotatedString(line)
+    if (line.isEmpty()) return AnnotatedString(line)
+    val spans = CodeHighlighter.spans(line, syntax)
+    if (spans.isEmpty()) return AnnotatedString(line)
+    // A colour per character, so overlapping spans (a keyword inside a string) can't garble the line.
+    val colors = arrayOfNulls<Color>(line.length)
+    spans.forEach { span -> for (i in span.start.coerceAtLeast(0) until span.end.coerceAtMost(line.length)) colors[i] = palette.of(span.token) }
+    return buildAnnotatedString {
+        var runStart = 0
+        while (runStart < line.length) {
+            val color = colors[runStart]
+            var end = runStart
+            while (end < line.length && colors[end] == color) end++
+            if (color == null) append(line.substring(runStart, end)) else withStyle(SpanStyle(color = color)) { append(line.substring(runStart, end)) }
+            runStart = end
+        }
+    }
+}

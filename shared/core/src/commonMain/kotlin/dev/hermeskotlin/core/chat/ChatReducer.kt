@@ -844,6 +844,8 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                         completed = resultRow != null,
                         input = ToolDetails.input(call.arguments),
                         output = ToolDetails.output(result),
+                        // A stored edit keeps its diff beside the row, not in the result text.
+                        diff = storedToolDiff(resultRow),
                         failed = ToolDetails.failed(result),
                         tasks = if (call.name == DELEGATE_TOOL) delegatedTasks(call.arguments, result) else emptyList(),
                         delegationIds = if (call.name == DELEGATE_TOOL) delegationIds(result) else emptyList(),
