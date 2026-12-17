@@ -8,6 +8,7 @@ import org.koin.dsl.module
 val skillToolsCoreModule = module {
     single { CuratorApi(get()) }
     single { SkillsExtrasApi(get()) }
+    single { SkillImportApi(get()) }
     single { ToolsetSetupApi(get()) }
     single { McpRuntimeApi(SkillToolsRpc.over(get<GatewayConnection>())) }
 }

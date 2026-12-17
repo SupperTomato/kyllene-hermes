@@ -27,6 +27,7 @@ fun rememberHubExtras(): HubExtrasState = remember { HubExtrasState() }
 @Composable
 fun HubExtrasActions(extras: HubExtrasState) {
     Button(stringResource(Res.string.st3_updates_open), onClick = { extras.updates = true }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+    Button(stringResource(Res.string.st3_import_open), onClick = { extras.import = true }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
 }
 
 /**
@@ -36,4 +37,8 @@ fun HubExtrasActions(extras: HubExtrasState) {
 @Composable
 fun HubExtrasSheets(extras: HubExtrasState, gateway: SavedGateway, profile: String?, openInHub: (HubSkill) -> Unit, onSkillsChanged: () -> Unit) {
     if (extras.updates) HubUpdatesSheet(gateway, profile, onDismiss = { extras.updates = false }, onUpdated = onSkillsChanged)
+    if (extras.import) SkillImportSheet(gateway, profile, onDismiss = { extras.import = false }, openInHub = { skill ->
+        extras.import = false
+        openInHub(skill)
+    }, onInstalled = onSkillsChanged)
 }
