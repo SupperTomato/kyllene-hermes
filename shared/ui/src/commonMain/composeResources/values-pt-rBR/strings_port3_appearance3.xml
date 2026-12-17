@@ -90,4 +90,19 @@
     <string name="a3_hc_cobalt">Cobalto</string>
     <string name="a3_hc_amber">Âmbar</string>
     <string name="a3_hc_emerald">Esmeralda</string>
+    <string name="a3_vscode_open">Importar do VS Code</string>
+    <string name="a3_vscode_title">Temas de cores do VS Code</string>
+    <string name="a3_vscode_detail">Busque no Marketplace do Visual Studio Code e use as cores de um tema no app.</string>
+    <string name="a3_vscode_search">Buscar</string>
+    <string name="a3_vscode_search_hint">Nome do tema, ou vazio para os mais instalados</string>
+    <string name="a3_vscode_idle">Nada é buscado até você tocar em Buscar.</string>
+    <string name="a3_vscode_none">Nenhum tema de cores encontrado.</string>
+    <string name="a3_vscode_failed">Esta extensão não tem um tema de cores legível.</string>
+    <string name="a3_vscode_by">%1$s · %2$s instalações</string>
+    <string name="a3_vscode_dark">Tema escuro</string>
+    <string name="a3_vscode_light">Tema claro</string>
+    <string name="a3_vscode_applied_dark">%1$s agora são as cores escuras. Aparece no modo escuro.</string>
+    <string name="a3_vscode_applied_light">%1$s agora são as cores claras. Aparece no modo claro.</string>
+    <string name="a3_vscode_back">Voltar à busca</string>
+    <string name="a3_vscode_privacy">As buscas vão para marketplace.visualstudio.com e o pacote do tema vem do servidor de downloads da Microsoft, só quando você toca. Só os arquivos de tema de cores são lidos; o código da extensão nunca é guardado nem executado.</string>
 </resources>

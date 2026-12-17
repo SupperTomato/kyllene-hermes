@@ -90,4 +90,19 @@
     <string name="a3_hc_cobalt">Cobalt</string>
     <string name="a3_hc_amber">Amber</string>
     <string name="a3_hc_emerald">Emerald</string>
+    <string name="a3_vscode_open">Import from VS Code</string>
+    <string name="a3_vscode_title">VS Code colour themes</string>
+    <string name="a3_vscode_detail">Search the Visual Studio Code Marketplace and use a theme’s colours for the app.</string>
+    <string name="a3_vscode_search">Search</string>
+    <string name="a3_vscode_search_hint">Theme name, or empty for the most installed</string>
+    <string name="a3_vscode_idle">Nothing is fetched until you tap Search.</string>
+    <string name="a3_vscode_none">No colour themes found.</string>
+    <string name="a3_vscode_failed">This extension has no colour theme the app can read.</string>
+    <string name="a3_vscode_by">%1$s · %2$s installs</string>
+    <string name="a3_vscode_dark">Dark theme</string>
+    <string name="a3_vscode_light">Light theme</string>
+    <string name="a3_vscode_applied_dark">%1$s is now the dark colours. You’ll see it in dark mode.</string>
+    <string name="a3_vscode_applied_light">%1$s is now the light colours. You’ll see it in light mode.</string>
+    <string name="a3_vscode_back">Back to search</string>
+    <string name="a3_vscode_privacy">Searches go to marketplace.visualstudio.com and a theme’s package comes from Microsoft’s download server, only when you tap. Only its colour theme files are read; the extension’s code is never kept or run.</string>
 </resources>

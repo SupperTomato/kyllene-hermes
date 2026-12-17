@@ -90,4 +90,19 @@
     <string name="a3_hc_cobalt">Kobalt</string>
     <string name="a3_hc_amber">Bernstein</string>
     <string name="a3_hc_emerald">Smaragd</string>
+    <string name="a3_vscode_open">Aus VS Code importieren</string>
+    <string name="a3_vscode_title">VS-Code-Farbdesigns</string>
+    <string name="a3_vscode_detail">Im Visual Studio Code Marketplace suchen und die Farben eines Designs für die App nutzen.</string>
+    <string name="a3_vscode_search">Suchen</string>
+    <string name="a3_vscode_search_hint">Designname, leer für die beliebtesten</string>
+    <string name="a3_vscode_idle">Nichts wird geladen, bis du auf Suchen tippst.</string>
+    <string name="a3_vscode_none">Keine Farbdesigns gefunden.</string>
+    <string name="a3_vscode_failed">Diese Erweiterung hat kein lesbares Farbdesign.</string>
+    <string name="a3_vscode_by">%1$s · %2$s Installationen</string>
+    <string name="a3_vscode_dark">Dunkles Design</string>
+    <string name="a3_vscode_light">Helles Design</string>
+    <string name="a3_vscode_applied_dark">%1$s sind jetzt die dunklen Farben. Sichtbar im dunklen Modus.</string>
+    <string name="a3_vscode_applied_light">%1$s sind jetzt die hellen Farben. Sichtbar im hellen Modus.</string>
+    <string name="a3_vscode_back">Zurück zur Suche</string>
+    <string name="a3_vscode_privacy">Suchen gehen an marketplace.visualstudio.com, das Paket eines Designs kommt von Microsofts Downloadserver – nur auf Antippen. Nur die Farbdesign-Dateien werden gelesen; Code der Erweiterung wird nie behalten oder ausgeführt.</string>
 </resources>

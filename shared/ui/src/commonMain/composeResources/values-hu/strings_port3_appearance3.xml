@@ -90,4 +90,19 @@
     <string name="a3_hc_cobalt">Kobalt</string>
     <string name="a3_hc_amber">Borostyán</string>
     <string name="a3_hc_emerald">Smaragd</string>
+    <string name="a3_vscode_open">Importálás VS Code-ból</string>
+    <string name="a3_vscode_title">VS Code színtémák</string>
+    <string name="a3_vscode_detail">Keress a Visual Studio Code Marketplace-en, és használd egy téma színeit az appban.</string>
+    <string name="a3_vscode_search">Keresés</string>
+    <string name="a3_vscode_search_hint">Témanév, vagy üresen a legtöbbet telepítettek</string>
+    <string name="a3_vscode_idle">Semmi sem töltődik le, amíg nem koppintasz a Keresésre.</string>
+    <string name="a3_vscode_none">Nincs színtéma.</string>
+    <string name="a3_vscode_failed">Ennek a bővítménynek nincs olvasható színtémája.</string>
+    <string name="a3_vscode_by">%1$s · %2$s telepítés</string>
+    <string name="a3_vscode_dark">Sötét téma</string>
+    <string name="a3_vscode_light">Világos téma</string>
+    <string name="a3_vscode_applied_dark">%1$s lett a sötét színek forrása. Sötét módban látszik.</string>
+    <string name="a3_vscode_applied_light">%1$s lett a világos színek forrása. Világos módban látszik.</string>
+    <string name="a3_vscode_back">Vissza a kereséshez</string>
+    <string name="a3_vscode_privacy">A keresések a marketplace.visualstudio.com-ra mennek, a téma csomagja a Microsoft letöltőszerveréről jön, csak koppintásra. Csak a színtéma-fájlokat olvassa az app; a bővítmény kódját soha nem tartja meg és nem futtatja.</string>
 </resources>

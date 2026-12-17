@@ -90,4 +90,19 @@
     <string name="a3_hc_cobalt">钴蓝</string>
     <string name="a3_hc_amber">琥珀</string>
     <string name="a3_hc_emerald">翡翠</string>
+    <string name="a3_vscode_open">从 VS Code 导入</string>
+    <string name="a3_vscode_title">VS Code 颜色主题</string>
+    <string name="a3_vscode_detail">搜索 Visual Studio Code 市场，并将主题颜色用于应用。</string>
+    <string name="a3_vscode_search">搜索</string>
+    <string name="a3_vscode_search_hint">主题名称，留空则显示安装最多的</string>
+    <string name="a3_vscode_idle">在你点按“搜索”前不会获取任何内容。</string>
+    <string name="a3_vscode_none">未找到颜色主题。</string>
+    <string name="a3_vscode_failed">此扩展没有应用可读取的颜色主题。</string>
+    <string name="a3_vscode_by">%1$s · %2$s 次安装</string>
+    <string name="a3_vscode_dark">深色主题</string>
+    <string name="a3_vscode_light">浅色主题</string>
+    <string name="a3_vscode_applied_dark">%1$s 现在是深色配色，可在深色模式中看到。</string>
+    <string name="a3_vscode_applied_light">%1$s 现在是浅色配色，可在浅色模式中看到。</string>
+    <string name="a3_vscode_back">返回搜索</string>
+    <string name="a3_vscode_privacy">仅在你点按时，搜索才会发送到 marketplace.visualstudio.com，主题包从微软下载服务器获取。只读取其颜色主题文件，扩展的代码绝不会保留或运行。</string>
 </resources>
