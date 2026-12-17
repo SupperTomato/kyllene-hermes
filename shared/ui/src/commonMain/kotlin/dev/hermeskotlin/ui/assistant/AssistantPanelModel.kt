@@ -32,6 +32,7 @@ import dev.hermeskotlin.ui.chat.ReplySpeaker
 import dev.hermeskotlin.ui.chat.withoutEmptyListItem
 import dev.hermeskotlin.ui.chat.replySpeaker
 import dev.hermeskotlin.ui.voice.VoiceController
+import dev.hermeskotlin.ui.voice.replyText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
@@ -476,12 +477,24 @@ class AssistantPanelModel(
                 }
                 // What was shown alone still asks something.
                 val prompt = text.ifEmpty { if (circled != null) CIRCLED_PROMPT else if (attachments.isNotEmpty()) SCREEN_ONLY_PROMPT else return@launch }
-                val usersBefore = session.state.value.messages.count { it is ChatMessage.User }
-                val sent = session.send(prompt, attachments)
+                // "Ask Codex …", "Switch to my trip chat": the bot or chat named by voice takes the question.
+                val routed = if (attachments.isEmpty()) routeAddressed(prompt, session) else VoiceRouted.Ask(session, prompt)
+                if (routed is VoiceRouted.Opened) {
+                    if (spoken) withContext(ui) {
+                        if (gen == speakGeneration) {
+                            readLastReply(routed.session)
+                            handedOn = true
+                        }
+                    }
+                    return@launch
+                }
+                val target = (routed as VoiceRouted.Ask).session
+                val usersBefore = target.state.value.messages.count { it is ChatMessage.User }
+                val sent = target.send(routed.text, attachments)
                 // Still the question being waited on, in the panel's chat: its answer is read once it's done.
                 if (spoken && sent) withContext(ui) {
-                    if (gen == speakGeneration && _session.value === session) {
-                        speakAnswer(session, usersBefore)
+                    if (gen == speakGeneration && _session.value === target) {
+                        speakAnswer(target, usersBefore)
                         handedOn = true
                     }
                 }
@@ -496,6 +509,71 @@ class AssistantPanelModel(
                 if (spoken && !handedOn) withContext(NonCancellable + ui) { settle(gen) }
             }
         }.invokeOnCompletion { _sending.update { it - 1 } }
+    }
+
+    /**
+     * Where [prompt] goes: as it is into [session], unless it addresses a bot or a chat by voice ([parseVoiceAddress]).
+     * A bot named takes it in a new chat as that bot, for this call-up; a chat named (by its title) opens in the panel,
+     * with nothing sent. The gateway's bots are only asked for when the words start the way an address does.
+     */
+    private suspend fun routeAddressed(prompt: String, session: ChatSession): VoiceRouted {
+        val asIs = VoiceRouted.Ask(session, prompt)
+        if (!looksAddressed(prompt)) return asIs
+        val roster = bots?.let { api ->
+            withTimeoutOrNull(ROSTER_WAIT_MS) {
+                try {
+                    api.roster().bots
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    null
+                }
+            }
+        }.orEmpty()
+        return when (val address = parseVoiceAddress(prompt, roster.map { VoiceAddressee(it.name, it.label) })) {
+            null -> asIs
+            is VoiceAddress.Bot -> {
+                val moved = if (address.profile == profile && route.sessionId == null) session else takeUp(address.profile, null) ?: return asIs
+                if (address.rest.isBlank()) VoiceRouted.Opened(moved) else VoiceRouted.Ask(moved, address.rest)
+            }
+            is VoiceAddress.Chat -> {
+                val saved = gateway ?: return asIs
+                val found = (sessions.search(saved.gatewayUrl, address.query, limit = CHAT_HITS) as? ApiResult.Success)?.value
+                    ?.firstOrNull { chatTitleNamed(it.displayTitle, address.query) } ?: return asIs
+                VoiceRouted.Opened(takeUp(null, found.id) ?: return asIs)
+            }
+        }
+    }
+
+    /** The panel's chat, for this call-up: a new one as [asProfile], or the stored chat [storedId] (launch profile). */
+    private fun takeUp(asProfile: String?, storedId: String?): ChatSession? {
+        val saved = gateway ?: return null
+        profile = asProfile
+        route = AssistantRoute(asProfile, storedId)
+        newChat(storedId)
+        readSpeaker(saved, asProfile)
+        return _session.value
+    }
+
+    /** A chat opened by voice: its last reply is read aloud, once the chat has loaded it. On [ui]. */
+    private fun readLastReply(session: ChatSession) {
+        val gen = speakGeneration
+        answerJob?.cancel()
+        _answerPending.value = true
+        answerJob = scope.launch(ui) {
+            try {
+                val loaded = withTimeoutOrNull(SCREEN_GIVE_UP_MS * 2) {
+                    session.state.first { state -> state.messages.any { it is ChatMessage.Assistant && !it.streaming } }
+                } ?: return@launch
+                val from = loaded.messages.indexOfLast { it is ChatMessage.User } + 1
+                val reply = loaded.messages.drop(from)
+                val last = reply.lastOrNull { it is ChatMessage.Assistant } as? ChatMessage.Assistant ?: return@launch
+                val words = replyText(reply, 0)
+                if (words.isNotBlank() && gen == speakGeneration) voice.readAloud(last.key, words, session.gateway, session.profile)
+            } finally {
+                settle(gen)
+            }
+        }
     }
 
     /** The spoken question counted as [gen] has nothing more coming, if it's still the one waited on. */
@@ -668,7 +746,22 @@ class AssistantPanelModel(
         /** How long the panel waits for the socket before it leaves the replies to "Hermes". */
         private const val SPEAKER_WAIT_MS = 15_000L
 
+        /** How long an addressed question waits for the gateway's bots before going as it was said. */
+        private const val ROSTER_WAIT_MS = 3_000L
+
+        /** Chats a spoken chat name is looked for among. */
+        private const val CHAT_HITS = 10
+
         /** How long a call-up waits for the settings to be read from storage before going on without them. */
         private const val SETTINGS_WAIT_MS = 1_000L
     }
+}
+
+/** Where a question goes once its addressing by voice is read ([AssistantPanelModel]'s routeAddressed). */
+internal sealed interface VoiceRouted {
+    /** Ask [text] in [session]. */
+    data class Ask(val session: ChatSession, val text: String) : VoiceRouted
+
+    /** [session] was opened by name, with nothing to ask. */
+    data class Opened(val session: ChatSession) : VoiceRouted
 }

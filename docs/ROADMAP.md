@@ -292,7 +292,8 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] Bot exchanges drawn as a conversation: the other bot speaking in its colour, this bot's messages to it as "To X" notes
 - [x] Needs-you inbox across bots: at the top of the roster, bots held up on an answer (approval, question, secret) first, then bots with a ⚠, then failing routines, one compact row each with a warning icon, tapping to the chat or the routines; the count on the Bots tab; a held-up bot's own row says so
 - [x] Share-to-bot: bots show in the share sheet; a share opens the bot's chat with the content after what was typed there (nothing sends until you do). Shortcuts follow the roster, so a removed or renamed bot leaves the share sheet, and a share to one that's gone opens a new chat instead
-- [ ] "Ask <bot>" by voice, a Settings switch for bot notifications
+- [x] "Ask <bot>" by voice in the assistant panel: "Ask Codex …", "Tell Scribe to …", "问 Codex …" go to that bot in a new chat; "Switch to my trip chat", "打开旅行对话" open that chat by its title and read its last reply aloud when spoken
+- [ ] A Settings switch for bot notifications
 - [x] Rooms: Desktop rooms read-only from the `hermes-bots-groups` mirror; hosted rooms (`groups.*`) to take part
 - [x] Rooms: attach photos and files on gateways advertising `groups.attachment.upload` (8 files, 12 MB each, 25 MB per message)
 - [x] Rooms: select message text to copy a passage, or copy a bot's whole message with its Markdown; also in read-only Desktop rooms
