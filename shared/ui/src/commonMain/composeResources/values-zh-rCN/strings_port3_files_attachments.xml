@@ -101,4 +101,8 @@
     <string name="files3_pdf_you">你</string>
     <string name="files3_pdf_attached">附件：</string>
     <string name="files3_pdf_failed">无法生成 PDF：%1$s</string>
+    <string name="files3_share_item">以图片分享</string>
+    <string name="files3_share_title">回复图片</string>
+    <string name="files3_share_send">分享</string>
+    <string name="files3_share_save">保存图片</string>
 </resources>

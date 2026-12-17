@@ -101,4 +101,8 @@
     <string name="files3_pdf_you">Du</string>
     <string name="files3_pdf_attached">Angehängt:</string>
     <string name="files3_pdf_failed">PDF konnte nicht erstellt werden: %1$s</string>
+    <string name="files3_share_item">Als Bild teilen</string>
+    <string name="files3_share_title">Antwort als Bild</string>
+    <string name="files3_share_send">Teilen</string>
+    <string name="files3_share_save">Bild speichern</string>
 </resources>

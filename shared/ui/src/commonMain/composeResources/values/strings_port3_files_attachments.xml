@@ -101,4 +101,8 @@
     <string name="files3_pdf_you">You</string>
     <string name="files3_pdf_attached">Attached:</string>
     <string name="files3_pdf_failed">Couldn’t make the PDF: %1$s</string>
+    <string name="files3_share_item">Share as picture</string>
+    <string name="files3_share_title">Reply as a picture</string>
+    <string name="files3_share_send">Share</string>
+    <string name="files3_share_save">Save picture</string>
 </resources>

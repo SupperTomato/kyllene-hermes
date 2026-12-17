@@ -29,7 +29,7 @@ fun rememberFilesChat(chat: ChatViewModel, title: String?): FilesChatRef {
  */
 @Composable
 internal fun filesReplyItems(message: ChatMessage.Assistant, text: String): List<RowMenuItem> =
-    filesCompareItems(message) + filesPdfReplyItems(message, text)
+    filesCompareItems(message) + filesPdfReplyItems(message, text) + filesShareImageItems(message, text)
 
 /** How [filesStartTurn] went: sent at once, or put in the draft beside what was there already. */
 enum class FilesTurn { Sent, InDraft }

@@ -101,4 +101,8 @@
     <string name="files3_pdf_you">Vous</string>
     <string name="files3_pdf_attached">Pièce jointe :</string>
     <string name="files3_pdf_failed">Impossible de créer le PDF : %1$s</string>
+    <string name="files3_share_item">Partager en image</string>
+    <string name="files3_share_title">Réponse en image</string>
+    <string name="files3_share_send">Partager</string>
+    <string name="files3_share_save">Enregistrer l’image</string>
 </resources>

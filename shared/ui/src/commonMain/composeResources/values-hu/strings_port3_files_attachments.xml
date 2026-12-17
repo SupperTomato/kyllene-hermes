@@ -101,4 +101,8 @@
     <string name="files3_pdf_you">Te</string>
     <string name="files3_pdf_attached">Csatolva:</string>
     <string name="files3_pdf_failed">Nem sikerült a PDF: %1$s</string>
+    <string name="files3_share_item">Megosztás képként</string>
+    <string name="files3_share_title">Válasz képként</string>
+    <string name="files3_share_send">Megosztás</string>
+    <string name="files3_share_save">Kép mentése</string>
 </resources>

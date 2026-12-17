@@ -101,4 +101,8 @@
     <string name="files3_pdf_you">Você</string>
     <string name="files3_pdf_attached">Anexo:</string>
     <string name="files3_pdf_failed">Não foi possível criar o PDF: %1$s</string>
+    <string name="files3_share_item">Compartilhar como imagem</string>
+    <string name="files3_share_title">Resposta como imagem</string>
+    <string name="files3_share_send">Compartilhar</string>
+    <string name="files3_share_save">Salvar imagem</string>
 </resources>
