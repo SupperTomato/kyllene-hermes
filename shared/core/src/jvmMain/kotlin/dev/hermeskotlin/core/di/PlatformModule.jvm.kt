@@ -48,6 +48,8 @@ actual val platformModule: Module = module {
     // No app link to send the browser back to: its tab says it's done.
     single<LoopbackReceiver> { LoopbackHttpReceiver(returnUri = null) }
     single { WallpaperStore(FileBlobFile(File(appDataDir, "wallpaper.jpg")), get()) }
+    // The voice message being recorded in parts, kept until it's sent or discarded.
+    single { dev.hermeskotlin.core.voice.VoiceDraftStore(FileBlobFile(File(appDataDir, "voice-draft.pcm")), get()) }
     // Native recording and playback are Linux and Windows backends; live calls remain separate.
     single<VoiceRecorder> {
         if (nativeDesktopAudio()) LinuxVoiceRecorder(::WebRtcMicrophone) else NoVoiceRecorder

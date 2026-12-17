@@ -47,9 +47,11 @@ actual val platformModule: Module = module {
     // The browser sign-in comes back through this link; the app's manifest gives it to HeraldActivity.
     single<LoopbackReceiver> { LoopbackHttpReceiver("${androidContext().packageName}:/signed-in") }
     single { WallpaperStore(FileBlobFile(File(androidContext().filesDir, "wallpaper.jpg")), get()) }
+    // The voice message being recorded in parts, kept until it's sent or discarded.
+    single { dev.hermeskotlin.core.voice.VoiceDraftStore(FileBlobFile(File(androidContext().filesDir, "voice-draft.pcm")), get()) }
     // The recorder opens the call microphone while the player holds a chained chat's call routing (#408).
     single { ChatAudioRoute() }
-    factory<VoiceRecorder> { AndroidVoiceRecorder(route = get()) }
+    factory<VoiceRecorder> { AndroidVoiceRecorder(route = get(), context = androidContext()) }
     single<SpeechPlayer> { AndroidSpeechPlayer(androidContext(), get()) }
     single<ReadAloudVoices> { FileReadAloudVoices(File(androidContext().cacheDir, "read-aloud")) }
     // One per screen, like the recorder: the chat and the assistant panel each stop only their own.

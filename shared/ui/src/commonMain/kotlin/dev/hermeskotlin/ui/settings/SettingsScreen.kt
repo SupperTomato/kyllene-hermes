@@ -911,6 +911,7 @@ internal fun SettingsView(
                             optionLabel = { pauseLabels.getValue(it) },
                         )
                     }
+                    VoiceListeningSettings(settings, onUpdate)
                 }
 
                 if (isDesktop) Section(stringResource(Res.string.settings_section_desktop)) {

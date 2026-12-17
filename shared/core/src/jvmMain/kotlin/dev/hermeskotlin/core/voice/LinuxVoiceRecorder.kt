@@ -26,9 +26,12 @@ internal class LinuxVoiceRecorder(private val microphone: () -> Microphone) : Vo
     // Off the caller's thread, as Android records on IO: the caller is the UI's, and any stall there longer than the
     // frame buffer would fail the recording.
     override suspend fun record(activity: VoiceActivity, onLevel: (Float) -> Unit, onSpeech: () -> Unit): Recording =
-        withContext(Dispatchers.Default) { recordHere(activity, onLevel, onSpeech) }
+        withContext(Dispatchers.Default) { recordHere(activity, onLevel, onSpeech, null) }
 
-    private suspend fun recordHere(activity: VoiceActivity, onLevel: (Float) -> Unit, onSpeech: () -> Unit): Recording {
+    override suspend fun recordLive(activity: VoiceActivity, onLevel: (Float) -> Unit, onSpeech: () -> Unit, onAudio: (ByteArray) -> Unit): Recording =
+        withContext(Dispatchers.Default) { recordHere(activity, onLevel, onSpeech, onAudio) }
+
+    private suspend fun recordHere(activity: VoiceActivity, onLevel: (Float) -> Unit, onSpeech: () -> Unit, onAudio: ((ByteArray) -> Unit)?): Recording {
         // A recording cancelled just now may not have released its device yet (closing it takes a moment): a new one
         // waits for that instead of failing. One that's really still running fails after the wait.
         current.get()?.let { previous -> withTimeoutOrNull(3_000) { previous.released.await() } }
@@ -45,6 +48,8 @@ internal class LinuxVoiceRecorder(private val microphone: () -> Microphone) : Vo
             var rate = 0
             var channels = 1
             var samples = 0L
+            // What's heard goes on as the gateway's live words take it: mono, at LIVE_SAMPLE_RATE.
+            val live = onAudio?.let { LiveResampler() }
             while (true) {
                 currentCoroutineContext().ensureActive()
                 // As long as Android waits for a silent microphone, which PulseAudio can be while it starts.
@@ -63,6 +68,7 @@ internal class LinuxVoiceRecorder(private val microphone: () -> Microphone) : Vo
                 check(rate == frame.sampleRate && channels == frame.channels) { "The microphone changed audio format." }
                 check(pcm.size().toLong() + frame.bytes.size <= 32L * 1024 * 1024) { "The recording is too long." }
                 pcm.write(frame.bytes)
+                if (live != null) onAudio(live.of(frame.bytes, rate, channels))
                 samples += frame.bytes.size / (channels * 2)
                 val level = level(frame.bytes)
                 onLevel(level)
@@ -133,5 +139,48 @@ internal class LinuxVoiceRecorder(private val microphone: () -> Microphone) : Vo
             terminal.compareAndSet(null, End.Completed)
             frames.cancel()
         }
+    }
+}
+
+/**
+ * PCM as the gateway's live speech-to-text takes it ([LIVE_SAMPLE_RATE], mono, 16-bit little-endian), from what a
+ * desktop microphone gives (often 48 kHz stereo): the channels averaged, then sampled linearly at the new rate. Keeps
+ * where it was between frames, so a frame's end runs on into the next one's start.
+ */
+internal class LiveResampler(private val outRate: Int = LIVE_SAMPLE_RATE) {
+    /** Where the next output sample falls, in input samples from the start of the next frame (may be negative). */
+    private var position = 0.0
+    private var last = 0.0
+
+    fun of(bytes: ByteArray, rate: Int, channels: Int): ByteArray {
+        val frames = bytes.size / (channels * 2)
+        if (frames == 0) return ByteArray(0)
+        val mono = DoubleArray(frames) { f ->
+            var sum = 0.0
+            for (c in 0 until channels) {
+                val i = (f * channels + c) * 2
+                sum += ((bytes[i].toInt() and 255) or (bytes[i + 1].toInt() shl 8)).toShort().toDouble()
+            }
+            sum / channels
+        }
+        val step = rate.toDouble() / outRate
+        val out = java.io.ByteArrayOutputStream(((frames / step) + 2).toInt() * 2)
+        while (position < frames - 1 || position < 0) {
+            val at = position
+            val sample = if (at < 0) {
+                // Between the last frame's final sample and this one's first.
+                last + (mono[0] - last) * (at + 1)
+            } else {
+                val i = at.toInt()
+                mono[i] + (mono[(i + 1).coerceAtMost(frames - 1)] - mono[i]) * (at - i)
+            }
+            val v = sample.toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
+            out.write(v and 255)
+            out.write((v shr 8) and 255)
+            position += step
+        }
+        last = mono[frames - 1]
+        position -= frames
+        return out.toByteArray()
     }
 }

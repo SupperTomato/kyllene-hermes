@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How the app listens: live words, end of turn, cutting in, dictation commands and voice message drafts (listen_). -->
+<resources>
+    <string name="listen_live_words">Live words</string>
+    <string name="listen_live_words_detail">The voice chat and the gateway’s dictation send what you say to its speech-to-text as you say it, so the words show while you talk. A gateway without live speech-to-text gets the recording at the end, as before.</string>
+    <string name="listen_smart_pause">Pause that follows your words</string>
+    <string name="listen_smart_pause_detail">With live words, a finished sentence is sent after a shorter pause, and one that trails off (“and…”, “um”) waits longer.</string>
+    <string name="listen_cut_in">Cut in by talking</string>
+    <string name="listen_cut_in_detail">Talking over a reply stops it, where the profile allows it too. In a car, set a noise line from the voice chat’s sliders.</string>
+    <string name="listen_cut_in_detail_line">Talking over a reply stops it once it’s louder than the noise line set in the voice chat.</string>
+    <string name="listen_read_spoken">Read replies to dictated messages</string>
+    <string name="listen_read_spoken_detail">A reply to a message you dictated is read aloud once it’s finished. Typing your next message stops it.</string>
+    <string name="listen_typing_ends">Typing ends a voice chat</string>
+    <string name="listen_typing_ends_detail">Sending a typed message hangs up a voice chat or live call that’s on. Off, typing only quiets what’s being read.</string>
+    <string name="listen_commands">Voice commands while dictating</string>
+    <string name="listen_commands_detail">Saying only “send”, “clear”, “new chat”, “read again” or “stop” does it instead of writing the words.</string>
+    <string name="listen_on_device">Voice chat on this phone’s recognizer</string>
+    <string name="listen_on_device_detail">The voice chat writes down what you say with the phone’s own speech recognizer, in the dictation language, instead of the gateway’s. Talking over a reply still goes to the gateway.</string>
+    <string name="listen_tuning_show">Listening settings</string>
+    <string name="listen_tuning_hide">Hide listening settings</string>
+    <string name="listen_meter_title">What the microphone hears</string>
+    <string name="listen_meter_hint">Talking has to reach the line to cut in. Drag it just above the noise, or set it from the noise heard lately.</string>
+    <string name="listen_noise_line_from_room">Set from the noise</string>
+    <string name="listen_noise_line_clear">No noise line</string>
+    <string name="listen_noise_line_waiting">Listening to the room…</string>
+    <string name="listen_noise_line">Noise line</string>
+    <string name="listen_ended_typed">The voice chat ended: you sent a typed message.</string>
+    <string name="listen_tidy">Tidy up</string>
+    <string name="listen_tidy_working">Tidying…</string>
+    <string name="listen_tidy_undo">Undo tidy</string>
+    <string name="listen_tidy_failed">Couldn’t tidy the draft.</string>
+    <string name="listen_draft_record">Record a voice message</string>
+    <string name="listen_draft_title">Voice message</string>
+    <string name="listen_draft_parts">%1$d parts · %2$s</string>
+    <string name="listen_draft_recording">Recording · %1$s</string>
+    <string name="listen_draft_pause">Pause</string>
+    <string name="listen_draft_continue">Record more</string>
+    <string name="listen_draft_play">Play it back</string>
+    <string name="listen_draft_stop">Stop playing</string>
+    <string name="listen_draft_done">Write it down</string>
+    <string name="listen_draft_discard">Discard</string>
+    <string name="listen_draft_writing">Writing it down…</string>
+    <string name="listen_draft_failed">Couldn’t write the voice message down. It’s kept: try again.</string>
+</resources>

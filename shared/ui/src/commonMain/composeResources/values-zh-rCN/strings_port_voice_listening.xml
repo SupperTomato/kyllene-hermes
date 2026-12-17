@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How the app listens: live words, end of turn, cutting in, dictation commands and voice message drafts (listen_). -->
+<resources>
+    <string name="listen_live_words">实时文字</string>
+    <string name="listen_live_words_detail">语音聊天和网关听写会在你说话时就把语音发给语音识别，文字随说随现。不支持实时识别的网关仍在结束时收到整段录音。</string>
+    <string name="listen_smart_pause">按语句判断停顿</string>
+    <string name="listen_smart_pause_detail">有实时文字时，说完整的句子会在较短停顿后发送，没说完的（“然后…”、“嗯”）会多等一会儿。</string>
+    <string name="listen_cut_in">说话即可打断</string>
+    <string name="listen_cut_in_detail">在回复时说话即可打断它（需配置文件也允许）。在车里可在语音聊天的调节面板设置噪声线。</string>
+    <string name="listen_cut_in_detail_line">在回复时说话，只要比语音聊天中设置的噪声线更响，就会打断它。</string>
+    <string name="listen_read_spoken">朗读对听写消息的回复</string>
+    <string name="listen_read_spoken_detail">对你听写发送的消息，回复完成后会自动朗读。打字发送下一条消息会停止朗读。</string>
+    <string name="listen_typing_ends">打字会结束语音聊天</string>
+    <string name="listen_typing_ends_detail">发送打字消息会挂断正在进行的语音聊天或实时通话。关闭时，打字只会停止正在朗读的内容。</string>
+    <string name="listen_commands">听写时的语音指令</string>
+    <string name="listen_commands_detail">只说“发送”“清除”“新对话”“再读一遍”或“停止”时，会执行该操作而不是写下这些字。</string>
+    <string name="listen_on_device">语音聊天使用手机自带识别</string>
+    <string name="listen_on_device_detail">语音聊天改用手机自带的语音识别（按听写语言）来记录你说的话，而不是网关的。在回复时插话仍由网关识别。</string>
+    <string name="listen_tuning_show">收听设置</string>
+    <string name="listen_tuning_hide">隐藏收听设置</string>
+    <string name="listen_meter_title">麦克风听到的声音</string>
+    <string name="listen_meter_hint">说话要达到这条线才能打断。把它拖到略高于噪声的位置，或根据最近听到的噪声来设置。</string>
+    <string name="listen_noise_line_from_room">按噪声设置</string>
+    <string name="listen_noise_line_clear">不设噪声线</string>
+    <string name="listen_noise_line_waiting">正在聆听环境…</string>
+    <string name="listen_noise_line">噪声线</string>
+    <string name="listen_ended_typed">语音聊天已结束：你发送了一条打字消息。</string>
+    <string name="listen_tidy">整理</string>
+    <string name="listen_tidy_working">正在整理…</string>
+    <string name="listen_tidy_undo">撤销整理</string>
+    <string name="listen_tidy_failed">无法整理草稿。</string>
+    <string name="listen_draft_record">录制语音消息</string>
+    <string name="listen_draft_title">语音消息</string>
+    <string name="listen_draft_parts">%1$d 段 · %2$s</string>
+    <string name="listen_draft_recording">正在录制 · %1$s</string>
+    <string name="listen_draft_pause">暂停</string>
+    <string name="listen_draft_continue">继续录制</string>
+    <string name="listen_draft_play">回放</string>
+    <string name="listen_draft_stop">停止播放</string>
+    <string name="listen_draft_done">转成文字</string>
+    <string name="listen_draft_discard">丢弃</string>
+    <string name="listen_draft_writing">正在转写…</string>
+    <string name="listen_draft_failed">无法转写语音消息。录音已保留，请重试。</string>
+</resources>

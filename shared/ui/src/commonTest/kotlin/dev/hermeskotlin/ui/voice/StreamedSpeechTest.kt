@@ -159,6 +159,7 @@ class StreamedSpeechTest {
             onTrip: () -> Unit,
             onLevel: (Float) -> Unit,
             onListening: () -> Unit,
+            onMeter: (Float) -> Unit,
         ): Recording? {
             listening.update { it + 1 }
             onListening()
@@ -191,6 +192,7 @@ class StreamedSpeechTest {
             onTrip: () -> Unit,
             onLevel: (Float) -> Unit,
             onListening: () -> Unit,
+            onMeter: (Float) -> Unit,
         ): Recording? {
             val n = listening.updateAndGet { it + 1 }
             onListening()
@@ -224,6 +226,7 @@ class StreamedSpeechTest {
             onTrip: () -> Unit,
             onLevel: (Float) -> Unit,
             onListening: () -> Unit,
+            onMeter: (Float) -> Unit,
         ): Recording? {
             val n = listening.updateAndGet { it + 1 }
             onListening()

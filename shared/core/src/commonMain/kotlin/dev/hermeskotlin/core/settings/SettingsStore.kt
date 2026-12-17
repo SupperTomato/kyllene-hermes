@@ -271,6 +271,35 @@ data class AppSettings(
     /** Whether the docked sidebar was last left open on this device. */
     @DeviceLocal
     val dockedSidebarOpen: Boolean = true,
+    /**
+     * The voice chat and the gateway's dictation stream the microphone to the profile's speech-to-text as it hears it
+     * (`/api/audio/transcribe-stream`), so the words show as they're said and are ready moments after. A gateway
+     * without live speech-to-text gets the recording whole, as before.
+     */
+    val listenLiveWords: Boolean = true,
+    /**
+     * With live words in the voice chat, the pause that sends a turn follows them: shorter after a finished sentence,
+     * longer after one that trails off ("and…", "um").
+     */
+    val listenSmartPause: Boolean = true,
+    /** Talking over a reply cuts in on this phone, where the profile has it on too (`voice.barge_in`). */
+    @PhoneOnly
+    val listenCutIn: Boolean = true,
+    /**
+     * The least level that can cut in on this phone's microphone, whatever the room's floor makes of the bar, so road
+     * noise stays under it; set from the voice chat's noise meter. 0 sets none.
+     */
+    @DeviceLocal
+    val listenNoiseLine: Float = 0f,
+    /** A reply to a prompt that was dictated is read aloud once it's finished. */
+    val listenReadSpokenReplies: Boolean = false,
+    /** Typing and sending a message ends a voice chat or live call that's on, rather than only quieting it. */
+    val listenTypingEndsCall: Boolean = false,
+    /** Saying only "send", "clear", "new chat", "read again" or "stop" while dictating does it instead of writing it. */
+    val listenDictationCommands: Boolean = false,
+    /** The voice chat listens with the phone's own speech recognizer, in the dictation language, not the gateway's. */
+    @PhoneOnly
+    val listenVoiceChatOnDevice: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How the app listens: live words, end of turn, cutting in, dictation commands and voice message drafts (listen_). -->
+<resources>
+    <string name="listen_live_words">Palabras en directo</string>
+    <string name="listen_live_words_detail">El chat de voz y el dictado de la pasarela envían lo que dices a su reconocimiento de voz mientras hablas, así las palabras aparecen al instante. Una pasarela sin reconocimiento en directo recibe la grabación al final, como antes.</string>
+    <string name="listen_smart_pause">Pausa que sigue tus palabras</string>
+    <string name="listen_smart_pause_detail">Con palabras en directo, una frase terminada se envía tras una pausa más corta, y una que queda abierta («y…», «eh») espera más.</string>
+    <string name="listen_cut_in">Interrumpir hablando</string>
+    <string name="listen_cut_in_detail">Hablar encima de una respuesta la detiene, si el perfil también lo permite. En el coche, fija una línea de ruido desde los ajustes del chat de voz.</string>
+    <string name="listen_cut_in_detail_line">Hablar encima de una respuesta la detiene cuando supera la línea de ruido fijada en el chat de voz.</string>
+    <string name="listen_read_spoken">Leer las respuestas a mensajes dictados</string>
+    <string name="listen_read_spoken_detail">La respuesta a un mensaje que dictaste se lee en voz alta cuando termina. Escribir el siguiente mensaje la detiene.</string>
+    <string name="listen_typing_ends">Escribir termina el chat de voz</string>
+    <string name="listen_typing_ends_detail">Enviar un mensaje escrito cuelga el chat de voz o la llamada en directo en curso. Desactivado, escribir solo calla lo que se está leyendo.</string>
+    <string name="listen_commands">Órdenes de voz al dictar</string>
+    <string name="listen_commands_detail">Decir solo «enviar», «borrar», «nuevo chat», «leer otra vez» o «para» lo hace en vez de escribir las palabras.</string>
+    <string name="listen_on_device">Chat de voz con el reconocimiento del teléfono</string>
+    <string name="listen_on_device_detail">El chat de voz transcribe lo que dices con el reconocimiento de voz del propio teléfono, en el idioma de dictado, en lugar del de la pasarela. Hablar encima de una respuesta sigue yendo a la pasarela.</string>
+    <string name="listen_tuning_show">Ajustes de escucha</string>
+    <string name="listen_tuning_hide">Ocultar ajustes de escucha</string>
+    <string name="listen_meter_title">Lo que oye el micrófono</string>
+    <string name="listen_meter_hint">Para interrumpir, la voz tiene que llegar a la línea. Arrástrala justo por encima del ruido o fíjala a partir del ruido reciente.</string>
+    <string name="listen_noise_line_from_room">Fijar según el ruido</string>
+    <string name="listen_noise_line_clear">Sin línea de ruido</string>
+    <string name="listen_noise_line_waiting">Escuchando la sala…</string>
+    <string name="listen_noise_line">Línea de ruido</string>
+    <string name="listen_ended_typed">El chat de voz terminó: enviaste un mensaje escrito.</string>
+    <string name="listen_tidy">Pulir</string>
+    <string name="listen_tidy_working">Puliendo…</string>
+    <string name="listen_tidy_undo">Deshacer</string>
+    <string name="listen_tidy_failed">No se pudo pulir el borrador.</string>
+    <string name="listen_draft_record">Grabar un mensaje de voz</string>
+    <string name="listen_draft_title">Mensaje de voz</string>
+    <string name="listen_draft_parts">%1$d partes · %2$s</string>
+    <string name="listen_draft_recording">Grabando · %1$s</string>
+    <string name="listen_draft_pause">Pausar</string>
+    <string name="listen_draft_continue">Grabar más</string>
+    <string name="listen_draft_play">Reproducir</string>
+    <string name="listen_draft_stop">Detener</string>
+    <string name="listen_draft_done">Transcribir</string>
+    <string name="listen_draft_discard">Descartar</string>
+    <string name="listen_draft_writing">Transcribiendo…</string>
+    <string name="listen_draft_failed">No se pudo transcribir el mensaje de voz. Se conserva: inténtalo de nuevo.</string>
+</resources>

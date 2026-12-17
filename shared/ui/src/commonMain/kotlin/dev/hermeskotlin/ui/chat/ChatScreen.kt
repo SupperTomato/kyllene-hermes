@@ -342,6 +342,8 @@ import dev.hermeskotlin.ui.pet.PetView
 import dev.hermeskotlin.ui.keysLabel
 import androidx.compose.foundation.layout.BoxWithConstraints
 import dev.hermeskotlin.ui.pet.rememberPetState
+import dev.hermeskotlin.ui.voice.VoiceDraftPanel
+import dev.hermeskotlin.ui.voice.TidyChip
 import dev.hermeskotlin.ui.voice.DictationState
 import dev.hermeskotlin.ui.voice.ReadAloudState
 import dev.hermeskotlin.ui.voice.VoiceChatState
@@ -4544,6 +4546,8 @@ private fun Composer(
                         CommentTray(comments, focusComment = focusComment, onFocused = onCommentFocused, onRemove = actions::removeComment)
                     }
                     if (attachments.isNotEmpty()) ComposerTray(attachments, onRemove = actions::removeAttachment)
+                    VoiceDraftPanel(actions.voiceDraft, onWriteDown = actions::sendVoiceDraft)
+                    TidyChip(actions.tidy, actions.composer, onTidy = actions::tidyDictation)
                     ComposerTextInput(
                         state = actions.composer,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 12.dp).focusRequester(focus)
@@ -4603,7 +4607,12 @@ private fun Composer(
                         Box(Modifier.weight(1f).padding(start = 2.dp), contentAlignment = Alignment.CenterStart) {
                             ModelPill(state, picker, onClick = onOpenModels, compact = segments)
                         }
-                        if (showMic(dictation)) Snug { DictationButton(dictation, onClick = onDictate, enabled = connected) }
+                        if (showMic(dictation)) {
+                            Snug {
+                                // A long press records a voice message in parts instead (VoiceDraftPanel).
+                                DictationButton(dictation, onClick = onDictate, enabled = connected, onLongClick = actions.voiceDraft?.let { { actions.openVoiceDraft() } })
+                            }
+                        }
                         // Voice chat waits for the task to end, so while one runs its place goes to the ways to send.
                         if (hasSpeechPlayback && !state.running) Snug { VoiceChatButton(onClick = onVoiceChat, enabled = connected && !dictation.active) }
                         // Stop is on the live task card above; a message typed meanwhile is queued or steers the task.
@@ -4910,6 +4919,9 @@ private fun DiscTarget(
     /** Said on hover on the desktop, as the bar's buttons do. */
     label: String,
     disc: Modifier = Modifier,
+    /** A long press, where the button has one. */
+    onLongClick: (() -> Unit)? = null,
+    onLongClickLabel: String? = null,
     content: @Composable () -> Unit,
 ) = Tooltip(label) {
     val interaction = remember { MutableInteractionSource() }
@@ -4917,7 +4929,21 @@ private fun DiscTarget(
         Modifier
             .size(MinTouchTarget)
             .handCursor(enabled)
-            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),
+            .then(
+                if (onLongClick == null) {
+                    Modifier.clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+                } else {
+                    Modifier.combinedClickable(
+                        interaction,
+                        indication = null,
+                        enabled = enabled,
+                        role = Role.Button,
+                        onLongClickLabel = onLongClickLabel,
+                        onLongClick = onLongClick,
+                        onClick = onClick,
+                    )
+                },
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Box(
@@ -5028,7 +5054,7 @@ private fun SendDisc(fill: Color, tint: Color, glow: Boolean, interaction: Mutab
 
 /** The composer's microphone: tap to dictate, tap again to finish; the ring follows your voice. */
 @Composable
-internal fun DictationButton(state: DictationState, onClick: () -> Unit, enabled: Boolean) {
+internal fun DictationButton(state: DictationState, onClick: () -> Unit, enabled: Boolean, onLongClick: (() -> Unit)? = null) {
     if (state.transcribing) {
         // The spinner sits on the mic's disc while the words are written down.
         Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) {
@@ -5050,6 +5076,9 @@ internal fun DictationButton(state: DictationState, onClick: () -> Unit, enabled
         tint = tint,
         label = stringResource(if (recording) Res.string.chat_finish_dictating else Res.string.chat_dictate),
         disc = if (recording) Modifier.border(2.dp, tint.copy(alpha = 0.25f + 0.75f * state.level), CircleShape) else Modifier,
+        // Not mid-dictation: a long press there would leave two microphones open.
+        onLongClick = onLongClick?.takeIf { !recording && !state.transcribing },
+        onLongClickLabel = stringResource(Res.string.listen_draft_record),
     ) {
         UnstyledIcon(
             if (recording) Lucide.Square else Lucide.Mic,

@@ -150,6 +150,21 @@ interface ChatActions {
     /** Sends what the voice chat has heard so far, without waiting for a pause. */
     fun sendVoiceNow() {}
 
+    /** The voice message recorded in parts over the composer (a long press on the mic); none without a microphone. */
+    val voiceDraft: dev.hermeskotlin.ui.voice.VoiceDraftController? get() = null
+
+    /** Opens the voice message panel for this chat, with its kept draft. */
+    fun openVoiceDraft() {}
+
+    /** Has the voice message written down, and sends its words as one message. */
+    fun sendVoiceDraft() {}
+
+    /** Tidy up for what a dictation just wrote into the composer; none where nothing can tidy it. */
+    val tidy: dev.hermeskotlin.ui.voice.DictationTidy? get() = null
+
+    /** Has the model tidy the dictated draft in the composer. */
+    fun tidyDictation() {}
+
     fun stopVoiceChat()
 
     /** Turns the microphone off or on in a GPT-Live call. */
