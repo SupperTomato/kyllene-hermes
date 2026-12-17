@@ -67,7 +67,10 @@ import dev.hermeskotlin.core.chat.ChatState
 import dev.hermeskotlin.core.models.ModelCatalog
 import dev.hermeskotlin.core.models.ModelOption
 import dev.hermeskotlin.core.models.PickerModel
+import dev.hermeskotlin.core.models.FREE_SECTION
+import dev.hermeskotlin.core.models.LOCAL_SECTION
 import dev.hermeskotlin.core.models.PickerScope
+import dev.hermeskotlin.core.models.isFree
 import dev.hermeskotlin.core.models.ReasoningEffort
 import dev.hermeskotlin.core.models.displayModelName
 import dev.hermeskotlin.core.models.displayProviderName
@@ -243,6 +246,7 @@ internal fun ModelSheet(
                 val providerLabel = selection.provider?.let { name ->
                     displayProviderName(name, picker.catalog?.providers?.firstOrNull { it.slug == name }?.name)
                 }
+                ModelPresetChips(state, picker, selection, { picked = it; onSelectModel(it) }, onSelectEffort, onFast, onSettings, Modifier.padding(bottom = 8.dp))
                 QuickEffortPanel(
                     state, selection, providerLabel, onSelectEffort, onFast,
                     onOpenModels = { choosingModel = true },
@@ -290,6 +294,7 @@ internal fun ModelSheet(
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
             )
         }
+        if (!modelOnly) ModelPresetChips(state, picker, selection, { picked = it; onSelectModel(it) }, onSelectEffort, onFast, onSettings, Modifier.padding(bottom = 12.dp))
         val option = selection.option
         val efforts = if (modelOnly) emptyList() else ReasoningEffort.choicesFor(option)
         if (efforts.isNotEmpty()) {
@@ -365,17 +370,23 @@ private fun ColumnScope.ModelList(
     val settings = LocalAppSettings.current
     val starred = settings.starredModels
     val recent = settings.recentModels
-    val hasYours = remember(catalog, starred, recent) { catalog.offersAny(starred + recent) }
+    // Only what you can run: the providers you set up, local and custom endpoints, and free models elsewhere.
+    val usable = remember(catalog) { catalog.usable() }
+    val hasYours = remember(usable, starred, recent) { usable.offersAny(starred + recent) }
     val needle = query.text.toString().trim()
     val scope = pickerScope(chosen, hasYours, searching = needle.isNotEmpty())
     val current = selection.option?.starKey
-    val sections = remember(catalog, needle, scope, starred, recent, current) {
-        catalog.pickerSections(needle, scope, starred, recent, current)
+    val sections = remember(usable, needle, scope, starred, recent, current) {
+        usable.pickerSections(needle, scope, starred, recent, current)
     }
     val providerNames = remember(catalog) { catalog.providers.associate { it.slug to displayProviderName(it.slug, it.name) } }
-    val allCount = remember(catalog) { catalog.pickerModels().size }
+    val allCount = remember(usable) { usable.pickerModels().size }
+    val chosenProviders = remember(usable) { usable.providers.filter { it.chosen } }
+    val hasLocal = remember(usable) { usable.providers.any { it.keyless } }
+    val hasFree = remember(usable) { usable.providers.any { p -> !p.keyless && p.models.any { it.isFree } } }
+    val splitsFree = remember(usable) { usable.providers.any { !it.chosen } }
 
-    val searchable = catalog.providers.sumOf { it.models.size } > SEARCH_THRESHOLD
+    val searchable = usable.providers.sumOf { it.models.size } > SEARCH_THRESHOLD
     val focus = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     if (searchable) {
@@ -403,10 +414,15 @@ private fun ColumnScope.ModelList(
     }
     val yours = stringResource(Res.string.chat_model_yours)
     val all = stringResource(Res.string.chat_model_all)
+    val localChip = stringResource(Res.string.port_model_chip_local)
+    val freeChip = stringResource(Res.string.port_model_chip_free)
     val scopes = buildList {
         if (hasYours) add(PickerScope.Yours to yours)
         add(PickerScope.All to all)
-        if (catalog.providers.size > 1) catalog.providers.forEach { add(PickerScope.Provider(it.slug) to providerNames.getValue(it.slug)) }
+        if (chosenProviders.size > 1) chosenProviders.forEach { add(PickerScope.Provider(it.slug) to providerNames.getValue(it.slug)) }
+        // Local and Free are categories: worth a chip once there's something else beside them.
+        if (hasLocal && usable.providers.any { !it.keyless }) add(PickerScope.Local to localChip)
+        if (hasFree && splitsFree) add(PickerScope.Free to freeChip)
     }
     if (scopes.size > 1) {
         // Down from a chip goes on to the models, Up back to the search.
@@ -440,8 +456,11 @@ private fun ColumnScope.ModelList(
                         row = row,
                         selection = selection,
                         starred = row.isStarred(starred),
-                        // Which provider a model comes from matters once there's more than one, unless one is chosen.
-                        providerNames = providerNames.takeIf { catalog.providers.size > 1 && scope !is PickerScope.Provider },
+                        // Which provider a model comes from matters once there's more than one, unless its section
+                        // says; a row tagged in the shared local section always names its endpoint.
+                        providerNames = providerNames.takeIf {
+                            row.provider != null || usable.providers.size > 1 && scope !is PickerScope.Provider && section.provider == null
+                        },
                         // Two rows with the same name need their ids to tell them apart.
                         showId = row.name in repeatedNames,
                         onClick = { onPick(pick) },
@@ -613,7 +632,8 @@ internal fun ModelRow(
                 overflow = TextOverflow.Ellipsis,
             )
             val details = listOfNotNull(
-                single?.provider?.let { providerNames?.get(it) },
+                // A row tagged in a shared section names its provider even when the section doesn't.
+                (row.provider ?: single?.provider)?.let { providerNames?.get(it) },
                 row.variants.first().id.takeIf { showId && displayModelName(it) != it },
             ).joinToString(" · ")
             val price = single?.price
@@ -764,6 +784,8 @@ private fun sectionTitle(title: String): String = when {
     title == "Recent" -> stringResource(Res.string.chat_model_recent)
     title == "Models" -> stringResource(Res.string.chat_model_models)
     title.startsWith("From ") -> stringResource(Res.string.chat_model_from, title.removePrefix("From "))
+    title == FREE_SECTION -> stringResource(Res.string.port_model_section_free)
+    title == LOCAL_SECTION -> stringResource(Res.string.port_model_section_local)
     else -> title
 }
 
