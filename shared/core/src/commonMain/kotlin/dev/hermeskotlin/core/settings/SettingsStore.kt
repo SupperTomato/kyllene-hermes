@@ -440,6 +440,9 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    /** The terminal may open a shell on the gateway computer from this device (Gateway admin › Terminal). Off by default. */
+    @DeviceLocal
+    val terminalHostShell: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

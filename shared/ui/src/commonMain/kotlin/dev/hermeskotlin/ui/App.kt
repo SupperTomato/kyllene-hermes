@@ -1144,6 +1144,7 @@ private fun Home(
     )
 
     val chatFiles = rememberChatFilesPanels()
+    val chatTerminal = dev.hermeskotlin.ui.terminal.rememberTerminalPanel()
     ChatMenu(
         visible = menuOpen && openSessionId != null,
         anchor = menuAnchor.takeIf { isDesktop },
@@ -1162,7 +1163,10 @@ private fun Home(
         onStartFresh = openBot?.let { bot -> { startOver = bot } },
         onOpenChat = app::openSession,
         shownChats = shownChats,
-        extraActions = { dismiss -> ChatFilesMenuActions(chatFiles, dismiss) },
+        extraActions = { dismiss ->
+            ChatFilesMenuActions(chatFiles, dismiss)
+            dev.hermeskotlin.ui.terminal.ChatTerminalMenuAction(chatTerminal, openSessionId, dismiss)
+        },
         onFind = { findRequest = FindRequest(openSessionId) },
     )
     ChatFilesOverlays(chatFiles, route.target.gateway.gatewayUrl, route.target.profile, chatState, onOpenChat = app::openSession)
@@ -1301,6 +1305,8 @@ private fun Home(
             onRegisterVaultClose = { closeVaultForm = it },
         )
     }
+    // The terminal (chat menu, Gateway admin): a selection sent to a chat closes Settings so the chat shows.
+    dev.hermeskotlin.ui.terminal.TerminalOverlay(chatTerminal, route.gateway.gatewayUrl, chatsProfile, onSentToChat = { settingsOpen = false })
 
     val openPluginUrl = pluginUrl
     val openPluginTitle = pluginLabel

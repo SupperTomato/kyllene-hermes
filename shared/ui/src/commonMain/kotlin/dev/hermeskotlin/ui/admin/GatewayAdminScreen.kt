@@ -19,6 +19,7 @@ import com.composables.icons.lucide.Puzzle
 import com.composables.icons.lucide.ScrollText
 import com.composables.icons.lucide.ServerCog
 import com.composables.icons.lucide.SquareTerminal
+import com.composables.icons.lucide.Terminal
 import dev.hermeskotlin.core.gateway.SavedGateway
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.gateways.savedLabel
@@ -41,6 +42,7 @@ enum class AdminSection(val title: StringResource, val detail: StringResource, v
     Messaging(Res.string.gwadmin_messaging, Res.string.gwadmin_messaging_detail, Lucide.MessageCircle),
     Plugins(Res.string.gwadmin_plugins, Res.string.gwadmin_plugins_detail, Lucide.Puzzle),
     Sessions(Res.string.gwadmin_sessions, Res.string.gwadmin_sessions_detail, Lucide.MessagesSquare),
+    Terminal(Res.string.port3term_title, Res.string.port3term_detail, Lucide.Terminal),
 }
 
 /**
@@ -76,6 +78,7 @@ fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Un
         AdminSection.Messaging -> MessagingPage(url, profile, back, expired)
         AdminSection.Plugins -> PluginMarketPage(url, profile, back, expired)
         AdminSection.Sessions -> HousekeepingPage(url, profile, back, expired)
+        AdminSection.Terminal -> dev.hermeskotlin.ui.terminal.TerminalPage(url, profile, back)
     }
 }
 
