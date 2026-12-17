@@ -11,7 +11,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import android.widget.Toast
+import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.chat.InputRequest
+import dev.hermeskotlin.core.phone.CallClock
 import dev.hermeskotlin.ui.calls.IncomingCallScreen
 import dev.hermeskotlin.ui.calls.agentCallReasonText
 import dev.hermeskotlin.ui.calls.callReasonText
@@ -67,18 +70,31 @@ class IncomingCallActivity : ComponentActivity(), OutOfSight {
 
     /** Unlocks first: the chat it opens answers for whoever holds the phone. */
     private fun answer(requestId: String) {
+        // The tap itself, before the unlock and the call screen: where the wait the person feels starts.
+        notifications.ringing.value[requestId]?.agent?.clock?.mark(CallClock.TAP)
         val open = notifications.answer(requestId) ?: return finish()
-        // Hermes on the line: the call screen unlocks and picks up itself.
-        if (open.component?.className == PhoneCallActivity::class.java.name) {
-            startActivity(open)
-            return finish()
+        // Hermes on the line: the call screen picks up itself, once this screen has unlocked the phone. Asked from the
+        // call screen's own onCreate the unlock can fail before that window has focus, and the call hung up unseen.
+        val onTheLine = open.component?.className == PhoneCallActivity::class.java.name
+        val proceed = {
+            if (onTheLine) {
+                startActivity(open)
+                finish()
+            } else {
+                open(requestId, open)
+            }
         }
         val keyguard = getSystemService(KeyguardManager::class.java)
-        if (keyguard?.isKeyguardLocked != true) return open(requestId, open)
+        if (keyguard?.isKeyguardLocked != true) return proceed()
         keyguard.requestDismissKeyguard(
             this,
             object : KeyguardManager.KeyguardDismissCallback() {
-                override fun onDismissSucceeded() = open(requestId, open)
+                override fun onDismissSucceeded() = proceed()
+
+                // Still ringing: Answer can be tapped again. Said, rather than nothing happening.
+                override fun onDismissError() {
+                    Toast.makeText(this@IncomingCallActivity, getString(R.string.live_calls_unlock_failed), Toast.LENGTH_LONG).show()
+                }
             },
         )
     }

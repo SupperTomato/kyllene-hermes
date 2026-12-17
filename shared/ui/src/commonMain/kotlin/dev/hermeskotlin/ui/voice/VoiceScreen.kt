@@ -78,6 +78,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.ArrowUp
+import com.composables.icons.lucide.Camera
 import com.composables.icons.lucide.Captions
 import com.composables.icons.lucide.CaptionsOff
 import com.composables.icons.lucide.ChevronDown
@@ -116,6 +117,7 @@ import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.chat.LocalReplySpeaker
 import dev.hermeskotlin.ui.chat.LocalReplySpeakerPicture
 import dev.hermeskotlin.ui.resources.*
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
 import kotlin.math.sin
@@ -143,6 +145,10 @@ internal fun VoiceScreen(
     onType: () -> Unit,
     /** Sends what's been heard without waiting for the pause. */
     onSendNow: () -> Unit = {},
+    /** Takes a photo for the next thing said (voice mode with the camera); null where there's no camera. */
+    onCamera: (() -> Unit)? = null,
+    /** Photos waiting for the next thing said. */
+    photos: Int = 0,
 ) {
     PlatformBackHandler(enabled = active, onBack = onMinimize)
     val glow = Theme[colors][accent].copy(alpha = 0.22f)
@@ -212,7 +218,7 @@ internal fun VoiceScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
                     // Mute on the left in a call and a chained chat alike; an empty slot keeps End in the middle.
                     if (state.phase != VoicePhase.Connecting) {
-                        SideButton(Lucide.Mic.takeUnless { state.muted } ?: Lucide.MicOff, stringResource(Res.string.voice_mute), onMute, on = state.muted, toggle = true)
+                        SideButton(Lucide.Mic.takeUnless { state.muted } ?: Lucide.MicOff, muteControlLabel(state), onMute, on = state.muted, toggle = true)
                     } else {
                         Spacer(Modifier.size(52.dp))
                     }
@@ -222,6 +228,16 @@ internal fun VoiceScreen(
                         !state.live && state.phase == VoicePhase.Speaking -> SideButton(Lucide.SkipForward, stringResource(Res.string.voice_skip_reply), onSkip)
                         canSendNow(state) -> SideButton(Lucide.ArrowUp, stringResource(Res.string.voice_send_now), onSendNow)
                         else -> SideButton(Lucide.Keyboard, stringResource(Res.string.voice_type_instead), onType)
+                    }
+                    // The camera: a photo goes with the next thing said (a question, or a request a live call hands over).
+                    if (onCamera != null && state.phase != VoicePhase.Connecting) {
+                        SideButton(
+                            Lucide.Camera,
+                            if (photos > 0) pluralStringResource(Res.plurals.live_calls_voice_photos_waiting, photos, photos)
+                            else stringResource(Res.string.live_calls_voice_camera),
+                            onCamera,
+                            on = photos > 0,
+                        )
                     }
                 }
             }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): answering from the lock screen. -->
+    <string name="live_calls_unlock_failed">No se pudo desbloquear el teléfono para la llamada. Toca Contestar para volver a intentarlo.</string>
+    <string name="live_calls_unlock_failed_call">No se pudo desbloquear el teléfono para la llamada. La pregunta está en el chat.</string>
+</resources>

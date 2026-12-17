@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): answering from the lock screen. -->
+    <string name="live_calls_unlock_failed">Le téléphone n’a pas pu être déverrouillé pour l’appel. Touchez Répondre pour réessayer.</string>
+    <string name="live_calls_unlock_failed_call">Le téléphone n’a pas pu être déverrouillé pour l’appel. La question est dans le chat.</string>
+</resources>

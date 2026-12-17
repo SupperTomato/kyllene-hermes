@@ -35,6 +35,7 @@ import dev.hermeskotlin.core.connection.ConnectionState
 import dev.hermeskotlin.core.inbox.InboxNotice
 import dev.hermeskotlin.core.inbox.InboxNotices
 import dev.hermeskotlin.core.phone.AgentCall
+import dev.hermeskotlin.core.phone.CallOpenerPrefetch
 import dev.hermeskotlin.core.phone.CallOpeners
 import dev.hermeskotlin.core.phone.CallOutcome
 import dev.hermeskotlin.core.phone.CallReason
@@ -350,7 +351,7 @@ class ChatNotifications(
         .build()
 
     /** The ongoing notification of a voice chat kept up like a call ([VoiceCallService]): back to it, or [end] it. */
-    fun voiceCall(end: PendingIntent): Notification = base(CHANNEL_VOICE)
+    fun voiceCall(end: PendingIntent, telecomName: String? = null): Notification = base(CHANNEL_VOICE)
         .setContentTitle(str(R.string.notification_voice_title))
         .setContentText(str(R.string.notification_voice_text))
         .setCategory(NotificationCompat.CATEGORY_CALL)
@@ -358,7 +359,11 @@ class ChatNotifications(
         .setAutoCancel(false)
         .setSilent(true)
         .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-        .addAction(0, str(R.string.notification_voice_end), end)
+        .apply {
+            // A call Android's call controls hold shows as an ongoing call, named, with its own Hang up.
+            if (telecomName == null) addAction(0, str(R.string.notification_voice_end), end)
+            else setStyle(NotificationCompat.CallStyle.forOngoingCall(Person.Builder().setName(telecomName).build(), end))
+        }
         .build()
 
     /**
@@ -510,6 +515,17 @@ class ChatNotifications(
         // Herald on the watch rings itself, with an Answer that talks there: this phone's call isn't shown on it too,
         // unless the watch doesn't say it rings ([showOnWatch]).
         val watchRings = alsoRings?.ring(call) == true
+        // A call the agent placed rings through Android's call controls too (when they're on): a headset, Wear OS or
+        // Android Auto can answer it, which opens the same call screen.
+        if (call.agent != null) managedCalls?.ring(
+            call.id, call.title?.takeIf { it.isNotBlank() } ?: "Hermes",
+            onAnswer = {
+                answer(call.id)?.let { open ->
+                    runCatching { context.startActivity(open) }.onFailure { decline(call.id) }
+                }
+            },
+            onReject = { decline(call.id) },
+        )
         manager.notify(call.id, CALL_ID, callNotification(call, localOnly = watchRings))
         HandlerCompat.postDelayed(main, { rangOut(call.id) }, call.timer, RING_MS)
         return true
@@ -525,17 +541,28 @@ class ChatNotifications(
         if (quietNow()) return CallOutcome.Quiet
         val call = AgentCall(reason, currentCoroutineContext()[Job])
         val id = AGENT_CALL_PREFIX + UUID.randomUUID()
+        var answered = false
         try {
             val rings = withContext(Dispatchers.Main) {
                 if (voiceOn()) null else postCall(Ringing(id, storedSessionId, title, null, talk = true, agent = call, scope = owner))
             } ?: return CallOutcome.Busy
-            return if (rings) call.outcome() else null
+            if (!rings) return null
+            // Made while it rings: answering then has its voice mode and first words ready. Nothing plays before.
+            call.prepared = runCatching { openerPrefetch?.prepare(reason) }.getOrNull()
+            val outcome = call.outcome()
+            answered = outcome == CallOutcome.Answered
+            return outcome
         } finally {
-            // The tool can leave during pickup or before the ring is posted.
-            call.cancel()
             withContext(NonCancellable + Dispatchers.Main) {
                 removeWatchClaim(id)
                 stopRinging(id)
+                // Declined, rung out, given up or replaced: nothing will speak it, and the system call goes too.
+                if (!answered) {
+                    call.prepared?.cancel()
+                    managedCalls?.abortIncoming(id)
+                }
+                // The tool can leave during pickup or before the ring is posted.
+                call.cancel()
             }
         }
     }
@@ -701,10 +728,22 @@ class ChatNotifications(
             it - requestId
         }
         call?.let {
+            managedCalls?.stopRinging(requestId)
             if (!keepTimeout) main.removeCallbacksAndMessages(it.timer)
             alsoRings?.stop(requestId)
         }
         return call
+    }
+
+    /** Android's call controls, which ring a call the agent placed too; null when the app has none. */
+    internal var managedCalls: TelecomLiveCalls? = null
+
+    /** Makes a call the agent placed ready to speak while it rings; null makes nothing ahead. */
+    var openerPrefetch: CallOpenerPrefetch? = null
+
+    /** The call screen is done with the system call [id] rang with. */
+    internal fun finishManagedCall(id: String) {
+        managedCalls?.finishIncoming(id)
     }
 
     /**

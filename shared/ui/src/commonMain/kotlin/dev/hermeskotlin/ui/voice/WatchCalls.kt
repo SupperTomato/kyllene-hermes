@@ -44,6 +44,10 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.TimeSource
+import dev.hermeskotlin.core.settings.AppSettings
+import dev.hermeskotlin.core.settings.SettingsStore
+import dev.hermeskotlin.core.voice.LiveTranscripts
+import dev.hermeskotlin.wearlink.liveSilenceSeconds
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.getString
 
@@ -65,6 +69,10 @@ class WatchCalls(
     appScope: CoroutineScope,
     private val openers: CallOpeners = CallOpeners(),
     private val thumbnail: (ByteArray) -> ByteArray? = { null },
+    /** The watch's live calls are kept on the phone with its own, and given to the session's next call. */
+    private val transcripts: LiveTranscripts? = null,
+    /** Where Settings › Voice keeps live call memory and the watch's silence, read as each call starts. */
+    private val settings: SettingsStore? = null,
 ) {
     private val serial = Dispatchers.Default.limitedParallelism(1)
     private val scope = CoroutineScope(appScope.coroutineContext + SupervisorJob(appScope.coroutineContext[Job]) + serial)
@@ -157,21 +165,33 @@ class WatchCalls(
         }
         if (held.over) return
 
-        val voice = MutableStateFlow(VoiceChatState(VoicePhase.Connecting, live = true))
+        val now = settings?.settings?.value ?: AppSettings()
+        // Kept under the chat's verified account and session; it opens with that session's earlier calls, the phone's
+        // and the watch's alike. Some that can't be read stay on disk, and the watch's call line says so.
+        val memory = liveCallMemory(transcripts?.takeIf { now.liveCallMemory }, chat.gateway, chat.session.state.value.storedSessionId, LiveTranscripts.Device.Watch)
+        val voice = MutableStateFlow(VoiceChatState(VoicePhase.Connecting, live = true, error = memory.notice))
         // A call the agent placed, picked up on the watch: the voice opens with why.
         val reason = agent?.reason ?: openers.take(start.chatId)
-        val conversation = LiveConversation(held, chat.session, voice, opener = reason?.liveOpener())
+        val conversation = LiveConversation(
+            held, chat.session, voice, opener = reason?.liveOpener(),
+            recording = memory.recording,
+            earlier = memory.earlier,
+            // A watch New chat answered without a hand-over is still a chat its next call can open in.
+            startsChat = true,
+        )
+        // The watch holds the call's audio, so the watch ends it on silence: its setting goes with the call.
+        val silence = liveSilenceSeconds(now.watchLiveSilenceSeconds)
         var answer: String? = null
         held.onAnswer = { sdp ->
             if (agent != null && (held.over || !agent.end(CallOutcome.Answered))) error(getString(Res.string.watch_call_lost))
             answer = sdp
-            tell(last.copy(phase = CallPhase.Live, answerSdp = sdp))
+            tell(last.copy(phase = CallPhase.Live, answerSdp = sdp, silenceSeconds = silence))
         }
         // What the watch shows of the call, a few times a second at most: the captions, Hermes at work, the chat.
         val forward = scope.launch {
             var heldChat: String? = null
             combine(voice, chat.session.state) { v, s ->
-                CallView(v.caption, v.captionIsVoice, v.phase == VoicePhase.Thinking, v.working, v.error?.let(::briefError), s.storedSessionId, s.title, modelOf(s), contextPercentOf(s))
+                CallView(v.caption, v.captionIsVoice, v.phase == VoicePhase.Thinking, v.waitingOnYou, v.working, v.error?.let(::briefError), s.storedSessionId, s.title, modelOf(s), contextPercentOf(s))
             }.distinctUntilChanged().conflate().collect { view ->
                 view.chatId?.takeIf { it != heldChat }?.let {
                     heldChat = it
@@ -184,6 +204,7 @@ class WatchCalls(
                             caption = view.caption,
                             captionIsVoice = view.captionIsVoice,
                             thinking = view.thinking,
+                            waiting = view.waiting,
                             working = view.working,
                             error = view.error,
                             chatId = view.chatId ?: last.chatId,
@@ -222,7 +243,8 @@ class WatchCalls(
                         error(getString(Res.string.watch_call_target_changed))
                     }
                     if (agent?.isPending == false) error(getString(Res.string.watch_call_lost))
-                    when (val result = audio.startVoiceLive(chat.gateway, offer, conversation.history(), chat.profile)) {
+                    // Sent only on the sign-in its account was read for.
+                    when (val result = audio.startVoiceLive(chat.gateway, offer, conversation.history(), chat.profile, authority = memory.recording?.authority)) {
                         is ApiResult.Success -> conversation.answered(result.value).ifBlank { error(getString(Res.string.voice_error_live_no_answer)) }
                         else -> error(liveFailure(result))
                     }
@@ -235,10 +257,14 @@ class WatchCalls(
                 answering.cancel()
                 forward.cancelAndJoin()
             }
+            // A session billed on Nous credits ends with the call.
+            releaseLiveSession(audio, scope, chat.gateway, chat.profile, conversation.answer)
         }
         // Hung up on the watch: nothing to tell. Otherwise ("stop" said, the call dropped, the watch gone quiet)
-        // it's told, in case it's still there.
-        if (!held.hungUp) end(if (held.lost) getString(Res.string.watch_call_lost) else error?.let(::briefError))
+        // it's told, in case it's still there. The call's last transcript pieces still unsaved are told too.
+        val unsaved = if (memory.recording?.saved == false) transcriptTailUnsaved() else null
+        val why = if (held.hungUp) null else if (held.lost) getString(Res.string.watch_call_lost) else error?.let(::briefError)
+        if (!held.hungUp || unsaved != null) end(listOfNotNull(why, unsaved).joinToString(" ").ifEmpty { null })
     }
 
     /** The watch's call as [LiveConversation] sees it: the model's events come from the watch, and go back to it. */
@@ -331,6 +357,8 @@ class WatchCalls(
         val caption: String?,
         val captionIsVoice: Boolean,
         val thinking: Boolean,
+        /** The turn waits on the person: the watch's silence runs though Hermes is "thinking". */
+        val waiting: Boolean,
         val working: String?,
         val error: String?,
         val chatId: String?,

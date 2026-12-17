@@ -570,6 +570,10 @@ fun ChatScreen(
     val attachmentPicker = key(conversationKey, target.nonce) {
         rememberAttachmentPicker(onPicked = viewModel::addAttachments, onError = viewModel::showAttachmentError)
     }
+    // Voice mode's camera: the photo goes with the next thing said, not just to the composer.
+    val voicePhotoPicker = key(conversationKey, target.nonce) {
+        rememberAttachmentPicker(onPicked = viewModel::addVoicePhotos, onError = viewModel::showAttachmentError)
+    }
     val microphone = rememberMicrophonePermission()
     val startVoiceChat = { ringback: Boolean ->
         microphone.withMicrophone(onDenied = { notice = voiceNeedsMic }) {
@@ -752,6 +756,8 @@ fun ChatScreen(
         attachmentError = attachmentError,
         comments = viewModel.comments.collectAsStateWithLifecycle().value,
         voiceChat = viewModel.voice.chat.collectAsStateWithLifecycle().value,
+        voiceCamera = voicePhotoPicker.takeIf { !isDesktop && connected }?.let { it::takePhoto },
+        voicePhotos = viewModel.voicePhotoCount.collectAsStateWithLifecycle().value,
         dictation = viewModel.voice.dictation.collectAsStateWithLifecycle().value,
         readAloud = viewModel.voice.reading.collectAsStateWithLifecycle().value,
         suggestions = viewModel.suggestions.collectAsStateWithLifecycle().value,
@@ -947,6 +953,10 @@ internal fun ChatView(
     /** Comments on parts of the chat, waiting for the next send. */
     comments: List<PendingComment> = emptyList(),
     voiceChat: VoiceChatState,
+    /** Voice mode's camera: a photo for the next thing said; null where there's none. */
+    voiceCamera: (() -> Unit)? = null,
+    /** Photos waiting for the next thing said in voice mode. */
+    voicePhotos: Int = 0,
     dictation: DictationState,
     /** The reply being read aloud, and why the last one couldn't be. */
     readAloud: ReadAloudState = ReadAloudState(),
@@ -1730,6 +1740,8 @@ internal fun ChatView(
                     actions.stopVoiceChat()
                 },
                 onSendNow = actions::sendVoiceNow,
+                onCamera = voiceCamera,
+                photos = voicePhotos,
             )
         }
         // Files dragged over the chat: it says where they go before they're let go, as a desktop app does.

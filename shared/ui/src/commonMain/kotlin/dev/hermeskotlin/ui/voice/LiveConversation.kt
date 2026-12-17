@@ -38,9 +38,19 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.mapNotNull
 import kotlin.concurrent.Volatile
+import dev.hermeskotlin.core.voice.ChatTurn
+import dev.hermeskotlin.core.voice.LiveTranscripts
+import dev.hermeskotlin.core.voice.withEarlierCalls
+import dev.hermeskotlin.wearlink.LiveSilence
+import dev.hermeskotlin.wearlink.liveSilenceSeconds
 import dev.hermeskotlin.ui.resources.*
+import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 
 /**
@@ -60,7 +70,36 @@ internal class LiveConversation(
     private val opener: String? = null,
     /** The session has answered or failed; finishing transport setup alone is not a result. */
     private val onConnectionResult: suspend () -> Unit = {},
+    /** Where this call's transcript is kept on the device (LiveTranscripts); null keeps nothing. */
+    private val recording: LiveTranscripts.Recording? = null,
+    /** The same account's and session's earlier calls, for this call's opening history. */
+    private val earlier: List<LiveTranscripts.EarlierCall> = emptyList(),
+    /**
+     * A new chat gets its stored session once the call has said something, without a prompt, so its transcript has a
+     * chat to go to even when nothing is handed to Hermes (a watch New chat). Off: only a handed-over request makes it.
+     */
+    private val startsChat: Boolean = false,
+    /** Photos taken during the call, sent with the next request handed to Hermes. */
+    private val photos: VoicePhotos = VoicePhotos.None,
+    /** The call hangs up after this many seconds of silence on both sides ([LiveSilence]); null never does. */
+    silenceSeconds: Int? = null,
+    /** A monotonic clock in milliseconds, for the silence. */
+    now: () -> Long = monotonicMillis(),
+    /**
+     * The call is through (the voice is up): an Android system call registered for it is made active here, and
+     * throwing ends the call ([Res.string.voice_error_system_activation]).
+     */
+    private val onReady: suspend () -> Unit = {},
 ) {
+    /** This call's silence, read when the call starts: a change in settings applies from the next one. */
+    private val silence = liveSilenceSeconds(silenceSeconds)?.let { LiveSilence(it, now) }
+    private val silenceLimit = liveSilenceSeconds(silenceSeconds) ?: 0
+    /** What's taken of the transcript couldn't be written yet; said once until it is. */
+    private var unsaved = false
+    /** What the gateway's answer said besides the SDP: the greeting, a credential fallback, the session to release. */
+    @Volatile var answer: LiveAnswer? = null
+        private set
+    private var closed = false
     private val transcript = ArrayList<LiveFragment>()
     private var eventSeq = 0
     private var delegation: Job? = null
@@ -100,41 +139,105 @@ internal class LiveConversation(
     /** Takes the gateway's [answer] to the offer: its events' dialect is kept for what's sent; the SDP is returned. */
     fun answered(answer: LiveAnswer): String {
         wire = answer.protocol
+        this.answer = answer
         return answer.sdp
     }
 
-    /** The chat so far, for the voice to open with. */
+    /** Frees the call; also when a system call's setup ends before [run] takes the audio over. Once. */
+    fun close() {
+        if (closed) return
+        closed = true
+        call.close()
+    }
+
+    /** The chat so far, for the voice to open with, with the session's earlier calls where they happened. */
     fun history(): List<LiveHistoryMessage> = liveHistory(
-        session.state.value.messages.mapNotNull { message ->
-            when (message) {
-                is ChatMessage.User -> LiveFragment.Speaker.User to message.text
-                is ChatMessage.Assistant -> LiveFragment.Speaker.Assistant to speakableText(message.text)
-                else -> null
-            }
-        },
+        withEarlierCalls(
+            session.state.value.messages.mapNotNull { message ->
+                when (message) {
+                    is ChatMessage.User -> ChatTurn(message.timestamp, LiveFragment.Speaker.User, message.text)
+                    is ChatMessage.Assistant -> ChatTurn(message.timestamp, LiveFragment.Speaker.Assistant, speakableText(message.text))
+                    else -> null
+                }
+            },
+            earlier,
+        ),
     )
+
+    /** Keeps a piece of the transcript; the first time one can't be written, the panel says so. */
+    private suspend fun keep(write: suspend (LiveTranscripts.Recording) -> Boolean) {
+        val r = recording ?: return
+        if (write(r)) {
+            unsaved = false
+        } else if (!unsaved) {
+            unsaved = true
+            val why = runCatching { getString(Res.string.live_calls_transcript_unsaved) }.getOrNull() ?: TRANSCRIPT_UNSAVED
+            state.update { it.copy(error = why) }
+        }
+    }
 
     /**
      * Runs the call until it ends: hung up, "stop" said, or dropped. [connect] opens it (it throws when it
      * can't). Returns what went wrong, or null for an ending the person chose.
      */
     suspend fun run(connect: suspend () -> Unit): String? = coroutineScope {
+        var starting: Job? = null
+        // Why a silence ends it, in words read now, so the hang-up itself never waits.
+        val silenceReason = silence?.let {
+            runCatching { getPluralString(Res.plurals.live_calls_ended_silence, silenceLimit, silenceLimit) }.getOrNull()
+                ?: "The live call ended after $silenceLimit seconds of silence."
+        }
         val ended = CompletableDeferred<String?>()
         val started = CompletableDeferred<Unit>()
         try {
             connect()
         } catch (e: CancellationException) {
-            call.close()
+            close()
             throw e
         } catch (e: Exception) {
-            call.close()
+            close()
             return@coroutineScope e.message ?: getString(Res.string.voice_error_live_start)
         }
         state.update { it.copy(phase = VoicePhase.Listening) }
+        // The call moved off a credential that couldn't take it: said once, as the call starts.
+        answer?.let { liveAuthFallbackText(it) }?.let { notice -> state.update { it.copy(error = notice) } }
+        // A system call registered for this one goes active once the voice is up; one Android refuses ends the call.
+        val activation = Mutex()
+        var activated = false
+        suspend fun activateSystemCall(): Boolean = activation.withLock {
+            if (ended.isCompleted) return@withLock false
+            if (activated) return@withLock true
+            try {
+                onReady()
+                activated = true
+                true
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                ended.complete(runCatching { getString(Res.string.live_calls_system_activation) }.getOrNull() ?: SYSTEM_ACTIVATION)
+                false
+            }
+        }
         val poll = launch {
             while (isActive) {
                 val speaking = call.speaking()
-                if (speaking) onConnectionResult()
+                if (speaking) {
+                    if (!activateSystemCall()) return@launch
+                    onConnectionResult()
+                }
+                val waitingOnYou = session.state.value.inputRequests.isNotEmpty()
+                // The voice playing or the person at the microphone; held while Hermes works or the link is down.
+                // Muted, or waiting for an answer, the silence runs. Once: the call hangs up as Hang up does, saying why.
+                if (silence?.sample(
+                        playing = speaking,
+                        micLevel = call.micLevel(),
+                        muted = state.value.muted,
+                        working = (delegationId != null || delegation?.isActive == true) && !waitingOnYou,
+                        linked = call.linked(),
+                    ) == true
+                ) {
+                    ended.complete(silenceReason)
+                }
                 state.update {
                     it.copy(
                         phase = when {
@@ -144,18 +247,44 @@ internal class LiveConversation(
                             else -> VoicePhase.Listening
                         },
                         level = if (it.muted || speaking) 0f else call.micLevel(),
+                        waitingOnYou = waitingOnYou,
                     )
                 }
                 delay(POLL_MS)
+            }
+        }
+        // The call's chat gets its stored session (a new chat, with its first request): its transcript goes there.
+        val sessionWatch = recording?.let { r ->
+            launch {
+                val id = session.state.mapNotNull { it.storedSessionId }.first()
+                keep { r.session(id) }
             }
         }
         val reader = launch {
             var utterance = StringBuilder()
             var settle: Job? = null
             for (raw in call.events) {
-                when (val event = parseLiveEvent(raw)) {
+                val parsed = parseLiveEvent(raw)
+                // Transcript that can't be read is kept as it came, never used as context.
+                if (parsed == null && "transcript" in raw) keep { it.raw(raw) }
+                when (val event = parsed) {
                     is LiveEvent.Transcript -> {
-                        if (event.fragment.speaker == LiveFragment.Speaker.Assistant) onConnectionResult()
+                        if (event.fragment.speaker == LiveFragment.Speaker.Assistant) {
+                            if (!activateSystemCall()) break
+                            onConnectionResult()
+                        }
+                        // Words heard or said are sound too; their absence alone is never taken as silence.
+                        if (event.fragment.text.isNotBlank()) silence?.activity()
+                        // Each piece the call sends, kept once, in order.
+                        keep { it.add(event.fragment) }
+                        // The person's first words in a new chat give it its session (once; never for silence,
+                        // noise or the voice speaking alone).
+                        if (startsChat && recording != null && starting == null && event.fragment.speaker == LiveFragment.Speaker.User &&
+                            event.fragment.text.any { it.isLetterOrDigit() } &&
+                            session.state.value.storedSessionId == null
+                        ) {
+                            starting = this@coroutineScope.launch { session.startStored() }
+                        }
                         transcript += event.fragment
                         if (transcript.size > MAX_FRAGMENTS) transcript.subList(0, transcript.size - KEPT_FRAGMENTS).clear()
                         caption(event.fragment)
@@ -232,7 +361,10 @@ internal class LiveConversation(
                         break
                     }
                     LiveEvent.Started -> {
+                        if (!activateSystemCall()) break
                         onConnectionResult()
+                        // The session is ready: the silence counts from here, not while dialling.
+                        silence?.start()
                         started.complete(Unit)
                     }
                     null -> Unit
@@ -240,11 +372,13 @@ internal class LiveConversation(
             }
             ended.complete(getString(Res.string.voice_error_live_dropped))
         }
-        // A call the agent placed: the voice says why first, once it's up (it drops what comes earlier).
-        if (opener != null) {
+        // A call the agent placed: the voice says why first, once it's up (it drops what comes earlier). Any other call
+        // opens with the profile's greeting (`voice.greeting`), when it has one, in the voice's own words.
+        val greeting = answer?.greeting?.takeIf { it.isNotBlank() }
+        if (opener != null || greeting != null) {
             launch {
                 started.await()
-                speakAside(opener)
+                speakAside(opener ?: greeting!!)
             }
         }
         // A question or an approval Hermes stops on goes to the voice to ask, once each; not before the voice is up,
@@ -270,7 +404,21 @@ internal class LiveConversation(
             taking?.cancel()
             delegation?.cancel()
             send(LiveCommands.close())
-            call.close()
+            close()
+            // The call is gone (its microphone and media closed); a chat still being made for its words is given a
+            // moment to be made, and the words to go to it; never longer.
+            starting?.let { making ->
+                withContext(NonCancellable) {
+                    withTimeoutOrNull(START_WAIT_MS) {
+                        making.join()
+                        if (session.state.value.storedSessionId != null) sessionWatch?.join()
+                    }
+                }
+                making.cancel()
+            }
+            sessionWatch?.cancel()
+            // What's still waiting is written as the call goes, whatever ended it.
+            recording?.let { r -> withContext(NonCancellable) { runCatching { r.flush() } } }
         }
     }
 
@@ -313,7 +461,9 @@ internal class LiveConversation(
 
     /** Sends the request to Hermes and feeds the reply to the voice as it streams. */
     private suspend fun answer(id: String, prompt: String, context: String) {
-        val sent = session.stopAndSubmit(prompt, voiceLive = VoiceLiveTurn(context)).outcome
+        val shown = photos.take()
+        val sent = session.stopAndSubmit(prompt, shown, voiceLive = VoiceLiveTurn(context)).outcome
+        if (sent != SendOutcome.Sent) photos.restore(shown)
         if (sent != SendOutcome.Sent) {
             speak(id, getString(Res.string.voice_said_unreachable))
             state.update { it.copy(error = session.state.value.error ?: getString(Res.string.voice_error_send_to_hermes)) }
@@ -551,6 +701,11 @@ internal class LiveConversation(
     private fun nextId(prefix: String) = "${prefix}_${++eventSeq}"
 
     private companion object {
+        /** The words where the catalogue can't be read (host tests); the app says them in its language. */
+        const val TRANSCRIPT_UNSAVED = "This call's transcript couldn't be saved on this device yet; it's kept and tried again."
+        const val SYSTEM_ACTIVATION = "Android couldn't activate the call. Try again."
+        /** How long a call that ends waits for a chat still being made for its words. */
+        const val START_WAIT_MS = 5_000L
         const val POLL_MS = 100L
         const val UTTERANCE_SETTLE_MS = 1_500L
         const val TURN_START_MS = 15_000L

@@ -68,6 +68,9 @@ actual val platformModule: Module = module {
     }
     single { offlineDatabase(androidContext()) }
     single<Sealer> { KeystoreSealer(get()) }
+    // Live call transcripts, kept by verified account, gateway and session, in their own sealed database.
+    single { dev.hermeskotlin.core.voice.liveTranscriptDatabase(androidContext()) }
+    single { dev.hermeskotlin.core.voice.liveCallTranscripts(get(), get(), get()) }
     single<BackupCipher> { AesGcmBackupCipher() }
     single {
         val context = androidContext()

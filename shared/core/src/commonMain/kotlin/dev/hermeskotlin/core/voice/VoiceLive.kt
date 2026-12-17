@@ -302,6 +302,9 @@ fun delegationPrompt(fragments: List<LiveFragment>): DelegationPrompt {
  * One call per instance.
  */
 interface LiveCall {
+    /** Called before [connect] when an Android system call (Telecom) owns the audio route, not the call itself. */
+    fun useSystemAudioRouting() = Unit
+
     /**
      * Opens the microphone, makes a WebRTC offer and hands it to [answer], which returns the vendor's answer.
      * Returns once the answer is applied; the call is then connecting.
@@ -319,6 +322,12 @@ interface LiveCall {
 
     /** The microphone level, 0..1; polled. */
     fun micLevel(): Float
+
+    /**
+     * The call's media link is up: false while WebRTC reports it disconnected (a network stall it may recover from), so
+     * the stall isn't taken for silence. Failed or closed, the call ends anyway. Polled.
+     */
+    fun linked(): Boolean = true
 
     fun setMuted(muted: Boolean)
 

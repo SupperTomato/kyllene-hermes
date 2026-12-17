@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): notices, settings. -->
+    <string name="live_calls_transcript_unsaved">La transcription de cet appel n’a pas encore pu être enregistrée sur cet appareil ; elle est conservée et réessayée.</string>
+    <string name="live_calls_transcript_unreadable">Une partie d’une transcription d’appel en direct antérieure de ce chat n’a pas pu être lue. Elle est conservée telle quelle sur cet appareil.</string>
+    <string name="live_calls_transcript_tail_unsaved">La fin de la transcription de cet appel n’a pas pu être enregistrée sur cet appareil.</string>
+    <string name="live_calls_system_activation">Android n’a pas pu activer l’appel. Réessayez.</string>
+    <string name="live_calls_system_pickup_timeout">L’appel a expiré pendant la connexion. Réessayez.</string>
+    <string name="live_calls_muted_by_android">Coupé par Android</string>
+    <string name="live_calls_muted_in_app">Coupé dans l’app</string>
+    <string name="live_calls_auth_fallback_quota">Votre quota vocal %2$s est épuisé : cet appel %1$s utilise votre clé API %3$s (facturé à la minute).</string>
+    <string name="live_calls_auth_fallback_refused">Votre forfait %2$s a refusé %1$s : cet appel utilise votre clé API %3$s (facturé à la minute).</string>
+    <string name="live_calls_auth_fallback_to_nous_from_key">Votre clé API %2$s n’a pas pu prendre cet appel %1$s : il utilise vos crédits Nous (facturé à la seconde).</string>
+    <string name="live_calls_auth_fallback_to_nous_from_plan">Votre forfait %2$s n’a pas pu prendre cet appel %1$s : il utilise vos crédits Nous (facturé à la seconde).</string>
+    <string name="live_calls_settings_silence">Silence en appel direct</string>
+    <string name="live_calls_settings_silence_detail">Raccroche un appel direct sur cet appareil après ce silence des deux côtés. La parole et la voix qui joue le remettent à zéro ; il attend pendant que Hermes travaille. S’applique aux nouveaux appels.</string>
+    <string name="live_calls_settings_watch_silence">Silence en appel direct sur la montre</string>
+    <string name="live_calls_settings_watch_silence_detail">Pareil pour les appels directs sur la montre, qui les termine elle-même. Envoyé avec chaque appel.</string>
+    <string name="live_calls_settings_silence_off">Non</string>
+    <string name="live_calls_settings_silence_seconds">%1$d s</string>
+    <string name="live_calls_settings_memory">Mémoire des appels directs</string>
+    <string name="live_calls_settings_memory_detail">Conserve les transcriptions des appels directs, chiffrées, sur cet appareil et ouvre avec elles le prochain appel direct du même chat, pour que la voix se souvienne des appels précédents.</string>
+    <string name="live_calls_settings_controls">Commandes d’appel Android</string>
+    <string name="live_calls_settings_controls_detail">Les appels directs apparaissent comme des appels Android : les boutons d’un casque Bluetooth, Wear OS et Android Auto peuvent y répondre, les couper et les terminer.</string>
+    <string name="live_calls_settings_last_call">Dernier appel de l’agent</string>
+    <plurals name="live_calls_ended_silence">
+        <item quantity="one">L’appel direct s’est terminé après %1$d seconde de silence.</item>
+        <item quantity="other">L’appel direct s’est terminé après %1$d secondes de silence.</item>
+    </plurals>
+    <string name="live_calls_voice_camera">Prendre une photo pour ce que vous direz ensuite</string>
+    <plurals name="live_calls_voice_photos_waiting">
+        <item quantity="one">%1$d photo accompagnera ce que vous direz ensuite</item>
+        <item quantity="other">%1$d photos accompagneront ce que vous direz ensuite</item>
+    </plurals>
+</resources>

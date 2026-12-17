@@ -80,6 +80,7 @@ import dev.hermeskotlin.core.voice.DeviceDictation
 import dev.hermeskotlin.core.voice.DeviceLock
 import dev.hermeskotlin.core.voice.dictationLanguageFor
 import dev.hermeskotlin.ui.voice.VoiceController
+import dev.hermeskotlin.ui.voice.liveCallExtras
 import kotlinx.coroutines.CoroutineStart
 import dev.hermeskotlin.ui.voice.VoicePhase
 import kotlinx.coroutines.CoroutineScope
@@ -105,6 +106,8 @@ import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.getAndUpdate
+import dev.hermeskotlin.ui.voice.VoicePhotos
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -279,6 +282,8 @@ class ChatViewModel(
     private val mediaSources: MediaSources? = null,
     /** The gateway's prompt history, for the composer's suggestions when Settings turns them on; none without it. */
     private val promptHistory: dev.hermeskotlin.core.admin.PromptHistoryApi? = null,
+    /** Live call transcripts kept on the device; none where the platform keeps none. */
+    liveTranscripts: dev.hermeskotlin.core.voice.LiveTranscripts? = null,
 ) : ViewModel(), ChatActions {
 
     /** Dictation, voice chat and Read aloud for the open chat. */
@@ -289,6 +294,7 @@ class ChatViewModel(
         liveCalls = liveCalls,
         readAloudVoices = readAloudVoices ?: InMemoryReadAloudVoices(),
         readAloudKeepAlive = readAloudKeepAlive,
+        liveTranscripts = liveTranscripts,
     )
 
     /** The profile's pet and its gallery. */
@@ -877,8 +883,11 @@ class ChatViewModel(
     fun startVoiceChat(ringback: Boolean = false) {
         val chat = session.value ?: return
         val target = target ?: return
-        val pause = (settings.settings.value ?: AppSettings()).voicePause
-        voice.startChat(chat, target.gateway.gatewayUrl, target.profile, pause.millis, ringback = ringback)
+        val now = settings.settings.value ?: AppSettings()
+        voice.startChat(
+            chat, target.gateway.gatewayUrl, target.profile, now.voicePause.millis, ringback = ringback,
+            extras = now.liveCallExtras(callName = target.bot?.label),
+        )
     }
 
     /** Starts dictating into the composer, or finishes the dictation in progress. */
@@ -1119,6 +1128,40 @@ class ChatViewModel(
         _attachments.update { it + fitting.take(room.coerceAtLeast(0)) }
     }
 
+    /** Photos taken with voice mode's camera: in the tray, and sent with the next thing said (VoicePhotos). */
+    private val voicePhotoIds = MutableStateFlow<Set<String>>(emptySet())
+
+    /** How many photos wait for the next thing said in voice mode. */
+    val voicePhotoCount: StateFlow<Int> = voicePhotoIds.map { it.size }.stateIn(viewModelScope, SharingStarted.Eagerly, 0)
+
+    /** A photo taken in voice mode: in the tray, and taken along by the next thing said. */
+    fun addVoicePhotos(picked: List<OutgoingAttachment>) {
+        val before = _attachments.value.map { it.id }.toSet()
+        addAttachments(picked)
+        val added = _attachments.value.map { it.id }.filter { it !in before && picked.any { p -> p.id == it } }
+        voicePhotoIds.update { it + added }
+    }
+
+    private val voicePhotos = object : VoicePhotos {
+        override fun take(): List<OutgoingAttachment> {
+            val ids = voicePhotoIds.getAndUpdate { emptySet() }
+            if (ids.isEmpty()) return emptyList()
+            val taken = _attachments.value.filter { it.id in ids }
+            _attachments.update { tray -> tray.filterNot { it.id in ids } }
+            return taken
+        }
+
+        override fun restore(photos: List<OutgoingAttachment>) {
+            if (photos.isEmpty()) return
+            _attachments.update { tray -> photos.filterNot { p -> tray.any { it.id == p.id } } + tray }
+            voicePhotoIds.update { it + photos.map { p -> p.id } }
+        }
+    }
+
+    init {
+        voice.voicePhotos = voicePhotos
+    }
+
     /** An accepted paste belongs to the draft even while a sheet covers its composer. */
     internal fun pasteImages(owner: ChatTarget, read: suspend () -> Pair<List<OutgoingAttachment>, String?>) {
         if (target?.sameChatAs(owner) != true || _editing.value != null) return
@@ -1152,7 +1195,10 @@ class ChatViewModel(
         previousReads?.cancel()
     }
 
-    override fun removeAttachment(id: String) = _attachments.update { tray -> tray.filterNot { it.id == id } }
+    override fun removeAttachment(id: String) {
+        _attachments.update { tray -> tray.filterNot { it.id == id } }
+        voicePhotoIds.update { it - id }
+    }
 
     override fun addComment(source: CommentSource, anchor: SelectionAnchor): Long {
         val comment = newComment(++lastCommentId, source, anchor)

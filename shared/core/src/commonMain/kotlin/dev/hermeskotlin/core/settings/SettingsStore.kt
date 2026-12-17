@@ -326,6 +326,25 @@ data class AppSettings(
     /** Phone: the keyboard goes down once a prompt is sent, so the reply has the screen. */
     @PhoneOnly
     val hideKeyboardAfterSend: Boolean = false,
+    /**
+     * A live call on this device hangs up after this many seconds of silence on both sides (1–60; 0 never). Read when a
+     * call starts; Hermes working holds it. Not a limit on how long a call lasts.
+     */
+    val liveCallSilenceSeconds: Int = 0,
+    /** The same for a live call held by the watch: set here, sent with each call, which the watch ends. */
+    @PhoneOnly
+    val watchLiveSilenceSeconds: Int = 0,
+    /**
+     * Live call transcripts are kept on this device (sealed, by verified account, gateway and chat), and the next live
+     * call in the same chat opens with them, so the voice remembers earlier calls.
+     */
+    val liveCallMemory: Boolean = true,
+    /**
+     * Android: a live call is registered as a self-managed system call, so Bluetooth headset buttons, Wear OS and
+     * Android Auto can answer, mute and end it.
+     */
+    @PhoneOnly
+    val liveCallControls: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

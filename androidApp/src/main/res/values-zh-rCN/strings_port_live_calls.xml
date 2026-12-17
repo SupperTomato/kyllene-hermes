@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): answering from the lock screen. -->
+    <string name="live_calls_unlock_failed">无法为通话解锁手机。点按“接听”重试。</string>
+    <string name="live_calls_unlock_failed_call">无法为通话解锁手机。问题在聊天中。</string>
+</resources>

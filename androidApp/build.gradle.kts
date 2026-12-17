@@ -171,6 +171,8 @@ dependencies {
     implementation(projects.shared.ui)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
+    // Live calls as self-managed Android calls: headset buttons, Wear OS and Android Auto (TelecomLiveCalls).
+    implementation(libs.androidx.core.telecom)
     // Links in replies open in a Custom Tab; App lock asks through BiometricPrompt (needs a FragmentActivity).
     implementation(libs.androidx.browser)
     implementation(libs.androidx.biometric)
@@ -180,6 +182,8 @@ dependencies {
     // The Wear OS companion's link to Kyllene's Wear OS app (wearApp), kept out of the `foss` flavor for F-Droid.
     "fullImplementation"(libs.play.services.wearable)
     "fullImplementation"(libs.kotlinx.coroutines.play.services)
+    // Android Auto lists the app as a calling app, so its live calls show in the car (AutoCallService).
+    "fullImplementation"(libs.androidx.car.app)
     // The Pebble companion's link to Kyllene's Pebble watchapp (pebbleApp), through the Pebble phone app.
     implementation(libs.pebblekit2.client)
     debugImplementation(libs.compose.ui.tooling)

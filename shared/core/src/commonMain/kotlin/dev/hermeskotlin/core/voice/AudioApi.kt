@@ -1,5 +1,6 @@
 package dev.hermeskotlin.core.voice
 
+import dev.hermeskotlin.core.auth.SignInGate
 import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.network.apiCall
@@ -12,8 +13,11 @@ import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import io.ktor.http.isSuccess
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
@@ -52,22 +56,48 @@ data class VoiceLiveStatus(
     val reason: String? = null,
     val model: String? = null,
     val voice: String? = null,
+    /** What the profile's config says (`auto` stays `auto`; [mode] is it resolved). Absent on older gateways. */
+    val selected: String? = null,
+    /** `voice.greeting` is on: the voice says a short line once the call connects. */
+    val greeting: Boolean = false,
 ) {
-    /** GPT-Live is picked and can start. */
+    /** GPT-Live is picked (or `auto` resolved to it) and can start. */
     val live: Boolean get() = mode == "gpt-live" && available
 }
 
 @Serializable
-private data class LiveSessionRequest(val sdp: String, val history: List<LiveHistoryMessage>)
+private data class LiveSessionRequest(val sdp: String, val history: List<LiveHistoryMessage>, val engine: String = "gpt-live")
 
 @Serializable
 private data class LiveTransport(val sdp: String = "")
 
 @Serializable
-private data class LiveSessionResponse(val transport: LiveTransport? = null, val protocol: String? = null)
+private data class LiveSessionResponse(
+    val transport: LiveTransport? = null,
+    val protocol: String? = null,
+    val engine: String? = null,
+    @SerialName("release_id") val releaseId: String? = null,
+    val greeting: String? = null,
+    @SerialName("auth_fallback") val authFallback: JsonElement? = null,
+)
 
-/** GPT-Live's answer to this device's offer: the SDP, and the dialect the call's events speak. */
-data class LiveAnswer(val sdp: String, val protocol: LiveWireProtocol = LiveWireProtocol.Live)
+@Serializable
+private data class LiveReleaseRequest(val engine: String, @SerialName("release_id") val releaseId: String)
+
+/**
+ * GPT-Live's answer to this device's offer: the SDP, and the dialect the call's events speak. [releaseId]: the session
+ * the gateway opened on the user's behalf (GPT-Live on Nous credits), to end at hang-up ([AudioApi.releaseVoiceLive]).
+ * [greeting]: `voice.greeting`'s line, for the voice to say once the call connects ("" when it's off). [authFallback]:
+ * the call moved off a credential that couldn't take it.
+ */
+data class LiveAnswer(
+    val sdp: String,
+    val protocol: LiveWireProtocol = LiveWireProtocol.Live,
+    val engine: String = "gpt-live",
+    val releaseId: String? = null,
+    val greeting: String = "",
+    val authFallback: LiveAuthFallback? = null,
+)
 
 /**
  * The gateway's voice relay, the endpoints Desktop's voice chat uses: speech-to-text and
@@ -112,18 +142,75 @@ class AudioApi(private val client: HttpClient) {
      * Trades this device's WebRTC offer for GPT-Live's answer. The gateway makes the call with the OpenAI key,
      * which never reaches the phone, and opens the call with [history], the chat so far. A blank SDP: no answer
      * came. The protocol is what the gateway named (`protocol`), the Live API's when it named none.
+     *
+     * [authority]: the sign-in ([SignInGate]) the history's earlier calls were read for. The request then goes only while
+     * nobody can sign in or out, and only if nobody has since; after a sign-in or sign-out it isn't sent at all
+     * ([ApiResult.SessionExpired]).
      */
-    suspend fun startVoiceLive(url: GatewayUrl, offerSdp: String, history: List<LiveHistoryMessage>, profile: String?): ApiResult<LiveAnswer> = apiCall {
-        client.post(url.resolve("api/audio/voice-live/session")) {
+    suspend fun startVoiceLive(
+        url: GatewayUrl,
+        offerSdp: String,
+        history: List<LiveHistoryMessage>,
+        profile: String?,
+        authority: Long? = null,
+    ): ApiResult<LiveAnswer> {
+        if (authority == null) return postVoiceLive(url, offerSdp, history, profile)
+        // Earlier calls in [history] were read for one sign-in: sent only while that one still holds.
+        return SignInGate.holding { epoch -> if (epoch != authority) ApiResult.SessionExpired else postVoiceLive(url, offerSdp, history, profile) }
+    }
+
+    private suspend fun postVoiceLive(url: GatewayUrl, offerSdp: String, history: List<LiveHistoryMessage>, profile: String?): ApiResult<LiveAnswer> {
+        var rejected: String? = null
+        return apiCall {
+            client.post(url.resolve("api/audio/voice-live/session")) {
+                profile?.let { parameter("profile", it) }
+                contentType(ContentType.Application.Json)
+                setBody(LiveSessionRequest(offerSdp, history))
+                waitUpTo(LIVE_SESSION_MS)
+            }.also { response ->
+                // A refused key comes back structured (`{kind: api_key_rejected, message, key}`), which the usual
+                // error reading can't take: read here, while the body is at hand (Ktor keeps it for a second read).
+                if (!response.status.isSuccess()) rejected = liveKeyRejection(runCatching { response.bodyAsText() }.getOrNull())
+            }
+        }.map { response ->
+            val body = response.body<LiveSessionResponse>()
+            LiveAnswer(
+                body.transport?.sdp.orEmpty(),
+                LiveWireProtocol.parse(body.protocol),
+                engine = body.engine?.takeIf { it.isNotBlank() } ?: "gpt-live",
+                releaseId = body.releaseId?.takeIf { it.isNotBlank() },
+                greeting = body.greeting?.trim().orEmpty(),
+                authFallback = parseLiveAuthFallback(body.authFallback),
+            )
+        }.withKeyRejection(rejected)
+    }
+
+    /**
+     * Ends the session [releaseId] names on [engine] at hang-up (`POST /api/audio/voice-live/release`), so a call
+     * billed on Nous credits stops being billed. Best effort: the gateway answers `unknown` for nothing to release.
+     */
+    suspend fun releaseVoiceLive(url: GatewayUrl, engine: String, releaseId: String, profile: String?): ApiResult<Unit> = apiCall {
+        client.post(url.resolve("api/audio/voice-live/release")) {
             profile?.let { parameter("profile", it) }
             contentType(ContentType.Application.Json)
-            setBody(LiveSessionRequest(offerSdp, history))
-            waitUpTo(LIVE_SESSION_MS)
+            setBody(LiveReleaseRequest(engine, releaseId))
+            waitUpTo(LEASE_MS)
         }
-    }.map { response ->
-        val body = response.body<LiveSessionResponse>()
-        LiveAnswer(body.transport?.sdp.orEmpty(), LiveWireProtocol.parse(body.protocol))
-    }
+    }.map { }
+
+    /**
+     * Tells the gateway voice input is opening, so it loads a local speech-to-text model before the first
+     * transcription rather than inside its timeout (`POST /api/audio/stt-lease`). Releasing is a no-op there: the
+     * model is shared and unloads on its own idle timer. A warm-up failure still answers 200.
+     */
+    suspend fun sttLease(url: GatewayUrl, profile: String?): ApiResult<Unit> = apiCall {
+        client.post(url.resolve("api/audio/stt-lease")) {
+            profile?.let { parameter("profile", it) }
+            contentType(ContentType.Application.Json)
+            setBody(LeaseRequest(STT_LEASE, true))
+            waitUpTo(LEASE_MS)
+        }
+    }.map { }
 
     /**
      * Tells the gateway a voice surface is active, so it warms the speech engine before the first
@@ -173,5 +260,12 @@ class AudioApi(private val client: HttpClient) {
         const val LEASE_MS = 180_000L
         const val LIVE_SESSION_MS = 45_000L
         const val LEASE = "android:conversation"
+        const val STT_LEASE = "android:voice-input"
     }
+}
+
+/** A failed result carries the gateway's sentence about a refused key instead of the bare status. */
+private fun <T> ApiResult<T>.withKeyRejection(sentence: String?): ApiResult<T> = when {
+    sentence == null || this is ApiResult.Success -> this
+    else -> ApiResult.Failed((this as? ApiResult.Failed)?.status ?: 502, sentence)
 }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): notices, settings. -->
+    <string name="live_calls_transcript_unsaved">This call’s transcript couldn’t be saved on this device yet; it’s kept and tried again.</string>
+    <string name="live_calls_transcript_unreadable">Some earlier live call transcript in this chat couldn’t be read. It’s kept on this device as it was.</string>
+    <string name="live_calls_transcript_tail_unsaved">The end of this call’s transcript couldn’t be saved on this device.</string>
+    <string name="live_calls_system_activation">Android couldn’t activate the call. Try again.</string>
+    <string name="live_calls_system_pickup_timeout">The call timed out while connecting. Try again.</string>
+    <string name="live_calls_muted_by_android">Muted by Android</string>
+    <string name="live_calls_muted_in_app">Muted in the app</string>
+    <string name="live_calls_auth_fallback_quota">Your %2$s voice allowance is used up, so this %1$s call runs on your %3$s API key (billed per minute).</string>
+    <string name="live_calls_auth_fallback_refused">Your %2$s plan refused %1$s, so this call runs on your %3$s API key (billed per minute).</string>
+    <string name="live_calls_auth_fallback_to_nous_from_key">Your %2$s API key couldn’t take this %1$s call, so it runs on your Nous credits (billed per second).</string>
+    <string name="live_calls_auth_fallback_to_nous_from_plan">Your %2$s plan couldn’t take this %1$s call, so it runs on your Nous credits (billed per second).</string>
+    <string name="live_calls_settings_silence">Live call silence</string>
+    <string name="live_calls_settings_silence_detail">Hangs up a live call on this device after this much silence on both sides. Speech and the voice playing reset it; Hermes working holds it. Applies to new calls.</string>
+    <string name="live_calls_settings_watch_silence">Watch live call silence</string>
+    <string name="live_calls_settings_watch_silence_detail">The same for live calls on the watch, which ends them itself. Sent with each call.</string>
+    <string name="live_calls_settings_silence_off">Off</string>
+    <string name="live_calls_settings_silence_seconds">%1$d s</string>
+    <string name="live_calls_settings_memory">Live call memory</string>
+    <string name="live_calls_settings_memory_detail">Keeps live call transcripts on this device, encrypted, and opens the next live call in the same chat with them, so the voice remembers earlier calls.</string>
+    <string name="live_calls_settings_controls">Android call controls</string>
+    <string name="live_calls_settings_controls_detail">Live calls show up as Android calls: Bluetooth headset buttons, Wear OS and Android Auto can answer, mute and end them.</string>
+    <string name="live_calls_settings_last_call">Last agent call</string>
+    <plurals name="live_calls_ended_silence">
+        <item quantity="one">The live call ended after %1$d second of silence.</item>
+        <item quantity="other">The live call ended after %1$d seconds of silence.</item>
+    </plurals>
+    <string name="live_calls_voice_camera">Take a photo for what you say next</string>
+    <plurals name="live_calls_voice_photos_waiting">
+        <item quantity="one">%1$d photo goes with what you say next</item>
+        <item quantity="other">%1$d photos go with what you say next</item>
+    </plurals>
+</resources>

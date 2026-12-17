@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): answering from the lock screen. -->
+    <string name="live_calls_unlock_failed">A telefont nem sikerült feloldani a híváshoz. Koppints a Fogadásra az újrapróbáláshoz.</string>
+    <string name="live_calls_unlock_failed_call">A telefont nem sikerült feloldani a híváshoz. A kérdés a csevegésben van.</string>
+</resources>

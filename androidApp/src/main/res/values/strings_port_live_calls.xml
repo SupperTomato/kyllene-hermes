@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): answering from the lock screen. -->
+    <string name="live_calls_unlock_failed">The phone couldn’t be unlocked for the call. Tap Answer to try again.</string>
+    <string name="live_calls_unlock_failed_call">The phone couldn’t be unlocked for the call. The question is in the chat.</string>
+</resources>

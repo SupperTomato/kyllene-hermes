@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): a call ended on silence; %1$d: the setting, in seconds. -->
+    <plurals name="live_calls_wear_ended_silence">
+        <item quantity="one">Chamada encerrada após %1$d segundo de silêncio.</item>
+        <item quantity="other">Chamada encerrada após %1$d segundos de silêncio.</item>
+    </plurals>
+</resources>

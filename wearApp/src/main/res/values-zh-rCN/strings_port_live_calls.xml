@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): a call ended on silence; %1$d: the setting, in seconds. -->
+    <plurals name="live_calls_wear_ended_silence">
+        <item quantity="other">静默 %1$d 秒后通话已结束。</item>
+    </plurals>
+</resources>
