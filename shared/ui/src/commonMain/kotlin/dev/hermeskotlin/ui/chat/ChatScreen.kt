@@ -775,6 +775,7 @@ fun ChatScreen(
         onOpenOtherChat = onOpenOtherChat,
         onDismissOtherChat = onDismissOtherChat,
         onNextChat = onNextChat?.let { next -> { if (!next()) notice = nothingWaiting } },
+        onOpenUsage = { usageOpen = true },
         focusComposer = focusComposer,
         findRequest = findRequest,
         onFindTaken = onFindTaken,
@@ -959,6 +960,8 @@ internal fun ChatView(
     onOpenOtherChat: (OtherChatEvent) -> Unit = {},
     onDismissOtherChat: (OtherChatEvent) -> Unit = {},
     onNextChat: (() -> Unit)? = null,
+    /** Opens the usage sheet, from the context bar. */
+    onOpenUsage: () -> Unit = {},
     /** Goes up each time the composer should take the keyboard (a chat opened to type in). */
     focusComposer: Int = 0,
     /** Opens Find in chat from outside the chat (its options menu, a chat-list search). */
@@ -1166,6 +1169,7 @@ internal fun ChatView(
                 sessionsBadge = sessionsBadge,
                 onNextChat = onNextChat,
             )
+            ChatContextBar(state, onOpenUsage)
             // The composer floats over the conversation, which scrolls on beneath it; its height pads the list.
             var dockHeight by remember { mutableIntStateOf(0) }
             val dockInset = with(LocalDensity.current) { dockHeight.toDp() }

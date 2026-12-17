@@ -273,6 +273,8 @@ data class AppSettings(
     val dockedSidebarOpen: Boolean = true,
     /** Scheduled routine runs show in chat transcripts; off hides them (display only: routines still run). */
     val showRoutines: Boolean = true,
+    /** A thin strip above the chat: its context window, the model and what the agent is doing. */
+    val showContextBar: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

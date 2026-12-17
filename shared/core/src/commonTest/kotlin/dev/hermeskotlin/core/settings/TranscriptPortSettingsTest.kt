@@ -21,6 +21,7 @@ class TranscriptPortSettingsTest {
         val loaded = SettingsStore(disk, backgroundScope).settings.filterNotNull().first()
         assertEquals(ThemeMode.Dark, loaded.theme)
         assertTrue(loaded.showRoutines)
+        assertTrue(loaded.showContextBar)
     }
 
     @Test
