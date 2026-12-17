@@ -43,4 +43,7 @@
     <string name="port_voice_progress_read_later">还在阅读，正在提取要点。</string>
     <string name="port_voice_progress_search">还在查资料，正在浏览来源。</string>
     <string name="port_voice_progress_search_later">还在查资料，正在比较找到的内容。</string>
+    <string name="port_voice_call_tokens">输入 %1$s · 输出 %2$s</string>
+    <string name="port_voice_call_speed">%1$d tok/s</string>
+    <string name="port_voice_call_context">上下文 %1$s</string>
 </resources>

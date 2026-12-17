@@ -351,6 +351,7 @@ import dev.hermeskotlin.ui.voice.VoiceScreen
 import dev.hermeskotlin.ui.voice.briefError
 import dev.hermeskotlin.ui.voice.voiceKeepsScreenOn
 import dev.hermeskotlin.ui.voice.VoiceButtonBinding
+import dev.hermeskotlin.ui.voice.UnfoldVoiceOnCallTap
 import dev.hermeskotlin.core.voice.readAloudText
 import dev.hermeskotlin.core.voice.speakableText
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -1061,6 +1062,8 @@ internal fun ChatView(
         val voiceOn = voiceChat.phase != VoicePhase.Off
         val voiceFull = voiceOn && !voiceFolded
         LaunchedEffect(voiceOn) { if (!voiceOn) voiceFolded = false }
+        // A tap on the voice chat's ongoing notification brings its screen back.
+        UnfoldVoiceOnCallTap(voiceOn) { voiceFolded = false }
         // A reply read aloud plays to its end with the phone put down, and stops if it leaves the chat
         // (regenerated, or a reload that keys it anew), so its Stop is never gone while it plays. Paused for a minute,
         // it may wait for good, so the screen goes dark as usual; a moment of other audio (a chime, a navigation

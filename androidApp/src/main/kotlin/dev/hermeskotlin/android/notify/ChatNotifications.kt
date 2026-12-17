@@ -28,6 +28,8 @@ import androidx.core.net.toUri
 import dev.hermeskotlin.android.HeraldActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.chat.replyTextOrNull
+import dev.hermeskotlin.core.voice.VoiceCallNotice
+import dev.hermeskotlin.core.voice.voiceCallSubText
 import dev.hermeskotlin.core.chat.ApprovalChoice
 import dev.hermeskotlin.core.chat.InputRequest
 import dev.hermeskotlin.core.chat.choicesAway
@@ -347,17 +349,35 @@ class ChatNotifications(
         .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
         .build()
 
-    /** The ongoing notification of a voice chat kept up like a call ([VoiceCallService]): back to it, or [end] it. */
-    fun voiceCall(end: PendingIntent): Notification = base(CHANNEL_VOICE)
-        .setContentTitle(str(R.string.notification_voice_title))
-        .setContentText(str(R.string.notification_voice_text))
-        .setCategory(NotificationCompat.CATEGORY_CALL)
-        .setOngoing(true)
-        .setAutoCancel(false)
-        .setSilent(true)
-        .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-        .addAction(0, str(R.string.notification_voice_end), end)
-        .build()
+    /**
+     * The ongoing notification of a voice chat kept up like a call ([VoiceCallService]): back to it, or [end] it. With
+     * a [notice], it says how the chat is going (its state, the turn's tokens and pace, how full the context is), runs a
+     * clock from the chat's start like a call's, offers Mute or Unmute ([mute]), and a tap ([open]) brings the voice
+     * screen back.
+     */
+    fun voiceCall(end: PendingIntent, notice: VoiceCallNotice? = null, mute: PendingIntent? = null, open: PendingIntent? = null): Notification {
+        val builder = base(CHANNEL_VOICE)
+            .setContentTitle(str(R.string.notification_voice_title))
+            .setContentText(notice?.line ?: str(R.string.notification_voice_text))
+            .setCategory(NotificationCompat.CATEGORY_CALL)
+            .setOngoing(true)
+            .setAutoCancel(false)
+            .setSilent(true)
+            .setOnlyAlertOnce(true)
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+        if (open != null) builder.setContentIntent(open)
+        if (notice != null) {
+            voiceCallSubText(notice)?.let(builder::setSubText)
+            if (notice.startedAt > 0) builder.setWhen(notice.startedAt).setShowWhen(true).setUsesChronometer(true)
+            if (mute != null && notice.canMute) builder.addAction(0, notice.muteAction, mute)
+        }
+        return builder.addAction(0, str(R.string.notification_voice_end), end).build()
+    }
+
+    /** Replaces the voice chat's ongoing notification ([voiceCall]) while its service is up. */
+    fun updateVoiceCall(notification: Notification) {
+        post(null, VOICE_ID, notification)
+    }
 
     /**
      * The ongoing notification of a reply read aloud kept up like music ([ReadAloudService]): a media notification of

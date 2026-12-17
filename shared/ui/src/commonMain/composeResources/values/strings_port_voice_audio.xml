@@ -44,4 +44,7 @@
     <string name="port_voice_progress_read_later">Still reading, pulling out what matters.</string>
     <string name="port_voice_progress_search">Still researching, looking through sources now.</string>
     <string name="port_voice_progress_search_later">Still researching, comparing what I found.</string>
+    <string name="port_voice_call_tokens">%1$s in · %2$s out</string>
+    <string name="port_voice_call_speed">%1$d tok/s</string>
+    <string name="port_voice_call_context">%1$s context</string>
 </resources>

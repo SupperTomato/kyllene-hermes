@@ -43,4 +43,7 @@
     <string name="port_voice_progress_read_later">Lese noch, ziehe das Wichtige heraus.</string>
     <string name="port_voice_progress_search">Recherchiere noch, gehe gerade Quellen durch.</string>
     <string name="port_voice_progress_search_later">Recherchiere noch, vergleiche, was ich gefunden habe.</string>
+    <string name="port_voice_call_tokens">%1$s rein · %2$s raus</string>
+    <string name="port_voice_call_speed">%1$d Tok./s</string>
+    <string name="port_voice_call_context">%1$s Kontext</string>
 </resources>

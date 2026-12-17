@@ -10,6 +10,8 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.view.KeyEvent
 import dev.hermeskotlin.android.voice.VoiceMediaSession
+import dev.hermeskotlin.android.notify.VoiceCallService
+import dev.hermeskotlin.ui.voice.VoiceCallTaps
 import dev.hermeskotlin.android.voice.voiceKeyEvent
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -158,6 +160,12 @@ class HeraldActivity : FragmentActivity() {
     /** A link, shortcut, notification or share, opened now or once App lock lets the user in. */
     private fun handleIntent(intent: Intent?) {
         intent ?: return
+        // The voice chat's ongoing notification: back to its screen.
+        if (intent.getBooleanExtra(VoiceCallService.EXTRA_OPEN_VOICE, false)) {
+            intent.removeExtra(VoiceCallService.EXTRA_OPEN_VOICE)
+            VoiceCallTaps.tap()
+            return
+        }
         // A call's Answer: it stops ringing at once, App lock or not; the chat it names opens below.
         intent.getStringExtra(ChatNotifications.EXTRA_ANSWERED_CALL)?.let {
             notifications.answered(it)

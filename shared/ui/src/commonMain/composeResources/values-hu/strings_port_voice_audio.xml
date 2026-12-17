@@ -43,4 +43,7 @@
     <string name="port_voice_progress_read_later">Még olvasok, kiszedem a lényeget.</string>
     <string name="port_voice_progress_search">Még kutatok, most a forrásokat nézem.</string>
     <string name="port_voice_progress_search_later">Még kutatok, összevetem, amit találtam.</string>
+    <string name="port_voice_call_tokens">%1$s be · %2$s ki</string>
+    <string name="port_voice_call_speed">%1$d tok/s</string>
+    <string name="port_voice_call_context">%1$s kontextus</string>
 </resources>

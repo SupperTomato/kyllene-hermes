@@ -79,6 +79,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.job
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
+import kotlin.time.Clock
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -357,6 +358,13 @@ class VoiceController(
                 if (away) stopChat()
             },
         ) == true
+        // The call's notification says how the chat is going, and its Mute and tap work it (VoiceCallNotice).
+        if (held && keepAlive != null) {
+            keepAlive.controls(onMute = { on -> if (_chat.value.muted != on) toggleMute() }, onOpen = { VoiceCallTaps.tap() })
+            val startedAt = Clock.System.now().toEpochMilliseconds()
+            val notices = scope.launch { showVoiceCallNotices(chat, session.state, keepAlive, startedAt) }
+            job.invokeOnCompletion { notices.cancel() }
+        }
         // After the hold, so a chat that can't start (its screen closing) still lets it go.
         job.invokeOnCompletion {
             VoiceChats.ended(job)
