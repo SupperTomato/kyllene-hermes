@@ -617,6 +617,10 @@ class VoiceController(
                 currentCoroutineContext().ensureActive()
                 if (incomingId != null) extras.onIncomingReady()
             },
+            // A dropped connection dials the same call again as a new session (LiveRedial.kt).
+            redial = gatewayLiveRedial(calls::create, audio, recorder, gateway, profile, setup.recording?.authority, appScope) { next ->
+                if (systemCall != null) next.useSystemAudioRouting() else _chat.update { it.copy(audioOutput = next.audioOutput) }
+            },
         )
         liveAppMuted = false
         liveSystemMuted = false

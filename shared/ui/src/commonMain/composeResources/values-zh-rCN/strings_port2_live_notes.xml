@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round 2 live-notes: a live call that reconnects after a drop, and Live notes. -->
+    <string name="port2_live_notes_call_reconnecting">连接已断开，正在重新连接通话…</string>
+</resources>

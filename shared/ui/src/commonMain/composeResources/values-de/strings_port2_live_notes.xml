@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round 2 live-notes: a live call that reconnects after a drop, and Live notes. -->
+    <string name="port2_live_notes_call_reconnecting">Verbindung verloren. Der Anruf wird neu verbunden …</string>
+</resources>

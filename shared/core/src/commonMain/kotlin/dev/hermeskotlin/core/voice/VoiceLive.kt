@@ -329,6 +329,12 @@ interface LiveCall {
      */
     fun linked(): Boolean = true
 
+    /**
+     * Its events ended because the connection was lost, not because the call was hung up here (earphones taken out end
+     * a call too): a lost one may be dialled again as a new session. A call that can't tell says lost.
+     */
+    fun dropped(): Boolean = true
+
     fun setMuted(muted: Boolean)
 
     val audioOutput: LiveAudioOutput? get() = null

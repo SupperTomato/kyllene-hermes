@@ -195,6 +195,9 @@ class AndroidLiveCall(context: Context) : LiveCall {
 
     override fun linked(): Boolean = linked
 
+    /** Closed here (a hang-up, earphones taken out) isn't lost; the link failing or the channel closing is. */
+    override fun dropped(): Boolean = !closed
+
     override fun setMuted(muted: Boolean) {
         this.muted = muted
         audioTrack?.setEnabled(!muted)
