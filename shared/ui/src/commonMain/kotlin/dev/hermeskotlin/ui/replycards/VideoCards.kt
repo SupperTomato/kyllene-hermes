@@ -63,7 +63,7 @@ internal expect fun ReplyVideoPlayer(page: String, name: String, modifier: Modif
 internal fun VideoCards(message: ChatMessage.Assistant, text: String) {
     val settings = LocalAppSettings.current
     if (message.streaming || !settings.replyCards.videoCards) return
-    val videos = remember(text) { ReplyVideoLinks.find(text) }
+    val videos = remember(text) { runCatching { ReplyVideoLinks.find(text) }.getOrDefault(emptyList()) }
     if (videos.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         videos.forEach { video -> key(video.url) { VideoCard(video, settings.showLinkPreviews) } }

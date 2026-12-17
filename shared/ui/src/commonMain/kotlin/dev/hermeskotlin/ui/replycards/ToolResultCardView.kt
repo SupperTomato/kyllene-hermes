@@ -48,7 +48,7 @@ import kotlin.io.encoding.Base64
 @Composable
 internal fun ToolResultCardView(tool: ToolActivity) {
     if (tool.running) return
-    val card = remember(tool.name, tool.output) { ToolResultCards.parse(tool.name, tool.output) } ?: return
+    val card = remember(tool.name, tool.output) { runCatching { ToolResultCards.parse(tool.name, tool.output) }.getOrNull() } ?: return
     val shape = RoundedCornerShape(Theme[radii][radiusSmall])
     Column(
         Modifier.fillMaxWidth().clip(shape).border(1.dp, Theme[colors][stroke], shape).padding(10.dp),

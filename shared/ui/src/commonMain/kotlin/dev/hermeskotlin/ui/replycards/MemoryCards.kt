@@ -54,7 +54,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun rememberMemoryLift(message: ChatMessage.User): MemoryRecall.Lifted? {
     val on = LocalAppSettings.current.replyCards.foldMemoryContext
-    return remember(message.text, on) { if (on) MemoryRecall.lift(message.text) else null }
+    return remember(message.text, on) { if (on) runCatching { MemoryRecall.lift(message.text) }.getOrNull() else null }
 }
 
 /** Under the user's bubble: the recalled memory, folded ("Recalled memory · 4"), and the pictures it said were attached. */
@@ -117,7 +117,7 @@ internal fun rememberReplyMemoryRecall(message: ChatMessage.Assistant): MemoryRe
             val at = all.indexOfFirst { it.key == message.key }
             if (at <= 0) return@let null
             val prompt = (at - 1 downTo 0).asSequence().map { all[it] }.firstOrNull { it is ChatMessage.User } as? ChatMessage.User ?: return@let null
-            MemoryRecall.lift(prompt.text)?.takeIf { it.memory != null }?.let { MemoryRecall.Note(it.memoryItems.takeIf { n -> n > 0 }, emptyList()) }
+            runCatching { MemoryRecall.lift(prompt.text) }.getOrNull()?.takeIf { it.memory != null }?.let { MemoryRecall.Note(it.memoryItems.takeIf { n -> n > 0 }, emptyList()) }
         }
     }
 }

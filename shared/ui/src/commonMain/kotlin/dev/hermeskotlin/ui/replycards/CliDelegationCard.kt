@@ -47,8 +47,8 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun CliDelegationCard(tool: ToolActivity) {
     if (!CliDelegation.isTerminalTool(tool.name)) return
-    val run = remember(tool.input) { CliDelegation.classify(tool.input) } ?: return
-    val outcome = remember(run.cli, tool.output) { if (tool.running) null else CliDelegation.outcome(run.cli, tool.output) }
+    val run = remember(tool.input) { runCatching { CliDelegation.classify(tool.input) }.getOrNull() } ?: return
+    val outcome = remember(run.cli, tool.output) { if (tool.running) null else runCatching { CliDelegation.outcome(run.cli, tool.output) }.getOrNull() }
     var open by rememberSaveable(tool.id) { mutableStateOf(false) }
     val shape = RoundedCornerShape(Theme[radii][radiusSmall])
     val name = stringResource(if (run.cli == CliDelegation.Cli.ClaudeCode) Res.string.rcards_cli_claude else Res.string.rcards_cli_codex)

@@ -60,7 +60,7 @@ internal fun ReplyChoicesRow(message: ChatMessage.Assistant, last: Boolean) {
     val tilesOn = settings.phoneTools3.actionTiles
     val hasTiles = remember(message.text, tilesOn) { tilesOn && PhoneActionTiles.find(message.text).tiles.isNotEmpty() }
     if (!replyChoicesShown(settings.replyCards.replyChoices, last, message.streaming, host, hasTiles)) return
-    val offer = remember(message.text) { ReplyChoices.parse(message.text) } ?: return
+    val offer = remember(message.text) { runCatching { ReplyChoices.parse(message.text) }.getOrNull() } ?: return
     var sent by rememberSaveable(message.key) { mutableStateOf(false) }
     if (sent) return
     val send = host?.send ?: return

@@ -53,7 +53,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun FilesChangedCard(message: ChatMessage.Assistant) {
     if (message.streaming || !LocalAppSettings.current.replyCards.filesChanged) return
-    val summary = remember(message.tools) { TurnFileChanges.summarize(message.tools) } ?: return
+    val summary = remember(message.tools) { runCatching { TurnFileChanges.summarize(message.tools) }.getOrNull() } ?: return
     var open by rememberSaveable(message.key) { mutableStateOf(false) }
     val openDetails = LocalOpenToolDetails.current
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])

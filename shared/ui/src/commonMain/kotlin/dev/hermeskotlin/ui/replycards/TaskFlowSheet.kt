@@ -90,7 +90,7 @@ internal fun TaskFlowSheet(message: ChatMessage.Assistant, onDismiss: () -> Unit
             (at - 1 downTo 0).asSequence().map { all[it] }.firstOrNull { it is ChatMessage.User } as? ChatMessage.User
         }
     }
-    val steps = remember(prompt, message, host?.questionOpen) { TaskFlow.steps(prompt, message, host?.questionOpen == true) }
+    val steps = remember(prompt, message, host?.questionOpen) { runCatching { TaskFlow.steps(prompt, message, host?.questionOpen == true) }.getOrDefault(emptyList()) }
     val current = TaskFlow.current(steps)
     var follow by remember { mutableStateOf(message.streaming) }
     val list = rememberLazyListState()

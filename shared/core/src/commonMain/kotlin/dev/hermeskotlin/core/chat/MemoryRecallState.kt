@@ -8,7 +8,7 @@ import dev.hermeskotlin.core.replycards.MemoryRecall
  * the status, and nothing goes to the gateway. `message.start` comes before the recall, so the reply is open by then.
  */
 internal fun ChatState.withMemoryRecall(text: String?): ChatState {
-    val note = MemoryRecall.note(text) ?: return this
+    val note = runCatching { MemoryRecall.note(text) }.getOrNull() ?: return this
     val index = messages.indexOfLast { it is ChatMessage.Assistant && it.streaming }
     if (index < 0) return this
     val reply = messages[index] as ChatMessage.Assistant
