@@ -11,6 +11,7 @@ import dev.hermeskotlin.core.gateway.SavedGateway
 import dev.hermeskotlin.core.rpc.RpcTimeoutException
 import dev.hermeskotlin.core.vault.LoginIdentifier
 import dev.hermeskotlin.core.vault.VaultApi
+import dev.hermeskotlin.core.vault.VaultSource
 import dev.hermeskotlin.core.vault.VaultLogin
 import dev.hermeskotlin.ui.resources.*
 import dev.hermeskotlin.ui.sessions.Said
@@ -68,6 +69,10 @@ data class VaultUiState(
     val removing: Set<String> = emptySet(),
     /** A failure over the list: a remove refused, or a reload that failed while a list is showing. */
     val message: Said? = null,
+    /** Where logins can come from: the gateway's own vault and the password managers it knows; null until read. */
+    val sources: List<VaultSource>? = null,
+    /** The source or login a change (switch, unlock, lock, edit) is running for. */
+    val sourceBusy: String? = null,
 )
 
 /**
@@ -136,6 +141,7 @@ class VaultViewModel(private val api: VaultApi, private val connection: GatewayC
         val profile = profile
         val load = ++loads
         _state.update { it.copy(loading = true, error = null) }
+        loadSources()
         binding.launch {
             val result = try {
                 Result.success(api.logins(url, profile))
@@ -159,6 +165,55 @@ class VaultViewModel(private val api: VaultApi, private val connection: GatewayC
                     },
                 )
             }
+        }
+    }
+
+    /** Reads the sources beside the list; a gateway without `vault.sources` shows none. */
+    private fun loadSources() {
+        val url = gateway ?: return
+        val profile = profile
+        binding.launch {
+            val sources = try {
+                api.sources(url, profile)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+            _state.update { it.copy(sources = sources) }
+        }
+    }
+
+    /** Lets the agent use password manager [name] or not; asked for on the page first. */
+    fun setSource(name: String, enabled: Boolean) = sourceChange(name, Res.string.gwadmin_vault_source_failed) { url, p -> api.setSource(url, p, name, enabled) }
+
+    /** Unlocks [name] with its master password, which goes to the gateway only and isn't kept. */
+    fun unlock(name: String, masterPassword: String) = sourceChange(name, Res.string.gwadmin_vault_unlock_failed) { url, p -> api.unlock(url, p, name, masterPassword) }
+
+    fun lock(name: String?) = sourceChange(name ?: "*", Res.string.gwadmin_vault_source_failed) { url, p -> api.lock(url, p, name) }
+
+    /** Changes a login of the gateway's own vault; a blank [password] keeps the stored one. */
+    fun updateLogin(login: VaultLogin, label: String, identifier: String, password: String) =
+        sourceChange(login.id, Res.string.gwadmin_vault_edit_failed) { url, p ->
+            api.update(url, p, login.id, label.trim().takeIf { it.isNotEmpty() && it != login.label }, identifier.trim().takeIf { it.isNotEmpty() && it != login.identifier }, password)
+        }
+
+    private fun sourceChange(key: String, failed: org.jetbrains.compose.resources.StringResource, call: suspend (GatewayUrl, String?) -> Unit) {
+        val url = gateway ?: return
+        val profile = profile
+        if (_state.value.sourceBusy != null) return
+        _state.update { it.copy(sourceBusy = key, message = null) }
+        binding.launch {
+            val failure = try {
+                call(url, profile)
+                null
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                e
+            }
+            _state.update { it.copy(sourceBusy = null, message = failure?.let { e -> said(failed, detail = e.message) }) }
+            if (failure == null) refresh()
         }
     }
 
