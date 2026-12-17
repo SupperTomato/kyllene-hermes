@@ -13,6 +13,13 @@
     <string name="chat_copy_text">Copiar texto</string>
     <string name="chat_copy_image_named">Copiar %1$s</string>
     <string name="chat_copy_image_numbered">Copiar imagen %1$d: %2$s</string>
+    <plurals name="chat_reply_steps">
+        <item quantity="one">%d paso</item>
+        <item quantity="other">%d pasos</item>
+    </plurals>
+    <string name="chat_reply_first_token">Primer token %1$s</string>
+    <string name="chat_reply_worked">Trabajó %1$s</string>
+    <string name="settings_turn_stats">Tiempos de respuesta del gateway</string>
     <string name="rooms_model_name_one">Indica un miembro para cambiar: /model @nombre</string>
     <string name="rooms_model_no_bot">El bot de %1$s ya no está en este Gateway.</string>
     <string name="rooms_status_title">Estado</string>
@@ -56,4 +63,6 @@
         <item quantity="one">%1$d agente</item>
         <item quantity="other">%1$d agentes</item>
     </plurals>
+    <!-- Swipe left in a chat -->
+    <string name="settings_turn_stats_detail">Las respuestas releídas toman sus tokens y su tiempo del plugin turn-stats del gateway, si lo tiene.</string>
 </resources>

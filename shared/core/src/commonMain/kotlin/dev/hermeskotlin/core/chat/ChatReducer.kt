@@ -48,6 +48,9 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
             val stampedStart = now?.let { (it * 1000.0).toLong() }
             fresh.withOpenReply { it }.copy(
                 running = true,
+                // A correction continues its turn, so its start stands; a fresh turn starts the clock here.
+                replyStartedAt = before.replyStartedAt.takeIf { before.running } ?: now,
+                replyFirstTokenAt = before.replyFirstTokenAt.takeIf { before.running },
                 turnStartedAtMillis = if (keepExistingStart) before.turnStartedAtMillis else stampedStart,
                 turnStartSource = when {
                     keepExistingStart -> before.turnStartSource
@@ -74,7 +77,8 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
                 appendText(payload.string("text")?.let { "$it\n\n" }, now).let { if (atResponseStart) it.markResponseStart(afterTool = false) else it }
             }
         "reasoning.delta", "reasoning.available" -> payload.string("text")?.let { chunk ->
-            withOpenReply { it.copy(reasoning = it.reasoning + chunk) }
+            // Reasoning is the turn's first tokens too, so the wait for them ends with it.
+            withOpenReply { it.copy(reasoning = it.reasoning + chunk) }.copy(replyFirstTokenAt = replyFirstTokenAt ?: now)
         } ?: this
         // Not reasoning: each frame is the TUI's spinner rewritten ("(>∀<☆)☆ musing..."), so the latest one
         // labels the live activity. An explained provider wait goes to the status line, like Desktop.
@@ -290,7 +294,7 @@ private fun ChatState.appendText(chunk: String?, now: Double?): ChatState {
     val stampedStart = turnStartedAtMillis ?: now?.let { (it * 1000.0).toLong() }
     val nextSource = if (turnStartedAtMillis != null) turnStartSource else if (stampedStart != null) TurnStartSource.Authoritative else TurnStartSource.None
     return withOpenReply { it.copy(text = it.text + chunk) }
-        .copy(running = true, turnStartedAtMillis = stampedStart, turnStartSource = nextSource)
+        .copy(running = true, turnStartedAtMillis = stampedStart, turnStartSource = nextSource, replyFirstTokenAt = replyFirstTokenAt ?: now)
 }
 
 private fun ChatState.complete(payload: JsonObject?, now: Double?): ChatState {
@@ -325,6 +329,8 @@ private fun ChatState.complete(payload: JsonObject?, now: Double?): ChatState {
     }
     val finalReasoning = payload.string("reasoning").orEmpty().takeIf { correctedReplyKey == null }.orEmpty()
     val finalUsage = SessionUsage.parse(payload?.get("usage") as? JsonObject)
+    val turnUsage = finalUsage?.let { end -> turnStartUsage?.let { end - it } }
+    val timing = replyTiming(replyStartedAt, replyFirstTokenAt, now)
     val index = messages.openReplyIndex().takeIf { it >= 0 }
         ?: if (finalText.isBlank() && error == null && warning == null) return endTurn(messages, finalUsage) else messages.size
     val base = messages.getOrNull(index) as? ChatMessage.Assistant ?: ChatMessage.Assistant(key = "live-$keySeq")
@@ -352,7 +358,10 @@ private fun ChatState.complete(payload: JsonObject?, now: Double?): ChatState {
         streaming = false,
         outcome = outcome,
         error = error.takeIf { outcome == TurnOutcome.Error },
-        usage = finalUsage?.let { end -> turnStartUsage?.let { end - it } }?.takeIf { it.any },
+        usage = turnUsage?.takeIf { it.any },
+        seconds = timing.seconds ?: base.seconds,
+        generationSeconds = timing.generationSeconds ?: base.generationSeconds,
+        firstTokenSeconds = timing.firstTokenSeconds ?: base.firstTokenSeconds,
         warning = warning,
         timestamp = now ?: base.timestamp,
         // The completion receipt names the committed row even after the session rotates.
@@ -402,6 +411,8 @@ private fun ChatState.endTurn(messages: List<ChatMessage>, finalUsage: SessionUs
     todosLive = false,
     usage = finalUsage ?: usage,
     turnStartUsage = null,
+    replyStartedAt = null,
+    replyFirstTokenAt = null,
 )
 
 /**
@@ -699,6 +710,8 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
     var replyingTo: String? = null
     var silentActivity = IntRange.EMPTY
     var silentRoutine: ChatMessage.Event? = null
+    // When the prompt a reply answers was written, so a stored turn keeps the time it took.
+    var promptAt: Double? = null
     val shownRequestTextsByUid = mutableMapOf<String, MutableSet<String>>()
     val shownRequestTexts = mutableSetOf<String>()
     val shownLegacyRequestTexts = mutableSetOf<String>()
@@ -806,6 +819,7 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                     (liveSessionId == null || row.sessionId == null || row.sessionId == liveSessionId)
                 if (text.isNotEmpty() || attachments.isNotEmpty()) {
                     rememberRequest(row, shownText)
+                    promptAt = row.timestamp
                     messages += ChatMessage.User(
                         key,
                         text,
@@ -858,6 +872,8 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                 val reasoning = row.reasoningText
                 val commentary = row.commentary
                 val quiet = index in silentActivity
+                // The stored rows keep no timings of their own, but the prompt and the last step date the turn.
+                val length = turnLength(promptAt, row.timestamp)
                 val previous = (messages.lastOrNull() as? ChatMessage.Assistant)?.takeUnless { before ->
                     // The internal prompt may itself be hidden. Keep its tools off the preceding reply.
                     if ((quiet && index == silentActivity.first) || before.silentBackground != quiet) return@takeUnless true
@@ -884,6 +900,7 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                         outcome = if (row.stopped) TurnOutcome.Interrupted else previous.outcome,
                         // The reply is dated by its last step, when it finished.
                         timestamp = row.timestamp ?: previous.timestamp,
+                        seconds = length ?: previous.seconds,
                     ).withToolAnchors(tools.map { it.id })
                 } else if (text.isNotEmpty() || (reasoning.isNotEmpty() && !silent) || commentary.isNotEmpty() || tools.isNotEmpty()) {
                     messages += ChatMessage.Assistant(
@@ -898,6 +915,7 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                         tools = tools,
                         repliedTo = replyingTo.takeUnless { quiet },
                         timestamp = row.timestamp,
+                        seconds = length,
                         // Still reads as stopped once the transcript replaces the live copy.
                         outcome = TurnOutcome.Interrupted.takeIf { row.stopped },
                     ).withToolAnchors(tools.map { it.id })

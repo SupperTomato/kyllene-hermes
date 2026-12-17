@@ -3843,6 +3843,8 @@ internal fun AssistantReply(
                 CopyableOnDesktop { Text(warningText, style = Theme[typography][bodySmall], color = Theme[colors][warning]) }
             }
         }
+        // What the turn took: its steps, the wait for its first token, its speed and how long it worked.
+        ReplyTimingLine(message)
         val usage = message.usage?.takeIf { settings.showUsage && !message.streaming }
         val actions = if (actionable) listOfNotNull(
             onReply?.let { reply -> RowMenuItem(replyLabel, Lucide.MessageSquareReply) { reply(text) } },

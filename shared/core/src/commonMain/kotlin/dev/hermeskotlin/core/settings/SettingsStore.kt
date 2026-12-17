@@ -275,6 +275,8 @@ data class AppSettings(
     val showRoutines: Boolean = true,
     /** A thin strip above the chat: its context window, the model and what the agent is doing. */
     val showContextBar: Boolean = true,
+    /** Stored replies take their tokens and time from the gateway's turn-stats plugin, when it has one. */
+    val replyTimingsFromGateway: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -13,6 +13,13 @@
     <string name="chat_copy_text">Szöveg másolása</string>
     <string name="chat_copy_image_named">%1$s másolása</string>
     <string name="chat_copy_image_numbered">%1$d. kép másolása: %2$s</string>
+    <plurals name="chat_reply_steps">
+        <item quantity="one">%d lépés</item>
+        <item quantity="other">%d lépés</item>
+    </plurals>
+    <string name="chat_reply_first_token">Első token %1$s</string>
+    <string name="chat_reply_worked">Munkavégzés %1$s</string>
+    <string name="settings_turn_stats">Válaszidők a gatewayről</string>
     <string name="rooms_model_name_one">Nevezz meg egy tagot: /model @név</string>
     <string name="rooms_model_no_bot">%1$s botja már nincs ezen a Gatewayen.</string>
     <string name="rooms_status_title">Állapot</string>
@@ -56,4 +63,6 @@
         <item quantity="one">%1$d ügynök</item>
         <item quantity="other">%1$d ügynök</item>
     </plurals>
+    <!-- Swipe left in a chat -->
+    <string name="settings_turn_stats_detail">A visszaolvasott válaszok a gateway turn-stats bővítményéből veszik a tokeneket és az időt, ha van ilyen.</string>
 </resources>

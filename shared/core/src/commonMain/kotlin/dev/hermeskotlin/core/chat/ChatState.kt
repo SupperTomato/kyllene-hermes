@@ -199,6 +199,15 @@ sealed interface ChatMessage {
         val silentRoutine: ChatMessage.Event? = null,
         /** Where each call sits in [text] and [reasoning], so the reply shows in the order it was made ([replyBlocks]). */
         val toolAnchors: List<ToolAnchor> = emptyList(),
+        /**
+         * How long the turn took, in seconds: this device's own start to its end while it watched, or, for a reply read
+         * back from the transcript, its prompt to its last stored row (or the gateway's turn-stats plugin).
+         */
+        val seconds: Double? = null,
+        /** How long it wrote: its first token to its end, the span tokens a second count over; null when unwatched. */
+        val generationSeconds: Double? = null,
+        /** How long until the turn's first token (text or reasoning) arrived, in seconds; null when unwatched. */
+        val firstTokenSeconds: Double? = null,
     ) : ChatMessage
 
     /**
@@ -355,6 +364,10 @@ data class ChatState(
     val responseStart: ResponseStart? = null,
     /** Source of unique keys for messages created on this device. */
     val keySeq: Int = 0,
+    /** When this device heard the open turn start (epoch seconds), for the reply's length and tokens a second. */
+    val replyStartedAt: Double? = null,
+    /** When the open turn's first token arrived (epoch seconds), for its time to first token. */
+    val replyFirstTokenAt: Double? = null,
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 

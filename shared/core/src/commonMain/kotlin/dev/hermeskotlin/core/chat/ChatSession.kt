@@ -111,7 +111,12 @@ class ChatSession(
     private val active: ActiveSessions? = null,
     /** When a running turn left behind on this device began (epoch ms), kept by [ChatHost] across chat switches. */
     initialTurnStartedAtMillis: Long? = null,
+    /** What the gateway's turn-stats plugin kept of a chat's turns, when Settings asks for it; null otherwise. */
+    private val turnStatsLookup: (suspend (GatewayUrl, String, String?) -> List<TurnStat>)? = null,
 ) {
+    /** This chat's turns as the gateway's turn-stats plugin kept them; empty without it. */
+    @kotlin.concurrent.Volatile private var turnStats: List<TurnStat> = emptyList()
+
     /** Consumed once an idle resume or any turn lifecycle event supersedes the stashed start time. */
     @kotlin.concurrent.Volatile private var stashedTurnStartedAtMillis: Long? = initialTurnStartedAtMillis
 
@@ -280,8 +285,19 @@ class ChatSession(
     fun pluginResults(tool: ToolActivity, parsing: CoroutineDispatcher = Dispatchers.Default) =
         followPluginResult(tool, connection.state, parsing)
 
+    /** Reads the turn-stats plugin's numbers for this chat once, and gives the stored replies shown so far theirs. */
+    private suspend fun followTurnStats(lookup: suspend (GatewayUrl, String, String?) -> List<TurnStat>) {
+        val id = _state.value.storedSessionId ?: return
+        val stats = withTimeoutOrNull(TURN_STATS_WAIT_MS) { runCatching { lookup(gateway, id, profile) }.getOrNull() }.orEmpty()
+        if (stats.isEmpty()) return
+        turnStats = stats
+        _state.update { it.copy(messages = it.messages.withTurnStats(stats)) }
+    }
+
     fun start() {
         if (jobs.isNotEmpty()) return
+        // Stored replies get what their turns took from the gateway's turn-stats plugin, when asked for and there.
+        turnStatsLookup?.let { lookup -> scope.launch { followTurnStats(lookup) } }
         jobs = listOf(
             scope.launch { if (rowExists) loadHistory() else _state.update { it.copy(historyLoaded = true) } },
             scope.launch { followLiveSessions() },
@@ -3752,6 +3768,7 @@ class ChatSession(
                         // The live reply took in the turn's saved steps, which this page brings again.
                         messages = (historyToMessages(rows, rowsSessionId, startedAt).withRisks(flagged)
                             .withToolTimings(state.messages.observedToolTimings())
+                            .keepWatchedTimings(state.messages).withTurnStats(turnStats)
                             .keepShownAgentReactions(state.messages) + state.messages.drop(stored).withoutStoredSteers(rows))
                             .withSavedStepsFolded(),
                         olderMessages = full,
@@ -3820,6 +3837,7 @@ class ChatSession(
         // The running turn's saved steps apart from the reply before them, to fold into its live reply below.
         val stored = historyToMessages(rows, rowsSessionId, startedAt).withRisks(flagged)
             .withToolTimings(cachedTimings + state.messages.observedToolTimings())
+            .keepWatchedTimings(state.messages).withTurnStats(turnStats)
             .keepShownAgentReactions(state.messages, freshRows, shownBeforeRead.orEmpty())
         // A prompt sent without a reply that the transcript now has arrived after all.
         val storedPrompts = stored.filterIsInstance<ChatMessage.User>().filterNot { it.hidden }.map { it.text }
@@ -4962,3 +4980,6 @@ internal fun inferredTurnStartedAtMillis(messages: List<ChatMessage>, maxMillis:
     }
     return null
 }
+
+/** How long a chat waits for the gateway's turn stats before giving up on them. */
+private const val TURN_STATS_WAIT_MS = 8_000L

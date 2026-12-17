@@ -12,6 +12,13 @@
     <string name="chat_copy_text">复制文字</string>
     <string name="chat_copy_image_named">复制 %1$s</string>
     <string name="chat_copy_image_numbered">复制图片 %1$d：%2$s</string>
+    <plurals name="chat_reply_steps">
+        <item quantity="one">%d 步</item>
+        <item quantity="other">%d 步</item>
+    </plurals>
+    <string name="chat_reply_first_token">首 token %1$s</string>
+    <string name="chat_reply_worked">耗时 %1$s</string>
+    <string name="settings_turn_stats">来自网关的回复耗时</string>
     <string name="rooms_model_name_one">请指定一个成员：/model @名字</string>
     <string name="rooms_model_no_bot">%1$s 的机器人已不在这个网关上。</string>
     <string name="rooms_status_title">状态</string>
@@ -53,4 +60,6 @@
     <plurals name="chat_context_bar_agents">
         <item quantity="other">%1$d 个智能体</item>
     </plurals>
+    <!-- Swipe left in a chat -->
+    <string name="settings_turn_stats_detail">回读的回复会从网关的 turn-stats 插件获取令牌和时间（如果有该插件）。</string>
 </resources>

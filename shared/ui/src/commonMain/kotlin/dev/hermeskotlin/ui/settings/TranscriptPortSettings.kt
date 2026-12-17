@@ -3,6 +3,7 @@ package dev.hermeskotlin.ui.settings
 import androidx.compose.runtime.Composable
 import com.composables.icons.lucide.AlarmClock
 import com.composables.icons.lucide.Gauge
+import com.composables.icons.lucide.Timer
 import com.composables.icons.lucide.Lucide
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.ui.resources.*
@@ -29,5 +30,13 @@ internal fun TranscriptPortSettingsRows(settings: AppSettings, onUpdate: ((AppSe
         checked = settings.showContextBar,
         onCheckedChange = { on -> onUpdate { it.copy(showContextBar = on) } },
         icon = Lucide.Gauge,
+    )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.settings_turn_stats),
+        detail = stringResource(Res.string.settings_turn_stats_detail),
+        checked = settings.replyTimingsFromGateway,
+        onCheckedChange = { on -> onUpdate { it.copy(replyTimingsFromGateway = on) } },
+        icon = Lucide.Timer,
     )
 }

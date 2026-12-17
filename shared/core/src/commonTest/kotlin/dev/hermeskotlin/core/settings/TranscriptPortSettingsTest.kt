@@ -22,6 +22,7 @@ class TranscriptPortSettingsTest {
         assertEquals(ThemeMode.Dark, loaded.theme)
         assertTrue(loaded.showRoutines)
         assertTrue(loaded.showContextBar)
+        assertFalse(loaded.replyTimingsFromGateway)
     }
 
     @Test
