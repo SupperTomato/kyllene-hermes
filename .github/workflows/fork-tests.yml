@@ -71,26 +71,28 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
-      # A download that fails before any test has run (the plugin portal or Maven Central hiccuping: it failed one part
-      # of four once, "plugin ... was not found") is tried again, up to three times in all; any other failure ends the
-      # part at once. Gradle itself also retries each download a few more times than its default.
+      # A part whose Gradle step failed only on downloads (Maven Central or the plugin portal refusing or timing out:
+      # "429 Too Many Requests" when many runners start at once, "plugin ... was not found") runs again after a pause,
+      # three tries in all; tasks that passed aren't redone. A failing test, code that doesn't compile or a dependency
+      # that doesn't exist ends the part at once. Gradle itself also retries each download more than its default.
       - name: Gradle
         run: |
+          log="$RUNNER_TEMP/gradle.log"
           for attempt in 1 2 3; do
             set +e
             ${{ matrix.gradle }} --no-daemon --continue --max-workers=4 \
               -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
               -Dkotlin.daemon.jvmargs="-Xmx3g" \
               -Dorg.gradle.internal.repository.max.retries=6 -Dorg.gradle.internal.repository.initial.backoff=2000 \
-              2>&1 | tee "$RUNNER_TEMP/gradle.log"
+              2>&1 | tee "$log"
             code=${PIPESTATUS[0]}
             set -e
             [ "$code" -eq 0 ] && exit 0
             if [ "$attempt" -lt 3 ] \
-              && [ -z "$(find . -path '*/build/test-results/*' -name 'TEST-*.xml' -print -quit)" ] \
-              && grep -qE 'could not resolve plugin artifact|Could not resolve|Could not GET|Could not HEAD|Read timed out|Connect timed out|Connection reset|Received status code (429|5[0-9][0-9])' "$RUNNER_TEMP/gradle.log"; then
-              echo "::warning::A download failed before any test ran; trying again in 30 s (attempt $attempt of 3)."
-              sleep 30
+              && grep -qE 'Plugin \[id: .* was not found|Could not resolve all|Could not download|Could not GET|Could not HEAD|Received status code (429|5[0-9][0-9])|Read timed out|Connect timed out|Connection reset' "$log" \
+              && ! grep -qE '^e: |There were failing tests|Compilation error|Compilation failed|Could not find [a-z]|No space left' "$log"; then
+              echo "::warning::A download failed (not the code); trying again in $((attempt * 60)) s (attempt $attempt of 3)."
+              sleep $((attempt * 60))
               continue
             fi
             exit "$code"
@@ -126,6 +128,8 @@ jobs:
           path: "**/build/test-results/**/TEST-*.xml"
           retention-days: 7
           if-no-files-found: ignore
+          # A part run again (kci reruns one that failed on a download) replaces its earlier upload.
+          overwrite: true
 
       - name: Upload the dev APK
         if: matrix.part == 'apps' && success()
@@ -135,3 +139,5 @@ jobs:
           path: androidApp/build/outputs/apk/full/dev/androidApp-full-dev.apk
           retention-days: 3
           if-no-files-found: ignore
+          # A part run again (kci reruns one that failed on a download) replaces its earlier upload.
+          overwrite: true
