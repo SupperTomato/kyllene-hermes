@@ -9,5 +9,6 @@ import dev.hermeskotlin.core.chat.ChatMessage
  */
 @Composable
 internal fun ReplyCardsUnderReply(message: ChatMessage.Assistant, text: String, last: Boolean) {
+    FilesChangedCard(message)
     ReplyChoicesRow(message, last)
 }
