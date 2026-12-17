@@ -107,4 +107,17 @@
     <string name="a3_vscode_applied_light">%1$s 现在是浅色配色，可在浅色模式中看到。</string>
     <string name="a3_vscode_back">返回搜索</string>
     <string name="a3_vscode_privacy">仅在你点按时，搜索才会发送到 marketplace.visualstudio.com，主题包从微软下载服务器获取。只读取其颜色主题文件，扩展的代码绝不会保留或运行。</string>
+    <string name="a3_botpic_generate">生成</string>
+    <string name="a3_botpic_title">生成图片</string>
+    <string name="a3_botpic_prompt">要画什么？</string>
+    <string name="a3_botpic_prompt_hint">友好的机器人猫头鹰，扁平配色</string>
+    <string name="a3_botpic_model_default">网关的图像模型</string>
+    <string name="a3_botpic_cost">发送到 %1$s，生成 1 张图片，这是一次付费请求。</string>
+    <string name="a3_botpic_unavailable">此网关未设置图像模型（可用 hermes tools 设置）。</string>
+    <string name="a3_botpic_make">生成</string>
+    <string name="a3_botpic_use">使用这张图片</string>
+    <string name="a3_botpic_failed">无法生成图片。</string>
+    <string name="a3_upload_title">将这张图片上传到网关？</string>
+    <string name="a3_upload_detail">它将成为该机器人在所有设备上的图片，包括 Hermes Desktop。上传的是在此设备上生成的 256 像素 PNG，不含照片的位置或任何其他信息。</string>
+    <string name="a3_upload_go">上传</string>
 </resources>

@@ -107,4 +107,17 @@
     <string name="a3_vscode_applied_light">%1$s agora são as cores claras. Aparece no modo claro.</string>
     <string name="a3_vscode_back">Voltar à busca</string>
     <string name="a3_vscode_privacy">As buscas vão para marketplace.visualstudio.com e o pacote do tema vem do servidor de downloads da Microsoft, só quando você toca. Só os arquivos de tema de cores são lidos; o código da extensão nunca é guardado nem executado.</string>
+    <string name="a3_botpic_generate">Gerar</string>
+    <string name="a3_botpic_title">Gerar uma imagem</string>
+    <string name="a3_botpic_prompt">O que deve mostrar?</string>
+    <string name="a3_botpic_prompt_hint">Uma coruja robô simpática, cores chapadas</string>
+    <string name="a3_botpic_model_default">o modelo de imagem do gateway</string>
+    <string name="a3_botpic_cost">Vai para %1$s e cria 1 imagem, uma solicitação paga.</string>
+    <string name="a3_botpic_unavailable">Este gateway não tem modelo de imagem (o hermes tools configura um).</string>
+    <string name="a3_botpic_make">Gerar</string>
+    <string name="a3_botpic_use">Usar esta imagem</string>
+    <string name="a3_botpic_failed">Não foi possível criar a imagem.</string>
+    <string name="a3_upload_title">Enviar esta imagem ao gateway?</string>
+    <string name="a3_upload_detail">Vira a imagem do bot em todos os aparelhos, inclusive no Hermes Desktop. Vai como um PNG simples de 256 pixels feito neste aparelho, sem a localização da foto nem outros dados.</string>
+    <string name="a3_upload_go">Enviar</string>
 </resources>

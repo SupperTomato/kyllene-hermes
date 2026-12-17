@@ -207,6 +207,8 @@ fun BotEditor(
     }
 
     val canSubmit = if (bot == null) busy == null && typedName.isNotBlank() && problem == null else busy == null
+    // A new picture goes to the gateway only once the user agrees (appearance3/Appearance3BotPicture.kt).
+    val askUpload = dev.hermeskotlin.ui.appearance3.rememberAppearance3UploadConfirm()
     val submit: () -> Unit = {
         if (bot == null) {
             onCreate(
@@ -247,7 +249,8 @@ fun BotEditor(
                 )
             }
             // A changed SOUL goes after a review of its diff, refused when it changed meanwhile (memorybots/PersonaTools.kt).
-            if (newSoul == null || loaded == null || !soulReview.review(loaded.soul, newSoul, save)) save()
+            val go = { if (newSoul == null || loaded == null || !soulReview.review(loaded.soul, newSoul, save)) save() }
+            if (photo is PhotoEdit.Picked) askUpload(go) else go()
         }
     }
     ShortcutHandler(enabled = keysEnabled && canSubmit) { (it == Shortcut.Save).also { save -> if (save) submit() } }
@@ -345,6 +348,8 @@ fun BotEditor(
                                     )
                                 }
                                 photoProblem?.let { Text(it, style = Theme[typography][caption], color = Theme[colors][danger]) }
+                                // A picture drawn by the gateway's image model, on a tap (appearance3/Appearance3BotPicture.kt).
+                                if (bot != null) dev.hermeskotlin.ui.appearance3.Appearance3BotPictureButton(enabled = busy == null) { photo = PhotoEdit.Picked(it); photoProblem = null }
                             }
                         }
                         Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))

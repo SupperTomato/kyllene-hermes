@@ -107,4 +107,17 @@
     <string name="a3_vscode_applied_light">%1$s est désormais la palette claire. Visible en mode clair.</string>
     <string name="a3_vscode_back">Retour à la recherche</string>
     <string name="a3_vscode_privacy">Les recherches vont à marketplace.visualstudio.com et le paquet d’un thème vient du serveur de téléchargement de Microsoft, seulement quand vous touchez. Seuls ses fichiers de thème de couleurs sont lus ; le code de l’extension n’est jamais gardé ni exécuté.</string>
+    <string name="a3_botpic_generate">Générer</string>
+    <string name="a3_botpic_title">Générer une image</string>
+    <string name="a3_botpic_prompt">Que doit-elle montrer ?</string>
+    <string name="a3_botpic_prompt_hint">Un hibou robot sympathique, aplats de couleur</string>
+    <string name="a3_botpic_model_default">le modèle d’image de la passerelle</string>
+    <string name="a3_botpic_cost">Part vers %1$s et crée 1 image, une requête payante.</string>
+    <string name="a3_botpic_unavailable">Cette passerelle n’a pas de modèle d’image (hermes tools en configure un).</string>
+    <string name="a3_botpic_make">Générer</string>
+    <string name="a3_botpic_use">Utiliser cette image</string>
+    <string name="a3_botpic_failed">L’image n’a pas pu être créée.</string>
+    <string name="a3_upload_title">Envoyer cette image à la passerelle ?</string>
+    <string name="a3_upload_detail">Elle devient l’image du bot sur tous les appareils, Hermes Desktop compris. Elle part en simple PNG de 256 pixels fait sur cet appareil, sans le lieu de la photo ni aucun autre détail.</string>
+    <string name="a3_upload_go">Envoyer</string>
 </resources>

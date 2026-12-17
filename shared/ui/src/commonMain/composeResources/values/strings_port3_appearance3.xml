@@ -107,4 +107,17 @@
     <string name="a3_vscode_applied_light">%1$s is now the light colours. You’ll see it in light mode.</string>
     <string name="a3_vscode_back">Back to search</string>
     <string name="a3_vscode_privacy">Searches go to marketplace.visualstudio.com and a theme’s package comes from Microsoft’s download server, only when you tap. Only its colour theme files are read; the extension’s code is never kept or run.</string>
+    <string name="a3_botpic_generate">Generate</string>
+    <string name="a3_botpic_title">Generate a picture</string>
+    <string name="a3_botpic_prompt">What should it show?</string>
+    <string name="a3_botpic_prompt_hint">A friendly robot owl, flat colours</string>
+    <string name="a3_botpic_model_default">the gateway’s image model</string>
+    <string name="a3_botpic_cost">Goes to %1$s and makes 1 picture, a paid request to it.</string>
+    <string name="a3_botpic_unavailable">This gateway has no image model set up (hermes tools sets one).</string>
+    <string name="a3_botpic_make">Generate</string>
+    <string name="a3_botpic_use">Use this picture</string>
+    <string name="a3_botpic_failed">The picture couldn’t be made.</string>
+    <string name="a3_upload_title">Upload this picture to the gateway?</string>
+    <string name="a3_upload_detail">It becomes the bot’s picture on every device, Hermes Desktop included. It goes as a plain 256-pixel PNG made on this device, without the photo’s location or any other details.</string>
+    <string name="a3_upload_go">Upload</string>
 </resources>

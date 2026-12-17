@@ -107,4 +107,17 @@
     <string name="a3_vscode_applied_light">%1$s sind jetzt die hellen Farben. Sichtbar im hellen Modus.</string>
     <string name="a3_vscode_back">Zurück zur Suche</string>
     <string name="a3_vscode_privacy">Suchen gehen an marketplace.visualstudio.com, das Paket eines Designs kommt von Microsofts Downloadserver – nur auf Antippen. Nur die Farbdesign-Dateien werden gelesen; Code der Erweiterung wird nie behalten oder ausgeführt.</string>
+    <string name="a3_botpic_generate">Erzeugen</string>
+    <string name="a3_botpic_title">Bild erzeugen</string>
+    <string name="a3_botpic_prompt">Was soll es zeigen?</string>
+    <string name="a3_botpic_prompt_hint">Eine freundliche Roboter-Eule, flache Farben</string>
+    <string name="a3_botpic_model_default">das Bildmodell des Gateways</string>
+    <string name="a3_botpic_cost">Geht an %1$s und erzeugt 1 Bild, eine bezahlte Anfrage.</string>
+    <string name="a3_botpic_unavailable">Dieses Gateway hat kein Bildmodell eingerichtet (hermes tools richtet eins ein).</string>
+    <string name="a3_botpic_make">Erzeugen</string>
+    <string name="a3_botpic_use">Dieses Bild verwenden</string>
+    <string name="a3_botpic_failed">Das Bild konnte nicht erzeugt werden.</string>
+    <string name="a3_upload_title">Dieses Bild aufs Gateway hochladen?</string>
+    <string name="a3_upload_detail">Es wird auf jedem Gerät das Bild des Bots, auch in Hermes Desktop. Es geht als schlichtes 256-Pixel-PNG von diesem Gerät, ohne Aufnahmeort oder andere Angaben.</string>
+    <string name="a3_upload_go">Hochladen</string>
 </resources>

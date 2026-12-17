@@ -107,4 +107,17 @@
     <string name="a3_vscode_applied_light">%1$s lett a világos színek forrása. Világos módban látszik.</string>
     <string name="a3_vscode_back">Vissza a kereséshez</string>
     <string name="a3_vscode_privacy">A keresések a marketplace.visualstudio.com-ra mennek, a téma csomagja a Microsoft letöltőszerveréről jön, csak koppintásra. Csak a színtéma-fájlokat olvassa az app; a bővítmény kódját soha nem tartja meg és nem futtatja.</string>
+    <string name="a3_botpic_generate">Létrehozás</string>
+    <string name="a3_botpic_title">Kép létrehozása</string>
+    <string name="a3_botpic_prompt">Mit ábrázoljon?</string>
+    <string name="a3_botpic_prompt_hint">Barátságos robotbagoly, egyszínű foltok</string>
+    <string name="a3_botpic_model_default">a gateway képmodellje</string>
+    <string name="a3_botpic_cost">A(z) %1$s kapja, és 1 képet készít, ez fizetős kérés.</string>
+    <string name="a3_botpic_unavailable">Ezen a gatewayen nincs képmodell beállítva (a hermes tools állít be).</string>
+    <string name="a3_botpic_make">Létrehozás</string>
+    <string name="a3_botpic_use">Ennek a képnek a használata</string>
+    <string name="a3_botpic_failed">A képet nem sikerült elkészíteni.</string>
+    <string name="a3_upload_title">Feltöltöd ezt a képet a gatewayre?</string>
+    <string name="a3_upload_detail">Ez lesz a bot képe minden eszközön, a Hermes Desktopot is beleértve. Egyszerű, ezen az eszközön készült 256 pixeles PNG-ként megy, a fotó helye és egyéb adatok nélkül.</string>
+    <string name="a3_upload_go">Feltöltés</string>
 </resources>
