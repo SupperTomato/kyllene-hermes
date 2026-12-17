@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_vo_bubble_open">Hangos csevegés megnyitása</string>
+    <string name="port2_vo_bubble_stop">Hangos csevegés befejezése</string>
+    <string name="port2_vo_bubble_listening">Figyel</string>
+    <string name="port2_vo_bubble_thinking">Dolgozik</string>
+    <string name="port2_vo_bubble_speaking">Beszél</string>
+    <string name="port2_vo_notif_service">Értesítések felolvasása</string>
+</resources>

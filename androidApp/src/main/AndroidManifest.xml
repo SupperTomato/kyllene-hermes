@@ -17,6 +17,8 @@
     <!-- Live calls with Android's call controls (Settings › Voice, off until turned on): a self-managed Telecom call. -->
     <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <!-- Settings › Voice › Floating voice bubble: a small voice-chat bubble over other apps, once the user allows it. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- A reply read aloud goes on with the screen off, like music (ReadAloudService). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- With Notifications anywhere, pick the ntfy stream up again after the phone restarts. -->
