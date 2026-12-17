@@ -15,6 +15,7 @@ import com.composables.icons.lucide.Terminal
 import com.composables.icons.lucide.Anchor
 import com.composables.icons.lucide.Webhook
 import com.composables.icons.lucide.Route
+import com.composables.icons.lucide.SquareKanban
 import com.composables.icons.lucide.Chrome
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircle
@@ -49,6 +50,7 @@ enum class AdminSection(val title: StringResource, val detail: StringResource, v
     Messaging(Res.string.gwadmin_messaging, Res.string.gwadmin_messaging_detail, Lucide.MessageCircle),
     Plugins(Res.string.gwadmin_plugins, Res.string.gwadmin_plugins_detail, Lucide.Puzzle),
     Presets(Res.string.gwa3_presets, Res.string.gwa3_presets_detail, Lucide.Route),
+    Kanban(Res.string.gwa3_kanban, Res.string.gwa3_kanban_detail, Lucide.SquareKanban),
     Browser(Res.string.gwa3_browser, Res.string.gwa3_browser_detail, Lucide.Chrome),
     Sessions(Res.string.gwadmin_sessions, Res.string.gwadmin_sessions_detail, Lucide.MessagesSquare),
 }
@@ -90,6 +92,7 @@ fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Un
         AdminSection.Hooks -> ShellHooksPage(url, profile, back, expired)
         AdminSection.Webhooks -> WebhooksPage(url, profile, back, expired)
         AdminSection.Presets -> DelegationPresetsPage(url, profile, back, expired)
+        AdminSection.Kanban -> KanbanFleetPage(url, profile, back, expired)
         AdminSection.Browser -> BrowserCdpPage(url, profile, back, expired)
     }
 }

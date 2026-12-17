@@ -24,4 +24,5 @@ val gatewayAdminModule = module {
     viewModel { ShellHooksViewModel(get(), get(), getOrNull()) }
     viewModel { HostExtrasViewModel(get(), getOrNull()) }
     viewModel { DelegationPresetsViewModel(get(), getOrNull()) }
+    viewModel { KanbanFleetViewModel(get(), getOrNull()) }
 }
