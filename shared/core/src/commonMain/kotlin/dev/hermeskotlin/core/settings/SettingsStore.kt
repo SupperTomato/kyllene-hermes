@@ -271,6 +271,8 @@ data class AppSettings(
     /** Whether the docked sidebar was last left open on this device. */
     @DeviceLocal
     val dockedSidebarOpen: Boolean = true,
+    /** Scheduled routine runs show in chat transcripts; off hides them (display only: routines still run). */
+    val showRoutines: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

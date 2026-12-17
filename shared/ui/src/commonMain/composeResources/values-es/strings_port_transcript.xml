@@ -8,4 +8,73 @@
         <item quantity="one">Se ejecutó la rutina «%1$s» · Sin alerta · %2$d herramienta</item>
         <item quantity="other">Se ejecutó la rutina «%1$s» · Sin alerta · %2$d herramientas</item>
     </plurals>
+    <string name="chat_copy_image">Copiar imagen</string>
+    <string name="chat_copy_image_failed">No se pudo copiar la imagen al portapapeles.</string>
+    <string name="chat_copy_text">Copiar texto</string>
+    <string name="chat_copy_image_named">Copiar %1$s</string>
+    <string name="chat_copy_image_numbered">Copiar imagen %1$d: %2$s</string>
+    <plurals name="chat_reply_steps">
+        <item quantity="one">%d paso</item>
+        <item quantity="other">%d pasos</item>
+    </plurals>
+    <string name="chat_reply_first_token">Primer token %1$s</string>
+    <string name="chat_reply_worked">Trabajó %1$s</string>
+    <string name="settings_turn_stats">Tiempos de respuesta</string>
+    <string name="settings_turn_stats_checking">Comprobando la pasarela…</string>
+    <string name="settings_turn_stats_installed">La pasarela guarda lo que tardó cada turno.</string>
+    <string name="settings_turn_stats_missing">Aún no está en esta pasarela: las respuestas anteriores no tienen tokens ni tiempo.</string>
+    <string name="settings_turn_stats_off">Desactivado: los turnos nuevos no guardan nada y los anteriores no muestran cifras.</string>
+    <string name="settings_turn_stats_restart">Está en la pasarela, pero su ruta responde solo tras reiniciarla.</string>
+    <string name="rooms_model_name_one">Indica un miembro para cambiar: /model @nombre</string>
+    <string name="rooms_model_no_bot">El bot de %1$s ya no está en este Gateway.</string>
+    <string name="rooms_status_title">Estado</string>
+    <string name="rooms_status_close">Cerrar el estado</string>
+    <string name="rooms_status_replying">Respondiendo ahora</string>
+    <string name="rooms_status_queued">En espera, %1$d antes</string>
+    <string name="rooms_status_idle">Sin turno</string>
+    <string name="rooms_status_waiting_on_you">Te está esperando</string>
+    <string name="rooms_status_last_failed">El último turno falló: %1$s</string>
+    <string name="rooms_status_tokens">%1$s de entrada · %2$s de salida · %3$s en caché</string>
+    <string name="rooms_status_cost_estimate">unos %1$s</string>
+    <string name="rooms_status_no_turns">Aún no hay turnos aquí</string>
+    <string name="rooms_status_reading">Leyendo sus turnos…</string>
+    <string name="rooms_status_usage_failed">No se pudo leer lo que usaron sus turnos.</string>
+    <string name="rooms_slash_status">Modelo, tokens y turno de cada miembro</string>
+    <string name="rooms_slash_model">Cambiar el modelo de un miembro</string>
+    <string name="rooms_new_no_roster">A un miembro de esta sala le falta su bot o su identificador, así que no se puede crear de nuevo.</string>
+    <string name="rooms_slash_new">Empezar de nuevo: una sala nueva con los mismos miembros</string>
+    <string name="rooms_status_context">≈ %1$s en contexto (solo mensajes)</string>
+    <!-- Floating close for long expanded sections -->
+    <string name="chat_close_reasoning">Cerrar razonamiento</string>
+    <string name="chat_close_system_messages">Cerrar mensajes del sistema</string>
+    <string name="chat_close_activity">Cerrar actividad</string>
+    <!-- Show routines switch -->
+    <string name="settings_show_routines">Mostrar rutinas</string>
+    <string name="settings_show_routines_detail">Las ejecuciones de rutinas en el chat. Las respuestas y las notificaciones se siguen mostrando.</string>
+    <!-- Context bar above the chat -->
+    <string name="settings_context_bar">Barra de contexto</string>
+    <string name="settings_context_bar_detail">Una franja fina sobre el chat: cuánto ocupa la ventana de contexto, el modelo y lo que hace el agente. Tócala para ver el uso.</string>
+    <string name="chat_context_bar_open">Abrir uso</string>
+    <string name="chat_context_bar_spoken">Ventana de contexto %1$s.</string>
+    <string name="chat_context_bar_unknown">Ventana de contexto aún sin datos.</string>
+    <string name="chat_context_bar_cache">caché %1$s</string>
+    <string name="chat_context_bar_fast">rápido</string>
+    <string name="chat_context_bar_steps">pasos %1$d/%2$d</string>
+    <plurals name="chat_context_bar_calls">
+        <item quantity="one">%1$d llamada</item>
+        <item quantity="other">%1$d llamadas</item>
+    </plurals>
+    <plurals name="chat_context_bar_agents">
+        <item quantity="one">%1$d agente</item>
+        <item quantity="other">%1$d agentes</item>
+    </plurals>
+    <!-- Hide the keyboard after Send -->
+    <string name="settings_hide_keyboard_after_send">Ocultar el teclado al enviar</string>
+    <string name="settings_hide_keyboard_after_send_detail">El teclado se oculta al enviar un mensaje, para que la respuesta tenga la pantalla.</string>
+    <!-- Swipe left in a chat -->
+    <string name="settings_chat_swipe_left">Deslizar a la izquierda en un chat</string>
+    <string name="settings_chat_swipe_left_detail">Abre el siguiente chat con novedades o un chat nuevo.</string>
+    <string name="settings_chat_swipe_next_unread">Siguiente sin leer</string>
+    <string name="settings_chat_swipe_new_chat">Chat nuevo</string>
+    <string name="settings_chat_swipe_off">Desactivado</string>
 </resources>

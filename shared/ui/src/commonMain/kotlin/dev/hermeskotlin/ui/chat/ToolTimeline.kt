@@ -102,6 +102,8 @@ internal fun Tools(
     val expandedState = stringResource(if (expanded) Res.string.chat_expanded else Res.string.chat_collapsed)
     val interaction = remember { MutableInteractionSource() }
     val total = tools.mapNotNull { it.durationSeconds?.takeIf(::validToolDuration) }.takeIf { it.isNotEmpty() }?.sum()
+    // A long opened timeline offers a floating Close once the reader is deep in it.
+    TranscriptCollapseSection(expanded, stringResource(Res.string.chat_close_activity), onClose = { expanded = false }) {
     Column {
         Row(
             Modifier.heightIn(min = MinTouchTarget)
@@ -171,6 +173,7 @@ internal fun Tools(
                 }
             }
         }
+    }
     }
     val selected = selectedToolId
     if (selected != null && openToolDetails == null) key(messageKey) {

@@ -1,0 +1,24 @@
+package dev.hermeskotlin.ui.settings
+
+import androidx.compose.runtime.Composable
+import com.composables.icons.lucide.AlarmClock
+import com.composables.icons.lucide.Lucide
+import dev.hermeskotlin.core.settings.AppSettings
+import dev.hermeskotlin.ui.resources.*
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * The chat transcript and composer's own settings, under Show tool activity: each row starts with its divider, so the
+ * section reads as one list.
+ */
+@Composable
+internal fun TranscriptPortSettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.settings_show_routines),
+        detail = stringResource(Res.string.settings_show_routines_detail),
+        checked = settings.showRoutines,
+        onCheckedChange = { on -> onUpdate { it.copy(showRoutines = on) } },
+        icon = Lucide.AlarmClock,
+    )
+}

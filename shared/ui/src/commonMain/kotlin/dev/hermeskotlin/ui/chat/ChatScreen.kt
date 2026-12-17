@@ -1210,12 +1210,13 @@ internal fun ChatView(
             val showReasoning = LocalAppSettings.current.showReasoning
             val showTools = LocalAppSettings.current.showToolActivity
             val showUsage = LocalAppSettings.current.showUsage
+            val showRoutines = LocalAppSettings.current.showRoutines
             val gatewayCards = LocalAgentScreens.current.gatewayCards.filter {
                 gatewayScreenOwner != null && it.owner === gatewayScreenOwner && it.call.chat == gatewayScreenChat && it.isCurrent()
             }
-            val listed = remember(state.messages, showReasoning, showTools, showUsage, gatewayCards) {
+            val listed = remember(state.messages, showReasoning, showTools, showUsage, gatewayCards, showRoutines) {
                 val anchors = gatewayCards.mapNotNull { it.anchor?.replyKey(state.messages) }
-                state.messages.withoutBlankReplies(showReasoning, showTools, anchors, showUsage)
+                state.messages.withoutBlankReplies(showReasoning, showTools, anchors, showUsage).withVisibleRoutines(showRoutines)
             }
             // The matched messages by key, so older history loading above them keeps the one shown; worked out only
             // while the bar is open, not on every streamed word.
@@ -2353,6 +2354,7 @@ private fun Messages(
     // Not saved with the screen: the view model has where the reader was, by message, which outlasts rows loaded
     // or replaced meanwhile where an index would not.
     val listState = remember { LazyListState(opening.index, opening.offset) }
+    val collapse = remember { TranscriptCollapseState() }
     // What the opening had worked out holds for the same read position (and the same saved copy or not) only.
     fun restored(sameCopy: Boolean) = saved?.takeIf { it.readUpTo == readUpTo && (!sameCopy || it.savedCopy == savedCopy) }
     val scope = rememberCoroutineScope()
@@ -2397,7 +2399,7 @@ private fun Messages(
     // The composer folds by how near the end the list stands; scrolling back up lets go of one opened by a tap.
     DisposableEffect(listState, fold, readUpTo) {
         fold.list = listState
-        fold.onNavigate = { readerNavigated = true }
+        fold.onNavigate = { readerNavigated = true; collapse.navigated() }
         onDispose {
             fold.list = null
             fold.onNavigate = {}
@@ -2527,6 +2529,8 @@ private fun Messages(
     }
     val unservable = remember(messages) { unservableEchoes(messages) }
     val unreadLine = remember(messages, unreadFrom, readUpTo) { unreadLineKey(messages, unreadFrom, readUpTo) }
+    // Deep in a long opened reasoning or activity section, a Close above the composer folds it and goes back to its top.
+    TranscriptCollapseHost(bottomInset = controlsInset, state = collapse) {
     BoxWithConstraints(Modifier.fillMaxSize().pointerInput(readUpTo) {
         awaitPointerEventScope {
             var down: Offset? = null
@@ -2536,11 +2540,12 @@ private fun Messages(
                 // The wheel, or a drag on the list, seen before children consume it. A tap on a link or an icon
                 // doesn't move the list, so it leaves the jump to the unread line alone.
                 when (event.type) {
-                    PointerEventType.Scroll -> readerNavigated = true
+                    PointerEventType.Scroll -> { readerNavigated = true; collapse.navigated() }
                     PointerEventType.Press -> down = change.position
                     PointerEventType.Release -> if (event.changes.none { it.pressed }) down = null
                     PointerEventType.Move -> if (change.pressed && down?.let { (change.position - it).getDistance() > viewConfiguration.touchSlop } == true) {
                         readerNavigated = true
+                        collapse.navigated()
                     }
                 }
             }
@@ -2750,14 +2755,15 @@ private fun Messages(
                 .pointerInput(readUpTo) {
                     awaitPointerEventScope {
                         while (true) {
-                            if (awaitPointerEvent(PointerEventPass.Initial).type == PointerEventType.Press) readerNavigated = true
+                            if (awaitPointerEvent(PointerEventPass.Initial).type == PointerEventType.Press) { readerNavigated = true; collapse.navigated() }
                         }
                     }
                 },
         )
         val reduceMotion = !isDesktop && scope.coroutineContext[MotionDurationScale]?.scaleFactor == 0f
         AnimatedVisibility(
-            visible = awayFromBottom,
+            // The floating Close takes the same spot while it shows.
+            visible = awayFromBottom && collapse.active == null,
             enter = if (reduceMotion) EnterTransition.None else fadeIn() + scaleIn(),
             exit = if (reduceMotion) ExitTransition.None else fadeOut() + scaleOut(),
             modifier = Modifier.align(Alignment.BottomCenter)
@@ -2810,6 +2816,7 @@ private fun Messages(
                 } }
             }
         }
+    }
     }
 }
 
@@ -4429,14 +4436,17 @@ internal fun Disclosure(
 @Composable
 internal fun Reasoning(text: String, streaming: Boolean) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    Disclosure(
-        icon = { UnstyledIcon(Lucide.Brain, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp)) },
-        label = stringResource(Res.string.chat_usage_reasoning),
-        expanded = expanded,
-        onToggle = { expanded = !expanded },
-    ) {
-        PlatformCommentableSelection(onAction = null) {
-            MarkdownText(text.trim(), streaming = streaming, textStyle = Theme[typography][bodySmall].copy(color = Theme[colors][textSecondary]))
+    // Long and opened, it offers a floating Close once the reader is deep in it.
+    TranscriptCollapseSection(expanded, stringResource(Res.string.chat_close_reasoning), onClose = { expanded = false }) {
+        Disclosure(
+            icon = { UnstyledIcon(Lucide.Brain, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp)) },
+            label = stringResource(Res.string.chat_usage_reasoning),
+            expanded = expanded,
+            onToggle = { expanded = !expanded },
+        ) {
+            PlatformCommentableSelection(onAction = null) {
+                MarkdownText(text.trim(), streaming = streaming, textStyle = Theme[typography][bodySmall].copy(color = Theme[colors][textSecondary]))
+            }
         }
     }
 }
