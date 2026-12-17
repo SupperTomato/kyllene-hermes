@@ -20,8 +20,12 @@ data class LiveCalls3Settings(
     val captionsInNotification: Boolean = true,
     /** Music playing on the phone pauses while you or Hermes talk and comes back while Hermes works (Android). */
     val gapMusic: Boolean = false,
-    /** A chained voice chat checks the gateway, speech-to-text and text-to-speech before it listens. */
-    val preflight: Boolean = true,
+    /**
+     * A chained voice chat checks the gateway, speech-to-text and text-to-speech before it listens. Off by default: the
+     * three checks run one after another before every voice chat, up to 10 s each, and a slow one keeps the chat from
+     * starting at all.
+     */
+    val preflight: Boolean = false,
     /** At hang-up the call's words go into the chat as one folded message, which Hermes reads with the next turn. */
     val keepInChat: Boolean = false,
     /** The turns a voice call made are framed in the chat by a thin line before and after. */
