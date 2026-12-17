@@ -34,7 +34,8 @@ class PhoneSwitchesTest {
         val defaults = AppSettings()
         val changes = setOf(
             PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar,
-            PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record,
+            // Health logs entries since round 3 (HealthConnectLog), asked first.
+            PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record, PhoneTool.Health,
         )
         for (tool in PhoneTool.entries) {
             assertEquals(tool in changes, defaults.requiresPhoneToolPermission(tool), tool.id)
@@ -47,7 +48,7 @@ class PhoneSwitchesTest {
             val ask = AppSettings(phoneToolsAsk = mapOf(tool.id to true))
             val asks = setOf(
                 PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar,
-                PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record,
+                PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record, PhoneTool.Health,
             )
             assertEquals(tool in asks, ask.requiresPhoneToolPermission(tool), tool.id)
             assertTrue(ask.enabledPhoneTools().isEmpty())

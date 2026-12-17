@@ -35,6 +35,7 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 
 val notifyModule = module {
+    includes(dev.hermeskotlin.android.phone.phoneAccessAndroidModule)
     single { AppVisibility(androidApplication()) }
     single { BatterySaver(androidContext(), get()) }
     single {
@@ -71,7 +72,7 @@ val notifyModule = module {
     single { InboxApi(get(), get()) }
     single { PushListener(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
     single { PushSetup(get(), get(), get(), get(), get(), get(), deviceName = { Build.MODEL ?: "Android phone" }) }
-    single { PhoneConfirmations(androidContext(), get()) }
+    single { PhoneConfirmations(androidContext(), get(), getOrNull()) }
     single { Geofences(androidContext(), get(), get()) } bind WatchedPlaces::class
     single { ChatTargets(get(), get(), get(), get(), get()) }
     single { PhoneToolUploads(androidContext(), get(), get<SessionsApi>().uploads) }
@@ -79,6 +80,7 @@ val notifyModule = module {
     single { AndroidPhoneContext(androidContext()) } bind PhoneContextSource::class
     single { AndroidInstantCommands(androidContext(), get(), get()) } bind InstantCommandRunner::class
     single {
-        PhoneToolsBridge(get(), get(), get(), get(), get(), get(), get(), get(), deviceName = { Build.MODEL ?: "Android phone" }, phoneContext = get())
+        PhoneToolsBridge(get(), get(), get(), get(), get(), get(), get(), get(), deviceName = { Build.MODEL ?: "Android phone" }, phoneContext = get(),
+            gate = getOrNull(), log = getOrNull())
     }
 }

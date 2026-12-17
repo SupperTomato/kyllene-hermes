@@ -60,6 +60,37 @@ internal class ContactsTool(private val context: Context) {
         /** (number as saved, the same in a form to tell repeats apart). */
         val phones = mutableListOf<Pair<String, String>>()
         val emails = mutableListOf<String>()
+        var birthday: String? = null
+        var address: String? = null
+    }
+
+    /** Whether Kyllene may read the contacts at all; without it, only the people list answers. */
+    fun allowed(): Boolean =
+        ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
+
+    /**
+     * The connector's `contacts.search`: up to [limit] people matching [query], each with only the [fields] (`phone`,
+     * `email`, `birthday`, `address`) shared with the agent. Nothing without contacts access.
+     */
+    fun search(query: String, limit: Int, fields: Set<String>): List<JsonObject> {
+        if (!allowed()) return emptyList()
+        val q = query.trim()
+        if (q.length < MIN_QUERY || q.length > MAX_QUERY) return emptyList()
+        val found = when {
+            NUMBER_LIKE.matches(q) -> runCatching { byNumber(q, limit) }.getOrDefault(emptyMap())
+            '@' in q -> byEmail(q, limit)
+            else -> byName(q, limit)
+        }
+        details(found, birthdays = "birthday" in fields, addresses = "address" in fields)
+        return found.values.map { person ->
+            buildJsonObject {
+                put("name", person.name)
+                if ("phone" in fields && person.phones.isNotEmpty()) put("phones", JsonArray(person.phones.map { JsonPrimitive(it.first) }))
+                if ("email" in fields && person.emails.isNotEmpty()) put("emails", JsonArray(person.emails.map(::JsonPrimitive)))
+                if ("birthday" in fields) person.birthday?.let { put("birthday", it) }
+                if ("address" in fields) person.address?.let { put("address", it) }
+            }
+        }
     }
 
     /** Contacts whose name has a word starting with [query]: the provider's own name index, accents and case aside. */
@@ -102,19 +133,37 @@ internal class ContactsTool(private val context: Context) {
         return people
     }
 
-    /** Numbers and emails of [people], and nothing else of theirs; the main number first. */
-    private fun details(people: Map<Long, Person>) {
+    /**
+     * Numbers and emails of [people], and nothing else of theirs unless asked: [birthdays] and [addresses] for a
+     * connector agent given those. The main number first.
+     */
+    private fun details(people: Map<Long, Person>, birthdays: Boolean = false, addresses: Boolean = false) {
         if (people.isEmpty()) return
         val marks = people.keys.joinToString(",") { "?" }
-        val where = "${ContactsContract.Data.CONTACT_ID} IN ($marks) AND ${ContactsContract.Data.MIMETYPE} IN (?, ?)"
-        val whereArgs = people.keys.map(Long::toString) + Phone.CONTENT_ITEM_TYPE + Email.CONTENT_ITEM_TYPE
-        val columns = arrayOf(ContactsContract.Data.CONTACT_ID, ContactsContract.Data.MIMETYPE, ContactsContract.Data.DATA1, Phone.NORMALIZED_NUMBER)
+        val kinds = listOfNotNull(
+            Phone.CONTENT_ITEM_TYPE, Email.CONTENT_ITEM_TYPE,
+            ContactsContract.CommonDataKinds.Event.CONTENT_ITEM_TYPE.takeIf { birthdays },
+            ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE.takeIf { addresses },
+        )
+        val where = "${ContactsContract.Data.CONTACT_ID} IN ($marks) AND ${ContactsContract.Data.MIMETYPE} IN (${kinds.joinToString(",") { "?" }})"
+        val whereArgs = people.keys.map(Long::toString) + kinds
+        // DATA2 is the kind of an event (a birthday is one); Phone.NORMALIZED_NUMBER is DATA4.
+        val columns = arrayOf(ContactsContract.Data.CONTACT_ID, ContactsContract.Data.MIMETYPE, ContactsContract.Data.DATA1, Phone.NORMALIZED_NUMBER, ContactsContract.Data.DATA2)
         val order = "${ContactsContract.Data.IS_SUPER_PRIMARY} DESC, ${ContactsContract.Data.IS_PRIMARY} DESC"
         context.contentResolver.query(ContactsContract.Data.CONTENT_URI, columns, where, whereArgs.toTypedArray(), order)?.use { c ->
             while (c.moveToNext()) {
                 val person = people[c.getLong(0)] ?: continue
                 val value = c.getString(2)?.trim()?.takeIf { it.isNotEmpty() } ?: continue
-                if (c.getString(1) == Phone.CONTENT_ITEM_TYPE) {
+                val kind = c.getString(1)
+                if (kind == ContactsContract.CommonDataKinds.Event.CONTENT_ITEM_TYPE) {
+                    if (c.getInt(4) == ContactsContract.CommonDataKinds.Event.TYPE_BIRTHDAY && person.birthday == null) person.birthday = value.take(20)
+                    continue
+                }
+                if (kind == ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE) {
+                    if (person.address == null) person.address = value.replace(Regex("\\s*\\n\\s*"), ", ").take(300)
+                    continue
+                }
+                if (kind == Phone.CONTENT_ITEM_TYPE) {
                     // The same number often comes from two accounts, written two ways.
                     val same = c.getString(3)?.takeIf { it.isNotBlank() } ?: value.filter { it in '0'..'9' || it == '+' }
                     if (person.phones.none { it.second == same }) person.phones += value to same

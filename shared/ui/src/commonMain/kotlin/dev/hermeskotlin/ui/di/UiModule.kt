@@ -102,6 +102,7 @@ val uiModule = module {
     single { ReplySpeakerSource() }
     // Watched places are the platform's; one without them shows none.
     viewModel { PhoneToolsViewModel(get(), get(), getOrNull<WatchedPlaces>() ?: NoWatchedPlaces) }
+    viewModel { dev.hermeskotlin.ui.settings.PhoneAccessViewModel(get(), get(), get(), get(), get(), get(), getOrNull(), getOrNull(), getOrNull(), getOrNull()) }
 }
 
 /** The [ChatViewModel] of a chat in its own window, made with that window's `ChatHost` as its parameter. */

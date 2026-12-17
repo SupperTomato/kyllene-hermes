@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone access, round 3 (port3/phone-access): what the phone asks. -->
+    <string name="p3access_health_log_title">¿Registrar en salud?</string>
+    <string name="p3access_health_log_question">El agente quiere añadir a Health Connect:</string>
+    <string name="p3access_health_log_line">%1$s: %2$s %3$s</string>
+    <string name="p3access_health_log_food">Comida: %1$s</string>
+    <string name="p3access_allow_10_min">Permitir 10 min</string>
+</resources>

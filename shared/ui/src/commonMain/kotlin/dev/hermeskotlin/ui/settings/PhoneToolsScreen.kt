@@ -104,7 +104,11 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /** Settings → Phone tools, over the settings page. */
 @Composable
-fun PhoneToolsScreen(onBack: () -> Unit, viewModel: PhoneToolsViewModel = koinViewModel()) {
+fun PhoneToolsScreen(
+    onBack: () -> Unit,
+    viewModel: PhoneToolsViewModel = koinViewModel(),
+    accessViewModel: PhoneAccessViewModel = koinViewModel(),
+) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val status by viewModel.status.collectAsStateWithLifecycle()
     val recent by viewModel.recent.collectAsStateWithLifecycle()
@@ -116,7 +120,16 @@ fun PhoneToolsScreen(onBack: () -> Unit, viewModel: PhoneToolsViewModel = koinVi
     LaunchedEffect(Unit) { viewModel.refreshPhones() }
     // A new access is made each time the user comes back (maybe from granting location): arm the places again.
     LaunchedEffect(access) { viewModel.refreshPlaces() }
+    // Phone access (PhoneAccessSettings.kt): its pages open over this one.
+    var accessPage by remember { mutableStateOf<PhoneAccessPage?>(null) }
+    accessPage?.let { page ->
+        PhoneAccessPages(page, accessViewModel, access, onOpen = { accessPage = it }) {
+            accessPage = if (page is PhoneAccessPage.Agent) PhoneAccessPage.Agents else null
+        }
+        return
+    }
     PhoneToolsView(
+        accessSections = { PhoneAccessSectionsFor(accessViewModel) { accessPage = it } },
         settings = settings,
         status = status,
         recent = recent,
@@ -209,6 +222,7 @@ internal fun PhoneToolsView(
     nowMillis: Long = Clock.System.now().toEpochMilliseconds(),
     onPermission: (PhoneTool, Boolean) -> Unit = { _, _ -> },
     onSettings: ((AppSettings) -> AppSettings) -> Unit = {},
+    accessSections: @Composable () -> Unit = {},
 ) {
     var removing by remember { mutableStateOf<KnownPhone?>(null) }
     // Which end of quiet hours is being picked: true for the start.
@@ -423,6 +437,7 @@ internal fun PhoneToolsView(
                         )
                     }
                 }
+                accessSections()
                 if (recent.isNotEmpty()) {
                     Section(stringResource(Res.string.phone_section_used)) {
                         recent.forEachIndexed { i, use ->

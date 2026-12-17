@@ -141,7 +141,7 @@ internal class GeofenceTool(
         val place = visible(session).firstOrNull { it.id == id } ?: throw PhoneToolException("No watched place has that id.")
         // The place was added on this phone: only the user takes it back.
         val what = confirmations.text(if (place.arriving) R.string.phone_place_remove_arrive else R.string.phone_place_remove_leave, forQuestion(place.name))
-        confirmations.confirm(PhoneTool.Geofences, what, confirmations.text(R.string.phone_place_remove_title)) {
+        confirmations.confirm(PhoneTool.Geofences, what, confirmations.text(R.string.phone_place_remove_title), always = true) {
             places.remove(id)
         }
         return buildJsonObject {

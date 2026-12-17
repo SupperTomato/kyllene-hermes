@@ -55,9 +55,9 @@ fun AppSettings.enabledPhoneTools(): Set<PhoneTool> =
 val PhoneTool.hasWriteConfirmation: Boolean
     get() = when (this) {
         PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar,
-        PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record -> true
+        PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record, PhoneTool.Health -> true
         PhoneTool.Battery, PhoneTool.Network, PhoneTool.ScreenTime, PhoneTool.Location,
-        PhoneTool.Contacts, PhoneTool.Health, PhoneTool.ShowUi, PhoneTool.CallMe, PhoneTool.Torch, PhoneTool.Find,
+        PhoneTool.Contacts, PhoneTool.ShowUi, PhoneTool.CallMe, PhoneTool.Torch, PhoneTool.Find,
         PhoneTool.Notify, PhoneTool.Sensors -> false
     }
 

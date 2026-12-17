@@ -22,6 +22,8 @@ import dev.hermeskotlin.core.phone.PhoneToolException
 import dev.hermeskotlin.core.phone.PhoneToolsBridge
 import dev.hermeskotlin.core.phone.enabledPhoneTools
 import dev.hermeskotlin.core.phone.requiresPhoneToolPermission
+import dev.hermeskotlin.core.phone.access.PhoneApprovalGrants
+import dev.hermeskotlin.core.phone.access.PhoneApprovalSpan
 import dev.hermeskotlin.core.settings.SettingsStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -41,12 +43,25 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
 /** Asks before a tool action when approval is enabled or Android requires a user interaction. */
-class PhoneConfirmations(private val context: Context, private val settings: SettingsStore) {
+class PhoneConfirmations(
+    private val context: Context,
+    private val settings: SettingsStore,
+    /** Approvals given for a while (Allow for 10 minutes, an hour, until revoked). */
+    private val grants: PhoneApprovalGrants? = null,
+) {
 
-    internal class Pending(val action: (Activity) -> Unit, val done: CompletableDeferred<Unit>)
+    internal class Pending(
+        val action: (Activity) -> Unit,
+        val done: CompletableDeferred<Unit>,
+        /** Keeps an Allow for a while, when this question offers it. */
+        val keep: ((PhoneApprovalSpan) -> Unit)? = null,
+    )
 
-    /** A question as Herald shows it: [key] answers it through [allow] or [deny]. */
-    data class Asked(val key: String, val title: String, val what: String)
+    /**
+     * A question as Herald shows it: [key] answers it through [allow] or [deny]. [timed] when Allow may also be given
+     * for a while; a destructive action always asks, so it never is.
+     */
+    data class Asked(val key: String, val title: String, val what: String, val timed: Boolean = false)
 
     private val manager = NotificationManagerCompat.from(context)
     private val ids = AtomicInteger(0)
@@ -110,11 +125,13 @@ class PhoneConfirmations(private val context: Context, private val settings: Set
         what: String,
         title: String = text(R.string.phone_question_change),
         needsActivity: Boolean = false,
+        /** A destructive action (an existing thing changed): it asks every time, whatever was allowed for a while. */
+        always: Boolean = false,
         action: (Context) -> Unit,
     ) = withContext(Dispatchers.Main.immediate) {
         val caller = currentCoroutineContext()
         fun requiresApproval(): Boolean =
-            settings.settings.value?.requiresPhoneToolPermission(tool) != false ||
+            (settings.settings.value?.requiresPhoneToolPermission(tool) != false && (always || grants?.allows(tool) != true)) ||
                 keyguard?.let { it.isDeviceLocked || it.isKeyguardLocked } == true ||
                 (needsActivity && !inApp.value)
 
@@ -136,16 +153,17 @@ class PhoneConfirmations(private val context: Context, private val settings: Set
             }) return@withContext
 
         checkEnabled(tool)
-        ask(what, title, ::runAction)
+        val keep = grants?.takeIf { !always && !PhoneApprovalGrants.alwaysAsks(tool) }?.let { g -> { span: PhoneApprovalSpan -> g.grant(tool, span) } }
+        ask(what, title, keep, ::runAction)
     }
 
     /** An unanswered or cancelled question never executes; a pending question still needs Allow after opt-out. */
-    private suspend fun ask(what: String, title: String, action: (Activity) -> Unit) {
+    private suspend fun ask(what: String, title: String, keep: ((PhoneApprovalSpan) -> Unit)?, action: (Activity) -> Unit) {
         val key = "c" + ids.incrementAndGet()
-        val pending = Pending(action, CompletableDeferred())
+        val pending = Pending(action, CompletableDeferred(), keep)
         waiting[key] = pending
         val id = key.hashCode()
-        val question = Asked(key, title, what)
+        val question = Asked(key, title, what, timed = keep != null)
         try {
             createChannel()
             coroutineScope {
@@ -157,7 +175,7 @@ class PhoneConfirmations(private val context: Context, private val settings: Set
                             manager.cancel(TAG, id)
                         } else if (!pending.done.isCompleted) {
                             val cant = cantAsk()
-                                ?: if (post(id, key, title, what)) null else "Android didn't show the question, so the phone couldn't ask the user."
+                                ?: if (post(id, key, title, what, timed = keep != null)) null else "Android didn't show the question, so the phone couldn't ask the user."
                             // Seen in Herald already: it's there again when the user comes back.
                             if (cant != null && !askedInApp) throw PhoneToolException(cant)
                         }
@@ -208,7 +226,7 @@ class PhoneConfirmations(private val context: Context, private val settings: Set
     }
 
     @SuppressLint("MissingPermission") // cantAsk checks it.
-    private fun post(id: Int, key: String, title: String, what: String): Boolean {
+    private fun post(id: Int, key: String, title: String, what: String, timed: Boolean = false): Boolean {
         val allow = PendingIntent.getActivity(
             context, id,
             Intent(context, PhoneActionActivity::class.java).putExtra(EXTRA_KEY, key).putExtra(EXTRA_ID, id)
@@ -234,6 +252,20 @@ class PhoneConfirmations(private val context: Context, private val settings: Set
             .addAction(NotificationCompat.Action.Builder(0, text(R.string.phone_allow), allow)
                 .setAuthenticationRequired(true)
                 .build())
+            .apply {
+                // A third button: Allow, and the next ones for 10 minutes. The longer spans are in Herald's own question.
+                if (timed) {
+                    val forAWhile = PendingIntent.getActivity(
+                        context, id + 1,
+                        Intent(context, PhoneActionActivity::class.java).putExtra(EXTRA_KEY, key).putExtra(EXTRA_ID, id)
+                            .putExtra(EXTRA_SPAN, PhoneApprovalSpan.TenMinutes.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                    )
+                    addAction(NotificationCompat.Action.Builder(0, text(R.string.p3access_allow_10_min), forAWhile)
+                        .setAuthenticationRequired(true)
+                        .build())
+                }
+            }
             .build()
         return runCatching { manager.notify(TAG, id, notification) }.isSuccess
     }
@@ -244,6 +276,7 @@ class PhoneConfirmations(private val context: Context, private val settings: Set
         private const val NOTE_TAG = "phone_tool_note"
         internal const val EXTRA_KEY = "phone_tool_key"
         internal const val EXTRA_ID = "phone_tool_id"
+        internal const val EXTRA_SPAN = "phone_tool_span"
 
         /** How long a question waits for the user: under the agent's 120 s for a tool that asks. */
         private const val ANSWER_MS = 110_000L
@@ -269,12 +302,16 @@ class PhoneConfirmations(private val context: Context, private val settings: Set
             }
         }
 
-        /** Allow on question [key], from [activity]; false when nothing waits on it any more. */
-        fun allow(key: String, activity: Activity): Boolean {
+        /**
+         * Allow on question [key], from [activity]; false when nothing waits on it any more. With a [span] longer than
+         * once, the tool's next changes run without asking until it ends (when the question offered it).
+         */
+        fun allow(key: String, activity: Activity, span: PhoneApprovalSpan = PhoneApprovalSpan.Once): Boolean {
             val pending = waiting.remove(key) ?: return false
             asking.update { list -> list.filterNot { it.key == key } }
             try {
                 withToolFailure { pending.action(activity) }
+                if (span != PhoneApprovalSpan.Once) pending.keep?.invoke(span)
                 pending.done.complete(Unit)
             } catch (e: Exception) {
                 pending.done.completeExceptionally(e)
@@ -292,7 +329,9 @@ class PhoneConfirmations(private val context: Context, private val settings: Set
 
         internal fun allow(intent: Intent, activity: Activity) {
             // The agent stopped waiting, or the app restarted: nothing to do, but the question shouldn't stay.
-            if (intent.getStringExtra(EXTRA_KEY)?.let { allow(it, activity) } != true) forget(activity, intent)
+            val span = intent.getStringExtra(EXTRA_SPAN)?.let { name -> PhoneApprovalSpan.entries.firstOrNull { it.name == name } }
+                ?: PhoneApprovalSpan.Once
+            if (intent.getStringExtra(EXTRA_KEY)?.let { allow(it, activity, span) } != true) forget(activity, intent)
         }
 
         internal fun deny(context: Context, intent: Intent) {

@@ -106,6 +106,7 @@ internal const val UNDO_WALLPAPER_FILE = "backup.undo.wallpaper"
 expect val platformModule: Module
 
 val coreModule = module {
+    includes(dev.hermeskotlin.core.phone.access.phoneAccessCoreModule)
     single { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
     single { PersistentCookiesStorage(get()) }
     single { WebCookieJar(get(), get(), get(), get()) }

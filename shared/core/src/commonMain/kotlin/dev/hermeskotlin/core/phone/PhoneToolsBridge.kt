@@ -73,6 +73,10 @@ class PhoneToolsBridge(
     private val desktopScreensOnly: Boolean = false,
     /** The phone's time zone, battery, network (and place) told with each turn, while [AppSettings.sendsPhoneContext]. */
     private val phoneContext: PhoneContextSource? = null,
+    /** What each agent was given on the phone (Settings → Phone tools → Agents' access). */
+    private val gate: dev.hermeskotlin.core.phone.access.PhoneToolGate? = null,
+    /** The activity log every call is written to. */
+    private val log: dev.hermeskotlin.core.phone.access.PhoneActivityLog? = null,
 ) {
     private val _status = MutableStateFlow(PhoneToolsStatus())
     val status: StateFlow<PhoneToolsStatus> = _status.asStateFlow()
@@ -445,6 +449,8 @@ class PhoneToolsBridge(
             null to UNKNOWN_TOOL
         } else if (tool !in enabled(settings.settings.value)) {
             null to SWITCHED_OFF
+        } else if (gate?.allows(tool, request.profile, (connection.state.value as? ConnectionState.Connected)?.gateway?.value) == false) {
+            null to dev.hermeskotlin.core.phone.access.PhoneAccessGate.NOT_FOR_AGENT
         } else if (limit <= 0) {
             // Too late to ask or do anything the agent would still hear of: nothing runs.
             null to TOO_LONG
@@ -470,6 +476,7 @@ class PhoneToolsBridge(
             }
         }
         if (tool != null && error != SWITCHED_OFF) _recent.update { (listOf(PhoneToolUse(tool, now(), error)) + it).take(MAX_RECENT) }
+        log?.record(request.tool, dev.hermeskotlin.core.phone.access.PhoneActivity.outcomeOf(result != null, error), request.profile, reason = error)
         // Out of the running list before answering: switching the tool off now can't send a second answer.
         if (!finish(key, bound != null)) return
         if (bound != null) {
