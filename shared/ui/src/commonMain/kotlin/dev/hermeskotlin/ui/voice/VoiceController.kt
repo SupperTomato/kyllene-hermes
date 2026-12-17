@@ -42,6 +42,7 @@ import dev.hermeskotlin.core.voice.readAloudText
 import dev.hermeskotlin.core.voice.speakableText
 import dev.hermeskotlin.core.voice.speechChunks
 import dev.hermeskotlin.core.voice.speakableSoFar
+import dev.hermeskotlin.core.voice.shortSpokenReply
 import dev.hermeskotlin.ui.resources.*
 import kotlin.concurrent.Volatile
 import org.jetbrains.compose.resources.getString
@@ -770,7 +771,9 @@ class VoiceController(
             streamed && !stopped && !voicedUntilAsked -> ""
             // Voiced up to where it stopped to ask: the rest of it, which the one-shot voice reads as plain text.
             streamed -> speakableText(unsentSpeech(voicedSoFar, speakableSoFar(replyText(messages, from), complete = true)))
-            else -> (messages.drop(from).lastOrNull { it is ChatMessage.Assistant } as? ChatMessage.Assistant)?.text?.let(::speakableText).orEmpty()
+            else -> (messages.drop(from).lastOrNull { it is ChatMessage.Assistant } as? ChatMessage.Assistant)?.text
+                ?.let { if (options.shortReplies) shortSpokenReply(it, fullAnswerLine()) else it }
+                ?.let(::speakableText).orEmpty()
         }.trim()
         if (text.isEmpty()) return Turn.Done
 
@@ -1057,6 +1060,8 @@ class VoiceController(
      */
     private suspend fun feedReply(stream: SpeechStream, session: ChatSession, sentAt: Int) {
         var sent = ""
+        // A long reply is voiced as its start and a pointer to the chat (Settings › Voice › Short spoken replies).
+        val fullAnswer = if (options.shortReplies) fullAnswerLine() else null
         session.state
             .transformWhile {
                 emit(it)
@@ -1069,7 +1074,7 @@ class VoiceController(
             // Behind a fast reply, only the latest of it matters.
             .conflate()
             .collect { (reply, complete) ->
-                val now = speakableSoFar(reply, complete)
+                val now = speakableSoFar(fullAnswer?.let { shortSpokenReply(reply, it, complete) } ?: reply, complete)
                 val unsent = unsentSpeech(sent, now)
                 if (unsent.isNotEmpty()) {
                     stream.append(unsent)

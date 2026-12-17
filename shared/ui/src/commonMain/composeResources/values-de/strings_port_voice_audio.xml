@@ -4,4 +4,7 @@
     <string name="port_voice_keep_screen_on_detail">Solange ein Sprachchat offen ist, damit du ihn mit dem Handy in einer Halterung verfolgen kannst. Beim Diktieren bleibt er immer an.</string>
     <string name="port_voice_sounds">Töne</string>
     <string name="port_voice_sounds_detail">Ein steigender Ton, wenn der Sprachchat zuhört, ein fallender, sobald er dich verstanden hat – so geht es auch ohne hinzusehen.</string>
+    <string name="port_voice_full_answer_in_chat">Die ganze Antwort steht im Chat.</string>
+    <string name="port_voice_short_replies">Kurze gesprochene Antworten</string>
+    <string name="port_voice_short_replies_detail">Im Sprachchat wird bei langen Antworten nur der Anfang und der erste Listenpunkt vorgelesen, dann der Hinweis, dass der Rest im Chat steht. Eine Frage am Ende wird trotzdem gestellt.</string>
 </resources>

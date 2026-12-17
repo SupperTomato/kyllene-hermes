@@ -4,4 +4,7 @@
     <string name="port_voice_keep_screen_on_detail">Amíg hangcsevegés van nyitva, hogy tartóban is követhesd. Diktálás közben mindig ébren marad.</string>
     <string name="port_voice_sounds">Hangjelzések</string>
     <string name="port_voice_sounds_detail">Emelkedő hang, amikor a hangcsevegés figyelni kezd, és ereszkedő, amikor megkapta, amit mondtál – így nézés nélkül is használható.</string>
+    <string name="port_voice_full_answer_in_chat">A teljes válasz a csevegésben van.</string>
+    <string name="port_voice_short_replies">Rövid felolvasott válaszok</string>
+    <string name="port_voice_short_replies_detail">Hangcsevegésben a hosszú válasznak csak az eleje és egy lista első pontja hangzik el, majd hogy a többi a csevegésben van. A végén feltett kérdés így is elhangzik.</string>
 </resources>

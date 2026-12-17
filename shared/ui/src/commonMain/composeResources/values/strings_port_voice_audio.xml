@@ -5,4 +5,7 @@
     <string name="port_voice_keep_screen_on_detail">While a voice chat is open, so you can follow it with the phone in a holder. Dictation always keeps it on.</string>
     <string name="port_voice_sounds">Sounds</string>
     <string name="port_voice_sounds_detail">A rising note as the voice chat starts listening, a falling one once it has what you said, so you can use it without looking.</string>
+    <string name="port_voice_full_answer_in_chat">The full answer is in the chat.</string>
+    <string name="port_voice_short_replies">Short spoken replies</string>
+    <string name="port_voice_short_replies_detail">In a voice chat, a long reply is read as its start and the first item of a list, then that the rest is in the chat. A question at the end is still asked.</string>
 </resources>

@@ -4,6 +4,10 @@ import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.voice.SpeechPlayer
 import dev.hermeskotlin.core.voice.VOICE_CUE_SAMPLE_RATE
 import dev.hermeskotlin.core.voice.VoiceCue
+import dev.hermeskotlin.core.voice.shortSpokenReply
+import dev.hermeskotlin.ui.resources.Res
+import dev.hermeskotlin.ui.resources.port_voice_full_answer_in_chat
+import org.jetbrains.compose.resources.getString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -21,11 +25,14 @@ import kotlinx.coroutines.launch
 data class VoiceOptions(
     /** The chat's sounds: one as the microphone opens for you, another once what you said is taken ([VoiceCue]). */
     val cues: Boolean = false,
+    /** A long reply is said as its start, then that the rest is in the chat, its question kept ([shortSpokenReply]). */
+    val shortReplies: Boolean = false,
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
 fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions = VoiceOptions(
     cues = settings.voiceCues,
+    shortReplies = settings.voiceShortReplies,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */
@@ -50,3 +57,7 @@ internal suspend fun playVoiceCue(player: SpeechPlayer, cue: VoiceCue) {
     } catch (_: Exception) {
     }
 }
+
+/** What a cut reply says after its start: that the rest is in the chat. English where the catalogue can't be read. */
+internal suspend fun fullAnswerLine(): String =
+    runCatching { getString(Res.string.port_voice_full_answer_in_chat) }.getOrNull() ?: "The full answer is in the chat."

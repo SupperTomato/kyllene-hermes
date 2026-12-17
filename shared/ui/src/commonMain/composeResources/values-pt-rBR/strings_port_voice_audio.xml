@@ -4,4 +4,7 @@
     <string name="port_voice_keep_screen_on_detail">Enquanto um chat de voz estiver aberto, para acompanhá-lo com o celular num suporte. O ditado sempre a mantém ligada.</string>
     <string name="port_voice_sounds">Sons</string>
     <string name="port_voice_sounds_detail">Um tom ascendente quando o chat de voz começa a ouvir e um descendente quando já tem o que você disse, para usar sem olhar.</string>
+    <string name="port_voice_full_answer_in_chat">A resposta completa está no chat.</string>
+    <string name="port_voice_short_replies">Respostas faladas curtas</string>
+    <string name="port_voice_short_replies_detail">No chat de voz, de uma resposta longa é lido o início e o primeiro item de uma lista, e depois que o resto está no chat. Uma pergunta no final ainda é feita.</string>
 </resources>

@@ -276,6 +276,8 @@ data class AppSettings(
     val voiceKeepScreenOn: Boolean = true,
     /** The voice chat's sounds: one as it starts listening, another once it has taken what was said. */
     val voiceCues: Boolean = true,
+    /** A long reply is said as its start and a pointer to the chat, keeping its question, as Hermes Desktop does. */
+    val voiceShortReplies: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */
