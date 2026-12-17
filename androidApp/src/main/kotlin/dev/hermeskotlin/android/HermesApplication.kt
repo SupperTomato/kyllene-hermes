@@ -128,6 +128,8 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.notify.CronAlarms(this, koin.get(), koin.get(), koin.get(), koin.get()).start()
         // Screen-off for private profiles, and the background refresh of chats (Settings › Chats; off by default).
         dev.hermeskotlin.android.chats3.Chats3Android(this, koin.get(), koin.get()).start()
+        // Wearables (wear3): the Bluetooth voice pendant's link, off unless turned on in Settings › Connected devices.
+        koin.get<dev.hermeskotlin.android.wear3.Wear3Pendants>().start()
     }
 
     /** Mirrors the assistant launch preference for synchronous cold-start reads in HeraldAssistSession. */

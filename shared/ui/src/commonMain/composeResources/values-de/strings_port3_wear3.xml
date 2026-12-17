@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_section">Sprach-Anhänger</string>
+    <string name="wear3_pendant">Bluetooth-Sprach-Anhänger</string>
+    <string name="wear3_pendant_detail">Ein Omi- oder Hermes-Buddy-Gerät als Mikrofon und Antwortanzeige. Hält eingeschaltet eine Bluetooth-Verbindung: den ganzen Tag etwas Akku. Fragt beim Einschalten nach Bluetooth.</string>
+    <string name="wear3_pendant_refused">Bluetooth wurde nicht erlaubt, der Anhänger bleibt aus.</string>
+    <string name="wear3_pendant_picked">Anhänger</string>
+    <string name="wear3_pendant_none">Noch keiner gewählt</string>
+    <string name="wear3_pendant_state_listening">%1$s · hört zu</string>
+    <string name="wear3_pendant_state_battery">%1$s · verbunden · Akku %2$d%</string>
+    <string name="wear3_pendant_state_connected">%1$s · verbunden</string>
+    <string name="wear3_pendant_state_searching">%1$s · wartet auf Reichweite</string>
+    <string name="wear3_pendant_find">Anhänger in der Nähe suchen</string>
+    <string name="wear3_pendant_scanning">Sucht 15 Sekunden lang…</string>
+    <string name="wear3_pendant_talk">Über den Anhänger sprechen</string>
+    <string name="wear3_pendant_send">Gesagtes senden</string>
+    <string name="wear3_pendant_replies">Antworten auf seinem Bildschirm</string>
+    <string name="wear3_pendant_replies_detail">Antwort und was Hermes tut, auf einem Anhänger mit Bildschirm</string>
+    <string name="wear3_pendant_heard">Zuletzt gehört: %1$s</string>
+    <string name="wear3_pendant_heard_phone">Auf diesem Handy aufgeschrieben.</string>
+    <string name="wear3_pendant_heard_gateway">Die Aufnahme ging zum Aufschreiben an dein Gateway.</string>
+    <string name="wear3_pendant_no_opus">Dieses Handy kann den Opus-Ton des Anhängers nicht dekodieren.</string>
+    <string name="wear3_pendant_no_bluetooth">Bluetooth ist auf diesem Handy aus oder fehlt.</string>
+</resources>

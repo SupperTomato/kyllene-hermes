@@ -110,6 +110,8 @@ internal fun ConnectedDevicesView(settings: AppSettings, onUpdate: ((AppSettings
                         modifier = Modifier.padding(14.dp),
                     )
                 }
+                // Round 3's wearables (wear3): the Bluetooth voice pendant.
+                Wear3PendantSection(settings, onUpdate)
             }
         }
     }

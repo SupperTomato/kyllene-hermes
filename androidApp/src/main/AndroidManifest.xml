@@ -68,6 +68,23 @@
     <uses-feature
         android:name="android.hardware.camera.any"
         android:required="false" />
+    <!-- The Bluetooth voice pendant (wear3), asked for only when it's turned on: finding it (never for location) and
+         keeping its link up with Kyllene out of sight. Before Android 12, scanning took location instead. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="false" />
     <!-- The Find my phone phone tool buzzes; a normal permission, granted at install. -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- The Screen time phone tool, once the user grants Usage access in Android's settings. -->
@@ -679,6 +696,12 @@
             android:name=".notify.LiveNotesService"
             android:exported="false"
             android:foregroundServiceType="microphone" />
+
+        <!-- The Bluetooth voice pendant's link while it's on (wear3, Wear3PendantService). -->
+        <service
+            android:name=".wear3.Wear3PendantService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
 
         <!-- Wake phrase › Listen in the background: hears the wake phrase with the app out of sight (WakeStandbyService). -->
         <service

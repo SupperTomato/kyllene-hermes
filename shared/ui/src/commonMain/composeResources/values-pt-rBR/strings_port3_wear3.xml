@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_section">Pingente de voz</string>
+    <string name="wear3_pendant">Pingente de voz Bluetooth</string>
+    <string name="wear3_pendant_detail">Um dispositivo Omi ou Hermes Buddy como microfone e tela de respostas. Mantém uma conexão Bluetooth enquanto ligado: um pouco de bateria o dia todo. Pede Bluetooth ao ligar.</string>
+    <string name="wear3_pendant_refused">O Bluetooth não foi permitido, então o pingente continua desligado.</string>
+    <string name="wear3_pendant_picked">Pingente</string>
+    <string name="wear3_pendant_none">Nenhum escolhido ainda</string>
+    <string name="wear3_pendant_state_listening">%1$s · ouvindo</string>
+    <string name="wear3_pendant_state_battery">%1$s · conectado · bateria %2$d%</string>
+    <string name="wear3_pendant_state_connected">%1$s · conectado</string>
+    <string name="wear3_pendant_state_searching">%1$s · aguardando ficar ao alcance</string>
+    <string name="wear3_pendant_find">Procurar um pingente por perto</string>
+    <string name="wear3_pendant_scanning">Procurando por 15 segundos…</string>
+    <string name="wear3_pendant_talk">Falar pelo pingente</string>
+    <string name="wear3_pendant_send">Enviar o que foi dito</string>
+    <string name="wear3_pendant_replies">Respostas na tela dele</string>
+    <string name="wear3_pendant_replies_detail">A resposta e o que o Hermes está fazendo, num pingente com tela</string>
+    <string name="wear3_pendant_heard">Último ouvido: %1$s</string>
+    <string name="wear3_pendant_heard_phone">Transcrito neste celular.</string>
+    <string name="wear3_pendant_heard_gateway">A gravação foi para o seu gateway para ser transcrita.</string>
+    <string name="wear3_pendant_no_opus">Este celular não consegue decodificar o áudio Opus do pingente.</string>
+    <string name="wear3_pendant_no_bluetooth">O Bluetooth está desligado ou ausente neste celular.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_channel">Hangos medál</string>
+    <string name="wear3_pendant_title">Hangos medál</string>
+    <string name="wear3_pendant_searching">Várakozás a medálra</string>
+    <string name="wear3_pendant_listening">Figyel a medálon át</string>
+    <string name="wear3_pendant_connected">Csatlakozva</string>
+    <string name="wear3_pendant_connected_battery">Csatlakozva · akku %1$d%%</string>
+    <string name="wear3_pendant_talk">Beszéd</string>
+    <string name="wear3_pendant_send">Küldés</string>
+</resources>

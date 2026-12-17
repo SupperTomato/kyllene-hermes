@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_section">Colgante de voz</string>
+    <string name="wear3_pendant">Colgante de voz Bluetooth</string>
+    <string name="wear3_pendant_detail">Un dispositivo Omi o Hermes Buddy como micrófono y pantalla de respuestas. Mantiene un enlace Bluetooth mientras está activo: algo de batería todo el día. Pide Bluetooth al activarlo.</string>
+    <string name="wear3_pendant_refused">No se permitió el Bluetooth, así que el colgante sigue desactivado.</string>
+    <string name="wear3_pendant_picked">Colgante</string>
+    <string name="wear3_pendant_none">Ninguno elegido aún</string>
+    <string name="wear3_pendant_state_listening">%1$s · escuchando</string>
+    <string name="wear3_pendant_state_battery">%1$s · conectado · batería %2$d%</string>
+    <string name="wear3_pendant_state_connected">%1$s · conectado</string>
+    <string name="wear3_pendant_state_searching">%1$s · esperando a que esté cerca</string>
+    <string name="wear3_pendant_find">Buscar un colgante cercano</string>
+    <string name="wear3_pendant_scanning">Buscando durante 15 segundos…</string>
+    <string name="wear3_pendant_talk">Hablar por el colgante</string>
+    <string name="wear3_pendant_send">Enviar lo dicho</string>
+    <string name="wear3_pendant_replies">Respuestas en su pantalla</string>
+    <string name="wear3_pendant_replies_detail">La respuesta y lo que hace Hermes, en un colgante con pantalla</string>
+    <string name="wear3_pendant_heard">Último oído: %1$s</string>
+    <string name="wear3_pendant_heard_phone">Transcrito en este móvil.</string>
+    <string name="wear3_pendant_heard_gateway">La grabación se envió a tu gateway para transcribirla.</string>
+    <string name="wear3_pendant_no_opus">Este móvil no puede decodificar el audio Opus del colgante.</string>
+    <string name="wear3_pendant_no_bluetooth">El Bluetooth está apagado o no existe en este móvil.</string>
+</resources>

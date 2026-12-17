@@ -686,6 +686,12 @@ data class AppSettings(
     /** Hands-free listening, round 3: neural end of speech, Voice Match, the wake phrase's extras, look and shake to talk. */
     @PhoneOnly
     val wakeListening3: WakeListening3Settings = WakeListening3Settings(),
+    /** Watch and wearables, round 3: the Pebble's speaker, memos and questions, the camera in voice mode (Wear3Settings.kt). */
+    @PhoneOnly
+    val wear3: Wear3Settings = Wear3Settings(),
+    /** This phone's Bluetooth voice pendant, never in a backup (Wear3Settings.kt). */
+    @DeviceLocal
+    val wear3Device: Wear3DeviceSettings = Wear3DeviceSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

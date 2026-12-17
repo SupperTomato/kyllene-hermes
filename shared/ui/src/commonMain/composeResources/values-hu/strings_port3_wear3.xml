@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_section">Hangos medál</string>
+    <string name="wear3_pendant">Bluetooth hangos medál</string>
+    <string name="wear3_pendant_detail">Omi vagy Hermes Buddy eszköz mikrofonként és válaszkijelzőként. Bekapcsolva Bluetooth-kapcsolatot tart: egész nap egy kevés akkumulátor. Bekapcsoláskor Bluetooth-engedélyt kér.</string>
+    <string name="wear3_pendant_refused">A Bluetooth nem lett engedélyezve, így a medál kikapcsolva marad.</string>
+    <string name="wear3_pendant_picked">Medál</string>
+    <string name="wear3_pendant_none">Még nincs kiválasztva</string>
+    <string name="wear3_pendant_state_listening">%1$s · figyel</string>
+    <string name="wear3_pendant_state_battery">%1$s · csatlakozva · akku %2$d%</string>
+    <string name="wear3_pendant_state_connected">%1$s · csatlakozva</string>
+    <string name="wear3_pendant_state_searching">%1$s · hatótávra vár</string>
+    <string name="wear3_pendant_find">Közeli medál keresése</string>
+    <string name="wear3_pendant_scanning">Keresés 15 másodpercig…</string>
+    <string name="wear3_pendant_talk">Beszéd a medálon át</string>
+    <string name="wear3_pendant_send">Az elhangzottak küldése</string>
+    <string name="wear3_pendant_replies">Válaszok a kijelzőjén</string>
+    <string name="wear3_pendant_replies_detail">A válasz és amit Hermes csinál, kijelzős medálon</string>
+    <string name="wear3_pendant_heard">Utoljára hallott: %1$s</string>
+    <string name="wear3_pendant_heard_phone">Ezen a telefonon leírva.</string>
+    <string name="wear3_pendant_heard_gateway">A felvétel az átjáródra ment leírásra.</string>
+    <string name="wear3_pendant_no_opus">Ez a telefon nem tudja dekódolni a medál Opus hangját.</string>
+    <string name="wear3_pendant_no_bluetooth">A Bluetooth ki van kapcsolva vagy hiányzik ezen a telefonon.</string>
+</resources>

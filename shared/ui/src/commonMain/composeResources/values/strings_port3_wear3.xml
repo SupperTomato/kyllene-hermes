@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_section">Voice pendant</string>
+    <string name="wear3_pendant">Bluetooth voice pendant</string>
+    <string name="wear3_pendant_detail">An Omi or Hermes Buddy device as a microphone and reply screen. Keeps a Bluetooth link while on: a little battery all day. Asks for Bluetooth when turned on.</string>
+    <string name="wear3_pendant_refused">Bluetooth wasn’t allowed, so the pendant stays off.</string>
+    <string name="wear3_pendant_picked">Pendant</string>
+    <string name="wear3_pendant_none">None picked yet</string>
+    <string name="wear3_pendant_state_listening">%1$s · listening</string>
+    <string name="wear3_pendant_state_battery">%1$s · connected · battery %2$d%</string>
+    <string name="wear3_pendant_state_connected">%1$s · connected</string>
+    <string name="wear3_pendant_state_searching">%1$s · waiting for it to come in range</string>
+    <string name="wear3_pendant_find">Find a pendant nearby</string>
+    <string name="wear3_pendant_scanning">Looking for 15 seconds…</string>
+    <string name="wear3_pendant_talk">Talk through the pendant</string>
+    <string name="wear3_pendant_send">Send what was said</string>
+    <string name="wear3_pendant_replies">Replies on its screen</string>
+    <string name="wear3_pendant_replies_detail">The reply and what Hermes is doing, on a pendant with a screen</string>
+    <string name="wear3_pendant_heard">Last heard: %1$s</string>
+    <string name="wear3_pendant_heard_phone">Written down on this phone.</string>
+    <string name="wear3_pendant_heard_gateway">The recording went to your gateway to be written down.</string>
+    <string name="wear3_pendant_no_opus">This phone can’t decode the pendant’s Opus audio.</string>
+    <string name="wear3_pendant_no_bluetooth">Bluetooth is off or missing on this phone.</string>
+</resources>

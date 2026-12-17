@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_section">Pendentif vocal</string>
+    <string name="wear3_pendant">Pendentif vocal Bluetooth</string>
+    <string name="wear3_pendant_detail">Un appareil Omi ou Hermes Buddy comme micro et écran de réponse. Garde un lien Bluetooth tant qu’il est activé : un peu de batterie toute la journée. Demande le Bluetooth à l’activation.</string>
+    <string name="wear3_pendant_refused">Le Bluetooth n’a pas été autorisé, le pendentif reste désactivé.</string>
+    <string name="wear3_pendant_picked">Pendentif</string>
+    <string name="wear3_pendant_none">Aucun choisi</string>
+    <string name="wear3_pendant_state_listening">%1$s · écoute</string>
+    <string name="wear3_pendant_state_battery">%1$s · connecté · batterie %2$d%</string>
+    <string name="wear3_pendant_state_connected">%1$s · connecté</string>
+    <string name="wear3_pendant_state_searching">%1$s · en attente de portée</string>
+    <string name="wear3_pendant_find">Chercher un pendentif à proximité</string>
+    <string name="wear3_pendant_scanning">Recherche pendant 15 secondes…</string>
+    <string name="wear3_pendant_talk">Parler via le pendentif</string>
+    <string name="wear3_pendant_send">Envoyer ce qui a été dit</string>
+    <string name="wear3_pendant_replies">Réponses sur son écran</string>
+    <string name="wear3_pendant_replies_detail">La réponse et ce que fait Hermes, sur un pendentif avec écran</string>
+    <string name="wear3_pendant_heard">Dernier entendu : %1$s</string>
+    <string name="wear3_pendant_heard_phone">Transcrit sur ce téléphone.</string>
+    <string name="wear3_pendant_heard_gateway">L’enregistrement est allé à votre passerelle pour être transcrit.</string>
+    <string name="wear3_pendant_no_opus">Ce téléphone ne peut pas décoder l’audio Opus du pendentif.</string>
+    <string name="wear3_pendant_no_bluetooth">Le Bluetooth est désactivé ou absent sur ce téléphone.</string>
+</resources>

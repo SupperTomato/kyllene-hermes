@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_channel">Pendentif vocal</string>
+    <string name="wear3_pendant_title">Pendentif vocal</string>
+    <string name="wear3_pendant_searching">En attente du pendentif</string>
+    <string name="wear3_pendant_listening">Écoute via le pendentif</string>
+    <string name="wear3_pendant_connected">Connecté</string>
+    <string name="wear3_pendant_connected_battery">Connecté · batterie %1$d%%</string>
+    <string name="wear3_pendant_talk">Parler</string>
+    <string name="wear3_pendant_send">Envoyer</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_section">语音挂坠</string>
+    <string name="wear3_pendant">蓝牙语音挂坠</string>
+    <string name="wear3_pendant_detail">将 Omi 或 Hermes Buddy 设备用作麦克风和回复屏幕。开启时保持蓝牙连接：全天会消耗少量电量。开启时会请求蓝牙权限。</string>
+    <string name="wear3_pendant_refused">未允许蓝牙，因此挂坠保持关闭。</string>
+    <string name="wear3_pendant_picked">挂坠</string>
+    <string name="wear3_pendant_none">尚未选择</string>
+    <string name="wear3_pendant_state_listening">%1$s · 正在聆听</string>
+    <string name="wear3_pendant_state_battery">%1$s · 已连接 · 电量 %2$d%</string>
+    <string name="wear3_pendant_state_connected">%1$s · 已连接</string>
+    <string name="wear3_pendant_state_searching">%1$s · 等待进入范围</string>
+    <string name="wear3_pendant_find">查找附近的挂坠</string>
+    <string name="wear3_pendant_scanning">正在查找 15 秒…</string>
+    <string name="wear3_pendant_talk">通过挂坠说话</string>
+    <string name="wear3_pendant_send">发送所说内容</string>
+    <string name="wear3_pendant_replies">在其屏幕上显示回复</string>
+    <string name="wear3_pendant_replies_detail">在带屏幕的挂坠上显示回复和 Hermes 的状态</string>
+    <string name="wear3_pendant_heard">最近听到：%1$s</string>
+    <string name="wear3_pendant_heard_phone">已在此手机上转写。</string>
+    <string name="wear3_pendant_heard_gateway">录音已发送到你的网关进行转写。</string>
+    <string name="wear3_pendant_no_opus">此手机无法解码挂坠的 Opus 音频。</string>
+    <string name="wear3_pendant_no_bluetooth">此手机的蓝牙已关闭或不可用。</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear3_pendant_channel">语音挂坠</string>
+    <string name="wear3_pendant_title">语音挂坠</string>
+    <string name="wear3_pendant_searching">正在等待挂坠</string>
+    <string name="wear3_pendant_listening">正在通过挂坠聆听</string>
+    <string name="wear3_pendant_connected">已连接</string>
+    <string name="wear3_pendant_connected_battery">已连接 · 电量 %1$d%%</string>
+    <string name="wear3_pendant_talk">说话</string>
+    <string name="wear3_pendant_send">发送</string>
+</resources>
