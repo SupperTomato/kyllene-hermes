@@ -174,16 +174,23 @@ enum class GatewayFileKind(val label: String) {
     Table("Table"),
     Code("Code"),
     Html("HTML"),
+
+    /** A vector drawing: drawn by the platform's browser as an image (no scripts, no network), or shown as its source. */
+    Svg("Drawing"),
     Text("Text"),
     Image("Picture"),
 
     /** Pages drawn from the whole file, not the gateway's text preview. */
     Pdf("PDF"),
+
+    /** Played in the chat, streamed from the gateway; Save and Share stay on its card. */
+    Audio("Audio"),
+    Video("Video"),
     Other("File"),
     ;
 
-    /** Shown in the file viewer at all; the rest go straight to a card with Save and Share. */
-    val previewable: Boolean get() = this != Image && this != Other
+    /** Shown in the file viewer at all; the rest go straight to a card with Save and Share, or to the player. */
+    val previewable: Boolean get() = this != Image && this != Other && this != Audio && this != Video
 
     companion object {
         fun of(name: String): GatewayFileKind {
@@ -196,6 +203,9 @@ enum class GatewayFileKind(val label: String) {
                 ext in IMAGE -> Image
                 ext == "pdf" -> Pdf
                 ext in HTML -> Html
+                ext == "svg" -> Svg
+                ext in AUDIO -> Audio
+                ext in VIDEO -> Video
                 ext in CODE || lower in CODE_NAMES -> Code
                 ext in TEXT || ext.isEmpty() || lower.startsWith(".") -> Text
                 ext in BINARY -> Other
@@ -209,7 +219,7 @@ enum class GatewayFileKind(val label: String) {
         private val TABLE = setOf("csv", "tsv")
         // What Android decodes: HEIC/HEIF from Android 9, AVIF from 12; on an older phone the viewer says it
         // can't show the picture and still saves or shares it. TIFF has a small decoder of Herald's own (baseline
-        // strips only; anything else gets the same message), and SVG is shown as code.
+        // strips only; anything else gets the same message), and SVG is a [Svg] drawing.
         private val IMAGE = setOf("png", "jpg", "jpeg", "gif", "webp", "bmp", "heic", "heif", "avif", "ico", "tif", "tiff")
         private val HTML = setOf("html", "htm")
 
@@ -221,14 +231,17 @@ enum class GatewayFileKind(val label: String) {
         private val CODE = setOf(
             "kt", "kts", "java", "py", "js", "mjs", "cjs", "jsx", "ts", "tsx", "go", "rs", "rb", "php", "c", "h", "cc", "cpp",
             "hpp", "cs", "swift", "m", "scala", "lua", "r", "pl", "sh", "bash", "zsh", "fish", "ps1", "sql",
-            "css", "scss", "less", "vue", "svelte", "xml", "svg", "yaml", "yml", "toml", "ini", "cfg", "conf", "properties",
+            "css", "scss", "less", "vue", "svelte", "xml", "yaml", "yml", "toml", "ini", "cfg", "conf", "properties",
             "gradle", "dart", "ex", "exs", "hs", "zig", "nim", "tf", "proto", "graphql", "diff", "patch",
         )
+        // What Media3 plays on a phone. The gateway streams all but AAC and the ones only here (`3gp`, `m4v`,
+        // `oga`), which are fetched whole instead.
+        internal val AUDIO = setOf("mp3", "wav", "ogg", "oga", "opus", "flac", "m4a", "aac")
+        internal val VIDEO = setOf("mp4", "m4v", "mov", "mkv", "webm", "avi", "3gp")
         internal val CODE_NAMES = setOf("dockerfile", "makefile", "justfile", "procfile", "gemfile", "rakefile")
         private val BINARY = setOf(
             "zip", "gz", "tgz", "bz2", "xz", "7z", "rar", "tar", "apk", "aab", "jar", "exe", "dll", "so", "dylib", "bin",
-            "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "epub", "mp3", "wav", "ogg", "opus", "flac", "m4a",
-            "aac", "mp4", "mov", "mkv", "webm", "avi", "psd", "ttf", "otf", "woff", "woff2", "sqlite", "db",
+            "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "epub", "psd", "ttf", "otf", "woff", "woff2", "sqlite", "db",
         )
     }
 }

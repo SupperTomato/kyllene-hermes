@@ -77,10 +77,12 @@ import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.ExternalLink
 import com.composables.icons.lucide.File
+import com.composables.icons.lucide.FileAudio
 import com.composables.icons.lucide.FileCode
 import com.composables.icons.lucide.FileImage
 import com.composables.icons.lucide.FileSpreadsheet
 import com.composables.icons.lucide.FileText
+import com.composables.icons.lucide.FileVideo
 import com.composables.icons.lucide.FileWarning
 import com.composables.icons.lucide.Globe
 import com.composables.icons.lucide.Lucide
@@ -403,7 +405,7 @@ internal fun FileViewerPage(
         notice = actions.shareFailure(bytes, file.name)?.let { Notice(it, error = true) }
     }
 
-    val drawn = kind == GatewayFileKind.Markdown || kind == GatewayFileKind.Table || kind == GatewayFileKind.Html
+    val drawn = kind == GatewayFileKind.Markdown || kind == GatewayFileKind.Table || kind == GatewayFileKind.Html || kind == GatewayFileKind.Svg
     val textual = ready != null && !drawn || ready != null && raw
 
     Column(Modifier.fillMaxSize().background(Theme[colors][background]).windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -459,7 +461,7 @@ internal fun FileViewerPage(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 // The switch takes the room the buttons leave: it fills its width and would push them off screen.
-                if (kind == GatewayFileKind.Markdown || kind == GatewayFileKind.Table || kind == GatewayFileKind.Json || kind == GatewayFileKind.Html) {
+                if (kind == GatewayFileKind.Markdown || kind == GatewayFileKind.Table || kind == GatewayFileKind.Json || kind == GatewayFileKind.Html || kind == GatewayFileKind.Svg) {
                     val source = stringResource(Res.string.chat_file_source)
                     // One word for the drawn side of every file that has this switch, against Source.
                     val shown = stringResource(Res.string.chat_file_preview)
@@ -626,6 +628,11 @@ private const val PICTURE_EDGE = 1600
 private fun FileBody(file: GatewayFile, kind: GatewayFileKind, text: FileText, raw: Boolean, wrap: Boolean) {
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
     val framed = Modifier.fillMaxSize().clip(shape).background(Theme[colors][well]).border(1.dp, Theme[colors][stroke], shape)
+    // A drawing is drawn as an image on white, in the same script-less, offline browser as a page.
+    if (kind == GatewayFileKind.Svg && !raw) {
+        val drawing = remember(text.text) { svgDocument(text.text) }
+        if (HtmlBody(drawing, rememberWidgetTheme(), framed.background(androidx.compose.ui.graphics.Color.White))) return
+    }
     // An HTML file is a page. Where the platform has no browser to draw it with, it keeps its source.
     if (kind == GatewayFileKind.Html && !raw) {
         if (HtmlBody(text.text, rememberWidgetTheme(), Modifier.fillMaxSize())) return
@@ -821,8 +828,11 @@ internal fun kindIcon(kind: GatewayFileKind): ImageVector = when (kind) {
     GatewayFileKind.Table -> Lucide.FileSpreadsheet
     GatewayFileKind.Code -> Lucide.FileCode
     GatewayFileKind.Html -> Lucide.Globe
+    GatewayFileKind.Svg -> Lucide.FileImage
     GatewayFileKind.Image -> Lucide.FileImage
     GatewayFileKind.Pdf -> Lucide.BookOpen
+    GatewayFileKind.Audio -> Lucide.FileAudio
+    GatewayFileKind.Video -> Lucide.FileVideo
     GatewayFileKind.Other -> Lucide.File
 }
 
@@ -830,6 +840,7 @@ internal fun kindIcon(kind: GatewayFileKind): ImageVector = when (kind) {
 private fun languageOf(file: GatewayFile): String? = when (file.kind) {
     GatewayFileKind.Json -> "json"
     GatewayFileKind.Html -> "html"
+    GatewayFileKind.Svg -> "xml"
     GatewayFileKind.Code -> file.extension.ifEmpty { file.name.lowercase() }
     else -> null
 }
@@ -867,9 +878,12 @@ internal fun kindLabel(kind: GatewayFileKind): String = stringResource(
         GatewayFileKind.Table -> Res.string.chat_kind_table
         GatewayFileKind.Code -> Res.string.chat_kind_code
         GatewayFileKind.Html -> Res.string.portmedia_kind_html
+        GatewayFileKind.Svg -> Res.string.portmedia_kind_svg
         GatewayFileKind.Text -> Res.string.chat_kind_text
         GatewayFileKind.Image -> Res.string.chat_kind_picture
         GatewayFileKind.Pdf -> Res.string.chat_kind_pdf
+        GatewayFileKind.Audio -> Res.string.portmedia_kind_audio
+        GatewayFileKind.Video -> Res.string.portmedia_kind_video
         GatewayFileKind.Other -> Res.string.chat_kind_file
     },
 )

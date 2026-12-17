@@ -590,7 +590,8 @@ class ReplyImageGalleryTest {
 
     @Test
     fun keyboardFocusRevealsActionsForAnUndecodableInlineImage() = runDesktopComposeUiTest(width = 900, height = 600) {
-        val diagram = ReplyMedia("/diagram.svg", "diagram.svg", isImage = true)
+        // Not an SVG: a gateway SVG is drawn as a drawing (ReplySvg), not decoded as a picture.
+        val diagram = ReplyMedia("/diagram.heic", "diagram.heic", isImage = true)
         setContent {
             HermesTheme {
                 CompositionLocalProvider(LocalMediaLoader provides { "<svg/>".encodeToByteArray() }) {
@@ -598,8 +599,8 @@ class ReplyImageGalleryTest {
                 }
             }
         }
-        waitUntil { onAllNodes(hasText("Couldn’t load diagram.svg")).fetchSemanticsNodes().size == 1 }
-        val save = onNodeWithContentDescription("Save diagram.svg")
+        waitUntil { onAllNodes(hasText("Couldn’t load diagram.heic")).fetchSemanticsNodes().size == 1 }
+        val save = onNodeWithContentDescription("Save diagram.heic")
         save.assertDoesNotExist()
         onRoot().performKeyInput { pressKey(Key.Tab) }
         save.assertIsEnabled()

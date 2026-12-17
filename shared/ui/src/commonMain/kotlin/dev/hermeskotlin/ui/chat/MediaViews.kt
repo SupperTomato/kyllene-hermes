@@ -88,6 +88,7 @@ import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.chat.ReplyMedia
+import dev.hermeskotlin.core.media.MediaType
 import dev.hermeskotlin.designsystem.bodySmall
 import dev.hermeskotlin.designsystem.caption
 import dev.hermeskotlin.designsystem.colors
@@ -155,8 +156,11 @@ internal fun ReplyMediaList(
         // Keyed, so a picture's loaded bytes never show under another one when the list changes.
         media.forEach { item -> key(item.source) {
             val file = widgetFile(item)
+            val type = item.mediaType
+            val playable = type != null && LocalChatMediaPlayer.current.available && LocalMediaSources.current != null
             when {
                 file != null && files != null -> InlineWidget(item, file, files, messageKey)
+                item.isSvgDrawing() -> ReplySvg(item)
                 item.isImage && item.source in gallerySources -> {
                     if (showGallery && reveal != null && item.source == gallery.first().source) {
                         Box(reveal.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -169,6 +173,7 @@ internal fun ReplyMediaList(
                     webImageAllowed = imageState.isAllowed(item.source),
                     onAllowWebImage = { imageState.allow(item.source) },
                 )
+                playable -> ReplyClip(item, type)
                 else -> ReplyFile(item)
             }
         } }
@@ -367,6 +372,18 @@ internal fun InlineFilePreviewFrame(
         Spacer(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
         content()
     }
+}
+
+/** Audio or video a reply delivered, played in the chat; Save and Share fetch it as the file card does. */
+@Composable
+private fun ReplyClip(item: ReplyMedia, type: MediaType) {
+    val load = LocalMediaLoader.current
+    val message = LocalMessageKey.current.takeIf { type == MediaType.Video }
+    // Two replies can deliver the same file; only the tapped message owns its inline picture.
+    val media = remember(item.source, type, message) {
+        PlayableMedia(key = "reply|${item.source}" + (message?.let { "|$it" } ?: ""), source = item.source, name = item.name, type = type)
+    }
+    MediaCard(media, save = { load(item.source) }, failure = stringResource(Res.string.portmedia_media_get_failed_gateway, item.name))
 }
 
 /** A delivered file: its name, with Save and Share. */
