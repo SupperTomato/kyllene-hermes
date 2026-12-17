@@ -135,7 +135,8 @@ class HeraldActivity : FragmentActivity() {
                     deny = { PhoneConfirmations.deny(q.key) },
                 )
             }
-            CompositionLocalProvider(LocalUriHandler provides remember { browser }) {
+            // An update's APK is checked against its release's SHA-256 before Android's installer gets it (ApkUpdateInstaller.kt).
+            CompositionLocalProvider(LocalUriHandler provides remember { browser }, dev.hermeskotlin.ui.update.LocalUpdateInstaller provides remember { ApkUpdateInstaller(applicationContext, settings) }) {
                 App(
                     appVersion = BuildConfig.VERSION_NAME,
                     releasesRepo = BuildConfig.RELEASES_REPO,

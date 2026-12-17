@@ -35,6 +35,8 @@ import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.update.AppUpdate
 import dev.hermeskotlin.core.update.UpdateChecker
+import dev.hermeskotlin.core.update.UpdateChannel
+import androidx.compose.runtime.collectAsState
 import dev.hermeskotlin.designsystem.accent
 import dev.hermeskotlin.designsystem.bodySmall
 import dev.hermeskotlin.designsystem.caption
@@ -79,13 +81,14 @@ val LocalUpdateInstaller = staticCompositionLocalOf<UpdateInstaller?> { null }
  * a local build has no repo and never checks), unless [enabled] is off in Settings.
  */
 @Composable
-fun rememberUpdateOffer(repo: String?, version: String?, enabled: Boolean): UpdateOffer {
+fun rememberUpdateOffer(repo: String?, version: String?, enabled: Boolean, channel: UpdateChannel = UpdateChannel.Stable): UpdateOffer {
     LocalManagedUpdateOffer.current?.let { return UpdateOffer(it) }
     val checker = koinInject<UpdateChecker>()
     val scope = rememberCoroutineScope()
     var update by remember { mutableStateOf<AppUpdate?>(null) }
-    LaunchedEffect(repo, version, enabled) {
-        update = if (enabled && !repo.isNullOrBlank() && version != null) checker.check(repo, version) else null
+    // The checker asks GitHub at most every six hours (CHECK_INTERVAL_MILLIS), launches in between reading its last answer.
+    LaunchedEffect(repo, version, enabled, channel) {
+        update = if (enabled && !repo.isNullOrBlank() && version != null) checker.check(repo, version, channel) else null
     }
     return UpdateOffer(update) {
         val dismissed = update ?: return@UpdateOffer
@@ -129,6 +132,11 @@ fun UpdateBanner(modifier: Modifier = Modifier) {
                     style = Theme[typography][caption],
                     color = Theme[colors][textSecondary],
                 )
+                // How far a download that's checked before install has got (UpdateDownload.kt).
+                val progress = (installer as? VerifyingUpdateInstaller)?.download?.collectAsState()?.value
+                progress?.let { updateDownloadText(it) }?.let { line ->
+                    Text(line, style = Theme[typography][caption], color = Theme[colors][textSecondary])
+                }
             }
             UnstyledButton(onClick = offer.onDismiss, modifier = Modifier.size(MinTouchTarget).clip(RoundedCornerShape(Theme[radii][radiusSmall]))) {
                 UnstyledIcon(Lucide.X, contentDescription = stringResource(Res.string.common_not_now), tint = Theme[colors][textTertiary], modifier = Modifier.size(14.dp))

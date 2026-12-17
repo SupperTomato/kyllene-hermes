@@ -211,6 +211,8 @@ val coreModule = module {
     // Previews fetch without a tap, so their client also refuses addresses on the user's own networks.
     single { LinkPreviews(createHttpClient(publicWebEngine())) }
     single { UpdateChecker(get(named(OUTSIDE_CLIENT)), get()) }
+    // port3/app-desktop: crash reports only to the user's own collector; release notes; settings sync through the gateway.
+    single { dev.hermeskotlin.core.update.WhatsNew(get(named(OUTSIDE_CLIENT)), get()) }
     single { SupportNotice(get(), get()) }
     // ntfy is someone else's server: never send it the gateway's cookies.
     single { NtfyClient(get(named(OUTSIDE_CLIENT))) }

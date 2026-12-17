@@ -202,7 +202,7 @@ fun App(
             LocalCodeWrap provides settings.wrapCode,
             LocalGlow provides settings.glow,
             LocalAppVersion provides appVersion,
-            LocalUpdateOffer provides rememberUpdateOffer(releasesRepo, appVersion, settings.checkForUpdates),
+            LocalUpdateOffer provides rememberUpdateOffer(releasesRepo, appVersion, settings.checkForUpdates, settings.updateChannel),
             LocalSupportOffer provides rememberSupportOffer(),
             LocalDensity provides Density(density.density, density.fontScale * settings.textSize.scale),
             LocalDesktopLayout provides isDesktop,

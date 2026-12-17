@@ -2,7 +2,13 @@ package dev.hermeskotlin.desktop
 
 import dev.hermeskotlin.core.update.AppUpdate
 import dev.hermeskotlin.desktop.web.Jcef
-import dev.hermeskotlin.ui.update.UpdateInstaller
+import dev.hermeskotlin.ui.update.UpdateDownload
+import dev.hermeskotlin.ui.update.VerifyingUpdateInstaller
+import dev.hermeskotlin.core.update.VerifiedFile
+import dev.hermeskotlin.core.update.downloadVerified
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -27,7 +33,10 @@ import kotlin.system.exitProcess
  *
  * Only an installed Herald does this; one run from a build opens the download in the browser instead.
  */
-internal object DesktopUpdater : UpdateInstaller {
+internal object DesktopUpdater : VerifyingUpdateInstaller {
+
+    private val _download = MutableStateFlow<UpdateDownload>(UpdateDownload.Idle)
+    override val download: StateFlow<UpdateDownload> = _download.asStateFlow()
 
     /** Where jpackage's launcher put this copy of Herald; null when it wasn't installed. */
     private val launcher: String? = System.getProperty("jpackage.app-path")?.takeIf { File(it).isFile }
@@ -36,7 +45,26 @@ internal object DesktopUpdater : UpdateInstaller {
         if (inFlatpak) return false
         val url = update.downloadUrl ?: return false
         if (launcher == null) return false
-        val file = try {
+        // A release that publishes the installer's SHA-256 is checked against it first; one that doesn't is fetched as before.
+        val file = if (update.verifiable) {
+            _download.value = UpdateDownload.Downloading(null)
+            val checked = downloadVerified(
+                update, File(System.getProperty("java.io.tmpdir"), "herald-update"),
+                onProgress = { _download.value = UpdateDownload.Downloading(it) },
+                onVerifying = { _download.value = UpdateDownload.Verifying },
+            )
+            when (checked) {
+                is VerifiedFile.Ready -> checked.file.also { _download.value = UpdateDownload.Idle }
+                VerifiedFile.Mismatch -> {
+                    _download.value = UpdateDownload.Mismatch
+                    return true
+                }
+                else -> {
+                    _download.value = UpdateDownload.Idle
+                    return false
+                }
+            }
+        } else try {
             download(url)
         } catch (e: CancellationException) {
             throw e

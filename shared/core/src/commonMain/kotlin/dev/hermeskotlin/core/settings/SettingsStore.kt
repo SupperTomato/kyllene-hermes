@@ -4,6 +4,7 @@ import dev.hermeskotlin.core.bots.SidebarMode
 import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.network.HermesJson
 import dev.hermeskotlin.core.storage.KeyValueStore
+import dev.hermeskotlin.core.update.UpdateChannel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -440,6 +441,29 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    // --- The app itself and the desktop build (port3/app-desktop) ---
+    /**
+     * Where a crash report goes when Send is tapped on it: the user's own OTLP/HTTP collector. Blank (the default):
+     * nowhere, and crashes only ever show on this device.
+     */
+    @DeviceLocal
+    val crashCollector: String = "",
+    /** App settings shared with the other devices on the same gateway (`SettingsSync`). Off until turned on here. */
+    @DeviceLocal
+    val settingsSync: Boolean = false,
+    /** Which releases the update check offers: full releases only, or pre-releases too. */
+    val updateChannel: UpdateChannel = UpdateChannel.Stable,
+    /** Android: an update downloads only on Wi-Fi (an unmetered network, Data Saver off); otherwise it waits. */
+    @PhoneOnly
+    val updateWifiOnly: Boolean = false,
+    /** After an update, what changed since the version last opened here, once (from the release's notes). */
+    val whatsNew: Boolean = true,
+    /** Desktop: the app's icon in the dock or taskbar shows how many chats wait on the user. */
+    @DeviceLocal
+    val dockBadge: Boolean = true,
+    /** Desktop on Linux: selected text fills the PRIMARY selection, and a middle click in a text field pastes it. */
+    @DeviceLocal
+    val primarySelection: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */
