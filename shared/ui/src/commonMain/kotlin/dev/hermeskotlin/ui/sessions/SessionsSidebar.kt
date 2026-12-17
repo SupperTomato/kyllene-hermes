@@ -474,6 +474,8 @@ fun SessionsSidebar(
     /** The project whose folder's files are showing, if any. */
     var filesProject by remember { mutableStateOf<Project?>(null) }
     var magpieOpen by remember { mutableStateOf(false) }
+    /** Every profile's chats, or the saved messages, in place of the list (chats3/ChatsPages.kt). */
+    var chats3Page by remember { mutableStateOf<dev.hermeskotlin.ui.chats3.Chats3Page?>(null) }
     val pageInMain = mainPage?.enabled == true
     // Restore only quota when it was on screen; leave the drawer and other Hub pages at their usual defaults.
     var subscriptionUsageOpen by rememberSaveable(stateSaver = Saver(
@@ -491,6 +493,10 @@ fun SessionsSidebar(
     var deleteTarget by remember { mutableStateOf<SessionSummary?>(null) }
     var selection by remember { mutableStateOf(SelectionState()) }
     var deleteManyTarget by remember { mutableStateOf<List<SessionSummary>>(emptyList()) }
+    // Bulk archive (after asking) and move to a project (chats3).
+    var bulkArchive by remember { mutableStateOf<List<SessionSummary>>(emptyList()) }
+    var bulkArchiveTo by remember { mutableStateOf(true) }
+    var bulkMove by remember { mutableStateOf<List<SessionSummary>>(emptyList()) }
     // The list's source, folder and Done chips, and the chat whose folder is being picked (ChatListLens.kt).
     val chatLens = rememberChatListLens(gateway.url)
     var folderPick by remember { mutableStateOf<String?>(null) }
@@ -558,6 +564,7 @@ fun SessionsSidebar(
         filesProject = null
         magpieOpen = false
         subscriptionUsageOpen = false
+        chats3Page = null
     }
     LaunchedEffect(inboxLink) {
         val link = inboxLink ?: return@LaunchedEffect
@@ -567,7 +574,7 @@ fun SessionsSidebar(
         inboxOpenKey = link.key
         onInboxLinkTaken(link)
     }
-    val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || magpieOpen || subscriptionUsageOpen || filesProject != null
+    val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || magpieOpen || subscriptionUsageOpen || filesProject != null || chats3Page != null
 
     val showHubTab = navPages.isNotEmpty()
     LaunchedEffect(showHubTab) { if (!showHubTab) hubOpen = false }
@@ -674,6 +681,8 @@ fun SessionsSidebar(
     // A chat a window of its own shows comes forward there, so no chat runs in two windows at once.
     val windowed by chatHost.sideChats.collectAsStateWithLifecycle()
     val open: (SessionSummary) -> Unit = { s -> if (isDesktop && s.id in windowed) popOut(s) else openHere(s) }
+    // Opens a chat of any profile from this port's pages and search (chats3/ChatsPages.kt).
+    val chats3Opener = dev.hermeskotlin.ui.chats3.Chats3Opener(roster?.active(profile)?.name ?: profile, openHere = { s -> open(s) }, openInProfile = onOpenBotSession)
     // A chat open here (even under a page) or in a window of its own is being read, so it can't be marked unread.
     val readMarkOf: (SessionSummary) -> Boolean? = { s ->
         statuses[s.id].readMark(open = s.id in chatsBeingRead(openSessionId, if (isDesktop) windowed else emptySet()))
@@ -813,6 +822,7 @@ fun SessionsSidebar(
         insightsOpen -> "insights"
         magpieOpen -> "magpie"
         subscriptionUsageOpen -> "subscription-usage"
+        chats3Page != null -> "chats3:${chats3Page?.name}"
         else -> null
     }
     // Switching gateway, profile, filter, side, Hub or opening a subpage ends selection so ids from one view never act on another.
@@ -908,6 +918,7 @@ fun SessionsSidebar(
                 onBack = ::backFromPage,
                 onSessionExpired = onSessionExpired,
             )
+            chats3Page != null -> dev.hermeskotlin.ui.chats3.Chats3PageView(chats3Page!!, gateway, profile, roster, chats3Opener, statuses, onBack = ::backFromPage)
         }
     }
     LaunchedEffect(returnDockFocus, pageOpen, state.filter, sidebarTab, sidebarTabs, visible, searchOpen, selection.active) {
@@ -1124,7 +1135,14 @@ fun SessionsSidebar(
                         selectedIds = selection.ids,
                         onToggleSelect = toggleSelect,
                     )
-                    searchResults != null -> when {
+                    searchResults != null -> Column(Modifier.fillMaxSize()) {
+                    // Saved messages that match, and the device's copy of chats when the gateway had nothing (chats3).
+                    dev.hermeskotlin.ui.chats3.Chats3SearchExtras(
+                        gateway, profile, state.searchedFor.orEmpty(),
+                        gatewayFailed = !state.searching && (searchResults.isEmpty() || connection !is ConnectionState.Connected),
+                        opener = chats3Opener,
+                    )
+                    Box(Modifier.weight(1f).fillMaxWidth()) { when {
                         state.searching && searchResults.isEmpty() -> CenteredSpinner()
                         searchResults.isEmpty() -> EmptyState(
                             Lucide.SearchX,
@@ -1145,6 +1163,7 @@ fun SessionsSidebar(
                             onStartSelect = startSelect,
                             onToggleSelect = toggleSelect,
                         )
+                    } }
                     }
                     state.filter == SessionListFilter.Recent -> SessionList(
                         sessions = sections.others.filter { attentionFilter.keeps(statuses[it.id]) },
@@ -1239,7 +1258,10 @@ fun SessionsSidebar(
                                     projectsAsChips = isDesktop && !projectsAsDropdown,
                                 )
                             }
-                            item(key = "chat-lens") { ChatListLensRow(chatLens, state.listed, shown = lensListed.size) }
+                            item(key = "chat-lens") {
+                                dev.hermeskotlin.ui.chats3.Chats3ListEntries(gateway, roster) { closePages(); chats3Page = it }
+                                ChatListLensRow(chatLens, state.listed, shown = lensListed.size)
+                            }
                         }
                     }
                     state.loading -> ListSkeleton()
@@ -1287,12 +1309,14 @@ fun SessionsSidebar(
                         viewModel.setPinnedMany(selectedSessions, pinTarget)
                         selection = selection.clear()
                     },
+                    // Asks first, saying how many (chats3/Chats3Extras.kt).
                     onArchive = {
-                        viewModel.setArchivedMany(selectedSessions, archived = archiveTarget)
-                        selection = selection.clear()
+                        bulkArchive = selectedSessions
+                        bulkArchiveTo = archiveTarget
                     },
                     onDelete = { deleteManyTarget = selectedSessions },
                     modifier = footer,
+                    onMove = { bulkMove = selectedSessions }.takeIf { state.projects.any { it.path != null && !it.isNoProject } },
                 )
             } else if (!searchOpen && state.filter == SessionListFilter.Recent && (pageKey == null || pageInMain)) {
                 MobileBottomDock(
@@ -1346,7 +1370,10 @@ fun SessionsSidebar(
             actionTarget?.let { s -> !s.archived && threads.none { t -> t.holds(s) } } == true
         },
         onMoveToProject = moveToProjectActionFor(actionTarget, state.projects) { moveTarget = it },
-        extraActions = { dismiss -> ChatFolderActions(chatLens, actionTarget?.id, dismiss) { folderPick = it } },
+        extraActions = { dismiss ->
+            ChatFolderActions(chatLens, actionTarget?.id, dismiss) { folderPick = it }
+            dev.hermeskotlin.ui.chats3.Chats3DashboardAction(gateway.gatewayUrl, actionTarget?.id, profile, dismiss)
+        },
     )
     ChatFolderPickerSheet(chatLens, folderPick, state.sessions.find { it.id == folderPick }?.displayTitle, onDismiss = { folderPick = null })
     MoveToProjectSheet(
@@ -1390,6 +1417,7 @@ fun SessionsSidebar(
         onSave = { newProject = ProjectDraft(name = it.label, folder = it.path.orEmpty()) },
         onOpenFiles = { filesProject = it },
         canSave = state.canMakeProjects,
+        gateway = gateway.gatewayUrl,
     )
     RenameProjectDialog(renameProject, onDismiss = { renameProject = null }, onRename = viewModel::renameProject)
     DeleteProjectDialog(deleteProject, onDismiss = { deleteProject = null }, onDelete = viewModel::deleteProject)
@@ -1435,6 +1463,14 @@ fun SessionsSidebar(
             if (openDeleted != null) onDeleted(openDeleted, next)
         },
     )
+    dev.hermeskotlin.ui.chats3.Chats3BulkArchiveDialog(bulkArchive, bulkArchiveTo, onDismiss = { bulkArchive = emptyList() }) { targets ->
+        viewModel.setArchivedMany(targets, archived = bulkArchiveTo)
+        selection = selection.clear()
+    }
+    dev.hermeskotlin.ui.chats3.Chats3BulkMoveSheet(bulkMove, state.projects, onDismiss = { bulkMove = emptyList() }) { targets, project ->
+        targets.forEach { viewModel.moveToProject(it, project) }
+        selection = selection.clear()
+    }
     // The picked profile, else the one the gateway runs as.
     val activeProfile = roster?.active(profile)
     AccountSheet(
@@ -2241,6 +2277,8 @@ private fun SelectionBottomBar(
     onArchive: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Moves the picked chats into a project (chats3); null leaves Move out. */
+    onMove: (() -> Unit)? = null,
 ) {
     val ground = Theme[colors][sidebarColor]
     Column(modifier.fillMaxWidth()) {
@@ -2270,6 +2308,15 @@ private fun SelectionBottomBar(
                     onClick = onArchive,
                     modifier = Modifier.weight(1f),
                 )
+                if (onMove != null && !archivedView) {
+                    SelectionActionButton(
+                        label = stringResource(Res.string.chats3_bulk_move),
+                        icon = dev.hermeskotlin.ui.chats3.Chats3MoveIcon,
+                        enabled = enabled,
+                        onClick = onMove,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
                 SelectionActionButton(
                     label = stringResource(Res.string.sessions_delete),
                     icon = Lucide.Trash2,
@@ -3399,6 +3446,7 @@ private fun SessionRowContent(
                     UnstyledIcon(mark, contentDescription = markLabel, tint = Theme[colors][textMuted], modifier = Modifier.size(12.dp))
                 }
                 ChatDoneCheck(done)
+                dev.hermeskotlin.ui.chats3.Chats3TagChips(session.title)
             }
             // Said in words as well as by the disc.
             line?.let {

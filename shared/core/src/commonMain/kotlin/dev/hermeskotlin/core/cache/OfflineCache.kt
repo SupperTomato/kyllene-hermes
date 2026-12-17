@@ -59,6 +59,7 @@ class OfflineCache(
 
     /** Saves [sessions] in their order, then the saved chats they don't list, which stay ([mergeList]). */
     suspend fun saveList(gateway: GatewayUrl, profile: String?, filter: SessionListFilter, sessions: List<SessionSummary>) = quietly {
+        if (skipsProfile(gateway, profile)) return@quietly Unit
         val at = now()
         val saved = dao.list(gateway.value, profile.key, filter.name).map { open(it.row, SessionSummary.serializer()) }
         // Rows that no longer open (the key was reset) can't be kept readable: the new list stands alone then.
@@ -105,6 +106,7 @@ class OfflineCache(
         steers: List<SavedSteer> = emptyList(),
         steersOnly: Boolean = false,
     ) = quietly {
+        if (skipsProfile(gateway, profile)) return@quietly Unit
         // What's saved and still opens; rows that don't (the key was reset) leave the new rows standing alone.
         val before = savedTranscript(gateway, profile, sessionId)
         val newest = mergeRows(before?.rows.orEmpty(), rows)
@@ -143,6 +145,16 @@ class OfflineCache(
         val extra = pending?.let { SavedMessageRow(gateway.value, profile.key, sessionId, STEERS, it) }
         dao.replaceTranscript(transcript, saved + listOfNotNull(extra))
     }
+
+    /**
+     * Profiles whose chats are never written here (a private profile, Settings › Chats): reads still answer with what
+     * was saved before, nothing new is saved. Set by the app from its settings.
+     */
+    var skipsProfile: (GatewayUrl, String?) -> Boolean = { _, _ -> false }
+
+    /** The chats saved from [profile] on [gateway], as (stored id, when saved in epoch ms), the newest saved first. */
+    suspend fun savedChats(gateway: GatewayUrl, profile: String?): List<Pair<String, Long>> =
+        quietly { dao.transcriptsOf(gateway.value, profile.key).map { it.sessionId to it.savedAt } }.orEmpty()
 
     /** Drops [sessionId] from the device: it was deleted, or the gateway no longer has it. */
     suspend fun forgetChat(gateway: GatewayUrl, profile: String?, sessionId: String) = quietly {

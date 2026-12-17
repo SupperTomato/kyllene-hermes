@@ -1002,7 +1002,23 @@ private fun Home(
                     onOpenFile = openRoomFile,
                 )
                 // Rooms draw their own transcripts, each bot under its own name; only the chat has one speaker.
-                else -> ProvideReplySpeaker(speaker) { ReadingModeChat {
+                // Tabs, the session rail, temporary chats and a fresh chat after a pause (chats3/ChatFrame.kt).
+                else -> dev.hermeskotlin.ui.chats3.Chats3ChatFrame(
+                    target = route.target,
+                    chatState = chatState,
+                    openSessionId = openSessionId,
+                    chatsProfile = chatsProfile,
+                    railChats = if (settings.chats3.sessionRail) sessions.state.collectAsStateWithLifecycle().value.sessions else emptyList(),
+                    railStatuses = if (settings.chats3.sessionRail) sessions.statuses.collectAsStateWithLifecycle().value else emptyMap(),
+                    navigation = dev.hermeskotlin.ui.chats3.Chats3Navigation(
+                        openTab = { tab ->
+                            val tabProfile = tab.profile
+                            if (tabProfile == null || tabProfile == chatsProfile) app.openSession(tab.sessionId, tab.title)
+                            else app.openBotSession(dev.hermeskotlin.core.bots.Bot(name = tabProfile), tab.sessionId, tab.title.orEmpty())
+                        },
+                        newChat = { app.newChatBeside(route.target) },
+                    ),
+                ) { ProvideReplySpeaker(speaker) { ReadingModeChat {
                     // On a desktop the chat can split into up to four panes (Ctrl+\\ or the top bar's button).
                     dev.hermeskotlin.ui.split.SplitChatPanes(isDesktop, route.target, chat, sessions) { paneTarget, paneChat, main, paneKeys, paneNewChat ->
                     if (!main) ChatScreen(
@@ -1057,7 +1073,7 @@ private fun Home(
                         greetingPlaces = greetingPlaces,
                     )
                     }
-                } }
+                } } }
             }
         }
     }
@@ -1182,6 +1198,11 @@ private fun Home(
             dev.hermeskotlin.ui.livenotes.LiveNotesMenuAction(liveNotes, dismiss)
             dev.hermeskotlin.ui.terminal.ChatTerminalMenuAction(chatTerminal, openSessionId, dismiss)
             dev.hermeskotlin.ui.voice.RecentAudioMenuAction(recentAudio, dismiss)
+            // Continue on the dashboard; the project's brief (chats3/Chats3Extras.kt).
+            dev.hermeskotlin.ui.chats3.Chats3ChatMenuActions(
+                route.target.gateway.gatewayUrl, openSessionId, route.target.profile,
+                chatState.workingFolder ?: route.target.cwd, dismiss,
+            )
         },
         onFind = { findRequest = FindRequest(openSessionId) },
     )

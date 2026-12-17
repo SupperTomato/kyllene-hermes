@@ -122,6 +122,8 @@ class HermesApplication : Application() {
         followAssistantLaunchSetting(koin.get(), koin.get())
         // Scheduled-job results from local alarms: off unless turned on in Settings › Notifications.
         dev.hermeskotlin.android.notify.CronAlarms(this, koin.get(), koin.get(), koin.get(), koin.get()).start()
+        // Screen-off for private profiles, and the background refresh of chats (Settings › Chats; off by default).
+        dev.hermeskotlin.android.chats3.Chats3Android(this, koin.get(), koin.get()).start()
     }
 
     /** Mirrors the assistant launch preference for synchronous cold-start reads in HeraldAssistSession. */

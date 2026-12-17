@@ -666,6 +666,11 @@ data class AppSettings(
     /** Android: voices per language and bot, streamed-speech cushion, Kokoro, private notifications (VoiceOutput3Settings.kt). */
     @PhoneOnly
     val voiceOutput3Phone: VoiceOutput3PhoneSettings = VoiceOutput3PhoneSettings(),
+    /** Chats, profiles and search (chats3): fresh chat after a pause, private profiles, tabs, session rail. */
+    val chats3: Chats3Settings = Chats3Settings(),
+    /** Background refresh of pinned and recent chats, on Wi-Fi and on mobile data. */
+    @PhoneOnly
+    val chats3Prefetch: Chats3PrefetchSettings = Chats3PrefetchSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

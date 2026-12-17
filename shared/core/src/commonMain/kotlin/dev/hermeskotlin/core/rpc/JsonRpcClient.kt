@@ -197,6 +197,13 @@ class JsonRpcClient(
     /** The gateway counts a [SESSION_NOT_SHOWN] decline instead of taking it as the answer (`client.capabilities`). */
     @kotlin.concurrent.Volatile private var declinesNotShown = false
 
+    /**
+     * The gateway takes `instructions` on `prompt.submit` (an ephemeral system prompt for the turn), said by
+     * `session_instructions` in its `client.capabilities` answer. Stock Hermes doesn't; see the chats3 server patch.
+     */
+    @kotlin.concurrent.Volatile var sessionInstructions = false
+        internal set
+
     /** Why [run] ended; set once the link is gone for good. */
     @kotlin.concurrent.Volatile private var closedWith: Throwable? = null
 
@@ -393,6 +400,7 @@ class JsonRpcClient(
                     }) as? JsonObject
                     roundTrip.sample(clock() - asked)
                     declinesNotShown = reply?.get("declines_not_shown")?.jsonPrimitive?.booleanOrNull == true
+                    sessionInstructions = reply?.get("session_instructions")?.jsonPrimitive?.booleanOrNull == true
                 }
             }
             if (readyPayload["heartbeat"]?.jsonPrimitive?.booleanOrNull == true) startHeartbeat(scope)

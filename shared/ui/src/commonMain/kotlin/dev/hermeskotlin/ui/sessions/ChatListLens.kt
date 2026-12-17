@@ -106,11 +106,14 @@ data class ChatListLens(
     val source: ChatSourceGroup? = null,
     val folder: String? = null,
     val done: ChatDoneFilter = ChatDoneFilter.All,
+    /** A #tag written in chat titles (chats3); null keeps every chat. */
+    val tag: String? = null,
 ) {
-    val active: Boolean get() = source != null || folder != null || done != ChatDoneFilter.All
+    val active: Boolean get() = source != null || folder != null || done != ChatDoneFilter.All || tag != null
 
     /** Whether [session] stays in the list, with [book] saying its folder and Done mark. */
     fun keeps(session: SessionSummary, book: ChatFolderBook): Boolean {
+        if (tag != null && tag !in dev.hermeskotlin.core.chats3.chatTitleTags(session.title)) return false
         if (source != null && chatSourceGroup(session.source) != source) return false
         if (folder != null && book.folderOf(session.id) != folder) return false
         return when (done) {
@@ -233,6 +236,26 @@ internal fun ChatListLensRow(lens: ChatListLensState, sessions: List<SessionSumm
     val current = lens.lens.within(book, sources.map { it.first })
     if (current != lens.lens) lens.lens = current
     val showDone = book.done.isNotEmpty()
+    // #tags in titles, as chips; a tag tapped on a row picks it here (chats3/Chats3Extras.kt).
+    val tags = remember(sessions) { dev.hermeskotlin.ui.chats3.chats3TagCounts(sessions) }
+    val tapped by dev.hermeskotlin.ui.chats3.Chats3TagRequests.tapped.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(tapped) {
+        val tag = tapped ?: return@LaunchedEffect
+        lens.lens = lens.lens.copy(tag = tag)
+        dev.hermeskotlin.ui.chats3.Chats3TagRequests.tapped.value = null
+    }
+    if (tags.isNotEmpty() || current.tag != null) {
+        Column(Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, bottom = 2.dp)) {
+            ChipLine {
+                current.tag?.takeIf { t -> tags.none { it.first == t } }?.let { gone ->
+                    Chip(text = "#$gone", selected = true, onClick = { lens.lens = current.copy(tag = null) })
+                }
+                tags.forEach { (tag, count) ->
+                    Chip(text = "#$tag", count = count, selected = current.tag == tag, onClick = { lens.lens = current.copy(tag = if (current.tag == tag) null else tag) })
+                }
+            }
+        }
+    }
     if (sources.isEmpty() && book.folders.isEmpty() && !showDone) return
     var folderOptions by remember { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, bottom = 2.dp)) {

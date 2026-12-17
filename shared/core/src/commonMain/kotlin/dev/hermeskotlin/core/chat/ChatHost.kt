@@ -36,6 +36,8 @@ class ChatHost(
     private val active: ActiveSessions? = null,
     /** What the gateway's turn-stats plugin kept of a chat's turns; null leaves stored replies without it. */
     private val turnStatsLookup: (suspend (GatewayUrl, String, String?) -> List<TurnStat>)? = null,
+    /** Each project's standing instructions, model and skills (ProjectBriefs.kt), for chats run in its folder. */
+    private val projectBriefs: dev.hermeskotlin.core.chats3.ProjectBriefs? = null,
 ) {
     /** What a new chat started on this device tells the agent first: the setting, read when the chat is created. */
     val startInstruction: () -> String? = { settings?.startInstruction() }
@@ -116,6 +118,7 @@ class ChatHost(
             dismissedSideTaskIds = key?.let(dismissedSideTasks::remove).orEmpty(), active = active,
             initialTurnStartedAtMillis = key?.let(runningTurnStarts::get),
             turnStatsLookup = turnStatsLookup,
+            projectBrief = { folder -> projectBriefs?.briefFor(gateway.value, folder) },
         )
             .also { it.approvalLog = approvals }
             .also { it.start() }

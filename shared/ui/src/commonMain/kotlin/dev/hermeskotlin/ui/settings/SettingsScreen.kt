@@ -853,6 +853,7 @@ internal fun SettingsView(
                     )
                     TranscriptPortSettingsRows(settings, onUpdate)
                     Transcript2SettingsRows(settings, onUpdate)
+                    Chats3SettingsRows(settings, onUpdate)
                     Divider()
                     SwitchRow(
                         title = stringResource(Res.string.settings_show_usage),

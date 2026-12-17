@@ -818,6 +818,14 @@ class ChatNotifications(
         again: Boolean = false,
     ) {
         if (!failed && text.replyTextOrNull() == null) return
+        // A temporary chat or a private profile's says neither its title nor its words (chats3/ChatPrivacy.kt).
+        when (dev.hermeskotlin.core.chats3.ChatNotificationVeil.of(null, profile, storedSessionId)) {
+            dev.hermeskotlin.core.chats3.ChatNotificationVeil.Veil.Temporary ->
+                return postVeiledReply(storedSessionId, str(R.string.chats3_notification_temporary), profile, failed, again)
+            dev.hermeskotlin.core.chats3.ChatNotificationVeil.Veil.Private ->
+                return postVeiledReply(storedSessionId, str(R.string.chats3_notification_private), profile, failed, again)
+            dev.hermeskotlin.core.chats3.ChatNotificationVeil.Veil.None -> Unit
+        }
         val preview = text.toPlainText().take(MAX_PREVIEW)
             // A reply that is only a picture is still a reply; other markup that renders as nothing isn't.
             .ifBlank {
@@ -847,6 +855,17 @@ class ChatNotifications(
                     },
                 ).addRemoteInput(input).setAllowGeneratedReplies(true).setAuthenticationRequired(true).build(),
             )
+            .build()
+        post(storedSessionId, REPLY_ID, notification)
+    }
+
+    /** [postReply] for a chat whose title and words stay off the lock screen: [title] and "finished" only, no Reply. */
+    private fun postVeiledReply(storedSessionId: String, title: String, profile: String?, failed: Boolean, again: Boolean) {
+        val notification = base(CHANNEL_REPLIES, storedSessionId, title, profile)
+            .setOnlyAlertOnce(again)
+            .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+            .setContentTitle(title)
+            .setContentText(if (failed) str(R.string.notification_turn_failed) else finished)
             .build()
         post(storedSessionId, REPLY_ID, notification)
     }

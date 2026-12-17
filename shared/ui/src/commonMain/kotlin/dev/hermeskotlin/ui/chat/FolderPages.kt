@@ -110,6 +110,8 @@ internal fun WorkingFolderPicker(gateway: GatewayUrl, profile: String?, current:
                     Button(stringResource(Res.string.portmedia_cwd_repo), onClick = { state.go(folder) }, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = Lucide.FolderGit2)
                 }
             }
+            // Starred and recent folders (chats3/Chats3Extras.kt).
+            dev.hermeskotlin.ui.chats3.Chats3FolderMarks(gateway, state.dir, onGo = state::go)
             current?.let {
                 Text(
                     stringResource(Res.string.portmedia_cwd_now, it),
@@ -121,7 +123,10 @@ internal fun WorkingFolderPicker(gateway: GatewayUrl, profile: String?, current:
             FolderList(state, showFiles = false, onFile = {}, modifier = Modifier.weight(1f).fillMaxWidth())
             Button(
                 stringResource(Res.string.portmedia_cwd_use),
-                onClick = { onPick(state.dir) },
+                onClick = {
+                    dev.hermeskotlin.ui.chats3.chats3FolderUsed(gateway, state.dir)
+                    onPick(state.dir)
+                },
                 enabled = state.contents?.problem == null,
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
             )
