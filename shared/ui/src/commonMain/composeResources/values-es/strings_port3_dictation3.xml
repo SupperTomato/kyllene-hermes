@@ -11,4 +11,6 @@
     <string name="dict3_pill_retry">Reintentar</string>
     <string name="dict3_carry">Seguir dictando al salir del chat</string>
     <string name="dict3_carry_detail">Abrir otro chat o página no detiene el dictado: una píldora flotante lo muestra y las palabras van al borrador del chat donde lo empezaste, sin enviarse.</string>
+    <string name="dict3_auto_send">Enviar el dictado automáticamente</string>
+    <string name="dict3_auto_send_detail">Un dictado terminado se envía en cuanto sus palabras están en el cuadro de texto, sin tocar Enviar. No mientras haya archivos esperando o estés editando un mensaje.</string>
 </resources>

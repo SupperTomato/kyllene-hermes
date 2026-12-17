@@ -11,4 +11,6 @@
     <string name="dict3_pill_retry">Újra</string>
     <string name="dict3_carry">Diktálás folytatása a csevegés elhagyásakor</string>
     <string name="dict3_carry_detail">Másik csevegés vagy oldal megnyitása nem állítja le a diktálást: egy lebegő jelvény mutatja, a szavak pedig annak a csevegésnek a piszkozatába kerülnek, ahol elkezdted, elküldés nélkül.</string>
+    <string name="dict3_auto_send">Diktálás automatikus küldése</string>
+    <string name="dict3_auto_send_detail">A befejezett diktálás elmegy, amint a szavai a szövegmezőbe kerülnek, a Küldés megérintése nélkül. Nem, amíg fájlok várnak vagy üzenetet szerkesztesz.</string>
 </resources>

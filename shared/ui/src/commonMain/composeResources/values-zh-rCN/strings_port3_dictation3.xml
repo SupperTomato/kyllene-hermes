@@ -11,4 +11,6 @@
     <string name="dict3_pill_retry">重试</string>
     <string name="dict3_carry">离开对话时继续听写</string>
     <string name="dict3_carry_detail">打开其他对话或页面不会停止听写：悬浮胶囊会显示它，文字会写入你开始听写的那个对话的草稿，不会发送。</string>
+    <string name="dict3_auto_send">自动发送听写</string>
+    <string name="dict3_auto_send_detail">听写完成、文字进入输入框后立即发送，无需点“发送”。有文件待发送或正在编辑消息时不会自动发送。</string>
 </resources>

@@ -11,4 +11,6 @@
     <string name="dict3_pill_retry">Tentar de novo</string>
     <string name="dict3_carry">Continuar ditando ao sair da conversa</string>
     <string name="dict3_carry_detail">Abrir outra conversa ou página não interrompe o ditado: uma pílula flutuante o mostra, e as palavras vão para o rascunho da conversa onde você começou, sem serem enviadas.</string>
+    <string name="dict3_auto_send">Enviar o ditado automaticamente</string>
+    <string name="dict3_auto_send_detail">Um ditado concluído é enviado assim que suas palavras chegam à caixa de texto, sem tocar em Enviar. Não enquanto houver arquivos esperando ou você estiver editando uma mensagem.</string>
 </resources>

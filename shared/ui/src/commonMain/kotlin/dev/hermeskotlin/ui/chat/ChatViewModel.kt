@@ -972,6 +972,8 @@ class ChatViewModel(
             dictated = composer.text.toString()
             // The profile's voice.submit_mode direct, where Settings follows it: sent as it's written down.
             if (listening2SendsDictation(picked, target)) send(null)
+            // Settings › Voice › Send dictation automatically, with nothing else waiting to go with it.
+            else if (dictation3AutoSends(picked, attachments = _attachments.value.isNotEmpty(), editing = _editing.value != null)) send(null)
         }
     }
 

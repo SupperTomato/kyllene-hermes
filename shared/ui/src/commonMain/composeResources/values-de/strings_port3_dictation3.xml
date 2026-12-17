@@ -11,4 +11,6 @@
     <string name="dict3_pill_retry">Erneut versuchen</string>
     <string name="dict3_carry">Weiter diktieren, wenn du den Chat verlässt</string>
     <string name="dict3_carry_detail">Ein anderer Chat oder eine andere Seite beendet ein Diktat nicht: Eine schwebende Pille zeigt es, und die Worte landen im Entwurf des Chats, in dem du es begonnen hast, ohne gesendet zu werden.</string>
+    <string name="dict3_auto_send">Diktat automatisch senden</string>
+    <string name="dict3_auto_send_detail">Ein fertiges Diktat geht los, sobald die Worte im Eingabefeld stehen, ohne Tippen auf Senden. Nicht, solange Dateien mitgehen sollen oder du eine Nachricht bearbeitest.</string>
 </resources>

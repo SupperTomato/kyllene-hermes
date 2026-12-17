@@ -11,4 +11,6 @@
     <string name="dict3_pill_retry">Réessayer</string>
     <string name="dict3_carry">Continuer la dictée en quittant la discussion</string>
     <string name="dict3_carry_detail">Ouvrir une autre discussion ou page n’arrête pas la dictée : une pastille flottante l’affiche, et les mots vont dans le brouillon de la discussion où vous l’avez commencée, sans être envoyés.</string>
+    <string name="dict3_auto_send">Envoyer la dictée automatiquement</string>
+    <string name="dict3_auto_send_detail">Une dictée terminée part dès que ses mots sont dans la zone de saisie, sans toucher Envoyer. Pas tant que des fichiers attendent ou que vous modifiez un message.</string>
 </resources>

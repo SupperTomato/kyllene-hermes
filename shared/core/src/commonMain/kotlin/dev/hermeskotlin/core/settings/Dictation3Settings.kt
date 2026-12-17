@@ -13,4 +13,9 @@ data class Dictation3Settings(
      * words go into that chat's draft. Off: leaving the chat stops it, as before.
      */
     val carryOn: Boolean = true,
+    /**
+     * A finished composer dictation is sent as soon as its words land, with no tap on Send, unless files wait in the
+     * tray or an edit is open. Off: it waits in the draft.
+     */
+    val autoSend: Boolean = false,
 )

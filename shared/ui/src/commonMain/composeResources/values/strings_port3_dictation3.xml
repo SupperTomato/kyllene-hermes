@@ -11,4 +11,6 @@
     <string name="dict3_pill_retry">Retry</string>
     <string name="dict3_carry">Keep dictating when you leave the chat</string>
     <string name="dict3_carry_detail">Opening another chat or page doesn’t stop a dictation: a floating pill shows it, and the words go into the draft of the chat you started it in, never sent.</string>
+    <string name="dict3_auto_send">Send dictation automatically</string>
+    <string name="dict3_auto_send_detail">A finished dictation goes as soon as its words are in the composer, with no tap on Send. Not while files wait to go with it or you’re editing a message.</string>
 </resources>
