@@ -34,6 +34,8 @@ internal class Tools3Runner(
         PhoneTool.Compose -> compose.run(args)
         PhoneTool.Wifi -> wifi.run(args)
         PhoneTool.ScreenRecord -> screen.run(args)
+        // Hermes changing the app's own settings, each one asked (entry3/Entry3SettingsTool.kt).
+        PhoneTool.KylleneSettings -> dev.hermeskotlin.android.entry3.Entry3SettingsTool(context, confirmations).run(args)
         else -> throw PhoneToolException(PhoneToolsBridge.UNKNOWN_TOOL)
     }
 }
