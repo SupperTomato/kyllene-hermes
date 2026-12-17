@@ -1200,6 +1200,8 @@ private fun Home(
             dev.hermeskotlin.ui.livenotes.LiveNotesMenuAction(liveNotes, dismiss)
             dev.hermeskotlin.ui.terminal.ChatTerminalMenuAction(chatTerminal, openSessionId, dismiss)
             dev.hermeskotlin.ui.voice.RecentAudioMenuAction(recentAudio, dismiss)
+            // Outline of a long chat; this chat's display settings (composer3).
+            dev.hermeskotlin.ui.composer3.Composer3ChatMenuActions(dismiss)
             // Continue on the dashboard; the project's brief (chats3/Chats3Extras.kt).
             dev.hermeskotlin.ui.chats3.Chats3ChatMenuActions(
                 route.target.gateway.gatewayUrl, openSessionId, route.target.profile,

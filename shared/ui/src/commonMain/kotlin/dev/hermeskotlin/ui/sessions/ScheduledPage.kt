@@ -180,6 +180,7 @@ internal fun ScheduledPage(
     }
 
     var blueprintsOpen by rememberSaveable { mutableStateOf(false) }
+    var watchersOpen by rememberSaveable { mutableStateOf(false) }
     var stoppingRun by remember { mutableStateOf(false) }
     val blueprints: CronBlueprintsViewModel = koinViewModel()
     PlatformBackHandler(enabled = visible && job != null && state.editor == null && !blueprintsOpen) { viewModel.closeJob() }
@@ -207,6 +208,10 @@ internal fun ScheduledPage(
         }
     }
     Column(Modifier.fillMaxSize()) {
+        // Describe a job for Hermes to set up; the Watchers (composer3/Composer3Watchers.kt).
+        if (job == null && state.editor == null) {
+            dev.hermeskotlin.ui.composer3.Composer3ScheduledExtras(owner?.profile, onWatchers = { watchersOpen = true }.takeIf { owner == null })
+        }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             ScheduledView(
                 state,
@@ -250,6 +255,9 @@ internal fun ScheduledPage(
             modelOnly = true,
             note = stringResource(Res.string.sessions_job_model_note),
         )
+    }
+    if (watchersOpen) {
+        dev.hermeskotlin.ui.composer3.Composer3WatchersPage(gateway.gatewayUrl, onBack = { watchersOpen = false; viewModel.refresh() })
     }
     if (blueprintsOpen) {
         BlueprintsPage(
