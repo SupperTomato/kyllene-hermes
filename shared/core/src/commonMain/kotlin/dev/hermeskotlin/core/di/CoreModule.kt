@@ -153,6 +153,7 @@ val coreModule = module {
     single { BotsApi(get()) }
     single { ProjectsApi(get()) }
     single { dev.hermeskotlin.core.files.GatewayFolders(get(), get<ProjectsApi>()) }
+    single { dev.hermeskotlin.core.chat.ChatOutputsLibrary(get()) }
     single { ThreadsApi(get()) }
     single { VaultApi(get()) }
     single {

@@ -3721,6 +3721,8 @@ internal fun SessionActionsSheet(
     readMark: Boolean? = null,
     /** The button it opened from, on the desktop; null opens it at the pointer, as a right-click's menu. */
     anchor: Rect? = null,
+    /** More rows from the open chat's menu (its files, its working folder), given the sheet's dismiss. */
+    extraActions: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
 ) {
     // Keep the last target while the sheet animates out.
     var shown by remember { mutableStateOf(session) }
@@ -3758,6 +3760,7 @@ internal fun SessionActionsSheet(
         onUsage?.let { SheetAction(stringResource(Res.string.sessions_usage_and_cost), Lucide.Gauge, act(it)) }
         onProcesses?.let { SheetAction(stringResource(Res.string.sessions_background_processes), Lucide.SquareTerminal, act(it)) }
         onCheckpoints?.let { SheetAction(stringResource(Res.string.sessions_checkpoints), Lucide.History, act(it)) }
+        extraActions?.invoke(onDismiss)
         onControl?.let { SheetAction(stringResource(Res.string.sessions_goal_and_loops), Lucide.Target, act(it)) }
         onExport?.let { SheetAction(stringResource(Res.string.sessions_export_markdown), Lucide.Download, act(it)) }
         onCopyId?.let { SheetAction(stringResource(Res.string.sessions_copy_session_id), Lucide.Copy, act(it)) }

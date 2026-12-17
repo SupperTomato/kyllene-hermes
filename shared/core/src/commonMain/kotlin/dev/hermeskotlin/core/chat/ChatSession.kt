@@ -2941,6 +2941,34 @@ class ChatSession(
         return true
     }
 
+    /**
+     * Moves the chat to [folder] on the gateway (`session.cwd.set`, what Desktop's folder picker sends); a chat not
+     * made yet starts there instead ([startIn]). Null when it moved, else why not (the gateway refuses while a
+     * turn runs).
+     */
+    suspend fun setWorkingFolder(folder: String): String? {
+        if (startIn(folder)) {
+            _state.update { it.copy(workingFolder = folder) }
+            return null
+        }
+        val client = connectedClient() ?: return NOT_CONNECTED
+        return try {
+            val result = client.request(
+                "session.cwd.set",
+                buildJsonObject {
+                    put("session_id", ensureAttached(client))
+                    put("cwd", folder)
+                },
+            ) as? JsonObject
+            _state.update { it.withInfo(result).copy(workingFolder = result.string("cwd") ?: folder) }
+            null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            e.message?.takeIf { it.isNotBlank() } ?: "The gateway didn't move the chat."
+        }
+    }
+
     /** Not made on the gateway yet, nor being made: [startIn] can still move it. */
     val unstarted: Boolean
         get() = _state.value.let { !rowExists && it.storedSessionId == null && it.attachment == Attachment.Detached }

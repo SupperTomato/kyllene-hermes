@@ -279,6 +279,7 @@ internal fun ChatState.withInfo(info: JsonObject?): ChatState {
         fastRevision = if (info.boolean("fast") != null) fastRevision + 1 else fastRevision,
         yolo = info.boolean("yolo") ?: yolo,
         usage = SessionUsage.parse(info["usage"] as? JsonObject) ?: usage,
+        workingFolder = info.string("cwd")?.takeIf { it.isNotBlank() } ?: workingFolder,
     )
 }
 
