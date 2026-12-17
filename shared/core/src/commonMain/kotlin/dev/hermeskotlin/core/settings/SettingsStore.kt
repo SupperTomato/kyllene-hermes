@@ -44,6 +44,9 @@ enum class VoicePause(val millis: Long) {
     Short(1_250),
     Normal(2_000),
     Long(3_000),
+    /** For thinking aloud: a pause mid-sentence doesn't send half of it. */
+    Patient(5_000),
+    VeryPatient(8_000),
 }
 
 /**

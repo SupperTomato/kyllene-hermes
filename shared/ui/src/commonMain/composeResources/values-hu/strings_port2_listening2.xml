@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How dictation listens, round 2: kept recordings, gestures, pause, clean-up, learned words, submit mode (listen2_). -->
+<resources>
+    <string name="listen2_pause_short">Rövid (1,25 mp)</string>
+    <string name="listen2_pause_normal">Normál (2 mp)</string>
+    <string name="listen2_pause_long">Hosszú (3 mp)</string>
+    <string name="listen2_pause_patient">Türelmes (5 mp)</string>
+    <string name="listen2_pause_very_patient">Nagyon türelmes (8 mp)</string>
+</resources>

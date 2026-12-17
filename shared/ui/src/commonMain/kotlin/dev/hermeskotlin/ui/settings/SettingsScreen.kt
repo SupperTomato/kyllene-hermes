@@ -176,7 +176,6 @@ import dev.hermeskotlin.core.settings.CallTarget
 import dev.hermeskotlin.core.settings.RunningSend
 import dev.hermeskotlin.core.settings.TextSize
 import dev.hermeskotlin.core.settings.ThemeMode
-import dev.hermeskotlin.core.settings.VoicePause
 import dev.hermeskotlin.core.settings.DictationEngine
 import dev.hermeskotlin.core.settings.WallpaperStrength
 import dev.hermeskotlin.designsystem.AccentPalette
@@ -971,16 +970,8 @@ internal fun SettingsView(
                             Divider()
                         }
                     }
-                    Field(stringResource(Res.string.settings_voice_pause), detail = stringResource(Res.string.settings_voice_pause_detail)) {
-                        // The control takes its labels as a plain lambda, so the words are resolved first.
-                        val pauseLabels = VoicePause.entries.associateWith { voicePauseLabel(it) }
-                        SegmentedControl(
-                            options = VoicePause.entries,
-                            selected = settings.voicePause,
-                            onSelect = { pause -> onUpdate { it.copy(voicePause = pause) } },
-                            optionLabel = { pauseLabels.getValue(it) },
-                        )
-                    }
+                    // From Short to Very patient, as a menu (Listening2Settings.kt).
+                    Listening2PauseRow(settings, onUpdate)
                     Divider()
                     LiveCallSettings(settings, onUpdate, callControls = liveCallControlsAvailable(), watch = !isDesktop)
                     VoiceListeningSettings(settings, onUpdate)
@@ -1981,16 +1972,6 @@ private fun dictationEngineLabel(engine: DictationEngine): String = stringResour
     when (engine) {
         DictationEngine.Device -> Res.string.dictation_device
         DictationEngine.Gateway -> Res.string.dictation_gateway
-    },
-)
-
-/** How long a voice chat waits, as the Pause control names it. */
-@Composable
-private fun voicePauseLabel(pause: VoicePause): String = stringResource(
-    when (pause) {
-        VoicePause.Short -> Res.string.voice_pause_short
-        VoicePause.Normal -> Res.string.voice_pause_normal
-        VoicePause.Long -> Res.string.voice_pause_long
     },
 )
 
