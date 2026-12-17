@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connection, notifications and offline: the gateway address at home, Notifications anywhere, the outbox. -->
+<resources>
+    <string name="gateways_home_address">Adresse zu Hause</string>
+    <string name="gateways_home_address_title">Adresse zu Hause</string>
+    <string name="gateways_home_address_detail">Die Adresse, unter der „%1$s“ im eigenen Netzwerk erreichbar ist, etwa ein LAN- oder Tailnet-Name. Chats, Profile und Anmeldung bleiben dieselben.</string>
+    <string name="gateways_connected_at">Verbunden über %1$s</string>
+    <string name="gateways_via_home">Adresse zu Hause</string>
+    <string name="gateways_via_public">öffentliche Adresse</string>
+    <string name="settings_push_battery_saver">Im Energiesparmodus ausführen</string>
+    <string name="settings_push_battery_saver_detail">„Überall benachrichtigen“ auch im Energiesparmodus weiterlaufen lassen. Aus: Es pausiert, solange Kyllene nicht zu sehen ist, die Registrierung bleibt erhalten, und es läuft weiter, wenn der Energiesparmodus endet oder du Kyllene öffnest.</string>
+    <string name="settings_push_server">ntfy-Server</string>
+    <string name="settings_push_server_detail">Dein eigener ntfy-Server für „Überall benachrichtigen“, als https://… Leer lassen für ntfy.sh. Eine Änderung registriert dieses Gerät neu.</string>
+    <string name="settings_push_server_invalid">Gib eine https://-Adresse ein, etwa https://ntfy.example.com</string>
+    <string name="settings_push_distributor">Push-Verbindung</string>
+    <string name="settings_push_distributor_detail">Eine UnifiedPush-App wie ntfy kann die eine Push-Verbindung für alle Apps halten, das spart Akku. Das herald-push-Plugin deines Gateways muss das unterstützen; bis dahin behält Kyllene seine eigene.</string>
+    <string name="settings_push_distributor_own">Kyllenes eigene</string>
+    <string name="settings_notify_suggested_replies">Antwortvorschlag in Benachrichtigungen</string>
+    <string name="settings_notify_suggested_replies_detail">Die Benachrichtigung einer fertigen Antwort bietet den Vorschlag des Next-Prompt-Plugins als Antwort mit einem Tippen an.</string>
+    <string name="sessions_mute_notifications">Benachrichtigungen stummschalten</string>
+    <string name="sessions_unmute_notifications">Benachrichtigungen wieder einschalten</string>
+    <string name="sessions_mute_project">Benachrichtigungen dieses Projekts stummschalten</string>
+    <string name="sessions_unmute_project">Benachrichtigungen dieses Projekts wieder einschalten</string>
+    <string name="settings_offline_outbox">Senden, wenn wieder online</string>
+    <string name="settings_offline_outbox_detail">Eine Nachricht, die gesendet wird, während dein Gateway nicht erreichbar ist, wartet im Postausgang und geht raus, sobald es wieder da ist. Aus: Sie bleibt im Eingabefeld.</string>
+    <string name="settings_background_work">Hintergrundarbeit</string>
+    <string name="settings_background_work_detail">Chats mit laufenden Hintergrundprozessen oder Subagenten zeigen das in der Liste, unter „Läuft“ und als Punkt an der Optionen-Schaltfläche des Chats.</string>
+    <string name="sessions_status_background">Hintergrundarbeit</string>
+    <string name="chat_background_work">%1$d läuft im Hintergrund</string>
+    <string name="chat_outbox_waiting">%1$d wartet auf das Senden, sobald verbunden</string>
+    <string name="chat_outbox_edit">Bearbeiten</string>
+</resources>

@@ -1,5 +1,8 @@
 package dev.hermeskotlin.core.push
 
+import kotlinx.serialization.SerialName
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.Flow
 import dev.hermeskotlin.core.bots.BotsApi
 import dev.hermeskotlin.core.connection.ConnectionState
 import dev.hermeskotlin.core.connection.GatewayConnection
@@ -34,6 +37,8 @@ data class PushPluginReply(
     val version: String? = null,
     val gateway: PushGateway? = null,
     val watching: Boolean = false,
+    /** The plugin posts to the registration's UnifiedPush endpoint (a plugin with UnifiedPush says so). */
+    @SerialName("push_endpoint") val pushEndpoint: Boolean = false,
 ) {
     /** True when the plugin is at least [minimum] ("0.1.1"); an unparseable version counts as too old. */
     fun versionAtLeast(minimum: String): Boolean {
@@ -589,6 +594,22 @@ interface PushKeys {
 
     /** The URL of the gateway this identity is registered with, if any. */
     fun pinnedGatewayUrl(): String?
+
+    /** The ntfy server this identity's topics are on. */
+    val server: String get() = NtfyClient.DEFAULT_SERVER
+
+    /**
+     * Puts this identity on the ntfy [server]. When it's on another one, the identity is given up (retired for the
+     * gateway holding it, which is told when it can be reached) and the next one is made on [server]. True when
+     * that happened: the registration has to be made again.
+     */
+    fun useServer(server: String): Boolean = false
+
+    /** Ticks when what [registration] says changes on its own (a UnifiedPush endpoint arrived): register again. */
+    val registrationChanges: Flow<Int> get() = emptyFlow()
+
+    /** Whether the gateway's plugin took the registration's [PushRegistration.pushEndpoint]. */
+    fun endpointAccepted(accepted: Boolean) {}
 }
 
 /** Whether a gateway was told about this phone, as a short status line. */

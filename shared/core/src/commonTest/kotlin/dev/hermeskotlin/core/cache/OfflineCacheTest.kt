@@ -36,27 +36,36 @@ class OfflineCacheTest {
     }
 
     @Test
-    fun aNewerListReplacesTheOldOneWhole() = runTest {
+    fun aNewerListLeadsAndTheChatsItNoLongerListsStay() = runTest {
         cache.saveList(home, null, SessionListFilter.Recent, listOf(SessionSummary("a"), SessionSummary("b")))
         clock = 2_000L
-        cache.saveList(home, null, SessionListFilter.Recent, listOf(SessionSummary("c")))
+        cache.saveList(home, null, SessionListFilter.Recent, listOf(SessionSummary("c"), SessionSummary("a")))
 
         val saved = assertNotNull(cache.savedList(home, null, SessionListFilter.Recent))
-        assertEquals(listOf("c"), saved.sessions.map { it.id })
+        assertEquals(listOf("c", "a", "b"), saved.sessions.map { it.id })
         assertEquals(2_000L, saved.savedAt)
     }
 
     @Test
-    fun aTranscriptKeepsItsNewestRowsFromATurnsStart() = runTest {
-        // Two rows per turn, more than are kept: the oldest go, and what's left starts on a prompt.
-        val rows = (1L..(OfflineCache.MAX_TRANSCRIPT_ROWS + 3L)).map { message(it, if (it % 2 == 1L) "user" else "assistant") }
+    fun everyRowOfALongChatIsKept() = runTest {
+        val rows = (1L..503L).map { message(it, if (it % 2 == 1L) "user" else "assistant") }
         cache.saveTranscript(home, null, "s1", rows, rowsSessionId = "s1")
 
         val saved = assertNotNull(cache.savedTranscript(home, null, "s1"))
-        assertEquals("user", saved.rows.first().role)
-        assertEquals(rows.last(), saved.rows.last())
-        assertEquals(OfflineCache.MAX_TRANSCRIPT_ROWS - 1, saved.rows.size)
+        assertEquals(rows, saved.rows)
         assertEquals("s1", saved.rowsSessionId)
+    }
+
+    @Test
+    fun aNewerReadIsAddedToTheSavedCopyAndATurnUndoneThereGoes() = runTest {
+        // Read back to row 1 while scrolling; then only the newest page is read again.
+        cache.saveTranscript(home, null, "s1", (1L..6L).map { message(it, if (it % 2 == 1L) "user" else "assistant") }, "s1")
+        cache.saveTranscript(home, null, "s1", listOf(message(5, "user", "edited"), message(7, "assistant")), "s1")
+
+        val saved = assertNotNull(cache.savedTranscript(home, null, "s1"))
+        // 1-4 stay from before, 5 is the newer copy, 6 was undone on the gateway, 7 is new.
+        assertEquals(listOf(1L, 2L, 3L, 4L, 5L, 7L), saved.rows.map { it.id })
+        assertEquals("edited", saved.rows[4].text)
     }
 
     @Test
@@ -82,7 +91,7 @@ class OfflineCacheTest {
     }
 
     @Test
-    fun aRowTooBigEvenWithoutItsTextLeavesOnlyTheTurnsAfterIt() = runTest {
+    fun aRowTooBigEvenWithoutItsTextIsTheOnlyOneLeftOut() = runTest {
         val hugeCall = JsonPrimitive("x".repeat(OfflineCache.MAX_ROW_BYTES + 1))
         val rows = listOf(
             message(1, "user"),
@@ -94,7 +103,7 @@ class OfflineCacheTest {
         cache.saveTranscript(home, null, "s1", rows, rowsSessionId = "s1")
 
         val saved = assertNotNull(cache.savedTranscript(home, null, "s1"))
-        assertEquals(listOf(4L, 5L), saved.rows.map { it.id })
+        assertEquals(listOf(1L, 3L, 4L, 5L), saved.rows.map { it.id })
     }
 
     @Test
@@ -111,15 +120,40 @@ class OfflineCacheTest {
     }
 
     @Test
-    fun theChatsSavedLongestAgoGoPastTheLimit() = runTest {
-        repeat(OfflineCache.MAX_TRANSCRIPTS + 1) { n ->
+    fun everyChatReadIsKept() = runTest {
+        repeat(120) { n ->
             clock = 1_000L + n
             cache.saveTranscript(home, null, "s$n", listOf(message(1, "user")), rowsSessionId = "s$n")
         }
+        repeat(120) { n -> assertNotNull(cache.savedTranscript(home, null, "s$n")) }
+    }
 
-        assertNull(cache.savedTranscript(home, null, "s0"))
-        assertNotNull(cache.savedTranscript(home, null, "s1"))
-        assertNotNull(cache.savedTranscript(home, null, "s${OfflineCache.MAX_TRANSCRIPTS}"))
+    @Test
+    fun signingOutSetsTheCopiesAsideForTheSameAccountOnly() = runTest {
+        cache.bindAccount(home, "password/alice")
+        cache.saveTranscript(home, null, "a", listOf(message(1, "user")), rowsSessionId = "a")
+        cache.saveList(home, null, SessionListFilter.Recent, listOf(SessionSummary("a")))
+
+        cache.setAside(home)
+        assertNull(cache.savedTranscript(home, null, "a"))
+        assertNull(cache.savedList(home, null, SessionListFilter.Recent))
+
+        // Someone else signs in there: none of it.
+        cache.bindAccount(home, "password/bob")
+        assertNull(cache.savedTranscript(home, null, "a"))
+        cache.saveTranscript(home, null, "b", listOf(message(1, "user")), rowsSessionId = "b")
+        cache.setAside(home)
+
+        // The first account again: its chats, not the other's.
+        cache.bindAccount(home, "password/alice")
+        assertNotNull(cache.savedTranscript(home, null, "a"))
+        assertEquals(listOf("a"), cache.savedList(home, null, SessionListFilter.Recent)?.sessions?.map { it.id })
+        assertNull(cache.savedTranscript(home, null, "b"))
+
+        // Removing the gateway drops what was set aside there too.
+        cache.forgetGateway(home)
+        cache.bindAccount(home, "password/bob")
+        assertNull(cache.savedTranscript(home, null, "b"))
     }
 
     @Test

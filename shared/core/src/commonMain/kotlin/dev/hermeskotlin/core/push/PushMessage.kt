@@ -71,6 +71,12 @@ data class PushRegistration(
     @SerialName("reply_topic") val replyTopic: String,
     @SerialName("enc_pub") val encPub: String,
     @SerialName("sig_pub") val sigPub: String,
+    /**
+     * A UnifiedPush endpoint to post this phone's envelopes to instead of [server]/[pushTopic], when a distributor
+     * app holds the push connection. Still sealed to [pushTopic]. Left out (null) otherwise; a plugin without
+     * UnifiedPush ignores it and says nothing of it ([PushPluginReply.pushEndpoint]).
+     */
+    @SerialName("push_endpoint") val pushEndpoint: String? = null,
 )
 
 /** The gateway's answer: the keys the phone pins. */

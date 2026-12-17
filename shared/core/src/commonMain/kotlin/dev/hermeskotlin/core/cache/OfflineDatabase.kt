@@ -132,6 +132,27 @@ interface OfflineDao {
         clearGatewayTranscripts(gateway)
         clearGatewayMessages(gateway)
     }
+
+    // Moving a gateway's copies to another key (OfflineCache.detachGateway / attachGateway). No new table or column.
+    @Query("UPDATE saved_list_row SET gateway = :to WHERE gateway = :from")
+    suspend fun moveGatewayLists(from: String, to: String)
+
+    @Query("UPDATE saved_transcript SET gateway = :to WHERE gateway = :from")
+    suspend fun moveGatewayTranscripts(from: String, to: String)
+
+    @Query("UPDATE saved_message SET gateway = :to WHERE gateway = :from")
+    suspend fun moveGatewayMessages(from: String, to: String)
+
+    /** Every gateway key a saved chat or list is under, put-away ones too. */
+    @Query("SELECT DISTINCT gateway FROM saved_transcript UNION SELECT DISTINCT gateway FROM saved_list_row")
+    suspend fun gatewayKeys(): List<String>
+
+    @Transaction
+    suspend fun moveGateway(from: String, to: String) {
+        moveGatewayLists(from, to)
+        moveGatewayTranscripts(from, to)
+        moveGatewayMessages(from, to)
+    }
 }
 
 /** The copy of chats kept on the device, so they open without the gateway. */

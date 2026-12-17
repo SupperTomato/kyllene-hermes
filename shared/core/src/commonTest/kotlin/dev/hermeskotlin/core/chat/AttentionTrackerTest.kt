@@ -25,6 +25,7 @@ class AttentionTrackerTest {
     /** The rows `session.active_list` answers with, as `stored id to status`. */
     private var live: Map<String, String> = emptyMap()
     private var holdResume = false
+    private var resumeRunning = true
 
     /** Resumes `stored-N` as runtime `rtN` and lists [live]; everything else answers `{}`. */
     private suspend fun TestScope.setup(scope: CoroutineScope, reconnects: Boolean = false): Triple<ChatHost, AttentionTracker, FakeTransport> {
@@ -34,7 +35,7 @@ class AttentionTrackerTest {
             answer = { call ->
                 when (call.method) {
                     "session.resume" -> if (holdResume) null else
-                        """{"session_id":"rt${call.param("session_id").orEmpty().removePrefix("stored-")}","running":true}"""
+                        """{"session_id":"rt${call.param("session_id").orEmpty().removePrefix("stored-")}","running":$resumeRunning}"""
                     "session.active_list" -> live.entries.joinToString(",", """{"sessions":[""", "]}") { (key, status) ->
                         """{"id":"live-$key","session_key":"$key","status":"$status"}"""
                     }
@@ -96,6 +97,25 @@ class AttentionTrackerTest {
 
         transport.push(event("message.start", "rt1"))
         tracker.running.first { it["stored-1"] == true }
+    }
+
+    @Test
+    fun theOpenChatKeepsATurnAnotherClientRunsUntilItHearsOtherwise() = runTest {
+        // Opened here while Desktop runs a turn in it: the gateway's list says so before this chat has heard a thing.
+        resumeRunning = false
+        live = mapOf("stored-1" to "working")
+        val (host, tracker, transport) = setup(backgroundScope)
+        backgroundScope.launch { tracker.running.collect {} }
+        host.open(url, "stored-1", null).state.first { it.runtimeSessionId == "rt1" }
+        // Once the list is in, the open chat (idle as far as it knows) doesn't overrule it.
+        tracker.running.first { it["stored-1"] == true }
+        runCurrent()
+        assertEquals(true, tracker.running.value["stored-1"])
+
+        // The turn's end, heard after that list was asked, says it's over.
+        advanceTimeBy(1)
+        transport.push(event("message.complete", "rt1", """{"text":"done","status":"complete"}"""))
+        tracker.running.first { it["stored-1"] == false }
     }
 
     @Test

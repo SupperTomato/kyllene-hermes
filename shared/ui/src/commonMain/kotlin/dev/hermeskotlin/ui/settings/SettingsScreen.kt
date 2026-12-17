@@ -435,6 +435,7 @@ fun SettingsScreen(
         running = check.running,
         onDismiss = { checkOpen = false },
         onCheckAgain = viewModel::runConnectionCheck,
+        addresses = check.addresses,
     )
 }
 
@@ -446,6 +447,8 @@ internal fun ConnectionCheckSheet(
     running: Boolean,
     onDismiss: () -> Unit,
     onCheckAgain: () -> Unit,
+    /** What each of the gateway's addresses answered on its own, home first. */
+    addresses: List<AddressAnswer> = emptyList(),
 ) {
     BottomSheet(visible = visible, onDismiss = onDismiss) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -453,7 +456,7 @@ internal fun ConnectionCheckSheet(
                 Text(stringResource(Res.string.common_check_connection), style = Theme[typography][title], color = Theme[colors][text], modifier = Modifier.semantics { heading() })
                 Text(stringResource(Res.string.settings_check_sheet_detail), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
             }
-            ConnectionChecklist(results, running = running)
+            ConnectionChecklist(results, running = running, addresses = addresses)
             InversePillButton(if (running) stringResource(Res.string.common_checking) else stringResource(Res.string.common_check_again), Lucide.RefreshCw, onCheckAgain, loading = running)
         }
     }
@@ -879,6 +882,8 @@ internal fun SettingsView(
                         onCheckedChange = { on -> onUpdate { it.copy(promptHistory = on) } },
                         icon = Lucide.History,
                     )
+                    // The outbox and background work: ConnectNotifySettings.kt.
+                    ConnectNotifyChatRows(settings, onUpdate)
                 }
 
                 if (hasVoice) Section(stringResource(Res.string.settings_section_voice)) {
@@ -1064,6 +1069,8 @@ internal fun SettingsView(
                         onCheckedChange = { on -> if (on) installAsked = true else onPushAnywhere(false) },
                         icon = Lucide.Globe,
                     )
+                    // Battery Saver, the ntfy server, a UnifiedPush distributor, quick replies: ConnectNotifySettings.kt.
+                    ConnectNotifyPushRows(settings, pushAvailable, onUpdate)
                     val pushUpdate = push.update
                     if (pushAvailable && settings.pushAnywhere && pushUpdate != null) {
                         Divider()

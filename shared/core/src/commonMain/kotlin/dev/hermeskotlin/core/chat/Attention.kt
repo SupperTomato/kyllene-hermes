@@ -8,6 +8,7 @@ import dev.hermeskotlin.core.sessions.LiveStatus
 import io.ktor.util.date.getTimeMillis
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -70,7 +71,12 @@ class AttentionTracker(
     active: ActiveSessions,
     scope: CoroutineScope,
     private val clock: () -> Long = { getTimeMillis() },
+    /** Whether background work is shown (Settings); off, [background] stays empty and nothing is asked. */
+    backgroundEnabled: Flow<Boolean> = flowOf(true),
 ) {
+
+    /** Processes and subagents each chat had going beside its turns, as last seen ([trackBackgroundWork]). */
+    val background: StateFlow<Map<String, BackgroundWork>> = trackBackgroundWork(host, active, backgroundEnabled, scope, clock)
 
     /** Runtime session id to stored session id, for every chat opened while the app runs. */
     private val links = MutableStateFlow<Map<String, String>>(emptyMap())
@@ -187,8 +193,25 @@ class AttentionTracker(
                 // The gateway was asked for this profile after this event and doesn't list the session: it isn't live, so idle.
                 else if (storedId !in live.statuses) put(storedId, false)
             }
-            open?.storedSessionId?.let { put(it, open.running) }
+            open?.storedSessionId?.let { id -> put(id, openRunning(id, open.running, links, profiles, turns, live)) }
         }
+
+    /**
+     * The open chat's running state. Its own state says running: running. Not running there, a gateway list asked
+     * after the last turn event heard for it still says running when the turn runs on another client (Hermes Desktop)
+     * and this chat hasn't been told yet: kept, so the chat doesn't read idle, and "New reply" doesn't flash, mid-turn.
+     */
+    private fun openRunning(
+        storedId: String, running: Boolean, links: Map<String, String>, profiles: Map<String, String?>,
+        turns: Map<String, Turn>, live: LiveSessions,
+    ): Boolean {
+        if (running) return true
+        if (live.statuses[storedId]?.running != true) return false
+        val heardSince = turns.any { (runtimeId, turn) ->
+            links[runtimeId] == storedId && turn.atMillis >= live.askedAtForSession(storedId, profiles[runtimeId])
+        }
+        return !heardSince
+    }
 
     /**
      * A chat this phone attached to without opening it ([SessionWatcher]): its requests and turns now count

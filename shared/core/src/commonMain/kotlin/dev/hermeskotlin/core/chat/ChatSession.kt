@@ -156,6 +156,14 @@ class ChatSession(
     @kotlin.concurrent.Volatile
     private var executionGeneration: Long? = null
 
+    /**
+     * The session authority's owner holds the queue on a person's Stop (`session.resume` says `queue_held`, even
+     * false): a Stop then sends `hold_queue`, so the prompts queued behind the turn wait instead of starting at once,
+     * as on Hermes Desktop. An owner from before the hold says nothing, and must not be sent it.
+     */
+    @kotlin.concurrent.Volatile
+    private var ownerHoldsQueue: Boolean = false
+
     /** The session authority's `confirm` token for the last guarded pick: model, provider, token. */
     private var modelConfirm: Triple<String, String, String>? = null
 
@@ -700,7 +708,19 @@ class ChatSession(
             messages.take(index).count { m -> m is ChatMessage.User && !m.pending && m.check == null && !m.hidden }
         }
         val prompt = unsettled[key]
-        val arrived = findInTranscript(bubble.text, key, before, prompt?.takeIf { it.hidden }?.copiesBefore)
+        // On the session authority a prompt it admitted has a receipt, which says what the transcript can't yet:
+        // waiting or running, or lost across an owner restart (then resolved, so the queue behind it goes on).
+        val receipt = bubble.admissionId?.let { admissionReceipt(it) }
+        if (receipt == false) {
+            _state.update {
+                it.copy(
+                    error = "Hermes restarted before your message ran, so it didn't. Send it again.",
+                    messages = it.messages.updateUser(key) { u -> u.copy(check = SendCheck.NotReceived, queued = false) },
+                )
+            }
+            return
+        }
+        val arrived = receipt ?: findInTranscript(bubble.text, key, before, prompt?.takeIf { it.hidden }?.copiesBefore)
         // A steer the agent read is kept in no user row, so a miss can't say it's safe to send again, mid-turn or after.
         val steerUnseen = arrived == false && prompt?.steer == true
         // A correction or a queued prompt is written only once the turn takes it in, so mid-turn a miss proves nothing.
@@ -2540,6 +2560,94 @@ class ChatSession(
         return if (admitted == null) QueuedEditOutcome.Failed else QueuedEditOutcome.Replaced
     }
 
+    /**
+     * Withdraws queued prompt [key] before its turn starts (`prompt.cancel` on the session authority, which retires
+     * the admission; one its turn took already is stopped by that call too). Its text comes back, to keep or drop;
+     * null when it couldn't be withdrawn, with the reason in [ChatState.error].
+     */
+    suspend fun cancelQueued(key: String): String? {
+        val prompt = _state.value.messages.firstOrNull { it.key == key } as? ChatMessage.User
+        val admission = prompt?.admissionId
+        val client = connectedClient()
+        val runtimeId = client?.let(::liveRuntimeId)
+        if (prompt == null || !prompt.queued || admission == null) {
+            _state.update { it.copy(error = "The queued message is no longer waiting, so it wasn't withdrawn.") }
+            return null
+        }
+        if (client == null || runtimeId == null || !client.sessionAuthority) {
+            _state.update { it.copy(error = "Not connected to the gateway, so the queued message wasn't withdrawn.") }
+            return null
+        }
+        val receipt = try {
+            client.request(
+                "prompt.cancel",
+                buildJsonObject {
+                    put("session_id", runtimeId)
+                    put("admission_id", admission)
+                },
+            ) as? JsonObject
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            _state.update {
+                it.copy(error = if (e is RpcException && (e.code == METHOD_NOT_FOUND || e.reason == "unsupported_control")) {
+                    "This gateway can't withdraw a queued message. Update Hermes to withdraw one."
+                } else {
+                    "Couldn't withdraw the queued message. It's still waiting."
+                })
+            }
+            return null
+        }
+        receipt.long("execution_generation")?.let { executionGeneration = it }
+        if (receipt.string("status") != "terminal") {
+            _state.update { it.copy(error = "Its turn had already started, so the message went as it was.") }
+            return null
+        }
+        _state.update { state -> state.copy(messages = state.messages.filterNot { it.key == key }.coalescingLiveNotices()) }
+        return prompt.text
+    }
+
+    /**
+     * What the session authority says of prompt [admission] ([checkDelivery]): true it has it (waiting, running or
+     * done), false it was lost when its owner restarted (acknowledged with `prompt.resolve_unknown`, which never
+     * runs it again, so it's safe to send again and the prompts behind it go on), null when it can't say.
+     */
+    private suspend fun admissionReceipt(admission: String): Boolean? {
+        val client = connectedClient()?.takeIf { it.sessionAuthority } ?: return null
+        val runtimeId = liveRuntimeId(client) ?: return null
+        val receipt = try {
+            client.request(
+                "prompt.receipt",
+                buildJsonObject {
+                    put("session_id", runtimeId)
+                    put("admission_id", admission)
+                },
+            ) as? JsonObject
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            return null
+        } ?: return null
+        return when (receipt.string("status")) {
+            "queued", "started", "terminal" -> true
+            "unknown" -> {
+                val generation = receipt.long("execution_generation") ?: return null
+                runCatching {
+                    client.request(
+                        "prompt.resolve_unknown",
+                        buildJsonObject {
+                            put("session_id", runtimeId)
+                            put("admission_id", admission)
+                            put("execution_generation", generation)
+                        },
+                    )
+                }.onFailure { if (it is CancellationException) throw it }
+                false
+            }
+            else -> null
+        }
+    }
+
     /** Says why an edit of a queued prompt didn't go, and returns [outcome]. */
     private fun queuedEditRefused(outcome: QueuedEditOutcome): QueuedEditOutcome {
         val message = when (outcome) {
@@ -2626,17 +2734,20 @@ class ChatSession(
      * legacy gateway drops the prompts queued behind the turn too, so their bubbles go and their text comes back,
      * in order, for the composer.
      */
-    suspend fun interrupt(): List<String> = interruptTurn().orEmpty()
+    suspend fun interrupt(): List<String> = interruptTurn(holdQueue = true).orEmpty()
 
-    /** [interrupt], null when the turn couldn't be stopped (the reason is in [ChatState.error]). */
-    private suspend fun interruptTurn(): List<String>? {
+    /**
+     * [interrupt], null when the turn couldn't be stopped (the reason is in [ChatState.error]). [holdQueue]: a
+     * person's Stop, which holds the session authority's queue (not Stop & send, which stops to reach it).
+     */
+    private suspend fun interruptTurn(holdQueue: Boolean = false): List<String>? {
         val client = connectedClient() ?: return null
         // Tapped mid-reconnect, an id from the old socket would be turned down: a stored chat's stop waits for the
         // re-attach instead. A new chat has nothing to stop until it's created.
         if (liveRuntimeId(client) == null && !rowExists) return null
         try {
             val runtimeId = ensureAttached(client)
-            interruptOnGateway(client, runtimeId)
+            interruptOnGateway(client, runtimeId, holdQueue)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -2669,20 +2780,30 @@ class ChatSession(
      * If a session-authority socket lacks the generation, re-attaches first to fetch it. Returns the chat id the
      * interrupt went to, which the re-attach can change.
      */
-    private suspend fun interruptOnGateway(client: JsonRpcClient, runtimeId: String): String {
+    private suspend fun interruptOnGateway(client: JsonRpcClient, runtimeId: String, holdQueue: Boolean = false): String {
         val targetId = if (executionGeneration == null && client.sessionAuthority && rowExists) {
             attach(client, reconnected = true)
         } else {
             runtimeId
         }
-        val gen = executionGeneration
-        client.request(
+        suspend fun send(gen: Long?) = client.request(
             "session.interrupt",
             buildJsonObject {
                 put("session_id", targetId)
                 gen?.let { put("execution_generation", it) }
+                if (holdQueue && ownerHoldsQueue) put("hold_queue", true)
             },
         )
+        try {
+            send(executionGeneration)
+        } catch (e: RpcException) {
+            // The turn known here ended and the next one started (a queued prompt took over): Stop is for the turn
+            // running now, so once more at the generation the refusal gives, while the chat still shows it running.
+            val fresh = e.data.long("execution_generation")
+            if (!client.sessionAuthority || e.reason != "stale_generation" || fresh == null || !_state.value.running) throw e
+            executionGeneration = fresh
+            send(fresh)
+        }
         return targetId
     }
 
@@ -3830,7 +3951,8 @@ class ChatSession(
     /** Writes [saved] as the device's copy of chat [id], off the history lock; a newer copy replaces one still being written. */
     private fun saveCopy(id: String, saved: List<SessionMessage>, savedSessionId: String?, steersOnly: Boolean = false) {
         val cache = cache ?: return
-        val retained = OfflineCache.transcriptWindow(saved)
+        // Every row read is kept: the cache adds them to what it has (OfflineCache.mergeRows).
+        val retained = saved
         val reactions = retained.mapNotNull { row ->
             val user = row.userReaction
             val agent = row.agentReaction
@@ -4266,6 +4388,7 @@ class ChatSession(
             if (attachedClient !== client) resumeReceiveOrder = 0
             executionGeneration = result.long("execution_generation")
             revision = result.long("revision")
+            ownerHoldsQueue = client.sessionAuthority && result.containsKey("queue_held")
             // A turn already running when we attach is someone else's; reconcile with the stored rows when it ends.
             if (running && ownTurnsPending == 0) foreignTurn = true
             turnStartedAt = result.double("turn_started_at").takeIf { running }

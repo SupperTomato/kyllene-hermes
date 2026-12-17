@@ -2,6 +2,7 @@ package dev.hermeskotlin.android.push
 
 import android.util.Log
 import dev.hermeskotlin.android.notify.AppVisibility
+import dev.hermeskotlin.android.notify.BatterySaver
 import dev.hermeskotlin.android.notify.BotNotifier
 import dev.hermeskotlin.android.notify.ChatNotifications
 import dev.hermeskotlin.core.bots.Bot
@@ -20,7 +21,9 @@ import dev.hermeskotlin.core.push.PushCrypto
 import dev.hermeskotlin.core.push.PushDirection
 import dev.hermeskotlin.core.push.PushGuard
 import dev.hermeskotlin.core.push.PushMessage
+import dev.hermeskotlin.core.settings.NotificationMutes
 import dev.hermeskotlin.core.settings.SettingsStore
+import org.koin.core.context.GlobalContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,6 +31,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -39,7 +43,8 @@ import kotlinx.serialization.json.JsonPrimitive
  * Listens on this phone's ntfy topic while "Notifications anywhere" is on, and turns what the gateway's
  * herald-push plugin sends into the same bot notifications the direct connection posts. Works off the
  * gateway's network: the topic is reached over the public internet. Nothing is shown unless its signature
- * verifies against a gateway key pinned at registration, it decrypts, and it is fresh and new.
+ * verifies against a gateway key pinned at registration, it decrypts, and it is fresh and new. While Battery Saver is
+ * on (and the user left "Run in Battery Saver" off) it doesn't listen; it reads what it missed when Battery Saver ends.
  */
 class PushListener(
     private val store: PushStore,
@@ -52,6 +57,9 @@ class PushListener(
     private val gateways: GatewayRepository,
     private val phoneTools: PhoneToolsBridge,
     private val inbox: InboxStore,
+    private val saver: BatterySaver,
+    /** A muted bot chat's message isn't told (ConnectNotify). */
+    private val mutes: NotificationMutes? = runCatching { GlobalContext.get().getOrNull<NotificationMutes>() }.getOrNull(),
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val guard = PushGuard(PushMessage.MAX_AGE_G2P_SECONDS) { System.currentTimeMillis() / 1000 }
@@ -59,9 +67,51 @@ class PushListener(
     fun start() {
         scope.launch {
             withContext(Dispatchers.IO) { guard.remember(store.seen) }
-            combine(settings.settings, store.changes) { prefs, _ -> prefs?.pushAnywhere == true && store.gateway() != null }
+            // Battery Saver pauses the stream, not the registration; the topic's backlog is read when it ends. A
+            // UnifiedPush distributor the gateway posts to holds the connection instead: no stream of Herald's own.
+            combine(settings.settings, store.changes, saver.paused, store.up.changes) { prefs, _, paused, _ ->
+                prefs?.pushAnywhere == true && !paused && store.gateway() != null && !distributed(prefs)
+            }
                 .distinctUntilChanged()
                 .collectLatest { listen -> if (listen) listen() }
+        }
+        scope.launch {
+            // The distributor picked in Settings, while Notifications anywhere is on: registered with, or left.
+            settings.settings.map { prefs -> prefs?.takeIf { it.pushAnywhere }?.pushDistributor?.takeIf { it.isNotBlank() } }
+                .distinctUntilChanged()
+                .collect { distributor ->
+                    withContext(Dispatchers.IO) {
+                        when {
+                            distributor == null -> if (store.up.distributor != null) store.up.unregister()
+                            distributor != store.up.distributor || store.up.endpoint.value == null -> store.up.register(distributor)
+                        }
+                    }
+                }
+        }
+    }
+
+    /** A distributor holds the push connection: picked, registered with, and taken by the gateway's plugin. */
+    private fun distributed(prefs: dev.hermeskotlin.core.settings.AppSettings): Boolean =
+        prefs.pushDistributor.isNotBlank() && store.up.distributor == prefs.pushDistributor && store.up.accepted
+
+    /**
+     * An envelope a UnifiedPush distributor handed over ([UnifiedPushReceiver]): opened and checked exactly as one
+     * read from the ntfy stream. [done] runs once it's handled, so the receiver can let Android go.
+     */
+    fun receiveDistributed(body: ByteArray, done: () -> Unit) {
+        scope.launch {
+            try {
+                guard.remember(withContext(Dispatchers.IO) { store.seen })
+                val device = withContext(Dispatchers.IO) { store.device() }
+                val text = body.decodeToString().takeIf { it.length <= NtfyClient.MAX_BODY } ?: return@launch
+                receive(device, NtfyEvent(event = "message", topic = device.pushTopic, message = text))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "distributed push dropped: ${e::class.simpleName}")
+            } finally {
+                done()
+            }
         }
     }
 
@@ -143,6 +193,7 @@ class PushListener(
         if (visibility.visible.value && connection.state.value is ConnectionState.Connected) return
         val bot = bots.knownBot(name) ?: fallbackBot(name, message.label)
         if (bot.meta.hidden) return
+        if (mutes?.muted(session, null) == true) return
         notifications.postBotMessage(bot, bots.picture(bot), session, text, viaPush = true)
     }
 

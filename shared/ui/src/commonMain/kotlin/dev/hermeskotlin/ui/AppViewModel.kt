@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.first
 import dev.hermeskotlin.ui.chat.BotIdentity
 import dev.hermeskotlin.core.chat.ChatHost
 import dev.hermeskotlin.core.chat.ChatSession
+import dev.hermeskotlin.core.chat.ChatLink
 import dev.hermeskotlin.core.chat.ChatLinks
 import dev.hermeskotlin.core.chat.ComposeDraft
 import dev.hermeskotlin.core.chat.DraftStart
@@ -22,6 +23,8 @@ import dev.hermeskotlin.core.chat.LastChat
 import dev.hermeskotlin.core.chat.LastChatStore
 import dev.hermeskotlin.core.connection.ConnectionState
 import dev.hermeskotlin.core.connection.GatewayConnection
+import dev.hermeskotlin.core.connection.NetworkChanges
+import dev.hermeskotlin.core.connection.NoNetworkChanges
 import dev.hermeskotlin.core.gateway.AccessTokens
 import dev.hermeskotlin.core.gateway.ClientCertAliases
 import dev.hermeskotlin.core.gateway.GatewayFailover
@@ -56,6 +59,7 @@ import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.getString
 
@@ -137,6 +141,8 @@ class AppViewModel(
     private val failover: GatewayFailover = GatewayFailover(),
     /** Aliases picked on the Connect screen before their gateway is saved; saved gateways carry their own. */
     private val certs: ClientCertAliases,
+    /** Wi-Fi coming and going, which a socket opened on the old network never notices. */
+    private val networkChanges: NetworkChanges = NoNetworkChanges,
 ) : ViewModel() {
 
     /** The offer to restore a backup found on the gateway just signed in to. */
@@ -165,6 +171,14 @@ class AppViewModel(
     }.stateIn(viewModelScope, SharingStarted.Eagerly, GatewayChoices())
 
     private var newChatCount = 0L
+
+    private val _connectedAt = MutableStateFlow<String?>(null)
+
+    /**
+     * The address the live socket is on, while one is connected: a gateway's own-network address while the device is
+     * on that network, else its public one. Null when nothing is connected.
+     */
+    val connectedAt: StateFlow<String?> = _connectedAt.asStateFlow()
 
     private val _failedOver = MutableStateFlow<FailoverNotice?>(null)
 
@@ -250,12 +264,17 @@ class AppViewModel(
             val saved = list.current ?: list.primary?.also { gateways.select(it.url) }
             _route.value = when {
                 saved == null -> Route.Connect()
-                auth.hasStoredSession(saved.gatewayUrl) -> home(saved).also { connection.start(saved.gatewayUrl) }
+                auth.hasStoredSession(saved.gatewayUrl) -> home(saved).also { connection.start(saved) }
                 else -> Route.SignIn(saved)
             }
         }
         viewModelScope.launch {
+            // A phone moving between Wi-Fi and mobile data leaves a socket that looks alive and answers nothing.
+            networkChanges.changes().collect { connection.restartOnNetworkChange() }
+        }
+        viewModelScope.launch {
             connection.state.collect { state ->
+                _connectedAt.value = (state as? ConnectionState.Connected)?.reachedAt?.value
                 if (state is ConnectionState.SessionExpired) onSessionExpired()
                 // One move at a time; the next waits for the new address's own misses, and none starts while
                 // another gateway transition is in progress.
@@ -298,6 +317,8 @@ class AppViewModel(
                             if (link.current()) openBotLink(bot, link.title, stored, link.draft, readUpTo)
                         }
                         stored == null -> if (link.chooseTarget) _sharePicker.value = link.draft else newChat(link.draft)
+                        // Another profile's chat, from its notification: that chat, in its profile (not its bot chat).
+                        link.profile != null && link.profile != currentProfile() -> openProfileChat(stored, link)
                         open != stored -> openSession(stored, link.title ?: getString(Res.string.app_chat_fallback_title), lastLook(stored, currentProfile()))
                         // Usually the notification is for the chat left open: the reply came in while away.
                         // It stays open, with the line placed from the last look.
@@ -308,6 +329,21 @@ class AppViewModel(
                     }
                 }
         }
+    }
+
+    /** Opens stored chat [storedSessionId] in the profile [link] names, as that profile's chat list would. */
+    private suspend fun openProfileChat(storedSessionId: String, link: ChatLink) {
+        val gateway = signedInGateway() ?: return
+        val profile = link.profile
+        _route.value = Route.Chat(
+            ChatTarget(
+                gateway,
+                storedSessionId,
+                link.title ?: getString(Res.string.app_chat_fallback_title),
+                profile = profile,
+                readUpTo = lastLook(storedSessionId, profile),
+            ),
+        )
     }
 
     /** Resolve before handing voice to the existing chat-opening flow; never call a fallback destination. */
@@ -378,12 +414,22 @@ class AppViewModel(
             // pending pick so none shadows a saved gateway's certificate.
             certs.clear()
             if (saved.clientCertAlias != null) certs.changed(saved.gatewayUrl.host)
+            // The chats saved on the device are the account's that signed in: its own come back, others' go aside.
+            bindSavedCopies(saved)
             sessionsChanged.update { it + 1 }
-            connection.start(saved.gatewayUrl)
+            connection.start(saved)
             _route.value = home(saved)
             // Only here, after a sign-in: a reconnect or a switch to a gateway still signed in to never asks.
             backupOffers.signedIn(saved.gatewayUrl)
         }
+    }
+
+    /** Gives [gateway]'s saved chats to the account the gateway says just signed in; unsure (no answer), as they are. */
+    private suspend fun bindSavedCopies(gateway: SavedGateway) {
+        val cache = cache ?: return
+        val user = withTimeoutOrNull(BIND_TIMEOUT_MS) { (auth.me(gateway.gatewayUrl) as? ApiResult.Success)?.value } ?: return
+        val account = (user.userId ?: user.email)?.let { "${user.provider.orEmpty()}/$it" } ?: return
+        cache.bindAccount(gateway.gatewayUrl, account)
     }
 
     /**
@@ -414,7 +460,7 @@ class AppViewModel(
             // A pick for the address abandoned would otherwise shadow saved gateways on its host until restart.
             certs.clear()
             val current = gateways.current() ?: return@launchTransition
-            _route.value = if (auth.hasStoredSession(current.gatewayUrl)) home(current).also { connection.start(current.gatewayUrl) }
+            _route.value = if (auth.hasStoredSession(current.gatewayUrl)) home(current).also { connection.start(current) }
             else Route.SignIn(current)
         }
     }
@@ -455,6 +501,17 @@ class AppViewModel(
     /** Saves [gateway] as the same machine as [other], which the app moves to when it stops answering; null for none. */
     fun setSameMachine(gateway: SavedGateway, other: SavedGateway?) {
         viewModelScope.launch { gateways.setGroup(gateway.url, other?.url) }
+    }
+
+    /**
+     * Picks the address [gateway] is reached at on its own network; blank goes back to the public one everywhere.
+     * Where the app connects just changed, so the socket moves with it when this is the gateway in use.
+     */
+    fun setLocalUrl(gateway: SavedGateway, localUrl: String?) {
+        viewModelScope.launch {
+            gateways.setLocalUrl(gateway.url, localUrl)
+            gateways.current()?.takeIf { it.url == gateway.url }?.let { connection.start(it) }
+        }
     }
 
     /** Picks the client certificate to present to [gateway]; a null [alias] goes back to presenting none. */
@@ -728,15 +785,16 @@ class AppViewModel(
         // A share waiting for its chat was for this account's chats.
         _sharePicker.value = null
         launchTransition {
-            // First, so the chats go even if what follows waits on an unreachable gateway and the app is closed.
-            cache?.forgetGateway(gateway.gatewayUrl)
+            // First, so the chats are put away even if what follows waits on an unreachable gateway and the app is
+            // closed: the account's copies stay on the device for when it signs in again (OfflineCache.setAside).
+            cache?.setAside(gateway.gatewayUrl)
             // While the socket is still up: the gateway forgets this phone's push identity.
             push.forget()
             connection.stop()
             host.close()
             auth.signOut(gateway.gatewayUrl)
-            // Again: a list read that was under way may have saved itself since.
-            cache?.forgetGateway(gateway.gatewayUrl)
+            // A list read that was under way may have saved itself since: that alone goes.
+            cache?.forgetCurrentCopies(gateway.gatewayUrl)
             sessionsChanged.update { it + 1 }
             _route.value = Route.SignIn(gateway)
         }
@@ -832,7 +890,7 @@ class AppViewModel(
             target != null -> Route.Chat(target.also(::followBotChat))
             else -> buildHome(gateway, loaded!!)
         }
-        if (signedIn) connection.start(gateway.gatewayUrl)
+        if (signedIn) connection.start(gateway)
         return true
     }
 
@@ -879,3 +937,6 @@ class AppViewModel(
 
     private fun currentGateway(): SavedGateway? = (_route.value as? Route.SignIn)?.gateway ?: signedInGateway()
 }
+
+/** How long a sign-in waits on the gateway saying whose account it is, for the saved chats. */
+private const val BIND_TIMEOUT_MS = 5_000L

@@ -13,6 +13,8 @@ import androidx.lifecycle.viewModelScope
 import dev.hermeskotlin.core.chat.BackgroundProcess
 import dev.hermeskotlin.core.chat.Checkpoint
 import dev.hermeskotlin.core.chat.ChatHost
+import dev.hermeskotlin.core.chat.OfflineOutbox
+import org.koin.mp.KoinPlatform
 import dev.hermeskotlin.core.chat.ChatMessage
 import dev.hermeskotlin.core.chat.SubagentTranscriptRead
 import dev.hermeskotlin.core.chat.ChatSession
@@ -1448,6 +1450,9 @@ class ChatViewModel(
         }
     }
 
+    /** The offline outbox, from the app's Koin graph; none in a test or preview that has no graph. */
+    private val offlineOutbox: OfflineOutbox? by lazy { runCatching { KoinPlatform.getKoinOrNull()?.getOrNull<OfflineOutbox>() }.getOrNull() }
+
     /**
      * Sends what's in the composer. Mid-turn it goes the way [mode] says, or the "While a reply is running"
      * setting when none was picked: steered into the running turn, queued for the next, or sent once the
@@ -1458,7 +1463,13 @@ class ChatViewModel(
         val text = withoutEmptyListItem(composer.text)
         val attachments = _attachments.value
         val comments = _comments.value
-        if (text.isBlank() && attachments.isEmpty() && comments.isEmpty()) return
+        // A queued prompt's edit sent empty withdraws it (`prompt.cancel`): it never runs.
+        if (text.isBlank() && attachments.isEmpty() && comments.isEmpty()) {
+            val key = _editing.value?.takeIf { _editingQueued.value } ?: return
+            cancelEdit()
+            viewModelScope.launch { chat.cancelQueued(key) }
+            return
+        }
         _editing.value?.let { key ->
             return if (_editingQueued.value) sendQueuedEdit(chat, key, text, comments) else sendEdit(chat, key, text, comments)
         }
@@ -1477,6 +1488,8 @@ class ChatViewModel(
         val outgoing = if (comments.isEmpty()) text else formatReview(comments, text)
         val running = sendModeFor(state.value.running, mode, settings.settings.value?.runningSend, attachments.isNotEmpty())
         viewModelScope.launch {
+            // The gateway out of reach: kept in the outbox to go once it's back (OfflineOutbox), not failed.
+            if (attachments.isEmpty() && offlineOutbox?.offer(chat, outgoing) == true) return@launch
             val outcome = when (running) {
                 null -> chat.submit(outgoing, attachments)
                 RunningSend.Steer -> chat.steer(outgoing)
@@ -1522,6 +1535,7 @@ class ChatViewModel(
         if (text.isBlank()) return
         val running = sendModeFor(state.value.running, null, settings.settings.value?.runningSend, withAttachments = false)
         viewModelScope.launch {
+            if (offlineOutbox?.offer(chat, text) == true) return@launch
             val outcome = when (running) {
                 null -> chat.submit(text, emptyList())
                 RunningSend.Steer -> chat.steer(text)

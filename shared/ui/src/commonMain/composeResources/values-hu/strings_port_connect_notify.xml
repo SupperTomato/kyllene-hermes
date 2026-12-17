@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connection, notifications and offline: the gateway address at home, Notifications anywhere, the outbox. -->
+<resources>
+    <string name="gateways_home_address">Cím otthon</string>
+    <string name="gateways_home_address_title">Cím otthon</string>
+    <string name="gateways_home_address_detail">Az a cím, amelyen a(z) „%1$s” a saját hálózatán elérhető, például egy LAN- vagy Tailnet-név. A beszélgetések, profilok és a bejelentkezés ugyanazok maradnak.</string>
+    <string name="gateways_connected_at">Kapcsolódva ezen: %1$s</string>
+    <string name="gateways_via_home">otthoni cím</string>
+    <string name="gateways_via_public">nyilvános cím</string>
+    <string name="settings_push_battery_saver">Futtatás Akkumulátorkímélő módban</string>
+    <string name="settings_push_battery_saver_detail">Az Értesítések bárhol működjenek akkor is, ha az Akkumulátorkímélő mód be van kapcsolva. Kikapcsolva szünetel, amíg a Kyllene nincs a képernyőn, megtartja a regisztrációt, és folytatódik, ha az Akkumulátorkímélő mód véget ér vagy megnyitod a Kyllene-t.</string>
+    <string name="settings_push_server">ntfy-kiszolgáló</string>
+    <string name="settings_push_server_detail">Saját ntfy-kiszolgáló az Értesítések bárhol funkcióhoz, https://… formában. Hagyd üresen az ntfy.sh használatához. Módosításkor az eszköz újra regisztrál.</string>
+    <string name="settings_push_server_invalid">Adj meg egy https:// címet, például https://ntfy.example.com</string>
+    <string name="settings_push_distributor">Push-kapcsolat</string>
+    <string name="settings_push_distributor_detail">Egy UnifiedPush-alkalmazás, például az ntfy, az összes alkalmazás egyetlen push-kapcsolatát tarthatja, ami kíméli az akkumulátort. Az átjáró herald-push bővítményének támogatnia kell; addig a Kyllene a sajátját tartja.</string>
+    <string name="settings_push_distributor_own">A Kyllene sajátja</string>
+    <string name="settings_notify_suggested_replies">Javasolt válasz az értesítésekben</string>
+    <string name="settings_notify_suggested_replies_detail">Egy kész válasz értesítése egy koppintással elküldhető válaszként kínálja a Next Prompt bővítmény javaslatát.</string>
+    <string name="sessions_mute_notifications">Értesítések némítása</string>
+    <string name="sessions_unmute_notifications">Értesítések némításának feloldása</string>
+    <string name="sessions_mute_project">A projekt értesítéseinek némítása</string>
+    <string name="sessions_unmute_project">A projekt értesítései némításának feloldása</string>
+    <string name="settings_offline_outbox">Küldés, ha újra van kapcsolat</string>
+    <string name="settings_offline_outbox_detail">Ha az átjáró nem érhető el, az elküldött üzenet a kimenő mappában vár, és elmegy, amint újra elérhető. Kikapcsolva a szerkesztőben marad.</string>
+    <string name="settings_background_work">Háttérmunka</string>
+    <string name="settings_background_work_detail">A futó háttérfolyamatokkal vagy alügynökökkel rendelkező beszélgetések ezt a listában, a Fut szűrőben és a beszélgetés beállítások gombján egy ponttal jelzik.</string>
+    <string name="sessions_status_background">Háttérmunka</string>
+    <string name="chat_background_work">%1$d fut a háttérben</string>
+    <string name="chat_outbox_waiting">%1$d küldésre vár, amint van kapcsolat</string>
+    <string name="chat_outbox_edit">Szerkesztés</string>
+</resources>

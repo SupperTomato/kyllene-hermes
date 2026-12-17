@@ -14,6 +14,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +40,9 @@ class ChatNotifier(
     private val connection: GatewayConnection,
     private val bots: BotNotifier,
     private val liveUpdates: LiveUpdateNotifier,
+    private val saver: BatterySaver,
+    /** Muted chats and the suggested reply, for a finished reply's notification. */
+    private val replies: ReplyNotices,
     /** Something outside the open chat needs the connection now: the watch's turn ([WatchRelay.busy]). */
     private val outsideWork: StateFlow<Boolean> = MutableStateFlow(false),
 ) {
@@ -72,7 +76,7 @@ class ChatNotifier(
         var turnStart: ChatState? = null
         var shown: Shown? = null
         try {
-            combine(session.state, visibility.visible, settings.settings, connection.state, outsideWork) { state, visible, stored, link, outside ->
+            combine(session.state, visibility.visible, settings.settings, line, outsideWork) { state, visible, stored, link, outside ->
                 Quad(state, visible, stored, link) to outside
             }.collect { (quad, outside) ->
                 val (state, visible, stored, link) = quad
@@ -83,13 +87,13 @@ class ChatNotifier(
                 if (wanted && !service.wanted) {
                     service.hold()
                     // The service shows the notification as it is when it starts.
-                    shown = Shown(link::class, prefs.pushAnywhere)
+                    shown = Shown(link.state::class, prefs.pushAnywhere, link.paused)
                 }
                 if (!wanted) service.release()
                 // Its line says only whether Herald is connected, so it changes with the link, never with a turn.
-                val now = Shown(link::class, prefs.pushAnywhere)
+                val now = Shown(link.state::class, prefs.pushAnywhere, link.paused)
                 if (service.wanted && now != shown) {
-                    notifications.postOngoing(link, prefs.pushAnywhere)
+                    notifications.postOngoing(link.state, prefs.pushAnywhere, link.paused)
                     shown = now
                 }
 
@@ -113,7 +117,10 @@ class ChatNotifier(
                 if (state.running && previous?.running != true) turnStart = state
                 val storedId = state.storedSessionId
                 if (storedId != null) {
-                    if (state.running && previous?.running == false) notifications.cancelReply(storedId)
+                    if (state.running && previous?.running == false) {
+                        replies.cancel(storedId)
+                        notifications.cancelReply(storedId)
+                    }
                     if (previous?.running == true && !state.running && !visible && prefs.notifyReplies) {
                         val reply = state.newFinishedReply(turnStart, previous)
                         if (reply != null && reply.outcome != TurnOutcome.Interrupted) {
@@ -122,9 +129,9 @@ class ChatNotifier(
                             // A bot's chat is the bot talking: its face and name, not "Bot Chat".
                             val bot = bots.botWithChat(storedId)
                             if (bot != null && !failed) {
-                                notifications.postBotMessage(bot, bots.picture(bot), storedId, text)
+                                scope.launch { if (!replies.muted(storedId, null)) notifications.postBotMessage(bot, bots.picture(bot), storedId, text) }
                             } else {
-                                notifications.postReply(storedId, bot?.label ?: state.title, text, failed)
+                                replies.post(storedId, bot?.label ?: state.title, text, failed)
                             }
                         }
                     }
@@ -138,9 +145,9 @@ class ChatNotifier(
 
     private suspend fun keepConnected() {
         service.hold()
-        combine(connection.state, settings.settings) { state, prefs -> state to (prefs?.pushAnywhere == true) }
+        combine(line, settings.settings) { link, prefs -> link to (prefs?.pushAnywhere == true) }
             .distinctUntilChanged()
-            .collect { (state, push) -> if (service.wanted) notifications.postOngoing(state, push) }
+            .collect { (link, push) -> if (service.wanted) notifications.postOngoing(link.state, push, link.paused) }
     }
 
     /**
@@ -154,8 +161,13 @@ class ChatNotifier(
     /** Notifications anywhere holds the ntfy stream, which needs the process alive between turns too. */
     private val AppSettings.keepsProcessUp: Boolean get() = pushAnywhere
 
-    private data class Quad(val state: ChatState, val visible: Boolean, val settings: AppSettings?, val link: ConnectionState)
+    /** The gateway link, and whether Battery Saver has paused Notifications anywhere: what the ongoing line is made of. */
+    private val line: Flow<Line> = combine(connection.state, saver.paused) { state, paused -> Line(state, paused) }
+
+    private data class Line(val state: ConnectionState, val paused: Boolean)
+
+    private data class Quad(val state: ChatState, val visible: Boolean, val settings: AppSettings?, val link: Line)
 
     /** What the ongoing notification says: it's posted again only when this changes. */
-    private data class Shown(val link: KClass<*>, val push: Boolean)
+    private data class Shown(val link: KClass<*>, val push: Boolean, val paused: Boolean)
 }

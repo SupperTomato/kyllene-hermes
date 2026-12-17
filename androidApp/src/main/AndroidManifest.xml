@@ -121,6 +121,10 @@
         </intent>
         <!-- The Health phone tool: Health Connect, an app of its own before Android 14. -->
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- Notifications anywhere lists the UnifiedPush distributors installed (the ntfy app, say). -->
+        <intent>
+            <action android:name="org.unifiedpush.android.distributor.REGISTER" />
+        </intent>
     </queries>
 
     <!--
@@ -480,5 +484,17 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/attachment_paths" />
         </provider>
+        <!-- A UnifiedPush distributor hands over its endpoint and each push here; every push is verified first. -->
+        <receiver
+            android:name=".push.UnifiedPushReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.unifiedpush.android.connector.MESSAGE" />
+                <action android:name="org.unifiedpush.android.connector.UNREGISTERED" />
+                <action android:name="org.unifiedpush.android.connector.NEW_ENDPOINT" />
+                <action android:name="org.unifiedpush.android.connector.REGISTRATION_FAILED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

@@ -2,7 +2,10 @@ package dev.hermeskotlin.core.connection
 
 import dev.hermeskotlin.core.auth.AuthApi
 import dev.hermeskotlin.core.auth.PersistentCookiesStorage
+import dev.hermeskotlin.core.gateway.GatewayEndpoints
 import dev.hermeskotlin.core.gateway.GatewayUrl
+import dev.hermeskotlin.core.gateway.LocalNetwork
+import dev.hermeskotlin.core.gateway.SavedGateway
 import dev.hermeskotlin.core.network.GatewayFailure
 import dev.hermeskotlin.core.network.createHttpClient
 import dev.hermeskotlin.core.rpc.FakeTransport
@@ -22,6 +25,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.coroutines.yield
+import kotlin.test.assertNotSame
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -321,6 +326,190 @@ class GatewayConnectionTest {
         val second = connection.state.first { it is ConnectionState.Reconnecting && it.attempt >= 2 }
 
         assertEquals(2, opens)
+        connection.stop()
+    }
+
+    @Test
+    fun aGatewayReachedAtItsOwnNetworkAddressKeepsThePublicOneAsItsIdentity() = runTest {
+        val public = GatewayUrl.parse("https://fields.example.ts.net")
+        val local = GatewayUrl.parse("http://hermes.lan")
+        val cookies = PersistentCookiesStorage(InMemoryKeyValueStore())
+        val engine = MockEngine { respond("""{"ticket":"T","ttl_seconds":30}""", HttpStatusCode.OK, json) }
+        val transport = FakeTransport()
+        val sockets = mutableListOf<GatewayUrl>()
+        val connection = GatewayConnection(
+            AuthApi(createHttpClient(engine, cookies), cookies),
+            { gateway, _ -> sockets += gateway; transport },
+            backgroundScope,
+            clock = { testScheduler.currentTime },
+            endpoints = GatewayEndpoints(LocalNetwork { true }),
+        )
+        connection.start(SavedGateway(url = public.value, localUrl = local.value))
+        transport.push(FakeTransport.READY)
+
+        val connected = assertIs<ConnectionState.Connected>(connection.state.first { it is ConnectionState.Connected })
+        // The socket is at the local address; the chats, profiles and session are the public address's.
+        assertEquals(local, connected.reachedAt)
+        assertEquals(public, connected.gateway)
+        assertEquals(listOf(local), sockets)
+        connection.stop()
+    }
+
+    @Test
+    fun aLocalAddressThatNeverAnswersIsLeftForThePublicOne() = runTest {
+        val public = GatewayUrl.parse("https://fields.example.ts.net")
+        val local = GatewayUrl.parse("http://hermes.lan")
+        val cookies = PersistentCookiesStorage(InMemoryKeyValueStore())
+        val engine = MockEngine { respond("""{"ticket":"T","ttl_seconds":30}""", HttpStatusCode.OK, json) }
+        val transport = FakeTransport()
+        val sockets = mutableListOf<GatewayUrl>()
+        val connection = GatewayConnection(
+            AuthApi(createHttpClient(engine, cookies), cookies),
+            { gateway, _ ->
+                sockets += gateway
+                // Nothing at the LAN address: the socket itself times out there, while the ticket is fine.
+                if (gateway == local) throw ConnectTimeoutException("Connect timeout has expired [url=${gateway.value}]")
+                transport
+            },
+            backgroundScope,
+            clock = { testScheduler.currentTime },
+            endpoints = GatewayEndpoints(LocalNetwork { true }),
+        )
+        connection.start(SavedGateway(url = public.value, localUrl = local.value))
+        transport.push(FakeTransport.READY)
+
+        val connected = assertIs<ConnectionState.Connected>(connection.state.first { it is ConnectionState.Connected })
+        assertEquals(public, connected.reachedAt, "the local address was left after the window passed")
+        assertEquals(public, connected.gateway)
+        assertEquals(local, sockets.first(), "it was tried first")
+        assertEquals(public, sockets.last(), "and the public one took over")
+        connection.stop()
+    }
+
+    @Test
+    fun aNetworkChangeOpensAFreshSocketAtTheAddressThatSuitsTheNewNetwork() = runTest {
+        // Leaving the home Wi-Fi: the socket on the LAN address is dead, and the next one goes to the public address.
+        val public = GatewayUrl.parse("https://fields.example.ts.net")
+        val local = GatewayUrl.parse("http://hermes.lan")
+        val cookies = PersistentCookiesStorage(InMemoryKeyValueStore())
+        val engine = MockEngine { respond("""{"ticket":"T","ttl_seconds":30}""", HttpStatusCode.OK, json) }
+        val opened = mutableListOf<Pair<GatewayUrl, FakeTransport>>()
+        var atHome = true
+        val connection = GatewayConnection(
+            AuthApi(createHttpClient(engine, cookies), cookies),
+            { gateway, _ -> FakeTransport().also { opened += gateway to it } },
+            backgroundScope,
+            clock = { testScheduler.currentTime },
+            endpoints = GatewayEndpoints(LocalNetwork { atHome }),
+        )
+        connection.start(SavedGateway(url = public.value, localUrl = local.value))
+        while (opened.isEmpty()) yield()
+        opened[0].second.push(FakeTransport.READY)
+        assertEquals(local, assertIs<ConnectionState.Connected>(connection.state.first { it is ConnectionState.Connected }).reachedAt)
+
+        atHome = false
+        connection.restartOnNetworkChange()
+        while (opened.size < 2) yield()
+        opened[1].second.push(FakeTransport.READY)
+        val connected = assertIs<ConnectionState.Connected>(connection.state.first { it is ConnectionState.Connected && it.reachedAt == public })
+        assertEquals(public, connected.gateway)
+        assertEquals(listOf(local, public), opened.map { it.first })
+        assertNotSame(opened[0].second, opened[1].second)
+        connection.stop()
+    }
+
+    @Test
+    fun aNetworkChangeLeavesAStoppedConnectionStopped() = runTest {
+        var opens = 0
+        val connection = GatewayConnection(auth(), { _, _ -> opens++; FakeTransport() }, backgroundScope)
+        connection.start(url)
+        while (opens == 0) yield()
+        connection.stop()
+        connection.restartOnNetworkChange()
+        repeat(5) { yield() }
+        assertEquals(1, opens)
+        assertIs<ConnectionState.Idle>(connection.state.value)
+    }
+
+    private fun socketsThatAreOpened(opened: MutableList<FakeTransport>): suspend (GatewayUrl, String) -> FakeTransport =
+        { _, _ -> FakeTransport().also { opened += it; it.push(FakeTransport.READY) } }
+
+    @Test
+    fun aPausedConnectionClosesTheSocketAndOpensItAgainWhenResumed() = runTest {
+        val opened = mutableListOf<FakeTransport>()
+        val connection = GatewayConnection(auth(), socketsThatAreOpened(opened), backgroundScope)
+        connection.start(url)
+        connection.state.first { it is ConnectionState.Connected }
+
+        connection.setPaused(true)
+        assertEquals(ConnectionState.Idle, connection.state.value)
+        assertEquals(1, opened.size)
+
+        connection.setPaused(false)
+        val connected = assertIs<ConnectionState.Connected>(connection.state.first { it is ConnectionState.Connected })
+        assertEquals(url, connected.gateway)
+        assertEquals(2, opened.size)
+        connection.stop()
+    }
+
+    @Test
+    fun pausingAConnectionThatWasNeverStartedDoesNothing() = runTest {
+        val opened = mutableListOf<FakeTransport>()
+        val connection = GatewayConnection(auth(), socketsThatAreOpened(opened), backgroundScope)
+
+        connection.setPaused(true)
+        connection.setPaused(false)
+
+        assertEquals(ConnectionState.Idle, connection.state.value)
+        assertTrue(opened.isEmpty())
+    }
+
+    @Test
+    fun stoppingAPausedConnectionForgetsTheGateway() = runTest {
+        val opened = mutableListOf<FakeTransport>()
+        val connection = GatewayConnection(auth(), socketsThatAreOpened(opened), backgroundScope)
+        connection.start(url)
+        connection.state.first { it is ConnectionState.Connected }
+        connection.setPaused(true)
+
+        // Signing out, say: nothing may reopen the socket when the pause ends.
+        connection.stop()
+        connection.setPaused(false)
+
+        assertEquals(ConnectionState.Idle, connection.state.value)
+        assertEquals(1, opened.size)
+    }
+
+    @Test
+    fun startingAPausedConnectionConnectsAndTheEndOfThePauseOpensNothingMore() = runTest {
+        val opened = mutableListOf<FakeTransport>()
+        val connection = GatewayConnection(auth(), socketsThatAreOpened(opened), backgroundScope)
+        connection.start(url)
+        connection.state.first { it is ConnectionState.Connected }
+        connection.setPaused(true)
+
+        connection.start(url)
+        connection.state.first { it is ConnectionState.Connected }
+        connection.setPaused(false)
+
+        assertIs<ConnectionState.Connected>(connection.state.value)
+        assertEquals(2, opened.size)
+        connection.stop()
+    }
+
+    @Test
+    fun pausingTwiceKeepsTheGatewayToResume() = runTest {
+        val opened = mutableListOf<FakeTransport>()
+        val connection = GatewayConnection(auth(), socketsThatAreOpened(opened), backgroundScope)
+        connection.start(url)
+        connection.state.first { it is ConnectionState.Connected }
+
+        connection.setPaused(true)
+        connection.setPaused(true)
+        connection.setPaused(false)
+
+        assertIs<ConnectionState.Connected>(connection.state.first { it is ConnectionState.Connected })
+        assertEquals(2, opened.size)
         connection.stop()
     }
 }

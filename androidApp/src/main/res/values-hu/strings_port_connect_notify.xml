@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connection, notifications and offline: the gateway address at home, Notifications anywhere, the outbox. -->
+<resources>
+    <string name="notification_paused_battery_saver">Szüneteltetve Akkumulátorkímélő módban</string>
+</resources>

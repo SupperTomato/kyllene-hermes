@@ -22,6 +22,11 @@ data class ChatLink(
     val chooseTarget: Boolean = false,
     /** Optional notification ownership, checked again after deferred UI/storage work. */
     val current: () -> Boolean = { true },
+    /**
+     * The profile [storedSessionId] lives in, when a notification names it: another profile's chat opens there, as
+     * the chat list would, not in the profile on screen. Null: the profile on screen.
+     */
+    val profile: String? = null,
 )
 
 /**
@@ -63,8 +68,8 @@ class ChatLinks {
     private val _pending = MutableStateFlow<ChatLink?>(null)
     val pending: StateFlow<ChatLink?> = _pending.asStateFlow()
 
-    fun open(storedSessionId: String, title: String?) {
-        _pending.value = ChatLink(storedSessionId, title)
+    fun open(storedSessionId: String, title: String?, profile: String? = null) {
+        _pending.value = ChatLink(storedSessionId, title, profile = profile)
     }
 
     /** Opens [bot]'s permanent chat, known to be [storedSessionId] when given. */

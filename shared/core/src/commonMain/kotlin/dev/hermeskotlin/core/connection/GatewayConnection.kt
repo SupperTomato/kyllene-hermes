@@ -6,6 +6,10 @@ import dev.hermeskotlin.core.chat.PreviewBridge
 import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.network.DeviceNetwork
+import dev.hermeskotlin.core.gateway.GatewayEndpoints
+import dev.hermeskotlin.core.gateway.LocalAddressFallback
+import dev.hermeskotlin.core.gateway.LocalNetwork
+import dev.hermeskotlin.core.gateway.SavedGateway
 import dev.hermeskotlin.core.network.GatewayFailure
 import dev.hermeskotlin.core.network.gatewayFailure
 import dev.hermeskotlin.core.network.httpFailure
@@ -42,7 +46,16 @@ sealed interface ConnectionState {
 
     data class Connecting(val attempt: Int) : ConnectionState
 
-    data class Connected(val client: JsonRpcClient, val ready: JsonObject, val gateway: GatewayUrl, val clockOffsetMillis: Long = 0) : ConnectionState
+    data class Connected(
+        val client: JsonRpcClient,
+        val ready: JsonObject,
+        /** The gateway this is, by the address its session and chats belong to. */
+        val gateway: GatewayUrl,
+        /** Where the socket actually is: the gateway's own-network address while on that network, else [gateway]. */
+        val reachedAt: GatewayUrl = gateway,
+        /** How far the gateway's clock runs ahead of this device's, from the ticket it minted (0 when unknown). */
+        val clockOffsetMillis: Long = 0,
+    ) : ConnectionState
 
     /**
      * Lost or failed to connect; retrying at [retryAtMillis] (epoch ms). [failure] says why, for the words the user
@@ -73,6 +86,9 @@ class GatewayConnection(
     private val clock: () -> Long = { getTimeMillis() },
     private val readyTimeoutMs: Long = 15_000,
     private val network: DeviceNetwork = DeviceNetwork.Unknown,
+    /** Which of a gateway's addresses to open the socket at; [LocalNetwork.Never] always the public one. */
+    private val endpoints: GatewayEndpoints = GatewayEndpoints(LocalNetwork.Never),
+    private val localFallback: LocalAddressFallback = LocalAddressFallback(network, clock),
 ) {
     private val _state = MutableStateFlow<ConnectionState>(ConnectionState.Idle)
     val state: StateFlow<ConnectionState> = _state.asStateFlow()
@@ -90,21 +106,46 @@ class GatewayConnection(
     }
 
     private var job: Job? = null
+    // Where the socket goes, and the gateway it is: with an address for its own network the two differ.
     private var url: GatewayUrl? = null
+    private var session: GatewayUrl? = null
     private val wake = Channel<Unit>(Channel.CONFLATED)
     private val idle = MutableStateFlow(false)
 
-    fun start(gateway: GatewayUrl) {
-        if (url == gateway && job?.isActive == true) return
+    /** The gateway to open again when [setPaused] ends its pause: where, for whose session, from which saved one. */
+    private var resume: Triple<GatewayUrl, GatewayUrl, SavedGateway?>? = null
+
+    // The saved gateway behind [session], when it was started from one: a new network picks its address again.
+    private var saved: SavedGateway? = null
+
+    /** Opens the socket at whichever of [gateway]'s addresses suits this network, for its public address's session. */
+    fun start(gateway: SavedGateway) {
+        start(endpoints.resolve(gateway), gateway.gatewayUrl)
+        saved = gateway
+    }
+
+    fun start(gateway: GatewayUrl) = start(gateway, gateway)
+
+    /**
+     * Opens the socket at [connect] while the session, and so the chats and profiles, belong to [session]. A gateway
+     * reached at its own-network address signs in with the public one, which is where its session was stored.
+     */
+    fun start(connect: GatewayUrl, session: GatewayUrl) {
+        if (url == connect && this.session == session && job?.isActive == true) return
         stop()
-        url = gateway
-        job = scope.launch { loop(gateway) }
+        if (saved?.gatewayUrl != session) saved = null
+        url = connect
+        this.session = session
+        // A start is the user's own doing, or a fresh screen: the next outage may leave the local address again.
+        localFallback.reset()
+        job = scope.launch { loop(session, connect) }
     }
 
     fun isConnectedTo(gatewayUrl: String): Boolean =
         (state.value as? ConnectionState.Connected)?.gateway?.value == gatewayUrl
 
     fun stop() {
+        resume = null
         job?.cancel()
         job = null
         (_state.value as? ConnectionState.Connected)?.client?.let { client -> scope.launch { runCatching { client.close() } } }
@@ -116,38 +157,75 @@ class GatewayConnection(
         this.idle.value = idle
     }
 
+    /**
+     * Closes the socket without forgetting the gateway, so nothing is checked in the background; unpausing opens it
+     * again. [start] and [stop] end a pause (the user, or something that needs the socket, decided instead), and a
+     * [retry] while paused connects.
+     */
+    fun setPaused(paused: Boolean) {
+        if (paused) {
+            val current = url?.takeIf { job?.isActive == true } ?: return
+            val held = Triple(current, session ?: current, saved)
+            stop()
+            resume = held
+        } else {
+            val (connect, session, gateway) = resume ?: return
+            resume = null
+            // From the saved gateway its address is picked again: the network may have changed during the pause.
+            if (gateway != null) start(gateway) else start(connect, session)
+        }
+    }
+
     /** Skip the current backoff wait, or restart after [ConnectionState.Failed]. */
     fun retry() {
         val current = url ?: return
-        if (job?.isActive == true) wake.trySend(Unit) else start(current)
+        if (job?.isActive == true) wake.trySend(Unit) else start(current, session ?: current)
     }
 
-    private suspend fun loop(gateway: GatewayUrl) {
+    /**
+     * The device moved to another network (Wi-Fi to mobile data and back). The socket opened on the old one is dead,
+     * but a half-open connection sits there looking healthy and answers nothing, so waking a backoff wouldn't do:
+     * this opens a fresh one, at the address that suits the new network. Nothing happens while stopped, or after
+     * [ConnectionState.Failed] or [ConnectionState.SessionExpired], which a new network doesn't mend.
+     */
+    fun restartOnNetworkChange() {
+        val session = session ?: return
+        if (job?.isActive != true) return
+        val gateway = saved
+        val connect = gateway?.let(endpoints::resolve) ?: url ?: return
+        stop()
+        start(connect, session)
+        saved = gateway
+    }
+
+    private suspend fun loop(session: GatewayUrl, start: GatewayUrl) {
         var attempt = 0
         var ticketRejections = 0
+        // The address the socket is opened at: [start] until this outage gives up on the local one.
+        var at = start
         while (true) {
             attempt++
             _state.value = ConnectionState.Connecting(attempt)
 
-            val ticket = when (val result = auth.mintWsTicket(gateway)) {
+            val ticket = when (val result = auth.mintWsTicket(session)) {
                 is ApiResult.Success -> result.value
                 ApiResult.SessionExpired -> {
                     _state.value = ConnectionState.SessionExpired
                     return
                 }
-                is ApiResult.Unavailable -> null.also { backoff(gateway, attempt, "Can't reach gateway: ${result.message}", result.failure) }
-                ApiResult.RateLimited -> null.also { backoff(gateway, attempt, "Rate limited by gateway", GatewayFailure.Other) }
+                is ApiResult.Unavailable -> null.also { backoff(at, attempt, "Can't reach gateway: ${result.message}", result.failure) }
+                ApiResult.RateLimited -> null.also { backoff(at, attempt, "Rate limited by gateway", GatewayFailure.Other) }
                 // Status 0: a reply that wasn't a ticket (a captive portal, or another server on the port).
                 is ApiResult.Failed -> null.also {
                     val failure = result.failure ?: if (result.status == 0) GatewayFailure.UnexpectedReply else httpFailure(result.status)
-                    backoff(gateway, attempt, result.message, failure)
+                    backoff(at, attempt, result.message, failure)
                 }
-                ApiResult.InvalidCredentials -> null.also { backoff(gateway, attempt, "Not signed in", GatewayFailure.SessionExpired) }
+                ApiResult.InvalidCredentials -> null.also { backoff(at, attempt, "Not signed in", GatewayFailure.SessionExpired) }
             } ?: continue
 
             var connectedAt: Long? = null
             val failure: Exception = try {
-                runSession(gateway, openSocket(gateway, ticket.ticket), ticket.clockOffsetMillis) { connectedAt = clock() }
+                runSession(session, at, openSocket(at, ticket.ticket), ticket.clockOffsetMillis) { connectedAt = clock() }
             } catch (e: TimeoutCancellationException) {
                 // The ready wait gives up as a cancellation; that is a failed attempt, not a cancelled loop.
                 e
@@ -164,6 +242,15 @@ class GatewayConnection(
             }
 
             val cause = gatewayFailure(failure)
+            // On the gateway's own-network address and nothing answers there: go back to the public one, once an
+            // outage has gone on long enough that the local address, not the machine, is the likely culprit.
+            if (at != session && localFallback.leave(cause)) {
+                at = session
+                url = session
+                attempt = 0
+                ticketRejections = 0
+                continue
+            }
             when {
                 failure is TransportClosedException && failure.code == GatewayCloseCodes.REQUEST_GUARD -> {
                     _state.value = ConnectionState.Failed(
@@ -205,10 +292,10 @@ class GatewayConnection(
                         return
                     }
                 }
-                failure is HeartbeatTimeoutException -> backoff(gateway, maxOf(attempt, 1), "Gateway stopped responding", cause)
-                failure is TimeoutCancellationException -> backoff(gateway, maxOf(attempt, 1), "Gateway never said it was ready", cause)
-                failure is TransportClosedException -> backoff(gateway, maxOf(attempt, 1), failure.reason ?: "Connection lost", cause)
-                else -> backoff(gateway, maxOf(attempt, 1), failure.message ?: "Connection failed", cause)
+                failure is HeartbeatTimeoutException -> backoff(at, maxOf(attempt, 1), "Gateway stopped responding", cause)
+                failure is TimeoutCancellationException -> backoff(at, maxOf(attempt, 1), "Gateway never said it was ready", cause)
+                failure is TransportClosedException -> backoff(at, maxOf(attempt, 1), failure.reason ?: "Connection lost", cause)
+                else -> backoff(at, maxOf(attempt, 1), failure.message ?: "Connection failed", cause)
             }
         }
     }
@@ -217,7 +304,7 @@ class GatewayConnection(
      * Waits for `gateway.ready`, publishes [ConnectionState.Connected], then pumps until the socket
      * dies. Never returns normally.
      */
-    private suspend fun runSession(gateway: GatewayUrl, transport: RpcTransport, clockOffsetMillis: Long, onConnected: () -> Unit): Nothing = coroutineScope {
+    private suspend fun runSession(session: GatewayUrl, at: GatewayUrl, transport: RpcTransport, clockOffsetMillis: Long, onConnected: () -> Unit): Nothing = coroutineScope {
         val client = JsonRpcClient(transport, answers = { it in InputRequest.METHODS || it in PreviewBridge.METHODS })
         // Followed for the socket's whole life, the wait for gateway.ready included: a change made then isn't lost.
         launch { idle.collect { client.setIdle(it) } }
@@ -230,7 +317,9 @@ class GatewayConnection(
             throw e
         }
         onConnected()
-        _state.value = ConnectionState.Connected(client, ready, gateway, clockOffsetMillis)
+        // An answer starts the outage over: the local address may be tried again next time.
+        localFallback.reset()
+        _state.value = ConnectionState.Connected(client, ready, session, reachedAt = at, clockOffsetMillis = clockOffsetMillis)
         pump.await()
     }
 

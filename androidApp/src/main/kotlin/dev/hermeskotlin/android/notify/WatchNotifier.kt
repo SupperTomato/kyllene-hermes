@@ -33,6 +33,8 @@ class WatchNotifier(
     private val notifications: ChatNotifications,
     private val bots: BotNotifier,
     private val rooms: RoomNotifier,
+    /** Muted chats, the chat's own profile, and the suggested reply (ReplyNotices). */
+    private val replies: ReplyNotices,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
@@ -57,7 +59,10 @@ class WatchNotifier(
         }
         scope.launch {
             // A new turn there makes the last reply old news, as ChatNotifier does for the open chat.
-            watcher.turnStarts.collect(notifications::cancelReply)
+            watcher.turnStarts.collect { storedId ->
+                replies.cancel(storedId)
+                notifications.cancelReply(storedId)
+            }
         }
         scope.launch {
             // Only what was actually posted counts, as in ChatNotifier.
@@ -91,7 +96,7 @@ class WatchNotifier(
                         for (chat in waiting) {
                             for (request in chat.requests) {
                                 if (request.id in takenDown) continue
-                                if (request.id !in notified && notifications.postRequest(chat.storedId, chat.title.ifBlank { null }, request, prefs.ringsForAnswers, prefs.phoneRingsTalk)) notified.add(request.id)
+                                if (request.id !in notified && notifications.postRequest(chat.storedId, chat.title.ifBlank { null }, request, prefs.ringsForAnswers, prefs.phoneRingsTalk, profile = chat.profile)) notified.add(request.id)
                             }
                         }
                     }
@@ -113,7 +118,8 @@ class WatchNotifier(
                 if (bots.botWithChat(end.storedId) != null) return@collect
                 // A room member's turn: its reply is the room's line, which RoomNotifier tells.
                 if (rooms.isRoomTurn(end.title)) return@collect
-                notifications.postReply(end.storedId, end.title.ifBlank { null }, end.replyText(notifications.finished), end.failed)
+                val profile = watcher.chats.value[end.storedId]?.profile
+                replies.post(end.storedId, end.title.ifBlank { null }, end.replyText(notifications.finished), end.failed, profile)
             }
         }
     }

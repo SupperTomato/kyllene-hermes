@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connection, notifications and offline: the gateway address at home, Notifications anywhere, the outbox. -->
+<resources>
+    <string name="gateways_home_address">Address at home</string>
+    <string name="gateways_home_address_title">Address at home</string>
+    <string name="gateways_home_address_detail">The address “%1$s” is reached at on its own network, such as a LAN or Tailnet name. Its chats, profiles and sign-in stay the same.</string>
+    <string name="gateways_connected_at">Connected at %1$s</string>
+    <string name="gateways_via_home">home address</string>
+    <string name="gateways_via_public">public address</string>
+    <string name="settings_push_battery_saver">Run in Battery Saver</string>
+    <string name="settings_push_battery_saver_detail">Keep Notifications anywhere running while Battery Saver is on. Off, it pauses while Kyllene is out of sight, keeps your registration, and picks up again when Battery Saver ends or you open Kyllene.</string>
+    <string name="settings_push_server">ntfy server</string>
+    <string name="settings_push_server_detail">Your own ntfy server for Notifications anywhere, as https://… Leave it blank for ntfy.sh. Changing it registers this device again.</string>
+    <string name="settings_push_server_invalid">Enter an https:// address, like https://ntfy.example.com</string>
+    <string name="settings_push_distributor">Push connection</string>
+    <string name="settings_push_distributor_detail">A UnifiedPush app such as ntfy can hold the one push connection for all your apps, which saves battery. Your gateway’s herald-push plugin has to support it; until it does, Kyllene keeps its own.</string>
+    <string name="settings_push_distributor_own">Kyllene’s own</string>
+    <string name="settings_notify_suggested_replies">Suggested reply in notifications</string>
+    <string name="settings_notify_suggested_replies_detail">A finished reply’s notification offers the Next Prompt plugin’s suggestion as a one-tap answer.</string>
+    <string name="sessions_mute_notifications">Mute notifications</string>
+    <string name="sessions_unmute_notifications">Unmute notifications</string>
+    <string name="sessions_mute_project">Mute this project’s notifications</string>
+    <string name="sessions_unmute_project">Unmute this project’s notifications</string>
+    <string name="settings_offline_outbox">Send when back online</string>
+    <string name="settings_offline_outbox_detail">A message sent while your gateway can’t be reached waits in an outbox and goes once it’s back. Off, it stays in the composer.</string>
+    <string name="settings_background_work">Background work</string>
+    <string name="settings_background_work_detail">Chats with background processes or subagents running show it in the list, under Running, and as a dot on the chat’s options button.</string>
+    <string name="sessions_status_background">Background work</string>
+    <string name="chat_background_work">%1$d running in the background</string>
+    <string name="chat_outbox_waiting">%1$d waiting to send when connected</string>
+    <string name="chat_outbox_edit">Edit</string>
+</resources>

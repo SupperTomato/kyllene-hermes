@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connection, notifications and offline: the gateway address at home, Notifications anywhere, the outbox. -->
+<resources>
+    <string name="gateways_home_address">Adresse à la maison</string>
+    <string name="gateways_home_address_title">Adresse à la maison</string>
+    <string name="gateways_home_address_detail">L’adresse par laquelle « %1$s » est joignable sur son propre réseau, par exemple un nom LAN ou Tailnet. Ses discussions, profils et connexion restent les mêmes.</string>
+    <string name="gateways_connected_at">Connecté via %1$s</string>
+    <string name="gateways_via_home">adresse à la maison</string>
+    <string name="gateways_via_public">adresse publique</string>
+    <string name="settings_push_battery_saver">Fonctionner en économie d’énergie</string>
+    <string name="settings_push_battery_saver_detail">Garde Notifications partout actives quand le mode économie d’énergie est activé. Désactivé, elles se mettent en pause quand Kyllene n’est pas à l’écran, gardent votre enregistrement et reprennent à la fin de l’économie d’énergie ou à l’ouverture de Kyllene.</string>
+    <string name="settings_push_server">Serveur ntfy</string>
+    <string name="settings_push_server_detail">Votre propre serveur ntfy pour Notifications partout, sous la forme https://… Laissez vide pour ntfy.sh. Le changer réenregistre cet appareil.</string>
+    <string name="settings_push_server_invalid">Saisissez une adresse https://, comme https://ntfy.example.com</string>
+    <string name="settings_push_distributor">Connexion push</string>
+    <string name="settings_push_distributor_detail">Une app UnifiedPush comme ntfy peut tenir l’unique connexion push de toutes vos apps, ce qui économise la batterie. Le plugin herald-push de votre gateway doit le prendre en charge ; d’ici là, Kyllene garde la sienne.</string>
+    <string name="settings_push_distributor_own">Celle de Kyllene</string>
+    <string name="settings_notify_suggested_replies">Réponse suggérée dans les notifications</string>
+    <string name="settings_notify_suggested_replies_detail">La notification d’une réponse terminée propose la suggestion du plugin Next Prompt en réponse d’un seul geste.</string>
+    <string name="sessions_mute_notifications">Couper les notifications</string>
+    <string name="sessions_unmute_notifications">Réactiver les notifications</string>
+    <string name="sessions_mute_project">Couper les notifications de ce projet</string>
+    <string name="sessions_unmute_project">Réactiver les notifications de ce projet</string>
+    <string name="settings_offline_outbox">Envoyer au retour de la connexion</string>
+    <string name="settings_offline_outbox_detail">Un message envoyé quand votre gateway est injoignable attend dans une boîte d’envoi et part dès son retour. Désactivé, il reste dans la zone de saisie.</string>
+    <string name="settings_background_work">Travail en arrière-plan</string>
+    <string name="settings_background_work_detail">Les discussions avec des processus en arrière-plan ou des sous-agents en cours l’indiquent dans la liste, sous En cours, et par un point sur le bouton d’options.</string>
+    <string name="sessions_status_background">En arrière-plan</string>
+    <string name="chat_background_work">%1$d en arrière-plan</string>
+    <string name="chat_outbox_waiting">%1$d en attente d’envoi à la connexion</string>
+    <string name="chat_outbox_edit">Modifier</string>
+</resources>

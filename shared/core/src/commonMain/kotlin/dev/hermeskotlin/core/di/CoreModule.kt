@@ -20,6 +20,7 @@ import dev.hermeskotlin.core.chat.ChatHost
 import dev.hermeskotlin.core.chat.ChatLinks
 import dev.hermeskotlin.core.chat.DraftStore
 import dev.hermeskotlin.core.chat.SessionWatcher
+import dev.hermeskotlin.core.chat.OfflineOutbox
 import dev.hermeskotlin.core.sessions.ActiveSessions
 import dev.hermeskotlin.core.sessions.SeenStore
 import io.ktor.util.date.getTimeMillis
@@ -35,8 +36,10 @@ import dev.hermeskotlin.core.config.ConfigApi
 import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.core.gateway.AccessTokens
 import dev.hermeskotlin.core.gateway.ConnectionCheck
+import dev.hermeskotlin.core.gateway.GatewayEndpoints
 import dev.hermeskotlin.core.gateway.GatewayFailover
 import dev.hermeskotlin.core.gateway.GatewayProbe
+import dev.hermeskotlin.core.gateway.LocalNetwork
 import dev.hermeskotlin.core.gateway.ClientCertAliases
 import dev.hermeskotlin.core.gateway.GatewayRepository
 import dev.hermeskotlin.core.gateway.mtlsEngine
@@ -53,6 +56,7 @@ import dev.hermeskotlin.core.inbox.InboxStore
 import dev.hermeskotlin.core.push.PushApi
 import dev.hermeskotlin.core.profiles.ProfilesApi
 import dev.hermeskotlin.core.settings.SettingsStore
+import dev.hermeskotlin.core.settings.NotificationMutes
 import dev.hermeskotlin.core.settings.startInstruction
 import dev.hermeskotlin.core.rpc.openGatewaySocket
 import dev.hermeskotlin.core.sessions.SessionsApi
@@ -79,6 +83,7 @@ import io.ktor.client.HttpClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.map
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -137,14 +142,19 @@ val coreModule = module {
             openSocket = { url, ticket -> client.openGatewaySocket(url, ticket) },
             scope = get(),
             network = get(),
+            endpoints = GatewayEndpoints(get<LocalNetwork>()),
         )
     }
     single { ToolRiskStore(get()) }
     single { OfflineCache(get<OfflineDatabase>().dao(), get()) { getTimeMillis() } }
     single { ActiveSessions(get(), get(), profiles = get()) }
     single { ChatHost(get(), get(), get(), get(), get(), get(), active = get()) }
-    single(createdAtStart = true) { AttentionTracker(get(), get(), get(), get()) }
+    single(createdAtStart = true) {
+        val settings = get<SettingsStore>()
+        AttentionTracker(get(), get(), get(), get(), backgroundEnabled = settings.settings.map { it?.backgroundWorkIndicators != false })
+    }
     single(createdAtStart = true) { SessionWatcher(get(), get(), get(), get(), get()) }
+    single(createdAtStart = true) { OfflineOutbox(get(), get(), get(), get(), get()).also { it.start() } }
     single { SeenStore(get()) { getTimeMillis() / 1000.0 } }
     single { ChatLinks() }
     single { ModelsApi(get()) }
@@ -154,6 +164,7 @@ val coreModule = module {
     single { ProjectsApi(get()) }
     single { dev.hermeskotlin.core.files.GatewayFolders(get(), get<ProjectsApi>()) }
     single { dev.hermeskotlin.core.chat.ChatOutputsLibrary(get()) }
+    single { val projects = get<ProjectsApi>(); NotificationMutes(get(), get(), projects = { projects.projects(it) }) }
     single { ThreadsApi(get()) }
     single { VaultApi(get()) }
     single {

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connection, notifications and offline: the gateway address at home, Notifications anywhere, the outbox. -->
+<resources>
+    <string name="gateways_home_address">在家地址</string>
+    <string name="gateways_home_address_title">在家地址</string>
+    <string name="gateways_home_address_detail">在其自身网络中访问“%1$s”所用的地址，例如局域网或 Tailnet 名称。其聊天、配置文件和登录保持不变。</string>
+    <string name="gateways_connected_at">通过 %1$s 连接</string>
+    <string name="gateways_via_home">在家地址</string>
+    <string name="gateways_via_public">公网地址</string>
+    <string name="settings_push_battery_saver">在省电模式下运行</string>
+    <string name="settings_push_battery_saver_detail">省电模式开启时，让“随处通知”继续运行。关闭后，Kyllene 不在前台时会暂停，保留你的注册信息，并在省电模式结束或你打开 Kyllene 时恢复。</string>
+    <string name="settings_push_server">ntfy 服务器</string>
+    <string name="settings_push_server_detail">用于“随处通知”的自建 ntfy 服务器，格式为 https://…。留空则使用 ntfy.sh。更改后此设备会重新注册。</string>
+    <string name="settings_push_server_invalid">请输入 https:// 地址，例如 https://ntfy.example.com</string>
+    <string name="settings_push_distributor">推送连接</string>
+    <string name="settings_push_distributor_detail">ntfy 等 UnifiedPush 应用可以为所有应用维持唯一的推送连接，更省电。需要网关的 herald-push 插件支持；在此之前 Kyllene 保持自己的连接。</string>
+    <string name="settings_push_distributor_own">Kyllene 自己的</string>
+    <string name="settings_notify_suggested_replies">通知中的建议回复</string>
+    <string name="settings_notify_suggested_replies_detail">回复完成的通知会把 Next Prompt 插件的建议作为一键回复提供。</string>
+    <string name="sessions_mute_notifications">静音通知</string>
+    <string name="sessions_unmute_notifications">取消静音通知</string>
+    <string name="sessions_mute_project">静音此项目的通知</string>
+    <string name="sessions_unmute_project">取消静音此项目的通知</string>
+    <string name="settings_offline_outbox">恢复连接后发送</string>
+    <string name="settings_offline_outbox_detail">网关无法连接时发送的消息会在发件箱中等待，连接恢复后发出。关闭时消息留在输入框中。</string>
+    <string name="settings_background_work">后台任务</string>
+    <string name="settings_background_work_detail">有后台进程或子代理在运行的聊天会在列表、“运行中”筛选以及聊天选项按钮上的圆点中显示。</string>
+    <string name="sessions_status_background">后台任务</string>
+    <string name="chat_background_work">%1$d 个在后台运行</string>
+    <string name="chat_outbox_waiting">%1$d 条待连接后发送</string>
+    <string name="chat_outbox_edit">编辑</string>
+</resources>

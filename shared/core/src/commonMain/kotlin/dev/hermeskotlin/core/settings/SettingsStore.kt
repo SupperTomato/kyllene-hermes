@@ -276,6 +276,33 @@ data class AppSettings(
     /** Whether the docked sidebar was last left open on this device. */
     @DeviceLocal
     val dockedSidebarOpen: Boolean = true,
+    // --- Connection, notifications and offline (port/connect-notify) ---
+    /**
+     * Notifications anywhere keeps working while Android's Battery Saver is on. Off (the default), it pauses while
+     * Herald is out of sight and picks up again when Battery Saver ends or Herald is opened: the registration and the
+     * Inbox subscriptions stay as they are (see [pausedByBatterySaver]).
+     */
+    @PhoneOnly
+    val pushInBatterySaver: Boolean = false,
+    /** The ntfy server Notifications anywhere uses (`https://…`); blank for ntfy.sh. See [pushServerOrDefault]. */
+    val pushServer: String = "",
+    /**
+     * The UnifiedPush distributor app (its package) that holds the push connection instead of Herald's own ntfy
+     * stream; blank for Herald's own. Its own on each phone: the app is installed there.
+     */
+    @DeviceLocal
+    val pushDistributor: String = "",
+    /** Chats whose notifications are muted, as [mutedChatKey]s. Every other chat still alerts. */
+    val mutedChats: List<String> = emptyList(),
+    /** Projects whose chats' notifications are muted, as [mutedProjectKey]s. */
+    val mutedProjects: List<String> = emptyList(),
+    /** A prompt sent while the gateway can't be reached waits in an outbox and goes once it's back. */
+    val offlineOutbox: Boolean = true,
+    /** A finished-reply notification offers the Next Prompt plugin's suggested reply as a one-tap answer. */
+    @PhoneOnly
+    val notifySuggestedReplies: Boolean = true,
+    /** Sidebar rows, the Running filter and the chat options button show background processes and subagents. */
+    val backgroundWorkIndicators: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */
