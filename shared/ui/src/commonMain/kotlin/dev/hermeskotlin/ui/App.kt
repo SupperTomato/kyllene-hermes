@@ -217,6 +217,8 @@ fun App(
                     } else {
                         AdaptiveWindow(compactCover = settings.compactCoverScreen) { Routes() }
                         PhoneQuestionDialog(phoneQuestion)
+                        // The last crash, then what's new after an update; also wakes settings sync (AppStartNotices.kt).
+                        dev.hermeskotlin.ui.update.AppStartNotices(appVersion, releasesRepo)
                     }
                 }
             }

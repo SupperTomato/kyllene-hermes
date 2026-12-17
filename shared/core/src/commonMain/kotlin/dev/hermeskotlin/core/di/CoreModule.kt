@@ -212,7 +212,9 @@ val coreModule = module {
     single { LinkPreviews(createHttpClient(publicWebEngine())) }
     single { UpdateChecker(get(named(OUTSIDE_CLIENT)), get()) }
     // port3/app-desktop: crash reports only to the user's own collector; release notes; settings sync through the gateway.
+    single { dev.hermeskotlin.core.crash.CrashSender(get(named(OUTSIDE_CLIENT))) }
     single { dev.hermeskotlin.core.update.WhatsNew(get(named(OUTSIDE_CLIENT)), get()) }
+    single { dev.hermeskotlin.core.sync.gatewaySettingsSync(get(), get(), get(), get(), get(), get()).also { it.start(get()) } }
     single { SupportNotice(get(), get()) }
     // ntfy is someone else's server: never send it the gateway's cookies.
     single { NtfyClient(get(named(OUTSIDE_CLIENT))) }

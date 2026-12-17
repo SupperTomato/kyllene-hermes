@@ -133,6 +133,8 @@ fun main(args: Array<String>) {
     // still held, so the next launch could only ask it to come forward. What went wrong goes to crash.log.
     Thread.currentThread().setUncaughtExceptionHandler { _, error ->
         runCatching { File(appDataDir, "crash.log").appendText("${Instant.now()} ${error.stackTraceToString()}\n") }
+        // And kept for the next launch to show (DesktopCrashes.kt).
+        DesktopCrashes.record(Thread.currentThread(), error)
         error.printStackTrace()
         exitProcess(1)
     }
@@ -162,6 +164,7 @@ fun main(args: Array<String>) {
             )) exitProcess(1) // Quit: the app didn't start, which a launcher or script can tell from the status.
     }.koin
     val settingsStore = koin.get<SettingsStore>()
+    DesktopCrashes.register(koin)
     // The language picked in Settings, before anything reads a string, so the first window is already in it.
     // The read is a file's; were it ever stuck, the window opens in the system's language and switches once it's in.
     applyAppLanguage(runBlocking { withTimeoutOrNull(2_000) { settingsStore.settings.filterNotNull().first() } }?.language)
