@@ -37,4 +37,19 @@
     <string name="af2_cron_monitor_needs_script">Add meg a változást ellenőrző szkriptet.</string>
     <string name="af2_cron_monitor_needs_url">A változásfigyeléshez https://-sel kezdődő webcím kell.</string>
     <string name="af2_cron_monitor_not_set">Ütemezve, de a változásfigyelés nem lett beállítva.</string>
+    <string name="af2_plugin_settings">Beállítások</string>
+    <string name="af2_plugin_settings_named">%1$s beállításai</string>
+    <string name="af2_plugin_settings_intro">A profil config.yaml fájljába kerül, a titkok a .env-be. A bővítmények a következő betöltéskor olvassák.</string>
+    <string name="af2_plugin_settings_save">Mentés</string>
+    <string name="af2_plugin_settings_save_detail">A(z) %1$s módosított beállításai az átjárón íródnak.</string>
+    <string name="af2_plugin_settings_saved">Mentve.</string>
+    <string name="af2_plugin_settings_nothing">Semmi sem változott.</string>
+    <string name="af2_plugin_settings_partial">Ezek a kulcsok a .env-be kerültek, mielőtt a mentés leállt: %1$s</string>
+    <string name="af2_plugin_secret_set">Beállítva. Írj be új értéket a cseréhez.</string>
+    <string name="af2_plugin_secret_unset">Még nincs beállítva.</string>
+    <string name="af2_plugin_setting_not_number">Írj be egy számot.</string>
+    <string name="af2_plugin_setting_not_json">Írj be egy JSON-listát vagy -objektumot.</string>
+    <string name="af2_plugin_setting_not_choice">Válassz a lehetőségek közül.</string>
+    <string name="af2_plugin_setting_required">Ez kötelező.</string>
+    <string name="af2_plugin_settings_none">Egyik telepített bővítménynek sincsenek beállításai.</string>
 </resources>

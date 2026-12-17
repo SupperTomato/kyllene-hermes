@@ -37,4 +37,19 @@
     <string name="af2_cron_monitor_needs_script">Name the script that checks for a change.</string>
     <string name="af2_cron_monitor_needs_url">The change monitor needs a web address starting with https://.</string>
     <string name="af2_cron_monitor_not_set">Scheduled, but its change monitor wasn’t set.</string>
+    <string name="af2_plugin_settings">Settings</string>
+    <string name="af2_plugin_settings_named">Settings for %1$s</string>
+    <string name="af2_plugin_settings_intro">Saved to the profile’s config.yaml; secrets go to its .env. Plugins read them the next time they load.</string>
+    <string name="af2_plugin_settings_save">Save</string>
+    <string name="af2_plugin_settings_save_detail">Changed settings of %1$s are written on the gateway.</string>
+    <string name="af2_plugin_settings_saved">Saved.</string>
+    <string name="af2_plugin_settings_nothing">Nothing changed.</string>
+    <string name="af2_plugin_settings_partial">These keys were stored in .env before the save stopped: %1$s</string>
+    <string name="af2_plugin_secret_set">Set. Type a new value to replace it.</string>
+    <string name="af2_plugin_secret_unset">Not set yet.</string>
+    <string name="af2_plugin_setting_not_number">Type a number.</string>
+    <string name="af2_plugin_setting_not_json">Type a JSON list or object.</string>
+    <string name="af2_plugin_setting_not_choice">Pick one of the choices.</string>
+    <string name="af2_plugin_setting_required">This one is required.</string>
+    <string name="af2_plugin_settings_none">No installed plugin declares settings.</string>
 </resources>

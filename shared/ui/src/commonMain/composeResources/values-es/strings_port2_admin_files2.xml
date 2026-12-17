@@ -37,4 +37,19 @@
     <string name="af2_cron_monitor_needs_script">Indica el script que comprueba los cambios.</string>
     <string name="af2_cron_monitor_needs_url">El monitor de cambios necesita una dirección web que empiece por https://.</string>
     <string name="af2_cron_monitor_not_set">Programada, pero su monitor de cambios no se configuró.</string>
+    <string name="af2_plugin_settings">Ajustes</string>
+    <string name="af2_plugin_settings_named">Ajustes de %1$s</string>
+    <string name="af2_plugin_settings_intro">Se guarda en el config.yaml del perfil; los secretos van a su .env. Los plugins los leen la próxima vez que cargan.</string>
+    <string name="af2_plugin_settings_save">Guardar</string>
+    <string name="af2_plugin_settings_save_detail">Los ajustes cambiados de %1$s se escriben en el gateway.</string>
+    <string name="af2_plugin_settings_saved">Guardado.</string>
+    <string name="af2_plugin_settings_nothing">No cambió nada.</string>
+    <string name="af2_plugin_settings_partial">Estas claves se guardaron en .env antes de que se detuviera: %1$s</string>
+    <string name="af2_plugin_secret_set">Configurado. Escribe un valor nuevo para reemplazarlo.</string>
+    <string name="af2_plugin_secret_unset">Aún no está configurado.</string>
+    <string name="af2_plugin_setting_not_number">Escribe un número.</string>
+    <string name="af2_plugin_setting_not_json">Escribe una lista u objeto JSON.</string>
+    <string name="af2_plugin_setting_not_choice">Elige una de las opciones.</string>
+    <string name="af2_plugin_setting_required">Este es obligatorio.</string>
+    <string name="af2_plugin_settings_none">Ningún plugin instalado declara ajustes.</string>
 </resources>

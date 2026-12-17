@@ -37,4 +37,19 @@
     <string name="af2_cron_monitor_needs_script">请填写检查变更的脚本。</string>
     <string name="af2_cron_monitor_needs_url">变更监视需要以 https:// 开头的网址。</string>
     <string name="af2_cron_monitor_not_set">已安排，但未能设置其变更监视。</string>
+    <string name="af2_plugin_settings">设置</string>
+    <string name="af2_plugin_settings_named">%1$s 的设置</string>
+    <string name="af2_plugin_settings_intro">保存到配置文件的 config.yaml，密钥保存到其 .env。插件在下次加载时读取。</string>
+    <string name="af2_plugin_settings_save">保存</string>
+    <string name="af2_plugin_settings_save_detail">%1$s 已更改的设置将写入网关。</string>
+    <string name="af2_plugin_settings_saved">已保存。</string>
+    <string name="af2_plugin_settings_nothing">没有更改。</string>
+    <string name="af2_plugin_settings_partial">保存中断前这些密钥已写入 .env：%1$s</string>
+    <string name="af2_plugin_secret_set">已设置。输入新值即可替换。</string>
+    <string name="af2_plugin_secret_unset">尚未设置。</string>
+    <string name="af2_plugin_setting_not_number">请输入数字。</string>
+    <string name="af2_plugin_setting_not_json">请输入 JSON 列表或对象。</string>
+    <string name="af2_plugin_setting_not_choice">请选择一个选项。</string>
+    <string name="af2_plugin_setting_required">此项为必填。</string>
+    <string name="af2_plugin_settings_none">没有已安装的插件声明设置。</string>
 </resources>

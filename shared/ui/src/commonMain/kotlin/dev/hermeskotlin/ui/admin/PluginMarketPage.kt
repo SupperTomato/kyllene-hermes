@@ -3,12 +3,16 @@ package dev.hermeskotlin.ui.admin
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Puzzle
 import com.composables.icons.lucide.RefreshCw
+import com.composables.icons.lucide.SlidersHorizontal
 import com.composables.icons.lucide.Trash2
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.admin.CatalogPlugin
@@ -27,6 +31,7 @@ import dev.hermeskotlin.designsystem.components.IconButton
 import dev.hermeskotlin.designsystem.success
 import dev.hermeskotlin.designsystem.warning
 import dev.hermeskotlin.ui.resources.*
+import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.settings.Divider
 import dev.hermeskotlin.ui.settings.Section
 import dev.hermeskotlin.ui.settings.SwitchRow
@@ -99,8 +104,26 @@ class PluginMarketViewModel(private val api: PluginMarketApi, diagnostics: Diagn
 }
 
 @Composable
-internal fun PluginMarketPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, onSessionExpired: () -> Unit, model: PluginMarketViewModel = koinViewModel()) {
-    LaunchedEffect(gateway, profile) { model.bind(gateway, profile) }
+internal fun PluginMarketPage(
+    gateway: GatewayUrl,
+    profile: String?,
+    onBack: () -> Unit,
+    onSessionExpired: () -> Unit,
+    model: PluginMarketViewModel = koinViewModel(),
+    settingsModel: PluginSettingsViewModel = koinViewModel(),
+) {
+    LaunchedEffect(gateway, profile) {
+        model.bind(gateway, profile)
+        settingsModel.bind(gateway, profile)
+    }
+    // An installed plugin's settings form, over the list.
+    var settingsFor by remember { mutableStateOf<String?>(null) }
+    val settingsState by settingsModel.state.collectAsStateWithLifecycle()
+    settingsFor?.let { key ->
+        PlatformBackHandler(enabled = true) { settingsFor = null }
+        PluginSettingsPage(settingsModel, key, onBack = { settingsFor = null })
+        return
+    }
     AdminSessionExpiry(model, onSessionExpired)
     val state by model.state.collectAsStateWithLifecycle()
     val busy by model.busy.collectAsStateWithLifecycle()
@@ -141,6 +164,9 @@ internal fun PluginMarketPage(gateway: GatewayUrl, profile: String?, onBack: () 
                     extra = listOf(plugin.version.takeIf { it.isNotBlank() }?.let { "v$it" }, plugin.source, plugin.runtimeStatus).filterNotNull().filter { it.isNotBlank() }.joinToString(" · "),
                     extraColor = if (plugin.enabled) Theme[colors][success] else null,
                 ) {
+                    if (settingsState.entries?.any { it.key == plugin.name || it.name == plugin.name } == true) {
+                        IconButton(Lucide.SlidersHorizontal, contentDescription = stringResource(Res.string.af2_plugin_settings_named, plugin.name), onClick = { settingsFor = plugin.name })
+                    }
                     if (plugin.canUpdate) {
                         val update = stringResource(Res.string.common_update)
                         val ask = AdminAsk(update, stringResource(Res.string.gwadmin_plugin_update_detail, plugin.name), update) { model.update(plugin.name) }

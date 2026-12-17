@@ -16,6 +16,7 @@ val adminCoreModule = module {
     single { MemoryAdminApi(get()) }
     single { MessagingAdminApi(get()) }
     single { PluginMarketApi(get()) }
+    single { PluginSettingsApi(get()) }
     single { HousekeepingApi(get()) }
     single { CronBlueprintsApi(get()) }
     single { ForeignSessionsApi(get()) }
