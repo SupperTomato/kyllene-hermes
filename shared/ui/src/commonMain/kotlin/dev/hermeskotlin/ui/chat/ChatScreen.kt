@@ -5097,7 +5097,7 @@ private fun Composer(
                     ) {
                         AttachButton(onClick = onAttach, enabled = attachments.size < OutgoingAttachment.MAX_COUNT)
                         // Saved prompts, the mode, Schedule this and Watch (composer3).
-                        Snug { dev.hermeskotlin.ui.composer3.Composer3ToolsButton() }
+                        if (dev.hermeskotlin.ui.composer3.LocalComposer3Chat.current != null) Snug { dev.hermeskotlin.ui.composer3.Composer3ToolsButton() }
                         // Queue and Steer need the room mid-task, so the model pill folds to its sparkle meanwhile.
                         val segments = state.running && hasText && !editing && !editingQueued && !command
                         Box(Modifier.weight(1f).padding(start = 2.dp), contentAlignment = Alignment.CenterStart) {
