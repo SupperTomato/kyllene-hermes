@@ -236,8 +236,10 @@ private fun NodeDetail(
             )
             Text(node.detailLine(), style = Theme[typography][bodySmall].copy(fontSize = 13.sp), color = Theme[colors][textTertiary], maxLines = 1)
         }
-        if (edits != null) JourneyNodeActions(node, editing, content?.takeIf { it.isNotBlank() })
+        if (edits != null) JourneyNodeActions(node, editing, content?.takeIf { it.isNotBlank() }, edits)
     }
+    // A memory's pin and where it came from, with the memory guard plugin (memorybots/JourneyHooks.kt).
+    if (edits != null && node.isMemory && content != null && !editing.editing) dev.hermeskotlin.ui.memorybots.JourneyMemoryMarks(node, content, edits)
     if (edits != null) JourneyNodeEditor(node, editing, edits, onChanged)
     when {
         editing.editing -> Unit

@@ -745,6 +745,8 @@ fun ChatScreen(
         LocalResultSession provides results,
         // The chat a "where we left off" recap is about (ui/proactive/RecapCard.kt).
         dev.hermeskotlin.ui.proactive.LocalProactiveChat provides dev.hermeskotlin.ui.proactive.ProactiveChatRef(target.gateway.gatewayUrl, target.profile, target.bot?.label, state.storedSessionId),
+        // Approving a staged memory write from its tool row (memorybots/MemoryToolBadge.kt).
+        dev.hermeskotlin.ui.memorybots.LocalMemoryBotsCommand provides remember(viewModel) { viewModel::runGatewayCommand },
     ) {
     val previewPane = rememberAgentPreviewPane(state.preview, target.gateway.gatewayUrl.host, onOpenFile = { previewing = it })
     ChatView(

@@ -147,6 +147,8 @@ fun BotEditor(
     picture: ByteArray? = null,
     /** Whether desktop keyboard shortcuts (Ctrl+S) are active; disable while an overlay covers the editor. */
     keysEnabled: Boolean = true,
+    /** A bot was made from an archive instead (memorybots/BotTransfer.kt); its name. */
+    onImported: (String) -> Unit = {},
 ) {
     PlatformBackHandler(enabled = busy == null, onBack = onBack)
     val meta = bot?.meta ?: BotMeta()
@@ -155,6 +157,7 @@ fun BotEditor(
     val description = rememberTextFieldState()
     val soul = rememberTextFieldState()
     var details by remember { mutableStateOf<BotDetails?>(null) }
+    val soulReview = dev.hermeskotlin.ui.memorybots.rememberSoulReview(bot, loadDetails)
     // The look the bot has now, so picking what it already wears changes nothing.
     val current = remember(bot) { bot?.let(::botLook) }
     var shape by remember { mutableStateOf(current?.shape) }
@@ -234,12 +237,17 @@ fun BotEditor(
                 }
             }
             val loaded = details
-            onSave(
-                description.text.toString().trim().takeIf { loaded != null && it != loaded.description.trim() },
-                soul.text.toString().trim().takeIf { loaded != null && it.isNotEmpty() && it != loaded.soul.trim() },
-                look,
-                photo,
-            )
+            val newSoul = soul.text.toString().trim().takeIf { loaded != null && it.isNotEmpty() && it != loaded.soul.trim() }
+            val save = {
+                onSave(
+                    description.text.toString().trim().takeIf { loaded != null && it != loaded.description.trim() },
+                    newSoul,
+                    look,
+                    photo,
+                )
+            }
+            // A changed SOUL goes after a review of its diff, refused when it changed meanwhile (memorybots/PersonaTools.kt).
+            if (newSoul == null || loaded == null || !soulReview.review(loaded.soul, newSoul, save)) save()
         }
     }
     ShortcutHandler(enabled = keysEnabled && canSubmit) { (it == Shortcut.Save).also { save -> if (save) submit() } }
@@ -423,6 +431,8 @@ fun BotEditor(
                             }
                         }
                     }
+                    // Or a bot from a file exported here or by Desktop (memorybots/BotTransfer.kt).
+                    if (bot == null) dev.hermeskotlin.ui.memorybots.BotImportEntry(taken, onImported)
                     if (bot == null) {
                         // With a keyboard, a new bot's page opens ready for its name to be typed.
                         val nameFocus = remember { FocusRequester() }
@@ -459,6 +469,8 @@ fun BotEditor(
                         singleLine = false,
                         maxLines = 12,
                     )
+                    // SOUL history, presets, the persona catalog and the unsaved draft (memorybots/PersonaTools.kt).
+                    if (bot != null) dev.hermeskotlin.ui.memorybots.PersonaTools(bot, soul, details?.soul)
                     // What it runs and can do: each saved as soon as it's picked, apart from the form.
                     if (bot != null) {
                         val now = live ?: bot
@@ -499,6 +511,8 @@ fun BotEditor(
                                 )
                                 // Its voices: Hermes's with samples, and the phone's (VoiceOutput3BotVoices.kt).
                                 VoiceOutput3BotVoiceRows(bot.name, bot.label)
+                                // Export to a file for another Hermes (memorybots/BotTransfer.kt).
+                                dev.hermeskotlin.ui.memorybots.BotExportRow(bot)
                             }
                         }
                     }
@@ -534,6 +548,7 @@ fun BotEditor(
             }
         }
     }
+    dev.hermeskotlin.ui.memorybots.SoulReviewDialog(soulReview)
 }
 
 /** The live name shown in the Appearance card header as the user types a new bot's name or edits its title. */

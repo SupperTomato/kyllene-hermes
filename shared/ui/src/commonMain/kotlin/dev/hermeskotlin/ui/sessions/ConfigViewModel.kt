@@ -63,6 +63,8 @@ data class ConfigUiState(
     val yaml: YamlState? = null,
     val message: Said? = null,
     val sessionExpired: Boolean = false,
+    /** The last setting saved here, offered to the other bots (memorybots/ApplyToBots.kt). */
+    val lastSaved: dev.hermeskotlin.ui.memorybots.SavedBotSetting? = null,
 )
 
 /**
@@ -198,7 +200,7 @@ class ConfigViewModel(private val api: ConfigApi) : ViewModel(), ConfigActions {
             val result = api.save(url, profile, configPatch(entry.key, value))
             _state.update { state ->
                 if (result is ApiResult.Success) {
-                    state.copy(saving = state.saving - entry.key)
+                    state.copy(saving = state.saving - entry.key, lastSaved = dev.hermeskotlin.ui.memorybots.savedBotSetting(entry, value))
                 } else {
                     state.copy(
                         // Put back what was there, unless a later change has replaced this one.
@@ -269,6 +271,8 @@ class ConfigViewModel(private val api: ConfigApi) : ViewModel(), ConfigActions {
     }
 
     override fun dismissMessage() = _state.update { it.copy(message = null) }
+
+    fun clearLastSaved() = _state.update { it.copy(lastSaved = null) }
 
     /** Clears the expiry flag once a screen has acted on it; the view model outlives the screen. */
     fun consumeSessionExpired() = _state.update { it.copy(sessionExpired = false) }
