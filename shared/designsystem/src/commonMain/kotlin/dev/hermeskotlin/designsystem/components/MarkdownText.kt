@@ -170,8 +170,9 @@ internal fun DefaultMarkdownTypography.withTextStyle(style: TextStyle?): Default
 @Composable
 fun MarkdownText(text: String, modifier: Modifier = Modifier, streaming: Boolean = false, textStyle: TextStyle? = null) {
     val rtl = remember(text) { Bidi.prefersRightToLeft(text) }
-    val prepared = remember(text) {
-        val parsed = Bidi.isolateInlineCode(MathMarkup.prepare(text), rightToLeft = rtl)
+    // Long and streaming replies are prepared off the main thread (MarkdownPreparation.kt).
+    val prepared = rememberPreparedMarkdown(text, streaming) { source ->
+        val parsed = Bidi.isolateInlineCode(MathMarkup.prepare(source), rightToLeft = rtl)
         // An Arabic sentence also needs the dates, amounts, identifiers and URLs inside it kept whole.
         if (rtl) Bidi.isolateLtrRuns(parsed) else parsed
     }
@@ -273,7 +274,8 @@ fun MarkdownText(text: String, modifier: Modifier = Modifier, streaming: Boolean
             components = components,
             extendedSpans = extendedSpans,
             retainState = true,
-            immediate = !streaming,
+            // A long settled reply parses off the main thread too; a short one at once, so it never changes height.
+            immediate = !streaming && text.length <= IMMEDIATE_MARKDOWN_LIMIT,
         )
     }
 }
