@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dictation and voice capture in the composer, round 3 (dict3_). -->
+<resources>
+    <string name="dict3_pill_dictating">Dictating…</string>
+    <string name="dict3_pill_writing">Writing down your words…</string>
+    <string name="dict3_pill_into">Into %1$s</string>
+    <string name="dict3_pill_new_chat">a new chat</string>
+    <string name="dict3_pill_open">Back to the chat</string>
+    <string name="dict3_pill_stop">Finish dictating</string>
+    <string name="dict3_pill_discard">Discard dictation</string>
+    <string name="dict3_pill_retry">Retry</string>
+    <string name="dict3_carry">Keep dictating when you leave the chat</string>
+    <string name="dict3_carry_detail">Opening another chat or page doesn’t stop a dictation: a floating pill shows it, and the words go into the draft of the chat you started it in, never sent.</string>
+</resources>

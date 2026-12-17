@@ -570,6 +570,8 @@ data class AppSettings(
     /** Beside a long chat, where there's room by the reading column, a rail with a tick per prompt to jump to. */
     @DeviceLocal
     val promptNavigatorRail: Boolean = true,
+    /** Dictation and voice capture in the composer, round 3 (Dictation3Settings.kt). */
+    val dictation3: Dictation3Settings = Dictation3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

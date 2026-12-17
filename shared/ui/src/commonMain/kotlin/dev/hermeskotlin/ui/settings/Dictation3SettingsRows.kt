@@ -1,0 +1,26 @@
+package dev.hermeskotlin.ui.settings
+
+import androidx.compose.runtime.Composable
+import dev.hermeskotlin.core.settings.AppSettings
+import dev.hermeskotlin.core.settings.Dictation3Settings
+import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.ui.resources.*
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Settings › Voice, round 3 of dictation and voice capture in the composer. Starts with a divider; shown with Dictation
+ * on, as the composer's mic is.
+ */
+@Composable
+internal fun Dictation3SettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    if (!settings.dictation) return
+    val d3 = settings.dictation3
+    fun change(block: (Dictation3Settings) -> Dictation3Settings) = onUpdate { it.copy(dictation3 = block(it.dictation3)) }
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.dict3_carry),
+        detail = stringResource(Res.string.dict3_carry_detail),
+        checked = d3.carryOn,
+        onCheckedChange = { on -> change { it.copy(carryOn = on) } },
+    )
+}

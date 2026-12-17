@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dictation and voice capture in the composer, round 3 (dict3_). -->
+<resources>
+    <string name="dict3_pill_dictating">Dictée en cours…</string>
+    <string name="dict3_pill_writing">Transcription de vos mots…</string>
+    <string name="dict3_pill_into">Dans %1$s</string>
+    <string name="dict3_pill_new_chat">une nouvelle discussion</string>
+    <string name="dict3_pill_open">Revenir à la discussion</string>
+    <string name="dict3_pill_stop">Terminer la dictée</string>
+    <string name="dict3_pill_discard">Abandonner la dictée</string>
+    <string name="dict3_pill_retry">Réessayer</string>
+    <string name="dict3_carry">Continuer la dictée en quittant la discussion</string>
+    <string name="dict3_carry_detail">Ouvrir une autre discussion ou page n’arrête pas la dictée : une pastille flottante l’affiche, et les mots vont dans le brouillon de la discussion où vous l’avez commencée, sans être envoyés.</string>
+</resources>

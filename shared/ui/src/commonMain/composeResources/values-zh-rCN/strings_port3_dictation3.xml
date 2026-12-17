@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dictation and voice capture in the composer, round 3 (dict3_). -->
+<resources>
+    <string name="dict3_pill_dictating">正在听写…</string>
+    <string name="dict3_pill_writing">正在转写你的话…</string>
+    <string name="dict3_pill_into">写入 %1$s</string>
+    <string name="dict3_pill_new_chat">新对话</string>
+    <string name="dict3_pill_open">返回对话</string>
+    <string name="dict3_pill_stop">结束听写</string>
+    <string name="dict3_pill_discard">丢弃听写</string>
+    <string name="dict3_pill_retry">重试</string>
+    <string name="dict3_carry">离开对话时继续听写</string>
+    <string name="dict3_carry_detail">打开其他对话或页面不会停止听写：悬浮胶囊会显示它，文字会写入你开始听写的那个对话的草稿，不会发送。</string>
+</resources>

@@ -979,6 +979,7 @@ internal fun SettingsView(
                     LiveCallSettings(settings, onUpdate, callControls = liveCallControlsAvailable(), watch = !isDesktop)
                     VoiceListeningSettings(settings, onUpdate)
                     Listening2Settings(settings, onUpdate)
+                    Dictation3SettingsRows(settings, onUpdate)
                     VoiceAudioSettings(settings, onUpdate)
                     // Bedside mode: Port2ConnectLayoutSettings.kt.
                     BedsideSettingsRows(settings, onUpdate)
