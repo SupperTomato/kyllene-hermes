@@ -19,6 +19,8 @@ data class VoiceFrame(
     val speechBand: Float? = null,
     /** How flat the frame's spectrum is, 0 for a pure tone to 1 for white noise; null without a spectrum. */
     val flatness: Float? = null,
+    /** A neural voice detector's chance that this is speech (handsfree/NeuralTurn.kt); null goes by the level. */
+    val speech: Float? = null,
 )
 
 /**

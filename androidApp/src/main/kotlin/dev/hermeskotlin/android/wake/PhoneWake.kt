@@ -27,7 +27,9 @@ import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.core.voice.AndroidDeviceDictation
 import dev.hermeskotlin.core.voice.dictationLanguageFor
+import dev.hermeskotlin.core.voice.handsfree.VoiceMatchRing
 import dev.hermeskotlin.ui.voice.WakeListen
+import dev.hermeskotlin.ui.voice.WakeListening3Phrases
 import dev.hermeskotlin.ui.voice.WakePhraseListener
 import dev.hermeskotlin.ui.voice.WakePhrases
 import dev.hermeskotlin.ui.voice.isVoiceChatActiveOrStarting
@@ -43,19 +45,31 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** What the wake phrase settings ask for, as far as listening goes. */
-internal data class WakeWanted(val on: Boolean, val phrases: List<String>, val language: String?, val standby: Boolean) {
+internal data class WakeWanted(
+    val on: Boolean,
+    val phrases: List<String>,
+    val language: String?,
+    val standby: Boolean,
+    /** The resume phrases, while the resume phrase is on (WakeListening3Phrases). */
+    val resume: List<String> = emptyList(),
+    /** Listening on a charger, screen on or off (Wake phrase › While charging). */
+    val whileCharging: Boolean = false,
+) {
     companion object {
         fun of(settings: AppSettings) = WakeWanted(
             on = settings.wakePhrase,
-            phrases = WakePhrases.parse(settings.wakePhrases),
+            // The typed phrases, and how this user turned out to say them (WakeListening3Phrases).
+            phrases = WakeListening3Phrases.all(settings),
             language = dictationLanguageFor(settings.dictationLanguage)?.tag,
             standby = settings.wakeStandby,
+            resume = WakeListening3Phrases.resume(settings),
+            whileCharging = settings.wakeListening3.wakeWhileCharging,
         )
     }
 }
 
 /** Where the phone stands for the wake phrase: on screen, the screen on, background standby up, the microphone allowed. */
-internal data class WakeScene(val app: Boolean, val screen: Boolean, val standby: Boolean, val microphone: Boolean)
+internal data class WakeScene(val app: Boolean, val screen: Boolean, val standby: Boolean, val microphone: Boolean, val charging: Boolean = false)
 
 /** What the wake phrase does in a [WakeScene]. */
 internal enum class WakeMode { Off, Window, Standby }
@@ -67,9 +81,11 @@ internal enum class WakeMode { Off, Window, Standby }
  * foreground service is up, again and again.
  */
 internal fun wakeMode(wanted: WakeWanted, scene: WakeScene): WakeMode = when {
-    !wanted.on || wanted.phrases.isEmpty() || !scene.microphone || !scene.screen -> WakeMode.Off
+    !wanted.on || wanted.phrases.isEmpty() || !scene.microphone -> WakeMode.Off
+    // On a charger with While charging on, it listens with the screen off too (the standby service up).
+    !scene.screen -> if (wanted.whileCharging && scene.charging && scene.standby) WakeMode.Standby else WakeMode.Off
     scene.app -> WakeMode.Window
-    wanted.standby && scene.standby -> WakeMode.Standby
+    (wanted.standby || wanted.whileCharging && scene.charging) && scene.standby -> WakeMode.Standby
     else -> WakeMode.Off
 }
 
@@ -87,9 +103,14 @@ class PhoneWake(
     private val links: ChatLinks,
     private val scope: CoroutineScope,
 ) {
-    private val listener = WakePhraseListener(AndroidDeviceDictation(app))
+    /** The last seconds the wake listen heard, for Voice Match to check the voice that said it (WakeListening3Wake.kt). */
+    private val heardAudio = VoiceMatchRing()
+    private val listener = WakePhraseListener(AndroidDeviceDictation(app, preBuffer = { wakeListening3PreBuffer(settings) }, tap = heardAudio::add))
     private val audio = app.getSystemService(AudioManager::class.java)
     private val screen = MutableStateFlow(app.getSystemService(PowerManager::class.java)?.isInteractive != false)
+
+    /** On a charger, for While charging (WakeCharging.kt). */
+    private val charging = WakeCharging(app)
 
     /** Bumped when the microphone may have been allowed since (the app came on screen): read again. */
     private val microphone = MutableStateFlow(microphoneAllowed())
@@ -109,25 +130,36 @@ class PhoneWake(
             },
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
+        charging.start()
+        // Look to talk and shake to talk, off until turned on (WakeListening3Gestures.kt).
+        WakeListening3Gestures.start(app, settings, visibility, links, scope)
         scope.launch(Dispatchers.Main) {
             val wanted = settings.settings.filterNotNull().map(WakeWanted::of).distinctUntilChanged()
-            combine(wanted, visibility.visible, screen, WakeStandbyService.running, microphone) { want, visible, on, standby, mic ->
+            val power = combine(screen, charging.plugged) { on, plugged -> on to plugged }
+            combine(wanted, visibility.visible, power, WakeStandbyService.running, microphone) { want, visible, (on, plugged), standby, mic ->
                 if (visible) microphone.value = microphoneAllowed()
-                // The standby service is started from in sight only: Android lets a microphone service start then.
-                if (want.on && want.standby && mic) {
+                // The standby service is started from in sight only: Android lets a microphone service start then. With
+                // While charging it stays up off the charger too (listening only on it), to be there when it's plugged in.
+                if (want.on && (want.standby || want.whileCharging) && mic) {
                     if (visible) WakeStandbyService.start(app)
                 } else {
                     WakeStandbyService.stop(app)
                 }
-                want to wakeMode(want, WakeScene(visible, on, standby, mic))
+                want to wakeMode(want, WakeScene(visible, on, standby, mic, plugged))
             }.distinctUntilChanged().collectLatest { (want, mode) ->
                 when (mode) {
                     WakeMode.Off -> Unit
                     WakeMode.Window -> {
-                        val heard = listener.listen(want.phrases, want.language, WakePhraseListener.SCREEN_WINDOW_MS, ::busy)
-                        if (heard == WakeListen.Heard) links.follow(AppLink.VoiceChat)
+                        val heard = listener.listen(want.phrases + want.resume, want.language, WakePhraseListener.SCREEN_WINDOW_MS, ::busy)
+                        if (heard == WakeListen.Heard && wakeListening3VoiceOk(heardAudio)) {
+                            if (WakeListening3Phrases.isResume(listener.lastWords, want.resume)) links.resumeVoiceChat() else links.follow(AppLink.VoiceChat)
+                        }
                     }
-                    WakeMode.Standby -> listener.watch(want.phrases, want.language, keepOn = { true }, busy = ::busy, onHeard = ::heardInBackground)
+                    WakeMode.Standby -> listener.watch(want.phrases + want.resume, want.language, keepOn = { true }, busy = ::busy, onHeard = {
+                        if (wakeListening3VoiceOk(heardAudio)) {
+                            if (WakeListening3Phrases.isResume(listener.lastWords, want.resume)) heardResumeInBackground() else heardInBackground()
+                        }
+                    })
                 }
             }
         }
@@ -143,15 +175,22 @@ class PhoneWake(
         notifyHeard()
     }
 
+    /** The resume phrase out of sight: the last voice chat waits to be opened, a tap away (over the lock screen too). */
+    private fun heardResumeInBackground() {
+        links.resumeVoiceChat()
+        notifyHeard(resume = true)
+    }
+
     /** Kyllene isn't the phone's assistant: a tap away from Call Hermes, popping up over the lock screen when it can. */
-    private fun notifyHeard() {
+    private fun notifyHeard(resume: Boolean = false) {
         val manager = app.getSystemService(NotificationManager::class.java) ?: return
         manager.createNotificationChannel(
             NotificationChannel(HEARD_CHANNEL, app.getString(R.string.port_assistant_entry_wake_heard_channel), NotificationManager.IMPORTANCE_HIGH),
         )
         val call = PendingIntent.getActivity(
             app, HEARD_REQUEST,
-            Intent(Intent.ACTION_VIEW, "hermes://voice-chat".toUri(), app, HeraldActivity::class.java)
+            // The resume phrase's chat is already asked for: the app only has to come up.
+            (if (resume) Intent(app, HeraldActivity::class.java) else Intent(Intent.ACTION_VIEW, "hermes://voice-chat".toUri(), app, HeraldActivity::class.java))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

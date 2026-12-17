@@ -115,6 +115,18 @@ class BargeIn(
     var spoke = false
         private set
 
+    /**
+     * Back to waiting after a trip that wasn't someone allowed to cut in (Voice Match turned the voice away): what it
+     * learnt of the room and the echo stays.
+     */
+    fun untrip() {
+        tripped = false
+        spoke = false
+        spokeFrames = 0
+        quietSince = -1
+        recent.clear()
+    }
+
     /** Feeds one frame's [level] at [nowMs], with the voice [playing] or not; how things stand after it. */
     fun onFrame(level: Float, nowMs: Long, playing: Boolean): Step {
         if (tripped) return endpoint(level, nowMs)

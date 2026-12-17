@@ -32,7 +32,8 @@ class WakeStandbyService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
-            settings.update { it.copy(wakeStandby = false) }
+            // Stop means stop: While charging too, which keeps this service up.
+            settings.update { it.copy(wakeStandby = false, wakeListening3 = it.wakeListening3.copy(wakeWhileCharging = false)) }
             stopSelf()
             return START_NOT_STICKY
         }

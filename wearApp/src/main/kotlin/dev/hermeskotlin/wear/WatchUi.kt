@@ -876,6 +876,17 @@ private fun SettingsScreen(link: WatchLink, store: WatchStore) {
                 item { VoiceSwitch(stringResource(R.string.wear_talk_live), stringResource(R.string.wear_talk_live_detail), live, store::setLive) }
             }
             item { VoiceSwitch(stringResource(R.string.wear_read_aloud), stringResource(R.string.wear_read_aloud_detail), speak, store::setSpeak) }
+            // Hands-free gestures, each off until turned on (WatchMotionTalk.kt).
+            item {
+                val motion = remember(context) { WatchMotionPrefs.of(context) }
+                val shake by motion.shake.collectAsState()
+                VoiceSwitch(stringResource(R.string.wl3_watch_shake), stringResource(R.string.wl3_watch_shake_detail), shake, motion::setShake)
+            }
+            item {
+                val motion = remember(context) { WatchMotionPrefs.of(context) }
+                val raise by motion.raise.collectAsState()
+                VoiceSwitch(stringResource(R.string.wl3_watch_raise), stringResource(R.string.wl3_watch_raise_detail), raise, motion::setRaise)
+            }
             // Not a switch: the system's picker decides it, and it can be taken away there too.
             if (canBeAssistant && assistantRequest != null) {
                 item {

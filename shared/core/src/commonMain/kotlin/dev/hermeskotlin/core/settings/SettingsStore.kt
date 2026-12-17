@@ -683,6 +683,9 @@ data class AppSettings(
     /** This phone's approvals and calls: fingerprint before Allow, lock on screen off, auto-answer, ringtones. */
     @DeviceLocal
     val approvals3Phone: Approvals3PhoneSettings = Approvals3PhoneSettings(),
+    /** Hands-free listening, round 3: neural end of speech, Voice Match, the wake phrase's extras, look and shake to talk. */
+    @PhoneOnly
+    val wakeListening3: WakeListening3Settings = WakeListening3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

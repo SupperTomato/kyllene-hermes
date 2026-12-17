@@ -997,6 +997,8 @@ internal fun SettingsView(
                     LiveCalls3SettingsRows(settings, onUpdate)
                     VoiceListeningSettings(settings, onUpdate)
                     Listening2Settings(settings, onUpdate)
+                    // Hands-free listening, round 3: WakeListening3Settings.kt.
+                    WakeListening3SettingsRows(settings, onUpdate)
                     Dictation3SettingsRows(settings, onUpdate, gatewayUrl)
                     VoiceAudioSettings(settings, onUpdate)
                     // Bedside mode: Port2ConnectLayoutSettings.kt.

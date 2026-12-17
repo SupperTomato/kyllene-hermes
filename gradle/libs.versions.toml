@@ -28,6 +28,8 @@ jlatexmath-android = "0.2.0"
 haze = "2.2.0"
 webrtc = "150.7871.09"
 sherpaOnnx = "2.0.4"
+# LiteRT runs the hands-free end-of-speech models (Silero VAD, Smart Turn) on the phone, `full` flavour only.
+litert = "2.4.1"
 room = "2.8.5"
 sqlite = "2.6.2"
 ksp = "2.3.15"

@@ -165,6 +165,8 @@ private fun WakePhraseRows(settings: AppSettings, onUpdate: ((AppSettings) -> Ap
         onCheckedChange = { on -> onUpdate { it.copy(wakeStandby = on) } },
     )
     Divider()
+    // Teaching it how the phrase is said, the resume phrase, while charging (WakeListening3WakeRows.kt).
+    WakeListening3WakeRows(settings, onUpdate)
 }
 
 @Composable

@@ -101,6 +101,8 @@ class MainActivity : ComponentActivity() {
                 onDismissListeningError = { listening.value = Listening() },
             )
         }
+        // Shake to talk and raise to talk, each off until turned on in Settings (WatchMotionTalk.kt).
+        lifecycle.addObserver(WatchMotionTalk(this, WatchMotionPrefs.of(this), ::talk))
         // How the phone stands, for the dot at the top edge: asked again now and then while the app is in sight.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

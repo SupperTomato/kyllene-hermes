@@ -175,78 +175,17 @@ class FileKokoroVoice(
     private fun File.readBytesBounded(): ByteArray? = if (length() <= SMALL_FILE) readBytes() else null
 
     private fun kokoroHash(file: KokoroFile, small: ByteArray?): String? = when {
-        file.sha256 -> {
-            val target = File(root, file.path)
-            val digest = MessageDigest.getInstance("SHA-256")
-            target.inputStream().use { input -> digest.feed(input) }
-            digest.digest().toHex()
-        }
+        file.sha256 -> pinnedSha256(File(root, file.path))
         small != null -> gitBlobSha1(small)
         else -> null
     }
 
-    private suspend fun fetchFile(file: KokoroFile, target: File, progress: (Long) -> Unit) {
-        val part = File(target.path + PART)
-        if (part.length() > file.bytes || !file.sha256) part.delete()
-        val digest = MessageDigest.getInstance("SHA-256")
-        var have = part.length()
-        if (have > 0) part.inputStream().use { input -> digest.feed(input) }
-        if (have < file.bytes) {
-            http.prepareGet(url(file)) {
-                if (have > 0) header(HttpHeaders.Range, "bytes=$have-")
-                timeout {
-                    requestTimeoutMillis = HttpTimeoutConfig.INFINITE_TIMEOUT_MS
-                    socketTimeoutMillis = SOCKET_TIMEOUT_MS
-                }
-            }.execute { response ->
-                val append = when (response.status) {
-                    HttpStatusCode.PartialContent -> have > 0
-                    HttpStatusCode.OK -> false
-                    else -> throw IOException("${file.path}: HTTP ${response.status.value}")
-                }
-                if (!append) {
-                    have = 0
-                    digest.reset()
-                }
-                val channel = response.bodyAsChannel()
-                val buffer = ByteArray(BUFFER)
-                FileOutputStream(part, append).use { out ->
-                    while (true) {
-                        val n = channel.readAvailable(buffer, 0, buffer.size)
-                        if (n < 0) break
-                        if (n == 0) continue
-                        if (have + n > file.bytes) throw ModelDownloadException(SpeechModelProblem.Checksum, "${file.path} is bigger than it should be")
-                        out.write(buffer, 0, n)
-                        digest.update(buffer, 0, n)
-                        have += n
-                        progress(have)
-                    }
-                }
-            }
-        }
-        if (have != file.bytes) throw IOException("${file.path}: the download stopped at $have of ${file.bytes} bytes")
-        val hash = if (file.sha256) digest.digest().toHex() else gitBlobSha1(part.readBytes())
-        if (hash != file.hash) {
-            part.delete()
-            throw ModelDownloadException(SpeechModelProblem.Checksum, "${file.path} doesn't match its hash")
-        }
-        if (!part.renameTo(target)) throw IOException("Couldn't move ${file.path} into place")
-    }
-
-    private fun MessageDigest.feed(input: java.io.InputStream) {
-        val buffer = ByteArray(BUFFER)
-        while (true) {
-            val n = input.read(buffer)
-            if (n < 0) return
-            update(buffer, 0, n)
-        }
-    }
+    private suspend fun fetchFile(file: KokoroFile, target: File, progress: (Long) -> Unit) =
+        fetchPinnedFile(http, file, target, url(file), progress)
 
     companion object {
-        private const val PART = ".part"
+        private const val PART = PINNED_PART
         private const val READY = ".ready"
-        private const val BUFFER = 64 * 1024
-        private const val SOCKET_TIMEOUT_MS = 60_000L
         private const val RELEASE_AFTER_MS = 60_000L
         /** The pack's git-hashed files are all smaller than this (the big ones are LFS, SHA-256). */
         private const val SMALL_FILE = 32L * 1024 * 1024

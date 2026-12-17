@@ -55,6 +55,10 @@ class AndroidVoiceRecorder(
     private val route: ChatAudioRoute? = null,
     /** For the audio focus the microphone holds while it's open ([MicAudioFocus]); none without it. */
     private val context: Context? = null,
+    /** The neural end of speech for hands-free turns, when Settings › Voice has it on (handsfree/NeuralTurn.kt). */
+    private val neuralTurns: dev.hermeskotlin.core.voice.handsfree.NeuralTurnSource? = null,
+    /** Voice Match: only the enrolled voice cuts in over a reply, when Settings › Voice has it on. */
+    private val voiceMatch: dev.hermeskotlin.core.voice.handsfree.VoiceMatchGate? = null,
 ) : VoiceRecorder {
 
     @Volatile private var finishRequested = false
@@ -106,7 +110,9 @@ class AndroidVoiceRecorder(
         val pcm = ByteArrayOutputStream()
         val frame = ShortArray(FRAME_SAMPLES)
         val bytes = ByteBuffer.allocate(FRAME_SAMPLES * 2).order(ByteOrder.LITTLE_ENDIAN)
-        val endOfSpeech = EndOfSpeech(activity)
+        // A hands-free turn with the neural end of speech on: Silero (and Smart Turn) decide; null goes by loudness.
+        val neural = if (activity.neuralEnd) runCatching { neuralTurns?.open() }.getOrNull()?.let { dev.hermeskotlin.core.voice.handsfree.NeuralTurnRun(it, this) } else null
+        val endOfSpeech = EndOfSpeech(if (neural != null) activity.copy(neural = neural.turn) else activity)
         // The spectrum of each frame, so music, a TV or a fan's hiss don't pass for someone talking.
         val features = VoiceFrameFeatures(SAMPLE_RATE)
         var elapsed = 0L
@@ -137,13 +143,14 @@ class AndroidVoiceRecorder(
                 val level = min(1.0, rms / 256.0 / 42.0).toFloat()
                 onLevel(level)
                 val heardBefore = endOfSpeech.heardSpeech
-                val done = endOfSpeech.onFrame(features.of(frame, frame.size, level), elapsed)
+                val done = endOfSpeech.onFrame(features.of(frame, frame.size, level).let { f -> neural?.frame(frame)?.let { f.copy(speech = it) } ?: f }, elapsed)
                 // What the user's own voice sounds like here, where barge-in's levels are measured from.
                 if (endOfSpeech.speaking) levels.heard(rms)
                 if (endOfSpeech.heardSpeech && !heardBefore) onSpeech()
                 if (done) break
             }
         } finally {
+            neural?.close()
             runCatching { record.stop() }
             effects.forEach { runCatching { it.release() } }
             record.release()
@@ -200,6 +207,8 @@ class AndroidVoiceRecorder(
             var tripped = false
             /** The loudest since the trip, as RMS: if they went on talking, it's what their voice sounds like. */
             var peakRms = 0f
+            // Voice Match: a trip is only someone cutting in once their voice is checked (VoiceMatchCutIn.kt).
+            val match = voiceMatch?.let { dev.hermeskotlin.core.voice.handsfree.VoiceMatchCutIn(it, this) }
             val focus = MicAudioFocus.take(context)
             try {
                 // Inside the try, so the recorder is let go whatever they do; one that won't switch on is done without.
@@ -244,18 +253,32 @@ class AndroidVoiceRecorder(
                         preRoll.addLast(bytes.array())
                         if (preRoll.size > preRollFrames) preRoll.removeFirst()
                     }
-                    when (bargeIn.onFrame(level, elapsed, playing())) {
+                    val step = bargeIn.onFrame(level, elapsed, playing())
+                    when (step) {
                         BargeIn.Step.Tripped -> {
                             tripped = true
                             // Send now counts from here: one asked before anyone cut in isn't about what they say.
                             finishRequested = false
                             preRoll.forEach(pcm::write)
                             preRoll.clear()
-                            onTrip()
+                            if (match == null) onTrip() else match.tripped(elapsed)
                         }
-                        BargeIn.Step.Done -> break
-                        BargeIn.Step.Waiting, BargeIn.Step.Hearing -> Unit
+                        BargeIn.Step.Done, BargeIn.Step.Waiting, BargeIn.Step.Hearing -> Unit
                     }
+                    when (match?.verdict(elapsed, { pcm.toByteArray() }, done = step == BargeIn.Step.Done)) {
+                        true -> onTrip()
+                        false -> {
+                            // Not the enrolled voice: nobody cut in, and it listens on over the reply.
+                            bargeIn.untrip()
+                            tripped = false
+                            peakRms = 0f
+                            pcm.reset()
+                            continue
+                        }
+                        null -> Unit
+                    }
+                    // Still being checked: the reply has not held yet, so the end of what they said waits for it.
+                    if (step == BargeIn.Step.Done && match?.checking != true) break
                     // Send now, once it has heard them.
                     if (tripped && finishRequested) break
                 }
@@ -263,6 +286,7 @@ class AndroidVoiceRecorder(
                 // their voice sounds like, and the bar is measured against it from here on.
                 if (bargeIn.spoke) levels.heard(peakRms)
             } finally {
+                match?.close()
                 runCatching { record.stop() }
                 // One that throws mustn't keep the microphone from being let go.
                 effects.forEach { runCatching { it.release() } }

@@ -13,6 +13,8 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import dev.hermeskotlin.core.voice.engines.ON_DEVICE_RECOGNIZER
 import dev.hermeskotlin.core.voice.engines.SpeechRecognizerChoice
+import dev.hermeskotlin.core.voice.handsfree.PreBufferedMic
+import dev.hermeskotlin.core.voice.handsfree.preBufferedRetry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -30,6 +32,10 @@ import kotlin.coroutines.resumeWithException
 class AndroidDeviceDictation(
     private val context: Context,
     private val choice: () -> SpeechRecognizerChoice = { SpeechRecognizerChoice() },
+    /** Settings › Voice › Catch the first words: listen through [PreBufferedMic] where the phone can (Android 13+). */
+    private val preBuffer: () -> Boolean = { false },
+    /** Sees every frame the pre-buffered microphone hears (Voice Match); only while [preBuffer] has it open. */
+    private val tap: ((ShortArray, Int) -> Unit)? = null,
 ) : DeviceDictation {
 
     private val main = Handler(Looper.getMainLooper())
@@ -45,31 +51,42 @@ class AndroidDeviceDictation(
         finishRequested = false
         // The music or video that was playing pauses here, and picks itself back up once the recognizer is done.
         val focus = MicAudioFocus.take(context)
+        // Opened before any recognizer binds, so the first words are kept ([PreBufferedMic]); null listens as before.
+        var mic = if (runCatching(preBuffer).getOrDefault(false)) PreBufferedMic.open(context, onLevel = { level -> main.post { onLevel(level) } }, tap = tap) else null
         try {
             val picked = choice()
-            val recognizers = recognizerOrder(picked.service, onDevice(), services().map { it.flattenToString() }).map { id ->
-                if (id == ON_DEVICE_RECOGNIZER) {
-                    { SpeechRecognizer.createOnDeviceSpeechRecognizer(context) }
-                } else {
-                    { SpeechRecognizer.createSpeechRecognizer(context, ComponentName.unflattenFromString(id)) }
+            for (id in recognizerOrder(picked.service, onDevice(), services().map { it.flattenToString() })) {
+                val create = {
+                    if (id == ON_DEVICE_RECOGNIZER) SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+                    else SpeechRecognizer.createSpeechRecognizer(context, ComponentName.unflattenFromString(id))
                 }
-            }
-            for (create in recognizers) {
-                // Stopped before anything was heard.
-                if (finishRequested) return@withContext ""
-                val recognizer = try {
-                    create()
-                } catch (_: RuntimeException) {
-                    continue
-                }
-                try {
-                    return@withContext listenWith(recognizer, language, picked.offline, onPartial, onLevel)
-                } catch (_: CantStart) {
-                    // Nothing was heard yet: the next recognizer may manage.
+                // With the pre-buffered microphone first, unless this recognizer turned it down before; then its own.
+                var withMic = mic?.takeIf { id !in pipeRefused }
+                while (true) {
+                    // Stopped before anything was heard.
+                    if (finishRequested) return@withContext ""
+                    val recognizer = try {
+                        create()
+                    } catch (_: RuntimeException) {
+                        break
+                    }
+                    try {
+                        return@withContext listenWith(recognizer, language, picked.offline, onPartial, onLevel, withMic)
+                    } catch (_: CantStart) {
+                        // Nothing was heard yet: the next recognizer may manage.
+                        break
+                    } catch (_: PipeRefused) {
+                        // It wouldn't take the microphone's audio: again with its own, and with its own from now on.
+                        pipeRefused += id
+                        mic?.close()
+                        mic = null
+                        withMic = null
+                    }
                 }
             }
             if (finishRequested) "" else throw DeviceDictationUnavailable()
         } finally {
+            mic?.close()
             focus()
         }
     }
@@ -81,7 +98,14 @@ class AndroidDeviceDictation(
         main.post { if (active === recognizer) recognizer.stopListening() }
     }
 
-    private suspend fun listenWith(recognizer: SpeechRecognizer, language: String?, offline: Boolean, onPartial: (String) -> Unit, onLevel: (Float) -> Unit): String =
+    private suspend fun listenWith(
+        recognizer: SpeechRecognizer,
+        language: String?,
+        offline: Boolean,
+        onPartial: (String) -> Unit,
+        onLevel: (Float) -> Unit,
+        mic: PreBufferedMic? = null,
+    ): String =
         try {
             active = recognizer
             suspendCancellableCoroutine { continuation ->
@@ -99,8 +123,8 @@ class AndroidDeviceDictation(
                     override fun onEvent(eventType: Int, params: Bundle?) = Unit
 
                     override fun onRmsChanged(rmsdB: Float) {
-                        // Recognizers report roughly -2..10 dB.
-                        if (continuation.isActive) onLevel(((rmsdB + 2f) / 12f).coerceIn(0f, 1f))
+                        // Recognizers report roughly -2..10 dB. The pre-buffered microphone's own level drives it instead.
+                        if (continuation.isActive && mic == null) onLevel(((rmsdB + 2f) / 12f).coerceIn(0f, 1f))
                     }
 
                     override fun onPartialResults(partialResults: Bundle?) {
@@ -114,12 +138,19 @@ class AndroidDeviceDictation(
                     }
 
                     override fun onResults(results: Bundle?) {
-                        if (continuation.isActive) continuation.resume(results.bestText()?.takeIf { it.isNotBlank() } ?: heard)
+                        if (!continuation.isActive) return
+                        val text = results.bestText()?.takeIf { it.isNotBlank() } ?: heard
+                        // Nothing written down while the microphone heard someone talk: it took the pipe and ignored it.
+                        if (mic != null && text.isBlank() && preBufferedRetry(null, started, mic.speechMs)) continuation.resumeWithException(PipeRefused())
+                        else continuation.resume(text)
                     }
 
                     override fun onError(error: Int) {
                         if (!continuation.isActive) return
                         when {
+                            // The pre-buffered microphone's audio failed it: tried again with its own microphone.
+                            mic != null && preBufferedRetry(error, heard.isNotEmpty() || started, mic.speechMs) &&
+                                error in PIPE_ERRORS -> continuation.resumeWithException(PipeRefused())
                             // Nothing said, or nothing it could make out: what was heard so far, if anything.
                             error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> continuation.resume(heard)
                             // Failed before the speaker got going: another recognizer can take over.
@@ -129,7 +160,7 @@ class AndroidDeviceDictation(
                     }
                 })
                 try {
-                    recognizer.startListening(recognizerIntent(context.packageName, language, offline))
+                    recognizer.startListening(recognizerIntent(context.packageName, language, offline).let { mic?.inject(it) ?: it })
                 } catch (_: RuntimeException) {
                     continuation.resumeWithException(CantStart())
                 }
@@ -163,7 +194,21 @@ class AndroidDeviceDictation(
 
     private class CantStart : Exception()
 
+    /** The recognizer didn't take the pre-buffered microphone's audio. */
+    private class PipeRefused : Exception()
+
     private companion object {
+        /** Recognizers (by id) that turned the pre-buffered microphone down in this run of the app: they use their own. */
+        val pipeRefused: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+        /** Errors after which a listen on the pre-buffered microphone is tried again on the recognizer's own. */
+        val PIPE_ERRORS = setOf(
+            SpeechRecognizer.ERROR_AUDIO,
+            SpeechRecognizer.ERROR_CLIENT,
+            SpeechRecognizer.ERROR_NO_MATCH,
+            SpeechRecognizer.ERROR_SPEECH_TIMEOUT,
+        )
+
         /**
          * The Google app first; then Google's speech services. Android System Intelligence comes last: it is
          * the same engine as the on-device recognizer, so it fails the same way when that one did.

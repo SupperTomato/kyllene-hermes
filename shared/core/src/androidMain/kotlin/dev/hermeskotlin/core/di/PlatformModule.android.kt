@@ -68,7 +68,7 @@ actual val platformModule: Module = module {
     single { dev.hermeskotlin.core.livenotes.LiveNotesStore(FileBlobFile(File(androidContext().filesDir, "live-notes.json"))) }
     // The recorder opens the call microphone while the player holds a chained chat's call routing (#408).
     single { ChatAudioRoute() }
-    factory<VoiceRecorder> { AndroidVoiceRecorder(route = get(), context = androidContext()) }
+    factory<VoiceRecorder> { AndroidVoiceRecorder(route = get(), context = androidContext(), neuralTurns = getOrNull(), voiceMatch = getOrNull()) }
     single<SpeechPlayer> {
         // The phone's own voice speaks as Settings › Voice says, read at each reply.
         val koin = getKoin()
@@ -80,7 +80,12 @@ actual val platformModule: Module = module {
     factory<DeviceDictation> {
         // The recognizer Settings › Voice picked (SpeechRecognizerServices.kt).
         val settings = getOrNull<dev.hermeskotlin.core.settings.SettingsStore>()
-        AndroidDeviceDictation(androidContext()) { dev.hermeskotlin.core.voice.engines.SpeechRecognizerChoice.of(settings?.settings?.value ?: dev.hermeskotlin.core.settings.AppSettings()) }
+        AndroidDeviceDictation(
+            androidContext(),
+            { dev.hermeskotlin.core.voice.engines.SpeechRecognizerChoice.of(settings?.settings?.value ?: dev.hermeskotlin.core.settings.AppSettings()) },
+            // Settings › Voice › Catch the first words (PreBufferedMic).
+            preBuffer = { settings?.settings?.value?.wakeListening3?.preBufferMic == true },
+        )
     }
     single { LiveCalls { AndroidLiveCall(androidContext()) } }
     single {

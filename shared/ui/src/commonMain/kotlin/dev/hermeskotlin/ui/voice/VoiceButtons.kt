@@ -81,6 +81,31 @@ object VoiceButton {
         all.lastOrNull()?.voice?.chat?.map { it.phase != VoicePhase.Off } ?: flowOf(false)
     }
 
+    /** The bound chat waits for its Talk press (push to talk or Talk, at Ready): Look to talk arms its camera then. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val waitingToTalk: Flow<Boolean> = targets.flatMapLatest { all ->
+        all.lastOrNull()?.voice?.chat?.map { it.phase != VoicePhase.Off && it.pressToTalk && it.waitingToTalk } ?: flowOf(false)
+    }
+
+    /** A chat is on screen to take a gesture. */
+    val bound: Boolean get() = targets.value.isNotEmpty()
+
+    /**
+     * A hands-free gesture (looking at the phone, a shake): Talk where the bound chat waits for it, or a voice chat
+     * where none is on (not when [talkOnly]); false when it did nothing, so hands-free listening isn't cut short.
+     * Main thread.
+     */
+    fun gesture(talkOnly: Boolean = false): Boolean {
+        val target = targets.value.lastOrNull() ?: return false
+        val chat = target.voice.chat.value
+        when {
+            chat.phase == VoicePhase.Off && !talkOnly -> target.start()
+            chat.pressToTalk && chat.waitingToTalk -> target.voice.talk()
+            else -> return false
+        }
+        return true
+    }
+
     /**
      * One [key] event: [down] or up, [repeat] while held, [downTime] when its press went down, from [device]. True when
      * it's the chat's (taken), false to let it go on where it would have gone. [inFront]: told by the activity, so a

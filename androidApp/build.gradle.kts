@@ -198,6 +198,10 @@ dependencies {
     "fullImplementation"(libs.androidx.car.app)
     // On-phone speech-to-text with downloaded models (SherpaSpeechDecoder): a prebuilt native library, so `full` only.
     "fullImplementation"("com.k2fsa.sherpa.onnx:sherpa-onnx:${libs.versions.sherpaOnnx.get()}@aar")
+    // The hands-free end of speech (Silero VAD and Smart Turn, downloaded when switched on): LiteRT, `full` only.
+    "fullImplementation"("com.google.ai.edge.litert:litert:${libs.versions.litert.get()}") {
+        exclude(group = "com.google.android.play", module = "ai-delivery")
+    }
     // The Pebble companion's link to Kyllene's Pebble watchapp (pebbleApp), through the Pebble phone app.
     implementation(libs.pebblekit2.client)
     debugImplementation(libs.compose.ui.tooling)
