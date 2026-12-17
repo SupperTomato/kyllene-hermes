@@ -453,6 +453,21 @@ data class AppSettings(
     /** Android: with [phoneContext], roughly where the phone is (its last known place, to about 100 m). Off by default. */
     @PhoneOnly
     val phoneContextLocation: Boolean = false,
+    // Phone access, round 3 (PhoneAccessSettings.kt).
+    /**
+     * Android: the phone registers with the official hermes-mobile-app-connector plugin (its device queue) for the agents
+     * given access, so phone tools work on a Hermes without herald-push. Off by default.
+     */
+    @PhoneOnly
+    val phoneConnector: Boolean = false,
+    /** A link or card action in a chat whose agent read phone data opens only after a confirm showing its address. */
+    val phoneDataGuard: Boolean = true,
+    /** Android: once a day the phone sends the gateway the day's Health Connect summary ([healthDailyMetrics]). Off by default. */
+    @PhoneOnly
+    val healthDailySync: Boolean = false,
+    /** The Health categories the daily summary carries. */
+    @PhoneOnly
+    val healthDailyMetrics: List<String> = listOf("steps", "active_energy", "sleep", "workouts", "heart_rate"),
 )
 
 /** The Pebble's prompts until they're edited. */

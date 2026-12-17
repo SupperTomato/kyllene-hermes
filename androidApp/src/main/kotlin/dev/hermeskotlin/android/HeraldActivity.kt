@@ -133,6 +133,7 @@ class HeraldActivity : FragmentActivity() {
                     what = q.what,
                     allow = { PhoneConfirmations.allow(q.key, this) },
                     deny = { PhoneConfirmations.deny(q.key) },
+                    allowFor = if (q.timed) { span -> PhoneConfirmations.allow(q.key, this, span) } else null,
                 )
             }
             CompositionLocalProvider(LocalUriHandler provides remember { browser }) {

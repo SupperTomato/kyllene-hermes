@@ -1547,7 +1547,7 @@ internal fun ChatView(
                                 transcriptPreview = selected
                             }.takeIf { longSectionsInDetails },
                         ) {
-                            key(conversationKey) {
+                            key(conversationKey) { PhoneDataLinkGuard(state.messages) {
                                 val commandDraft by remember(actions.composer) {
                                     derivedStateOf { SlashCommand.looksLikeCommand(actions.composer.text.trim().toString()) }
                                 }
@@ -1582,7 +1582,7 @@ internal fun ChatView(
                                     found = found,
                                     gatewayCards = gatewayCards,
                                 )
-                            }
+                            } }
                         }
                     } else Box(
                         Modifier.align(Alignment.TopCenter).widthIn(max = READING_WIDTH).fillMaxSize()

@@ -97,6 +97,8 @@ class HermesApplication : Application() {
         koin.get<PushSetup>().start()
         koin.get<PushListener>().start()
         koin.get<PhoneToolsBridge>().start()
+        // Phone tools through the official connector, the people list, daily Health summaries (all off until turned on).
+        dev.hermeskotlin.android.phone.startPhoneAccess(this, koin)
         // Android forgets proximity alerts on a restart; a restart or an update wakes Herald to arm them again.
         koin.get<Geofences>().start()
         HomeWidgets(this, koin.get(), koin.get()).start()

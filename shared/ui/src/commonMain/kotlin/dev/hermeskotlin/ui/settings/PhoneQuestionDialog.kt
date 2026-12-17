@@ -16,7 +16,15 @@ import org.jetbrains.compose.resources.stringResource
  * A phone tool asking before it changes something, while Herald is open: the same question as its notification,
  * answered here instead. [allow] runs from the tap, as Android wants for starting an alarm, a link or the share sheet.
  */
-class PhoneQuestion(val key: String, val title: String, val what: String, val allow: () -> Unit, val deny: () -> Unit)
+class PhoneQuestion(
+    val key: String,
+    val title: String,
+    val what: String,
+    val allow: () -> Unit,
+    val deny: () -> Unit,
+    /** Allow, and the tool's next changes too for a while (none for an action that always asks). */
+    val allowFor: ((dev.hermeskotlin.core.phone.access.PhoneApprovalSpan) -> Unit)? = null,
+)
 
 /** [question] as a dialog; Back or a tap outside is Deny, like swiping the notification away. */
 @Composable
@@ -34,5 +42,7 @@ fun PhoneQuestionDialog(question: PhoneQuestion?) {
             Button(stringResource(Res.string.common_deny), onClick = q.deny, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
             Button(stringResource(Res.string.common_allow), onClick = q.allow, size = ButtonSize.Small)
         },
-    )
+    ) {
+        q.allowFor?.let { allowFor -> PhoneQuestionTimedAllow(allowFor) }
+    }
 }

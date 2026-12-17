@@ -395,7 +395,7 @@ internal fun kylleneA2uiCatalog(context: Context): A2uiCatalog {
         image = MaterialA2uiBasicCatalogV1Defaults.image(ScreenImages),
         video = MaterialA2uiBasicCatalogV1Defaults.video(ScreenVideos),
         audioPlayer = MaterialA2uiBasicCatalogV1Defaults.audioPlayer(ScreenAudio),
-        functions = A2uiBasicCatalogV1.Functions(context),
+        functions = A2uiBasicCatalogV1.Functions(PhoneDataLinkContext(context)),
         row = ScreenRow,
         list = ScreenList,
         card = ScreenCard,

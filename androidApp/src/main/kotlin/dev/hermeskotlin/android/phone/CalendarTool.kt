@@ -43,7 +43,8 @@ internal class CalendarTool(private val context: Context, private val confirmati
         else -> throw PhoneToolException("action is list, add or move.")
     }
 
-    private fun list(args: JsonObject): JsonObject {
+    /** Lists events; with [calendarIds], only those calendars' (the ones shared with the agent; none: no events). */
+    fun list(args: JsonObject, calendarIds: List<String>? = null): JsonObject {
         need(Manifest.permission.READ_CALENDAR)
         val zone = ZoneId.systemDefault()
         val from = args.string("from")?.let { time(it, "from") } ?: LocalDate.now(zone).atStartOfDay()
@@ -66,8 +67,10 @@ internal class CalendarTool(private val context: Context, private val confirmati
             CalendarContract.Instances.SELF_ATTENDEE_STATUS,
         )
         // Cancelled events are gone for the user too; declined ones stay, marked, as the calendar app shows them.
+        val ids = calendarIds?.mapNotNull { it.toLongOrNull() }
         val where = "${CalendarContract.Instances.VISIBLE} = 1 AND " +
-            "${CalendarContract.Instances.STATUS} IS NOT ${CalendarContract.Events.STATUS_CANCELED}"
+            "${CalendarContract.Instances.STATUS} IS NOT ${CalendarContract.Events.STATUS_CANCELED}" +
+            (ids?.let { " AND ${CalendarContract.Instances.CALENDAR_ID} IN (${it.ifEmpty { listOf(-1L) }.joinToString(",")})" }.orEmpty())
         var total = 0
         var listed = 0
         // What the listed events take as JSON: the whole answer must fit what the gateway takes back at once.
@@ -110,7 +113,8 @@ internal class CalendarTool(private val context: Context, private val confirmati
         }
     }
 
-    private suspend fun add(args: JsonObject): JsonObject {
+    /** Adds an event; with [target], in that calendar only (a writable one shared with the agent). */
+    suspend fun add(args: JsonObject, target: Long? = null): JsonObject {
         need(Manifest.permission.READ_CALENDAR)
         need(Manifest.permission.WRITE_CALENDAR)
         val title = text(args, "title", MAX_TITLE) ?: throw PhoneToolException("title is needed.")
@@ -142,7 +146,9 @@ internal class CalendarTool(private val context: Context, private val confirmati
             values.put(CalendarContract.Events.DTSTART, start.atZone(zone).toInstant().toEpochMilli())
             values.put(CalendarContract.Events.DTEND, end.atZone(zone).toInstant().toEpochMilli())
         }
-        val calendar = writableCalendar() ?: throw PhoneToolException("The phone has no calendar Kyllene can add to.")
+        val calendar = writableCalendar(target) ?: throw PhoneToolException(
+            if (target != null) "That calendar can't be added to on the phone." else "The phone has no calendar Kyllene can add to.",
+        )
         values.put(CalendarContract.Events.CALENDAR_ID, calendar.id)
         values.put(CalendarContract.Events.TITLE, title)
         location?.let { values.put(CalendarContract.Events.EVENT_LOCATION, it) }
@@ -222,7 +228,8 @@ internal class CalendarTool(private val context: Context, private val confirmati
             if (guests > 0) append(" ").append(words.count(R.plurals.phone_calendar_guests, guests))
             append("\n").append(words.text(R.string.phone_calendar_title_line, forQuestion(event.title)))
         }
-        confirmations.confirm(PhoneTool.Calendar, what, confirmations.text(R.string.phone_calendar_move_title)) {
+        // Moving an existing event changes what guests may see: it asks every time.
+        confirmations.confirm(PhoneTool.Calendar, what, confirmations.text(R.string.phone_calendar_move_title), always = true) {
             if (context.contentResolver.update(uri, values, null, null) != 1) throw PhoneToolException("The calendar didn't take the change.")
         }
         return buildJsonObject {
@@ -297,8 +304,8 @@ internal class CalendarTool(private val context: Context, private val confirmati
 
     private class Calendar(val id: Long, val name: String, val shown: String)
 
-    /** The calendar new events go in: the primary one the user can write to, else the first such. */
-    private fun writableCalendar(): Calendar? {
+    /** The calendar new events go in: [target] when it's writable, else the primary one the user can write to, else the first such. */
+    private fun writableCalendar(target: Long? = null): Calendar? {
         val columns = arrayOf(
             CalendarContract.Calendars._ID,
             CalendarContract.Calendars.CALENDAR_DISPLAY_NAME,
@@ -312,7 +319,8 @@ internal class CalendarTool(private val context: Context, private val confirmati
         context.contentResolver.query(CalendarContract.Calendars.CONTENT_URI, columns, where, null, "${CalendarContract.Calendars._ID} ASC")?.use { c ->
             while (c.moveToNext()) found += Found(c.getLong(0), c.text(1) ?: "your calendar", c.getInt(2) == 1, c.text(3))
         }
-        val pick = found.firstOrNull { it.primary } ?: found.firstOrNull() ?: return null
+        val pick = if (target != null) found.firstOrNull { it.id == target } ?: return null
+        else found.firstOrNull { it.primary } ?: found.firstOrNull() ?: return null
         // Two calendars of one name: the account tells the user which.
         val shown = if (found.count { it.name == pick.name } > 1 && pick.account != null) "${pick.name} (${pick.account})" else pick.name
         return Calendar(pick.id, pick.name, shown)
