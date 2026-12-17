@@ -865,6 +865,7 @@ fun ChatScreen(
         live = state.usage,
         onLoad = viewModel::loadUsage,
         onDismiss = { usageOpen = false },
+        promptCacheWarmUntil = state.promptCacheWarmUntil,
     )
     ProcessesSheet(
         visible = processesShown,

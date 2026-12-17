@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round 2 transcript and composer additions (ported features). -->
+    <!-- Prompt cache live or cold (Usage sheet) -->
+    <string name="port2_prompt_cache_live">Cache aktiv · %1$s</string>
+    <string name="port2_prompt_cache_cold">Cache kalt</string>
+    <string name="port2_prompt_cache_live_detail">Die nächste Nachricht nutzt den zwischengespeicherten Prompt des Anbieters: Sie kostet weniger und startet schneller.</string>
+    <string name="port2_prompt_cache_cold_detail">Die nächste Nachricht schickt den ganzen Prompt erneut an den Anbieter.</string>
+    <string name="port2_prompt_cache_under_minute">&lt;1 Min.</string>
+    <string name="port2_prompt_cache_minutes">%1$d Min.</string>
+    <string name="port2_prompt_cache_hours">%1$d Std. %2$d Min.</string>
+</resources>

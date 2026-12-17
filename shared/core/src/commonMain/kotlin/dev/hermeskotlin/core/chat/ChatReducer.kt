@@ -16,7 +16,7 @@ import kotlinx.serialization.json.contentOrNull
  */
 fun ChatState.reduce(event: GatewayEvent, now: Double? = null, toolStartedAt: Double? = now): ChatState {
     val payload = event.payload as? JsonObject
-    return retireCompactionDone(event.type, payload).fold(event, payload, now, toolStartedAt)
+    return retireCompactionDone(event.type, payload).fold(event, payload, now, toolStartedAt).withPromptCacheEvent(event.type, payload)
 }
 
 /**
@@ -277,7 +277,7 @@ private val PROVIDER_WAIT = Regex(
 /** The model fields of a `session.info` payload (also the `info` of `session.create`/`session.resume`). */
 internal fun ChatState.withInfo(info: JsonObject?): ChatState {
     if (info == null) return this
-    return copy(
+    return withPromptCache(promptCacheReading(info)).copy(
         model = info.string("model")?.takeIf { it.isNotBlank() } ?: model,
         provider = info.string("provider")?.takeIf { it.isNotBlank() } ?: provider,
         // "" means the profile default, which is worth showing as such rather than as a stale pick.

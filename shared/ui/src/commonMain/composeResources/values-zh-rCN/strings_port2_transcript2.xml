@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round 2 transcript and composer additions (ported features). -->
+    <!-- Prompt cache live or cold (Usage sheet) -->
+    <string name="port2_prompt_cache_live">缓存有效 · %1$s</string>
+    <string name="port2_prompt_cache_cold">缓存已失效</string>
+    <string name="port2_prompt_cache_live_detail">下一条消息会复用服务商缓存的提示，费用更低、开始更快。</string>
+    <string name="port2_prompt_cache_cold_detail">下一条消息会重新向服务商发送完整提示。</string>
+    <string name="port2_prompt_cache_under_minute">不到 1 分钟</string>
+    <string name="port2_prompt_cache_minutes">%1$d 分钟</string>
+    <string name="port2_prompt_cache_hours">%1$d 小时 %2$d 分钟</string>
+</resources>

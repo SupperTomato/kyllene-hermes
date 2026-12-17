@@ -175,16 +175,24 @@ class UsageController(private val sessions: SessionsApi, private val scope: Coro
 }
 
 @Composable
-fun UsageSheet(visible: Boolean, controller: UsageController, live: SessionUsage?, onLoad: () -> Unit, onDismiss: () -> Unit) {
+fun UsageSheet(
+    visible: Boolean,
+    controller: UsageController,
+    live: SessionUsage?,
+    onLoad: () -> Unit,
+    onDismiss: () -> Unit,
+    /** When the chat's prompt cache goes cold (PromptCachePill), null while unknown. */
+    promptCacheWarmUntil: Double? = null,
+) {
     LaunchedEffect(visible) { if (visible) onLoad() }
     // The context split is fetched, not streamed; follow the live count so it keeps up with the turn.
     LaunchedEffect(visible, live?.contextUsed) { if (visible) controller.refreshBreakdown() }
-    UsageSheetView(visible, controller.state.collectAsStateWithLifecycle().value, live, onDismiss)
+    UsageSheetView(visible, controller.state.collectAsStateWithLifecycle().value, live, onDismiss, promptCacheWarmUntil)
 }
 
 /** The usage sheet's layout, apart from its controller, so previews can draw it from sample data. */
 @Composable
-internal fun UsageSheetView(visible: Boolean, state: UsageSheetState, live: SessionUsage?, onDismiss: () -> Unit) {
+internal fun UsageSheetView(visible: Boolean, state: UsageSheetState, live: SessionUsage?, onDismiss: () -> Unit, promptCacheWarmUntil: Double? = null) {
     BottomSheet(visible = visible, onDismiss = onDismiss) {
         Column(
             Modifier
@@ -210,6 +218,7 @@ internal fun UsageSheetView(visible: Boolean, state: UsageSheetState, live: Sess
                         state.breakdown != null -> ContextSplit(state.breakdown)
                         else -> live?.takeIf { it.contextMax != null && it.contextUsed != null }?.let { Context(it) }
                     }
+                    PromptCachePill(promptCacheWarmUntil)
                     if (state.limits.isNotEmpty()) Limits(state.limits)
                     // Last, as it arrives after the rest: what's above doesn't move when it does.
                     state.magpie?.let { match ->

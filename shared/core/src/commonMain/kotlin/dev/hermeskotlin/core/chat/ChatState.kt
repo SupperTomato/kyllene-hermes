@@ -373,6 +373,11 @@ data class ChatState(
     val replyStartedAt: Double? = null,
     /** When the open turn's first token arrived (epoch seconds), for its time to first token. */
     val replyFirstTokenAt: Double? = null,
+    /**
+     * When the provider's prompt cache goes cold (epoch seconds; past or 0: cold now), from the gateway's usage frames
+     * (PromptCache.kt); null while unknown, as on gateways before the deadline was sent.
+     */
+    val promptCacheWarmUntil: Double? = null,
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 
