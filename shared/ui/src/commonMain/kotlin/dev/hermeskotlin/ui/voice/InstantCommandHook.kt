@@ -19,6 +19,8 @@ import org.koin.mp.KoinPlatform
  * switch off, no runner on this platform, or the phone couldn't do it).
  */
 internal suspend fun instantCommandReply(text: String): String? {
+    // Approvals and questions waiting, by voice (Settings › Approvals and calls › Answer by voice).
+    dev.hermeskotlin.ui.approvals3.approvals3VoiceReply(text)?.let { return it }
     val runner = try {
         KoinPlatform.getKoinOrNull()?.getOrNull<InstantCommandRunner>()
     } catch (e: CancellationException) {

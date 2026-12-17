@@ -674,6 +674,11 @@ data class AppSettings(
     /** Round-3 phone tools: alarms kept in the app, direct calls and texts, the intents allowlist, action tiles. */
     @DeviceLocal
     val phoneTools3: PhoneTools3Settings = PhoneTools3Settings(),
+    /** Approvals and calls, round 3: countdown, reminder, slide to approve, answering by voice (Approvals3Settings.kt). */
+    val approvals3: Approvals3Settings = Approvals3Settings(),
+    /** This phone's approvals and calls: fingerprint before Allow, lock on screen off, auto-answer, ringtones. */
+    @DeviceLocal
+    val approvals3Phone: Approvals3PhoneSettings = Approvals3PhoneSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

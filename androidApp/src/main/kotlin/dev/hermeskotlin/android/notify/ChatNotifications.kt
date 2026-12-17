@@ -165,6 +165,9 @@ class ChatNotifications(
     /** A voice chat or a call is on: nothing rings over it. */
     var voiceOn: () -> Boolean = { false }
 
+    /** Round 3's approvals and calls (approvals3/Approvals3Notices.kt): approval buttons, call extras, the call log. */
+    var approvals3: dev.hermeskotlin.android.approvals3.Approvals3Notices? = null
+
     /**
      * When quiet hours end, in minutes into the day, while they're on now (Settings → Phone tools → Calls); else null.
      * Nothing rings in them, here or on the watch.
@@ -467,7 +470,7 @@ class ChatNotifications(
                     .setContentText(request.command.ifBlank { request.description })
                     .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 // "Always" is too big a decision for a notification; it stays in the app.
-                request.choicesAway.forEach { choice ->
+                if (approvals3?.approvalActions(builder, request, storedSessionId) != true) request.choicesAway.forEach { choice ->
                     builder.addAction(
                         NotificationCompat.Action.Builder(
                             0,
@@ -559,6 +562,8 @@ class ChatNotifications(
         )
         manager.notify(call.id, CALL_ID, callNotification(call, localOnly = watchRings))
         HandlerCompat.postDelayed(main, { rangOut(call.id) }, call.timer, RING_MS)
+        // Auto-answer after the chosen delay, when that's on (approvals3).
+        approvals3?.rang(call)
         return true
     }
 
@@ -568,8 +573,18 @@ class ChatNotifications(
      * Never over a call or a voice chat already on: that's [CallOutcome.Busy]. Never in quiet hours either:
      * [CallOutcome.Quiet]. Null when Herald may not ring.
      */
-    suspend fun ringForAgent(storedSessionId: String?, title: String?, reason: CallReason, owner: WatchScope?): CallOutcome? {
-        if (quietNow()) return CallOutcome.Quiet
+    suspend fun ringForAgent(
+        storedSessionId: String?,
+        title: String?,
+        reason: CallReason,
+        owner: WatchScope?,
+        /** Gets what the user said with a Decline (approvals3), before the outcome returns. */
+        onNote: ((String?) -> Unit)? = null,
+    ): CallOutcome? {
+        if (quietNow()) {
+            approvals3?.agentCallEnded(storedSessionId, title, reason, owner?.profile, owner?.gateway, CallOutcome.Quiet, null)
+            return CallOutcome.Quiet
+        }
         val call = AgentCall(reason, currentCoroutineContext()[Job])
         val id = AGENT_CALL_PREFIX + UUID.randomUUID()
         var answered = false
@@ -582,6 +597,9 @@ class ChatNotifications(
             call.prepared = runCatching { openerPrefetch?.prepare(reason) }.getOrNull()
             val outcome = call.outcome()
             answered = outcome == CallOutcome.Answered
+            onNote?.invoke(call.declineNote)
+            // The recent calls list, and a missed call's notice with Call back (approvals3).
+            approvals3?.agentCallEnded(storedSessionId, title, reason, owner?.profile, owner?.gateway, outcome, call.declineNote)
             return outcome
         } finally {
             withContext(NonCancellable + Dispatchers.Main) {
@@ -647,7 +665,9 @@ class ChatNotifications(
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        return NotificationCompat.Builder(context, CHANNEL_CALLS)
+        // The bot's own ringtone, or the one chosen for every call, rings in its own channel (approvals3).
+        return NotificationCompat.Builder(context, approvals3?.callChannel(call) ?: CHANNEL_CALLS)
+            .also { approvals3?.callExtras(it, call) }
             .setSmallIcon(R.drawable.ic_notification)
             .setColor(ContextCompat.getColor(context, R.color.notification_accent))
             .setStyle(NotificationCompat.CallStyle.forIncomingCall(caller, decline, answer))

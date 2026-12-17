@@ -591,6 +591,8 @@ fun ChatScreen(
     }
     // The earphones' and the car's buttons start this chat's voice, talk, send or end it (VoiceButton).
     VoiceButtonBinding(viewModel.voice) { if (hasSpeechPlayback) startVoiceChat(false) }
+    // A missed agent call's Call back opened this chat: a voice call in it (approvals3).
+    dev.hermeskotlin.ui.approvals3.Approvals3CallBacks.Effect(target.storedSessionId) { if (hasSpeechPlayback) startVoiceChat(false) }
     val toggleDictation = {
         microphone.withMicrophone(onDenied = { notice = dictationNeedsMic }) {
             viewModel.toggleDictation()
@@ -1895,6 +1897,8 @@ private fun ColumnScope.Dock(
     voiceChat.error?.let { Banner(briefError(it), actionLabel = null, onAction = actions::dismissVoiceChatError) }
     // After a live call: its length, about what it cost and why it ended (LiveCallViews.kt).
     voiceChat.calls3.summary?.takeIf { voiceChat.phase == VoicePhase.Off }?.let { dev.hermeskotlin.ui.voice.LiveCallSummaryCard(it, actions::dismissVoiceChatError) }
+    // "Ring me when it's done" under it (approvals3).
+    voiceChat.calls3.summary?.takeIf { voiceChat.phase == VoicePhase.Off }?.let { dev.hermeskotlin.ui.approvals3.Approvals3RingMe(it) }
     dictation.error?.let { Banner(briefError(it), actionLabel = null, onAction = actions::dismissDictationError) }
     readAloud.error?.let { Banner(briefError(it), actionLabel = null, onAction = actions::dismissReadAloudError) }
     // A reply read aloud with the volume all but off says so; the voice chat's panel says it itself.
@@ -1957,7 +1961,10 @@ private fun ColumnScope.Dock(
 
         if (state.inputRequests.isNotEmpty()) {
             // The task's Stop is on the live task card above.
-            InputRequestPanel(state.inputRequests, connected, onAnswer = actions::answer, onStop = null)
+            InputRequestPanel(
+                state.inputRequests, connected, onAnswer = actions::answer, onStop = null,
+                onEdit = { command -> actions.composer.setTextAndPlaceCursorAtEnd(command) },
+            )
         } else if (!state.connectionRequest?.installs.isNullOrEmpty()) {
             // Measure the composer first when a tall, read-only card shares a short screen.
             Box(Modifier.weight(1f, fill = false)) {

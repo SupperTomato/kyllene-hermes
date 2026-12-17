@@ -51,6 +51,12 @@ class IncomingCallActivity : ComponentActivity(), OutOfSight {
                     notifications.decline(requestId)
                     finish()
                 },
+                // Quick notes over the lock screen; a typed one once unlocked (approvals3).
+                onDeclineNote = { note ->
+                    org.koin.mp.KoinPlatform.getKoin().get<dev.hermeskotlin.android.approvals3.Approvals3Actions>().declineCall(requestId, note)
+                    finish()
+                },
+                typedNote = !(getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked ?: true),
             )
         }
         lifecycleScope.launch {

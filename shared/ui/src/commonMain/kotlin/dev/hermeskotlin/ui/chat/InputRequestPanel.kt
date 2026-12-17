@@ -1,5 +1,11 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.ui.approvals3.Approvals3Countdown
+import dev.hermeskotlin.ui.approvals3.Approvals3EditButton
+import dev.hermeskotlin.ui.approvals3.Approvals3SlideToApprove
+import dev.hermeskotlin.ui.approvals3.approvals3Reason
+import dev.hermeskotlin.ui.approvals3.rememberApprovals3Allow
+import dev.hermeskotlin.ui.LocalAppSettings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -158,6 +164,8 @@ internal fun InputRequestPanel(
     connected: Boolean,
     onAnswer: (InputRequest, JsonObject) -> Unit,
     onStop: (() -> Unit)? = null,
+    /** Edit on an approval: denies it and hands the command to the composer (approvals3); null hides it. */
+    onEdit: ((String) -> Unit)? = null,
 ) {
     val request = requests.firstOrNull() ?: return
     // The requests open when the card was minimized; null while it shows. Saved, so a rotation keeps the pill.
@@ -177,7 +185,7 @@ internal fun InputRequestPanel(
         // Keyed, so nothing carries over to the next request: a password shown with the eye stays hidden.
         key(request.id) {
             when (request) {
-                is InputRequest.Approval -> ApprovalContent(request, more, connected, onStop.takeIf { connected }, onMinimize) { onAnswer(request, it) }
+                is InputRequest.Approval -> ApprovalContent(request, more, connected, onStop.takeIf { connected }, onMinimize, onEdit) { onAnswer(request, it) }
                 is InputRequest.Clarify -> if (draft != null) {
                     ClarifyContent(request, draft, more, connected, onStop.takeIf { connected }, onMinimize) { onAnswer(request, it) }
                 }
@@ -579,7 +587,7 @@ internal fun approvalIntro(request: InputRequest.Approval): ApprovalIntro? {
 /** The intro as one line: what the tool is, then the purpose in the gateway's words. */
 @Composable
 private fun approvalIntroText(intro: ApprovalIntro): String =
-    listOfNotNull(intro.tool?.let { stringResource(Res.string.chat_approval_tool, it) }, intro.purpose).joinToString(" ")
+    listOfNotNull(intro.tool?.let { stringResource(Res.string.chat_approval_tool, it) }, intro.purpose?.let { approvals3Reason(it) }).joinToString(" ")
 
 @Composable
 private fun ApprovalContent(
@@ -588,10 +596,14 @@ private fun ApprovalContent(
     connected: Boolean,
     onStop: (() -> Unit)?,
     onMinimize: (() -> Unit)?,
+    onEdit: ((String) -> Unit)?,
     answer: (JsonObject) -> Unit,
 ) {
     var confirmAlways by remember(request.id) { mutableStateOf(false) }
-    val choose = { choice: ApprovalChoice -> answer(InputAnswers.approval(choice)) }
+    // An Allow asks for the fingerprint first when Settings › Approvals and calls says so; Deny never does.
+    val allow = rememberApprovals3Allow()
+    val choose = { choice: ApprovalChoice -> allow(choice) { answer(InputAnswers.approval(choice)) } }
+    val slide = LocalAppSettings.current.approvals3.slideToApprove
     // The panel lands where the composer or the pill was; a tap meant for either mustn't answer it.
     var armed by remember(request.id) { mutableStateOf(false) }
     LaunchedEffect(request.id) {
@@ -611,14 +623,24 @@ private fun ApprovalContent(
         onMinimize = onMinimize,
     )
     if (request.command.isNotBlank()) CommandBlock(request.command)
-    // Allow once is the stronger of the two, so a little wider.
-    AnswerKeys(ready && !confirmAlways, onEnter = { choose(ApprovalChoice.Once) }, onEscape = { choose(ApprovalChoice.Deny) })
+    Approvals3Countdown(request)
+    // Allow once is the stronger of the two, so a little wider. With slide to approve, Enter doesn't allow.
+    AnswerKeys(ready && !confirmAlways, onEnter = { if (!slide) choose(ApprovalChoice.Once) }, onEscape = { choose(ApprovalChoice.Deny) })
+    if (slide) Approvals3SlideToApprove(enabled = ready, onApprove = { choose(ApprovalChoice.Once) })
     // A desktop's buttons sit at the end at their own width, as a dialog's do, rather than stretched across the window.
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, if (isDesktop) Alignment.End else Alignment.Start)) {
         val deny = if (isDesktop) Modifier.widthIn(min = 120.dp) else Modifier.weight(1f)
         val once = if (isDesktop) Modifier.widthIn(min = 150.dp) else Modifier.weight(1.3f)
         AnswerPill(stringResource(Res.string.common_deny), strong = false, enabled = ready, onClick = { choose(ApprovalChoice.Deny) }, modifier = deny, keyHint = "Esc".takeIf { isDesktop })
-        AnswerPill(stringResource(Res.string.chat_approval_once), strong = true, enabled = ready, onClick = { choose(ApprovalChoice.Once) }, modifier = once, keyHint = "Enter".takeIf { isDesktop })
+        if (!slide) {
+            AnswerPill(stringResource(Res.string.chat_approval_once), strong = true, enabled = ready, onClick = { choose(ApprovalChoice.Once) }, modifier = once, keyHint = "Enter".takeIf { isDesktop })
+        }
+    }
+    if (onEdit != null && request.command.isNotBlank()) {
+        Approvals3EditButton(enabled = ready) {
+            choose(ApprovalChoice.Deny)
+            onEdit(request.command)
+        }
     }
     val wider = request.choices.filter { it == ApprovalChoice.Session || it == ApprovalChoice.Always }
     if (wider.isNotEmpty()) {
@@ -700,6 +722,7 @@ private fun ClarifyContent(
 
     val counter = if (questions.size > 1) stringResource(Res.string.chat_find_position, index + 1, questions.size) else more
     Header(Lucide.MessageCircleQuestion, Theme[colors][accentText], Theme[colors][accentSoft], stringResource(Res.string.chat_clarify_title), counter, onStop, onMinimize = onMinimize)
+    Approvals3Countdown(request)
     CopyableOnDesktop { Text(question.question, style = Theme[typography][body], color = Theme[colors][textColor]) }
     if (question.choices.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

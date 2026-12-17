@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.bots
 
+import dev.hermeskotlin.ui.approvals3.Approvals3Board
+import dev.hermeskotlin.ui.approvals3.Approvals3NeedsYouActions
 import dev.hermeskotlin.designsystem.components.handCursor
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -265,18 +267,25 @@ fun BotsRoster(
             contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 4.dp, bottom = LocalFooterInset.current),
         ) {
             if (top != null) item(key = "top") { top() }
+            // Working now, with Stop, and a quick brief to any bot (approvals3).
+            item(key = "approvals3:board") {
+                Approvals3Board(state.all, runningBots, needing = remember(needsYou) { needsYou.mapTo(HashSet()) { it.bot.name } })
+            }
             // Row keys carry a ':', which no profile name has, so a bot named like a key can't collide.
             items(needsYou, key = { "needs:${it.bot.name}" }) { item ->
-                NeedsYouCard(
-                    item,
-                    picture = avatars[item.bot.name]?.takeIf { showsPicture(item.bot, it) },
-                    // A failing routine is mended on its page; anything else in the bot's chat.
-                    onClick = { if (item is NeedsYou.Routine) actions.routines(item.bot) else actions.open(item.bot) },
-                    onDismiss = if (item is NeedsYou.Routine && item.job.routineFailureOccurrence != null) {
-                        onDismissRoutine?.let { dismiss -> { dismiss(item) } }
-                    } else null,
-                    modifier = Modifier.padding(bottom = 8.dp),
-                )
+                Column(Modifier.padding(bottom = 8.dp)) {
+                    NeedsYouCard(
+                        item,
+                        picture = avatars[item.bot.name]?.takeIf { showsPicture(item.bot, it) },
+                        // A failing routine is mended on its page; anything else in the bot's chat.
+                        onClick = { if (item is NeedsYou.Routine) actions.routines(item.bot) else actions.open(item.bot) },
+                        onDismiss = if (item is NeedsYou.Routine && item.job.routineFailureOccurrence != null) {
+                            onDismissRoutine?.let { dismiss -> { dismiss(item) } }
+                        } else null,
+                    )
+                    // An approval's Deny / Allow once on the card itself (approvals3).
+                    Approvals3NeedsYouActions(item)
+                }
             }
             item(key = "label") {
                 SectionHeader(stringResource(Res.string.bots_section), top = if (needsYou.isEmpty()) 0.dp else 10.dp) {

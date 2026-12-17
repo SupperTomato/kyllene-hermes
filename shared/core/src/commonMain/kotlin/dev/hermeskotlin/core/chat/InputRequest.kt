@@ -73,6 +73,8 @@ sealed interface InputRequest {
         /** What the gateway will accept, in its order; always holds [ApprovalChoice.Once] and [ApprovalChoice.Deny]. */
         val choices: List<ApprovalChoice>,
         override val delivery: InputRequestDelivery = InputRequestDelivery.ServerRequest,
+        /** How long the gateway waits before it denies by itself, when the prompt says (`timeout_s`). */
+        val timeoutSeconds: Long? = null,
     ) : InputRequest
 
     /** The clarify tool: one question, or a batch answered together. */
@@ -80,6 +82,8 @@ sealed interface InputRequest {
         override val id: String,
         val questions: List<ClarifyQuestion>,
         override val delivery: InputRequestDelivery = InputRequestDelivery.ServerRequest,
+        /** How long the gateway waits before it skips the question by itself, when the prompt says (`timeout_s`). */
+        val timeoutSeconds: Long? = null,
     ) : InputRequest {
         val batch: Boolean get() = questions.any { it.qid != null }
     }
@@ -133,8 +137,11 @@ sealed interface InputRequest {
                 toolName = params.string("tool_name"),
                 choices = approvalChoices(params),
                 delivery = delivery,
+                timeoutSeconds = params.long("timeout_s")?.takeIf { it > 0 },
             )
-            "clarify" -> clarifyQuestions(params).takeIf { it.isNotEmpty() }?.let { Clarify(id, it, delivery) }
+            "clarify" -> clarifyQuestions(params).takeIf { it.isNotEmpty() }?.let {
+                Clarify(id, it, delivery, timeoutSeconds = params.long("timeout_s")?.takeIf { s -> s > 0 })
+            }
             "sudo" -> Secret(id, Secret.Kind.Sudo, "Password for sudo", envVar = null, command = params.string("command"))
             "secret" -> Secret(
                 id = id,

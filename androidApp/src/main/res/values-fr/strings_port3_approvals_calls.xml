@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="approvals3_reason_language">fr</string>
+    <string name="approvals3_channel_reminder">Rappels d’approbation</string>
+    <string name="approvals3_channel_missed">Appels manqués de Hermes</string>
+    <string name="approvals3_channel_calls_tone">Appels de Hermes (sonnerie dédiée)</string>
+    <string name="approvals3_n_allow_once">Autoriser une fois</string>
+    <string name="approvals3_n_allow_session">Autoriser pour le chat</string>
+    <string name="approvals3_n_deny">Refuser</string>
+    <string name="approvals3_n_deny_note">Refuser avec note</string>
+    <string name="approvals3_n_note_label">Que faire à la place ?</string>
+    <string name="approvals3_n_note_not_sent">Refusée, mais la note n’est pas partie : ouvrez le chat.</string>
+    <string name="approvals3_n_snooze">Reporter</string>
+    <string name="approvals3_n_reminder_title">Attend toujours votre approbation</string>
+    <string name="approvals3_n_reminder_text">%1$s : refusée d’office dans deux minutes</string>
+    <string name="approvals3_n_missed_title">Appel manqué de Hermes</string>
+    <string name="approvals3_n_missed_text">%1$s : %2$s</string>
+    <string name="approvals3_n_call_back">Rappeler</string>
+    <string name="approvals3_n_decline_note">Refuser avec note</string>
+    <string name="approvals3_n_busy">Occupé pour l’instant.</string>
+    <string name="approvals3_n_outside">Je suis dehors, je ne peux pas parler.</string>
+    <string name="approvals3_n_text">Écrivons plutôt.</string>
+    <string name="approvals3_n_confirm_title">Confirmez que c’est vous</string>
+    <string name="approvals3_n_confirm_detail">Hermes exécutera cette commande sur votre ordinateur</string>
+    <string name="approvals3_tile_label">Arrêt d’urgence</string>
+    <string name="approvals3_tile_off">Touchez pour arrêter tout le travail de l’agent</string>
+    <string name="approvals3_tile_on">Activé : reprenez dans les réglages de Kyllene</string>
+</resources>

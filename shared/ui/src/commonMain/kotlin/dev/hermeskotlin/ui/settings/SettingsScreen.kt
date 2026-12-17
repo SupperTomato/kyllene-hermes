@@ -1,5 +1,8 @@
 package dev.hermeskotlin.ui.settings
 
+import dev.hermeskotlin.ui.approvals3.rememberApprovals3Danger
+import dev.hermeskotlin.ui.approvals3.Approvals3SettingsEntry
+import dev.hermeskotlin.ui.approvals3.Approvals3SettingsOverlay
 import dev.hermeskotlin.designsystem.components.Tooltip
 import dev.hermeskotlin.designsystem.components.handCursor
 
@@ -351,15 +354,17 @@ fun SettingsScreen(
     LaunchedEffect(pageOver) { if (pageOver) focus.clearFocus() }
     // The desktop lists the sections beside the page; they say here where they start.
     val anchors = remember { mutableStateMapOf<String, Int>() }
+    // Signing out and removing a gateway ask for the fingerprint or screen lock first while Confirm Allow is on (approvals3).
+    val danger = rememberApprovals3Danger()
     CompositionLocalProvider(LocalSectionAnchors provides anchors.takeIf { isDesktop }) { SettingsView(
-        settings, info, gateway.url, viewModel::update, onBack, onSignOut, onOpenGateways,
+        settings, info, gateway.url, viewModel::update, onBack, { danger(onSignOut) }, onOpenGateways,
         gatewayName = gateway.savedLabel(),
         gateway = gateway,
         primary = primary,
         onSetPrimary = onSetPrimary,
         onRenameGateway = onRenameGateway,
         onSetClientCert = onSetClientCert,
-        onRemoveGateway = onRemoveGateway,
+        onRemoveGateway = { saved -> danger { onRemoveGateway(saved) } },
         onCheckConnection = {
             checkOpen = true
             viewModel.runConnectionCheck()
@@ -424,6 +429,7 @@ fun SettingsScreen(
     if (appIconOpen) AppIconScreen(onBack = { appIconOpen = false })
     if (sidebarPagesOpen) SidebarPagesScreen(settings, viewModel::update, onBack = { sidebarPagesOpen = false })
     Notify3SettingsOverlay(settings, viewModel::update)
+    Approvals3SettingsOverlay(settings, viewModel::update, gateway, profile)
     if (languageOpen) LanguageScreen(onBack = { languageOpen = false })
     if (creditsOpen) CreditsScreen(onBack = { creditsOpen = false })
     if (vaultOpen) VaultScreen(gateway, profile, onBack = { vaultOpen = false }, onRegisterClose = onRegisterVaultClose)
@@ -854,6 +860,7 @@ internal fun SettingsView(
                     TranscriptPortSettingsRows(settings, onUpdate)
                     Transcript2SettingsRows(settings, onUpdate)
                     Chats3SettingsRows(settings, onUpdate)
+                    Approvals3SettingsEntry()
                     Divider()
                     SwitchRow(
                         title = stringResource(Res.string.settings_show_usage),

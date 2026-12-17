@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="approvals3_reason_language">zh</string>
+    <string name="approvals3_channel_reminder">审批提醒</string>
+    <string name="approvals3_channel_missed">Hermes 未接来电</string>
+    <string name="approvals3_channel_calls_tone">Hermes 来电（自定义铃声）</string>
+    <string name="approvals3_n_allow_once">允许一次</string>
+    <string name="approvals3_n_allow_session">本对话允许</string>
+    <string name="approvals3_n_deny">拒绝</string>
+    <string name="approvals3_n_deny_note">拒绝并留言</string>
+    <string name="approvals3_n_note_label">改做什么？</string>
+    <string name="approvals3_n_note_not_sent">已拒绝，但留言未发送：请打开对话。</string>
+    <string name="approvals3_n_snooze">稍后提醒</string>
+    <string name="approvals3_n_reminder_title">仍在等待你的审批</string>
+    <string name="approvals3_n_reminder_text">%1$s：两分钟后自动拒绝</string>
+    <string name="approvals3_n_missed_title">Hermes 未接来电</string>
+    <string name="approvals3_n_missed_text">%1$s：%2$s</string>
+    <string name="approvals3_n_call_back">回拨</string>
+    <string name="approvals3_n_decline_note">拒接并留言</string>
+    <string name="approvals3_n_busy">正在忙。</string>
+    <string name="approvals3_n_outside">我在外面，不方便说话。</string>
+    <string name="approvals3_n_text">我们发消息吧。</string>
+    <string name="approvals3_n_confirm_title">确认是你本人</string>
+    <string name="approvals3_n_confirm_detail">Hermes 将在你的电脑上执行此命令</string>
+    <string name="approvals3_tile_label">紧急停止</string>
+    <string name="approvals3_tile_off">点按停止所有代理工作</string>
+    <string name="approvals3_tile_on">已开启：在 Kyllene 设置中恢复</string>
+</resources>

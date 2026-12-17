@@ -37,6 +37,9 @@ class AgentCall(val reason: CallReason, waiting: Job? = null) {
 
     val isPending: Boolean get() = ended.isActive
 
+    /** What the user said with a Decline (approvals3: "Busy right now."), told to the agent with the outcome. */
+    @kotlin.concurrent.Volatile var declineNote: String? = null
+
     /** True only for the first outcome while the caller is still waiting. */
     fun end(outcome: CallOutcome): Boolean = ended.complete(outcome)
 

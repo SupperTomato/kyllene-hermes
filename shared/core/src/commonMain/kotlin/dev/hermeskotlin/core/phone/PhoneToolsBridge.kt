@@ -449,6 +449,9 @@ class PhoneToolsBridge(
             null to UNKNOWN_TOOL
         } else if (tool !in enabled(settings.settings.value)) {
             null to SWITCHED_OFF
+        } else if (emergencyStop?.invoke() == true) {
+            // The emergency stop is on (approvals3/EmergencyStop.kt): nothing runs until the user resumes.
+            null to dev.hermeskotlin.core.approvals3.EmergencyStop.REFUSAL
         } else if (gate?.allows(tool, request.profile, (connection.state.value as? ConnectionState.Connected)?.gateway?.value) == false) {
             null to dev.hermeskotlin.core.phone.access.PhoneAccessGate.NOT_FOR_AGENT
         } else if (limit <= 0) {
@@ -505,6 +508,27 @@ class PhoneToolsBridge(
     private fun markCompleted(key: RequestKey) {
         completed.addLast(key)
         while (completed.size > MAX_COMPLETED) completed.removeFirst()
+    }
+
+    /** True while the emergency stop holds phone actions (approvals3/EmergencyStop.kt): read from the app's graph. */
+    @kotlin.concurrent.Volatile var emergencyStop: (() -> Boolean)? = {
+        runCatching {
+            org.koin.mp.KoinPlatform.getKoinOrNull()?.getOrNull<dev.hermeskotlin.core.approvals3.EmergencyStop>()?.blocksPhoneActions
+        }.getOrNull() == true
+    }
+
+    /** The emergency stop: stops every phone action running now and refuses it to the agent. How many it stopped. */
+    suspend fun stopAllForEmergency(): Int {
+        val stopped = runningLock.withLock {
+            running.toList().onEach { (key, _) ->
+                running.remove(key)?.job?.cancel()
+                markCompleted(key)
+            }
+        }
+        for ((key, call) in stopped) {
+            scope.launch { answer(key.id, null, dev.hermeskotlin.core.approvals3.EmergencyStop.REFUSAL, origin = call.origin, gateway = key.gateway) }
+        }
+        return stopped.size
     }
 
     /** Stops what runs for a tool that's off now (a question on screen, say) and refuses it. */
