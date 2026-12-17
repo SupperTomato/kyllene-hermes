@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app itself and the desktop build (port3/app-desktop). -->
+<resources>
+    <string name="appdesk_crash_title">O Kyllene fechou inesperadamente</string>
+    <string name="appdesk_crash_message">Da última vez, às %1$s, ele parou com %2$s. O relatório fica neste aparelho, a menos que você o envie.</string>
+    <string name="appdesk_crash_details">Detalhes</string>
+    <string name="appdesk_crash_hide_details">Ocultar detalhes</string>
+    <string name="appdesk_crash_copy">Copiar</string>
+    <string name="appdesk_crash_copied">Copiado</string>
+    <string name="appdesk_crash_send">Enviar</string>
+    <string name="appdesk_crash_sending">Enviando…</string>
+    <string name="appdesk_crash_sent">Enviado ao seu coletor</string>
+    <string name="appdesk_crash_send_failed">Não foi possível enviar</string>
+    <string name="appdesk_crash_dismiss">Descartar</string>
+    <string name="appdesk_crash_send_note">Enviar vai só para o seu próprio coletor (Configurações › Sobre) e deixa de fora o texto das conversas, chaves, senhas e endereços: só o tipo de erro e onde no código ele ocorreu.</string>
+    <string name="appdesk_collector">Coletor de relatórios de falhas</string>
+    <string name="appdesk_collector_none">Nenhum: as falhas ficam neste aparelho</string>
+    <string name="appdesk_collector_detail">Um coletor OpenTelemetry que você mantém (OTLP via HTTP), como http://collector.lan:4318. Um relatório de falha só vai para lá quando você toca em Enviar. Deixe vazio para nenhum.</string>
+    <string name="appdesk_collector_invalid">Digite um endereço http:// ou https://</string>
+    <string name="appdesk_sync_title">Sincronizar configurações entre aparelhos</string>
+    <string name="appdesk_sync_off">Desligado. Compartilha configurações de aparência, voz e conversa com seus outros aparelhos pelo gateway. Nunca logins, senhas, certificados nem as configurações próprias deste aparelho.</string>
+    <string name="appdesk_sync_synced">Sincronizado às %1$s</string>
+    <string name="appdesk_sync_pending">Alterações aguardando sincronização</string>
+    <string name="appdesk_sync_syncing">Sincronizando…</string>
+    <string name="appdesk_sync_offline">Offline: as alterações ficam guardadas e são enviadas quando o gateway voltar</string>
+    <string name="appdesk_sync_refused">O gateway recusou o arquivo de configurações, então nada foi sobrescrito</string>
+    <string name="appdesk_sync_unsupported">Este gateway não compartilha seus arquivos, onde ficam as configurações sincronizadas</string>
+    <string name="appdesk_sync_preview_title">Sincronizar estas configurações?</string>
+    <string name="appdesk_sync_preview_message">Estas %1$d configurações ficarão no gateway em .kyllene-sync/settings.json e serão compartilhadas com seus outros aparelhos que ativarem isto. Onde o gateway já tiver um valor, ele substitui o deste aparelho. Nunca sincronizados: logins, senhas, certificados e configurações próprias deste aparelho.</string>
+    <string name="appdesk_sync_turn_on">Ativar</string>
+    <string name="appdesk_update_channel">Canal de versões</string>
+    <string name="appdesk_update_channel_detail">As pré-versões chegam antes e podem ter mais bugs.</string>
+    <string name="appdesk_channel_stable">Estável</string>
+    <string name="appdesk_channel_pre">Pré-versão</string>
+    <string name="appdesk_update_wifi">Baixar atualizações só no Wi-Fi</string>
+    <string name="appdesk_update_wifi_detail">Nos dados móveis, ou com a Economia de dados ativada, a atualização espera o Wi-Fi.</string>
+    <string name="appdesk_whats_new">Novidades depois de uma atualização</string>
+    <string name="appdesk_whats_new_detail">Uma vez, depois de uma atualização: as notas de versão desde a última que você abriu.</string>
+    <string name="appdesk_whats_new_title">Novidades da %1$s</string>
+    <string name="appdesk_whats_new_close">Entendi</string>
+    <string name="appdesk_update_waiting_wifi">Aguardando Wi-Fi para baixar</string>
+    <string name="appdesk_update_downloading">Baixando… %1$s</string>
+    <string name="appdesk_update_verifying">Verificando o download…</string>
+    <string name="appdesk_update_mismatch">O download não correspondeu ao checksum publicado, então não foi instalado.</string>
+    <string name="appdesk_update_permission">Permita que o Kyllene instale apps e toque em Instalar de novo.</string>
+    <string name="appdesk_update_ready">Verificado. O instalador do Android continua daqui.</string>
+    <string name="appdesk_update_failed">O download falhou. Toque em Instalar para tentar de novo.</string>
+    <string name="appdesk_dock_badge">Contador no ícone</string>
+    <string name="appdesk_dock_badge_detail">O ícone na dock ou na barra de tarefas mostra quantas conversas esperam sua resposta.</string>
+    <string name="appdesk_primary">Colar com o botão do meio</string>
+    <string name="appdesk_primary_detail">O texto selecionado pode ser colado em outros apps com o botão do meio, e um clique do meio num campo de texto aqui cola o que estiver selecionado em outro lugar. Senhas nunca são copiadas.</string>
+    <string name="appdesk_secret_copy_title">Copiar um segredo?</string>
+    <string name="appdesk_secret_copy_message">Outros apps podem ler a área de transferência, e ela pode chegar aos seus outros aparelhos. Ela é marcada como sensível, então o Android a deixa fora da prévia e das sugestões do teclado.</string>
+    <string name="appdesk_secret_copy_confirm">Copiar mesmo assim</string>
+</resources>

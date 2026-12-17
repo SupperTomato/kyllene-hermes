@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app itself and the desktop build (port3/app-desktop). -->
+<resources>
+    <string name="appdesk_crash_title">Kyllene closed unexpectedly</string>
+    <string name="appdesk_crash_message">Last time, at %1$s, it stopped with %2$s. The report stays on this device unless you send it.</string>
+    <string name="appdesk_crash_details">Details</string>
+    <string name="appdesk_crash_hide_details">Hide details</string>
+    <string name="appdesk_crash_copy">Copy</string>
+    <string name="appdesk_crash_copied">Copied</string>
+    <string name="appdesk_crash_send">Send</string>
+    <string name="appdesk_crash_sending">Sending…</string>
+    <string name="appdesk_crash_sent">Sent to your collector</string>
+    <string name="appdesk_crash_send_failed">Couldn’t send it</string>
+    <string name="appdesk_crash_dismiss">Dismiss</string>
+    <string name="appdesk_crash_send_note">Send goes only to your own collector, set in Settings › About, and leaves out chat text, keys, passwords and addresses: only the kind of error and where in the code it happened.</string>
+    <string name="appdesk_collector">Crash report collector</string>
+    <string name="appdesk_collector_none">None: crashes stay on this device</string>
+    <string name="appdesk_collector_detail">An OpenTelemetry collector you run (OTLP over HTTP), such as http://collector.lan:4318. A crash report goes there only when you tap Send on it. Leave it empty for none.</string>
+    <string name="appdesk_collector_invalid">Enter an http:// or https:// address</string>
+    <string name="appdesk_sync_title">Sync settings across devices</string>
+    <string name="appdesk_sync_off">Off. Shares look, voice and chat settings with your other devices through the gateway. Never sign-ins, passwords, certificates or this device’s own settings.</string>
+    <string name="appdesk_sync_synced">Synced at %1$s</string>
+    <string name="appdesk_sync_pending">Changes waiting to sync</string>
+    <string name="appdesk_sync_syncing">Syncing…</string>
+    <string name="appdesk_sync_offline">Offline: changes are kept and sent once the gateway is back</string>
+    <string name="appdesk_sync_refused">The gateway refused the settings file, so nothing was written over it</string>
+    <string name="appdesk_sync_unsupported">This gateway doesn’t share its files, where synced settings are kept</string>
+    <string name="appdesk_sync_preview_title">Sync these settings?</string>
+    <string name="appdesk_sync_preview_message">These %1$d settings will be kept on the gateway in .kyllene-sync/settings.json and shared with your other devices that turn this on. Where the gateway already has one, its value replaces this device’s. Never synced: sign-ins, passwords, certificates, and settings that belong to this device.</string>
+    <string name="appdesk_sync_turn_on">Turn on</string>
+    <string name="appdesk_update_channel">Release channel</string>
+    <string name="appdesk_update_channel_detail">Pre-releases come sooner and may have more bugs.</string>
+    <string name="appdesk_channel_stable">Stable</string>
+    <string name="appdesk_channel_pre">Pre-release</string>
+    <string name="appdesk_update_wifi">Download updates on Wi-Fi only</string>
+    <string name="appdesk_update_wifi_detail">On mobile data, or with Data Saver on, an update waits for Wi-Fi.</string>
+    <string name="appdesk_whats_new">What’s new after an update</string>
+    <string name="appdesk_whats_new_detail">Once, after an update: the release notes since the version you last opened.</string>
+    <string name="appdesk_whats_new_title">What’s new in %1$s</string>
+    <string name="appdesk_whats_new_close">Got it</string>
+    <string name="appdesk_update_waiting_wifi">Waiting for Wi-Fi to download</string>
+    <string name="appdesk_update_downloading">Downloading… %1$s</string>
+    <string name="appdesk_update_verifying">Checking the download…</string>
+    <string name="appdesk_update_mismatch">The download didn’t match its published checksum, so it wasn’t installed.</string>
+    <string name="appdesk_update_permission">Allow Kyllene to install apps, then tap Install again.</string>
+    <string name="appdesk_update_ready">Checked. Android’s installer takes it from here.</string>
+    <string name="appdesk_update_failed">The download failed. Tap Install to try again.</string>
+    <string name="appdesk_dock_badge">Count on the app icon</string>
+    <string name="appdesk_dock_badge_detail">The dock or taskbar icon shows how many chats wait for your answer.</string>
+    <string name="appdesk_primary">Middle-click paste</string>
+    <string name="appdesk_primary_detail">Selected text can be pasted in other apps with a middle click, and a middle click in a text field here pastes what’s selected elsewhere. Passwords are never copied.</string>
+    <string name="appdesk_secret_copy_title">Copy a secret?</string>
+    <string name="appdesk_secret_copy_message">Other apps can read the clipboard, and it may reach your other devices. It’s marked sensitive, so Android keeps it out of the clipboard preview and keyboard suggestions.</string>
+    <string name="appdesk_secret_copy_confirm">Copy anyway</string>
+</resources>
