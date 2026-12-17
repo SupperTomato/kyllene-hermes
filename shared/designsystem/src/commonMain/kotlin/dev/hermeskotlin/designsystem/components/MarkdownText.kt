@@ -139,7 +139,7 @@ private const val INLINE_CODE_WASH = 0.05f
 private const val INLINE_CODE_WASH_DARK = 0.08f
 
 /** The Markdown being drawn is still streaming in. */
-private val LocalStreaming = compositionLocalOf { false }
+internal val LocalStreaming = compositionLocalOf { false }
 
 /** [textStyle] laid over the reply's [body] style: what it leaves unset (color, line height, font) stays the body's. */
 internal fun compactStyle(body: TextStyle, textStyle: TextStyle?): TextStyle? = textStyle?.let(body::merge)
@@ -168,11 +168,20 @@ internal fun DefaultMarkdownTypography.withTextStyle(style: TextStyle?): Default
  * headings use weight rather than size and code keeps its monospace font.
  */
 @Composable
-fun MarkdownText(text: String, modifier: Modifier = Modifier, streaming: Boolean = false, textStyle: TextStyle? = null) {
+fun MarkdownText(
+    text: String,
+    modifier: Modifier = Modifier,
+    streaming: Boolean = false,
+    textStyle: TextStyle? = null,
+    /** Links in this colour instead of the accent: on a filled bubble, say, where the accent wouldn't show. */
+    linkTint: Color? = null,
+) {
     val rtl = remember(text) { Bidi.prefersRightToLeft(text) }
+    // The reply passes (ReplyMarkdownPasses.kt): repairs, chips and links, by the app's options.
+    val options = LocalReplyMarkdownOptions.current
     // Streaming replies are prepared off the main thread, settled ones reuse it (MarkdownPreparation.kt).
-    val prepared = rememberPreparedMarkdown(text, streaming) { source ->
-        val parsed = Bidi.isolateInlineCode(MathMarkup.prepare(source), rightToLeft = rtl)
+    val prepared = rememberPreparedMarkdown(text, streaming, variant = options) { source ->
+        val parsed = Bidi.isolateInlineCode(MathMarkup.prepare(ReplyMarkdown.prepare(source, options)), rightToLeft = rtl)
         // An Arabic sentence also needs the dates, amounts, identifiers and URLs inside it kept whole.
         if (rtl) Bidi.isolateLtrRuns(parsed) else parsed
     }
@@ -184,7 +193,7 @@ fun MarkdownText(text: String, modifier: Modifier = Modifier, streaming: Boolean
     val bodyStyle = compact ?: replyStyle
     val codeStyle = Theme[typography][code].copy(color = Theme[colors][textColor], textDirection = TextDirection.Ltr)
     val headingStyle = Theme[typography][heading].copy(color = Theme[colors][textColor], textDirection = direction)
-    val linkColor = Theme[colors][accentText]
+    val linkColor = linkTint ?: Theme[colors][accentText]
     val linkStyle = SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)
     // On a desktop a link under the pointer takes a soft tint, which also tells the right-click menu which link
     // it is on (see LinkUnderPointer).
@@ -223,12 +232,14 @@ fun MarkdownText(text: String, modifier: Modifier = Modifier, streaming: Boolean
     ).withTextStyle(compact)
     val components = remember {
         markdownComponents(
-            codeFence = { MarkdownCodeFence(it.content, it.node, block = { code, language, style -> CodeBlock(code, language, style) }) },
+            // Every fence goes through one dispatch, which other blocks can join (ReplyMarkdownViews.kt).
+            codeFence = { ReplyFenceBlock(it) },
             codeBlock = { MarkdownCodeBlock(it.content, it.node, block = { code, language, style -> CodeBlock(code, language, style) }) },
             paragraph = { HighlightedParagraph(it.content, it.node) },
             orderedList = { ListInItsDirection(it.content, it.node) { MarkdownOrderedList(it.content, it.node, depth = it.listDepth) } },
             unorderedList = { DotList(it.content, it.node, it.listDepth) },
             table = { FittedTable(it.content, it.node, it.typography.table) },
+            alert = { ReplyAlert(it) },
         )
     }
     val density = LocalDensity.current
@@ -237,12 +248,17 @@ fun MarkdownText(text: String, modifier: Modifier = Modifier, streaming: Boolean
         argb = bodyStyle.color.toArgb(),
         fallback = markdownTypography.code.toSpanStyle(),
     )
-    val annotate: AnnotatedString.Builder.(String, ASTNode) -> Boolean = remember(math) { { content, child -> appendFormula(content, child, math) } }
+    val chips = rememberReplyChipLook()
+    val annotate: AnnotatedString.Builder.(String, ASTNode) -> Boolean = remember(math, chips) {
+        { content, child -> appendFormula(content, child, math) || appendReplyChip(content, child, chips) }
+    }
     val annotator = markdownAnnotator(annotate = annotate)
     val inlineContent = remember(prepared, math, density) { DefaultMarkdownInlineContent(inlineFormulas(prepared, math, density)) }
     val parentUris = LocalUriHandler.current
     val fileLinks = LocalFileLinks.current
-    val webOnly = remember(parentUris, fileLinks) { WebLinksOnly(parentUris, fileLinks) }
+    val router = LocalReplyLinkRouter.current
+    val replyLinks = remember { ReplyLinks() }
+    val webOnly = remember(parentUris, fileLinks, router) { WebLinksOnly(parentUris, fileLinks) { uri -> replyLinks.route(uri, router) } }
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val extendedSpans = if (!desktop) markdownExtendedSpans() else markdownExtendedSpans {
@@ -276,6 +292,7 @@ fun MarkdownText(text: String, modifier: Modifier = Modifier, streaming: Boolean
             retainState = true,
             immediate = !streaming,
         )
+        ReplyLinkOverlays(replyLinks, text, web = webOnly, device = parentUris)
     }
 }
 
@@ -396,8 +413,14 @@ private object PictureTransformer : ImageTransformer {
  * `intent:`, `file:` or app scheme must not reach another app on a tap; [files] may still show it in
  * the app (a path on the gateway, opened in a preview).
  */
-private class WebLinksOnly(private val parent: UriHandler, private val files: ((String) -> Unit)?) : UriHandler {
-    override fun openUri(uri: String) {
+private class WebLinksOnly(
+    private val parent: UriHandler,
+    private val files: ((String) -> Unit)?,
+    /** The reply's own links first ([ReplyLinks.route]): what's left of [uri] to open as a link, or null when taken. */
+    private val reply: (String) -> String? = { it },
+) : UriHandler {
+    override fun openUri(link: String) {
+        val uri = reply(link) ?: return
         val scheme = uri.substringBefore(':', "").lowercase()
         if (scheme in setOf("http", "https", "mailto")) runCatching { parent.openUri(uri) } else files?.invoke(uri)
     }
@@ -484,7 +507,7 @@ private val BULLET_DOT = 5.dp
 fun highlightColor(): Color = Theme[colors][accent].copy(alpha = 0.24f)
 
 @Composable
-private fun CodeBlock(code: String, language: String?, style: TextStyle) {
+internal fun CodeBlock(code: String, language: String?, style: TextStyle) {
     val highlights = LocalTextHighlights.current
     val color = highlightColor()
     val wrap = LocalCodeWrap.current
@@ -573,7 +596,7 @@ private fun rememberSyntaxSpans(code: String, languageName: String?): List<CodeS
 
 /** Whether [text] was just copied, and the copy; the flag clears itself after a moment. */
 @Composable
-private fun rememberCopy(text: String): Pair<Boolean, () -> Unit> {
+internal fun rememberCopy(text: String): Pair<Boolean, () -> Unit> {
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     var copied by remember { mutableStateOf(false) }

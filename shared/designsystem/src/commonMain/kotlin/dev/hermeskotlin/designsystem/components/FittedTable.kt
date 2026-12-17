@@ -47,6 +47,7 @@ import org.intellij.markdown.ast.getTextInNode
 import org.intellij.markdown.flavours.gfm.GFMElementTypes.HEADER
 import org.intellij.markdown.flavours.gfm.GFMElementTypes.ROW
 import org.intellij.markdown.flavours.gfm.GFMTokenTypes.CELL
+import org.intellij.markdown.flavours.gfm.GFMTokenTypes.TABLE_SEPARATOR
 
 private val CELL_PADDING_X = 12.dp
 private val CELL_PADDING_Y = 8.dp
@@ -69,6 +70,11 @@ internal fun FittedTable(content: String, node: ASTNode, style: TextStyle) {
     val dimens = LocalMarkdownDimens.current
     val shape = RoundedCornerShape(dimens.tableCornerSize)
     val faint = LocalMarkdownColors.current.dividerColor.fainter()
+    // Copy table: the rows as Markdown (and tab-separated text on a desktop), once the table is whole.
+    val copies = remember(node, content) { tableCopies(rows, node, content) }
+    Column(Modifier.fillMaxWidth()) {
+    // Over the table's end, as a code block's Copy is: under it, it would cover a wide table's scrollbar.
+    if (!LocalStreaming.current) TableCopyRow(copies.first, copies.second)
     BoxWithConstraints(
         Modifier
             .background(LocalMarkdownColors.current.tableBackground, shape)
@@ -86,6 +92,14 @@ internal fun FittedTable(content: String, node: ASTNode, style: TextStyle) {
             Box(Modifier.matchParentSize()) { HorizontalScrollbar(sideways, Modifier.align(Alignment.BottomStart).fillMaxWidth()) }
         }
     }
+    }
+}
+
+/** The table as Markdown (its alignments kept) and as tab-separated text, from its cells as written. */
+private fun tableCopies(rows: List<List<ASTNode>>, node: ASTNode, content: String): Pair<String, String> {
+    val cells = rows.map { row -> row.map { ReplyTableText.cellSource(it.getTextInNode(content).toString()) } }
+    val separator = node.children.firstOrNull { it.type == TABLE_SEPARATOR }?.getTextInNode(content)?.toString().orEmpty()
+    return ReplyTableText.markdown(cells, ReplyTableText.alignments(separator)) to ReplyTableText.tsv(cells)
 }
 
 @Composable
