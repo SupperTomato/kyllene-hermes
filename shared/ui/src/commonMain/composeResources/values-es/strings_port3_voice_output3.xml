@@ -12,4 +12,6 @@
     <string name="vo3_voice_preview">Escuchar %1$s</string>
     <string name="vo3_voice_none">No hay voces instaladas</string>
     <string name="vo3_voice_network">%1$s (en línea)</string>
+    <string name="vo3_cushion_title">Voz en streaming sin cortes</string>
+    <string name="vo3_cushion_detail">Una respuesta que se lee mientras llega espera un momento antes de cada frase, lo que pida el ritmo medido de la voz, en lugar de cortarse.</string>
 </resources>

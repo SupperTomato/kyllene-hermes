@@ -12,4 +12,6 @@
     <string name="vo3_voice_preview">Hear %1$s</string>
     <string name="vo3_voice_none">No voices installed</string>
     <string name="vo3_voice_network">%1$s (online)</string>
+    <string name="vo3_cushion_title">Smooth streamed speech</string>
+    <string name="vo3_cushion_detail">A reply spoken as it streams in waits a moment before each sentence, as long as the voice’s measured pace needs, instead of stuttering.</string>
 </resources>

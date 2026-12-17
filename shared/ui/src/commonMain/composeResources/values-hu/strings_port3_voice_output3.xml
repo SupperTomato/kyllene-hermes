@@ -12,4 +12,6 @@
     <string name="vo3_voice_preview">%1$s meghallgatása</string>
     <string name="vo3_voice_none">Nincs telepített hang</string>
     <string name="vo3_voice_network">%1$s (online)</string>
+    <string name="vo3_cushion_title">Akadásmentes élő felolvasás</string>
+    <string name="vo3_cushion_detail">Az érkezés közben felolvasott válasz minden mondat előtt annyit vár, amennyit a hang mért tempója kíván, akadozás helyett.</string>
 </resources>

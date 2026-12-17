@@ -49,6 +49,13 @@ internal actual fun ColumnScope.VoiceOutput3PlatformRows(settings: AppSettings, 
     // Settings' screen tests and previews run without Koin: no phone voice, no rows that need one.
     val player = remember { runCatching { KoinPlatform.getKoinOrNull()?.getOrNull<SpeechPlayer>() }.getOrNull() }
     ReplyLanguageRows(settings, onUpdate, player)
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.vo3_cushion_title),
+        detail = stringResource(Res.string.vo3_cushion_detail),
+        checked = settings.voiceOutput3Phone.streamCushion,
+        onCheckedChange = { on -> onUpdate { s -> s.withVoiceOutput3Phone { it.copy(streamCushion = on) } } },
+    )
 }
 
 /** How a reply's language picks the phone's voice, and the voice for each language. */

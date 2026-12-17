@@ -12,4 +12,6 @@
     <string name="vo3_voice_preview">%1$s anhören</string>
     <string name="vo3_voice_none">Keine Stimmen installiert</string>
     <string name="vo3_voice_network">%1$s (online)</string>
+    <string name="vo3_cushion_title">Gestreamte Sprache ohne Stocken</string>
+    <string name="vo3_cushion_detail">Eine Antwort, die beim Eintreffen gesprochen wird, wartet vor jedem Satz kurz so lange, wie das gemessene Tempo der Stimme braucht, statt zu stocken.</string>
 </resources>

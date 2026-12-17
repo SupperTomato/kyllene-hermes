@@ -341,7 +341,7 @@ class AndroidSpeechPlayer(
     route: ChatAudioRoute = ChatAudioRoute(),
     /** How the phone's own voice speaks (Settings › Voice): its engine, rate and pitch. */
     tuning: () -> DeviceSpeechTuning = { DeviceSpeechTuning() },
-) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume, PhrasedDeviceSpeech, DeviceVoiceList {
+) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume, PhrasedDeviceSpeech, DeviceVoiceList, CushionedSpeechPlayer {
     /** The phone's own voice, for when the gateway can't voice a reply; it plays where the gateway's would. */
     private val deviceSpeech = AndroidDeviceSpeech(context, tuning) { speechAttributes() }
 
@@ -628,11 +628,24 @@ class AndroidSpeechPlayer(
         return true
     }
 
+    /** The text sent to the voice so far, for the next stream to cushion itself by ([cushionNextStream]). */
+    @Volatile private var nextStreamText: (() -> Int)? = null
+
+    override fun cushionNextStream(textChars: () -> Int) {
+        nextStreamText = textChars
+    }
+
     override suspend fun playPcm(sampleRate: Int, channels: Int, chunks: ReceiveChannel<ByteArray>, onSound: (Boolean) -> Unit) {
+        // Only the stream it was asked for: cues and tones after it play as they always did.
+        val cushionText = nextStreamText.also { nextStreamText = null }
         // Counted while it runs, so the silence outlasts it; silenced already, it plays nothing.
         if (!synchronized(lock) { playing++; !muted }) return synchronized(lock) { playing--; releaseMute() }
         try {
-            streamPcm(sampleRate, channels, chunks, onSound)
+            if (cushionText != null && channels in 1..2 && StreamedPcmUpsampler.trackRate(sampleRate) % sampleRate == 0) {
+                streamCushioned(sampleRate, channels, chunks, onSound, cushionText)
+            } else {
+                streamPcm(sampleRate, channels, chunks, onSound)
+            }
         } finally {
             synchronized(lock) { playing--; releaseMute() }
         }
@@ -719,6 +732,113 @@ class AndroidSpeechPlayer(
                 // goes on when let go, so the wait does too.
                 track.stop()
                 var draining = left * 1000 / sampleRate + DRAIN_SLACK_MS
+                while (draining > 0) {
+                    val step = min(draining, DRAIN_STEP_MS)
+                    delay(step)
+                    if (synchronized(lock) { muted }) break
+                    if (!synchronized(lock) { holding }) draining -= step
+                }
+            }
+        } finally {
+            withContext(NonCancellable) { sound.cancelAndJoin() }
+            onSound(false)
+            synchronized(lock) { if (this@AndroidSpeechPlayer.track === track) this@AndroidSpeechPlayer.track = null }
+            runCatching {
+                track.pause()
+                track.flush()
+            }
+            track.release()
+        }
+    }
+
+    /**
+     * A streamed reply as keryx's PcmPlayer plays one (measured on a Galaxy): converted to the 48 kHz (or 44.1 kHz)
+     * stereo music apps feed the audio server, a small standard buffer, the start threshold set to the opening cushion
+     * (Android 12+; a stream track otherwise waits for its whole buffer, and a short reply was never heard), play()
+     * before the first write, and each stretch's opening held until there's enough to play through
+     * ([StreamedSpeechCushion]), the cushion sized from the pace learned so far and the text still to be voiced.
+     */
+    private suspend fun streamCushioned(
+        sampleRate: Int,
+        channels: Int,
+        chunks: ReceiveChannel<ByteArray>,
+        onSound: (Boolean) -> Unit,
+        textChars: () -> Int,
+    ) = coroutineScope {
+        val trackRate = StreamedPcmUpsampler.trackRate(sampleRate)
+        val upsampler = StreamedPcmUpsampler(sampleRate, trackRate, channels)
+        val cushion = StreamedSpeechCushion(sampleRate * channels * 2, textChars) { android.os.SystemClock.elapsedRealtime() }
+        val minimum = AudioTrack.getMinBufferSize(trackRate, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_16BIT)
+        val track = AudioTrack.Builder()
+            .setAudioAttributes(speechAttributes())
+            .setAudioFormat(
+                AudioFormat.Builder()
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .setSampleRate(trackRate)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
+                    .build(),
+            )
+            // Small and standard, like a music player's (at least 200 ms): the pacing is the cushion's, not the buffer's.
+            .setBufferSizeInBytes(maxOf(minimum * 2, trackRate * 4 / 5))
+            .setTransferMode(AudioTrack.MODE_STREAM)
+            .build()
+        if (Build.VERSION.SDK_INT >= 31) {
+            runCatching { track.setStartThresholdInFrames(minOf(track.bufferSizeInFrames, (trackRate * StreamedSpeechCushion.PREBUFFER_MS / 1000).toInt())) }
+        }
+        // Frames handed to the track (stereo: 4 bytes a frame); the head position counts the ones already heard.
+        val written = AtomicLong()
+        fun played(): Long = track.playbackHeadPosition.toLong() and 0xFFFF_FFFFL
+        fun queuedMs(): Long = (written.get() - played()).coerceAtLeast(0) * 1000 / trackRate
+        val sound = launch(Dispatchers.Default) {
+            var on = false
+            var quietSince = 0L
+            while (true) {
+                val now = System.currentTimeMillis()
+                val pending = played() < written.get()
+                if (pending && !on) {
+                    on = true
+                    onSound(true)
+                } else if (!pending && on) {
+                    if (quietSince == 0L) quietSince = now
+                    if (now - quietSince >= QUIET_MS) {
+                        on = false
+                        onSound(false)
+                    }
+                }
+                if (pending) quietSince = 0L
+                delay(POLL_MS)
+            }
+        }
+        suspend fun write(input: ByteArray) {
+            val bytes = upsampler.convert(input)
+            var offset = 0
+            while (offset < bytes.size) {
+                ensureActive()
+                val n = track.write(bytes, offset, bytes.size - offset, AudioTrack.WRITE_NON_BLOCKING)
+                if (n < 0) error("Couldn't play the reply ($n).")
+                offset += n
+                written.addAndGet(n.toLong() / 4)
+                if (n == 0) delay(WRITE_WAIT_MS)
+            }
+        }
+        try {
+            withContext(Dispatchers.IO) {
+                // play() first, then the cushion: a write into a track not yet started can park in the HAL.
+                synchronized(lock) {
+                    this@AndroidSpeechPlayer.track = track
+                    if (!holding && !muted) track.play()
+                }
+                for (chunk in chunks) {
+                    if (synchronized(lock) { muted }) break
+                    cushion.offer(chunk, queuedMs())?.let { write(it) }
+                }
+                if (synchronized(lock) { muted }) return@withContext
+                cushion.finish()?.let { write(it) }
+                cushion.learn(textChars())
+                val left = (written.get() - played()).coerceAtLeast(0)
+                sound.cancelAndJoin()
+                track.stop()
+                var draining = left * 1000 / trackRate + DRAIN_SLACK_MS
                 while (draining > 0) {
                     val step = min(draining, DRAIN_STEP_MS)
                     delay(step)

@@ -12,4 +12,6 @@
     <string name="vo3_voice_preview">试听 %1$s</string>
     <string name="vo3_voice_none">未安装语音</string>
     <string name="vo3_voice_network">%1$s（在线）</string>
+    <string name="vo3_cushion_title">流式朗读不卡顿</string>
+    <string name="vo3_cushion_detail">边生成边朗读的回复会在每句话前按测得的语速稍作缓冲，不再断断续续。</string>
 </resources>

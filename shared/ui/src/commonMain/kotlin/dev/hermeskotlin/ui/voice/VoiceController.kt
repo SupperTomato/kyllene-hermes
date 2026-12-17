@@ -20,6 +20,7 @@ import dev.hermeskotlin.core.voice.BargeIn
 import dev.hermeskotlin.core.voice.BargeInSettings
 import dev.hermeskotlin.core.voice.DeviceDictation
 import dev.hermeskotlin.core.voice.DeviceSpeech
+import dev.hermeskotlin.core.voice.CushionedSpeechPlayer
 import dev.hermeskotlin.core.voice.DeviceDictationUnavailable
 import dev.hermeskotlin.core.voice.LiveAudioOutput
 import dev.hermeskotlin.core.voice.LiveCalls
@@ -1664,6 +1665,8 @@ class VoiceController(
     private suspend fun playStreamed(format: SpeechStreamEvent.Start, audio: Channel<ByteArray>): Boolean = try {
         // The reply's own voice cuts the narration off.
         stopNarration()
+        // Held back as much as the measured pace says, so a slow voice doesn't stutter (StreamedSpeechCushion.kt).
+        if (listening.prefs.voiceOutput3Phone.streamCushion) (player as? CushionedSpeechPlayer)?.cushionNextStream { voicedSoFar.length }
         player.playPcm(format.sampleRate, format.channels, audio, ::onSound)
         true
     } catch (e: CancellationException) {
