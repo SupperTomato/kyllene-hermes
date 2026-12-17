@@ -5,6 +5,7 @@ import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.network.apiCall
 import dev.hermeskotlin.core.network.map
+import dev.hermeskotlin.core.voice.engines.SpeechEngines
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.plugins.timeout
@@ -103,11 +104,21 @@ data class LiveAnswer(
  * The gateway's voice relay, the endpoints Desktop's voice chat uses: speech-to-text and
  * text-to-speech run with the profile's configured providers (hermes_cli/web_routers/audio.py).
  */
-class AudioApi(private val client: HttpClient) {
+class AudioApi(
+    private val client: HttpClient,
+    /** The speech engines picked in Settings › Voice (a Wyoming server, a phone model); null: the gateway's only. */
+    private val engines: SpeechEngines? = null,
+) {
 
-    /** Transcribes a recording; an empty transcript means nothing was said. */
+    /**
+     * Transcribes a recording; an empty transcript means nothing was said. The engine picked in Settings writes it
+     * down where it can, the gateway otherwise.
+     */
+    suspend fun transcribe(url: GatewayUrl, audio: ByteArray, mimeType: String, profile: String?): ApiResult<String> =
+        engines?.transcribe(url, audio, mimeType)?.let { ApiResult.Success(it.trim()) } ?: transcribeOnGateway(url, audio, mimeType, profile)
+
     @OptIn(ExperimentalEncodingApi::class)
-    suspend fun transcribe(url: GatewayUrl, audio: ByteArray, mimeType: String, profile: String?): ApiResult<String> = apiCall {
+    private suspend fun transcribeOnGateway(url: GatewayUrl, audio: ByteArray, mimeType: String, profile: String?): ApiResult<String> = apiCall {
         client.post(url.resolve("api/audio/transcribe")) {
             profile?.let { parameter("profile", it) }
             contentType(ContentType.Application.Json)
@@ -117,8 +128,12 @@ class AudioApi(private val client: HttpClient) {
         }
     }.map { it.body<TranscribeResponse>().transcript.trim() }
 
+    /** Voices [text]: by the engine picked in Settings where it can, the gateway otherwise. */
+    suspend fun speak(url: GatewayUrl, text: String, profile: String?): ApiResult<SpokenAudio> =
+        engines?.speak(url, text)?.let { ApiResult.Success(it) } ?: speakOnGateway(url, text, profile)
+
     @OptIn(ExperimentalEncodingApi::class)
-    suspend fun speak(url: GatewayUrl, text: String, profile: String?): ApiResult<SpokenAudio> = apiCall {
+    private suspend fun speakOnGateway(url: GatewayUrl, text: String, profile: String?): ApiResult<SpokenAudio> = apiCall {
         client.post(url.resolve("api/audio/speak")) {
             profile?.let { parameter("profile", it) }
             contentType(ContentType.Application.Json)

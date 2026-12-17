@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Speech engines: Wyoming Whisper and Piper servers, speech models on the phone, the phone's recognizer, and the voice tests (speng_). -->
+<resources>
+    <string name="speng_input_title">Aufnahmen aufschreiben mit</string>
+    <string name="speng_source_hermes">Hermes</string>
+    <string name="speng_source_wyoming">Wyoming</string>
+    <string name="speng_source_device">Dieses Telefon</string>
+    <string name="speng_input_hermes_detail">Aufnahmen gehen an die Spracherkennung deines Hermes-Gateways.</string>
+    <string name="speng_input_wyoming_detail">Aufnahmen gehen direkt an einen selbst gehosteten Whisper-Server mit dem Wyoming-Protokoll (wie der von Home Assistant). Ist er nicht erreichbar, übernimmt Hermes.</string>
+    <string name="speng_input_device_detail">Ein auf dieses Telefon geladenes Sprachmodell schreibt Aufnahmen auf, ganz ohne Netz. Bis eines geladen ist, übernimmt Hermes.</string>
+    <string name="speng_stt_address">Whisper-Server</string>
+    <string name="speng_address_detail">Host und Port. Leer: %1$s</string>
+    <string name="speng_output_title">Antworten vorlesen mit</string>
+    <string name="speng_output_hermes_detail">Hermes liest Antworten mit seiner Sprachausgabe vor.</string>
+    <string name="speng_output_wyoming_detail">Ein selbst gehosteter Piper-Server mit dem Wyoming-Protokoll liest Antworten vor. Fällt er aus, übernimmt Hermes oder die Stimme des Telefons, und der Server wird eine Minute später erneut versucht.</string>
+    <string name="speng_tts_address">Piper-Server</string>
+    <string name="speng_tts_voice">Piper-Stimme</string>
+    <string name="speng_tts_voice_detail">Eine Stimme, die der Server hat, etwa en_US-lessac-medium. Leer: die des Servers.</string>
+    <string name="speng_models_title">Sprachmodelle auf diesem Telefon</string>
+    <string name="speng_models_detail">Nur auf deinen Wunsch geladen, in den eigenen Speicher der App, und vor der Nutzung geprüft.</string>
+    <string name="speng_model_whisper_detail">Viele Sprachen · %1$s · schnell, ungenau bei schwierigen Wörtern</string>
+    <string name="speng_model_parakeet_detail">Nur Englisch · %1$s · fast so genau wie ein Server, braucht mehr Akku</string>
+    <string name="speng_model_use">Verwenden</string>
+    <string name="speng_model_in_use">In Verwendung</string>
+    <string name="speng_model_download">Laden</string>
+    <string name="speng_model_delete">Löschen</string>
+    <string name="speng_model_stop">Stopp</string>
+    <string name="speng_model_downloading">Wird geladen… %1$s von %2$s</string>
+    <string name="speng_model_installed">Geladen · %1$s</string>
+    <string name="speng_model_failed_space">Dafür ist nicht genug Speicher frei.</string>
+    <string name="speng_model_failed_network">Der Download wurde unterbrochen. Lade erneut, um dort weiterzumachen.</string>
+    <string name="speng_model_failed_checksum">Der Download passte nicht zu seiner Prüfsumme und wurde entfernt. Lade ihn erneut.</string>
+    <string name="speng_model_failed_other">Der Download ist fehlgeschlagen.</string>
+    <string name="speng_model_unsupported_arm">Dieses Telefon kann keine Sprachmodelle ausführen: Sie brauchen einen 64-Bit-ARM-Prozessor.</string>
+    <string name="speng_model_unsupported_engine">Die Sprach-Engine ließ sich auf diesem Telefon nicht laden.</string>
+    <string name="speng_download_title">%1$s laden?</string>
+    <string name="speng_download_message">%1$s werden von Hugging Face geladen und im Speicher der App behalten, bis du sie löschst. %2$s frei.</string>
+    <string name="speng_download_metered">Du nutzt mobile Daten.</string>
+    <string name="speng_delete_title">%1$s löschen?</string>
+    <string name="speng_delete_message">Seine %1$s werden von diesem Telefon entfernt. Du kannst es später erneut laden.</string>
+</resources>

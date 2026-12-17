@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Speech engines: Wyoming Whisper and Piper servers, speech models on the phone, the phone's recognizer, and the voice tests (speng_). -->
+<resources>
+    <string name="speng_input_title">Felvételek leírása ezzel</string>
+    <string name="speng_source_hermes">Hermes</string>
+    <string name="speng_source_wyoming">Wyoming</string>
+    <string name="speng_source_device">Ez a telefon</string>
+    <string name="speng_input_hermes_detail">A felvételek a Hermes-átjáród beszédfelismerésére mennek.</string>
+    <string name="speng_input_wyoming_detail">A felvételek közvetlenül egy saját üzemeltetésű, Wyoming protokollt beszélő Whisper-szerverre mennek (mint a Home Assistanté). Ha nem érhető el, a Hermes veszi át.</string>
+    <string name="speng_input_device_detail">Egy erre a telefonra letöltött beszédmodell írja le a felvételeket, hálózat nélkül. Amíg nincs letöltve, a Hermes veszi át.</string>
+    <string name="speng_stt_address">Whisper-szerver</string>
+    <string name="speng_address_detail">Gép és port. Üresen: %1$s</string>
+    <string name="speng_output_title">Válaszok felolvasása ezzel</string>
+    <string name="speng_output_hermes_detail">A Hermes a saját beszédszintézisével olvassa fel a válaszokat.</string>
+    <string name="speng_output_wyoming_detail">Egy saját üzemeltetésű, Wyoming protokollt beszélő Piper-szerver olvassa fel a válaszokat. Ha hibázik, a Hermes vagy a telefon hangja veszi át, és a szervert egy perc múlva újra megpróbálja.</string>
+    <string name="speng_tts_address">Piper-szerver</string>
+    <string name="speng_tts_voice">Piper-hang</string>
+    <string name="speng_tts_voice_detail">Egy hang, amely megvan a szerveren, például en_US-lessac-medium. Üresen: a szerver sajátja.</string>
+    <string name="speng_models_title">Beszédmodellek ezen a telefonon</string>
+    <string name="speng_models_detail">Csak kérésedre töltődnek le, az app saját tárhelyére, és használat előtt ellenőrizve.</string>
+    <string name="speng_model_whisper_detail">Sok nyelv · %1$s · gyors, a nehéz szavakkal pontatlan</string>
+    <string name="speng_model_parakeet_detail">Csak angol · %1$s · majdnem olyan pontos, mint egy szerver, több akkut használ</string>
+    <string name="speng_model_use">Használat</string>
+    <string name="speng_model_in_use">Használatban</string>
+    <string name="speng_model_download">Letöltés</string>
+    <string name="speng_model_delete">Törlés</string>
+    <string name="speng_model_stop">Leállítás</string>
+    <string name="speng_model_downloading">Letöltés… %1$s / %2$s</string>
+    <string name="speng_model_installed">Letöltve · %1$s</string>
+    <string name="speng_model_failed_space">Nincs elég szabad tárhely hozzá.</string>
+    <string name="speng_model_failed_network">A letöltés megszakadt. Töltsd le újra, és ott folytatódik, ahol abbamaradt.</string>
+    <string name="speng_model_failed_checksum">A letöltés nem egyezett az ellenőrzőösszegével, ezért törölve lett. Töltsd le újra.</string>
+    <string name="speng_model_failed_other">A letöltés nem sikerült.</string>
+    <string name="speng_model_unsupported_arm">Ez a telefon nem tud beszédmodellt futtatni: 64 bites ARM processzor kell hozzájuk.</string>
+    <string name="speng_model_unsupported_engine">A beszédmotor nem töltődött be ezen a telefonon.</string>
+    <string name="speng_download_title">Letöltöd: %1$s?</string>
+    <string name="speng_download_message">%1$s töltődik le a Hugging Face-ről, és az app tárhelyén marad, amíg nem törlöd. %2$s szabad.</string>
+    <string name="speng_download_metered">Mobiladatot használsz.</string>
+    <string name="speng_delete_title">Törlöd: %1$s?</string>
+    <string name="speng_delete_message">A hozzá tartozó %1$s törlődik a telefonról. Később újra letöltheted.</string>
+</resources>

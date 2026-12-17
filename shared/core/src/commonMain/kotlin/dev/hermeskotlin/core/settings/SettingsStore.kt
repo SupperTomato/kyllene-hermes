@@ -440,6 +440,20 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    // Speech engines (SpeechEngineSettings.kt, SpeechEnginesSettings.kt).
+    /** Who writes down recordings: the gateway, a self-hosted Wyoming Whisper server, or a model on this phone. */
+    val speechInputSource: SpeechInputSource = SpeechInputSource.Hermes,
+    /** Who voices replies: the gateway, or a self-hosted Wyoming Piper server. */
+    val speechOutputSource: SpeechOutputSource = SpeechOutputSource.Hermes,
+    /** The Wyoming Whisper server, `host[:port]`; blank: the gateway's host on [WYOMING_STT_PORT]. */
+    val wyomingSttAddress: String = "",
+    /** The Wyoming Piper server, `host[:port]`; blank: the gateway's host on [WYOMING_TTS_PORT]. */
+    val wyomingTtsAddress: String = "",
+    /** The Piper voice to ask for by name; blank: the server's own. */
+    val wyomingTtsVoice: String = "",
+    /** Android: which downloaded speech model writes recordings down with [SpeechInputSource.OnDevice]. */
+    @PhoneOnly
+    val onDeviceSpeechModel: String = "whisper-tiny-int8",
 )
 
 /** The Pebble's prompts until they're edited. */

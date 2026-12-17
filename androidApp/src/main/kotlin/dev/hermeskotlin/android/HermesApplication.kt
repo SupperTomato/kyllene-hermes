@@ -25,6 +25,7 @@ import dev.hermeskotlin.android.wear.WearCompanion
 import dev.hermeskotlin.android.wear.WearRequests
 import dev.hermeskotlin.android.wear.wearModule
 import dev.hermeskotlin.android.wear.wearPlatformModule
+import dev.hermeskotlin.android.speech.speechEnginesPlatformModule
 import dev.hermeskotlin.core.chat.ChatHost
 import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.android.widget.HomeWidgets
@@ -79,7 +80,7 @@ class HermesApplication : Application() {
         super.onCreate()
         val koin = startKoin {
             androidContext(this@HermesApplication)
-            modules(sharedModules + notifyModule + wearModule + wearPlatformModule)
+            modules(sharedModules + notifyModule + wearModule + wearPlatformModule + speechEnginesPlatformModule)
         }.koin
         // Before anything the Pebble app hands over is read: only the picked Pebble app is heard.
         PebbleApps.choose(this, koin.get())

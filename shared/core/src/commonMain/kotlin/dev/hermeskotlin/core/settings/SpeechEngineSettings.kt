@@ -1,0 +1,18 @@
+package dev.hermeskotlin.core.settings
+
+/**
+ * Who writes down what's recorded for the gateway (dictation with Hermes, a voice chat's turns, the watch's questions):
+ * [Hermes], the gateway's own speech-to-text; [Wyoming], a self-hosted Whisper server speaking the Wyoming protocol
+ * (the one Home Assistant uses); [OnDevice], a speech model downloaded to this phone. Both of the others fall back to
+ * the gateway when they can't (the server is out of reach, no model is downloaded).
+ */
+enum class SpeechInputSource { Hermes, Wyoming, OnDevice }
+
+/** Who voices replies: [Hermes], the gateway's text-to-speech, or [Wyoming], a self-hosted Piper server. */
+enum class SpeechOutputSource { Hermes, Wyoming }
+
+/** The Wyoming speech-to-text (Whisper) port, used when an address gives none or is left blank. */
+const val WYOMING_STT_PORT = 10300
+
+/** The Wyoming text-to-speech (Piper) port, used when an address gives none or is left blank. */
+const val WYOMING_TTS_PORT = 10200
