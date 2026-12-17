@@ -221,7 +221,7 @@ class Tools3AlarmBook(
                 "state",
                 when {
                     alarm.alerting -> "alerting"
-                    alarm.snoozedUntil != null && alarm.snoozedUntil > nowMs -> "snoozed"
+                    (alarm.snoozedUntil ?: 0L) > nowMs -> "snoozed"
                     alarm.kind == KIND_TIMER -> "countdown"
                     else -> "scheduled"
                 },
