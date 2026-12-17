@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Magpie page’s Library tab, in Hungarian. -->
+<resources>
+    <string name="magpie_library_unreadable">A Magpie könyvtárát nem sikerült beolvasni.</string>
+    <string name="magpie_library_intro">Amit a Magpie könyvtára az MCP-szervereken túl ad az ágenseidnek</string>
+    <plurals name="magpie_library_items">
+        <item quantity="one">%1$d elem</item>
+        <item quantity="other">%1$d elem</item>
+    </plurals>
+    <string name="magpie_library_search">Keresés a teljes könyvtárban</string>
+    <plurals name="magpie_library_agents">
+        <item quantity="one">%1$d ágens</item>
+        <item quantity="other">%1$d ágens</item>
+    </plurals>
+    <string name="magpie_library_tile_given">Ágenseknek adva</string>
+    <string name="magpie_library_connected">%1$s csatlakozva</string>
+    <string name="magpie_library_given_none">Még nincs skill, szabály vagy parancs · %1$s fogadhatná őket</string>
+    <string name="magpie_library_tile_memory">Magpie Memory</string>
+    <string name="magpie_library_in_use">használatban</string>
+    <string name="magpie_library_tidied">rendezve %1$s</string>
+    <string name="magpie_library_sem_words">keresés szavakra</string>
+    <string name="magpie_library_sem_not_installed">jelentésmodell nincs telepítve</string>
+    <string name="magpie_library_sem_indexed">jelentés szerinti keresés (%1$d / %2$d indexelve)</string>
+    <string name="magpie_library_sem_meaning">jelentés szerinti keresés</string>
+    <string name="magpie_library_tile_plugins">Bővítmények</string>
+    <string name="magpie_library_plugin_origins">%1$d az alkalmazásokban · %2$d a könyvtárból</string>
+    <string name="magpie_library_tile_artifacts">Műtermékek</string>
+    <string name="magpie_library_artifacts_some">ágensek által készített oldalak és dokumentumok</string>
+    <string name="magpie_library_artifacts_none">még nincs</string>
+    <string name="magpie_library_matches">Találatok minden szakaszban</string>
+    <string name="magpie_library_no_match">A könyvtárban semmi sem egyezik ezzel: „%1$s”.</string>
+    <plurals name="magpie_library_found_skills">
+        <item quantity="one">A Magpie %1$d skillt talált az ágensek saját mappáiban, amelyet átvehet.</item>
+        <item quantity="other">A Magpie %1$d skillt talált az ágensek saját mappáiban, amelyeket átvehet.</item>
+    </plurals>
+    <plurals name="magpie_library_agents_can">
+        <item quantity="one">%1$d ágens fogadhatja ezeket.</item>
+        <item quantity="other">%1$d ágens fogadhatja ezeket.</item>
+    </plurals>
+    <string name="magpie_library_empty_section">Még nincs itt semmi</string>
+    <string name="magpie_library_mem_untagged">%1$s címkék nélkül</string>
+    <plurals name="magpie_library_used_times">
+        <item quantity="one">%1$d alkalommal használva</item>
+        <item quantity="other">%1$d alkalommal használva</item>
+    </plurals>
+    <string name="magpie_library_not_used">még nem használt</string>
+    <string name="magpie_library_only">csak %1$s</string>
+    <string name="magpie_library_one_agent">egy ágens</string>
+    <string name="magpie_library_one_project">egy projekt</string>
+    <string name="magpie_library_saved_by">mentette: %1$s</string>
+    <string name="magpie_library_pinned">kitűzve</string>
+    <string name="magpie_library_agent">ágens</string>
+    <string name="magpie_library_from_library">Könyvtár</string>
+    <string name="magpie_library_off">ki</string>
+    <string name="magpie_library_update">frissítés</string>
+    <string name="magpie_library_chip_instructions">utasítások</string>
+    <string name="magpie_library_chip_rule">szabály</string>
+    <string name="magpie_library_folder_missing">hiányzó mappa</string>
+    <string name="magpie_library_own_instructions">saját utasítások</string>
+    <string name="magpie_library_global_set">A globális készletet használja</string>
+    <plurals name="magpie_library_problems">
+        <item quantity="one">%1$d probléma</item>
+        <item quantity="other">%1$d probléma</item>
+    </plurals>
+    <string name="magpie_library_linked">csatolt</string>
+    <string name="magpie_library_shared_chip">megosztva</string>
+    <plurals name="magpie_library_versions">
+        <item quantity="one">%1$d verzió</item>
+        <item quantity="other">%1$d verzió</item>
+    </plurals>
+    <string name="magpie_library_imported">importált</string>
+    <string name="magpie_library_all">Mind</string>
+    <string name="magpie_library_sem_words_only">Csak szavakra keres</string>
+    <string name="magpie_library_sem_meaning_missing">Jelentés szerinti keresés: a modell nincs telepítve</string>
+    <string name="magpie_library_sem_meaning_size">Jelentés szerinti keresés (%1$d MB-os modell)</string>
+    <string name="magpie_library_sem_meaning_on">Jelentés szerinti keresés</string>
+    <string name="magpie_library_distill_off">Rendrakás kikapcsolva</string>
+    <string name="magpie_library_distill_on">Rendrakás bekapcsolva</string>
+    <string name="magpie_library_with">ezzel: %1$s</string>
+    <plurals name="magpie_library_suggestions">
+        <item quantity="one">%1$d javaslat vár</item>
+        <item quantity="other">%1$d javaslat vár</item>
+    </plurals>
+    <plurals name="magpie_library_claudemem">
+        <item quantity="one">%1$d importálható claude-mem emlék</item>
+        <item quantity="other">%1$d importálható claude-mem emlék</item>
+    </plurals>
+    <string name="magpie_library_memory_about">A Magpie Memory a Magpie saját memóriaszervere bármely ágens számára (külön az OpenVikingtől, a Hermes memóriájától); a rendrakás a háttérfolyamata, amely összevon és kivezet emlékeket.</string>
+    <string name="magpie_library_agent_files">Minden ágens saját utasításfájlja</string>
+    <string name="magpie_library_agent_files_on">%2$d közül %1$d kapja a közös utasításokat</string>
+    <string name="magpie_library_shared_on">közös be</string>
+    <string name="magpie_library_own_only">csak saját</string>
+    <string name="magpie_library_by_kind">Fajta szerint</string>
+    <string name="magpie_library_by_where">Hol van telepítve</string>
+    <string name="magpie_library_by_type">Típus szerint</string>
+    <string name="magpie_library_by_sharing">Megosztás</string>
+    <string name="magpie_library_by_agent">Kinek adva</string>
+    <string name="magpie_library_most_used">Leggyakrabban használt</string>
+    <string name="magpie_library_latest">Legújabb</string>
+    <plurals name="magpie_library_uses">
+        <item quantity="one">%1$d használat</item>
+        <item quantity="other">%1$d használat</item>
+    </plurals>
+    <string name="magpie_library_pick_hint">Válassz egy elemet az olvasáshoz. A szövege csak ekkor töltődik be, e-mail-címek és kulcsok elrejtve.</string>
+    <string name="magpie_library_chars">%1$s karakter</string>
+    <string name="magpie_library_copy">Szöveg másolása</string>
+    <string name="magpie_library_close">Előnézet bezárása</string>
+    <string name="magpie_library_open_magpie">Megnyitás a Magpie-ban</string>
+    <string name="magpie_library_given_to">Kinek adva</string>
+    <string name="magpie_library_no_text">Ennek az elemnek nincs szövege.</string>
+    <string name="magpie_library_truncated">Rövidítve: a(z) %1$s karakterből az első 50 KB látható. A többihez nyisd meg a Magpie-t.</string>
+    <string name="magpie_library_foot">A Magpie könyvtárának csak olvasható nézete. Az MCP-szerverek az Eszközök lapon vannak.</string>
+    <string name="magpie_library_foot_agents">A Magpie könyvtárának csak olvasható nézete (%1$s). Az MCP-szerverek az Eszközök lapon vannak.</string>
+    <string name="magpie_library_open_tools">Eszközök megnyitása</string>
+    <string name="magpie_library_magpie_library">Magpie-könyvtár</string>
+    <string name="magpie_library_instruction_sets">Utasításkészletek</string>
+    <string name="magpie_library_only_here">Csak itt</string>
+    <string name="magpie_library_skills">Skillek</string>
+    <string name="magpie_library_skills_what">Utasításmappák (egy SKILL.md és segédfájlok), amelyeket az ágens betölt, ha egy feladatnak kell.</string>
+    <string name="magpie_library_skills_next">Skilleket a Magpie › Library › Skills alatt adhatsz hozzá.</string>
+    <string name="magpie_library_subagents">Alágensek</string>
+    <string name="magpie_library_subagents_what">Saját prompttal, modellel és eszközökkel rendelkező segítők, akiknek az ágens feladatot adhat át.</string>
+    <string name="magpie_library_subagents_next">Adj hozzá egyet a Magpie › Library › Subagents alatt.</string>
+    <string name="magpie_library_commands">Perjeles parancsok</string>
+    <string name="magpie_library_commands_short">Parancsok</string>
+    <string name="magpie_library_commands_what">Mentett promptok, amelyeket az ágens futtat, ha beírod: /név.</string>
+    <string name="magpie_library_commands_next">Perjeles parancsot a Magpie › Library › Commands alatt adhatsz hozzá.</string>
+    <string name="magpie_library_rules">Szabályok és utasítások</string>
+    <string name="magpie_library_rules_short">Szabályok</string>
+    <string name="magpie_library_rules_what">Közös szöveg, amelyet minden kiválasztott ágens elolvas, és szabályok egyes fájlokhoz.</string>
+    <string name="magpie_library_rules_next">Utasításokat vagy szabályokat a Magpie › Library › Instructions alatt adhatsz hozzá.</string>
+    <string name="magpie_library_hooks">Hookok</string>
+    <string name="magpie_library_hooks_what">Parancsok, amelyeket az ágens adott pillanatokban futtat (munkamenet kezdetekor, eszközhívás előtt…).</string>
+    <string name="magpie_library_hooks_next">Hookokat a Magpie › Library › Hooks alatt adhatsz hozzá.</string>
+    <string name="magpie_library_projects">Projektek</string>
+    <string name="magpie_library_projects_what">Mappák saját skillekkel, szerverekkel és utasításokkal a globális készlet felett.</string>
+    <string name="magpie_library_projects_next">Projektet a Magpie › Library › Projects alatt adhatsz hozzá.</string>
+    <string name="magpie_library_plugins">Bővítmények</string>
+    <string name="magpie_library_plugins_what">Skillek, parancsok, hookok és szerverek csomagjai a könyvtárból vagy magába az ágensbe telepítve.</string>
+    <string name="magpie_library_plugins_next">Bővítményeket a Magpie › Library › Plugins alatt telepíthetsz.</string>
+    <string name="magpie_library_artifacts">Műtermékek</string>
+    <string name="magpie_library_artifacts_what">Oldalak és dokumentumok, amelyeket az ágensek a Magpie Artifacts segítségével készítettek, minden verzióval.</string>
+    <string name="magpie_library_artifacts_next">A Magpie Artifacts szervert kapott ágensek készítik őket.</string>
+    <string name="magpie_library_memory">Memória</string>
+    <string name="magpie_library_memory_what">Tények és preferenciák, amelyeket a Magpie Memory megőriz és átad az ágenseknek (külön az OpenVikingtől).</string>
+    <string name="magpie_library_memory_next">A Magpie Memory szervert kapott ágensek munka közben emlékeket mentenek.</string>
+    <string name="magpie_library_shared">Megosztott</string>
+    <string name="magpie_library_shared_what">Innen a Magpie piacra megosztott vagy onnan importált szabályok és utasítások.</string>
+    <string name="magpie_library_shared_next">Megosztás vagy importálás: Magpie › Library.</string>
+    <plurals name="magpie_library_n_skills">
+        <item quantity="one">%1$d skill</item>
+        <item quantity="other">%1$d skill</item>
+    </plurals>
+    <plurals name="magpie_library_n_subagents">
+        <item quantity="one">%1$d alágens</item>
+        <item quantity="other">%1$d alágens</item>
+    </plurals>
+    <plurals name="magpie_library_n_commands">
+        <item quantity="one">%1$d parancs</item>
+        <item quantity="other">%1$d parancs</item>
+    </plurals>
+    <plurals name="magpie_library_n_rules">
+        <item quantity="one">%1$d szabály</item>
+        <item quantity="other">%1$d szabály</item>
+    </plurals>
+    <plurals name="magpie_library_n_hooks">
+        <item quantity="one">%1$d hook</item>
+        <item quantity="other">%1$d hook</item>
+    </plurals>
+    <plurals name="magpie_library_n_projects">
+        <item quantity="one">%1$d projekt</item>
+        <item quantity="other">%1$d projekt</item>
+    </plurals>
+    <plurals name="magpie_library_n_plugins">
+        <item quantity="one">%1$d bővítmény</item>
+        <item quantity="other">%1$d bővítmény</item>
+    </plurals>
+    <plurals name="magpie_library_n_artifacts">
+        <item quantity="one">%1$d műtermék</item>
+        <item quantity="other">%1$d műtermék</item>
+    </plurals>
+    <plurals name="magpie_library_n_memories">
+        <item quantity="one">%1$d emlék</item>
+        <item quantity="other">%1$d emlék</item>
+    </plurals>
+    <plurals name="magpie_library_n_shared">
+        <item quantity="one">%1$d megosztott elem</item>
+        <item quantity="other">%1$d megosztott elem</item>
+    </plurals>
+    <plurals name="magpie_library_n_servers">
+        <item quantity="one">%1$d MCP-szerver</item>
+        <item quantity="other">%1$d MCP-szerver</item>
+    </plurals>
+    <string name="magpie_library_mem_preference">Preferencia</string>
+    <string name="magpie_library_mem_fact">Tény</string>
+    <string name="magpie_library_mem_project">Projekt</string>
+    <string name="magpie_library_mem_person">Személy</string>
+    <string name="magpie_library_mem_event">Esemény</string>
+    <string name="magpie_library_mem_note">Jegyzet</string>
+    <string name="magpie_library_mem_procedure">Útmutató</string>
+    <string name="magpie_library_mem_decision">Döntés</string>
+</resources>
