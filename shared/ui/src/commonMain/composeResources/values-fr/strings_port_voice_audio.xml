@@ -7,4 +7,6 @@
     <string name="port_voice_full_answer_in_chat">La réponse complète est dans la conversation.</string>
     <string name="port_voice_short_replies">Réponses parlées courtes</string>
     <string name="port_voice_short_replies_detail">En conversation vocale, une longue réponse est lue jusqu’au premier élément d’une liste, puis il est dit que la suite est dans la conversation. Une question finale est toujours posée.</string>
+    <string name="port_voice_device_speech">Voix du téléphone en secours</string>
+    <string name="port_voice_device_speech_detail">Quand la passerelle ne peut pas lire une réponse (synthèse vocale en panne, non configurée ou hors ligne), le téléphone la lit avec sa propre voix.</string>
 </resources>

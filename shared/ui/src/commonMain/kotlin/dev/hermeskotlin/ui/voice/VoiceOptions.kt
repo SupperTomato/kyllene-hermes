@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.voice
 
 import dev.hermeskotlin.core.settings.AppSettings
+import dev.hermeskotlin.core.voice.DeviceSpeech
 import dev.hermeskotlin.core.voice.SpeechPlayer
 import dev.hermeskotlin.core.voice.VOICE_CUE_SAMPLE_RATE
 import dev.hermeskotlin.core.voice.VoiceCue
@@ -27,12 +28,15 @@ data class VoiceOptions(
     val cues: Boolean = false,
     /** A long reply is said as its start, then that the rest is in the chat, its question kept ([shortSpokenReply]). */
     val shortReplies: Boolean = false,
+    /** What the gateway can't voice, the device's own text-to-speech says ([DeviceSpeech]), where it has one. */
+    val deviceSpeech: Boolean = false,
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
 fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions = VoiceOptions(
     cues = settings.voiceCues,
     shortReplies = settings.voiceShortReplies,
+    deviceSpeech = settings.voiceDeviceSpeech,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */

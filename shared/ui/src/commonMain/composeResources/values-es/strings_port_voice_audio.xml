@@ -7,4 +7,6 @@
     <string name="port_voice_full_answer_in_chat">La respuesta completa está en el chat.</string>
     <string name="port_voice_short_replies">Respuestas habladas breves</string>
     <string name="port_voice_short_replies_detail">En un chat de voz, de una respuesta larga se lee el principio y el primer punto de una lista, y luego que el resto está en el chat. Una pregunta final se sigue haciendo.</string>
+    <string name="port_voice_device_speech">Voz del teléfono como respaldo</string>
+    <string name="port_voice_device_speech_detail">Cuando la pasarela no puede dar voz a una respuesta (su texto a voz falla, no está configurado o no tienes conexión), el teléfono la lee con su propia voz.</string>
 </resources>

@@ -7,4 +7,6 @@
     <string name="port_voice_full_answer_in_chat">完整回答在聊天中。</string>
     <string name="port_voice_short_replies">简短语音回复</string>
     <string name="port_voice_short_replies_detail">语音聊天中，长回复只朗读开头和列表的第一项，然后提示其余内容在聊天中。结尾的问题仍会读出。</string>
+    <string name="port_voice_device_speech">以手机语音作为备用</string>
+    <string name="port_voice_device_speech_detail">当网关无法朗读回复（其语音合成故障、未设置或你处于离线状态）时，手机会用自身语音朗读。</string>
 </resources>

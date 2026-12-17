@@ -30,6 +30,13 @@ internal fun ColumnScope.VoiceAudioSettings(settings: AppSettings, onUpdate: ((A
     if (!isDesktop) {
         Divider()
         SwitchRow(
+            title = stringResource(Res.string.port_voice_device_speech),
+            detail = stringResource(Res.string.port_voice_device_speech_detail),
+            checked = settings.voiceDeviceSpeech,
+            onCheckedChange = { on -> onUpdate { it.copy(voiceDeviceSpeech = on) } },
+        )
+        Divider()
+        SwitchRow(
             title = stringResource(Res.string.port_voice_keep_screen_on),
             detail = stringResource(Res.string.port_voice_keep_screen_on_detail),
             checked = settings.voiceKeepScreenOn,

@@ -270,7 +270,12 @@ class AndroidSpeechPlayer(
     private val context: Context,
     /** Tells the recorder whether this player holds call routing for a chained chat. */
     route: ChatAudioRoute = ChatAudioRoute(),
-) : SpeechPlayer {
+) : SpeechPlayer, DeviceSpeech {
+    /** The phone's own voice, for when the gateway can't voice a reply; it plays where the gateway's would. */
+    private val deviceSpeech = AndroidDeviceSpeech(context) { speechAttributes() }
+
+    override suspend fun speakOnDevice(text: String): Boolean = deviceSpeech.speakOnDevice(text)
+
     override suspend fun playRingback() {
         val bytes = withContext(Dispatchers.IO) { context.assets.open("call_ringback.wav").use { it.readBytes() } }
         play(SpokenAudio(bytes, "audio/wav"))

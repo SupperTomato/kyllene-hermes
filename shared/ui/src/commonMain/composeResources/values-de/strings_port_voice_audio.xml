@@ -7,4 +7,6 @@
     <string name="port_voice_full_answer_in_chat">Die ganze Antwort steht im Chat.</string>
     <string name="port_voice_short_replies">Kurze gesprochene Antworten</string>
     <string name="port_voice_short_replies_detail">Im Sprachchat wird bei langen Antworten nur der Anfang und der erste Listenpunkt vorgelesen, dann der Hinweis, dass der Rest im Chat steht. Eine Frage am Ende wird trotzdem gestellt.</string>
+    <string name="port_voice_device_speech">Handystimme als Ersatz</string>
+    <string name="port_voice_device_speech_detail">Wenn das Gateway eine Antwort nicht vertonen kann (Sprachausgabe gestört, nicht eingerichtet oder du bist offline), liest das Handy sie mit seiner eigenen Stimme vor.</string>
 </resources>

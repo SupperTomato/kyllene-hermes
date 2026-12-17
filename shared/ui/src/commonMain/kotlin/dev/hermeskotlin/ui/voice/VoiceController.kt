@@ -17,6 +17,7 @@ import dev.hermeskotlin.core.voice.AudioApi
 import dev.hermeskotlin.core.voice.BargeIn
 import dev.hermeskotlin.core.voice.BargeInSettings
 import dev.hermeskotlin.core.voice.DeviceDictation
+import dev.hermeskotlin.core.voice.DeviceSpeech
 import dev.hermeskotlin.core.voice.DeviceDictationUnavailable
 import dev.hermeskotlin.core.voice.LiveAudioOutput
 import dev.hermeskotlin.core.voice.LiveCalls
@@ -1117,12 +1118,17 @@ class VoiceController(
         onError: (String) -> Unit,
     ) = coroutineScope {
         val clips = Channel<SpokenAudio>(capacity = 1)
+        // What the gateway couldn't voice, for the phone's own voice to say once the clips before it have played.
+        var onDevice: Pair<String, String>? = null
+        val device = (player as? DeviceSpeech)?.takeIf { options.deviceSpeech }
         launch {
-            for (chunk in speechChunks(text)) {
+            val chunks = speechChunks(text)
+            for ((i, chunk) in chunks.withIndex()) {
                 val clip = keptAs?.let { readAloudVoices.piece(it, chunk) } ?: when (val result = audio.speak(gateway, chunk, profile)) {
                     is ApiResult.Success -> result.value.also { made -> keptAs?.let { readAloudVoices.keep(it, chunk, made) } }
                     else -> {
-                        onError(result.errorMessage ?: getString(Res.string.voice_error_voice_reply))
+                        val why = result.errorMessage ?: getString(Res.string.voice_error_voice_reply)
+                        if (device != null) onDevice = chunks.drop(i).joinToString(" ") to why else onError(why)
                         break
                     }
                 }
@@ -1142,6 +1148,18 @@ class VoiceController(
                 playing.value = false
             }
         }
+        onDevice?.let { (rest, why) -> speakOnDevice(device, rest, why, onError) }
+    }
+
+    /** The phone's own voice says [rest], which the gateway couldn't voice ([why]); only if that fails too is it said. */
+    private suspend fun speakOnDevice(device: DeviceSpeech?, rest: String, why: String, onError: (String) -> Unit) {
+        val said = try {
+            playing.value = true
+            device?.speakOnDevice(rest) == true
+        } finally {
+            playing.value = false
+        }
+        if (!said) onError(why)
     }
 
     /**

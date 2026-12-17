@@ -7,4 +7,6 @@
     <string name="port_voice_full_answer_in_chat">A teljes válasz a csevegésben van.</string>
     <string name="port_voice_short_replies">Rövid felolvasott válaszok</string>
     <string name="port_voice_short_replies_detail">Hangcsevegésben a hosszú válasznak csak az eleje és egy lista első pontja hangzik el, majd hogy a többi a csevegésben van. A végén feltett kérdés így is elhangzik.</string>
+    <string name="port_voice_device_speech">A telefon hangja tartalékként</string>
+    <string name="port_voice_device_speech_detail">Ha az átjáró nem tudja felolvasni a választ (a felolvasója nem működik, nincs beállítva, vagy nincs kapcsolat), a telefon a saját hangján olvassa fel.</string>
 </resources>

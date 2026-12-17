@@ -7,4 +7,6 @@
     <string name="port_voice_full_answer_in_chat">A resposta completa está no chat.</string>
     <string name="port_voice_short_replies">Respostas faladas curtas</string>
     <string name="port_voice_short_replies_detail">No chat de voz, de uma resposta longa é lido o início e o primeiro item de uma lista, e depois que o resto está no chat. Uma pergunta no final ainda é feita.</string>
+    <string name="port_voice_device_speech">Voz do celular como alternativa</string>
+    <string name="port_voice_device_speech_detail">Quando o gateway não consegue dar voz a uma resposta (a conversão de texto em fala caiu, não está configurada ou você está offline), o celular a lê com a própria voz.</string>
 </resources>

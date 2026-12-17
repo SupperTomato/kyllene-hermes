@@ -278,6 +278,9 @@ data class AppSettings(
     val voiceCues: Boolean = true,
     /** A long reply is said as its start and a pointer to the chat, keeping its question, as Hermes Desktop does. */
     val voiceShortReplies: Boolean = true,
+    /** Read aloud and the voice chat fall back to the phone's own text-to-speech when the gateway can't voice a reply. */
+    @PhoneOnly
+    val voiceDeviceSpeech: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

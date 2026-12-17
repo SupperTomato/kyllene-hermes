@@ -8,4 +8,6 @@
     <string name="port_voice_full_answer_in_chat">The full answer is in the chat.</string>
     <string name="port_voice_short_replies">Short spoken replies</string>
     <string name="port_voice_short_replies_detail">In a voice chat, a long reply is read as its start and the first item of a list, then that the rest is in the chat. A question at the end is still asked.</string>
+    <string name="port_voice_device_speech">Phone’s voice as a fallback</string>
+    <string name="port_voice_device_speech_detail">When the gateway can’t voice a reply (its text-to-speech is down or not set up, or you’re offline), the phone reads it with its own voice.</string>
 </resources>
