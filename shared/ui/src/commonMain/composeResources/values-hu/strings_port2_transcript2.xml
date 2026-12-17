@@ -34,4 +34,11 @@
     <string name="port2_approval_session">Engedélyezve a csevegésre</string>
     <string name="port2_approval_always">Mindig engedélyezve</string>
     <string name="port2_approval_deny">Elutasítva</string>
+    <!-- Approval mode in the chat top bar -->
+    <string name="port2_approval_mode_button">Jóváhagyási mód: %1$s</string>
+    <string name="port2_approval_mode_manual">Kézi: mindig kérdez</string>
+    <string name="port2_approval_mode_smart">Okos: csak kockázatosnál kérdez</string>
+    <string name="port2_approval_mode_off">Ki: soha nem kérdez</string>
+    <string name="port2_settings_approval_mode_button">Jóváhagyási mód a felső sávban</string>
+    <string name="port2_settings_approval_mode_button_detail">Egy pajzs a csevegés felső sávjában mutatja, kérdez-e Hermes a kockázatos parancsok előtt, és egy koppintással vált.</string>
 </resources>

@@ -4894,6 +4894,9 @@ class ChatSession(
         runtimeId
     }
 
+    /** This chat's gateway client while connected, for the chat's own calls kept in other files (ApprovalModeControl.kt). */
+    internal fun transcript2Client(): JsonRpcClient? = connectedClient()
+
     private fun connectedClient(): JsonRpcClient? =
         (connection.state.value as? ConnectionState.Connected)?.takeIf { it.gateway == gateway }?.client
 

@@ -34,4 +34,11 @@
     <string name="port2_approval_session">Autorisé pour la discussion</string>
     <string name="port2_approval_always">Toujours autorisé</string>
     <string name="port2_approval_deny">Refusé</string>
+    <!-- Approval mode in the chat top bar -->
+    <string name="port2_approval_mode_button">Mode d’approbation : %1$s</string>
+    <string name="port2_approval_mode_manual">Manuel : demander à chaque fois</string>
+    <string name="port2_approval_mode_smart">Intelligent : demander seulement si c’est risqué</string>
+    <string name="port2_approval_mode_off">Désactivé : ne jamais demander</string>
+    <string name="port2_settings_approval_mode_button">Mode d’approbation dans la barre du haut</string>
+    <string name="port2_settings_approval_mode_button_detail">Un bouclier dans la barre du haut indique si Hermes demande avant les commandes risquées, et le change d’un geste.</string>
 </resources>

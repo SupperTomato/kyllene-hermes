@@ -34,4 +34,11 @@
     <string name="port2_approval_session">Für den Chat erlaubt</string>
     <string name="port2_approval_always">Immer erlaubt</string>
     <string name="port2_approval_deny">Abgelehnt</string>
+    <!-- Approval mode in the chat top bar -->
+    <string name="port2_approval_mode_button">Freigabemodus: %1$s</string>
+    <string name="port2_approval_mode_manual">Manuell: jedes Mal fragen</string>
+    <string name="port2_approval_mode_smart">Smart: nur bei riskanten fragen</string>
+    <string name="port2_approval_mode_off">Aus: nie fragen</string>
+    <string name="port2_settings_approval_mode_button">Freigabemodus in der oberen Leiste</string>
+    <string name="port2_settings_approval_mode_button_detail">Ein Schild in der oberen Leiste des Chats zeigt, ob Hermes vor riskanten Befehlen fragt, und schaltet das mit einem Tipp um.</string>
 </resources>

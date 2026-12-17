@@ -2194,6 +2194,7 @@ internal fun TopBar(
             if (trailing != null) {
                 trailing()
             } else {
+                ApprovalModeButton()
                 BarButton(Lucide.SquarePen, stringResource(Res.string.chat_new_chat), onClick = { onNewChat?.invoke() }, enabled = onNewChat != null, keys = "Ctrl+N")
                 // In a split screen, beside the menu: off rather than silently doing nothing when there's no room.
                 dev.hermeskotlin.ui.split.LocalSplitAction.current?.let { split ->

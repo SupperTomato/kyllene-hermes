@@ -34,4 +34,11 @@
     <string name="port2_approval_session">Permitido no chat</string>
     <string name="port2_approval_always">Sempre permitido</string>
     <string name="port2_approval_deny">Negado</string>
+    <!-- Approval mode in the chat top bar -->
+    <string name="port2_approval_mode_button">Modo de aprovação: %1$s</string>
+    <string name="port2_approval_mode_manual">Manual: perguntar sempre</string>
+    <string name="port2_approval_mode_smart">Inteligente: perguntar só nos arriscados</string>
+    <string name="port2_approval_mode_off">Desligado: nunca perguntar</string>
+    <string name="port2_settings_approval_mode_button">Modo de aprovação na barra superior</string>
+    <string name="port2_settings_approval_mode_button_detail">Um escudo na barra superior do chat mostra se o Hermes pergunta antes de comandos arriscados e muda isso com um toque.</string>
 </resources>

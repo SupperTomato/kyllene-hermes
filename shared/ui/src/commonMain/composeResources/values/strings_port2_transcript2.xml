@@ -34,4 +34,11 @@
     <string name="port2_approval_session">Allowed for chat</string>
     <string name="port2_approval_always">Always allowed</string>
     <string name="port2_approval_deny">Denied</string>
+    <!-- Approval mode in the chat top bar -->
+    <string name="port2_approval_mode_button">Approval mode: %1$s</string>
+    <string name="port2_approval_mode_manual">Manual: ask every time</string>
+    <string name="port2_approval_mode_smart">Smart: ask only for risky ones</string>
+    <string name="port2_approval_mode_off">Off: never ask</string>
+    <string name="port2_settings_approval_mode_button">Approval mode in the top bar</string>
+    <string name="port2_settings_approval_mode_button_detail">A shield in the chat’s top bar shows whether Hermes asks before risky commands, and switches it in one tap.</string>
 </resources>
