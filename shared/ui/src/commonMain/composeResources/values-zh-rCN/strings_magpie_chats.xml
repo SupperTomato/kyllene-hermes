@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Magpie page’s Chats tab, and the Through Magpie part of a chat’s usage sheet. -->
+<resources>
+    <string name="magpie_chats_period_today">今天</string>
+    <string name="magpie_chats_period_7">7 天</string>
+    <string name="magpie_chats_period_30">30 天</string>
+    <string name="magpie_chats_sort_cost">费用最高优先</string>
+    <string name="magpie_chats_sort_recent">最新优先</string>
+    <string name="magpie_chats_sort_tokens">令牌最多</string>
+    <string name="magpie_chats_sort_requests">请求最多</string>
+    <string name="magpie_chats_stat_chats">对话</string>
+    <string name="magpie_chats_stat_chats_split">%1$s 个已匹配 · %2$s 个估算</string>
+    <string name="magpie_chats_stat_chats_all">全部已匹配到请求</string>
+    <string name="magpie_chats_stat_cost">费用</string>
+    <string name="magpie_chats_stat_cost_estimated">另估约 %1$s</string>
+    <string name="magpie_chats_stat_cost_prices">按 Magpie 价格</string>
+    <string name="magpie_chats_stat_requests">请求</string>
+    <string name="magpie_chats_stat_failed">%1$s 个失败</string>
+    <string name="magpie_chats_stat_none_failed">无失败</string>
+    <string name="magpie_chats_stat_tokens">令牌</string>
+    <string name="magpie_chats_stat_tokens_detail">提示与输出</string>
+    <string name="magpie_chats_outside_explained">不属于任何对话：%1$s（%2$s）。其中 %3$s 个未携带对话会话，%4$s 个属于此 Hermes 不认识的会话。</string>
+    <string name="magpie_chats_day_title">过去 24 小时</string>
+    <string name="magpie_chats_day_hint">每个对话一行；每格 %1$d 分钟，请求越多颜色越深。</string>
+    <string name="magpie_chats_day_now">现在</string>
+    <string name="magpie_chats_day_legend_model">颜色：对话的主要模型</string>
+    <string name="magpie_chats_day_legend_failed">含失败请求的时段</string>
+    <string name="magpie_chats_day_legend_hatched">斜纹：无标记请求</string>
+    <string name="magpie_chats_day_empty">过去 24 小时内没有活跃的 Hermes 对话。</string>
+    <string name="magpie_chats_mix_cost">按模型的费用</string>
+    <string name="magpie_chats_mix_requests">按模型的请求</string>
+    <string name="magpie_chats_mix_hint">按本时段内的对话汇总</string>
+    <string name="magpie_chats_mix_empty">暂无可拆分的模型用量。</string>
+    <string name="magpie_chats_list_title">对话</string>
+    <string name="magpie_chats_span_today">过去 24 小时</string>
+    <string name="magpie_chats_span_days">过去 %1$d 天</string>
+    <string name="magpie_chats_empty_today">过去 24 小时内没有 Hermes 对话。</string>
+    <string name="magpie_chats_empty_days">过去 %1$d 天内没有 Hermes 对话。</string>
+    <string name="magpie_chats_showing">显示 %1$s / %2$s 个对话</string>
+    <string name="magpie_chats_show_more">再显示 %1$d 个</string>
+    <string name="magpie_chats_untitled">无标题对话</string>
+    <string name="magpie_chats_source_desktop">桌面端</string>
+    <string name="magpie_chats_source_terminal">终端</string>
+    <string name="magpie_chats_source_oneshot">单次</string>
+    <string name="magpie_chats_source_scheduled">定时</string>
+    <string name="magpie_chats_source_subagent">子代理</string>
+    <string name="magpie_chats_source_tool">工具</string>
+    <string name="magpie_chats_source_chat">对话</string>
+    <string name="magpie_chats_row_by_hermes">%1$s · 来自 Hermes</string>
+    <string name="magpie_chats_row_requests_failed">%1$s 次请求 · %2$s 次失败</string>
+    <string name="magpie_chats_requests_short">%1$s 次请求</string>
+    <string name="magpie_chats_est">≈ 估算</string>
+    <string name="magpie_chats_no_price">无价格</string>
+    <string name="magpie_chats_tokens_line">%1$s 新 · %2$s 缓存 · %3$s 输出</string>
+    <string name="magpie_chats_tokens_fresh">新提示</string>
+    <string name="magpie_chats_tokens_cached">缓存提示</string>
+    <string name="magpie_chats_tokens_cache_write">写入缓存</string>
+    <string name="magpie_chats_tokens_output">输出</string>
+    <string name="magpie_chats_bars_note">条形按平方根缩放，小对话也能看见。</string>
+    <string name="magpie_chats_how_title">对话如何匹配</string>
+    <string name="magpie_chats_how_text">每个 Magpie 请求都携带其对话的会话；子代理计入其所属对话。没有标记请求的对话以 Hermes 自身的计数作为估算。不属于任何对话：未标记的请求以及此 Hermes 不认识的会话。</string>
+    <string name="magpie_chats_truncated">请求日志已在行数上限处截断；更早的请求未计入。</string>
+    <string name="magpie_chats_source_magpie">此对话的 Magpie 请求之和。</string>
+    <string name="magpie_chats_source_hermes">Hermes 自己的估算：没有 Magpie 请求携带此对话。</string>
+    <string name="magpie_chats_source_price">按 Magpie 标价计算的 Hermes 令牌：没有 Magpie 请求携带此对话。</string>
+    <string name="magpie_chats_source_none">没有 Magpie 请求，也没有已知价格。</string>
+    <string name="magpie_chats_detail_started">开始于 %1$s</string>
+    <string name="magpie_chats_detail_last">最后活跃 %1$s</string>
+    <string name="magpie_chats_detail_failed">失败</string>
+    <string name="magpie_chats_detail_share">费用占比</string>
+    <string name="magpie_chats_detail_models">实际作答的模型</string>
+    <string name="magpie_chats_detail_no_activity">过去 24 小时内没有请求。</string>
+    <string name="magpie_chats_detail_activity">过去 24 小时内 %1$s</string>
+    <string name="magpie_chats_sheet_title">经由 Magpie</string>
+    <string name="magpie_chats_sheet_billed">Magpie 计费</string>
+    <string name="magpie_chats_sheet_estimated">Hermes 估算</string>
+    <string name="magpie_chats_sheet_priced">按标价</string>
+    <string name="magpie_chats_sheet_unpriced">未定价</string>
+    <string name="magpie_chats_sheet_cost_spoken">经由 Magpie 的费用：%1$s</string>
+    <string name="magpie_chats_sheet_requests">次 Magpie 请求</string>
+    <string name="magpie_chats_sheet_calls">次模型调用（Hermes）</string>
+    <string name="magpie_chats_sheet_continues">计入此对话所延续的对话。</string>
+    <string name="magpie_chats_sheet_model_hermes">Hermes 的模型</string>
+    <plurals name="magpie_chats_n_chats">
+        <item quantity="other">%1$s 个对话</item>
+    </plurals>
+    <plurals name="magpie_chats_n_requests">
+        <item quantity="other">%1$s 个请求</item>
+    </plurals>
+    <plurals name="magpie_chats_n_calls">
+        <item quantity="other">%1$s 次调用</item>
+    </plurals>
+    <plurals name="magpie_chats_n_subagents">
+        <item quantity="other">%1$d 个子代理</item>
+    </plurals>
+    <plurals name="magpie_chats_n_more_models">
+        <item quantity="other">另外 %1$d 个模型</item>
+    </plurals>
+    <plurals name="magpie_chats_n_plus_models">
+        <item quantity="other">+%1$d 个模型</item>
+    </plurals>
+    <plurals name="magpie_chats_n_quieter">
+        <item quantity="other">另有 %1$d 个较少活动的对话未显示</item>
+    </plurals>
+</resources>

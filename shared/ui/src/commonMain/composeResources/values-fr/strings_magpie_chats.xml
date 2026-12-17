@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Magpie page’s Chats tab, and the Through Magpie part of a chat’s usage sheet. -->
+<resources>
+    <string name="magpie_chats_period_today">Aujourd’hui</string>
+    <string name="magpie_chats_period_7">7 jours</string>
+    <string name="magpie_chats_period_30">30 jours</string>
+    <string name="magpie_chats_sort_cost">Les plus chers d’abord</string>
+    <string name="magpie_chats_sort_recent">Les plus récents d’abord</string>
+    <string name="magpie_chats_sort_tokens">Le plus de jetons</string>
+    <string name="magpie_chats_sort_requests">Le plus de requêtes</string>
+    <string name="magpie_chats_stat_chats">Discussions</string>
+    <string name="magpie_chats_stat_chats_split">%1$s associées · %2$s estimées</string>
+    <string name="magpie_chats_stat_chats_all">toutes associées à des requêtes</string>
+    <string name="magpie_chats_stat_cost">Coût</string>
+    <string name="magpie_chats_stat_cost_estimated">+ ≈%1$s estimé</string>
+    <string name="magpie_chats_stat_cost_prices">aux prix de Magpie</string>
+    <string name="magpie_chats_stat_requests">Requêtes</string>
+    <string name="magpie_chats_stat_failed">%1$s en échec</string>
+    <string name="magpie_chats_stat_none_failed">aucune en échec</string>
+    <string name="magpie_chats_stat_tokens">Jetons</string>
+    <string name="magpie_chats_stat_tokens_detail">prompt et sortie</string>
+    <string name="magpie_chats_outside_explained">Hors discussion : %1$s (%2$s). %3$s ne portent aucune session, %4$s appartiennent à des sessions que ce Hermes ne connaît pas.</string>
+    <string name="magpie_chats_day_title">Dernières 24 heures</string>
+    <string name="magpie_chats_day_hint">Une ligne par discussion ; chaque marque vaut %1$d minutes, plus foncée avec plus de requêtes.</string>
+    <string name="magpie_chats_day_now">maintenant</string>
+    <string name="magpie_chats_day_legend_model">Couleur : le modèle principal de la discussion</string>
+    <string name="magpie_chats_day_legend_failed">Un créneau avec une requête en échec</string>
+    <string name="magpie_chats_day_legend_hatched">Hachuré : aucune requête marquée</string>
+    <string name="magpie_chats_day_empty">Aucune discussion Hermes n’a été active ces dernières 24 heures.</string>
+    <string name="magpie_chats_mix_cost">Coût par modèle</string>
+    <string name="magpie_chats_mix_requests">Requêtes par modèle</string>
+    <string name="magpie_chats_mix_hint">Additionné sur les discussions de la période</string>
+    <string name="magpie_chats_mix_empty">Aucune utilisation de modèle à répartir pour l’instant.</string>
+    <string name="magpie_chats_list_title">Discussions</string>
+    <string name="magpie_chats_span_today">Dernières 24 heures</string>
+    <string name="magpie_chats_span_days">%1$d derniers jours</string>
+    <string name="magpie_chats_empty_today">Aucune discussion Hermes ces dernières 24 heures.</string>
+    <string name="magpie_chats_empty_days">Aucune discussion Hermes ces %1$d derniers jours.</string>
+    <string name="magpie_chats_showing">%1$s discussions sur %2$s affichées</string>
+    <string name="magpie_chats_show_more">En afficher %1$d de plus</string>
+    <string name="magpie_chats_untitled">Discussion sans titre</string>
+    <string name="magpie_chats_source_desktop">Bureau</string>
+    <string name="magpie_chats_source_terminal">Terminal</string>
+    <string name="magpie_chats_source_oneshot">Ponctuelle</string>
+    <string name="magpie_chats_source_scheduled">Planifiée</string>
+    <string name="magpie_chats_source_subagent">Sous-agent</string>
+    <string name="magpie_chats_source_tool">Outil</string>
+    <string name="magpie_chats_source_chat">Discussion</string>
+    <string name="magpie_chats_row_by_hermes">%1$s · selon Hermes</string>
+    <string name="magpie_chats_row_requests_failed">%1$s req. · %2$s en échec</string>
+    <string name="magpie_chats_requests_short">%1$s req.</string>
+    <string name="magpie_chats_est">≈ estim.</string>
+    <string name="magpie_chats_no_price">pas de prix</string>
+    <string name="magpie_chats_tokens_line">%1$s nouveaux · %2$s en cache · %3$s sortie</string>
+    <string name="magpie_chats_tokens_fresh">Nouveau prompt</string>
+    <string name="magpie_chats_tokens_cached">Prompt en cache</string>
+    <string name="magpie_chats_tokens_cache_write">Écrit en cache</string>
+    <string name="magpie_chats_tokens_output">Sortie</string>
+    <string name="magpie_chats_bars_note">Barres à l’échelle racine carrée, pour garder visibles les petites discussions.</string>
+    <string name="magpie_chats_how_title">Comment les discussions sont associées</string>
+    <string name="magpie_chats_how_text">Chaque requête Magpie porte la session de sa discussion ; les sous-agents comptent pour leur discussion. Les discussions sans requêtes marquées affichent les comptes propres de Hermes comme estimation. Hors discussion : requêtes non marquées et sessions que ce Hermes ne connaît pas.</string>
+    <string name="magpie_chats_truncated">Le journal des requêtes a été coupé à sa limite de lignes ; les plus anciennes ne sont pas comptées.</string>
+    <string name="magpie_chats_source_magpie">La somme des requêtes Magpie de cette discussion.</string>
+    <string name="magpie_chats_source_hermes">Estimation propre de Hermes : aucune requête Magpie ne porte cette discussion.</string>
+    <string name="magpie_chats_source_price">Jetons de Hermes aux prix catalogue de Magpie : aucune requête Magpie ne porte cette discussion.</string>
+    <string name="magpie_chats_source_none">Aucune requête Magpie et aucun prix connu.</string>
+    <string name="magpie_chats_detail_started">commencée %1$s</string>
+    <string name="magpie_chats_detail_last">dernière activité %1$s</string>
+    <string name="magpie_chats_detail_failed">En échec</string>
+    <string name="magpie_chats_detail_share">Part du coût</string>
+    <string name="magpie_chats_detail_models">Modèles qui ont répondu</string>
+    <string name="magpie_chats_detail_no_activity">Aucune requête ces dernières 24 heures.</string>
+    <string name="magpie_chats_detail_activity">%1$s ces dernières 24 heures</string>
+    <string name="magpie_chats_sheet_title">Via Magpie</string>
+    <string name="magpie_chats_sheet_billed">Facturé par Magpie</string>
+    <string name="magpie_chats_sheet_estimated">Estimation de Hermes</string>
+    <string name="magpie_chats_sheet_priced">Aux prix catalogue</string>
+    <string name="magpie_chats_sheet_unpriced">Sans prix</string>
+    <string name="magpie_chats_sheet_cost_spoken">Coût via Magpie : %1$s</string>
+    <string name="magpie_chats_sheet_requests">requêtes Magpie</string>
+    <string name="magpie_chats_sheet_calls">appels au modèle (Hermes)</string>
+    <string name="magpie_chats_sheet_continues">Comptée avec la discussion que celle-ci prolonge.</string>
+    <string name="magpie_chats_sheet_model_hermes">Modèle de Hermes</string>
+    <plurals name="magpie_chats_n_chats">
+        <item quantity="one">%1$s discussion</item>
+        <item quantity="other">%1$s discussions</item>
+    </plurals>
+    <plurals name="magpie_chats_n_requests">
+        <item quantity="one">%1$s requête</item>
+        <item quantity="other">%1$s requêtes</item>
+    </plurals>
+    <plurals name="magpie_chats_n_calls">
+        <item quantity="one">%1$s appel</item>
+        <item quantity="other">%1$s appels</item>
+    </plurals>
+    <plurals name="magpie_chats_n_subagents">
+        <item quantity="one">%1$d sous-agent</item>
+        <item quantity="other">%1$d sous-agents</item>
+    </plurals>
+    <plurals name="magpie_chats_n_more_models">
+        <item quantity="one">%1$d autre modèle</item>
+        <item quantity="other">%1$d autres modèles</item>
+    </plurals>
+    <plurals name="magpie_chats_n_plus_models">
+        <item quantity="one">+%1$d modèle</item>
+        <item quantity="other">+%1$d modèles</item>
+    </plurals>
+    <plurals name="magpie_chats_n_quieter">
+        <item quantity="one">%1$d discussion plus calme non affichée</item>
+        <item quantity="other">%1$d discussions plus calmes non affichées</item>
+    </plurals>
+</resources>

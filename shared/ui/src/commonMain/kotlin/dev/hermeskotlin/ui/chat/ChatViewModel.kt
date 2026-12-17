@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.chat
 
 import dev.hermeskotlin.core.chat.ReplyReaction
+import dev.hermeskotlin.core.magpie.MagpieApi
 import dev.hermeskotlin.core.voice.ReadAloudVoices
 import dev.hermeskotlin.core.voice.InMemoryReadAloudVoices
 import androidx.compose.foundation.text.input.TextFieldState
@@ -261,6 +262,8 @@ class ChatViewModel(
     nextPromptApi: NextPromptApi? = null,
     /** Keeps Read aloud going with the screen off; without it, leaving the app stops the reading. */
     readAloudKeepAlive: ReadAloudKeepAlive? = null,
+    /** The Magpie page plugin, for what the chat cost through Magpie on the usage sheet; none without it. */
+    magpie: MagpieApi? = null,
 ) : ViewModel(), ChatActions {
 
     /** Dictation, voice chat and Read aloud for the open chat. */
@@ -280,7 +283,7 @@ class ChatViewModel(
     val journey = JourneyController(journeyApi, viewModelScope)
 
     /** Tokens and cost of the open chat. */
-    val usage = UsageController(sessions, viewModelScope)
+    val usage = UsageController(sessions, viewModelScope, magpie)
 
     /** Background processes the agent started in the open chat. */
     val processes = ProcessesController(viewModelScope)
