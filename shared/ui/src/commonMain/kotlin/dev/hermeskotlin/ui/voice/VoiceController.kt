@@ -241,6 +241,8 @@ class VoiceController(
         ringback: Boolean = false,
     ) {
         if (chatJob?.isActive == true) return
+        // A voice chat is a spoken request: the chat's later turns may be read aloud (LaterRepliesAloud).
+        LaterRepliesInput.spoken(session)
         cancelDictation()
         // The voice chat has the speaker now.
         stopReading()

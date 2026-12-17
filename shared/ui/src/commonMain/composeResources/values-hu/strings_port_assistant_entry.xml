@@ -34,4 +34,6 @@
     <string name="port_ae_wake_phrases_detail">Vesszővel válaszd el őket. Előtte egy köszönés („Hey”) is mehet.</string>
     <string name="port_ae_wake_standby">Figyelés a háttérben</string>
     <string name="port_ae_wake_standby_detail">Akkor is, ha a Kyllene nem látható és a képernyő be van kapcsolva, értesítéssel; több akkumulátort használ. Ilyenkor a digitális asszisztenst hívja elő, vagy értesítésben ajánlja fel a hívást, ha nem a Kyllene a telefon asszisztense.</string>
+    <string name="port_ae_later_replies">Háttérben érkező eredmények felolvasása</string>
+    <string name="port_ae_later_replies_detail">Miután hanggal kérdezel valamit egy csevegésben, ami később magától érkezik oda (befejezett háttérmunka, egy ütemezett feladat jegyzete), egyszer felolvassa, amíg nem gépelsz valamit.</string>
 </resources>

@@ -34,4 +34,6 @@
     <string name="port_ae_wake_phrases_detail">Séparez-les par des virgules. Une salutation avant (« Hey ») convient.</string>
     <string name="port_ae_wake_standby">Écouter en arrière-plan</string>
     <string name="port_ae_wake_standby_detail">Aussi quand Kyllene n’est pas affiché et que l’écran est allumé, avec une notification ; consomme plus de batterie. Entendue là, elle appelle l’assistant numérique, ou propose l’appel dans une notification si Kyllene n’est pas l’assistant du téléphone.</string>
+    <string name="port_ae_later_replies">Lire à voix haute les résultats en arrière-plan</string>
+    <string name="port_ae_later_replies_detail">Après une question posée à voix haute dans une conversation, ce qui y arrive plus tard de soi-même (un travail en arrière-plan terminé, la note d’une tâche planifiée) est lu une fois, jusqu’à ce que vous tapiez quelque chose.</string>
 </resources>

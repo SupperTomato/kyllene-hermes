@@ -126,6 +126,13 @@ internal fun AssistantEntrySettingsRows(
     Divider()
     chat()
     WakePhraseRows(settings, onUpdate)
+    SwitchRow(
+        title = stringResource(Res.string.port_ae_later_replies),
+        detail = stringResource(Res.string.port_ae_later_replies_detail),
+        checked = settings.readLaterRepliesAloud,
+        onCheckedChange = { on -> onUpdate { it.copy(readLaterRepliesAloud = on) } },
+    )
+    Divider()
 }
 
 /** The wake phrase: on or off, its phrases, and listening in the background too. */

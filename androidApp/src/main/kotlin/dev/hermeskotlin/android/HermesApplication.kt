@@ -27,6 +27,7 @@ import dev.hermeskotlin.android.wear.wearPlatformModule
 import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.android.widget.HomeWidgets
 import dev.hermeskotlin.android.wake.PhoneWake
+import dev.hermeskotlin.android.wake.startLaterRepliesAloud
 import dev.hermeskotlin.core.phone.PhoneToolsBridge
 import dev.hermeskotlin.core.push.PushSetup
 import dev.hermeskotlin.core.settings.AppLockTimer
@@ -97,6 +98,8 @@ class HermesApplication : Application() {
         HomeWidgets(this, koin.get(), koin.get()).start()
         // The wake phrase: off unless turned on in Settings › Voice.
         PhoneWake(this, koin.get(), koin.get(), koin.get(), koin.get()).start()
+        // Read background results aloud: off unless turned on in Settings › Voice.
+        startLaterRepliesAloud(koin, koin.get())
         followLanguageSetting(koin.get(), koin.get())
         followAssistantLaunchSetting(koin.get(), koin.get())
     }

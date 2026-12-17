@@ -34,4 +34,6 @@
     <string name="port_ae_wake_phrases_detail">Separate them with commas. A greeting first (“Hey”) is fine.</string>
     <string name="port_ae_wake_standby">Listen in the background</string>
     <string name="port_ae_wake_standby_detail">Also while Kyllene is out of sight and the screen is on, with a notification; uses more battery. Heard there, it calls up the digital assistant, or offers the call in a notification when Kyllene isn’t the phone’s assistant.</string>
+    <string name="port_ae_later_replies">Read background results aloud</string>
+    <string name="port_ae_later_replies_detail">After you ask something by voice in a chat, what arrives there later on its own (finished background work, a scheduled job’s note) is read aloud once, until you type something.</string>
 </resources>

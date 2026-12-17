@@ -34,4 +34,6 @@
     <string name="port_ae_wake_phrases_detail">Separe com vírgulas. Uma saudação antes (“Hey”) tudo bem.</string>
     <string name="port_ae_wake_standby">Ouvir em segundo plano</string>
     <string name="port_ae_wake_standby_detail">Também com o Kyllene fora de vista e a tela ligada, com uma notificação; gasta mais bateria. Ouvida ali, abre o assistente digital, ou oferece a chamada numa notificação quando o Kyllene não é o assistente do telefone.</string>
+    <string name="port_ae_later_replies">Ler em voz alta os resultados em segundo plano</string>
+    <string name="port_ae_later_replies_detail">Depois que você pergunta algo por voz numa conversa, o que chegar ali depois por conta própria (trabalho em segundo plano concluído, a nota de uma tarefa agendada) é lido em voz alta uma vez, até você digitar algo.</string>
 </resources>

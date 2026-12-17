@@ -291,6 +291,12 @@ data class AppSettings(
     /** Android: the wake phrase is listened for with the app out of sight too, while the screen is on. Off by default. */
     @PhoneOnly
     val wakeStandby: Boolean = false,
+    /**
+     * Android: after a spoken request in a chat, its later turns nobody asked for here (background work finishing, a
+     * scheduled job's note) are read aloud, until text is sent. Off by default.
+     */
+    @PhoneOnly
+    val readLaterRepliesAloud: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

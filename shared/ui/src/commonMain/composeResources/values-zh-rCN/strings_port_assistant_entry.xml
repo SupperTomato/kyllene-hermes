@@ -34,4 +34,6 @@
     <string name="port_ae_wake_phrases_detail">用逗号分隔。前面加问候语（“嘿”）也可以。</string>
     <string name="port_ae_wake_standby">在后台聆听</string>
     <string name="port_ae_wake_standby_detail">Kyllene 不在前台且屏幕亮着时也会聆听，并显示一条通知；更耗电。此时听到后会唤起数字助手；若 Kyllene 不是手机的助手，则在通知中提供通话。</string>
+    <string name="port_ae_later_replies">朗读后台结果</string>
+    <string name="port_ae_later_replies_detail">在对话中用语音提问后，之后自行到达的内容（完成的后台工作、定时任务的备注）会朗读一次，直到你输入文字为止。</string>
 </resources>

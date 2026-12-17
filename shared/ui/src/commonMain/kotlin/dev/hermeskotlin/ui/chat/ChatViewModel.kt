@@ -74,6 +74,7 @@ import dev.hermeskotlin.core.voice.DeviceDictation
 import dev.hermeskotlin.core.voice.DeviceLock
 import dev.hermeskotlin.core.voice.dictationLanguageFor
 import dev.hermeskotlin.ui.voice.VoiceChats
+import dev.hermeskotlin.ui.voice.LaterRepliesInput
 import dev.hermeskotlin.ui.voice.VoiceController
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.CoroutineScope
@@ -864,6 +865,9 @@ class ChatViewModel(
         voice.startChat(chat, target.gateway.gatewayUrl, target.profile, pause.millis, ringback = ringback)
     }
 
+    /** What dictation last left in the composer, to tell a spoken request from a typed one when it's sent. */
+    private var dictated: String? = null
+
     /** Starts dictating into the composer, or finishes the dictation in progress. */
     fun toggleDictation() {
         val target = target ?: return
@@ -890,6 +894,7 @@ class ChatViewModel(
         ) { text ->
             val current = composer.text.toString()
             composer.setTextAndPlaceCursorAtEnd(withSpoken(if (current == shown) typed else current, text))
+            dictated = composer.text.toString()
         }
     }
 
@@ -1431,6 +1436,9 @@ class ChatViewModel(
         composer.clearText()
         _attachments.value = emptyList()
         _comments.value = emptyList()
+        // Sent as dictation left it: a spoken request (Read background results aloud); anything typed isn't.
+        LaterRepliesInput.sent(chat, spoken = dictated == text)
+        dictated = null
         val outgoing = if (comments.isEmpty()) text else formatReview(comments, text)
         val running = sendModeFor(state.value.running, mode, settings.settings.value?.runningSend, attachments.isNotEmpty())
         viewModelScope.launch {
@@ -1477,6 +1485,7 @@ class ChatViewModel(
     override fun sendPrompt(text: String) {
         val chat = session.value ?: return
         if (text.isBlank()) return
+        LaterRepliesInput.typed()
         val running = sendModeFor(state.value.running, null, settings.settings.value?.runningSend, withAttachments = false)
         viewModelScope.launch {
             val outcome = when (running) {
