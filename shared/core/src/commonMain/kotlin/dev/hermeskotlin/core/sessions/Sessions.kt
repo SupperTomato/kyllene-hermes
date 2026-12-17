@@ -38,6 +38,10 @@ data class SessionSummary(
      * the chat goes on under a new id and the list shows that newest one, so an older id still names this chat.
      */
     @SerialName("_lineage_ids") val lineageIds: List<String>? = null,
+    /** The session this one continues: a branch's source, or an earlier segment of its own compression lineage. */
+    @SerialName("parent_session_id") val parentSessionId: String? = null,
+    /** The first id of the chat's compression lineage, when the gateway projects the row from it. */
+    @SerialName("_lineage_root_id") val lineageRootId: String? = null,
     /** The folder the chat runs in, when it has one. */
     val cwd: String? = null,
     /**
