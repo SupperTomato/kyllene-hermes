@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_automation_link_send_title">把这条发给 Hermes？</string>
+    <string name="port2_automation_link_send_detail">一个链接用这条消息打开了新聊天。只有你点“发送”才会发出。</string>
+    <string name="port2_automation_link_send_detail_profile">一个链接以 %1$s 的身份用这条消息打开了新聊天。只有你点“发送”才会发出。</string>
+    <string name="port2_automation_link_edit">编辑</string>
+    <string name="port2_automation_link_send">发送</string>
+</resources>

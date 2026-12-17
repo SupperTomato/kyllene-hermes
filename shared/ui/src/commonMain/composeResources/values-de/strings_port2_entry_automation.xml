@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_automation_link_send_title">Das an Hermes senden?</string>
+    <string name="port2_automation_link_send_detail">Ein Link hat einen neuen Chat mit dieser Nachricht geöffnet. Sie wird nur gesendet, wenn du auf Senden tippst.</string>
+    <string name="port2_automation_link_send_detail_profile">Ein Link hat einen neuen Chat als %1$s mit dieser Nachricht geöffnet. Sie wird nur gesendet, wenn du auf Senden tippst.</string>
+    <string name="port2_automation_link_edit">Bearbeiten</string>
+    <string name="port2_automation_link_send">Senden</string>
+</resources>

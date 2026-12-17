@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_automation_link_send_title">Elküldöd ezt a Hermesnek?</string>
+    <string name="port2_automation_link_send_detail">Egy hivatkozás új csevegést nyitott ezzel az üzenettel. Csak akkor megy el, ha a Küldésre koppintasz.</string>
+    <string name="port2_automation_link_send_detail_profile">Egy hivatkozás új csevegést nyitott %1$s néven ezzel az üzenettel. Csak akkor megy el, ha a Küldésre koppintasz.</string>
+    <string name="port2_automation_link_edit">Szerkesztés</string>
+    <string name="port2_automation_link_send">Küldés</string>
+</resources>

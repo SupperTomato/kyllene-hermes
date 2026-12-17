@@ -57,6 +57,7 @@ import dev.hermeskotlin.designsystem.components.Spinner
 import dev.hermeskotlin.designsystem.components.rememberSidebarState
 import dev.hermeskotlin.core.bots.Bot
 import dev.hermeskotlin.core.chat.DraftStart
+import dev.hermeskotlin.ui.automation.NewChatLinkDialog
 import dev.hermeskotlin.ui.bots.BotEditor
 import dev.hermeskotlin.ui.bots.BotFaces
 import dev.hermeskotlin.designsystem.components.Dialog
@@ -1142,6 +1143,9 @@ private fun Home(
         onDismiss = app::dismissShare,
         unreadIds = shareUnread,
     )
+    // A hermes://new-chat link asking to send: its text is shown before it goes (automation/NewChatLinkDialog.kt).
+    val linkSend by app.linkSend.collectAsStateWithLifecycle()
+    NewChatLinkDialog(linkSend, onSend = app::sendLinkText, onEdit = app::editLinkText, onDismiss = app::dismissLinkText)
 
     val chatFiles = rememberChatFilesPanels()
     ChatMenu(

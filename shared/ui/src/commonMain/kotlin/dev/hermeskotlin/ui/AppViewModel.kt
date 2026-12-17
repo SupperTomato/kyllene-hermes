@@ -253,6 +253,40 @@ class AppViewModel(
         _sharePicker.value = null
     }
 
+    /** A `hermes://new-chat?…&send=1` link's text waiting for the user's Send: any app can open a link. */
+    private val _linkSend = MutableStateFlow<ChatLink?>(null)
+    val linkSend: StateFlow<ChatLink?> = _linkSend.asStateFlow()
+
+    /** Send: the link's new chat opens and its text goes as the first message, once. */
+    fun sendLinkText() {
+        val link = _linkSend.getAndUpdate { null } ?: return
+        newChatFromLink(link, ComposeDraft(text = link.draft?.text, start = DraftStart.Send))
+    }
+
+    /** Edit: the link's new chat opens with its text in the composer, unsent. */
+    fun editLinkText() {
+        val link = _linkSend.getAndUpdate { null } ?: return
+        newChatFromLink(link)
+    }
+
+    /** Cancel: nothing opens and nothing is sent. */
+    fun dismissLinkText() {
+        _linkSend.value = null
+    }
+
+    /**
+     * A new chat a `hermes://new-chat` link asked for: on the profile it names (beside the chats on screen, as a new
+     * chat in another profile's chat is), with [draft], and named after the link once it's made (NewChatLinkTitle.kt).
+     */
+    private fun newChatFromLink(link: ChatLink, draft: ComposeDraft? = link.draft) {
+        val gateway = signedInGateway() ?: return
+        link.title?.let { viewModelScope.nameNewChatFromLink(host, it) }
+        val profile = link.profile?.takeIf { it != currentProfile() }
+        if (profile == null) return newChat(draft, title = link.title)
+        cancelPendingCall()
+        _route.value = Route.Chat(newChatTarget(gateway, profile).copy(draft = draft, title = link.title))
+    }
+
     fun dismissCallError() { _callError.value = null }
     /** Cancels target resolution before any voice request is handed to the chat. */
     fun cancelPendingCall() {
@@ -342,7 +376,13 @@ class AppViewModel(
                             val readUpTo = stored?.let { lastLook(it, profile = bot) }
                             if (link.current()) openBotLink(bot, link.title, stored, link.draft, readUpTo)
                         }
-                        stored == null -> if (link.chooseTarget) _sharePicker.value = link.draft else newChat(link.draft)
+                        stored == null -> when {
+                            link.chooseTarget -> _sharePicker.value = link.draft
+                            // A link asking to send shows its text first (NewChatLinkDialog); nothing opens before.
+                            link.confirmSend -> _linkSend.value = link
+                            link.profile != null || link.title != null -> newChatFromLink(link)
+                            else -> newChat(link.draft)
+                        }
                         // Another profile's chat, from its notification: that chat, in its profile (not its bot chat).
                         link.profile != null && link.profile != currentProfile() -> openProfileChat(stored, link)
                         open != stored -> openSession(stored, link.title ?: getString(Res.string.app_chat_fallback_title), lastLook(stored, currentProfile()))
@@ -612,7 +652,7 @@ class AppViewModel(
      * A new chat in the picked profile; [draft] fills its composer (shared from another app, a shortcut).
      * [cwd] is the folder it runs in, when it starts in a project.
      */
-    fun newChat(draft: ComposeDraft? = null, cwd: String? = null, picked: Boolean = cwd != null) {
+    fun newChat(draft: ComposeDraft? = null, cwd: String? = null, picked: Boolean = cwd != null, title: String? = null) {
         cancelPendingCall()
         val gateway = signedInGateway() ?: return
         val profile = currentProfile()
@@ -623,12 +663,12 @@ class AppViewModel(
             // starts in the last project. Moved once open, a draft that sends itself would already be on its way.
             viewModelScope.launch {
                 val read = settings.settings.filterNotNull().first()
-                _route.value = Route.Chat(freshChat(gateway, profile, read).copy(draft = draft))
+                _route.value = Route.Chat(freshChat(gateway, profile, read).copy(draft = draft, title = title))
             }
             return
         }
         val target = if (picked) newChatTarget(gateway, profile).copy(cwd = cwd) else freshChat(gateway, profile)
-        _route.value = Route.Chat(target.copy(draft = draft))
+        _route.value = Route.Chat(target.copy(draft = draft, title = title))
     }
 
     /**
@@ -835,8 +875,9 @@ class AppViewModel(
         cancelPendingCall()
         userMoved()
         val gateway = currentGateway() ?: return
-        // A share waiting for its chat was for this account's chats.
+        // A share waiting for its chat was for this account's chats, and so was a link's text waiting for Send.
         _sharePicker.value = null
+        _linkSend.value = null
         launchTransition {
             // First, so the chats are put away even if what follows waits on an unreachable gateway and the app is
             // closed: the account's copies stay on the device for when it signs in again (OfflineCache.setAside).

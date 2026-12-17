@@ -17,6 +17,14 @@ sealed interface AppLink {
     /** `hermes://bot/<profile>`: that bot's permanent chat, the link Hermes Desktop uses for a bot. */
     data class Bot(val profile: String) : AppLink
 
+    /**
+     * `hermes://new-chat?text=…&profile=…&title=…&send=1`: a new chat with [text] in its composer, on [profile] (null:
+     * the profile on screen), named [title] once it's made. [send] asks the user before the text goes: any app, web
+     * page or NFC tag can open a link, so nothing reaches Hermes unseen. Every part is optional; with none it is
+     * [NewChat]. Read by [NewChatLinks].
+     */
+    data class NewChatWith(val text: String, val profile: String?, val title: String?, val send: Boolean) : AppLink
+
     companion object {
         const val SCHEME = "hermes"
 
@@ -31,10 +39,11 @@ sealed interface AppLink {
             val scheme = uri.substringBefore(':', "")
             if (!scheme.equals(SCHEME, ignoreCase = true) && !scheme.equals(DESKTOP_SCHEME, ignoreCase = true)) return null
             val rest = uri.substringAfter(':').removePrefix("//").substringBefore('?').substringBefore('#')
+            val query = uri.substringAfter('?', "").substringBefore('#')
             val host = rest.substringBefore('/').lowercase()
             val segments = rest.substringAfter('/', "").split('/').filter { it.isNotEmpty() }.map(::percentDecode)
             return when (host) {
-                "new-chat" -> NewChat.takeIf { segments.isEmpty() }
+                "new-chat" -> if (segments.isEmpty()) NewChatLinks.parse(query) else null
                 "new-chat-voice" -> NewChatVoice.takeIf { segments.isEmpty() }
                 "voice-chat" -> VoiceChat.takeIf { segments.isEmpty() }
                 "session" -> segments.singleOrNull()?.takeIf { it.isNotBlank() }?.let(::Session)

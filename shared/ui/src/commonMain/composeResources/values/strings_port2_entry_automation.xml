@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ways in for automations: new-chat links, Tasker, the ask bar, the text-selection menu, the headset button. -->
+<resources>
+    <string name="port2_automation_link_send_title">Send this to Hermes?</string>
+    <string name="port2_automation_link_send_detail">A link opened a new chat with this message. It’s sent only if you tap Send.</string>
+    <string name="port2_automation_link_send_detail_profile">A link opened a new chat as %1$s with this message. It’s sent only if you tap Send.</string>
+    <string name="port2_automation_link_edit">Edit</string>
+    <string name="port2_automation_link_send">Send</string>
+</resources>
