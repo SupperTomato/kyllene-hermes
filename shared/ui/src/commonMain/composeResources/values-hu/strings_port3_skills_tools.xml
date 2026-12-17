@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="st3_curator_title">Készségkurátor</string>
+    <string name="st3_curator_state_active">Be: a háttérben rendezi a készségeket</string>
+    <string name="st3_curator_state_paused">Szüneteltetve: egy készséghez sem nyúl</string>
+    <string name="st3_curator_state_off">Ki van kapcsolva a profil beállításaiban</string>
+    <string name="st3_curator_state_running">Éppen fut…</string>
+    <string name="st3_curator_last_run">utoljára %1$s ezelőtt</string>
+    <string name="st3_curator_never_run">még nem futott</string>
+    <string name="st3_curator_idle">%1$s óra tétlenséget vár</string>
+    <string name="st3_curator_pause">Kurátor szüneteltetése</string>
+    <string name="st3_curator_pause_detail">Szüneteltetve nem archivál, nem von össze és nem ír át készséget</string>
+    <string name="st3_curator_pause_ask">A kurátor nem módosít készségeket ebben a profilban, amíg nem folytatod.</string>
+    <string name="st3_curator_pause_confirm">Szüneteltetés</string>
+    <string name="st3_curator_resume">Kurátor folytatása</string>
+    <string name="st3_curator_resume_ask">A kurátor visszaáll az ütemezésére, és archiválhatja vagy rendezheti az ügynök készségeit.</string>
+    <string name="st3_curator_resume_confirm">Folytatás</string>
+    <string name="st3_curator_paused_done">Kurátor szüneteltetve</string>
+    <string name="st3_curator_resumed_done">Kurátor folytatva</string>
+    <string name="st3_curator_merge">MI-összevonás</string>
+    <string name="st3_curator_merge_detail">A hasonló készségeket a modellel össze is vonja és átírja (curator.consolidate)</string>
+    <string name="st3_curator_merge_on_ask">Minden futás a modellel össze is vonja és átírja a hasonló készségeket. A zároltakhoz nem nyúl. Ez modell-tokenekbe kerül.</string>
+    <string name="st3_curator_merge_on_confirm">Bekapcsolás</string>
+    <string name="st3_curator_merge_off_ask">A kurátor csak archiválja az elavult készségeket, összevonás és átírás nélkül.</string>
+    <string name="st3_curator_merge_off_confirm">Kikapcsolás</string>
+    <string name="st3_curator_merge_on_done">MI-összevonás be</string>
+    <string name="st3_curator_merge_off_done">MI-összevonás ki</string>
+    <string name="st3_curator_run">Futtatás most</string>
+    <string name="st3_curator_running">Fut…</string>
+    <string name="st3_curator_run_ask">A kurátor most átnézi a profil készségeit, és archiválhatja az ügynök által írt, mostanában nem használtakat. A zároltakhoz nem nyúl. Az átjárón fut; az app közben használható.</string>
+    <string name="st3_curator_run_ask_merge">A kurátor most átnézi a profil készségeit: archiválhatja az ügynök nem használt készségeit, és a modellel összevonhatja, átírhatja a hasonlókat. A zároltakhoz nem nyúl. Az átjárón fut.</string>
+    <string name="st3_curator_run_confirm">Futtatás</string>
+    <string name="st3_curator_run_done">A kurátor végzett</string>
+    <string name="st3_curator_run_failed">A kurátor hibával állt le (%1$d)</string>
+    <plurals name="st3_curator_every_days">
+        <item quantity="one">%1$d naponta</item>
+        <item quantity="other">%1$d naponta</item>
+    </plurals>
+    <plurals name="st3_curator_every_hours">
+        <item quantity="one">%1$d óránként</item>
+        <item quantity="other">%1$d óránként</item>
+    </plurals>
+    <plurals name="st3_curator_stale_after">
+        <item quantity="one">%1$d nap után elavult</item>
+        <item quantity="other">%1$d nap után elavult</item>
+    </plurals>
+    <plurals name="st3_curator_archive_after">
+        <item quantity="one">%1$d nap után archiválva</item>
+        <item quantity="other">%1$d nap után archiválva</item>
+    </plurals>
+</resources>

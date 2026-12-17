@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="st3_curator_title">Skill curator</string>
+    <string name="st3_curator_state_active">On: tidies skills in the background</string>
+    <string name="st3_curator_state_paused">Paused: leaves every skill as it is</string>
+    <string name="st3_curator_state_off">Off in this profile’s config</string>
+    <string name="st3_curator_state_running">Running a pass now…</string>
+    <string name="st3_curator_last_run">last run %1$s ago</string>
+    <string name="st3_curator_never_run">never run yet</string>
+    <string name="st3_curator_idle">waits %1$s h idle</string>
+    <string name="st3_curator_pause">Pause the curator</string>
+    <string name="st3_curator_pause_detail">While paused it won’t archive, merge or rewrite any skill</string>
+    <string name="st3_curator_pause_ask">The curator will stop changing skills in this profile until you resume it.</string>
+    <string name="st3_curator_pause_confirm">Pause</string>
+    <string name="st3_curator_resume">Resume the curator</string>
+    <string name="st3_curator_resume_ask">The curator will go back to its schedule and may archive or tidy skills the agent made.</string>
+    <string name="st3_curator_resume_confirm">Resume</string>
+    <string name="st3_curator_paused_done">Curator paused</string>
+    <string name="st3_curator_resumed_done">Curator resumed</string>
+    <string name="st3_curator_merge">AI merge pass</string>
+    <string name="st3_curator_merge_detail">Also merge and rewrite similar skills with the model (curator.consolidate)</string>
+    <string name="st3_curator_merge_on_ask">Each curator pass will also use the model to merge and rewrite similar skills. Locked skills are left alone. This costs model tokens.</string>
+    <string name="st3_curator_merge_on_confirm">Turn on</string>
+    <string name="st3_curator_merge_off_ask">The curator will only archive stale skills, without merging or rewriting any.</string>
+    <string name="st3_curator_merge_off_confirm">Turn off</string>
+    <string name="st3_curator_merge_on_done">AI merge pass on</string>
+    <string name="st3_curator_merge_off_done">AI merge pass off</string>
+    <string name="st3_curator_run">Run now</string>
+    <string name="st3_curator_running">Running…</string>
+    <string name="st3_curator_run_ask">The curator will review this profile’s skills now and may archive the agent-made ones that haven’t been used lately. Locked skills are left alone. It runs on the gateway; you can keep using the app.</string>
+    <string name="st3_curator_run_ask_merge">The curator will review this profile’s skills now: it may archive the agent-made ones that haven’t been used lately, and merge and rewrite similar ones with the model. Locked skills are left alone. It runs on the gateway; you can keep using the app.</string>
+    <string name="st3_curator_run_confirm">Run</string>
+    <string name="st3_curator_run_done">Curator pass finished</string>
+    <string name="st3_curator_run_failed">Curator pass failed (exit %1$d)</string>
+    <plurals name="st3_curator_every_days">
+        <item quantity="one">every %1$d day</item>
+        <item quantity="other">every %1$d days</item>
+    </plurals>
+    <plurals name="st3_curator_every_hours">
+        <item quantity="one">every %1$d hour</item>
+        <item quantity="other">every %1$d hours</item>
+    </plurals>
+    <plurals name="st3_curator_stale_after">
+        <item quantity="one">stale after %1$d day</item>
+        <item quantity="other">stale after %1$d days</item>
+    </plurals>
+    <plurals name="st3_curator_archive_after">
+        <item quantity="one">archived after %1$d day</item>
+        <item quantity="other">archived after %1$d days</item>
+    </plurals>
+</resources>

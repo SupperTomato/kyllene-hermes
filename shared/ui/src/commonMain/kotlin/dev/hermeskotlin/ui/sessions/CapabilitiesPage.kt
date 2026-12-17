@@ -127,6 +127,7 @@ internal fun CapabilitiesPage(
     val hub = hubViewModel.state.collectAsStateWithLifecycle().value
     var hubOpen by remember { mutableStateOf(false) }
     var uninstalling by remember { mutableStateOf<Skill?>(null) }
+    val extras = dev.hermeskotlin.ui.skilltools.rememberSkillToolsPages()
     LaunchedEffect(gateway, profile) { viewModel.bind(gateway, profile) }
     // Consume before the callback: the route changes on it, and the view model outlives the screen,
     // so a stale flag must not bounce the next mount after a fresh sign-in.
@@ -176,7 +177,9 @@ internal fun CapabilitiesPage(
         hubMessage = hub.message.takeIf { !hubOpen },
         removing = hub.running,
         onDismissHubMessage = hubViewModel::dismissMessage,
+        skillsTop = { dev.hermeskotlin.ui.skilltools.SkillUpkeepStrip(gateway, profile, extras, onSkillsChanged = viewModel::refresh) },
     )
+    dev.hermeskotlin.ui.skilltools.SkillToolsOverlays(extras, gateway, profile, onSkillsChanged = viewModel::refresh, onToolsetsChanged = viewModel::refresh)
     UninstallSheet(uninstalling, profileLabel ?: profile) { confirmed ->
         uninstalling?.let { if (confirmed) hubViewModel.uninstall(it.name) }
         uninstalling = null
@@ -249,6 +252,8 @@ internal fun CapabilitiesView(
     removing: Set<String> = emptySet(),
     /** The hub page is drawn over this one: hide the list (kept, so it keeps its scroll) and keep screen readers off it. */
     hubOpen: Boolean = false,
+    /** Drawn above the skills list (the curator, Teach a skill, Bundles). */
+    skillsTop: (@Composable () -> Unit)? = null,
 ) {
     Column(Modifier.fillMaxSize().then(if (hubOpen) Modifier.alpha(0f).clearAndSetSemantics { } else Modifier)) {
         SubpageHeader(title, onBack = onBack, subtitle = note ?: stringResource(Res.string.sessions_capabilities_detail))
@@ -270,7 +275,7 @@ internal fun CapabilitiesView(
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (state.tab) {
-                CapabilityTab.Skills -> SkillsTab(state, skillQuery, actions, removing)
+                CapabilityTab.Skills -> SkillsTab(state, skillQuery, actions, removing, skillsTop)
                 CapabilityTab.Tools -> TabList(state.toolsets, empty = stringResource(Res.string.sessions_no_toolsets), onRetry = actions::refresh) { toolsets ->
                     item(key = "note") { Hint(stringResource(Res.string.sessions_toolsets_hint)) }
                     item(key = "toolsets") {
@@ -303,7 +308,7 @@ internal fun CapabilitiesView(
 }
 
 @Composable
-private fun SkillsTab(state: CapabilitiesUiState, skillQuery: TextFieldState, actions: CapabilitiesActions, removing: Set<String>) {
+private fun SkillsTab(state: CapabilitiesUiState, skillQuery: TextFieldState, actions: CapabilitiesActions, removing: Set<String>, top: (@Composable () -> Unit)? = null) {
     val query = skillQuery.text.toString().trim()
     val all = state.skills.items
     val groups = remember(all, query) { skillGroups(all.orEmpty(), query) }
@@ -318,6 +323,7 @@ private fun SkillsTab(state: CapabilitiesUiState, skillQuery: TextFieldState, ac
                 modifier = Modifier.padding(bottom = 8.dp),
             )
         }
+        top?.let { content -> item(key = "skills-top") { content() } }
         item(key = "hub") {
             Button(stringResource(Res.string.sessions_browse_hub), onClick = actions::openHub, variant = ButtonVariant.Secondary, size = ButtonSize.Small, modifier = Modifier.padding(start = 2.dp, bottom = 8.dp))
         }

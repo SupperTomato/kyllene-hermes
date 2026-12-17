@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="st3_curator_title">Skill-Kurator</string>
+    <string name="st3_curator_state_active">An: räumt Skills im Hintergrund auf</string>
+    <string name="st3_curator_state_paused">Pausiert: lässt alle Skills unverändert</string>
+    <string name="st3_curator_state_off">In der Konfiguration dieses Profils aus</string>
+    <string name="st3_curator_state_running">Läuft gerade…</string>
+    <string name="st3_curator_last_run">zuletzt vor %1$s</string>
+    <string name="st3_curator_never_run">noch nie gelaufen</string>
+    <string name="st3_curator_idle">wartet %1$s h Leerlauf</string>
+    <string name="st3_curator_pause">Kurator pausieren</string>
+    <string name="st3_curator_pause_detail">Pausiert archiviert, verschmilzt und ändert er keine Skills</string>
+    <string name="st3_curator_pause_ask">Der Kurator ändert in diesem Profil keine Skills mehr, bis du ihn fortsetzt.</string>
+    <string name="st3_curator_pause_confirm">Pausieren</string>
+    <string name="st3_curator_resume">Kurator fortsetzen</string>
+    <string name="st3_curator_resume_ask">Der Kurator läuft wieder nach Plan und kann vom Agenten erstellte Skills archivieren oder aufräumen.</string>
+    <string name="st3_curator_resume_confirm">Fortsetzen</string>
+    <string name="st3_curator_paused_done">Kurator pausiert</string>
+    <string name="st3_curator_resumed_done">Kurator fortgesetzt</string>
+    <string name="st3_curator_merge">KI-Zusammenführung</string>
+    <string name="st3_curator_merge_detail">Ähnliche Skills zusätzlich mit dem Modell zusammenführen und umschreiben (curator.consolidate)</string>
+    <string name="st3_curator_merge_on_ask">Jeder Durchlauf führt dann mit dem Modell ähnliche Skills zusammen und schreibt sie um. Gesperrte Skills bleiben unberührt. Das kostet Modell-Tokens.</string>
+    <string name="st3_curator_merge_on_confirm">Einschalten</string>
+    <string name="st3_curator_merge_off_ask">Der Kurator archiviert dann nur veraltete Skills, ohne zusammenzuführen oder umzuschreiben.</string>
+    <string name="st3_curator_merge_off_confirm">Ausschalten</string>
+    <string name="st3_curator_merge_on_done">KI-Zusammenführung an</string>
+    <string name="st3_curator_merge_off_done">KI-Zusammenführung aus</string>
+    <string name="st3_curator_run">Jetzt ausführen</string>
+    <string name="st3_curator_running">Läuft…</string>
+    <string name="st3_curator_run_ask">Der Kurator prüft jetzt die Skills dieses Profils und kann lange ungenutzte, vom Agenten erstellte Skills archivieren. Gesperrte bleiben unberührt. Er läuft auf dem Gateway; du kannst die App weiter nutzen.</string>
+    <string name="st3_curator_run_ask_merge">Der Kurator prüft jetzt die Skills dieses Profils: Er kann ungenutzte, vom Agenten erstellte Skills archivieren und ähnliche mit dem Modell zusammenführen und umschreiben. Gesperrte bleiben unberührt. Er läuft auf dem Gateway.</string>
+    <string name="st3_curator_run_confirm">Ausführen</string>
+    <string name="st3_curator_run_done">Kurator-Durchlauf fertig</string>
+    <string name="st3_curator_run_failed">Kurator-Durchlauf fehlgeschlagen (Code %1$d)</string>
+    <plurals name="st3_curator_every_days">
+        <item quantity="one">alle %1$d Tag</item>
+        <item quantity="other">alle %1$d Tage</item>
+    </plurals>
+    <plurals name="st3_curator_every_hours">
+        <item quantity="one">jede %1$d Stunde</item>
+        <item quantity="other">alle %1$d Stunden</item>
+    </plurals>
+    <plurals name="st3_curator_stale_after">
+        <item quantity="one">veraltet nach %1$d Tag</item>
+        <item quantity="other">veraltet nach %1$d Tagen</item>
+    </plurals>
+    <plurals name="st3_curator_archive_after">
+        <item quantity="one">archiviert nach %1$d Tag</item>
+        <item quantity="other">archiviert nach %1$d Tagen</item>
+    </plurals>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="st3_curator_title">技能整理器</string>
+    <string name="st3_curator_state_active">已开启：在后台整理技能</string>
+    <string name="st3_curator_state_paused">已暂停：不改动任何技能</string>
+    <string name="st3_curator_state_off">已在此配置的设置中关闭</string>
+    <string name="st3_curator_state_running">正在整理…</string>
+    <string name="st3_curator_last_run">上次运行于 %1$s 前</string>
+    <string name="st3_curator_never_run">尚未运行</string>
+    <string name="st3_curator_idle">空闲 %1$s 小时后运行</string>
+    <string name="st3_curator_pause">暂停整理器</string>
+    <string name="st3_curator_pause_detail">暂停期间不会归档、合并或改写任何技能</string>
+    <string name="st3_curator_pause_ask">在你恢复之前，整理器将不再改动此配置中的技能。</string>
+    <string name="st3_curator_pause_confirm">暂停</string>
+    <string name="st3_curator_resume">恢复整理器</string>
+    <string name="st3_curator_resume_ask">整理器将恢复计划运行，可能会归档或整理智能体创建的技能。</string>
+    <string name="st3_curator_resume_confirm">恢复</string>
+    <string name="st3_curator_paused_done">整理器已暂停</string>
+    <string name="st3_curator_resumed_done">整理器已恢复</string>
+    <string name="st3_curator_merge">AI 合并</string>
+    <string name="st3_curator_merge_detail">同时用模型合并并改写相似技能（curator.consolidate）</string>
+    <string name="st3_curator_merge_on_ask">每次整理还会用模型合并并改写相似技能。已锁定的技能不受影响。这会消耗模型令牌。</string>
+    <string name="st3_curator_merge_on_confirm">开启</string>
+    <string name="st3_curator_merge_off_ask">整理器将只归档过时技能，不再合并或改写。</string>
+    <string name="st3_curator_merge_off_confirm">关闭</string>
+    <string name="st3_curator_merge_on_done">AI 合并已开启</string>
+    <string name="st3_curator_merge_off_done">AI 合并已关闭</string>
+    <string name="st3_curator_run">立即运行</string>
+    <string name="st3_curator_running">运行中…</string>
+    <string name="st3_curator_run_ask">整理器将立即检查此配置的技能，可能归档近期未使用的、由智能体创建的技能。已锁定的技能不受影响。它在网关上运行，你可以继续使用应用。</string>
+    <string name="st3_curator_run_ask_merge">整理器将立即检查此配置的技能：可能归档未使用的智能体技能，并用模型合并、改写相似技能。已锁定的技能不受影响。它在网关上运行。</string>
+    <string name="st3_curator_run_confirm">运行</string>
+    <string name="st3_curator_run_done">整理完成</string>
+    <string name="st3_curator_run_failed">整理失败（退出码 %1$d）</string>
+    <plurals name="st3_curator_every_days">
+        <item quantity="other">每 %1$d 天</item>
+    </plurals>
+    <plurals name="st3_curator_every_hours">
+        <item quantity="other">每 %1$d 小时</item>
+    </plurals>
+    <plurals name="st3_curator_stale_after">
+        <item quantity="other">%1$d 天后视为过时</item>
+    </plurals>
+    <plurals name="st3_curator_archive_after">
+        <item quantity="other">%1$d 天后归档</item>
+    </plurals>
+</resources>

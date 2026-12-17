@@ -39,6 +39,7 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val uiModule = module {
+    includes(dev.hermeskotlin.ui.skilltools.skillToolsUiModule)
     // How every screen's voice listens: the gateway's live words and this device's listening settings.
     single { VoiceListening(getOrNull(), get<SettingsStore>().settings) }
     viewModelOf(::AppViewModel)

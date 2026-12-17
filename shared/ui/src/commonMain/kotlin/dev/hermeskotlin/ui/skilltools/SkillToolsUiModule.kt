@@ -1,0 +1,11 @@
+package dev.hermeskotlin.ui.skilltools
+
+import dev.hermeskotlin.core.skilltools.skillToolsCoreModule
+import org.koin.core.module.dsl.viewModel
+import org.koin.dsl.module
+
+/** Skills, toolsets and MCP extras: the curator, taught skills, bundles, hub updates and imports, toolset setup, MCP reload. */
+val skillToolsUiModule = module {
+    includes(skillToolsCoreModule)
+    viewModel { CuratorViewModel(get(), getOrNull()) }
+}

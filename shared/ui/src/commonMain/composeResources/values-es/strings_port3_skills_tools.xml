@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="st3_curator_title">Curador de habilidades</string>
+    <string name="st3_curator_state_active">Activo: ordena las habilidades en segundo plano</string>
+    <string name="st3_curator_state_paused">En pausa: deja todas las habilidades como están</string>
+    <string name="st3_curator_state_off">Desactivado en la configuración de este perfil</string>
+    <string name="st3_curator_state_running">Haciendo una pasada ahora…</string>
+    <string name="st3_curator_last_run">última vez hace %1$s</string>
+    <string name="st3_curator_never_run">aún no se ha ejecutado</string>
+    <string name="st3_curator_idle">espera %1$s h de inactividad</string>
+    <string name="st3_curator_pause">Pausar el curador</string>
+    <string name="st3_curator_pause_detail">En pausa no archiva, fusiona ni reescribe habilidades</string>
+    <string name="st3_curator_pause_ask">El curador dejará de cambiar habilidades en este perfil hasta que lo reanudes.</string>
+    <string name="st3_curator_pause_confirm">Pausar</string>
+    <string name="st3_curator_resume">Reanudar el curador</string>
+    <string name="st3_curator_resume_ask">El curador volverá a su horario y puede archivar u ordenar habilidades creadas por el agente.</string>
+    <string name="st3_curator_resume_confirm">Reanudar</string>
+    <string name="st3_curator_paused_done">Curador en pausa</string>
+    <string name="st3_curator_resumed_done">Curador reanudado</string>
+    <string name="st3_curator_merge">Fusión con IA</string>
+    <string name="st3_curator_merge_detail">Además, fusiona y reescribe habilidades parecidas con el modelo (curator.consolidate)</string>
+    <string name="st3_curator_merge_on_ask">Cada pasada usará también el modelo para fusionar y reescribir habilidades parecidas. Las bloqueadas no se tocan. Consume tokens del modelo.</string>
+    <string name="st3_curator_merge_on_confirm">Activar</string>
+    <string name="st3_curator_merge_off_ask">El curador solo archivará habilidades obsoletas, sin fusionar ni reescribir.</string>
+    <string name="st3_curator_merge_off_confirm">Desactivar</string>
+    <string name="st3_curator_merge_on_done">Fusión con IA activada</string>
+    <string name="st3_curator_merge_off_done">Fusión con IA desactivada</string>
+    <string name="st3_curator_run">Ejecutar ahora</string>
+    <string name="st3_curator_running">En curso…</string>
+    <string name="st3_curator_run_ask">El curador revisará ahora las habilidades de este perfil y puede archivar las creadas por el agente que no se usen últimamente. Las bloqueadas no se tocan. Se ejecuta en el gateway; puedes seguir usando la app.</string>
+    <string name="st3_curator_run_ask_merge">El curador revisará ahora las habilidades de este perfil: puede archivar las creadas por el agente que no se usan y fusionar y reescribir las parecidas con el modelo. Las bloqueadas no se tocan. Se ejecuta en el gateway.</string>
+    <string name="st3_curator_run_confirm">Ejecutar</string>
+    <string name="st3_curator_run_done">Pasada del curador terminada</string>
+    <string name="st3_curator_run_failed">La pasada del curador falló (código %1$d)</string>
+    <plurals name="st3_curator_every_days">
+        <item quantity="one">cada %1$d día</item>
+        <item quantity="other">cada %1$d días</item>
+    </plurals>
+    <plurals name="st3_curator_every_hours">
+        <item quantity="one">cada %1$d hora</item>
+        <item quantity="other">cada %1$d horas</item>
+    </plurals>
+    <plurals name="st3_curator_stale_after">
+        <item quantity="one">obsoleta tras %1$d día</item>
+        <item quantity="other">obsoleta tras %1$d días</item>
+    </plurals>
+    <plurals name="st3_curator_archive_after">
+        <item quantity="one">archivada tras %1$d día</item>
+        <item quantity="other">archivada tras %1$d días</item>
+    </plurals>
+</resources>
