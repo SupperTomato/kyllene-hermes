@@ -178,6 +178,9 @@ interface ChatActions {
     /** Sends what the voice chat has heard so far, without waiting for a pause. */
     fun sendVoiceNow() {}
 
+    /** Plays the voice chat's last spoken line again. */
+    fun repeatVoice() {}
+
     /** The voice message recorded in parts over the composer (a long press on the mic); none without a microphone. */
     val voiceDraft: dev.hermeskotlin.ui.voice.VoiceDraftController? get() = null
 

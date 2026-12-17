@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_vo_bubble_open">打开语音聊天</string>
+    <string name="port2_vo_bubble_stop">结束语音聊天</string>
+    <string name="port2_vo_bubble_listening">正在听</string>
+    <string name="port2_vo_bubble_thinking">处理中</string>
+    <string name="port2_vo_bubble_speaking">正在说</string>
+    <string name="port2_vo_notif_service">朗读通知</string>
+</resources>

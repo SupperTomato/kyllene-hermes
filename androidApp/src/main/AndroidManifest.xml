@@ -17,6 +17,8 @@
     <!-- Live calls with Android's call controls (Settings › Voice, off until turned on): a self-managed Telecom call. -->
     <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <!-- Settings › Voice › Floating voice bubble: a small voice-chat bubble over other apps, once the user allows it. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- A reply read aloud goes on with the screen off, like music (ReadAloudService). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- With Notifications anywhere, pick the ntfy stream up again after the phone restarts. -->
@@ -82,6 +84,10 @@
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Settings › Voice lists the phone's speech engines, and Read aloud may use one Settings picked. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
         <!-- Dictation on the phone picks a speech recognizer other than Herald's own. -->
         <intent>
@@ -480,6 +486,17 @@
             tools:ignore="ExportedService">
             <intent-filter>
                 <action android:name="io.rebble.pebblekit2.RECEIVE_DATA_FROM_WATCH" />
+            </intent-filter>
+        </service>
+
+        <!-- Settings › Voice › Read notifications aloud (off by default): bound once the user grants notification access. -->
+        <service
+            android:name=".voice.NoticeReaderService"
+            android:exported="true"
+            android:label="@string/port2_vo_notif_service"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
 

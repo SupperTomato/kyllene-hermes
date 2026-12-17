@@ -90,6 +90,7 @@ import com.composables.icons.lucide.Keyboard
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Mic
 import com.composables.icons.lucide.MicOff
+import com.composables.icons.lucide.Repeat1
 import com.composables.icons.lucide.SkipForward
 import com.composables.icons.lucide.SlidersHorizontal
 import com.composables.icons.lucide.X
@@ -150,6 +151,8 @@ internal fun VoiceScreen(
     onType: () -> Unit,
     /** Sends what's been heard without waiting for the pause. */
     onSendNow: () -> Unit = {},
+    /** Plays the last spoken line again (VoiceController.repeatLast). */
+    onRepeat: () -> Unit = {},
     /** Takes a photo for the next thing said (voice mode with the camera); null where there's no camera. */
     onCamera: (() -> Unit)? = null,
     /** Photos waiting for the next thing said. */
@@ -216,6 +219,8 @@ internal fun VoiceScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(if (orb < 120.dp) 12.dp else 22.dp),
             ) {
+                // A reply about to play with the volume all but off says so (VoiceOutputLine).
+                SpokenVolumeNotice()
                 if (orb >= 88.dp) BigOrb(state, Modifier.size(orb), LocalReplySpeakerPicture.current)
                 // No live region: the label flips with every breath you take, and the mic could hear TalkBack say so.
                 Column(
@@ -243,6 +248,7 @@ internal fun VoiceScreen(
                     when {
                         !state.live && state.phase == VoicePhase.Speaking -> SideButton(Lucide.SkipForward, stringResource(Res.string.voice_skip_reply), onSkip)
                         canSendNow(state) -> SideButton(Lucide.ArrowUp, stringResource(Res.string.voice_send_now), onSendNow)
+                        canRepeatNow(state) -> SideButton(Lucide.Repeat1, stringResource(Res.string.port2_vo_repeat), onRepeat)
                         else -> SideButton(Lucide.Keyboard, stringResource(Res.string.voice_type_instead), onType)
                     }
                     // The camera: a photo goes with the next thing said (a question, or a request a live call hands over).
@@ -386,7 +392,8 @@ private fun WorkingChip(tool: String) {
 @Composable
 private fun BigOrb(state: VoiceChatState, modifier: Modifier = Modifier, picture: ImageBitmap? = null) {
     val muted = state.muted
-    val tint by animateColorAsState(if (muted) Theme[colors][textMuted] else Theme[colors][accent])
+    // The last reply's mood tints it, where Settings › Voice has mood tags on (VoiceOutputViews).
+    val tint by animateColorAsState(if (muted) Theme[colors][textMuted] else moodTint(state.mood) ?: Theme[colors][accent])
     val soft by animateColorAsState(if (muted) Theme[colors][surface3] else Theme[colors][accentSoft])
     val arc = Theme[colors][accentText]
     val glow = LocalGlow.current

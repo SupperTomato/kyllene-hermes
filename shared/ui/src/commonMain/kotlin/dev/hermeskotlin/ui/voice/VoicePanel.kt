@@ -55,6 +55,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Mic
 import com.composables.icons.lucide.MicOff
 import com.composables.icons.lucide.PhoneOff
+import com.composables.icons.lucide.Repeat1
 import com.composables.icons.lucide.SkipForward
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledButton
@@ -102,6 +103,8 @@ internal fun VoicePanel(
     onEnd: () -> Unit,
     onExpand: () -> Unit,
     onSendNow: () -> Unit = {},
+    /** Plays the last spoken line again (VoiceController.repeatLast). */
+    onRepeat: () -> Unit = {},
 ) {
     val shape = RoundedCornerShape(28.dp)
     val page = Theme[colors][background]
@@ -124,6 +127,8 @@ internal fun VoicePanel(
             .padding(horizontal = 20.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // A reply about to play with the volume all but off says so (VoiceOutputLine).
+        SpokenVolumeNotice()
         // The orb opens the voice chat over the whole screen again.
         val voiceChat = stringResource(Res.string.voice_chat)
         Orb(
@@ -195,6 +200,13 @@ internal fun VoicePanel(
                     fill = Theme[colors][textColor].copy(alpha = 0.08f),
                     tint = Theme[colors][textColor],
                     onClick = onSendNow,
+                )
+                canRepeatNow(state) -> RoundButton(
+                    Lucide.Repeat1,
+                    contentDescription = stringResource(Res.string.port2_vo_repeat),
+                    fill = Theme[colors][textColor].copy(alpha = 0.08f),
+                    tint = Theme[colors][textColor],
+                    onClick = onRepeat,
                 )
                 else -> Spacer(Modifier.size(60.dp))
             }
@@ -288,7 +300,8 @@ private fun RoundButton(icon: ImageVector, contentDescription: String, fill: Col
  */
 @Composable
 private fun Orb(state: VoiceChatState, modifier: Modifier = Modifier) {
-    val tint by animateColorAsState(if (state.muted) Theme[colors][textTertiary] else Theme[colors][accentText])
+    // The last reply's mood tints it, where Settings › Voice has mood tags on (VoiceOutputViews).
+    val tint by animateColorAsState(if (state.muted) Theme[colors][textTertiary] else moodTint(state.mood) ?: Theme[colors][accentText])
     val time by rememberInfiniteTransition().animateFloat(
         initialValue = 0f,
         targetValue = 1f,

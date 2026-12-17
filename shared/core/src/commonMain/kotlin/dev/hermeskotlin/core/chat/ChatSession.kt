@@ -363,6 +363,9 @@ class ChatSession(
         voiceTurn: Boolean = false,
     ): SendOutcome = submitPrompt(text, attachments, display, queue, voiceLive, resent = emptyList(), voiceTurn = voiceTurn)
 
+    /** Goes with the next spoken turn ([submit] with `voiceTurn`), then is cleared: see [VoiceTurnNote]. */
+    @kotlin.concurrent.Volatile var voiceTurnNote: VoiceTurnNote? = null
+
     /** A card answer has no composer draft to restore on an idle send's refusal. */
     suspend fun submitCardAnswer(text: String): SendOutcome =
         submitPrompt(text, emptyList(), display = null, queue = false, voiceLive = null, resent = emptyList(), keepRejected = true)
@@ -576,6 +579,8 @@ class ChatSession(
                         if (voiceLive.context.isNotBlank()) put("voice_context", voiceLive.context)
                     }
                     if (voiceTurn) put("voice_turn", true)
+                    // How the agent's last spoken line played, once, with the next spoken turn (VoiceTurnNote).
+                    if (voiceTurn) putVoiceTurnNote(voiceTurnNote.also { voiceTurnNote = null })
                 },
             ) as? JsonObject
             result.long("execution_generation")?.let { executionGeneration = it }

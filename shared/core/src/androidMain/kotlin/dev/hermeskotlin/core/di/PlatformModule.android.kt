@@ -37,6 +37,7 @@ import dev.hermeskotlin.core.voice.LiveCalls
 import dev.hermeskotlin.core.voice.AndroidVoiceRecorder
 import dev.hermeskotlin.core.voice.SpeechPlayer
 import dev.hermeskotlin.core.voice.VoiceRecorder
+import dev.hermeskotlin.core.settings.deviceSpeechTuning
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
@@ -61,7 +62,12 @@ actual val platformModule: Module = module {
     // The recorder opens the call microphone while the player holds a chained chat's call routing (#408).
     single { ChatAudioRoute() }
     factory<VoiceRecorder> { AndroidVoiceRecorder(route = get(), context = androidContext()) }
-    single<SpeechPlayer> { AndroidSpeechPlayer(androidContext(), get()) }
+    single<SpeechPlayer> {
+        // The phone's own voice speaks as Settings › Voice says, read at each reply.
+        val koin = getKoin()
+        AndroidSpeechPlayer(androidContext(), get(), tuning = { koin.getOrNull<dev.hermeskotlin.core.settings.SettingsStore>()?.settings?.value?.let { it.deviceSpeechTuning } ?: dev.hermeskotlin.core.voice.DeviceSpeechTuning() })
+    }
+    single<dev.hermeskotlin.core.voice.DeviceSpeechSetup> { dev.hermeskotlin.core.voice.AndroidDeviceSpeechSetup(androidContext()) }
     single<ReadAloudVoices> { FileReadAloudVoices(File(androidContext().cacheDir, "read-aloud")) }
     // One per screen, like the recorder: the chat and the assistant panel each stop only their own.
     factory<DeviceDictation> {

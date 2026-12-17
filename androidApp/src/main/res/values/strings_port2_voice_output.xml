@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_vo_bubble_open">Open the voice chat</string>
+    <string name="port2_vo_bubble_stop">End the voice chat</string>
+    <string name="port2_vo_bubble_listening">Listening</string>
+    <string name="port2_vo_bubble_thinking">Working</string>
+    <string name="port2_vo_bubble_speaking">Speaking</string>
+    <string name="port2_vo_notif_service">Read notifications aloud</string>
+</resources>

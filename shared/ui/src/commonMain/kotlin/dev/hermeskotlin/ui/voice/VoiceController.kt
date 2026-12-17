@@ -132,6 +132,10 @@ data class VoiceChatState(
     val waitingToTalk: Boolean = false,
     /** A press-held recording is going: Send ends it. */
     val talking: Boolean = false,
+    /** A spoken line is kept that Repeat can play again ([VoiceController.repeatLast]). */
+    val canRepeat: Boolean = false,
+    /** The mood the last reply gives the orb (Settings › Voice › Mood tags); null for none. */
+    val mood: dev.hermeskotlin.core.voice.VoiceMood? = null,
 )
 
 data class DictationState(
@@ -225,6 +229,12 @@ class VoiceController(
     private var outOfSight = false
     /** Talk lets the chained chat's audio go while it waits at Ready, and takes it again on the press. */
     private var talkRoute: Pair<() -> Unit, () -> Unit>? = null
+    /** What each spoken line does on its way out: levelled, kept for Repeat, measured for the agent (VoiceOutputLine). */
+    private val output = VoiceOutputLine(
+        prefs = { listening.prefs },
+        volume = { player as? dev.hermeskotlin.core.voice.PlaybackVolume },
+        onKept = { _chat.update { if (it.phase != VoicePhase.Off && !it.live) it.copy(canRepeat = true) else it } },
+    )
 
     private var chatJob: Job? = null
     /** The gateway of the chat running, for a typed message to tell whether it's this chat's ([onTyped]). */
@@ -375,6 +385,7 @@ class VoiceController(
         noSpeechStream = null
         // A new chat listens over its replies afresh, even one that starts by answering a question already asked.
         echoHolds = 0
+        output.reset()
         chatRecognizerFailed = false
         away = false
         var windingDown = emptyList<Job>()
@@ -511,6 +522,8 @@ class VoiceController(
         bargeIn = settings
         micRefusedOver = false
         ListeningMeters.started(this)
+        // A soft tone now and then while the agent works in silence (Settings › Voice).
+        val tone = launch { stillWorkingTone({ listening.prefs }, _chat, playing, player) }
         val running = coroutineContext.job
         chained = running
         // Not a live call after all: it's this chat, and Mute is offered from here.
@@ -550,6 +563,9 @@ class VoiceController(
                 }
             }
         } finally {
+            tone.cancel()
+            // A line it ended in the middle of is offered on the next call in this conversation.
+            output.chatEnded(session.state.value.storedSessionId)
             bargeIn = null
             ListeningMeters.ended(this)
             // A newer chat may have started while this one wound down; it keeps its own.
@@ -735,6 +751,18 @@ class VoiceController(
         chatJob?.cancel()
         chatJob = null
         chainedAudio?.let { chainedAudio = null; it() }
+    }
+
+    /**
+     * Repeat: plays the last spoken line again from the audio kept of it, without asking the gateway again, while the
+     * chained chat waits for you ([canRepeatNow]). The agent hears with the next turn that it was replayed.
+     */
+    fun repeatLast() {
+        val chat = chained ?: return
+        val line = output.kept ?: return
+        if (!canRepeatNow(_chat.value)) return
+        output.replayed = true
+        scope.launch(chat) { repeatSpokenLine(line, _chat, playing, player) }
     }
 
     /** Cuts the reply being read aloud and listens again. */
@@ -928,6 +956,8 @@ class VoiceController(
             // The speech socket opens while the prompt goes out, so the first words don't wait for it.
             val opening = async { openSpeech(gateway, profile) }
             val sent = try {
+                // How the last spoken line played goes with this turn (VoiceOutputLine).
+                session.voiceTurnNote = output.noteForNextTurn(audio, gateway, profile, session.state.value.storedSessionId)
                 // What was said over a reply replaces it: a turn still running stops first.
                 val photos = voicePhotos.take()
                 // Said aloud, so it runs on the profile's voice chat model (`voice_turn`).
@@ -1232,7 +1262,8 @@ class VoiceController(
         if (text.isEmpty()) return Turn.Done
 
         // An error left from asking (an unclear last try, answered elsewhere after) isn't this reading's.
-        _chat.update { it.copy(phase = VoicePhase.Speaking, caption = text, captionIsVoice = true, error = null) }
+        val mood = output.mood(replyText(messages, from))
+        _chat.update { it.copy(phase = VoicePhase.Speaking, caption = text, captionIsVoice = true, error = null, mood = mood ?: it.mood) }
         val cut = overVoice(session, gateway, profile, activity) { speak(text, gateway, profile) }
         if (cut is Cut.Over) return cut.turn
         // The voice couldn't be made or played (a provider's 429, say).
@@ -1557,6 +1588,7 @@ class VoiceController(
         var ended = false
         var playFailed = false
         var skipped = false
+        var whole = false
         try {
             coroutineScope {
                 // A child of the conversation, so ending the chat stops the voice; skipping cancels only this.
@@ -1574,7 +1606,7 @@ class VoiceController(
                             .takeWhile { !playFailed }
                             .collect { event ->
                             when (event) {
-                                is SpeechStreamEvent.Start -> format = event
+                                is SpeechStreamEvent.Start -> format = event.also { output.startStream(it.sampleRate, it.channels) }
                                 is SpeechStreamEvent.Audio -> {
                                     val start = format ?: return@collect
                                     // The player starts with the first sound, not before: a reply with nothing to say plays nothing.
@@ -1588,7 +1620,7 @@ class VoiceController(
                                             }
                                         }
                                     }
-                                    audio.trySend(event.pcm)
+                                    audio.trySend(output.pcm(event.pcm))
                                 }
                                 SpeechStreamEvent.End -> ended = true
                                 SpeechStreamEvent.Fallback -> Unit
@@ -1602,8 +1634,10 @@ class VoiceController(
                 speechJob = job
                 job.join()
                 skipped = job.isCancelled
+                whole = !skipped
             }
         } finally {
+            output.end(whole && ended && !playFailed, speakableText(voicedSoFar))
             speechJob = null
             // Closing a socket the gateway already closed can throw (OkHttp's own cancellation, #183); it would
             // otherwise end the whole chat, silently, right after the reply.
@@ -1661,7 +1695,8 @@ class VoiceController(
                     sent = now
                     voicedSoFar = now
                     voiced = now
-                    _chat.update { it.copy(caption = speakableText(now), captionIsVoice = true) }
+                    val mood = output.mood(reply)
+                    _chat.update { it.copy(caption = speakableText(now), captionIsVoice = true, mood = mood ?: it.mood) }
                 }
             }
         stream.finish()
@@ -1669,6 +1704,7 @@ class VoiceController(
 
     /** Sound coming out is Speaking; a pause in it, while the agent works between sentences, is Thinking again. */
     private fun onSound(sound: Boolean) {
+        output.sound(sound)
         playing.value = sound
         _chat.update { if (it.phase == VoicePhase.Speaking || it.phase == VoicePhase.Thinking) it.copy(phase = if (sound) VoicePhase.Speaking else VoicePhase.Thinking) else it }
     }
@@ -1730,18 +1766,27 @@ class VoiceController(
             }
             clips.close()
         }
-        for (clip in clips) {
-            try {
-                playing.value = true
-                clock?.played()
-                player.play(clip)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                onError(e.message ?: getString(Res.string.voice_error_play_reply))
-            } finally {
-                playing.value = false
+        output.startClips()
+        var whole = false
+        try {
+            for (clip in clips) {
+                try {
+                    playing.value = true
+                    clock?.played()
+                    output.sound(true)
+                    player.play(output.clip(clip))
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    onError(e.message ?: getString(Res.string.voice_error_play_reply))
+                } finally {
+                    output.sound(false)
+                    playing.value = false
+                }
             }
+            whole = onDevice == null
+        } finally {
+            output.end(whole, text)
         }
         onDevice?.let { (rest, why) -> speakOnDevice(device, rest, why, onError) }
     }
@@ -1768,6 +1813,8 @@ class VoiceController(
         stopReading()
         val text = readAloudText(reply)
         if (text.isEmpty()) return
+        // Its volume is looked at afresh (VoiceOutputLine).
+        output.reset()
         // Started by a dictated message's reply arriving ([SpokenReplies]): a typed message stops it.
         automaticReading = automatic
         readingGateway = gateway

@@ -23,6 +23,7 @@ import dev.hermeskotlin.core.voice.VoiceCallNotice
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import org.koin.android.ext.android.get
 import org.koin.android.ext.android.inject
 
 /**
@@ -35,6 +36,8 @@ class VoiceCallService : Service() {
     private val notifications: ChatNotifications by inject()
     private val keeper: VoiceCallKeeper by inject()
     private var callNotification: Job? = null
+    /** The floating bubble over other apps, where Settings › Voice has it on (VoiceChatBubble). */
+    private var bubble: VoiceChatBubble? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
@@ -59,6 +62,10 @@ class VoiceCallService : Service() {
             callNotification = CoroutineScope(Dispatchers.Main.immediate).launch {
                 keeper.telecomName.collect { name -> if (keeper.holding) foreground(end, name) }
             }
+            bubble = bubble ?: VoiceChatBubble(this, keeper.shownNotice, get<AppVisibility>().visible, get(), onOpen = {
+                runCatching { openIntent(this).send() }
+                keeper.opened()
+            }, onStop = keeper::end).also { it.start() }
         }
         return START_NOT_STICKY
     }
@@ -80,6 +87,8 @@ class VoiceCallService : Service() {
     }
 
     override fun onDestroy() {
+        bubble?.close()
+        bubble = null
         callNotification?.cancel()
         keeper.stopped()
         super.onDestroy()
@@ -147,6 +156,13 @@ class VoiceCallKeeper(
     private var onOpen: (() -> Unit)? = null
     /** The notice last shown, so a service started after it was given still says it. */
     private var notice: VoiceCallNotice? = null
+        set(value) {
+            field = value
+            _shownNotice.value = value
+        }
+    private val _shownNotice = MutableStateFlow<VoiceCallNotice?>(null)
+    /** What the call's notification says now, for the floating bubble to say too. */
+    internal val shownNotice: StateFlow<VoiceCallNotice?> = _shownNotice.asStateFlow()
     private var onLost: (() -> Unit)? = null
     private val _held = MutableStateFlow(false)
     /** A voice chat holds it. */

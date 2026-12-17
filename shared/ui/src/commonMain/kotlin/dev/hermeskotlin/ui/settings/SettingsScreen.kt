@@ -981,6 +981,7 @@ internal fun SettingsView(
                     BedsideSettingsRows(settings, onUpdate)
                     InstantCommandsSettings(settings, onUpdate)
                     SpeechEnginesSettings(settings, onUpdate, gatewayUrl)
+                    VoiceOutputSettings(settings, onUpdate)
                 }
 
                 if (isDesktop) Section(stringResource(Res.string.settings_section_desktop)) {

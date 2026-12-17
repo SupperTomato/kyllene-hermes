@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_vo_repeat">Wiederholen</string>
+    <string name="port2_vo_low_volume">Die Lautstärke ist fast aus, Antworten sind vielleicht nicht zu hören.</string>
+    <string name="port2_vo_low_volume_raise">Lauter</string>
+    <string name="port2_vo_level">Leise Antworten anheben</string>
+    <string name="port2_vo_level_detail">Eine gesprochene Antwort, die leise herauskommt, etwa geflüstert, wird auf diesem Gerät auf normale Lautstärke angehoben.</string>
+    <string name="port2_vo_tone">Ton „Arbeitet noch“</string>
+    <string name="port2_vo_tone_detail">Im Sprachchat ab und zu ein leiser kurzer Ton, während Hermes still arbeitet, damit es sich nicht wie ein abgebrochener Anruf anfühlt.</string>
+    <string name="port2_vo_feedback">Hermes sagen, was gefehlt hat</string>
+    <string name="port2_vo_feedback_detail">Wird eine gesprochene Antwort abgebrochen, übersprungen oder wiederholt, erfährt Hermes es mit deiner nächsten Aussage und kann es kürzer wiederholen.</string>
+    <string name="port2_vo_mood">Stimmungs-Tags</string>
+    <string name="port2_vo_mood_detail">In neuen Chats darf das Modell die Stimmung einer Antwort markieren, die die Sprachkugel einfärbt. Die Tags werden nie angezeigt oder vorgelesen.</string>
+    <string name="port2_vo_tts_engine">Sprachausgabe des Telefons</string>
+    <string name="port2_vo_tts_engine_detail">Liest Antworten vor, wenn das Gateway sie nicht vertonen kann.</string>
+    <string name="port2_vo_tts_default">Gerätestandard</string>
+    <string name="port2_vo_tts_rate">Sprechtempo</string>
+    <string name="port2_vo_tts_pitch">Tonhöhe</string>
+    <string name="port2_vo_tts_sample">Hörprobe abspielen</string>
+    <string name="port2_vo_tts_sample_text">So klingen Antworten, wenn das Telefon sie vorliest.</string>
+    <string name="port2_vo_tts_install">Sprachdaten installieren</string>
+    <string name="port2_vo_tts_withheld">Die Standard-Sprachausgabe dieses Telefons (%1$s) lässt andere Apps nicht zu und ist hier nicht nutzbar. Mit „Gerätestandard“ liest stattdessen %2$s.</string>
+    <string name="port2_vo_tts_withheld_other">Die Standard-Sprachausgabe dieses Telefons (%1$s) lässt andere Apps nicht zu und ist hier nicht nutzbar. Mit „Gerätestandard“ liest eine vom System gewählte andere.</string>
+    <string name="port2_vo_bubble">Schwebende Sprachblase</string>
+    <string name="port2_vo_bubble_detail">Läuft ein Sprachchat, während Herald nicht zu sehen ist, zeigt eine kleine Blase über anderen Apps seinen Stand, öffnet und beendet ihn.</string>
+    <string name="port2_vo_bubble_permission">Über anderen Apps einblenden erlauben</string>
+    <string name="port2_vo_notif">Benachrichtigungen vorlesen</string>
+    <string name="port2_vo_notif_detail">Neue Benachrichtigungen der gewählten Apps werden mit der Stimme des Telefons vorgelesen. Nichts geht an das Gateway.</string>
+    <string name="port2_vo_notif_access">Benachrichtigungszugriff erlauben</string>
+    <string name="port2_vo_notif_apps">Vorzulesende Apps</string>
+    <string name="port2_vo_notif_apps_count">%1$d ausgewählt</string>
+    <string name="port2_vo_notif_screen_off">Nur bei ausgeschaltetem Bildschirm</string>
+    <string name="port2_vo_notif_headphones">Nur mit verbundenen Kopfhörern</string>
+    <string name="port2_vo_notif_quiet">Ruhezeiten</string>
+    <string name="port2_vo_notif_quiet_detail">In dieser Zeit wird nichts vorgelesen.</string>
+    <string name="port2_vo_notif_quiet_off">Aus</string>
+</resources>

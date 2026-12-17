@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_vo_repeat">Ismétlés</string>
+    <string name="port2_vo_low_volume">A hangerő majdnem nulla, ezért a válaszok talán nem hallatszanak.</string>
+    <string name="port2_vo_low_volume_raise">Hangosítás</string>
+    <string name="port2_vo_level">Halk válaszok kiegyenlítése</string>
+    <string name="port2_vo_level_detail">A halkan megszólaló válaszokat, például a suttogást, ez az eszköz normál hangerőre emeli.</string>
+    <string name="port2_vo_tone">„Még dolgozik” hang</string>
+    <string name="port2_vo_tone_detail">Hangos csevegésben időnként egy halk, rövid hang, amíg a Hermes csendben dolgozik, hogy ne tűnjön megszakadt hívásnak.</string>
+    <string name="port2_vo_feedback">Szólni a Hermesnek, mi maradt ki</string>
+    <string name="port2_vo_feedback_detail">Ha egy kimondott válasz megszakad, kimarad vagy újra lejátszod, a következő mondatod jelzi ezt a Hermesnek, hogy röviden elmondhassa újra.</string>
+    <string name="port2_vo_mood">Hangulatcímkék</string>
+    <string name="port2_vo_mood_detail">Új csevegésekben a modell jelölheti a válasz hangulatát, ami a hanggömböt színezi. A címkék sosem jelennek meg és nem hangzanak el.</string>
+    <string name="port2_vo_tts_engine">A telefon beszédmotorja</string>
+    <string name="port2_vo_tts_engine_detail">Felolvassa a válaszokat, ha az átjáró nem tudja hangosítani őket.</string>
+    <string name="port2_vo_tts_default">Eszköz alapértelmezése</string>
+    <string name="port2_vo_tts_rate">Beszédtempó</string>
+    <string name="port2_vo_tts_pitch">Hangmagasság</string>
+    <string name="port2_vo_tts_sample">Minta lejátszása</string>
+    <string name="port2_vo_tts_sample_text">Így hangzanak a válaszok, amikor a telefon olvassa fel őket.</string>
+    <string name="port2_vo_tts_install">Hangadatok telepítése</string>
+    <string name="port2_vo_tts_withheld">A telefon alapértelmezett motorja (%1$s) elutasítja a többi alkalmazást, ezért itt nem használható. Az eszköz alapértelmezésével %2$s olvas helyette.</string>
+    <string name="port2_vo_tts_withheld_other">A telefon alapértelmezett motorja (%1$s) elutasítja a többi alkalmazást, ezért itt nem használható. Az eszköz alapértelmezésével a rendszer által választott másik motor olvas.</string>
+    <string name="port2_vo_bubble">Lebegő hangbuborék</string>
+    <string name="port2_vo_bubble_detail">Amíg hangos csevegés fut és a Herald nem látszik, egy kis buborék más alkalmazások fölött mutatja az állapotát, megnyitja és leállítja.</string>
+    <string name="port2_vo_bubble_permission">Megjelenítés más alkalmazások fölött engedélyezése</string>
+    <string name="port2_vo_notif">Értesítések felolvasása</string>
+    <string name="port2_vo_notif_detail">A kiválasztott alkalmazások új értesítéseit a telefon saját hangja olvassa fel. Semmi sem megy az átjáróhoz.</string>
+    <string name="port2_vo_notif_access">Értesítési hozzáférés engedélyezése</string>
+    <string name="port2_vo_notif_apps">Felolvasandó alkalmazások</string>
+    <string name="port2_vo_notif_apps_count">%1$d kiválasztva</string>
+    <string name="port2_vo_notif_screen_off">Csak kikapcsolt képernyőnél</string>
+    <string name="port2_vo_notif_headphones">Csak csatlakoztatott fejhallgatóval</string>
+    <string name="port2_vo_notif_quiet">Csendes órák</string>
+    <string name="port2_vo_notif_quiet_detail">Ebben az időszakban semmi sem hangzik el.</string>
+    <string name="port2_vo_notif_quiet_off">Ki</string>
+</resources>

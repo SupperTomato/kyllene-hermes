@@ -362,6 +362,7 @@ import dev.hermeskotlin.ui.voice.ReadAloudState
 import dev.hermeskotlin.ui.voice.VoiceChatState
 import dev.hermeskotlin.ui.voice.VoicePanel
 import dev.hermeskotlin.ui.voice.VoicePhase
+import dev.hermeskotlin.ui.voice.SpokenVolumeNotice
 import dev.hermeskotlin.ui.voice.VoiceScreen
 import dev.hermeskotlin.ui.voice.briefError
 import dev.hermeskotlin.ui.voice.voiceKeepsScreenOn
@@ -1754,6 +1755,7 @@ internal fun ChatView(
                     actions.stopVoiceChat()
                 },
                 onSendNow = actions::sendVoiceNow,
+                onRepeat = actions::repeatVoice,
                 onCamera = voiceCamera,
                 photos = voicePhotos,
             )
@@ -1880,6 +1882,8 @@ private fun ColumnScope.Dock(
     voiceChat.error?.let { Banner(briefError(it), actionLabel = null, onAction = actions::dismissVoiceChatError) }
     dictation.error?.let { Banner(briefError(it), actionLabel = null, onAction = actions::dismissDictationError) }
     readAloud.error?.let { Banner(briefError(it), actionLabel = null, onAction = actions::dismissReadAloudError) }
+    // A reply read aloud with the volume all but off says so; the voice chat's panel says it itself.
+    if (voiceChat.phase == VoicePhase.Off) SpokenVolumeNotice()
     AnimatedVisibility(visible = notice != null) { NoticeLine(notice.orEmpty()) }
     // Escape puts a desktop's open list away, as a menu's does, until the typing changes; the chat's own Escape
     // (stopping a task) waits for the next press.
@@ -1956,6 +1960,7 @@ private fun ColumnScope.Dock(
                     onEnd = actions::stopVoiceChat,
                     onExpand = onExpandVoice,
                     onSendNow = actions::sendVoiceNow,
+                    onRepeat = actions::repeatVoice,
                 )
             }
         } else if (composerShown) {

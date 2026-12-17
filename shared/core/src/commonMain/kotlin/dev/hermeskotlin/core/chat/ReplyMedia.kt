@@ -220,6 +220,11 @@ fun GeneratedImage.asMedia(): ReplyMedia = ReplyMedia(source, nameOf(source), is
  * gateway can't serve.
  */
 fun extractReplyMedia(text: String, generated: List<GeneratedImage> = emptyList()): Pair<String, List<ReplyMedia>> {
+    // A mood tag is for the voice's orb, never shown (VoiceMood).
+    if (text.contains("[mood", ignoreCase = true)) {
+        val untagged = dev.hermeskotlin.core.voice.withoutMoodTags(text)
+        if (untagged != text) return extractReplyMedia(untagged, generated)
+    }
     val echoes = generated.flatMap { it.echoes }.toSet()
     if ("![" !in text && "MEDIA:" !in text && "::preview" !in text && echoes.none { it in text }) return text to emptyList()
     val media = LinkedHashMap<String, ReplyMedia>()
