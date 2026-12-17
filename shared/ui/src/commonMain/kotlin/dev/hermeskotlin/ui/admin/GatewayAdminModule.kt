@@ -6,7 +6,7 @@ import org.koin.dsl.module
 /** Gateway admin and agent tools: the core clients ([adminCoreModule]) and the pages' view models. */
 val gatewayAdminModule = module {
     includes(dev.hermeskotlin.core.admin.adminCoreModule)
-    viewModel { MaintenanceViewModel(get(), getOrNull()) }
+    viewModel { MaintenanceViewModel(get(), getOrNull(), getOrNull()) }
     viewModel { LogsViewModel(get(), getOrNull()) }
     viewModel { KeysViewModel(get(), getOrNull()) }
     viewModel { ProvidersViewModel(get(), getOrNull()) }

@@ -74,7 +74,7 @@ fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Un
                 }
             }
         }
-        AdminSection.Maintenance -> MaintenancePage(url, profile, back, expired)
+        AdminSection.Maintenance -> MaintenancePage(url, profile, back, expired, onOpen = { open = it.name })
         AdminSection.Logs -> LogsPage(url, profile, back, expired)
         AdminSection.Console -> ConsolePage(url, profile, back)
         AdminSection.Providers -> ProvidersPage(url, profile, back, expired)
