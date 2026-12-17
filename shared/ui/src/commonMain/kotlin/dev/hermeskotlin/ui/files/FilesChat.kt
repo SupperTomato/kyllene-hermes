@@ -29,7 +29,8 @@ fun rememberFilesChat(chat: ChatViewModel, title: String?): FilesChatRef {
  */
 @Composable
 internal fun filesReplyItems(message: ChatMessage.Assistant, text: String): List<RowMenuItem> =
-    filesCompareItems(message) + filesPdfReplyItems(message, text) + filesShareImageItems(message, text) +
+    // Only in an open chat: a reply shown elsewhere (a preview, a search hit) keeps its menu as it was.
+    if (LocalFilesChat.current == null) emptyList() else filesCompareItems(message) + filesPdfReplyItems(message, text) + filesShareImageItems(message, text) +
         filesCanvasItems(message, text)
 
 /** How [filesStartTurn] went: sent at once, or put in the draft beside what was there already. */
