@@ -1,0 +1,20 @@
+package dev.hermeskotlin.ui.admin
+
+import org.koin.core.module.dsl.viewModel
+import org.koin.dsl.module
+
+/** Gateway admin and agent tools: the core clients ([adminCoreModule]) and the pages' view models. */
+val gatewayAdminModule = module {
+    includes(dev.hermeskotlin.core.admin.adminCoreModule)
+    viewModel { MaintenanceViewModel(get(), getOrNull()) }
+    viewModel { LogsViewModel(get(), getOrNull()) }
+    viewModel { KeysViewModel(get(), getOrNull()) }
+    viewModel { ProvidersViewModel(get(), getOrNull()) }
+    viewModel { McpViewModel(get(), getOrNull()) }
+    viewModel { MemoryViewModel(get(), getOrNull()) }
+    viewModel { MessagingViewModel(get(), getOrNull()) }
+    viewModel { PluginMarketViewModel(get(), getOrNull()) }
+    viewModel { HousekeepingViewModel(get(), get(), getOrNull()) }
+    viewModel { ConsoleViewModel(get(), getOrNull()) }
+    viewModel { CronBlueprintsViewModel(get(), getOrNull()) }
+}
