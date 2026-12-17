@@ -82,31 +82,38 @@ class AndroidChainedAudioTest {
         assertEquals(AudioManager.MODE_NORMAL, manager.mode)
     }
 
-    /** Headphones plugged in mid-chat take the reply; unplugged, the speaker gets call routing again. */
+    /**
+     * Headphones plugged in mid-chat take the reply. Pulled out, the voice stops and the chat is told, rather than the
+     * reply moving to the phone's speaker (VoiceHeadsetRouting).
+     */
     @Test
     fun headphonesThatComeOrGoMidChatChangeTheRoute() {
         val headphones = device(AudioDeviceInfo.TYPE_WIRED_HEADPHONES)
         shadowOf(manager).setOutputDevices(listOf(speaker))
         shadowOf(manager).setAvailableCommunicationDevices(listOf(speaker))
         manager.mode = AudioManager.MODE_NORMAL
-        val close = AndroidSpeechPlayer(context).chainedChatAudio()
+        var lost = 0
+        val close = AndroidSpeechPlayer(context).chainedChatAudio(talkOver = true, callAudio = false) { lost++ }
         assertEquals(AudioManager.MODE_IN_COMMUNICATION, manager.mode)
 
         shadowOf(manager).addOutputDevice(headphones, true)
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(AudioManager.MODE_NORMAL, manager.mode)
         assertNull(manager.communicationDevice)
+        assertEquals(0, lost)
 
         shadowOf(manager).removeOutputDevice(headphones, true)
         shadowOf(Looper.getMainLooper()).idle()
-        assertEquals(AudioManager.MODE_IN_COMMUNICATION, manager.mode)
-        assertEquals(speaker, manager.communicationDevice)
+        assertEquals(1, lost)
+        assertEquals(AudioManager.MODE_NORMAL, manager.mode)
+        assertNull(manager.communicationDevice)
 
         close()
         shadowOf(manager).addOutputDevice(headphones, true)
         shadowOf(manager).removeOutputDevice(headphones, true)
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(AudioManager.MODE_NORMAL, manager.mode)
+        assertEquals(1, lost)
     }
 
     /** The chat, a phone call and the assistant panel share the player: one chat ending leaves the other's route. */
