@@ -13,4 +13,7 @@
     <string name="dict3_carry_detail">Másik csevegés vagy oldal megnyitása nem állítja le a diktálást: egy lebegő jelvény mutatja, a szavak pedig annak a csevegésnek a piszkozatába kerülnek, ahol elkezdted, elküldés nélkül.</string>
     <string name="dict3_auto_send">Diktálás automatikus küldése</string>
     <string name="dict3_auto_send_detail">A befejezett diktálás elmegy, amint a szavai a szövegmezőbe kerülnek, a Küldés megérintése nélkül. Nem, amíg fájlok várnak vagy üzenetet szerkesztesz.</string>
+    <string name="dict3_slide_cancel">Húzd el a megszakításhoz</string>
+    <string name="dict3_slide_lock">Húzd fel a rögzítéshez</string>
+    <string name="dict3_slide_locked">Rögzítve: koppints a befejezéshez</string>
 </resources>

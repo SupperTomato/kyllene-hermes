@@ -977,6 +977,9 @@ class ChatViewModel(
         }
     }
 
+    /** The composer's mic held and slid to cancel, and round 3's other voice capture (Dictation3Chat). */
+    override val dictation3 = Dictation3Chat(cancel = { voice.cancelDictation() })
+
     /** Where the composer's dictation is going and what the floating pill shows (Dictation3Carry). */
     val dictation3Carry = Dictation3Carry(viewModelScope, prefs = { settings.settings.value ?: AppSettings() }) { bound, words -> dictation3Land(bound, words) }
 

@@ -5062,6 +5062,8 @@ private fun Composer(
                                         onToggle = onDictate,
                                         onFinish = actions::finishDictation,
                                         onVoiceChat = onVoiceChat.takeIf { hasSpeechPlayback && !state.running && connected },
+                                        // Held, it slides back to throw the dictation away or up to lock it (Dictation3Slide.kt).
+                                        onCancel = actions.dictation3?.let { d3 -> d3::cancelDictation },
                                     )
                                 } else {
                                     // A long press records a voice message in parts instead (VoiceDraftPanel).

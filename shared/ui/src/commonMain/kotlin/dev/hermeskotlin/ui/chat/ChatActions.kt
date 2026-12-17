@@ -202,6 +202,9 @@ interface ChatActions {
     /** Settings › Voice › Mic gestures: the composer's mic is held to talk, tapped twice for a voice chat. */
     val micGestures: StateFlow<Boolean>? get() = null
 
+    /** Round 3's dictation and voice capture (Dictation3Chat.kt); none in tests and previews. */
+    val dictation3: Dictation3Chat? get() = null
+
     /** Ends the dictation running and keeps what was said (a held mic let go). */
     fun finishDictation() {}
 
