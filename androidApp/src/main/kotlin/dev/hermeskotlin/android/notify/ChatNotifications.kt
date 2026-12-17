@@ -412,10 +412,12 @@ class ChatNotifications(
         ring: Boolean = false,
         talk: Boolean = false,
         quiet: Boolean = false,
+        /** The profile the chat lives in, when it isn't the one the app shows: a tap opens it there. */
+        profile: String? = null,
     ): Boolean {
         val rings = ring && !voiceOn() && !quietNow() && (request is InputRequest.Approval || request is InputRequest.Clarify) && synchronized(rang) { request.id !in rang }
         if (rings) return postCall(Ringing(request.id, storedSessionId, title, request, talk))
-        val builder = base(CHANNEL_REQUESTS, storedSessionId, title)
+        val builder = base(CHANNEL_REQUESTS, storedSessionId, title, profile)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setSubText(title)
@@ -730,8 +732,21 @@ class ChatNotifications(
     /** The call screen's Answer: the same as the notification's. */
     fun answer(requestId: String): Intent? = _ringing.value[requestId]?.let(::answerIntent)
 
-    /** A finished turn, with an inline Reply that sends the next prompt to the same chat. */
-    fun postReply(storedSessionId: String, title: String?, text: String, failed: Boolean) {
+    /**
+     * A finished turn, with an inline Reply that sends the next prompt to the same chat.
+     * [profile]: the chat's profile when it isn't the app's, so a tap opens the chat there. [suggestion]: the Next
+     * Prompt plugin's suggested reply, offered as a one-tap answer; [again] posts it over the same reply without a
+     * second sound.
+     */
+    fun postReply(
+        storedSessionId: String,
+        title: String?,
+        text: String,
+        failed: Boolean,
+        profile: String? = null,
+        suggestion: String? = null,
+        again: Boolean = false,
+    ) {
         if (!failed && text.replyTextOrNull() == null) return
         val preview = text.toPlainText().take(MAX_PREVIEW)
             // A reply that is only a picture is still a reply; other markup that renders as nothing isn't.
@@ -742,8 +757,11 @@ class ChatNotifications(
                     else -> return
                 }
             }
-        val input = RemoteInput.Builder(NotificationActionReceiver.KEY_TEXT).setLabel(str(R.string.notification_message_hermes)).build()
-        val notification = base(CHANNEL_REPLIES, storedSessionId, title)
+        val input = RemoteInput.Builder(NotificationActionReceiver.KEY_TEXT).setLabel(str(R.string.notification_message_hermes))
+            .apply { suggestion?.takeIf { it.isNotBlank() }?.let { setChoices(arrayOf<CharSequence>(it.take(MAX_SUGGESTION))) } }
+            .build()
+        val notification = base(CHANNEL_REPLIES, storedSessionId, title, profile)
+            .setOnlyAlertOnce(again)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setContentTitle(
                 if (failed) str(R.string.notification_turn_failed) else title?.takeIf { it.isNotBlank() } ?: str(R.string.notification_hermes_replied),
@@ -764,6 +782,10 @@ class ChatNotifications(
     }
 
     fun cancelReply(storedSessionId: String) = manager.cancel(storedSessionId, REPLY_ID)
+
+    /** Whether chat [storedSessionId]'s reply is still in the shade. */
+    fun replyShown(storedSessionId: String): Boolean =
+        runCatching { manager.activeNotifications.any { it.tag == storedSessionId && it.id == REPLY_ID } }.getOrDefault(false)
 
     /**
      * A message from [bot], as Android shows a conversation: the bot's face and name, its words, and an
@@ -1007,10 +1029,10 @@ class ChatNotifications(
     }
 
     /** Tapping it opens Herald on [storedSessionId]'s chat, when the notification is about one. */
-    private fun base(channel: String, storedSessionId: String? = null, title: String? = null) = NotificationCompat.Builder(context, channel)
+    private fun base(channel: String, storedSessionId: String? = null, title: String? = null, profile: String? = null) = NotificationCompat.Builder(context, channel)
         .setSmallIcon(R.drawable.ic_notification)
         .setColor(ContextCompat.getColor(context, R.color.notification_accent))
-        .setContentIntent(openApp(storedSessionId, title))
+        .setContentIntent(openApp(storedSessionId, title, profile))
         .setAutoCancel(true)
 
     @SuppressLint("MissingPermission") // canPost checks it.
@@ -1019,11 +1041,13 @@ class ChatNotifications(
         return canPost
     }
 
-    private fun openApp(storedSessionId: String?, title: String?): PendingIntent {
+    private fun openApp(storedSessionId: String?, title: String?, profile: String? = null): PendingIntent {
         val intent = appIntent()
             .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
         if (storedSessionId != null) {
             intent.putExtra(EXTRA_OPEN_SESSION, storedSessionId).putExtra(EXTRA_OPEN_TITLE, title)
+            // Another profile's chat opens in that profile, not as the open profile's (or its bot's) chat.
+            profile?.let { intent.putExtra(EXTRA_OPEN_PROFILE, it) }
             // Delivered to the running activity (onNewIntent) rather than just bringing its task forward.
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         }
@@ -1072,6 +1096,10 @@ class ChatNotifications(
 
         /** On the launch intent of a bot's notification or shortcut: the bot's profile. */
         const val EXTRA_OPEN_BOT = "open_bot"
+        const val EXTRA_OPEN_PROFILE = "open_profile"
+
+        /** A suggested reply offered in a notification is cut to this many characters. */
+        const val MAX_SUGGESTION = 200
 
         private const val CHANNEL_WORKING_OLD = "working"
         private const val LIVE_UPDATE_ID = 73

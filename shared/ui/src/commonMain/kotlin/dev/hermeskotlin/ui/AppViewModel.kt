@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.first
 import dev.hermeskotlin.ui.chat.BotIdentity
 import dev.hermeskotlin.core.chat.ChatHost
 import dev.hermeskotlin.core.chat.ChatSession
+import dev.hermeskotlin.core.chat.ChatLink
 import dev.hermeskotlin.core.chat.ChatLinks
 import dev.hermeskotlin.core.chat.ComposeDraft
 import dev.hermeskotlin.core.chat.DraftStart
@@ -312,6 +313,8 @@ class AppViewModel(
                             if (link.current()) openBotLink(bot, link.title, stored, link.draft, readUpTo)
                         }
                         stored == null -> if (link.chooseTarget) _sharePicker.value = link.draft else newChat(link.draft)
+                        // Another profile's chat, from its notification: that chat, in its profile (not its bot chat).
+                        link.profile != null && link.profile != currentProfile() -> openProfileChat(stored, link)
                         open != stored -> openSession(stored, link.title ?: getString(Res.string.app_chat_fallback_title), lastLook(stored, currentProfile()))
                         // Usually the notification is for the chat left open: the reply came in while away.
                         // It stays open, with the line placed from the last look.
@@ -322,6 +325,21 @@ class AppViewModel(
                     }
                 }
         }
+    }
+
+    /** Opens stored chat [storedSessionId] in the profile [link] names, as that profile's chat list would. */
+    private suspend fun openProfileChat(storedSessionId: String, link: ChatLink) {
+        val gateway = signedInGateway() ?: return
+        val profile = link.profile
+        _route.value = Route.Chat(
+            ChatTarget(
+                gateway,
+                storedSessionId,
+                link.title ?: getString(Res.string.app_chat_fallback_title),
+                profile = profile,
+                readUpTo = lastLook(storedSessionId, profile),
+            ),
+        )
     }
 
     /** Resolve before handing voice to the existing chat-opening flow; never call a fallback destination. */

@@ -21,7 +21,9 @@ import dev.hermeskotlin.core.push.PushCrypto
 import dev.hermeskotlin.core.push.PushDirection
 import dev.hermeskotlin.core.push.PushGuard
 import dev.hermeskotlin.core.push.PushMessage
+import dev.hermeskotlin.core.settings.NotificationMutes
 import dev.hermeskotlin.core.settings.SettingsStore
+import org.koin.core.context.GlobalContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -56,6 +58,8 @@ class PushListener(
     private val phoneTools: PhoneToolsBridge,
     private val inbox: InboxStore,
     private val saver: BatterySaver,
+    /** A muted bot chat's message isn't told (ConnectNotify). */
+    private val mutes: NotificationMutes? = runCatching { GlobalContext.get().getOrNull<NotificationMutes>() }.getOrNull(),
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val guard = PushGuard(PushMessage.MAX_AGE_G2P_SECONDS) { System.currentTimeMillis() / 1000 }
@@ -189,6 +193,7 @@ class PushListener(
         if (visibility.visible.value && connection.state.value is ConnectionState.Connected) return
         val bot = bots.knownBot(name) ?: fallbackBot(name, message.label)
         if (bot.meta.hidden) return
+        if (mutes?.muted(session, null) == true) return
         notifications.postBotMessage(bot, bots.picture(bot), session, text, viaPush = true)
     }
 

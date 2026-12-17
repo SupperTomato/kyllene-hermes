@@ -3748,6 +3748,7 @@ internal fun SessionActionsSheet(
         onUsage?.let { SheetAction(stringResource(Res.string.sessions_usage_and_cost), Lucide.Gauge, act(it)) }
         onProcesses?.let { SheetAction(stringResource(Res.string.sessions_background_processes), Lucide.SquareTerminal, act(it)) }
         onCheckpoints?.let { SheetAction(stringResource(Res.string.sessions_checkpoints), Lucide.History, act(it)) }
+        ChatMuteSheetAction(s.id, onDismiss)
         onControl?.let { SheetAction(stringResource(Res.string.sessions_goal_and_loops), Lucide.Target, act(it)) }
         onExport?.let { SheetAction(stringResource(Res.string.sessions_export_markdown), Lucide.Download, act(it)) }
         onCopyId?.let { SheetAction(stringResource(Res.string.sessions_copy_session_id), Lucide.Copy, act(it)) }

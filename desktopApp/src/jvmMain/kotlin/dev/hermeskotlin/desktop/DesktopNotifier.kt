@@ -1,5 +1,7 @@
 package dev.hermeskotlin.desktop
 
+import dev.hermeskotlin.core.settings.NotificationMutes
+import org.koin.mp.KoinPlatform
 import dev.hermeskotlin.core.chat.ChatHost
 import dev.hermeskotlin.core.chat.newFinishedReply
 import dev.hermeskotlin.core.chat.ChatSession
@@ -126,6 +128,9 @@ class DesktopNotifier(
     private val post: (DesktopNotice) -> Unit,
     private val changed: () -> Unit = {},
 ) {
+    /** Muted chats and projects: their finished replies aren't told; what they wait on still is. */
+    private val mutes: NotificationMutes? = runCatching { KoinPlatform.getKoin().getOrNull<NotificationMutes>() }.getOrNull()
+
     fun start(scope: CoroutineScope) {
         scope.launch { host.session.collectLatest { session ->
             changed()
@@ -143,7 +148,11 @@ class DesktopNotifier(
             .collect { (state, focused, prefs) ->
                 changed()
                 if (state.running && previous?.running != true) turnStart = state
-                noticesFor(previous, state, focused, prefs, notified, words, turnStart).forEach { post(it.copy(origin = origin)) }
+                noticesFor(previous, state, focused, prefs, notified, words, turnStart).forEach { notice ->
+                    val id = notice.sessionId
+                    if (notice.request == null && id != null && mutes?.muted(id, session.profile) == true) return@forEach
+                    post(notice.copy(origin = origin))
+                }
                 previous = state
             }
     }

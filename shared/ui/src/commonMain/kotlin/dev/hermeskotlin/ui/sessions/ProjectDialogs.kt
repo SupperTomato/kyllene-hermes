@@ -90,6 +90,7 @@ internal fun ProjectActionsSheet(
         } else if (p.path != null) {
             SheetAction(stringResource(Res.string.sessions_save_as_project), Lucide.FolderPlus, act(onSave))
         }
+        if (!p.isNoProject) ProjectMuteSheetAction(p.id, onDismiss)
     }
 }
 

@@ -41,6 +41,8 @@ class ChatNotifier(
     private val bots: BotNotifier,
     private val liveUpdates: LiveUpdateNotifier,
     private val saver: BatterySaver,
+    /** Muted chats and the suggested reply, for a finished reply's notification. */
+    private val replies: ReplyNotices,
     /** Something outside the open chat needs the connection now: the watch's turn ([WatchRelay.busy]). */
     private val outsideWork: StateFlow<Boolean> = MutableStateFlow(false),
 ) {
@@ -115,7 +117,10 @@ class ChatNotifier(
                 if (state.running && previous?.running != true) turnStart = state
                 val storedId = state.storedSessionId
                 if (storedId != null) {
-                    if (state.running && previous?.running == false) notifications.cancelReply(storedId)
+                    if (state.running && previous?.running == false) {
+                        replies.cancel(storedId)
+                        notifications.cancelReply(storedId)
+                    }
                     if (previous?.running == true && !state.running && !visible && prefs.notifyReplies) {
                         val reply = state.newFinishedReply(turnStart, previous)
                         if (reply != null && reply.outcome != TurnOutcome.Interrupted) {
@@ -124,9 +129,9 @@ class ChatNotifier(
                             // A bot's chat is the bot talking: its face and name, not "Bot Chat".
                             val bot = bots.botWithChat(storedId)
                             if (bot != null && !failed) {
-                                notifications.postBotMessage(bot, bots.picture(bot), storedId, text)
+                                scope.launch { if (!replies.muted(storedId, null)) notifications.postBotMessage(bot, bots.picture(bot), storedId, text) }
                             } else {
-                                notifications.postReply(storedId, bot?.label ?: state.title, text, failed)
+                                replies.post(storedId, bot?.label ?: state.title, text, failed)
                             }
                         }
                     }

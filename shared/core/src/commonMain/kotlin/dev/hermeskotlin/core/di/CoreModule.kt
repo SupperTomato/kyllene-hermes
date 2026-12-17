@@ -55,6 +55,7 @@ import dev.hermeskotlin.core.push.PushApi
 import dev.hermeskotlin.core.profiles.ProfilesApi
 import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.core.settings.startInstruction
+import dev.hermeskotlin.core.settings.NotificationMutes
 import dev.hermeskotlin.core.rpc.openGatewaySocket
 import dev.hermeskotlin.core.sessions.SessionsApi
 import dev.hermeskotlin.core.slash.SlashApi
@@ -160,6 +161,7 @@ val coreModule = module {
         val settings = get<SettingsStore>()
         ThreadsRepository(get(), get(), get(), get(), startInstruction = { settings.startInstruction() })
     }
+    single { val projects = get<ProjectsApi>(); NotificationMutes(get(), get(), projects = { projects.projects(it) }) }
     single { BotChats(get<BotsApi>()) }
     single { RoomsApi(get()) }
     single { RoomSeenStore(get()) }

@@ -50,13 +50,14 @@ val notifyModule = module {
     single { ChatServiceKeeper(androidContext()) }
     single { SignInKeeper(androidContext(), get()) } bind SignInKeepAlive::class
     single { LiveUpdateNotifier(get(), get(), get(), get(), get(), get()) }
-    single { ChatNotifier(get(), get(), get(), get(), get(), get(), get(), get(), get(), get<WatchRelay>().busy) }
-    single { WatchNotifier(get(), get(), get(), get(), get(), get(), get(), get()) }
+    single { ChatNotifier(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get<WatchRelay>().busy) }
+    single { WatchNotifier(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
+    single { ReplyNotices(get(), get(), get(), get(), get()) }
     single { BotNotifier(androidContext(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
     single { RoomNotifier(get(), get(), get(), get(), get(), get()) }
     single { PushStore(androidContext()) } bind PushKeys::class
-    single { InboxApi(get(), get()) }
     single { get<PushStore>().up }
+    single { InboxApi(get(), get()) }
     single { PushListener(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
     single { PushSetup(get(), get(), get(), get(), get(), get(), deviceName = { Build.MODEL ?: "Android phone" }) }
     single { PhoneConfirmations(androidContext(), get()) }
