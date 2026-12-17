@@ -162,6 +162,27 @@
     <string name="st3_quick_mcp_hint">Un servidor MCP cambiado aquí se inicia o detiene tras recargar MCP (Capacidades › MCP).</string>
     <string name="st3_quick_on_failed">No se pudo activar %1$s. %2$s</string>
     <string name="st3_quick_off_failed">No se pudo desactivar %1$s. %2$s</string>
+    <string name="st3_import_mcp_title">Pegar desde un README</string>
+    <string name="st3_import_mcp_open">Pegar la configuración de un servidor</string>
+    <string name="st3_import_mcp_hint">Un bloque mcp.json, un comando npx/uvx/docker, una línea claude mcp add o una URL. Verás exactamente qué se ejecutará antes de guardar.</string>
+    <string name="st3_import_mcp_paste">Texto pegado</string>
+    <string name="st3_import_mcp_read">Leer</string>
+    <string name="st3_import_mcp_nothing">No se reconoce ningún servidor MCP</string>
+    <string name="st3_import_command">Comando, se ejecuta en el equipo del gateway</string>
+    <string name="st3_import_args">Argumentos</string>
+    <string name="st3_import_env">Entorno</string>
+    <string name="st3_import_url">URL</string>
+    <string name="st3_import_auth">Acceso</string>
+    <string name="st3_import_runs_on_gateway">Hermes lo inicia como programa en el equipo del gateway, con los permisos de su usuario.</string>
+    <string name="st3_import_dropped">No se conserva (no hay sitio para ello): %1$s</string>
+    <string name="st3_import_add">Añadir servidores</string>
+    <string name="st3_import_add_ask">¿Añadirlos a la configuración del gateway? Cada comando se ejecuta en el equipo del gateway cuando se cargan los servidores.\n\n%1$s</string>
+    <string name="st3_import_added">%1$d servidores añadidos</string>
+    <string name="st3_import_partly">%1$d de %2$d servidores añadidos</string>
+    <string name="st3_filter_exclude">Todas menos las desactivadas</string>
+    <string name="st3_filter_include">Solo las activadas</string>
+    <string name="st3_filter_exclude_hint">Se guarda como tools.exclude: las herramientas nuevas quedan activadas</string>
+    <string name="st3_filter_include_hint">Se guarda como tools.include: las herramientas nuevas quedan desactivadas</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">cada %1$d día</item>
         <item quantity="other">cada %1$d días</item>
@@ -193,5 +214,9 @@
     <plurals name="st3_bundle_pick">
         <item quantity="one">Habilidades a cargar (%1$d elegida)</item>
         <item quantity="other">Habilidades a cargar (%1$d elegidas)</item>
+    </plurals>
+    <plurals name="st3_import_mcp_found">
+        <item quantity="one">%1$d servidor encontrado</item>
+        <item quantity="other">%1$d servidores encontrados</item>
     </plurals>
 </resources>

@@ -162,6 +162,27 @@
     <string name="st3_quick_mcp_hint">Ein hier geschalteter MCP-Server startet oder stoppt nach einem MCP-Neuladen (Fähigkeiten › MCP).</string>
     <string name="st3_quick_on_failed">%1$s konnte nicht eingeschaltet werden. %2$s</string>
     <string name="st3_quick_off_failed">%1$s konnte nicht ausgeschaltet werden. %2$s</string>
+    <string name="st3_import_mcp_title">Aus einer README einfügen</string>
+    <string name="st3_import_mcp_open">Server-Einrichtung einfügen</string>
+    <string name="st3_import_mcp_hint">Ein mcp.json-Block, ein npx/uvx/docker-Befehl, eine claude-mcp-add-Zeile oder eine URL. Du siehst genau, was laufen wird, bevor etwas gespeichert wird.</string>
+    <string name="st3_import_mcp_paste">Eingefügter Text</string>
+    <string name="st3_import_mcp_read">Auslesen</string>
+    <string name="st3_import_mcp_nothing">Darin ist kein MCP-Server zu erkennen</string>
+    <string name="st3_import_command">Befehl, läuft auf dem Gateway-Rechner</string>
+    <string name="st3_import_args">Argumente</string>
+    <string name="st3_import_env">Umgebung</string>
+    <string name="st3_import_url">URL</string>
+    <string name="st3_import_auth">Anmeldung</string>
+    <string name="st3_import_runs_on_gateway">Hermes startet das als Programm auf dem Gateway-Rechner, mit den Rechten des Gateway-Benutzers.</string>
+    <string name="st3_import_dropped">Nicht übernommen (dafür gibt es keinen Platz): %1$s</string>
+    <string name="st3_import_add">Server hinzufügen</string>
+    <string name="st3_import_add_ask">Diese zur Gateway-Konfiguration hinzufügen? Jeder Befehl läuft auf dem Gateway-Rechner, sobald die Server geladen sind.\n\n%1$s</string>
+    <string name="st3_import_added">%1$d Server hinzugefügt</string>
+    <string name="st3_import_partly">%1$d von %2$d Servern hinzugefügt</string>
+    <string name="st3_filter_exclude">Alle außer den ausgeschalteten</string>
+    <string name="st3_filter_include">Nur die eingeschalteten</string>
+    <string name="st3_filter_exclude_hint">Als tools.exclude gespeichert: später hinzugefügte Tools sind an</string>
+    <string name="st3_filter_include_hint">Als tools.include gespeichert: später hinzugefügte Tools bleiben aus</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">alle %1$d Tag</item>
         <item quantity="other">alle %1$d Tage</item>
@@ -193,5 +214,9 @@
     <plurals name="st3_bundle_pick">
         <item quantity="one">Zu ladende Skills (%1$d gewählt)</item>
         <item quantity="other">Zu ladende Skills (%1$d gewählt)</item>
+    </plurals>
+    <plurals name="st3_import_mcp_found">
+        <item quantity="one">%1$d Server gefunden</item>
+        <item quantity="other">%1$d Server gefunden</item>
     </plurals>
 </resources>

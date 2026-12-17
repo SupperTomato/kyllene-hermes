@@ -46,7 +46,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 /** The tools of one server, read by connecting to it, and which the user leaves out. */
-data class McpToolsPick(val server: String, val tools: List<McpToolInfo>, val excluded: Set<String>)
+data class McpToolsPick(val server: String, val tools: List<McpToolInfo>, val excluded: Set<String>, val includeMode: Boolean = false)
 
 data class McpUiState(
     val servers: List<McpServerInfo>? = null,
@@ -104,13 +104,15 @@ class McpViewModel(private val api: McpAdminApi, diagnostics: DiagnosticsLog?) :
         } else {
             val included = server.includedTools
             val excluded = if (included != null) probe.tools.map { it.name }.filterNot { it in included }.toSet() else server.excludedTools
-            _state.update { it.copy(tools = McpToolsPick(server.name, probe.tools, excluded)) }
+            _state.update { it.copy(tools = McpToolsPick(server.name, probe.tools, excluded, includeMode = !included.isNullOrEmpty())) }
         }
     }
 
-    fun saveTools(excluded: Set<String>) {
+    /** Saves the tools switched off; [asInclude] writes the ones left on as an include list instead. */
+    fun saveTools(excluded: Set<String>, asInclude: Boolean = false) {
         val pick = _state.value.tools ?: return
-        act("save-tools", { url, p -> api.setExcludedTools(url, p, pick.server, excluded) }) {
+        val include = if (asInclude) pick.tools.map { it.name }.filterNot { it in excluded }.toSet() else null
+        act("save-tools", { url, p -> if (include != null) api.setToolsFilter(url, p, pick.server, include, emptySet()) else api.setExcludedTools(url, p, pick.server, excluded) }) {
             _state.update { it.copy(tools = null) }
             notify(AdminNotice(res = Res.string.gwadmin_mcp_tools_saved, args = listOf(pick.server)))
             refresh()
@@ -218,7 +220,7 @@ internal fun McpPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, 
             val saveTitle = stringResource(Res.string.gwadmin_mcp_tools_save)
             val saveDetail = stringResource(Res.string.gwadmin_mcp_tools_save_detail, pick.server)
             val save = stringResource(Res.string.app_save)
-            ToolsSection(pick, busy, onSave = { excluded -> confirm.ask(AdminAsk(saveTitle, saveDetail, save) { model.saveTools(excluded) }) }, onClose = model::closeTools)
+            ToolsSection(pick, busy, onSave = { excluded, asInclude -> confirm.ask(AdminAsk(saveTitle, saveDetail, save) { model.saveTools(excluded, asInclude) }) }, onClose = model::closeTools)
         }
         Section(stringResource(Res.string.gwadmin_mcp_servers)) {
             ActionRow(stringResource(Res.string.gwadmin_mcp_add), Lucide.Plus) { forms.open(addForm) }
@@ -248,6 +250,7 @@ internal fun McpPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, 
                 }
             }
         }
+        dev.hermeskotlin.ui.skilltools.McpImportSection(gateway, profile, onAdded = model::refresh)
         if (state.catalog.isNotEmpty()) {
             Section(stringResource(Res.string.gwadmin_mcp_catalog)) {
                 state.catalog.forEachIndexed { i, entry ->
@@ -281,9 +284,11 @@ internal fun McpPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, 
 
 /** The tools of a server with a switch each; Save writes which are left out. */
 @Composable
-private fun ToolsSection(pick: McpToolsPick, busy: String?, onSave: (Set<String>) -> Unit, onClose: () -> Unit) {
+private fun ToolsSection(pick: McpToolsPick, busy: String?, onSave: (Set<String>, Boolean) -> Unit, onClose: () -> Unit) {
     val excluded = remember(pick) { mutableStateMapOf<String, Boolean>().apply { pick.excluded.forEach { put(it, true) } } }
+    val asInclude = remember(pick) { androidx.compose.runtime.mutableStateOf(pick.includeMode) }
     Section(stringResource(Res.string.gwadmin_mcp_tools, pick.server)) {
+        if (pick.tools.isNotEmpty()) dev.hermeskotlin.ui.skilltools.McpFilterModeRow(asInclude.value) { asInclude.value = it }
         if (pick.tools.isEmpty()) AdminHint(stringResource(Res.string.gwadmin_mcp_no_tools))
         pick.tools.forEachIndexed { i, tool ->
             if (i > 0) Divider()
@@ -291,7 +296,7 @@ private fun ToolsSection(pick: McpToolsPick, busy: String?, onSave: (Set<String>
         }
         AdminButtons {
             Button(stringResource(Res.string.common_cancel), onClick = onClose, size = ButtonSize.Small, variant = ButtonVariant.Ghost)
-            Button(stringResource(Res.string.app_save), onClick = { onSave(excluded.filterValues { it }.keys.toSet()) }, size = ButtonSize.Small, enabled = busy == null, loading = busy == "save-tools")
+            Button(stringResource(Res.string.app_save), onClick = { onSave(excluded.filterValues { it }.keys.toSet(), asInclude.value) }, size = ButtonSize.Small, enabled = busy == null, loading = busy == "save-tools")
         }
     }
 }

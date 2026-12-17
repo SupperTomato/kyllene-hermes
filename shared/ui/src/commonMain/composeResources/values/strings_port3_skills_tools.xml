@@ -162,6 +162,27 @@
     <string name="st3_quick_mcp_hint">An MCP server switched here starts or stops after an MCP reload (Capabilities › MCP).</string>
     <string name="st3_quick_on_failed">Couldn’t turn on %1$s. %2$s</string>
     <string name="st3_quick_off_failed">Couldn’t turn off %1$s. %2$s</string>
+    <string name="st3_import_mcp_title">Paste from a README</string>
+    <string name="st3_import_mcp_open">Paste a server’s setup</string>
+    <string name="st3_import_mcp_hint">An mcp.json block, an npx/uvx/docker command, a claude mcp add line or a URL. You’ll see exactly what will run before anything is saved.</string>
+    <string name="st3_import_mcp_paste">Pasted text</string>
+    <string name="st3_import_mcp_read">Read it</string>
+    <string name="st3_import_mcp_nothing">Nothing in that reads as an MCP server</string>
+    <string name="st3_import_command">Command, run on the gateway’s computer</string>
+    <string name="st3_import_args">Arguments</string>
+    <string name="st3_import_env">Environment</string>
+    <string name="st3_import_url">URL</string>
+    <string name="st3_import_auth">Sign-in</string>
+    <string name="st3_import_runs_on_gateway">Hermes starts this as a program on the gateway’s computer, with the gateway’s user rights.</string>
+    <string name="st3_import_dropped">Not kept (the add route has no place for it): %1$s</string>
+    <string name="st3_import_add">Add servers</string>
+    <string name="st3_import_add_ask">Add these to the gateway’s config? Each command runs on the gateway’s computer once the servers are loaded.\n\n%1$s</string>
+    <string name="st3_import_added">Added %1$d servers</string>
+    <string name="st3_import_partly">Added %1$d of %2$d servers</string>
+    <string name="st3_filter_exclude">All but the ones off</string>
+    <string name="st3_filter_include">Only the ones on</string>
+    <string name="st3_filter_exclude_hint">Saved as tools.exclude: tools the server adds later are on</string>
+    <string name="st3_filter_include_hint">Saved as tools.include: tools the server adds later stay off</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">every %1$d day</item>
         <item quantity="other">every %1$d days</item>
@@ -193,5 +214,9 @@
     <plurals name="st3_bundle_pick">
         <item quantity="one">Skills to load (%1$d picked)</item>
         <item quantity="other">Skills to load (%1$d picked)</item>
+    </plurals>
+    <plurals name="st3_import_mcp_found">
+        <item quantity="one">Found %1$d server</item>
+        <item quantity="other">Found %1$d servers</item>
     </plurals>
 </resources>

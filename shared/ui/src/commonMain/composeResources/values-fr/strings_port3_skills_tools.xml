@@ -162,6 +162,27 @@
     <string name="st3_quick_mcp_hint">Un serveur MCP basculé ici démarre ou s’arrête après un rechargement MCP (Capacités › MCP).</string>
     <string name="st3_quick_on_failed">Impossible d’activer %1$s. %2$s</string>
     <string name="st3_quick_off_failed">Impossible de désactiver %1$s. %2$s</string>
+    <string name="st3_import_mcp_title">Coller depuis un README</string>
+    <string name="st3_import_mcp_open">Coller la configuration d’un serveur</string>
+    <string name="st3_import_mcp_hint">Un bloc mcp.json, une commande npx/uvx/docker, une ligne claude mcp add ou une URL. Vous verrez exactement ce qui s’exécutera avant tout enregistrement.</string>
+    <string name="st3_import_mcp_paste">Texte collé</string>
+    <string name="st3_import_mcp_read">Analyser</string>
+    <string name="st3_import_mcp_nothing">Aucun serveur MCP reconnu</string>
+    <string name="st3_import_command">Commande, exécutée sur la machine de la passerelle</string>
+    <string name="st3_import_args">Arguments</string>
+    <string name="st3_import_env">Environnement</string>
+    <string name="st3_import_url">URL</string>
+    <string name="st3_import_auth">Connexion</string>
+    <string name="st3_import_runs_on_gateway">Hermes le lance comme programme sur la machine de la passerelle, avec les droits de son utilisateur.</string>
+    <string name="st3_import_dropped">Non conservé (aucune place pour cela) : %1$s</string>
+    <string name="st3_import_add">Ajouter les serveurs</string>
+    <string name="st3_import_add_ask">Les ajouter à la configuration de la passerelle ? Chaque commande s’exécute sur sa machine une fois les serveurs chargés.\n\n%1$s</string>
+    <string name="st3_import_added">%1$d serveurs ajoutés</string>
+    <string name="st3_import_partly">%1$d serveurs ajoutés sur %2$d</string>
+    <string name="st3_filter_exclude">Toutes sauf celles désactivées</string>
+    <string name="st3_filter_include">Seulement celles activées</string>
+    <string name="st3_filter_exclude_hint">Enregistré en tools.exclude : les outils ajoutés plus tard sont actifs</string>
+    <string name="st3_filter_include_hint">Enregistré en tools.include : les outils ajoutés plus tard restent désactivés</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">tous les %1$d jour</item>
         <item quantity="other">tous les %1$d jours</item>
@@ -193,5 +214,9 @@
     <plurals name="st3_bundle_pick">
         <item quantity="one">Compétences à charger (%1$d choisie)</item>
         <item quantity="other">Compétences à charger (%1$d choisies)</item>
+    </plurals>
+    <plurals name="st3_import_mcp_found">
+        <item quantity="one">%1$d serveur trouvé</item>
+        <item quantity="other">%1$d serveurs trouvés</item>
     </plurals>
 </resources>

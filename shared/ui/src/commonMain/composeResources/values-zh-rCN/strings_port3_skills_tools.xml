@@ -162,6 +162,27 @@
     <string name="st3_quick_mcp_hint">在此切换的 MCP 服务器会在重新加载 MCP 后启动或停止（能力 › MCP）。</string>
     <string name="st3_quick_on_failed">无法开启 %1$s。%2$s</string>
     <string name="st3_quick_off_failed">无法关闭 %1$s。%2$s</string>
+    <string name="st3_import_mcp_title">从 README 粘贴</string>
+    <string name="st3_import_mcp_open">粘贴服务器配置</string>
+    <string name="st3_import_mcp_hint">mcp.json 片段、npx/uvx/docker 命令、claude mcp add 行或 URL。保存前会准确显示将要运行的内容。</string>
+    <string name="st3_import_mcp_paste">粘贴的文本</string>
+    <string name="st3_import_mcp_read">解析</string>
+    <string name="st3_import_mcp_nothing">未识别到 MCP 服务器</string>
+    <string name="st3_import_command">命令，在网关所在电脑上运行</string>
+    <string name="st3_import_args">参数</string>
+    <string name="st3_import_env">环境变量</string>
+    <string name="st3_import_url">URL</string>
+    <string name="st3_import_auth">认证</string>
+    <string name="st3_import_runs_on_gateway">Hermes 会在网关所在电脑上以网关用户的权限将其作为程序启动。</string>
+    <string name="st3_import_dropped">未保留（无对应位置）：%1$s</string>
+    <string name="st3_import_add">添加服务器</string>
+    <string name="st3_import_add_ask">添加到网关配置？加载服务器后，每条命令都会在网关所在电脑上运行。\n\n%1$s</string>
+    <string name="st3_import_added">已添加 %1$d 个服务器</string>
+    <string name="st3_import_partly">已添加 %1$d / %2$d 个服务器</string>
+    <string name="st3_filter_exclude">除关闭的外全部</string>
+    <string name="st3_filter_include">仅开启的</string>
+    <string name="st3_filter_exclude_hint">保存为 tools.exclude：服务器以后新增的工具默认开启</string>
+    <string name="st3_filter_include_hint">保存为 tools.include：服务器以后新增的工具保持关闭</string>
     <plurals name="st3_curator_every_days">
         <item quantity="other">每 %1$d 天</item>
     </plurals>
@@ -185,5 +206,8 @@
     </plurals>
     <plurals name="st3_bundle_pick">
         <item quantity="other">要加载的技能（已选 %1$d 个）</item>
+    </plurals>
+    <plurals name="st3_import_mcp_found">
+        <item quantity="other">找到 %1$d 个服务器</item>
     </plurals>
 </resources>

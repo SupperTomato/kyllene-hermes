@@ -15,4 +15,5 @@ val skillToolsUiModule = module {
     viewModel { McpReloadViewModel(get(), get(), getOrNull()) }
     viewModel { SkillBundlesViewModel(get(), get(), getOrNull()) }
     viewModel { ToolsQuickViewModel(get(), getOrNull()) }
+    viewModel { McpImportViewModel(get(), getOrNull()) }
 }
