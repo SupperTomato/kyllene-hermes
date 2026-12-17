@@ -96,6 +96,8 @@
     <string name="a3_pet_overlay_detail">聊天中的宠物会在一个小窗口里悬浮在其他应用上，模仿智能体的动作；点按即可打开 Kyllene。通知中有“停止”。它不会出现在锁屏上，屏幕关闭时暂停。电量：显示时每秒约重绘 8 次。</string>
     <string name="a3_overlay_permission">允许显示在其他应用上层</string>
     <string name="a3_overlay_permission_detail">Android 需要此权限宠物才能悬浮。将打开系统页面。</string>
+    <string name="a3_wallpaper">动态壁纸</string>
+    <string name="a3_wallpaper_detail">主屏幕上的星空，每当你的智能体行动时便泛起涟漪，数据来自 Kyllene 自身的连接。未连接时保持静止；被遮挡时不绘制。请在系统壁纸选择器中选择。</string>
     <string name="a3_vscode_open">从 VS Code 导入</string>
     <string name="a3_vscode_title">VS Code 颜色主题</string>
     <string name="a3_vscode_detail">搜索 Visual Studio Code 市场，并将主题颜色用于应用。</string>

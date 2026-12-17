@@ -96,6 +96,8 @@
     <string name="a3_pet_overlay_detail">Your chat’s pet floats in a small window over other apps, acting out what the agent does; tap it to open Kyllene. A notification has Stop. It never shows on the lock screen and pauses while the screen is off. Battery: it redraws about 8 times a second while shown.</string>
     <string name="a3_overlay_permission">Allow display over other apps</string>
     <string name="a3_overlay_permission_detail">Android needs this before the pet can float. Opens the system page.</string>
+    <string name="a3_wallpaper">Live wallpaper</string>
+    <string name="a3_wallpaper_detail">A starfield on the home screen that ripples each time your agent acts, from Kyllene’s own connection. Still when it isn’t connected; nothing is drawn while it’s hidden. Pick it in the system’s wallpaper picker.</string>
     <string name="a3_vscode_open">Import from VS Code</string>
     <string name="a3_vscode_title">VS Code colour themes</string>
     <string name="a3_vscode_detail">Search the Visual Studio Code Marketplace and use a theme’s colours for the app.</string>

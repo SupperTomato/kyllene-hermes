@@ -6,4 +6,6 @@
     <string name="a3_overlay_notice_text">Schwebt über anderen Apps. Antippen öffnet Kyllene.</string>
     <string name="a3_overlay_stop">Stopp</string>
     <string name="a3_overlay_pet">Kyllenes Haustier. Antippen öffnet die App.</string>
+    <string name="a3_wallpaper_label">Kyllene-Agentenaktivität</string>
+    <string name="a3_wallpaper_description">Ein Sternenfeld, das bei jeder Aktion deines Agenten Wellen schlägt. Ruhig, solange Kyllene nicht verbunden ist.</string>
 </resources>

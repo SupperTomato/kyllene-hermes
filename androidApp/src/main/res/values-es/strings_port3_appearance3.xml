@@ -6,4 +6,6 @@
     <string name="a3_overlay_notice_text">Flota sobre otras apps. Toca para abrir Kyllene.</string>
     <string name="a3_overlay_stop">Detener</string>
     <string name="a3_overlay_pet">La mascota de Kyllene. Toca para abrir la app.</string>
+    <string name="a3_wallpaper_label">Actividad del agente de Kyllene</string>
+    <string name="a3_wallpaper_description">Un campo de estrellas que ondula cada vez que tu agente actúa. Quieto mientras Kyllene no está conectado.</string>
 </resources>

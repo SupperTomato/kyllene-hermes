@@ -96,6 +96,8 @@
     <string name="a3_pet_overlay_detail">L’animal de votre chat flotte dans une petite fenêtre au-dessus des autres apps et mime ce que fait l’agent ; touchez-le pour ouvrir Kyllene. Une notification propose Arrêter. Jamais sur l’écran verrouillé, en pause écran éteint. Batterie : environ 8 images par seconde quand il est visible.</string>
     <string name="a3_overlay_permission">Autoriser l’affichage par-dessus les autres apps</string>
     <string name="a3_overlay_permission_detail">Android en a besoin pour que l’animal flotte. Ouvre la page du système.</string>
+    <string name="a3_wallpaper">Fond d’écran animé</string>
+    <string name="a3_wallpaper_detail">Un champ d’étoiles sur l’écran d’accueil qui ondule à chaque action de votre agent, d’après la connexion de Kyllene. Immobile hors connexion ; rien n’est dessiné quand il est caché. Choisissez-le dans le sélecteur de fonds du système.</string>
     <string name="a3_vscode_open">Importer depuis VS Code</string>
     <string name="a3_vscode_title">Thèmes de couleurs VS Code</string>
     <string name="a3_vscode_detail">Cherchez dans la Marketplace de Visual Studio Code et utilisez les couleurs d’un thème pour l’app.</string>

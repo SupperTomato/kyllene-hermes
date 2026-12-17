@@ -96,6 +96,8 @@
     <string name="a3_pet_overlay_detail">O pet do seu chat flutua numa janelinha sobre outros apps, imitando o que o agente faz; toque para abrir o Kyllene. Uma notificação tem Parar. Nunca aparece na tela de bloqueio e pausa com a tela apagada. Bateria: redesenha cerca de 8 vezes por segundo enquanto aparece.</string>
     <string name="a3_overlay_permission">Permitir sobreposição a outros apps</string>
     <string name="a3_overlay_permission_detail">O Android precisa disso para o pet flutuar. Abre a página do sistema.</string>
+    <string name="a3_wallpaper">Papel de parede animado</string>
+    <string name="a3_wallpaper_detail">Um campo de estrelas na tela inicial que ondula a cada ação do seu agente, a partir da conexão do próprio Kyllene. Parado sem conexão; nada é desenhado enquanto está oculto. Escolha no seletor de papéis de parede do sistema.</string>
     <string name="a3_vscode_open">Importar do VS Code</string>
     <string name="a3_vscode_title">Temas de cores do VS Code</string>
     <string name="a3_vscode_detail">Busque no Marketplace do Visual Studio Code e use as cores de um tema no app.</string>
