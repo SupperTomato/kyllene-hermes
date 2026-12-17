@@ -59,6 +59,9 @@ sealed interface Shortcut {
     /** Ctrl+J: puts the file rail away, or brings it back. */
     data object ToggleRail : Shortcut
 
+    /** Ctrl+\\: adds a pane beside the focused one, as the split button in the chat's top bar does. */
+    data object SplitScreen : Shortcut
+
     /** Ctrl+S: saves the page being edited (a job, config.yaml). */
     data object Save : Shortcut
 
@@ -131,6 +134,7 @@ sealed interface Shortcut {
                 Key.M -> if (shift) ModelPicker else null
                 Key.L -> if (shift) null else FocusComposer
                 Key.J -> if (shift) null else ToggleRail
+                Key.Backslash -> if (shift) null else SplitScreen
                 Key.S -> if (shift) null else Save
                 Key.Slash -> ShortcutsHelp
                 Key.W -> if (shift) null else CloseWindow
