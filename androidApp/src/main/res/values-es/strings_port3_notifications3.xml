@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications, round 3: the notifications and actions Notify3*.kt post. -->
+<resources>
+    <string name="notify3_channel_system">Estado del gateway</string>
+    <string name="notify3_channel_subagents">Subagentes terminados</string>
+    <string name="notify3_channel_kanban">Tarjetas Kanban</string>
+    <string name="notify3_channel_queued">Mensajes en cola</string>
+    <string name="notify3_channel_digest">Resumen de las horas de silencio</string>
+    <string name="notify3_channel_hooks">Mediante hooks del gateway</string>
+    <string name="notify3_digest_title">Mientras no estabas</string>
+    <string name="notify3_digest_more">y %1$d más</string>
+    <string name="notify3_hidden_title">Nuevo mensaje</string>
+    <string name="notify3_hidden_request">Hermes te necesita</string>
+    <string name="notify3_hidden_text">Abre Kyllene para verlo</string>
+    <string name="notify3_hidden_live">Trabajando…</string>
+    <string name="notify3_action_stop">Detener</string>
+    <string name="notify3_action_steer">Guiar</string>
+    <string name="notify3_steer_label">Decir al turno en curso…</string>
+    <string name="notify3_stop_failed">No se pudo detener el turno. Abre Kyllene para detenerlo</string>
+    <string name="notify3_steer_failed">No se envió la indicación. Abre Kyllene para reintentar</string>
+    <string name="notify3_queued_send_failed">No se pudo enviar ahora el mensaje en cola. Sigue esperando</string>
+    <string name="notify3_queued_cancel_failed">No se pudo cancelar el mensaje en cola</string>
+    <string name="notify3_action_send_now">Enviar ahora</string>
+    <string name="notify3_action_cancel_queued">Cancelar</string>
+    <string name="notify3_kanban_sent">Respuesta enviada; la tarjeta vuelve a Lista</string>
+    <string name="notify3_kanban_moved_on">La tarjeta avanzó mientras tanto; no se envió nada</string>
+    <string name="notify3_kanban_failed">No se envió la respuesta. Abre el tablero para responder</string>
+    <string name="notify3_subagent_done">Subagente terminado</string>
+    <string name="notify3_subagent_failed">El subagente falló</string>
+    <string name="notify3_gateway_lost">Se perdió el gateway</string>
+    <string name="notify3_gateway_lost_text">Lleva un minuto sin responder; Kyllene sigue intentándolo</string>
+    <string name="notify3_gateway_back">El gateway vuelve a estar en línea</string>
+    <string name="notify3_gateway_back_text">Kyllene vuelve a estar conectado</string>
+    <string name="notify3_test_title">Notificación de prueba</string>
+    <string name="notify3_test_text">Así llegan ahora las notificaciones de Kyllene</string>
+    <string name="notify3_kanban_asks">%1$s te pregunta</string>
+    <string name="notify3_kanban_stopped">La tarjeta de %1$s se detuvo</string>
+    <string name="notify3_kanban_finished">%1$s terminó una tarjeta</string>
+    <string name="notify3_kanban_a_bot">Un bot</string>
+    <string name="notify3_kanban_answer_label">Tu respuesta</string>
+    <string name="notify3_hook_open_to_answer">Abre Kyllene para responder</string>
+    <plurals name="notify3_digest_text">
+        <item quantity="one">%1$d notificación retenida en horas de silencio</item>
+        <item quantity="other">%1$d notificaciones retenidas en horas de silencio</item>
+    </plurals>
+    <plurals name="notify3_queued_title">
+        <item quantity="one">%1$d mensaje en espera</item>
+        <item quantity="other">%1$d mensajes en espera</item>
+    </plurals>
+</resources>

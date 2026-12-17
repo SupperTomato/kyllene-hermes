@@ -278,6 +278,7 @@ class ChatNotifications(
             val actionLabel = str(if (state?.needsYou == true) R.string.notification_live_review else R.string.notification_live_open)
             builder.setContentIntent(destination)
                 .addAction(0, actionLabel, destination)
+            if (state != null && !state.needsYou) turnActions?.invoke(builder, chat)
         }
         if (state != null) {
             val count = "%d".format(state.count)
@@ -336,6 +337,7 @@ class ChatNotifications(
             // Shown at once: Android holds a deferred one back, and updates to it with it.
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .addAction(0, str(R.string.notification_turn_off), action(NotificationActionReceiver.ACTION_DISCONNECT, "disconnect"))
+            .apply { turnActions?.invoke(this, null) }
             .build()
     }
 
@@ -1085,7 +1087,10 @@ class ChatNotifications(
         unreadBotMessages.clear()
         unreadRoomLines.clear()
         // A call stays: Herald starting behind its full screen isn't the user looking ([hangUp] is).
-        manager.activeNotifications.filter { it.id != WORKING_ID && it.id != VOICE_ID && it.id != READ_ALOUD_ID && it.id != CALL_ID }.forEach { manager.cancel(it.tag, it.id) }
+        manager.activeNotifications.filter { it.id != WORKING_ID && it.id != VOICE_ID && it.id != READ_ALOUD_ID && it.id != CALL_ID }
+            // A bubble open over the app is its notification: taking that down would close it (Notify3Gate.kt).
+            .filterNot { Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && it.notification.bubbleMetadata != null }
+            .forEach { manager.cancel(it.tag, it.id) }
     }
 
     /** Herald is in front: every call ringing is answered by looking, and posts no notification later. */
@@ -1103,9 +1108,17 @@ class ChatNotifications(
 
     @SuppressLint("MissingPermission") // canPost checks it.
     private fun post(tag: String?, id: Int, notification: Notification): Boolean {
-        if (canPost) manager.notify(tag, id, notification)
+        // Round 3's rules (Notify3Gate.kt): a category off or held for quiet hours' digest shows nothing now.
+        val shown = gate?.let { it.filter(tag, id, notification) ?: return canPost } ?: notification
+        if (canPost) manager.notify(tag, id, shown)
         return canPost
     }
+
+    /** The round-3 notification rules ([Notify3Gate]); null posts every notification as it is. */
+    internal var gate: Notify3Gate? = null
+
+    /** Adds Stop and Steer to the notification of a running turn, [chat]'s or the open chat's (null) ([Notify3TurnActions]). */
+    internal var turnActions: ((NotificationCompat.Builder, String?) -> Unit)? = null
 
     private fun openApp(storedSessionId: String?, title: String?, profile: String? = null): PendingIntent {
         val intent = appIntent()

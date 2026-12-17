@@ -427,6 +427,7 @@ fun main(args: Array<String>) {
             askForAttention()
         }
         LaunchedEffect(Unit) { DesktopNotifier(koin.get(), settingsStore, focused, post) { linuxNotices?.reconcile() }.start(this) }
+        LaunchedEffect(Unit) { Notify3DesktopCues(koin.get(), settingsStore, focused).start(this) }
         // The global shortcut from any app, while the setting is on.
         DisposableEffect(settings.quickEntry) {
             var disposed = false

@@ -440,6 +440,45 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    // --- Notifications, round 3 (core/notify3, Notify3*.kt) ---
+    /** Automations and deliveries: a finished cron run's notification. On, as before. */
+    val notifyAutomations: Boolean = true,
+    /** The gateway going away and coming back, while Kyllene holds the connection out of sight. */
+    val notifyGatewayStatus: Boolean = false,
+    /** A sub-agent finishing its delegated task while Kyllene is out of sight. */
+    val notifySubagents: Boolean = false,
+    /** Finished replies to prompts sent from another device: always, only when away from it, never. */
+    @PhoneOnly
+    val notifyDesktopReplies: dev.hermeskotlin.core.notify3.Notify3DesktopReplies = dev.hermeskotlin.core.notify3.Notify3DesktopReplies.Always,
+    /** What quiet hours ([quietFrom] to [quietUntil]) do to notifications: nothing, silent, or held for a digest. */
+    @PhoneOnly
+    val notifyQuietMode: dev.hermeskotlin.core.notify3.Notify3QuietMode = dev.hermeskotlin.core.notify3.Notify3QuietMode.Off,
+    /** After this many notifications in a day the rest arrive silently; 0 sets no cap. */
+    @PhoneOnly
+    val notifyDailyCap: Int = 0,
+    /** Chats muted for a while, as [mutedChatKey] → when the mute ends (epoch ms). */
+    val mutedChatsUntil: Map<String, Long> = emptyMap(),
+    /** Notifications say only that something arrived: no chat name, reply text or request. */
+    val notifyHideContent: Boolean = false,
+    /** A bot's messages can float as an Android conversation bubble (Android 11 and later). */
+    @PhoneOnly
+    val notifyBubbles: Boolean = false,
+    /** A prompt queued behind a running turn shows as a notification with Send now and Cancel, out of sight. */
+    @PhoneOnly
+    val notifyQueuedPrompts: Boolean = false,
+    /** Kanban cards: a bot asking, a card stopping, or a bot finishing one, while Kyllene is out of sight. */
+    val notifyKanban: Boolean = false,
+    /** Per cron job (`bot/job`): a pattern its report must match for the run to notify; none notifies every run. */
+    val cronNotifyPatterns: Map<String, String> = emptyMap(),
+    /** The ntfy topic the gateway's shell hooks post to; blank while push through hooks is off. This phone's own. */
+    @DeviceLocal
+    val hookPushTopic: String = "",
+    /** A short sound when a reply finishes while Kyllene is in sight. */
+    val replyFinishedSound: Boolean = false,
+    val replyFinishedTone: dev.hermeskotlin.core.notify3.Notify3Tone = dev.hermeskotlin.core.notify3.Notify3Tone.Chime,
+    /** Short buzzes as a turn goes (starts, tools, finishes, fails, needs you), in sight. */
+    @PhoneOnly
+    val turnHaptics: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

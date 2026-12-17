@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications, round 3: the notifications and actions Notify3*.kt post. -->
+<resources>
+    <string name="notify3_channel_system">Átjáró állapota</string>
+    <string name="notify3_channel_subagents">Befejezett alügynökök</string>
+    <string name="notify3_channel_kanban">Kanban-kártyák</string>
+    <string name="notify3_channel_queued">Sorban álló üzenetek</string>
+    <string name="notify3_channel_digest">Csendes órák összesítője</string>
+    <string name="notify3_channel_hooks">Átjáró-hookokon át</string>
+    <string name="notify3_digest_title">Amíg távol voltál</string>
+    <string name="notify3_digest_more">és még %1$d</string>
+    <string name="notify3_hidden_title">Új üzenet</string>
+    <string name="notify3_hidden_request">A Hermesnek szüksége van rád</string>
+    <string name="notify3_hidden_text">Nyisd meg a Kyllene-t a megtekintéshez</string>
+    <string name="notify3_hidden_live">Dolgozik…</string>
+    <string name="notify3_action_stop">Leállítás</string>
+    <string name="notify3_action_steer">Irányítás</string>
+    <string name="notify3_steer_label">Üzenet a futó körnek…</string>
+    <string name="notify3_stop_failed">Nem sikerült leállítani a kört. Nyisd meg a Kyllene-t</string>
+    <string name="notify3_steer_failed">Az irányítás nem ment el. Nyisd meg a Kyllene-t, és próbáld újra</string>
+    <string name="notify3_queued_send_failed">A sorban álló üzenetet nem sikerült most elküldeni. Továbbra is vár</string>
+    <string name="notify3_queued_cancel_failed">A sorban álló üzenetet nem sikerült visszavonni</string>
+    <string name="notify3_action_send_now">Küldés most</string>
+    <string name="notify3_action_cancel_queued">Mégse</string>
+    <string name="notify3_kanban_sent">Válasz elküldve; a kártya újra Kész állapotban</string>
+    <string name="notify3_kanban_moved_on">A kártya közben továbblépett; semmi sem ment el</string>
+    <string name="notify3_kanban_failed">A válasz nem ment el. Nyisd meg a táblát a válaszhoz</string>
+    <string name="notify3_subagent_done">Az alügynök végzett</string>
+    <string name="notify3_subagent_failed">Az alügynök hibázott</string>
+    <string name="notify3_gateway_lost">Az átjáró elérhetetlen</string>
+    <string name="notify3_gateway_lost_text">Egy perce nem elérhető; a Kyllene tovább próbálkozik</string>
+    <string name="notify3_gateway_back">Az átjáró újra elérhető</string>
+    <string name="notify3_gateway_back_text">A Kyllene újra kapcsolódott</string>
+    <string name="notify3_test_title">Tesztértesítés</string>
+    <string name="notify3_test_text">Így érkeznek most a Kyllene értesítései</string>
+    <string name="notify3_kanban_asks">%1$s kérdez</string>
+    <string name="notify3_kanban_stopped">%1$s kártyája megállt</string>
+    <string name="notify3_kanban_finished">%1$s befejezett egy kártyát</string>
+    <string name="notify3_kanban_a_bot">Egy bot</string>
+    <string name="notify3_kanban_answer_label">A válaszod</string>
+    <string name="notify3_hook_open_to_answer">Nyisd meg a Kyllene-t a válaszhoz</string>
+    <plurals name="notify3_digest_text">
+        <item quantity="one">%1$d értesítés várt a csendes órákban</item>
+        <item quantity="other">%1$d értesítés várt a csendes órákban</item>
+    </plurals>
+    <plurals name="notify3_queued_title">
+        <item quantity="one">%1$d üzenet vár</item>
+        <item quantity="other">%1$d üzenet vár</item>
+    </plurals>
+</resources>

@@ -557,7 +557,7 @@ private fun RemovePhoneDialog(phone: KnownPhone?, onDismiss: () -> Unit, onRemov
 
 /** One end of quiet hours: tapping it opens [QuietTimeDialog]. Lined up with the titles of the rows above. */
 @Composable
-private fun TimeRow(title: String, minuteOfDay: Int, onClick: () -> Unit) {
+internal fun TimeRow(title: String, minuteOfDay: Int, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(onClick = onClick).padding(start = 60.dp, end = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -572,7 +572,7 @@ private fun TimeRow(title: String, minuteOfDay: Int, onClick: () -> Unit) {
  * wrapping.
  */
 @Composable
-private fun QuietTimeDialog(start: Boolean?, from: Int, until: Int, onDismiss: () -> Unit, onSet: (Boolean, Int) -> Unit) {
+internal fun QuietTimeDialog(start: Boolean?, from: Int, until: Int, onDismiss: () -> Unit, onSet: (Boolean, Int) -> Unit) {
     // Kept while the dialog fades out, so its title and time don't change first.
     var shown by remember { mutableStateOf(start) }
     if (start != null) shown = start

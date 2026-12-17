@@ -31,6 +31,8 @@ val desktopModule = module {
     single<PushKeys> { linuxPushKeys(get()) ?: NoPushKeys }
     single { PushSetup(get(), get(), get(), get(), get(), get(), available = linuxPushInbox(get()) != null, deviceName = ::computerName) }
     single { InboxApi(get(), get()) }
+    // The reply-finished sound, and its preview in Settings (Notify3DesktopCues.kt).
+    single<dev.hermeskotlin.core.notify3.Notify3CuePlayer> { Notify3JvmCues }
     single { DesktopScreenTool(get(), get(), get()) }
     single<PhoneToolRunner> { get<DesktopScreenTool>() }
     single { PhoneToolsBridge(get(), get(), get(), get(), get(), get(), get(), get(), deviceName = ::computerName, desktopScreensOnly = true) }

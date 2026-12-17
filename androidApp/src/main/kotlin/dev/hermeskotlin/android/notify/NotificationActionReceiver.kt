@@ -80,6 +80,8 @@ class NotificationActionReceiver : BroadcastReceiver(), KoinComponent {
                 if (inbox.markNoticeRead(gateway, key)) notifications.runsRead(gateway, listOf(key))
             }
             ACTION_LIVE_UPDATE_CLEARED -> notifications.dismissLiveUpdate(intent.getIntExtra(EXTRA_LIVE_UPDATE, -1))
+            // Round 3's actions: Stop and Steer, a queued prompt's Send now and Cancel, a Kanban card's Reply.
+            in Notify3Actions.ACTIONS -> getKoin().get<Notify3Actions>().handle(intent, text)
             ACTION_BOT_CLEARED -> intent.getStringExtra(EXTRA_BOT)?.let(notifications::forgetBot)
             ACTION_ROOM_CLEARED -> intent.getStringExtra(ChatNotifications.EXTRA_OPEN_ROOM)?.let(notifications::forgetRoom)
             ACTION_BOT_REPLY -> {
@@ -97,6 +99,8 @@ class NotificationActionReceiver : BroadcastReceiver(), KoinComponent {
             ACTION_REPLY -> {
                 val storedId = intent.getStringExtra(EXTRA_SESSION_ID) ?: return
                 if (text.isNullOrEmpty()) return
+                // Sent from this phone: its reply isn't one to a computer's prompt (Notify3DesktopAway.kt).
+                withContext(Dispatchers.Main) { dev.hermeskotlin.core.notify3.Notify3LocalTurns.sent(storedId, System.currentTimeMillis()) }
                 // Clears the inline reply's spinner; a failure posts in its place.
                 notifications.cancelReply(storedId)
                 // The open chat's, else the watch's chat's (a Pebble's reply notification is for it).

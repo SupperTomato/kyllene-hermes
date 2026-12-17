@@ -4,6 +4,7 @@ import dev.hermeskotlin.core.bots.Bot
 import dev.hermeskotlin.core.bots.BotTrouble
 import dev.hermeskotlin.core.chat.Waiting
 import dev.hermeskotlin.core.cron.CronJob
+import dev.hermeskotlin.core.cron.problem
 import dev.hermeskotlin.ui.inbox.Words
 import dev.hermeskotlin.ui.inbox.words
 import dev.hermeskotlin.ui.resources.*
@@ -28,9 +29,13 @@ sealed interface NeedsYou {
         override val reason: Words get() = Words.Raw(trouble.problem.hint)
     }
 
-    /** One of the bot's routines went wrong. */
+    /** One of the bot's routines went wrong, or is past its time without running (the scheduler is stuck). */
     data class Routine(override val bot: Bot, val job: CronJob) : NeedsYou {
-        override val reason: Words get() = words(Res.string.bots_routine_failed, job.displayName)
+        override val reason: Words get() = if (job.problem == null) {
+            words(Res.string.notify3_routine_overdue, job.displayName)
+        } else {
+            words(Res.string.bots_routine_failed, job.displayName)
+        }
     }
 }
 

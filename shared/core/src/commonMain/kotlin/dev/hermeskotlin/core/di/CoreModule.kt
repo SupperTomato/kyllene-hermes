@@ -214,6 +214,8 @@ val coreModule = module {
     single { SupportNotice(get(), get()) }
     // ntfy is someone else's server: never send it the gateway's cookies.
     single { NtfyClient(get(named(OUTSIDE_CLIENT))) }
+    // Kanban alerts and their Reply (notify3/Notify3Kanban.kt).
+    single { dev.hermeskotlin.core.notify3.Notify3KanbanApi(get()) }
     single { PushApi(get()) }
     single { InboxStore(get()) }
     single { InboxLinks() }
