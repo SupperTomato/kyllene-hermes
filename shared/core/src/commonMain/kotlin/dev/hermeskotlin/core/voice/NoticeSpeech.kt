@@ -40,13 +40,17 @@ object NoticeSpeech {
         val minuteOfDay: Int,
     )
 
-    enum class Skip { Off, OwnApp, NotChosen, Ongoing, GroupSummary, Silent, Category, ScreenOn, NoHeadphones, InCall, QuietHours, Empty }
+    enum class Skip { Off, OwnApp, NotChosen, Private, Ongoing, GroupSummary, Silent, Category, ScreenOn, NoHeadphones, InCall, QuietHours, Empty }
 
     /** Why [notice] isn't read with [settings] in [situation]; null when it is. */
     fun skip(settings: AppSettings, notice: Notice, situation: Situation): Skip? = when {
         !settings.readNotificationsAloud -> Skip.Off
         notice.own -> Skip.OwnApp
         notice.app !in settings.readNotificationsApps -> Skip.NotChosen
+        // Codes, sign-ins and banking are never read (NoticePrivacy.kt).
+        settings.voiceOutput3Phone.noticePrivacy && NoticePrivacy.isPrivate(
+            notice.app, notice.title, notice.text, settings.voiceOutput3Phone.noticePrivateApps, settings.voiceOutput3Phone.noticePrivateWords,
+        ) -> Skip.Private
         notice.ongoing -> Skip.Ongoing
         notice.groupSummary -> Skip.GroupSummary
         notice.silent -> Skip.Silent

@@ -17,6 +17,7 @@ import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.core.settings.deviceSpeechTuning
 import dev.hermeskotlin.core.voice.AndroidDeviceSpeech
 import dev.hermeskotlin.core.voice.DeviceSpeechTuning
+import dev.hermeskotlin.core.voice.NoticePrivacy
 import dev.hermeskotlin.core.voice.NoticeSpeech
 import dev.hermeskotlin.core.voice.phrasedDeviceSpeechPlan
 import dev.hermeskotlin.core.voice.spokenReplyAttributes
@@ -85,7 +86,8 @@ class NoticeReaderService : NotificationListenerService() {
         if (NoticeSpeech.skip(prefs, notice, situation()) != null) return
         // A voice chat has the speaker and the microphone.
         if (isVoiceChatActiveOrStarting()) return
-        val said = NoticeSpeech.phrase(notice)
+        // Who it's from and nothing more, where Settings says so (NoticePrivacy.kt).
+        val said = if (prefs.voiceOutput3Phone.noticeSenderOnly) NoticePrivacy.senderOnly(notice.appLabel, notice.title) else NoticeSpeech.phrase(notice)
         if (!recent.fresh(sbn.key, said, SystemClock.elapsedRealtime())) return
         queue.trySend(said)
     }
