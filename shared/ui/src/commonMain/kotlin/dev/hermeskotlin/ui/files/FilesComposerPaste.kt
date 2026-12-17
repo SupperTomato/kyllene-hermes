@@ -32,7 +32,9 @@ import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.designsystem.text as textColor
 import dev.hermeskotlin.ui.LocalAppSettings
+import androidx.compose.runtime.collectAsState
 import dev.hermeskotlin.ui.chat.ChatActions
+import dev.hermeskotlin.ui.chat.ChatViewModel
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.stringResource
 
@@ -68,6 +70,22 @@ internal fun FilesComposerPaste(actions: ChatActions) {
     val composer = actions.composer
     val own = remember(composer) { FilesOwnEdits() }
     var offer by remember(composer) { mutableStateOf<FilesUrlOffer?>(null) }
+    var longPaste by remember(composer) { mutableStateOf<FilesLongPaste?>(null) }
+    val chat = actions as? ChatViewModel
+    val tray = chat?.attachments?.collectAsState()?.value
+    // Its line goes once the file has left the tray (sent, or removed there).
+    LaunchedEffect(tray) { if (tray != null && tray.none { it.id == longPaste?.id }) longPaste = null }
+    longPaste?.let { paste ->
+        FilesLongPasteLine(
+            paste,
+            onPutBack = {
+                chat?.removeAttachment(paste.id)
+                filesPutBackPaste(composer, paste, own)
+                longPaste = null
+            },
+            onDismiss = { longPaste = null },
+        )
+    }
     LaunchedEffect(composer, settings) {
         var before = composer.text.toString()
         snapshotFlow { composer.text.toString() }.collect { after ->
@@ -80,6 +98,20 @@ internal fun FilesComposerPaste(actions: ChatActions) {
             // The offer goes once its link has left the composer (sent, cleared, edited away).
             offer?.let { if (it.url !in after) offer = null }
             if (span == null || span.text.length < 8) return@collect
+            // A long paste goes as paste.txt, the typed text around it staying (Settings › Chat sets the length).
+            val limit = settings.longPasteChars
+            val chat = actions as? ChatViewModel
+            if (limit > 0 && span.text.length >= limit && chat != null) {
+                filesTakeLongPaste(
+                    composer, span, own,
+                    trayNames = { chat.attachments.value.map { it.name } },
+                    add = { file ->
+                        chat.addAttachments(listOf(file))
+                        chat.attachments.value.any { it.id == file.id }
+                    },
+                )?.let { longPaste = it }
+                return@collect
+            }
             if (settings.urlPasteOffer) {
                 filesBareUrl(span.text)?.let { url ->
                     offer = FilesUrlOffer(url, span.start + (span.text.length - span.text.trimStart().length))

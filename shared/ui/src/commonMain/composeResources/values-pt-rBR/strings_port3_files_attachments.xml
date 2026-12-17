@@ -57,4 +57,10 @@
     <string name="files3_markup_green">Verde</string>
     <string name="files3_markup_blue">Azul</string>
     <string name="files3_markup_white">Branco</string>
+    <string name="files3_paste_attached">O texto colado vai como %1$s (%2$s caracteres).</string>
+    <string name="files3_paste_inline">Colocar de volta no texto</string>
+    <string name="files3_settings_paste">Colagens longas como arquivo</string>
+    <string name="files3_settings_paste_detail">Uma colagem deste tamanho vai como paste.txt, mantendo o editor e o chat legíveis; o que você digitou ao redor fica. Você pode colocá-la de volta no texto.</string>
+    <string name="files3_settings_paste_off">Desligado</string>
+    <string name="files3_settings_paste_chars">%1$s+</string>
 </resources>

@@ -57,4 +57,10 @@
     <string name="files3_markup_green">Verde</string>
     <string name="files3_markup_blue">Azul</string>
     <string name="files3_markup_white">Blanco</string>
+    <string name="files3_paste_attached">El texto pegado va como %1$s (%2$s caracteres).</string>
+    <string name="files3_paste_inline">Volver a poner en el texto</string>
+    <string name="files3_settings_paste">Pegados largos como archivo</string>
+    <string name="files3_settings_paste_detail">Un pegado así de largo va como paste.txt, para que el editor y el chat sigan legibles; lo que escribiste alrededor se queda. Puedes volver a ponerlo en el texto.</string>
+    <string name="files3_settings_paste_off">No</string>
+    <string name="files3_settings_paste_chars">%1$s+</string>
 </resources>

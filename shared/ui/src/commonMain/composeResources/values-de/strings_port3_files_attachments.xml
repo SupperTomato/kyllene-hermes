@@ -57,4 +57,10 @@
     <string name="files3_markup_green">Grün</string>
     <string name="files3_markup_blue">Blau</string>
     <string name="files3_markup_white">Weiß</string>
+    <string name="files3_paste_attached">Eingefügter Text geht als %1$s (%2$s Zeichen).</string>
+    <string name="files3_paste_inline">Wieder einfügen</string>
+    <string name="files3_settings_paste">Lange Einfügungen als Datei</string>
+    <string name="files3_settings_paste_detail">Eine so lange Einfügung geht als paste.txt, damit Eingabefeld und Chat lesbar bleiben; was du drumherum tippst, bleibt. Du kannst sie wieder einfügen.</string>
+    <string name="files3_settings_paste_off">Aus</string>
+    <string name="files3_settings_paste_chars">%1$s+</string>
 </resources>

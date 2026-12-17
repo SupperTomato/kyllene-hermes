@@ -57,4 +57,10 @@
     <string name="files3_markup_green">绿色</string>
     <string name="files3_markup_blue">蓝色</string>
     <string name="files3_markup_white">白色</string>
+    <string name="files3_paste_attached">粘贴的文本将作为 %1$s 发送（%2$s 个字符）。</string>
+    <string name="files3_paste_inline">放回文本中</string>
+    <string name="files3_settings_paste">长文本粘贴为文件</string>
+    <string name="files3_settings_paste_detail">达到此长度的粘贴内容将作为 paste.txt 发送，使输入框和聊天保持清晰；你在周围输入的文字会保留。也可以把它放回文本中。</string>
+    <string name="files3_settings_paste_off">关闭</string>
+    <string name="files3_settings_paste_chars">%1$s+</string>
 </resources>

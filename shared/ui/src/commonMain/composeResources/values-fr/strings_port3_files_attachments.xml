@@ -57,4 +57,10 @@
     <string name="files3_markup_green">Vert</string>
     <string name="files3_markup_blue">Bleu</string>
     <string name="files3_markup_white">Blanc</string>
+    <string name="files3_paste_attached">Le texte collé part en %1$s (%2$s caractères).</string>
+    <string name="files3_paste_inline">Remettre dans le texte</string>
+    <string name="files3_settings_paste">Longs collages en fichier</string>
+    <string name="files3_settings_paste_detail">Un collage aussi long part en paste.txt pour garder la saisie et la conversation lisibles ; ce que vous avez tapé autour reste. Vous pouvez le remettre dans le texte.</string>
+    <string name="files3_settings_paste_off">Non</string>
+    <string name="files3_settings_paste_chars">%1$s+</string>
 </resources>

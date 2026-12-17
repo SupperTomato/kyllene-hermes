@@ -57,4 +57,10 @@
     <string name="files3_markup_green">Zöld</string>
     <string name="files3_markup_blue">Kék</string>
     <string name="files3_markup_white">Fehér</string>
+    <string name="files3_paste_attached">A beillesztett szöveg %1$s fájlként megy (%2$s karakter).</string>
+    <string name="files3_paste_inline">Vissza a szövegbe</string>
+    <string name="files3_settings_paste">Hosszú beillesztés fájlként</string>
+    <string name="files3_settings_paste_detail">Az ilyen hosszú beillesztés paste.txt fájlként megy, így a szövegmező és a csevegés olvasható marad; amit köré írtál, megmarad. Visszateheted a szövegbe.</string>
+    <string name="files3_settings_paste_off">Ki</string>
+    <string name="files3_settings_paste_chars">%1$s+</string>
 </resources>

@@ -57,4 +57,10 @@
     <string name="files3_markup_green">Green</string>
     <string name="files3_markup_blue">Blue</string>
     <string name="files3_markup_white">White</string>
+    <string name="files3_paste_attached">Pasted text went as %1$s (%2$s characters).</string>
+    <string name="files3_paste_inline">Put back inline</string>
+    <string name="files3_settings_paste">Long pastes as a file</string>
+    <string name="files3_settings_paste_detail">A paste this long goes as paste.txt, keeping the composer and the chat readable; what you typed around it stays. You can put it back inline.</string>
+    <string name="files3_settings_paste_off">Off</string>
+    <string name="files3_settings_paste_chars">%1$s+</string>
 </resources>
