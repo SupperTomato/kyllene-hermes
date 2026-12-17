@@ -203,7 +203,10 @@ private fun Panel(
     onOpenScreenSettings: () -> Unit,
     onClose: () -> Unit,
 ) {
-    AssistantBackdrop(onClose) {
+    // Each call-up comes in again: the card rises and bounces, the backdrop dims in (AssistantEntrance).
+    val shows by model.shows.collectAsState()
+    val entrance = rememberAssistantEntrance(shows)
+    AssistantBackdrop(onClose, dim = entrance.dim.value) {
         val circling by model.circling.collectAsState()
         if (circling) {
             val screen by model.screen.collectAsState()
@@ -211,18 +214,20 @@ private fun Panel(
             MessengerEdge(model, Modifier.fillMaxSize())
         } else {
             MessengerEdge(model, Modifier.fillMaxSize())
-            Card(model, microphoneAllowed, onOpenHerald, onAllowMicrophone, onOpenScreenSettings, onClose)
+            Box(Modifier.assistantCardEntrance(entrance)) {
+                Card(model, microphoneAllowed, onOpenHerald, onAllowMicrophone, onOpenScreenSettings, onClose)
+            }
         }
     }
 }
 
-/** The dimmed screen behind the card, which closes the panel when tapped. */
+/** The dimmed screen behind the card, which closes the panel when tapped; [dim] fades it in. */
 @Composable
-internal fun AssistantBackdrop(onClose: () -> Unit, content: @Composable () -> Unit) {
+internal fun AssistantBackdrop(onClose: () -> Unit, dim: Float = 1f, content: @Composable () -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.18f))
+            .background(Color.Black.copy(alpha = 0.18f * dim.coerceIn(0f, 1f)))
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose),
         contentAlignment = Alignment.BottomCenter,
     ) { content() }
