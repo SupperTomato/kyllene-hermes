@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_title">Érzékeny jogosultságok</string>
+    <string name="sc_entry_detail">Hermes-billentyűzet, beszédgomb, Futtatás Termuxban. Mind ki</string>
+    <string name="sc_entry_detail_on">%1$d bekapcsolva</string>
+    <string name="sc_page_note">Mindegyikkel a Kyllene többet tehet ezen a telefonon, mint egy alkalmazás általában. Mind ki van kapcsolva; mindegyikhez kell egy lépés az Androidban, amelyet csak te tehetsz meg, és egyik sem engedi, hogy a Hermes lássa vagy irányítsa a telefont.</string>
+    <string name="sc_section_keyboard">Hermes-billentyűzet</string>
+    <string name="sc_keyboard_note">Billentyűzet bármely alkalmazáshoz: diktálj a mezőbe a Beállítások › Hang alatt választott motorral, és a Hermesszel írasd át, fordítsd le vagy válaszold meg a szövegét. Soha nem naplózza, őrzi meg vagy küldi el, amit gépelsz. Csak egy általad megérintett átalakítás küldi el a mező szövegét (vagy a kijelölt részt) új csevegésként: fizetős kör, és először rákérdez. Jelszómezőkben semmit sem tesz; privát mezőkben (inkognitó) csak a telefon saját felismerője működik, és semmi sem megy a Hermeshez.</string>
+    <string name="sc_keyboard">Hermes-billentyűzet</string>
+    <string name="sc_keyboard_detail">A Kyllene billentyűzetként jelenik meg az Android billentyűzetlistájában</string>
+    <string name="sc_keyboard_list">Kapcsold be az Android billentyűzetlistájában</string>
+    <string name="sc_keyboard_pick">Váltás a Hermes-billentyűzetre</string>
+    <string name="sc_keyboard_translate">Fordítás erre</string>
+    <string name="sc_keyboard_translate_detail">A nyelv, amelyre a billentyűzet Fordítás gombja fordít</string>
+    <string name="sc_keyboard_agreed">Az átalakítások kérdés nélkül küldenek</string>
+    <string name="sc_keyboard_agreed_detail">Első alkalommal beleegyeztél. Kapcsold ki, hogy újra rákérdezzen</string>
+    <string name="sc_section_talk_key">Beszédgomb</string>
+    <string name="sc_talk_key_note">Tarts lenyomva egy hangerőgombot (vagy nyomd meg kétszer) bármely alkalmazásban, bekapcsolt képernyővel, hogy a Kyllene hangos csevegésén át beszélj a Hermesszel: elkezd figyelni, és elengedéskor elküldi, amit mondtál. Egy rövid nyomás továbbra is a hangerőt állítja. Az Androidban be kell kapcsolni a Kyllene beszédgombját a Kisegítő lehetőségekben; csak a gombnyomásokat látja, a képernyőt soha.</string>
+    <string name="sc_talk_key">Beszédgomb</string>
+    <string name="sc_talk_key_detail">Egy hangerőgombbal bármely alkalmazásból beszélhetsz a Hermesszel</string>
+    <string name="sc_talk_key_open">Kapcsold be a Kyllene beszédgombját a Kisegítő lehetőségekben</string>
+    <string name="sc_talk_key_which">Gomb</string>
+    <string name="sc_talk_key_volume_down">Hangerő le</string>
+    <string name="sc_talk_key_volume_up">Hangerő fel</string>
+    <string name="sc_talk_key_gesture">Hogyan</string>
+    <string name="sc_talk_key_hold">Nyomva tartás</string>
+    <string name="sc_talk_key_twice">Dupla nyomás</string>
+    <string name="sc_talk_key_hold_detail">Tartsd lenyomva a beszédhez, engedd el a küldéshez. Ha nincs nyitott hangos csevegés, az első nyomás megnyit egyet.</string>
+    <string name="sc_talk_key_twice_detail">Nyomd meg kétszer gyorsan a beszédhez, még egyszer a küldéshez.</string>
+    <string name="sc_section_termux">Termux</string>
+    <string name="sc_termux_note">A válaszok kódblokkjaihoz hozzáadja a „Futtatás Termuxban ezen a telefonon” műveletet. Ezen a telefonon fut, a Termuxban, nem az átjáródon (az a Terminál oldal). Minden futtatás megmutatja a pontos kódot és előbb rákérdez; semmi sem fut magától egy válaszból, és a kimenet a Termuxban marad.</string>
+    <string name="sc_termux">Futtatás Termuxban</string>
+    <string name="sc_termux_detail">A shell- és Python-kódblokkok futhatnak a Termuxban ezen a telefonon</string>
+    <string name="sc_termux_missing">A Termux nincs telepítve ezen a telefonon.</string>
+    <string name="sc_termux_allow">Parancsok futtatásának engedélyezése a Termuxban</string>
+    <string name="sc_termux_ready">A Termux kész.</string>
+    <string name="sc_termux_setup">A Termuxnak engedélyeznie kell más alkalmazásokat is: add hozzá a(z) %1$s sort a ~/.termux/termux.properties fájlhoz, majd futtasd a termux-reload-settings parancsot a Termuxban.</string>
+    <string name="sc_termux_run">Futtatás Termuxban ezen a telefonon</string>
+    <string name="sc_termux_title">Futtatod a Termuxban ezen a telefonon?</string>
+    <string name="sc_termux_confirm">Ez a kód ezen a telefonon fut, egy új Termux-munkamenetben, nem az átjáródon. Előbb nézd át.</string>
+    <string name="sc_termux_not_allowed">A Kyllene még nem futtathat parancsokat a Termuxban.</string>
+    <string name="sc_termux_refused">A Termux nem fogadta el. Ellenőrizd, hogy engedi-e más alkalmazásokat (allow-external-apps).</string>
+    <string name="sc_termux_where">A kimenet a Termuxban marad.</string>
+    <string name="sc_termux_run_button">Futtatás</string>
+    <string name="sc_cancel">Mégse</string>
+    <string name="sc_copy">Másolás</string>
+</resources>

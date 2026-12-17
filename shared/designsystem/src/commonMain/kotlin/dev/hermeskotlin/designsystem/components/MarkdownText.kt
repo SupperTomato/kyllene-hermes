@@ -542,6 +542,8 @@ internal fun CodeBlock(code: String, language: String?, style: TextStyle) {
                 color = Theme[colors][textTertiary],
                 modifier = Modifier.weight(1f),
             )
+            // An extra action from the app (CodeBlockActions.kt), once the block is whole.
+            if (!LocalStreaming.current) LocalCodeBlockAction.current?.invoke(code, language)
             CopyPill(code)
         } }
         val scroll = rememberScrollState()

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_title">Pouvoirs sensibles</string>
+    <string name="sc_entry_detail">Clavier Hermes, touche pour parler, Exécuter dans Termux. Tout désactivé</string>
+    <string name="sc_entry_detail_on">%1$d activés</string>
+    <string name="sc_page_note">Chacun permet à Kyllene d’en faire plus sur ce téléphone qu’une app d’habitude. Tous sont désactivés ; chacun demande aussi une étape dans Android que vous seul pouvez faire, et aucun ne laisse Hermes voir ou piloter le téléphone.</string>
+    <string name="sc_section_keyboard">Clavier Hermes</string>
+    <string name="sc_keyboard_note">Un clavier pour toutes les apps : dictez dans le champ avec le moteur choisi dans Réglages › Voix, et réécrivez, traduisez ou répondez à son texte avec Hermes. Il n’enregistre, ne garde ni n’envoie jamais ce que vous tapez. Seule une transformation que vous touchez envoie le texte du champ (ou la partie sélectionnée), dans un nouveau chat : un tour payant, et la première fois il demande. Dans les champs de mot de passe il ne fait rien ; dans les champs privés (navigation privée) seule la reconnaissance du téléphone fonctionne, et rien ne part vers Hermes.</string>
+    <string name="sc_keyboard">Clavier Hermes</string>
+    <string name="sc_keyboard_detail">Propose Kyllene comme clavier dans la liste des claviers d’Android</string>
+    <string name="sc_keyboard_list">L’activer dans la liste des claviers d’Android</string>
+    <string name="sc_keyboard_pick">Passer au clavier Hermes</string>
+    <string name="sc_keyboard_translate">Traduire en</string>
+    <string name="sc_keyboard_translate_detail">La langue dans laquelle écrit Traduire du clavier</string>
+    <string name="sc_keyboard_agreed">Les transformations partent sans demander</string>
+    <string name="sc_keyboard_agreed_detail">Vous avez accepté la première fois. Désactivez pour être de nouveau sollicité</string>
+    <string name="sc_section_talk_key">Touche pour parler</string>
+    <string name="sc_talk_key_note">Maintenez une touche de volume (ou appuyez deux fois) dans n’importe quelle app, écran allumé, pour parler à Hermes via le chat vocal de Kyllene : il se met à écouter, et relâcher envoie ce que vous avez dit. Un appui court change toujours le volume. Android demande d’activer la touche pour parler de Kyllene dans Accessibilité ; elle ne voit que les appuis de touches, jamais l’écran.</string>
+    <string name="sc_talk_key">Touche pour parler</string>
+    <string name="sc_talk_key_detail">Une touche de volume parle à Hermes depuis n’importe quelle app</string>
+    <string name="sc_talk_key_open">Activer la touche pour parler de Kyllene dans Accessibilité</string>
+    <string name="sc_talk_key_which">Touche</string>
+    <string name="sc_talk_key_volume_down">Volume bas</string>
+    <string name="sc_talk_key_volume_up">Volume haut</string>
+    <string name="sc_talk_key_gesture">Comment</string>
+    <string name="sc_talk_key_hold">Maintenir</string>
+    <string name="sc_talk_key_twice">Appuyer deux fois</string>
+    <string name="sc_talk_key_hold_detail">Maintenez la touche pour parler ; relâchez pour envoyer. Sans chat vocal ouvert, le premier appui en ouvre un.</string>
+    <string name="sc_talk_key_twice_detail">Appuyez deux fois rapidement pour parler ; appuyez encore une fois pour envoyer.</string>
+    <string name="sc_section_termux">Termux</string>
+    <string name="sc_termux_note">Ajoute « Exécuter dans Termux sur ce téléphone » aux blocs de code des réponses. Cela s’exécute sur ce téléphone, dans Termux, pas sur votre passerelle (c’est la page Terminal). Chaque exécution montre le code exact et demande d’abord ; rien ne s’exécute seul depuis une réponse, et la sortie reste dans Termux.</string>
+    <string name="sc_termux">Exécuter dans Termux</string>
+    <string name="sc_termux_detail">Les blocs shell et Python peuvent s’exécuter dans Termux sur ce téléphone</string>
+    <string name="sc_termux_missing">Termux n’est pas installé sur ce téléphone.</string>
+    <string name="sc_termux_allow">Autoriser l’exécution de commandes dans Termux</string>
+    <string name="sc_termux_ready">Termux est prêt.</string>
+    <string name="sc_termux_setup">Termux doit aussi autoriser les autres apps : ajoutez %1$s à ~/.termux/termux.properties, puis lancez termux-reload-settings dans Termux.</string>
+    <string name="sc_termux_run">Exécuter dans Termux sur ce téléphone</string>
+    <string name="sc_termux_title">Exécuter dans Termux sur ce téléphone ?</string>
+    <string name="sc_termux_confirm">Ce code s’exécute sur ce téléphone, dans une nouvelle session Termux, pas sur votre passerelle. Vérifiez-le d’abord.</string>
+    <string name="sc_termux_not_allowed">Kyllene n’a pas encore le droit d’exécuter des commandes dans Termux.</string>
+    <string name="sc_termux_refused">Termux ne l’a pas accepté. Vérifiez qu’il autorise les autres apps (allow-external-apps).</string>
+    <string name="sc_termux_where">La sortie reste dans Termux.</string>
+    <string name="sc_termux_run_button">Exécuter</string>
+    <string name="sc_cancel">Annuler</string>
+    <string name="sc_copy">Copier</string>
+</resources>

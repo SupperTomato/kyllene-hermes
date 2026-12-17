@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_title">Sensitive powers</string>
+    <string name="sc_entry_detail">Hermes keyboard, talk key, Run in Termux. All off</string>
+    <string name="sc_entry_detail_on">%1$d on</string>
+    <string name="sc_page_note">Each of these lets Kyllene do more on this phone than an app usually does. All are off; each also needs a step in Android that only you can take, and none of them lets Hermes see or drive the phone.</string>
+    <string name="sc_section_keyboard">Hermes keyboard</string>
+    <string name="sc_keyboard_note">A keyboard for any app: dictate into the field with the engine picked in Settings › Voice, and rewrite, translate or answer its text through Hermes. It never logs, keeps or sends what you type. Only a transform you tap sends the field’s text (or the part selected), as a new chat: a paid turn, and the first one asks. In password fields it does nothing; in private fields (incognito) only the phone’s own recognizer works, and nothing goes to Hermes.</string>
+    <string name="sc_keyboard">Hermes keyboard</string>
+    <string name="sc_keyboard_detail">Offers Kyllene as a keyboard in Android’s keyboard list</string>
+    <string name="sc_keyboard_list">Turn it on in Android’s keyboard list</string>
+    <string name="sc_keyboard_pick">Switch to the Hermes keyboard</string>
+    <string name="sc_keyboard_translate">Translate into</string>
+    <string name="sc_keyboard_translate_detail">The language the keyboard’s Translate writes in</string>
+    <string name="sc_keyboard_agreed">Transforms send without asking</string>
+    <string name="sc_keyboard_agreed_detail">You agreed the first time. Turn off to be asked again</string>
+    <string name="sc_section_talk_key">Talk key</string>
+    <string name="sc_talk_key_note">Hold a volume key (or press it twice) in any app, with the screen on, to talk to Hermes through Kyllene’s voice chat: it starts listening, and letting go sends what you said. A short press still changes the volume. Android needs Kyllene’s talk key turned on in Accessibility; it can only see presses of keys, never the screen.</string>
+    <string name="sc_talk_key">Talk key</string>
+    <string name="sc_talk_key_detail">A volume key talks to Hermes from any app</string>
+    <string name="sc_talk_key_open">Turn on Kyllene’s talk key in Accessibility</string>
+    <string name="sc_talk_key_which">Key</string>
+    <string name="sc_talk_key_volume_down">Volume down</string>
+    <string name="sc_talk_key_volume_up">Volume up</string>
+    <string name="sc_talk_key_gesture">How</string>
+    <string name="sc_talk_key_hold">Hold</string>
+    <string name="sc_talk_key_twice">Press twice</string>
+    <string name="sc_talk_key_hold_detail">Hold the key to talk; let go to send. With no voice chat open, the first hold opens one.</string>
+    <string name="sc_talk_key_twice_detail">Press twice quickly to talk; press once more to send.</string>
+    <string name="sc_section_termux">Termux</string>
+    <string name="sc_termux_note">Adds “Run in Termux on this phone” to code blocks in replies. It runs on this phone, in Termux, not on your gateway (that’s the Terminal page). Every run shows the exact code and asks first; nothing runs from a reply on its own, and its output stays in Termux.</string>
+    <string name="sc_termux">Run in Termux</string>
+    <string name="sc_termux_detail">Shell and Python code blocks can run in Termux on this phone</string>
+    <string name="sc_termux_missing">Termux isn’t installed on this phone.</string>
+    <string name="sc_termux_allow">Allow running commands in Termux</string>
+    <string name="sc_termux_ready">Termux is ready.</string>
+    <string name="sc_termux_setup">Termux also has to allow other apps: add %1$s to ~/.termux/termux.properties, then run termux-reload-settings in Termux.</string>
+    <string name="sc_termux_run">Run in Termux on this phone</string>
+    <string name="sc_termux_title">Run in Termux on this phone?</string>
+    <string name="sc_termux_confirm">This code runs on this phone, in a new Termux session, not on your gateway. Check it first.</string>
+    <string name="sc_termux_not_allowed">Kyllene isn’t allowed to run commands in Termux yet.</string>
+    <string name="sc_termux_refused">Termux didn’t take it. Check that it allows other apps (allow-external-apps).</string>
+    <string name="sc_termux_where">Its output stays in Termux.</string>
+    <string name="sc_termux_run_button">Run</string>
+    <string name="sc_cancel">Cancel</string>
+    <string name="sc_copy">Copy</string>
+</resources>

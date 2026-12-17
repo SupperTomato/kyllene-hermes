@@ -430,6 +430,7 @@ fun SettingsScreen(
     if (sidebarPagesOpen) SidebarPagesScreen(settings, viewModel::update, onBack = { sidebarPagesOpen = false })
     Notify3SettingsOverlay(settings, viewModel::update)
     EntryAutomation3SettingsOverlay(settings, viewModel::update)
+    SensitiveControlSettingsOverlay(settings, viewModel::update)
     Approvals3SettingsOverlay(settings, viewModel::update, gateway, profile)
     if (languageOpen) LanguageScreen(onBack = { languageOpen = false })
     if (creditsOpen) CreditsScreen(onBack = { creditsOpen = false })
@@ -1204,6 +1205,8 @@ internal fun SettingsView(
                     AutomationEntrySettingsRows(settings, onUpdate)
                     // Triggers, share actions, shortcuts, the assistant's gestures, Tasker events: EntryAutomation3SettingsScreen.kt.
                     EntryAutomation3SettingsEntry(settings)
+                    // The Hermes keyboard, the talk key, Run in Termux: SensitiveControlSettingsScreen.kt.
+                    SensitiveControlSettingsEntry(settings)
                 }
 
                 if (!isDesktop) Section(stringResource(Res.string.settings_section_privacy)) {

@@ -4,6 +4,12 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Run in Termux on this phone (sensitivecontrol): Termux's own "dangerous" permission, asked for only once that
+         setting is on, and Termux itself, to see that it's installed. -->
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
+    <queries>
+        <package android:name="com.termux" />
+    </queries>
     <!-- A GPT-Live call switches the audio to call mode and the speaker. -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- WebRTC watches the network for the call; without this it aborts as the call starts. -->
@@ -1020,6 +1026,33 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity=".ea3pip"
             android:theme="@style/Theme.HermesKotlin" />
+        <!-- The Hermes keyboard and the talk key (sensitivecontrol/): disabled until their switches in Settings are on. -->
+        <service
+            android:name=".sensitivecontrol.SensitiveKeyboardService"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/sc_keyboard_label"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/sc_keyboard_method" />
+        </service>
+        <service
+            android:name=".sensitivecontrol.SensitiveTalkKeyService"
+            android:enabled="false"
+            android:exported="false"
+            android:label="@string/sc_talk_key_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/sc_talk_key" />
+        </service>
         <service
             android:name=".entry3.Entry3ScreenReaderService"
             android:enabled="false"
