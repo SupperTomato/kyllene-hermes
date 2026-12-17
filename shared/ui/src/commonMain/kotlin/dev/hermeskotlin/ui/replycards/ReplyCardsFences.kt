@@ -5,6 +5,7 @@ import androidx.compose.runtime.remember
 import com.composables.icons.lucide.FolderTree
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Workflow
+import dev.hermeskotlin.core.replycards.EmailDraft
 import dev.hermeskotlin.core.replycards.MermaidParser
 import dev.hermeskotlin.core.replycards.ReplyArtifacts
 import dev.hermeskotlin.core.replycards.ReplyDataCards
@@ -39,6 +40,12 @@ internal val ReplyCardsFenceRenderers: List<ReplyFenceRenderer> = listOf(
         if (fence.streaming) return@ReplyFenceRenderer null
         val card = ReplyDataCards.parse(fence.language, fence.code) ?: return@ReplyFenceRenderer null
         { DataCardFence(card, fence) }
+    },
+    // An email draft: a card whose Send opens the mail app filled in.
+    ReplyFenceRenderer { fence ->
+        if (fence.streaming) return@ReplyFenceRenderer null
+        val draft = EmailDraft.parse(fence.language, fence.code) ?: return@ReplyFenceRenderer null
+        { EmailCard(draft, fence) }
     },
     // A file tree, drawn with folders and files.
     ReplyFenceRenderer { fence ->
