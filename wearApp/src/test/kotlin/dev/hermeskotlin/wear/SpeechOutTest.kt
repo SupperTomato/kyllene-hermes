@@ -1,6 +1,7 @@
 package dev.hermeskotlin.wear
 
 import android.app.Application
+import android.media.AudioAttributes
 import android.os.Looper
 import android.speech.tts.TextToSpeech
 import org.junit.Test
@@ -31,5 +32,13 @@ class SpeechOutTest {
         main.idle()
         assertFalse(speech.speaking.value)
         speech.release()
+    }
+
+    @Test
+    fun repliesPlayAsSpeechOnTheMediaVolume() {
+        val attributes = watchSpeechAttributes()
+        // Not USAGE_ASSISTANT: newer Wear OS gives that a volume of its own, which can sit at 0.
+        assertEquals(AudioAttributes.USAGE_MEDIA, attributes.usage)
+        assertEquals(AudioAttributes.CONTENT_TYPE_SPEECH, attributes.contentType)
     }
 }

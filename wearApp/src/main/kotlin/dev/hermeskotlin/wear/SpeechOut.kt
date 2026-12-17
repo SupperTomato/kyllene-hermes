@@ -130,9 +130,7 @@ class SpeechOut(private val context: Context) {
             if (next >= count) _speaking.value = false else pump()
         }
         try {
-            media.setAudioAttributes(
-                AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
-            )
+            media.setAudioAttributes(watchSpeechAttributes())
             media.setDataSource(file.absolutePath)
             media.setOnCompletionListener { finished() }
             media.setOnErrorListener { _, _, _ ->
@@ -151,6 +149,7 @@ class SpeechOut(private val context: Context) {
         val last = UUID.randomUUID().toString()
         _speaking.value = true
         engine.language = Locale.getDefault()
+        engine.setAudioAttributes(watchSpeechAttributes())
         engine.setOnUtteranceProgressListener(
             object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) = Unit
@@ -194,3 +193,14 @@ class SpeechOut(private val context: Context) {
         )
     }
 }
+
+/**
+ * How a reply is played on the watch, in the gateway's voice or its own: speech on the media volume. Not
+ * `USAGE_ASSISTANT`: on newer Android and Wear OS that has a volume of its own (`streamAssistantNotAliasedToMusic`),
+ * which can sit at 0 with no way to raise it from the watch's volume control, so the reply would play unheard. As the
+ * phone plays its spoken replies (`spokenReplyAttributes()`).
+ */
+internal fun watchSpeechAttributes(): AudioAttributes = AudioAttributes.Builder()
+    .setUsage(AudioAttributes.USAGE_MEDIA)
+    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+    .build()
