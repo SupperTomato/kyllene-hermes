@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_tool_media">Commandes multimédia</string>
+    <string name="pt3_tool_media_detail">Lance, met en pause, passe ou revient dans ce qui joue, comme les boutons d’un casque. Ne demande jamais : tu l’entends.</string>
+    <string name="pt3_agent_section">Outils du téléphone de Kyllene</string>
+    <string name="pt3_agent_note">Ils n’atteignent l’agent que par le plugin herald-push de Kyllene, jamais par le connecteur officiel.</string>
+</resources>

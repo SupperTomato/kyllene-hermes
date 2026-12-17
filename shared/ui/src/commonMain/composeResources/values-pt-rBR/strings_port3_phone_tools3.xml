@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_tool_media">Controles de mídia</string>
+    <string name="pt3_tool_media_detail">Toca, pausa, pula ou volta no que está tocando, como os botões de um fone. Nunca pergunta: você ouve.</string>
+    <string name="pt3_agent_section">Ferramentas próprias do Kyllene</string>
+    <string name="pt3_agent_note">Estas chegam ao agente só pelo plugin herald-push do Kyllene, nunca pelo conector oficial.</string>
+</resources>

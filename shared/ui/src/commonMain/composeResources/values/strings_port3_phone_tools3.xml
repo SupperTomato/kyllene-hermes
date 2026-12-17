@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_tool_media">Media controls</string>
+    <string name="pt3_tool_media_detail">Plays, pauses, skips or goes back in whatever plays now, as a headset’s buttons do. Never asks: you hear it.</string>
+    <string name="pt3_agent_section">Kyllene’s own phone tools</string>
+    <string name="pt3_agent_note">These reach the agent only through Kyllene’s herald-push plugin, never through the official connector.</string>
+</resources>

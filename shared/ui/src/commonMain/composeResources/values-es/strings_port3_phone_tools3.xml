@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_tool_media">Controles multimedia</string>
+    <string name="pt3_tool_media_detail">Reproduce, pausa, salta o retrocede en lo que suena ahora, como los botones de unos auriculares. Nunca pregunta: lo oyes.</string>
+    <string name="pt3_agent_section">Herramientas propias de Kyllene</string>
+    <string name="pt3_agent_note">Estas llegan al agente solo mediante el plugin herald-push de Kyllene, nunca por el conector oficial.</string>
+</resources>

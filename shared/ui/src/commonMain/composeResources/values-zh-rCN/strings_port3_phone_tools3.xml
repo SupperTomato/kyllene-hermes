@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_tool_media">媒体控制</string>
+    <string name="pt3_tool_media_detail">像耳机按钮一样，播放、暂停、跳过或返回当前播放的内容。从不询问：你能听到。</string>
+    <string name="pt3_agent_section">Kyllene 自己的手机工具</string>
+    <string name="pt3_agent_note">这些工具只通过 Kyllene 的 herald-push 插件提供给智能体，从不通过官方连接器。</string>
+</resources>

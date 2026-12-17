@@ -657,6 +657,9 @@ data class AppSettings(
      */
     @PhoneOnly
     val tailscaleAutoConnect: Boolean = false,
+    /** Round-3 phone tools: alarms kept in the app, direct calls and texts, the intents allowlist, action tiles. */
+    @DeviceLocal
+    val phoneTools3: PhoneTools3Settings = PhoneTools3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

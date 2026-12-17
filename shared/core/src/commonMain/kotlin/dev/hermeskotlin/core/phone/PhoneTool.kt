@@ -32,6 +32,8 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     Record("phone_record_audio", "Record audio", "Records from the microphone, with a notification while it does, up to 30 minutes, for a meeting or a voice note."),
     Sensors("phone_sensors", "Sensors", "Reads the motion, light, pressure, proximity and step sensors once."),
     ShowUi("phone_show_ui", "Screens in the chat (experiment)", "The agent draws a small screen under its reply, with buttons, choices or a form, and waits up to 5 minutes for your tap."),
+    // Round 3 (core/phone/tools3): each off until switched on, like the rest.
+    Media("phone_media", "Media controls", "Play, pause, skip or go back in whatever plays now, as a headset's buttons do."),
 
     /** Shown under Calls, not with the tools: it rings, as an approval does with [AppSettings.phoneRings]. */
     CallMe(
@@ -59,11 +61,12 @@ val PhoneTool.hasWriteConfirmation: Boolean
         PhoneTool.Battery, PhoneTool.Network, PhoneTool.ScreenTime, PhoneTool.Location,
         PhoneTool.Contacts, PhoneTool.ShowUi, PhoneTool.CallMe, PhoneTool.Torch, PhoneTool.Find,
         PhoneTool.Notify, PhoneTool.Sensors -> false
+        else -> dev.hermeskotlin.core.phone.tools3.PhoneTools3.confirms(this)
     }
 
 /** Whether this tool's existing write/action prompt is required. Stale overrides for other tools are ignored. */
 fun AppSettings.requiresPhoneToolPermission(tool: PhoneTool): Boolean =
-    tool.hasWriteConfirmation && (phoneToolsAsk[tool.id] ?: true)
+    tool.hasWriteConfirmation && (dev.hermeskotlin.core.phone.tools3.PhoneTools3.alwaysAsks(tool) || phoneToolsAsk[tool.id] ?: true)
 
 /** [tool]'s approval set to [required]; unchanged for a tool that's off or has nothing to approve. */
 fun AppSettings.withPhoneToolApproval(tool: PhoneTool, required: Boolean): AppSettings =

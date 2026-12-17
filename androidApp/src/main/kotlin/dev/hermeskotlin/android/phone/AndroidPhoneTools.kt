@@ -58,6 +58,9 @@ class AndroidPhoneTools(
     private val record = RecordTool(context, confirmations, uploads)
     private val sensors = SensorsTool(context)
 
+    /** Round 3's tools (Tools3Runner.kt). */
+    private val tools3 = Tools3Runner(context, confirmations, uploads)
+
     override suspend fun run(tool: PhoneTool, args: JsonObject, session: String, origin: JsonRpcClient?): JsonElement =
         if (tool == PhoneTool.ShowUi) withContext(Dispatchers.Main.immediate) { showUi.run(args, session, origin) }
         else run(tool, args, session)
@@ -91,6 +94,7 @@ class AndroidPhoneTools(
             PhoneTool.Record -> record.run(args)
             PhoneTool.Sensors -> sensors.run(args)
             PhoneTool.ShowUi -> throw PhoneToolException(AgentScreens.NOT_SHOWN)
+            else -> tools3.run(tool, args, session)
         }
     }
 

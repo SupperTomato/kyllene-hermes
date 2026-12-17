@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_tool_media">Mediensteuerung</string>
+    <string name="pt3_tool_media_detail">Spielt ab, pausiert, springt vor oder zurück in dem, was gerade läuft, wie die Tasten eines Headsets. Fragt nie: du hörst es.</string>
+    <string name="pt3_agent_section">Kyllenes eigene Telefon-Tools</string>
+    <string name="pt3_agent_note">Diese erreichen den Agenten nur über Kyllenes herald-push-Plugin, nie über den offiziellen Connector.</string>
+</resources>

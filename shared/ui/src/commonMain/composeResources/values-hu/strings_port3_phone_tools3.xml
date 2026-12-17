@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt3_tool_media">Médiavezérlés</string>
+    <string name="pt3_tool_media_detail">Lejátssza, szünetelteti, lépteti vagy visszalépteti, ami most szól, mint egy headset gombjai. Sosem kérdez: hallod.</string>
+    <string name="pt3_agent_section">Kyllene saját telefoneszközei</string>
+    <string name="pt3_agent_note">Ezek csak Kyllene herald-push bővítményén át jutnak el az ágenshez, a hivatalos csatolón soha.</string>
+</resources>
