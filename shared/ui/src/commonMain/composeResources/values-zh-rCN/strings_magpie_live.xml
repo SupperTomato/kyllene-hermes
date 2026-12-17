@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Magpie page’s Live tab, in Simplified Chinese. -->
+<resources>
+    <string name="magpie_live_now">当前实时</string>
+    <string name="magpie_live_now_detail">Hermes 此刻向 Magpie 发出的请求。</string>
+    <string name="magpie_live_refresh">立即刷新</string>
+    <string name="magpie_live_show_others">显示其他应用</string>
+    <string name="magpie_live_every">每 %1$d 秒</string>
+    <string name="magpie_live_not_configured">Hermes 的 Magpie 端点尚未设置。</string>
+    <string name="magpie_live_looping">Hermes 陷入循环</string>
+    <string name="magpie_live_idle">Hermes 空闲中</string>
+    <string name="magpie_live_idle_detail">目前没有 Hermes 的请求在等待模型。</string>
+    <string name="magpie_live_no_problems">过去一小时没有问题</string>
+    <string name="magpie_live_whole_gateway">整个网关</string>
+    <string name="magpie_live_whole_gateway_sub">进行中，所有应用</string>
+    <string name="magpie_live_queue">队列</string>
+    <string name="magpie_live_queue_waiting">等待账号</string>
+    <string name="magpie_live_queue_empty">无人等待</string>
+    <string name="magpie_live_rate_limit">速率限制</string>
+    <string name="magpie_live_limited">受限</string>
+    <string name="magpie_live_ok">正常</string>
+    <string name="magpie_live_key">密钥 %1$s</string>
+    <string name="magpie_live_hermes_key">Hermes 的密钥</string>
+    <string name="magpie_live_tools">工具</string>
+    <string name="magpie_live_tools_sub">运行中的 MCP 调用</string>
+    <string name="magpie_live_needs_look">需要关注</string>
+    <string name="magpie_live_needs_look_detail">当前或过去一小时内的问题，最严重的在前。</string>
+    <string name="magpie_live_quoted">“%1$s”</string>
+    <string name="magpie_live_problem_loop_text">Magpie 在过去 %1$d 分钟内停止了不断重复的回复。</string>
+    <string name="magpie_live_problem_limit">Hermes 的密钥被限速</string>
+    <string name="magpie_live_problem_limit_text">Hermes 发送过多过快，Magpie 正在限制它；在缓解之前请求会等待或失败。</string>
+    <string name="magpie_live_problem_queue_text">所有可服务的账号都在忙；有空位时就会开始。</string>
+    <string name="magpie_live_problem_slow_text">模型尚未开始回答。大任务思考较久是正常的，账号卡住则不正常。</string>
+    <string name="magpie_live_problem_errors_text">Hermes 收到的是错误而不是回答；下面的列表说明了原因。</string>
+    <string name="magpie_live_problem_loops_earlier_text">Magpie 停止了一个不断重复的回复；目前没有循环。</string>
+    <string name="magpie_live_problem_retries_text">某次尝试失败，Magpie 重试或转交了它；Hermes 仍然得到了回答。</string>
+    <string name="magpie_live_problem_canceled_text">Hermes 提前挂断，通常是按了停止或子代理结束。</string>
+    <string name="magpie_live_see_requests">查看请求</string>
+    <string name="magpie_live_in_flight">进行中</string>
+    <string name="magpie_live_in_flight_detail">每个未完成的请求显示为随时间增长的条；颜色表示它当前在做什么。</string>
+    <string name="magpie_live_nothing_hermes">Hermes 当前没有进行中的请求。新请求会以运行时增长的条形显示在这里。</string>
+    <string name="magpie_live_nothing_gateway">网关当前没有进行中的请求。</string>
+    <string name="magpie_live_show_all">显示全部 %1$d 个</string>
+    <string name="magpie_live_show_longest">显示最长的 %1$d 个</string>
+    <string name="magpie_live_no_model">尚未选定模型</string>
+    <string name="magpie_live_try">第 %1$d 次尝试</string>
+    <string name="magpie_live_fallback">回退</string>
+    <string name="magpie_live_slow_start">启动缓慢</string>
+    <string name="magpie_live_first_word">首个词 %1$s</string>
+    <string name="magpie_live_same_chat">↑ 同一对话</string>
+    <string name="magpie_live_measuring">测量中</string>
+    <string name="magpie_live_rolling">最近 10 分钟</string>
+    <string name="magpie_live_rolling_peak">Hermes 峰值 %1$d · 平均 %2$s</string>
+    <string name="magpie_live_ten_min_ago">10 分钟前</string>
+    <string name="magpie_live_hermes">Hermes</string>
+    <string name="magpie_live_collecting">正在收集读数：此页面打开期间图表会逐步填充。</string>
+    <string name="magpie_live_chats">活跃对话</string>
+    <string name="magpie_live_chats_detail">过去 10 分钟内发送过请求的 Hermes 对话，以及其平均输出速度。</string>
+    <string name="magpie_live_chats_empty">过去 10 分钟内没有活跃的 Hermes 对话。</string>
+    <string name="magpie_live_looping_chat">循环中：%1$s</string>
+    <string name="magpie_live_caught">%1$d 次被拦截并重新请求</string>
+    <string name="magpie_live_chat_short">对话 %1$s</string>
+    <string name="magpie_live_chat_unnamed">未命名对话</string>
+    <string name="magpie_live_chat_in_flight">%1$d 个进行中</string>
+    <string name="magpie_live_chat_working">等待模型</string>
+    <string name="magpie_live_chat_tool">正在运行工具</string>
+    <string name="magpie_live_chat_between">请求间隙</string>
+    <string name="magpie_live_chat_idle">安静</string>
+    <string name="magpie_live_lanes">忙碌账号 · 所有应用</string>
+    <string name="magpie_live_lanes_detail">Magpie 当前正在发送请求的账号，以及每个账号的等待数量。</string>
+    <string name="magpie_live_lanes_empty">当前没有忙碌的账号。</string>
+    <string name="magpie_live_account">账号</string>
+    <string name="magpie_live_lane_waiting">%1$d 个等待</string>
+    <string name="magpie_live_lane_busy">%1$d 个忙碌</string>
+    <string name="magpie_live_lane_busy_of">%1$d/%2$d 忙碌</string>
+    <string name="magpie_live_hour">最近一小时</string>
+    <string name="magpie_live_since">自 %1$s 起 · Magpie 按整小时统计</string>
+    <string name="magpie_live_hour_requests">请求</string>
+    <string name="magpie_live_hour_retried">已重试</string>
+    <string name="magpie_live_hour_handed_on">已转交</string>
+    <string name="magpie_live_hour_failed">失败</string>
+    <string name="magpie_live_hour_canceled">已取消</string>
+    <string name="magpie_live_hour_loops">循环</string>
+    <string name="magpie_live_hermes_only">仅 Hermes</string>
+    <string name="magpie_live_gateway_count">网关 %1$s</string>
+    <string name="magpie_live_hour_partial">繁忙时段：“已转交”及下方列表只统计 Hermes 最新的 %1$d 个请求。</string>
+    <string name="magpie_live_went_wrong">出了什么问题</string>
+    <string name="magpie_live_went_wrong_none">本小时 Hermes 没有重试、失败、取消或循环。</string>
+    <string name="magpie_live_kind_loop">循环</string>
+    <string name="magpie_live_kind_error">失败</string>
+    <string name="magpie_live_kind_canceled">已取消</string>
+    <string name="magpie_live_kind_handed_on">已转交</string>
+    <string name="magpie_live_kind_retried">已重试</string>
+    <string name="magpie_live_a_request">一个请求</string>
+    <string name="magpie_live_tries">%1$d 次尝试</string>
+    <string name="magpie_live_status">状态 %1$d</string>
+    <string name="magpie_live_latest">最近一次 %1$s</string>
+    <string name="magpie_live_health">健康状况</string>
+    <string name="magpie_live_health_detail_days">请求失败、重试、取消或循环的频率 · 最近 %1$d 天，按天</string>
+    <string name="magpie_live_health_detail_hours">请求失败、重试、取消或循环的频率 · 最近 24 小时，按小时</string>
+    <string name="magpie_live_range_day">24 小时</string>
+    <string name="magpie_live_range_days">%1$d 天</string>
+    <string name="magpie_live_health_none_data">此视图没有健康数据。</string>
+    <string name="magpie_live_health_failed">失败</string>
+    <string name="magpie_live_health_retried">已重试</string>
+    <string name="magpie_live_health_canceled">已取消</string>
+    <string name="magpie_live_health_loops">循环</string>
+    <string name="magpie_live_health_failed_text">应用收到的是错误而不是回答。</string>
+    <string name="magpie_live_health_retried_text">某次尝试失败，另一次给出了回答；应用不会察觉。</string>
+    <string name="magpie_live_health_canceled_text">应用提前挂断，例如按了停止。</string>
+    <string name="magpie_live_health_loops_text">Magpie 停止了推理不断重复的回复。</string>
+    <string name="magpie_live_rate_of">%2$s 中的 %1$s</string>
+    <string name="magpie_live_other_side">%1$s：%2$s · %3$s</string>
+    <string name="magpie_live_by_day">按天</string>
+    <string name="magpie_live_by_hour">按小时</string>
+    <string name="magpie_live_apps">问题来自哪里</string>
+    <string name="magpie_live_apps_detail">此期间网关上循环和失败最多的应用。</string>
+    <string name="magpie_live_health_one_day">所有问题都发生在 %1$s。</string>
+    <string name="magpie_live_health_clean">此期间没有失败、重试、取消或循环。</string>
+    <string name="magpie_live_apps_empty">此期间没有应用出现问题。</string>
+    <string name="magpie_live_n_failed">%1$s 个失败</string>
+    <string name="magpie_live_n_retried">%1$s 个重试</string>
+    <string name="magpie_live_n_canceled">%1$s 个取消</string>
+    <string name="magpie_live_of">共 %1$s</string>
+    <string name="magpie_live_pct_failed">%1$s 失败</string>
+    <string name="magpie_live_phase_waiting">等待中</string>
+    <string name="magpie_live_phase_thinking">思考中</string>
+    <string name="magpie_live_phase_answering">回答中</string>
+    <string name="magpie_live_phase_tool">使用工具</string>
+    <string name="magpie_live_phase_working">处理中</string>
+    <plurals name="magpie_live_requests_in_flight">
+        <item quantity="other">%1$d 个请求进行中</item>
+    </plurals>
+    <plurals name="magpie_live_requests">
+        <item quantity="other">%1$s 个请求</item>
+    </plurals>
+    <plurals name="magpie_live_looping_detail">
+        <item quantity="other">Magpie 在 %1$d 个对话中拦截了不断重复的回复。</item>
+    </plurals>
+    <plurals name="magpie_live_things_to_look_at">
+        <item quantity="other">下方有 %1$d 项需要关注</item>
+    </plurals>
+    <plurals name="magpie_live_others_hidden">
+        <item quantity="other">已隐藏其他应用的 %1$d 个请求 · 打开“显示其他应用”即可查看</item>
+    </plurals>
+    <plurals name="magpie_live_problem_loop">
+        <item quantity="other">%1$d 个对话陷入循环</item>
+    </plurals>
+    <plurals name="magpie_live_problem_queue">
+        <item quantity="other">%1$d 个请求排队中</item>
+    </plurals>
+    <plurals name="magpie_live_problem_slow">
+        <item quantity="other">%1$d 个请求 3 分钟以上仍无首个词</item>
+    </plurals>
+    <plurals name="magpie_live_problem_errors">
+        <item quantity="other">过去一小时有 %1$d 个请求失败</item>
+    </plurals>
+    <plurals name="magpie_live_problem_loops_earlier">
+        <item quantity="other">本小时早些时候有 %1$d 次循环</item>
+    </plurals>
+    <plurals name="magpie_live_problem_retries">
+        <item quantity="other">%1$d 个请求需要再试一次</item>
+    </plurals>
+    <plurals name="magpie_live_problem_canceled">
+        <item quantity="other">%1$d 个请求已取消</item>
+    </plurals>
+    <plurals name="magpie_live_replies_stopped">
+        <item quantity="other">已停止 %1$d 个回复</item>
+    </plurals>
+    <plurals name="magpie_live_chat_requests">
+        <item quantity="other">10 分钟内 %1$d 个请求</item>
+    </plurals>
+    <plurals name="magpie_live_loops">
+        <item quantity="other">%1$d 次循环</item>
+    </plurals>
+</resources>
