@@ -63,7 +63,7 @@ internal actual fun WidgetWebView(html: String, theme: WidgetTheme, name: String
     })
 }
 
-private const val WIDGET_URL = "https://herald-widget.invalid/"
+internal const val WIDGET_URL = "https://herald-widget.invalid/"
 
 /** Geist as base64, which every widget's document embeds; read once, on the main thread like the widgets. */
 private var cachedFont: String? = null
@@ -73,7 +73,11 @@ private fun widgetFont(context: Context): String = cachedFont
 
 /** The same restricted host for each widget; its document always arrives as app-supplied text. */
 @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
-internal fun createWidgetWebView(context: Context, name: String, document: () -> String, onReport: (WidgetReport) -> Unit, onFailure: () -> Unit): WebView =
+/**
+ * [network]: only for a player the user started with a tap (replycards/ReplyVideoPlayer.android.kt): the page's own
+ * loads go out; files, storage, popups and permissions stay shut. Widgets never pass it.
+ */
+internal fun createWidgetWebView(context: Context, name: String, document: () -> String, onReport: (WidgetReport) -> Unit, network: Boolean = false, onFailure: () -> Unit): WebView =
     WebView(context).apply {
         // A wrap-content WebView gives percentage-height frames a zero-height document.
         layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
@@ -122,7 +126,8 @@ internal fun createWidgetWebView(context: Context, name: String, document: () ->
             setSupportMultipleWindows(true)
             // LocalDensity already includes Herald's and the system's text scales.
             textZoom = 100
-            blockNetworkLoads = true
+            blockNetworkLoads = !network
+            if (network) mediaPlaybackRequiresUserGesture = false
         }
         webChromeClient = object : WebChromeClient() {
             override fun onPermissionRequest(request: PermissionRequest) { request.deny() }
@@ -139,12 +144,13 @@ internal fun createWidgetWebView(context: Context, name: String, document: () ->
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
 
-            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse =
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
                 if (request.isForMainFrame && request.url.toString() == WIDGET_URL) {
                     // CSP and blockNetworkLoads don't cover WebRTC. This policy is inherited by srcdoc.
-                    WebResourceResponse("text/html", "UTF-8", 200, "OK", mapOf("Connection-Allowlist" to "()"),
+                    WebResourceResponse("text/html", "UTF-8", 200, "OK", if (network) emptyMap() else mapOf("Connection-Allowlist" to "()"),
                         ByteArrayInputStream(document().encodeToByteArray()))
-                } else WebResourceResponse("text/plain", "UTF-8", ByteArrayInputStream(ByteArray(0)))
+                } else if (network && request.url.scheme == "https") null
+                else WebResourceResponse("text/plain", "UTF-8", ByteArrayInputStream(ByteArray(0)))
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                 if (request.isForMainFrame) view.post { onFailure() }

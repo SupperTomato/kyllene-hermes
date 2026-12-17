@@ -131,7 +131,9 @@ internal fun Markdown3ReplyChips(message: ChatMessage.Assistant, text: String) {
     if (message.streaming || !LocalAppSettings.current.markdown3.replyChips) return
     val toolNames = remember(message.tools) { message.tools.map { it.name } }
     val provenance = remember(text, toolNames) { markdown3Provenance(text, toolNames) }
-    if (provenance.isEmpty) return
+    // How much memory the turn recalled, kept on the reply (replycards/MemoryCards.kt).
+    val recall = dev.hermeskotlin.ui.replycards.rememberReplyMemoryRecall(message)
+    if (provenance.isEmpty && recall == null) return
     var listing by remember { mutableStateOf(false) }
     val uris = LocalUriHandler.current
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -147,7 +149,8 @@ internal fun Markdown3ReplyChips(message: ChatMessage.Assistant, text: String) {
             val count = provenance.sources.size
             Markdown3Chip(Lucide.Globe, pluralStringResource(Res.plurals.markdown3_sources_count, count, count), onClick = { listing = true })
         }
-        if (provenance.fromMemory) Markdown3Chip(Lucide.Brain, stringResource(Res.string.markdown3_from_memory))
+        if (recall != null) Markdown3Chip(Lucide.Brain, dev.hermeskotlin.ui.replycards.memoryRecallWords(recall))
+        else if (provenance.fromMemory) Markdown3Chip(Lucide.Brain, stringResource(Res.string.markdown3_from_memory))
         if (provenance.tools.isNotEmpty()) {
             val shown = provenance.tools.take(3).joinToString(", ") + if (provenance.tools.size > 3) " +${provenance.tools.size - 3}" else ""
             Markdown3Chip(Lucide.Wrench, shown)

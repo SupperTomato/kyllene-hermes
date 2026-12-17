@@ -873,6 +873,8 @@ internal fun SettingsView(
                     Markdown3SettingsRows(settings, onUpdate)
                     // A bot starting to use its browser or screen (ScreenUseSettingsRows.kt).
                     ScreenUseSettingsRows(settings, onUpdate)
+                    // Reply choices, drawn diagrams and charts, video cards, files changed, memory notice, PR card (ReplyCardsSettingsRows.kt).
+                    ReplyCardsSettingsRows(settings, onUpdate)
                     Approvals3SettingsEntry()
                     // Pasted links, long pastes, video frames (files/FilesSettingsRows.kt).
                     dev.hermeskotlin.ui.files.FilesAttachmentsSettingsRows(settings, onUpdate)

@@ -712,6 +712,8 @@ data class AppSettings(
     /** This device's appearance: an installed Galaxy font, the pet over other apps (Appearance3Settings.kt). */
     @DeviceLocal
     val appearance3Device: Appearance3DeviceSettings = Appearance3DeviceSettings(),
+    /** Cards and widgets in replies, round 3: reply choices, diagrams and charts, video cards, files changed, the memory notice, the PR card (ReplyCardsSettings.kt). */
+    val replyCards: ReplyCardsSettings = ReplyCardsSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

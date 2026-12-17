@@ -214,6 +214,8 @@ fun App(
             dev.hermeskotlin.designsystem.components.LocalReplyMarkdownOptions provides dev.hermeskotlin.ui.markdown3.markdown3Options(settings),
             dev.hermeskotlin.designsystem.components.LocalReplyMarkdownWords provides dev.hermeskotlin.ui.markdown3.rememberMarkdown3Words(),
             dev.hermeskotlin.designsystem.components.LocalReplyLinkRouter provides dev.hermeskotlin.ui.markdown3.rememberMarkdown3LinkRouter(),
+            // Diagrams, charts, cards and artifacts drawn from a reply's fenced blocks (replycards/ReplyCardsFences.kt).
+            dev.hermeskotlin.designsystem.components.LocalReplyFenceRenderers provides dev.hermeskotlin.ui.replycards.rememberReplyCardsFenceRenderers(settings.replyCards.drawnFences),
         ) {
             // The screens leave composition rather than sit under the cover, so their sheets and dialogs
             // (windows of their own) can't show over it. View models and drafts outlive this.

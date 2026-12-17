@@ -380,7 +380,8 @@ internal fun ReplyFenceBlock(model: MarkdownComponentModel) {
     val streaming = LocalStreaming.current
     MarkdownCodeFence(model.content, model.node, block = { code, language, style ->
         val fence = remember(code, language, style, streaming) { ReplyFence(code, language, style, streaming) }
-        val view = remember(fence, renderers) { renderers.firstNotNullOfOrNull { it.claim(fence) } }
+        // A renderer whose parser throws on an odd block leaves that block as code, never the reply unreadable.
+        val view = remember(fence, renderers) { renderers.firstNotNullOfOrNull { runCatching { it.claim(fence) }.getOrNull() } }
         if (view != null) view() else CodeBlock(code, language, style)
     })
 }

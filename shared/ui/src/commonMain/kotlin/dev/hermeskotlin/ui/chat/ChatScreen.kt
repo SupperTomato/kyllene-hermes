@@ -1567,6 +1567,7 @@ internal fun ChatView(
                                 }
                             },
                             LocalAgentScreenSend provides onCardAnswer,
+                            dev.hermeskotlin.ui.replycards.LocalReplyCardsHost provides dev.hermeskotlin.ui.replycards.rememberReplyCardsHost(actions, state, connected),
                             LocalCommentHost provides commentHost,
                             LocalOpenToolDetails provides { replyKey, toolId ->
                                 closeSubagents()
@@ -3432,6 +3433,10 @@ internal fun UserBubble(
         }
         return
     }
+    // Recalled memory a provider put in the prompt shows folded under it, not in it (replycards/MemoryCards.kt).
+    val memoryLift = dev.hermeskotlin.ui.replycards.rememberMemoryLift(message)
+    @Suppress("NAME_SHADOWING")
+    val message = if (memoryLift != null) message.copy(text = memoryLift.text) else message
     val shape = userBubbleShape()
     // A long prompt (a reading pasted in, say) shows its first lines, with Show all to open it.
     var unfolded by rememberSaveable(message.key) { mutableStateOf(false) }
@@ -3602,6 +3607,7 @@ internal fun UserBubble(
                 }
             }
         }
+        dev.hermeskotlin.ui.replycards.MemoryContextNotice(memoryLift, message.key)
         if (!message.pending && isDesktop && message.check == null && hasMenu) {
             // A desktop shows a prompt's tools beside its time under the pointer, as a reply's: they only fade, and
             // stand out of the line's height, so nothing moves as the pointer passes. One with the keyboard in it stays.
@@ -4097,6 +4103,8 @@ internal fun AssistantReply(
         if (!message.streaming) PhoneActionTilesRow(message.text, tilesOn)
         // How sure it sounds, its sources, memory and tools, when the user asked for them (Markdown3ReplyChips.kt).
         Markdown3ReplyChips(message, text)
+        // Reply choices, files changed, video cards (replycards/ReplyCardsUnderReply.kt).
+        dev.hermeskotlin.ui.replycards.ReplyCardsUnderReply(message, text, last)
         // Screens the agent drew, under what it said and whatever the tool-activity setting: they're for the user to answer.
         val screens = LocalScreenViews.current
         message.tools.forEach { call ->
