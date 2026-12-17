@@ -82,4 +82,17 @@
     <string name="files3_edit_before">Vorher</string>
     <string name="files3_edit_after">Nachher</string>
     <string name="files3_edit_in_draft">Bild und Bitte stehen in deinem Entwurf: Sende ihn, wenn er fertig ist.</string>
+    <string name="files3_downloads">Downloads</string>
+    <string name="files3_downloads_active">Downloads (%1$d)</string>
+    <string name="files3_downloads_detail">Werden in den Downloads dieses Geräts gespeichert; ein abgebrochener macht dort weiter, wo er stand, auch nach einem Neustart.</string>
+    <string name="files3_downloads_none">Keine Downloads</string>
+    <string name="files3_downloads_none_detail">Wähle bei einer Datei „Auf dieses Gerät laden“, um sie hier zu speichern.</string>
+    <string name="files3_downloads_clear">Erledigte entfernen</string>
+    <string name="files3_download">Auf dieses Gerät laden</string>
+    <string name="files3_download_waiting">Wartet…</string>
+    <string name="files3_download_resuming">Geht ab %1$s weiter…</string>
+    <string name="files3_download_progress">%1$s von %2$s</string>
+    <string name="files3_download_saved">Gespeichert unter %1$s</string>
+    <string name="files3_download_failed">Angehalten: %1$s. „Wiederholen“ macht dort weiter.</string>
+    <string name="files3_download_cancelled">Abgebrochen</string>
 </resources>

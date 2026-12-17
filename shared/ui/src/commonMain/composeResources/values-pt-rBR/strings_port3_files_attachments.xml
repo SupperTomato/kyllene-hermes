@@ -82,4 +82,17 @@
     <string name="files3_edit_before">Antes</string>
     <string name="files3_edit_after">Depois</string>
     <string name="files3_edit_in_draft">A imagem e o pedido estão no seu rascunho: envie quando estiver pronto.</string>
+    <string name="files3_downloads">Downloads</string>
+    <string name="files3_downloads_active">Downloads (%1$d)</string>
+    <string name="files3_downloads_detail">Salvos em Downloads deste aparelho; um interrompido continua de onde parou, mesmo depois de reiniciar.</string>
+    <string name="files3_downloads_none">Nenhum download</string>
+    <string name="files3_downloads_none_detail">Use Baixar neste aparelho em um arquivo para salvá-lo aqui.</string>
+    <string name="files3_downloads_clear">Limpar concluídos</string>
+    <string name="files3_download">Baixar neste aparelho</string>
+    <string name="files3_download_waiting">Aguardando…</string>
+    <string name="files3_download_resuming">Continua de %1$s…</string>
+    <string name="files3_download_progress">%1$s de %2$s</string>
+    <string name="files3_download_saved">Salvo em %1$s</string>
+    <string name="files3_download_failed">Parado: %1$s. Tentar de novo continua dali.</string>
+    <string name="files3_download_cancelled">Cancelado</string>
 </resources>

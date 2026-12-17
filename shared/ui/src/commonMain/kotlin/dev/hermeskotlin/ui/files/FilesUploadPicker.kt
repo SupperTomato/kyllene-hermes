@@ -2,7 +2,6 @@ package dev.hermeskotlin.ui.files
 
 import androidx.compose.runtime.Composable
 import dev.hermeskotlin.core.chat.OutgoingAttachment
-import dev.hermeskotlin.core.gateway.GatewayUrl
 
 /** The system's file picker for an upload to the gateway: files go as they are, photos not scaled or re-encoded. */
 interface FilesUploadPicker {
@@ -15,7 +14,3 @@ interface FilesUploadPicker {
  */
 @Composable
 expect fun rememberFilesUploadPicker(onPicked: (List<OutgoingAttachment>) -> Unit, onError: (String) -> Unit): FilesUploadPicker
-
-/** More for the file manager from the rest of this area (a download to the device); nothing extra by default. */
-@Composable
-internal fun filesEntryExtras(gateway: GatewayUrl, profile: String?): FilesEntryExtras = FilesEntryExtras()

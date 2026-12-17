@@ -82,4 +82,17 @@
     <string name="files3_edit_before">之前</string>
     <string name="files3_edit_after">之后</string>
     <string name="files3_edit_in_draft">图片和要求已放入草稿：准备好后再发送。</string>
+    <string name="files3_downloads">下载</string>
+    <string name="files3_downloads_active">下载（%1$d）</string>
+    <string name="files3_downloads_detail">保存到本设备的“下载”中；中断的下载会从停下的地方继续，重启后也一样。</string>
+    <string name="files3_downloads_none">没有下载</string>
+    <string name="files3_downloads_none_detail">在文件上选择“下载到此设备”即可保存到这里。</string>
+    <string name="files3_downloads_clear">清除已结束的</string>
+    <string name="files3_download">下载到此设备</string>
+    <string name="files3_download_waiting">等待中…</string>
+    <string name="files3_download_resuming">将从 %1$s 处继续…</string>
+    <string name="files3_download_progress">%1$s / %2$s</string>
+    <string name="files3_download_saved">已保存到 %1$s</string>
+    <string name="files3_download_failed">已停止：%1$s。重试会从那里继续。</string>
+    <string name="files3_download_cancelled">已取消</string>
 </resources>

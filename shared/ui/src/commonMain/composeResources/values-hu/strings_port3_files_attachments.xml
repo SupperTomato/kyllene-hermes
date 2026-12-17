@@ -82,4 +82,17 @@
     <string name="files3_edit_before">Előtte</string>
     <string name="files3_edit_after">Utána</string>
     <string name="files3_edit_in_draft">A kép és a kérés a piszkozatodban van: küldd el, ha kész.</string>
+    <string name="files3_downloads">Letöltések</string>
+    <string name="files3_downloads_active">Letöltések (%1$d)</string>
+    <string name="files3_downloads_detail">Az eszköz Letöltések mappájába kerülnek; a megszakadt ott folytatódik, ahol abbamaradt, újraindítás után is.</string>
+    <string name="files3_downloads_none">Nincs letöltés</string>
+    <string name="files3_downloads_none_detail">Egy fájlnál válaszd a Letöltés erre az eszközre lehetőséget.</string>
+    <string name="files3_downloads_clear">Befejezettek törlése</string>
+    <string name="files3_download">Letöltés erre az eszközre</string>
+    <string name="files3_download_waiting">Várakozik…</string>
+    <string name="files3_download_resuming">Folytatás innen: %1$s…</string>
+    <string name="files3_download_progress">%1$s / %2$s</string>
+    <string name="files3_download_saved">Mentve ide: %1$s</string>
+    <string name="files3_download_failed">Leállt: %1$s. Az Újra innen folytatja.</string>
+    <string name="files3_download_cancelled">Megszakítva</string>
 </resources>

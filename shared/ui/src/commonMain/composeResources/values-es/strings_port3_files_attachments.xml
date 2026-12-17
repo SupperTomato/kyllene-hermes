@@ -82,4 +82,17 @@
     <string name="files3_edit_before">Antes</string>
     <string name="files3_edit_after">Después</string>
     <string name="files3_edit_in_draft">La imagen y la petición están en tu borrador: envíalo cuando esté listo.</string>
+    <string name="files3_downloads">Descargas</string>
+    <string name="files3_downloads_active">Descargas (%1$d)</string>
+    <string name="files3_downloads_detail">Se guardan en Descargas de este dispositivo; una interrumpida sigue desde donde se quedó, también tras reiniciar.</string>
+    <string name="files3_downloads_none">Sin descargas</string>
+    <string name="files3_downloads_none_detail">Usa Descargar en este dispositivo en un archivo para guardarlo aquí.</string>
+    <string name="files3_downloads_clear">Quitar terminadas</string>
+    <string name="files3_download">Descargar en este dispositivo</string>
+    <string name="files3_download_waiting">En espera…</string>
+    <string name="files3_download_resuming">Sigue desde %1$s…</string>
+    <string name="files3_download_progress">%1$s de %2$s</string>
+    <string name="files3_download_saved">Guardado en %1$s</string>
+    <string name="files3_download_failed">Detenida: %1$s. Reintentar sigue desde ahí.</string>
+    <string name="files3_download_cancelled">Cancelada</string>
 </resources>

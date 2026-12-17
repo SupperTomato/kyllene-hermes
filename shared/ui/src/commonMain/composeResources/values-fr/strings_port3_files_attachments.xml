@@ -82,4 +82,17 @@
     <string name="files3_edit_before">Avant</string>
     <string name="files3_edit_after">Après</string>
     <string name="files3_edit_in_draft">L’image et la demande sont dans votre brouillon : envoyez-le quand il est prêt.</string>
+    <string name="files3_downloads">Téléchargements</string>
+    <string name="files3_downloads_active">Téléchargements (%1$d)</string>
+    <string name="files3_downloads_detail">Enregistrés dans les Téléchargements de cet appareil ; un téléchargement coupé reprend là où il s’est arrêté, même après un redémarrage.</string>
+    <string name="files3_downloads_none">Aucun téléchargement</string>
+    <string name="files3_downloads_none_detail">Utilisez Télécharger sur cet appareil sur un fichier pour l’enregistrer ici.</string>
+    <string name="files3_downloads_clear">Effacer les terminés</string>
+    <string name="files3_download">Télécharger sur cet appareil</string>
+    <string name="files3_download_waiting">En attente…</string>
+    <string name="files3_download_resuming">Reprend à %1$s…</string>
+    <string name="files3_download_progress">%1$s sur %2$s</string>
+    <string name="files3_download_saved">Enregistré dans %1$s</string>
+    <string name="files3_download_failed">Arrêté : %1$s. Réessayer reprend à cet endroit.</string>
+    <string name="files3_download_cancelled">Annulé</string>
 </resources>

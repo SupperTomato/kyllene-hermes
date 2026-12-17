@@ -2,6 +2,7 @@ package dev.hermeskotlin.ui.files
 
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import dev.hermeskotlin.core.chat.ChatMessage
@@ -16,7 +17,11 @@ val LocalFilesChat = staticCompositionLocalOf<FilesChatRef?> { null }
 
 /** The open chat as [LocalFilesChat] gives it. */
 @Composable
-fun rememberFilesChat(chat: ChatViewModel, title: String?): FilesChatRef = remember(chat, title) { FilesChatRef(chat, title) }
+fun rememberFilesChat(chat: ChatViewModel, title: String?): FilesChatRef {
+    // Downloads cut off when the app last stopped go on once a chat is open (the app's first screen).
+    LaunchedEffect(Unit) { filesDownloads()?.restore() }
+    return remember(chat, title) { FilesChatRef(chat, title) }
+}
 
 /**
  * The menu rows this area adds under a reply: Compare with original (after a picture edit), Save as PDF, Share as

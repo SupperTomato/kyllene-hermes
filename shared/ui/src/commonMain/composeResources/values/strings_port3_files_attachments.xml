@@ -82,4 +82,17 @@
     <string name="files3_edit_before">Before</string>
     <string name="files3_edit_after">After</string>
     <string name="files3_edit_in_draft">The picture and request are in your draft: send it when it’s ready.</string>
+    <string name="files3_downloads">Downloads</string>
+    <string name="files3_downloads_active">Downloads (%1$d)</string>
+    <string name="files3_downloads_detail">Saved to this device’s Downloads; one cut off goes on from where it stopped, after a restart too.</string>
+    <string name="files3_downloads_none">No downloads</string>
+    <string name="files3_downloads_none_detail">Use Download to this device on a file to save it here.</string>
+    <string name="files3_downloads_clear">Clear finished</string>
+    <string name="files3_download">Download to this device</string>
+    <string name="files3_download_waiting">Waiting…</string>
+    <string name="files3_download_resuming">Goes on from %1$s…</string>
+    <string name="files3_download_progress">%1$s of %2$s</string>
+    <string name="files3_download_saved">Saved to %1$s</string>
+    <string name="files3_download_failed">Stopped: %1$s. Retry goes on from there.</string>
+    <string name="files3_download_cancelled">Cancelled</string>
 </resources>
