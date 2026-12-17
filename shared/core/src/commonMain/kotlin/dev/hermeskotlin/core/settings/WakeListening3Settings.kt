@@ -29,4 +29,12 @@ data class WakeListening3Settings(
      * plain fix; a recognizer that won't take the audio is asked again with its own microphone.
      */
     val preBufferMic: Boolean = true,
+    /** Voice Match: only the enrolled voice wakes the app or cuts in. Off; on downloads its speaker model. */
+    val voiceMatch: Boolean = false,
+    /** With Voice Match on: the wake phrase (and the resume phrase) only for the enrolled voice. */
+    val voiceMatchWake: Boolean = true,
+    /** With Voice Match on: only the enrolled voice cuts in over a reply. */
+    val voiceMatchCutIn: Boolean = true,
+    /** How alike a voice must be to the voice print, -1..1 (cosine): 0.4 lenient, 0.5, 0.6 strict. */
+    val voiceMatchThreshold: Float = 0.5f,
 )

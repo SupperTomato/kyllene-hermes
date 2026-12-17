@@ -67,7 +67,7 @@ actual val platformModule: Module = module {
     single { dev.hermeskotlin.core.livenotes.LiveNotesStore(FileBlobFile(File(androidContext().filesDir, "live-notes.json"))) }
     // The recorder opens the call microphone while the player holds a chained chat's call routing (#408).
     single { ChatAudioRoute() }
-    factory<VoiceRecorder> { AndroidVoiceRecorder(route = get(), context = androidContext(), neuralTurns = getOrNull()) }
+    factory<VoiceRecorder> { AndroidVoiceRecorder(route = get(), context = androidContext(), neuralTurns = getOrNull(), voiceMatch = getOrNull()) }
     single<SpeechPlayer> {
         // The phone's own voice speaks as Settings › Voice says, read at each reply.
         val koin = getKoin()

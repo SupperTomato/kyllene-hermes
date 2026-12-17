@@ -27,6 +27,7 @@ import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.core.voice.AndroidDeviceDictation
 import dev.hermeskotlin.core.voice.dictationLanguageFor
+import dev.hermeskotlin.core.voice.handsfree.VoiceMatchRing
 import dev.hermeskotlin.ui.voice.WakeListen
 import dev.hermeskotlin.ui.voice.WakePhraseListener
 import dev.hermeskotlin.ui.voice.WakePhrases
@@ -87,7 +88,9 @@ class PhoneWake(
     private val links: ChatLinks,
     private val scope: CoroutineScope,
 ) {
-    private val listener = WakePhraseListener(AndroidDeviceDictation(app))
+    /** The last seconds the wake listen heard, for Voice Match to check the voice that said it (WakeListening3Wake.kt). */
+    private val heardAudio = VoiceMatchRing()
+    private val listener = WakePhraseListener(AndroidDeviceDictation(app, preBuffer = { wakeListening3PreBuffer(settings) }, tap = heardAudio::add))
     private val audio = app.getSystemService(AudioManager::class.java)
     private val screen = MutableStateFlow(app.getSystemService(PowerManager::class.java)?.isInteractive != false)
 
@@ -125,9 +128,9 @@ class PhoneWake(
                     WakeMode.Off -> Unit
                     WakeMode.Window -> {
                         val heard = listener.listen(want.phrases, want.language, WakePhraseListener.SCREEN_WINDOW_MS, ::busy)
-                        if (heard == WakeListen.Heard) links.follow(AppLink.VoiceChat)
+                        if (heard == WakeListen.Heard && wakeListening3VoiceOk(heardAudio)) links.follow(AppLink.VoiceChat)
                     }
-                    WakeMode.Standby -> listener.watch(want.phrases, want.language, keepOn = { true }, busy = ::busy, onHeard = ::heardInBackground)
+                    WakeMode.Standby -> listener.watch(want.phrases, want.language, keepOn = { true }, busy = ::busy, onHeard = { if (wakeListening3VoiceOk(heardAudio)) heardInBackground() })
                 }
             }
         }

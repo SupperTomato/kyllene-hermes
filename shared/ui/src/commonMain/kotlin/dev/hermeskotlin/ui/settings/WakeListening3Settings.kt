@@ -62,6 +62,8 @@ internal fun WakeListening3SettingsRows(settings: AppSettings, onUpdate: ((AppSe
         checked = settings.wakeListening3.preBufferMic,
         onCheckedChange = { on -> wakeListening3Update(onUpdate) { it.copy(preBufferMic = on) } },
     )
+    // Only your voice wakes it or cuts in (WakeListening3VoiceMatch.kt).
+    WakeListening3VoiceMatchRows(settings, onUpdate, models?.speaker)
 }
 
 @Composable

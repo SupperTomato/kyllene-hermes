@@ -42,10 +42,16 @@ val speechEnginesPlatformModule = module {
             endOfSpeech = phoneHandsFreePack(HandsFreePacks.endOfSpeech, File(models, HandsFreePacks.endOfSpeech.id), get<CoroutineScope>(), { context.metered() }) {
                 (getOrNull<NeuralTurnSource>() as? LiteRtNeuralTurns)?.release()
             },
-            speaker = null,
+            speaker = phoneHandsFreePack(HandsFreePacks.speaker, File(models, HandsFreePacks.speaker.id), get<CoroutineScope>(), { context.metered() }) {
+                getOrNull<SherpaVoiceMatch>()?.release()
+            },
         )
     }
     single<NeuralTurnSource> { LiteRtNeuralTurns(get<HandsFreeModels>().endOfSpeech!!, get()) }
+    // Voice Match: the voice print lives in the no-backup folder, never in a backup.
+    single { SherpaVoiceMatch(get<HandsFreeModels>().speaker!!, get(), File(androidContext().noBackupFilesDir, "voice-match")) }
+    single<VoiceMatcher> { get<SherpaVoiceMatch>() }
+    single<VoiceMatchGate> { get<SherpaVoiceMatch>() }
 }
 
 private fun Context.metered(): Boolean = getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true
