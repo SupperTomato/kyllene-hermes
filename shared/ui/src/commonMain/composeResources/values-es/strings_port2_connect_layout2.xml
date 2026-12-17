@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 2: connecting, pairing and layout. -->
+<resources>
+    <string name="port2_connect_token_use">Usar un token de sesión</string>
+    <string name="port2_connect_token_label">Token de sesión</string>
+    <string name="port2_connect_token_help">El HERMES_DASHBOARD_SESSION_TOKEN de la pasarela, como lo usa la conexión por token de Hermes Desktop. Se guarda cifrado en este dispositivo.</string>
+    <string name="port2_connect_token_sign_in">Iniciar sesión con el token</string>
+    <string name="port2_connect_token_detail">Pega el token de sesión de %1$s para iniciar sesión.</string>
+</resources>

@@ -81,7 +81,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] Probe `GET /api/status` for reachability and to read `auth_required`, `auth_providers` and `auth_flows`
 - [x] Username/password sign-in (`POST /auth/password-login`) with a persistent cookie jar for the `hermes_session_at` and `hermes_session_rt` cookies
 - [x] Transparent access-token refresh using the refresh-token cookie (done by the server), and re-login when the session expires
-- [ ] Legacy static session-token mode (`X-Hermes-Session-Token`, `?token=`)
+- [x] Session-token sign-in: a gateway whose `/api/status` lists the `session-token` provider takes its deployment token (`HERMES_DASHBOARD_SESSION_TOKEN`) on the sign-in screen, kept encrypted and sent in `X-Hermes-Session-Token` on `/api/` calls, so `Authorization` stays free for a proxy
 - [x] WS ticket mint (`POST /api/auth/ws-ticket`)
 - [x] Connection check by stage, each with its own fix: server access (`/api/status`), sign-in (`/api/auth/me`) and the live connection (WS ticket, `/api/ws`, `gateway.ready`). The connect screen tests the server and explains local network, Tailscale and HTTPS addresses; Settings → Check connection runs all three
 - [x] Warning when a gateway would be reached over plain `http://` on a public address

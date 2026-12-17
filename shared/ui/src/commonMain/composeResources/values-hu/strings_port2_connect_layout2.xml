@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 2: connecting, pairing and layout. -->
+<resources>
+    <string name="port2_connect_token_use">Munkamenet-token használata helyette</string>
+    <string name="port2_connect_token_label">Munkamenet-token</string>
+    <string name="port2_connect_token_help">Az átjáró HERMES_DASHBOARD_SESSION_TOKEN értéke, ahogy a Hermes Desktop token-kapcsolata használja. Titkosítva tárolódik ezen az eszközön.</string>
+    <string name="port2_connect_token_sign_in">Bejelentkezés a tokennel</string>
+    <string name="port2_connect_token_detail">Illeszd be a(z) %1$s munkamenet-tokenjét a bejelentkezéshez.</string>
+</resources>

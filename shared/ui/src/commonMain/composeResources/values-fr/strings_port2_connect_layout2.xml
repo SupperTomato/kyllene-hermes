@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 2: connecting, pairing and layout. -->
+<resources>
+    <string name="port2_connect_token_use">Utiliser plutôt un jeton de session</string>
+    <string name="port2_connect_token_label">Jeton de session</string>
+    <string name="port2_connect_token_help">Le HERMES_DASHBOARD_SESSION_TOKEN de la passerelle, comme l’utilise la connexion par jeton de Hermes Desktop. Il est chiffré sur cet appareil.</string>
+    <string name="port2_connect_token_sign_in">Se connecter avec le jeton</string>
+    <string name="port2_connect_token_detail">Collez le jeton de session de %1$s pour vous connecter.</string>
+</resources>

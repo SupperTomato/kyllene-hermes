@@ -53,6 +53,8 @@ class AuthApi(
     private val cookies: PersistentCookiesStorage,
     /** Tests that never sign in through the browser leave this out. */
     private val tokens: NativeTokens = NativeTokens(InMemoryKeyValueStore()),
+    /** Tests that never sign in with a session token leave this out. */
+    private val sessionTokens: SessionTokens = SessionTokens(InMemoryKeyValueStore()),
 ) {
 
     /** `GET /auth/native/authorize`, the page the browser sign-in starts at. A blank [provider] lets the gateway choose. */
@@ -78,6 +80,7 @@ class AuthApi(
         }.map { response ->
             tokens.set(url, response.body<NativeSession>())
             cookies.clear(Url(url.value).host)
+            sessionTokens.set(url, null)
         }
     }
 
@@ -88,8 +91,39 @@ class AuthApi(
                 contentType(ContentType.Application.Json)
                 setBody(PasswordLoginBody(provider, username, password))
             }
-        }.map { tokens.set(url, null) }
+        }.map {
+            tokens.set(url, null)
+            sessionTokens.set(url, null)
+        }
     }
+
+    /**
+     * Signs in with the gateway's deployment session token (`HERMES_DASHBOARD_SESSION_TOKEN`), as Hermes Desktop's
+     * "Session token" connection does: it is kept for [url] and checked with `GET /api/auth/me`. A token the gateway
+     * turns down is forgotten again ([ApiResult.InvalidCredentials]). Other sign-ins' cookies and tokens go once it
+     * works, so they can't win over it.
+     */
+    suspend fun signInWithSessionToken(url: GatewayUrl, token: String): ApiResult<Unit> = SignInGate.change {
+        val previous = sessionTokens.get(url)
+        sessionTokens.set(url, token)
+        when (val result = apiCall(isLogin = true) { client.get(url.resolve("api/auth/me")) }) {
+            is ApiResult.Success -> {
+                tokens.set(url, null)
+                cookies.clear(Url(url.value).host)
+                ApiResult.Success(Unit)
+            }
+            else -> {
+                sessionTokens.set(url, previous)
+                result.map { }
+            }
+        }
+    }
+
+    /** Whether [url] is signed in with a session token rather than a password or the browser. */
+    suspend fun usesSessionToken(url: GatewayUrl): Boolean = sessionTokens.get(url) != null
+
+    /** The session token [url] is signed in with, for a pairing code that hands it on; null when it has none. */
+    suspend fun sessionToken(url: GatewayUrl): String? = sessionTokens.get(url)
 
     /** `GET /api/auth/me` — cheap check that the stored session is still valid. */
     suspend fun me(url: GatewayUrl): ApiResult<AuthUser> =
@@ -117,7 +151,9 @@ class AuthApi(
         }
         cookies.clear(Url(url.value).host)
         tokens.set(url, null)
+        sessionTokens.set(url, null)
     }
 
-    suspend fun hasStoredSession(url: GatewayUrl): Boolean = tokens.get(url) != null || cookies.hasCookies(Url(url.value))
+    suspend fun hasStoredSession(url: GatewayUrl): Boolean =
+        tokens.get(url) != null || sessionTokens.get(url) != null || cookies.hasCookies(Url(url.value))
 }

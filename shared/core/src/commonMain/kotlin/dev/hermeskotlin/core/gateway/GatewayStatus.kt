@@ -23,4 +23,7 @@ data class GatewayStatus(
 
     /** RFC 8252 native PKCE sign-in is advertised. */
     val supportsNativeSignIn: Boolean get() = "native_pkce" in authFlows
+
+    /** The deployment session token signs in (`session-token` provider, a provisioned `HERMES_DASHBOARD_SESSION_TOKEN`). */
+    val supportsSessionToken: Boolean get() = dev.hermeskotlin.core.auth.SESSION_TOKEN_PROVIDER in authProviders
 }

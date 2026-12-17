@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 2: connecting, pairing and layout. -->
+<resources>
+    <string name="port2_connect_token_use">改用会话令牌</string>
+    <string name="port2_connect_token_label">会话令牌</string>
+    <string name="port2_connect_token_help">网关的 HERMES_DASHBOARD_SESSION_TOKEN，与 Hermes Desktop 的令牌连接所用相同。它在本设备上加密保存。</string>
+    <string name="port2_connect_token_sign_in">使用令牌登录</string>
+    <string name="port2_connect_token_detail">粘贴 %1$s 的会话令牌以登录。</string>
+</resources>

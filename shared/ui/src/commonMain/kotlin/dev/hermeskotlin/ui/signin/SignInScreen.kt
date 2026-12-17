@@ -95,6 +95,8 @@ fun SignInScreen(
         onCancelBrowser = viewModel::cancelBrowser,
         onChangeGateway = onChangeGateway,
         onBatterySettings = openBatterySettings,
+        sessionToken = viewModel.sessionToken,
+        onSignInWithSessionToken = { viewModel.signInWithSessionToken(gateway) },
     )
 }
 
@@ -114,6 +116,9 @@ internal fun SignInView(
     onCancelBrowser: () -> Unit,
     onChangeGateway: () -> Unit,
     onBatterySettings: (() -> Unit)? = null,
+    /** The session token field, for a gateway that takes one; null leaves the way out. */
+    sessionToken: TextFieldState? = null,
+    onSignInWithSessionToken: () -> Unit = {},
 ) {
     val methods = state.methods
     ScreenScaffold {
@@ -123,6 +128,7 @@ internal fun SignInView(
             icon = Lucide.KeyRound,
             title = stringResource(Res.string.signin_title),
             subtitle = when {
+                !methods.password && !methods.browser && methods.sessionToken -> stringResource(Res.string.port2_connect_token_detail, host)
                 !methods.password -> stringResource(Res.string.signin_detail_browser, host)
                 methods.browser -> stringResource(Res.string.signin_detail_both, host)
                 else -> stringResource(Res.string.signin_detail_password, host)
@@ -203,6 +209,16 @@ internal fun SignInView(
                     )
                 }
                 state.error?.let { Text(signInErrorText(it), style = Theme[typography][bodySmall], color = Theme[colors][danger]) }
+            }
+
+            if (methods.sessionToken && sessionToken != null) {
+                SessionTokenSignIn(
+                    token = sessionToken,
+                    state = state,
+                    alone = !methods.password && !methods.browser,
+                    error = state.error.takeIf { !methods.password && !methods.browser }?.let { signInErrorText(it) },
+                    onSignIn = onSignInWithSessionToken,
+                )
             }
 
             Button(

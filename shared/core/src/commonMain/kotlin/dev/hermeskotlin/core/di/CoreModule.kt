@@ -108,15 +108,16 @@ val coreModule = module {
     single { WebCookieJar(get(), get(), get(), get()) }
     single { AccessTokens(get()) }
     single { NativeTokens(get()) }
+    single { dev.hermeskotlin.core.auth.SessionTokens(get()) }
     single { ClientCertAliases() }
     // One engine for the REST calls and the /api/ws upgrade, presenting each gateway's client certificate.
-    single { createHttpClient(engine = mtlsEngine(get(), get(), get()), cookies = get<PersistentCookiesStorage>(), access = get(), bearer = get()) }
+    single { createHttpClient(engine = mtlsEngine(get(), get(), get()), cookies = get<PersistentCookiesStorage>(), access = get(), bearer = get(), sessionTokens = get()) }
     single { GatewayProbe(get()) }
     single {
         val client = get<HttpClient>()
         ConnectionCheck(get(), get(), openSocket = { url, ticket -> client.openGatewaySocket(url, ticket) })
     }
-    single { AuthApi(get(), get(), get()) }
+    single { AuthApi(get(), get(), get(), get()) }
     // Which account each gateway's session is, as the gateway says (live call transcripts).
     single { dev.hermeskotlin.core.auth.VerifiedAccounts(get()) { url -> get<AuthApi>().me(url) } }
     // The Android app holds itself up while the browser is in front; nothing needs to on the desktop.
