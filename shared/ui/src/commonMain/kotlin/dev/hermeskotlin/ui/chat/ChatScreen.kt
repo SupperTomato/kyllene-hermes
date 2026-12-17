@@ -991,6 +991,8 @@ internal fun ChatView(
                         runtimeId = state.runtimeSessionId.takeIf { connected },
                         load = loadSubagentTranscript,
                         onStop = actions::stopSubagent,
+                        onSteer = actions::steerSubagent,
+                        onTail = actions::tailSubagent,
                         onDismiss = ::closeSubagents,
                         desktop = isDesktop,
                         modifier = Modifier.fillMaxSize(),
@@ -3973,6 +3975,7 @@ private fun SlashSuggestions(
     onMark: ((Int) -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+    val historyWord = stringResource(Res.string.gwadmin_prompt_history_group)
     val list = rememberLazyListState()
     // The marked row kept in sight as Up and Down move past the list's edge; a group's heading counts as an item.
     LaunchedEffect(marked, suggestions) {
@@ -4008,7 +4011,7 @@ private fun SlashSuggestions(
             if (group != null && group != suggestions.getOrNull(index - 1)?.group) {
                 item(key = "group-$index-$group") {
                     Text(
-                        group.uppercase(),
+                        (if (group == PROMPT_HISTORY_GROUP) historyWord else group).uppercase(),
                         style = Theme[typography][caption].copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.06.em),
                         color = Theme[colors][textTertiary],
                         modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = if (index == 0) 4.dp else 10.dp, bottom = 2.dp),

@@ -128,6 +128,11 @@ data class AppSettings(
     val openWebLinksInBrowser: Boolean = false,
     /** The gateway's Next Prompt plugin's suggested next message, over the composer once a turn ends. */
     val suggestedReplies: Boolean = true,
+    /**
+     * The composer suggests prompts the owner typed on the gateway's machine (the CLI's and TUI's history), read
+     * from the gateway; anything shaped like a credential is left out. Off by default: it reads that history.
+     */
+    val promptHistory: Boolean = false,
     val voicePause: VoicePause = VoicePause.Normal,
     /** Default call destination per saved gateway; absence starts a new conversation in its selected profile. */
     val callTargets: Map<String, CallTarget> = emptyMap(),

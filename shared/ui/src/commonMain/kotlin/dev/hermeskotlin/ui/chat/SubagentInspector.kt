@@ -94,6 +94,14 @@ import dev.hermeskotlin.designsystem.textMuted
 import dev.hermeskotlin.designsystem.textSecondary
 import dev.hermeskotlin.designsystem.typography
 import dev.hermeskotlin.ui.LocalAppSettings
+import com.composables.icons.lucide.MessageSquarePlus
+import com.composables.icons.lucide.ScrollText
+import kotlinx.coroutines.launch
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.rememberCoroutineScope
+import dev.hermeskotlin.core.admin.SubagentTail
+import dev.hermeskotlin.ui.admin.rememberAdminForm
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -196,6 +204,8 @@ internal fun SubagentInspector(
     onDismiss: () -> Unit,
     desktop: Boolean,
     modifier: Modifier,
+    onSteer: (suspend (String, String) -> Boolean)? = null,
+    onTail: (suspend (String) -> SubagentTail?)? = null,
 ) {
     val focus = remember { FocusRequester() }
     val keyboard = if (desktop) {
@@ -234,10 +244,87 @@ internal fun SubagentInspector(
                 )
             }
         }
+        val liveId = task.subagentId?.takeIf { runtimeId != null && task.status.live }
+        if (liveId != null && (onSteer != null || onTail != null)) {
+            SubagentLiveControls(liveId, onSteer, onTail)
+        }
         SubagentDetail(task, runtimeId, load, Modifier.weight(1f))
     }
     if (desktop) LaunchedEffect(Unit) { focus.requestFocus() }
 }
+
+/**
+ * Steering a running subagent with a message it reads at its next step, and following its live output, read
+ * again every two seconds while shown (`subagent.steer`, `subagent.tail`).
+ */
+@Composable
+private fun SubagentLiveControls(
+    subagentId: String,
+    onSteer: (suspend (String, String) -> Boolean)?,
+    onTail: (suspend (String) -> SubagentTail?)?,
+) {
+    val scope = rememberCoroutineScope()
+    val forms = rememberAdminForm()
+    var following by remember(subagentId) { mutableStateOf(false) }
+    var tail by remember(subagentId) { mutableStateOf<SubagentTail?>(null) }
+    var note by remember(subagentId) { mutableStateOf<String?>(null) }
+    val queued = stringResource(Res.string.gwadmin_steer_queued)
+    val missed = stringResource(Res.string.gwadmin_steer_missed)
+    val steerTitle = stringResource(Res.string.gwadmin_steer)
+    val steerDetail = stringResource(Res.string.gwadmin_steer_detail)
+    val messageLabel = stringResource(Res.string.gwadmin_steer_message)
+    val send = stringResource(Res.string.gwadmin_send)
+    if (following && onTail != null) {
+        LaunchedEffect(subagentId) {
+            while (true) {
+                tail = runCatching { onTail(subagentId) }.getOrNull() ?: tail
+                kotlinx.coroutines.delay(2_000)
+            }
+        }
+    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (onSteer != null) {
+                Button(steerTitle, size = ButtonSize.Small, variant = ButtonVariant.Secondary, leadingIcon = Lucide.MessageSquarePlus, onClick = {
+                    forms.open(dev.hermeskotlin.ui.admin.AdminForm(steerTitle, steerDetail, listOf(dev.hermeskotlin.ui.admin.AdminField("text", messageLabel, multiline = true)), send) { v ->
+                        val text = v["text"].orEmpty()
+                        scope.launch {
+                            note = try {
+                                if (onSteer(subagentId, text)) queued else missed
+                            } catch (e: kotlinx.coroutines.CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                e.message ?: missed
+                            }
+                        }
+                    })
+                })
+            }
+            if (onTail != null) {
+                Button(
+                    stringResource(if (following) Res.string.gwadmin_tail_stop else Res.string.gwadmin_tail),
+                    size = ButtonSize.Small, variant = ButtonVariant.Ghost, leadingIcon = Lucide.ScrollText,
+                    onClick = { following = !following },
+                )
+            }
+        }
+        note?.let { Text(it, style = Theme[typography][caption], color = Theme[colors][textSecondary]) }
+        val shown = tail
+        if (following && shown != null) {
+            val words = if (shown.available) shown.text.takeLast(TAIL_CHARS) else stringResource(Res.string.gwadmin_tail_unavailable)
+            SelectionContainer {
+                Text(
+                    words.ifBlank { "…" },
+                    style = Theme[typography][caption], color = Theme[colors][textSecondary],
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 160.dp).verticalScroll(rememberScrollState()),
+                )
+            }
+        }
+    }
+    dev.hermeskotlin.ui.admin.AdminFormDialog(forms.form, forms::dismiss)
+}
+
+private const val TAIL_CHARS = 4_000
 
 @Composable
 private fun SubagentListRow(

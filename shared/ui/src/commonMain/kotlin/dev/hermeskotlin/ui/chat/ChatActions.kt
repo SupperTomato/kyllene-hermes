@@ -83,6 +83,12 @@ interface ChatActions {
 
     fun stopSubagent(subagentId: String)
 
+    /** Steers a running subagent; throws the gateway's refusal. False when the chat isn't attached. */
+    suspend fun steerSubagent(subagentId: String, text: String): Boolean = false
+
+    /** A running subagent's latest output, or null when it can't be read. */
+    suspend fun tailSubagent(subagentId: String): dev.hermeskotlin.core.admin.SubagentTail? = null
+
     /**
      * `/undo`: takes the last prompt and its reply off the chat and puts the prompt back in the composer.
      * Does nothing unless prompt [key] is still the last one and the chat [can change][canChangeChat].

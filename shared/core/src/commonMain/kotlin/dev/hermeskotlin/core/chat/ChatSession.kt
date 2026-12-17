@@ -2700,6 +2700,32 @@ class ChatSession(
         }
     }
 
+    /**
+     * Sends [text] to a running subagent (`subagent.steer`); it reads it at its next step. True when the gateway
+     * queued it: a child past its last step never reads it. False, not an error, when this chat isn't attached.
+     */
+    suspend fun steerSubagent(subagentId: String, text: String): Boolean {
+        val client = connectedClient() ?: return false
+        val runtimeId = liveRuntimeId(client) ?: return false
+        val result = client.request("subagent.steer", buildJsonObject {
+            put("session_id", runtimeId)
+            put("subagent_id", subagentId)
+            put("text", text.trim())
+        }) as? JsonObject
+        return result.string("status") == "queued"
+    }
+
+    /** A running subagent's latest output (`subagent.tail`), or null when this chat isn't attached. */
+    suspend fun tailSubagent(subagentId: String): dev.hermeskotlin.core.admin.SubagentTail? {
+        val client = connectedClient() ?: return null
+        val runtimeId = liveRuntimeId(client) ?: return null
+        val result = client.request("subagent.tail", buildJsonObject {
+            put("session_id", runtimeId)
+            put("subagent_id", subagentId)
+        })
+        return dev.hermeskotlin.core.admin.parseSubagentTail(result)
+    }
+
     /** Read a delegated child's stored transcript through this chat's attached parent session. */
     suspend fun subagentTranscript(subagentId: String, cursor: String?): SubagentTranscriptRead? {
         val client = connectedClient() ?: return null
