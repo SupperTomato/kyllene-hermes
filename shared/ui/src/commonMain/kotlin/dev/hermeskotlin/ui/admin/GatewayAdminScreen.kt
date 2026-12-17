@@ -12,6 +12,7 @@ import com.composables.icons.lucide.Bug
 import com.composables.icons.lucide.Cpu
 import com.composables.icons.lucide.KeyRound
 import com.composables.icons.lucide.Terminal
+import com.composables.icons.lucide.Wrench
 import com.composables.icons.lucide.Anchor
 import com.composables.icons.lucide.Webhook
 import com.composables.icons.lucide.Route
@@ -41,6 +42,7 @@ enum class AdminSection(val title: StringResource, val detail: StringResource, v
     Logs(Res.string.gwadmin_logs, Res.string.gwadmin_logs_detail, Lucide.ScrollText),
     Console(Res.string.gwadmin_console, Res.string.gwadmin_console_detail, Lucide.SquareTerminal),
     Cli(Res.string.gwa3_cli, Res.string.gwa3_cli_detail, Lucide.Terminal),
+    Operations(Res.string.gwa3_ops, Res.string.gwa3_ops_detail, Lucide.Wrench),
     Hooks(Res.string.gwa3_hooks, Res.string.gwa3_hooks_detail, Lucide.Anchor),
     Webhooks(Res.string.gwa3_webhooks, Res.string.gwa3_webhooks_detail, Lucide.Webhook),
     Providers(Res.string.gwadmin_providers, Res.string.gwadmin_providers_detail, Lucide.Cpu),
@@ -89,6 +91,7 @@ fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Un
         AdminSection.Plugins -> PluginMarketPage(url, profile, back, expired)
         AdminSection.Sessions -> HousekeepingPage(url, profile, back, expired)
         AdminSection.Cli -> CliPage(url, profile, back, expired)
+        AdminSection.Operations -> OperationsPage(url, profile, back, expired)
         AdminSection.Hooks -> ShellHooksPage(url, profile, back, expired)
         AdminSection.Webhooks -> WebhooksPage(url, profile, back, expired)
         AdminSection.Presets -> DelegationPresetsPage(url, profile, back, expired)

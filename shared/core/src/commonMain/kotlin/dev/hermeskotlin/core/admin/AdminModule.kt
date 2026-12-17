@@ -28,6 +28,7 @@ val adminCoreModule = module {
     single { HostExtrasApi(get()) }
     single { DelegationPresetsApi(get()) }
     single { KanbanFleetApi(get()) }
+    single { OpsRunner(get(), get()) }
     // One console per page that opens it.
     factory {
         val client = get<HttpClient>()
