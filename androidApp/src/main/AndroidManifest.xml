@@ -171,6 +171,8 @@
                 <data android:host="voice-chat" />
                 <data android:host="session" />
                 <data android:host="bot" />
+                <!-- hermes://connect?url=…: a gateway's setup link, as its setup QR code carries it. -->
+                <data android:host="connect" />
             </intent-filter>
             <!--
                 The browser sign-in ends at <applicationId>:/signed-in (LoopbackHttpReceiver): it closes the browser

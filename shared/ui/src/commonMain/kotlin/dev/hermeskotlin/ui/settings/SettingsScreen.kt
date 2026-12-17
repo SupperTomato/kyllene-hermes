@@ -1241,6 +1241,8 @@ internal fun SettingsView(
                     ActionRow(stringResource(Res.string.common_check_connection), Lucide.Activity, onCheckConnection)
                     Divider()
                     ActionRow(stringResource(Res.string.settings_switch_gateway), Lucide.ArrowLeftRight, onOpenGateways)
+                    // A setup QR code for another device (ConnectPairSettings.kt).
+                    ConnectPairRow(gateway)
                     Divider()
                     ActionRow(stringResource(Res.string.settings_sign_out), Lucide.LogOut, onSignOut)
                 }

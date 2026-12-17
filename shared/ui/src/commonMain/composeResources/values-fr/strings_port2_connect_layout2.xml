@@ -27,4 +27,20 @@
     <string name="port2_folders_none_match">Aucune discussion ici ne correspond aux filtres choisis.</string>
     <string name="port2_elsewhere_running">En cours dans un autre processus Hermes : %1$s</string>
     <string name="port2_elsewhere_stop_there">Il s’affiche ici au fur et à mesure. Arrêtez-le là où il a été lancé (Hermes Desktop ou le terminal).</string>
+    <string name="port2_common_close">Fermer</string>
+    <string name="port2_connect_scan">Scanner un QR code</string>
+    <string name="port2_connect_search">Chercher le réseau</string>
+    <string name="port2_connect_search_none">Aucun tableau de bord Hermes n’a répondu sur ce réseau (port 9119). Il doit écouter sur le réseau : hermes dashboard --host 0.0.0.0.</string>
+    <string name="port2_connect_from_link">Depuis un lien de configuration : %1$s</string>
+    <string name="port2_connect_from_link_check">Vérifiez que c’est votre passerelle avant de continuer.</string>
+    <string name="port2_connect_from_link_token">Il contient le jeton de session de la passerelle : la connexion le proposera, une fois vérifié que c’est votre passerelle.</string>
+    <string name="port2_connect_found_version">Hermes %1$s</string>
+    <string name="port2_connect_found_sign_in">demande une connexion</string>
+    <string name="port2_connect_found_open">ouvert, sans connexion</string>
+    <string name="port2_pair_title">Configurer un autre appareil</string>
+    <string name="port2_pair_detail">Un QR code de cette passerelle à scanner avec un téléphone</string>
+    <string name="port2_pair_scan_hint">Scannez-le avec l’appareil photo du téléphone, ou avec « Scanner un QR code » sur l’écran de connexion de Herald. Le téléphone affiche l’adresse et demande avant de se connecter.</string>
+    <string name="port2_pair_qr_description">QR code de configuration pour %1$s</string>
+    <string name="port2_pair_with_token">Inclure le jeton de session</string>
+    <string name="port2_pair_with_token_detail">Quiconque le scanne peut se connecter à cette passerelle. Ne le montrez qu’à vos propres appareils.</string>
 </resources>

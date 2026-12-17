@@ -125,9 +125,17 @@ fun ConnectScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val accessSaved by viewModel.accessSaved.collectAsStateWithLifecycle()
     val certAlias by viewModel.certAlias.collectAsStateWithLifecycle()
+    val fromLink by viewModel.fromLink.collectAsStateWithLifecycle()
+    val lan by viewModel.lan.collectAsStateWithLifecycle()
 
     LaunchedEffect(viewModel) {
         snapshotFlow { viewModel.url.text.toString() }.drop(1).collect { viewModel.onUrlEdited() }
+    }
+    // A setup link opened from outside while this screen is up, or that brought the app here (ConnectLink.kt).
+    LaunchedEffect(viewModel) {
+        dev.hermeskotlin.core.gateway.ConnectLinkInbox.pending.collect { link ->
+            if (link != null) dev.hermeskotlin.core.gateway.ConnectLinkInbox.take()?.let(viewModel::applyLink)
+        }
     }
 
     // No gateway is in use here, so a backup page left open for one closes.
@@ -145,10 +153,15 @@ fun ConnectScreen(
             ClientCert(certAlias, viewModel::pickClientCert, viewModel::clearClientCert)
         },
         onTest = viewModel::testConnection,
-        onContinue = { onContinue(SavedGateway(it.url.value, provider = PASSWORD_PROVIDER, clientCertAlias = certAlias)) },
+        onContinue = {
+            // A setup link's own-network address and name come along with its address.
+            val link = fromLink?.takeIf { link -> link.url == it.url.value }
+            onContinue(SavedGateway(it.url.value, provider = PASSWORD_PROVIDER, clientCertAlias = certAlias, localUrl = link?.localUrl, name = link?.name))
+        },
         onCancel = onCancel,
         // A fresh install can't open Settings yet, so its Import is here; adding a gateway, Settings has it.
         onImportBackup = importBackup.takeIf { onCancel == null },
+        setup = { ConnectSetupHelpers(fromLink, lan, viewModel::scanned, viewModel::searchLan, viewModel::pickLan) },
     )
     BackupPages(backup, pushAvailable = koinInject<PushSetup>().available, onRestored = onBackupRestored)
     }
@@ -184,6 +197,8 @@ internal fun ConnectView(
     onCancel: (() -> Unit)?,
     /** Restores settings and gateways from a backup file; null where Settings offers it. */
     onImportBackup: (() -> Unit)? = null,
+    /** Under the address: a setup link's card, Scan a QR code and Search this network (ConnectSetup.kt). */
+    setup: (@Composable () -> Unit)? = null,
 ) {
     val result = state.result
     val parsed = GatewayUrl.parseOrNull(url.text.toString())
@@ -229,6 +244,7 @@ internal fun ConnectView(
             onKeyboardAction = { enter() },
             trailing = { TestButton(state.testing, test) },
         )
+        setup?.invoke()
 
         if (result is ProbeResult.Reachable) ResultCard(result)
 

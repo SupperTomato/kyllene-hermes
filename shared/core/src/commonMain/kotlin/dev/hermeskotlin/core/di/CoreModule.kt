@@ -111,6 +111,7 @@ val coreModule = module {
     single { dev.hermeskotlin.core.auth.SessionTokens(get()) }
     single { dev.hermeskotlin.core.sessions.ChatFolders(get()) }
     single { dev.hermeskotlin.core.sessions.SessionActivityApi(get()) }
+    single { dev.hermeskotlin.core.gateway.LanGatewaySearch(get()) }
     single { ClientCertAliases() }
     // One engine for the REST calls and the /api/ws upgrade, presenting each gateway's client certificate.
     single { createHttpClient(engine = mtlsEngine(get(), get(), get()), cookies = get<PersistentCookiesStorage>(), access = get(), bearer = get(), sessionTokens = get()) }

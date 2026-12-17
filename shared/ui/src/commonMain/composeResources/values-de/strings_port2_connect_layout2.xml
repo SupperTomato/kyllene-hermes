@@ -27,4 +27,20 @@
     <string name="port2_folders_none_match">Keine Chats hier passen zu den gewählten Filtern.</string>
     <string name="port2_elsewhere_running">Läuft in einem anderen Hermes-Prozess: %1$s</string>
     <string name="port2_elsewhere_stop_there">Es erscheint hier, während es läuft. Stoppe es dort, wo es gestartet wurde (Hermes Desktop oder Terminal).</string>
+    <string name="port2_common_close">Schließen</string>
+    <string name="port2_connect_scan">QR-Code scannen</string>
+    <string name="port2_connect_search">Netzwerk durchsuchen</string>
+    <string name="port2_connect_search_none">Kein Hermes-Dashboard hat in diesem Netzwerk geantwortet (Port 9119). Es muss im Netzwerk lauschen: hermes dashboard --host 0.0.0.0.</string>
+    <string name="port2_connect_from_link">Aus einem Einrichtungslink: %1$s</string>
+    <string name="port2_connect_from_link_check">Prüfe, ob es dein Gateway ist, bevor du fortfährst.</string>
+    <string name="port2_connect_from_link_token">Er enthält das Sitzungstoken des Gateways: Die Anmeldung bietet es an, nachdem du geprüft hast, dass es dein Gateway ist.</string>
+    <string name="port2_connect_found_version">Hermes %1$s</string>
+    <string name="port2_connect_found_sign_in">verlangt eine Anmeldung</string>
+    <string name="port2_connect_found_open">offen, ohne Anmeldung</string>
+    <string name="port2_pair_title">Weiteres Gerät einrichten</string>
+    <string name="port2_pair_detail">Ein QR-Code dieses Gateways zum Scannen mit einem Telefon</string>
+    <string name="port2_pair_scan_hint">Scanne ihn mit der Kamera des Telefons oder mit „QR-Code scannen“ auf Heralds Verbindungsseite. Das Telefon zeigt die Adresse und fragt, bevor es sich verbindet.</string>
+    <string name="port2_pair_qr_description">Einrichtungs-QR-Code für %1$s</string>
+    <string name="port2_pair_with_token">Sitzungstoken einschließen</string>
+    <string name="port2_pair_with_token_detail">Wer ihn scannt, kann sich bei diesem Gateway anmelden. Zeige ihn nur deinen eigenen Geräten.</string>
 </resources>

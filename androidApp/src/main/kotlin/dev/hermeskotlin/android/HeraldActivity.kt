@@ -123,6 +123,8 @@ class HeraldActivity : FragmentActivity() {
         askPhoneQuestionsInApp()
         bots.republishIfIconChanged()
         voiceButtons = VoiceMediaSession(this, lifecycleScope)
+        // The connect screen's Scan a QR code (the full build's Google code scanner; none in foss).
+        dev.hermeskotlin.android.connect.installConnectQrScanner(this)
         setContent {
             val locked by appLock.locked.collectAsState()
             val asked by PhoneConfirmations.asking.collectAsState()
@@ -261,6 +263,12 @@ class HeraldActivity : FragmentActivity() {
         val room = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_ROOM)
         val sessionId = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_SESSION)
         val title = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_TITLE)
+        // A gateway's setup link (its QR code, read by the camera): the connect screen takes it from here.
+        intent.data?.toString()?.takeIf { it.startsWith("hermes://connect", ignoreCase = true) }?.let { uri ->
+            dev.hermeskotlin.core.gateway.ConnectLink.parse(uri)?.let(dev.hermeskotlin.core.gateway.ConnectLinkInbox::offer)
+            intent.data = null
+            return
+        }
         val link = intent.data?.let { AppLink.parse(it.toString()) }
         val inbox = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_INBOX)
         val freshVoice = intent.getBooleanExtra(EXTRA_ASSISTANT_FRESH_VOICE, false)

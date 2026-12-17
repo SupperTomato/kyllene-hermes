@@ -298,6 +298,12 @@ class AppViewModel(
         }
         // A gateway picked on the watch opens here, as the gateways sheet would.
         viewModelScope.launch { WatchGatewaySwitch.follow { switchGateway(it) } }
+        // A setup link opened from outside (a QR code the camera read) goes to the connect screen (ConnectLink.kt).
+        viewModelScope.launch {
+            _route.combine(dev.hermeskotlin.core.gateway.ConnectLinkInbox.pending) { route, link -> route to link }.collect { (route, link) ->
+                if (link != null && route != Route.Loading && route !is Route.Connect) addGateway()
+            }
+        }
         // An offer is for the gateway whose chats are open: switching away or signing out drops it.
         viewModelScope.launch {
             _route.collect { route -> backupOffers.gatewayChanged((route as? Route.Chat)?.gateway?.gatewayUrl) }

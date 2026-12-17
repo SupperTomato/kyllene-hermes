@@ -2,6 +2,7 @@ package dev.hermeskotlin.ui.signin
 
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.hermeskotlin.core.auth.AuthApi
@@ -88,6 +89,8 @@ class SignInViewModel(
             browserJob = null
             _state.value = SignInUiState(batteryRestricted = _state.value.batteryRestricted)
         }
+        // A setup link that carried the gateway's session token: it waits in the token field for a tap.
+        dev.hermeskotlin.core.gateway.ConnectLinkInbox.takeToken(gateway.url)?.let { sessionToken.setTextAndPlaceCursorAtEnd(it) }
         if (methodsKnown) return
         viewModelScope.launch {
             val status = (probe.probe(gateway.gatewayUrl) as? ProbeResult.Reachable)?.status

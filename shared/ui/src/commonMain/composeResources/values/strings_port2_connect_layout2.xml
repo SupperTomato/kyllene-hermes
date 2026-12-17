@@ -27,4 +27,20 @@
     <string name="port2_folders_none_match">No chats here match the chips picked.</string>
     <string name="port2_elsewhere_running">Running in another Hermes process: %1$s</string>
     <string name="port2_elsewhere_stop_there">It shows here as it goes. Stop it where it was started (Hermes Desktop or the terminal).</string>
+    <string name="port2_common_close">Close</string>
+    <string name="port2_connect_scan">Scan QR code</string>
+    <string name="port2_connect_search">Search network</string>
+    <string name="port2_connect_search_none">No Hermes dashboard answered on this network (port 9119). It has to listen on the network: hermes dashboard --host 0.0.0.0.</string>
+    <string name="port2_connect_from_link">From a setup link: %1$s</string>
+    <string name="port2_connect_from_link_check">Check it’s your gateway before you continue.</string>
+    <string name="port2_connect_from_link_token">It carries the gateway’s session token: the sign-in offers it, after you check it’s your gateway.</string>
+    <string name="port2_connect_found_version">Hermes %1$s</string>
+    <string name="port2_connect_found_sign_in">asks for a sign-in</string>
+    <string name="port2_connect_found_open">open, no sign-in</string>
+    <string name="port2_pair_title">Set up another device</string>
+    <string name="port2_pair_detail">A QR code of this gateway for a phone to scan</string>
+    <string name="port2_pair_scan_hint">Scan it with the phone’s camera, or with Scan QR code on Herald’s connect screen. The phone shows the address and asks before it connects.</string>
+    <string name="port2_pair_qr_description">Setup QR code for %1$s</string>
+    <string name="port2_pair_with_token">Include the session token</string>
+    <string name="port2_pair_with_token_detail">Anyone who scans it can sign in to this gateway. Show it only to your own devices.</string>
 </resources>

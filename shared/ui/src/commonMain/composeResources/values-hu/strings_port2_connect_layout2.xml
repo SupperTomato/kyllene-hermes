@@ -27,4 +27,20 @@
     <string name="port2_folders_none_match">Egyetlen csevegés sem felel meg a kiválasztott szűrőknek.</string>
     <string name="port2_elsewhere_running">Egy másik Hermes-folyamatban fut: %1$s</string>
     <string name="port2_elsewhere_stop_there">Itt jelenik meg, ahogy halad. Ott állítsd le, ahol elindult (Hermes Desktop vagy terminál).</string>
+    <string name="port2_common_close">Bezárás</string>
+    <string name="port2_connect_scan">QR-kód beolvasása</string>
+    <string name="port2_connect_search">Hálózat keresése</string>
+    <string name="port2_connect_search_none">Egyetlen Hermes-irányítópult sem válaszolt ezen a hálózaton (9119-es port). A hálózaton kell figyelnie: hermes dashboard --host 0.0.0.0.</string>
+    <string name="port2_connect_from_link">Beállítási hivatkozásból: %1$s</string>
+    <string name="port2_connect_from_link_check">Folytatás előtt ellenőrizd, hogy ez a te átjáród.</string>
+    <string name="port2_connect_from_link_token">Tartalmazza az átjáró munkamenet-tokenjét: a bejelentkezés felajánlja, miután ellenőrizted, hogy a te átjáród.</string>
+    <string name="port2_connect_found_version">Hermes %1$s</string>
+    <string name="port2_connect_found_sign_in">bejelentkezést kér</string>
+    <string name="port2_connect_found_open">nyitott, bejelentkezés nélkül</string>
+    <string name="port2_pair_title">Másik eszköz beállítása</string>
+    <string name="port2_pair_detail">Az átjáró QR-kódja, amelyet egy telefon beolvashat</string>
+    <string name="port2_pair_scan_hint">Olvasd be a telefon kamerájával vagy a Herald csatlakozási képernyőjén a „QR-kód beolvasása” gombbal. A telefon megmutatja a címet, és csatlakozás előtt rákérdez.</string>
+    <string name="port2_pair_qr_description">Beállítási QR-kód ehhez: %1$s</string>
+    <string name="port2_pair_with_token">Munkamenet-token hozzáadása</string>
+    <string name="port2_pair_with_token_detail">Aki beolvassa, bejelentkezhet ebbe az átjáróba. Csak a saját eszközeidnek mutasd meg.</string>
 </resources>

@@ -385,7 +385,7 @@ Agent tools that run on the phone: a gateway plugin registers them, Kyllene answ
 
 ### Auth & connectivity extras
 - [x] Browser sign-in for SSO/OIDC gateways (RFC 8252 PKCE via Custom Tab and a loopback redirect; `/auth/native/*`). Bearer tokens kept encrypted and refreshed before they expire. On Android a short foreground service keeps the app answering the browser while the sign-in waits, and the waiting screen says when battery usage Restricted blocks it (#555)
-- [ ] QR-code pairing
+- [x] Setup links and QR codes: Settings › Account › Set up another device shows the gateway as a `hermes://connect` QR code (address, own-network address, name, and the session token only when asked); the connect screen scans one (Google code scanner in the full build), takes one opened by the camera or pasted, and its Search network asks the local /24 for dashboards on port 9119
 - [ ] Tailscale / MagicDNS setup guide
 - [x] Client certificates (mTLS) for gateways behind `ssl_verify_client`: a per-gateway certificate picked from the system store, presented on the REST calls and the `/api/ws` upgrade; the connection check names a server that demands one
 - [ ] Gateway API server "lite" mode (`:8642`, static bearer key, Runs API + SSE)

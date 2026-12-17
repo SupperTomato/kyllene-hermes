@@ -182,6 +182,8 @@ dependencies {
     // The Wear OS companion's link to Kyllene's Wear OS app (wearApp), kept out of the `foss` flavor for F-Droid.
     "fullImplementation"(libs.play.services.wearable)
     "fullImplementation"(libs.kotlinx.coroutines.play.services)
+    // Scans a gateway's setup QR code on the connect screen (Google's code scanner: no camera permission).
+    "fullImplementation"(libs.play.services.code.scanner)
     // Android Auto lists the app as a calling app, so its live calls show in the car (AutoCallService).
     "fullImplementation"(libs.androidx.car.app)
     // The Pebble companion's link to Kyllene's Pebble watchapp (pebbleApp), through the Pebble phone app.

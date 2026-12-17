@@ -27,4 +27,20 @@
     <string name="port2_folders_none_match">Ningún chat de aquí coincide con los filtros elegidos.</string>
     <string name="port2_elsewhere_running">En curso en otro proceso de Hermes: %1$s</string>
     <string name="port2_elsewhere_stop_there">Aparece aquí mientras avanza. Detenlo donde se inició (Hermes Desktop o la terminal).</string>
+    <string name="port2_common_close">Cerrar</string>
+    <string name="port2_connect_scan">Escanear código QR</string>
+    <string name="port2_connect_search">Buscar en la red</string>
+    <string name="port2_connect_search_none">Ningún panel de Hermes respondió en esta red (puerto 9119). Debe escuchar en la red: hermes dashboard --host 0.0.0.0.</string>
+    <string name="port2_connect_from_link">Desde un enlace de configuración: %1$s</string>
+    <string name="port2_connect_from_link_check">Comprueba que es tu pasarela antes de continuar.</string>
+    <string name="port2_connect_from_link_token">Incluye el token de sesión de la pasarela: el inicio de sesión lo ofrecerá tras comprobar que es tu pasarela.</string>
+    <string name="port2_connect_found_version">Hermes %1$s</string>
+    <string name="port2_connect_found_sign_in">pide iniciar sesión</string>
+    <string name="port2_connect_found_open">abierto, sin inicio de sesión</string>
+    <string name="port2_pair_title">Configurar otro dispositivo</string>
+    <string name="port2_pair_detail">Un código QR de esta pasarela para escanear con un teléfono</string>
+    <string name="port2_pair_scan_hint">Escanéalo con la cámara del teléfono o con «Escanear código QR» en la pantalla de conexión de Herald. El teléfono muestra la dirección y pregunta antes de conectar.</string>
+    <string name="port2_pair_qr_description">Código QR de configuración de %1$s</string>
+    <string name="port2_pair_with_token">Incluir el token de sesión</string>
+    <string name="port2_pair_with_token_detail">Quien lo escanee podrá iniciar sesión en esta pasarela. Muéstralo solo a tus dispositivos.</string>
 </resources>
