@@ -103,4 +103,18 @@
     </plurals>
     <string name="port2_thought_for">思考了 %1$s</string>
     <string name="port2_thought_briefly">简短思考</string>
+    <!-- A reply's command transcript -->
+    <plurals name="port2_commands_count">
+        <item quantity="other">%1$d 条命令</item>
+    </plurals>
+    <plurals name="port2_commands_failed">
+        <item quantity="other">%1$d 条失败</item>
+    </plurals>
+    <string name="port2_commands_seconds">%1$s 秒</string>
+    <string name="port2_commands_title">此回复运行的命令</string>
+    <string name="port2_commands_filter_commands">命令</string>
+    <string name="port2_commands_filter_all">所有工具</string>
+    <string name="port2_commands_running">运行中</string>
+    <string name="port2_commands_exit">退出码 %1$d</string>
+    <string name="port2_commands_failed_plain">失败</string>
 </resources>

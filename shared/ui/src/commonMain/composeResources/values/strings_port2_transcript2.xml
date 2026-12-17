@@ -117,4 +117,20 @@
     </plurals>
     <string name="port2_thought_for">Thought for %1$s</string>
     <string name="port2_thought_briefly">Thought briefly</string>
+    <!-- A reply's command transcript -->
+    <plurals name="port2_commands_count">
+        <item quantity="one">%1$d command</item>
+        <item quantity="other">%1$d commands</item>
+    </plurals>
+    <plurals name="port2_commands_failed">
+        <item quantity="one">%1$d failed</item>
+        <item quantity="other">%1$d failed</item>
+    </plurals>
+    <string name="port2_commands_seconds">%1$s s</string>
+    <string name="port2_commands_title">Commands this reply ran</string>
+    <string name="port2_commands_filter_commands">Commands</string>
+    <string name="port2_commands_filter_all">All tools</string>
+    <string name="port2_commands_running">Running</string>
+    <string name="port2_commands_exit">Exit %1$d</string>
+    <string name="port2_commands_failed_plain">Failed</string>
 </resources>

@@ -3975,6 +3975,8 @@ internal fun AssistantReply(
                 reasoning = message.reasoning.takeIf { routine != null && showReasoning },
             )
         }
+        // "4 commands · 6.1 s · 1 failed", opening the run's command transcript (CommandTranscript.kt).
+        if (showTools && !message.streaming) CommandRunMarker(message)
         LocalResultSession.current?.let { session ->
             message.tools.forEach { tool ->
                 tool.eligiblePluginResult?.let { ref ->
