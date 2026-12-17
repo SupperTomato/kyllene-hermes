@@ -2,4 +2,6 @@
 <resources>
     <string name="port_voice_keep_screen_on">Mantener la pantalla encendida</string>
     <string name="port_voice_keep_screen_on_detail">Mientras haya un chat de voz abierto, para seguirlo con el teléfono en un soporte. El dictado siempre la mantiene encendida.</string>
+    <string name="port_voice_sounds">Sonidos</string>
+    <string name="port_voice_sounds_detail">Un tono ascendente cuando el chat de voz empieza a escuchar y uno descendente cuando ya tiene lo que dijiste, para usarlo sin mirar.</string>
 </resources>

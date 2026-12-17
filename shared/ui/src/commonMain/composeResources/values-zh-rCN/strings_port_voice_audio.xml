@@ -2,4 +2,6 @@
 <resources>
     <string name="port_voice_keep_screen_on">保持屏幕常亮</string>
     <string name="port_voice_keep_screen_on_detail">语音聊天打开时保持常亮，方便手机放在支架上时查看。听写时始终保持常亮。</string>
+    <string name="port_voice_sounds">提示音</string>
+    <string name="port_voice_sounds_detail">语音聊天开始聆听时播放上升音，收到你的话后播放下降音，不看屏幕也能使用。</string>
 </resources>

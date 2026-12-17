@@ -13,6 +13,13 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 internal fun ColumnScope.VoiceAudioSettings(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port_voice_sounds),
+        detail = stringResource(Res.string.port_voice_sounds_detail),
+        checked = settings.voiceCues,
+        onCheckedChange = { on -> onUpdate { it.copy(voiceCues = on) } },
+    )
     if (!isDesktop) {
         Divider()
         SwitchRow(

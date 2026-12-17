@@ -2,4 +2,6 @@
 <resources>
     <string name="port_voice_keep_screen_on">Manter a tela ligada</string>
     <string name="port_voice_keep_screen_on_detail">Enquanto um chat de voz estiver aberto, para acompanhá-lo com o celular num suporte. O ditado sempre a mantém ligada.</string>
+    <string name="port_voice_sounds">Sons</string>
+    <string name="port_voice_sounds_detail">Um tom ascendente quando o chat de voz começa a ouvir e um descendente quando já tem o que você disse, para usar sem olhar.</string>
 </resources>

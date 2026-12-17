@@ -33,6 +33,7 @@ import dev.hermeskotlin.core.voice.SpeechStreams
 import dev.hermeskotlin.core.voice.SpokenAudio
 import dev.hermeskotlin.core.voice.VoiceActivity
 import dev.hermeskotlin.core.voice.VoiceAnswers
+import dev.hermeskotlin.core.voice.VoiceCue
 import dev.hermeskotlin.core.voice.DeviceLock
 import dev.hermeskotlin.core.voice.VoiceRecorder
 import dev.hermeskotlin.core.voice.isTtsEcho
@@ -162,6 +163,13 @@ class VoiceController(
     private val _reading = MutableStateFlow(ReadAloudState())
     val reading: StateFlow<ReadAloudState> = _reading.asStateFlow()
 
+    /** This phone's voice settings ([followOptions]); everything off until they're read. */
+    @Volatile var options: VoiceOptions = VoiceOptions()
+    /** The last listen heard nothing, so the next one, right after it, opens without its sound again. */
+    private var lastListenQuiet = false
+    /** The sound for what was said ([VoiceCue.GotIt]), playing alongside its transcription. */
+    private var gotIt: Job? = null
+
     private var chatJob: Job? = null
     private var stoppedByUser = false
     /** The chat was ended by one started on another screen ([VoiceChats.endOthers]), which its panel says. */
@@ -249,6 +257,7 @@ class VoiceController(
         stoppedByUser = false
         endedElsewhere = false
         roomFloor = 0f
+        lastListenQuiet = false
         noSpeechStream = null
         // A new chat listens over its replies afresh, even one that starts by answering a question already asked.
         echoHolds = 0
@@ -375,6 +384,9 @@ class VoiceController(
             bargeIn = null
             // A newer chat may have started while this one wound down; it keeps its own.
             if (chained === running) chained = null
+            // The sound for what was said goes with the chat, and before the audio it plays on.
+            withContext(NonCancellable) { gotIt?.cancelAndJoin() }
+            gotIt = null
             appScope.launch { audio.ttsLease(gateway, active = false, profile) }
             if (chainedAudio === closeAudio) chainedAudio = null
             closeAudio()
@@ -601,6 +613,8 @@ class VoiceController(
     private suspend fun listenOver(activity: VoiceActivity, tripped: CompletableDeferred<Unit>): Recording? {
         val settings = bargeIn?.await() ?: return null
         if (!settings.enabled || cantListenOver) return null
+        // Not with the sound for what was said still playing: it could pass for someone cutting in, or for the room.
+        gotIt?.join()
         while (true) {
             // Muted: the microphone stays shut over the reply too, and listens again once unmuted.
             _chat.first { !it.muted }
@@ -789,6 +803,8 @@ class VoiceController(
             _chat.update { it.copy(phase = VoicePhase.Listening, level = 0f, hearing = false) }
             // Muted: the microphone stays shut until it's unmuted, between turns and for a question asked aloud alike.
             _chat.first { !it.muted }
+            // Your turn, once: not again on each listen after one that heard nobody.
+            if (options.cues && !lastListenQuiet) playVoiceCue(player, VoiceCue.YourTurn)
             val recording = try {
                 unlessMuted({ null }) {
                     recorder.record(
@@ -805,8 +821,11 @@ class VoiceController(
             }
             // Cut off by Mute: the sentence is dropped, and it listens afresh once unmuted.
             if (recording == null) continue
+            lastListenQuiet = !recording.heardSpeech
             if (!recording.heardSpeech) return Heard.Silence
             _chat.update { it.copy(phase = VoicePhase.Transcribing, level = 0f, hearing = false) }
+            // Taken: alongside the transcription, which needn't wait for it. The listen over the reply does (listenOver).
+            if (options.cues) gotIt = CoroutineScope(currentCoroutineContext()).launch { playVoiceCue(player, VoiceCue.GotIt) }
             val transcript = when (val result = audio.transcribe(gateway, recording.bytes, recording.mimeType, profile)) {
                 is ApiResult.Success -> result.value
                 else -> {

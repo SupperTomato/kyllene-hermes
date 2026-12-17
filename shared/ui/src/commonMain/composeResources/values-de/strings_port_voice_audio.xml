@@ -2,4 +2,6 @@
 <resources>
     <string name="port_voice_keep_screen_on">Bildschirm anlassen</string>
     <string name="port_voice_keep_screen_on_detail">Solange ein Sprachchat offen ist, damit du ihn mit dem Handy in einer Halterung verfolgen kannst. Beim Diktieren bleibt er immer an.</string>
+    <string name="port_voice_sounds">Töne</string>
+    <string name="port_voice_sounds_detail">Ein steigender Ton, wenn der Sprachchat zuhört, ein fallender, sobald er dich verstanden hat – so geht es auch ohne hinzusehen.</string>
 </resources>

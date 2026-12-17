@@ -274,6 +274,8 @@ data class AppSettings(
     /** The screen stays on while a voice chat is open, so it can be followed from a car holder (dictation always does). */
     @PhoneOnly
     val voiceKeepScreenOn: Boolean = true,
+    /** The voice chat's sounds: one as it starts listening, another once it has taken what was said. */
+    val voiceCues: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

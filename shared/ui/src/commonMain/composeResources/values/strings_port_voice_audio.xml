@@ -3,4 +3,6 @@
 <resources>
     <string name="port_voice_keep_screen_on">Keep the screen on</string>
     <string name="port_voice_keep_screen_on_detail">While a voice chat is open, so you can follow it with the phone in a holder. Dictation always keeps it on.</string>
+    <string name="port_voice_sounds">Sounds</string>
+    <string name="port_voice_sounds_detail">A rising note as the voice chat starts listening, a falling one once it has what you said, so you can use it without looking.</string>
 </resources>

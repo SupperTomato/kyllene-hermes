@@ -2,4 +2,6 @@
 <resources>
     <string name="port_voice_keep_screen_on">Képernyő ébren tartása</string>
     <string name="port_voice_keep_screen_on_detail">Amíg hangcsevegés van nyitva, hogy tartóban is követhesd. Diktálás közben mindig ébren marad.</string>
+    <string name="port_voice_sounds">Hangjelzések</string>
+    <string name="port_voice_sounds_detail">Emelkedő hang, amikor a hangcsevegés figyelni kezd, és ereszkedő, amikor megkapta, amit mondtál – így nézés nélkül is használható.</string>
 </resources>

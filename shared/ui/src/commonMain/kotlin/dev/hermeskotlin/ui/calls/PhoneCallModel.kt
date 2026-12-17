@@ -22,6 +22,7 @@ import dev.hermeskotlin.ui.resources.Res
 import dev.hermeskotlin.ui.resources.call_ended
 import dev.hermeskotlin.ui.voice.VoiceChatState
 import dev.hermeskotlin.ui.voice.VoiceController
+import dev.hermeskotlin.ui.voice.followOptions
 import dev.hermeskotlin.ui.voice.VoicePhase
 import dev.hermeskotlin.wearlink.WatchScope
 import kotlinx.coroutines.CoroutineScope
@@ -79,6 +80,8 @@ class PhoneCallModel(
     deviceLock: DeviceLock,
 ) : ViewModel() {
     val voice = VoiceController(audio, recorder, player, viewModelScope, appScope, keepAlive, liveCalls = liveCalls, deviceLock = deviceLock)
+        // A call that rings is hands-free: no button to tap, so the phone's input mode isn't its.
+        .also { it.followOptions(settings.settings, viewModelScope, phone = false) }
 
     private val _state = MutableStateFlow<PhoneCallState?>(null)
     val state: StateFlow<PhoneCallState?> = _state.asStateFlow()
