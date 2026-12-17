@@ -271,6 +271,17 @@ data class AppSettings(
     /** Whether the docked sidebar was last left open on this device. */
     @DeviceLocal
     val dockedSidebarOpen: Boolean = true,
+    /** The dark theme's style (`DarkStyle.key`): graphite, or Ayu, Gruvbox, Kanagawa, Vesper, Hyperliquid, Olympus. */
+    val darkStyle: String = "graphite",
+    /** Model setups saved as one-tap chips in the model sheet, oldest first. */
+    val modelPresets: List<dev.hermeskotlin.core.models.ModelPreset> = emptyList(),
+    /** A flip phone's cover screen draws everything a little smaller, so the chat and composer fit it. */
+    @PhoneOnly
+    val compactCoverScreen: Boolean = true,
+    /** The Bots list's Side chats section is folded: only the open side chat shows. */
+    val sideChatsCollapsed: Boolean = false,
+    /** Reading mode: a quieter, top-aligned transcript without timestamps, usage, pet or wallpaper. */
+    val readingMode: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

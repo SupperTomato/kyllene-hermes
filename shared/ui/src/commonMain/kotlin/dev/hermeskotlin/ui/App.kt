@@ -42,7 +42,6 @@ import dev.hermeskotlin.designsystem.LocalAccentPalette
 import dev.hermeskotlin.designsystem.LocalDesktopLayout
 import dev.hermeskotlin.designsystem.LocalDesignWords
 import dev.hermeskotlin.ui.components.rememberDesignWords
-import dev.hermeskotlin.designsystem.PureBlack
 import dev.hermeskotlin.designsystem.hermesTheme
 import dev.hermeskotlin.designsystem.components.LocalCodeWrap
 import dev.hermeskotlin.designsystem.components.LocalGlow
@@ -75,6 +74,7 @@ import dev.hermeskotlin.core.media.GatewayFile
 import dev.hermeskotlin.core.media.MediaApi
 import dev.hermeskotlin.ui.chat.GatewayFileViewer
 import dev.hermeskotlin.ui.chat.ChatViewModel
+import dev.hermeskotlin.ui.chat.ReadingModeChat
 import dev.hermeskotlin.ui.chat.ModelConfirmDialog
 import dev.hermeskotlin.ui.chat.ModelSheet
 import dev.hermeskotlin.ui.chat.ProvideReplySpeaker
@@ -178,7 +178,7 @@ fun App(
     val dark = isDark(settings)
     LaunchedEffect(dark) { onDarkTheme(dark) }
     val density = LocalDensity.current
-    val palette = AccentPalette.named(settings.accent)
+    val palette = rememberAppAccent(settings.accent)
     // The desktop's zoom (Ctrl+= and Ctrl+-), saved with the settings.
     ShortcutHandler { shortcut ->
         val zoom = zoomAfter(shortcut, settings.zoom) ?: return@ShortcutHandler false
@@ -190,6 +190,7 @@ fun App(
         LaunchedEffect(ground) { onBackground(ground) }
         CompositionLocalProvider(
             LocalAccentPalette provides palette,
+            LocalAppMarkPicture provides rememberAppMarkPicture(),
             LocalAppSettings provides settings,
             LocalCodeWrap provides settings.wrapCode,
             LocalGlow provides settings.glow,
@@ -207,7 +208,7 @@ fun App(
                     if (locked) {
                         AppLockCover(onUnlock)
                     } else {
-                        Routes()
+                        AdaptiveWindow(compactCover = settings.compactCoverScreen) { Routes() }
                         PhoneQuestionDialog(phoneQuestion)
                     }
                 }
@@ -280,8 +281,7 @@ private fun isDark(settings: AppSettings): Boolean = isDark(settings, SystemColo
 
 private fun schemeFor(settings: AppSettings, dark: Boolean): ColorScheme = when {
     !dark -> ColorScheme.Light
-    settings.pureBlack -> PureBlack
-    else -> ColorScheme.Dark
+    else -> darkStyleScheme(settings)
 }
 
 /**
@@ -291,7 +291,7 @@ private fun schemeFor(settings: AppSettings, dark: Boolean): ColorScheme = when 
 @Composable
 fun HeraldTheme(content: @Composable () -> Unit) {
     val settings = koinInject<SettingsStore>().settings.collectAsStateWithLifecycle().value ?: return
-    val palette = AccentPalette.named(settings.accent)
+    val palette = rememberAppAccent(settings.accent)
     val density = LocalDensity.current
     // Each window's own count of its open dialogs.
     val modals = remember { OpenModals() }
@@ -300,6 +300,7 @@ fun HeraldTheme(content: @Composable () -> Unit) {
         // caller's to put under its title bar.
         CompositionLocalProvider(
             LocalAccentPalette provides palette,
+            LocalAppMarkPicture provides rememberAppMarkPicture(),
             LocalAppSettings provides settings,
             LocalCodeWrap provides settings.wrapCode,
             LocalGlow provides settings.glow,
@@ -860,7 +861,7 @@ private fun Home(
         // phone's width beside it.
         dockedBreakpoint = if (isDesktop) DESKTOP_DOCKED_FROM else null,
         // A desktop's sidebar is as wide as its edge was last dragged.
-        dockedWidth = settings.sidebarWidth.dp,
+        dockedWidth = hingeSidebarWidth() ?: settings.sidebarWidth.dp,
         onDockedWidthChange = if (isDesktop) { width -> settingsStore.update { it.copy(sidebarWidth = width.value.roundToInt()) } } else null,
         sidebar = {
             SessionsSidebar(
@@ -926,6 +927,7 @@ private fun Home(
                     }
                 },
                 selectedRunning = chatState.running,
+                openProfile = route.target.profile,
                 inboxLink = shownInboxLink,
                 onInboxLinkTaken = { link ->
                     // A newer link may be handed on already: it is left for the sidebar to take.
@@ -964,11 +966,23 @@ private fun Home(
                     onOpenFile = openRoomFile,
                 )
                 // Rooms draw their own transcripts, each bot under its own name; only the chat has one speaker.
-                else -> ProvideReplySpeaker(speaker) {
-                    ChatScreen(
+                else -> ProvideReplySpeaker(speaker) { ReadingModeChat {
+                    // On a desktop the chat can split into up to four panes (Ctrl+\\ or the top bar's button).
+                    dev.hermeskotlin.ui.split.SplitChatPanes(isDesktop, route.target, chat, sessions) { paneTarget, paneChat, main, paneKeys, paneNewChat ->
+                    if (!main) ChatScreen(
+                        target = paneTarget,
+                        onOpenSidebar = { scope.launch { sidebar.toggle() } },
+                        onNewChat = paneNewChat,
+                        onOpenMenu = null,
+                        onOpenChat = app::openSession,
+                        onSwitchProfile = app::switchProfile,
+                        viewModel = paneChat,
+                        keysEnabled = paneKeys && chatShown && !menuOpen,
+                        greetingPlaces = greetingPlaces,
+                    ) else ChatScreen(
                         target = route.target,
                         onOpenSidebar = { scope.launch { sidebar.toggle() } },
-                        onNewChat = app::newChat,
+                        onNewChat = { app.newChatBeside(route.target) },
                         onOpenMenu = openSessionId?.let {
                             { button ->
                                 menuAnchor = button
@@ -979,7 +993,7 @@ private fun Home(
                         onSwitchProfile = app::switchProfile,
                         viewModel = chat,
                         // Not while a page or the chat's menu covers it: typing there mustn't land in the composer.
-                        keysEnabled = chatShown && !menuOpen,
+                        keysEnabled = paneKeys && chatShown && !menuOpen,
                         sessionsBadge = if (alerts) sessionsBadge else SessionsBadge(),
                         otherChatBanner = banner.takeIf { alerts && settings.otherChatsBanner && !drawerOver },
                         onOpenOtherChat = { event: OtherChatEvent ->
@@ -997,7 +1011,8 @@ private fun Home(
                         },
                         greetingPlaces = greetingPlaces,
                     )
-                }
+                    }
+                } }
             }
         }
     }

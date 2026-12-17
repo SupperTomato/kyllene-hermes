@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.di
 
+import dev.hermeskotlin.ui.bots.SideChatsViewModel
 import dev.hermeskotlin.ui.magpie.MagpieViewModel
 import dev.hermeskotlin.core.di.coreModule
 import dev.hermeskotlin.core.di.platformModule
@@ -43,6 +44,7 @@ val uiModule = module {
     viewModel { params -> OtherChatsViewModel(params.get(), get(), get(), get()) }
     viewModelOf(::BotsViewModel)
     viewModelOf(::RoomsViewModel)
+    viewModelOf(::SideChatsViewModel)
     viewModelOf(::ScheduledViewModel)
     viewModel { InboxViewModel(get(), get(), get(), get(), get(), get(), getOrNull<InboxNotices>() ?: NoInboxNotices) }
     viewModelOf(::CapabilitiesViewModel)

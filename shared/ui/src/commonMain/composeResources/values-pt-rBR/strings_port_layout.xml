@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout, theming, sessions lists and model picker additions. -->
+<resources>
+    <string name="port_model_section_free">Uso gratuito</string>
+    <string name="port_model_section_local">Locais e personalizados</string>
+    <string name="port_model_chip_free">Grátis</string>
+    <string name="port_model_chip_local">Locais</string>
+    <string name="port_pet_search">Buscar pets</string>
+    <string name="port_pet_no_matches">Nenhum pet corresponde a “%1$s”.</string>
+    <string name="port_accent_system">Seguir a cor de destaque do sistema</string>
+    <string name="port_accent_system_detail">Usa a cor do seu papel de parede no Android e o destaque da sua área de trabalho no Linux.</string>
+    <string name="port_accent_system_none">Este sistema não informa uma cor de destaque.</string>
+    <string name="port_accent_custom">Cor personalizada</string>
+    <string name="port_accent_custom_detail">Qualquer destaque, por matiz, saturação e brilho ou código hex.</string>
+    <string name="port_accent_custom_title">Destaque personalizado</string>
+    <string name="port_accent_custom_apply">Usar cor</string>
+    <string name="port_accent_hue">Matiz</string>
+    <string name="port_accent_saturation">Saturação</string>
+    <string name="port_accent_brightness">Brilho</string>
+    <string name="port_accent_hex">Código hex</string>
+    <string name="port_dark_style">Estilo escuro</string>
+    <string name="port_dark_style_detail">O fundo do tema escuro. Ayu, Gruvbox, Kanagawa, Vesper e Hyperliquid trazem o próprio destaque; o preto puro tem prioridade.</string>
+    <string name="port_dark_style_graphite">Grafite</string>
+    <string name="port_preset_save">Salvar como predefinição</string>
+    <string name="port_preset_remove">Remover predefinição</string>
+    <string name="port_preset_fast">Rápido</string>
+    <string name="port_app_mark">Marca do app</string>
+    <string name="port_app_mark_detail">Uma imagem sua no lugar do cume em um chat vazio. Fica neste dispositivo.</string>
+    <string name="port_cover_compact">Tela externa compacta</string>
+    <string name="port_cover_compact_detail">Na tela externa pequena de um celular dobrável, desenha tudo um pouco menor para o chat e o campo de texto caberem.</string>
+    <string name="port_side_chats">Outros chats · %1$s</string>
+    <string name="port_side_chats_detail">Seus outros chats com %1$s, os mais recentes primeiro.</string>
+    <string name="port_side_chats_more">Mostrar mais</string>
+    <string name="port_side_chats_failed">Não foi possível carregar os chats de %1$s. %2$s</string>
+    <string name="port_side_chats_empty">Ainda não há outros chats com %1$s. + inicia um.</string>
+    <string name="port_side_chats_new">Novo chat com %1$s</string>
+    <string name="port_bot_chats_action">Chats</string>
+    <string name="port_reading_mode">Modo leitura</string>
+    <string name="port_reading_mode_detail">Uma conversa mais tranquila: chats curtos começam no topo, os passos de um turno em andamento se recolhem em uma linha, e horários, uso, pet e fundo ficam ocultos.</string>
+    <string name="port_split_screen">Dividir tela</string>
+    <string name="port_split_chat">Chat</string>
+    <string name="port_split_close">Fechar painel</string>
+    <string name="port_split_choose">Escolha um chat</string>
+    <string name="port_split_new_chat">Novo chat</string>
+    <string name="port_split_none">Ainda não há chats neste gateway.</string>
+</resources>

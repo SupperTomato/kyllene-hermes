@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout, theming, sessions lists and model picker additions. -->
+<resources>
+    <string name="port_model_section_free">免费可用</string>
+    <string name="port_model_section_local">本地和自定义</string>
+    <string name="port_model_chip_free">免费</string>
+    <string name="port_model_chip_local">本地</string>
+    <string name="port_pet_search">搜索宠物</string>
+    <string name="port_pet_no_matches">没有与“%1$s”匹配的宠物。</string>
+    <string name="port_accent_system">跟随系统强调色</string>
+    <string name="port_accent_system_detail">在 Android 上使用壁纸颜色，在 Linux 上使用桌面强调色。</string>
+    <string name="port_accent_system_none">此系统不提供强调色。</string>
+    <string name="port_accent_custom">自定义颜色</string>
+    <string name="port_accent_custom_detail">通过色相、饱和度和亮度或十六进制代码选择任意强调色。</string>
+    <string name="port_accent_custom_title">自定义强调色</string>
+    <string name="port_accent_custom_apply">使用此颜色</string>
+    <string name="port_accent_hue">色相</string>
+    <string name="port_accent_saturation">饱和度</string>
+    <string name="port_accent_brightness">亮度</string>
+    <string name="port_accent_hex">十六进制代码</string>
+    <string name="port_dark_style">深色风格</string>
+    <string name="port_dark_style_detail">深色主题的底色。Ayu、Gruvbox、Kanagawa、Vesper 和 Hyperliquid 自带强调色；纯黑优先于所有风格。</string>
+    <string name="port_dark_style_graphite">石墨</string>
+    <string name="port_preset_save">保存为预设</string>
+    <string name="port_preset_remove">删除预设</string>
+    <string name="port_preset_fast">快速</string>
+    <string name="port_app_mark">应用标志</string>
+    <string name="port_app_mark_detail">在空白聊天中用你自己的图片代替山峰。保存在此设备上。</string>
+    <string name="port_cover_compact">紧凑外屏</string>
+    <string name="port_cover_compact_detail">在翻盖手机的小外屏上，将所有内容绘制得稍小一些，以便容纳聊天和输入框。</string>
+    <string name="port_side_chats">其他聊天 · %1$s</string>
+    <string name="port_side_chats_detail">你与 %1$s 的其他聊天，最新的在前。</string>
+    <string name="port_side_chats_more">显示更多</string>
+    <string name="port_side_chats_failed">无法加载 %1$s 的聊天。%2$s</string>
+    <string name="port_side_chats_empty">还没有与 %1$s 的其他聊天。点 + 开始一个。</string>
+    <string name="port_side_chats_new">与 %1$s 新建聊天</string>
+    <string name="port_bot_chats_action">聊天</string>
+    <string name="port_reading_mode">阅读模式</string>
+    <string name="port_reading_mode_detail">更安静的对话记录：短聊天从顶部开始，进行中回合的步骤折叠为一行，时间戳、用量、宠物和背景均隐藏。</string>
+    <string name="port_split_screen">分屏</string>
+    <string name="port_split_chat">聊天</string>
+    <string name="port_split_close">关闭窗格</string>
+    <string name="port_split_choose">选择一个聊天</string>
+    <string name="port_split_new_chat">新建聊天</string>
+    <string name="port_split_none">此网关上还没有聊天。</string>
+</resources>

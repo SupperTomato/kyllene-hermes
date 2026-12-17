@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout, theming, sessions lists and model picker additions. -->
+<resources>
+    <string name="port_model_section_free">Kostenlos nutzbar</string>
+    <string name="port_model_section_local">Lokal und eigene</string>
+    <string name="port_model_chip_free">Kostenlos</string>
+    <string name="port_model_chip_local">Lokal</string>
+    <string name="port_pet_search">Haustiere suchen</string>
+    <string name="port_pet_no_matches">Keine Haustiere passen zu „%1$s“.</string>
+    <string name="port_accent_system">Systemakzent verwenden</string>
+    <string name="port_accent_system_detail">Nutzt die Farbe deines Hintergrundbilds auf Android und den Akzent deines Desktops unter Linux.</string>
+    <string name="port_accent_system_none">Dieses System gibt keine Akzentfarbe vor.</string>
+    <string name="port_accent_custom">Eigene Farbe</string>
+    <string name="port_accent_custom_detail">Jeder Akzent, nach Farbton, Sättigung und Helligkeit oder Hex-Code.</string>
+    <string name="port_accent_custom_title">Eigener Akzent</string>
+    <string name="port_accent_custom_apply">Farbe verwenden</string>
+    <string name="port_accent_hue">Farbton</string>
+    <string name="port_accent_saturation">Sättigung</string>
+    <string name="port_accent_brightness">Helligkeit</string>
+    <string name="port_accent_hex">Hex-Code</string>
+    <string name="port_dark_style">Dunkler Stil</string>
+    <string name="port_dark_style_detail">Der Grund, auf dem das dunkle Design liegt. Ayu, Gruvbox, Kanagawa, Vesper und Hyperliquid bringen ihren eigenen Akzent mit; reines Schwarz hat Vorrang.</string>
+    <string name="port_dark_style_graphite">Graphit</string>
+    <string name="port_preset_save">Als Vorgabe sichern</string>
+    <string name="port_preset_remove">Vorgabe entfernen</string>
+    <string name="port_preset_fast">Schnell</string>
+    <string name="port_app_mark">App-Zeichen</string>
+    <string name="port_app_mark_detail">Ein eigenes Bild statt des Gipfels in einem leeren Chat. Bleibt auf diesem Gerät.</string>
+    <string name="port_cover_compact">Kompakter Außenbildschirm</string>
+    <string name="port_cover_compact_detail">Zeichnet auf dem kleinen Außenbildschirm eines Klapphandys alles etwas kleiner, damit Chat und Eingabe passen.</string>
+    <string name="port_side_chats">Weitere Chats · %1$s</string>
+    <string name="port_side_chats_detail">Deine anderen Chats mit %1$s, neueste zuerst.</string>
+    <string name="port_side_chats_more">Mehr anzeigen</string>
+    <string name="port_side_chats_failed">Die Chats von %1$s ließen sich nicht laden. %2$s</string>
+    <string name="port_side_chats_empty">Noch keine anderen Chats mit %1$s. + startet einen.</string>
+    <string name="port_side_chats_new">Neuer Chat mit %1$s</string>
+    <string name="port_bot_chats_action">Chats</string>
+    <string name="port_reading_mode">Lesemodus</string>
+    <string name="port_reading_mode_detail">Ein ruhigerer Verlauf: kurze Chats beginnen oben, die Schritte eines laufenden Zugs falten sich zu einer Zeile, und Zeitstempel, Verbrauch, Haustier und Hintergrund bleiben verborgen.</string>
+    <string name="port_split_screen">Bildschirm teilen</string>
+    <string name="port_split_chat">Chat</string>
+    <string name="port_split_close">Bereich schließen</string>
+    <string name="port_split_choose">Chat auswählen</string>
+    <string name="port_split_new_chat">Neuer Chat</string>
+    <string name="port_split_none">Noch keine Chats auf diesem Gateway.</string>
+</resources>

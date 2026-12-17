@@ -661,6 +661,7 @@ internal fun SettingsView(
                             onSelect = { palette -> onUpdate { it.copy(accent = palette.name) } },
                         )
                     }
+                    PortAppearanceRows(settings, onUpdate)
                     Divider()
                     // The launcher's icon is the phone's; the desktop keeps Herald's own.
                     if (!isDesktop) NavRow(title = stringResource(Res.string.settings_app_icon), detail = stringResource(appIcon.labelRes), icon = Lucide.LayoutGrid, onClick = onOpenAppIcon)
@@ -779,6 +780,7 @@ internal fun SettingsView(
                 }
 
                 Section(stringResource(Res.string.settings_section_chat)) {
+                    PortReadingModeRow(settings, onUpdate)
                     Field(
                         stringResource(Res.string.settings_running_send),
                         detail = stringResource(

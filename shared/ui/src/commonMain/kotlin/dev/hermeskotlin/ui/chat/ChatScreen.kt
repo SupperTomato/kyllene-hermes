@@ -273,6 +273,7 @@ import dev.hermeskotlin.ui.bots.BotAvatar
 import dev.hermeskotlin.ui.bots.LocalBotFaces
 import dev.hermeskotlin.ui.bots.DecodedBotAvatar
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.PanelsTopLeft
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.RotateCw
@@ -417,6 +418,7 @@ import dev.hermeskotlin.designsystem.display
 import dev.hermeskotlin.designsystem.typography
 import dev.hermeskotlin.designsystem.warning
 import dev.hermeskotlin.ui.LocalAppSettings
+import dev.hermeskotlin.ui.tableTopLift
 import dev.hermeskotlin.ui.LocalFocusHeld
 import dev.hermeskotlin.ui.KeepScreenOn
 import dev.hermeskotlin.ui.rememberChangingConfigurations
@@ -731,7 +733,7 @@ fun ChatScreen(
         // The same file again, after Ctrl+J put the rail away, still has to bring it back.
         onOpenFile = { previewing = it; railShown = true },
         onNotice = { notice = it },
-        wallpaper = rememberChatWallpaper(),
+        wallpaper = rememberChatWallpaper().takeUnless { LocalAppSettings.current.readingMode },
         place = target.gateway.savedLabel(),
         profile = target.profile,
         // Only while nothing has been sent: a stored chat stays where it began.
@@ -1481,7 +1483,9 @@ internal fun ChatView(
                         .then(if (isDesktop) Modifier.align(Alignment.TopCenter).offset { IntOffset(0, dockTop.roundToInt()) } else Modifier.align(Alignment.BottomCenter))
                         .widthIn(max = READING_WIDTH)
                         .fillMaxWidth()
-                        .onSizeChanged { dockHeight = it.height },
+                        .onSizeChanged { dockHeight = it.height }
+                        // Half closed in table-top, the composer lies below the hinge and the chat above it.
+                        .tableTopLift(),
                 ) {
                     Dock(
                         hazeState = hazeState,
@@ -1985,6 +1989,10 @@ internal fun TopBar(
                 trailing()
             } else {
                 BarButton(Lucide.SquarePen, stringResource(Res.string.chat_new_chat), onClick = { onNewChat?.invoke() }, enabled = onNewChat != null, keys = "Ctrl+N")
+                // In a split screen, beside the menu: off rather than silently doing nothing when there's no room.
+                dev.hermeskotlin.ui.split.LocalSplitAction.current?.let { split ->
+                    BarButton(Lucide.PanelsTopLeft, stringResource(Res.string.port_split_screen), onClick = split.onClick, enabled = split.enabled, keys = "Ctrl+\\")
+                }
                 // A plain holder: only the click reads it. The desktop's menu hangs from the button.
                 val menuButton = remember { arrayOfNulls<Rect>(1) }
                 BarButton(
@@ -2140,14 +2148,12 @@ private fun Modifier.marksOnHover(index: Int, onMark: ((Int) -> Unit)?): Modifie
 @Composable
 internal fun AppMark(size: Dp, glow: Boolean = true) {
     val shape = RoundedCornerShape(size * 0.29f)
-    Image(
-        HeraldMark,
-        contentDescription = null,
-        modifier = Modifier
-            .size(size)
-            .then(if (glow) Modifier.glow(shape, bubbleGlow(HeraldBrandBlue)) else Modifier)
-            .clip(shape),
-    )
+    val frame = Modifier
+        .size(size)
+        .then(if (glow) Modifier.glow(shape, bubbleGlow(HeraldBrandBlue)) else Modifier)
+        .clip(shape)
+    // The user's own picture stands in for the summit when one is chosen (Settings › Appearance).
+    if (!dev.hermeskotlin.ui.ChosenAppMark(frame)) Image(HeraldMark, contentDescription = null, modifier = frame)
 }
 
 /** A pill on the empty chat: an accent icon and a label on a ringed surface. */
@@ -2550,7 +2556,7 @@ private fun Messages(
             modifier = Modifier.fillMaxSize().nestedScroll(readBack)
                 .then(if (controlHaze != null) Modifier.hazeSource(controlHaze) else Modifier),
             contentPadding = PaddingValues(start = side, end = side, top = 12.dp, bottom = 12.dp + bottomInset),
-            verticalArrangement = Arrangement.spacedBy(if (reveals.isEmpty()) gap else 0.dp, Alignment.Bottom),
+            verticalArrangement = Arrangement.spacedBy(if (reveals.isEmpty()) gap else 0.dp, if (LocalAppSettings.current.readingMode) Alignment.Top else Alignment.Bottom),
         ) {
             // By kind, so a row scrolled off is reused for one of its own sort rather than rebuilt (a reply for a reply).
             itemsIndexed(messages, key = { _, it -> it.key }, contentType = { _, it -> it::class }) { index, message ->
@@ -3607,7 +3613,7 @@ internal fun AssistantReply(
         }
         // While the turn runs its finished steps are listed as they land; once it ends they fold into the timeline.
         if (showTools) {
-            if (message.streaming) LiveSteps(listedTools, message.key)
+            if (message.streaming && !LocalAppSettings.current.readingMode) LiveSteps(listedTools, message.key)
             else Tools(listedTools, message.key, silent = message.silentBackground)
         }
         if (generatedMedia.isNotEmpty()) ReplyMediaList(generatedMedia, gallery, imageState = imageState, messageKey = message.key, reveal = reveal)
