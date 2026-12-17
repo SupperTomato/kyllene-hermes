@@ -127,6 +127,7 @@ internal fun CapabilitiesPage(
     val hub = hubViewModel.state.collectAsStateWithLifecycle().value
     var hubOpen by remember { mutableStateOf(false) }
     var uninstalling by remember { mutableStateOf<Skill?>(null) }
+    val extras = dev.hermeskotlin.ui.skilltools.rememberSkillToolsPages()
     LaunchedEffect(gateway, profile) { viewModel.bind(gateway, profile) }
     // Consume before the callback: the route changes on it, and the view model outlives the screen,
     // so a stale flag must not bounce the next mount after a fresh sign-in.
@@ -176,7 +177,11 @@ internal fun CapabilitiesPage(
         hubMessage = hub.message.takeIf { !hubOpen },
         removing = hub.running,
         onDismissHubMessage = hubViewModel::dismissMessage,
+        skillsTop = { dev.hermeskotlin.ui.skilltools.SkillUpkeepStrip(gateway, profile, extras, onSkillsChanged = viewModel::refresh) },
+        mcpTop = { dev.hermeskotlin.ui.skilltools.McpReloadBanner(gateway, profile, refreshKey = state.servers) },
+        onToolsetSetup = { extras.toolset = it },
     )
+    dev.hermeskotlin.ui.skilltools.SkillToolsOverlays(extras, gateway, profile, onSkillsChanged = viewModel::refresh, onToolsetsChanged = viewModel::refresh)
     UninstallSheet(uninstalling, profileLabel ?: profile) { confirmed ->
         uninstalling?.let { if (confirmed) hubViewModel.uninstall(it.name) }
         uninstalling = null
@@ -221,6 +226,9 @@ interface CapabilitiesActions {
     fun selectTab(tab: CapabilityTab)
     fun refresh()
     fun setSkillEnabled(skill: Skill, enabled: Boolean)
+
+    /** Locks a skill against the agent's own edits, or unlocks it. */
+    fun setSkillLocked(skill: Skill, locked: Boolean) {}
     fun setToolsetEnabled(toolset: Toolset, enabled: Boolean)
     fun setServerEnabled(server: McpServer, enabled: Boolean)
     fun testServer(server: McpServer)
@@ -249,6 +257,12 @@ internal fun CapabilitiesView(
     removing: Set<String> = emptySet(),
     /** The hub page is drawn over this one: hide the list (kept, so it keeps its scroll) and keep screen readers off it. */
     hubOpen: Boolean = false,
+    /** Drawn above the skills list (the curator, Teach a skill, Bundles). */
+    skillsTop: (@Composable () -> Unit)? = null,
+    /** Drawn above the MCP servers (the reload banner). */
+    mcpTop: (@Composable () -> Unit)? = null,
+    /** Opens a toolset's setup; null leaves the toolsets without a Set up button. */
+    onToolsetSetup: ((Toolset) -> Unit)? = null,
 ) {
     Column(Modifier.fillMaxSize().then(if (hubOpen) Modifier.alpha(0f).clearAndSetSemantics { } else Modifier)) {
         SubpageHeader(title, onBack = onBack, subtitle = note ?: stringResource(Res.string.sessions_capabilities_detail))
@@ -270,11 +284,11 @@ internal fun CapabilitiesView(
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (state.tab) {
-                CapabilityTab.Skills -> SkillsTab(state, skillQuery, actions, removing)
+                CapabilityTab.Skills -> SkillsTab(state, skillQuery, actions, removing, skillsTop)
                 CapabilityTab.Tools -> TabList(state.toolsets, empty = stringResource(Res.string.sessions_no_toolsets), onRetry = actions::refresh) { toolsets ->
                     item(key = "note") { Hint(stringResource(Res.string.sessions_toolsets_hint)) }
                     item(key = "toolsets") {
-                        RowCard(toolsets, key = { it.name }) { ToolsetRow(it, onToggle = { on -> actions.setToolsetEnabled(it, on) }) }
+                        RowCard(toolsets, key = { it.name }) { ToolsetRow(it, onToggle = { on -> actions.setToolsetEnabled(it, on) }, onSetup = onToolsetSetup?.let { open -> { open(it) } }) }
                     }
                 }
                 CapabilityTab.Mcp -> TabList(
@@ -283,6 +297,7 @@ internal fun CapabilitiesView(
                     onRetry = actions::refresh,
                 ) { servers ->
                     item(key = "note") { Hint(stringResource(Res.string.sessions_changes_next_chat)) }
+                    mcpTop?.let { top -> item(key = "mcp-top") { top() } }
                     item(key = "servers") {
                         RowCard(servers, key = { it.name }) { server ->
                             ServerRow(
@@ -303,7 +318,7 @@ internal fun CapabilitiesView(
 }
 
 @Composable
-private fun SkillsTab(state: CapabilitiesUiState, skillQuery: TextFieldState, actions: CapabilitiesActions, removing: Set<String>) {
+private fun SkillsTab(state: CapabilitiesUiState, skillQuery: TextFieldState, actions: CapabilitiesActions, removing: Set<String>, top: (@Composable () -> Unit)? = null) {
     val query = skillQuery.text.toString().trim()
     val all = state.skills.items
     val groups = remember(all, query) { skillGroups(all.orEmpty(), query) }
@@ -318,6 +333,7 @@ private fun SkillsTab(state: CapabilitiesUiState, skillQuery: TextFieldState, ac
                 modifier = Modifier.padding(bottom = 8.dp),
             )
         }
+        top?.let { content -> item(key = "skills-top") { content() } }
         item(key = "hub") {
             Button(stringResource(Res.string.sessions_browse_hub), onClick = actions::openHub, variant = ButtonVariant.Secondary, size = ButtonSize.Small, modifier = Modifier.padding(start = 2.dp, bottom = 8.dp))
         }
@@ -337,7 +353,7 @@ private fun SkillsTab(state: CapabilitiesUiState, skillQuery: TextFieldState, ac
                 )
             }
             item(key = "g-$key") {
-                RowCard(inGroup, key = { "s-${it.name}" }) { skill -> SkillRow(skill, removing = skill.name in removing, onToggle = { on -> actions.setSkillEnabled(skill, on) }, onMore = { actions.uninstallSkill(skill) }) }
+                RowCard(inGroup, key = { "s-${it.name}" }) { skill -> SkillRow(skill, removing = skill.name in removing, onToggle = { on -> actions.setSkillEnabled(skill, on) }, onMore = { actions.uninstallSkill(skill) }, onLock = { actions.setSkillLocked(skill, !skill.locked) }) }
             }
         }
     }
@@ -380,7 +396,7 @@ internal fun <T> TabList(loadable: Loadable<T>, empty: String, onRetry: () -> Un
 }
 
 @Composable
-private fun SkillRow(skill: Skill, removing: Boolean, onToggle: (Boolean) -> Unit, onMore: () -> Unit) {
+private fun SkillRow(skill: Skill, removing: Boolean, onToggle: (Boolean) -> Unit, onMore: () -> Unit, onLock: (() -> Unit)? = null) {
     SwitchRow(
         title = skill.name,
         detail = skill.description.ifBlank { null },
@@ -396,11 +412,12 @@ private fun SkillRow(skill: Skill, removing: Boolean, onToggle: (Boolean) -> Uni
         onToggle = onToggle,
         onMore = onMore.takeIf { skill.provenance == "hub" },
         moreBusy = removing,
+        lock = onLock?.let { toggle -> { dev.hermeskotlin.ui.skilltools.SkillLockButton(skill.name, skill.locked, toggle) } },
     )
 }
 
 @Composable
-private fun ToolsetRow(toolset: Toolset, onToggle: (Boolean) -> Unit) {
+private fun ToolsetRow(toolset: Toolset, onToggle: (Boolean) -> Unit, onSetup: (() -> Unit)? = null) {
     SwitchRow(
         title = toolset.label,
         detail = toolset.description.ifBlank { null },
@@ -411,6 +428,7 @@ private fun ToolsetRow(toolset: Toolset, onToggle: (Boolean) -> Unit) {
         },
         checked = toolset.enabled,
         onToggle = onToggle,
+        lock = onSetup?.let { open -> { dev.hermeskotlin.ui.skilltools.ToolsetSetupButton(toolset.label, needsSetup = !toolset.configured, onClick = open) } },
     )
 }
 
@@ -495,6 +513,8 @@ private fun SwitchRow(
     onMore: (() -> Unit)? = null,
     /** Swaps the "⋯" for a spinner of the same size while its action runs. */
     moreBusy: Boolean = false,
+    /** A small button before the switch: a skill's lock, a toolset's Set up. */
+    lock: (@Composable () -> Unit)? = null,
 ) {
     val lockedState = stringResource(if (checked) Res.string.sessions_switch_on_locked else Res.string.sessions_switch_off_locked, lockedNote)
     Row(
@@ -528,6 +548,7 @@ private fun SwitchRow(
                 Text(it, style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp, lineHeight = 17.5.sp), color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
+        lock?.invoke()
         Switch(checked)
         onMore?.let {
             if (moreBusy) Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) { Spinner(Modifier.size(16.dp)) }

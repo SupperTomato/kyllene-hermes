@@ -91,6 +91,12 @@ class CapabilitiesViewModel(private val api: CapabilitiesApi) : ViewModel(), Cap
         label = skill.name,
     ) { url -> api.setSkillEnabled(url, profile, skill.name, enabled) }
 
+    override fun setSkillLocked(skill: Skill, locked: Boolean) = toggle(
+        apply = { s, on -> s.copy(skills = s.skills.mapItems { if (it.name == skill.name) it.copy(locked = on) else it }) },
+        enabled = locked,
+        label = skill.name,
+    ) { url -> api.setSkillLocked(url, profile, skill.name, locked) }
+
     override fun setToolsetEnabled(toolset: Toolset, enabled: Boolean) = toggle(
         apply = { s, on -> s.copy(toolsets = s.toolsets.mapItems { if (it.name == toolset.name) it.copy(enabled = on) else it }) },
         enabled = enabled,

@@ -119,6 +119,17 @@ class McpAdminApi(client: HttpClient) : AdminRest(client) {
             profile?.let { put("profile", it) }
         })
 
+    /**
+     * Writes the server's whole tool filter: an include list (only those tools) when [include] is set, else an
+     * exclude list. The other list goes, as the gateway writes the filter whole.
+     */
+    suspend fun setToolsFilter(url: GatewayUrl, profile: String?, name: String, include: Set<String>?, exclude: Set<String>): ApiResult<AdminAck> =
+        sendJson<JsonObject, AdminAck>(url, Verb.Put, "api/mcp/servers/${name.encodeURLPathPart()}/tools", profile, buildJsonObject {
+            if (include != null) putJsonArray("include") { include.sorted().forEach { add(JsonPrimitive(it)) } }
+            else putJsonArray("exclude") { exclude.sorted().forEach { add(JsonPrimitive(it)) } }
+            profile?.let { put("profile", it) }
+        })
+
     /** Starts the server's OAuth on the gateway, which answers once it has the page to open. */
     suspend fun startOAuth(url: GatewayUrl, profile: String?, name: String): ApiResult<McpOAuthFlow> =
         sendJson<JsonObject, McpOAuthFlow>(url, Verb.Post, "api/mcp/servers/${name.encodeURLPathPart()}/auth", profile, null) { slow() }

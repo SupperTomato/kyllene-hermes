@@ -149,13 +149,16 @@ internal fun SkillsHubPage(
         }
     }
     val into = profileLabel ?: profile
+    val extras = dev.hermeskotlin.ui.skilltools.rememberHubExtras()
     SkillsHubView(
         state,
         viewModel.query,
         viewModel,
         onBack,
         subtitle = if (into != null) stringResource(Res.string.sessions_hub_installs_into, into) else stringResource(Res.string.sessions_hub_installs_into_main),
+        headerActions = { dev.hermeskotlin.ui.skilltools.HubExtrasActions(extras) },
     )
+    dev.hermeskotlin.ui.skilltools.HubExtrasSheets(extras, gateway, profile, openInHub = viewModel::open, onSkillsChanged = { viewModel.onSkillsChanged() })
 }
 
 @Composable
@@ -165,11 +168,13 @@ internal fun SkillsHubView(
     actions: SkillsHubActions,
     onBack: () -> Unit,
     subtitle: String,
+    /** In place of Update all: the area's Updates (checked first) and From link. */
+    headerActions: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)? = null,
 ) {
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             // An open skill is a page over the lists; they stay composed (hidden) so they keep their scroll.
-            HubBrowse(state, query, actions, onBack, subtitle, Modifier.fillMaxSize().then(if (state.detail != null) Modifier.alpha(0f).clearAndSetSemantics { } else Modifier))
+            HubBrowse(state, query, actions, onBack, subtitle, headerActions, Modifier.fillMaxSize().then(if (state.detail != null) Modifier.alpha(0f).clearAndSetSemantics { } else Modifier))
             // Swallows taps on its gaps, so none reaches the hidden lists.
             state.detail?.let { HubDetailPage(it, state, actions, Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }) }
         }
@@ -181,14 +186,15 @@ internal fun SkillsHubView(
 
 /** The hub's header, search and lists. */
 @Composable
-private fun HubBrowse(state: SkillsHubUiState, query: TextFieldState, actions: SkillsHubActions, onBack: () -> Unit, subtitle: String, modifier: Modifier) {
+private fun HubBrowse(state: SkillsHubUiState, query: TextFieldState, actions: SkillsHubActions, onBack: () -> Unit, subtitle: String, headerActions: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)?, modifier: Modifier) {
     Column(modifier) {
         SubpageHeader(
             stringResource(Res.string.sessions_hub_title),
             onBack = onBack,
             subtitle = subtitle,
             actions = {
-                if (!state.unsupported) {
+                if (!state.unsupported && headerActions != null) headerActions()
+                else if (!state.unsupported) {
                     Button(
                         stringResource(Res.string.sessions_hub_update_all),
                         onClick = actions::updateAll,
