@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 files and attachments port. -->
+<resources>
+    <string name="files3_title">Fichiers</string>
+    <string name="files3_detail">Les dossiers de l’ordinateur de la passerelle : envoyer, nouveau dossier, renommer, déplacer, supprimer</string>
+    <string name="files3_upload">Envoyer</string>
+    <string name="files3_new_folder">Nouveau dossier</string>
+    <string name="files3_new_folder_detail">Dans %1$s sur l’ordinateur de la passerelle.</string>
+    <string name="files3_create">Créer</string>
+    <string name="files3_rename">Renommer</string>
+    <string name="files3_rename_title">Renommer %1$s</string>
+    <string name="files3_rename_detail">Il reste dans %1$s.</string>
+    <string name="files3_move">Déplacer vers un dossier</string>
+    <string name="files3_delete">Supprimer</string>
+    <string name="files3_delete_title">Supprimer le fichier %1$s ?</string>
+    <string name="files3_delete_folder_title">Supprimer le dossier %1$s ?</string>
+    <string name="files3_delete_detail">%1$s sera retiré de l’ordinateur de la passerelle. C’est irréversible.</string>
+    <string name="files3_delete_all_title">Supprimer %1$s et tout son contenu ?</string>
+    <string name="files3_delete_all_detail">Le dossier %1$s n’est pas vide. Le supprimer retire de l’ordinateur de la passerelle tous les fichiers et dossiers qu’il contient. C’est irréversible.</string>
+    <string name="files3_delete_all">Tout supprimer</string>
+    <string name="files3_replace_title">Remplacer %1$s ?</string>
+    <string name="files3_replace_detail">%1$s contient déjà un fichier nommé %2$s. L’envoyer le remplace.</string>
+    <string name="files3_replace">Remplacer</string>
+    <string name="files3_keep">Garder</string>
+    <string name="files3_entry_menu">Options de %1$s</string>
+    <string name="files3_empty_detail">Envoyez un fichier ici ou créez un dossier.</string>
+    <string name="files3_bad_name">Utilisez un nom sans / ni \\.</string>
+    <string name="files3_uploading">Envoi de %1$s… %2$s</string>
+    <string name="files3_making">Création de %1$s…</string>
+    <string name="files3_renaming">Renommage de %1$s…</string>
+    <string name="files3_deleting">Suppression de %1$s…</string>
+    <string name="files3_moving">Déplacement de %1$s…</string>
+    <string name="files3_uploaded">%1$s envoyé</string>
+    <string name="files3_uploaded_many">%1$d fichiers envoyés</string>
+    <string name="files3_made">Dossier %1$s créé</string>
+    <string name="files3_renamed">Renommé en %1$s</string>
+    <string name="files3_deleted">%1$s supprimé</string>
+    <string name="files3_moved">%1$s déplacé vers %2$s</string>
+    <string name="files3_exists">Il y a déjà quelque chose nommé %1$s.</string>
+    <string name="files3_move_unsupported">Cette passerelle ne peut pas encore déplacer des fichiers vers un autre dossier : il lui faut le correctif files-attachments.</string>
+    <string name="files3_rename_unsupported">Cette passerelle ne peut pas renommer de fichiers ici.</string>
+    <string name="files3_expired">Reconnectez-vous pour modifier des fichiers.</string>
+    <string name="files3_failed">Impossible : %1$s</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 files and attachments port. -->
+<resources>
+    <string name="files3_title">Arquivos</string>
+    <string name="files3_detail">As pastas do computador do gateway: enviar, nova pasta, renomear, mover, excluir</string>
+    <string name="files3_upload">Enviar</string>
+    <string name="files3_new_folder">Nova pasta</string>
+    <string name="files3_new_folder_detail">Em %1$s, no computador do gateway.</string>
+    <string name="files3_create">Criar</string>
+    <string name="files3_rename">Renomear</string>
+    <string name="files3_rename_title">Renomear %1$s</string>
+    <string name="files3_rename_detail">Continua em %1$s.</string>
+    <string name="files3_move">Mover para pasta</string>
+    <string name="files3_delete">Excluir</string>
+    <string name="files3_delete_title">Excluir o arquivo %1$s?</string>
+    <string name="files3_delete_folder_title">Excluir a pasta %1$s?</string>
+    <string name="files3_delete_detail">%1$s será removido do computador do gateway. Não dá para desfazer.</string>
+    <string name="files3_delete_all_title">Excluir %1$s e tudo o que há nela?</string>
+    <string name="files3_delete_all_detail">A pasta %1$s não está vazia. Excluí-la remove do computador do gateway todos os arquivos e pastas dentro dela. Não dá para desfazer.</string>
+    <string name="files3_delete_all">Excluir tudo</string>
+    <string name="files3_replace_title">Substituir %1$s?</string>
+    <string name="files3_replace_detail">%1$s já tem um arquivo chamado %2$s. Enviar este o substitui.</string>
+    <string name="files3_replace">Substituir</string>
+    <string name="files3_keep">Manter</string>
+    <string name="files3_entry_menu">Opções de %1$s</string>
+    <string name="files3_empty_detail">Envie um arquivo aqui ou crie uma pasta.</string>
+    <string name="files3_bad_name">Use um nome sem / ou \\.</string>
+    <string name="files3_uploading">Enviando %1$s… %2$s</string>
+    <string name="files3_making">Criando %1$s…</string>
+    <string name="files3_renaming">Renomeando %1$s…</string>
+    <string name="files3_deleting">Excluindo %1$s…</string>
+    <string name="files3_moving">Movendo %1$s…</string>
+    <string name="files3_uploaded">%1$s enviado</string>
+    <string name="files3_uploaded_many">%1$d arquivos enviados</string>
+    <string name="files3_made">Pasta %1$s criada</string>
+    <string name="files3_renamed">Renomeado para %1$s</string>
+    <string name="files3_deleted">%1$s excluído</string>
+    <string name="files3_moved">%1$s movido para %2$s</string>
+    <string name="files3_exists">Já existe algo chamado %1$s ali.</string>
+    <string name="files3_move_unsupported">Este gateway ainda não move arquivos para outra pasta: ele precisa do patch de gateway files-attachments.</string>
+    <string name="files3_rename_unsupported">Este gateway não consegue renomear arquivos aqui.</string>
+    <string name="files3_expired">Entre de novo para alterar arquivos.</string>
+    <string name="files3_failed">Não foi possível: %1$s</string>
+</resources>

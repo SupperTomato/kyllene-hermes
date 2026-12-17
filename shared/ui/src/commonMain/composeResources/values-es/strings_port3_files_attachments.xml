@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 files and attachments port. -->
+<resources>
+    <string name="files3_title">Archivos</string>
+    <string name="files3_detail">Las carpetas del equipo del gateway: subir, nueva carpeta, renombrar, mover, eliminar</string>
+    <string name="files3_upload">Subir</string>
+    <string name="files3_new_folder">Nueva carpeta</string>
+    <string name="files3_new_folder_detail">En %1$s, en el equipo del gateway.</string>
+    <string name="files3_create">Crear</string>
+    <string name="files3_rename">Renombrar</string>
+    <string name="files3_rename_title">Renombrar %1$s</string>
+    <string name="files3_rename_detail">Se queda en %1$s.</string>
+    <string name="files3_move">Mover a carpeta</string>
+    <string name="files3_delete">Eliminar</string>
+    <string name="files3_delete_title">¿Eliminar el archivo %1$s?</string>
+    <string name="files3_delete_folder_title">¿Eliminar la carpeta %1$s?</string>
+    <string name="files3_delete_detail">%1$s se quitará del equipo del gateway. No se puede deshacer.</string>
+    <string name="files3_delete_all_title">¿Eliminar %1$s y todo su contenido?</string>
+    <string name="files3_delete_all_detail">La carpeta %1$s no está vacía. Eliminarla quita del equipo del gateway todos los archivos y carpetas que contiene. No se puede deshacer.</string>
+    <string name="files3_delete_all">Eliminar todo</string>
+    <string name="files3_replace_title">¿Reemplazar %1$s?</string>
+    <string name="files3_replace_detail">%1$s ya tiene un archivo llamado %2$s. Subir este lo reemplaza.</string>
+    <string name="files3_replace">Reemplazar</string>
+    <string name="files3_keep">Conservar</string>
+    <string name="files3_entry_menu">Opciones de %1$s</string>
+    <string name="files3_empty_detail">Sube un archivo aquí o crea una carpeta.</string>
+    <string name="files3_bad_name">Usa un nombre sin / ni \\.</string>
+    <string name="files3_uploading">Subiendo %1$s… %2$s</string>
+    <string name="files3_making">Creando %1$s…</string>
+    <string name="files3_renaming">Renombrando %1$s…</string>
+    <string name="files3_deleting">Eliminando %1$s…</string>
+    <string name="files3_moving">Moviendo %1$s…</string>
+    <string name="files3_uploaded">%1$s subido</string>
+    <string name="files3_uploaded_many">%1$d archivos subidos</string>
+    <string name="files3_made">Carpeta %1$s creada</string>
+    <string name="files3_renamed">Renombrado a %1$s</string>
+    <string name="files3_deleted">%1$s eliminado</string>
+    <string name="files3_moved">%1$s movido a %2$s</string>
+    <string name="files3_exists">Ya hay algo llamado %1$s ahí.</string>
+    <string name="files3_move_unsupported">Este gateway aún no puede mover archivos a otra carpeta: necesita el parche de gateway files-attachments.</string>
+    <string name="files3_rename_unsupported">Este gateway no puede renombrar archivos aquí.</string>
+    <string name="files3_expired">Vuelve a iniciar sesión para cambiar archivos.</string>
+    <string name="files3_failed">No se pudo: %1$s</string>
+</resources>

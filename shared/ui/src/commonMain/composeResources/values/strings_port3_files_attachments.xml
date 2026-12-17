@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 3 files and attachments port. -->
+<resources>
+    <string name="files3_title">Files</string>
+    <string name="files3_detail">The gateway computer’s folders: upload, new folder, rename, move, delete</string>
+    <string name="files3_upload">Upload</string>
+    <string name="files3_new_folder">New folder</string>
+    <string name="files3_new_folder_detail">In %1$s on the gateway computer.</string>
+    <string name="files3_create">Create</string>
+    <string name="files3_rename">Rename</string>
+    <string name="files3_rename_title">Rename %1$s</string>
+    <string name="files3_rename_detail">It stays in %1$s.</string>
+    <string name="files3_move">Move to folder</string>
+    <string name="files3_delete">Delete</string>
+    <string name="files3_delete_title">Delete the file %1$s?</string>
+    <string name="files3_delete_folder_title">Delete the folder %1$s?</string>
+    <string name="files3_delete_detail">%1$s is removed from the gateway computer. This can’t be undone.</string>
+    <string name="files3_delete_all_title">Delete %1$s and everything in it?</string>
+    <string name="files3_delete_all_detail">The folder %1$s isn’t empty. Deleting it removes every file and folder in it from the gateway computer. This can’t be undone.</string>
+    <string name="files3_delete_all">Delete all</string>
+    <string name="files3_replace_title">Replace %1$s?</string>
+    <string name="files3_replace_detail">%1$s already has a file called %2$s. Uploading this one replaces it.</string>
+    <string name="files3_replace">Replace</string>
+    <string name="files3_keep">Keep it</string>
+    <string name="files3_entry_menu">Options for %1$s</string>
+    <string name="files3_empty_detail">Upload a file here or make a folder.</string>
+    <string name="files3_bad_name">Use a name without / or \\.</string>
+    <string name="files3_uploading">Uploading %1$s… %2$s</string>
+    <string name="files3_making">Making %1$s…</string>
+    <string name="files3_renaming">Renaming %1$s…</string>
+    <string name="files3_deleting">Deleting %1$s…</string>
+    <string name="files3_moving">Moving %1$s…</string>
+    <string name="files3_uploaded">Uploaded %1$s</string>
+    <string name="files3_uploaded_many">Uploaded %1$d files</string>
+    <string name="files3_made">Made the folder %1$s</string>
+    <string name="files3_renamed">Renamed to %1$s</string>
+    <string name="files3_deleted">Deleted %1$s</string>
+    <string name="files3_moved">Moved %1$s to %2$s</string>
+    <string name="files3_exists">Something called %1$s is already there.</string>
+    <string name="files3_move_unsupported">This gateway can’t move files to another folder yet: it needs the files-attachments gateway patch.</string>
+    <string name="files3_rename_unsupported">This gateway can’t rename files here.</string>
+    <string name="files3_expired">Sign in again to change files.</string>
+    <string name="files3_failed">Couldn’t do that: %1$s</string>
+</resources>

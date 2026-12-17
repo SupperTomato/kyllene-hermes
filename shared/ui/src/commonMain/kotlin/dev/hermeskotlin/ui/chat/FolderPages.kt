@@ -54,7 +54,13 @@ internal fun ProjectFilesPage(gateway: GatewayUrl, profile: String?, title: Stri
             onBack = { if (!state.up()) onBack() },
             subtitle = relativeTo(folder, state.dir),
         )
-        FolderList(state, showFiles = true, onFile = { viewing = GatewayFile(it.path) }, modifier = Modifier.weight(1f).fillMaxWidth())
+        // Upload, new folder, rename, move and delete there too (files/FilesManagerPage.kt).
+        val manager = remember { org.koin.mp.KoinPlatform.getKoinOrNull()?.getOrNull<dev.hermeskotlin.core.files.FilesManagerApi>() }
+        if (manager != null) {
+            dev.hermeskotlin.ui.files.FilesManagedList(state, manager, gateway, profile, onFile = { viewing = GatewayFile(it.path) }, modifier = Modifier.weight(1f).fillMaxWidth())
+        } else {
+            FolderList(state, showFiles = true, onFile = { viewing = GatewayFile(it.path) }, modifier = Modifier.weight(1f).fillMaxWidth())
+        }
     }
     viewing?.let { open ->
         GatewayFileViewer(
