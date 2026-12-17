@@ -41,4 +41,12 @@
     <string name="port2_approval_mode_off">Off: never ask</string>
     <string name="port2_settings_approval_mode_button">Approval mode in the top bar</string>
     <string name="port2_settings_approval_mode_button_detail">A shield in the chat’s top bar shows whether Hermes asks before risky commands, and switches it in one tap.</string>
+    <!-- Self-improvement review rows -->
+    <string name="port2_review_memory">Memory updated</string>
+    <string name="port2_review_user_profile">User profile updated</string>
+    <string name="port2_review_skill">Skill updated</string>
+    <string name="port2_review_memory_and_skills">Memory and skills updated</string>
+    <string name="port2_review_saved">Self-improvement updates saved</string>
+    <string name="port2_review_open">Open</string>
+    <string name="port2_config_label_memory_notifications">Self-improvement notes</string>
 </resources>

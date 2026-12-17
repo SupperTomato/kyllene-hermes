@@ -59,7 +59,11 @@ object ConfigCatalog {
 
     val sections: List<ConfigSection> = listOf(
         ConfigSection("model", "Model", listOf("model", "model_context_length", "fallback_providers")),
-        ConfigSection("chat", "Chat", listOf("display.personality", "timezone", "display.show_reasoning", "agent.image_input_mode")),
+        ConfigSection(
+            "chat",
+            "Chat",
+            listOf("display.personality", "timezone", "display.show_reasoning", "display.memory_notifications", "agent.image_input_mode"),
+        ),
         ConfigSection(
             "workspace",
             "Workspace",
@@ -381,6 +385,8 @@ object ConfigCatalog {
     /** Desktop's choices for fields the schema leaves as plain text. */
     private val SUGGESTIONS: Map<String, List<String>> = mapOf(
         "agent.image_input_mode" to listOf("auto", "native", "text"),
+        // display.memory_notifications (hermes_cli/config_defaults.py): off, on (the default) or verbose.
+        "display.memory_notifications" to listOf("off", "on", "verbose"),
         "code_execution.mode" to listOf("project", "strict"),
         "stt.provider" to listOf("local", "groq", "openai", "mistral", "xai", "elevenlabs", "deepinfra"),
         "voice.voice_chat_mode" to listOf("chained", "gpt-live"),
@@ -421,6 +427,7 @@ object ConfigCatalog {
         "timezone" to "Time zone",
         "display.personality" to "Personality",
         "display.show_reasoning" to "Reasoning blocks",
+        "display.memory_notifications" to "Self-improvement notes",
         "desktop.repo_scan_enabled" to "Find repositories",
         "desktop.repo_scan_roots" to "Folders to search for repositories",
         "desktop.repo_scan_exclude_paths" to "Folders to skip",
@@ -529,6 +536,7 @@ object ConfigCatalog {
         "fallback_providers" to "Tried in order when the default model fails. One provider:model per line.",
         "display.personality" to "Default assistant style for new chats.",
         "display.show_reasoning" to "Show reasoning when the model provides it.",
+        "display.memory_notifications" to "Whether the chat says when Hermes saved to its memory or changed a skill after a turn: off, on, or verbose (what it saved).",
         "desktop.repo_scan_enabled" to "Look for Git repositories on the gateway to show as projects.",
         "desktop.repo_scan_roots" to "Folders to search. Empty searches the home folder.",
         "desktop.repo_scan_exclude_paths" to "Folders, and everything in them, left out of the search.",

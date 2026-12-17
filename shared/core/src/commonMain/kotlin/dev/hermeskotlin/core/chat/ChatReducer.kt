@@ -17,6 +17,7 @@ import kotlinx.serialization.json.contentOrNull
 fun ChatState.reduce(event: GatewayEvent, now: Double? = null, toolStartedAt: Double? = now): ChatState {
     val payload = event.payload as? JsonObject
     return retireCompactionDone(event.type, payload).fold(event, payload, now, toolStartedAt).withPromptCacheEvent(event.type, payload)
+        .withReviewSummary(event.type, payload)
 }
 
 /**

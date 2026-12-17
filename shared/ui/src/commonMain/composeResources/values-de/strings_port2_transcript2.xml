@@ -41,4 +41,12 @@
     <string name="port2_approval_mode_off">Aus: nie fragen</string>
     <string name="port2_settings_approval_mode_button">Freigabemodus in der oberen Leiste</string>
     <string name="port2_settings_approval_mode_button_detail">Ein Schild in der oberen Leiste des Chats zeigt, ob Hermes vor riskanten Befehlen fragt, und schaltet das mit einem Tipp um.</string>
+    <!-- Self-improvement review rows -->
+    <string name="port2_review_memory">Gedächtnis aktualisiert</string>
+    <string name="port2_review_user_profile">Nutzerprofil aktualisiert</string>
+    <string name="port2_review_skill">Skill aktualisiert</string>
+    <string name="port2_review_memory_and_skills">Gedächtnis und Skills aktualisiert</string>
+    <string name="port2_review_saved">Selbstverbesserungen gespeichert</string>
+    <string name="port2_review_open">Öffnen</string>
+    <string name="port2_config_label_memory_notifications">Hinweise zur Selbstverbesserung</string>
 </resources>

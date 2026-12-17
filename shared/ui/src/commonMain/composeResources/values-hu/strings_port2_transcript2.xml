@@ -41,4 +41,12 @@
     <string name="port2_approval_mode_off">Ki: soha nem kérdez</string>
     <string name="port2_settings_approval_mode_button">Jóváhagyási mód a felső sávban</string>
     <string name="port2_settings_approval_mode_button_detail">Egy pajzs a csevegés felső sávjában mutatja, kérdez-e Hermes a kockázatos parancsok előtt, és egy koppintással vált.</string>
+    <!-- Self-improvement review rows -->
+    <string name="port2_review_memory">Memória frissítve</string>
+    <string name="port2_review_user_profile">Felhasználói profil frissítve</string>
+    <string name="port2_review_skill">Készség frissítve</string>
+    <string name="port2_review_memory_and_skills">Memória és készségek frissítve</string>
+    <string name="port2_review_saved">Önfejlesztési frissítések mentve</string>
+    <string name="port2_review_open">Megnyitás</string>
+    <string name="port2_config_label_memory_notifications">Önfejlesztési értesítések</string>
 </resources>

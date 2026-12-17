@@ -40,4 +40,12 @@
     <string name="port2_approval_mode_off">关闭：从不询问</string>
     <string name="port2_settings_approval_mode_button">顶部栏显示审批模式</string>
     <string name="port2_settings_approval_mode_button_detail">对话顶部栏的盾牌图标显示 Hermes 是否在执行有风险的命令前询问，一点即可切换。</string>
+    <!-- Self-improvement review rows -->
+    <string name="port2_review_memory">记忆已更新</string>
+    <string name="port2_review_user_profile">用户资料已更新</string>
+    <string name="port2_review_skill">技能已更新</string>
+    <string name="port2_review_memory_and_skills">记忆和技能已更新</string>
+    <string name="port2_review_saved">自我改进已保存</string>
+    <string name="port2_review_open">打开</string>
+    <string name="port2_config_label_memory_notifications">自我改进提示</string>
 </resources>

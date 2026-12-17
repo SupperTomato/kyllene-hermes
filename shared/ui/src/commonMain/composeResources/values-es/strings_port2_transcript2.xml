@@ -41,4 +41,12 @@
     <string name="port2_approval_mode_off">Desactivado: no preguntar nunca</string>
     <string name="port2_settings_approval_mode_button">Modo de aprobación en la barra superior</string>
     <string name="port2_settings_approval_mode_button_detail">Un escudo en la barra superior del chat muestra si Hermes pregunta antes de comandos arriesgados y lo cambia con un toque.</string>
+    <!-- Self-improvement review rows -->
+    <string name="port2_review_memory">Memoria actualizada</string>
+    <string name="port2_review_user_profile">Perfil de usuario actualizado</string>
+    <string name="port2_review_skill">Habilidad actualizada</string>
+    <string name="port2_review_memory_and_skills">Memoria y habilidades actualizadas</string>
+    <string name="port2_review_saved">Mejoras propias guardadas</string>
+    <string name="port2_review_open">Abrir</string>
+    <string name="port2_config_label_memory_notifications">Avisos de mejora propia</string>
 </resources>

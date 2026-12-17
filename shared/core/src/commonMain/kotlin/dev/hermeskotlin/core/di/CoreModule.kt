@@ -125,6 +125,8 @@ val coreModule = module {
     // Each app view model keeps its own window of misses.
     factory { GatewayFailover() }
     single { SessionsApi(get()) }
+    // Where a self-improvement review's changed files are (ReviewSummaryRow).
+    single { dev.hermeskotlin.core.chat.ReviewFiles(get()) }
     single { CronApi(get()) }
     single { CapabilitiesApi(get()) }
     single { SkillsHubApi(get()) }

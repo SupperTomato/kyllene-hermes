@@ -41,4 +41,12 @@
     <string name="port2_approval_mode_off">Désactivé : ne jamais demander</string>
     <string name="port2_settings_approval_mode_button">Mode d’approbation dans la barre du haut</string>
     <string name="port2_settings_approval_mode_button_detail">Un bouclier dans la barre du haut indique si Hermes demande avant les commandes risquées, et le change d’un geste.</string>
+    <!-- Self-improvement review rows -->
+    <string name="port2_review_memory">Mémoire mise à jour</string>
+    <string name="port2_review_user_profile">Profil utilisateur mis à jour</string>
+    <string name="port2_review_skill">Compétence mise à jour</string>
+    <string name="port2_review_memory_and_skills">Mémoire et compétences mises à jour</string>
+    <string name="port2_review_saved">Améliorations enregistrées</string>
+    <string name="port2_review_open">Ouvrir</string>
+    <string name="port2_config_label_memory_notifications">Notes d’auto-amélioration</string>
 </resources>

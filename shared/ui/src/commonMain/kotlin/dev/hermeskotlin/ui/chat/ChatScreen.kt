@@ -2919,7 +2919,8 @@ private fun Messages(
                             TranscriptEventRow(message.event)
                         }
                         is ChatMessage.Command -> CommandOutput(message) { actions.dismissSideCard(message) }
-                        is ChatMessage.Notice -> NoticeLine(message)
+                        // Hermes's self-improvement review has a row of its own (ReviewSummaryRow.kt).
+                        is ChatMessage.Notice -> ReviewSummaryRow(message.text) ?: NoticeLine(message)
                     }
                     }
                     for (card in cardsByMessage[message.key].orEmpty()) {

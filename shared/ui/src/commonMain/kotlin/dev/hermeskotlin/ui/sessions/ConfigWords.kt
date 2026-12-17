@@ -82,6 +82,7 @@ private val FIELD_LABELS: Map<String, StringResource> = mapOf(
     "tool_output.max_line_length" to Res.string.config_label_tool_output_max_line_length,
     "code_execution.mode" to Res.string.config_label_code_execution_mode,
     "approvals.mode" to Res.string.config_label_approvals_mode,
+    "display.memory_notifications" to Res.string.port2_config_label_memory_notifications,
     "approvals.timeout" to Res.string.config_label_approvals_timeout,
     "approvals.mcp_reload_confirm" to Res.string.config_label_approvals_mcp_reload_confirm,
     "command_allowlist" to Res.string.config_label_command_allowlist,
