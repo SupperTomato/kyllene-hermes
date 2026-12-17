@@ -21,4 +21,6 @@ data class ReplyCardsSettings(
     val foldMemoryContext: Boolean = true,
     /** A coding chat's pull request as a card, read through the gateway while the chat is open (needs the gateway's PR plugin). */
     val pullRequestCard: Boolean = false,
+    /** A Task flow button under the newest reply that ran two or more tools, opening its steps as a graph. */
+    val taskFlow: Boolean = true,
 )
