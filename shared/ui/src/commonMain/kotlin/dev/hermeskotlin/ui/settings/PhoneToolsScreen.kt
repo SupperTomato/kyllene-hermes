@@ -29,6 +29,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.AlarmClock
+import com.composables.icons.lucide.BellRing
+import com.composables.icons.lucide.Flashlight
 import com.composables.icons.lucide.BatteryMedium
 import com.composables.icons.lucide.CalendarDays
 import com.composables.icons.lucide.ChevronDown
@@ -664,6 +666,8 @@ internal val PhoneTool.titleRes: StringResource
         PhoneTool.Network -> Res.string.phone_tool_network
         PhoneTool.Sound -> Res.string.phone_tool_sound
         PhoneTool.Alarms -> Res.string.phone_tool_alarms
+        PhoneTool.Torch -> Res.string.gwadmin_phone_tool_torch
+        PhoneTool.Find -> Res.string.gwadmin_phone_tool_find
         PhoneTool.ScreenTime -> Res.string.phone_tool_screen_time
         PhoneTool.Open -> Res.string.phone_tool_open
         PhoneTool.Clipboard -> Res.string.phone_tool_clipboard
@@ -683,6 +687,8 @@ internal val PhoneTool.detailRes: StringResource
         PhoneTool.Network -> Res.string.phone_tool_network_detail
         PhoneTool.Sound -> Res.string.phone_tool_sound_detail
         PhoneTool.Alarms -> Res.string.phone_tool_alarms_detail
+        PhoneTool.Torch -> Res.string.gwadmin_phone_tool_torch_detail
+        PhoneTool.Find -> Res.string.gwadmin_phone_tool_find_detail
         PhoneTool.ScreenTime -> Res.string.phone_tool_screen_time_detail
         PhoneTool.Open -> Res.string.phone_tool_open_detail
         PhoneTool.Clipboard -> Res.string.phone_tool_clipboard_detail
@@ -701,6 +707,8 @@ internal val PhoneTool.icon: ImageVector
         PhoneTool.Network -> Lucide.Wifi
         PhoneTool.Sound -> Lucide.Volume2
         PhoneTool.Alarms -> Lucide.AlarmClock
+        PhoneTool.Torch -> Lucide.Flashlight
+        PhoneTool.Find -> Lucide.BellRing
         PhoneTool.ScreenTime -> Lucide.Hourglass
         PhoneTool.Open -> Lucide.ExternalLink
         PhoneTool.Clipboard -> Lucide.ClipboardCopy
