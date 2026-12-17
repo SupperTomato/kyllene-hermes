@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Round 3 appearance port. -->
 <resources>
+    <string name="a3_typeface">Typeface</string>
+    <string name="a3_typeface_detail">The font the whole app is drawn in. Code keeps its monospace font.</string>
+    <string name="a3_font_geist">Geist (built in)</string>
+    <string name="a3_font_system">Device font</string>
+    <string name="a3_font_galaxy">Galaxy fonts on this phone</string>
+    <string name="a3_font_galaxy_named">Galaxy font: %1$s</string>
+    <string name="a3_font_galaxy_failed">That font couldn’t be read from its package.</string>
+    <string name="a3_font_catalogue">Download a typeface</string>
+    <string name="a3_font_search">Search typefaces</string>
+    <string name="a3_font_all">All</string>
+    <string name="a3_font_sans">Sans</string>
+    <string name="a3_font_rounded">Rounded</string>
+    <string name="a3_font_serif">Serif</string>
+    <string name="a3_font_mono">Mono</string>
+    <string name="a3_font_none">No typeface matches “%1$s”.</string>
+    <string name="a3_font_tap_download">Tap to download and use</string>
+    <string name="a3_font_downloading">Downloading…</string>
+    <string name="a3_font_failed">The download failed. Tap to try again.</string>
+    <string name="a3_font_delete">Delete</string>
+    <string name="a3_font_delete_named">Delete %1$s from this device</string>
+    <string name="a3_font_source">Typefaces download from Google Fonts on GitHub (google/fonts, at a fixed commit) only when you tap one, and each file is checked against its SHA-256 before it’s used. All are under the SIL Open Font Licence.</string>
     <string name="a3_skin">Theme colours from the gateway</string>
     <string name="a3_skin_detail">Follow the Hermes skin your gateway uses (set with /skin), as Hermes Desktop does.</string>
     <string name="a3_skin_off">Off</string>

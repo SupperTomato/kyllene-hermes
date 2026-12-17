@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Round 3 appearance port. -->
 <resources>
+    <string name="a3_typeface">Fonte</string>
+    <string name="a3_typeface_detail">A fonte de todo o app. O código mantém a fonte monoespaçada.</string>
+    <string name="a3_font_geist">Geist (embutida)</string>
+    <string name="a3_font_system">Fonte do aparelho</string>
+    <string name="a3_font_galaxy">Fontes Galaxy deste celular</string>
+    <string name="a3_font_galaxy_named">Fonte Galaxy: %1$s</string>
+    <string name="a3_font_galaxy_failed">Não foi possível ler essa fonte do pacote.</string>
+    <string name="a3_font_catalogue">Baixar uma fonte</string>
+    <string name="a3_font_search">Buscar fontes</string>
+    <string name="a3_font_all">Todas</string>
+    <string name="a3_font_sans">Sem serifa</string>
+    <string name="a3_font_rounded">Arredondadas</string>
+    <string name="a3_font_serif">Serifada</string>
+    <string name="a3_font_mono">Mono</string>
+    <string name="a3_font_none">Nenhuma fonte corresponde a “%1$s”.</string>
+    <string name="a3_font_tap_download">Toque para baixar e usar</string>
+    <string name="a3_font_downloading">Baixando…</string>
+    <string name="a3_font_failed">O download falhou. Toque para tentar de novo.</string>
+    <string name="a3_font_delete">Excluir</string>
+    <string name="a3_font_delete_named">Excluir %1$s deste aparelho</string>
+    <string name="a3_font_source">As fontes são baixadas do Google Fonts no GitHub (google/fonts, num commit fixo) só quando você toca numa, e cada arquivo é conferido pelo SHA-256 antes do uso. Todas usam a licença SIL Open Font.</string>
     <string name="a3_skin">Cores do gateway</string>
     <string name="a3_skin_detail">Seguir o skin do Hermes no seu gateway (definido com /skin), como o Hermes Desktop.</string>
     <string name="a3_skin_off">Não</string>

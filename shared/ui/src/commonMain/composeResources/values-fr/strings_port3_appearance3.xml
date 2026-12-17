@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Round 3 appearance port. -->
 <resources>
+    <string name="a3_typeface">Police</string>
+    <string name="a3_typeface_detail">La police de toute l’app. Le code garde sa police à chasse fixe.</string>
+    <string name="a3_font_geist">Geist (intégrée)</string>
+    <string name="a3_font_system">Police de l’appareil</string>
+    <string name="a3_font_galaxy">Polices Galaxy de ce téléphone</string>
+    <string name="a3_font_galaxy_named">Police Galaxy : %1$s</string>
+    <string name="a3_font_galaxy_failed">Impossible de lire cette police dans son paquet.</string>
+    <string name="a3_font_catalogue">Télécharger une police</string>
+    <string name="a3_font_search">Chercher une police</string>
+    <string name="a3_font_all">Toutes</string>
+    <string name="a3_font_sans">Sans</string>
+    <string name="a3_font_rounded">Arrondies</string>
+    <string name="a3_font_serif">Serif</string>
+    <string name="a3_font_mono">Mono</string>
+    <string name="a3_font_none">Aucune police ne correspond à « %1$s ».</string>
+    <string name="a3_font_tap_download">Touchez pour télécharger et utiliser</string>
+    <string name="a3_font_downloading">Téléchargement…</string>
+    <string name="a3_font_failed">Le téléchargement a échoué. Touchez pour réessayer.</string>
+    <string name="a3_font_delete">Supprimer</string>
+    <string name="a3_font_delete_named">Supprimer %1$s de cet appareil</string>
+    <string name="a3_font_source">Les polices sont téléchargées depuis Google Fonts sur GitHub (google/fonts, à un commit fixe) seulement quand vous en touchez une, et chaque fichier est vérifié par son SHA-256 avant usage. Toutes sont sous licence SIL Open Font.</string>
     <string name="a3_skin">Couleurs de la passerelle</string>
     <string name="a3_skin_detail">Suivre le skin Hermes de votre passerelle (réglé avec /skin), comme Hermes Desktop.</string>
     <string name="a3_skin_off">Non</string>

@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Round 3 appearance port. -->
 <resources>
+    <string name="a3_typeface">Schriftart</string>
+    <string name="a3_typeface_detail">Die Schrift der ganzen App. Code behält seine Festbreitenschrift.</string>
+    <string name="a3_font_geist">Geist (eingebaut)</string>
+    <string name="a3_font_system">Schrift des Geräts</string>
+    <string name="a3_font_galaxy">Galaxy-Schriften auf diesem Telefon</string>
+    <string name="a3_font_galaxy_named">Galaxy-Schrift: %1$s</string>
+    <string name="a3_font_galaxy_failed">Diese Schrift ließ sich aus ihrem Paket nicht lesen.</string>
+    <string name="a3_font_catalogue">Schrift herunterladen</string>
+    <string name="a3_font_search">Schriften suchen</string>
+    <string name="a3_font_all">Alle</string>
+    <string name="a3_font_sans">Serifenlos</string>
+    <string name="a3_font_rounded">Abgerundet</string>
+    <string name="a3_font_serif">Serif</string>
+    <string name="a3_font_mono">Festbreite</string>
+    <string name="a3_font_none">Keine Schrift passt zu „%1$s“.</string>
+    <string name="a3_font_tap_download">Zum Herunterladen und Verwenden tippen</string>
+    <string name="a3_font_downloading">Wird heruntergeladen …</string>
+    <string name="a3_font_failed">Der Download ist fehlgeschlagen. Zum erneuten Versuch tippen.</string>
+    <string name="a3_font_delete">Löschen</string>
+    <string name="a3_font_delete_named">%1$s von diesem Gerät löschen</string>
+    <string name="a3_font_source">Schriften werden nur beim Antippen von Google Fonts auf GitHub geladen (google/fonts, fester Commit) und jede Datei wird vor der Nutzung per SHA-256 geprüft. Alle stehen unter der SIL Open Font Licence.</string>
     <string name="a3_skin">Designfarben vom Gateway</string>
     <string name="a3_skin_detail">Dem Hermes-Skin des Gateways folgen (mit /skin gesetzt), wie Hermes Desktop.</string>
     <string name="a3_skin_off">Aus</string>

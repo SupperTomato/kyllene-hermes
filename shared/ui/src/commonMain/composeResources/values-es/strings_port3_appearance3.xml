@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Round 3 appearance port. -->
 <resources>
+    <string name="a3_typeface">Tipo de letra</string>
+    <string name="a3_typeface_detail">La fuente de toda la app. El código conserva su fuente monoespaciada.</string>
+    <string name="a3_font_geist">Geist (integrada)</string>
+    <string name="a3_font_system">Fuente del dispositivo</string>
+    <string name="a3_font_galaxy">Fuentes Galaxy de este teléfono</string>
+    <string name="a3_font_galaxy_named">Fuente Galaxy: %1$s</string>
+    <string name="a3_font_galaxy_failed">No se pudo leer esa fuente de su paquete.</string>
+    <string name="a3_font_catalogue">Descargar un tipo de letra</string>
+    <string name="a3_font_search">Buscar tipos de letra</string>
+    <string name="a3_font_all">Todas</string>
+    <string name="a3_font_sans">Sans</string>
+    <string name="a3_font_rounded">Redondeadas</string>
+    <string name="a3_font_serif">Serif</string>
+    <string name="a3_font_mono">Mono</string>
+    <string name="a3_font_none">Ningún tipo de letra coincide con «%1$s».</string>
+    <string name="a3_font_tap_download">Toca para descargar y usar</string>
+    <string name="a3_font_downloading">Descargando…</string>
+    <string name="a3_font_failed">La descarga falló. Toca para reintentar.</string>
+    <string name="a3_font_delete">Eliminar</string>
+    <string name="a3_font_delete_named">Eliminar %1$s de este dispositivo</string>
+    <string name="a3_font_source">Los tipos de letra se descargan de Google Fonts en GitHub (google/fonts, en un commit fijo) solo al tocarlos, y cada archivo se comprueba con su SHA-256 antes de usarse. Todos tienen la licencia SIL Open Font.</string>
     <string name="a3_skin">Colores del gateway</string>
     <string name="a3_skin_detail">Seguir el skin de Hermes de tu gateway (se cambia con /skin), como Hermes Desktop.</string>
     <string name="a3_skin_off">No</string>

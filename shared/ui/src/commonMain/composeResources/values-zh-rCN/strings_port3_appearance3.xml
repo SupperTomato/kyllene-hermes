@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Round 3 appearance port. -->
 <resources>
+    <string name="a3_typeface">字体</string>
+    <string name="a3_typeface_detail">整个应用使用的字体。代码保留等宽字体。</string>
+    <string name="a3_font_geist">Geist（内置）</string>
+    <string name="a3_font_system">设备字体</string>
+    <string name="a3_font_galaxy">此手机上的 Galaxy 字体</string>
+    <string name="a3_font_galaxy_named">Galaxy 字体：%1$s</string>
+    <string name="a3_font_galaxy_failed">无法从其软件包读取该字体。</string>
+    <string name="a3_font_catalogue">下载字体</string>
+    <string name="a3_font_search">搜索字体</string>
+    <string name="a3_font_all">全部</string>
+    <string name="a3_font_sans">无衬线</string>
+    <string name="a3_font_rounded">圆体</string>
+    <string name="a3_font_serif">衬线</string>
+    <string name="a3_font_mono">等宽</string>
+    <string name="a3_font_none">没有与“%1$s”匹配的字体。</string>
+    <string name="a3_font_tap_download">点按即可下载并使用</string>
+    <string name="a3_font_downloading">正在下载…</string>
+    <string name="a3_font_failed">下载失败。点按重试。</string>
+    <string name="a3_font_delete">删除</string>
+    <string name="a3_font_delete_named">从此设备删除 %1$s</string>
+    <string name="a3_font_source">只有在你点按某个字体时，才会从 GitHub 上的 Google Fonts（google/fonts，固定提交）下载，每个文件使用前都会核对 SHA-256。所有字体均采用 SIL 开放字体许可证。</string>
     <string name="a3_skin">来自网关的主题颜色</string>
     <string name="a3_skin_detail">跟随网关使用的 Hermes 皮肤（用 /skin 设置），与 Hermes Desktop 一致。</string>
     <string name="a3_skin_off">关闭</string>

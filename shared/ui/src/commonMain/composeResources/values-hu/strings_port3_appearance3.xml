@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Round 3 appearance port. -->
 <resources>
+    <string name="a3_typeface">Betűtípus</string>
+    <string name="a3_typeface_detail">Az egész alkalmazás betűtípusa. A kód megtartja a fix szélességű betűt.</string>
+    <string name="a3_font_geist">Geist (beépített)</string>
+    <string name="a3_font_system">Az eszköz betűtípusa</string>
+    <string name="a3_font_galaxy">Galaxy-betűtípusok ezen a telefonon</string>
+    <string name="a3_font_galaxy_named">Galaxy-betűtípus: %1$s</string>
+    <string name="a3_font_galaxy_failed">Ezt a betűtípust nem sikerült kiolvasni a csomagjából.</string>
+    <string name="a3_font_catalogue">Betűtípus letöltése</string>
+    <string name="a3_font_search">Betűtípus keresése</string>
+    <string name="a3_font_all">Mind</string>
+    <string name="a3_font_sans">Talpatlan</string>
+    <string name="a3_font_rounded">Lekerekített</string>
+    <string name="a3_font_serif">Talpas</string>
+    <string name="a3_font_mono">Fix szélességű</string>
+    <string name="a3_font_none">Egy betűtípus sem illik erre: „%1$s”.</string>
+    <string name="a3_font_tap_download">Koppints a letöltéshez és használathoz</string>
+    <string name="a3_font_downloading">Letöltés…</string>
+    <string name="a3_font_failed">A letöltés nem sikerült. Koppints az újrapróbáláshoz.</string>
+    <string name="a3_font_delete">Törlés</string>
+    <string name="a3_font_delete_named">%1$s törlése erről az eszközről</string>
+    <string name="a3_font_source">A betűtípusok csak koppintásra töltődnek le a GitHubon lévő Google Fontsból (google/fonts, rögzített commit), és minden fájlt használat előtt SHA-256 alapján ellenőriz az app. Mind SIL Open Font licencű.</string>
     <string name="a3_skin">Színek a gatewayről</string>
     <string name="a3_skin_detail">A gateway Hermes-skinjének követése (a /skin állítja), ahogy a Hermes Desktop teszi.</string>
     <string name="a3_skin_off">Ki</string>
