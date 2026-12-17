@@ -12,6 +12,9 @@ import dev.hermeskotlin.core.chat.Waiting
 import dev.hermeskotlin.core.gateway.GatewayRepository
 import dev.hermeskotlin.core.gateway.SavedGateway
 import dev.hermeskotlin.core.insights.InsightsApi
+import dev.hermeskotlin.core.insights.UsageExtrasApi
+import dev.hermeskotlin.core.profiles.ProfilesApi
+import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.core.network.createHttpClient
 import dev.hermeskotlin.core.profiles.Profile
 import dev.hermeskotlin.core.storage.InMemoryKeyValueStore
@@ -20,10 +23,14 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.headersOf
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import dev.hermeskotlin.designsystem.HermesTheme
 import org.junit.Rule
@@ -97,7 +104,22 @@ class SidebarHeaderTest {
             respond("{}", headers = headersOf(HttpHeaders.ContentType, "application/json"))
         })
         val model = InsightsViewModel(InsightsApi(client))
-        startKoin { modules(module { single { gateways } }) }
+        // The page's extras (budgets, chats by tokens) read through a client of their own: [requests] stays the report's.
+        val extrasClient = createHttpClient(MockEngine {
+            respond("{}", headers = headersOf(HttpHeaders.ContentType, "application/json"))
+        })
+        val settingsScope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        startKoin {
+            modules(module {
+                single { gateways }
+                viewModel {
+                    InsightsExtrasViewModel(
+                        InsightsApi(extrasClient), UsageExtrasApi(extrasClient), ProfilesApi(extrasClient),
+                        SettingsStore(InMemoryKeyValueStore(), settingsScope),
+                    )
+                }
+            })
+        }
         try {
             composeRule.setContent {
                 HermesTheme(ColorScheme.Light) {
@@ -118,6 +140,8 @@ class SidebarHeaderTest {
         } finally {
             model.viewModelScope.cancel()
             client.close()
+            extrasClient.close()
+            settingsScope.cancel()
             stopKoin()
         }
     }
