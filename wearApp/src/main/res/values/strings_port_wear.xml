@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A call held on the watch: its notification channel -->
+    <string name="wear_port_channel_call">Ongoing calls</string>
+    <!-- Hermes at work outside a call: the channel of what keeps the app in front -->
+    <string name="wear_port_channel_replies">Replies</string>
+    <string name="wear_port_ongoing_working">Hermes is working</string>
+    <string name="wear_port_ongoing_speaking">Hermes is speaking</string>
+</resources>

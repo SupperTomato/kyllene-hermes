@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_port_channel_call">Llamadas en curso</string>
+    <string name="wear_port_channel_replies">Respuestas</string>
+    <string name="wear_port_ongoing_working">Hermes está trabajando</string>
+    <string name="wear_port_ongoing_speaking">Hermes está hablando</string>
+</resources>

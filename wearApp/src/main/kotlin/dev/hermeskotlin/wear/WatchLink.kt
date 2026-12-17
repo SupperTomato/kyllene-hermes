@@ -95,6 +95,8 @@ data class WatchCallState(
     val liveSince: Long? = null,
     val scope: WatchScope? = null,
     val picture: CallPicture? = null,
+    /** The chat called, as the watch knows it when the call starts (its Ongoing Activity names it). */
+    val title: String? = null,
 ) {
     val active: Boolean get() = stage != CallStage.Ended
 }
@@ -422,11 +424,13 @@ class WatchLink(
         callEventsSeq = 0
         callSends = InOrder { batch -> watchCall?.let { call -> batch.events.forEach(call::send) } }
         _turn.value = null
-        _call.value = WatchCallState(id, CallStage.Starting)
-        if (ring != null) pendingScopedCall = id
         val chat = if (ring == null) store.chat.value else WatchChatChoice(ring.chatId, ring.title, scope = ring.scope)
+        _call.value = WatchCallState(id, CallStage.Starting, title = chat.title)
+        if (ring != null) pendingScopedCall = id
         if (defaultRequestId != null && resolvedDefault != defaultRequestId) return finishCall(id, say(R.string.wear_default_call_target_changed))
         if (defaultRequestId == null && chat.botProfile != null && !botChats) return finishCall(id, say(R.string.wear_update_for_bot_calls))
+        // Now, from the tap, while the app is in front: the call goes on out of sight. It stops itself as the call ends.
+        CallService.start(context)
         val generation = _profileReset.value
         callJob = scope.launch(main) {
             if (!synchronizeProfile()) return@launch finishCall(id, notConnected)
@@ -819,6 +823,10 @@ class WatchLink(
             }
             if (update.speech == ReplySpeech.Unavailable && update.askId != silenced && store.speak.value && update.text.isNotBlank()) {
                 if (_turn.value?.askId == update.askId) speech.say(update.askId, spokenText(update.text))
+            }
+            // The gateway's voice is still being made: it's waited for as part of the reply (WatchOngoing).
+            if (update.speech == ReplySpeech.Coming && update.askId != silenced && store.speak.value && _turn.value?.askId == update.askId) {
+                speech.expect(update.askId)
             }
         }
     }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_port_channel_call">Folyamatban lévő hívások</string>
+    <string name="wear_port_channel_replies">Válaszok</string>
+    <string name="wear_port_ongoing_working">Hermes dolgozik</string>
+    <string name="wear_port_ongoing_speaking">Hermes beszél</string>
+</resources>
