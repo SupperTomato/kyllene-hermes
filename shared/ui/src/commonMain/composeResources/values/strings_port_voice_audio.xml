@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voice controls and output (port/voice-audio): input modes, headset buttons, audio routing, cues, narration. -->
+<resources>
+    <string name="port_voice_keep_screen_on">Keep the screen on</string>
+    <string name="port_voice_keep_screen_on_detail">While a voice chat is open, so you can follow it with the phone in a holder. Dictation always keeps it on.</string>
+    <string name="port_voice_sounds">Sounds</string>
+    <string name="port_voice_sounds_detail">A rising note as the voice chat starts listening, a falling one once it has what you said, so you can use it without looking.</string>
+    <string name="port_voice_full_answer_in_chat">The full answer is in the chat.</string>
+    <string name="port_voice_short_replies">Short spoken replies</string>
+    <string name="port_voice_short_replies_detail">In a voice chat, a long reply is read as its start and the first item of a list, then that the rest is in the chat. A question at the end is still asked.</string>
+    <string name="port_voice_device_speech">Phone’s voice as a fallback</string>
+    <string name="port_voice_device_speech_detail">When the gateway can’t voice a reply (its text-to-speech is down or not set up, or you’re offline), the phone reads it with its own voice.</string>
+    <string name="port_voice_talk">Talk</string>
+    <string name="port_voice_send">Send</string>
+    <string name="port_voice_ready">Ready</string>
+    <string name="port_voice_hint_ready">Tap the mic or press your earphones’ button to talk.</string>
+    <string name="port_voice_hint_tap_send">Take your time; tap Send when you’re done.</string>
+    <string name="port_voice_hint_tap_to_talk_over">Tap the mic to talk over Hermes.</string>
+    <string name="port_voice_input">Voice chat listens</string>
+    <string name="port_voice_input_automatic">Hands-free</string>
+    <string name="port_voice_input_push_to_talk">Push to talk</string>
+    <string name="port_voice_input_talk">Talk</string>
+    <string name="port_voice_input_automatic_detail">It listens on its own and sends once you pause; talking over the reply cuts in.</string>
+    <string name="port_voice_input_push_to_talk_detail">It listens only from a tap on the mic (or your earphones’ button) to the tap on Send, so noise can’t send or cut in. A tap while Hermes talks holds it so you can cut in.</string>
+    <string name="port_voice_input_talk_detail">One request at a time: recorded from the tap until Send, with no pause or time limit cutting it off. Its reply is read, then it waits at Ready, audio let go, for the next tap.</string>
+    <string name="port_voice_live_calls">Live calls</string>
+    <string name="port_voice_live_calls_detail">When the profile picks GPT-Live, the voice button opens a live call. Off, it always uses the voice chat above. Calls that ring keep the profile’s voice.</string>
+    <string name="port_voice_background_button">Earphone button in the background</string>
+    <string name="port_voice_background_button_detail">Push to talk or Talk keeps waiting for your earphones’ or car’s button when Herald is out of sight or the phone is locked. Off, it ends and the button goes back to music.</string>
+    <string name="port_voice_error_headset_lost">Your earphones disconnected, so the voice chat stopped instead of playing on the phone’s speaker.</string>
+    <string name="port_voice_error_headset_mic">Your earphones’ microphone can’t be used here, so the phone’s microphone is listening.</string>
+    <string name="port_voice_headset_call_audio">Headset call audio</string>
+    <string name="port_voice_headset_call_audio_detail">With earbuds, a headset or a car that has a microphone, the voice chat talks through it like a call: its microphone listens and the voice plays in it. Off, it plays like music and the phone listens. If they disconnect, the voice stops.</string>
+    <string name="port_voice_narration">Spoken progress</string>
+    <string name="port_voice_narration_detail">While Hermes works on a voice request, it says it’s on it, then now and then what it’s at, so the wait isn’t silent.</string>
+    <string name="port_voice_ack_code">Working on it.</string>
+    <string name="port_voice_ack_default">One moment.</string>
+    <string name="port_voice_ack_web">Checking that now.</string>
+    <string name="port_voice_progress_code">Still on it, working through the details now.</string>
+    <string name="port_voice_progress_code_later">Still working, putting it all together.</string>
+    <string name="port_voice_progress_default">Still working on it.</string>
+    <string name="port_voice_progress_default_later">Still on it, this one takes a little while.</string>
+    <string name="port_voice_progress_read">Still researching, reading through the details now.</string>
+    <string name="port_voice_progress_read_later">Still reading, pulling out what matters.</string>
+    <string name="port_voice_progress_search">Still researching, looking through sources now.</string>
+    <string name="port_voice_progress_search_later">Still researching, comparing what I found.</string>
+    <string name="port_voice_call_tokens">%1$s in · %2$s out</string>
+    <string name="port_voice_call_speed">%1$d tok/s</string>
+    <string name="port_voice_call_context">%1$s context</string>
+</resources>

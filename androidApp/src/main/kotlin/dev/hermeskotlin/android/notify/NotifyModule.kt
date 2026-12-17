@@ -48,7 +48,8 @@ val notifyModule = module {
     // Why the agent called, from the call picked up on the watch to the call the watch starts.
     single { CallOpeners() }
     single { RequestAnswers(get(), get(), get(), get(), get()) }
-    single { VoiceCallKeeper(androidContext(), get()) } bind VoiceKeepAlive::class
+    // The call's notification is rewritten as the chat goes; looked up when it is, as it's made after this.
+    single { val koin = getKoin(); VoiceCallKeeper(androidContext(), get()) { koin.getOrNull<ChatNotifications>() } } bind VoiceKeepAlive::class
     single { ReadAloudKeeper(androidContext()) } bind ReadAloudKeepAlive::class
     single { ChatServiceKeeper(androidContext()) }
     single { SignInKeeper(androidContext(), get()) } bind SignInKeepAlive::class

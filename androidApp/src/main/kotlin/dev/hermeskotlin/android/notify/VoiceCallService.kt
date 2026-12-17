@@ -18,6 +18,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.core.voice.VoiceCallNotice
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,13 +37,17 @@ class VoiceCallService : Service() {
     private var callNotification: Job? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == ACTION_END) {
-            keeper.end()
-            return START_NOT_STICKY
+        when (intent?.action) {
+            ACTION_END -> {
+                keeper.end()
+                return START_NOT_STICKY
+            }
+            ACTION_MUTE, ACTION_UNMUTE -> {
+                keeper.mute(intent.action == ACTION_MUTE)
+                return START_NOT_STICKY
+            }
         }
-        val end = PendingIntent.getService(
-            this, 0, Intent(this, VoiceCallService::class.java).setAction(ACTION_END), PendingIntent.FLAG_IMMUTABLE,
-        )
+        val end = endIntent(this)
         // Into the foreground first, always: a service started this way and stopped before it is a crash.
         if (!foreground(end, keeper.telecomName.value)) return START_NOT_STICKY
         if (!keeper.started()) {
@@ -61,7 +67,9 @@ class VoiceCallService : Service() {
         // Types are Android 10+; the microphone one, 11+; the phone-call one (a Telecom call), 14+.
         var type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0
         if (name != null && Build.VERSION.SDK_INT >= 34) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
-        ServiceCompat.startForeground(this, ChatNotifications.VOICE_ID, notifications.voiceCall(end, name), type)
+        // What the chat said last, if it said anything before the service came up (or before the call was named).
+        val notification = runCatching { keeper.notification(name) }.getOrElse { notifications.voiceCall(end, telecomName = name) }
+        ServiceCompat.startForeground(this, ChatNotifications.VOICE_ID, notification, type)
         true
     } catch (e: Exception) {
         // Android 14+ refuses a microphone service without the permission, or from the background.
@@ -79,8 +87,31 @@ class VoiceCallService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
-    private companion object {
+    internal companion object {
         const val ACTION_END = "dev.hermeskotlin.voice.END"
+        const val ACTION_MUTE = "dev.hermeskotlin.voice.MUTE"
+        const val ACTION_UNMUTE = "dev.hermeskotlin.voice.UNMUTE"
+        /** Set on the intent a tap on the call opens Herald with: the voice screen comes back. */
+        const val EXTRA_OPEN_VOICE = "open_voice_call"
+
+        fun endIntent(context: Context): PendingIntent = PendingIntent.getService(
+            context, 0, Intent(context, VoiceCallService::class.java).setAction(ACTION_END), PendingIntent.FLAG_IMMUTABLE,
+        )
+
+        fun muteIntent(context: Context, muted: Boolean): PendingIntent = PendingIntent.getService(
+            context, 1, Intent(context, VoiceCallService::class.java).setAction(if (muted) ACTION_UNMUTE else ACTION_MUTE),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+
+        fun openIntent(context: Context): PendingIntent = PendingIntent.getActivity(
+            context, 2,
+            Intent(context, HeraldActivity::class.java)
+                .setAction(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_LAUNCHER)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(EXTRA_OPEN_VOICE, true),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
     }
 }
 
@@ -88,7 +119,11 @@ class VoiceCallService : Service() {
  * [VoiceKeepAlive] on Android: holds [VoiceCallService] up for the voice chat. All on the main thread, as the
  * service's callbacks and the voice chat are.
  */
-class VoiceCallKeeper(private val context: Context, settings: SettingsStore) : VoiceKeepAlive {
+class VoiceCallKeeper(
+    private val context: Context,
+    settings: SettingsStore,
+    private val notifications: () -> ChatNotifications? = { null },
+) : VoiceKeepAlive {
 
     /** Android's call controls for live calls (Telecom), when Settings › Voice turns them on. */
     internal val telecom = TelecomLiveCalls(context, settings)
@@ -108,6 +143,10 @@ class VoiceCallKeeper(private val context: Context, settings: SettingsStore) : V
     override fun incomingCallFailure(id: String): IncomingSystemCallFailure? = telecom.incomingFailure(id)
 
     private var onEnd: (() -> Unit)? = null
+    private var onMute: ((Boolean) -> Unit)? = null
+    private var onOpen: (() -> Unit)? = null
+    /** The notice last shown, so a service started after it was given still says it. */
+    private var notice: VoiceCallNotice? = null
     private var onLost: (() -> Unit)? = null
     private val _held = MutableStateFlow(false)
     /** A voice chat holds it. */
@@ -135,6 +174,39 @@ class VoiceCallKeeper(private val context: Context, settings: SettingsStore) : V
         Log.w("VoiceCallService", "Couldn't keep the voice chat up", e)
         forget()
         false
+    }
+
+    override fun controls(onMute: (Boolean) -> Unit, onOpen: () -> Unit) {
+        this.onMute = onMute
+        this.onOpen = onOpen
+    }
+
+    override fun show(notice: VoiceCallNotice) {
+        this.notice = notice
+        if (foreground && wanted) notifications()?.updateVoiceCall(notification())
+    }
+
+    /** The call's notification as it should read now. */
+    internal fun notification(name: String? = telecomName.value): android.app.Notification {
+        val now = notice
+        val n = notifications() ?: error("no notifications")
+        return n.voiceCall(
+            VoiceCallService.endIntent(context),
+            now,
+            now?.let { VoiceCallService.muteIntent(context, it.muted) },
+            VoiceCallService.openIntent(context),
+            telecomName = name,
+        )
+    }
+
+    /** The notification's Mute or Unmute. */
+    internal fun mute(on: Boolean) {
+        onMute?.invoke(on)
+    }
+
+    /** The notification itself was tapped, opening Herald. */
+    fun opened() {
+        onOpen?.invoke()
     }
 
     override fun release() {
@@ -170,5 +242,8 @@ class VoiceCallKeeper(private val context: Context, settings: SettingsStore) : V
         wanted = false
         onEnd = null
         onLost = null
+        onMute = null
+        onOpen = null
+        notice = null
     }
 }

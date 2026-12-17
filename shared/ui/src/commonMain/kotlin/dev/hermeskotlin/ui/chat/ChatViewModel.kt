@@ -85,6 +85,7 @@ import dev.hermeskotlin.ui.voice.VoiceDraftController
 import dev.hermeskotlin.ui.voice.TypedInputs
 import dev.hermeskotlin.ui.voice.VoiceController
 import dev.hermeskotlin.ui.voice.liveCallExtras
+import dev.hermeskotlin.ui.voice.followOptions
 import kotlinx.coroutines.CoroutineStart
 import dev.hermeskotlin.ui.voice.VoicePhase
 import kotlinx.coroutines.CoroutineScope
@@ -299,7 +300,7 @@ class ChatViewModel(
         readAloudVoices = readAloudVoices ?: InMemoryReadAloudVoices(),
         readAloudKeepAlive = readAloudKeepAlive,
         liveTranscripts = liveTranscripts,
-    )
+    ).also { it.followOptions(settings.settings, viewModelScope) }
 
     /** Replies to dictated messages read aloud, and typed ones quieting the voice (Settings › Voice). */
     internal val spokenReplies = SpokenReplies(voice, viewModelScope)
@@ -2002,7 +2003,8 @@ class ChatViewModel(
         }
     }
 
-    override fun stopVoiceChat() = voice.stopChat()
+    // In Talk, End drops the request under way and the chat waits for the next; otherwise it ends the chat.
+    override fun stopVoiceChat() = voice.end()
 
     override fun toggleVoiceMute() = voice.toggleMute()
 

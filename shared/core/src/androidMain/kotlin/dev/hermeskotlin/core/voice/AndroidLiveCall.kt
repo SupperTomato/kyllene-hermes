@@ -241,7 +241,7 @@ class AndroidLiveCall(context: Context) : LiveCall {
         route.unroute()
     }
 
-    private companion object {
+    internal companion object {
         const val ICE_GATHER_MS = 10_000L
         const val SPEAKING_LEVEL = 0.02
         const val SPEAKING_HANGOVER_MS = 400L

@@ -374,6 +374,40 @@ data class AppSettings(
     /** The voice chat listens with the phone's own speech recognizer, in the dictation language, not the gateway's. */
     @PhoneOnly
     val listenVoiceChatOnDevice: Boolean = false,
+    /** The screen stays on while a voice chat is open, so it can be followed from a car holder (dictation always does). */
+    @PhoneOnly
+    val voiceKeepScreenOn: Boolean = true,
+    /** The voice chat's sounds: one as it starts listening, another once it has taken what was said. */
+    val voiceCues: Boolean = true,
+    /** A long reply is said as its start and a pointer to the chat, keeping its question, as Hermes Desktop does. */
+    val voiceShortReplies: Boolean = true,
+    /** Read aloud and the voice chat fall back to the phone's own text-to-speech when the gateway can't voice a reply. */
+    @PhoneOnly
+    val voiceDeviceSpeech: Boolean = true,
+    /** How the voice chat started from a chat takes what's said: hands-free, push to talk or Talk ([VoiceInputMode]). */
+    val voiceInputMode: VoiceInputMode = VoiceInputMode.Automatic,
+    /**
+     * A voice chat started from a chat is a live call when the profile picks GPT-Live. Off, it's always the chained
+     * chat (listen, send, read aloud) in [voiceInputMode]. Calls that ring keep the profile's voice.
+     */
+    val voiceLiveCalls: Boolean = true,
+    /**
+     * Push to talk or Talk waiting for a press keeps going with Herald out of sight, so the earphones' or the car's
+     * button still records with the phone locked or in a pocket. Off, it ends there and the button goes back to music.
+     */
+    @PhoneOnly
+    val voiceBackgroundButton: Boolean = false,
+    /**
+     * A headset with a microphone (Bluetooth earbuds, a car's hands-free, a wired headset) takes the voice chat as a
+     * call: its microphone listens and the voice plays in it. Off, it plays like music and the phone's microphone listens.
+     */
+    @PhoneOnly
+    val voiceHeadsetCallAudio: Boolean = true,
+    /**
+     * In the voice chat, the wait for a reply is said: "Checking that now." once the agent goes quiet or starts a tool,
+     * then a progress line now and then for a long tool, until the reply is written (as Hermes Desktop does).
+     */
+    val voiceNarration: Boolean = true,
 )
 
 /** The Pebble's prompts until they're edited. */

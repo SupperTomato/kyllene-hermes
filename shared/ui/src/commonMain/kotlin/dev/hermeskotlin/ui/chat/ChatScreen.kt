@@ -363,6 +363,9 @@ import dev.hermeskotlin.ui.voice.VoicePanel
 import dev.hermeskotlin.ui.voice.VoicePhase
 import dev.hermeskotlin.ui.voice.VoiceScreen
 import dev.hermeskotlin.ui.voice.briefError
+import dev.hermeskotlin.ui.voice.voiceKeepsScreenOn
+import dev.hermeskotlin.ui.voice.VoiceButtonBinding
+import dev.hermeskotlin.ui.voice.UnfoldVoiceOnCallTap
 import dev.hermeskotlin.core.voice.readAloudText
 import dev.hermeskotlin.core.voice.speakableText
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -582,6 +585,8 @@ fun ChatScreen(
             viewModel.startVoiceChat(ringback)
         }
     }
+    // The earphones' and the car's buttons start this chat's voice, talk, send or end it (VoiceButton).
+    VoiceButtonBinding(viewModel.voice) { if (hasSpeechPlayback) startVoiceChat(false) }
     val toggleDictation = {
         microphone.withMicrophone(onDenied = { notice = dictationNeedsMic }) {
             viewModel.toggleDictation()
@@ -597,6 +602,7 @@ fun ChatScreen(
         viewModel.markLooked()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        viewModel.voice.onForeground()
         viewModel.onScreen(true)
         // The way back in sight is the only moment a chat that missed live events asks again: a socket that
         // never reported a drop leaves the connection Connected, so no attach catches up on its own.
@@ -1164,6 +1170,8 @@ internal fun ChatView(
         val voiceOn = voiceChat.phase != VoicePhase.Off
         val voiceFull = voiceOn && !voiceFolded
         LaunchedEffect(voiceOn) { if (!voiceOn) voiceFolded = false }
+        // A tap on the voice chat's ongoing notification brings its screen back.
+        UnfoldVoiceOnCallTap(voiceOn) { voiceFolded = false }
         // A reply read aloud plays to its end with the phone put down, and stops if it leaves the chat
         // (regenerated, or a reload that keys it anew), so its Stop is never gone while it plays. Paused for a minute,
         // it may wait for good, so the screen goes dark as usual; a moment of other audio (a chime, a navigation
@@ -1175,7 +1183,7 @@ internal fun ChatView(
                 value = true
             }
         }
-        KeepScreenOn(readAloud.key != null && !pausedForGood)
+        KeepScreenOn(readAloud.key != null && !pausedForGood || voiceKeepsScreenOn(voiceChat, dictation, LocalAppSettings.current))
         // A chat whose transcript hasn't loaded yet hasn't lost it.
         LaunchedEffect(readAloud.key, state.messages, state.historyLoaded) {
             val key = readAloud.key ?: return@LaunchedEffect

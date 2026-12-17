@@ -37,6 +37,15 @@ interface VoiceKeepAlive {
     fun supportsCallControls(): Boolean = false
 
     fun release()
+
+    /**
+     * What the call's notification's own controls do while it's held: [onMute] when its Mute or Unmute is tapped, with
+     * the state wanted; [onOpen] when the call itself is tapped, so the screen comes back to it.
+     */
+    fun controls(onMute: (Boolean) -> Unit, onOpen: () -> Unit) {}
+
+    /** What the call's ongoing notification says now; called as the chat changes, at most every couple of seconds. */
+    fun show(notice: VoiceCallNotice) {}
 }
 
 enum class IncomingSystemCallFailure { ActivationRejected, PickupTimedOut }
