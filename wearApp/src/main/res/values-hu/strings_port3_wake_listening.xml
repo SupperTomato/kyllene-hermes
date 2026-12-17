@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hands-free listening, round 3 (wake-listening): the watch's gestures. -->
+<resources>
+    <string name="wl3_watch_shake">Rázd meg és beszélj</string>
+    <string name="wl3_watch_shake_detail">Rázd meg a csuklód, ha nyitva van</string>
+    <string name="wl3_watch_raise">Emeld fel és beszélj</string>
+    <string name="wl3_watch_raise_detail">Újra bekapcsolt képernyőnél figyel</string>
+</resources>

@@ -70,4 +70,6 @@
     <string name="wl3_look_title">看一眼就说</string>
     <string name="wl3_look_detail">屏幕上的语音聊天等待“说话”时，看一眼手机就会按下它。前置摄像头只在那时、Kyllene 在前台时打开；画面在手机上每秒检查几次是否有人脸，绝不保存或发送，安卓的摄像头指示点会显示。观察时稍耗电。默认关闭。</string>
     <string name="wl3_look_camera_needed">“看一眼就说”需要摄像头。请允许后再开启。</string>
+    <string name="wl3_shake_title">摇一摇说话</string>
+    <string name="wl3_shake_detail">在 Kyllene 显示时用力摇三下，会按下“说话”，没有语音聊天时则开始一个。只在 Kyllene 显示且屏幕亮着时读取运动传感器：几乎不耗电。默认关闭。</string>
 </resources>

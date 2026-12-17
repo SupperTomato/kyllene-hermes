@@ -65,6 +65,13 @@ internal fun WakeListening3SettingsRows(settings: AppSettings, onUpdate: ((AppSe
     // Only your voice wakes it or cuts in (WakeListening3VoiceMatch.kt).
     WakeListening3VoiceMatchRows(settings, onUpdate, models?.speaker)
     WakeListening3LookRow(settings, onUpdate)
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.wl3_shake_title),
+        detail = stringResource(Res.string.wl3_shake_detail),
+        checked = settings.wakeListening3.shakeToTalk,
+        onCheckedChange = { on -> wakeListening3Update(onUpdate) { it.copy(shakeToTalk = on) } },
+    )
 }
 
 /** Look to talk: on or off (off by default); turning it on asks for the camera. */

@@ -70,4 +70,6 @@
     <string name="wl3_look_title">Nézz rá és beszélj</string>
     <string name="wl3_look_detail">Amíg egy képernyőn lévő hangcsevegés a Beszéd gombra vár, a telefonra nézés megnyomja. Az előlapi kamera csak ilyenkor van bekapcsolva, a Kyllene előtérben; a képeit a telefon másodpercenként néhányszor arcot keresve nézi át, soha nem tárolja vagy küldi el, és az Android kamerajelzője mutatja. Amíg figyel, némi akku. Alapból ki.</string>
     <string name="wl3_look_camera_needed">A funkcióhoz kamera kell. Engedélyezd a bekapcsoláshoz.</string>
+    <string name="wl3_shake_title">Rázd meg és beszélj</string>
+    <string name="wl3_shake_detail">Egy határozott rázás (három gyors rándítás), amíg a Kyllene látszik, megnyomja a Beszéd gombot, vagy hangcsevegést indít, ha nincs. A mozgásérzékelőt csak akkor olvassa, amikor a Kyllene látszik és be van kapcsolva a képernyő: alig fogyaszt. Alapból ki.</string>
 </resources>

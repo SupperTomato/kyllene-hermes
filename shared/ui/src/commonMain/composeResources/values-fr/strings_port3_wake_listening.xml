@@ -70,4 +70,6 @@
     <string name="wl3_look_title">Regarder pour parler</string>
     <string name="wl3_look_detail">Quand un chat vocal à l’écran attend Parler, regarder le téléphone appuie dessus. La caméra frontale n’est allumée qu’à ce moment-là, Kyllene à l’écran ; ses images sont examinées sur le téléphone quelques fois par seconde pour trouver un visage, jamais gardées ni envoyées, et le point caméra d’Android le signale. Un peu de batterie pendant qu’elle regarde. Désactivé par défaut.</string>
     <string name="wl3_look_camera_needed">Regarder pour parler a besoin de la caméra. Autorisez-la pour l’activer.</string>
+    <string name="wl3_shake_title">Secouer pour parler</string>
+    <string name="wl3_shake_detail">Une secousse franche (trois à-coups rapides), Kyllene à l’écran, appuie sur Parler, ou lance un chat vocal s’il n’y en a pas. Le capteur de mouvement n’est lu que Kyllene à l’écran, écran allumé : presque pas de batterie. Désactivé par défaut.</string>
 </resources>

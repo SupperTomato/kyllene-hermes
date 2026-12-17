@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hands-free listening, round 3 (wake-listening): the watch's gestures. -->
+<resources>
+    <string name="wl3_watch_shake">Shake to talk</string>
+    <string name="wl3_watch_shake_detail">Shake your wrist with Kyllene open</string>
+    <string name="wl3_watch_raise">Raise to talk</string>
+    <string name="wl3_watch_raise_detail">Screen back on over Kyllene listens</string>
+</resources>

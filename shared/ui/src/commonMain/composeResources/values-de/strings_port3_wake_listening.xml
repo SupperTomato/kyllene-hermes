@@ -70,4 +70,6 @@
     <string name="wl3_look_title">Hinschauen zum Sprechen</string>
     <string name="wl3_look_detail">Während ein Sprachchat auf dem Bildschirm auf Sprechen wartet, drückt ein Blick aufs Telefon die Taste. Die Frontkamera ist nur dann an, mit Kyllene im Blick; ihre Bilder werden ein paar Mal pro Sekunde auf dem Telefon nach einem Gesicht durchsucht und nie gespeichert oder gesendet, und Androids Kamerapunkt zeigt es an. Etwas Akku, solange sie schaut. Standardmäßig aus.</string>
     <string name="wl3_look_camera_needed">Hinschauen zum Sprechen braucht die Kamera. Erlaube sie, um es einzuschalten.</string>
+    <string name="wl3_shake_title">Schütteln zum Sprechen</string>
+    <string name="wl3_shake_detail">Kräftiges Schütteln (drei schnelle Stöße) mit Kyllene im Blick drückt Sprechen oder startet einen Sprachchat, wenn keiner läuft. Der Bewegungssensor wird nur gelesen, solange Kyllene bei eingeschaltetem Bildschirm zu sehen ist: kaum Akku. Standardmäßig aus.</string>
 </resources>

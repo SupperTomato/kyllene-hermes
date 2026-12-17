@@ -70,4 +70,6 @@
     <string name="wl3_look_title">Olhar para falar</string>
     <string name="wl3_look_detail">Enquanto um chat de voz na tela espera por Falar, olhar para o telefone o aciona. A câmera frontal só fica ligada nessa hora, com o Kyllene à vista; as imagens são vistas no telefone algumas vezes por segundo em busca de um rosto, nunca guardadas nem enviadas, e o ponto da câmera do Android mostra isso. Um pouco de bateria enquanto observa. Desligado por padrão.</string>
     <string name="wl3_look_camera_needed">Olhar para falar precisa da câmera. Permita para ligar.</string>
+    <string name="wl3_shake_title">Agitar para falar</string>
+    <string name="wl3_shake_detail">Uma sacudida firme (três trancos rápidos) com o Kyllene à vista aciona Falar, ou inicia um chat de voz se não houver. O sensor de movimento só é lido com o Kyllene à vista e a tela ligada: quase sem bateria. Desligado por padrão.</string>
 </resources>
