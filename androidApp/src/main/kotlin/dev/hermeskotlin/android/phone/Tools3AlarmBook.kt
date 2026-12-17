@@ -2,10 +2,10 @@ package dev.hermeskotlin.android.phone
 
 import dev.hermeskotlin.core.network.HermesJson
 import dev.hermeskotlin.core.phone.PhoneToolException
+import dev.hermeskotlin.core.phone.tools3.Tools3KeptAlarm
 import dev.hermeskotlin.core.storage.KeyValueStore
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -19,30 +19,6 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.Locale
 import java.util.UUID
-
-/**
- * An alarm or a timer the agent set that Kyllene keeps and rings itself (Settings → Phone tools → Alarms → Kyllene
- * keeps and rings them). [at] is a one-off ring (a timer, or an alarm for a date); a clock alarm has [hour], [minute]
- * and the [days] it repeats on (`mon`…`sun`), none for once. [profile] is the agent that set it, when the gateway said.
- */
-@Serializable
-data class Tools3KeptAlarm(
-    val id: String,
-    /** `alarm` or `timer`. */
-    val kind: String,
-    val label: String? = null,
-    val at: Long? = null,
-    val hour: Int? = null,
-    val minute: Int? = null,
-    val days: List<String> = emptyList(),
-    val profile: String? = null,
-    /** Ringing now. */
-    val alerting: Boolean = false,
-    /** Snoozed: rings again then, before its own next time. */
-    val snoozedUntil: Long? = null,
-    /** A timer's length, for the list. */
-    val seconds: Int? = null,
-)
 
 /** What rings and stops alarms on the phone: AlarmManager and the alarm notification on Android, a fake in tests. */
 interface Tools3AlarmRinger {
