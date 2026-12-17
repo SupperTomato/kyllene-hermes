@@ -53,4 +53,6 @@
     <string name="port2_bedside_tap">Tippen zum Sprechen</string>
     <string name="port2_bedside_working">Arbeitet an einer Antwort…</string>
     <string name="port2_bedside_close">Nachttischmodus schließen</string>
+    <string name="port2_cron_alarms">Geplante Aufgaben ohne Push</string>
+    <string name="port2_cron_alarms_detail">Das Telefon stellt nach dem nächsten Lauf jeder geplanten Aufgabe einen Wecker, prüft sie dann und meldet das Ergebnis. Für den Fall, dass „Benachrichtigungen überall“ aus ist.</string>
 </resources>

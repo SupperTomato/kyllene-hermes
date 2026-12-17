@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.settings
 
 import androidx.compose.runtime.Composable
+import com.composables.icons.lucide.AlarmClock
 import com.composables.icons.lucide.BedDouble
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MoonStar
@@ -8,6 +9,7 @@ import com.composables.icons.lucide.Sun
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.bedside.BedsideMode
+import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.stringResource
 
@@ -36,5 +38,19 @@ internal fun BedsideSettingsRows(settings: AppSettings, onUpdate: ((AppSettings)
         checked = settings.bedsideDimAtNight,
         onCheckedChange = { on -> onUpdate { it.copy(bedsideDimAtNight = on) } },
         icon = Lucide.MoonStar,
+    )
+}
+
+/** Settings › Notifications (phone): scheduled-job results from local alarms, without Notifications anywhere. Off by default. */
+@Composable
+internal fun CronAlarmSettingsRow(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    if (isDesktop) return
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port2_cron_alarms),
+        detail = stringResource(Res.string.port2_cron_alarms_detail),
+        checked = settings.cronAlarms,
+        onCheckedChange = { on -> onUpdate { it.copy(cronAlarms = on) } },
+        icon = Lucide.AlarmClock,
     )
 }

@@ -130,6 +130,7 @@ val coreModule = module {
     factory { GatewayFailover() }
     single { SessionsApi(get()) }
     single { CronApi(get()) }
+    single { dev.hermeskotlin.core.cron.CronAlarmWatcher(get(), get(), get(), get(), get()) }
     single { CapabilitiesApi(get()) }
     single { SkillsHubApi(get()) }
     single { PluginsApi(get()) }

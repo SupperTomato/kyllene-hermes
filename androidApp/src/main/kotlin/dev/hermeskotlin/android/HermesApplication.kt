@@ -106,6 +106,8 @@ class HermesApplication : Application() {
         startLaterRepliesAloud(koin, koin.get())
         followLanguageSetting(koin.get(), koin.get())
         followAssistantLaunchSetting(koin.get(), koin.get())
+        // Scheduled-job results from local alarms: off unless turned on in Settings › Notifications.
+        dev.hermeskotlin.android.notify.CronAlarms(this, koin.get(), koin.get(), koin.get(), koin.get()).start()
     }
 
     /** Mirrors the assistant launch preference for synchronous cold-start reads in HeraldAssistSession. */

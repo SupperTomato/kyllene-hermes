@@ -355,6 +355,11 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- A scheduled job's local alarm (Settings › Notifications › Scheduled jobs without push). -->
+        <receiver
+            android:name=".notify.CronAlarmReceiver"
+            android:exported="false" />
+
         <!-- Wakes the app after a reboot or an update, so Notifications anywhere listens again. -->
         <receiver
             android:name=".notify.RestartReceiver"

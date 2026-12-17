@@ -1142,6 +1142,8 @@ internal fun SettingsView(
                             onPushTest,
                         )
                     }
+                    // Scheduled-job results from local alarms: Port2ConnectLayoutSettings.kt.
+                    CronAlarmSettingsRow(settings, onUpdate)
                 }
 
                 // Both are the phone's own: its tools and its lock.

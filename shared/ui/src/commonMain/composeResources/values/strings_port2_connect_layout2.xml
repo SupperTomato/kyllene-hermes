@@ -53,4 +53,6 @@
     <string name="port2_bedside_tap">Tap to talk</string>
     <string name="port2_bedside_working">Working on a reply…</string>
     <string name="port2_bedside_close">Close bedside mode</string>
+    <string name="port2_cron_alarms">Scheduled jobs without push</string>
+    <string name="port2_cron_alarms_detail">The phone sets an alarm after each scheduled job’s next run, then checks it and notifies the result. For when Notifications anywhere is off.</string>
 </resources>

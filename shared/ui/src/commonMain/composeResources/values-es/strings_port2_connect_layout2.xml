@@ -53,4 +53,6 @@
     <string name="port2_bedside_tap">Toca para hablar</string>
     <string name="port2_bedside_working">Preparando una respuesta…</string>
     <string name="port2_bedside_close">Cerrar modo mesita</string>
+    <string name="port2_cron_alarms">Tareas programadas sin push</string>
+    <string name="port2_cron_alarms_detail">El teléfono pone una alarma tras la próxima ejecución de cada tarea programada, la comprueba y notifica el resultado. Para cuando las notificaciones en todas partes están desactivadas.</string>
 </resources>

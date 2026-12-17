@@ -53,4 +53,6 @@
     <string name="port2_bedside_tap">Touchez pour parler</string>
     <string name="port2_bedside_working">Prépare une réponse…</string>
     <string name="port2_bedside_close">Fermer le mode chevet</string>
+    <string name="port2_cron_alarms">Tâches planifiées sans push</string>
+    <string name="port2_cron_alarms_detail">Le téléphone règle une alarme après la prochaine exécution de chaque tâche planifiée, puis la vérifie et notifie le résultat. Pour quand les notifications partout sont désactivées.</string>
 </resources>

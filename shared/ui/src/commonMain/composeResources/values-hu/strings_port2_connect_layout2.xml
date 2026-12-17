@@ -53,4 +53,6 @@
     <string name="port2_bedside_tap">Koppints a beszédhez</string>
     <string name="port2_bedside_working">Válaszon dolgozik…</string>
     <string name="port2_bedside_close">Éjjeliszekrény mód bezárása</string>
+    <string name="port2_cron_alarms">Ütemezett feladatok push nélkül</string>
+    <string name="port2_cron_alarms_detail">A telefon minden ütemezett feladat következő futása után ébresztőt állít, ellenőrzi, és értesít az eredményről. Arra az esetre, ha a Mindenhol értesítések ki vannak kapcsolva.</string>
 </resources>

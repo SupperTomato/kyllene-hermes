@@ -53,4 +53,6 @@
     <string name="port2_bedside_tap">点按即可对话</string>
     <string name="port2_bedside_working">正在准备回复…</string>
     <string name="port2_bedside_close">关闭床头模式</string>
+    <string name="port2_cron_alarms">无推送的定时任务</string>
+    <string name="port2_cron_alarms_detail">手机会在每个定时任务下次运行后设置闹钟，检查后通知结果。适用于关闭“随处通知”时。</string>
 </resources>

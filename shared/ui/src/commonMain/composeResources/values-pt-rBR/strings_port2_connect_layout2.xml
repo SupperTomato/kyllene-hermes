@@ -53,4 +53,6 @@
     <string name="port2_bedside_tap">Toque para falar</string>
     <string name="port2_bedside_working">Preparando uma resposta…</string>
     <string name="port2_bedside_close">Fechar modo de cabeceira</string>
+    <string name="port2_cron_alarms">Tarefas agendadas sem push</string>
+    <string name="port2_cron_alarms_detail">O celular define um alarme após a próxima execução de cada tarefa agendada, confere e notifica o resultado. Para quando as notificações em todo lugar estão desligadas.</string>
 </resources>
