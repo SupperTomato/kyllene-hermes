@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_app_ask_allow">Permitir</string>
+    <string name="proactive_app_ask_deny">Agora não</string>
+    <string name="proactive_app_ask_detail">Ele envia perguntas ao seu bot e recebe as respostas. Cada pergunta é um turno de modelo pago. Você é perguntado uma vez para este app.</string>
+    <string name="proactive_app_ask_title">Deixar %1$s perguntar ao seu bot?</string>
+    <string name="proactive_app_missing">Este miniapp não existe mais.</string>
+    <string name="proactive_channel_checkins">Check-ins</string>
+    <string name="proactive_channel_checkins_detail">Um check-in ou o resumo diário com algo a dizer</string>
+    <string name="proactive_widget_brief_description">Seu dia num relance, do resumo diário</string>
+    <string name="proactive_widget_brief_empty">Ainda não há resumo: configure em Hub › Hoje</string>
+    <string name="proactive_widget_brief_label">Resumo diário</string>
+    <string name="proactive_widget_panel_description">Um painel que seus agentes publicam</string>
+    <string name="proactive_widget_panel_empty">Fixe um painel em Hub › Hoje › Painéis</string>
+    <string name="proactive_widget_panel_label">Painel do Hermes</string>
+    <string name="proactive_widget_panel_stale">Desatualizado</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_app_ask_allow">Engedélyezés</string>
+    <string name="proactive_app_ask_deny">Most nem</string>
+    <string name="proactive_app_ask_detail">Kérdéseket küld a botodnak, és megkapja a válaszokat. Minden kérdés fizetős modellhívás. Ennél az appnál egyszer kérdezünk.</string>
+    <string name="proactive_app_ask_title">Kérdezheti %1$s a botodat?</string>
+    <string name="proactive_app_missing">Ez a miniapp már nincs meg.</string>
+    <string name="proactive_channel_checkins">Jelentkezések</string>
+    <string name="proactive_channel_checkins_detail">Egy jelentkezés vagy a napi összefoglaló szól</string>
+    <string name="proactive_widget_brief_description">A napod egy pillantásra, a napi összefoglalóból</string>
+    <string name="proactive_widget_brief_empty">Még nincs összefoglaló: Hub › Ma alatt állítsd be</string>
+    <string name="proactive_widget_brief_label">Napi összefoglaló</string>
+    <string name="proactive_widget_panel_description">Egy panel, amelyet az ágenseid tesznek közzé</string>
+    <string name="proactive_widget_panel_empty">Rögzíts egy panelt: Hub › Ma › Panelek</string>
+    <string name="proactive_widget_panel_label">Hermes panel</string>
+    <string name="proactive_widget_panel_stale">Elavult</string>
+</resources>

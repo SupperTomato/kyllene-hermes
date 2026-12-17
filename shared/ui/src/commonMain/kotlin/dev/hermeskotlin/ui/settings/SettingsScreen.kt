@@ -827,6 +827,8 @@ internal fun SettingsView(
                         detailLines = 2,
                     )
                     ModelsUsageChatRows(settings, onUpdate)
+                    // Recaps, the summary across bots, ticking tasks back into notes (ui/proactive).
+                    dev.hermeskotlin.ui.proactive.ProactiveSettingsRows(settings, onUpdate)
                     Divider()
                     SwitchRow(
                         title = stringResource(Res.string.settings_use_last_project),

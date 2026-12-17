@@ -739,6 +739,8 @@ fun ChatScreen(
         LocalModelPillBounds provides modelPillBounds,
         LocalAgentScreens provides rememberAgentScreenContext(),
         LocalResultSession provides results,
+        // The chat a "where we left off" recap is about (ui/proactive/RecapCard.kt).
+        dev.hermeskotlin.ui.proactive.LocalProactiveChat provides dev.hermeskotlin.ui.proactive.ProactiveChatRef(target.gateway.gatewayUrl, target.profile, target.bot?.label, state.storedSessionId),
     ) {
     val previewPane = rememberAgentPreviewPane(state.preview, target.gateway.gatewayUrl.host, onOpenFile = { previewing = it })
     ChatView(
@@ -1945,6 +1947,7 @@ private fun ColumnScope.Dock(
         if (!state.running) TodoPanel(state.todos.takeUnless { state.planDismissed }, state.todosLive, panelHaze, actions::dismissPlan)
         // The chat's automation sits here whether or not a turn runs: the goal works on its own between turns.
         SessionControlStrip(state.control.takeUnless { state.controlDismissed }, panelHaze, onOpenControl, actions::dismissControl)
+        dev.hermeskotlin.ui.proactive.ProactiveRecapCard(state.messages.size)
         miniPlayer()
 
         if (state.inputRequests.isNotEmpty()) {
@@ -4062,7 +4065,7 @@ internal fun AssistantReply(
             onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
             onRegenerate?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
-        ) + replyModelItems(message) else emptyList()
+        ) + replyModelItems(message) + dev.hermeskotlin.ui.proactive.miniAppReplyItems(text) else emptyList()
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }
         val hasMore = actions.isNotEmpty() || react != null

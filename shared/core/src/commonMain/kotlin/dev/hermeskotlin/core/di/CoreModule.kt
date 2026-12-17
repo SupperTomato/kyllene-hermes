@@ -107,6 +107,8 @@ expect val platformModule: Module
 
 val coreModule = module {
     includes(dev.hermeskotlin.core.phone.access.phoneAccessCoreModule)
+    // The proactive assistant: recaps, summaries, the brief, panels, mini-apps, ideas, goals (core/proactive).
+    includes(dev.hermeskotlin.core.proactive.proactiveCoreModule)
     // Reaching the gateway: Android 17's local network, certificates, proxies, Tailscale, waking it (reach/ReachModule.kt).
     includes(dev.hermeskotlin.core.reach.reachModule(named(OUTSIDE_CLIENT)))
     single { CoroutineScope(SupervisorJob() + Dispatchers.Default) }

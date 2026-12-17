@@ -81,6 +81,7 @@ class Notify3Gate(
                     .setName(str(R.string.notify3_channel_hooks)).build(),
             ),
         )
+        dev.hermeskotlin.android.proactive.ProactiveNotify.createChannel(context)
     }
 
     /**
@@ -90,6 +91,10 @@ class Notify3Gate(
     fun filter(tag: String?, id: Int, notification: Notification): Notification? {
         if (id == LIVE_UPDATE_ID) return if (settings.settings.value?.notifyHideContent == true) liveHidden(notification) else notification
         val kind = kindOf(id) ?: return notification
+        // A check-in's or the brief's run: its own category and channel (proactive/ProactiveAndroid.kt).
+        if (id == ChatNotifications.INBOX_ID) dev.hermeskotlin.android.proactive.ProactiveNotify.kindOf(notification)?.let { own ->
+            return apply(own, tag, dev.hermeskotlin.android.proactive.ProactiveNotify.onOwnChannel(context, notification))
+        }
         return apply(kind, tag, notification)
     }
 
@@ -277,7 +282,7 @@ class Notify3Gate(
         /** The kinds whose words hiding takes out. */
         private val CONTENTFUL = setOf(
             Notify3Kind.Reply, Notify3Kind.Request, Notify3Kind.Bot, Notify3Kind.Room, Notify3Kind.Automation,
-            Notify3Kind.Subagent, Notify3Kind.Kanban, Notify3Kind.Queued,
+            Notify3Kind.Subagent, Notify3Kind.Kanban, Notify3Kind.Queued, Notify3Kind.CheckIn,
         )
 
         /** What [ChatNotifications] posts under [id] is about; null for what the rules leave alone (ongoing, calls). */

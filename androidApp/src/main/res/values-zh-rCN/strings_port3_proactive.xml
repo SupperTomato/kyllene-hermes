@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_app_ask_allow">允许</string>
+    <string name="proactive_app_ask_deny">暂不</string>
+    <string name="proactive_app_ask_detail">它会向你的机器人提问并取回答案。每个问题都是一次付费的模型调用。此应用只询问一次。</string>
+    <string name="proactive_app_ask_title">允许 %1$s 向你的机器人提问吗？</string>
+    <string name="proactive_app_missing">这个小应用已不存在。</string>
+    <string name="proactive_channel_checkins">定时问候</string>
+    <string name="proactive_channel_checkins_detail">定时问候或每日简报有话要说</string>
+    <string name="proactive_widget_brief_description">每日简报：一眼看清今天</string>
+    <string name="proactive_widget_brief_empty">暂无简报：在 Hub › 今日 中设置</string>
+    <string name="proactive_widget_brief_label">每日简报</string>
+    <string name="proactive_widget_panel_description">你的代理发布的一个面板</string>
+    <string name="proactive_widget_panel_empty">在 Hub › 今日 › 面板 中固定一个面板</string>
+    <string name="proactive_widget_panel_label">Hermes 面板</string>
+    <string name="proactive_widget_panel_stale">已过期</string>
+</resources>

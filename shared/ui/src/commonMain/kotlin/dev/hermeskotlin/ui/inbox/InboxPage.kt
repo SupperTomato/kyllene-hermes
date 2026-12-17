@@ -794,7 +794,10 @@ internal fun RunView(
                 color = Theme[colors][textTertiary],
             )
         }
-        if (loading && run.text.isEmpty()) ListSkeleton() else MarkdownText(remember(run.text) { keepLineBreaks(run.text) })
+        // Task lines as checkboxes, ticked back into the note the report names (ui/proactive/ProactiveTaskReport.kt).
+        if (loading && run.text.isEmpty()) ListSkeleton() else dev.hermeskotlin.ui.proactive.ProactiveInboxReport(run) {
+            MarkdownText(remember(run.text) { keepLineBreaks(run.text) })
+        }
     }
 }
 

@@ -499,6 +499,43 @@
                 android:resource="@xml/cover_widget_samsung" />
         </receiver>
 
+        <!--
+            The proactive assistant (proactive/): the daily brief and a pinned Home panel as widgets (the panel one also
+            on the Flip's cover screen), and saved mini-apps run full screen in a locked-down WebView. Not exported:
+            only the app's own widgets and pinned shortcuts start them.
+        -->
+        <receiver
+            android:name=".proactive.ProactiveBriefWidget"
+            android:exported="false"
+            android:label="@string/proactive_widget_brief_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/proactive_brief_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".proactive.ProactivePanelWidget"
+            android:exported="false"
+            android:label="@string/proactive_widget_panel_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/proactive_panel_widget_info" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+        </receiver>
+        <activity
+            android:name=".proactive.MiniAppActivity"
+            android:exported="false"
+            android:documentLaunchMode="intoExisting"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
         <!-- The Quick Settings tile: Call Hermes from the notification shade (CallHermesTile). -->
         <service
             android:name=".widget.CallHermesTile"

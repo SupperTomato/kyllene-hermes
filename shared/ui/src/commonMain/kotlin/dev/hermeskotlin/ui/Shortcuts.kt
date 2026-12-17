@@ -190,6 +190,8 @@ enum class SidebarPage(val label: StringResource) {
     Insights(Res.string.app_page_insights),
     SubscriptionUsage(Res.string.chat_usage_subscription_cached),
     Magpie(Res.string.app_page_magpie),
+    /** The proactive assistant's page: the brief, check-ins, panels, mini-apps, activity, ideas, goals (ui/proactive). */
+    Today(Res.string.proactive_today_title),
 }
 
 /** The keys of the shortcuts listed in the palette and on the shortcuts page, as the platform writes them. */

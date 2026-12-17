@@ -657,6 +657,8 @@ data class AppSettings(
      */
     @PhoneOnly
     val tailscaleAutoConnect: Boolean = false,
+    /** The proactive assistant: recaps, the summary across bots, panels, the ideas feed (core/proactive). */
+    val proactive: dev.hermeskotlin.core.proactive.ProactiveSettings = dev.hermeskotlin.core.proactive.ProactiveSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

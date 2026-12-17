@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_app_ask_allow">Allow</string>
+    <string name="proactive_app_ask_deny">Not now</string>
+    <string name="proactive_app_ask_detail">It sends questions to your bot and gets the answers back. Each question is a paid model turn. You’re asked once for this app.</string>
+    <string name="proactive_app_ask_title">Let %1$s ask your bot?</string>
+    <string name="proactive_app_missing">This mini-app is gone.</string>
+    <string name="proactive_channel_checkins">Check-ins</string>
+    <string name="proactive_channel_checkins_detail">A check-in or the daily brief speaking up</string>
+    <string name="proactive_widget_brief_description">Your day at a glance, from the daily brief</string>
+    <string name="proactive_widget_brief_empty">No brief yet: set it up in Hub › Today</string>
+    <string name="proactive_widget_brief_label">Daily brief</string>
+    <string name="proactive_widget_panel_description">One Home panel your agents publish</string>
+    <string name="proactive_widget_panel_empty">Pin a panel in Hub › Today › Panels</string>
+    <string name="proactive_widget_panel_label">Hermes panel</string>
+    <string name="proactive_widget_panel_stale">Stale</string>
+</resources>

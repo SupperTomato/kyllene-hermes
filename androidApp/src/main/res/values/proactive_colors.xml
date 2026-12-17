@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Overdue rows on the brief widget. -->
+    <color name="proactive_widget_warning">#B45309</color>
+</resources>

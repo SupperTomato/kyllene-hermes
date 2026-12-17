@@ -54,6 +54,7 @@ actual val platformModule: Module = module {
     // No app link to send the browser back to: its tab says it's done.
     single<LoopbackReceiver> { LoopbackHttpReceiver(returnUri = null) }
     single { WallpaperStore(FileBlobFile(File(appDataDir, "wallpaper.jpg")), get()) }
+    single { dev.hermeskotlin.core.proactive.ProactiveFiles { name -> FileBlobFile(File(File(appDataDir, "mini-apps"), name)) } }
     single { dev.hermeskotlin.core.settings.AppMarkStore(FileBlobFile(File(appDataDir, "app-mark.png")), get()) }
     // Gateway dictations' recordings, kept until they're written down (Retry and Delete over the composer).
     single { dev.hermeskotlin.core.voice.DictationClips(dev.hermeskotlin.core.voice.DictationClipStore({ FileBlobFile(File(File(appDataDir, "dictation-clips"), "$it.wav")) }, get())) }
