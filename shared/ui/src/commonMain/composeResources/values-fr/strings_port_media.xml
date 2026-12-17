@@ -5,4 +5,15 @@
     <string name="portmedia_widget_needs_webview">Ce widget nécessite une version plus récente d’Android System WebView.</string>
     <string name="portmedia_widget_update_action">Mettre à jour WebView</string>
     <string name="portmedia_widget_update_unavailable">Cherchez une mise à jour de WebView dans votre boutique d’applis ou les paramètres système.</string>
+    <string name="portmedia_open_named">Ouvrir %1$s</string>
+    <string name="portmedia_open_failed">Aucune application de ce téléphone ne peut ouvrir %1$s</string>
+    <string name="portmedia_file_preview_subtitle">De cette conversation</string>
+    <string name="portmedia_saved_channel">Fichiers enregistrés</string>
+    <string name="portmedia_saved_channel_description">Alertes pour les fichiers et images enregistrés sur ce téléphone</string>
+    <string name="portmedia_saved_complete">Enregistré · Touchez pour ouvrir</string>
+    <string name="portmedia_saved_open">Ouvrir</string>
+    <string name="portmedia_saved_on_this_phone">Sur ce téléphone</string>
+    <string name="portmedia_saved_unreadable">Impossible de lire ce fichier enregistré. Il a peut-être été déplacé ou supprimé.</string>
+    <string name="portmedia_saved_too_large">Ce fichier enregistré est trop volumineux pour être ouvert ici. Essayez une autre application.</string>
+    <string name="portmedia_kind_html">HTML</string>
 </resources>

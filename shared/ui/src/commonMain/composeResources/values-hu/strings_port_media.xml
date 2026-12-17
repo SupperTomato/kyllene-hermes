@@ -5,4 +5,15 @@
     <string name="portmedia_widget_needs_webview">Ehhez a widgethez újabb Android System WebView kell.</string>
     <string name="portmedia_widget_update_action">WebView frissítése</string>
     <string name="portmedia_widget_update_unavailable">Keress WebView-frissítést az alkalmazásboltban vagy a rendszerbeállításokban.</string>
+    <string name="portmedia_open_named">%1$s megnyitása</string>
+    <string name="portmedia_open_failed">Ezen a telefonon egyetlen alkalmazás sem tudja megnyitni: %1$s</string>
+    <string name="portmedia_file_preview_subtitle">Ebből a csevegésből</string>
+    <string name="portmedia_saved_channel">Mentett fájlok</string>
+    <string name="portmedia_saved_channel_description">Értesítések a telefonra mentett fájlokról és képekről</string>
+    <string name="portmedia_saved_complete">Mentve · Koppintson a megnyitáshoz</string>
+    <string name="portmedia_saved_open">Megnyitás</string>
+    <string name="portmedia_saved_on_this_phone">Ezen a telefonon</string>
+    <string name="portmedia_saved_unreadable">A mentett fájl nem olvasható. Lehet, hogy áthelyezték vagy törölték.</string>
+    <string name="portmedia_saved_too_large">A mentett fájl túl nagy ahhoz, hogy itt megnyíljon. Próbálja másik alkalmazással.</string>
+    <string name="portmedia_kind_html">HTML</string>
 </resources>

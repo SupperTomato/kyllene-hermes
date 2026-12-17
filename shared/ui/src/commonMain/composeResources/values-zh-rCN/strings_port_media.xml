@@ -5,4 +5,15 @@
     <string name="portmedia_widget_needs_webview">此小组件需要更新版本的 Android System WebView。</string>
     <string name="portmedia_widget_update_action">更新 WebView</string>
     <string name="portmedia_widget_update_unavailable">请在应用商店或系统设置中查找 WebView 更新。</string>
+    <string name="portmedia_open_named">打开 %1$s</string>
+    <string name="portmedia_open_failed">此手机上没有可打开 %1$s 的应用</string>
+    <string name="portmedia_file_preview_subtitle">来自此聊天</string>
+    <string name="portmedia_saved_channel">已保存的文件</string>
+    <string name="portmedia_saved_channel_description">保存到此手机的文件和图片的通知</string>
+    <string name="portmedia_saved_complete">已保存 · 轻触打开</string>
+    <string name="portmedia_saved_open">打开</string>
+    <string name="portmedia_saved_on_this_phone">此手机上</string>
+    <string name="portmedia_saved_unreadable">无法读取这个已保存的文件，它可能已被移动或删除。</string>
+    <string name="portmedia_saved_too_large">这个已保存的文件太大，无法在此打开。请用其他应用试试。</string>
+    <string name="portmedia_kind_html">HTML</string>
 </resources>

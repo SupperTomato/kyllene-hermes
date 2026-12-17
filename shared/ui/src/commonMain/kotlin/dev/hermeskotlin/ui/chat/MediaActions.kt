@@ -14,8 +14,17 @@ interface MediaActions {
      */
     suspend fun saveOutcome(bytes: ByteArray, name: String): SaveOutcome? = SaveOutcome(save(bytes, name), saved = true)
 
+    /** Whether [name] was saved here before and is still on the device, so the chat can leave Save off the card. */
+    suspend fun onPhone(name: String): Boolean = false
+
     /** Opens the system share sheet for the file. */
     fun share(bytes: ByteArray, name: String)
+
+    /**
+     * Hands a delivered file to another app; null when it went, or the words for why nothing could open it. On
+     * the desktop, whose [share] already opens the file, this is [shareFailure].
+     */
+    suspend fun open(bytes: ByteArray, name: String): String? = shareFailure(bytes, name)
 
     /** Hands off a file and returns a localized failure, if the platform can report one. */
     suspend fun shareFailure(bytes: ByteArray, name: String): String? {
@@ -51,7 +60,29 @@ internal fun mimeTypeOf(name: String): String = when (name.substringAfterLast('.
     "zip" -> "application/zip"
     "mp3" -> "audio/mpeg"
     "mp4" -> "video/mp4"
+    // The package installer's own type: without it an .apk goes out as octet-stream, and the chooser
+    // offers every app that takes bytes instead of the thing that installs them.
+    "apk" -> "application/vnd.android.package-archive"
     "xlsx" -> "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     "docx" -> "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    "pptx" -> "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    "doc" -> "application/msword"
+    "xls" -> "application/vnd.ms-excel"
+    "ppt" -> "application/vnd.ms-powerpoint"
+    "odt" -> "application/vnd.oasis.opendocument.text"
+    "ods" -> "application/vnd.oasis.opendocument.spreadsheet"
+    "odp" -> "application/vnd.oasis.opendocument.presentation"
+    "rtf" -> "application/rtf"
+    "epub" -> "application/epub+zip"
+    "m4a" -> "audio/mp4"
+    "aac" -> "audio/aac"
+    "ogg", "oga" -> "audio/ogg"
+    "opus" -> "audio/opus"
+    "wav" -> "audio/wav"
+    "flac" -> "audio/flac"
+    "webm" -> "video/webm"
+    "mov" -> "video/quicktime"
+    "m4v" -> "video/x-m4v"
+    "mkv" -> "video/x-matroska"
     else -> "application/octet-stream"
 }

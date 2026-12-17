@@ -5,4 +5,15 @@
     <string name="portmedia_widget_needs_webview">Dieses Widget braucht ein neueres Android System WebView.</string>
     <string name="portmedia_widget_update_action">WebView aktualisieren</string>
     <string name="portmedia_widget_update_unavailable">Suche im App-Store oder in den Systemeinstellungen nach einem WebView-Update.</string>
+    <string name="portmedia_open_named">%1$s öffnen</string>
+    <string name="portmedia_open_failed">Keine App auf diesem Telefon kann %1$s öffnen</string>
+    <string name="portmedia_file_preview_subtitle">Aus diesem Chat</string>
+    <string name="portmedia_saved_channel">Gespeicherte Dateien</string>
+    <string name="portmedia_saved_channel_description">Hinweise für Dateien und Bilder, die auf diesem Telefon gespeichert wurden</string>
+    <string name="portmedia_saved_complete">Gespeichert · Zum Öffnen tippen</string>
+    <string name="portmedia_saved_open">Öffnen</string>
+    <string name="portmedia_saved_on_this_phone">Auf diesem Telefon</string>
+    <string name="portmedia_saved_unreadable">Diese gespeicherte Datei konnte nicht gelesen werden. Sie wurde vielleicht verschoben oder gelöscht.</string>
+    <string name="portmedia_saved_too_large">Diese gespeicherte Datei ist zu groß, um sie hier zu öffnen. Versuche eine andere App.</string>
+    <string name="portmedia_kind_html">HTML</string>
 </resources>

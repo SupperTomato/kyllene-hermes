@@ -76,6 +76,8 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.composables.icons.lucide.Download
+import dev.hermeskotlin.core.media.GatewayFileKind
+import com.composables.icons.lucide.ExternalLink
 import com.composables.icons.lucide.File
 import com.composables.icons.lucide.Image
 import com.composables.icons.lucide.ImageOff
@@ -381,9 +383,14 @@ internal fun ReplyFile(
     val notify = LocalNotice.current
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
+    var preview by remember(item) { mutableStateOf<ChatPreview?>(null) }
+    // Asked when the chat opens, not remembered, so a copy deleted from Files gets Save back.
+    var onPhone by remember(item) { mutableStateOf(false) }
+    LaunchedEffect(item) { onPhone = actions.onPhone(item.name) }
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
     val imageActions = insidePreview && item.isImage
     val enabled = !imageActions || imageBytes != null
+    val openNamed = stringResource(Res.string.portmedia_open_named, item.name)
 
     fun withBytes(action: suspend (ByteArray, String) -> Unit) {
         if (busy || !enabled) return
@@ -421,7 +428,11 @@ internal fun ReplyFile(
         .background(Theme[colors][surface])
     val verticalPadding = if (insidePreview) 0.dp else 6.dp
     Row(
-        container.padding(start = 14.dp, end = 4.dp, top = verticalPadding, bottom = verticalPadding),
+        container
+            .clickable(enabled = enabled && !busy, onClickLabel = openNamed) {
+                withBytes { bytes, name -> preview = ChatPreview(name, bytes) }
+            }
+            .padding(start = 14.dp, end = 4.dp, top = verticalPadding, bottom = verticalPadding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(if (insidePreview) 0.dp else 10.dp),
     ) {
@@ -440,16 +451,26 @@ internal fun ReplyFile(
             val slot = if (insidePreview) Modifier.size(MinTouchTarget * 2, MinTouchTarget) else Modifier.size(40.dp)
             Box(slot, contentAlignment = Alignment.Center) { Spinner(Modifier.size(18.dp)) }
         } else {
-            IconButton(
-                Lucide.Download, contentDescription = stringResource(Res.string.chat_save_named, item.name), enabled = enabled,
-                onClick = { withBytes { bytes, name -> notify(actions.save(bytes, name)) } },
-            )
+            // An office document has no preview here: Open hands it straight to the phone's own viewer.
+            if (!insidePreview && GatewayFileKind.opensInOtherApp(item.name)) {
+                IconButton(
+                    Lucide.ExternalLink, contentDescription = openNamed, enabled = enabled,
+                    onClick = { withBytes { bytes, name -> actions.open(bytes, name)?.let(notify) } },
+                )
+            }
+            if (!onPhone) {
+                IconButton(
+                    Lucide.Download, contentDescription = stringResource(Res.string.chat_save_named, item.name), enabled = enabled,
+                    onClick = { withBytes { bytes, name -> notify(actions.save(bytes, name)); onPhone = actions.onPhone(name) } },
+                )
+            }
             IconButton(
                 shareIcon, contentDescription = shareNamed(item.name), enabled = enabled,
                 onClick = { withBytes { bytes, name -> actions.shareFailure(bytes, name)?.let(notify) } },
             )
         }
     }
+    preview?.let { ChatFilePreview(it, onDismiss = { preview = null }) }
 }
 
 /** Shows a short message over the chat (a save result, a failed download). */
