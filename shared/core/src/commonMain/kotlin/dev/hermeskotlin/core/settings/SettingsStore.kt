@@ -676,6 +676,8 @@ data class AppSettings(
     val phoneTools3: PhoneTools3Settings = PhoneTools3Settings(),
     /** The proactive assistant: recaps, the summary across bots, panels, the ideas feed (core/proactive). */
     val proactive: dev.hermeskotlin.core.proactive.ProactiveSettings = dev.hermeskotlin.core.proactive.ProactiveSettings(),
+    /** Pasted links as `@url:`, long pastes as `paste.txt`, video frames as pictures (FilesAttachmentsSettings.kt). */
+    val filesAttachments: FilesAttachmentsSettings = FilesAttachmentsSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -856,6 +856,8 @@ internal fun SettingsView(
                     TranscriptPortSettingsRows(settings, onUpdate)
                     Transcript2SettingsRows(settings, onUpdate)
                     Chats3SettingsRows(settings, onUpdate)
+                    // Pasted links, long pastes, video frames (files/FilesSettingsRows.kt).
+                    dev.hermeskotlin.ui.files.FilesAttachmentsSettingsRows(settings, onUpdate)
                     Divider()
                     SwitchRow(
                         title = stringResource(Res.string.settings_show_usage),

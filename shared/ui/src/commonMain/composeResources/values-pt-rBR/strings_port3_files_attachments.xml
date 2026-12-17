@@ -41,4 +41,9 @@
     <string name="files3_rename_unsupported">Este gateway não consegue renomear arquivos aqui.</string>
     <string name="files3_expired">Entre de novo para alterar arquivos.</string>
     <string name="files3_failed">Não foi possível: %1$s</string>
+    <string name="files3_url_detail">Anexar como página: o Hermes a lê ao enviar.</string>
+    <string name="files3_url_attach">Anexar como página</string>
+    <string name="files3_url_keep">Manter como link</string>
+    <string name="files3_settings_url">Oferecer links colados como páginas</string>
+    <string name="files3_settings_url_detail">Um link colado ou compartilhado sozinho pode ir como @url:, para o Hermes ler a página em vez de só ver o link.</string>
 </resources>

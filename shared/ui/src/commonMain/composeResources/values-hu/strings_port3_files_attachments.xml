@@ -41,4 +41,9 @@
     <string name="files3_rename_unsupported">Ez az átjáró itt nem tud fájlokat átnevezni.</string>
     <string name="files3_expired">A fájlok módosításához jelentkezz be újra.</string>
     <string name="files3_failed">Nem sikerült: %1$s</string>
+    <string name="files3_url_detail">Csatolás oldalként: a Hermes küldéskor elolvassa.</string>
+    <string name="files3_url_attach">Csatolás oldalként</string>
+    <string name="files3_url_keep">Marad hivatkozás</string>
+    <string name="files3_settings_url">Beillesztett hivatkozás felajánlása oldalként</string>
+    <string name="files3_settings_url_detail">Az önmagában beillesztett vagy megosztott hivatkozás mehet @url: formában, így a Hermes elolvassa az oldalt, nem csak a hivatkozást látja.</string>
 </resources>

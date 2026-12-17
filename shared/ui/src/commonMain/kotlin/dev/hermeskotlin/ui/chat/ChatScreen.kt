@@ -5025,6 +5025,8 @@ private fun Composer(
                     Dictation3MemoPanel(actions)
                     Dictation3OneWayChip(actions)
                     TidyChip(actions.tidy, actions.composer, onTidy = actions::tidyDictation)
+                    // A pasted link offered as @url:, a long paste as paste.txt (files/FilesComposerPaste.kt).
+                    dev.hermeskotlin.ui.files.FilesComposerPaste(actions)
                     ComposerTextInput(
                         state = actions.composer,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 12.dp).focusRequester(focus)

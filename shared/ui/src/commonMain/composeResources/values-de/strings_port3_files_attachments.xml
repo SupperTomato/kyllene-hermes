@@ -41,4 +41,9 @@
     <string name="files3_rename_unsupported">Dieses Gateway kann hier keine Dateien umbenennen.</string>
     <string name="files3_expired">Melde dich erneut an, um Dateien zu ändern.</string>
     <string name="files3_failed">Das hat nicht geklappt: %1$s</string>
+    <string name="files3_url_detail">Als Seite anhängen: Hermes liest sie beim Senden.</string>
+    <string name="files3_url_attach">Als Seite anhängen</string>
+    <string name="files3_url_keep">Als Link lassen</string>
+    <string name="files3_settings_url">Eingefügte Links als Seiten anbieten</string>
+    <string name="files3_settings_url_detail">Ein allein eingefügter oder geteilter Link kann als @url: gehen, damit Hermes die Seite liest statt nur den Link zu sehen.</string>
 </resources>

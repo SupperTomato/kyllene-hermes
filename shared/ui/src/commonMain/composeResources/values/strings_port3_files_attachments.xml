@@ -41,4 +41,9 @@
     <string name="files3_rename_unsupported">This gateway can’t rename files here.</string>
     <string name="files3_expired">Sign in again to change files.</string>
     <string name="files3_failed">Couldn’t do that: %1$s</string>
+    <string name="files3_url_detail">Attach as a page: Hermes reads it when you send.</string>
+    <string name="files3_url_attach">Attach as page</string>
+    <string name="files3_url_keep">Keep as link</string>
+    <string name="files3_settings_url">Offer pasted links as pages</string>
+    <string name="files3_settings_url_detail">A link pasted or shared on its own can go as @url:, so Hermes reads the page instead of just seeing the link.</string>
 </resources>

@@ -41,4 +41,9 @@
     <string name="files3_rename_unsupported">Cette passerelle ne peut pas renommer de fichiers ici.</string>
     <string name="files3_expired">Reconnectez-vous pour modifier des fichiers.</string>
     <string name="files3_failed">Impossible : %1$s</string>
+    <string name="files3_url_detail">Joindre comme page : Hermes la lit à l’envoi.</string>
+    <string name="files3_url_attach">Joindre comme page</string>
+    <string name="files3_url_keep">Garder le lien</string>
+    <string name="files3_settings_url">Proposer les liens collés comme pages</string>
+    <string name="files3_settings_url_detail">Un lien collé ou partagé seul peut partir en @url:, pour que Hermes lise la page au lieu de ne voir que le lien.</string>
 </resources>
