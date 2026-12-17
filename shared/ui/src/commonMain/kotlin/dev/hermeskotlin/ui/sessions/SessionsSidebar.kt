@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.sessions
 
+import dev.hermeskotlin.ui.chat.ProjectFilesPage
 import com.composables.icons.lucide.Bird
 import dev.hermeskotlin.ui.magpie.MagpiePage
 import dev.hermeskotlin.designsystem.components.Tooltip
@@ -464,6 +465,8 @@ fun SessionsSidebar(
     }
     var pluginsOpen by remember { mutableStateOf(false) }
     var insightsOpen by remember { mutableStateOf(false) }
+    /** The project whose folder's files are showing, if any. */
+    var filesProject by remember { mutableStateOf<Project?>(null) }
     var magpieOpen by remember { mutableStateOf(false) }
     val pageInMain = mainPage?.enabled == true
     // Restore only quota when it was on screen; leave the drawer and other Hub pages at their usual defaults.
@@ -540,6 +543,7 @@ fun SessionsSidebar(
         configOpen = false
         pluginsOpen = false
         insightsOpen = false
+        filesProject = null
         magpieOpen = false
         subscriptionUsageOpen = false
     }
@@ -551,7 +555,7 @@ fun SessionsSidebar(
         inboxOpenKey = link.key
         onInboxLinkTaken(link)
     }
-    val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || magpieOpen || subscriptionUsageOpen
+    val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || magpieOpen || subscriptionUsageOpen || filesProject != null
 
     val showHubTab = navPages.isNotEmpty()
     LaunchedEffect(showHubTab) { if (!showHubTab) hubOpen = false }
@@ -785,6 +789,7 @@ fun SessionsSidebar(
     }
 
     val pageKey = when {
+        filesProject != null -> "files:${filesProject?.id}"
         inboxOpen -> "inbox"
         scheduledOpen -> "scheduled"
         routinesOf != null -> "routines:${routinesOf?.name}"
@@ -824,7 +829,9 @@ fun SessionsSidebar(
     val pageVisible = visible || pageInMain
     val pageView: @Composable () -> Unit = {
         val bot = routinesOf
+        val files = filesProject
         when {
+            files != null -> ProjectFilesPage(gateway.gatewayUrl, profile, files.label, files.path.orEmpty(), onBack = { filesProject = null })
             inboxOpen -> InboxPage(
                 gateway = gateway,
                 visible = pageVisible,
@@ -1359,6 +1366,8 @@ fun SessionsSidebar(
         onRename = { renameProject = it },
         onDelete = { deleteProject = it },
         onSave = { newProject = ProjectDraft(name = it.label, folder = it.path.orEmpty()) },
+        onOpenFiles = { filesProject = it },
+        canSave = state.canMakeProjects,
     )
     RenameProjectDialog(renameProject, onDismiss = { renameProject = null }, onRename = viewModel::renameProject)
     DeleteProjectDialog(deleteProject, onDismiss = { deleteProject = null }, onDelete = viewModel::deleteProject)
@@ -3560,8 +3569,9 @@ internal fun ProjectActions(selected: Project?, onNew: (() -> Unit)?, onOptions:
     if (onNew != null && showNew) IconButton(Lucide.FolderPlus, contentDescription = stringResource(Res.string.sessions_new_project), onClick = onNew)
 }
 
-/** Whether a project has options to show: one the user made, or a folder that can be saved as one when [canMake]. */
-private fun Project.hasOptions(canMake: Boolean): Boolean = !isNoProject && (isUserMade || (path != null && canMake))
+/** Whether a project has options to show: one the user made, or one with a folder (its Files; saved as a project when [canMake]). */
+@Suppress("UNUSED_PARAMETER")
+private fun Project.hasOptions(canMake: Boolean): Boolean = !isNoProject && (isUserMade || path != null)
 
 /**
  * Tallest the projects menu gets before it scrolls, so many projects are a menu, not a wall: the 4dp top padding

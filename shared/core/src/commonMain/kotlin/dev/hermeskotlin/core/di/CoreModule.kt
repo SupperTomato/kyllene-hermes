@@ -152,6 +152,7 @@ val coreModule = module {
     single { PetApi(get()) }
     single { BotsApi(get()) }
     single { ProjectsApi(get()) }
+    single { dev.hermeskotlin.core.files.GatewayFolders(get(), get<ProjectsApi>()) }
     single { ThreadsApi(get()) }
     single { VaultApi(get()) }
     single {
