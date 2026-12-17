@@ -28,6 +28,8 @@ internal class ReplyCardsHost(
     val sessionId: String?,
     /** The chat's messages, newest last (the task flow reads them). */
     val messages: List<ChatMessage>,
+    /** The folder the agent works in on the gateway (`session.info` cwd), for the pull-request card. */
+    val workingFolder: String? = null,
 )
 
 internal val LocalReplyCardsHost = compositionLocalOf<ReplyCardsHost?> { null }
@@ -36,7 +38,7 @@ internal val LocalReplyCardsHost = compositionLocalOf<ReplyCardsHost?> { null }
 @Composable
 internal fun rememberReplyCardsHost(actions: ChatActions, state: ChatState, connected: Boolean): ReplyCardsHost {
     val questionOpen = state.inputRequests.isNotEmpty()
-    return remember(actions, connected, questionOpen, state.running, state.storedSessionId, state.messages) {
+    return remember(actions, connected, questionOpen, state.running, state.storedSessionId, state.messages, state.workingFolder) {
         ReplyCardsHost(
             send = if (connected) { text -> actions.sendPrompt(text) } else null,
             compose = { text -> actions.composer.setTextAndPlaceCursorAtEnd(text) },
@@ -44,6 +46,7 @@ internal fun rememberReplyCardsHost(actions: ChatActions, state: ChatState, conn
             running = state.running,
             sessionId = state.storedSessionId,
             messages = state.messages,
+            workingFolder = state.workingFolder,
         )
     }
 }

@@ -259,4 +259,6 @@ val coreModule = module {
     }
     // Backups go to the gateway beside the chat's uploads, whose folder lookup they share.
     single { GatewayBackups(get(), get<SessionsApi>().uploads, get(), get(), get(), get()) }
+    // A coding chat's pull request for reply-cards' card (core/replycards/PullRequestCards.kt).
+    single { dev.hermeskotlin.core.replycards.ReplyCardsPrApi(get()) }
 }

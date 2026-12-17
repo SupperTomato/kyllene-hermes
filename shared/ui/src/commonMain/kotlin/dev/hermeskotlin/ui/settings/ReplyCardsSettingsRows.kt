@@ -8,6 +8,7 @@ import com.composables.icons.lucide.GitPullRequest
 import com.composables.icons.lucide.ListChecks
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Play
+import com.composables.icons.lucide.Workflow
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.settings.ReplyCardsSettings
 import dev.hermeskotlin.ui.resources.*
@@ -15,7 +16,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Settings › Chat, cards and widgets in replies (round 3, reply-cards): reply choices, drawn diagrams and charts, video
- * cards, files changed, the folded memory context and the pull-request card. Each row starts with its divider.
+ * cards, files changed, the folded memory context, the pull-request card and the task flow. Each row starts with its divider.
  */
 @Composable
 internal fun ReplyCardsSettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
@@ -68,5 +69,13 @@ internal fun ReplyCardsSettingsRows(settings: AppSettings, onUpdate: ((AppSettin
         checked = r.pullRequestCard,
         onCheckedChange = { on -> set { it.copy(pullRequestCard = on) } },
         icon = Lucide.GitPullRequest,
+    )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.rcards_settings_flow),
+        detail = stringResource(Res.string.rcards_settings_flow_detail),
+        checked = r.taskFlow,
+        onCheckedChange = { on -> set { it.copy(taskFlow = on) } },
+        icon = Lucide.Workflow,
     )
 }
