@@ -225,6 +225,12 @@ class ChatSession(
      */
     private val unclaimed = ArrayDeque<Pair<String, InputRequest>>()
 
+    /**
+     * Ids of the server requests this device received itself; a batch clarify that isn't one (it came back in a resume's
+     * `open_requests`) is answered with `clarify.lock` (ClarifyLock.kt). The newest few are enough.
+     */
+    private val receivedRequests = ArrayDeque<String>()
+
     /** The stored rows loaded so far, oldest first: the newest page and any older ones scrolled back to. */
     private var rows: List<SessionMessage> = emptyList()
 
@@ -3300,6 +3306,17 @@ class ChatSession(
                 InputRequest.pendingControlRefusal(request, result)?.let { throw IllegalArgumentException(it) }
                 val runtimeId = liveRuntimeId(client) ?: ensureAttached(client)
                 client.request(method, InputRequest.pendingControlParams(request, runtimeId, result))
+            } else if (locksClarify(request, result) && request.id !in receivedRequests) {
+                // Asked while another client held the chat: locked a question at a time, as Desktop answers a batch.
+                when (val locked = lockClarifyAnswers(client, request as InputRequest.Clarify, result["answers"] as JsonObject)) {
+                    ClarifyLockOutcome.Unsupported -> client.respond(request.id, result)
+                    is ClarifyLockOutcome.Remaining -> {
+                        val left = locked.questionIds.size
+                        _state.update { it.copy(error = if (left == 1) "1 question still needs an answer." else "$left questions still need an answer.") }
+                        return false
+                    }
+                    ClarifyLockOutcome.Done, ClarifyLockOutcome.Expired -> Unit
+                }
             } else {
                 client.respond(request.id, result)
             }
@@ -3916,6 +3933,8 @@ class ChatSession(
                 return@collect
             }
             val parsed = InputRequest.parse(request.id, request.method, request.params) ?: return@collect
+            receivedRequests.addLast(request.id)
+            if (receivedRequests.size > MAX_RECEIVED_REQUESTS) receivedRequests.removeFirst()
             if (sessionId == _state.value.runtimeSessionId) {
                 _state.update { it.copy(inputRequests = it.inputRequests.plusNew(listOf(parsed))) }
             } else {
@@ -4925,6 +4944,9 @@ class ChatSession(
         const val STOP_SETTLE_TIMEOUT_MS = 10_000L
 
         const val MAX_UNCLAIMED = 8
+
+        /** How many received server-request ids are remembered (ClarifyLock.kt). */
+        const val MAX_RECEIVED_REQUESTS = 64
         const val MAX_HELD_REACTIONS = 8
 
         /** Bounds [loadAllHistory]: 50 pages of the dashboard's most is 25,000 rows. */
