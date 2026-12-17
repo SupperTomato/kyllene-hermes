@@ -547,6 +547,19 @@ data class AppSettings(
     val liveNotesContext: String = "",
     /** Live notes: seconds between insight cards. */
     val liveNotesCardSeconds: Int = 15,
+    // Ways in for automations (AutomationEntrySettings.kt), each off until turned on: each lets something outside start Herald.
+    /** Android: a headset's or car's voice-command button (a long press) starts a voice chat. */
+    @PhoneOnly
+    val automationHeadsetButton: Boolean = false,
+    /** Android: "Ask Hermes" in other apps' text-selection menu, which sends a prompt about the selection in a new chat. */
+    @PhoneOnly
+    val automationSelectionMenu: Boolean = false,
+    /** Android: other apps (Tasker, Bixby Routines, adb) may open the ask bar, filled in and listening; sending takes a tap. */
+    @PhoneOnly
+    val automationAskBar: Boolean = false,
+    /** Android: Tasker's action, for apps approved when it's set up, sends prompts in the background and gets the replies. */
+    @PhoneOnly
+    val automationTasker: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_automation_selection_label">Kérdezd Hermest</string>
+    <string name="port2_automation_ask_bar_label">Kérdezd Hermest</string>
+    <string name="port2_automation_voice_command_label">Hanghívás Hermesszel</string>
+    <string name="port2_automation_tasker_label">Hermes-kérés</string>
+    <string name="port2_automation_channel">Automatizálások</string>
+    <string name="port2_automation_running">Válasz egy automatizálásnak</string>
+</resources>

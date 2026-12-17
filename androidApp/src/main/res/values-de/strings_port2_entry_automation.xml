@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_automation_selection_label">Hermes fragen</string>
+    <string name="port2_automation_ask_bar_label">Hermes fragen</string>
+    <string name="port2_automation_voice_command_label">Hermes-Sprachchat</string>
+    <string name="port2_automation_tasker_label">Hermes-Prompt</string>
+    <string name="port2_automation_channel">Automationen</string>
+    <string name="port2_automation_running">Antwortet einer Automation</string>
+</resources>

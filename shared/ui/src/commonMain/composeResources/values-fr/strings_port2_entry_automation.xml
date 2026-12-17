@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_automation_link_send_title">Envoyer ceci à Hermes ?</string>
+    <string name="port2_automation_link_send_detail">Un lien a ouvert une nouvelle discussion avec ce message. Il n’est envoyé que si vous touchez Envoyer.</string>
+    <string name="port2_automation_link_send_detail_profile">Un lien a ouvert une nouvelle discussion en tant que %1$s avec ce message. Il n’est envoyé que si vous touchez Envoyer.</string>
+    <string name="port2_automation_link_edit">Modifier</string>
+    <string name="port2_automation_link_send">Envoyer</string>
+    <string name="port2_automation_headset">Bouton vocal du casque</string>
+    <string name="port2_automation_headset_detail">Un appui long sur le bouton vocal des écouteurs ou de la voiture lance une discussion vocale. Choisissez Herald quand Android demande quelle app y répond.</string>
+    <string name="port2_automation_selection">Demander à Hermes dans le menu de sélection</string>
+    <string name="port2_automation_selection_detail">Sélectionnez du texte dans n’importe quelle app pour l’expliquer, le résumer, le traduire ou le reformuler dans une nouvelle discussion.</string>
+    <string name="port2_automation_ask_bar">Barre de question pour les autres apps</string>
+    <string name="port2_automation_ask_bar_detail">Tasker, Bixby Routines ou adb peuvent ouvrir la barre de question par-dessus n’importe quelle app avec l’intent dev.hermeskotlin.action.ASK (extras : mode text ou voice, et text). Elle peut remplir la question et écouter ; l’envoi demande toujours votre appui.</string>
+    <string name="port2_automation_tasker">Tasker et apps d’automatisation</string>
+    <string name="port2_automation_tasker_detail">Ajoute à Tasker une action « Prompt Hermes » qui envoie un prompt en arrière-plan et renvoie la réponse. Seules les apps que vous autorisez lors de sa configuration peuvent l’utiliser ; désactiver ceci les oublie.</string>
+    <string name="port2_automation_sel_title">Demander à Hermes</string>
+    <string name="port2_automation_sel_explain">Expliquer</string>
+    <string name="port2_automation_sel_summarise">Résumer</string>
+    <string name="port2_automation_sel_translate">Traduire</string>
+    <string name="port2_automation_sel_reply">Écrire une réponse</string>
+    <string name="port2_automation_sel_grammar">Corriger la grammaire</string>
+    <string name="port2_automation_sel_rewrite">Reformuler</string>
+    <string name="port2_automation_sel_ask">Poser une question…</string>
+    <string name="port2_automation_sel_prompt_explain">Explique ceci :\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_summarise">Résume ceci :\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_translate">Traduis ceci dans ma langue (%2$s) :\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_reply">Écris une réponse à ce message :\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_grammar">Corrige l’orthographe et la grammaire de ce texte. Réponds uniquement avec le texte corrigé :\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_rewrite">Reformule ceci pour que ce soit plus agréable à lire. Réponds uniquement avec le nouveau texte :\n\n%1$s</string>
+    <string name="port2_automation_tasker_title">Prompt Hermes</string>
+    <string name="port2_automation_tasker_no_host">Ouvrez ceci depuis Tasker ou une autre app d’automatisation, pour que Herald sache à quelle app il est destiné.</string>
+    <string name="port2_automation_tasker_approve">Enregistrer permet à %1$s d’envoyer des prompts à Hermes en arrière-plan et de lire les réponses. Seules les apps que vous autorisez ici le peuvent.</string>
+    <string name="port2_automation_tasker_approved">%1$s peut envoyer des prompts à Hermes.</string>
+    <string name="port2_automation_tasker_prompt">Prompt</string>
+    <string name="port2_automation_tasker_prompt_hint">Que doit faire Hermes ? Les variables Tasker fonctionnent ici.</string>
+    <string name="port2_automation_tasker_profile">Profil</string>
+    <string name="port2_automation_tasker_profile_hint">Facultatif. Vide : le profil sur lequel est Herald.</string>
+    <string name="port2_automation_tasker_chat">Discussion à poursuivre</string>
+    <string name="port2_automation_tasker_chat_hint">Facultatif : un ID de discussion, comme celui renvoyé par une exécution précédente. Vide : une nouvelle discussion à chaque fois.</string>
+    <string name="port2_automation_tasker_timeout">Attendre la réponse (secondes)</string>
+    <string name="port2_automation_tasker_speak">Lire la réponse à voix haute</string>
+    <string name="port2_automation_tasker_speak_detail">Avec la voix du gateway, comme le fait Lecture à voix haute.</string>
+    <string name="port2_automation_tasker_variables">La réponse revient dans la variable hermes_result, avec hermes_exit_code (0 répondu, 1 échec, 2 pas de réponse à temps) et hermes_chat_id.</string>
+    <string name="port2_automation_tasker_save">Enregistrer</string>
+    <string name="port2_automation_tasker_allow_save">Autoriser et enregistrer</string>
+</resources>

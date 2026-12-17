@@ -27,6 +27,11 @@ data class ChatLink(
      * the chat list would, not in the profile on screen. Null: the profile on screen.
      */
     val profile: String? = null,
+    /**
+     * A `hermes://new-chat` link that asks to send its [draft] text (`send=1`): the app shows the text and sends it
+     * only on the user's Send. For a new chat, [profile] is the profile it starts in and [title] its name.
+     */
+    val confirmSend: Boolean = false,
 )
 
 /**
@@ -115,6 +120,22 @@ class ChatLinks {
         AppLink.VoiceChat -> newChat(ComposeDraft(start = DraftStart.VoiceChat))
         is AppLink.Session -> open(link.id, title = null)
         is AppLink.Bot -> openBot(link.profile, label = null)
+        is AppLink.NewChatWith -> newChatFromLink(link)
+    }
+
+    /**
+     * A `hermes://new-chat?text=…` link: a new chat on the profile it names, with its text in the composer and the
+     * keyboard up, named after it once made. One that asks to send waits for the user's Send first ([ChatLink.confirmSend]).
+     */
+    fun newChatFromLink(link: AppLink.NewChatWith) {
+        val text = link.text.takeIf { it.isNotBlank() }
+        _pending.value = ChatLink(
+            storedSessionId = null,
+            title = link.title,
+            draft = ComposeDraft(text = text, start = if (text != null) DraftStart.Typing else null),
+            profile = link.profile,
+            confirmSend = NewChatLinks.asksToSend(link),
+        )
     }
 
     /** Clears [link] once opened, unless a newer one came in meanwhile. */

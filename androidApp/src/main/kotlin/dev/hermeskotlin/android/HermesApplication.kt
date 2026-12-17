@@ -105,6 +105,8 @@ class HermesApplication : Application() {
         PhoneWake(this, koin.get(), koin.get(), koin.get(), koin.get()).start()
         // Read background results aloud: off unless turned on in Settings › Voice.
         startLaterRepliesAloud(koin, koin.get())
+        // The ways in for automations (headset button, selection menu, ask bar, Tasker): off unless turned on in Settings › Phone.
+        dev.hermeskotlin.android.automation.AutomationEntryPoints(this, koin.get(), koin.get()).start()
         followLanguageSetting(koin.get(), koin.get())
         followAssistantLaunchSetting(koin.get(), koin.get())
         // Scheduled-job results from local alarms: off unless turned on in Settings › Notifications.

@@ -163,6 +163,13 @@
             <action android:name="org.unifiedpush.android.distributor.REGISTER" />
         </intent>
     </queries>
+    <!-- The Tasker action checks the signing certificate of the automation app it approved (TaskerHosts). -->
+    <queries>
+        <package android:name="net.dinglisch.android.taskerm" />
+        <package android:name="com.twofortyfouram.locale" />
+        <package android:name="com.arlosoft.macrodroid" />
+        <package android:name="com.llamalab.automate" />
+    </queries>
 
     <!--
         Self-hosted gateways are commonly plain HTTP on a LAN or Tailnet, so cleartext is allowed;
@@ -642,5 +649,92 @@
                 <action android:name="org.unifiedpush.android.connector.REGISTRATION_FAILED" />
             </intent-filter>
         </receiver>
+
+        <!--
+            Ways in for automations (automation/), each disabled until its switch in Settings › Phone turns it on
+            (AutomationEntryPoints), and checking it again when started.
+        -->
+        <!-- A headset's or car's voice-command button: a voice chat, as hermes://voice-chat. Invisible. -->
+        <activity
+            android:name=".automation.VoiceCommandActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/port2_automation_voice_command_label"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- The ask bar other apps may open over the current app: fills in and listens, never sends (AskBarActivity). -->
+        <activity
+            android:name=".automation.AskBarActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/port2_automation_ask_bar_label"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="dev.hermeskotlin.action.ASK" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- "Ask Hermes" in every app's text-selection menu: a picker over that app, then a new chat. -->
+        <activity
+            android:name=".automation.SelectionAskActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/port2_automation_selection_label"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <!--
+            Tasker's (Locale plugin) action: a prompt sent in the background, its reply given back. The settings screen
+            approves the host that opened it; the receiver drops every fire without an approved host's token.
+        -->
+        <activity
+            android:name=".automation.tasker.TaskerConfigActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/port2_automation_tasker_label"
+            android:theme="@style/Theme.HermesKotlin"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".automation.tasker.TaskerFireReceiver"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/port2_automation_tasker_label"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.FIRE_SETTING" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".automation.tasker.AutomationPromptService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the connection to the user's self-hosted agent gateway open while it answers a prompt an automation app the user approved (a Tasker action) sent, and hands the reply back to that app." />
+        </service>
     </application>
 </manifest>
