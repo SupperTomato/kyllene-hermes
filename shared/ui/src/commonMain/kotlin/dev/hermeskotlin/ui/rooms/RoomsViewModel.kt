@@ -120,6 +120,8 @@ data class OpenRoom(
     val status: List<RoomMemberStatus>? = null,
     /** `/model` named this member: the screen opens its bot's model picker, then says so with [RoomActions.modelPickerShown]. */
     val pickModelFor: RoomMember? = null,
+    /** Bot rounds, settings, Continue and the room controls the gateway has (RoomsBotsRoom.kt). */
+    val extras: RoomExtras = RoomExtras(),
 )
 
 /** One member's row in `/status`: where it stands, how its last turn went, and what its turns have used. */
@@ -161,6 +163,12 @@ class RoomsViewModel(
 
     /** The room open on screen, or null when the chat shows. */
     val opened: StateFlow<OpenRoom?> = _opened.asStateFlow()
+
+    /** Bot-to-bot follow-up rounds and the room controls beside the core ones (rooms-bots). */
+    private val roomsBotsRoom = RoomsBotsRoom(viewModelScope, api, dev.hermeskotlin.core.rooms.RoomControlsApi(connection), _opened,
+        gateway = { gateway.value?.value }, readSoon = { readRoomSoon(it) })
+
+    override val roomsBots: RoomsBotsActions get() = roomsBotsRoom
 
     /** The open room's composer. */
     override val composer = TextFieldState()
@@ -311,7 +319,7 @@ class RoomsViewModel(
         _opened.value = OpenRoom(room = room, draftKey = openGeneration,
             attachmentsSupported = _state.value.attachmentsSupported,
             attachments = pending?.files.orEmpty(), attachmentRetry = pending?.submitted == true,
-            retryText = pending?.text.orEmpty())
+            retryText = pending?.text.orEmpty(), extras = roomsBotsRoom.opening(room.roomId))
         pending?.let { composer.setTextAndPlaceCursorAtEnd(it.text) }
         roomJob = viewModelScope.launch {
             while (true) {
@@ -479,6 +487,8 @@ class RoomsViewModel(
             }
         }
         if (open.attachments.isNotEmpty() && !open.attachmentsSupported) return
+        // The user's own message: follow-ups may run again after a Stop.
+        roomsBotsRoom.userSent()
         val roomId = open.room.roomId
         val url = gateway.value
         val generation = openGeneration
@@ -649,6 +659,8 @@ class RoomsViewModel(
     /** Asks the open room to stop what it's doing. */
     override fun stop() {
         val open = _opened.value ?: return
+        // Stop ends a chain of bot rounds too.
+        roomsBotsRoom.stopped()
         viewModelScope.launch {
             try {
                 api.stop(open.room.roomId, cancelId = newId("stop"))
@@ -835,6 +847,7 @@ class RoomsViewModel(
                 _opened.update { it?.copy(attachmentsSupported = false) }
                 return
             }
+            roomsBotsRoom.capabilities(capabilities.methods)
             val attachmentsSupported = "groups.attachment.upload" in capabilities.methods && "groups.send" in capabilities.methods
             _state.update { it.copy(attachmentsSupported = attachmentsSupported) }
             _opened.update { it?.copy(attachmentsSupported = attachmentsSupported) }
@@ -954,6 +967,7 @@ class RoomsViewModel(
                     canLoadEarlier = (loadedFrom ?: 0) > 0,
                 )?.withStatus()
             }
+            roomsBotsRoom.afterRead(roomId, openEvents, state, readThrough)
             // On screen, so read: the sidebar's dot and the next notification start after this.
             gateway.value?.let { seen.markSeen(it, roomId, readThrough) }
         } catch (e: CancellationException) {

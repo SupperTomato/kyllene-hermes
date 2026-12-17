@@ -233,6 +233,9 @@ interface RoomActions {
 
     /** The mic beside Send ([RoomDictation]); none where the app has no microphone to give it. */
     val dictation: RoomDictation? get() = null
+
+    /** Bot rounds, settings, members, Continue, Discard and file downloads (RoomsBotsRoom.kt); none in previews. */
+    val roomsBots: RoomsBotsActions? get() = null
 }
 
 /**
@@ -268,6 +271,8 @@ internal fun RoomView(
         viewModel.modelPickerShown()
     }
     RoomAskDialogs(ask, onDismiss = { ask = null }, onRename = viewModel::renameRoom, onDelete = viewModel::deleteRoom)
+    var roomsBotsAsk by remember(room.room.roomId) { mutableStateOf<RoomsBotsAsk?>(null) }
+    viewModel.roomsBots?.let { RoomsBotsDialogs(roomsBotsAsk, room, faces.bots, it, onDismiss = { roomsBotsAsk = null }) }
     // A bot's picture open in the viewer, with the bot it is read through; another room's never carries over.
     var viewing by remember(room.room.roomId) { mutableStateOf<Pair<String?, ViewerImage>?>(null) }
     // How a Save or Share of a bot's file went, said as the room's own notices are.
@@ -308,6 +313,7 @@ internal fun RoomView(
                                 onRename = { menuOpen = false; ask = RoomAsk.Rename(room.room) },
                                 onDelete = { menuOpen = false; ask = RoomAsk.Delete(room.room) },
                             )
+                            if (viewModel.roomsBots != null) RoomsBotsMenuActions(room.extras) { menuOpen = false; roomsBotsAsk = it }
                         },
                     ) {
                         BarButton(Lucide.Ellipsis, options, onClick = { menuOpen = true })
@@ -322,6 +328,7 @@ internal fun RoomView(
                         LocalRoomMedia provides media,
                         // A bot's pictures fit the transcript, as a chat's do, also in a short landscape window.
                         LocalGalleryViewport provides with(density) { transcriptHeight.toDp() },
+                        LocalRoomsBots provides viewModel.roomsBots?.let { RoomsBotsLocal(it, room.extras) },
                     ) {
                         Transcript(room, faces, onLoadEarlier = viewModel::loadEarlier, onOpenFile = onOpenFile)
                     }
@@ -329,7 +336,8 @@ internal fun RoomView(
             }
             // A failed read in full, above whatever waits on the user; the loop keeps trying.
             room.error?.let { ListNotice(it.text()) }
-            PendingActions(room, onApprove = viewModel::approve, onRetry = viewModel::retry)
+            RoomRoundsBar(room, viewModel.roomsBots)
+            PendingActions(room, onApprove = viewModel::approve, onRetry = viewModel::retry, onAsk = { roomsBotsAsk = it })
             if (room.working && room.pendingActions.isEmpty()) {
                 Row(
                     Modifier.padding(start = 24.dp, end = 24.dp, top = 6.dp),
@@ -465,6 +473,8 @@ internal fun UserLine(line: RoomLine.Message) {
                 else -> AttachmentKind.File
             }) }
         })
+        // Open and Save for each file, read whole from the room (rooms-bots; the gateway's download).
+        RoomAttachmentDownloads(line)
         // Copy sits beside the bubble, at its foot, so it takes no height of its own. A screen reader still
         // reads the message first, as on a bot's line. Files sent alone have no bubble.
         if (line.text.isNotBlank()) Row(
@@ -604,6 +614,7 @@ internal fun roomNoteText(note: RoomNote): String {
         is RoomNote.Passed -> stringResource(Res.string.rooms_note_passed, note.member ?: someone)
         RoomNote.StopRequested -> stringResource(Res.string.rooms_note_stop_requested)
         is RoomNote.Renamed -> stringResource(Res.string.rooms_note_renamed, note.name)
+        is dev.hermeskotlin.core.rooms.RoomsBotsNote -> roomsBotsNoteText(note)
     }
 }
 
@@ -621,13 +632,13 @@ private fun SystemLine(line: RoomLine.System) {
 
 /** Approvals and retries the room waits on the user for, right above the composer. */
 @Composable
-private fun PendingActions(room: OpenRoom, onApprove: (RoomPendingAction, String) -> Unit, onRetry: (RoomPendingAction) -> Unit) {
+private fun PendingActions(room: OpenRoom, onApprove: (RoomPendingAction, String) -> Unit, onRetry: (RoomPendingAction) -> Unit, onAsk: (RoomsBotsAsk) -> Unit = {}) {
     if (room.pendingActions.isEmpty()) return
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        room.pendingActions.forEach { action ->
+        roomShownActions(room.pendingActions).forEach { action ->
             Surface(Modifier.fillMaxWidth(), elevated = true) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val who = room.room.member(action.memberId)?.label
@@ -650,7 +661,11 @@ private fun PendingActions(room: OpenRoom, onApprove: (RoomPendingAction, String
                             style = Theme[typography][bodySmall],
                             color = Theme[colors][warning],
                         )
-                        Button(stringResource(Res.string.rooms_retry), onClick = { onRetry(action) }, variant = ButtonVariant.Secondary, size = ButtonSize.Small)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            // A Discard row alone (no Retry for its task) only offers Discard.
+                            if (action.kind != "discard") Button(stringResource(Res.string.rooms_retry), onClick = { onRetry(action) }, variant = ButtonVariant.Secondary, size = ButtonSize.Small)
+                            RoomDiscardButton(room, action, onAsk)
+                        }
                     }
                 }
             }
