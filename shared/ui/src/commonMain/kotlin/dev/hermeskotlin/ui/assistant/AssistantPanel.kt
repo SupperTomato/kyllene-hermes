@@ -169,11 +169,10 @@ fun AssistantPanel(
     }
     val scheme = when {
         !dark -> ColorScheme.Light
-        settings.pureBlack -> PureBlack
-        else -> ColorScheme.Dark
+        else -> dev.hermeskotlin.ui.darkStyleScheme(settings)
     }
     val density = LocalDensity.current
-    val palette = AccentPalette.named(settings.accent)
+    val palette = dev.hermeskotlin.ui.rememberAppAccent(settings.accent)
     hermesTheme(palette)(scheme) {
         CompositionLocalProvider(
             LocalAccentPalette provides palette,

@@ -28,8 +28,12 @@ val HermesTheme = buildHermesTheme(AccentPalette.Blue)
 
 private val accentThemes = AccentPalette.all.associateWith { if (it == AccentPalette.Blue) HermesTheme else buildHermesTheme(it) }
 
-/** The app theme with the [accent] picked in Settings. */
-fun hermesTheme(accent: AccentPalette) = accentThemes.getValue(accent)
+/** Themes built for a custom or system accent, by its name (the colour's hex), built once each. */
+private val customAccentThemes = mutableMapOf<String, com.composeunstyled.theme.ThemeComposableV2>()
+
+/** The app theme with the [accent] picked in Settings: a preset's, or one built for a custom colour. */
+fun hermesTheme(accent: AccentPalette) = accentThemes[accent]
+    ?: customAccentThemes.getOrPut(accent.name) { buildHermesTheme(accent) }
 
 private fun buildHermesTheme(palette: AccentPalette) = buildThemeV2 {
     name = "HermesTheme" + palette.name.takeIf { palette != AccentPalette.Blue }.orEmpty()
@@ -72,6 +76,9 @@ private fun buildHermesTheme(palette: AccentPalette) = buildThemeV2 {
         defaultIndication = rememberHoverIndication(Palette.Text, palette.dark.accent)
         defaultTextSelectionColors = TextSelectionColors(palette.dark.text, palette.dark.text.copy(alpha = 0.35f))
     }
+
+    // Ayu, Gruvbox, Olympus and the other dark styles (DarkStyles.kt).
+    darkStyleSchemes(palette)
 
     colorScheme(PureBlack) {
         properties[colors] = pureBlackColors(palette.black)
