@@ -646,12 +646,17 @@ private fun EntryRow(entry: ConfigEntry, saving: Boolean, showKey: Boolean, onCl
     }
     val copyKeyWord = stringResource(Res.string.sessions_copy_key)
     val copyValueWord = stringResource(Res.string.sessions_copy_value)
+    val secretCopy = dev.hermeskotlin.ui.rememberSensitiveCopy()
     val menu = {
         val value = entry.value?.takeUnless { it is JsonNull }?.let { (it as? JsonPrimitive)?.contentOrNull ?: it.toString() }
         listOfNotNull(
             RowMenuItem(changeWord, Lucide.PenLine, run = onClick),
             RowMenuItem(copyKeyWord, Lucide.Copy) { scope.launch { clipboard.setClipEntry(plainTextClipEntry(entry.key)) } },
-            value?.let { RowMenuItem(copyValueWord, Lucide.Copy) { scope.launch { clipboard.setClipEntry(plainTextClipEntry(it)) } } },
+            value?.let {
+                // A secret's value is copied after a warning, marked sensitive (SensitiveCopy.kt).
+                if (dev.hermeskotlin.ui.looksLikeSecretName(entry.key)) RowMenuItem(copyValueWord, Lucide.Copy) { secretCopy.copy(it) }
+                else RowMenuItem(copyValueWord, Lucide.Copy) { scope.launch { clipboard.setClipEntry(plainTextClipEntry(it)) } }
+            },
         )
     }
     RowContextMenu(menuOpen, onDismiss = { menuOpen = false }, items = menu)

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app itself and the desktop build (port3/app-desktop). -->
+<resources>
+    <string name="appdesk_crash_title">A Kyllene váratlanul bezárult</string>
+    <string name="appdesk_crash_message">Legutóbb, %1$s-kor ezzel állt le: %2$s. A jelentés ezen az eszközön marad, hacsak el nem küldöd.</string>
+    <string name="appdesk_crash_details">Részletek</string>
+    <string name="appdesk_crash_hide_details">Részletek elrejtése</string>
+    <string name="appdesk_crash_copy">Másolás</string>
+    <string name="appdesk_crash_copied">Másolva</string>
+    <string name="appdesk_crash_send">Küldés</string>
+    <string name="appdesk_crash_sending">Küldés…</string>
+    <string name="appdesk_crash_sent">Elküldve a gyűjtődnek</string>
+    <string name="appdesk_crash_send_failed">Nem sikerült elküldeni</string>
+    <string name="appdesk_crash_dismiss">Elvetés</string>
+    <string name="appdesk_crash_send_note">A küldés csak a saját gyűjtődre megy (Beállítások › Névjegy), és kihagyja a csevegések szövegét, a kulcsokat, jelszavakat és címeket: csak a hiba fajtája és a helye a kódban.</string>
+    <string name="appdesk_collector">Összeomlás-jelentések gyűjtője</string>
+    <string name="appdesk_collector_none">Nincs: az összeomlások ezen az eszközön maradnak</string>
+    <string name="appdesk_collector_detail">Egy általad futtatott OpenTelemetry-gyűjtő (OTLP HTTP-n), például http://collector.lan:4318. Az összeomlás-jelentés csak akkor megy oda, ha rákoppintasz a Küldésre. Hagyd üresen, ha nem kell.</string>
+    <string name="appdesk_collector_invalid">Adj meg egy http:// vagy https:// címet</string>
+    <string name="appdesk_sync_title">Beállítások szinkronizálása az eszközök között</string>
+    <string name="appdesk_sync_off">Ki. A megjelenés-, hang- és csevegésbeállításokat megosztja a többi eszközöddel az átjárón keresztül. Bejelentkezéseket, jelszavakat, tanúsítványokat és az eszköz saját beállításait soha.</string>
+    <string name="appdesk_sync_synced">Szinkronizálva: %1$s</string>
+    <string name="appdesk_sync_pending">Szinkronizálásra váró módosítások</string>
+    <string name="appdesk_sync_syncing">Szinkronizálás…</string>
+    <string name="appdesk_sync_offline">Offline: a módosítások megmaradnak, és elküldjük őket, amint az átjáró újra elérhető</string>
+    <string name="appdesk_sync_refused">Az átjáró elutasította a beállításfájlt, így semmit sem írtunk felül</string>
+    <string name="appdesk_sync_unsupported">Ez az átjáró nem osztja meg a fájljait, ahol a szinkronizált beállítások vannak</string>
+    <string name="appdesk_sync_preview_title">Szinkronizálod ezeket a beállításokat?</string>
+    <string name="appdesk_sync_preview_message">Ez a(z) %1$d beállítás az átjárón, a .kyllene-sync/settings.json fájlban lesz, és megosztjuk a többi eszközöddel, amelyen bekapcsolod. Ahol az átjárónak már van értéke, az felülírja az eszközét. Soha nem szinkronizáljuk: bejelentkezések, jelszavak, tanúsítványok és az eszköz saját beállításai.</string>
+    <string name="appdesk_sync_turn_on">Bekapcsolás</string>
+    <string name="appdesk_update_channel">Kiadási csatorna</string>
+    <string name="appdesk_update_channel_detail">Az előzetes kiadások hamarabb jönnek, és több hibájuk lehet.</string>
+    <string name="appdesk_channel_stable">Stabil</string>
+    <string name="appdesk_channel_pre">Előzetes</string>
+    <string name="appdesk_update_wifi">Frissítések letöltése csak Wi-Fi-n</string>
+    <string name="appdesk_update_wifi_detail">Mobilneten vagy bekapcsolt adatforgalom-csökkentővel a frissítés megvárja a Wi-Fi-t.</string>
+    <string name="appdesk_whats_new">Újdonságok frissítés után</string>
+    <string name="appdesk_whats_new_detail">Egyszer, frissítés után: a kiadási megjegyzések a legutóbb megnyitott verzió óta.</string>
+    <string name="appdesk_whats_new_title">Újdonságok: %1$s</string>
+    <string name="appdesk_whats_new_close">Értem</string>
+    <string name="appdesk_update_waiting_wifi">Wi-Fi-re vár a letöltéshez</string>
+    <string name="appdesk_update_downloading">Letöltés… %1$s</string>
+    <string name="appdesk_update_verifying">A letöltés ellenőrzése…</string>
+    <string name="appdesk_update_mismatch">A letöltés nem egyezett a közzétett ellenőrzőösszeggel, ezért nem telepítettük.</string>
+    <string name="appdesk_update_permission">Engedélyezd a Kyllene-nek az alkalmazástelepítést, majd koppints újra a Telepítésre.</string>
+    <string name="appdesk_update_ready">Ellenőrizve. Innen az Android telepítője viszi tovább.</string>
+    <string name="appdesk_update_failed">A letöltés nem sikerült. Koppints a Telepítésre az újrapróbáláshoz.</string>
+    <string name="appdesk_dock_badge">Számláló az ikonon</string>
+    <string name="appdesk_dock_badge_detail">A dokk vagy a tálca ikonja mutatja, hány csevegés vár a válaszodra.</string>
+    <string name="appdesk_primary">Beillesztés középső kattintással</string>
+    <string name="appdesk_primary_detail">A kijelölt szöveg más alkalmazásokba középső kattintással beilleszthető, és egy középső kattintás itt egy szövegmezőben beilleszti, ami máshol ki van jelölve. Jelszavakat soha nem másolunk.</string>
+    <string name="appdesk_secret_copy_title">Titkos adatot másolsz?</string>
+    <string name="appdesk_secret_copy_message">Más alkalmazások olvashatják a vágólapot, és eljuthat a többi eszközödre is. Bizalmasként jelöljük, így az Android kihagyja a vágólap-előnézetből és a billentyűzet javaslataiból.</string>
+    <string name="appdesk_secret_copy_confirm">Másolás mégis</string>
+</resources>

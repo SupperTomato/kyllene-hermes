@@ -133,6 +133,8 @@ fun main(args: Array<String>) {
     // still held, so the next launch could only ask it to come forward. What went wrong goes to crash.log.
     Thread.currentThread().setUncaughtExceptionHandler { _, error ->
         runCatching { File(appDataDir, "crash.log").appendText("${Instant.now()} ${error.stackTraceToString()}\n") }
+        // And kept for the next launch to show (DesktopCrashes.kt).
+        DesktopCrashes.record(Thread.currentThread(), error)
         error.printStackTrace()
         exitProcess(1)
     }
@@ -162,6 +164,7 @@ fun main(args: Array<String>) {
             )) exitProcess(1) // Quit: the app didn't start, which a launcher or script can tell from the status.
     }.koin
     val settingsStore = koin.get<SettingsStore>()
+    DesktopCrashes.register(koin)
     // The language picked in Settings, before anything reads a string, so the first window is already in it.
     // The read is a file's; were it ever stuck, the window opens in the system's language and switches once it's in.
     applyAppLanguage(runBlocking { withTimeoutOrNull(2_000) { settingsStore.settings.filterNotNull().first() } }?.language)
@@ -432,6 +435,10 @@ fun main(args: Array<String>) {
             askForAttention()
         }
         LaunchedEffect(Unit) { DesktopNotifier(koin.get(), settingsStore, focused, post) { linuxNotices?.reconcile() }.start(this) }
+        // The count of chats waiting on the user, on the dock's or taskbar's icon (DockBadge.kt).
+        LaunchedEffect(Unit) { followDockBadge(settingsStore, koin.get()) { frame } }
+        // Linux's PRIMARY selection and middle-click paste (PrimarySelection.kt).
+        LaunchedEffect(settings.primarySelection) { PrimarySelection.follow(settings.primarySelection) }
         // The global shortcut from any app, while the setting is on.
         DisposableEffect(settings.quickEntry) {
             var disposed = false
@@ -493,9 +500,11 @@ fun main(args: Array<String>) {
             icon = icon,
             state = windowState,
             // The app's shortcuts go before anything focused, so Ctrl+N is a new chat even from the composer.
-            onPreviewKeyEvent = { event -> Shortcut.of(event, mac)?.let(shortcuts::fire) ?: false },
+            onPreviewKeyEvent = { event -> !PrimarySelection.isSynthetic(event) && Shortcut.of(event, mac)?.let(shortcuts::fire) ?: false },
             onKeyEvent = { event ->
                 when {
+                    // PRIMARY's own Copy and Paste are for the focused text alone.
+                    PrimarySelection.isSynthetic(event) -> false
                     // Escape is the desktop's back; with nothing to close, it stops the reply.
                     event.type == KeyEventType.KeyDown && event.key == Key.Escape -> back.back() || shortcuts.fire(Shortcut.Escape)
                     // Typing or pasting that nothing focused took goes to the composer.

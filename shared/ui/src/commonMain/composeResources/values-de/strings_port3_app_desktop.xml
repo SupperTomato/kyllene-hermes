@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app itself and the desktop build (port3/app-desktop). -->
+<resources>
+    <string name="appdesk_crash_title">Kyllene wurde unerwartet beendet</string>
+    <string name="appdesk_crash_message">Beim letzten Mal, um %1$s, endete es mit %2$s. Der Bericht bleibt auf diesem Gerät, außer du sendest ihn.</string>
+    <string name="appdesk_crash_details">Details</string>
+    <string name="appdesk_crash_hide_details">Details ausblenden</string>
+    <string name="appdesk_crash_copy">Kopieren</string>
+    <string name="appdesk_crash_copied">Kopiert</string>
+    <string name="appdesk_crash_send">Senden</string>
+    <string name="appdesk_crash_sending">Wird gesendet…</string>
+    <string name="appdesk_crash_sent">An deinen Collector gesendet</string>
+    <string name="appdesk_crash_send_failed">Senden fehlgeschlagen</string>
+    <string name="appdesk_crash_dismiss">Verwerfen</string>
+    <string name="appdesk_crash_send_note">Senden geht nur an deinen eigenen Collector (Einstellungen › Info) und lässt Chattext, Schlüssel, Passwörter und Adressen weg: nur die Art des Fehlers und die Stelle im Code.</string>
+    <string name="appdesk_collector">Collector für Absturzberichte</string>
+    <string name="appdesk_collector_none">Keiner: Abstürze bleiben auf diesem Gerät</string>
+    <string name="appdesk_collector_detail">Ein OpenTelemetry-Collector, den du betreibst (OTLP über HTTP), etwa http://collector.lan:4318. Ein Absturzbericht geht nur dorthin, wenn du darauf Senden tippst. Leer lassen für keinen.</string>
+    <string name="appdesk_collector_invalid">Gib eine http://- oder https://-Adresse ein</string>
+    <string name="appdesk_sync_title">Einstellungen zwischen Geräten synchronisieren</string>
+    <string name="appdesk_sync_off">Aus. Teilt Darstellungs-, Sprach- und Chat-Einstellungen über das Gateway mit deinen anderen Geräten. Nie Anmeldungen, Passwörter, Zertifikate oder die eigenen Einstellungen dieses Geräts.</string>
+    <string name="appdesk_sync_synced">Synchronisiert um %1$s</string>
+    <string name="appdesk_sync_pending">Änderungen warten auf Synchronisierung</string>
+    <string name="appdesk_sync_syncing">Wird synchronisiert…</string>
+    <string name="appdesk_sync_offline">Offline: Änderungen bleiben erhalten und werden gesendet, sobald das Gateway wieder da ist</string>
+    <string name="appdesk_sync_refused">Das Gateway hat die Einstellungsdatei abgelehnt; nichts wurde überschrieben</string>
+    <string name="appdesk_sync_unsupported">Dieses Gateway gibt seine Dateien nicht frei, wo synchronisierte Einstellungen liegen</string>
+    <string name="appdesk_sync_preview_title">Diese Einstellungen synchronisieren?</string>
+    <string name="appdesk_sync_preview_message">Diese %1$d Einstellungen werden auf dem Gateway in .kyllene-sync/settings.json gespeichert und mit deinen anderen Geräten geteilt, die das einschalten. Hat das Gateway schon einen Wert, ersetzt er den dieses Geräts. Nie synchronisiert: Anmeldungen, Passwörter, Zertifikate und Einstellungen, die zu diesem Gerät gehören.</string>
+    <string name="appdesk_sync_turn_on">Einschalten</string>
+    <string name="appdesk_update_channel">Release-Kanal</string>
+    <string name="appdesk_update_channel_detail">Vorabversionen kommen früher und haben eher Fehler.</string>
+    <string name="appdesk_channel_stable">Stabil</string>
+    <string name="appdesk_channel_pre">Vorabversion</string>
+    <string name="appdesk_update_wifi">Updates nur über WLAN laden</string>
+    <string name="appdesk_update_wifi_detail">Bei mobilen Daten oder aktivem Datensparmodus wartet ein Update auf WLAN.</string>
+    <string name="appdesk_whats_new">Neuerungen nach einem Update</string>
+    <string name="appdesk_whats_new_detail">Einmal nach einem Update: die Release Notes seit der zuletzt geöffneten Version.</string>
+    <string name="appdesk_whats_new_title">Neu in %1$s</string>
+    <string name="appdesk_whats_new_close">Verstanden</string>
+    <string name="appdesk_update_waiting_wifi">Wartet auf WLAN zum Herunterladen</string>
+    <string name="appdesk_update_downloading">Wird geladen… %1$s</string>
+    <string name="appdesk_update_verifying">Download wird geprüft…</string>
+    <string name="appdesk_update_mismatch">Der Download passte nicht zur veröffentlichten Prüfsumme und wurde nicht installiert.</string>
+    <string name="appdesk_update_permission">Erlaube Kyllene, Apps zu installieren, und tippe dann erneut auf Installieren.</string>
+    <string name="appdesk_update_ready">Geprüft. Den Rest übernimmt der Android-Installer.</string>
+    <string name="appdesk_update_failed">Der Download ist fehlgeschlagen. Tippe auf Installieren für einen neuen Versuch.</string>
+    <string name="appdesk_dock_badge">Zähler am App-Symbol</string>
+    <string name="appdesk_dock_badge_detail">Das Dock- oder Taskleistensymbol zeigt, wie viele Chats auf deine Antwort warten.</string>
+    <string name="appdesk_primary">Einfügen mit mittlerer Maustaste</string>
+    <string name="appdesk_primary_detail">Markierter Text lässt sich in anderen Apps mit der mittleren Maustaste einfügen, und ein Mittelklick in ein Textfeld hier fügt ein, was anderswo markiert ist. Passwörter werden nie kopiert.</string>
+    <string name="appdesk_secret_copy_title">Ein Geheimnis kopieren?</string>
+    <string name="appdesk_secret_copy_message">Andere Apps können die Zwischenablage lesen, und sie kann deine anderen Geräte erreichen. Sie wird als vertraulich markiert, damit Android sie aus der Vorschau und den Tastaturvorschlägen heraushält.</string>
+    <string name="appdesk_secret_copy_confirm">Trotzdem kopieren</string>
+</resources>

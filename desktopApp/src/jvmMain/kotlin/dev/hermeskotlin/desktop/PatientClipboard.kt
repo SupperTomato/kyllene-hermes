@@ -53,5 +53,6 @@ internal class PatientClipboard(private val system: Clipboard) : Clipboard {
 @Composable
 internal fun rememberPatientClipboard(): Clipboard {
     val system = LocalClipboard.current
-    return remember(system) { PatientClipboard(system) }
+    // On Linux, PRIMARY's Copy and Paste go by it too (PrimarySelection.kt); everything else is the clipboard.
+    return remember(system) { PrimarySelectionClipboard(PatientClipboard(system), PrimarySelection.router) { PrimarySelection.selection } }
 }

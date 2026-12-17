@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app itself and the desktop build (port3/app-desktop). -->
+<resources>
+    <string name="appdesk_crash_title">Kyllene 意外关闭</string>
+    <string name="appdesk_crash_message">上次在 %1$s 因 %2$s 停止运行。除非你发送，报告只保留在本设备上。</string>
+    <string name="appdesk_crash_details">详情</string>
+    <string name="appdesk_crash_hide_details">隐藏详情</string>
+    <string name="appdesk_crash_copy">复制</string>
+    <string name="appdesk_crash_copied">已复制</string>
+    <string name="appdesk_crash_send">发送</string>
+    <string name="appdesk_crash_sending">正在发送…</string>
+    <string name="appdesk_crash_sent">已发送到你的收集器</string>
+    <string name="appdesk_crash_send_failed">发送失败</string>
+    <string name="appdesk_crash_dismiss">忽略</string>
+    <string name="appdesk_crash_send_note">只会发送到你自己的收集器（设置 › 关于），且不含聊天内容、密钥、密码和地址：只有错误类型和出错的代码位置。</string>
+    <string name="appdesk_collector">崩溃报告收集器</string>
+    <string name="appdesk_collector_none">无：崩溃信息只保留在本设备上</string>
+    <string name="appdesk_collector_detail">你自己运行的 OpenTelemetry 收集器（基于 HTTP 的 OTLP），例如 http://collector.lan:4318。只有你点按“发送”时，崩溃报告才会发到那里。留空表示不设置。</string>
+    <string name="appdesk_collector_invalid">请输入 http:// 或 https:// 地址</string>
+    <string name="appdesk_sync_title">在设备间同步设置</string>
+    <string name="appdesk_sync_off">关闭。通过网关与你的其他设备共享外观、语音和聊天设置。绝不同步登录信息、密码、证书或本设备专属的设置。</string>
+    <string name="appdesk_sync_synced">已于 %1$s 同步</string>
+    <string name="appdesk_sync_pending">有更改等待同步</string>
+    <string name="appdesk_sync_syncing">正在同步…</string>
+    <string name="appdesk_sync_offline">离线：更改会保留，网关恢复后再发送</string>
+    <string name="appdesk_sync_refused">网关拒绝了设置文件，因此没有覆盖任何内容</string>
+    <string name="appdesk_sync_unsupported">此网关未开放其文件，而同步的设置保存在那里</string>
+    <string name="appdesk_sync_preview_title">同步这些设置？</string>
+    <string name="appdesk_sync_preview_message">这 %1$d 项设置将保存在网关的 .kyllene-sync/settings.json 中，并与开启此功能的其他设备共享。若网关上已有某项设置，则以网关的值替换本设备的值。绝不同步：登录信息、密码、证书以及本设备专属的设置。</string>
+    <string name="appdesk_sync_turn_on">开启</string>
+    <string name="appdesk_update_channel">发布渠道</string>
+    <string name="appdesk_update_channel_detail">预发布版更早推出，但可能有更多问题。</string>
+    <string name="appdesk_channel_stable">稳定版</string>
+    <string name="appdesk_channel_pre">预发布版</string>
+    <string name="appdesk_update_wifi">仅在 Wi-Fi 下下载更新</string>
+    <string name="appdesk_update_wifi_detail">使用移动数据或开启流量节省程序时，更新会等待 Wi-Fi。</string>
+    <string name="appdesk_whats_new">更新后显示新功能</string>
+    <string name="appdesk_whats_new_detail">更新后显示一次：自你上次打开的版本以来的发布说明。</string>
+    <string name="appdesk_whats_new_title">%1$s 新功能</string>
+    <string name="appdesk_whats_new_close">知道了</string>
+    <string name="appdesk_update_waiting_wifi">等待 Wi-Fi 以下载</string>
+    <string name="appdesk_update_downloading">正在下载… %1$s</string>
+    <string name="appdesk_update_verifying">正在校验下载内容…</string>
+    <string name="appdesk_update_mismatch">下载内容与发布的校验和不符，因此未安装。</string>
+    <string name="appdesk_update_permission">请允许 Kyllene 安装应用，然后再次点按“安装”。</string>
+    <string name="appdesk_update_ready">已校验。接下来由 Android 安装程序完成。</string>
+    <string name="appdesk_update_failed">下载失败。点按“安装”重试。</string>
+    <string name="appdesk_dock_badge">应用图标上的计数</string>
+    <string name="appdesk_dock_badge_detail">程序坞或任务栏图标显示有多少聊天在等你回复。</string>
+    <string name="appdesk_primary">中键粘贴</string>
+    <string name="appdesk_primary_detail">选中的文本可以用中键粘贴到其他应用中；在这里的文本框中按中键会粘贴在其他地方选中的内容。密码绝不会被复制。</string>
+    <string name="appdesk_secret_copy_title">复制机密信息？</string>
+    <string name="appdesk_secret_copy_message">其他应用可以读取剪贴板，内容也可能同步到你的其他设备。它会被标记为敏感内容，因此 Android 不会在剪贴板预览和键盘建议中显示它。</string>
+    <string name="appdesk_secret_copy_confirm">仍然复制</string>
+</resources>

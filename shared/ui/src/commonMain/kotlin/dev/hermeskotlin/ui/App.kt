@@ -203,7 +203,7 @@ fun App(
             LocalCodeWrap provides settings.wrapCode,
             LocalGlow provides settings.glow,
             LocalAppVersion provides appVersion,
-            LocalUpdateOffer provides rememberUpdateOffer(releasesRepo, appVersion, settings.checkForUpdates),
+            LocalUpdateOffer provides rememberUpdateOffer(releasesRepo, appVersion, settings.checkForUpdates, settings.updateChannel),
             LocalSupportOffer provides rememberSupportOffer(),
             LocalDensity provides Density(density.density, density.fontScale * settings.textSize.scale),
             LocalDesktopLayout provides isDesktop,
@@ -218,6 +218,8 @@ fun App(
                     } else {
                         AdaptiveWindow(compactCover = settings.compactCoverScreen) { Routes() }
                         PhoneQuestionDialog(phoneQuestion)
+                        // The last crash, then what's new after an update; also wakes settings sync (AppStartNotices.kt).
+                        dev.hermeskotlin.ui.update.AppStartNotices(appVersion, releasesRepo)
                         // Bedside mode over everything while it's open (bedside/BedsideMode.kt).
                         dev.hermeskotlin.ui.bedside.BedsideOverlay(settings)
                     }

@@ -1017,6 +1017,8 @@ internal fun SettingsView(
                         )
                         Divider()
                     }
+                    // The count on the app's icon and middle-click paste (AppDesktopSettings.kt), each with a Divider after.
+                    AppDesktopDesktopRows(settings, onUpdate)
                     Field(
                         stringResource(Res.string.settings_zoom),
                         detail = stringResource(
@@ -1208,6 +1210,8 @@ internal fun SettingsView(
                         icon = Lucide.CloudDownload,
                         onClick = backup.onRestoreFromGateway,
                     )
+                    // Settings sync through the gateway (AppDesktopSettings.kt).
+                    SettingsSyncRows(settings, onUpdate)
                     // Only while there's a restore to take back: until the next one.
                     if (backup.canUndo) {
                         var undoAsked by remember { mutableStateOf(false) }
@@ -1276,6 +1280,8 @@ internal fun SettingsView(
                         icon = Lucide.RefreshCw,
                     )
                     if (settingShown(stringResource(Res.string.settings_check_updates))) UpdateBanner(Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
+                    // Release channel, Wi-Fi only, what's new, the crash collector (AppDesktopSettings.kt).
+                    AppDesktopUpdateRows(settings, onUpdate)
                     Divider()
                     InfoRow(
                         stringResource(Res.string.settings_gateway),

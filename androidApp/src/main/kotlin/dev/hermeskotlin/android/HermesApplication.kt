@@ -82,6 +82,8 @@ class HermesApplication : Application() {
             androidContext(this@HermesApplication)
             modules(sharedModules + notifyModule + wearModule + wearPlatformModule + speechEnginesPlatformModule)
         }.koin
+        // Crashes kept on the phone for the next launch to show (AndroidCrashCatcher.kt); first, to catch the rest.
+        installAndroidCrashCatcher(this, koin, BuildConfig.VERSION_NAME)
         // Before anything the Pebble app hands over is read: only the picked Pebble app is heard.
         PebbleApps.choose(this, koin.get())
         slowHeartbeatWhenUnused(koin.get(), koin.get(), koin.get(), koin.get(), koin.get(), koin.get(), koin.get())
