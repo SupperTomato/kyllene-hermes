@@ -61,8 +61,11 @@ import dev.hermeskotlin.ui.chat.TopBar
 @Composable
 fun DesktopRoomScreen(room: DesktopRoom, onOpenSidebar: () -> Unit, onBack: () -> Unit, onOpenFile: (String?, GatewayFile) -> Unit = { _, _ -> }) {
     val faces = LocalBotFaces.current
-    val members = remember(room.key, room.members) { room.roomMembers() }
-    val lines = remember(room.lines) { room.roomLines() }
+    // Taking part from here (rooms-bots, DesktopRoomTakePart.kt): what this app wrote shows until a sync brings it.
+    val takePart = rememberDesktopRoomTakePart(room)
+    val shown = takePart?.room(room) ?: room
+    val members = remember(shown.key, shown.members) { shown.roomMembers() }
+    val lines = remember(shown.lines) { shown.roomLines() }
     Box(
         Modifier
             .fillMaxSize()
@@ -72,7 +75,7 @@ fun DesktopRoomScreen(room: DesktopRoom, onOpenSidebar: () -> Unit, onBack: () -
     ) {
         Column(Modifier.widthIn(max = 760.dp).fillMaxSize()) {
             TopBar(
-                title = room.name,
+                title = shown.name,
                 titleFace = members.takeIf { it.isNotEmpty() }?.let { { RoomFaces(it, faces, size = 20.dp, max = 3) } },
                 status = BarStatus(stringResource(Res.string.rooms_desktop_status), StatusTone.Neutral),
                 onOpenSidebar = onOpenSidebar,
@@ -81,7 +84,7 @@ fun DesktopRoomScreen(room: DesktopRoom, onOpenSidebar: () -> Unit, onBack: () -
                 trailing = { BarButton(Lucide.X, stringResource(Res.string.rooms_close), onClick = onBack) },
             )
             // Why there is no composer: the room keeps running on Desktop; this is its newest lines.
-            Text(
+            if (takePart == null) Text(
                 stringResource(Res.string.rooms_desktop_detail),
                 modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp),
                 style = Theme[typography][caption],
@@ -97,9 +100,10 @@ fun DesktopRoomScreen(room: DesktopRoom, onOpenSidebar: () -> Unit, onBack: () -
                         textAlign = TextAlign.Center,
                     )
                 } else {
-                    Transcript(room, lines, faces, onOpenFile)
+                    Transcript(shown, lines, faces, onOpenFile)
                 }
             }
+            takePart?.let { DesktopRoomComposer(it, shown, faces.bots) }
         }
     }
 }
