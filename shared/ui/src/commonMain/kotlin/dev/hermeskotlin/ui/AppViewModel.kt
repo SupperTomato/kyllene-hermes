@@ -140,10 +140,10 @@ class AppViewModel(
     private val backups: GatewayBackups? = null,
     /** When to move to another address for the same machine. */
     private val failover: GatewayFailover = GatewayFailover(),
-    /** Aliases picked on the Connect screen before their gateway is saved; saved gateways carry their own. */
-    private val certs: ClientCertAliases,
     /** Wi-Fi coming and going, which a socket opened on the old network never notices. */
     private val networkChanges: NetworkChanges = NoNetworkChanges,
+    /** Aliases picked on the Connect screen before their gateway is saved; saved gateways carry their own. */
+    private val certs: ClientCertAliases,
 ) : ViewModel() {
 
     /** Whether a voice chat or call is already running or connecting; overridable in tests. */
