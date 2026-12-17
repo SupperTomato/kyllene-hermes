@@ -45,6 +45,9 @@ interface ChatActions {
 
     fun reactToReply(key: String, reaction: ReplyReaction) {}
 
+    /** Sets or takes off [emoji] as the reaction on reply [key] (composer3's reaction sheet); no follow-up goes with it. */
+    fun reactWithEmoji(key: String, emoji: String) {}
+
     fun interrupt()
 
     fun removeAttachment(id: String)

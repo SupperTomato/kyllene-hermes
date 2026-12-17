@@ -5,6 +5,7 @@ import com.composables.icons.lucide.CircleStop
 import com.composables.icons.lucide.CornerDownRight
 import com.composables.icons.lucide.ListEnd
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Redo2
 import dev.hermeskotlin.core.settings.RunningSend
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.StringResource
@@ -16,7 +17,7 @@ import org.jetbrains.compose.resources.StringResource
 internal fun sendModeFor(running: Boolean, picked: RunningSend?, setting: RunningSend?, withAttachments: Boolean): RunningSend? {
     if (!running) return null
     val mode = picked ?: setting ?: RunningSend.Steer
-    return if (mode == RunningSend.Steer && withAttachments) RunningSend.Queue else mode
+    return if ((mode == RunningSend.Steer || mode == RunningSend.Redirect) && withAttachments) RunningSend.Queue else mode
 }
 
 /** The name a send mode goes by in the Send menu, the same key Settings names it with. */
@@ -25,6 +26,7 @@ internal val RunningSend.label: StringResource
         RunningSend.Steer -> Res.string.running_send_steer_label
         RunningSend.Queue -> Res.string.running_send_queue_label
         RunningSend.StopAndSend -> Res.string.running_send_stop_and_send_label
+        RunningSend.Redirect -> Res.string.composer3_redirect_label
     }
 
 /** What the mode does to the running reply, in a few words. */
@@ -33,6 +35,7 @@ internal val RunningSend.summary: StringResource
         RunningSend.Steer -> Res.string.running_send_steer
         RunningSend.Queue -> Res.string.running_send_queue
         RunningSend.StopAndSend -> Res.string.running_send_stop_and_send
+        RunningSend.Redirect -> Res.string.composer3_redirect
     }
 
 internal val RunningSend.icon: ImageVector
@@ -40,4 +43,5 @@ internal val RunningSend.icon: ImageVector
         RunningSend.Steer -> Lucide.CornerDownRight
         RunningSend.Queue -> Lucide.ListEnd
         RunningSend.StopAndSend -> Lucide.CircleStop
+        RunningSend.Redirect -> Lucide.Redo2
     }

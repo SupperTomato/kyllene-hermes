@@ -725,6 +725,11 @@ fun ChatScreen(
     }
     // Retry or compare a reply on another model (ReplyModelActions.kt).
     val replyModelActions = rememberReplyModelActions(transcript.session)
+    // Saved prompts, modes, scheduling, forward, reactions, the outline (composer3/Composer3Chat.kt).
+    val composer3 = dev.hermeskotlin.ui.composer3.rememberComposer3Chat(
+        target.gateway.gatewayUrl, target.profile, target.bot?.name, viewModel, state.storedSessionId,
+        state.title ?: target.title, state.messages, connected, onOpenChat, onNewChat,
+    )
     // Settings › Swipe left in a chat: on a phone, a left swipe opens the next chat with something new, or a new one.
     ChatSwipeLeftHost(
         enabled = swipeEnabled && !dialogOpen,
@@ -735,6 +740,9 @@ fun ChatScreen(
     ) {
     Box(Modifier.fillMaxSize().onSizeChanged { paneWidth = with(density) { it.width.toDp() } }) {
     CompositionLocalProvider(
+        dev.hermeskotlin.ui.composer3.LocalComposer3Chat provides composer3,
+        // This chat's own display settings over the app's (Chat display…).
+        *dev.hermeskotlin.ui.composer3.composer3DisplayLocals(composer3),
         LocalReplyModelActions provides replyModelActions,
         // Saving and pinning messages (chats3/MessageMarks.kt).
         dev.hermeskotlin.ui.chats3.LocalChats3MessageMarks provides dev.hermeskotlin.ui.chats3.rememberChats3MessageMarks(
@@ -940,6 +948,7 @@ fun ChatScreen(
         onConfirm = { viewModel.selectModel(it, confirmed = true) },
         onDismiss = viewModel::dismissConfirm,
     )
+    dev.hermeskotlin.ui.composer3.Composer3Sheets(composer3)
 }
 
 /**
@@ -2539,6 +2548,7 @@ private fun Messages(
         else if (previews.isNotEmpty()) previews.keys.retainAll(messages.mapTo(HashSet()) { it.key })
     }
     var readerNavigated by remember(readUpTo) { mutableStateOf(restored(sameCopy = false)?.readerNavigated ?: false) }
+    dev.hermeskotlin.ui.composer3.Composer3ListHook(listState) { pinned = false; readerNavigated = true; collapse.navigated() }
     // Once the user sends from here, what follows is their own conversation, not news to mark or jump to.
     var unreadSettled by remember(readUpTo) { mutableStateOf(restored(sameCopy = false)?.unreadSettled ?: false) }
     // The opening jump is done; only then may reaching the end mark the chat read. A saved copy giving way to
@@ -2873,7 +2883,8 @@ private fun Messages(
                         Modifier
                     }
                     Box(
-                        foundOutline.drawBehind {
+                        // Marked after a jump to it; on a phone a swipe right quotes it (composer3).
+                        foundOutline.then(dev.hermeskotlin.ui.composer3.composer3RowModifier(message, canReply)).drawBehind {
                             if (rail != null && (linkedAbove || linkedBelow)) {
                                 // In the list's side margin, clear of avatars and text.
                                 val x = -9.dp.toPx()
@@ -2952,6 +2963,8 @@ private fun Messages(
                         is ChatMessage.Notice -> ReviewSummaryRow(message.text) ?: NoticeLine(message)
                     }
                     }
+                    // A prompt sent with a quote links back to the message quoted (composer3).
+                    dev.hermeskotlin.ui.composer3.Composer3QuoteJump(message, messages, index)
                     for (card in cardsByMessage[message.key].orEmpty()) {
                         key(card.cardId) {
                             Box(Modifier.padding(top = 12.dp)) { GatewayAgentScreenCard(card) }
@@ -2979,6 +2992,8 @@ private fun Messages(
             messages, listState, Modifier.align(Alignment.TopCenter).padding(top = windowControlsHeight()),
             onJump = { pinned = false; readerNavigated = true; collapse.navigated() },
         )
+        // After a jump to a quote or a heading: back to where the reader was (composer3).
+        dev.hermeskotlin.ui.composer3.Composer3ReturnPill(Modifier.align(Alignment.BottomCenter).padding(bottom = bottomInset + 16.dp))
         // Where there's room beside the reading column: a tick per prompt to jump to (PromptNavigatorRail.kt).
         if (LocalAppSettings.current.promptNavigatorRail && maxWidth >= READING_WIDTH + 64.dp) {
             PromptNavigatorRail(
@@ -3430,8 +3445,9 @@ internal fun UserBubble(
             val branchLabel = stringResource(Res.string.chat_branch_here)
             val steerNow = steerQueuedMenuItem(onSteerNow)
             val chats3Marks = dev.hermeskotlin.ui.chats3.chats3MessageItems(message).takeIf { !message.pending }.orEmpty()
+            val composer3Items = dev.hermeskotlin.ui.composer3.composer3MessageItems(message)
             val menuItems = {
-                chats3Marks + listOfNotNull(
+                chats3Marks + composer3Items + listOfNotNull(
                     RowMenuItem(copyLabel, Lucide.Copy) { scope.launch { clipboard.setClipEntry(plainTextClipEntry(message.text)) } }
                         .takeIf { message.text.isNotBlank() },
                     // From here the comment is on all of the prompt; a desktop selection's menu comments on part of it.
@@ -4086,7 +4102,8 @@ internal fun AssistantReply(
             onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
             onRegenerate?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
-        ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) else emptyList()
+        ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) +
+            dev.hermeskotlin.ui.composer3.composer3MessageItems(message) else emptyList()
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }
         val hasMore = actions.isNotEmpty() || react != null
@@ -4407,6 +4424,7 @@ internal fun SlashSuggestions(
 ) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     val historyWord = stringResource(Res.string.gwadmin_prompt_history_group)
+    val mostUsedWord = stringResource(Res.string.composer3_slash_most_used)
     val list = rememberLazyListState()
     // The marked row kept in sight as Up and Down move past the list's edge; a group's heading counts as an item.
     LaunchedEffect(marked, suggestions) {
@@ -4447,7 +4465,7 @@ internal fun SlashSuggestions(
             if (group != null && group != suggestions.getOrNull(index - 1)?.group) {
                 item(key = "group-$index-$group") {
                     Text(
-                        (if (group == PROMPT_HISTORY_GROUP) historyWord else group).uppercase(),
+                        (if (group == PROMPT_HISTORY_GROUP) historyWord else if (group == dev.hermeskotlin.ui.composer3.COMPOSER3_MOST_USED_GROUP) mostUsedWord else group).uppercase(),
                         style = Theme[typography][caption].copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.06.em),
                         color = Theme[colors][textTertiary],
                         modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = if (index == 0) 4.dp else 10.dp, bottom = 2.dp),
@@ -5022,6 +5040,8 @@ private fun Composer(
                     Dictation3MemoPanel(actions)
                     Dictation3OneWayChip(actions)
                     TidyChip(actions.tidy, actions.composer, onTidy = actions::tidyDictation)
+                    // The mode, pinned prompts, the offer to schedule or watch (composer3/Composer3ComposerViews.kt).
+                    dev.hermeskotlin.ui.composer3.Composer3AboveField(actions, emptyChat = state.messages.isEmpty())
                     ComposerTextInput(
                         state = actions.composer,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 12.dp).focusRequester(focus)
@@ -5048,7 +5068,7 @@ private fun Composer(
                                     comments.isNotEmpty() -> stringResource(Res.string.chat_composer_anything_else)
                                     // Mid-task a message joins the running task, by Queue or Steer.
                                     state.running -> stringResource(Res.string.chat_composer_add_to_task)
-                                    else -> placeholder
+                                    else -> dev.hermeskotlin.ui.composer3.composer3Placeholder() ?: placeholder
                                 },
                                 style = Theme[typography][body],
                                 color = Theme[colors][textTertiary],
@@ -5076,6 +5096,8 @@ private fun Composer(
                         // The buttons are full 48dp targets, which already space their icons apart.
                     ) {
                         AttachButton(onClick = onAttach, enabled = attachments.size < OutgoingAttachment.MAX_COUNT)
+                        // Saved prompts, the mode, Schedule this and Watch (composer3).
+                        Snug { dev.hermeskotlin.ui.composer3.Composer3ToolsButton() }
                         // Queue and Steer need the room mid-task, so the model pill folds to its sparkle meanwhile.
                         val segments = state.running && hasText && !editing && !editingQueued && !command
                         Box(Modifier.weight(1f).padding(start = 2.dp), contentAlignment = Alignment.CenterStart) {
@@ -5269,7 +5291,7 @@ private fun CommandHint() {
 
 /** The two ways a message typed mid-task is shown to go: Queue, and Steer or, when that's the setting, Stop & send. */
 internal fun runningSegments(mode: RunningSend): List<RunningSend> =
-    listOf(RunningSend.Queue, if (mode == RunningSend.StopAndSend) RunningSend.StopAndSend else RunningSend.Steer)
+    listOf(RunningSend.Queue, if (mode == RunningSend.StopAndSend || mode == RunningSend.Redirect) mode else RunningSend.Steer)
 
 /**
  * Send while a task runs, as a segmented pill: each half sends the message its way, and the one [mode] picks
@@ -5281,7 +5303,7 @@ private fun RunningSendSegments(mode: RunningSend, attachments: Boolean, enabled
     val haptics = LocalHapticFeedback.current
     var menuOpen by remember { mutableStateOf(false) }
     val shown = runningSegments(mode)
-    val others = RunningSend.entries.filter { it !in shown && !(it == RunningSend.Steer && attachments) }
+    val others = RunningSend.entries.filter { it !in shown && !((it == RunningSend.Steer || it == RunningSend.Redirect) && attachments) }
     // Read for every mode up front: the semantics below are set outside composition.
     val labels = RunningSend.entries.associateWith { stringResource(it.label) }
     val summaries = RunningSend.entries.associateWith { stringResource(it.summary) }
@@ -5320,7 +5342,7 @@ private fun RunningSendSegments(mode: RunningSend, attachments: Boolean, enabled
         ) {
             shown.forEach { way ->
                 val on = way == mode
-                val usable = enabled && !(way == RunningSend.Steer && attachments)
+                val usable = enabled && !((way == RunningSend.Steer || way == RunningSend.Redirect) && attachments)
                 val tint = Theme[colors][if (on) onUserBubble else textTertiary]
                 val interaction = remember { MutableInteractionSource() }
                 Box(

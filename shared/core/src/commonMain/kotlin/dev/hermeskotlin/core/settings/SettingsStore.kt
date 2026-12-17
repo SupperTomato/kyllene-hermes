@@ -63,7 +63,11 @@ enum class DictationEngine { Device, Gateway }
  * reads it after its current tool call), [Queue] holds it for the next turn, [StopAndSend] stops the
  * reply and sends it as a fresh turn.
  */
-enum class RunningSend { Steer, Queue, StopAndSend }
+enum class RunningSend { Steer, Queue, StopAndSend,
+
+    /** `session.redirect`: the model drops what it's writing and answers again with the new message, in the same turn (composer3). */
+    Redirect,
+}
 
 /**
  * A setting that belongs to this device only, such as the desktop's zoom: a backup leaves it out, and a restore keeps
@@ -674,6 +678,8 @@ data class AppSettings(
     /** Round-3 phone tools: alarms kept in the app, direct calls and texts, the intents allowlist, action tiles. */
     @DeviceLocal
     val phoneTools3: PhoneTools3Settings = PhoneTools3Settings(),
+    /** The composer and message actions, round 3: scheduling from what's typed, saved prompts, modes, per-chat display (Composer3Settings.kt). */
+    val composer3: dev.hermeskotlin.core.composer3.Composer3Settings = dev.hermeskotlin.core.composer3.Composer3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

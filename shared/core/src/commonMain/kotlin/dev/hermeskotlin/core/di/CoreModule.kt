@@ -138,6 +138,7 @@ val coreModule = module {
     // Where a self-improvement review's changed files are (ReviewSummaryRow).
     single { dev.hermeskotlin.core.chat.ReviewFiles(get()) }
     single { CronApi(get()) }
+    single { dev.hermeskotlin.core.composer3.Composer3Jobs(get(), get()) }
     single { dev.hermeskotlin.core.cron.CronAlarmWatcher(get(), get(), get(), get(), get()) }
     single { CapabilitiesApi(get()) }
     single { SkillsHubApi(get()) }

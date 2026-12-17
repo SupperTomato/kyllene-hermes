@@ -392,7 +392,15 @@ class ChatSession(
      * reply meanwhile) while its reaction is still being saved is ignored, as the same emoji again would take it
      * off after its follow-up has gone.
      */
-    suspend fun react(replyKey: String, reaction: ReplyReaction, stillOpen: () -> Boolean) {
+    suspend fun react(replyKey: String, reaction: ReplyReaction, stillOpen: () -> Boolean) =
+        reactWith(replyKey, reaction.emoji, reaction::prompt, stillOpen)
+
+    /** [react] with any [emoji] the user picked (composer3's reaction sheet): only the reaction, no follow-up prompt. */
+    suspend fun reactWithEmoji(replyKey: String, emoji: String, stillOpen: () -> Boolean) =
+        reactWith(replyKey, emoji, { null }, stillOpen)
+
+    private suspend fun reactWith(replyKey: String, emoji: String, followUp: (String) -> String?, stillOpen: () -> Boolean) {
+        if (emoji.isBlank()) return
         val reply = _state.value.messages.filterIsInstance<ChatMessage.Assistant>().firstOrNull { it.key == replyKey }
             ?.takeUnless { it.streaming } ?: return
         val rowId = reply.reactionRowId ?: return
@@ -400,7 +408,7 @@ class ChatSession(
         reacting.update { rows -> (rowId !in rows).also { claimed = it }.let { if (it) rows + rowId else rows } }
         if (!claimed) return
         try {
-            reactionMutex.withLock { reactToStoredReply(reply, rowId, reaction, stillOpen) }
+            reactionMutex.withLock { reactToStoredReply(reply, rowId, emoji, followUp, stillOpen) }
         } finally {
             reacting.update { it - rowId }
         }
@@ -409,7 +417,8 @@ class ChatSession(
     private suspend fun reactToStoredReply(
         reply: ChatMessage.Assistant,
         rowId: Long,
-        reaction: ReplyReaction,
+        reactionEmoji: String,
+        followUp: (String) -> String?,
         stillOpen: () -> Boolean,
     ) {
         try {
@@ -424,15 +433,15 @@ class ChatSession(
             if (!stillOpen() || connectedClient() !== client || shown == null) return
             // The same emoji again clears it on the gateway, so what happens follows the gateway's state, not the
             // screen's. One set where the screen showed none, as on another client not yet reloaded here, is set again.
-            val setting = shown.userReaction != reaction.emoji
+            val setting = shown.userReaction != reactionEmoji
             suspend fun send() = client.request("message.react", buildJsonObject {
                 put("session_id", runtimeId)
                 put("row_id", rowId)
-                put("emoji", reaction.emoji)
+                put("emoji", reactionEmoji)
             }) as? JsonObject
             val result = try {
                 send().let { first ->
-                    val cleared = userReactionEmoji(first?.get("reactions")) != reaction.emoji
+                    val cleared = userReactionEmoji(first?.get("reactions")) != reactionEmoji
                     if (setting && cleared && first?.get("reactions") is JsonArray) send() else first
                 }
             } catch (e: RpcException) {
@@ -465,7 +474,7 @@ class ChatSession(
                     .forEach { dismissReactionFollowUp(it.key) }
             }
             if (cache != null) scope.launch { refreshSavedCopy() }
-            if (emoji == reaction.emoji) reaction.prompt(reply.text)?.let { prompt ->
+            if (emoji == reactionEmoji) followUp(reply.text)?.let { prompt ->
                 submitPrompt(
                     prompt, emptyList(), display = null, queue = _state.value.running, voiceLive = null,
                     resent = emptyList(), keepRejected = true, hidden = true, replyReactionRowId = rowId,
@@ -2443,7 +2452,7 @@ class ChatSession(
      * and that turn shows up like one started elsewhere, its prompt pulled from the transcript.
      * A card answer opts out of client fallback so a refused steer cannot start another turn.
      */
-    suspend fun steer(text: String, fallbackToPrompt: Boolean = true): SendOutcome {
+    suspend fun steer(text: String, fallbackToPrompt: Boolean = true, redirect: Boolean = false): SendOutcome {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return SendOutcome.NotSent
         val client = connectedClient()
@@ -2472,11 +2481,13 @@ class ChatSession(
             } ?: 0L,
         )
         val reply = try {
-            steerOnGateway(client, runtimeId, trimmed, generation)
+            steerOnGateway(client, runtimeId, trimmed, generation, if (redirect) "session.redirect" else "session.steer")
         } catch (e: CancellationException) {
             throw e
         } catch (e: RpcException) {
             removeMessage(key)
+            // An agent that can't redirect (or an older gateway) still takes it as a steer (composer3).
+            if (redirect && (e.code == STEER_UNSUPPORTED || e.code == METHOD_NOT_FOUND)) return steer(trimmed, fallbackToPrompt)
             if (fallbackToPrompt) {
                 if (e.code == STEER_UNSUPPORTED) return submit(trimmed)
                 // Refused before any agent saw it: it can run next as an ordinary prompt.
@@ -2505,7 +2516,7 @@ class ChatSession(
                 unknownError = STEER_MAYBE_DELIVERED,
             ) {}
         }
-        if (status != STEER_ACCEPTED) {
+        if (status != STEER_ACCEPTED && !(redirect && status == REDIRECT_ACCEPTED)) {
             removeMessage(key)
             if (fallbackToPrompt) return submit(trimmed, queue = true)
             _state.update { it.copy(error = STEER_NOT_SENT) }
@@ -2796,9 +2807,15 @@ class ChatSession(
      *
      * @throws SteerNotSent when the running turn couldn't be read.
      */
-    private suspend fun steerOnGateway(client: JsonRpcClient, runtimeId: String, text: String, generation: Long?): JsonObject? {
+    private suspend fun steerOnGateway(
+        client: JsonRpcClient,
+        runtimeId: String,
+        text: String,
+        generation: Long?,
+        method: String = "session.steer",
+    ): JsonObject? {
         suspend fun send(id: String, generation: Long?) = client.request(
-            "session.steer",
+            method,
             buildJsonObject {
                 put("session_id", id)
                 put("text", text)
@@ -4990,6 +5007,9 @@ class ChatSession(
 
         /** `session.steer`'s status for a steer the running turn took in. */
         const val STEER_ACCEPTED = "queued"
+
+        /** `session.redirect`'s status for a redirect the running turn took (a queued one is [STEER_ACCEPTED]'s). */
+        const val REDIRECT_ACCEPTED = "redirected"
 
         /** `session.steer`'s status for a steer the agent didn't take, or (on the session authority) may have. */
         const val STEER_REJECTED = "rejected"

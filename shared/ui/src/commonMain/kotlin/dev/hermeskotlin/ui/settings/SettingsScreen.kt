@@ -827,6 +827,8 @@ internal fun SettingsView(
                         detailLines = 2,
                     )
                     ModelsUsageChatRows(settings, onUpdate)
+                    // Saved prompts, trigger phrases, scheduling offers, `/` ranking, swipe to quote (Composer3SettingsRows.kt).
+                    Composer3SettingsRows(settings, onUpdate)
                     Divider()
                     SwitchRow(
                         title = stringResource(Res.string.settings_use_last_project),
@@ -2016,6 +2018,7 @@ private fun runningSendLabel(mode: RunningSend): String = stringResource(
         RunningSend.Steer -> Res.string.running_send_steer_label
         RunningSend.Queue -> Res.string.running_send_queue_label
         RunningSend.StopAndSend -> Res.string.running_send_stop_and_send_label
+        RunningSend.Redirect -> Res.string.composer3_redirect_label
     },
 )
 
@@ -2026,6 +2029,7 @@ private fun runningSendSummary(mode: RunningSend): String = stringResource(
         RunningSend.Steer -> Res.string.running_send_steer
         RunningSend.Queue -> Res.string.running_send_queue
         RunningSend.StopAndSend -> Res.string.running_send_stop_and_send
+        RunningSend.Redirect -> Res.string.composer3_redirect
     },
 )
 

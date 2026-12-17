@@ -1340,6 +1340,11 @@ class ChatViewModel(
         viewModelScope.launch { chat.react(key, reaction) { session.value === chat } }
     }
 
+    override fun reactWithEmoji(key: String, emoji: String) {
+        val chat = session.value ?: return
+        viewModelScope.launch { chat.reactWithEmoji(key, emoji) { session.value === chat } }
+    }
+
     override fun explain(source: CommentSource, anchor: SelectionAnchor) {
         val chat = session.value
         val idle = chat != null && !state.value.running && connectionState.value is ConnectionState.Connected
@@ -1445,11 +1450,12 @@ class ChatViewModel(
         val catalog = catalog()
         if (query == "/") {
             catalog?.suggestions.orEmpty().filterNot { SlashRoute.hidden(it.text.removePrefix("/"), catalog) }
+                .let { dev.hermeskotlin.ui.composer3.composer3RankSlash(it, bare = true, settings.settings.value, target?.profile) }
         } else {
             slashApi.complete(query, runtimeId).filter { row ->
                 if (row.kind == SlashKind.Option) row.text.trim() != query.trim()
                 else !SlashRoute.hidden(row.text.removePrefix("/").substringBefore(' '), catalog)
-            }
+            }.let { dev.hermeskotlin.ui.composer3.composer3RankSlash(it, bare = false, settings.settings.value, target?.profile) }
         }
     } catch (e: CancellationException) {
         throw e
@@ -1696,7 +1702,12 @@ class ChatViewModel(
             TypedInputs.sent(chat.gateway)
             return if (_editingQueued.value) sendQueuedEdit(chat, key, text, comments) else sendEdit(chat, key, text, comments)
         }
-        val command = SlashCommand.parse(text.trim()).takeIf { attachments.isEmpty() }
+        // A saved prompt's trigger phrase and the chat's mode (Plan, Ask) shape what goes (composer3); Agent leaves it as typed.
+        val shaped = dev.hermeskotlin.ui.composer3.composer3Shape(
+            settings.settings.value, target?.gateway?.gatewayUrl?.value, target?.profile,
+            state.value.storedSessionId ?: target?.storedSessionId, text, attachments.isNotEmpty(),
+        )
+        val command = SlashCommand.parse(shaped.text.trim()).takeIf { attachments.isEmpty() }
         if (command?.name == "") return
         discardImagePastes()
         val sentQuote = replyQuote?.takeIf { text.startsWith(it.prefix) }
@@ -1704,6 +1715,8 @@ class ChatViewModel(
         // Commands run at once either way; they never become a turn to queue. Waiting comments stay for the next prompt.
         if (command != null) {
             composer.clearText()
+            // Counted for the `/` list's ranking, when typed as a command (composer3).
+            if (text.trim().startsWith("/")) dev.hermeskotlin.ui.composer3.composer3CountCommand(settings, target?.profile, command.name)
             runCommand(chat, command)
             return
         }
@@ -1718,7 +1731,9 @@ class ChatViewModel(
         // Names put right in a dictated draft are learned (Settings › Voice › Learn words).
         listening2Learn(dictated, text, settings.settings.value)
         dictated = null
-        val outgoing = (if (comments.isEmpty()) text else formatReview(comments, text)).let { if (oneWay) dictation3OneWayText(it) else it }
+        val outgoing = (if (comments.isEmpty()) shaped.text else formatReview(comments, shaped.text)).let { if (oneWay) dictation3OneWayText(it) else it }
+        // The bubble shows what was typed, not the mode's instruction around it.
+        val shown = shaped.display?.takeIf { comments.isEmpty() && !oneWay }
         // Dictated, its reply may be read aloud; typed, it quiets the voice (SpokenReplies).
         spokenReplies.sending(chat, text, chat.gateway, chat.profile)
         tidy.dismiss()
@@ -1727,11 +1742,12 @@ class ChatViewModel(
             // The gateway out of reach: kept in the outbox to go once it's back (OfflineOutbox), not failed.
             if (attachments.isEmpty() && offlineOutbox?.offer(chat, outgoing) == true) return@launch
             val outcome = when (running) {
-                null -> chat.submit(outgoing, attachments)
+                null -> chat.submit(outgoing, attachments, display = shown)
                 RunningSend.Steer -> chat.steer(outgoing)
-                RunningSend.Queue -> chat.submit(outgoing, attachments, queue = true)
+                RunningSend.Queue -> chat.submit(outgoing, attachments, display = shown, queue = true)
+                RunningSend.Redirect -> chat.steer(outgoing, redirect = true)
                 RunningSend.StopAndSend -> {
-                    val result = chat.stopAndSubmit(outgoing, attachments)
+                    val result = chat.stopAndSubmit(outgoing, attachments, display = shown)
                     restorePrompts(chat, result.dropped)
                     result.outcome
                 }
@@ -1790,7 +1806,7 @@ class ChatViewModel(
                 null -> chat.submit(text, emptyList())
                 RunningSend.Steer -> chat.steer(text)
                 // Stopping someone's run from a box in another app is too much; it waits its turn instead.
-                RunningSend.Queue, RunningSend.StopAndSend -> chat.submit(text, emptyList(), queue = true)
+                RunningSend.Queue, RunningSend.StopAndSend, RunningSend.Redirect -> chat.submit(text, emptyList(), queue = true)
             }
             if (outcome == SendOutcome.NotSent) returnDraft(chat, text)
         }
