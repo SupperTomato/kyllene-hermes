@@ -281,6 +281,7 @@ class BotsApiTest {
             JsonObject(mapOf(slot to JsonPrimitive(occurrence), "scribe:other" to JsonPrimitive(preserved))),
             last["ui_meta"]!!.jsonObject[ROUTINE_DISMISSALS_META_KEY],
         )
+    }
 
     @Test
     fun theAssistantsToolsetsArePinnedToExactlyThoseOn() = runTest {
