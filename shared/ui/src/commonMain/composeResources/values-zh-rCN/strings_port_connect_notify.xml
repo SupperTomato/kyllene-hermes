@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connection, notifications and offline: the gateway address at home, Notifications anywhere, the outbox. -->
+<resources>
+    <string name="gateways_home_address">在家地址</string>
+    <string name="gateways_home_address_title">在家地址</string>
+    <string name="gateways_home_address_detail">在其自身网络中访问“%1$s”所用的地址，例如局域网或 Tailnet 名称。其聊天、配置文件和登录保持不变。</string>
+    <string name="gateways_connected_at">通过 %1$s 连接</string>
+    <string name="gateways_via_home">在家地址</string>
+    <string name="gateways_via_public">公网地址</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connection, notifications and offline: the gateway address at home, Notifications anywhere, the outbox. -->
+<resources>
+    <string name="gateways_home_address">Cím otthon</string>
+    <string name="gateways_home_address_title">Cím otthon</string>
+    <string name="gateways_home_address_detail">Az a cím, amelyen a(z) „%1$s” a saját hálózatán elérhető, például egy LAN- vagy Tailnet-név. A beszélgetések, profilok és a bejelentkezés ugyanazok maradnak.</string>
+    <string name="gateways_connected_at">Kapcsolódva ezen: %1$s</string>
+    <string name="gateways_via_home">otthoni cím</string>
+    <string name="gateways_via_public">nyilvános cím</string>
+</resources>

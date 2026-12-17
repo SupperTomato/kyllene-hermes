@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connection, notifications and offline: the gateway address at home, Notifications anywhere, the outbox. -->
+<resources>
+    <string name="gateways_home_address">Adresse zu Hause</string>
+    <string name="gateways_home_address_title">Adresse zu Hause</string>
+    <string name="gateways_home_address_detail">Die Adresse, unter der „%1$s“ im eigenen Netzwerk erreichbar ist, etwa ein LAN- oder Tailnet-Name. Chats, Profile und Anmeldung bleiben dieselben.</string>
+    <string name="gateways_connected_at">Verbunden über %1$s</string>
+    <string name="gateways_via_home">Adresse zu Hause</string>
+    <string name="gateways_via_public">öffentliche Adresse</string>
+</resources>
