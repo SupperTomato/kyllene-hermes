@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.sessions
 
+import com.composables.icons.lucide.Bird
+import dev.hermeskotlin.ui.magpie.MagpiePage
 import dev.hermeskotlin.designsystem.components.Tooltip
 import dev.hermeskotlin.designsystem.components.handCursor
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -462,6 +464,7 @@ fun SessionsSidebar(
     }
     var pluginsOpen by remember { mutableStateOf(false) }
     var insightsOpen by remember { mutableStateOf(false) }
+    var magpieOpen by remember { mutableStateOf(false) }
     val pageInMain = mainPage?.enabled == true
     // Restore only quota when it was on screen; leave the drawer and other Hub pages at their usual defaults.
     var subscriptionUsageOpen by rememberSaveable(stateSaver = Saver(
@@ -537,6 +540,7 @@ fun SessionsSidebar(
         configOpen = false
         pluginsOpen = false
         insightsOpen = false
+        magpieOpen = false
         subscriptionUsageOpen = false
     }
     LaunchedEffect(inboxLink) {
@@ -547,7 +551,7 @@ fun SessionsSidebar(
         inboxOpenKey = link.key
         onInboxLinkTaken(link)
     }
-    val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || subscriptionUsageOpen
+    val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || magpieOpen || subscriptionUsageOpen
 
     val showHubTab = navPages.isNotEmpty()
     LaunchedEffect(showHubTab) { if (!showHubTab) hubOpen = false }
@@ -745,6 +749,7 @@ fun SessionsSidebar(
                     SidebarPage.Plugins -> pluginsOpen = true
                     SidebarPage.Insights -> insightsOpen = true
                     SidebarPage.SubscriptionUsage -> subscriptionUsageOpen = true
+                    SidebarPage.Magpie -> magpieOpen = true
                 }
             }
             else -> false
@@ -787,6 +792,7 @@ fun SessionsSidebar(
         configOpen -> "config"
         pluginsOpen -> "plugins"
         insightsOpen -> "insights"
+        magpieOpen -> "magpie"
         subscriptionUsageOpen -> "subscription-usage"
         else -> null
     }
@@ -874,6 +880,12 @@ fun SessionsSidebar(
                 onBack = ::backFromPage,
                 onSessionExpired = onSessionExpired,
             )
+            magpieOpen -> MagpiePage(
+                gateway = gateway,
+                profile = profile,
+                onBack = ::backFromPage,
+                onSessionExpired = onSessionExpired,
+            )
         }
     }
     LaunchedEffect(returnDockFocus, pageOpen, state.filter, sidebarTab, sidebarTabs, visible, searchOpen, selection.active) {
@@ -904,6 +916,7 @@ fun SessionsSidebar(
                 SidebarPage.Plugins -> pluginsOpen = true
                 SidebarPage.Insights -> insightsOpen = true
                 SidebarPage.SubscriptionUsage -> subscriptionUsageOpen = true
+                SidebarPage.Magpie -> magpieOpen = true
                 SidebarPage.Config -> configOpen = true
                 SidebarPage.Chats, SidebarPage.Bots -> Unit
             }
@@ -1475,6 +1488,7 @@ internal fun SessionsSidebarSample(
         HubEntry(SidebarPage.Capabilities, Lucide.Blocks, stringResource(Res.string.sessions_nav_capabilities), stringResource(Res.string.sessions_hub_capabilities_detail)) {},
         HubEntry(SidebarPage.Plugins, Lucide.Puzzle, stringResource(Res.string.sessions_nav_plugins), stringResource(Res.string.sessions_hub_plugins_detail)) {},
         HubEntry(SidebarPage.Insights, Lucide.ChartColumn, stringResource(Res.string.sessions_nav_insights), stringResource(Res.string.sessions_hub_insights_detail)) {},
+        HubEntry(SidebarPage.Magpie, Lucide.Bird, stringResource(Res.string.sessions_nav_magpie), stringResource(Res.string.sessions_hub_magpie_detail)) {},
         HubEntry(SidebarPage.Config, Lucide.SlidersHorizontal, stringResource(Res.string.sessions_nav_config), stringResource(Res.string.sessions_hub_config_detail)) {},
     )
     SidebarFrame { footer ->
@@ -2090,6 +2104,7 @@ internal val NAV_PAGES = listOf(
     SidebarPage.Scheduled,
     SidebarPage.Insights,
     SidebarPage.SubscriptionUsage,
+    SidebarPage.Magpie,
     SidebarPage.Capabilities,
     SidebarPage.Plugins,
     SidebarPage.Config,
@@ -2112,6 +2127,7 @@ internal fun navIcon(page: SidebarPage): ImageVector = when (page) {
     SidebarPage.Scheduled -> Lucide.CalendarClock
     SidebarPage.Insights -> Lucide.ChartColumn
     SidebarPage.SubscriptionUsage -> Lucide.ChartPie
+    SidebarPage.Magpie -> Lucide.Bird
     SidebarPage.Capabilities -> Lucide.Blocks
     SidebarPage.Plugins -> Lucide.Puzzle
     SidebarPage.Config -> Lucide.SlidersHorizontal
@@ -2126,6 +2142,7 @@ internal fun navLabel(page: SidebarPage): StringResource = when (page) {
     SidebarPage.Scheduled -> Res.string.sessions_nav_scheduled
     SidebarPage.Insights -> Res.string.sessions_nav_insights
     SidebarPage.SubscriptionUsage -> Res.string.chat_usage_subscription_cached
+    SidebarPage.Magpie -> Res.string.sessions_nav_magpie
     SidebarPage.Capabilities -> Res.string.sessions_nav_capabilities
     SidebarPage.Plugins -> Res.string.sessions_nav_plugins
     SidebarPage.Config -> Res.string.sessions_nav_config

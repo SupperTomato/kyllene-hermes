@@ -1,0 +1,60 @@
+package dev.hermeskotlin.ui.magpie
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.use
+import com.composeunstyled.theme.ColorScheme
+import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.HermesTheme
+import dev.hermeskotlin.designsystem.background
+import dev.hermeskotlin.designsystem.colors
+import org.jetbrains.skia.EncodedImageFormat
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertTrue
+
+/**
+ * Draws [content] in the app's theme, [widthDp] by [heightDp] at 2x, to `shared/ui/build/magpie-snapshots/[name].png`,
+ * so a tab's look can be checked by eye. Draw a tab's view from a decoded reply (not its loading wrapper): frames
+ * are drawn for about a second, enough for the strings and fonts, not for a network read.
+ */
+internal fun magpieSnapshot(
+    name: String,
+    widthDp: Int = 412,
+    heightDp: Int = 1600,
+    dark: Boolean = false,
+    content: @Composable () -> Unit,
+): File {
+    val scale = 2f
+    val out = File("build/magpie-snapshots/$name.png").absoluteFile
+    out.parentFile.mkdirs()
+    ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale)) {
+        HermesTheme(if (dark) ColorScheme.Dark else ColorScheme.Light) {
+            Box(Modifier.fillMaxSize().background(Theme[colors][background])) { content() }
+        }
+    }.use { scene ->
+        var image = scene.render(0)
+        for (frame in 1..12) {
+            Thread.sleep(80)
+            image = scene.render(frame * 100_000_000L)
+        }
+        out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
+    }
+    return out
+}
+
+class MagpieSnapshotsTest {
+
+    @Test
+    fun drawsThePageWithItsTabBar() {
+        val file = magpieSnapshot("page-overview", heightDp = 700) {
+            MagpieView(MagpieUiState(), onBack = {}, onSelect = {}, onSelectGroup = {}, onRefresh = {}, place = "Home")
+        }
+        assertTrue(file.length() > 1000, "nothing drawn to $file")
+    }
+}

@@ -1,5 +1,6 @@
 package dev.hermeskotlin.core.di
 
+import dev.hermeskotlin.core.magpie.MagpieApi
 import dev.hermeskotlin.core.auth.AuthApi
 import dev.hermeskotlin.core.auth.BrowserSignIn
 import dev.hermeskotlin.core.auth.SignInKeepAlive
@@ -120,6 +121,7 @@ val coreModule = module {
     single { PluginsApi(get()) }
     single { NextPromptApi(get(), get(), get()) }
     single { InsightsApi(get()) }
+    single { MagpieApi(get(), get()) }
     single { ConfigApi(get()) }
     single { LastChatStore(get()) }
     single { AgentScreens() }

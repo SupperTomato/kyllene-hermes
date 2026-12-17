@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.di
 
+import dev.hermeskotlin.ui.magpie.MagpieViewModel
 import dev.hermeskotlin.core.di.coreModule
 import dev.hermeskotlin.core.di.platformModule
 import dev.hermeskotlin.core.voice.DeviceLock
@@ -49,6 +50,7 @@ val uiModule = module {
     viewModelOf(::ConfigViewModel)
     viewModelOf(::PluginsViewModel)
     viewModelOf(::InsightsViewModel)
+    viewModelOf(::MagpieViewModel)
     // Spelled out: past 22 parameters viewModelOf has no overload, and the last two are optional.
     viewModel {
         ChatViewModel(

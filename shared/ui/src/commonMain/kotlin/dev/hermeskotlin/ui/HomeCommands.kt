@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui
 
+import com.composables.icons.lucide.Bird
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -159,6 +160,7 @@ private val PAGE_ICONS = listOf(
     SidebarPage.Plugins to Lucide.Puzzle,
     SidebarPage.Insights to Lucide.ChartColumn,
     SidebarPage.SubscriptionUsage to Lucide.ChartPie,
+    SidebarPage.Magpie to Lucide.Bird,
 )
 
 internal fun quickEntryKeys(keys: String, enabled: Boolean, mac: Boolean, taken: Boolean, status: QuickEntryHotkey.Status?): String? =
