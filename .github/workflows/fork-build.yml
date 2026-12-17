@@ -40,6 +40,19 @@ jobs:
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
 
+      # Memory headroom, as in fork-tests.yml: 8 GB more swap and each JVM test task's heap capped at 3 GB (alone,
+      # :shared:ui:jvmTest left 274 MB of the runner's 16 GB free).
+      - name: Memory headroom
+        run: |
+          if sudo fallocate -l 8G /mnt/ci.swap && sudo chmod 600 /mnt/ci.swap && sudo mkswap /mnt/ci.swap >/dev/null \
+            && sudo swapon /mnt/ci.swap; then :; else echo "::warning::Could not add swap"; fi
+          free -m
+          cat > "$RUNNER_TEMP/ci.init.gradle" <<'EOF'
+          allprojects {
+              tasks.withType(Test).matching { it.name == 'jvmTest' }.configureEach { maxHeapSize = '3g' }
+          }
+          EOF
+
       # Pinned to commits, as upstream's CI.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -83,6 +96,7 @@ jobs:
           out = Path('kbuild-out')
           log = out / 'gradle.log'
           cmd = ['xvfb-run', '-a', './gradlew', *shlex.split(os.environ['ARGS']), '--no-daemon', '--max-workers=4',
+                 '--init-script', os.path.join(os.environ['RUNNER_TEMP'], 'ci.init.gradle'),
                  '-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8',
                  '-Dkotlin.daemon.jvmargs=-Xmx3g',
                  '-Dorg.gradle.internal.repository.max.retries=6',

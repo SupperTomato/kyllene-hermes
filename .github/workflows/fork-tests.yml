@@ -56,6 +56,21 @@ jobs:
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
 
+      # Memory headroom: 8 GB more swap on the runner (16 GB of memory, 3 GB of swap), and each JVM test task's heap
+      # capped at 3 GB (with no cap the JVM takes up to a quarter of the machine). merge/round3t's jvm part outgrew the
+      # runner twice, ~2 min into :shared:ui:jvmTest ("The runner has received a shutdown signal", exit code 143): the
+      # Gradle daemon (6 GB), the Kotlin daemon and two ui test forks of 3-4 GB each; ui's tests alone left 274 MB free.
+      - name: Memory headroom
+        run: |
+          if sudo fallocate -l 8G /mnt/ci.swap && sudo chmod 600 /mnt/ci.swap && sudo mkswap /mnt/ci.swap >/dev/null \
+            && sudo swapon /mnt/ci.swap; then :; else echo "::warning::Could not add swap"; fi
+          free -m
+          cat > "$RUNNER_TEMP/ci.init.gradle" <<'EOF'
+          allprojects {
+              tasks.withType(Test).matching { it.name == 'jvmTest' }.configureEach { maxHeapSize = '3g' }
+          }
+          EOF
+
       # Pinned to commits, as upstream's CI.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -83,7 +98,7 @@ jobs:
           log="$RUNNER_TEMP/gradle.log"
           for attempt in 1 2 3; do
             set +e
-            ${{ matrix.gradle }} --no-daemon --continue --max-workers=4 \
+            ${{ matrix.gradle }} --no-daemon --continue --max-workers=4 --init-script "$RUNNER_TEMP/ci.init.gradle" \
               -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
               -Dkotlin.daemon.jvmargs="-Xmx3g" \
               -Dorg.gradle.internal.repository.max.retries=6 -Dorg.gradle.internal.repository.initial.backoff=2000 \
