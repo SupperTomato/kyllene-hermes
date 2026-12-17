@@ -2,6 +2,7 @@ package dev.hermeskotlin.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.hermeskotlin.core.wear.WatchGatewaySwitch
 import dev.hermeskotlin.core.backup.GatewayBackups
 import dev.hermeskotlin.ui.backup.BackupOffers
 import dev.hermeskotlin.core.auth.AuthApi
@@ -265,6 +266,8 @@ class AppViewModel(
                 if (current != null) switching = viewModelScope.launch { failOver(current, target) }
             }
         }
+        // A gateway picked on the watch opens here, as the gateways sheet would.
+        viewModelScope.launch { WatchGatewaySwitch.follow { switchGateway(it) } }
         // An offer is for the gateway whose chats are open: switching away or signing out drops it.
         viewModelScope.launch {
             _route.collect { route -> backupOffers.gatewayChanged((route as? Route.Chat)?.gateway?.gatewayUrl) }

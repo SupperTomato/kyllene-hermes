@@ -22,10 +22,12 @@ import dev.hermeskotlin.wearlink.HistoryPager
 import dev.hermeskotlin.wearlink.shouldLoadHistory
 import dev.hermeskotlin.wearlink.PhoneStatus
 import dev.hermeskotlin.wearlink.PhoneStatusRequest
+import dev.hermeskotlin.wearlink.GatewaySwitch
+import dev.hermeskotlin.wearlink.WatchGateway
 import dev.hermeskotlin.wearlink.RecordedAsk
+import dev.hermeskotlin.wearlink.writeRecordedAsk
 import dev.hermeskotlin.wearlink.ReplyPhase
 import dev.hermeskotlin.wearlink.ReplySpeech
-import dev.hermeskotlin.wearlink.writeRecordedAsk
 import dev.hermeskotlin.wearlink.ReplyUpdate
 import dev.hermeskotlin.wearlink.RingEnd
 import dev.hermeskotlin.wearlink.RingOn
@@ -59,9 +61,9 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
+import java.io.File
 import java.util.UUID
 
-import java.io.File
 /** One ask and where its turn stands: [asked] is what was typed or recognized here (null until the phone transcribes). */
 data class WatchTurn(val askId: String, val asked: String?, val update: ReplyUpdate) {
     val running: Boolean get() = update.phase != ReplyPhase.Done && update.phase != ReplyPhase.Failed
@@ -243,6 +245,11 @@ class WatchLink(
     /** The phone's gateway talks live, so the watch can hold a voice call instead of sending what it heard. */
     val liveVoice: StateFlow<Boolean> = _liveVoice.asStateFlow()
 
+    private val _gateways = MutableStateFlow<List<WatchGateway>>(emptyList())
+
+    /** The phone's saved gateways, to switch between ([switchGateway]); none from an older phone. */
+    val gateways: StateFlow<List<WatchGateway>> = _gateways.asStateFlow()
+
     private val _call = MutableStateFlow<WatchCallState?>(null)
     val call: StateFlow<WatchCallState?> = _call.asStateFlow()
 
@@ -266,9 +273,15 @@ class WatchLink(
     private var profileChecked = false
     private var profileSync = false
 
-    /** Checks the phone's browsing profile before the watch uses its remembered selection. */
-    suspend fun synchronizeProfile(): Boolean = withContext(main) {
-        statusRequest?.let { return@withContext it.second.await() }
+    /**
+     * Checks the phone's browsing profile before the watch uses its remembered selection. With [switchTo], the phone
+     * moves to that saved gateway first, and the answer is how it stands there.
+     */
+    suspend fun synchronizeProfile(switchTo: String? = null): Boolean = withContext(main) {
+        statusRequest?.let { pending ->
+            val checked = pending.second.await()
+            if (switchTo == null) return@withContext checked
+        }
         val id = UUID.randomUUID().toString()
         val waiting = CompletableDeferred<Boolean>()
         statusRequest = id to waiting
@@ -278,9 +291,13 @@ class WatchLink(
         scope.launch(main) {
             try {
                 val chat = store.chat.value
-                val problem = send(WearPaths.STATUS, WearJson.encode(
-                    PhoneStatusRequest(chat.botProfile, id, chat.scope, store.accent.value?.revision),
-                )) { statusRequest?.first == id }
+                val problem = if (switchTo != null) {
+                    send(WearPaths.GATEWAY, WearJson.encode(GatewaySwitch(switchTo, id, store.accent.value?.revision))) { statusRequest?.first == id }
+                } else {
+                    send(WearPaths.STATUS, WearJson.encode(
+                        PhoneStatusRequest(chat.botProfile, id, chat.scope, store.accent.value?.revision),
+                    )) { statusRequest?.first == id }
+                }
                 if (problem != null) {
                     if (statusRequest?.first == id) {
                         profileChecked = false
@@ -318,8 +335,11 @@ class WatchLink(
     /** The ask whose voice was stopped here: its clips still arriving are dropped. */
     @Volatile private var silenced: String? = null
 
-    /** Sends what was said or typed; with [audio], the phone has the gateway transcribe it first. */
-    fun ask(text: String?, audio: ByteArray? = null, audioType: String? = null) {
+    /**
+     * Sends what was said or typed; with [audio] (a recording's file), the phone has the gateway transcribe it first.
+     * The file is streamed to the phone and deleted once sent, or once the ask goes no further.
+     */
+    fun ask(text: String?, audio: File? = null, audioType: String? = null) {
         speech.stop()
         dismissCall()
         val id = UUID.randomUUID().toString()
@@ -340,7 +360,7 @@ class WatchLink(
             val sent = if (audio != null) stream(WearPaths.recordingPath(id, bot), ask, audio) { generation == _profileReset.value && profileChecked && _turn.value?.askId == id }
                 else send(if (bot) WearPaths.BOT_ASK else WearPaths.ASK, WearJson.encode(ask)) { generation == _profileReset.value && profileChecked && _turn.value?.askId == id }
             if (sent != null) fail(id, sent)
-        }
+        }.also { job -> if (audio != null) job.invokeOnCompletion { audio.delete() } }
         watchdog?.cancel()
         watchdog = scope.launch {
             delay(ANSWER_WITHIN_MS)
@@ -349,7 +369,7 @@ class WatchLink(
                 _phone.value = PhoneState.NoHerald
                 fail(id, NO_HERALD.text(context))
             }
-        }.also { job -> if (audio != null) job.invokeOnCompletion { audio.delete() } }
+        }
     }
 
     /** Stops the running turn, and the voice reading a reply. */
@@ -706,6 +726,11 @@ class WatchLink(
         scope.launch(main) { synchronizeProfile() }
     }
 
+    /** Moves the phone to its saved gateway [url]; the watch follows once the phone says it has, as when it's moved there. */
+    fun switchGateway(url: String) {
+        scope.launch(main) { synchronizeProfile(switchTo = url) }
+    }
+
     /** A message from the selected phone, or the debug fake phone. */
     fun onMessage(path: String, data: ByteArray, sourceNode: String? = null) {
         scope.launch(main) {
@@ -776,6 +801,7 @@ class WatchLink(
                     profileChecked = valid
                     botChats = status.botChats
                     historySupported = status.history
+                    _gateways.value = status.gateways.orEmpty()
                     if (status.botProfile == store.chat.value.botProfile && (store.chat.value.scope == null || status.scope == store.chat.value.scope)) status.liveVoice?.let { _liveVoice.value = it }
                     _phone.value = when {
                         !status.signedIn -> PhoneState.SignedOut

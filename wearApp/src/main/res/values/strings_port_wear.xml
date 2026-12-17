@@ -6,4 +6,9 @@
     <string name="wear_port_channel_replies">Replies</string>
     <string name="wear_port_ongoing_working">Hermes is working</string>
     <string name="wear_port_ongoing_speaking">Hermes is speaking</string>
+    <!-- The phone's gateways, one picked from the watch -->
+    <string name="wear_port_gateways">Gateways</string>
+    <string name="wear_port_switch_gateway">Switch gateway</string>
+    <string name="wear_port_gateway_in_use">In use</string>
+    <string name="wear_port_gateway_sign_in">Sign in on the phone</string>
 </resources>

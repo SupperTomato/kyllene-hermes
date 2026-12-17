@@ -363,4 +363,18 @@ class WearLinkTest {
         val oneWord = clipForWatch("x".repeat(100), max = 40)
         assertEquals(40, oneWord.length)
     }
+
+    @Test
+    fun anOlderPhonesStatusHasNoGatewaysToSwitchTo() {
+        val status = WearJson.decode<PhoneStatus>("""{"signedIn":true,"connected":true}""".encodeToByteArray())!!
+        assertNull(status.gateways)
+    }
+
+    @Test
+    fun aGatewaySwitchAndTheGatewayListGoAcrossWhole() {
+        val switch = GatewaySwitch("https://work.example.ts.net", requestId = "r1", accentRevision = "7")
+        assertEquals(switch, WearJson.decode<GatewaySwitch>(WearJson.encode(switch)))
+        val status = PhoneStatus(true, true, gateways = listOf(WatchGateway("https://a.example", "Home", inUse = true), WatchGateway("https://b.example", "Lab", signedIn = false)))
+        assertEquals(status, WearJson.decode<PhoneStatus>(WearJson.encode(status)))
+    }
 }

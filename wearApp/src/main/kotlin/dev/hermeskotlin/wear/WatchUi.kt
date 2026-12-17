@@ -110,11 +110,11 @@ private val Geist = FontFamily(
     Font(R.font.geist_semibold, FontWeight.SemiBold),
 )
 
-private val Text1 = Color(0xFFF4F4F6)
+internal val Text1 = Color(0xFFF4F4F6)
 private val Text2 = Color(0xFFD4D4D8)
-private val Muted = Color(0xFF8A8A94)
+internal val Muted = Color(0xFF8A8A94)
 private val Surface = Color(0xFF16161A)
-private val Surface2 = Color(0xFF1C1C22)
+internal val Surface2 = Color(0xFF1C1C22)
 
 /** Herald blue, with the phone app's dark surfaces and text. */
 private val HeraldColors = ColorScheme(
@@ -141,7 +141,7 @@ internal fun watchColors(accent: WatchAccent?): ColorScheme =
         onPrimaryContainer = Color(accent.onFill),
     )
 
-private fun geist(size: Int, weight: FontWeight = FontWeight.Normal, color: Color = Text1, line: Int = 0) =
+internal fun geist(size: Int, weight: FontWeight = FontWeight.Normal, color: Color = Text1, line: Int = 0) =
     TextStyle(fontFamily = Geist, fontSize = size.sp, fontWeight = weight, color = color, lineHeight = if (line > 0) line.sp else (size * 1.3f).sp)
 
 @Composable
@@ -177,8 +177,10 @@ fun HeraldWatchApp(
                     )
                 }
                 composable(CHATS) {
-                    ChatsScreen(link = link, store = store, onPicked = { nav.popBackStack() }, onSettings = { nav.navigate(SETTINGS) })
+                    ChatsScreen(link = link, store = store, onPicked = { nav.popBackStack() }, onSettings = { nav.navigate(SETTINGS) }, onGateways = { nav.navigate(GATEWAYS) })
                 }
+                // Switched, the phone's new gateway resets the watch to the talk screen (profileReset above).
+                composable(GATEWAYS) { WatchGatewaysScreen(link = link, onPicked = { nav.popBackStack() }) }
                 composable(HISTORY) { WatchHistoryScreen(link, store, speech) }
                 composable(SETTINGS) { SettingsScreen(link = link, store = store) }
             }
@@ -258,9 +260,9 @@ private fun TalkScreen(
     val phone by link.phone.collectAsState()
     val chat by store.chat.collectAsState()
     val speaking by speech.speaking.collectAsState()
+    val replyPlaying by speech.sounding.collectAsState()
     val mic by listening.collectAsState()
     val callState by link.call.collectAsState()
-    val replyPlaying by speech.sounding.collectAsState()
     val listState = rememberTransformingLazyColumnState()
     val current = turn
     val call = callState
@@ -275,10 +277,10 @@ private fun TalkScreen(
         current?.update?.phase == ReplyPhase.Failed || mic.error != null -> OrbMood.Failed
         else -> OrbMood.Idle
     }
-    val onOrb = {
-        when {
     // The orb moves only with the microphone or speaker in use, on screen (OrbMotion).
     val moving = orbMoves(talkMedia(mic, replyPlaying) + callMedia(call), orbShown())
+    val onOrb = {
+        when {
             mic.recording -> onFinishRecording()
             running || speaking -> link.stop()
             else -> onMic()
@@ -314,9 +316,9 @@ private fun TalkScreen(
                     HeraldOrb(
                         mood = mood,
                         level = mic.level,
+                        moving = moving,
                         context = chat.contextPercent?.let { it / 100f },
                         modifier = Modifier
-                        moving = moving,
                             .size(orbSize.dp)
                             .clip(CircleShape)
                             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onOrb)
@@ -391,9 +393,9 @@ private fun CallScreen(call: WatchCallState, mood: OrbMood, moving: Boolean, tit
         HeraldOrb(
             mood = mood,
             level = call.level,
+            moving = moving,
             picture = picture,
             // Where the system shows the caller's picture: a little above the buttons, clear of the time.
-            moving = moving,
             modifier = Modifier.size(w * 0.24f).align(Alignment.Center).offset(y = -h * 0.06f),
         )
         CallButton(
@@ -645,7 +647,7 @@ private fun Notice(text: String, onClick: () -> Unit) {
 }
 
 /** An [accent] light rising from the bottom of the screen, brighter while something happens; amber or red to warn. */
-private fun Modifier.halo(mood: OrbMood, accent: Color): Modifier = drawBehind {
+internal fun Modifier.halo(mood: OrbMood, accent: Color): Modifier = drawBehind {
     val strength = when (mood) {
         OrbMood.Idle -> 0.18f
         OrbMood.Failed -> 0.2f
@@ -678,7 +680,7 @@ private val CallTabsShape = GenericShape { size, _ ->
 }
 
 @Composable
-private fun ChatsScreen(link: WatchLink, store: WatchStore, onPicked: () -> Unit, onSettings: () -> Unit) {
+private fun ChatsScreen(link: WatchLink, store: WatchStore, onPicked: () -> Unit, onSettings: () -> Unit, onGateways: () -> Unit) {
     val list by link.chats.collectAsState()
     val chat by store.chat.collectAsState()
     var showBots by rememberSaveable { mutableStateOf(store.chat.value.botProfile != null) }
@@ -730,6 +732,7 @@ private fun ChatsScreen(link: WatchLink, store: WatchStore, onPicked: () -> Unit
                     }
                 }
             }
+            if (!showBots) item(key = "gateway") { WatchGatewayRow(link, onGateways) }
             val current = list
             val error = if (showBots) current?.botError else current?.error
             when {
@@ -783,10 +786,10 @@ fun AssistPanel(
     val phone by link.phone.collectAsState()
     val chat by store.chat.collectAsState()
     val speaking by speech.speaking.collectAsState()
+    val replyPlaying by speech.sounding.collectAsState()
     MaterialTheme(colorScheme = watchColors(accent)) {
         val mood = when {
             listening.recording -> OrbMood.Listening
-    val replyPlaying by speech.sounding.collectAsState()
             listening.waiting -> OrbMood.Waiting
             turn?.update?.phase == ReplyPhase.WaitingOnPhone -> OrbMood.Waiting
             turn?.running == true -> OrbMood.Working
@@ -813,10 +816,10 @@ fun AssistPanel(
             HeraldOrb(
                 mood = mood,
                 level = listening.level,
+                moving = orbMoves(talkMedia(listening, replyPlaying), orbShown()),
                 context = chat.contextPercent?.takeIf { showsLast }?.let { it / 100f },
                 modifier = Modifier
                     .size(84.dp)
-                moving = orbMoves(talkMedia(listening, replyPlaying), orbShown()),
                     .clip(CircleShape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
@@ -964,3 +967,4 @@ private const val TALK = "talk"
 private const val CHATS = "chats"
 private const val HISTORY = "history"
 private const val SETTINGS = "settings"
+private const val GATEWAYS = "gateways"

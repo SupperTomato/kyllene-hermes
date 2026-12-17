@@ -37,6 +37,7 @@ import dev.hermeskotlin.wearlink.ReplyPhase
 import dev.hermeskotlin.wearlink.ReplySpeech
 import dev.hermeskotlin.wearlink.ReplyUpdate
 import dev.hermeskotlin.wearlink.WatchScope
+import dev.hermeskotlin.wearlink.WatchGateway
 import dev.hermeskotlin.wearlink.WatchAccent
 import dev.hermeskotlin.wearlink.WatchAsk
 import dev.hermeskotlin.wearlink.WatchChat
@@ -280,6 +281,30 @@ class WatchRelay(
     }
 
     /**
+     * The watch picked [url] among the saved gateways: the phone moves to it as its own gateways sheet does (through
+     * the app's screens when they're up, [WatchGatewaySwitch]), then tells the watch how it stands, as for a status
+     * ask. One that holds no session, or is gone, isn't switched to: the answer still says how the phone stands, so
+     * the watch settles.
+     */
+    fun switchGateway(node: String, url: String, requestId: String?, accent: WatchAccent?) {
+        scope.launch {
+            val target = gateways.all().find(url)
+            if (target != null && target.url != gateways.current()?.url && auth.hasStoredSession(target.gatewayUrl)) {
+                if (WatchGatewaySwitch.handOver(target)) {
+                    // The screens switch in their own time: the answer waits a moment for it.
+                    withTimeoutOrNull(GATEWAY_SWITCH_MS) { while (gateways.current()?.url != target.url) delay(50) }
+                } else {
+                    connection.stop()
+                    host.close()
+                    gateways.select(target.url)
+                    connection.start(target.gatewayUrl)
+                }
+            }
+            status(node, requestId = requestId, accent = accent)
+        }
+    }
+
+    /**
      * Tells the watch [node] a new [accent] unasked, with how the phone stands. The live voice isn't checked:
      * the watch's own status asks do that, and an accent change shouldn't reach the gateway.
      */
@@ -297,10 +322,13 @@ class WatchRelay(
         val gateway = saved?.gatewayUrl?.takeIf { signedIn }
         val profile = gateway?.let { if (owner != null && owner.gateway == it.value) owner.profile else botProfile ?: profiles.get(it) }
         val live = if (gateway == null) false else liveVoices.load()[gateway to profile]?.on
+        val all = gateways.all().ordered.map {
+            WatchGateway(it.url, it.label, inUse = it.url == saved?.url, signedIn = auth.hasStoredSession(it.gatewayUrl))
+        }
         return PhoneStatus(signedIn, signedIn && reachable, failed = signedIn && state is ConnectionState.Failed,
             liveVoice = live, botChats = true, history = true, botProfile = botProfile, defaultCalls = true, profileSync = true,
             activeScope = gateway?.let { WatchScope(it.value, profiles.get(it)) },
-            scope = gateway?.let { WatchScope(it.value, profile) }) to gateway
+            scope = gateway?.let { WatchScope(it.value, profile) }, gateways = all) to gateway
     }
 
     /** Whether [gateway]'s live voice was asked lately: the watch asks how the phone stands often, the gateway every few minutes. */
@@ -805,6 +833,9 @@ class WatchRelay(
         val SIGNED_OUT = WatchCallLine.SignedOut.english
         const val NOTHING_HEARD = "I didn't catch that."
         private const val CHAT_LIST_SIZE = 15
+
+        /** How long a watch's gateway switch waits for the app's screens to make it, before answering anyway. */
+        private const val GATEWAY_SWITCH_MS = 5_000L
         private const val MAX_TITLE = 80
         private const val CONNECT_MS = 10_000L
         private const val TURN_START_MS = 15_000L

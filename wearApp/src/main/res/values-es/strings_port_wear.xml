@@ -4,4 +4,8 @@
     <string name="wear_port_channel_replies">Respuestas</string>
     <string name="wear_port_ongoing_working">Hermes está trabajando</string>
     <string name="wear_port_ongoing_speaking">Hermes está hablando</string>
+    <string name="wear_port_gateways">Gateways</string>
+    <string name="wear_port_switch_gateway">Cambiar de gateway</string>
+    <string name="wear_port_gateway_in_use">En uso</string>
+    <string name="wear_port_gateway_sign_in">Inicia sesión en el teléfono</string>
 </resources>

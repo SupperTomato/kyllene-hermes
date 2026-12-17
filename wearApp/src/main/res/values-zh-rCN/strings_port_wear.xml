@@ -4,4 +4,8 @@
     <string name="wear_port_channel_replies">回复</string>
     <string name="wear_port_ongoing_working">Hermes 正在处理</string>
     <string name="wear_port_ongoing_speaking">Hermes 正在朗读</string>
+    <string name="wear_port_gateways">网关</string>
+    <string name="wear_port_switch_gateway">切换网关</string>
+    <string name="wear_port_gateway_in_use">使用中</string>
+    <string name="wear_port_gateway_sign_in">请在手机上登录</string>
 </resources>
