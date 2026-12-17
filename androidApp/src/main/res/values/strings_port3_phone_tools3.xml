@@ -35,4 +35,24 @@
     <string name="pt3n_tile_torch_on">Flashlight on</string>
     <string name="pt3n_tile_torch_off">Flashlight off</string>
     <string name="pt3n_tile_share">Share “%1$s”</string>
+    <string name="pt3_photos_title">Show photos to the agent?</string>
+    <string name="pt3_photos_question">Let the agent see the names, dates and sizes of your newest %1$d photos?</string>
+    <string name="pt3_photos_question_screenshots">Let the agent see the names, dates and sizes of your newest %1$d screenshots?</string>
+    <string name="pt3_photos_question_send">The newest %1$d go to the gateway as small previews it can look at.</string>
+    <string name="pt3_calllog_title">Show calls to the agent?</string>
+    <string name="pt3_calllog_question">Let the agent read up to %1$d of your calls from the last %2$d days?</string>
+    <string name="pt3_compose_call_title">Call?</string>
+    <string name="pt3_compose_sms_title">Text?</string>
+    <string name="pt3_compose_email_title">Email?</string>
+    <string name="pt3_compose_call">Open the phone app ready to call %1$s? You press Call.</string>
+    <string name="pt3_compose_call_direct">Call %1$s now?</string>
+    <string name="pt3_compose_sms">Open the messages app with this text to %1$s? You press Send.\n\n%2$s</string>
+    <string name="pt3_compose_sms_direct">Send this text to %1$s now?\n\n%2$s</string>
+    <string name="pt3_compose_email">Open the mail app with this email to %1$s? You press Send.\n\nSubject: %2$s\n\n%3$s</string>
+    <string name="pt3_screenrec_title">Record the screen?</string>
+    <string name="pt3_screenrec_question">Record %1$d seconds of the screen for the agent? Everything on it is recorded, notifications included.</string>
+    <string name="pt3_screenrec_question_send">The recording goes to the gateway for the agent to look at.</string>
+    <string name="pt3_screenrec_channel">Screen recording</string>
+    <string name="pt3_screenrec_recording">Recording the screen for Hermes</string>
+    <string name="pt3_screenrec_recording_detail">Stops by itself after %1$d seconds.</string>
 </resources>

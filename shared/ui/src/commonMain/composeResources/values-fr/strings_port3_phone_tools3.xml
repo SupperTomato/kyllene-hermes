@@ -36,4 +36,25 @@
     <string name="pt3_tile_torch_on">Allumer la lampe</string>
     <string name="pt3_tile_torch_off">Éteindre la lampe</string>
     <string name="pt3_tile_share">Partager « %1$s »</string>
+    <string name="pt3_tool_photos">Dernières photos</string>
+    <string name="pt3_tool_photos_detail">Liste les photos et captures d’écran les plus récentes de ta galerie et peut en envoyer jusqu’à trois en petits aperçus que l’agent peut regarder. Demande d’abord.</string>
+    <string name="pt3_approval_photos">Demander avant de montrer des photos</string>
+    <string name="pt3_need_photos">Kyllene a besoin d’accéder à tes photos.</string>
+    <string name="pt3_tool_calllog">Journal d’appels</string>
+    <string name="pt3_tool_calllog_detail">Tes appels récents, manqués, entrants et sortants, avec le numéro, le nom du contact, quand et combien de temps, pour que l’agent dise qui a appelé. Demande d’abord.</string>
+    <string name="pt3_approval_calllog">Demander avant de lire le journal</string>
+    <string name="pt3_need_calllog">Kyllene a besoin d’accéder au journal d’appels.</string>
+    <string name="pt3_tool_compose">Appels, SMS et e-mails</string>
+    <string name="pt3_tool_compose_detail">Remplit l’app Téléphone, Messages ou Mail avec le numéro ou l’adresse et le texte, pour que tu appuies sur Appeler ou Envoyer. Un nom est cherché dans tes contacts. Demande à chaque fois, en montrant à qui et tout le texte.</string>
+    <string name="pt3_compose_call_direct_title">Le laisser appeler lui-même</string>
+    <string name="pt3_compose_call_direct_detail">Après ton Autoriser, l’appel part sans le bouton Appeler du clavier. Demande l’autorisation des appels.</string>
+    <string name="pt3_compose_sms_direct_title">Le laisser envoyer des SMS lui-même</string>
+    <string name="pt3_compose_sms_direct_detail">Après ton Autoriser, le SMS part sans l’app Messages, et l’agent apprend s’il a été envoyé. Demande l’autorisation des SMS.</string>
+    <string name="pt3_compose_allow_call">Autoriser les appels</string>
+    <string name="pt3_compose_allow_sms">Autoriser l’envoi de SMS</string>
+    <string name="pt3_tool_wifi">Détails Wi-Fi</string>
+    <string name="pt3_tool_wifi_detail">Le réseau Wi-Fi du téléphone (nom, signal, bande, canal, débit, son adresse dessus) et les réseaux à proximité. Les noms de réseaux demandent la position précise.</string>
+    <string name="pt3_need_wifi">Les noms de réseaux demandent la position précise pour Kyllene.</string>
+    <string name="pt3_tool_screenrec">Enregistrement d’écran</string>
+    <string name="pt3_tool_screenrec_detail">Enregistre jusqu’à 30 secondes de l’écran, sans son, et les met sur la passerelle pour l’agent, pour montrer un bug ou ce que fait une app. Demande à chaque fois, puis Android demande aussi.</string>
 </resources>

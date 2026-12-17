@@ -19,11 +19,21 @@ internal class Tools3Runner(
     private val media = Tools3Media(context)
     private val speak = Tools3Speak(context)
     private val intent = Tools3Intent(context, confirmations)
+    private val photos = Tools3Photos(context, confirmations, uploads)
+    private val callLog = Tools3CallLog(context, confirmations)
+    private val compose = Tools3Compose(context, confirmations)
+    private val wifi = Tools3Wifi(context)
+    private val screen = Tools3ScreenRecord(context, confirmations, uploads)
 
     suspend fun run(tool: PhoneTool, args: JsonObject, session: String): JsonElement = when (tool) {
         PhoneTool.Media -> media.run(args)
         PhoneTool.Speak -> speak.run(args)
         PhoneTool.Intent -> intent.run(args)
+        PhoneTool.Photos -> photos.run(args)
+        PhoneTool.CallLog -> callLog.run(args)
+        PhoneTool.Compose -> compose.run(args)
+        PhoneTool.Wifi -> wifi.run(args)
+        PhoneTool.ScreenRecord -> screen.run(args)
         else -> throw PhoneToolException(PhoneToolsBridge.UNKNOWN_TOOL)
     }
 }

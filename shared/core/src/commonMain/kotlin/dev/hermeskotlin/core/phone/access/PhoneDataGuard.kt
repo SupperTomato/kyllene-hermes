@@ -13,7 +13,7 @@ object PhoneDataGuard {
     /** Tools that put phone data in the agent's context: herald-push's `phone_*` and the connector's `mobile_*`. */
     val READS: Set<String> = setOf(
         "phone_contacts", "phone_calendar", "phone_health", "phone_location", "phone_screen_time", "phone_sensors",
-        "phone_geofence", "phone_notifications", "phone_sms", "phone_call_log", "phone_photos",
+        "phone_geofence", "phone_notifications", "phone_sms", "phone_call_log", "phone_photos", "phone_wifi",
         "mobile_devices", "mobile_request_result", "mobile_calendar_events", "mobile_reminders_list", "mobile_health_summary",
         "mobile_location", "mobile_contacts_search", "mobile_alarms_list",
     )

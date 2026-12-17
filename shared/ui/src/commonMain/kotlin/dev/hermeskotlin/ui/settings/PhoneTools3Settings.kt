@@ -7,6 +7,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Video
+import com.composables.icons.lucide.Wifi
+import com.composables.icons.lucide.Send
+import com.composables.icons.lucide.PhoneIncoming
+import com.composables.icons.lucide.Images
 import com.composables.icons.lucide.Zap
 import com.composables.icons.lucide.Megaphone
 import com.composables.icons.lucide.Play
@@ -36,6 +41,11 @@ internal val PhoneTool.tools3TitleRes: StringResource
         PhoneTool.Media -> Res.string.pt3_tool_media
         PhoneTool.Speak -> Res.string.pt3_tool_speak
         PhoneTool.Intent -> Res.string.pt3_tool_intent
+        PhoneTool.Photos -> Res.string.pt3_tool_photos
+        PhoneTool.CallLog -> Res.string.pt3_tool_calllog
+        PhoneTool.Compose -> Res.string.pt3_tool_compose
+        PhoneTool.Wifi -> Res.string.pt3_tool_wifi
+        PhoneTool.ScreenRecord -> Res.string.pt3_tool_screenrec
         else -> Res.string.settings_phone_tools
     }
 
@@ -44,6 +54,11 @@ internal val PhoneTool.tools3DetailRes: StringResource
         PhoneTool.Media -> Res.string.pt3_tool_media_detail
         PhoneTool.Speak -> Res.string.pt3_tool_speak_detail
         PhoneTool.Intent -> Res.string.pt3_tool_intent_detail
+        PhoneTool.Photos -> Res.string.pt3_tool_photos_detail
+        PhoneTool.CallLog -> Res.string.pt3_tool_calllog_detail
+        PhoneTool.Compose -> Res.string.pt3_tool_compose_detail
+        PhoneTool.Wifi -> Res.string.pt3_tool_wifi_detail
+        PhoneTool.ScreenRecord -> Res.string.pt3_tool_screenrec_detail
         else -> Res.string.settings_phone_tools
     }
 
@@ -52,6 +67,11 @@ internal val PhoneTool.tools3Icon: ImageVector
         PhoneTool.Media -> Lucide.Play
         PhoneTool.Speak -> Lucide.Megaphone
         PhoneTool.Intent -> Lucide.Zap
+        PhoneTool.Photos -> Lucide.Images
+        PhoneTool.CallLog -> Lucide.PhoneIncoming
+        PhoneTool.Compose -> Lucide.Send
+        PhoneTool.Wifi -> Lucide.Wifi
+        PhoneTool.ScreenRecord -> Lucide.Video
         else -> Lucide.Wrench
     }
 
@@ -78,12 +98,41 @@ internal fun PhoneTools3ToolRows(tool: PhoneTool, settings: AppSettings, onSetti
                 NeedRow(platform, PhoneTools3Need.FullScreen, Res.string.pt3_alarms_allow_full_screen)
             }
         }
+        PhoneTool.Compose -> {
+            Divider()
+            SubSwitch(
+                title = stringResource(Res.string.pt3_compose_call_direct_title),
+                detail = stringResource(Res.string.pt3_compose_call_direct_detail),
+                checked = mine.callDirect,
+            ) { on ->
+                change { it.copy(callDirect = on) }
+                if (on && platform.missing(PhoneTools3Need.CallPhone)) platform.request(PhoneTools3Need.CallPhone)
+            }
+            if (mine.callDirect) NeedRow(platform, PhoneTools3Need.CallPhone, Res.string.pt3_compose_allow_call)
+            Divider()
+            SubSwitch(
+                title = stringResource(Res.string.pt3_compose_sms_direct_title),
+                detail = stringResource(Res.string.pt3_compose_sms_direct_detail),
+                checked = mine.smsDirect,
+            ) { on ->
+                change { it.copy(smsDirect = on) }
+                if (on && platform.missing(PhoneTools3Need.SendSms)) platform.request(PhoneTools3Need.SendSms)
+            }
+            if (mine.smsDirect) NeedRow(platform, PhoneTools3Need.SendSms, Res.string.pt3_compose_allow_sms)
+        }
         PhoneTool.Intent -> {
             Divider()
             PhoneTools3Allowlist(mine.intentAllow) { list -> change { it.copy(intentAllow = list) } }
         }
         else -> Unit
     }
+}
+
+/** The approval switch's words for the round-3 tools that read something and ask first; null for the others. */
+internal fun tools3ApprovalTitle(tool: PhoneTool): StringResource? = when (tool) {
+    PhoneTool.Photos -> Res.string.pt3_approval_photos
+    PhoneTool.CallLog -> Res.string.pt3_approval_calllog
+    else -> null
 }
 
 /** A choice under a tool's switch, set in like the approval switch. */

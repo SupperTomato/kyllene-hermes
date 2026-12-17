@@ -36,6 +36,11 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     Media("phone_media", "Media controls", "Play, pause, skip or go back in whatever plays now, as a headset's buttons do."),
     Speak("phone_speak", "Speak aloud", "Says a short line aloud on the phone, in the voice replies are read with; never in quiet hours or Do Not Disturb."),
     Intent("phone_intent", "Intents and broadcasts", "Starts an app's action or sends a broadcast (Tasker, deep links), only to actions and apps you allowed; asks every time."),
+    Photos("phone_photos", "Latest photos", "Lists the newest photos and screenshots, and can send up to three as small previews; asks first."),
+    CallLog("phone_call_log", "Call log", "Your recent calls, with the number, name, when and how long; asks first."),
+    Compose("phone_compose", "Calls, texts and emails", "Fills in the phone, messages or mail app for you to press Call or Send; asks every time."),
+    Wifi("phone_wifi", "Wi-Fi details", "The Wi-Fi network the phone is on and the networks nearby."),
+    ScreenRecord("phone_screen_record", "Screen recording", "Records up to 30 seconds of the screen for the agent; asks every time."),
 
     /** Shown under Calls, not with the tools: it rings, as an approval does with [AppSettings.phoneRings]. */
     CallMe(

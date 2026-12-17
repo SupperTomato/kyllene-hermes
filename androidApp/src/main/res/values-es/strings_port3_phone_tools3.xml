@@ -35,4 +35,24 @@
     <string name="pt3n_tile_torch_on">Encender linterna</string>
     <string name="pt3n_tile_torch_off">Apagar linterna</string>
     <string name="pt3n_tile_share">Compartir «%1$s»</string>
+    <string name="pt3_photos_title">¿Mostrar fotos al agente?</string>
+    <string name="pt3_photos_question">¿Dejar que el agente vea los nombres, fechas y tamaños de tus %1$d fotos más recientes?</string>
+    <string name="pt3_photos_question_screenshots">¿Dejar que el agente vea los nombres, fechas y tamaños de tus %1$d capturas más recientes?</string>
+    <string name="pt3_photos_question_send">Las %1$d más recientes van al gateway como vistas previas pequeñas que puede ver.</string>
+    <string name="pt3_calllog_title">¿Mostrar llamadas al agente?</string>
+    <string name="pt3_calllog_question">¿Dejar que el agente lea hasta %1$d de tus llamadas de los últimos %2$d días?</string>
+    <string name="pt3_compose_call_title">¿Llamar?</string>
+    <string name="pt3_compose_sms_title">¿SMS?</string>
+    <string name="pt3_compose_email_title">¿Correo?</string>
+    <string name="pt3_compose_call">¿Abrir la app de teléfono lista para llamar a %1$s? Tú pulsas Llamar.</string>
+    <string name="pt3_compose_call_direct">¿Llamar a %1$s ahora?</string>
+    <string name="pt3_compose_sms">¿Abrir la app de mensajes con este SMS a %1$s? Tú pulsas Enviar.\n\n%2$s</string>
+    <string name="pt3_compose_sms_direct">¿Enviar este SMS a %1$s ahora?\n\n%2$s</string>
+    <string name="pt3_compose_email">¿Abrir la app de correo con este correo a %1$s? Tú pulsas Enviar.\n\nAsunto: %2$s\n\n%3$s</string>
+    <string name="pt3_screenrec_title">¿Grabar la pantalla?</string>
+    <string name="pt3_screenrec_question">¿Grabar %1$d segundos de la pantalla para el agente? Se graba todo lo que aparece, notificaciones incluidas.</string>
+    <string name="pt3_screenrec_question_send">La grabación va al gateway para que el agente la vea.</string>
+    <string name="pt3_screenrec_channel">Grabación de pantalla</string>
+    <string name="pt3_screenrec_recording">Grabando la pantalla para Hermes</string>
+    <string name="pt3_screenrec_recording_detail">Se detiene sola tras %1$d segundos.</string>
 </resources>

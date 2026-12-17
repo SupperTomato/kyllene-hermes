@@ -35,4 +35,24 @@
     <string name="pt3n_tile_torch_on">Allumer la lampe</string>
     <string name="pt3n_tile_torch_off">Éteindre la lampe</string>
     <string name="pt3n_tile_share">Partager « %1$s »</string>
+    <string name="pt3_photos_title">Montrer des photos à l’agent ?</string>
+    <string name="pt3_photos_question">Laisser l’agent voir les noms, dates et tailles de tes %1$d photos les plus récentes ?</string>
+    <string name="pt3_photos_question_screenshots">Laisser l’agent voir les noms, dates et tailles de tes %1$d captures d’écran les plus récentes ?</string>
+    <string name="pt3_photos_question_send">Les %1$d plus récentes vont à la passerelle en petits aperçus qu’il peut regarder.</string>
+    <string name="pt3_calllog_title">Montrer des appels à l’agent ?</string>
+    <string name="pt3_calllog_question">Laisser l’agent lire jusqu’à %1$d de tes appels des %2$d derniers jours ?</string>
+    <string name="pt3_compose_call_title">Appeler ?</string>
+    <string name="pt3_compose_sms_title">SMS ?</string>
+    <string name="pt3_compose_email_title">E-mail ?</string>
+    <string name="pt3_compose_call">Ouvrir l’app Téléphone prête à appeler %1$s ? Tu appuies sur Appeler.</string>
+    <string name="pt3_compose_call_direct">Appeler %1$s maintenant ?</string>
+    <string name="pt3_compose_sms">Ouvrir l’app Messages avec ce SMS pour %1$s ? Tu appuies sur Envoyer.\n\n%2$s</string>
+    <string name="pt3_compose_sms_direct">Envoyer ce SMS à %1$s maintenant ?\n\n%2$s</string>
+    <string name="pt3_compose_email">Ouvrir l’app Mail avec cet e-mail pour %1$s ? Tu appuies sur Envoyer.\n\nObjet : %2$s\n\n%3$s</string>
+    <string name="pt3_screenrec_title">Enregistrer l’écran ?</string>
+    <string name="pt3_screenrec_question">Enregistrer %1$d secondes de l’écran pour l’agent ? Tout ce qui s’y affiche est enregistré, notifications comprises.</string>
+    <string name="pt3_screenrec_question_send">L’enregistrement va à la passerelle pour que l’agent le regarde.</string>
+    <string name="pt3_screenrec_channel">Enregistrement d’écran</string>
+    <string name="pt3_screenrec_recording">Enregistrement de l’écran pour Hermes</string>
+    <string name="pt3_screenrec_recording_detail">S’arrête tout seul après %1$d secondes.</string>
 </resources>

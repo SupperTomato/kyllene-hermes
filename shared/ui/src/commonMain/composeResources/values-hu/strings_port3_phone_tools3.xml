@@ -36,4 +36,25 @@
     <string name="pt3_tile_torch_on">Zseblámpa be</string>
     <string name="pt3_tile_torch_off">Zseblámpa ki</string>
     <string name="pt3_tile_share">Megosztás: „%1$s”</string>
+    <string name="pt3_tool_photos">Legújabb fotók</string>
+    <string name="pt3_tool_photos_detail">Felsorolja a galéria legújabb fotóit és képernyőképeit, és legfeljebb hármat kis előnézetként elküldhet, hogy az ágens megnézze. Előbb kérdez.</string>
+    <string name="pt3_approval_photos">Kérdezzen a fotók megmutatása előtt</string>
+    <string name="pt3_need_photos">A Kyllene-nek hozzá kell férnie a fotóidhoz.</string>
+    <string name="pt3_tool_calllog">Hívásnapló</string>
+    <string name="pt3_tool_calllog_detail">A legutóbbi hívásaid – nem fogadott, bejövő és kimenő – számmal, névvel, időponttal és hosszal, hogy az ágens megmondhassa, ki hívott. Előbb kérdez.</string>
+    <string name="pt3_approval_calllog">Kérdezzen a hívásnapló olvasása előtt</string>
+    <string name="pt3_need_calllog">A Kyllene-nek hozzá kell férnie a hívásnaplóhoz.</string>
+    <string name="pt3_tool_compose">Hívások, SMS-ek és e-mailek</string>
+    <string name="pt3_tool_compose_detail">Kitölti a telefon-, üzenet- vagy levelezőalkalmazást a számmal vagy címmel és a szöveggel, te nyomod meg a Hívás vagy Küldés gombot. Egy nevet a névjegyeid között keres. Mindig rákérdez, megmutatva a címzettet és a teljes szöveget.</string>
+    <string name="pt3_compose_call_direct_title">Saját maga hívhat</string>
+    <string name="pt3_compose_call_direct_detail">Az engedélyezésed után a hívás a tárcsázó Hívás gombja nélkül indul. Hívási engedélyt igényel.</string>
+    <string name="pt3_compose_sms_direct_title">Saját maga küldhet SMS-t</string>
+    <string name="pt3_compose_sms_direct_detail">Az engedélyezésed után az SMS az üzenetalkalmazás nélkül megy el, és az ágens megtudja, elküldték-e. SMS-engedélyt igényel.</string>
+    <string name="pt3_compose_allow_call">Hívások engedélyezése</string>
+    <string name="pt3_compose_allow_sms">SMS-küldés engedélyezése</string>
+    <string name="pt3_tool_wifi">Wi-Fi részletei</string>
+    <string name="pt3_tool_wifi_detail">A Wi-Fi-hálózat, amelyen a telefon van (név, jel, sáv, csatorna, sebesség, címe rajta), és a közeli hálózatok. A hálózatnevekhez pontos hely kell.</string>
+    <string name="pt3_need_wifi">A hálózatnevekhez a Kyllene-nek pontos hely kell.</string>
+    <string name="pt3_tool_screenrec">Képernyőfelvétel</string>
+    <string name="pt3_tool_screenrec_detail">Legfeljebb 30 másodpercet rögzít a képernyőről hang nélkül, és az átjáróra teszi az ágensnek, hogy egy hibát vagy egy alkalmazás működését mutassa. Mindig rákérdez, aztán az Android is.</string>
 </resources>

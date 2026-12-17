@@ -36,4 +36,25 @@
     <string name="pt3_tile_torch_on">打开手电筒</string>
     <string name="pt3_tile_torch_off">关闭手电筒</string>
     <string name="pt3_tile_share">分享“%1$s”</string>
+    <string name="pt3_tool_photos">最新照片</string>
+    <string name="pt3_tool_photos_detail">列出图库中最新的照片和截图，并可将最多三张以小预览图发送给智能体查看。会先询问。</string>
+    <string name="pt3_approval_photos">显示照片前询问</string>
+    <string name="pt3_need_photos">Kyllene 需要访问你的照片。</string>
+    <string name="pt3_tool_calllog">通话记录</string>
+    <string name="pt3_tool_calllog_detail">你最近的通话（未接、来电和去电），包括号码、联系人姓名、时间和时长，让智能体能回答谁打来过。会先询问。</string>
+    <string name="pt3_approval_calllog">读取通话记录前询问</string>
+    <string name="pt3_need_calllog">Kyllene 需要访问通话记录。</string>
+    <string name="pt3_tool_compose">电话、短信和邮件</string>
+    <string name="pt3_tool_compose_detail">用号码或地址和文字填好电话、短信或邮件应用，由你按下呼叫或发送。姓名会在你的联系人中查找。每次都会询问，并显示收件人和完整内容。</string>
+    <string name="pt3_compose_call_direct_title">允许它直接拨打电话</string>
+    <string name="pt3_compose_call_direct_detail">你允许后，无需在拨号器中按呼叫键即可直接拨出。需要拨打电话权限。</string>
+    <string name="pt3_compose_sms_direct_title">允许它直接发送短信</string>
+    <string name="pt3_compose_sms_direct_detail">你允许后，短信无需短信应用即可发出，智能体会得知是否已发送。需要短信权限。</string>
+    <string name="pt3_compose_allow_call">允许拨打电话</string>
+    <string name="pt3_compose_allow_sms">允许发送短信</string>
+    <string name="pt3_tool_wifi">Wi-Fi 详情</string>
+    <string name="pt3_tool_wifi_detail">手机所连的 Wi-Fi 网络（名称、信号、频段、信道、速率、在该网络中的地址）以及附近的网络。网络名称需要精确位置权限。</string>
+    <string name="pt3_need_wifi">网络名称需要 Kyllene 拥有精确位置权限。</string>
+    <string name="pt3_tool_screenrec">屏幕录制</string>
+    <string name="pt3_tool_screenrec_detail">录制最多 30 秒屏幕画面（无声音），并放到网关上供智能体查看，用于展示错误或应用的行为。每次都会询问，之后 Android 也会询问。</string>
 </resources>

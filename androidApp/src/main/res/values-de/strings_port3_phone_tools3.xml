@@ -35,4 +35,24 @@
     <string name="pt3n_tile_torch_on">Taschenlampe an</string>
     <string name="pt3n_tile_torch_off">Taschenlampe aus</string>
     <string name="pt3n_tile_share">„%1$s“ teilen</string>
+    <string name="pt3_photos_title">Dem Agenten Fotos zeigen?</string>
+    <string name="pt3_photos_question">Darf der Agent Namen, Datum und Größe deiner %1$d neuesten Fotos sehen?</string>
+    <string name="pt3_photos_question_screenshots">Darf der Agent Namen, Datum und Größe deiner %1$d neuesten Screenshots sehen?</string>
+    <string name="pt3_photos_question_send">Die %1$d neuesten gehen als kleine Vorschauen ans Gateway, die er ansehen kann.</string>
+    <string name="pt3_calllog_title">Dem Agenten Anrufe zeigen?</string>
+    <string name="pt3_calllog_question">Darf der Agent bis zu %1$d deiner Anrufe der letzten %2$d Tage lesen?</string>
+    <string name="pt3_compose_call_title">Anrufen?</string>
+    <string name="pt3_compose_sms_title">SMS?</string>
+    <string name="pt3_compose_email_title">E-Mail?</string>
+    <string name="pt3_compose_call">Telefon-App öffnen, bereit zum Anruf an %1$s? Du drückst Anrufen.</string>
+    <string name="pt3_compose_call_direct">%1$s jetzt anrufen?</string>
+    <string name="pt3_compose_sms">Nachrichten-App mit dieser SMS an %1$s öffnen? Du drückst Senden.\n\n%2$s</string>
+    <string name="pt3_compose_sms_direct">Diese SMS jetzt an %1$s senden?\n\n%2$s</string>
+    <string name="pt3_compose_email">Mail-App mit dieser E-Mail an %1$s öffnen? Du drückst Senden.\n\nBetreff: %2$s\n\n%3$s</string>
+    <string name="pt3_screenrec_title">Bildschirm aufnehmen?</string>
+    <string name="pt3_screenrec_question">%1$d Sekunden des Bildschirms für den Agenten aufnehmen? Alles darauf wird aufgenommen, auch Benachrichtigungen.</string>
+    <string name="pt3_screenrec_question_send">Die Aufnahme geht ans Gateway, wo der Agent sie ansehen kann.</string>
+    <string name="pt3_screenrec_channel">Bildschirmaufnahme</string>
+    <string name="pt3_screenrec_recording">Bildschirm wird für Hermes aufgenommen</string>
+    <string name="pt3_screenrec_recording_detail">Endet von selbst nach %1$d Sekunden.</string>
 </resources>

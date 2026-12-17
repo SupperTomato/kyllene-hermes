@@ -36,4 +36,25 @@
     <string name="pt3_tile_torch_on">Flashlight on</string>
     <string name="pt3_tile_torch_off">Flashlight off</string>
     <string name="pt3_tile_share">Share “%1$s”</string>
+    <string name="pt3_tool_photos">Latest photos</string>
+    <string name="pt3_tool_photos_detail">Lists the newest photos and screenshots in your gallery, and can send up to three as small previews for the agent to look at. Asks first.</string>
+    <string name="pt3_approval_photos">Ask before showing photos</string>
+    <string name="pt3_need_photos">Kyllene needs access to your photos.</string>
+    <string name="pt3_tool_calllog">Call log</string>
+    <string name="pt3_tool_calllog_detail">Your recent calls, missed, incoming and outgoing, with the number, the contact’s name, when and how long, so the agent can answer who called. Asks first.</string>
+    <string name="pt3_approval_calllog">Ask before reading the call log</string>
+    <string name="pt3_need_calllog">Kyllene needs access to the call log.</string>
+    <string name="pt3_tool_compose">Calls, texts and emails</string>
+    <string name="pt3_tool_compose_detail">Fills in the phone, messages or mail app with the number or address and the text, for you to press Call or Send. A name is looked up in your contacts. Asks every time, showing who and the whole text.</string>
+    <string name="pt3_compose_call_direct_title">Let it place calls itself</string>
+    <string name="pt3_compose_call_direct_detail">After your Allow, the call starts without the dialer’s Call button. Needs the phone-call permission.</string>
+    <string name="pt3_compose_sms_direct_title">Let it send texts itself</string>
+    <string name="pt3_compose_sms_direct_detail">After your Allow, the text goes without the messages app, and the agent hears whether it was sent. Needs the SMS permission.</string>
+    <string name="pt3_compose_allow_call">Allow phone calls</string>
+    <string name="pt3_compose_allow_sms">Allow sending texts</string>
+    <string name="pt3_tool_wifi">Wi-Fi details</string>
+    <string name="pt3_tool_wifi_detail">The Wi-Fi network the phone is on (name, signal, band, channel, speed, its address there) and the networks nearby. Network names need precise location.</string>
+    <string name="pt3_need_wifi">Network names need Kyllene to have precise location.</string>
+    <string name="pt3_tool_screenrec">Screen recording</string>
+    <string name="pt3_tool_screenrec_detail">Records up to 30 seconds of the screen, without sound, and puts it on the gateway for the agent, to show a bug or what an app does. Asks every time, then Android asks too.</string>
 </resources>

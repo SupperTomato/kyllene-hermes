@@ -35,4 +35,24 @@
     <string name="pt3n_tile_torch_on">Zseblámpa be</string>
     <string name="pt3n_tile_torch_off">Zseblámpa ki</string>
     <string name="pt3n_tile_share">Megosztás: „%1$s”</string>
+    <string name="pt3_photos_title">Megmutatod a fotókat az ágensnek?</string>
+    <string name="pt3_photos_question">Láthatja az ágens a %1$d legújabb fotód nevét, dátumát és méretét?</string>
+    <string name="pt3_photos_question_screenshots">Láthatja az ágens a %1$d legújabb képernyőképed nevét, dátumát és méretét?</string>
+    <string name="pt3_photos_question_send">A %1$d legújabb kis előnézetként az átjáróra kerül, ahol megnézheti.</string>
+    <string name="pt3_calllog_title">Megmutatod a hívásokat az ágensnek?</string>
+    <string name="pt3_calllog_question">Elolvashatja az ágens legfeljebb %1$d hívásodat az elmúlt %2$d napból?</string>
+    <string name="pt3_compose_call_title">Hívás?</string>
+    <string name="pt3_compose_sms_title">SMS?</string>
+    <string name="pt3_compose_email_title">E-mail?</string>
+    <string name="pt3_compose_call">Megnyitod a telefonalkalmazást %1$s hívására készen? A Hívást te nyomod meg.</string>
+    <string name="pt3_compose_call_direct">Felhívod most: %1$s?</string>
+    <string name="pt3_compose_sms">Megnyitod az üzenetalkalmazást ezzel az SMS-sel ide: %1$s? A Küldést te nyomod meg.\n\n%2$s</string>
+    <string name="pt3_compose_sms_direct">Elküldöd most ezt az SMS-t ide: %1$s?\n\n%2$s</string>
+    <string name="pt3_compose_email">Megnyitod a levelezőt ezzel az e-maillel ide: %1$s? A Küldést te nyomod meg.\n\nTárgy: %2$s\n\n%3$s</string>
+    <string name="pt3_screenrec_title">Rögzíted a képernyőt?</string>
+    <string name="pt3_screenrec_question">Rögzítesz %1$d másodpercet a képernyőről az ágensnek? Minden rákerül, az értesítések is.</string>
+    <string name="pt3_screenrec_question_send">A felvétel az átjáróra kerül, ahol az ágens megnézheti.</string>
+    <string name="pt3_screenrec_channel">Képernyőfelvétel</string>
+    <string name="pt3_screenrec_recording">Képernyőfelvétel a Hermesnek</string>
+    <string name="pt3_screenrec_recording_detail">%1$d másodperc után magától leáll.</string>
 </resources>

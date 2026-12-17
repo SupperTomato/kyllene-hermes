@@ -35,4 +35,24 @@
     <string name="pt3n_tile_torch_on">打开手电筒</string>
     <string name="pt3n_tile_torch_off">关闭手电筒</string>
     <string name="pt3n_tile_share">分享“%1$s”</string>
+    <string name="pt3_photos_title">向智能体显示照片？</string>
+    <string name="pt3_photos_question">允许智能体查看你最新的 %1$d 张照片的名称、日期和大小？</string>
+    <string name="pt3_photos_question_screenshots">允许智能体查看你最新的 %1$d 张截图的名称、日期和大小？</string>
+    <string name="pt3_photos_question_send">最新的 %1$d 张会以小预览图发送到网关供其查看。</string>
+    <string name="pt3_calllog_title">向智能体显示通话？</string>
+    <string name="pt3_calllog_question">允许智能体读取你最近 %2$d 天内最多 %1$d 条通话记录？</string>
+    <string name="pt3_compose_call_title">拨打电话？</string>
+    <string name="pt3_compose_sms_title">发短信？</string>
+    <string name="pt3_compose_email_title">发邮件？</string>
+    <string name="pt3_compose_call">打开电话应用并准备呼叫 %1$s？由你按下呼叫。</string>
+    <string name="pt3_compose_call_direct">现在呼叫 %1$s？</string>
+    <string name="pt3_compose_sms">打开短信应用并填好发给 %1$s 的这条短信？由你按下发送。\n\n%2$s</string>
+    <string name="pt3_compose_sms_direct">现在把这条短信发给 %1$s？\n\n%2$s</string>
+    <string name="pt3_compose_email">打开邮件应用并填好发给 %1$s 的这封邮件？由你按下发送。\n\n主题：%2$s\n\n%3$s</string>
+    <string name="pt3_screenrec_title">录制屏幕？</string>
+    <string name="pt3_screenrec_question">为智能体录制 %1$d 秒屏幕？屏幕上的一切都会被录下，包括通知。</string>
+    <string name="pt3_screenrec_question_send">录制内容会发送到网关供智能体查看。</string>
+    <string name="pt3_screenrec_channel">屏幕录制</string>
+    <string name="pt3_screenrec_recording">正在为 Hermes 录制屏幕</string>
+    <string name="pt3_screenrec_recording_detail">%1$d 秒后自动停止。</string>
 </resources>

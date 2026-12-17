@@ -1,5 +1,6 @@
 package dev.hermeskotlin.android.phone
 
+import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -30,15 +31,18 @@ internal class Tools3Intent(private val context: Context, private val confirmati
         val allowlist = GlobalContext.getOrNull()?.getOrNull<SettingsStore>()?.settings?.value?.phoneTools3?.intentAllow.orEmpty()
         PhoneIntentRules.refusal(request, allowlist)?.let { throw PhoneToolException(it) }
         val intent = build(request)
-        if (!request.broadcast) {
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (intent.resolveActivity(context.packageManager) == null) throw PhoneToolException("No app on the phone takes that intent.")
-        }
+        if (!request.broadcast) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val question = PhoneIntentRules.describe(request, labels())
         confirmations.confirm(
             PhoneTool.Intent, question, confirmations.text(R.string.pt3_intent_title),
             needsActivity = !request.broadcast, always = true,
-        ) { from -> if (request.broadcast) from.sendBroadcast(intent) else from.startActivity(intent) }
+        ) { from ->
+            try {
+                if (request.broadcast) from.sendBroadcast(intent) else from.startActivity(intent)
+            } catch (_: ActivityNotFoundException) {
+                throw PhoneToolException("No app on the phone takes that intent.")
+            }
+        }
         return buildJsonObject {
             put("sent", if (request.broadcast) "broadcast" else "activity")
             put("action", request.action)
