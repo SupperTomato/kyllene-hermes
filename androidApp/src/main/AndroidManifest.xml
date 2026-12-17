@@ -598,6 +598,16 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
+        <!-- A bot's chat in a conversation bubble (Android 11+, Settings › Notifications › Chat bubbles): the app,
+             embedded and resizable, one task per bubble. -->
+        <activity
+            android:name=".notify.Notify3BubbleActivity"
+            android:allowEmbedded="true"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:resizeableActivity="true"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- A call for an answer, full screen over the lock screen; out of Herald's task, so Back leaves it. -->
         <activity
             android:name=".notify.IncomingCallActivity"

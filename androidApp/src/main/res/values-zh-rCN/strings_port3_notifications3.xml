@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications, round 3: the notifications and actions Notify3*.kt post. -->
+<resources>
+    <string name="notify3_channel_system">网关状态</string>
+    <string name="notify3_channel_subagents">子代理完成</string>
+    <string name="notify3_channel_kanban">看板卡片</string>
+    <string name="notify3_channel_queued">排队的消息</string>
+    <string name="notify3_channel_digest">免打扰摘要</string>
+    <string name="notify3_channel_hooks">通过网关钩子</string>
+    <string name="notify3_digest_title">你离开期间</string>
+    <string name="notify3_digest_more">另有 %1$d 条</string>
+    <string name="notify3_hidden_title">新消息</string>
+    <string name="notify3_hidden_request">Hermes 需要你处理</string>
+    <string name="notify3_hidden_text">打开 Kyllene 查看</string>
+    <string name="notify3_hidden_live">处理中…</string>
+    <string name="notify3_action_stop">停止</string>
+    <string name="notify3_action_steer">引导</string>
+    <string name="notify3_steer_label">告诉正在运行的回合…</string>
+    <string name="notify3_stop_failed">无法停止回合。请打开 Kyllene 停止</string>
+    <string name="notify3_steer_failed">引导未发送。请打开 Kyllene 重试</string>
+    <string name="notify3_queued_send_failed">无法立即发送排队的消息，它仍在等待</string>
+    <string name="notify3_queued_cancel_failed">无法取消排队的消息</string>
+    <string name="notify3_action_send_now">立即发送</string>
+    <string name="notify3_action_cancel_queued">取消</string>
+    <string name="notify3_kanban_sent">已发送回答；卡片回到“就绪”</string>
+    <string name="notify3_kanban_moved_on">卡片已有进展，未发送任何内容</string>
+    <string name="notify3_kanban_failed">回答未发送。请打开看板回答</string>
+    <string name="notify3_subagent_done">子代理已完成</string>
+    <string name="notify3_subagent_failed">子代理失败</string>
+    <string name="notify3_gateway_lost">与网关断开</string>
+    <string name="notify3_gateway_lost_text">已断开一分钟，Kyllene 正在重试</string>
+    <string name="notify3_gateway_back">网关已恢复在线</string>
+    <string name="notify3_gateway_back_text">Kyllene 已重新连接</string>
+    <string name="notify3_test_title">测试通知</string>
+    <string name="notify3_test_text">Kyllene 的通知现在就是这样送达的</string>
+    <string name="notify3_kanban_asks">%1$s 在问你</string>
+    <string name="notify3_kanban_stopped">%1$s 的卡片已停止</string>
+    <string name="notify3_kanban_finished">%1$s 完成了一张卡片</string>
+    <string name="notify3_kanban_a_bot">一个机器人</string>
+    <string name="notify3_kanban_answer_label">你的回答</string>
+    <string name="notify3_hook_open_to_answer">打开 Kyllene 回答</string>
+    <plurals name="notify3_digest_text">
+        <item quantity="other">免打扰期间暂存了 %1$d 条通知</item>
+    </plurals>
+    <plurals name="notify3_queued_title">
+        <item quantity="other">%1$d 条消息等待中</item>
+    </plurals>
+</resources>

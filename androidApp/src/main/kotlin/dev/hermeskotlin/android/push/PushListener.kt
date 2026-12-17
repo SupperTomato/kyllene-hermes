@@ -21,6 +21,7 @@ import dev.hermeskotlin.core.push.PushCrypto
 import dev.hermeskotlin.core.push.PushDirection
 import dev.hermeskotlin.core.push.PushGuard
 import dev.hermeskotlin.core.push.PushMessage
+import dev.hermeskotlin.core.notify3.cronRunNotifies
 import dev.hermeskotlin.core.settings.NotificationMutes
 import dev.hermeskotlin.core.settings.SettingsStore
 import org.koin.core.context.GlobalContext
@@ -166,6 +167,8 @@ class PushListener(
         // Into that gateway's Inbox, without moving the shared store there: the app may have switched meanwhile.
         val groups = inbox.receive(url, run)
         if (!message.notify) return
+        // The job's own rule (Notify3Prefs.kt): it notifies only when its report says what the user waits for.
+        if (settings.settings.value?.cronRunNotifies(run.bot, run.job, run.text) == false) return
         // In sight and connected, the Inbox shows it already. A failed run too: it is in the Inbox, and the app open.
         if (visibility.visible.value && connection.state.value is ConnectionState.Connected) return
         // The name the user gave the job on this phone, when they did.

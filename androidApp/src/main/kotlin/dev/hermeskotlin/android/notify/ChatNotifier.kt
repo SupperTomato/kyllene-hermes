@@ -87,11 +87,11 @@ class ChatNotifier(
                 if (wanted && !service.wanted) {
                     service.hold()
                     // The service shows the notification as it is when it starts.
-                    shown = Shown(link.state::class, prefs.pushAnywhere, link.paused)
+                    shown = Shown(link.state::class, prefs.pushAnywhere, link.paused, state.running)
                 }
                 if (!wanted) service.release()
                 // Its line says only whether Herald is connected, so it changes with the link, never with a turn.
-                val now = Shown(link.state::class, prefs.pushAnywhere, link.paused)
+                val now = Shown(link.state::class, prefs.pushAnywhere, link.paused, state.running)
                 if (service.wanted && now != shown) {
                     notifications.postOngoing(link.state, prefs.pushAnywhere, link.paused)
                     shown = now
@@ -168,6 +168,9 @@ class ChatNotifier(
 
     private data class Quad(val state: ChatState, val visible: Boolean, val settings: AppSettings?, val link: Line)
 
-    /** What the ongoing notification says: it's posted again only when this changes. */
-    private data class Shown(val link: KClass<*>, val push: Boolean, val paused: Boolean)
+    /**
+     * What the ongoing notification says: it's posted again only when this changes. [running]: it has Stop and Steer
+     * while the open chat's turn runs (Notify3TurnActions.kt).
+     */
+    private data class Shown(val link: KClass<*>, val push: Boolean, val paused: Boolean, val running: Boolean = false)
 }

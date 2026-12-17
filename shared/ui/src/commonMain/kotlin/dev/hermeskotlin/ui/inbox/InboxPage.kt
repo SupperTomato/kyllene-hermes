@@ -1232,6 +1232,8 @@ private fun FollowRow(job: CronJob, follow: Follow, enabled: Boolean, onChange: 
                 optionLabel = { labels.getValue(it) },
             )
         }
+        // Notify only when the report matches a pattern (Notify3CronPattern.kt).
+        if (follow == Follow.Notify) Notify3CronPatternRow(job)
     }
 }
 

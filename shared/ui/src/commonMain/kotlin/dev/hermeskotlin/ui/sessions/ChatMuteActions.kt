@@ -18,6 +18,16 @@ import dev.hermeskotlin.core.settings.isChatMuted
 import dev.hermeskotlin.core.settings.mutedProjectKey
 import dev.hermeskotlin.core.settings.withChatMuted
 import dev.hermeskotlin.core.settings.withProjectMuted
+import dev.hermeskotlin.core.settings.mutedChatKey
+import dev.hermeskotlin.core.notify3.Notify3MuteFor
+import dev.hermeskotlin.core.notify3.notify3MuteEnds
+import dev.hermeskotlin.core.notify3.timedMuteEnds
+import dev.hermeskotlin.core.notify3.withChatMutedUntil
+import dev.hermeskotlin.core.notify3.withChatUnmuted
+import dev.hermeskotlin.ui.components.localMoment
+import dev.hermeskotlin.ui.components.messageTime
+import dev.hermeskotlin.ui.components.uses24HourClock
+import kotlin.time.Clock
 import dev.hermeskotlin.designsystem.components.SheetAction
 import dev.hermeskotlin.ui.resources.*
 import kotlinx.coroutines.launch
@@ -39,7 +49,8 @@ private fun rememberMuteScope(): Pair<String, String?>? {
 
 /**
  * Mute or unmute one chat's notifications, in its actions sheet: its finished replies stop alerting, every other
- * chat keeps alerting, and approvals and questions it waits on still come through.
+ * chat keeps alerting, and approvals and questions it waits on still come through. Mute asks for how long first (an
+ * hour, until tomorrow morning, until unmuted: Notify3Prefs.kt); a timed mute ends by itself.
  */
 @Composable
 internal fun ChatMuteSheetAction(storedSessionId: String, onDismiss: () -> Unit) {
@@ -47,16 +58,41 @@ internal fun ChatMuteSheetAction(storedSessionId: String, onDismiss: () -> Unit)
     val prefs by store.settings.collectAsState()
     val where = rememberMuteScope() ?: return
     val settings = prefs ?: return
-    val muted = settings.isChatMuted(where.first, where.second, storedSessionId)
+    val now = Clock.System.now().toEpochMilliseconds()
+    val until = settings.timedMuteEnds(mutedChatKey(where.first, where.second, storedSessionId), now)
+    val muted = settings.isChatMuted(where.first, where.second, storedSessionId) || until != null
     val scope = rememberCoroutineScope()
-    SheetAction(
-        stringResource(if (muted) Res.string.sessions_unmute_notifications else Res.string.sessions_mute_notifications),
-        if (muted) Lucide.Bell else Lucide.BellOff,
-        {
-            onDismiss()
-            scope.launch { store.update { it.withChatMuted(where.first, where.second, storedSessionId, !muted) } }
-        },
-    )
+    var choosing by remember { mutableStateOf(false) }
+    if (muted) {
+        SheetAction(
+            if (until != null) {
+                stringResource(Res.string.notify3_unmute_until, messageTime(until / 1000.0, uses24HourClock()))
+            } else {
+                stringResource(Res.string.sessions_unmute_notifications)
+            },
+            Lucide.Bell,
+            {
+                onDismiss()
+                scope.launch { store.update { it.withChatUnmuted(where.first, where.second, storedSessionId) } }
+            },
+        )
+        return
+    }
+    if (!choosing) {
+        // Stays open: the next tap picks how long.
+        SheetAction(stringResource(Res.string.sessions_mute_notifications), Lucide.BellOff, { choosing = true })
+        return
+    }
+    fun mute(length: Notify3MuteFor) {
+        onDismiss()
+        val at = Clock.System.now().toEpochMilliseconds()
+        val moment = localMoment(at)
+        val ends = notify3MuteEnds(length, at, moment.hour * 60 + moment.minute)
+        scope.launch { store.update { it.withChatMutedUntil(where.first, where.second, storedSessionId, ends, at) } }
+    }
+    SheetAction(stringResource(Res.string.notify3_mute_hour), Lucide.BellOff, { mute(Notify3MuteFor.Hour) })
+    SheetAction(stringResource(Res.string.notify3_mute_morning), Lucide.BellOff, { mute(Notify3MuteFor.UntilMorning) })
+    SheetAction(stringResource(Res.string.notify3_mute_always), Lucide.BellOff, { mute(Notify3MuteFor.Always) })
 }
 
 /** Mute or unmute every chat in a project, in the project's actions sheet. */

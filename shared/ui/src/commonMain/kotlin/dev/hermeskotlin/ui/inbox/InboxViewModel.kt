@@ -14,6 +14,7 @@ import dev.hermeskotlin.core.inbox.ChipMode
 import dev.hermeskotlin.core.inbox.Follow
 import dev.hermeskotlin.core.inbox.Following
 import dev.hermeskotlin.core.inbox.InboxApi
+import dev.hermeskotlin.core.notify3.Notify3GatewayInbox
 import dev.hermeskotlin.core.inbox.InboxGroups
 import dev.hermeskotlin.core.inbox.InboxLayout
 import dev.hermeskotlin.core.inbox.InboxNotices
@@ -385,6 +386,9 @@ class InboxViewModel(
     private val _state = MutableStateFlow(InboxUiState())
     val state: StateFlow<InboxUiState> = _state.asStateFlow()
 
+    /** The gateway's own Inbox, read first where the gateway has one (Notify3InboxBridge.kt). */
+    private val gatewayInbox = Notify3InboxBridge(Notify3GatewayInbox(connection))
+
     private val _events = Channel<InboxEvent>(Channel.BUFFERED)
 
     /** Chats to open and text to copy, each handed over once. */
@@ -443,6 +447,8 @@ class InboxViewModel(
             combine(push.status, settings.settings) { status, prefs -> status.state to (prefs?.pushAnywhere == true) }
                 .collect { (status, on) ->
                     val block = when {
+                        // The gateway's own Inbox needs no plugin.
+                        gatewayInbox.active -> null
                         !on || status == PushStatus.State.Off -> InboxBlock.PushOff
                         status == PushStatus.State.NotInstalled -> InboxBlock.PushOff
                         else -> null
@@ -562,6 +568,16 @@ class InboxViewModel(
         val url = gateway?.gatewayUrl?.value ?: return
         if (gen != generation) return
         if (!quiet) _state.update { it.copy(loading = it.runs.isEmpty(), error = null) }
+        if (connection.state.value is ConnectionState.Connected && gatewayInbox.load(store, url, pluginOn = settings.settings.value?.pushAnywhere == true)) {
+            if (gen != generation) return
+            _state.update {
+                it.copy(
+                    runs = if (store.bound == url) withOlder(store.state.value.runs) else it.runs,
+                    loading = false, error = null, block = null, more = false, moreError = null,
+                )
+            }
+            return
+        }
         if (!ready()) {
             _state.update { it.copy(loading = false) }
             return
@@ -645,6 +661,8 @@ class InboxViewModel(
             if (gen != generation) return@launch
             markRead(url, listOf(run))
             val (full, note) = when {
+                // The gateway's own Inbox keeps the report's start; the whole of it is the run's chat.
+                gatewayInbox.owns(run) -> run to null
                 !ready() -> null to RunNote.Offline
                 else -> runCatching { api.read(run)?.keeping(run) }.fold(
                     onSuccess = { it to (if (it == null) RunNote.Gone else null) },
@@ -708,7 +726,10 @@ class InboxViewModel(
         viewModelScope.launch {
             bindJob?.join()
             if (gen != generation) return@launch
-            if (read) markRead(url, listOf(run)) else store.markUnread(url, run)
+            if (read) markRead(url, listOf(run)) else {
+                store.markUnread(url, run)
+                gatewayInbox.markRead(listOf(run), read = false)
+            }
         }
     }
 
@@ -730,6 +751,7 @@ class InboxViewModel(
     private suspend fun markRead(url: String, runs: List<InboxRun>) {
         store.markRead(url, runs)
         notices.runsRead(url, runs.map { it.key })
+        gatewayInbox.markRead(runs)
     }
 
     override fun ask(run: InboxRun) = fetchWhole(run, ask = true) { url, whole, note ->
@@ -784,6 +806,7 @@ class InboxViewModel(
                 val shown = s.open?.takeIf { it.key == run.key && !s.openLoading && s.openNote == null }
                 val (whole, note) = when {
                     shown != null -> shown to RunNote.Failed
+                    gatewayInbox.owns(run) -> run to RunNote.Failed
                     !ready() -> null to RunNote.Offline
                     else -> runCatching { api.read(run) }.fold(
                         onSuccess = { it to RunNote.Gone },

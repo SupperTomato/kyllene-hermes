@@ -439,6 +439,7 @@ fun main(args: Array<String>) {
         LaunchedEffect(Unit) { followDockBadge(settingsStore, koin.get()) { frame } }
         // Linux's PRIMARY selection and middle-click paste (PrimarySelection.kt).
         LaunchedEffect(settings.primarySelection) { PrimarySelection.follow(settings.primarySelection) }
+        LaunchedEffect(Unit) { Notify3DesktopCues(koin.get(), settingsStore, focused).start(this) }
         // The global shortcut from any app, while the setting is on.
         DisposableEffect(settings.quickEntry) {
             var disposed = false

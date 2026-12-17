@@ -16,6 +16,9 @@ import dev.hermeskotlin.android.notify.VoiceCallKeeper
 import dev.hermeskotlin.android.notify.WatchNotifier
 import dev.hermeskotlin.android.phone.PhoneConfirmations
 import dev.hermeskotlin.android.notify.notifyModule
+import dev.hermeskotlin.android.notify.notify3Module
+import dev.hermeskotlin.android.notify.startNotifications3
+import dev.hermeskotlin.android.notify.Notify3Gate
 import dev.hermeskotlin.android.phone.Geofences
 import dev.hermeskotlin.android.push.PushListener
 import dev.hermeskotlin.android.pebble.PebbleApps
@@ -80,7 +83,7 @@ class HermesApplication : Application() {
         super.onCreate()
         val koin = startKoin {
             androidContext(this@HermesApplication)
-            modules(sharedModules + notifyModule + wearModule + wearPlatformModule + speechEnginesPlatformModule)
+            modules(sharedModules + notifyModule + notify3Module + wearModule + wearPlatformModule + speechEnginesPlatformModule)
         }.koin
         // Crashes kept on the phone for the next launch to show (AndroidCrashCatcher.kt); first, to catch the rest.
         installAndroidCrashCatcher(this, koin, BuildConfig.VERSION_NAME)
@@ -97,6 +100,8 @@ class HermesApplication : Application() {
         koin.get<BotNotifier>().start()
         koin.get<RoomNotifier>().start()
         koin.get<WatchNotifier>().start()
+        // Round 3: categories, quiet hours, bubbles, Stop/Steer, Kanban and hook alerts (Notify3Module.kt).
+        startNotifications3(koin)
         koin.get<PushSetup>().start()
         koin.get<PushListener>().start()
         koin.get<PhoneToolsBridge>().start()
@@ -194,6 +199,7 @@ class HermesApplication : Application() {
     private fun renameChannels() {
         GlobalContext.getOrNull()?.run {
             get<ChatNotifications>().createChannels()
+            get<Notify3Gate>().createChannels()
             get<PhoneConfirmations>().createChannel()
         }
     }

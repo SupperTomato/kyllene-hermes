@@ -30,11 +30,18 @@ class ReplyNotices(
     /** Whether chat [storedSessionId]'s replies are muted. */
     suspend fun muted(storedSessionId: String, profile: String?): Boolean = mutes.muted(storedSessionId, profile)
 
+    /**
+     * Whether a reply in this chat is told, by the Desktop messages rule (Notify3DesktopAway.kt): one to a prompt sent
+     * from a computer can wait until the user is away from it. Null tells every reply.
+     */
+    var desktopRule: (suspend (storedSessionId: String) -> Boolean)? = null
+
     /** Posts the reply unless the chat is muted; then looks for a suggested reply to offer with it. */
     fun post(storedSessionId: String, title: String?, text: String, failed: Boolean, profile: String? = null) {
         asking.remove(storedSessionId)?.cancel()
         scope.launch {
             if (mutes.muted(storedSessionId, profile)) return@launch
+            if (!failed && desktopRule?.invoke(storedSessionId) == false) return@launch
             notifications.postReply(storedSessionId, title, text, failed, profile = profile)
             if (failed || settings.settings.value?.notifySuggestedReplies != true || !notifications.canPost) return@launch
             asking[storedSessionId] = scope.launch {

@@ -1,6 +1,7 @@
 package dev.hermeskotlin.core.settings
 
 import dev.hermeskotlin.core.gateway.GatewayRepository
+import dev.hermeskotlin.core.notify3.isChatMutedForNow
 import dev.hermeskotlin.core.projects.Project
 import io.ktor.util.date.getTimeMillis
 import kotlinx.coroutines.CancellationException
@@ -30,6 +31,8 @@ class NotificationMutes(
         val prefs = settings.settings.value ?: return false
         val gateway = gateways.current()?.url ?: return false
         if (prefs.isChatMuted(gateway, profile, storedSessionId)) return true
+        // Muted for an hour or until the morning (Notify3Prefs.kt): over by itself once the time is up.
+        if (prefs.isChatMutedForNow(gateway, profile, storedSessionId, clock())) return true
         val prefix = "$gateway#${profile.orEmpty()}#"
         val mutedIds = prefs.mutedProjects.filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }.toSet()
         if (mutedIds.isEmpty()) return false

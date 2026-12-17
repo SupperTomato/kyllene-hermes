@@ -413,6 +413,16 @@ class InboxStore(private val store: KeyValueStore, private val work: CoroutineCo
         s.copy(runs = mergeListed(s.runs, runs, complete).take(MAX_KEPT))
     }
 
+    /**
+     * The gateway's own Inbox says which of [runs] are unread (`inbox.list`, Notify3GatewayInbox.kt): its read state
+     * is the gateway's, shared by every client, so it takes the place of this phone's for those runs, and they count
+     * from the oldest of them on (an Inbox started here later still shows the gateway's unread ones).
+     */
+    suspend fun notify3TakeReadState(gatewayUrl: String, runs: List<InboxRun>, unread: Set<String>) = edit(gatewayUrl) { s ->
+        val oldest = runs.minOfOrNull { it.at }
+        if (oldest == null) s else s.copy(read = trimRead((s.read - unread) + (runs.map { it.key }.toSet() - unread)), since = minOf(s.since, oldest - 1))
+    }
+
     /** Drops the kept runs [keep] says no to: what a phone stopped following no longer shows. */
     suspend fun prune(gatewayUrl: String, keep: (InboxRun) -> Boolean) = edit(gatewayUrl) { s ->
         s.copy(runs = s.runs.filter(keep))

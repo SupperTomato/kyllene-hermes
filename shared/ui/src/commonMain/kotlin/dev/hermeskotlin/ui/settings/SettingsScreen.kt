@@ -423,6 +423,7 @@ fun SettingsScreen(
     }
     if (appIconOpen) AppIconScreen(onBack = { appIconOpen = false })
     if (sidebarPagesOpen) SidebarPagesScreen(settings, viewModel::update, onBack = { sidebarPagesOpen = false })
+    Notify3SettingsOverlay(settings, viewModel::update)
     if (languageOpen) LanguageScreen(onBack = { languageOpen = false })
     if (creditsOpen) CreditsScreen(onBack = { creditsOpen = false })
     if (vaultOpen) VaultScreen(gateway, profile, onBack = { vaultOpen = false }, onRegisterClose = onRegisterVaultClose)
@@ -1116,6 +1117,8 @@ internal fun SettingsView(
                             icon = Lucide.Vibrate,
                         )
                     }
+                    // Categories, quiet hours, Desktop messages, sounds, hooks: Notify3SettingsScreen.kt.
+                    Notify3SettingsEntry()
                     if (pushAvailable) Divider()
                     if (pushAvailable) SwitchRow(
                         title = stringResource(Res.string.settings_notifications_anywhere),

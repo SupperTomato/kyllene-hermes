@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications, round 3: the notifications and actions Notify3*.kt post. -->
+<resources>
+    <string name="notify3_channel_system">Gateway-Status</string>
+    <string name="notify3_channel_subagents">Abgeschlossene Sub-Agenten</string>
+    <string name="notify3_channel_kanban">Kanban-Karten</string>
+    <string name="notify3_channel_queued">Wartende Prompts</string>
+    <string name="notify3_channel_digest">Zusammenfassung der Ruhezeit</string>
+    <string name="notify3_channel_hooks">Über Gateway-Hooks</string>
+    <string name="notify3_digest_title">Während du weg warst</string>
+    <string name="notify3_digest_more">und %1$d weitere</string>
+    <string name="notify3_hidden_title">Neue Nachricht</string>
+    <string name="notify3_hidden_request">Hermes braucht dich</string>
+    <string name="notify3_hidden_text">Öffne Kyllene, um sie zu sehen</string>
+    <string name="notify3_hidden_live">Arbeitet…</string>
+    <string name="notify3_action_stop">Stopp</string>
+    <string name="notify3_action_steer">Lenken</string>
+    <string name="notify3_steer_label">Dem laufenden Zug sagen…</string>
+    <string name="notify3_stop_failed">Zug konnte nicht gestoppt werden. Öffne Kyllene, um ihn zu stoppen</string>
+    <string name="notify3_steer_failed">Die Lenkung wurde nicht gesendet. Öffne Kyllene und versuche es erneut</string>
+    <string name="notify3_queued_send_failed">Der wartende Prompt konnte nicht gesendet werden. Er wartet weiter</string>
+    <string name="notify3_queued_cancel_failed">Der wartende Prompt konnte nicht abgebrochen werden</string>
+    <string name="notify3_action_send_now">Jetzt senden</string>
+    <string name="notify3_action_cancel_queued">Abbrechen</string>
+    <string name="notify3_kanban_sent">Antwort gesendet; die Karte ist wieder bereit</string>
+    <string name="notify3_kanban_moved_on">Die Karte ist inzwischen weiter; nichts wurde gesendet</string>
+    <string name="notify3_kanban_failed">Die Antwort wurde nicht gesendet. Öffne das Board, um zu antworten</string>
+    <string name="notify3_subagent_done">Sub-Agent fertig</string>
+    <string name="notify3_subagent_failed">Sub-Agent gescheitert</string>
+    <string name="notify3_gateway_lost">Gateway nicht erreichbar</string>
+    <string name="notify3_gateway_lost_text">Seit einer Minute weg; Kyllene versucht es weiter</string>
+    <string name="notify3_gateway_back">Das Gateway ist wieder online</string>
+    <string name="notify3_gateway_back_text">Kyllene ist wieder verbunden</string>
+    <string name="notify3_test_title">Testbenachrichtigung</string>
+    <string name="notify3_test_text">So kommen Kyllenes Benachrichtigungen jetzt an</string>
+    <string name="notify3_kanban_asks">%1$s fragt dich</string>
+    <string name="notify3_kanban_stopped">Karte von %1$s gestoppt</string>
+    <string name="notify3_kanban_finished">%1$s hat eine Karte erledigt</string>
+    <string name="notify3_kanban_a_bot">Ein Bot</string>
+    <string name="notify3_kanban_answer_label">Deine Antwort</string>
+    <string name="notify3_hook_open_to_answer">Öffne Kyllene zum Antworten</string>
+    <plurals name="notify3_digest_text">
+        <item quantity="one">%1$d Benachrichtigung in der Ruhezeit zurückgehalten</item>
+        <item quantity="other">%1$d Benachrichtigungen in der Ruhezeit zurückgehalten</item>
+    </plurals>
+    <plurals name="notify3_queued_title">
+        <item quantity="one">%1$d Prompt wartet</item>
+        <item quantity="other">%1$d Prompts warten</item>
+    </plurals>
+</resources>

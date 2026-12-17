@@ -64,9 +64,10 @@ import org.koin.android.ext.android.inject
 /**
  * The app. The launcher doesn't start it by this name but through one alias per app icon (AppIcons), and the
  * default icon's alias is called MainActivity, this activity's old name, so home-screen icons from before stay.
- * A FragmentActivity because BiometricPrompt (App lock) needs one.
+ * A FragmentActivity because BiometricPrompt (App lock) needs one. Open for the chat bubble's copy of it
+ * (notify/Notify3BubbleActivity.kt).
  */
-class HeraldActivity : FragmentActivity() {
+open class HeraldActivity : FragmentActivity() {
 
     // The last theme shown, read synchronously so the window behind the first frame already matches it.
     private val windowPrefs by lazy { getSharedPreferences("window", MODE_PRIVATE) }

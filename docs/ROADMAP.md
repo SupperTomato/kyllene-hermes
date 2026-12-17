@@ -301,6 +301,19 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] Skills, toolsets and MCP servers per bot: the editor opens the Capabilities page on the bot's profile, saying a running Bot Chat may keep its old tools (#124211)
 - [ ] Avatar pictures (upload, `image.generate`), Desktop's blob faces
 - [x] Bot notifications: while out of sight, a bot writing in its chat arrives as an Android conversation notification from it (face, name, inline Reply into its chat); driven by `sessions.changed` on the open socket (Notifications anywhere or a running turn), only for the bot's own words, never hidden bots
+- [x] Notification categories (Settings › Notifications › More notification settings): automations and deliveries (on), gateway status, sub-agent completions, Kanban cards and queued prompts (off), and Send a test notification, which goes through the same rules
+- [x] Replies to prompts sent from a computer notify Always, only When away (no input there for 5 minutes; a gateway with the `client.presence` patch in `docs/notifications3-gateway.md` says itself) or Never; approvals and questions always notify
+- [x] Quiet hours for notifications (the window Phone tools' calls use): silent, or a "While you were away" digest when they end with approvals and questions still coming through; a daily limit after which the rest arrive silently
+- [x] Mute a chat for an hour, until tomorrow morning (8:00) or until unmuted, from its actions sheet; a timed mute ends by itself
+- [x] Hide message text: notifications only say something arrived, on the lock screen, unlocked and on a watch; approvals lose their buttons and open the app
+- [x] Chat bubbles: a bot's conversation notification can float as an Android bubble (Android 11+), opening its chat in a small window
+- [x] Stop and Steer on the notification of a running turn; a prompt queued behind a running turn as a notification with Send now and Cancel
+- [x] Kanban alerts: a bot asking on a card (Reply answers on the card once and moves it back to Ready), a card stopping, a bot finishing one
+- [x] A scheduled job set to Notify can notify only when its report matches a pattern; every run still goes into the Inbox
+- [x] The Inbox reads the gateway's own Inbox (`inbox.list` / `inbox.read`, shared read state) where the gateway has one, so it fills without herald-push
+- [x] Push through the gateway's shell hooks, with no plugin: the hooks post only ids to the phone's own ntfy topic and the phone reads the rest (`docs/notifications3-gateway.md`)
+- [x] A sound when a reply finishes (three made-in-app tones, phone and desktop) and short buzzes as a turn goes (phone), both off by default
+- [x] Needs you shows a routine more than 5 minutes past its next run without starting (the scheduler is stuck), dismissable per missed run
 - [x] Each bot a launcher conversation shortcut; `hermes://bot/<profile>` opens its chat
 - [x] @mentions: `@` in the composer offers the bots with their faces; picking inserts `@handle`
 - [x] Bot exchanges drawn as a conversation: the other bot speaking in its colour, this bot's messages to it as "To X" notes
