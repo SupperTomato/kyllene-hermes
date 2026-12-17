@@ -25,4 +25,6 @@
     <string name="port2_folders_rename">Átnevezés</string>
     <string name="port2_folders_name">Név</string>
     <string name="port2_folders_none_match">Egyetlen csevegés sem felel meg a kiválasztott szűrőknek.</string>
+    <string name="port2_elsewhere_running">Egy másik Hermes-folyamatban fut: %1$s</string>
+    <string name="port2_elsewhere_stop_there">Itt jelenik meg, ahogy halad. Ott állítsd le, ahol elindult (Hermes Desktop vagy terminál).</string>
 </resources>

@@ -25,4 +25,6 @@
     <string name="port2_folders_rename">Renommer</string>
     <string name="port2_folders_name">Nom</string>
     <string name="port2_folders_none_match">Aucune discussion ici ne correspond aux filtres choisis.</string>
+    <string name="port2_elsewhere_running">En cours dans un autre processus Hermes : %1$s</string>
+    <string name="port2_elsewhere_stop_there">Il s’affiche ici au fur et à mesure. Arrêtez-le là où il a été lancé (Hermes Desktop ou le terminal).</string>
 </resources>

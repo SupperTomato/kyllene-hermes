@@ -25,4 +25,6 @@
     <string name="port2_folders_rename">Rename</string>
     <string name="port2_folders_name">Name</string>
     <string name="port2_folders_none_match">No chats here match the chips picked.</string>
+    <string name="port2_elsewhere_running">Running in another Hermes process: %1$s</string>
+    <string name="port2_elsewhere_stop_there">It shows here as it goes. Stop it where it was started (Hermes Desktop or the terminal).</string>
 </resources>
