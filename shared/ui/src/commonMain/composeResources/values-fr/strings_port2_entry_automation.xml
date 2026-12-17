@@ -5,4 +5,24 @@
     <string name="port2_automation_link_send_detail_profile">Un lien a ouvert une nouvelle discussion en tant que %1$s avec ce message. Il n’est envoyé que si vous touchez Envoyer.</string>
     <string name="port2_automation_link_edit">Modifier</string>
     <string name="port2_automation_link_send">Envoyer</string>
+    <string name="port2_automation_headset">Bouton vocal du casque</string>
+    <string name="port2_automation_headset_detail">Un appui long sur le bouton vocal des écouteurs ou de la voiture lance une discussion vocale. Choisissez Herald quand Android demande quelle app y répond.</string>
+    <string name="port2_automation_selection">Demander à Hermes dans le menu de sélection</string>
+    <string name="port2_automation_selection_detail">Sélectionnez du texte dans n’importe quelle app pour l’expliquer, le résumer, le traduire ou le reformuler dans une nouvelle discussion.</string>
+    <string name="port2_automation_ask_bar">Barre de question pour les autres apps</string>
+    <string name="port2_automation_ask_bar_detail">Tasker, Bixby Routines ou adb peuvent ouvrir la barre de question par-dessus n’importe quelle app avec l’intent dev.hermeskotlin.action.ASK (extras : mode text ou voice, et text). Elle peut remplir la question et écouter ; l’envoi demande toujours votre appui.</string>
+    <string name="port2_automation_sel_title">Demander à Hermes</string>
+    <string name="port2_automation_sel_explain">Expliquer</string>
+    <string name="port2_automation_sel_summarise">Résumer</string>
+    <string name="port2_automation_sel_translate">Traduire</string>
+    <string name="port2_automation_sel_reply">Écrire une réponse</string>
+    <string name="port2_automation_sel_grammar">Corriger la grammaire</string>
+    <string name="port2_automation_sel_rewrite">Reformuler</string>
+    <string name="port2_automation_sel_ask">Poser une question…</string>
+    <string name="port2_automation_sel_prompt_explain">Explique ceci :\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_summarise">Résume ceci :\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_translate">Traduis ceci dans ma langue (%2$s) :\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_reply">Écris une réponse à ce message :\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_grammar">Corrige l’orthographe et la grammaire de ce texte. Réponds uniquement avec le texte corrigé :\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_rewrite">Reformule ceci pour que ce soit plus agréable à lire. Réponds uniquement avec le nouveau texte :\n\n%1$s</string>
 </resources>

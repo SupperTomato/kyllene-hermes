@@ -5,4 +5,24 @@
     <string name="port2_automation_link_send_detail_profile">Egy hivatkozás új csevegést nyitott %1$s néven ezzel az üzenettel. Csak akkor megy el, ha a Küldésre koppintasz.</string>
     <string name="port2_automation_link_edit">Szerkesztés</string>
     <string name="port2_automation_link_send">Küldés</string>
+    <string name="port2_automation_headset">Headset hanggombja</string>
+    <string name="port2_automation_headset_detail">A fülhallgató vagy az autó hanggombjának hosszú nyomása hangos csevegést indít. Válaszd a Heraldot, amikor az Android megkérdezi, melyik alkalmazás kezelje.</string>
+    <string name="port2_automation_selection">Kérdezd Hermest a kijelölési menüben</string>
+    <string name="port2_automation_selection_detail">Jelölj ki szöveget bármelyik alkalmazásban, hogy egy új csevegésben elmagyaráztasd, összefoglaltasd, lefordíttasd vagy átírasd.</string>
+    <string name="port2_automation_ask_bar">Kérdéssáv más alkalmazásoknak</string>
+    <string name="port2_automation_ask_bar_detail">A Tasker, a Bixby Routines vagy az adb bármelyik alkalmazás fölött megnyithatja a kérdéssávot a dev.hermeskotlin.action.ASK intenttel (extrák: mode text vagy voice, és text). Kitöltheti a kérdést és figyelhet; a küldéshez mindig a te koppintásod kell.</string>
+    <string name="port2_automation_sel_title">Kérdezd Hermest</string>
+    <string name="port2_automation_sel_explain">Magyarázat</string>
+    <string name="port2_automation_sel_summarise">Összefoglalás</string>
+    <string name="port2_automation_sel_translate">Fordítás</string>
+    <string name="port2_automation_sel_reply">Válasz írása</string>
+    <string name="port2_automation_sel_grammar">Nyelvtan javítása</string>
+    <string name="port2_automation_sel_rewrite">Átírás</string>
+    <string name="port2_automation_sel_ask">Kérdezz róla…</string>
+    <string name="port2_automation_sel_prompt_explain">Magyarázd el ezt:\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_summarise">Foglald össze ezt:\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_translate">Fordítsd le ezt az én nyelvemre (%2$s):\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_reply">Írj választ erre az üzenetre:\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_grammar">Javítsd ki ennek a szövegnek a helyesírását és nyelvtanát. Csak a javított szöveggel válaszolj:\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_rewrite">Írd át ezt, hogy jobban olvasható legyen. Csak az új szöveggel válaszolj:\n\n%1$s</string>
 </resources>

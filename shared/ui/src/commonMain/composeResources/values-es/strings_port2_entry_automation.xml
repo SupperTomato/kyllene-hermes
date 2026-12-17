@@ -5,4 +5,24 @@
     <string name="port2_automation_link_send_detail_profile">Un enlace abrió un chat nuevo como %1$s con este mensaje. Solo se envía si tocas Enviar.</string>
     <string name="port2_automation_link_edit">Editar</string>
     <string name="port2_automation_link_send">Enviar</string>
+    <string name="port2_automation_headset">Botón de voz de los auriculares</string>
+    <string name="port2_automation_headset_detail">Mantener pulsado el botón de voz de los auriculares o del coche inicia un chat de voz. Elige Herald cuando Android pregunte qué app lo atiende.</string>
+    <string name="port2_automation_selection">Preguntar a Hermes en el menú de selección</string>
+    <string name="port2_automation_selection_detail">Selecciona texto en cualquier app para explicarlo, resumirlo, traducirlo o reescribirlo en un chat nuevo.</string>
+    <string name="port2_automation_ask_bar">Barra de preguntas para otras apps</string>
+    <string name="port2_automation_ask_bar_detail">Tasker, Bixby Routines o adb pueden abrir la barra de preguntas sobre cualquier app con el intent dev.hermeskotlin.action.ASK (extras: mode text o voice, y text). Puede rellenar la pregunta y escuchar; enviar siempre requiere tu toque.</string>
+    <string name="port2_automation_sel_title">Preguntar a Hermes</string>
+    <string name="port2_automation_sel_explain">Explicar</string>
+    <string name="port2_automation_sel_summarise">Resumir</string>
+    <string name="port2_automation_sel_translate">Traducir</string>
+    <string name="port2_automation_sel_reply">Escribir una respuesta</string>
+    <string name="port2_automation_sel_grammar">Corregir gramática</string>
+    <string name="port2_automation_sel_rewrite">Reescribir</string>
+    <string name="port2_automation_sel_ask">Preguntar sobre esto…</string>
+    <string name="port2_automation_sel_prompt_explain">Explica esto:\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_summarise">Resume esto:\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_translate">Traduce esto a mi idioma (%2$s):\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_reply">Escribe una respuesta a este mensaje:\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_grammar">Corrige la ortografía y la gramática de este texto. Responde solo con el texto corregido:\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_rewrite">Reescribe esto para que se lea mejor. Responde solo con el texto nuevo:\n\n%1$s</string>
 </resources>

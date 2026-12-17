@@ -5,4 +5,24 @@
     <string name="port2_automation_link_send_detail_profile">一个链接以 %1$s 的身份用这条消息打开了新聊天。只有你点“发送”才会发出。</string>
     <string name="port2_automation_link_edit">编辑</string>
     <string name="port2_automation_link_send">发送</string>
+    <string name="port2_automation_headset">耳机语音键</string>
+    <string name="port2_automation_headset_detail">长按耳机或车载的语音键即可开始语音聊天。Android 询问由哪个应用响应时，请选择 Herald。</string>
+    <string name="port2_automation_selection">在选择菜单中问 Hermes</string>
+    <string name="port2_automation_selection_detail">在任意应用中选中文字，即可在新聊天中解释、总结、翻译或改写它。</string>
+    <string name="port2_automation_ask_bar">供其他应用使用的提问栏</string>
+    <string name="port2_automation_ask_bar_detail">Tasker、Bixby Routines 或 adb 可通过 intent dev.hermeskotlin.action.ASK（extras：mode 为 text 或 voice，以及 text）在任意应用上方打开提问栏。它可以填好问题并开始聆听；发送始终需要你点按。</string>
+    <string name="port2_automation_sel_title">问 Hermes</string>
+    <string name="port2_automation_sel_explain">解释</string>
+    <string name="port2_automation_sel_summarise">总结</string>
+    <string name="port2_automation_sel_translate">翻译</string>
+    <string name="port2_automation_sel_reply">写回复</string>
+    <string name="port2_automation_sel_grammar">修正语法</string>
+    <string name="port2_automation_sel_rewrite">改写</string>
+    <string name="port2_automation_sel_ask">就此提问…</string>
+    <string name="port2_automation_sel_prompt_explain">解释一下：\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_summarise">总结一下：\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_translate">把这段翻译成我的语言（%2$s）：\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_reply">为这条消息写一个回复：\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_grammar">修正这段文字的拼写和语法。只回复修正后的文字：\n\n%1$s</string>
+    <string name="port2_automation_sel_prompt_rewrite">改写这段文字，让它更通顺。只回复新的文字：\n\n%1$s</string>
 </resources>

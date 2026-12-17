@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ways in for automations: the selection menu, the ask bar, the headset button and Tasker's action. -->
+<resources>
+    <!-- The entry in other apps' text-selection menu -->
+    <string name="port2_automation_selection_label">Ask Hermes</string>
+    <string name="port2_automation_ask_bar_label">Ask Hermes</string>
+    <!-- What Android calls Herald when asking which app answers the headset's voice button -->
+    <string name="port2_automation_voice_command_label">Hermes voice chat</string>
+</resources>

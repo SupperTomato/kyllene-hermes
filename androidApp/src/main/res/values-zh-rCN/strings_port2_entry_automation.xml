@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port2_automation_selection_label">问 Hermes</string>
+    <string name="port2_automation_ask_bar_label">问 Hermes</string>
+    <string name="port2_automation_voice_command_label">Hermes 语音聊天</string>
+</resources>

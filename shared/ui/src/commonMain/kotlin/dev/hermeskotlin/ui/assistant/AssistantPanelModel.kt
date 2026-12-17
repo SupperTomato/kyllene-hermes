@@ -415,12 +415,21 @@ class AssistantPanelModel(
 
     private var listenedOn = -1
 
+    /** Whether a call-up starts listening by itself; the ask bar another app opened for typing doesn't (AskBarActivity). */
+    var listenOnShow: Boolean = true
+
+    /**
+     * The next dictation fills the composer and sends nothing: listening another app started (the ask bar) takes the
+     * user's tap to send. The user's own tap on the microphone after it sends as usual.
+     */
+    var holdNextSpoken: Boolean = false
+
     /**
      * True once per call-up: whether to start listening now. The panel's content comes and goes within one
      * (circling replaces it), and coming back from circling must not start listening, which sends.
      */
     fun claimListening(show: Int): Boolean {
-        if (show == listenedOn) return false
+        if (!listenOnShow || show == listenedOn) return false
         listenedOn = show
         return true
     }
@@ -643,6 +652,8 @@ class AssistantPanelModel(
         // The words so far show in the composer as they're said, unless the person edits it meanwhile.
         var shown = typed
         fun withSpoken(base: String, spoken: String) = listOf(base.trim(), spoken.trim()).filter { it.isNotEmpty() }.joinToString(" ")
+        val holds = holdNextSpoken
+        holdNextSpoken = false
         voice.startDictation(
             saved.gatewayUrl,
             profile,
@@ -658,6 +669,8 @@ class AssistantPanelModel(
         ) { spoken ->
             val current = composer.text.toString()
             composer.setTextAndPlaceCursorAtEnd(withSpoken(if (current == shown) typed else current, spoken))
+            // Listening another app started: what was said waits in the field for the user's Send.
+            if (holds) return@startDictation
             scope.launch(ui) {
                 // Given up on while it was being made out (the panel closed): not sent as a spoken question.
                 if (gen != speakGeneration) return@launch

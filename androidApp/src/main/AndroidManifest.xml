@@ -565,5 +565,57 @@
                 <action android:name="org.unifiedpush.android.connector.REGISTRATION_FAILED" />
             </intent-filter>
         </receiver>
+
+        <!--
+            Ways in for automations (automation/), each disabled until its switch in Settings › Phone turns it on
+            (AutomationEntryPoints), and checking it again when started.
+        -->
+        <!-- A headset's or car's voice-command button: a voice chat, as hermes://voice-chat. Invisible. -->
+        <activity
+            android:name=".automation.VoiceCommandActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/port2_automation_voice_command_label"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- The ask bar other apps may open over the current app: fills in and listens, never sends (AskBarActivity). -->
+        <activity
+            android:name=".automation.AskBarActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/port2_automation_ask_bar_label"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="dev.hermeskotlin.action.ASK" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- "Ask Hermes" in every app's text-selection menu: a picker over that app, then a new chat. -->
+        <activity
+            android:name=".automation.SelectionAskActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/port2_automation_selection_label"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

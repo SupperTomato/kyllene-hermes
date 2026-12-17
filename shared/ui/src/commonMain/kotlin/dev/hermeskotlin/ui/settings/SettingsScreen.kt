@@ -1157,6 +1157,8 @@ internal fun SettingsView(
                         icon = Lucide.Watch,
                         onClick = onOpenConnectedDevices,
                     )
+                    // The ways in for automations: AutomationEntrySettings.kt.
+                    AutomationEntrySettingsRows(settings, onUpdate)
                 }
 
                 if (!isDesktop) Section(stringResource(Res.string.settings_section_privacy)) {

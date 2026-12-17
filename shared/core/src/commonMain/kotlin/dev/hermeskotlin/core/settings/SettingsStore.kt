@@ -440,6 +440,16 @@ data class AppSettings(
      */
     @DeviceLocal
     val longSectionsInDetails: Boolean = true,
+    // Ways in for automations (AutomationEntrySettings.kt), each off until turned on: each lets something outside start Herald.
+    /** Android: a headset's or car's voice-command button (a long press) starts a voice chat. */
+    @PhoneOnly
+    val automationHeadsetButton: Boolean = false,
+    /** Android: "Ask Hermes" in other apps' text-selection menu, which sends a prompt about the selection in a new chat. */
+    @PhoneOnly
+    val automationSelectionMenu: Boolean = false,
+    /** Android: other apps (Tasker, Bixby Routines, adb) may open the ask bar, filled in and listening; sending takes a tap. */
+    @PhoneOnly
+    val automationAskBar: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */
