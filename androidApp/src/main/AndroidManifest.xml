@@ -441,6 +441,14 @@
                 <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
         </receiver>
+        <!-- A reply notification's phone-action button: runs the tile, draws nothing. -->
+        <activity
+            android:name=".phone.Tools3TileActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity
             android:name=".phone.Tools3AlarmActivity"
             android:exported="false"

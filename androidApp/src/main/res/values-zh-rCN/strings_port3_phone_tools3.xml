@@ -20,4 +20,19 @@
     <string name="pt3_intent_data">数据</string>
     <string name="pt3_intent_type">类型</string>
     <string name="pt3_intent_extra">附加项</string>
+    <string name="pt3n_tile_url">打开 %1$s</string>
+    <string name="pt3n_tile_dial">呼叫 %1$s</string>
+    <string name="pt3n_tile_sms">短信 %1$s</string>
+    <string name="pt3n_tile_email">发邮件给 %1$s</string>
+    <string name="pt3n_tile_calendar">添加到日历 · %1$s</string>
+    <string name="pt3n_tile_alarm">闹钟 %1$s</string>
+    <string name="pt3n_tile_timer">计时器 %1$s</string>
+    <string name="pt3n_tile_navigate">导航到 %1$s</string>
+    <string name="pt3n_tile_search">搜索“%1$s”</string>
+    <string name="pt3n_tile_play">播放 %1$s</string>
+    <string name="pt3n_tile_open">打开 %1$s</string>
+    <string name="pt3n_tile_copy">复制“%1$s”</string>
+    <string name="pt3n_tile_torch_on">打开手电筒</string>
+    <string name="pt3n_tile_torch_off">关闭手电筒</string>
+    <string name="pt3n_tile_share">分享“%1$s”</string>
 </resources>

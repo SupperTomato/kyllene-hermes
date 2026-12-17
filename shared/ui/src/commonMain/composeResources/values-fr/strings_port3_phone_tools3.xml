@@ -18,4 +18,22 @@
     <string name="pt3_intent_allow_wrong">Ce n’est ni une action d’intent ni un paquet d’app.</string>
     <string name="pt3_intent_allow_add">Ajouter</string>
     <string name="pt3_intent_allow_remove">Retirer %1$s</string>
+    <string name="pt3_tiles_section">Actions dans les réponses</string>
+    <string name="pt3_tiles_title">Actions du téléphone d’un toucher</string>
+    <string name="pt3_tiles_detail">Quand l’agent écrit ⟦kyllene:do|timer|10m|tea⟧ et autres, une tuile s’affiche sous sa réponse : un lien, un appel ou SMS à compléter, un e-mail, un événement, une alarme ou un minuteur, un itinéraire, une recherche, de la musique, une app, une copie, la lampe ou le partage. Rien ne s’exécute avant que tu touches, et appels, SMS et e-mails attendent encore que tu les envoies. Marche avec tout Hermes : seule une skill apprend les marqueurs à l’agent.</string>
+    <string name="pt3_tile_url">Ouvrir %1$s</string>
+    <string name="pt3_tile_dial">Appeler %1$s</string>
+    <string name="pt3_tile_sms">SMS à %1$s</string>
+    <string name="pt3_tile_email">E-mail à %1$s</string>
+    <string name="pt3_tile_calendar">Ajouter à l’agenda · %1$s</string>
+    <string name="pt3_tile_alarm">Alarme %1$s</string>
+    <string name="pt3_tile_timer">Minuteur %1$s</string>
+    <string name="pt3_tile_navigate">Itinéraire vers %1$s</string>
+    <string name="pt3_tile_search">Rechercher « %1$s »</string>
+    <string name="pt3_tile_play">Lire %1$s</string>
+    <string name="pt3_tile_open">Ouvrir %1$s</string>
+    <string name="pt3_tile_copy">Copier « %1$s »</string>
+    <string name="pt3_tile_torch_on">Allumer la lampe</string>
+    <string name="pt3_tile_torch_off">Éteindre la lampe</string>
+    <string name="pt3_tile_share">Partager « %1$s »</string>
 </resources>

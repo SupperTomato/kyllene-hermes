@@ -18,4 +18,22 @@
     <string name="pt3_intent_allow_wrong">Das ist keine Intent-Aktion und kein App-Paket.</string>
     <string name="pt3_intent_allow_add">Hinzufügen</string>
     <string name="pt3_intent_allow_remove">%1$s entfernen</string>
+    <string name="pt3_tiles_section">Aktionen in Antworten</string>
+    <string name="pt3_tiles_title">Telefonaktionen per Tippen</string>
+    <string name="pt3_tiles_detail">Wenn der Agent ⟦kyllene:do|timer|10m|tea⟧ und Ähnliches schreibt, erscheint unter der Antwort eine Kachel: ein Link, ein vorbereiteter Anruf oder eine SMS, eine E-Mail, ein Termin, ein Wecker oder Timer, eine Route, eine Suche, Musik, eine App, ein Kopieren, die Taschenlampe oder Teilen. Nichts läuft, bevor du tippst, und Anrufe, SMS und E-Mails warten weiter darauf, dass du sendest. Klappt mit jedem Hermes: nur ein Skill bringt dem Agenten die Marker bei.</string>
+    <string name="pt3_tile_url">%1$s öffnen</string>
+    <string name="pt3_tile_dial">%1$s anrufen</string>
+    <string name="pt3_tile_sms">SMS an %1$s</string>
+    <string name="pt3_tile_email">E-Mail an %1$s</string>
+    <string name="pt3_tile_calendar">In den Kalender · %1$s</string>
+    <string name="pt3_tile_alarm">Wecker %1$s</string>
+    <string name="pt3_tile_timer">Timer %1$s</string>
+    <string name="pt3_tile_navigate">Route nach %1$s</string>
+    <string name="pt3_tile_search">„%1$s“ suchen</string>
+    <string name="pt3_tile_play">%1$s abspielen</string>
+    <string name="pt3_tile_open">%1$s öffnen</string>
+    <string name="pt3_tile_copy">„%1$s“ kopieren</string>
+    <string name="pt3_tile_torch_on">Taschenlampe an</string>
+    <string name="pt3_tile_torch_off">Taschenlampe aus</string>
+    <string name="pt3_tile_share">„%1$s“ teilen</string>
 </resources>

@@ -11,6 +11,7 @@ import com.composables.icons.lucide.Zap
 import com.composables.icons.lucide.Megaphone
 import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.ShieldCheck
+import com.composables.icons.lucide.SquareMousePointer
 import com.composables.icons.lucide.Wrench
 import dev.hermeskotlin.core.settings.PhoneTools3Settings
 import com.composeunstyled.Text
@@ -104,6 +105,15 @@ private fun NeedRow(platform: PhoneTools3Platform, need: PhoneTools3Need, label:
 /** The page's round-3 sections, under the tools. */
 @Composable
 internal fun PhoneTools3Sections(settings: AppSettings, onSettings: ((AppSettings) -> AppSettings) -> Unit) {
+    Section(stringResource(Res.string.pt3_tiles_section)) {
+        SwitchRow(
+            title = stringResource(Res.string.pt3_tiles_title),
+            detail = stringResource(Res.string.pt3_tiles_detail),
+            checked = settings.phoneTools3.actionTiles,
+            onCheckedChange = { on -> onSettings { it.copy(phoneTools3 = it.phoneTools3.copy(actionTiles = on)) } },
+            icon = Lucide.SquareMousePointer,
+        )
+    }
 }
 
 /**

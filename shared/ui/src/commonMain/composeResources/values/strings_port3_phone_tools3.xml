@@ -18,4 +18,22 @@
     <string name="pt3_intent_allow_wrong">That isn’t an intent action or an app package.</string>
     <string name="pt3_intent_allow_add">Add</string>
     <string name="pt3_intent_allow_remove">Remove %1$s</string>
+    <string name="pt3_tiles_section">Actions in replies</string>
+    <string name="pt3_tiles_title">Tap-to-run phone actions</string>
+    <string name="pt3_tiles_detail">When the agent writes ⟦kyllene:do|timer|10m|tea⟧ and the like, a tile shows under its reply: a link, a call or text to fill in, an email, an event, an alarm or timer, directions, a search, music, an app, a copy, the flashlight or sharing. Nothing runs until you tap it, and calls, texts and emails still wait for you to send. Works on any Hermes: only a skill teaches the agent the markers.</string>
+    <string name="pt3_tile_url">Open %1$s</string>
+    <string name="pt3_tile_dial">Call %1$s</string>
+    <string name="pt3_tile_sms">Text %1$s</string>
+    <string name="pt3_tile_email">Email %1$s</string>
+    <string name="pt3_tile_calendar">Add to calendar · %1$s</string>
+    <string name="pt3_tile_alarm">Alarm %1$s</string>
+    <string name="pt3_tile_timer">Timer %1$s</string>
+    <string name="pt3_tile_navigate">Directions to %1$s</string>
+    <string name="pt3_tile_search">Search “%1$s”</string>
+    <string name="pt3_tile_play">Play %1$s</string>
+    <string name="pt3_tile_open">Open %1$s</string>
+    <string name="pt3_tile_copy">Copy “%1$s”</string>
+    <string name="pt3_tile_torch_on">Flashlight on</string>
+    <string name="pt3_tile_torch_off">Flashlight off</string>
+    <string name="pt3_tile_share">Share “%1$s”</string>
 </resources>

@@ -20,4 +20,19 @@
     <string name="pt3_intent_data">Adat</string>
     <string name="pt3_intent_type">Típus</string>
     <string name="pt3_intent_extra">Extra</string>
+    <string name="pt3n_tile_url">%1$s megnyitása</string>
+    <string name="pt3n_tile_dial">%1$s hívása</string>
+    <string name="pt3n_tile_sms">SMS: %1$s</string>
+    <string name="pt3n_tile_email">E-mail: %1$s</string>
+    <string name="pt3n_tile_calendar">Naptárba · %1$s</string>
+    <string name="pt3n_tile_alarm">Ébresztő %1$s</string>
+    <string name="pt3n_tile_timer">Időzítő %1$s</string>
+    <string name="pt3n_tile_navigate">Útvonal ide: %1$s</string>
+    <string name="pt3n_tile_search">Keresés: „%1$s”</string>
+    <string name="pt3n_tile_play">%1$s lejátszása</string>
+    <string name="pt3n_tile_open">%1$s megnyitása</string>
+    <string name="pt3n_tile_copy">Másolás: „%1$s”</string>
+    <string name="pt3n_tile_torch_on">Zseblámpa be</string>
+    <string name="pt3n_tile_torch_off">Zseblámpa ki</string>
+    <string name="pt3n_tile_share">Megosztás: „%1$s”</string>
 </resources>

@@ -20,4 +20,19 @@
     <string name="pt3_intent_data">Data</string>
     <string name="pt3_intent_type">Type</string>
     <string name="pt3_intent_extra">Extra</string>
+    <string name="pt3n_tile_url">Open %1$s</string>
+    <string name="pt3n_tile_dial">Call %1$s</string>
+    <string name="pt3n_tile_sms">Text %1$s</string>
+    <string name="pt3n_tile_email">Email %1$s</string>
+    <string name="pt3n_tile_calendar">Add to calendar · %1$s</string>
+    <string name="pt3n_tile_alarm">Alarm %1$s</string>
+    <string name="pt3n_tile_timer">Timer %1$s</string>
+    <string name="pt3n_tile_navigate">Directions to %1$s</string>
+    <string name="pt3n_tile_search">Search “%1$s”</string>
+    <string name="pt3n_tile_play">Play %1$s</string>
+    <string name="pt3n_tile_open">Open %1$s</string>
+    <string name="pt3n_tile_copy">Copy “%1$s”</string>
+    <string name="pt3n_tile_torch_on">Flashlight on</string>
+    <string name="pt3n_tile_torch_off">Flashlight off</string>
+    <string name="pt3n_tile_share">Share “%1$s”</string>
 </resources>

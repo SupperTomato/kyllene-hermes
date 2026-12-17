@@ -18,4 +18,22 @@
     <string name="pt3_intent_allow_wrong">Isso não é uma ação de intent nem um pacote de app.</string>
     <string name="pt3_intent_allow_add">Adicionar</string>
     <string name="pt3_intent_allow_remove">Remover %1$s</string>
+    <string name="pt3_tiles_section">Ações nas respostas</string>
+    <string name="pt3_tiles_title">Ações do telefone com um toque</string>
+    <string name="pt3_tiles_detail">Quando o agente escreve ⟦kyllene:do|timer|10m|tea⟧ e afins, aparece um bloco abaixo da resposta: um link, uma chamada ou SMS a completar, um e-mail, um evento, um alarme ou timer, uma rota, uma busca, música, um app, uma cópia, a lanterna ou compartilhar. Nada roda até você tocar, e chamadas, SMS e e-mails ainda esperam você enviar. Funciona com qualquer Hermes: só uma skill ensina as marcas ao agente.</string>
+    <string name="pt3_tile_url">Abrir %1$s</string>
+    <string name="pt3_tile_dial">Ligar para %1$s</string>
+    <string name="pt3_tile_sms">SMS para %1$s</string>
+    <string name="pt3_tile_email">E-mail para %1$s</string>
+    <string name="pt3_tile_calendar">Adicionar à agenda · %1$s</string>
+    <string name="pt3_tile_alarm">Alarme %1$s</string>
+    <string name="pt3_tile_timer">Timer %1$s</string>
+    <string name="pt3_tile_navigate">Rota até %1$s</string>
+    <string name="pt3_tile_search">Buscar “%1$s”</string>
+    <string name="pt3_tile_play">Tocar %1$s</string>
+    <string name="pt3_tile_open">Abrir %1$s</string>
+    <string name="pt3_tile_copy">Copiar “%1$s”</string>
+    <string name="pt3_tile_torch_on">Ligar lanterna</string>
+    <string name="pt3_tile_torch_off">Desligar lanterna</string>
+    <string name="pt3_tile_share">Compartilhar “%1$s”</string>
 </resources>

@@ -18,4 +18,22 @@
     <string name="pt3_intent_allow_wrong">Ez nem intent-művelet és nem alkalmazáscsomag.</string>
     <string name="pt3_intent_allow_add">Hozzáadás</string>
     <string name="pt3_intent_allow_remove">%1$s eltávolítása</string>
+    <string name="pt3_tiles_section">Műveletek a válaszokban</string>
+    <string name="pt3_tiles_title">Koppintásra futó telefonműveletek</string>
+    <string name="pt3_tiles_detail">Ha az ágens ⟦kyllene:do|timer|10m|tea⟧ és hasonló jelölést ír, a válasza alatt csempe jelenik meg: link, előkészített hívás vagy SMS, e-mail, esemény, ébresztő vagy időzítő, útvonal, keresés, zene, alkalmazás, másolás, zseblámpa vagy megosztás. Semmi sem fut, amíg rá nem koppintasz, a hívások, SMS-ek és e-mailek pedig továbbra is a te küldésedre várnak. Bármely Hermesen működik: csak egy skill tanítja meg az ágensnek a jelöléseket.</string>
+    <string name="pt3_tile_url">%1$s megnyitása</string>
+    <string name="pt3_tile_dial">%1$s hívása</string>
+    <string name="pt3_tile_sms">SMS: %1$s</string>
+    <string name="pt3_tile_email">E-mail: %1$s</string>
+    <string name="pt3_tile_calendar">Naptárba · %1$s</string>
+    <string name="pt3_tile_alarm">Ébresztő %1$s</string>
+    <string name="pt3_tile_timer">Időzítő %1$s</string>
+    <string name="pt3_tile_navigate">Útvonal ide: %1$s</string>
+    <string name="pt3_tile_search">Keresés: „%1$s”</string>
+    <string name="pt3_tile_play">%1$s lejátszása</string>
+    <string name="pt3_tile_open">%1$s megnyitása</string>
+    <string name="pt3_tile_copy">Másolás: „%1$s”</string>
+    <string name="pt3_tile_torch_on">Zseblámpa be</string>
+    <string name="pt3_tile_torch_off">Zseblámpa ki</string>
+    <string name="pt3_tile_share">Megosztás: „%1$s”</string>
 </resources>

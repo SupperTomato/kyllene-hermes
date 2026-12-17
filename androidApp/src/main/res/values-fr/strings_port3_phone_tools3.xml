@@ -20,4 +20,19 @@
     <string name="pt3_intent_data">Données</string>
     <string name="pt3_intent_type">Type</string>
     <string name="pt3_intent_extra">Extra</string>
+    <string name="pt3n_tile_url">Ouvrir %1$s</string>
+    <string name="pt3n_tile_dial">Appeler %1$s</string>
+    <string name="pt3n_tile_sms">SMS à %1$s</string>
+    <string name="pt3n_tile_email">E-mail à %1$s</string>
+    <string name="pt3n_tile_calendar">Ajouter à l’agenda · %1$s</string>
+    <string name="pt3n_tile_alarm">Alarme %1$s</string>
+    <string name="pt3n_tile_timer">Minuteur %1$s</string>
+    <string name="pt3n_tile_navigate">Itinéraire vers %1$s</string>
+    <string name="pt3n_tile_search">Rechercher « %1$s »</string>
+    <string name="pt3n_tile_play">Lire %1$s</string>
+    <string name="pt3n_tile_open">Ouvrir %1$s</string>
+    <string name="pt3n_tile_copy">Copier « %1$s »</string>
+    <string name="pt3n_tile_torch_on">Allumer la lampe</string>
+    <string name="pt3n_tile_torch_off">Éteindre la lampe</string>
+    <string name="pt3n_tile_share">Partager « %1$s »</string>
 </resources>

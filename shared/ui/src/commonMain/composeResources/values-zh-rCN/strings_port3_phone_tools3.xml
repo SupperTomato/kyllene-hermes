@@ -18,4 +18,22 @@
     <string name="pt3_intent_allow_wrong">这不是 intent 操作或应用包名。</string>
     <string name="pt3_intent_allow_add">添加</string>
     <string name="pt3_intent_allow_remove">移除 %1$s</string>
+    <string name="pt3_tiles_section">回复中的操作</string>
+    <string name="pt3_tiles_title">点按即执行的手机操作</string>
+    <string name="pt3_tiles_detail">当智能体写下 ⟦kyllene:do|timer|10m|tea⟧ 之类的标记时，回复下方会出现一个按钮：链接、预填的电话或短信、邮件、日程、闹钟或计时器、导航、搜索、音乐、应用、复制、手电筒或分享。你点按之前不会执行任何操作，电话、短信和邮件仍需你亲自发送。适用于任何 Hermes：只需一个技能教会智能体这些标记。</string>
+    <string name="pt3_tile_url">打开 %1$s</string>
+    <string name="pt3_tile_dial">呼叫 %1$s</string>
+    <string name="pt3_tile_sms">短信 %1$s</string>
+    <string name="pt3_tile_email">发邮件给 %1$s</string>
+    <string name="pt3_tile_calendar">添加到日历 · %1$s</string>
+    <string name="pt3_tile_alarm">闹钟 %1$s</string>
+    <string name="pt3_tile_timer">计时器 %1$s</string>
+    <string name="pt3_tile_navigate">导航到 %1$s</string>
+    <string name="pt3_tile_search">搜索“%1$s”</string>
+    <string name="pt3_tile_play">播放 %1$s</string>
+    <string name="pt3_tile_open">打开 %1$s</string>
+    <string name="pt3_tile_copy">复制“%1$s”</string>
+    <string name="pt3_tile_torch_on">打开手电筒</string>
+    <string name="pt3_tile_torch_off">关闭手电筒</string>
+    <string name="pt3_tile_share">分享“%1$s”</string>
 </resources>
