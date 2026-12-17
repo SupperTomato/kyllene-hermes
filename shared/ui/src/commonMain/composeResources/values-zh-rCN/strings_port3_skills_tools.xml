@@ -64,6 +64,8 @@
     <string name="st3_teach_too_long">太长：每步请简短</string>
     <string name="st3_teach_step_problem">第 %1$d 步：%2$s</string>
     <string name="st3_done">完成</string>
+    <string name="st3_lock_lock">锁定 %1$s，禁止智能体修改</string>
+    <string name="st3_lock_unlock">解锁 %1$s，允许智能体修改</string>
     <plurals name="st3_curator_every_days">
         <item quantity="other">每 %1$d 天</item>
     </plurals>

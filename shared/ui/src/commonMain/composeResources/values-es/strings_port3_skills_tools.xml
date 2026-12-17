@@ -64,6 +64,8 @@
     <string name="st3_teach_too_long">Demasiado largo: pasos breves</string>
     <string name="st3_teach_step_problem">Paso %1$d: %2$s</string>
     <string name="st3_done">Listo</string>
+    <string name="st3_lock_lock">Bloquear %1$s frente a cambios del agente</string>
+    <string name="st3_lock_unlock">Desbloquear %1$s para que el agente pueda editarla</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">cada %1$d día</item>
         <item quantity="other">cada %1$d días</item>

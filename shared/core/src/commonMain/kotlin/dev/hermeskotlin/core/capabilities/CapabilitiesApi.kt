@@ -32,6 +32,8 @@ data class Skill(
     val provenance: String = "agent",
     /** How often the agent has used it lately. */
     val usage: Int = 0,
+    /** Locked against the agent's own edits (`hermes curator lock`); the user's edits still go through. */
+    val locked: Boolean = false,
 )
 
 /** A toolset the agent can be given (web, browser, terminal, …), from `GET /api/tools/toolsets`. */
@@ -83,6 +85,9 @@ private data class SkillToggle(val name: String, val enabled: Boolean)
 @Serializable
 private data class EnabledToggle(val enabled: Boolean)
 
+@Serializable
+private data class SkillLock(val name: String, val locked: Boolean, val profile: String? = null)
+
 /**
  * The profile's skills, toolsets and MCP servers, through the dashboard routes Desktop's settings
  * use. A switch is saved to the profile's config and applies from the next chat on.
@@ -98,6 +103,15 @@ class CapabilitiesApi(private val client: HttpClient) {
             profile(profile)
             contentType(ContentType.Application.Json)
             setBody(SkillToggle(name, enabled))
+        }
+    }.map { }
+
+    /** Locks [name] against the agent's edits, or lets it edit again (`PUT /api/skills/lock`). */
+    suspend fun setSkillLocked(url: GatewayUrl, profile: String?, name: String, locked: Boolean): ApiResult<Unit> = apiCall {
+        client.put(url.resolve("api/skills/lock")) {
+            profile(profile)
+            contentType(ContentType.Application.Json)
+            setBody(SkillLock(name, locked, profile))
         }
     }.map { }
 

@@ -64,6 +64,8 @@
     <string name="st3_teach_too_long">Túl hosszú: rövid lépéseket írj</string>
     <string name="st3_teach_step_problem">%1$d. lépés: %2$s</string>
     <string name="st3_done">Kész</string>
+    <string name="st3_lock_lock">%1$s zárolása az ügynök módosításai ellen</string>
+    <string name="st3_lock_unlock">%1$s feloldása, hogy az ügynök módosíthassa</string>
     <plurals name="st3_curator_every_days">
         <item quantity="one">%1$d naponta</item>
         <item quantity="other">%1$d naponta</item>

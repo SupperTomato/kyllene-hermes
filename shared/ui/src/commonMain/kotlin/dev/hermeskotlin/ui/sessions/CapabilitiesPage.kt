@@ -224,6 +224,9 @@ interface CapabilitiesActions {
     fun selectTab(tab: CapabilityTab)
     fun refresh()
     fun setSkillEnabled(skill: Skill, enabled: Boolean)
+
+    /** Locks a skill against the agent's own edits, or unlocks it. */
+    fun setSkillLocked(skill: Skill, locked: Boolean) {}
     fun setToolsetEnabled(toolset: Toolset, enabled: Boolean)
     fun setServerEnabled(server: McpServer, enabled: Boolean)
     fun testServer(server: McpServer)
@@ -343,7 +346,7 @@ private fun SkillsTab(state: CapabilitiesUiState, skillQuery: TextFieldState, ac
                 )
             }
             item(key = "g-$key") {
-                RowCard(inGroup, key = { "s-${it.name}" }) { skill -> SkillRow(skill, removing = skill.name in removing, onToggle = { on -> actions.setSkillEnabled(skill, on) }, onMore = { actions.uninstallSkill(skill) }) }
+                RowCard(inGroup, key = { "s-${it.name}" }) { skill -> SkillRow(skill, removing = skill.name in removing, onToggle = { on -> actions.setSkillEnabled(skill, on) }, onMore = { actions.uninstallSkill(skill) }, onLock = { actions.setSkillLocked(skill, !skill.locked) }) }
             }
         }
     }
@@ -386,7 +389,7 @@ internal fun <T> TabList(loadable: Loadable<T>, empty: String, onRetry: () -> Un
 }
 
 @Composable
-private fun SkillRow(skill: Skill, removing: Boolean, onToggle: (Boolean) -> Unit, onMore: () -> Unit) {
+private fun SkillRow(skill: Skill, removing: Boolean, onToggle: (Boolean) -> Unit, onMore: () -> Unit, onLock: (() -> Unit)? = null) {
     SwitchRow(
         title = skill.name,
         detail = skill.description.ifBlank { null },
@@ -402,6 +405,7 @@ private fun SkillRow(skill: Skill, removing: Boolean, onToggle: (Boolean) -> Uni
         onToggle = onToggle,
         onMore = onMore.takeIf { skill.provenance == "hub" },
         moreBusy = removing,
+        lock = onLock?.let { toggle -> { dev.hermeskotlin.ui.skilltools.SkillLockButton(skill.name, skill.locked, toggle) } },
     )
 }
 
@@ -501,6 +505,8 @@ private fun SwitchRow(
     onMore: (() -> Unit)? = null,
     /** Swaps the "⋯" for a spinner of the same size while its action runs. */
     moreBusy: Boolean = false,
+    /** A small button before the switch: a skill's lock, a toolset's Set up. */
+    lock: (@Composable () -> Unit)? = null,
 ) {
     val lockedState = stringResource(if (checked) Res.string.sessions_switch_on_locked else Res.string.sessions_switch_off_locked, lockedNote)
     Row(
@@ -534,6 +540,7 @@ private fun SwitchRow(
                 Text(it, style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp, lineHeight = 17.5.sp), color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
+        lock?.invoke()
         Switch(checked)
         onMore?.let {
             if (moreBusy) Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) { Spinner(Modifier.size(16.dp)) }
