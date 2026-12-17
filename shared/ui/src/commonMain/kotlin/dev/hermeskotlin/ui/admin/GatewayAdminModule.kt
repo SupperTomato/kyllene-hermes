@@ -21,4 +21,5 @@ val gatewayAdminModule = module {
     viewModel { CliViewModel(get(), getOrNull()) }
     viewModel { BrowserCdpViewModel(get(), getOrNull()) }
     viewModel { WebhooksViewModel(get(), get(), getOrNull()) }
+    viewModel { ShellHooksViewModel(get(), get(), getOrNull()) }
 }

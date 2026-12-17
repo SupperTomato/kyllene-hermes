@@ -126,6 +126,12 @@ class MaintenanceViewModel(private val api: MaintenanceApi, diagnostics: Diagnos
 
     fun backup() = start("backup") { url, p -> api.backup(url, p) }
 
+    fun promptSize() = start("prompt-size") { url, p -> api.promptSize(url, p) }
+
+    fun dump() = start("dump") { url, p -> api.dump(url, p) }
+
+    fun configMigrate() = start("config-migrate") { url, p -> api.configMigrate(url, p) }
+
     /** Starts a background action and follows its log until it ends. */
     private fun start(key: String, call: suspend (GatewayUrl, String?) -> ApiResult<AdminActionStart>) {
         if (_state.value.action?.running == true) return
@@ -225,12 +231,14 @@ internal fun MaintenancePage(gateway: GatewayUrl, profile: String?, onBack: () -
                 val backupAsk = AdminAsk(backup, stringResource(Res.string.gwadmin_backup_detail), backup, run = model::backup)
                 Button(backup, onClick = { confirm.ask(backupAsk) }, size = ButtonSize.Small, variant = ButtonVariant.Secondary, leadingIcon = Lucide.Archive, enabled = !running && busy == null, loading = busy == "backup")
             }
+            Divider()
+            MoreOperationsButtons(running, busy, confirm, model)
             state.backupArchive?.let {
                 Divider()
                 AdminValueRow(stringResource(Res.string.gwadmin_backup_where), it, mono = true)
             }
         }
-        state.action?.let { action -> ActionSection(action) }
+        state.action?.let { action -> FollowedActionSection(action) }
     }
     AdminConfirmDialog(confirm)
 }
@@ -321,8 +329,9 @@ private fun UpdateSection(state: MaintenanceUiState, busy: String?, confirm: Adm
     }
 }
 
+/** A followed background action: running, done or failed, and the tail of its log. */
 @Composable
-private fun ActionSection(action: FollowedAction) {
+internal fun FollowedActionSection(action: FollowedAction) {
     Section(stringResource(Res.string.gwadmin_section_output, action.name)) {
         val status = action.status
         AdminValueRow(
