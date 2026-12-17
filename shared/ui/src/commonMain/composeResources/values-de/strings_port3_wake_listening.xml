@@ -48,4 +48,16 @@
     <string name="wl3_vm_done">Fertig: Ab jetzt weckt nur deine Stimme Kyllene oder unterbricht.</string>
     <string name="wl3_vm_failed">Der Stimmabdruck konnte nicht erstellt werden. Versuch es an einem ruhigeren Ort.</string>
     <string name="wl3_vm_mic_needed">Voice Match braucht das Mikrofon, um deine Stimme zu lernen.</string>
+    <string name="wl3_teach_title">Beibringen, wie du es sagst</string>
+    <string name="wl3_teach_detail">Sag das Weckwort ein paar Mal: Wie die Spracherkennung es bei deiner Stimme aufschreibt, wird ebenfalls gehört. Der Ton geht nur für dieses Zuhören an die Erkennung und wird nicht gespeichert.</string>
+    <string name="wl3_teach_none">Noch nichts gelernt.</string>
+    <string name="wl3_teach_learned">Auch gehört als: %1$s</string>
+    <string name="wl3_teach_start">Beibringen</string>
+    <string name="wl3_teach_forget">Vergessen</string>
+    <string name="wl3_teach_sheet_detail">Sag „%1$s“ so, wie du es zum Wecken sagen würdest, dreimal, jeweils wenn du gefragt wirst.</string>
+    <string name="wl3_teach_say">Sag jetzt „%1$s“</string>
+    <string name="wl3_teach_listen">Zuhören (%1$d von %2$d)</string>
+    <string name="wl3_teach_nothing">Nichts gehört. Versuch es etwas näher noch einmal.</string>
+    <string name="wl3_teach_already">„%1$s“ gehört: wird schon erkannt.</string>
+    <string name="wl3_teach_added">„%1$s“ gehört: hinzugefügt.</string>
 </resources>

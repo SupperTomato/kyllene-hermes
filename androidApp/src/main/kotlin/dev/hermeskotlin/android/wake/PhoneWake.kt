@@ -29,6 +29,7 @@ import dev.hermeskotlin.core.voice.AndroidDeviceDictation
 import dev.hermeskotlin.core.voice.dictationLanguageFor
 import dev.hermeskotlin.core.voice.handsfree.VoiceMatchRing
 import dev.hermeskotlin.ui.voice.WakeListen
+import dev.hermeskotlin.ui.voice.WakeListening3Phrases
 import dev.hermeskotlin.ui.voice.WakePhraseListener
 import dev.hermeskotlin.ui.voice.WakePhrases
 import dev.hermeskotlin.ui.voice.isVoiceChatActiveOrStarting
@@ -48,7 +49,8 @@ internal data class WakeWanted(val on: Boolean, val phrases: List<String>, val l
     companion object {
         fun of(settings: AppSettings) = WakeWanted(
             on = settings.wakePhrase,
-            phrases = WakePhrases.parse(settings.wakePhrases),
+            // The typed phrases, and how this user turned out to say them (WakeListening3Phrases).
+            phrases = WakeListening3Phrases.all(settings),
             language = dictationLanguageFor(settings.dictationLanguage)?.tag,
             standby = settings.wakeStandby,
         )

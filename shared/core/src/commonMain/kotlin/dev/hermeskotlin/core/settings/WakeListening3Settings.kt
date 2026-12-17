@@ -37,4 +37,6 @@ data class WakeListening3Settings(
     val voiceMatchCutIn: Boolean = true,
     /** How alike a voice must be to the voice print, -1..1 (cosine): 0.4 lenient, 0.5, 0.6 strict. */
     val voiceMatchThreshold: Float = 0.5f,
+    /** How the phone's recognizer writes the wake phrase down as this user says it (taught in Settings), heard too. */
+    val wakeLearned: List<String> = emptyList(),
 )

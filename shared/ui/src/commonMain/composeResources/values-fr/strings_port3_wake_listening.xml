@@ -48,4 +48,16 @@
     <string name="wl3_vm_done">Terminé : désormais seule votre voix réveille Kyllene ou l’interrompt.</string>
     <string name="wl3_vm_failed">L’empreinte n’a pas pu être créée. Réessayez dans un endroit plus calme.</string>
     <string name="wl3_vm_mic_needed">Voice Match a besoin du micro pour apprendre votre voix.</string>
+    <string name="wl3_teach_title">Lui apprendre votre prononciation</string>
+    <string name="wl3_teach_detail">Dites la phrase d’activation quelques fois : la façon dont la reconnaissance l’écrit avec votre voix sera aussi écoutée. L’audio ne sert qu’à cette écoute et n’est pas conservé.</string>
+    <string name="wl3_teach_none">Rien d’appris pour l’instant.</string>
+    <string name="wl3_teach_learned">Aussi entendu comme : %1$s</string>
+    <string name="wl3_teach_start">Apprendre</string>
+    <string name="wl3_teach_forget">Oublier</string>
+    <string name="wl3_teach_sheet_detail">Dites « %1$s » comme pour le réveiller, trois fois, chaque fois qu’on vous le demande.</string>
+    <string name="wl3_teach_say">Dites « %1$s » maintenant</string>
+    <string name="wl3_teach_listen">Écouter (%1$d sur %2$d)</string>
+    <string name="wl3_teach_nothing">Rien n’a été entendu. Réessayez un peu plus près.</string>
+    <string name="wl3_teach_already">Entendu « %1$s » : déjà reconnu.</string>
+    <string name="wl3_teach_added">Entendu « %1$s » : ajouté.</string>
 </resources>

@@ -48,4 +48,16 @@
     <string name="wl3_vm_done">完成：从现在起只有你的声音能唤醒或打断 Kyllene。</string>
     <string name="wl3_vm_failed">无法生成声纹。请换个更安静的地方再试。</string>
     <string name="wl3_vm_mic_needed">声音匹配需要麦克风来学习你的声音。</string>
+    <string name="wl3_teach_title">教它你的发音</string>
+    <string name="wl3_teach_detail">把唤醒词说几遍：识别器按你的声音写下的样子也会被监听。音频只在这次收听时交给识别器，不会保存。</string>
+    <string name="wl3_teach_none">尚未学习。</string>
+    <string name="wl3_teach_learned">也会听成：%1$s</string>
+    <string name="wl3_teach_start">开始教</string>
+    <string name="wl3_teach_forget">清除</string>
+    <string name="wl3_teach_sheet_detail">像平时唤醒那样说“%1$s”，按提示说三次。</string>
+    <string name="wl3_teach_say">现在说“%1$s”</string>
+    <string name="wl3_teach_listen">收听（%1$d/%2$d）</string>
+    <string name="wl3_teach_nothing">什么也没听到。请靠近一点再试。</string>
+    <string name="wl3_teach_already">听到“%1$s”：已能识别。</string>
+    <string name="wl3_teach_added">听到“%1$s”：已添加。</string>
 </resources>

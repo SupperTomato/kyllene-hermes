@@ -48,4 +48,16 @@
     <string name="wl3_vm_done">Kész: mostantól csak a te hangod ébreszti fel vagy szakítja félbe a Kyllene-t.</string>
     <string name="wl3_vm_failed">Nem sikerült elkészíteni a hangmintát. Próbáld újra egy csendesebb helyen.</string>
     <string name="wl3_vm_mic_needed">A Voice Matchnek mikrofon kell a hangod megtanulásához.</string>
+    <string name="wl3_teach_title">Tanítsd meg, hogyan mondod</string>
+    <string name="wl3_teach_detail">Mondd el néhányszor az ébresztő kifejezést: azt is figyeli, ahogy a felismerő a te hangodon leírja. A hang csak erre a hallgatásra kerül a felismerőhöz, nem tárolódik.</string>
+    <string name="wl3_teach_none">Még nem tanult semmit.</string>
+    <string name="wl3_teach_learned">Így is hallja: %1$s</string>
+    <string name="wl3_teach_start">Tanítás</string>
+    <string name="wl3_teach_forget">Elfelejtés</string>
+    <string name="wl3_teach_sheet_detail">Mondd „%1$s”, ahogy ébresztéskor mondanád, háromszor, mindig amikor kéri.</string>
+    <string name="wl3_teach_say">Most mondd: „%1$s”</string>
+    <string name="wl3_teach_listen">Figyelés (%1$d/%2$d)</string>
+    <string name="wl3_teach_nothing">Nem hallott semmit. Próbáld újra kicsit közelebbről.</string>
+    <string name="wl3_teach_already">Hallotta: „%1$s” – már felismeri.</string>
+    <string name="wl3_teach_added">Hallotta: „%1$s” – hozzáadva.</string>
 </resources>

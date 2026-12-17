@@ -48,4 +48,16 @@
     <string name="wl3_vm_done">Listo: desde ahora solo tu voz despierta a Kyllene o interrumpe.</string>
     <string name="wl3_vm_failed">No se pudo crear la huella de voz. Inténtalo en un sitio más tranquilo.</string>
     <string name="wl3_vm_mic_needed">Voice Match necesita el micrófono para aprender tu voz.</string>
+    <string name="wl3_teach_title">Enséñale cómo lo dices</string>
+    <string name="wl3_teach_detail">Di la frase de activación unas veces: también se escuchará como el reconocedor la escribe con tu voz. El audio va al reconocedor solo para esa escucha y no se guarda.</string>
+    <string name="wl3_teach_none">Aún no ha aprendido nada.</string>
+    <string name="wl3_teach_learned">También se oye como: %1$s</string>
+    <string name="wl3_teach_start">Enseñar</string>
+    <string name="wl3_teach_forget">Olvidar</string>
+    <string name="wl3_teach_sheet_detail">Di «%1$s» como lo dirías para activarlo, tres veces, cada vez que se te pida.</string>
+    <string name="wl3_teach_say">Di «%1$s» ahora</string>
+    <string name="wl3_teach_listen">Escuchar (%1$d de %2$d)</string>
+    <string name="wl3_teach_nothing">No se oyó nada. Inténtalo otra vez un poco más cerca.</string>
+    <string name="wl3_teach_already">Se oyó «%1$s»: ya se reconoce.</string>
+    <string name="wl3_teach_added">Se oyó «%1$s»: añadido.</string>
 </resources>

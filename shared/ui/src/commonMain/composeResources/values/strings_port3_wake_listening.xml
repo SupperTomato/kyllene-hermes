@@ -48,4 +48,16 @@
     <string name="wl3_vm_done">Done: from now on only your voice wakes Kyllene or cuts in.</string>
     <string name="wl3_vm_failed">The voice print couldn’t be made. Try again somewhere quieter.</string>
     <string name="wl3_vm_mic_needed">Voice Match needs the microphone to learn your voice.</string>
+    <string name="wl3_teach_title">Teach it how you say it</string>
+    <string name="wl3_teach_detail">Say the wake phrase a few times: how the phone’s recognizer writes it down for your voice is listened for too. The audio goes to the recognizer for that listen only and isn’t kept.</string>
+    <string name="wl3_teach_none">Nothing learnt yet.</string>
+    <string name="wl3_teach_learned">Also heard as: %1$s</string>
+    <string name="wl3_teach_start">Teach</string>
+    <string name="wl3_teach_forget">Forget</string>
+    <string name="wl3_teach_sheet_detail">Say “%1$s” as you would to wake it, three times, each when asked.</string>
+    <string name="wl3_teach_say">Say “%1$s” now</string>
+    <string name="wl3_teach_listen">Listen (%1$d of %2$d)</string>
+    <string name="wl3_teach_nothing">Nothing was heard. Try again a little closer.</string>
+    <string name="wl3_teach_already">Heard “%1$s”: already recognized.</string>
+    <string name="wl3_teach_added">Heard “%1$s”: added.</string>
 </resources>
