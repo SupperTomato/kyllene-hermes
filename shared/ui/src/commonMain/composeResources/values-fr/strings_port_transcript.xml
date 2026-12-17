@@ -13,18 +13,6 @@
     <string name="chat_copy_text">Copier le texte</string>
     <string name="chat_copy_image_named">Copier %1$s</string>
     <string name="chat_copy_image_numbered">Copier l’image %1$d : %2$s</string>
-    <plurals name="chat_reply_steps">
-        <item quantity="one">%d étape</item>
-        <item quantity="other">%d étapes</item>
-    </plurals>
-    <string name="chat_reply_first_token">Premier jeton %1$s</string>
-    <string name="chat_reply_worked">Travail %1$s</string>
-    <string name="settings_turn_stats">Durées de réponse</string>
-    <string name="settings_turn_stats_checking">Vérification de la passerelle…</string>
-    <string name="settings_turn_stats_installed">La passerelle garde ce que chaque tour a pris.</string>
-    <string name="settings_turn_stats_missing">Pas encore sur cette passerelle : les réponses passées n’ont ni jetons ni durée.</string>
-    <string name="settings_turn_stats_off">Désactivé : les nouveaux tours ne gardent rien, les anciens n’affichent aucun chiffre.</string>
-    <string name="settings_turn_stats_restart">Sur la passerelle, mais sa route ne répond qu’après un redémarrage.</string>
     <string name="rooms_model_name_one">Nommez un membre à modifier : /model @nom</string>
     <string name="rooms_model_no_bot">Le bot de %1$s n’est plus sur ce Gateway.</string>
     <string name="rooms_status_title">État</string>
@@ -68,13 +56,4 @@
         <item quantity="one">%1$d agent</item>
         <item quantity="other">%1$d agents</item>
     </plurals>
-    <!-- Hide the keyboard after Send -->
-    <string name="settings_hide_keyboard_after_send">Masquer le clavier après l’envoi</string>
-    <string name="settings_hide_keyboard_after_send_detail">Le clavier se ferme une fois le message envoyé, pour laisser l’écran à la réponse.</string>
-    <!-- Swipe left in a chat -->
-    <string name="settings_chat_swipe_left">Balayer vers la gauche dans un chat</string>
-    <string name="settings_chat_swipe_left_detail">Ouvre le prochain chat avec du nouveau, ou un nouveau chat.</string>
-    <string name="settings_chat_swipe_next_unread">Prochain non lu</string>
-    <string name="settings_chat_swipe_new_chat">Nouveau chat</string>
-    <string name="settings_chat_swipe_off">Désactivé</string>
 </resources>

@@ -271,6 +271,8 @@ import com.composables.icons.lucide.ListEnd
 import com.composables.icons.lucide.MessageSquareReply
 import com.composables.icons.lucide.Info
 import dev.hermeskotlin.core.chat.MESSAGE_AGENT_TOOL
+import dev.hermeskotlin.core.chat.interleaved
+import dev.hermeskotlin.core.chat.replyBlocks
 import dev.hermeskotlin.core.chat.toolInProgress
 import dev.hermeskotlin.core.bots.Bot
 import dev.hermeskotlin.core.bots.handle
@@ -3758,13 +3760,32 @@ internal fun AssistantReply(
         verticalArrangement = Arrangement.spacedBy(ReplyGap),
     ) {
         if (!message.silentBackground) ReplyHeader(message.timestamp.takeUnless { message.streaming })
+        // Named the way the agent will know it: the newest reply, or an older one by its first words.
+        val source = remember(message.key, text, last) {
+            CommentSource(
+                messageKey = message.key,
+                label = if (last) LAST_REPLY else "your earlier reply that starts “${openingWords(text)}”",
+                markdown = text,
+            )
+        }
+        // The reply in the order the model worked in, when it said or thought something between its calls; a reply
+        // that only ran calls and then answered reads the same either way, and keeps the usual shape.
+        val ordered = remember(message.toolAnchors, message.text, message.reasoning, message.tools) { message.replyBlocks() }
+            ?.takeIf { routine == null && !message.silentBackground && text.isNotBlank() && it.interleaved() }
+        if (ordered != null) {
+            ReplyOrderBlocks(
+                ordered, message, showReasoning = settings.showReasoning, showTools = settings.showToolActivity,
+                media = generated + unservable, source = source, selection = selection,
+                lastParagraph = if (isDesktop) growth.paragraph.pointerHoverIcon(PointerIcon.Text) else growth.paragraph,
+            )
+        }
         // What's happening now is said once, above the composer; the reply keeps only what it's made of.
-        if (showReasoning && (!showTools || routine == null)) Reasoning(message.reasoning, message.streaming)
+        if (ordered == null && showReasoning && (!showTools || routine == null)) Reasoning(message.reasoning, message.streaming)
         message.commentary.forEach { update ->
             MarkdownText(remember(update) { linkFileUris(update) })
         }
         // While the turn runs its finished steps are listed as they land; once it ends they fold into the timeline.
-        if (showTools) {
+        if (ordered == null && showTools) {
             if (message.streaming) LiveSteps(listedTools, message.key)
             else Tools(
                 listedTools, message.key, silent = message.silentBackground, routine = routine,
@@ -3783,15 +3804,7 @@ internal fun AssistantReply(
         DelegationActivity(message.tools.filter { it.name == "delegate_task" }, message.key)
         // Messages to other bots, said whatever the tool-activity setting: they're part of the conversation.
         message.tools.filter { it.name == MESSAGE_AGENT_TOOL }.forEach { MessagedLine(it) }
-        if (text.isNotBlank()) {
-            // Named the way the agent will know it: the newest reply, or an older one by its first words.
-            val source = remember(message.key, text, last) {
-                CommentSource(
-                    messageKey = message.key,
-                    label = if (last) LAST_REPLY else "your earlier reply that starts “${openingWords(text)}”",
-                    markdown = text,
-                )
-            }
+        if (ordered == null && text.isNotBlank()) {
             // Not while it streams: the text and its blocks are still changing under the selection.
             CommentableSelection(source.takeUnless { message.streaming }, selection) {
                 MarkdownText(

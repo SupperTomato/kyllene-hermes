@@ -197,6 +197,8 @@ sealed interface ChatMessage {
         val silentBackground: Boolean = false,
         // The delivery stays in history even when the timeline shows it together with its tools.
         val silentRoutine: ChatMessage.Event? = null,
+        /** Where each call sits in [text] and [reasoning], so the reply shows in the order it was made ([replyBlocks]). */
+        val toolAnchors: List<ToolAnchor> = emptyList(),
     ) : ChatMessage
 
     /**

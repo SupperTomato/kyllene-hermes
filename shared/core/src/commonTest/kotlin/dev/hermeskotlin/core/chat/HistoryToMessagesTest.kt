@@ -480,6 +480,8 @@ class HistoryToMessagesTest {
                     text = "There is one file.",
                     tools = listOf(ToolActivity("c-terminal", "terminal", output = "a.txt", completed = true)),
                     reactionRowId = 4,
+                    // The call came before anything was said.
+                    toolAnchors = listOf(ToolAnchor("c-terminal", 0, 0)),
                 ),
             ),
             messages,

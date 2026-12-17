@@ -13,18 +13,6 @@
     <string name="chat_copy_text">Szöveg másolása</string>
     <string name="chat_copy_image_named">%1$s másolása</string>
     <string name="chat_copy_image_numbered">%1$d. kép másolása: %2$s</string>
-    <plurals name="chat_reply_steps">
-        <item quantity="one">%d lépés</item>
-        <item quantity="other">%d lépés</item>
-    </plurals>
-    <string name="chat_reply_first_token">Első token %1$s</string>
-    <string name="chat_reply_worked">Munkavégzés %1$s</string>
-    <string name="settings_turn_stats">Válaszidők</string>
-    <string name="settings_turn_stats_checking">Átjáró ellenőrzése…</string>
-    <string name="settings_turn_stats_installed">Az átjáró megjegyzi, mennyi időt vett igénybe minden turn.</string>
-    <string name="settings_turn_stats_missing">Még nincs ezen az átjárón: a korábbi válaszokhoz nincs token és idő.</string>
-    <string name="settings_turn_stats_off">Kikapcsolva: az új turnök nem rögzítenek semmit, a korábbiak nem mutatnak számokat.</string>
-    <string name="settings_turn_stats_restart">Az átjárón van, de az útvonala csak újraindítás után válaszol.</string>
     <string name="rooms_model_name_one">Nevezz meg egy tagot: /model @név</string>
     <string name="rooms_model_no_bot">%1$s botja már nincs ezen a Gatewayen.</string>
     <string name="rooms_status_title">Állapot</string>
@@ -68,13 +56,4 @@
         <item quantity="one">%1$d ügynök</item>
         <item quantity="other">%1$d ügynök</item>
     </plurals>
-    <!-- Hide the keyboard after Send -->
-    <string name="settings_hide_keyboard_after_send">Billentyűzet elrejtése küldés után</string>
-    <string name="settings_hide_keyboard_after_send_detail">Küldés után a billentyűzet eltűnik, így a válasz kapja a képernyőt.</string>
-    <!-- Swipe left in a chat -->
-    <string name="settings_chat_swipe_left">Balra húzás a csevegésben</string>
-    <string name="settings_chat_swipe_left_detail">Megnyitja a következő újdonságot tartalmazó csevegést vagy egy újat.</string>
-    <string name="settings_chat_swipe_next_unread">Következő olvasatlan</string>
-    <string name="settings_chat_swipe_new_chat">Új csevegés</string>
-    <string name="settings_chat_swipe_off">Ki</string>
 </resources>

@@ -94,7 +94,7 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
             ).let { if (it.name == DELEGATE_TOOL) it.copy(tasks = delegatedTasks(payload?.get("args"), null)) else it }
             val stampedStart = turnStartedAtMillis ?: now?.let { (it * 1000.0).toLong() }
             val nextSource = if (turnStartedAtMillis != null) turnStartSource else if (stampedStart != null) TurnStartSource.Authoritative else TurnStartSource.None
-            withOpenReply { reply -> reply.copy(tools = reply.tools.filterNot { it.id == id } + tool) }
+            withOpenReply { reply -> reply.copy(tools = reply.tools.filterNot { it.id == id } + tool).withToolAnchor(id) }
                 .copy(running = true, turnStartedAtMillis = stampedStart, turnStartSource = nextSource, thinkingFrame = null)
                 .markResponseStart(afterTool = true)
         }
@@ -359,6 +359,8 @@ private fun ChatState.complete(payload: JsonObject?, now: Double?): ChatState {
         reactionRowId = if (silent) null else (payload?.get("persisted_turn") as? JsonObject)
             .long("final_assistant_row_id")?.takeIf { it > 0 } ?: base.reactionRowId,
     )
+    // The final text may differ from what streamed: the calls keep their places only where the text before them stands.
+        .let { it.copy(toolAnchors = base.toolAnchors.keptAcross(base.text, it.text)) }
     // A turn that ended with nothing to show (e.g. interrupted at once) leaves no bubble, unless it failed or warns.
     val empty = reply.text.isBlank() && (silent || reply.reasoning.isBlank()) && reply.commentary.isEmpty() && reply.tools.isEmpty() && reply.error == null && warning == null
     val removedEmpty = index < messages.size && empty && outcome != TurnOutcome.Error
@@ -880,7 +882,7 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                         outcome = if (row.stopped) TurnOutcome.Interrupted else previous.outcome,
                         // The reply is dated by its last step, when it finished.
                         timestamp = row.timestamp ?: previous.timestamp,
-                    )
+                    ).withToolAnchors(tools.map { it.id })
                 } else if (text.isNotEmpty() || (reasoning.isNotEmpty() && !silent) || commentary.isNotEmpty() || tools.isNotEmpty()) {
                     messages += ChatMessage.Assistant(
                         key,
@@ -896,7 +898,7 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                         timestamp = row.timestamp,
                         // Still reads as stopped once the transcript replaces the live copy.
                         outcome = TurnOutcome.Interrupted.takeIf { row.stopped },
-                    )
+                    ).withToolAnchors(tools.map { it.id })
                 }
             }
         }

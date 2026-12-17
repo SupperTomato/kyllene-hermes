@@ -12,18 +12,6 @@
     <string name="chat_copy_text">复制文字</string>
     <string name="chat_copy_image_named">复制 %1$s</string>
     <string name="chat_copy_image_numbered">复制图片 %1$d：%2$s</string>
-    <plurals name="chat_reply_steps">
-        <item quantity="one">%d 步</item>
-        <item quantity="other">%d 步</item>
-    </plurals>
-    <string name="chat_reply_first_token">首 token %1$s</string>
-    <string name="chat_reply_worked">耗时 %1$s</string>
-    <string name="settings_turn_stats">回复耗时</string>
-    <string name="settings_turn_stats_checking">正在检查网关…</string>
-    <string name="settings_turn_stats_installed">网关会记录每个轮次耗时多少。</string>
-    <string name="settings_turn_stats_missing">此网关尚未安装：以往的回复没有 token 和耗时。</string>
-    <string name="settings_turn_stats_off">已关闭：新的轮次不记录，以往的回复也没有数字。</string>
-    <string name="settings_turn_stats_restart">已在网关上，但其路由要重启网关后才会响应。</string>
     <string name="rooms_model_name_one">请指定一个成员：/model @名字</string>
     <string name="rooms_model_no_bot">%1$s 的机器人已不在这个网关上。</string>
     <string name="rooms_status_title">状态</string>
@@ -65,13 +53,4 @@
     <plurals name="chat_context_bar_agents">
         <item quantity="other">%1$d 个智能体</item>
     </plurals>
-    <!-- Hide the keyboard after Send -->
-    <string name="settings_hide_keyboard_after_send">发送后隐藏键盘</string>
-    <string name="settings_hide_keyboard_after_send_detail">消息发送后收起键盘，让回复占据屏幕。</string>
-    <!-- Swipe left in a chat -->
-    <string name="settings_chat_swipe_left">在聊天中向左滑动</string>
-    <string name="settings_chat_swipe_left_detail">打开下一个有新消息的聊天，或新建聊天。</string>
-    <string name="settings_chat_swipe_next_unread">下一个未读</string>
-    <string name="settings_chat_swipe_new_chat">新聊天</string>
-    <string name="settings_chat_swipe_off">关闭</string>
 </resources>

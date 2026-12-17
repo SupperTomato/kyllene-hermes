@@ -4679,6 +4679,9 @@ internal fun List<ChatMessage>.withSavedStepsInLiveReply(
         } +
             live.tools.filter { tool -> saved.tools.none { it.id == tool.id } },
         repliedTo = live.repliedTo ?: saved.repliedTo,
+        // The saved calls' places, moved onto the live text (the same words, spaced as streamed); the live calls' own.
+        toolAnchors = saved.toolAnchors.movedOnto(saved.text, live.text) +
+            live.toolAnchors.filter { anchor -> saved.toolAnchors.none { it.id == anchor.id } },
     )
     return toMutableList().apply {
         set(liveAt, folded)
