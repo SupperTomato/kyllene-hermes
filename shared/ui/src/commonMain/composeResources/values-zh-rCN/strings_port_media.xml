@@ -52,6 +52,21 @@
     <string name="portmedia_media_reset_zoom">重置缩放</string>
     <string name="portmedia_kind_svg">矢量图</string>
     <string name="portmedia_svg_no_drawing">此处无法绘制该图形。轻触查看源代码。</string>
+    <!-- The agent's preview pane -->
+    <string name="portmedia_preview_title">预览</string>
+    <string name="portmedia_preview_close">关闭预览</string>
+    <string name="portmedia_preview_reload">重新加载页面</string>
+    <string name="portmedia_preview_open_browser">在浏览器中打开</string>
+    <string name="portmedia_preview_show">显示预览</string>
+    <string name="portmedia_preview_minimise">最小化预览</string>
+    <string name="portmedia_preview_failed">无法加载页面。</string>
+    <string name="portmedia_preview_failed_hint">网关机器上的开发服务器需要监听其网络地址，而不只是 localhost。</string>
+    <string name="portmedia_preview_refused_title">此预览无法在这里打开</string>
+    <string name="portmedia_preview_refused_empty">代理没有说明要显示什么。</string>
+    <string name="portmedia_preview_refused_scheme">这里只能打开网页（http 或 https），不能打开 %1$s: 地址。</string>
+    <string name="portmedia_preview_refused_sign_in">不会打开包含登录信息的地址。</string>
+    <string name="portmedia_preview_refused_no_host">该地址没有主机。</string>
+    <string name="portmedia_preview_refused_cleartext">未加密的页面只能从你自己的网络或 tailnet 加载。请对 %1$s 使用 https。</string>
     <!-- A chat's files and the Library; folders on the gateway -->
     <string name="portmedia_files_title">文件</string>
     <string name="portmedia_files_menu">此聊天中的文件</string>

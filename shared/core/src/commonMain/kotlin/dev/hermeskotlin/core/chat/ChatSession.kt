@@ -12,6 +12,7 @@ import dev.hermeskotlin.core.rpc.GatewayEvent
 import dev.hermeskotlin.core.rpc.JsonRpcClient
 import dev.hermeskotlin.core.rpc.ResumeBoundary
 import dev.hermeskotlin.core.rpc.RpcException
+import dev.hermeskotlin.core.rpc.ServerRequest
 import dev.hermeskotlin.core.rpc.RpcTimeoutException
 import dev.hermeskotlin.core.rpc.TransportClosedException
 import dev.hermeskotlin.core.sessions.ActiveSessions
@@ -2969,6 +2970,42 @@ class ChatSession(
         }
     }
 
+    /** The page the preview shows now, while it is on screen; set by the screen that draws it. */
+    @kotlin.concurrent.Volatile private var previewHost: PreviewHost? = null
+
+    fun attachPreview(host: PreviewHost?) {
+        previewHost = host
+    }
+
+    /** The user closed the page the agent opened. */
+    fun closePreview() = _state.update { it.copy(preview = null) }
+
+    /**
+     * Answers a `preview.read` or `preview.act` with the page on screen. With nothing of the agent's on screen the
+     * request is declined, not answered, so a Desktop window showing the same chat can still answer it.
+     */
+    private suspend fun answerPreview(request: ServerRequest) {
+        val client = connectedClient() ?: return
+        val answer = try {
+            previewHost.takeIf { _state.value.preview != null }?.let { answerPreviewRequest(it, request.method, request.params) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+        if (answer == null) {
+            runCatching { client.decline(request.id, request.method) }
+            return
+        }
+        try {
+            client.respond(request.id, buildJsonObject { put("value", answer) })
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // The gateway drops an answer that arrives after the agent stopped waiting.
+        }
+    }
+
     /** Not made on the gateway yet, nor being made: [startIn] can still move it. */
     val unstarted: Boolean
         get() = _state.value.let { !rowExists && it.storedSessionId == null && it.attachment == Attachment.Detached }
@@ -3512,6 +3549,11 @@ class ChatSession(
     private suspend fun followServerRequests() {
         connection.serverRequests.collect { request ->
             val sessionId = request.sessionId ?: return@collect
+            if (request.method in PreviewBridge.METHODS) {
+                if (sessionId == _state.value.runtimeSessionId) scope.launch { answerPreview(request) }
+                else connectedClient()?.let { client -> scope.launch { runCatching { client.decline(request.id, request.method) } } }
+                return@collect
+            }
             val parsed = InputRequest.parse(request.id, request.method, request.params) ?: return@collect
             if (sessionId == _state.value.runtimeSessionId) {
                 _state.update { it.copy(inputRequests = it.inputRequests.plusNew(listOf(parsed))) }

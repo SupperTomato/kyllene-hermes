@@ -167,6 +167,7 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
             })
         }
         "notification.show" -> showNotice(payload)
+        "preview.open", "preview.close" -> withPreviewEvent(event.type, payload)
         "notification.clear" -> withoutNotice(payload.string("key"))
         "status.update" -> {
             val kind = payload.string("kind")

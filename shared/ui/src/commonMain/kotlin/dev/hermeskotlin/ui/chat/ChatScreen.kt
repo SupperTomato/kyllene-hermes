@@ -669,6 +669,7 @@ fun ChatScreen(
         LocalModelPillBounds provides modelPillBounds,
         LocalAgentScreens provides rememberAgentScreenContext(),
     ) {
+    val previewPane = rememberAgentPreviewPane(state.preview, target.gateway.gatewayUrl.host, onOpenFile = { previewing = it })
     ChatView(
         // A bot's chat is titled "Bot Chat" on the gateway; the bot's name says more.
         // A stored chat opened without its title (a branch, until its resume names it) isn't a new one.
@@ -768,6 +769,7 @@ fun ChatScreen(
                     download = { viewModel.downloadFile(it, target) }, docked = true)
             }
         },
+        previewPane = previewPane,
     )
     }
     }
@@ -949,6 +951,8 @@ internal fun ChatView(
     loadSubagentTranscript: suspend (String, String?) -> SubagentTranscriptRead? = { _, _ -> null },
     onOpenToolDetails: () -> Unit = {},
     onDetailRailWidthChange: (Int?) -> Unit = {},
+    /** The page the agent opened beside the chat (`preview.open`), above the conversation; null when there is none. */
+    previewPane: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val composerFocus = remember { FocusRequester() }
     var focusComment by remember { mutableStateOf<Long?>(null) }
@@ -1320,6 +1324,7 @@ internal fun ChatView(
                     if (mediaPlayer.video.value == observed && clipRows.nextVideoMode(observed, mediaPlayer.state.value) == mode) mediaPlayer.showVideo(mode)
                 }
             }
+            previewPane?.invoke(this)
             val keyboard = WindowInsets.ime.exclude(WindowInsets.navigationBars)
             var galleryPaneHeight by remember { mutableIntStateOf(0) }
             Box(Modifier.weight(1f).fillMaxWidth().onSizeChanged {

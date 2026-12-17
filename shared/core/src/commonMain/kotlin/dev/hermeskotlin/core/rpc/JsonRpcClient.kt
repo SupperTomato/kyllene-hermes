@@ -415,6 +415,14 @@ class JsonRpcClient(
         }
     }
 
+    /**
+     * Declines server request [id] the way a client that can't show it does ([SESSION_NOT_SHOWN]): the gateway
+     * counts it, leaving the request to another client, and ends the agent's wait once every client declined.
+     */
+    suspend fun decline(id: String, method: String) {
+        if (declinesNotShown) respondError(id, SESSION_NOT_SHOWN, "This app isn't showing $method.")
+    }
+
     private suspend fun respondError(id: String, code: Int, message: String) = runCatching {
         send(buildJsonObject {
             put("jsonrpc", "2.0")

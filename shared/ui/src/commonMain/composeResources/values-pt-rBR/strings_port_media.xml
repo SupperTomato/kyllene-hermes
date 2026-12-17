@@ -52,6 +52,21 @@
     <string name="portmedia_media_reset_zoom">Redefinir zoom</string>
     <string name="portmedia_kind_svg">Desenho</string>
     <string name="portmedia_svg_no_drawing">Este desenho não pode ser exibido aqui. Toque para ver o código.</string>
+    <!-- The agent's preview pane -->
+    <string name="portmedia_preview_title">Prévia</string>
+    <string name="portmedia_preview_close">Fechar a prévia</string>
+    <string name="portmedia_preview_reload">Recarregar a página</string>
+    <string name="portmedia_preview_open_browser">Abrir no navegador</string>
+    <string name="portmedia_preview_show">Mostrar a prévia</string>
+    <string name="portmedia_preview_minimise">Minimizar a prévia</string>
+    <string name="portmedia_preview_failed">Não foi possível carregar a página.</string>
+    <string name="portmedia_preview_failed_hint">Um servidor de desenvolvimento na máquina do gateway precisa escutar no endereço de rede, não só em localhost.</string>
+    <string name="portmedia_preview_refused_title">Esta prévia não abre aqui</string>
+    <string name="portmedia_preview_refused_empty">O agente não disse o que mostrar.</string>
+    <string name="portmedia_preview_refused_scheme">Aqui só abrem páginas web (http ou https), não endereços %1$s:.</string>
+    <string name="portmedia_preview_refused_sign_in">Um endereço com credenciais não é aberto.</string>
+    <string name="portmedia_preview_refused_no_host">Esse endereço não tem host.</string>
+    <string name="portmedia_preview_refused_cleartext">Páginas sem criptografia só carregam da sua rede ou tailnet. Use https para %1$s.</string>
     <!-- A chat's files and the Library; folders on the gateway -->
     <string name="portmedia_files_title">Arquivos</string>
     <string name="portmedia_files_menu">Arquivos desta conversa</string>

@@ -52,6 +52,21 @@
     <string name="portmedia_media_reset_zoom">Nagyítás visszaállítása</string>
     <string name="portmedia_kind_svg">Rajz</string>
     <string name="portmedia_svg_no_drawing">Ez a rajz itt nem jeleníthető meg. Koppints a forrásához.</string>
+    <!-- The agent's preview pane -->
+    <string name="portmedia_preview_title">Előnézet</string>
+    <string name="portmedia_preview_close">Előnézet bezárása</string>
+    <string name="portmedia_preview_reload">Oldal újratöltése</string>
+    <string name="portmedia_preview_open_browser">Megnyitás böngészőben</string>
+    <string name="portmedia_preview_show">Előnézet megjelenítése</string>
+    <string name="portmedia_preview_minimise">Előnézet kis méretre</string>
+    <string name="portmedia_preview_failed">Nem sikerült betölteni az oldalt.</string>
+    <string name="portmedia_preview_failed_hint">Az átjáró gépén futó fejlesztői szervernek a hálózati címén is figyelnie kell, nem csak a localhoston.</string>
+    <string name="portmedia_preview_refused_title">Ez az előnézet itt nem nyílik meg</string>
+    <string name="portmedia_preview_refused_empty">Az ügynök nem mondta meg, mit mutasson.</string>
+    <string name="portmedia_preview_refused_scheme">Itt csak weboldalak (http vagy https) nyílnak meg, %1$s: címek nem.</string>
+    <string name="portmedia_preview_refused_sign_in">Bejelentkezési adatot tartalmazó cím nem nyílik meg.</string>
+    <string name="portmedia_preview_refused_no_host">Ennek a címnek nincs hosztja.</string>
+    <string name="portmedia_preview_refused_cleartext">Titkosítatlan oldal csak a saját hálózatodról vagy tailnetedről töltődik be. Használj https-t ehhez: %1$s.</string>
     <!-- A chat's files and the Library; folders on the gateway -->
     <string name="portmedia_files_title">Fájlok</string>
     <string name="portmedia_files_menu">Fájlok ebben a csevegésben</string>

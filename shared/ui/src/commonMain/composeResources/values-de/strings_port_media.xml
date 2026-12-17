@@ -52,6 +52,21 @@
     <string name="portmedia_media_reset_zoom">Zoom zurücksetzen</string>
     <string name="portmedia_kind_svg">Zeichnung</string>
     <string name="portmedia_svg_no_drawing">Diese Zeichnung kann hier nicht angezeigt werden. Tippe, um den Quelltext zu sehen.</string>
+    <!-- The agent's preview pane -->
+    <string name="portmedia_preview_title">Vorschau</string>
+    <string name="portmedia_preview_close">Vorschau schließen</string>
+    <string name="portmedia_preview_reload">Seite neu laden</string>
+    <string name="portmedia_preview_open_browser">Im Browser öffnen</string>
+    <string name="portmedia_preview_show">Vorschau zeigen</string>
+    <string name="portmedia_preview_minimise">Vorschau minimieren</string>
+    <string name="portmedia_preview_failed">Die Seite konnte nicht geladen werden.</string>
+    <string name="portmedia_preview_failed_hint">Ein Dev-Server auf dem Rechner des Gateways muss auf dessen Netzwerkadresse lauschen, nicht nur auf localhost.</string>
+    <string name="portmedia_preview_refused_title">Diese Vorschau öffnet sich hier nicht</string>
+    <string name="portmedia_preview_refused_empty">Der Agent hat nicht gesagt, was gezeigt werden soll.</string>
+    <string name="portmedia_preview_refused_scheme">Hier öffnen sich nur Webseiten (http oder https), keine %1$s:-Adressen.</string>
+    <string name="portmedia_preview_refused_sign_in">Eine Adresse mit Anmeldedaten darin wird nicht geöffnet.</string>
+    <string name="portmedia_preview_refused_no_host">Diese Adresse hat keinen Host.</string>
+    <string name="portmedia_preview_refused_cleartext">Unverschlüsselte Seiten laden nur aus deinem eigenen Netzwerk oder Tailnet. Nutze https für %1$s.</string>
     <!-- A chat's files and the Library; folders on the gateway -->
     <string name="portmedia_files_title">Dateien</string>
     <string name="portmedia_files_menu">Dateien in diesem Chat</string>
