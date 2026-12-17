@@ -987,6 +987,7 @@ internal fun SettingsView(
                     VoiceAudioSettings(settings, onUpdate)
                     // Bedside mode: Port2ConnectLayoutSettings.kt.
                     BedsideSettingsRows(settings, onUpdate)
+                    InstantCommandsSettings(settings, onUpdate)
                 }
 
                 if (isDesktop) Section(stringResource(Res.string.settings_section_desktop)) {

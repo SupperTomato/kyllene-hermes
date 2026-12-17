@@ -32,7 +32,10 @@ class PhoneSwitchesTest {
     @Test
     fun permissionDefaultsKeepExistingConfirmingToolsOn() {
         val defaults = AppSettings()
-        val changes = setOf(PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar)
+        val changes = setOf(
+            PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar,
+            PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record,
+        )
         for (tool in PhoneTool.entries) {
             assertEquals(tool in changes, defaults.requiresPhoneToolPermission(tool), tool.id)
         }
@@ -42,7 +45,11 @@ class PhoneSwitchesTest {
     fun onlyExistingWriteToolsCanOverridePermissionWithoutGrantingUse() {
         for (tool in PhoneTool.entries) {
             val ask = AppSettings(phoneToolsAsk = mapOf(tool.id to true))
-            assertEquals(tool in setOf(PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar), ask.requiresPhoneToolPermission(tool), tool.id)
+            val asks = setOf(
+                PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar,
+                PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record,
+            )
+            assertEquals(tool in asks, ask.requiresPhoneToolPermission(tool), tool.id)
             assertTrue(ask.enabledPhoneTools().isEmpty())
             assertFalse(ask.copy(phoneToolsAsk = mapOf(tool.id to false)).requiresPhoneToolPermission(tool))
         }

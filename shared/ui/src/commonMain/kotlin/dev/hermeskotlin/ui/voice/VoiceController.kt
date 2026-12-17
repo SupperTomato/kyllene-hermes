@@ -894,6 +894,12 @@ class VoiceController(
             Heard.Unclear -> return Turn.Failed
             is Heard.Words -> heard.text.also { if (isVoiceStopCommand(it)) return Turn.End }
         }
+        // "Set a timer for 5 minutes": done on the phone at once and said, with no turn through Hermes.
+        instantCommandReply(transcript)?.let { said ->
+            _chat.update { it.copy(phase = VoicePhase.Thinking, caption = said, captionIsVoice = true) }
+            speak(said, gateway, profile)
+            return Turn.Done
+        }
 
         _chat.update { it.copy(phase = VoicePhase.Thinking, caption = transcript.trim(), captionIsVoice = false) }
         val sentAt = session.state.value.messages.size

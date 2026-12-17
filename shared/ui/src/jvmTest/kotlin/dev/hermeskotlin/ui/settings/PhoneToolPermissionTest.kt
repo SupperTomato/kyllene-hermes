@@ -24,6 +24,9 @@ class PhoneToolPermissionTest {
         PhoneTool.Clipboard to "Require approval to copy text",
         PhoneTool.Geofences to "Require approval to change watched places",
         PhoneTool.Calendar to "Require approval to change calendar events",
+        PhoneTool.Music to "Require approval to play music",
+        PhoneTool.Camera to "Require approval to use the camera",
+        PhoneTool.Record to "Require approval to record audio",
     )
     @Test fun permissionsAreSeparateFromToolEnablement() = runDesktopComposeUiTest(width = 360, height = 800) {
         setContent { page(AppSettings(phoneTools = true)) }
@@ -39,7 +42,7 @@ class PhoneToolPermissionTest {
             onAllNodesWithText(title).assertCountEquals(1)
             onNodeWithText(title).performScrollTo().assertIsEnabled()
         }
-        onAllNodes(hasText("Require approval", substring = true)).assertCountEquals(6)
+        onAllNodes(hasText("Require approval", substring = true)).assertCountEquals(approvalTitles.size)
     }
 
     @Test fun turningOffAParentDisablesButRetainsItsPermissionPreference() = runDesktopComposeUiTest(width = 360, height = 640) {
@@ -118,7 +121,7 @@ class PhoneToolPermissionTest {
                 phoneToolsAsk = PhoneTool.entries.associate { it.id to true },
             ))
         }
-        onAllNodes(hasText("Require approval", substring = true)).assertCountEquals(6)
+        onAllNodes(hasText("Require approval", substring = true)).assertCountEquals(approvalTitles.size)
         onNodeWithText("Require approval to read battery").assertDoesNotExist()
         onNodeWithText("Require approval to read location").assertDoesNotExist()
         onNodeWithText("Require approval to call me").assertDoesNotExist()

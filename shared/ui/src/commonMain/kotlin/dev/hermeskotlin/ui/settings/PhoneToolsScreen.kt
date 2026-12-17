@@ -29,7 +29,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.AlarmClock
+import com.composables.icons.lucide.BellDot
 import com.composables.icons.lucide.BellRing
+import com.composables.icons.lucide.Camera
+import com.composables.icons.lucide.Gauge
+import com.composables.icons.lucide.Mic
+import com.composables.icons.lucide.Music
 import com.composables.icons.lucide.Flashlight
 import com.composables.icons.lucide.BatteryMedium
 import com.composables.icons.lucide.CalendarDays
@@ -145,6 +150,7 @@ fun PhoneToolsScreen(onBack: () -> Unit, viewModel: PhoneToolsViewModel = koinVi
         onQuietHours = viewModel::setQuietHours,
         onQuietFrom = viewModel::setQuietFrom,
         onQuietUntil = viewModel::setQuietUntil,
+        onSettings = viewModel::update,
     )
 }
 
@@ -202,6 +208,7 @@ internal fun PhoneToolsView(
     onQuietUntil: (Int) -> Unit = {},
     nowMillis: Long = Clock.System.now().toEpochMilliseconds(),
     onPermission: (PhoneTool, Boolean) -> Unit = { _, _ -> },
+    onSettings: ((AppSettings) -> AppSettings) -> Unit = {},
 ) {
     var removing by remember { mutableStateOf<KnownPhone?>(null) }
     // Which end of quiet hours is being picked: true for the start.
@@ -369,6 +376,7 @@ internal fun PhoneToolsView(
                             }
                         }
                     }
+                    PhoneContextSection(settings, onSettings)
                     // Only once the gateway knows this phone: the list is the gateway's.
                     if (status.state == State.On && phones.isNotEmpty()) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -676,6 +684,11 @@ internal val PhoneTool.titleRes: StringResource
         PhoneTool.Calendar -> Res.string.phone_tool_calendar
         PhoneTool.Contacts -> Res.string.phone_tool_contacts
         PhoneTool.Health -> Res.string.phone_tool_health
+        PhoneTool.Notify -> Res.string.pt2_tool_notify
+        PhoneTool.Music -> Res.string.pt2_tool_music
+        PhoneTool.Camera -> Res.string.pt2_tool_camera
+        PhoneTool.Record -> Res.string.pt2_tool_record
+        PhoneTool.Sensors -> Res.string.pt2_tool_sensors
         PhoneTool.ShowUi -> Res.string.phone_tool_show_ui
         PhoneTool.CallMe -> Res.string.phone_tool_call_me
     }
@@ -697,6 +710,11 @@ internal val PhoneTool.detailRes: StringResource
         PhoneTool.Calendar -> Res.string.phone_tool_calendar_detail
         PhoneTool.Contacts -> Res.string.phone_tool_contacts_detail
         PhoneTool.Health -> Res.string.phone_tool_health_detail
+        PhoneTool.Notify -> Res.string.pt2_tool_notify_detail
+        PhoneTool.Music -> Res.string.pt2_tool_music_detail
+        PhoneTool.Camera -> Res.string.pt2_tool_camera_detail
+        PhoneTool.Record -> Res.string.pt2_tool_record_detail
+        PhoneTool.Sensors -> Res.string.pt2_tool_sensors_detail
         PhoneTool.ShowUi -> Res.string.phone_tool_show_ui_detail
         PhoneTool.CallMe -> Res.string.phone_tool_call_me_detail
     }
@@ -717,6 +735,11 @@ internal val PhoneTool.icon: ImageVector
         PhoneTool.Calendar -> Lucide.CalendarDays
         PhoneTool.Contacts -> Lucide.Contact
         PhoneTool.Health -> Lucide.HeartPulse
+        PhoneTool.Notify -> Lucide.BellDot
+        PhoneTool.Music -> Lucide.Music
+        PhoneTool.Camera -> Lucide.Camera
+        PhoneTool.Record -> Lucide.Mic
+        PhoneTool.Sensors -> Lucide.Gauge
         PhoneTool.ShowUi -> Lucide.LayoutPanelTop
         PhoneTool.CallMe -> Lucide.PhoneCall
     }

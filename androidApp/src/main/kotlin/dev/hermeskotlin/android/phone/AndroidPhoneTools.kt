@@ -34,6 +34,8 @@ class AndroidPhoneTools(
     screens: AgentScreens,
     host: ChatHost,
     connection: GatewayConnection,
+    /** Where a photo, a video or a recording goes for the agent; null keeps them on the phone. */
+    uploads: PhoneToolUploads? = null,
 ) : PhoneToolRunner {
 
     private val sound = SoundTool(context, confirmations)
@@ -50,6 +52,11 @@ class AndroidPhoneTools(
     private val health = HealthTool(context)
     private val callMe = CallMeTool(notifications, chats)
     private val showUi = ShowUiTool(context, screens, chats, host, connection)
+    private val notify = NotifyTool(context, chats)
+    private val music = MusicTool(context, confirmations)
+    private val camera = CameraTool(context, confirmations, uploads)
+    private val record = RecordTool(context, confirmations, uploads)
+    private val sensors = SensorsTool(context)
 
     override suspend fun run(tool: PhoneTool, args: JsonObject, session: String, origin: JsonRpcClient?): JsonElement =
         if (tool == PhoneTool.ShowUi) withContext(Dispatchers.Main.immediate) { showUi.run(args, session, origin) }
@@ -78,6 +85,11 @@ class AndroidPhoneTools(
             PhoneTool.Contacts -> contacts.run(args)
             PhoneTool.Health -> health.run(args)
             PhoneTool.CallMe -> callMe.run(args, session)
+            PhoneTool.Notify -> notify.run(args, session)
+            PhoneTool.Music -> music.run(args)
+            PhoneTool.Camera -> camera.run(args)
+            PhoneTool.Record -> record.run(args)
+            PhoneTool.Sensors -> sensors.run(args)
             PhoneTool.ShowUi -> throw PhoneToolException(AgentScreens.NOT_SHOWN)
         }
     }

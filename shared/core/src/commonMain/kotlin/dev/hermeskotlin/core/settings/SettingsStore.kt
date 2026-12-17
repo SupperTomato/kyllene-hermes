@@ -452,6 +452,19 @@ data class AppSettings(
      */
     @PhoneOnly
     val cronAlarms: Boolean = false,
+    // Phone tools, round 2 (PhoneTools2Settings.kt).
+    /**
+     * Android: simple commands said or typed to the voice chat or the assistant panel ("set a timer for 5 minutes",
+     * "flashlight on", "call Sam") run on the phone at once, without a turn through Hermes. Off by default.
+     */
+    @PhoneOnly
+    val instantCommands: Boolean = false,
+    /** Android: each turn carries the phone's time zone, device, language, battery and network for the model. Off by default. */
+    @PhoneOnly
+    val phoneContext: Boolean = false,
+    /** Android: with [phoneContext], roughly where the phone is (its last known place, to about 100 m). Off by default. */
+    @PhoneOnly
+    val phoneContextLocation: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

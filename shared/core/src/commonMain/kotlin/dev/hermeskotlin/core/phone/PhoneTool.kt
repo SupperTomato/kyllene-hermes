@@ -26,6 +26,11 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     Calendar("phone_calendar", "Calendar", "Your events in a time range; adds or moves an event."),
     Contacts("phone_contacts", "Contacts", "Looks people up by name, number or email: only their names, numbers and emails, a few at a time."),
     Health("phone_health", "Health", "Steps, sleep and heart rate from Health Connect, as much of it as you allow there. While Kyllene is open, unless you also allow it while closed."),
+    Notify("phone_notify", "Notifications from the agent", "The agent sends you a notification of its own, with a title and how urgent it is; Reply answers in its chat."),
+    Music("phone_music", "Music", "Plays a song, artist, album or playlist in your music app, or pauses and skips what plays."),
+    Camera("phone_camera", "Camera", "Takes a photo or a short video after a countdown you can cancel, with Kyllene open, and saves it to your gallery."),
+    Record("phone_record_audio", "Record audio", "Records from the microphone, with a notification while it does, up to 30 minutes, for a meeting or a voice note."),
+    Sensors("phone_sensors", "Sensors", "Reads the motion, light, pressure, proximity and step sensors once."),
     ShowUi("phone_show_ui", "Screens in the chat (experiment)", "The agent draws a small screen under its reply, with buttons, choices or a form, and waits up to 5 minutes for your tap."),
 
     /** Shown under Calls, not with the tools: it rings, as an approval does with [AppSettings.phoneRings]. */
@@ -49,9 +54,11 @@ fun AppSettings.enabledPhoneTools(): Set<PhoneTool> =
 /** The tools with an existing write/action confirmation; read operations never ask. */
 val PhoneTool.hasWriteConfirmation: Boolean
     get() = when (this) {
-        PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar -> true
+        PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar,
+        PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record -> true
         PhoneTool.Battery, PhoneTool.Network, PhoneTool.ScreenTime, PhoneTool.Location,
-        PhoneTool.Contacts, PhoneTool.Health, PhoneTool.ShowUi, PhoneTool.CallMe, PhoneTool.Torch, PhoneTool.Find -> false
+        PhoneTool.Contacts, PhoneTool.Health, PhoneTool.ShowUi, PhoneTool.CallMe, PhoneTool.Torch, PhoneTool.Find,
+        PhoneTool.Notify, PhoneTool.Sensors -> false
     }
 
 /** Whether this tool's existing write/action prompt is required. Stale overrides for other tools are ignored. */

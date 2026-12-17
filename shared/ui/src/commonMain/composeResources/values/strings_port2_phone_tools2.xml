@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone tools, round 2 (port2/phone-tools2). -->
+    <string name="pt2_tool_notify">Notifications from the agent</string>
+    <string name="pt2_tool_notify_detail">The agent sends you a notification of its own, with a title and how urgent it is; Reply answers in its chat.</string>
+    <string name="pt2_tool_music">Music</string>
+    <string name="pt2_tool_music_detail">Plays a song, artist, album or playlist in your music app, or pauses and skips what plays.</string>
+    <string name="pt2_tool_camera">Camera</string>
+    <string name="pt2_tool_camera_detail">Takes a photo or a short video after a countdown you can cancel, with Kyllene open, and saves it to your gallery.</string>
+    <string name="pt2_tool_record">Record audio</string>
+    <string name="pt2_tool_record_detail">Records from the microphone, with a notification while it does, up to 30 minutes, for a meeting or a voice note.</string>
+    <string name="pt2_tool_sensors">Sensors</string>
+    <string name="pt2_tool_sensors_detail">Reads the motion, light, pressure, proximity and step sensors once.</string>
+    <string name="pt2_approval_music">Require approval to play music</string>
+    <string name="pt2_approval_camera">Require approval to use the camera</string>
+    <string name="pt2_approval_record">Require approval to record audio</string>
+    <string name="pt2_need_camera">Allow Kyllene to use the camera.</string>
+    <string name="pt2_need_microphone">Allow Kyllene to use the microphone.</string>
+    <string name="pt2_instant_title">Instant phone commands</string>
+    <string name="pt2_instant_detail">Simple commands said in the voice chat or the assistant panel, in English (“set a timer for 5 minutes”, “flashlight on”, “call Sam”, “play jazz”), run on the phone at once, without asking Hermes.</string>
+    <string name="pt2_context_section">Phone context</string>
+    <string name="pt2_context_title">Send the phone’s context with each message</string>
+    <string name="pt2_context_detail">The model sees the phone’s local time and time zone, device, language, battery and network with each message, for that turn only; it isn’t kept in the chat. Needs the newest plugin on the gateway.</string>
+    <string name="pt2_context_location_title">Include roughly where the phone is</string>
+    <string name="pt2_context_location_detail">The last place Android knows, to about 100 m, if Kyllene may use location. Never measured fresh for it.</string>
+</resources>
