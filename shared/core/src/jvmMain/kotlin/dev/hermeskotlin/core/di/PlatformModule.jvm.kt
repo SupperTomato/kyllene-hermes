@@ -66,6 +66,9 @@ actual val platformModule: Module = module {
     } }
     single { offlineDatabase(appDataDir) }
     single<Sealer> { KeystoreSealer(get()) }
+    // Live call transcripts, kept by verified account, gateway and session, in their own sealed database.
+    single { dev.hermeskotlin.core.voice.liveTranscriptDatabase(appDataDir) }
+    single { dev.hermeskotlin.core.voice.liveCallTranscripts(get(), get(), get()) }
     single<BackupCipher> { AesGcmBackupCipher() }
     single {
         BackupDevice(

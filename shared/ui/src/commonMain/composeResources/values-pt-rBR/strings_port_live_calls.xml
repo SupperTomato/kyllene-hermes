@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): notices, settings. -->
+    <string name="live_calls_transcript_unsaved">A transcrição desta chamada ainda não pôde ser salva neste dispositivo; ela é mantida e tentada de novo.</string>
+    <string name="live_calls_transcript_unreadable">Parte de uma transcrição de chamada ao vivo anterior neste chat não pôde ser lida. Ela fica neste dispositivo como estava.</string>
+    <string name="live_calls_transcript_tail_unsaved">O final da transcrição desta chamada não pôde ser salvo neste dispositivo.</string>
+    <string name="live_calls_system_activation">O Android não conseguiu ativar a chamada. Tente de novo.</string>
+    <string name="live_calls_system_pickup_timeout">A chamada expirou ao conectar. Tente de novo.</string>
+    <string name="live_calls_muted_by_android">Silenciado pelo Android</string>
+    <string name="live_calls_muted_in_app">Silenciado no app</string>
+    <string name="live_calls_auth_fallback_quota">Sua cota de voz do %2$s acabou, então esta chamada do %1$s usa sua chave de API da %3$s (cobrada por minuto).</string>
+    <string name="live_calls_auth_fallback_refused">Seu plano do %2$s recusou o %1$s, então esta chamada usa sua chave de API da %3$s (cobrada por minuto).</string>
+    <string name="live_calls_auth_fallback_to_nous_from_key">Sua chave de API da %2$s não aceitou esta chamada do %1$s, então ela usa seus créditos Nous (cobrada por segundo).</string>
+    <string name="live_calls_auth_fallback_to_nous_from_plan">Seu plano do %2$s não aceitou esta chamada do %1$s, então ela usa seus créditos Nous (cobrada por segundo).</string>
+    <string name="live_calls_settings_silence">Silêncio na chamada ao vivo</string>
+    <string name="live_calls_settings_silence_detail">Encerra uma chamada ao vivo neste dispositivo após este silêncio dos dois lados. Falar e a voz tocando zeram a contagem; enquanto o Hermes trabalha, ela espera. Vale para novas chamadas.</string>
+    <string name="live_calls_settings_watch_silence">Silêncio na chamada ao vivo do relógio</string>
+    <string name="live_calls_settings_watch_silence_detail">O mesmo para chamadas ao vivo no relógio, que as encerra sozinho. Enviado com cada chamada.</string>
+    <string name="live_calls_settings_silence_off">Não</string>
+    <string name="live_calls_settings_silence_seconds">%1$d s</string>
+    <string name="live_calls_settings_memory">Memória das chamadas ao vivo</string>
+    <string name="live_calls_settings_memory_detail">Guarda as transcrições das chamadas ao vivo, criptografadas, neste dispositivo e abre com elas a próxima chamada ao vivo no mesmo chat, para a voz lembrar das anteriores.</string>
+    <string name="live_calls_settings_controls">Controles de chamada do Android</string>
+    <string name="live_calls_settings_controls_detail">Chamadas ao vivo aparecem como chamadas do Android: botões de fones Bluetooth, Wear OS e Android Auto podem atender, silenciar e encerrar.</string>
+    <string name="live_calls_settings_last_call">Última chamada do agente</string>
+    <plurals name="live_calls_ended_silence">
+        <item quantity="one">A chamada ao vivo terminou após %1$d segundo de silêncio.</item>
+        <item quantity="other">A chamada ao vivo terminou após %1$d segundos de silêncio.</item>
+    </plurals>
+    <string name="live_calls_voice_camera">Tire uma foto para o que você disser a seguir</string>
+    <plurals name="live_calls_voice_photos_waiting">
+        <item quantity="one">%1$d foto vai com o que você disser a seguir</item>
+        <item quantity="other">%1$d fotos vão com o que você disser a seguir</item>
+    </plurals>
+</resources>

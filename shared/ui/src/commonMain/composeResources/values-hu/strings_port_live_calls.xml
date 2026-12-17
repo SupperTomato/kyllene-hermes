@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): notices, settings. -->
+    <string name="live_calls_transcript_unsaved">A hívás átiratát még nem sikerült menteni ezen az eszközön; megőrizzük és újra megpróbáljuk.</string>
+    <string name="live_calls_transcript_unreadable">A csevegés egy korábbi élő hívásának átiratát nem sikerült beolvasni. Változatlanul megmarad ezen az eszközön.</string>
+    <string name="live_calls_transcript_tail_unsaved">A hívás átiratának végét nem sikerült menteni ezen az eszközön.</string>
+    <string name="live_calls_system_activation">Az Android nem tudta aktiválni a hívást. Próbáld újra.</string>
+    <string name="live_calls_system_pickup_timeout">A hívás kapcsolódás közben túllépte az időt. Próbáld újra.</string>
+    <string name="live_calls_muted_by_android">Az Android némította</string>
+    <string name="live_calls_muted_in_app">Az alkalmazásban némítva</string>
+    <string name="live_calls_auth_fallback_quota">Elfogyott a(z) %2$s hangkereted, ezért ez a(z) %1$s hívás a(z) %3$s API-kulcsodon fut (percalapú díjazás).</string>
+    <string name="live_calls_auth_fallback_refused">A(z) %2$s előfizetésed elutasította a(z) %1$s hívást, ezért a(z) %3$s API-kulcsodon fut (percalapú díjazás).</string>
+    <string name="live_calls_auth_fallback_to_nous_from_key">A(z) %2$s API-kulcsod nem tudta fogadni ezt a(z) %1$s hívást, ezért a Nous-kreditjeiden fut (másodpercalapú díjazás).</string>
+    <string name="live_calls_auth_fallback_to_nous_from_plan">A(z) %2$s előfizetésed nem tudta fogadni ezt a(z) %1$s hívást, ezért a Nous-kreditjeiden fut (másodpercalapú díjazás).</string>
+    <string name="live_calls_settings_silence">Csend élő hívásban</string>
+    <string name="live_calls_settings_silence_detail">Ennyi kölcsönös csend után bontja az élő hívást ezen az eszközön. A beszéd és a megszólaló hang nullázza; amíg a Hermes dolgozik, vár. Az új hívásokra érvényes.</string>
+    <string name="live_calls_settings_watch_silence">Csend élő hívásban az órán</string>
+    <string name="live_calls_settings_watch_silence_detail">Ugyanez az óra élő hívásaira, amelyeket az óra maga bont. Minden hívással elküldjük.</string>
+    <string name="live_calls_settings_silence_off">Ki</string>
+    <string name="live_calls_settings_silence_seconds">%1$d mp</string>
+    <string name="live_calls_settings_memory">Élő hívások emlékezete</string>
+    <string name="live_calls_settings_memory_detail">Titkosítva megőrzi az élő hívások átiratát ezen az eszközön, és ugyanabban a csevegésben a következő élő hívást ezekkel kezdi, hogy a hang emlékezzen a korábbiakra.</string>
+    <string name="live_calls_settings_controls">Android-hívásvezérlők</string>
+    <string name="live_calls_settings_controls_detail">Az élő hívások Android-hívásként jelennek meg: Bluetooth-headset gombjai, a Wear OS és az Android Auto felveheti, némíthatja és bonthatja őket.</string>
+    <string name="live_calls_settings_last_call">Utolsó ügynökhívás</string>
+    <plurals name="live_calls_ended_silence">
+        <item quantity="one">Az élő hívás %1$d másodperc csend után véget ért.</item>
+        <item quantity="other">Az élő hívás %1$d másodperc csend után véget ért.</item>
+    </plurals>
+    <string name="live_calls_voice_camera">Fotó készítése a következő kérdésedhez</string>
+    <plurals name="live_calls_voice_photos_waiting">
+        <item quantity="one">%1$d fotó megy a következő kérdéseddel</item>
+        <item quantity="other">%1$d fotó megy a következő kérdéseddel</item>
+    </plurals>
+</resources>

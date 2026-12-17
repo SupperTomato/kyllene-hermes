@@ -20,6 +20,10 @@ import dev.hermeskotlin.core.voice.DeviceDictation
 import dev.hermeskotlin.core.voice.DeviceDictationUnavailable
 import dev.hermeskotlin.core.voice.LiveAudioOutput
 import dev.hermeskotlin.core.voice.LiveCalls
+import dev.hermeskotlin.core.voice.LiveSystemCall
+import dev.hermeskotlin.core.voice.LiveTranscripts
+import dev.hermeskotlin.core.phone.CallClock
+import dev.hermeskotlin.core.phone.PreparedOpener
 import dev.hermeskotlin.core.voice.ReadAloudVoices
 import dev.hermeskotlin.core.voice.InMemoryReadAloudVoices
 import dev.hermeskotlin.core.voice.ReadAloudControls
@@ -100,6 +104,12 @@ data class VoiceChatState(
     /** Talking over the reply cuts in (the profile's `voice.barge_in`). */
     val bargeIn: Boolean = false,
     val audioOutput: LiveAudioOutput? = null,
+    /** A live call registered with Android's call controls (LiveCallExtras.systemCall). */
+    val systemCall: Boolean = false,
+    /** Android (a headset, the watch, the car) muted the call; only it can unmute. */
+    val mutedBySystem: Boolean = false,
+    /** In a live call, Hermes's turn waits on the person (a question or an approval): the call's silence runs then. */
+    val waitingOnYou: Boolean = false,
 )
 
 data class DictationState(
@@ -151,6 +161,11 @@ class VoiceController(
     private val deviceLock: DeviceLock = DeviceLock.None,
     /** Holds Read aloud up while Herald is out of sight; without it, leaving the app stops the reading. */
     private val readAloudKeepAlive: ReadAloudKeepAlive? = null,
+    /** Live call transcripts kept on the device, and given to the session's next call (LiveTranscripts). */
+    private val liveTranscripts: LiveTranscripts? = null,
+    /** The monotonic clock live calls measure silence on; tests give theirs. */
+    private val liveClock: () -> Long = monotonicMillis(),
+    // Last, so a trailing lambda still makes the calls.
     private val liveCalls: LiveCalls? = null,
 ) {
     private val _chat = MutableStateFlow(VoiceChatState())
@@ -203,6 +218,18 @@ class VoiceController(
      */
     @Volatile private var dictationFinished = false
     private var live: LiveConversation? = null
+
+    /**
+     * Photos taken in voice mode (the chat's composer tray), sent with the next thing said: the chained voice's next
+     * prompt, or a live call's next request handed to Hermes. Set by the chat; none by default.
+     */
+    var voicePhotos: VoicePhotos = VoicePhotos.None
+
+    /** Live call mute: this app's, and Android's call controls', apart; the call is muted while either is. */
+    private var liveAppMuted = false
+    private var liveSystemMuted = false
+    /** What the chat's end says even when the person ended it: a live call's transcript tail left unsaved. */
+    private var endNotice: String? = null
     private var held = false
     /** The room's quiet floor as the chat's last listen over the voice left it, for the next one. */
     private var roomFloor = 0f
@@ -239,6 +266,8 @@ class VoiceController(
         pauseMs: Long = VoiceActivity().silenceMs,
         opener: CallReason? = null,
         ringback: Boolean = false,
+        /** Settings read now, and what a call the agent placed brings (LiveCallExtras). */
+        extras: LiveCallExtras = LiveCallExtras(),
     ) {
         if (chatJob?.isActive == true) return
         cancelDictation()
@@ -248,6 +277,7 @@ class VoiceController(
         _chat.value = VoiceChatState(VoicePhase.Connecting)
         stoppedByUser = false
         endedElsewhere = false
+        endNotice = null
         roomFloor = 0f
         noSpeechStream = null
         // A new chat listens over its replies afresh, even one that starts by answering a question already asked.
@@ -274,12 +304,14 @@ class VoiceController(
                 } else null
                 // Asked while the live check goes on: a chained chat needs it before its first listen.
                 val talkOver = async { audio.bargeIn(gateway, profile) }
-                if (startLive(session, gateway, profile, opener) { ringing?.cancelAndJoin() }) {
+                if (startLive(session, gateway, profile, opener, extras) { ringing?.cancelAndJoin() }) {
                     talkOver.cancel()
                     return@launch
                 }
                 ringing?.cancelAndJoin()
-                converseChained(session, gateway, profile, pauseMs, opener, talkOver)
+                // An answered system call can't carry the chained voice: it's handed to the app, or the chat ends.
+                if (!handOffToChained(extras, talkOver)) return@launch
+                converseChained(session, gateway, profile, pauseMs, opener, talkOver, extras)
             } finally {
                 ringing?.cancel()
 
@@ -290,7 +322,7 @@ class VoiceController(
                 // (Android host tests have no resources) it ends as if hung up, as before.
                 val why = if (endedElsewhere) withContext(NonCancellable) { runCatching { getString(Res.string.voice_error_ended_elsewhere) }.getOrNull() } else null
                 if (chatJob == null || chatJob === coroutineContext.job) {
-                    _chat.update { VoiceChatState(error = why ?: it.error.takeUnless { stoppedByUser }) }
+                    _chat.update { VoiceChatState(error = why ?: it.error.takeUnless { stoppedByUser } ?: endNotice) }
                 }
             }
         }
@@ -331,6 +363,7 @@ class VoiceController(
         pauseMs: Long,
         opener: CallReason?,
         settings: Deferred<BargeInSettings>,
+        extras: LiveCallExtras = LiveCallExtras(),
     ) = coroutineScope {
         // Only talk-over needs call audio, for its echo cancelling. The route is settled before the first listen or
         // the opener, since changing it under a recording or a voice clips them. A gateway that can't say has
@@ -338,6 +371,8 @@ class VoiceController(
         val closeAudio: () -> Unit = if (settings.await().enabled) player.chainedChatAudio() else ({})
         chainedAudio = closeAudio
         appScope.launch { audio.ttsLease(gateway, active = true, profile) }
+        // The first listen needs speech-to-text: a local model loads now rather than inside its timeout.
+        appScope.launch { runCatching { audio.sttLease(gateway, profile) } }
         bargeIn = settings
         cantListenOver = false
         val running = coroutineContext.job
@@ -347,10 +382,12 @@ class VoiceController(
         var failures = 0
         var cutIn: String? = null
         try {
+            currentCoroutineContext().ensureActive()
+            if (extras.incomingSystemCallId != null) extras.onIncomingReady()
             if (opener != null) {
                 val said = opener.spokenOpener()
                 _chat.update { it.copy(phase = VoicePhase.Speaking, caption = said, captionIsVoice = true) }
-                speak(said, gateway, profile)
+                speak(said, gateway, profile, extras.prepared, extras.clock)
             }
             while (currentCoroutineContext().isActive) {
                 val turn = converseOnce(session, gateway, profile, VoiceActivity(silenceMs = pauseMs), cutIn)
@@ -398,45 +435,143 @@ class VoiceController(
      * Runs a GPT-Live call when the profile picked it and it can start; false to fall back to the chained chat
      * (another mode, no OpenAI key on the gateway, an older gateway, or no WebRTC on this device).
      */
-    private suspend fun startLive(session: ChatSession, gateway: GatewayUrl, profile: String?, opener: CallReason?, onConnectionResult: suspend () -> Unit): Boolean {
+    private suspend fun startLive(
+        session: ChatSession,
+        gateway: GatewayUrl,
+        profile: String?,
+        opener: CallReason?,
+        extras: LiveCallExtras,
+        onConnectionResult: suspend () -> Unit,
+    ): Boolean {
         val calls = liveCalls ?: return false
-        val status = audio.voiceLiveStatus(gateway, profile)
+        val incomingId = extras.incomingSystemCallId
+        val incoming = keepAlive?.incomingLiveCall
+        // A call the agent placed asked while it rang; a system call hung up meanwhile ends the chat here.
+        val status = extras.ringStatus(gateway, profile)?.let { ApiResult.Success(it) }
+            ?: resolveWhileCallIsPresent(incomingId.takeIf { incoming != null }, incoming) { audio.voiceLiveStatus(gateway, profile) }
+            ?: return true.also { _chat.update { it.copy(error = keepAlive.incomingCallError(incomingId)) } }
         if (status !is ApiResult.Success || !status.value.live) return false
         val call = calls.create() ?: return false
-        _chat.value = VoiceChatState(VoicePhase.Connecting, live = true, audioOutput = call.audioOutput)
-        val conversation = LiveConversation(call, session, _chat, deviceLock, opener?.liveOpener(), onConnectionResult)
+        // Kept under the chat's verified account and session; it opens with that session's earlier calls.
+        val setup = liveCallMemory(liveTranscripts?.takeIf { extras.memory }, gateway, session.state.value.storedSessionId, LiveTranscripts.Device.Phone)
+        _chat.value = VoiceChatState(VoicePhase.Connecting, live = true, error = setup.notice, audioOutput = call.audioOutput)
+        var systemCall: LiveSystemCall? = null
+        val conversation = LiveConversation(
+            call, session, _chat, deviceLock, opener?.liveOpener(),
+            onConnectionResult = {
+                extras.clock?.played()
+                onConnectionResult()
+            },
+            recording = setup.recording,
+            earlier = setup.earlier,
+            photos = voicePhotos,
+            silenceSeconds = extras.silenceSeconds,
+            now = liveClock,
+            onReady = {
+                systemCall?.activate()
+                currentCoroutineContext().ensureActive()
+                if (incomingId != null) extras.onIncomingReady()
+            },
+        )
+        liveAppMuted = false
+        liveSystemMuted = false
         live = conversation
         var error: String? = null
         try {
+            systemCall = registerSystemCall(conversation, call, session, opener, extras)
+            // A system call hung up or timed out while it was being taken: no separate conversation starts.
+            if (incomingId != null && systemCall == null) {
+                error = keepAlive.incomingCallError(incomingId)
+                    ?: if (incoming?.value == incomingId) getString(Res.string.live_calls_system_activation) else null
+                return true
+            }
             error = conversation.run {
                 call.connect { offer ->
-                    when (val answer = audio.startVoiceLive(gateway, offer, conversation.history(), profile)) {
+                    // Sent only on the sign-in its account was read for.
+                    when (val answer = audio.startVoiceLive(gateway, offer, conversation.history(), profile, authority = setup.recording?.authority)) {
                         is ApiResult.Success -> conversation.answered(answer.value).ifBlank { error(getString(Res.string.voice_error_live_no_answer)) }
                         else -> error(liveFailure(answer))
                     }
                 }
             }
         } finally {
+            systemCall?.close()
+            conversation.close()
+            // A session billed on Nous credits ends with the call.
+            releaseLiveSession(audio, appScope, gateway, profile, conversation.answer)
             // A chat started again on this screen meanwhile has its own call and panel; this one leaves them be.
             if (live === conversation) live = null
             val mine = currentCoroutineContext().job
-            if (chatJob == null || chatJob === mine) _chat.value = VoiceChatState(error = error.takeUnless { stoppedByUser })
+            // The call's last transcript pieces were tried once more as it ended; any still unsaved are said.
+            val unsaved = if (setup.recording?.saved == false) withContext(NonCancellable) { transcriptTailUnsaved() } else null
+            if (chatJob == null || chatJob === mine) {
+                endNotice = unsaved
+                _chat.value = VoiceChatState(error = listOfNotNull(error.takeUnless { stoppedByUser }, unsaved).joinToString(" ").ifEmpty { null })
+            }
         }
         return true
+    }
+
+    /**
+     * Registers the live call with Android's call controls when the chat is held up like a call (and the setting is on,
+     * which the keeper checks), or takes over the system call that rang for it; null for neither.
+     */
+    private suspend fun registerSystemCall(
+        conversation: LiveConversation,
+        call: dev.hermeskotlin.core.voice.LiveCall,
+        session: ChatSession,
+        opener: CallReason?,
+        extras: LiveCallExtras,
+    ): LiveSystemCall? {
+        val incomingId = extras.incomingSystemCallId
+        if (!held || (opener != null && incomingId == null)) return null
+        val onMute: (Boolean) -> Unit = { muted ->
+            if (live === conversation) {
+                liveSystemMuted = muted
+                updateLiveMute(conversation)
+            }
+        }
+        val onEnd: () -> Unit = { if (live === conversation) stopChat() }
+        val registered = if (incomingId != null) {
+            keepAlive?.attachIncomingLiveCall(incomingId, onMute, onEnd)
+        } else {
+            val name = extras.callName ?: session.state.value.title?.takeIf { it.isNotBlank() } ?: "Kyllene"
+            keepAlive?.registerLiveCall(name, onMute, onEnd)
+        } ?: return null
+        call.useSystemAudioRouting()
+        _chat.update { it.copy(systemCall = true, audioOutput = registered.audioOutput) }
+        return registered
+    }
+
+    /** An answered system call goes on in the app's chained voice: handed off, or the chat ends (false). */
+    private suspend fun handOffToChained(extras: LiveCallExtras, talkOver: Deferred<BargeInSettings>): Boolean {
+        val id = extras.incomingSystemCallId ?: return true
+        val incoming = keepAlive?.incomingLiveCall
+        val settings = resolveWhileCallIsPresent(id.takeIf { incoming != null }, incoming) { talkOver.await() }
+        if (settings != null && keepAlive?.handOffIncomingCallToApp(id) == true) return true
+        _chat.update { it.copy(error = keepAlive.incomingCallError(id)) }
+        talkOver.cancel()
+        return false
     }
 
     /** Turns the microphone off or on in a live call, or in a chained voice chat. */
     fun toggleMute() {
         val conversation = live
         if (conversation != null) {
-            val muted = !_chat.value.muted
-            conversation.setMuted(muted)
-            _chat.update { it.copy(muted = muted) }
+            // Android's mute is undone where it was set (the headset, the watch); this one only flips the app's own.
+            if (!liveSystemMuted) liveAppMuted = !liveAppMuted
+            updateLiveMute(conversation)
         } else if (chained != null) {
             // Chained chat: every listen waits while it's set, and one in flight is cut off. Not while the chat still
             // checks for a live call, which would start unmuted.
             _chat.update { it.copy(muted = !it.muted) }
         }
+    }
+
+    private fun updateLiveMute(conversation: LiveConversation) {
+        val muted = liveAppMuted || liveSystemMuted
+        if (_chat.value.muted != muted) conversation.setMuted(muted)
+        _chat.update { it.copy(muted = muted, mutedBySystem = liveSystemMuted) }
     }
 
     fun stopChat() {
@@ -500,7 +635,11 @@ class VoiceController(
             val opening = async { openSpeech(gateway, profile) }
             val sent = try {
                 // What was said over a reply replaces it: a turn still running stops first.
-                if (cutIn != null) session.stopAndSubmit(transcript).outcome == SendOutcome.Sent else session.send(transcript)
+                val photos = voicePhotos.take()
+                val went = if (cutIn != null) session.stopAndSubmit(transcript, photos).outcome == SendOutcome.Sent else session.send(transcript, photos)
+                // Not sent: the photos go back to the tray for the next try.
+                if (!went) voicePhotos.restore(photos)
+                went
             } catch (e: Throwable) {
                 closeUnused(opening)
                 throw e
@@ -1070,10 +1209,16 @@ class VoiceController(
     }
 
     /** Reads [text] aloud in the voice chat; Skip cuts it. */
-    private suspend fun speak(text: String, gateway: GatewayUrl, profile: String?) = coroutineScope {
+    private suspend fun speak(
+        text: String,
+        gateway: GatewayUrl,
+        profile: String?,
+        prepared: PreparedOpener? = null,
+        clock: CallClock? = null,
+    ) = coroutineScope {
         voiced = text
         // A child of the conversation, so ending the chat stops the voice; skipping cancels only this.
-        val job = launch { voice(text, gateway, profile) { error -> _chat.update { it.copy(error = error) } } }
+        val job = launch { voice(text, gateway, profile, prepared = prepared, clock = clock) { error -> _chat.update { it.copy(error = error) } } }
         speechJob = job
         job.join()
         speechJob = null
@@ -1090,18 +1235,25 @@ class VoiceController(
         gateway: GatewayUrl,
         profile: String?,
         keptAs: String? = null,
+        /** The opening words of a call, made while it rang: its first piece plays instead of being asked for again. */
+        prepared: PreparedOpener? = null,
+        /** Times the opening words of a call, from the answer to the first sound. */
+        clock: CallClock? = null,
         onError: (String) -> Unit,
     ) = coroutineScope {
         val clips = Channel<SpokenAudio>(capacity = 1)
         launch {
-            for (chunk in speechChunks(text)) {
-                val clip = keptAs?.let { readAloudVoices.piece(it, chunk) } ?: when (val result = audio.speak(gateway, chunk, profile)) {
+            for ((index, chunk) in speechChunks(text).withIndex()) {
+                if (index == 0) clock?.mark(CallClock.OPENER_START)
+                val ready = if (index == 0 && prepared != null && prepared.matches(gateway, profile, text)) prepared.takeFirst(chunk) else null
+                val clip = ready ?: keptAs?.let { readAloudVoices.piece(it, chunk) } ?: when (val result = audio.speak(gateway, chunk, profile)) {
                     is ApiResult.Success -> result.value.also { made -> keptAs?.let { readAloudVoices.keep(it, chunk, made) } }
                     else -> {
                         onError(result.errorMessage ?: getString(Res.string.voice_error_voice_reply))
                         break
                     }
                 }
+                if (index == 0) clock?.mark(if (ready != null) CallClock.OPENER_CLIP_PREPARED else CallClock.OPENER_CLIP)
                 clips.send(clip)
             }
             clips.close()
@@ -1109,6 +1261,7 @@ class VoiceController(
         for (clip in clips) {
             try {
                 playing.value = true
+                clock?.played()
                 player.play(clip)
             } catch (e: CancellationException) {
                 throw e
@@ -1267,6 +1420,8 @@ class VoiceController(
                     _dictation.value = DictationState(error = getString(Res.string.voice_error_nothing_heard))
                     return@launch
                 }
+                // The gateway writes it down: a local speech-to-text model loads while this records.
+                appScope.launch { runCatching { audio.sttLease(gateway, profile) } }
                 // Pauses to think are fine here; a long quiet spell still ends it.
                 val recording = recorder.record(
                     VoiceActivity(silenceMs = DICTATION_SILENCE_MS, idleMs = DICTATION_IDLE_MS, maxMs = DICTATION_MAX_MS),

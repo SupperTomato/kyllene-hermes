@@ -368,6 +368,10 @@ data class CallUpdate(
     val model: String? = null,
     val contextPercent: Int? = null,
     val scope: WatchScope? = null,
+    /** The watch ends this call after this many seconds of silence (Settings › Watch live call silence); null never. */
+    val silenceSeconds: Int? = null,
+    /** Hermes's turn waits on the person's answer though [thinking]: the watch's silence runs then. */
+    val waiting: Boolean = false,
 )
 
 /** Display-only artwork, carried outside the SDP and caption messages. */

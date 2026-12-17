@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): Android Auto’s app screen. -->
+    <string name="live_calls_car_start_on_phone">Starte einen Sprachanruf in der App auf deinem Telefon.</string>
+</resources>

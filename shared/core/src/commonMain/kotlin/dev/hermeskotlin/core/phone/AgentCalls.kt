@@ -29,6 +29,12 @@ enum class CallOutcome(val status: String) {
 class AgentCall(val reason: CallReason, waiting: Job? = null) {
     private val ended = CompletableDeferred<CallOutcome>(waiting)
 
+    /** Where the time goes from ringing to the first words; stage names and milliseconds only. */
+    val clock = CallClock().also { it.mark(CallClock.RING) }
+
+    /** The opening, made while it rings; the call that answers takes it, and a call that ends drops it. */
+    @kotlin.concurrent.Volatile var prepared: PreparedOpener? = null
+
     val isPending: Boolean get() = ended.isActive
 
     /** True only for the first outcome while the caller is still waiting. */

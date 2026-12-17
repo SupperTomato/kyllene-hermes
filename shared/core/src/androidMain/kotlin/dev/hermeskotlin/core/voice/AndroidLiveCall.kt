@@ -2,6 +2,7 @@ package dev.hermeskotlin.core.voice
 
 import android.annotation.TargetApi
 import android.content.Context
+import android.media.AudioAttributes
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
@@ -50,24 +51,46 @@ class AndroidLiveCall(context: Context) : LiveCall {
     private var channel: DataChannel? = null
     private var audioTrack: org.webrtc.AudioTrack? = null
     private var audioSource: org.webrtc.AudioSource? = null
-    private var previousMode = AudioManager.MODE_NORMAL
-    private var routed = false
+    /** Headphones first: a call headset, else other earphones (played as media), else the speaker. */
+    private val route = LiveCallRouting(context)
+    /** Android's call controls (Telecom) route this call: it leaves the routing alone. */
+    private var systemRouting = false
+    private var muted = false
     private val communicationOutput = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         AndroidLiveAudioOutput(audioManager, appContext.mainExecutor)
     } else null
-    override val audioOutput: LiveAudioOutput? get() = communicationOutput
+    override val audioOutput: LiveAudioOutput? get() = communicationOutput.takeUnless { systemRouting }
+
+    override fun useSystemAudioRouting() {
+        systemRouting = true
+    }
 
     @Volatile private var closed = false
     @Volatile private var micLevel = 0f
+    /** A stall isn't silence: the call's silence holds while WebRTC reports the link disconnected. */
+    @Volatile private var linked = true
     @Volatile private var loudAt = 0L
     @Volatile private var statsPending = false
 
     override suspend fun connect(answer: suspend (offerSdp: String) -> String) {
         initialize(appContext)
-        routeAudio()
+        if (!systemRouting) routeAudio()
         // WebRTC's own echo canceller rather than the phone's: with the voice on the speaker, many phones'
         // cancellers go half-duplex and all but mute the microphone while it talks, so you can't cut in.
         val adm = JavaAudioDeviceModule.builder(appContext)
+            .apply {
+                when {
+                    // Telecom routes a voice-communication stream to the endpoint it picked.
+                    systemRouting -> setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build(),
+                    )
+                    // On earphones that take no call, the voice plays as media, which goes to them.
+                    else -> route.playout()?.let(::setAudioAttributes)
+                }
+            }
             .setUseHardwareAcousticEchoCanceler(false)
             .setUseHardwareNoiseSuppressor(false)
             .setSamplesReadyCallback { samples -> micLevel = level(samples.data) }
@@ -89,6 +112,7 @@ class AndroidLiveCall(context: Context) : LiveCall {
                 }
 
                 override fun onConnectionChange(state: PeerConnection.PeerConnectionState) {
+                    linked = state != PeerConnection.PeerConnectionState.DISCONNECTED
                     if (state == PeerConnection.PeerConnectionState.FAILED || state == PeerConnection.PeerConnectionState.CLOSED) incoming.close()
                 }
 
@@ -115,6 +139,8 @@ class AndroidLiveCall(context: Context) : LiveCall {
         )
         audioSource = source
         val track = factory.createAudioTrack("mic", source)
+        // Muted before the track existed (Android's call controls can, while it connects): it starts muted.
+        track.setEnabled(!muted)
         audioTrack = track
         peer.addTrack(track, listOf("mic"))
 
@@ -167,7 +193,10 @@ class AndroidLiveCall(context: Context) : LiveCall {
 
     override fun micLevel(): Float = micLevel
 
+    override fun linked(): Boolean = linked
+
     override fun setMuted(muted: Boolean) {
+        this.muted = muted
         audioTrack?.setEnabled(!muted)
         if (muted) micLevel = 0f
     }
@@ -190,54 +219,32 @@ class AndroidLiveCall(context: Context) : LiveCall {
         unrouteAudio()
     }
 
-    /** A call goes to the speaker (or the headset when one is in), with the phone's call processing. */
-    @Suppress("DEPRECATION")
+    /**
+     * A call goes to headphones first ([LiveCallRouting]): a call headset, else other earphones (as media), else the
+     * speaker, with the phone's call processing. The picker offers the call's routes, except on earphones that take no
+     * call, which have none to pick. Earphones that go hang the call up, silent, as a call that dropped.
+     */
     internal fun routeAudio() {
-        previousMode = audioManager.mode
-        audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
-        routed = true
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val devices = audioManager.availableCommunicationDevices
-            val headset = devices.firstOrNull { it.type in HEADSETS }
-            val speaker = devices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
-            val preferred = headset ?: speaker
-            val set = preferred != null && try {
-                audioManager.setCommunicationDevice(preferred)
-            } catch (_: IllegalArgumentException) {
-                false
-            }
-            if (!set && headset != null && speaker != null) {
-                try {
-                    audioManager.setCommunicationDevice(speaker)
-                } catch (_: IllegalArgumentException) {
-                }
-            }
-            communicationOutput?.start()
-        } else {
-            audioManager.isSpeakerphoneOn = !audioManager.isWiredHeadsetOn && !audioManager.isBluetoothScoOn
-        }
+        val to = route.route(::outputLost)
+        if (to != LiveOutput.Earphones && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) communicationOutput?.start()
     }
 
-    @Suppress("DEPRECATION")
+    private fun outputLost() {
+        if (closed) return
+        runCatching { audioTrack?.setEnabled(false) }
+        runCatching { adm?.setSpeakerMute(true) }
+        close()
+    }
+
     private fun unrouteAudio() {
-        if (!routed) return
-        routed = false
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            communicationOutput?.stop()
-            audioManager.clearCommunicationDevice()
-        } else audioManager.isSpeakerphoneOn = false
-        audioManager.mode = previousMode
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) communicationOutput?.stop()
+        route.unroute()
     }
 
     private companion object {
         const val ICE_GATHER_MS = 10_000L
         const val SPEAKING_LEVEL = 0.02
         const val SPEAKING_HANGOVER_MS = 400L
-        val HEADSETS = setOf(
-            AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_USB_HEADSET,
-            AudioDeviceInfo.TYPE_BLUETOOTH_SCO, AudioDeviceInfo.TYPE_BLE_HEADSET,
-            AudioDeviceInfo.TYPE_BLE_SPEAKER, AudioDeviceInfo.TYPE_HEARING_AID,
-        )
 
         @Volatile private var initialized = false
 

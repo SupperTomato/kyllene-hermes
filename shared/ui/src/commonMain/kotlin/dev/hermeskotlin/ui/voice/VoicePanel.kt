@@ -163,7 +163,7 @@ internal fun VoicePanel(
             if (state.phase != VoicePhase.Connecting) {
                 RoundButton(
                     if (state.muted) Lucide.MicOff else Lucide.Mic,
-                    contentDescription = stringResource(if (state.muted) Res.string.voice_unmute else Res.string.voice_mute),
+                    contentDescription = muteControlLabel(state),
                     fill = if (state.muted) Theme[colors][textColor] else Theme[colors][textColor].copy(alpha = 0.08f),
                     tint = if (state.muted) Theme[colors][background] else Theme[colors][textColor],
                     onClick = onMute,
@@ -223,7 +223,8 @@ internal fun hint(state: VoiceChatState) = when {
 
 @Composable
 internal fun hintText(state: VoiceChatState): String = stringResource(
-    when (hint(state)) {
+    // A system call muted (by Android, or here) says so first.
+    muteStatus(state) ?: when (hint(state)) {
         VoiceHint.Unmute -> Res.string.voice_hint_unmute
         VoiceHint.Connecting -> Res.string.voice_hint_connecting
         VoiceHint.Working -> Res.string.voice_hint_working

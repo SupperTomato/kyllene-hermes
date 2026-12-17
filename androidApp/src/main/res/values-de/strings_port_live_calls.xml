@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): answering from the lock screen. -->
+    <string name="live_calls_unlock_failed">Das Telefon konnte für den Anruf nicht entsperrt werden. Tippe zum erneuten Versuch auf Annehmen.</string>
+    <string name="live_calls_unlock_failed_call">Das Telefon konnte für den Anruf nicht entsperrt werden. Die Frage steht im Chat.</string>
+</resources>

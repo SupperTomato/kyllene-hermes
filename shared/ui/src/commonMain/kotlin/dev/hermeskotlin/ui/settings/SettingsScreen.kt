@@ -911,6 +911,8 @@ internal fun SettingsView(
                             optionLabel = { pauseLabels.getValue(it) },
                         )
                     }
+                    Divider()
+                    LiveCallSettings(settings, onUpdate, callControls = liveCallControlsAvailable(), watch = !isDesktop)
                 }
 
                 if (isDesktop) Section(stringResource(Res.string.settings_section_desktop)) {

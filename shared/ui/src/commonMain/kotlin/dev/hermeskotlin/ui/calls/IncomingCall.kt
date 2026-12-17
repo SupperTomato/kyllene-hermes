@@ -43,6 +43,7 @@ import com.composables.icons.lucide.Phone
 import com.composables.icons.lucide.PhoneOff
 import dev.hermeskotlin.designsystem.surface3
 import dev.hermeskotlin.ui.voice.CallAudioOutputButton
+import dev.hermeskotlin.ui.voice.muteControlLabel
 import dev.hermeskotlin.ui.voice.VoicePhase
 import dev.hermeskotlin.ui.components.ProvideAppWords
 import kotlinx.coroutines.delay
@@ -248,7 +249,7 @@ internal fun InCallView(state: PhoneCallState, seconds: Long, onMute: () -> Unit
                 val slot = if (threeButtons) Modifier.weight(1f) else Modifier
                 if (mutable) {
                     CallButton(
-                        stringResource(if (voice.muted) Res.string.voice_unmute else Res.string.voice_mute),
+                        muteControlLabel(voice),
                         if (voice.muted) Lucide.MicOff else Lucide.Mic,
                         if (voice.muted) Theme[colors][accent] else Theme[colors][surface3],
                         onMute,

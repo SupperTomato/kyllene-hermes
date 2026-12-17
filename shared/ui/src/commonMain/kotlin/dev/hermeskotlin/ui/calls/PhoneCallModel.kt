@@ -5,6 +5,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.hermeskotlin.core.chat.InputRequest
 import dev.hermeskotlin.core.phone.AgentCall
+import dev.hermeskotlin.core.phone.CallClock
+import dev.hermeskotlin.core.voice.LiveTranscripts
+import dev.hermeskotlin.ui.voice.incomingCallError
+import dev.hermeskotlin.ui.voice.liveCallExtras
+import dev.hermeskotlin.ui.voice.resolveWhileCallIsPresent
 import dev.hermeskotlin.core.phone.CallOutcome
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.settings.SettingsStore
@@ -59,6 +64,8 @@ data class PickedUpCall(
     val request: InputRequest?,
     val agent: AgentCall? = null,
     val scope: WatchScope? = null,
+    /** The Android system call that rang for it and was answered (a headset, the watch, the car); null for none. */
+    val systemCallId: String? = null,
 )
 
 /**
@@ -74,11 +81,16 @@ class PhoneCallModel(
     recorder: VoiceRecorder,
     player: SpeechPlayer,
     appScope: CoroutineScope,
-    keepAlive: VoiceKeepAlive,
+    private val keepAlive: VoiceKeepAlive,
     liveCalls: LiveCalls,
     deviceLock: DeviceLock,
+    /** Live call transcripts kept on the phone (LiveTranscripts). */
+    liveTranscripts: LiveTranscripts? = null,
 ) : ViewModel() {
-    val voice = VoiceController(audio, recorder, player, viewModelScope, appScope, keepAlive, liveCalls = liveCalls, deviceLock = deviceLock)
+    val voice = VoiceController(
+        audio, recorder, player, viewModelScope, appScope, keepAlive, liveCalls = liveCalls, deviceLock = deviceLock,
+        liveTranscripts = liveTranscripts,
+    )
 
     private val _state = MutableStateFlow<PhoneCallState?>(null)
     val state: StateFlow<PhoneCallState?> = _state.asStateFlow()
@@ -94,7 +106,9 @@ class PhoneCallModel(
     private var placing: AgentCall? = null
 
     fun pickUp(call: PickedUpCall) {
-        if (_state.value == null) pickingUp = call
+        if (_state.value != null) return
+        pickingUp = call
+        call.agent?.clock?.mark(CallClock.ANSWERED)
     }
 
     /** The call picked up goes on the line. Once; a second start is ignored. */
@@ -103,13 +117,23 @@ class PhoneCallModel(
         if (_state.value != null || cleared) return
         pickingUp = null
         placing = call.agent
+        // Unlocked and the microphone allowed: from here the call is on its way to the line.
+        call.agent?.clock?.mark(CallClock.UNLOCKED)
         _state.value = PhoneCallState(call.caller)
         // Counted from here, so the gateway link stays up and the chat's turns aren't notified over the call.
         relay.callStarted()
         counted = true
         if (call.scope == null) call.storedSessionId?.let(relay::callChat)
         viewModelScope.launch {
-            val chat = when (val found = relay.chatForCall(call.storedSessionId, scope = call.scope, incoming = call.agent != null)) {
+            // A system call hung up while its chat is found ends this one too.
+            val found = resolveWhileCallIsPresent(call.systemCallId, keepAlive.incomingLiveCall) {
+                relay.chatForCall(call.storedSessionId, scope = call.scope, incoming = call.agent != null)
+            }
+            val chat = when (found) {
+                null -> {
+                    call.agent?.end(CallOutcome.Declined)
+                    return@launch end(systemCallError(call.systemCallId))
+                }
                 is CallChat.Failed -> {
                     _state.update { it?.copy(notAsked = call) }
                     call.agent?.end(CallOutcome.Declined)
@@ -121,11 +145,21 @@ class PhoneCallModel(
                 call.agent?.end(CallOutcome.Declined)
                 return@launch
             }
-            // On the line: the agent hears it was answered, and the voice opens with why it called.
-            if (call.agent?.end(CallOutcome.Answered) == false) return@launch end(getString(Res.string.call_ended))
+            call.agent?.clock?.mark(CallClock.CHAT_READY)
+            // On the line: the agent hears it was answered, and the voice opens with why it called. One a system call
+            // rang for is answered once the voice is through.
+            if (call.systemCallId == null && call.agent?.end(CallOutcome.Answered) == false) return@launch end(getString(Res.string.call_ended))
             chat.session.state.value.storedSessionId?.let(relay::callChat)
-            val pause = (settings.settings.value ?: AppSettings()).voicePause
-            voice.startChat(chat.session, chat.gateway, chat.profile, pause.millis, opener = call.agent?.reason)
+            val now = settings.settings.value ?: AppSettings()
+            voice.startChat(
+                chat.session, chat.gateway, chat.profile, now.voicePause.millis, opener = call.agent?.reason,
+                extras = now.liveCallExtras(callName = call.caller).copy(
+                    incomingSystemCallId = call.systemCallId,
+                    onIncomingReady = { if (_state.value?.ended != true) call.agent?.end(CallOutcome.Answered) },
+                    prepared = call.agent?.prepared,
+                    clock = call.agent?.clock,
+                ),
+            )
             val artwork = launch {
                 val bytes = relay.callPicture(chat) ?: return@launch
                 val picture = withContext(Dispatchers.Default) { decodeImageBitmap(bytes, AVATAR_EDGE) } ?: return@launch
@@ -138,9 +172,14 @@ class PhoneCallModel(
             launch { voice.chat.collect { v -> _state.update { it?.copy(voice = v) } } }
             voice.chat.first { it.phase == VoicePhase.Off }
             artwork.cancel()
+            // Never through (a system call refused, hung up while connecting): the agent hears it was declined.
+            call.agent?.end(CallOutcome.Declined)
             end(voice.chat.value.error)
         }
     }
+
+    /** Why the system call [id] ended before the voice was ready; null for a hang-up. */
+    suspend fun systemCallError(id: String?): String? = keepAlive.incomingCallError(id)
 
     fun toggleMute() = voice.toggleMute()
 
@@ -157,6 +196,8 @@ class PhoneCallModel(
         // not when its time runs out. One already answered stays answered.
         pickingUp?.agent?.end(CallOutcome.Declined)
         placing?.end(CallOutcome.Declined)
+        // Whatever was made ready for the opening is dropped with the call.
+        (pickingUp?.agent ?: placing)?.prepared?.cancel()
         voice.stopAll()
         if (counted) relay.callEnded()
     }

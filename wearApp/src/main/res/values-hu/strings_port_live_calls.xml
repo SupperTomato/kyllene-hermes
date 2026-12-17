@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live calls (port/live-calls): a call ended on silence; %1$d: the setting, in seconds. -->
+    <plurals name="live_calls_wear_ended_silence">
+        <item quantity="one">A hívás %1$d másodperc csend után véget ért.</item>
+        <item quantity="other">A hívás %1$d másodperc csend után véget ért.</item>
+    </plurals>
+</resources>

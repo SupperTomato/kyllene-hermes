@@ -1,5 +1,7 @@
 package dev.hermeskotlin.core.voice
 
+import kotlinx.coroutines.flow.StateFlow
+
 /**
  * Keeps a voice chat going while Herald is out of sight (the screen off, another app in front), the way a
  * phone call does. On Android, a microphone foreground service with an ongoing notification.
@@ -12,5 +14,40 @@ interface VoiceKeepAlive {
      */
     fun hold(onEnd: () -> Unit, onLost: () -> Unit = {}): Boolean
 
+    /**
+     * Registers a live call with the platform's call controls (Android Telecom: headset buttons, Wear OS, Android
+     * Auto), named [name]; null where there are none, the setting is off, or the platform refused. [onMute] hears the
+     * platform's mute; [onEnd] its hang-up.
+     */
+    suspend fun registerLiveCall(name: String, onMute: (Boolean) -> Unit, onEnd: () -> Unit): LiveSystemCall? = null
+
+    /** The id of the incoming system call registered now, while it can be answered or attached. */
+    val incomingLiveCall: StateFlow<String?>? get() = null
+
+    /** Takes over the answered incoming system call [id] for a live call; null when it's gone. */
+    suspend fun attachIncomingLiveCall(id: String, onMute: (Boolean) -> Unit, onEnd: () -> Unit): LiveSystemCall? = null
+
+    /** Ends the answered incoming system call [id] so the chat goes on in the app (the chained voice); false if gone. */
+    suspend fun handOffIncomingCallToApp(id: String): Boolean = false
+
+    /** Why the incoming system call [id] ended before the voice was ready; null for a hang-up, which needs none. */
+    fun incomingCallFailure(id: String): IncomingSystemCallFailure? = null
+
+    /** Whether this device can register calls with the platform's call controls at all. */
+    fun supportsCallControls(): Boolean = false
+
     fun release()
+}
+
+enum class IncomingSystemCallFailure { ActivationRejected, PickupTimedOut }
+
+/** A live call as the platform's call controls know it. */
+interface LiveSystemCall {
+    /** The platform's routes for the call (Telecom's endpoints), replacing the call's own picker. */
+    val audioOutput: LiveAudioOutput? get() = null
+
+    /** Makes the registered call active. Throws when the platform refuses. */
+    suspend fun activate()
+
+    fun close()
 }
