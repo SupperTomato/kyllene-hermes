@@ -48,4 +48,13 @@
     <string name="files3_settings_url_detail">Az önmagában beillesztett vagy megosztott hivatkozás mehet @url: formában, így a Hermes elolvassa az oldalt, nem csak a hivatkozást látja.</string>
     <string name="files3_settings_frames">Videóképkockák küldése képként</string>
     <string name="files3_settings_frames_detail">A csatolt videó három képkockáját (10, 50 és 90%-nál) képként is hozzáadja, így a videót nem kezelő modell is látja, mi van benne.</string>
+    <string name="files3_markup_title">Rajzolás a képre</string>
+    <string name="files3_markup_open">Rajzolás erre: %1$s</string>
+    <string name="files3_markup_undo">Visszavonás</string>
+    <string name="files3_markup_done">Kész</string>
+    <string name="files3_markup_red">Piros</string>
+    <string name="files3_markup_yellow">Sárga</string>
+    <string name="files3_markup_green">Zöld</string>
+    <string name="files3_markup_blue">Kék</string>
+    <string name="files3_markup_white">Fehér</string>
 </resources>

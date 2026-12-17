@@ -48,4 +48,13 @@
     <string name="files3_settings_url_detail">Un enlace pegado o compartido solo puede ir como @url:, para que Hermes lea la página en vez de ver solo el enlace.</string>
     <string name="files3_settings_frames">Enviar fotogramas del vídeo como imágenes</string>
     <string name="files3_settings_frames_detail">Un vídeo adjunto añade también tres de sus fotogramas (al 10, 50 y 90 %) como imágenes, para que un modelo que no ve vídeo sepa qué contiene.</string>
+    <string name="files3_markup_title">Dibujar en la imagen</string>
+    <string name="files3_markup_open">Dibujar en %1$s</string>
+    <string name="files3_markup_undo">Deshacer</string>
+    <string name="files3_markup_done">Listo</string>
+    <string name="files3_markup_red">Rojo</string>
+    <string name="files3_markup_yellow">Amarillo</string>
+    <string name="files3_markup_green">Verde</string>
+    <string name="files3_markup_blue">Azul</string>
+    <string name="files3_markup_white">Blanco</string>
 </resources>

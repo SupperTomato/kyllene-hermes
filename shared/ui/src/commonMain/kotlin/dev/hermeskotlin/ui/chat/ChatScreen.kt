@@ -5019,7 +5019,9 @@ private fun Composer(
                     if (comments.isNotEmpty()) {
                         CommentTray(comments, focusComment = focusComment, onFocused = onCommentFocused, onRemove = actions::removeComment)
                     }
-                    if (attachments.isNotEmpty()) ComposerTray(attachments, onRemove = actions::removeAttachment)
+                    // A tap on a picture draws on it before it goes (files/FilesMarkup.kt).
+                    val markup = dev.hermeskotlin.ui.files.rememberFilesMarkup(actions)
+                    if (attachments.isNotEmpty()) ComposerTray(attachments, onRemove = actions::removeAttachment, onOpen = markup)
                     VoiceDraftPanel(actions.voiceDraft, onWriteDown = actions::sendVoiceDraft)
                     DictationClipsStrip(actions.dictationClips)
                     // A voice memo recording, and memos in the tray to play back (Dictation3MemoViews.kt).

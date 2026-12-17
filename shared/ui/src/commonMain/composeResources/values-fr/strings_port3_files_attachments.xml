@@ -48,4 +48,13 @@
     <string name="files3_settings_url_detail">Un lien collé ou partagé seul peut partir en @url:, pour que Hermes lise la page au lieu de ne voir que le lien.</string>
     <string name="files3_settings_frames">Envoyer des images de la vidéo</string>
     <string name="files3_settings_frames_detail">Une vidéo jointe ajoute aussi trois de ses images (à 10, 50 et 90 %), pour qu’un modèle qui ne lit pas la vidéo voie son contenu.</string>
+    <string name="files3_markup_title">Dessiner sur l’image</string>
+    <string name="files3_markup_open">Dessiner sur %1$s</string>
+    <string name="files3_markup_undo">Annuler</string>
+    <string name="files3_markup_done">Terminé</string>
+    <string name="files3_markup_red">Rouge</string>
+    <string name="files3_markup_yellow">Jaune</string>
+    <string name="files3_markup_green">Vert</string>
+    <string name="files3_markup_blue">Bleu</string>
+    <string name="files3_markup_white">Blanc</string>
 </resources>

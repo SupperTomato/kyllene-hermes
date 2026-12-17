@@ -48,4 +48,13 @@
     <string name="files3_settings_url_detail">A link pasted or shared on its own can go as @url:, so Hermes reads the page instead of just seeing the link.</string>
     <string name="files3_settings_frames">Send video frames as pictures</string>
     <string name="files3_settings_frames_detail">An attached video also adds three of its frames (at 10, 50 and 90%) as pictures, so a model that can’t watch video still sees what’s in it.</string>
+    <string name="files3_markup_title">Draw on picture</string>
+    <string name="files3_markup_open">Draw on %1$s</string>
+    <string name="files3_markup_undo">Undo</string>
+    <string name="files3_markup_done">Done</string>
+    <string name="files3_markup_red">Red</string>
+    <string name="files3_markup_yellow">Yellow</string>
+    <string name="files3_markup_green">Green</string>
+    <string name="files3_markup_blue">Blue</string>
+    <string name="files3_markup_white">White</string>
 </resources>

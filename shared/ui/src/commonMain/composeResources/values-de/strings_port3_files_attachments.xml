@@ -48,4 +48,13 @@
     <string name="files3_settings_url_detail">Ein allein eingefügter oder geteilter Link kann als @url: gehen, damit Hermes die Seite liest statt nur den Link zu sehen.</string>
     <string name="files3_settings_frames">Videobilder als Fotos senden</string>
     <string name="files3_settings_frames_detail">Ein angehängtes Video fügt auch drei seiner Bilder (bei 10, 50 und 90 %) als Fotos hinzu, damit ein Modell ohne Video sieht, was darin ist.</string>
+    <string name="files3_markup_title">Auf dem Bild zeichnen</string>
+    <string name="files3_markup_open">Auf %1$s zeichnen</string>
+    <string name="files3_markup_undo">Rückgängig</string>
+    <string name="files3_markup_done">Fertig</string>
+    <string name="files3_markup_red">Rot</string>
+    <string name="files3_markup_yellow">Gelb</string>
+    <string name="files3_markup_green">Grün</string>
+    <string name="files3_markup_blue">Blau</string>
+    <string name="files3_markup_white">Weiß</string>
 </resources>

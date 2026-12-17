@@ -67,13 +67,19 @@ import org.jetbrains.compose.resources.stringResource
 
 /** The files waiting in the composer, each with a remove button. */
 @Composable
-internal fun ComposerTray(attachments: List<OutgoingAttachment>, onRemove: (String) -> Unit) {
+internal fun ComposerTray(
+    attachments: List<OutgoingAttachment>,
+    onRemove: (String) -> Unit,
+    /** A tap on a picture: drawing on it before it's sent (files/FilesMarkup.kt); null leaves the tiles still. */
+    onOpen: ((OutgoingAttachment) -> Unit)? = null,
+) {
     Row(
         Modifier.horizontalScroll(rememberScrollState()).padding(start = 4.dp, end = 4.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         attachments.forEach { attachment ->
-            Box {
+            val drawable = onOpen != null && attachment.kind == AttachmentKind.Image && attachment.source == null
+            Box(if (drawable) dev.hermeskotlin.ui.files.filesMarkupTap(attachment.name) { onOpen?.invoke(attachment) } else Modifier) {
                 AttachmentTile(attachment.name, attachment.kind, attachment.thumbnail, size = 64.dp)
                 // Named on hover on the desktop, as an icon button is.
                 Tooltip(stringResource(Res.string.common_remove), Modifier.align(Alignment.TopEnd)) { UnstyledButton(
