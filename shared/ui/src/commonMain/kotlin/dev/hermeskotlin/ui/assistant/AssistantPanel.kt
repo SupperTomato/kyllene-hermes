@@ -496,6 +496,9 @@ private fun ColumnScope.Ready(
         InputRequestPanel(chat.inputRequests, connected, onAnswer = actions::answer, onStop = actions::stop.takeIf { chat.running })
         return
     }
+    dev.hermeskotlin.ui.entry3.Entry3PanelChipsRow(chat, state.screen, connected) { prompt ->
+        dev.hermeskotlin.ui.entry3.entry3AskAboutScreen(actions.composer, actions::setIncludeScreen, actions::send, prompt)
+    }
     Composer(state, actions, connected, microphoneAllowed, onAllowMicrophone, onOpenScreenSettings)
 }
 
