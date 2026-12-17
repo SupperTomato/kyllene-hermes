@@ -30,7 +30,14 @@ private const val NOTICE_EVERY_MS = 2_000L
  * state line (or the tool at work), the turn's tokens in and out with their pace, how full the context is, Mute, and
  * a clock from [startedAt]. A live call's tokens are the vendor's to count, so it shows none.
  */
-internal suspend fun showVoiceCallNotices(chat: StateFlow<VoiceChatState>, session: StateFlow<ChatState>, keepAlive: VoiceKeepAlive, startedAt: Long) {
+internal suspend fun showVoiceCallNotices(
+    chat: StateFlow<VoiceChatState>,
+    session: StateFlow<ChatState>,
+    keepAlive: VoiceKeepAlive,
+    startedAt: Long,
+    /** Settings › Voice › Captions in the call notification, read as each notice is made. */
+    captions: () -> Boolean = { false },
+) {
     var turnStarted: TimeMark? = null
     combine(chat, session) { voice, state -> voice to state }
         .map { (voice, state) ->
@@ -40,6 +47,7 @@ internal suspend fun showVoiceCallNotices(chat: StateFlow<VoiceChatState>, sessi
             val turn = if (voice.live) null else state.usage?.let { now -> state.turnStartUsage?.let { now - it } }
             val seconds = turnStarted?.elapsedNow()?.inWholeMilliseconds?.div(1000.0) ?: 0.0
             voiceCallNotice(voice, turn?.takeIf { state.running || it.any }, turn?.let { tokensPerSecond(it.output, seconds) }, voiceCallContextPercent(state.usage), startedAt)
+                .copy(caption = if (captions()) voiceCallCaption(voice) else null)
         }
         .distinctUntilChanged()
         .conflate()

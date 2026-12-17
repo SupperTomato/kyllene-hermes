@@ -213,10 +213,12 @@ val coreModule = module {
     // Speech engines picked in Settings › Voice (SpeechEngines.kt): the gateway's own unless another is picked.
     single { speechEngines(get(), getOrNull()) }
     single { AudioApi(get(), get()) }
+    // A live call's parallel tasks, each a chat of its own (LiveTaskChats.kt).
+    single<dev.hermeskotlin.core.voice.LiveTaskChats> { dev.hermeskotlin.core.voice.GatewayLiveTaskChats(get(), get(), get(), get()) }
     single<SpeechStreams> { SpeechEngineSpeechStreams(GatewaySpeechStreams(get(), get()), get()) }
     single<LiveTranscriptions> { SpeechEngineLiveTranscriptions(GatewayLiveTranscriptions(get(), get()), get()) }
     single { dev.hermeskotlin.core.voice.DictationTidyApi(get()) }
-    single { val koin = getKoin(); dev.hermeskotlin.core.livenotes.liveNotes(get(), get()) { koin.getOrNull() } }
+    single { val koin = getKoin(); dev.hermeskotlin.core.livenotes.liveNotes(get(), get(), getOrNull()) { koin.getOrNull() } }
     // Outside requests (pictures from the web, GitHub) get a client without the gateway's cookies.
     single(named(OUTSIDE_CLIENT)) { createHttpClient() }
     single { MediaApi(get(), get(named(OUTSIDE_CLIENT))) }

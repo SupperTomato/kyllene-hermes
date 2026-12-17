@@ -50,6 +50,15 @@ import dev.hermeskotlin.core.voice.withEarlierCalls
 import dev.hermeskotlin.wearlink.LiveSilence
 import dev.hermeskotlin.wearlink.liveSilenceSeconds
 import dev.hermeskotlin.ui.resources.*
+import dev.hermeskotlin.core.settings.RunningSend
+import dev.hermeskotlin.core.voice.LIVE_CALL_CAP_WARNING
+import dev.hermeskotlin.core.voice.LIVE_CALL_QUIET_GOODBYE
+import dev.hermeskotlin.core.voice.LIVE_CALL_STILL_THERE
+import dev.hermeskotlin.core.voice.LiveCallCap
+import dev.hermeskotlin.core.voice.LiveCallEndReason
+import dev.hermeskotlin.core.voice.LiveCallSound
+import dev.hermeskotlin.core.voice.LiveCallSummary
+import dev.hermeskotlin.core.voice.liveEngineUsdPerMinute
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 
@@ -93,6 +102,12 @@ internal class LiveConversation(
     private val onReady: suspend () -> Unit = {},
     /** A call whose connection drops goes on as a new session for the same call ([LiveRedial]); null ends it as before. */
     private val redial: LiveRedial? = null,
+    /** What round 3 adds: the cap, follow-ups, still-there, standby, link sounds (LiveCalls3.kt). */
+    private val calls3: LiveCalls3Call = LiveCalls3Call(),
+    /** Each request runs as its own task in its own chat (LiveTaskDesk); null: in the call's chat, as before. */
+    private val tasks: LiveTaskDesk? = null,
+    /** Plays a short sound on the device: the link dropping and back, a task starting and its result. */
+    private val sounds: (LiveCallSound) -> Unit = {},
 ) {
     /** This call's silence, read when the call starts: a change in settings applies from the next one. */
     private val silence = liveSilenceSeconds(silenceSeconds)?.let { LiveSilence(it, now) }
@@ -146,6 +161,92 @@ internal class LiveConversation(
     @Volatile private var stalled = false
     /** Requests handed over on a session that dropped: the new one never saw them. */
     private val staleDelegations = mutableSetOf<String>()
+    private val cap = LiveCallCap(calls3.capMinutes * 60_000L, now)
+    private val stillThere = LiveStillThere(calls3.stillThereSeconds, now)
+    private val standby = LiveStandby(calls3.standbySeconds * 1_000L, now)
+    private val captions = LiveCaptionTimeline()
+    /** Why the call ended, for its [summary]. */
+    @Volatile private var endReason = LiveCallEndReason.You
+    /** When the voice first came up and when the call ended, on [now]; [offMs]: time on standby. */
+    private var upAt: Long? = null
+    private var endedAt: Long? = null
+    private var offMs = 0L
+    private var standbySince = 0L
+    /** What the vendor billed, as its close said; only for a call that stayed one session. */
+    private var voiceSeconds: Double? = null
+    private var sessions = 1
+    /** The paid connection is closed while Hermes works ([LiveStandby]) until [wakeUp] says why it's back. */
+    @Volatile private var standingBy = false
+    private var wakeUp = CompletableDeferred<LiveWake>()
+    @Volatile private var wakeTapped = false
+    private var loudPolls = 0
+    /** The call is between sessions (standby, a drop): what's to be said waits for the next ([send]). */
+    @Volatile private var holding = false
+    private val heldWhileAway = ArrayList<String>()
+    /** What brought the new session up: null for a drop. */
+    private var rejoinWake: LiveWake? = null
+    /** The voice for the call's tasks ([tasks]). */
+    private val taskVoice = object : LiveTaskVoice {
+        override fun commentary(delegationId: String?, text: String) = send(LiveCommands.commentary(nextId("say"), delegationId, text))
+
+        override fun progress(delegationId: String?, text: String) = send(LiveCommands.thinking(nextId("think"), delegationId, text))
+
+        override fun tone(tone: LiveTaskTone) = sounds(if (tone == LiveTaskTone.Started) LiveCallSound.TaskStarted else LiveCallSound.TaskResult)
+    }
+
+    /** The call's length, why it ended and about what it cost; null for a call that never came up. */
+    fun summary(): LiveCallSummary? {
+        val up = upAt ?: return null
+        val end = endedAt ?: now()
+        val engine = answer?.engine ?: "gpt-live"
+        return LiveCallSummary(
+            durationMs = (end - up).coerceAtLeast(0),
+            engine = engine,
+            reason = endReason,
+            usdPerMinute = calls3.usdPerMinute ?: liveEngineUsdPerMinute(engine),
+            voiceSeconds = voiceSeconds.takeIf { sessions == 1 },
+            standbyMs = offMs + if (standingBy) (end - standbySince).coerceAtLeast(0) else 0,
+        )
+    }
+
+    /** What was said in the call, as far as it's kept: for its record in the chat. */
+    fun spoken(): List<LiveFragment> = transcript.toList()
+
+    /** Paused for a phone call: what the voice has to say waits ([send]) until it's over. */
+    @Volatile private var pausedForCall = false
+
+    /**
+     * A phone call rings or is on ([on]), or it's over: the call is muted and what it has to say waits; once it's over
+     * the voice hears so and says what came meanwhile (R3-13-5).
+     */
+    fun otherCall(on: Boolean) {
+        if (on == pausedForCall) return
+        if (on) {
+            speakAside(OTHER_CALL_NOTE)
+            call.setMuted(true)
+            send(LiveCommands.mute(nextId("mute"), true))
+            pausedForCall = true
+        } else {
+            pausedForCall = false
+            val muted = state.value.muted
+            call.setMuted(muted)
+            send(LiveCommands.mute(nextId(if (muted) "mute" else "unmute"), muted))
+            silence?.activity()
+            speakAside(OTHER_CALL_OVER)
+            if (!holding) {
+                val held = heldWhileAway.toList()
+                heldWhileAway.clear()
+                held.forEach(::send)
+            }
+        }
+    }
+
+    /** A tap on the call: one on standby comes back, and a still-there check is answered. */
+    fun wake() {
+        wakeTapped = true
+        stillThere.heard()
+        silence?.activity()
+    }
 
     /** Takes the gateway's [answer] to the offer: its events' dialect is kept for what's sent; the SDP is returned. */
     fun answered(answer: LiveAnswer): String {
@@ -200,6 +301,12 @@ internal class LiveConversation(
         }
         val ended = CompletableDeferred<String?>()
         val started = CompletableDeferred<Unit>()
+        // Why the call ends, kept for its summary with the first ending that takes.
+        fun finish(reason: LiveCallEndReason, why: String?) {
+            if (!ended.isCompleted) endReason = reason
+            ended.complete(why)
+        }
+        val capReason = liveCapReason(calls3.capMinutes)
         try {
             connect()
         } catch (e: CancellationException) {
@@ -225,7 +332,7 @@ internal class LiveConversation(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                ended.complete(runCatching { getString(Res.string.live_calls_system_activation) }.getOrNull() ?: SYSTEM_ACTIVATION)
+                finish(LiveCallEndReason.Ended, runCatching { getString(Res.string.live_calls_system_activation) }.getOrNull() ?: SYSTEM_ACTIVATION)
                 false
             }
         }
@@ -234,7 +341,7 @@ internal class LiveConversation(
             var unlinkedAt: Long? = null
             while (isActive) {
                 val linkedNow = call.linked()
-                if (redial != null && started.isCompleted && !reconnecting) {
+                if (redial != null && started.isCompleted && !reconnecting && !standingBy) {
                     unlinkedAt = if (linkedNow) null else unlinkedAt ?: now()
                     if (unlinkedAt != null && now() - unlinkedAt >= redial.graceMs) {
                         unlinkedAt = null
@@ -243,23 +350,54 @@ internal class LiveConversation(
                         call.close()
                     }
                 }
-                val speaking = !reconnecting && call.speaking()
+                val speaking = !reconnecting && !standingBy && call.speaking()
                 if (speaking) {
                     if (!activateSystemCall()) return@launch
                     onConnectionResult()
                 }
+                // On standby the call's microphone is closed: the device's own recording hears the room.
+                val mic = if (standingBy) redial?.gap?.level() ?: 0f else call.micLevel()
+                captions.tick(speaking, POLL_MS)
                 val waitingOnYou = session.state.value.inputRequests.isNotEmpty()
+                // A phone call holds the silence too: being away on one isn't leaving the call.
+                val working = (delegationId != null || delegation?.isActive == true || tasks?.working == true) && !waitingOnYou || pausedForCall
+                val linkUp = linkedNow && !reconnecting && !standingBy
                 // The voice playing or the person at the microphone; held while Hermes works or the link is down.
-                // Muted, or waiting for an answer, the silence runs. Once: the call hangs up as Hang up does, saying why.
-                if (silence?.sample(
-                        playing = speaking,
-                        micLevel = call.micLevel(),
-                        muted = state.value.muted,
-                        working = (delegationId != null || delegation?.isActive == true) && !waitingOnYou,
-                        linked = linkedNow && !reconnecting,
-                    ) == true
+                // Muted, or waiting for an answer, the silence runs. Once: the call hangs up as Hang up does, saying why;
+                // with the still-there check on, the voice asks first and hangs up after a goodbye only if no one answers.
+                val quiet = silence?.sample(playing = speaking, micLevel = mic, muted = state.value.muted, working = working, linked = linkUp) == true
+                if (stillThere.asked) {
+                    if (stillThere.sample(speaking, mic, state.value.muted, working, linkUp)) {
+                        launch { goodbyeThenEnd { finish(LiveCallEndReason.Idle, silenceReason) } }
+                    }
+                } else if (quiet && !standingBy) {
+                    if (stillThere.enabled) {
+                        stillThere.ask()
+                        speakAside(LIVE_CALL_STILL_THERE)
+                    } else {
+                        finish(LiveCallEndReason.Idle, silenceReason)
+                    }
+                }
+                when (cap.tick()) {
+                    LiveCallCap.Step.Warn -> speakAside(LIVE_CALL_CAP_WARNING)
+                    LiveCallCap.Step.HangUp -> finish(LiveCallEndReason.Cap, capReason)
+                    LiveCallCap.Step.None -> Unit
+                }
+                // A task's result, told at a quiet moment (LiveTaskDesk).
+                if (!standingBy && !reconnecting && !pausedForCall) tasks?.release(speaking, mic)?.let { speak(null, it) }
+                // Standby: closed while only Hermes works, back when there's something to say or hear (LiveStandby).
+                if (redial != null && started.isCompleted && !reconnecting && !standingBy && !ended.isCompleted && !pausedForCall &&
+                    standby.sample(speaking, mic, working, asking = asking != null || waitingOnYou || tasks?.hasResults == true, linked = linkUp)
                 ) {
-                    ended.complete(silenceReason)
+                    goStandby(redial)
+                } else if (standingBy && !wakeUp.isCompleted && !pausedForCall) {
+                    loudPolls = if (mic >= LiveStandby.WAKE_LEVEL && !state.value.muted) loudPolls + 1 else 0
+                    when {
+                        wakeTapped -> wakeUp.complete(LiveWake.Tap)
+                        loudPolls >= WAKE_POLLS -> wakeUp.complete(LiveWake.Speech)
+                        waitingOnYou -> wakeUp.complete(LiveWake.Question)
+                        !working || tasks?.hasResults == true -> wakeUp.complete(LiveWake.Result)
+                    }
                 }
                 state.update {
                     it.copy(
@@ -267,11 +405,16 @@ internal class LiveConversation(
                             reconnecting -> VoicePhase.Connecting
                             speaking -> VoicePhase.Speaking
                             // Or the turn after an answer taken from what was said.
-                            delegationId != null || delegation?.isActive == true -> VoicePhase.Thinking
+                            delegationId != null || delegation?.isActive == true || standingBy -> VoicePhase.Thinking
                             else -> VoicePhase.Listening
                         },
-                        level = if (it.muted || speaking || reconnecting) 0f else call.micLevel(),
+                        level = if (it.muted || speaking || reconnecting) 0f else mic,
                         waitingOnYou = waitingOnYou,
+                        calls3 = it.calls3.copy(
+                            voiceCaption = captions.view(),
+                            standby = standingBy,
+                            tasks = tasks?.views ?: it.calls3.tasks,
+                        ),
                     )
                 }
                 delay(POLL_MS)
@@ -318,6 +461,11 @@ internal class LiveConversation(
                         val fragment = event.fragment
                         if (asking != null) heard += fragment to (if (timed(fragment)) fragment.startMs else heard.lastOrNull()?.second ?: 0)
                         if (fragment.speaker != LiveFragment.Speaker.User) continue
+                        // Words from them: they're there, and a result waits until they're done.
+                        if (fragment.text.any { it.isLetterOrDigit() }) {
+                            stillThere.heard()
+                            tasks?.sound()
+                        }
                         userPieces++
                         // New words, said after the answer; without times to tell, any that come now.
                         val upTo = answeredUpTo
@@ -333,7 +481,7 @@ internal class LiveConversation(
                             val said = utterance.toString()
                             utterance = StringBuilder()
                             if (isVoiceStopCommand(said)) {
-                                ended.complete(null)
+                                finish(LiveCallEndReason.Goodbye, null)
                                 return@launch
                             }
                             // The voice may well talk on instead of handing the answer over: a clear one is taken
@@ -348,7 +496,7 @@ internal class LiveConversation(
                         val ask = delegationPrompt(contextWindow())
                         val asked = asking
                         when {
-                            ask.prompt.isNotEmpty() && isVoiceStopCommand(ask.prompt) -> ended.complete(null)
+                            ask.prompt.isNotEmpty() && isVoiceStopCommand(ask.prompt) -> finish(LiveCallEndReason.Goodbye, null)
                             // The answer to what Hermes asked, not a new request: the turn waiting on it goes on.
                             // Once one taken meanwhile is in, it's that one.
                             asked != null -> launch { answerAsked(event.id, asked) }
@@ -359,7 +507,7 @@ internal class LiveConversation(
                                 val again = delegationPrompt(contextWindow())
                                 when {
                                     answeredUpTo != null -> send(LiveCommands.commentary(nextId("say"), event.id, ALREADY_ANSWERED))
-                                    isVoiceStopCommand(again.prompt) -> ended.complete(null)
+                                    isVoiceStopCommand(again.prompt) -> finish(LiveCallEndReason.Goodbye, null)
                                     session.state.value.inputRequests.isNotEmpty() -> send(
                                         LiveCommands.commentary(nextId("say"), event.id, WAITING_ELSEWHERE),
                                     )
@@ -378,7 +526,11 @@ internal class LiveConversation(
                         state.update { it.copy(error = event.message) }
                     }
                     is LiveEvent.Closed -> {
-                        ended.complete(
+                        if (voiceSeconds == null) voiceSeconds = event.usageSeconds
+                        // A session closed here for standby: not the call's end.
+                        if (standingBy) break
+                        finish(
+                            LiveCallEndReason.Ended,
                             if (event.reason == "closed") {
                                 getString(Res.string.voice_error_live_ended)
                             } else {
@@ -390,8 +542,10 @@ internal class LiveConversation(
                     LiveEvent.Started -> {
                         if (!activateSystemCall()) break
                         onConnectionResult()
-                        // The session is ready: the silence counts from here, not while dialling.
+                        // The session is ready: the silence counts from here, not while dialling; so do the cap and the summary.
                         silence?.start()
+                        cap.start()
+                        if (upAt == null) upAt = now()
                         started.complete(Unit)
                         if (rejoining) {
                             rejoining = false
@@ -406,12 +560,17 @@ internal class LiveConversation(
             } catch (_: Exception) {
                 // The call's events failed (a desktop call's link failing): it dropped, as when they end.
             }
+            // On standby, closed here: a new session once something wakes it (LiveStandby).
+            if (standingBy && redial != null && !ended.isCompleted) {
+                if (redialed(redial, wakeUp.await())) continue
+                break
+            }
             // Hung up, "stop" said, or ended by the voice: nothing to dial again for. A drop goes on as a new session.
             val lost = stalled || call.dropped()
             stalled = false
             if (ended.isCompleted || redial == null || !started.isCompleted || !lost || !redialed(redial)) break
             }
-            ended.complete(runCatching { getString(Res.string.voice_error_live_dropped) }.getOrNull() ?: DROPPED)
+            finish(LiveCallEndReason.Dropped, runCatching { getString(Res.string.voice_error_live_dropped) }.getOrNull() ?: DROPPED)
         }
         // A call the agent placed: the voice says why first, once it's up (it drops what comes earlier). Any other call
         // opens with the profile's greeting (`voice.greeting`), when it has one, in the voice's own words.
@@ -438,6 +597,8 @@ internal class LiveConversation(
         try {
             ended.await()
         } finally {
+            endedAt = now()
+            tasks?.close()
             started.cancel()
             asker.cancel()
             poll.cancel()
@@ -470,7 +631,14 @@ internal class LiveConversation(
     }
 
     /** Shows [fragment] as captions: the speaker's words so far, or theirs anew once the other one spoke. */
-    private fun caption(fragment: LiveFragment) = state.update {
+    private fun caption(fragment: LiveFragment) {
+        // Timed to the audio: the voice's words show as they're heard; theirs, over it, cut it short (LiveCalls3.kt).
+        if (fragment.speaker == LiveFragment.Speaker.Assistant) captions.voice(fragment.text)
+        else if (fragment.text.any { it.isLetterOrDigit() }) captions.user()
+        captionWords(fragment)
+    }
+
+    private fun captionWords(fragment: LiveFragment) = state.update {
         val voice = fragment.speaker == LiveFragment.Speaker.Assistant
         val words = (if (it.caption != null && it.captionIsVoice == voice) it.caption + fragment.text else fragment.text).trimStart()
         // The tail that fits, from a word's start.
@@ -485,6 +653,16 @@ internal class LiveConversation(
     }
 
     private fun CoroutineScope.delegate(id: String, prompt: String, context: String) {
+        // Parallel tasks: each request is its own task, or asks about them (LiveTaskDesk).
+        tasks?.let { desk ->
+            desk.handle(this, id, prompt, context, taskVoice)
+            return
+        }
+        // Hermes still works on the last request: this one is steered into it rather than stopping it (R3-25-1).
+        if (calls3.followUps != RunningSend.StopAndSend && delegation?.isActive == true) {
+            launch { followUp(id, prompt, context) }
+            return
+        }
         delegation?.cancel()
         delegationId = id
         // The request it replaces doesn't clear its tool once it's no longer the current one.
@@ -499,6 +677,29 @@ internal class LiveConversation(
                 }
             }
         }
+    }
+
+    /**
+     * A request handed over while Hermes works on the last one goes into the running turn with `session.steer`, after
+     * hermes-android-assistant's DelegationBridge (MIT, offlinehacker @3781360: steerFollowups, unconfirmedSteer). The
+     * turn may not have started yet: it's waited on a while. Finished meanwhile, it's a new request as before. A steer
+     * refused or not confirmed is said so, never sent again, and never turned into a stop.
+     */
+    private suspend fun CoroutineScope.followUp(id: String, prompt: String, context: String) {
+        withTimeoutOrNull(STEER_WAIT_MS) { session.state.first { it.running || delegation?.isActive != true } }
+        if (!session.state.value.running) {
+            delegate(id, prompt, context)
+            return
+        }
+        val said = when (session.steer(prompt, fallbackToPrompt = false)) {
+            SendOutcome.Sent -> STEERED
+            SendOutcome.Unsettled -> STEER_UNCONFIRMED
+            SendOutcome.NotSent -> {
+                state.update { it.copy(error = session.state.value.error ?: liveSteerRefusedText()) }
+                STEER_REFUSED
+            }
+        }
+        send(LiveCommands.commentary(nextId("say"), id, said))
     }
 
     /** Sends the request to Hermes and feeds the reply to the voice as it streams. */
@@ -737,7 +938,39 @@ internal class LiveConversation(
 
     /** Sends [event] in the dialect the call speaks: a long append can go out as several frames. */
     private fun send(event: String) {
+        // Between sessions (standby, a drop), what's to be said waits for the next one, which [rejoin] gives it; so it does
+        // through a phone call.
+        if (holding || pausedForCall) {
+            if (heldWhileAway.size < MAX_HELD) heldWhileAway += event
+            return
+        }
         for (frame in encodeLiveEvent(wire, withoutStaleDelegation(event, staleDelegations))) call.send(frame)
+    }
+
+    /**
+     * Standby: the paid session is closed while only Hermes works; the device's own microphone keeps listening (the
+     * redial's gap recording), and [wakeUp] brings a new session up with the call so far ([redialed]).
+     */
+    private fun CoroutineScope.goStandby(r: LiveRedial) {
+        send(LiveCommands.close())
+        wakeUp = CompletableDeferred()
+        wakeTapped = false
+        loudPolls = 0
+        standbySince = now()
+        standingBy = true
+        holding = true
+        state.update { it.copy(level = 0f, calls3 = it.calls3.copy(standby = true)) }
+        // Its events end, and the reader waits to wake.
+        call.close()
+        r.gap?.begin(this)
+    }
+
+    /** Asks the voice for a goodbye, waits for it to be said (a little while at most), then [end]s the call. */
+    private suspend fun goodbyeThenEnd(end: () -> Unit) {
+        speakAside(LIVE_CALL_QUIET_GOODBYE)
+        withTimeoutOrNull(GOODBYE_START_MS) { while (!call.speaking()) delay(POLL_MS) }
+        withTimeoutOrNull(GOODBYE_MAX_MS) { while (call.speaking()) delay(POLL_MS) }
+        end()
     }
 
     /**
@@ -745,12 +978,16 @@ internal class LiveConversation(
      * a few times. What's said meanwhile is recorded, for the new session to hear. False when none could start, which
      * ends the call as a drop did before.
      */
-    private suspend fun CoroutineScope.redialed(r: LiveRedial): Boolean {
+    private suspend fun CoroutineScope.redialed(r: LiveRedial, wake: LiveWake? = null): Boolean {
         call.close()
         val old = answer
         reconnecting = true
-        val notice = liveReconnectingText()
-        state.update { it.copy(phase = VoicePhase.Connecting, level = 0f, error = notice) }
+        holding = true
+        rejoinWake = wake
+        // A drop says so on the panel, and with a sound for someone not looking (FU-2); waking from standby is quiet.
+        val notice = if (wake == null) liveReconnectingText() else null
+        if (wake == null && calls3.linkSounds) sounds(LiveCallSound.LinkDown)
+        state.update { it.copy(phase = VoicePhase.Connecting, level = 0f, error = notice ?: it.error) }
         // What the old session was handed, and was given to ask, went with it.
         delegationId?.let { staleDelegations += it }
         asking?.let { announced -= it.id }
@@ -792,14 +1029,24 @@ internal class LiveConversation(
                 }
                 call = next
                 rejoining = true
+                sessions++
                 r.onReplaced(old)
-                state.update { if (it.error == notice) it.copy(error = null) else it }
+                if (standingBy) {
+                    offMs += (now() - standbySince).coerceAtLeast(0)
+                    standingBy = false
+                    standby.woke()
+                }
+                state.update { (if (notice != null && it.error == notice) it.copy(error = null) else it).copy(calls3 = it.calls3.copy(standby = false)) }
                 return true
             }
             return false
         } finally {
             reconnecting = false
-            if (!rejoining) r.gap?.cancel()
+            if (!rejoining) {
+                r.gap?.cancel()
+                holding = false
+                heldWhileAway.clear()
+            }
         }
     }
 
@@ -825,8 +1072,16 @@ internal class LiveConversation(
             transcript += said
             keep { it.add(said) }
         }
+        // What was to be said meanwhile goes now, after the note that says why the call is back.
+        holding = false
+        val held = heldWhileAway.toList()
+        heldWhileAway.clear()
         if (state.value.muted) send(LiveCommands.mute(nextId("mute"), true))
-        speakAside(liveRejoinNote(words))
+        val wake = rejoinWake
+        rejoinWake = null
+        speakAside(wake?.let { liveStandbyNote(words, it) } ?: liveRejoinNote(words))
+        if (wake == null && calls3.linkSounds) sounds(LiveCallSound.LinkBack)
+        held.forEach(::send)
     }
 
     private fun nextId(prefix: String) = "${prefix}_${++eventSeq}"
@@ -853,6 +1108,20 @@ internal class LiveConversation(
         /** How long a handover right after an answer waits for words of its own before it's taken as that answer. */
         const val NEW_WORDS_WAIT_MS = 4_000L
         const val LOCK_CHECK_MS = 1_000L
+        /** How long a follow-up waits for the turn it steers into to start (DelegationBridge: 8 s). */
+        const val STEER_WAIT_MS = 8_000L
+        const val GOODBYE_START_MS = 4_000L
+        const val GOODBYE_MAX_MS = 12_000L
+        /** What's kept to say between sessions, at most. */
+        const val MAX_HELD = 60
+        /** Polls in a row the room has to be loud to wake a call on standby. */
+        const val WAKE_POLLS = 3
+        const val OTHER_CALL_NOTE = "[The user has a phone call now. Stay silent and don't speak until you're told it's over.]"
+        const val OTHER_CALL_OVER = "[The user's phone call is over and they're back. Say so in a few words, and tell them anything Hermes " +
+            "had for them meanwhile.]"
+        const val STEERED = "Hermes added that to what it's already working on; its answer will take it in."
+        const val STEER_UNCONFIRMED = "It isn't confirmed that Hermes got that addition. Tell the user it may not have reached the running task."
+        const val STEER_REFUSED = "Hermes couldn't add that to the running task. Ask the user to say it again once the current answer is in."
         /** Words a voice asking for an approval offers as its answers. */
         val APPROVAL_CUES = setOf("yes", "no", "approve", "allow", "deny")
         val NOT_A_WORD = Regex("[^\\p{L}]+")

@@ -61,6 +61,8 @@ data class LiveCallExtras(
     val prepared: PreparedOpener? = null,
     /** A call the agent placed: where its time from the answer to the first words goes. */
     val clock: CallClock? = null,
+    /** Round 3's live call settings, read as it starts; null: as before (LiveCalls3Settings). */
+    val calls3: dev.hermeskotlin.core.settings.LiveCalls3Settings? = null,
 )
 
 /**
@@ -84,6 +86,7 @@ fun AppSettings.liveCallExtras(callName: String? = null): LiveCallExtras = LiveC
     silenceSeconds = liveCallSilenceSeconds.takeIf { it > 0 },
     memory = liveCallMemory,
     callName = callName,
+    calls3 = liveCalls3,
 )
 
 /** A live call's memory: where its transcript is kept, the earlier calls it opens with, and what the panel says. */

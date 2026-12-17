@@ -368,13 +368,15 @@ class ChatNotifications(
     ): Notification {
         val builder = base(CHANNEL_VOICE)
             .setContentTitle(str(R.string.notification_voice_title))
-            .setContentText(notice?.line ?: str(R.string.notification_voice_text))
+            // The line being spoken now, where Settings › Voice shows it (R3-4-2); a locked screen hiding content gets the state.
+            .setContentText(notice?.caption ?: notice?.line ?: str(R.string.notification_voice_text))
             .setCategory(NotificationCompat.CATEGORY_CALL)
             .setOngoing(true)
             .setAutoCancel(false)
             .setSilent(true)
             .setOnlyAlertOnce(true)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+        if (notice?.caption != null) builder.setPublicVersion(voiceCall(end, notice.copy(caption = null), mute, open, telecomName))
         if (open != null) builder.setContentIntent(open)
         if (notice != null) {
             voiceCallSubText(notice)?.let(builder::setSubText)

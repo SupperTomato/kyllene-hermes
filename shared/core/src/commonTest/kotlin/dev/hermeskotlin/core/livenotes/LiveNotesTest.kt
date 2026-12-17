@@ -3,8 +3,10 @@ package dev.hermeskotlin.core.livenotes
 import dev.hermeskotlin.core.voice.Recording
 import dev.hermeskotlin.core.voice.VoiceActivity
 import dev.hermeskotlin.core.voice.VoiceRecorder
+import dev.hermeskotlin.core.settings.InMemoryBlobFile
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -246,5 +248,61 @@ class LiveNotesTest {
         assertEquals(0, keeper.held)
         // It can start again.
         assertTrue(notes.start(Backend()))
+    }
+
+    @Test
+    fun aVoiceChatTakesTheMicrophoneAndTheNotesGoOnAfterItWithTheGapMarked() = runTest {
+        val microphone = Microphone()
+        val notes = LiveNotes(backgroundScope, microphone, clock = { testScheduler.currentTime })
+        notes.start(Backend())
+        microphone.say(lecture)
+        notes.state.first { it.doc.sentences.size == 1 }
+        val chat = Any()
+        LiveNotesMic.claim(chat)
+        try {
+            // The stretch being recorded is kept, and it waits.
+            notes.state.first { it.pausedForCall && it.doc.sentences.size == 2 }
+            assertEquals("The last words.", notes.state.value.doc.sentences.last())
+            assertTrue(notes.state.value.listening)
+            delay(125_000)
+            assertTrue(notes.state.value.pausedForCall)
+        } finally {
+            LiveNotesMic.release(chat)
+        }
+        notes.state.first { !it.pausedForCall }
+        assertEquals("⏸ 2:05", notes.state.value.doc.sentences.last())
+        // Listening again.
+        microphone.say("Back to the lecture.")
+        notes.state.first { it.doc.sentences.last() == "Back to the lecture." }
+        notes.stop()
+        notes.state.first { !it.busy }
+    }
+
+    @Test
+    fun theNotesAreKeptOnTheDeviceUntilClearedAndComeBackAfterARestart() = runTest {
+        val file = InMemoryBlobFile()
+        val microphone = Microphone()
+        val notes = LiveNotes(backgroundScope, microphone, clock = { testScheduler.currentTime }, store = LiveNotesStore(file))
+        notes.setContext("Biology 101")
+        notes.start(Backend())
+        microphone.say(lecture)
+        notes.state.first { it.doc.sentences.size == 1 }
+        notes.stop()
+        notes.state.first { !it.busy }
+        delay(5_000)
+        assertTrue(lecture in file.bytes!!.decodeToString())
+
+        // The app was closed: the notes come back.
+        val again = LiveNotes(backgroundScope, Microphone(), clock = { testScheduler.currentTime }, store = LiveNotesStore(file))
+        again.state.first { it.doc.sentences.isNotEmpty() }
+        assertEquals(notes.state.value.doc.sentences, again.state.value.doc.sentences)
+        assertEquals(notes.state.value.doc.cards, again.state.value.doc.cards)
+        assertEquals("Biology 101", again.state.value.doc.context)
+        assertEquals(notes.state.value.listenedMs, again.state.value.listenedMs)
+
+        // Cleared: gone from the device.
+        again.clear()
+        delay(5_000)
+        assertNull(file.bytes)
     }
 }

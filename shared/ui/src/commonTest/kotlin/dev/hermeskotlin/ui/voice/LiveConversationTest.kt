@@ -937,8 +937,9 @@ class LiveConversationTest {
         voice.chat.first { it.live && it.phase == VoicePhase.Listening }
         call.receive("""{"type":"session.input_transcript.delta","delta":"Okay, stop.","start_ms":0,"end_ms":700}""")
 
-        // Ended by the person: no error.
-        assertEquals(VoiceChatState(), voice.chat.first { it.phase == VoicePhase.Off })
+        // Ended by the person: no error; only the call's summary is left (round 3).
+        val off = voice.chat.first { it.phase == VoicePhase.Off }
+        assertEquals(VoiceChatState(), off.copy(calls3 = off.calls3.copy(summary = null)))
         assertTrue(call.closed)
         assertEquals("session.close", call.sent.value.last()["type"]!!.jsonPrimitive.content)
         assertTrue(session.state.value.messages.isEmpty())
@@ -1054,7 +1055,7 @@ class LiveConversationTest {
         assertTrue(voice.chat.value.live && !call.closed)
 
         keeper.onEnd!!()
-        assertEquals(VoiceChatState(), voice.chat.first { it.phase == VoicePhase.Off })
+        assertEquals(VoiceChatState(), voice.chat.first { it.phase == VoicePhase.Off }.let { it.copy(calls3 = it.calls3.copy(summary = null)) })
         assertTrue(call.closed)
         assertFalse(keeper.holding)
     }
@@ -1080,7 +1081,7 @@ class LiveConversationTest {
         voice.startChat(session, gateway, null)
         statusAsked.await()
         voice.stopChat()
-        assertEquals(VoiceChatState(), voice.chat.first { it.phase == VoicePhase.Off })
+        assertEquals(VoiceChatState(), voice.chat.first { it.phase == VoicePhase.Off }.let { it.copy(calls3 = it.calls3.copy(summary = null)) })
         assertFalse(keeper.holding)
     }
 
@@ -1116,5 +1117,58 @@ class LiveConversationTest {
         voice.onBackground()
         voice.chat.first { it.phase == VoicePhase.Off }
         assertTrue(call.closed)
+    }
+
+    /** A live call started with round 3's [settings], on the test's clock. */
+    private suspend fun TestScope.callWith(settings: dev.hermeskotlin.core.settings.LiveCalls3Settings): Queued {
+        val client = http("gpt-live", mutableListOf())
+        val socket = Socket()
+        val connection = GatewayConnection(AuthApi(client, PersistentCookiesStorage(InMemoryKeyValueStore())), { _, _ -> socket }, backgroundScope)
+        connection.start(gateway)
+        connection.state.first { it is ConnectionState.Connected }
+        val session = ChatSession(gateway, null, null, connection, SessionsApi(client), backgroundScope)
+        session.start()
+        val call = FakeCall()
+        val voice = VoiceController(AudioApi(client), NoRecorder, Silent, backgroundScope, backgroundScope, liveClock = { testScheduler.currentTime }) { call }
+        voice.startChat(session, gateway, null, extras = LiveCallExtras(calls3 = settings))
+        voice.chat.first { it.live && it.phase == VoicePhase.Listening }
+        call.receive("""{"type":"session.started","session":{"id":"live-1"}}""")
+        return Queued(socket, session, call, voice)
+    }
+
+    @Test
+    fun aFollowUpWhileHermesWorksIsSteeredIntoTheRunningTurn() = runTest {
+        val (socket, session, call, voice) = callWith(dev.hermeskotlin.core.settings.LiveCalls3Settings())
+        call.receive("""{"type":"session.input_transcript.delta","delta":"Write the report","start_ms":0,"end_ms":900}""")
+        call.receive("""{"type":"session.delegation.created","delegation":{"id":"d1"}}""")
+        socket.submits.first { it.size == 1 }
+        socket.event("message.start")
+        session.state.first { it.running }
+
+        call.receive("""{"type":"session.input_transcript.delta","delta":"and send it to the team too","start_ms":2000,"end_ms":3000}""")
+        call.receive("""{"type":"session.delegation.created","delegation":{"id":"d2"}}""")
+        // The voice hears what became of it, under the follow-up's own id.
+        call.sent.first { sent ->
+            sent.any { it["type"]?.jsonPrimitive?.contentOrNull == "session.commentary.append" && it["delegation_id"]?.jsonPrimitive?.contentOrNull == "d2" }
+        }
+        // Not a new prompt, and the running turn wasn't stopped.
+        assertEquals(1, socket.submits.value.size)
+        assertTrue(session.state.value.running)
+        voice.stopChat()
+    }
+
+    @Test
+    fun aCallLeftRunningIsWarnedAndHangsUpAtItsCapWithASummary() = runTest {
+        val (_, _, call, voice) = callWith(dev.hermeskotlin.core.settings.LiveCalls3Settings(capMinutes = 10, usdPerMinute = 0.10))
+        val off = voice.chat.first { it.phase == VoicePhase.Off }
+        assertTrue(call.said("session.commentary.append").any { "ends in one minute" in it }, call.said("session.commentary.append").toString())
+        val summary = off.calls3.summary!!
+        assertEquals(dev.hermeskotlin.core.voice.LiveCallEndReason.Cap, summary.reason)
+        assertTrue(summary.durationMs in 600_000L..601_000L, "${summary.durationMs}")
+        assertEquals(1.0, summary.costUsd, 0.01)
+        assertTrue(call.closed)
+        // Dismissing the panel's message lets the summary go too.
+        voice.dismissChatError()
+        assertNull(voice.chat.value.calls3.summary)
     }
 }

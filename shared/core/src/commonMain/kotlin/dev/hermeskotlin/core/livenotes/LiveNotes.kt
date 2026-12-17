@@ -19,6 +19,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -125,6 +128,8 @@ data class LiveNotesState(
     val cardSeconds: Int = LIVE_NOTES_CARD_SECONDS,
     /** Bumped when the page is asked to show (the notification was tapped). */
     val showRequests: Int = 0,
+    /** A voice chat or live call has the microphone: listening is paused until it ends ([LiveNotesMic]). */
+    val pausedForCall: Boolean = false,
 ) {
     val busy: Boolean get() = listening || finishing
 
@@ -147,8 +152,8 @@ data class LiveNotesTiming(
 const val LIVE_NOTES_CARD_SECONDS = 15
 
 /** The app's Live notes: [scope] is the app's, [recorder] a microphone of its own, [keepAlive] the platform's. */
-fun liveNotes(scope: CoroutineScope, recorder: VoiceRecorder, keepAlive: () -> LiveNotesKeepAlive?): LiveNotes =
-    LiveNotes(scope, recorder, keepAlive, clock = { Clock.System.now().toEpochMilliseconds() })
+fun liveNotes(scope: CoroutineScope, recorder: VoiceRecorder, store: LiveNotesStore? = null, keepAlive: () -> LiveNotesKeepAlive?): LiveNotes =
+    LiveNotes(scope, recorder, keepAlive, clock = { Clock.System.now().toEpochMilliseconds() }, store = store)
 val LIVE_NOTES_CARD_CHOICES = listOf(10, 15, 30, 60)
 
 /**
@@ -161,12 +166,27 @@ class LiveNotes(
     private val keepAlive: () -> LiveNotesKeepAlive? = { null },
     private val clock: () -> Long,
     private val timing: LiveNotesTiming = LiveNotesTiming(),
+    /** Where the notes are kept on the device until cleared (LiveNotesKeep.kt); null keeps them in memory only. */
+    private val store: LiveNotesStore? = null,
 ) {
     private val _state = MutableStateFlow(LiveNotesState())
     val state: StateFlow<LiveNotesState> = _state.asStateFlow()
 
     private var session: Job? = null
     @Volatile private var stopRequested: CompletableDeferred<Unit>? = null
+
+    init {
+        // Notes kept from before a restart come back, then each change is written a moment after it settles.
+        if (store != null) scope.launch {
+            store.load()?.let { kept ->
+                _state.update { if (it.doc.empty && !it.busy) it.copy(doc = kept.doc(), listenedMs = kept.listenedMs, begunAt = kept.begunAt) else it }
+            }
+            _state.map { LiveNotesKept.of(it) }.distinctUntilChanged().collectLatest { kept ->
+                delay(SAVE_AFTER_MS)
+                if (kept.sentences.isEmpty() && kept.cards.isEmpty() && kept.outline.isBlank()) store.delete() else store.save(kept)
+            }
+        }
+    }
 
     /**
      * Starts listening, with the cards made every [cardSeconds] by [backend]; the notes so far go on. False when it's
@@ -211,6 +231,8 @@ class LiveNotes(
     fun clear() {
         if (_state.value.busy) return
         _state.update { LiveNotesState(doc = LiveNotesDoc(context = it.doc.context), cardSeconds = it.cardSeconds, showRequests = it.showRequests) }
+        // Cleared means gone from the device too, at once.
+        store?.let { kept -> scope.launch { kept.delete() } }
     }
 
     /** What the session is (course, topic, level, language), for the cards and the outline from now on. */
@@ -269,21 +291,48 @@ class LiveNotes(
         makeOutline(backend)
     }
 
-    private suspend fun listen(heard: Channel<Recording>, stop: CompletableDeferred<Unit>) {
+    private suspend fun listen(heard: Channel<Recording>, stop: CompletableDeferred<Unit>) = coroutineScope {
         val stretch = VoiceActivity(silenceMs = timing.pauseMs, idleMs = 0, maxMs = timing.maxStretchMs)
-        while (!stop.isCompleted) {
-            val recording = try {
-                recorder.record(stretch, onLevel = { level -> _state.update { if (it.listening) it.copy(level = level) else it } })
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                _state.update { it.copy(problem = LiveNotesProblem.Microphone) }
-                return
+        // A voice chat taking the microphone ends the stretch being recorded: what was heard so far is kept (FU-1).
+        val handOver = launch { LiveNotesMic.taken.collect { if (it) recorder.finish() } }
+        try {
+            while (!stop.isCompleted) {
+                if (LiveNotesMic.taken.value) {
+                    pauseForChat(stop)
+                    continue
+                }
+                LiveNotesMic.recording(true)
+                val recording = try {
+                    recorder.record(stretch, onLevel = { level -> _state.update { if (it.listening) it.copy(level = level) else it } })
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    _state.update { it.copy(problem = LiveNotesProblem.Microphone) }
+                    return@coroutineScope
+                } finally {
+                    LiveNotesMic.recording(false)
+                }
+                if (recording.heardSpeech && recording.bytes.size > MIN_STRETCH_BYTES) {
+                    _state.update { it.copy(pending = it.pending + 1) }
+                    heard.send(recording)
+                }
             }
-            if (recording.heardSpeech && recording.bytes.size > MIN_STRETCH_BYTES) {
-                _state.update { it.copy(pending = it.pending + 1) }
-                heard.send(recording)
-            }
+        } finally {
+            handOver.cancel()
+            LiveNotesMic.recording(false)
+            _state.update { it.copy(pausedForCall = false) }
+        }
+    }
+
+    /** Waits, paused, while a voice chat has the microphone; the transcript then marks the gap with its length. */
+    private suspend fun pauseForChat(stop: CompletableDeferred<Unit>) {
+        val from = clock()
+        _state.update { it.copy(pausedForCall = true, level = 0f) }
+        while (LiveNotesMic.taken.value && !stop.isCompleted) delay(MIC_CHECK_MS)
+        val gap = clock() - from
+        _state.update {
+            val doc = if (it.doc.sentences.isEmpty()) it.doc else it.doc.copy(sentences = it.doc.sentences + liveNotesGapMarker(gap))
+            it.copy(pausedForCall = false, doc = doc)
         }
     }
 
@@ -340,6 +389,10 @@ class LiveNotes(
     private companion object {
         /** Under half a second of 16 kHz audio holds no words worth writing down. */
         const val MIN_STRETCH_BYTES = 16_000
+        /** How often a pause for a voice chat looks whether the microphone is free again. */
+        const val MIC_CHECK_MS = 250L
+        /** How long the notes settle before they're written to the device. */
+        const val SAVE_AFTER_MS = 1_000L
         const val CARD_TOKENS = 600
         const val OUTLINE_TOKENS = 900
         const val MODEL_WAIT_MS = 90_000L

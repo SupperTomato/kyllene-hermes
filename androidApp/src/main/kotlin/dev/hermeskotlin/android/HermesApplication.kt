@@ -103,6 +103,8 @@ class HermesApplication : Application() {
         HomeWidgets(this, koin.get(), koin.get()).start()
         // The wake phrase: off unless turned on in Settings › Voice.
         PhoneWake(this, koin.get(), koin.get(), koin.get(), koin.get()).start()
+        // Live calls: music in the gaps, the screen off at the ear, pausing for phone calls.
+        dev.hermeskotlin.android.voice.LiveCalls3Android.install(this)
         // Read background results aloud: off unless turned on in Settings › Voice.
         startLaterRepliesAloud(koin, koin.get())
         // The ways in for automations (headset button, selection menu, ask bar, Tasker): off unless turned on in Settings › Phone.

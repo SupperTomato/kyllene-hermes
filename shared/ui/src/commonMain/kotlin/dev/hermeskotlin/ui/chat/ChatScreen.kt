@@ -1765,6 +1765,8 @@ internal fun ChatView(
                 onRepeat = actions::repeatVoice,
                 onCamera = voiceCamera,
                 photos = voicePhotos,
+                visuals = dev.hermeskotlin.ui.voice.rememberLiveCallVisuals(state.messages, voiceChat.calls3.startedAt),
+                onWake = dev.hermeskotlin.ui.voice.LiveCallWakes::tap,
             )
         }
         // Files dragged over the chat: it says where they go before they're let go, as a desktop app does.
@@ -1887,6 +1889,8 @@ private fun ColumnScope.Dock(
     }
     attachmentError?.let { Banner(it, actionLabel = null, onAction = actions::dismissAttachmentError) }
     voiceChat.error?.let { Banner(briefError(it), actionLabel = null, onAction = actions::dismissVoiceChatError) }
+    // After a live call: its length, about what it cost and why it ended (LiveCallViews.kt).
+    voiceChat.calls3.summary?.takeIf { voiceChat.phase == VoicePhase.Off }?.let { dev.hermeskotlin.ui.voice.LiveCallSummaryCard(it, actions::dismissVoiceChatError) }
     dictation.error?.let { Banner(briefError(it), actionLabel = null, onAction = actions::dismissDictationError) }
     readAloud.error?.let { Banner(briefError(it), actionLabel = null, onAction = actions::dismissReadAloudError) }
     // A reply read aloud with the volume all but off says so; the voice chat's panel says it itself.
@@ -2841,6 +2845,8 @@ private fun Messages(
                 CompositionLocalProvider(LocalMessageKey provides message.key) {
                     // The line marking where the new messages start sits on top of the first of them.
                     if (divided) UnreadDivider(Modifier.padding(bottom = 20.dp))
+                    // A voice call's turns are framed by a thin line before and after (LiveCallViews.kt).
+                    dev.hermeskotlin.ui.voice.LiveCallMarker(messages, index, above = true)
                     // Drawn just outside the message, so marking it doesn't move a line of it.
                     val foundColor = Theme[colors][accent]
                     val foundOutline = if (message.key == found) {
@@ -2875,7 +2881,8 @@ private fun Messages(
                         },
                     ) {
                     when (message) {
-                        is ChatMessage.User -> UserBubble(
+                        // A live call kept in the chat folds to one row that opens on its words (LiveCallViews.kt).
+                        is ChatMessage.User -> if (dev.hermeskotlin.core.voice.isLiveCallRecord(message.text)) dev.hermeskotlin.ui.voice.LiveCallRecordRow(message.text) else UserBubble(
                             message,
                             actions,
                             connected,
@@ -2942,6 +2949,7 @@ private fun Messages(
                             Box(Modifier.padding(top = 12.dp)) { GatewayAgentScreenCard(card) }
                         }
                     }
+                    dev.hermeskotlin.ui.voice.LiveCallMarker(messages, index, above = false)
                 }
                 }
             }

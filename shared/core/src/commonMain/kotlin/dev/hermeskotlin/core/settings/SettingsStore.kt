@@ -570,6 +570,8 @@ data class AppSettings(
     /** Beside a long chat, where there's room by the reading column, a rail with a tick per prompt to jump to. */
     @DeviceLocal
     val promptNavigatorRail: Boolean = true,
+    /** Live calls, round 3: call cap and cost, follow-ups, tasks, standby, captions, music, phone calls (LiveCalls3Settings.kt). */
+    val liveCalls3: LiveCalls3Settings = LiveCalls3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

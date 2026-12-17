@@ -157,6 +157,10 @@ internal fun VoiceScreen(
     onCamera: (() -> Unit)? = null,
     /** Photos waiting for the next thing said. */
     photos: Int = 0,
+    /** What the call's replies held that's better seen than heard (LiveCallViews.kt); null for none. */
+    visuals: LiveCallVisuals? = null,
+    /** A tap brings a call on standby back (VoiceController.wakeLive). */
+    onWake: () -> Unit = {},
 ) {
     PlatformBackHandler(enabled = active, onBack = onMinimize)
     // This phone's cutting in and noise line, tuned while the chat runs (ListeningTuning).
@@ -234,6 +238,8 @@ internal fun VoiceScreen(
                         WorkingChip(state.working.orEmpty())
                     }
                 }
+                // Standby, a phone call's pause, the call's tasks and what's better seen than heard (round 3).
+                LiveCallScreenExtras(state, visuals.takeIf { captions }, onWake)
                 Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
                     // Mute on the left in a call and a chained chat alike, or push to talk's button; an empty slot keeps End in the middle.
                     val talk = talkButton(state)
@@ -280,7 +286,10 @@ private fun Transcript(state: VoiceChatState, lastReply: String?, captions: Bool
         if (lastReply != null && (said == null || mine)) {
             Line(bot, lastReply, Modifier.alpha(0.55f), big = false, you = false, lines = if (said == null) 8 else 4)
         }
-        if (said != null) Line(if (mine) stringResource(Res.string.voice_you) else bot, said, Modifier, big = mine, you = mine, lines = 8)
+        // A live call's voice shows as it's heard, what a barge-in cut off dimmed (TimedCaptionLine).
+        val timed = state.calls3.voiceCaption.takeIf { !mine && state.live }
+        if (said != null && timed != null && timed.text.isNotBlank()) TimedCaptionLine(bot, timed, big = false)
+        else if (said != null) Line(if (mine) stringResource(Res.string.voice_you) else bot, said, Modifier, big = mine, you = mine, lines = 8)
     }
 }
 
