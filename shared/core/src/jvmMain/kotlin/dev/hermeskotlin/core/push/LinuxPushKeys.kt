@@ -17,19 +17,44 @@ fun linuxPushKeys(store: KeyValueStore): PushKeys? = if (store is LinuxKeyValueS
 internal class LinuxPushKeys(private val store: KeyValueStore) : PushKeys, PushInbox {
     @Serializable
     private data class Device(val id: String, val encPrivate: String, val sigPrivate: String,
-        val encPublic: String, val sigPublic: String, val pushTopic: String, val replyTopic: String)
+        val encPublic: String, val sigPublic: String, val pushTopic: String, val replyTopic: String,
+        /** The ntfy server its topics are on; null (stored before a server could be picked) is ntfy.sh. */
+        val server: String? = null) {
+        val ntfy: String get() = server ?: NtfyClient.DEFAULT_SERVER
+    }
 
     @Serializable
     private data class State(val version: Int, val device: Device?, val gatewayUrl: String?,
-        val gateway: PushGateway?, val retired: Map<String, Set<String>>)
+        val gateway: PushGateway?, val retired: Map<String, Set<String>>,
+        /** The server the next identity is made on ([useServer]); null for ntfy.sh. */
+        val server: String? = null)
 
     override val deviceId: String get() = registration("").deviceId
 
     override fun registration(name: String): PushRegistration = locked {
         val state = read()
-        val device = state.device ?: create().also { save(state.copy(device = it)) }
-        PushRegistration(device.id, name, NtfyClient.DEFAULT_SERVER, device.pushTopic, device.replyTopic,
+        val device = state.device ?: create(state.server).also { save(state.copy(device = it)) }
+        PushRegistration(device.id, name, device.ntfy, device.pushTopic, device.replyTopic,
             device.encPublic, device.sigPublic)
+    }
+
+    override val server: String get() = locked { read().let { it.device?.ntfy ?: it.server ?: NtfyClient.DEFAULT_SERVER } }
+
+    override fun useServer(server: String): Boolean = locked {
+        val state = read()
+        val wanted = server.takeIf { it != NtfyClient.DEFAULT_SERVER }
+        val current = state.device?.ntfy ?: state.server ?: NtfyClient.DEFAULT_SERVER
+        if (current == server) {
+            if (state.server != wanted) save(state.copy(server = wanted))
+            return@locked false
+        }
+        val device = state.device
+        // The identity on the old server is given up: retired for the gateway holding it, or simply dropped.
+        val retired = if (device != null && state.gatewayUrl != null) {
+            state.retired + (state.gatewayUrl to (state.retired[state.gatewayUrl].orEmpty() + device.id))
+        } else state.retired
+        save(state.copy(device = null, gatewayUrl = null, gateway = null, retired = retired, server = wanted))
+        true
     }
 
     override fun pinned(gatewayUrl: String): PushGateway? = locked {
@@ -84,7 +109,7 @@ internal class LinuxPushKeys(private val store: KeyValueStore) : PushKeys, PushI
         val state = read()
         val device = state.device ?: return@locked null
         val gateway = state.gateway?.takeIf { state.gatewayUrl == gatewayUrl } ?: return@locked null
-        val subscription = PushSubscription(gatewayUrl, device.id, NtfyClient.DEFAULT_SERVER, device.pushTopic, gateway, null)
+        val subscription = PushSubscription(gatewayUrl, device.id, device.ntfy, device.pushTopic, gateway, null)
         subscription.copy(sinceSeconds = replay(subscription).since)
     }
 
@@ -142,7 +167,7 @@ internal class LinuxPushKeys(private val store: KeyValueStore) : PushKeys, PushI
     private fun matches(subscription: PushSubscription, state: State): Boolean =
         state.gatewayUrl == subscription.gatewayUrl && state.gateway == subscription.gateway &&
             state.device?.id == subscription.deviceId && state.device?.pushTopic == subscription.topic &&
-            subscription.server == NtfyClient.DEFAULT_SERVER
+            state.device?.ntfy == subscription.server
 
     private fun replay(subscription: PushSubscription): Replay {
         val text = runBlocking(Dispatchers.IO) { store.get(REPLAY_KEY) }
@@ -200,7 +225,7 @@ internal class LinuxPushKeys(private val store: KeyValueStore) : PushKeys, PushI
         checkedState = state
     }
 
-    private fun create(): Device {
+    private fun create(server: String?): Device {
         val enc = PushCrypto.generateKeyPair()
         val sig = PushCrypto.generateKeyPair()
         fun encode(key: java.security.PrivateKey): String {
@@ -208,7 +233,8 @@ internal class LinuxPushKeys(private val store: KeyValueStore) : PushKeys, PushI
             return try { PushCrypto.b64(bytes) } finally { bytes.fill(0) }
         }
         return Device(UUID.randomUUID().toString(), encode(enc.private), encode(sig.private),
-            PushCrypto.encodePublic(enc.public), PushCrypto.encodePublic(sig.public), PushCrypto.newTopic(), PushCrypto.newTopic())
+            PushCrypto.encodePublic(enc.public), PushCrypto.encodePublic(sig.public), PushCrypto.newTopic(), PushCrypto.newTopic(),
+            server)
     }
 
     private fun checkPair(encodedPrivate: String, encodedPublic: String) {

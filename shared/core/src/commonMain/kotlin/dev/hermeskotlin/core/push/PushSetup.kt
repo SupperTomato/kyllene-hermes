@@ -5,6 +5,7 @@ import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.core.gateway.GatewayRepository
 import dev.hermeskotlin.core.push.PushStatus.State
 import dev.hermeskotlin.core.settings.SettingsStore
+import dev.hermeskotlin.core.settings.pushServerOrDefault
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,6 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
@@ -51,9 +53,12 @@ class PushSetup(
     fun start() {
         if (!available) return
         scope.launch {
-            combine(connection.state, settings.settings) { state, prefs -> (state is ConnectionState.Connected) to (prefs?.pushAnywhere == true) }
+            // The ntfy server is in the key too: picking another one registers again, there.
+            combine(connection.state, settings.settings, keys.registrationChanges.onStart { emit(0) }) { state, prefs, changed ->
+                Triple(state is ConnectionState.Connected, prefs?.pushAnywhere == true, prefs?.pushServerOrDefault() to changed)
+            }
                 .distinctUntilChanged()
-                .collectLatest { (connected, on) ->
+                .collectLatest { (connected, on, _) ->
                     if (connected) runCatching { cleanUp() }
                     when {
                         !on -> _status.value = PushStatus(State.Off)
@@ -131,6 +136,8 @@ class PushSetup(
                 keys.retire(previous)
                 api.registrationChanged()
             }
+            // The ntfy server picked in Settings: an identity on another server is given up for one there.
+            if (keys.useServer(settings.settings.value?.pushServerOrDefault() ?: NtfyClient.DEFAULT_SERVER)) api.registrationChanged()
             val ready = plugin(install, update) ?: return@withLock
             val info = ready.info
             // Refused keys would leave a registration the phone can't retire: check them first.
@@ -139,7 +146,8 @@ class PushSetup(
                 _status.value = PushStatus(State.Failed, "The gateway's plugin sent unusable keys.")
                 return@withLock
             }
-            val reply = api.register(keys.registration(deviceName()))
+            val registration = keys.registration(deviceName())
+            val reply = api.register(registration)
             val gateway = reply.gateway
             if (!reply.ok || gateway == null) {
                 _status.value = PushStatus(State.Failed, reply.error ?: "The gateway refused.")
@@ -158,8 +166,12 @@ class PushSetup(
                 return@withLock
             }
             if (previous != gateway) api.registrationChanged()
+            // A UnifiedPush endpoint the plugin doesn't say it takes: Herald's own stream keeps listening.
+            val endpointTaken = registration.pushEndpoint != null && reply.pushEndpoint
+            keys.endpointAccepted(endpointTaken)
             _status.value = PushStatus(State.On, listOfNotNull(ready.detail,
                 if (reply.watching) null else "Restart the gateway's dashboard to start sending.",
+                if (registration.pushEndpoint != null && !endpointTaken) UNIFIED_PUSH_UNSUPPORTED else null,
             ).joinToString("\n").ifEmpty { null }, ready.update)
         } catch (e: CancellationException) {
             throw e
@@ -190,6 +202,9 @@ class PushSetup(
         }
 
     private companion object {
+        const val UNIFIED_PUSH_UNSUPPORTED =
+            "The gateway's herald-push plugin can't send through a UnifiedPush distributor yet, so Kyllene keeps its own connection."
+
         /** How long leaving a gateway may wait on telling it; the retirement itself is already saved. */
         const val FORGET_BUDGET_MS = 4_000L
     }

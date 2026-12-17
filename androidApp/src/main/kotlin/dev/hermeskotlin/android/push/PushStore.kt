@@ -36,6 +36,13 @@ class PushStore(context: Context) : PushKeys {
 
     private val prefs = context.getSharedPreferences("herald_push", Context.MODE_PRIVATE)
 
+    /** A UnifiedPush distributor's endpoint, when one holds the push connection instead of Herald's own stream. */
+    val up = UnifiedPushStore(context)
+
+    override val registrationChanges get() = up.changes
+
+    override fun endpointAccepted(accepted: Boolean) = up.setAccepted(accepted)
+
     /** Ticks whenever the identity or the pinned gateways change, so the listener can start or restart. */
     val changes = MutableStateFlow(0)
 
@@ -50,6 +57,7 @@ class PushStore(context: Context) : PushKeys {
             replyTopic = d.replyTopic,
             encPub = PushCrypto.encodePublic(d.enc.public),
             sigPub = PushCrypto.encodePublic(d.sig.public),
+            pushEndpoint = up.endpoint.value?.takeIf { up.distributor != null },
         )
     }
 
@@ -104,6 +112,19 @@ class PushStore(context: Context) : PushKeys {
         }
         if (oldGateway != null) changes.update { it + 1 }
         return fresh
+    }
+
+    override val server: String get() = prefs.getString(KEY_SERVER, null) ?: NtfyClient.DEFAULT_SERVER
+
+    @Synchronized
+    override fun useServer(server: String): Boolean {
+        if (this.server == server) return false
+        // The identity on the old server is given up (retired for the gateway holding it); the next is made on [server].
+        val pinned = pinnedGatewayUrl()
+        if (pinned != null) retire(pinned) else reset()
+        prefs.edit { putString(KEY_SERVER, server) }
+        changes.update { it + 1 }
+        return true
     }
 
     /** Forgets this identity: new keys and topics next time. Identities still to unregister are kept. */

@@ -56,6 +56,7 @@ val notifyModule = module {
     single { RoomNotifier(get(), get(), get(), get(), get(), get()) }
     single { PushStore(androidContext()) } bind PushKeys::class
     single { InboxApi(get(), get()) }
+    single { get<PushStore>().up }
     single { PushListener(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
     single { PushSetup(get(), get(), get(), get(), get(), get(), deviceName = { Build.MODEL ?: "Android phone" }) }
     single { PhoneConfirmations(androidContext(), get()) }

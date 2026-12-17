@@ -29,6 +29,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -62,10 +63,51 @@ class PushListener(
     fun start() {
         scope.launch {
             withContext(Dispatchers.IO) { guard.remember(store.seen) }
-            // Battery Saver pauses the stream, not the registration; the topic's backlog is read when it ends.
-            combine(settings.settings, store.changes, saver.paused) { prefs, _, paused -> prefs?.pushAnywhere == true && !paused && store.gateway() != null }
+            // Battery Saver pauses the stream, not the registration; the topic's backlog is read when it ends. A
+            // UnifiedPush distributor the gateway posts to holds the connection instead: no stream of Herald's own.
+            combine(settings.settings, store.changes, saver.paused, store.up.changes) { prefs, _, paused, _ ->
+                prefs?.pushAnywhere == true && !paused && store.gateway() != null && !distributed(prefs)
+            }
                 .distinctUntilChanged()
                 .collectLatest { listen -> if (listen) listen() }
+        }
+        scope.launch {
+            // The distributor picked in Settings, while Notifications anywhere is on: registered with, or left.
+            settings.settings.map { prefs -> prefs?.takeIf { it.pushAnywhere }?.pushDistributor?.takeIf { it.isNotBlank() } }
+                .distinctUntilChanged()
+                .collect { distributor ->
+                    withContext(Dispatchers.IO) {
+                        when {
+                            distributor == null -> if (store.up.distributor != null) store.up.unregister()
+                            distributor != store.up.distributor || store.up.endpoint.value == null -> store.up.register(distributor)
+                        }
+                    }
+                }
+        }
+    }
+
+    /** A distributor holds the push connection: picked, registered with, and taken by the gateway's plugin. */
+    private fun distributed(prefs: dev.hermeskotlin.core.settings.AppSettings): Boolean =
+        prefs.pushDistributor.isNotBlank() && store.up.distributor == prefs.pushDistributor && store.up.accepted
+
+    /**
+     * An envelope a UnifiedPush distributor handed over ([UnifiedPushReceiver]): opened and checked exactly as one
+     * read from the ntfy stream. [done] runs once it's handled, so the receiver can let Android go.
+     */
+    fun receiveDistributed(body: ByteArray, done: () -> Unit) {
+        scope.launch {
+            try {
+                guard.remember(withContext(Dispatchers.IO) { store.seen })
+                val device = withContext(Dispatchers.IO) { store.device() }
+                val text = body.decodeToString().takeIf { it.length <= NtfyClient.MAX_BODY } ?: return@launch
+                receive(device, NtfyEvent(event = "message", topic = device.pushTopic, message = text))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "distributed push dropped: ${e::class.simpleName}")
+            } finally {
+                done()
+            }
         }
     }
 
