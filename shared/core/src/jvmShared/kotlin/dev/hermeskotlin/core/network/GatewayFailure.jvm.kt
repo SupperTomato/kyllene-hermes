@@ -19,6 +19,8 @@ import javax.net.ssl.SSLPeerUnverifiedException
 // OkHttp, so the same types come up on both.
 internal actual fun platformFailure(error: Throwable): GatewayFailure? {
     val chain = generateSequence(error) { it.cause?.takeIf { cause -> cause !== it } }.take(MAX_CAUSES).toList()
+    // A pinned certificate that changed is its own case: the user must look at it (reach/ReachTrust.kt).
+    if (chain.any { it is dev.hermeskotlin.core.reach.ReachCertificateChangedException }) return GatewayFailure.CertificateChanged
     // Any TLS failure means something answered, whatever else the chain holds.
     if (chain.any { it is SSLException }) return Tls(tlsKind(chain))
     return when {

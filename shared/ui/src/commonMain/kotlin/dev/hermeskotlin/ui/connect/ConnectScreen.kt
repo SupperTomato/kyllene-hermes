@@ -253,6 +253,8 @@ internal fun ConnectView(
             Surface(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     ConnectionChecklist(results = result.serverOnlyResults(), running = false)
+                    // Android 17's local network, or a certificate to look at and trust (reach/ReachHooks.kt).
+                    dev.hermeskotlin.ui.reach.ReachProbeHelp(result, onRetest = test)
                     if (result is ProbeResult.Unreachable) {
                         Hint(stringResource(Res.string.connect_start_dashboard))
                         CodeLine("hermes dashboard --host 0.0.0.0 --port 9119 --no-open")

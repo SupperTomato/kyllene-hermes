@@ -91,6 +91,18 @@ sealed interface GatewayFailure {
     /** The socket closed with [code] (null: dropped without a close frame), for a reason none of the above covers. */
     data class Closed(val code: Short?) : GatewayFailure
 
+    /**
+     * Android 17 holds back the local network (a LAN or Tailscale address) until the user allows it; nothing was
+     * sent (dev.hermeskotlin.core.reach.LocalNetworkAccess).
+     */
+    data object LocalNetworkBlocked : GatewayFailure
+
+    /**
+     * The gateway's certificate isn't the one pinned for it: it was replaced, or someone is in between. Never taken
+     * silently; the user looks at the new one and decides (dev.hermeskotlin.core.reach.ReachTlsPolicies).
+     */
+    data object CertificateChanged : GatewayFailure
+
     /** None of these: the error's own message is all there is. */
     data object Other : GatewayFailure
 }

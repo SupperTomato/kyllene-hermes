@@ -34,8 +34,14 @@ expect fun lanGatewayLinks(): List<HomeSubnet.Link>
 class LanGatewaySearch(
     private val client: HttpClient,
     private val links: () -> List<HomeSubnet.Link> = ::lanGatewayLinks,
+    /** Android 17's local-network permission: every address searched is local, so nothing is asked without it. */
+    private val localNetwork: dev.hermeskotlin.core.reach.LocalNetworkAccess = dev.hermeskotlin.core.reach.LocalNetworkAccess.Open,
 ) {
+    /** Whether a search would be held back by Android 17 until the user allows the local network. */
+    val blocked: Boolean get() = localNetwork.enforced && !localNetwork.granted()
+
     suspend fun search(port: Int = DEFAULT_PORT, timeoutMillis: Long = SEARCH_MILLIS, parallel: Int = PARALLEL): List<LanGateway> {
+        if (blocked) return emptyList()
         val found = mutableListOf<LanGateway>()
         val lock = Mutex()
         val gate = Semaphore(parallel)

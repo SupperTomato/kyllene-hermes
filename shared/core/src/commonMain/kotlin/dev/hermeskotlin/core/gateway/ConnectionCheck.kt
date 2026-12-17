@@ -80,6 +80,14 @@ data class CheckNote(val kind: Kind, val args: List<String> = emptyList()) {
         FixHttps,
         FixLocalNetwork,
         FixReachable,
+
+        // Reaching the gateway (reach/): Android 17's local-network permission, the round trip, certificates.
+        LocalNetworkBlocked,
+        FixAllowLocalNetwork,
+        LiveReadyRoundTrip,
+        CertUntrusted,
+        CertChanged,
+        FixReviewCertificate,
     }
 }
 
@@ -155,15 +163,21 @@ class ConnectionCheck(
         return try {
             transport = openSocket(url, ticket)
             val client = JsonRpcClient(transport)
+            var roundTrip: Long? = null
             coroutineScope {
                 val pump = async { client.run() }
                 try {
                     withTimeout(readyTimeoutMs) { client.ready.await() }
+                    // How long the gateway takes to answer, said with the pass (reach/RoundTrip.kt).
+                    roundTrip = dev.hermeskotlin.core.reach.reachTimePing(client)
                 } finally {
                     pump.cancel()
                 }
             }
-            StageResult.Passed(note(CheckNote.Kind.LiveReady))
+            StageResult.Passed(
+                roundTrip?.let { note(CheckNote.Kind.LiveReadyRoundTrip, dev.hermeskotlin.core.reach.reachRoundTripLabel(it)) }
+                    ?: note(CheckNote.Kind.LiveReady),
+            )
         } catch (e: TimeoutCancellationException) {
             StageResult.Failed(note(CheckNote.Kind.NeverReady), note(CheckNote.Kind.FixAgentRunning))
         } catch (e: CancellationException) {
@@ -217,6 +231,11 @@ fun ProbeResult.toStageResult(): StageResult = when (this) {
         StageResult.Failed(note(CheckNote.Kind.AccessBlocked, httpStatus.toString()), note(CheckNote.Kind.FixAddAccessToken))
     }
     is ProbeResult.Unreachable -> StageResult.Failed(note(CheckNote.Kind.Unreachable, url.toString(), reason), reachFix(url))
+    is ProbeResult.LocalNetworkBlocked -> StageResult.Failed(note(CheckNote.Kind.LocalNetworkBlocked, url.toString()), note(CheckNote.Kind.FixAllowLocalNetwork))
+    is ProbeResult.Untrusted -> StageResult.Failed(
+        note(if (changed) CheckNote.Kind.CertChanged else CheckNote.Kind.CertUntrusted, url.toString(), reason),
+        note(CheckNote.Kind.FixReviewCertificate),
+    )
 }
 
 /**

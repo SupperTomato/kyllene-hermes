@@ -3,6 +3,7 @@ package dev.hermeskotlin.core.gateway
 import dev.hermeskotlin.core.network.GatewayFailure
 import dev.hermeskotlin.core.network.gatewayFailure
 import dev.hermeskotlin.core.network.redactedError
+import dev.hermeskotlin.core.reach.blocks
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.plugins.HttpRequestTimeoutException
@@ -47,12 +48,27 @@ sealed interface ProbeResult {
      * Attaching the certificate gets past it.
      */
     data class ClientCertRequired(val url: GatewayUrl, val reason: String) : ProbeResult
+
+    /** Android 17 holds the local network back until the user allows it: nothing was sent (reach/LocalNetworkAccess.kt). */
+    data class LocalNetworkBlocked(val url: GatewayUrl) : ProbeResult
+
+    /**
+     * The server's certificate isn't one this device trusts (self-signed, a home CA), or [changed]: it isn't the one
+     * pinned for this gateway. Something answered; the user decides whether to trust it (reach/CertificateTrust.kt).
+     */
+    data class Untrusted(val url: GatewayUrl, val changed: Boolean, val reason: String) : ProbeResult
 }
 
 /** Public liveness probe used by "Test connection" before any sign-in. */
-class GatewayProbe(private val client: HttpClient) {
+class GatewayProbe(
+    private val client: HttpClient,
+    private val localNetwork: dev.hermeskotlin.core.reach.LocalNetworkAccess = dev.hermeskotlin.core.reach.LocalNetworkAccess.Open,
+) {
 
-    suspend fun probe(url: GatewayUrl): ProbeResult = try {
+    suspend fun probe(url: GatewayUrl): ProbeResult =
+        if (localNetwork.blocks(url.host)) ProbeResult.LocalNetworkBlocked(url) else probeNow(url)
+
+    private suspend fun probeNow(url: GatewayUrl): ProbeResult = try {
         val response = client.get(url.resolve("api/status")) {
             accept(ContentType.Application.Json)
             timeout { requestTimeoutMillis = PROBE_TIMEOUT_MS }
@@ -82,8 +98,11 @@ class GatewayProbe(private val client: HttpClient) {
         ProbeResult.Unreachable(url, "Timed out. Check the address, VPN or Tailscale connection.")
     } catch (e: Exception) {
         // Told apart as the live connection tells them apart (gatewayFailure).
-        if (gatewayFailure(e) == GatewayFailure.Tls(GatewayFailure.Tls.Kind.ClientCertRequired)) {
+        val failure = gatewayFailure(e)
+        if (failure == GatewayFailure.Tls(GatewayFailure.Tls.Kind.ClientCertRequired)) {
             ProbeResult.ClientCertRequired(url, redactedError(e.message ?: e::class.simpleName ?: "TLS handshake failed"))
+        } else if (failure == GatewayFailure.Tls(GatewayFailure.Tls.Kind.Untrusted) || failure == GatewayFailure.CertificateChanged) {
+            ProbeResult.Untrusted(url, changed = failure == GatewayFailure.CertificateChanged, redactedError(e.message ?: "TLS handshake failed"))
         } else {
             ProbeResult.Unreachable(url, redactedError(e.message ?: e::class.simpleName ?: "Connection failed"))
         }

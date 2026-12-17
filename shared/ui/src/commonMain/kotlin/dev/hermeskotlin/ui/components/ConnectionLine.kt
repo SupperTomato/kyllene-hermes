@@ -41,7 +41,8 @@ fun ConnectionLine(state: ConnectionState, gateway: GatewayUrl? = null, detailed
             ConnectionState.Idle -> StatusDot(Status.Neutral, stringResource(Res.string.app_not_connected))
             is ConnectionState.Connecting ->
                 StatusDot(Status.Warning, stringResource(if (state.attempt > 1) Res.string.app_reconnecting else Res.string.voice_connecting))
-            is ConnectionState.Connected -> StatusDot(Status.Ok, stringResource(Res.string.app_connected))
+            // The route and the round trip with it (reach/ReachHooks.kt).
+            is ConnectionState.Connected -> StatusDot(Status.Ok, dev.hermeskotlin.ui.reach.reachConnectedLabel(state))
             is ConnectionState.Reconnecting -> {
                 val seconds by produceState(secondsUntil(state.retryAtMillis), state.retryAtMillis) {
                     while (true) {
@@ -60,6 +61,7 @@ fun ConnectionLine(state: ConnectionState, gateway: GatewayUrl? = null, detailed
             gateway?.let { fixHint(failure, it) }?.let { hint ->
                 Text(checkNoteText(hint), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
             }
+            dev.hermeskotlin.ui.reach.ReachHelpCard(state)
         }
     }
 }

@@ -1,5 +1,6 @@
 package dev.hermeskotlin.core.gateway
 
+import dev.hermeskotlin.core.reach.reachExtras
 import dev.hermeskotlin.core.storage.KeyValueStore
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp
@@ -21,7 +22,9 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 internal actual fun mtlsEngine(certs: ClientCertAliases, gateways: GatewayRepository, store: KeyValueStore): HttpClientEngine =
-    linuxClientCertificates(store)?.let { desktopMtlsEngine(certs, gateways, it, desktopTrustManager()) } ?: OkHttp.create()
+    // Per gateway, a pinned certificate, a proxy (reach/ReachTrust.kt); the platform's trust otherwise.
+    linuxClientCertificates(store)?.let { desktopMtlsEngine(certs, gateways, it, dev.hermeskotlin.core.reach.ReachTrustManager(desktopTrustManager())) }
+        ?: dev.hermeskotlin.core.reach.reachDesktopEngine(desktopTrustManager())
 
 internal fun desktopMtlsEngine(
     certs: ClientCertAliases,
@@ -50,6 +53,7 @@ internal fun desktopMtlsEngine(
         selected.clear()
         pool.evictAll()
     }
+    dev.hermeskotlin.core.reach.ReachRuntime.onChanged { pool.evictAll() }
     val sockets = ClientSocketFactory(ordinary) { host, port ->
         val alias = clientCertAliasFor(host, certs, gateways.list.value.gateways) ?: return@ClientSocketFactory ordinary
         val key = alias to accessHostKey(host)
@@ -72,6 +76,7 @@ internal fun desktopMtlsEngine(
             protocols(listOf(Protocol.HTTP_1_1))
             followRedirects(false)
             followSslRedirects(false)
+            reachExtras()
         }
     }
 }

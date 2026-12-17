@@ -651,6 +651,12 @@ data class AppSettings(
     /** The terminal may open a shell on the gateway computer from this device (Gateway admin › Terminal). Off by default. */
     @DeviceLocal
     val terminalHostShell: Boolean = false,
+    /**
+     * Android: when a gateway on the tailnet stops answering and the Tailscale VPN is down, ask Tailscale to connect and
+     * retry until the gateway answers (reach/ReachWatcher.kt). Off by default.
+     */
+    @PhoneOnly
+    val tailscaleAutoConnect: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

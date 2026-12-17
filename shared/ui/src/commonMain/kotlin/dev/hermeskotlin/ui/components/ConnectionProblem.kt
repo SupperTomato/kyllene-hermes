@@ -43,6 +43,8 @@ internal fun failureWords(failure: GatewayFailure, host: String): Words? = when 
     // 1006 is what a socket that just dropped reports: no close frame came.
     is GatewayFailure.Closed -> failure.code?.takeIf { it != ABNORMAL_CLOSURE }?.let { words(Res.string.app_failure_closed, host, it.toInt()) }
         ?: words(Res.string.app_failure_dropped, host)
+    GatewayFailure.LocalNetworkBlocked -> words(Res.string.reach_failure_lnp, host)
+    GatewayFailure.CertificateChanged -> words(Res.string.reach_failure_cert_changed, host)
     GatewayFailure.Other -> null
 }
 
@@ -61,6 +63,8 @@ internal fun fixHint(failure: GatewayFailure, gateway: GatewayUrl): CheckNote? =
     GatewayFailure.Forbidden -> CheckNote(CheckNote.Kind.FixExactAddress)
     GatewayFailure.LoginRedirect -> CheckNote(CheckNote.Kind.FixAccessTokenOrProxy)
     GatewayFailure.TicketRejected -> CheckNote(CheckNote.Kind.FixSignInAgain)
+    GatewayFailure.LocalNetworkBlocked -> CheckNote(CheckNote.Kind.FixAllowLocalNetwork)
+    GatewayFailure.CertificateChanged, Tls(Tls.Kind.Untrusted) -> CheckNote(CheckNote.Kind.FixReviewCertificate)
     else -> null
 }
 

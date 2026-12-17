@@ -2,6 +2,7 @@ package dev.hermeskotlin.core.gateway
 
 import android.content.Context
 import android.security.KeyChain
+import dev.hermeskotlin.core.reach.reachExtras
 import dev.hermeskotlin.core.storage.KeyValueStore
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
@@ -129,7 +130,8 @@ internal actual fun mtlsEngine(certs: ClientCertAliases, gateways: GatewayReposi
             if (ctx == null) null else runCatching { KeyChain.getCertificateChain(ctx, alias) }.getOrNull()
         },
     )
-    val trustManager = defaultTrustManager()
+    // Per gateway, a pinned certificate or the user's own CAs as well (reach/ReachTrust.kt); the platform's otherwise.
+    val trustManager = dev.hermeskotlin.core.reach.ReachTrustManager(defaultTrustManager(), { dev.hermeskotlin.core.reach.reachAndroidUserCas() })
     val pool = ConnectionPool()
     val ssl = AtomicReference(tlsContext(keyManager, trustManager))
     // Changes come from the main thread, and closing a TLS socket there throws NetworkOnMainThreadException.
@@ -141,9 +143,15 @@ internal actual fun mtlsEngine(certs: ClientCertAliases, gateways: GatewayReposi
     }
     // Built here rather than in the engine's config, so code that has to speak OkHttp itself (the chat's media
     // player) can start from the same TLS and pool: see [gatewayOkHttp].
+    // A gateway's pin, CAs, proxy or headers changed: nothing made the old way is reused.
+    dev.hermeskotlin.core.reach.ReachRuntime.onChanged {
+        ssl.set(tlsContext(keyManager, trustManager))
+        evictor.execute { runCatching { pool.evictAll() } }
+    }
     val client = OkHttpClient.Builder()
         .connectionPool(pool)
         .sslSocketFactory(SniCapturingSocketFactory { ssl.get().socketFactory }, trustManager)
+        .reachExtras()
         .build()
     return OkHttp.create { preconfigured = client }
 }

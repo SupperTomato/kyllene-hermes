@@ -89,6 +89,8 @@ class GatewayConnection(
     /** Which of a gateway's addresses to open the socket at; [LocalNetwork.Never] always the public one. */
     private val endpoints: GatewayEndpoints = GatewayEndpoints(LocalNetwork.Never),
     private val localFallback: LocalAddressFallback = LocalAddressFallback(network, clock),
+    /** Android 17's local-network permission: a LAN or Tailscale address it holds back fails at once, with the reason. */
+    private val localNetwork: dev.hermeskotlin.core.reach.LocalNetworkAccess = dev.hermeskotlin.core.reach.LocalNetworkAccess.Open,
 ) {
     private val _state = MutableStateFlow<ConnectionState>(ConnectionState.Idle)
     val state: StateFlow<ConnectionState> = _state.asStateFlow()
@@ -206,6 +208,11 @@ class GatewayConnection(
         while (true) {
             attempt++
             _state.value = ConnectionState.Connecting(attempt)
+            // Android 17 would let the socket time out on the local network unasked: say so now (reach/LocalNetworkGate.kt).
+            at = dev.hermeskotlin.core.reach.reachLocalNetworkTarget(localNetwork, at, session) ?: run {
+                _state.value = ConnectionState.Failed("Local network access isn't allowed", GatewayFailure.LocalNetworkBlocked)
+                return
+            }
 
             val ticket = when (val result = auth.mintWsTicket(session)) {
                 is ApiResult.Success -> result.value
