@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Presentación del texto de las respuestas (funciones portadas, ronda 3). -->
+    <string name="markdown3_alert_note">Nota</string>
+    <string name="markdown3_alert_tip">Consejo</string>
+    <string name="markdown3_alert_important">Importante</string>
+    <string name="markdown3_alert_warning">Advertencia</string>
+    <string name="markdown3_alert_caution">Precaución</string>
+    <string name="markdown3_source">Fuente</string>
+    <string name="markdown3_sources">Fuentes</string>
+    <string name="markdown3_link_ask_title">¿Abrir esta dirección?</string>
+    <string name="markdown3_link_ask_detail">No es una página web, así que puede abrir otra app.</string>
+    <string name="markdown3_open">Abrir</string>
+    <string name="markdown3_cancel">Cancelar</string>
+    <string name="markdown3_ok">Aceptar</string>
+    <string name="markdown3_copy_address">Copiar dirección</string>
+    <string name="markdown3_copy_table">Copiar tabla</string>
+    <string name="markdown3_copy_table_tsv">Copiar como TSV</string>
+    <string name="markdown3_expanded">Desplegado</string>
+    <string name="markdown3_collapsed">Plegado</string>
+    <string name="markdown3_app_missing_title">%1$s no está instalado</string>
+    <string name="markdown3_app_missing_detail">Este enlace abre una nota en %1$s, que no está en este dispositivo.</string>
+    <string name="markdown3_confidence_high">Confianza alta</string>
+    <string name="markdown3_confidence_medium">Confianza media</string>
+    <string name="markdown3_confidence_low">Confianza baja</string>
+    <string name="markdown3_from_memory">De la memoria</string>
+    <string name="markdown3_format_bold">Negrita</string>
+    <string name="markdown3_format_italic">Cursiva</string>
+    <string name="markdown3_format_code">Código</string>
+    <string name="markdown3_format_list">Lista con viñetas</string>
+    <string name="markdown3_format_numbered">Lista numerada</string>
+    <string name="markdown3_format_checklist">Lista de tareas</string>
+    <string name="markdown3_format_quote">Cita</string>
+    <string name="markdown3_format_code_block">Bloque de código</string>
+    <string name="markdown3_format_link">Enlace</string>
+    <string name="markdown3_settings_reveal">Transmisión suave</string>
+    <string name="markdown3_settings_reveal_detail">La respuesta en curso aparece a un ritmo uniforme en vez de a trozos. El texto recibido nunca espera más de 1,5 s (lento), 1 s (normal) o 0,5 s (rápido); la lectura en voz alta y los subtítulos no se retrasan.</string>
+    <string name="markdown3_settings_reveal_off">Desactivado</string>
+    <string name="markdown3_settings_reveal_slow">Lento</string>
+    <string name="markdown3_settings_reveal_standard">Normal</string>
+    <string name="markdown3_settings_reveal_fast">Rápido</string>
+    <string name="markdown3_settings_footnotes">Notas al pie como fichas de fuente</string>
+    <string name="markdown3_settings_footnotes_detail">Las notas al pie de una respuesta se muestran como fichas que listan sus fuentes al tocarlas, en vez de una lista al final.</string>
+    <string name="markdown3_settings_reply_chips">Fichas de confianza y fuentes</string>
+    <string name="markdown3_settings_reply_chips_detail">Bajo cada respuesta terminada: qué tan segura suena, cuántas fuentes dio, si usó la memoria y qué herramientas se ejecutaron.</string>
+    <string name="markdown3_settings_prompts">Markdown en mis mensajes</string>
+    <string name="markdown3_settings_prompts_detail">Tus mensajes enviados se muestran como Markdown y el campo de texto le da formato al escribir y muestra una barra de formato. Se envía exactamente lo que escribes.</string>
+    <string name="markdown3_settings_obsidian">Enlaces de Obsidian</string>
+    <string name="markdown3_settings_obsidian_detail">Las [[notas]] de las respuestas abren la nota en la app Obsidian al tocarlas.</string>
+    <string name="markdown3_settings_vault">Bóveda de Obsidian</string>
+    <string name="markdown3_settings_vault_detail">La bóveda donde se abren las notas. En blanco: la bóveda actual de Obsidian.</string>
+    <string name="markdown3_settings_vault_placeholder">Nombre de la bóveda</string>
+    <string name="markdown3_settings_rules">Reglas de enlaces automáticos</string>
+    <string name="markdown3_settings_rules_detail">Convierte identificadores de las respuestas en enlaces, como owner/repo#123. Un patrón (expresión regular) y una dirección https://, con $0 para la coincidencia y $1, $2… para sus grupos. Solo visual: nada se abre hasta que tocas.</string>
+    <string name="markdown3_settings_rule_pattern">Patrón, p. ej. ([A-Za-z-]+/[A-Za-z.-]+)#([0-9]+)</string>
+    <string name="markdown3_settings_rule_url">Dirección, p. ej. https://github.com/$1/issues/$2</string>
+    <string name="markdown3_settings_rule_add">Añadir regla</string>
+    <string name="markdown3_settings_rule_remove">Quitar regla</string>
+    <string name="markdown3_settings_rule_bad_pattern">Este patrón no es una expresión regular válida o coincide con texto vacío.</string>
+    <string name="markdown3_settings_rule_bad_url">La dirección debe empezar por https://</string>
+    <plurals name="markdown3_sources_count">
+        <item quantity="one">%1$d fuente</item>
+        <item quantity="other">%1$d fuentes</item>
+    </plurals>
+</resources>

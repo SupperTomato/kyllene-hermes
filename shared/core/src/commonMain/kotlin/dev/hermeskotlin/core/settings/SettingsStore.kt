@@ -694,6 +694,8 @@ data class AppSettings(
     val filesAttachments: FilesAttachmentsSettings = FilesAttachmentsSettings(),
     /** The composer and message actions, round 3: scheduling from what's typed, saved prompts, modes, per-chat display (Composer3Settings.kt). */
     val composer3: dev.hermeskotlin.core.composer3.Composer3Settings = dev.hermeskotlin.core.composer3.Composer3Settings(),
+    /** Reply text rendering, round 3: smooth streaming, footnote and reply chips, Obsidian links, auto-link rules (Markdown3Settings.kt). */
+    val markdown3: Markdown3Settings = Markdown3Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

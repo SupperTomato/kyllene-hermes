@@ -66,24 +66,29 @@ internal suspend fun prepareMarkdown(
 
 private val markdownPreparations = MarkdownPreparationCache()
 
+private const val VARIANT_SEPARATOR = '\u0000'
+
 /**
  * [text] prepared by [prepare] for the renderer. Settled text is prepared at once (or taken from a recent
  * preparation), so a reply never changes height after it shows and a chat opens where it should; a streaming reply
  * off the main thread, keeping what was ready of it until the new text is.
  */
 @Composable
-internal fun rememberPreparedMarkdown(text: String, streaming: Boolean, prepare: (String) -> String): String {
+internal fun rememberPreparedMarkdown(text: String, streaming: Boolean, variant: Any? = null, prepare: (String) -> String): String {
     val immediate = !streaming
-    val exact = remember(text, immediate) {
-        markdownPreparations.cached(text) ?: if (immediate) {
-            PreparedMarkdown(text, prepare(text)).also(markdownPreparations::put)
+    // The cache holds each text once per [variant] (the reply options it was prepared with), so a changed option
+    // prepares again rather than showing the old result.
+    val key = if (variant == null) text else variant.hashCode().toString() + VARIANT_SEPARATOR + text
+    val exact = remember(text, immediate, key) {
+        markdownPreparations.cached(key)?.let { PreparedMarkdown(text, it.content) } ?: if (immediate) {
+            PreparedMarkdown(text, prepare(text)).also { markdownPreparations.put(PreparedMarkdown(key, it.content)) }
         } else null
     }
     var ready by remember { mutableStateOf<PreparedMarkdown?>(null) }
-    LaunchedEffect(text, exact) {
+    LaunchedEffect(text, exact, key) {
         if (exact == null) {
             val prepared = prepareMarkdown(text, prepare = prepare)
-            markdownPreparations.put(prepared)
+            markdownPreparations.put(PreparedMarkdown(key, prepared.content))
             ready = prepared
         } else ready = exact
     }

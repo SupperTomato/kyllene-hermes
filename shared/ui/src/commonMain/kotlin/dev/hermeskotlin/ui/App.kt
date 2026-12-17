@@ -208,6 +208,10 @@ fun App(
             LocalDensity provides Density(density.density, density.fontScale * settings.textSize.scale),
             LocalDesktopLayout provides isDesktop,
             LocalDesignWords provides rememberDesignWords(),
+            // How replies are drawn: the reply passes' options, their words, and where their own links go (markdown3/).
+            dev.hermeskotlin.designsystem.components.LocalReplyMarkdownOptions provides dev.hermeskotlin.ui.markdown3.markdown3Options(settings),
+            dev.hermeskotlin.designsystem.components.LocalReplyMarkdownWords provides dev.hermeskotlin.ui.markdown3.rememberMarkdown3Words(),
+            dev.hermeskotlin.designsystem.components.LocalReplyLinkRouter provides dev.hermeskotlin.ui.markdown3.rememberMarkdown3LinkRouter(),
         ) {
             // The screens leave composition rather than sit under the cover, so their sheets and dialogs
             // (windows of their own) can't show over it. View models and drafts outlive this.
@@ -224,6 +228,8 @@ fun App(
                         dev.hermeskotlin.ui.bedside.BedsideOverlay(settings)
                         // Reaching the gateway: the local-network ask and this area's pages (reach/ReachOverlay.kt).
                         dev.hermeskotlin.ui.reach.ReachOverlay()
+                        // A reply's Obsidian link with no Obsidian to open it (markdown3/Markdown3Host.kt).
+                        dev.hermeskotlin.ui.markdown3.Markdown3Notices()
                     }
                 }
             }

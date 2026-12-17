@@ -3550,7 +3550,10 @@ internal fun UserBubble(
                                     }
                                     // What a waiting comment is about is marked, in the text color too.
                                     CommentableSelection(source.takeIf { !message.pending }, selection) {
-                                        Text(
+                                        // Markdown in my messages, drawn when it's on (Markdown3Prompts.kt); what was sent is unchanged.
+                                        if (markdown3PromptsOn(message.text)) {
+                                            Markdown3PromptText(message.text, onBubble, folded = !unfolded, foldLines = PROMPT_FOLD_LINES) { long = it }
+                                        } else Text(
                                             AnnotatedString(message.text).withHighlights(LocalTextHighlights.current, onBubble.copy(alpha = 0.24f)),
                                             style = Theme[typography][body],
                                             color = onBubble,
@@ -3560,6 +3563,8 @@ internal fun UserBubble(
                                         )
                                     }
                                 }
+                                message.text.isNotEmpty() && markdown3PromptsOn(message.text) ->
+                                    Markdown3PromptText(message.text, onBubble, folded = !unfolded, foldLines = PROMPT_FOLD_LINES) { long = it }
                                 message.text.isNotEmpty() -> Text(
                                     message.text,
                                     style = Theme[typography][body],
@@ -4074,14 +4079,19 @@ internal fun AssistantReply(
         if (ordered == null && text.isNotBlank()) {
             // Not while it streams: the text and its blocks are still changing under the selection.
             CommentableSelection(source.takeUnless { message.streaming }, selection) {
-                MarkdownText(
-                    remember(text) { linkFileUris(text) },
-                    modifier = if (isDesktop) growth.paragraph.pointerHoverIcon(PointerIcon.Text) else growth.paragraph,
-                    streaming = message.streaming,
-                )
+                // Streamed text flows in at the user's pace, when they chose one (Markdown3Reveal.kt).
+                Markdown3Revealed(text, message.streaming, message.key) { shown, revealing ->
+                    MarkdownText(
+                        remember(shown) { linkFileUris(shown) },
+                        modifier = if (isDesktop) growth.paragraph.pointerHoverIcon(PointerIcon.Text) else growth.paragraph,
+                        streaming = message.streaming || revealing,
+                    )
+                }
             }
         }
         if (!message.streaming) PhoneActionTilesRow(message.text, tilesOn)
+        // How sure it sounds, its sources, memory and tools, when the user asked for them (Markdown3ReplyChips.kt).
+        Markdown3ReplyChips(message, text)
         // Screens the agent drew, under what it said and whatever the tool-activity setting: they're for the user to answer.
         val screens = LocalScreenViews.current
         message.tools.forEach { call ->
@@ -4956,6 +4966,8 @@ internal fun ComposerTextInput(
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         // A line break after `1. item` or `- item` starts the next item.
         inputTransformation = ContinueLists,
+        // Markdown styled as it's typed, when Markdown in my messages is on; the text itself is untouched (Markdown3Prompts.kt).
+        outputTransformation = markdown3ComposerStyle(),
         onTextLayout = onTextLayout,
         modifier = modifier.commitComposingOnEnter(state, ContinueLists).sendOnHardwareCtrlEnter(state, onSend).semantics(mergeDescendants = true) {},
         decorator = { innerTextField ->
@@ -5068,6 +5080,8 @@ private fun Composer(
                     dev.hermeskotlin.ui.files.FilesComposerPaste(actions)
                     // The mode, pinned prompts, the offer to schedule or watch (composer3/Composer3ComposerViews.kt).
                     dev.hermeskotlin.ui.composer3.Composer3AboveField(actions, emptyChat = state.messages.isEmpty())
+                    // Bold, lists, code and the like, when Markdown in my messages is on (Markdown3Prompts.kt).
+                    Markdown3FormatBar(actions.composer, shown = isDesktop || actions.composer.text.isNotEmpty())
                     ComposerTextInput(
                         state = actions.composer,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 12.dp).focusRequester(focus)

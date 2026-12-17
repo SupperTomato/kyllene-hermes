@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exibição do texto das respostas (recursos portados, rodada 3). -->
+    <string name="markdown3_alert_note">Nota</string>
+    <string name="markdown3_alert_tip">Dica</string>
+    <string name="markdown3_alert_important">Importante</string>
+    <string name="markdown3_alert_warning">Aviso</string>
+    <string name="markdown3_alert_caution">Cuidado</string>
+    <string name="markdown3_source">Fonte</string>
+    <string name="markdown3_sources">Fontes</string>
+    <string name="markdown3_link_ask_title">Abrir este endereço?</string>
+    <string name="markdown3_link_ask_detail">Não é uma página da web, então pode abrir outro app.</string>
+    <string name="markdown3_open">Abrir</string>
+    <string name="markdown3_cancel">Cancelar</string>
+    <string name="markdown3_ok">OK</string>
+    <string name="markdown3_copy_address">Copiar endereço</string>
+    <string name="markdown3_copy_table">Copiar tabela</string>
+    <string name="markdown3_copy_table_tsv">Copiar como TSV</string>
+    <string name="markdown3_expanded">Expandido</string>
+    <string name="markdown3_collapsed">Recolhido</string>
+    <string name="markdown3_app_missing_title">%1$s não está instalado</string>
+    <string name="markdown3_app_missing_detail">Este link abre uma nota no %1$s, que não está neste dispositivo.</string>
+    <string name="markdown3_confidence_high">Confiança alta</string>
+    <string name="markdown3_confidence_medium">Confiança média</string>
+    <string name="markdown3_confidence_low">Confiança baixa</string>
+    <string name="markdown3_from_memory">Da memória</string>
+    <string name="markdown3_format_bold">Negrito</string>
+    <string name="markdown3_format_italic">Itálico</string>
+    <string name="markdown3_format_code">Código</string>
+    <string name="markdown3_format_list">Lista com marcadores</string>
+    <string name="markdown3_format_numbered">Lista numerada</string>
+    <string name="markdown3_format_checklist">Lista de verificação</string>
+    <string name="markdown3_format_quote">Citação</string>
+    <string name="markdown3_format_code_block">Bloco de código</string>
+    <string name="markdown3_format_link">Link</string>
+    <string name="markdown3_settings_reveal">Exibição suave</string>
+    <string name="markdown3_settings_reveal_detail">A resposta em andamento aparece em ritmo uniforme, não em blocos. O texto recebido nunca espera mais de 1,5 s (lento), 1 s (padrão) ou 0,5 s (rápido); a leitura em voz alta e as legendas não atrasam.</string>
+    <string name="markdown3_settings_reveal_off">Desativado</string>
+    <string name="markdown3_settings_reveal_slow">Lento</string>
+    <string name="markdown3_settings_reveal_standard">Padrão</string>
+    <string name="markdown3_settings_reveal_fast">Rápido</string>
+    <string name="markdown3_settings_footnotes">Notas de rodapé como fichas de fonte</string>
+    <string name="markdown3_settings_footnotes_detail">As notas de rodapé viram pequenas fichas que listam as fontes ao tocar, em vez de uma lista no fim.</string>
+    <string name="markdown3_settings_reply_chips">Fichas de confiança e fontes</string>
+    <string name="markdown3_settings_reply_chips_detail">Abaixo de cada resposta pronta: quão segura ela parece, quantas fontes deu, se usou a memória e quais ferramentas rodaram.</string>
+    <string name="markdown3_settings_prompts">Markdown nas minhas mensagens</string>
+    <string name="markdown3_settings_prompts_detail">Suas mensagens enviadas aparecem como Markdown; o campo de texto formata enquanto você digita e mostra uma barra de formatação. O que é enviado continua exatamente o que você digitou.</string>
+    <string name="markdown3_settings_obsidian">Links do Obsidian</string>
+    <string name="markdown3_settings_obsidian_detail">As [[notas]] nas respostas abrem a nota no app Obsidian ao tocar.</string>
+    <string name="markdown3_settings_vault">Cofre do Obsidian</string>
+    <string name="markdown3_settings_vault_detail">O cofre em que as notas abrem. Em branco: o cofre atual do Obsidian.</string>
+    <string name="markdown3_settings_vault_placeholder">Nome do cofre</string>
+    <string name="markdown3_settings_rules">Regras de links automáticos</string>
+    <string name="markdown3_settings_rules_detail">Transforma identificadores nas respostas em links, como owner/repo#123. Um padrão (expressão regular) e um endereço https://, com $0 para a correspondência e $1, $2… para os grupos. Só visual: nada abre até você tocar.</string>
+    <string name="markdown3_settings_rule_pattern">Padrão, ex.: ([A-Za-z-]+/[A-Za-z.-]+)#([0-9]+)</string>
+    <string name="markdown3_settings_rule_url">Endereço, ex.: https://github.com/$1/issues/$2</string>
+    <string name="markdown3_settings_rule_add">Adicionar regra</string>
+    <string name="markdown3_settings_rule_remove">Remover regra</string>
+    <string name="markdown3_settings_rule_bad_pattern">Este padrão não é uma expressão regular válida ou corresponde a texto vazio.</string>
+    <string name="markdown3_settings_rule_bad_url">O endereço precisa começar com https://</string>
+    <plurals name="markdown3_sources_count">
+        <item quantity="one">%1$d fonte</item>
+        <item quantity="other">%1$d fontes</item>
+    </plurals>
+</resources>
