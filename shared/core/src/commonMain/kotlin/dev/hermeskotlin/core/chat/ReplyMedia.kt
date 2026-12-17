@@ -47,9 +47,123 @@ private val MARKDOWN_IMAGE = Regex(
 
 /**
  * Hermes' delivery directive, as a word of its own (not the end of `MULTIMEDIA:`); trailing sentence
- * punctuation is not part of the path, nor is code written against it (blanked out as [CODE_MASK]).
+ * punctuation is not part of the path, nor is code written against it (blanked out as [CODE_MASK], the
+ * `\uE000` in the pattern).
+ *
+ * Models write it loosely and the gateway still delivers those files, so this reads them too: Markdown
+ * emphasis around it (`**MEDIA:/x.pdf**`), a quoted or `<...>` path, which may hold spaces (groups 1-3),
+ * the path written straight after the colon (group 4) or, after a space, one that starts like a path or
+ * an address (group 5), so `MEDIA: is how` stays prose.
  */
-private val MEDIA_TOKEN = Regex("""[ \t]*(?<![A-Za-z0-9_])MEDIA:([^\s]+?)(?=[.,;:!?)\]]*(?:\s|$|))""")
+private val MEDIA_TOKEN = Regex(
+    """[ \t]*(?<![A-Za-z0-9_])(?:\*{1,2}|_{1,2})?MEDIA:(?:[ \t]*(?:"([^"\n\uE000]+)"|'([^'\n\uE000]+)'|<([^<>\n\uE000]+)>)|""" +
+        """([^\s\uE000]+?)|[ \t]+((?:~/|/|file://|https?://|[A-Za-z]:[\\/])[^\s\uE000]+?))""" +
+        """(?:\*{1,2}|_{1,2})?(?=[.,;:!?)\]]*(?:\s|$|\uE000))""",
+)
+
+/** Which of [MEDIA_TOKEN]'s groups holds the path, by the form it was written in. */
+private fun mediaTokenGroup(group: (Int) -> String?): Int = (1..5).firstOrNull { !group(it).isNullOrEmpty() } ?: 4
+
+/** A line that is only a delivery directive, after any list or quote marker; group 3 is the rest of the line. */
+private val MEDIA_LINE = Regex("""^([ \t]*(?:(?:[-*+]|\d{1,9}[.)])[ \t]+|>[ \t]?)?)(\*{1,2}|_{1,2})?MEDIA:[ \t]*(.*?)[ \t]*$""")
+
+private val MEDIA_LIST_MARKER = Regex("""^[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+""")
+
+/** A file name's extension at the end of a path or an address (before any query). */
+private val MEDIA_EXTENSION_END = Regex("""\.[A-Za-z0-9][A-Za-z0-9._+-]{0,15}(?:[?#]\S*)?$""")
+
+private val MEDIA_PATH_START = Regex("""^(?:https?://|file://|~/|/|[A-Za-z]:[\\/])""")
+
+/** [value] without the quotes or angle brackets around it, and without a sandbox's `sandbox:` scheme. */
+private fun unwrapMediaValue(value: String): String {
+    var result = value.trim()
+    for ((open, close) in listOf('"' to '"', '\'' to '\'', '<' to '>')) {
+        if (result.length > 1 && result.first() == open && result.last() == close) {
+            result = result.substring(1, result.length - 1).trim()
+            break
+        }
+    }
+    return if (result.startsWith("sandbox:", ignoreCase = true)) result.substring("sandbox:".length) else result
+}
+
+/** A whole path or address that ends in a file name with an extension. */
+private fun isCompleteMediaValue(value: String): Boolean =
+    MEDIA_PATH_START.containsMatchIn(value) && MEDIA_EXTENSION_END.containsMatchIn(value)
+
+/** The file name that a path broken after its last `/` goes on with on [line], or null. */
+private fun mediaContinuation(line: String): String? {
+    val candidate = unwrapMediaValue(line.trim().replace(MEDIA_LIST_MARKER, ""))
+    return candidate.takeIf {
+        it.isNotEmpty() && '/' !in it && '\\' !in it && ' ' !in it && MEDIA_EXTENSION_END.containsMatchIn(it)
+    }
+}
+
+/**
+ * [text] with each directive that has a line of its own rewritten the way [MEDIA_TOKEN] reads it: a path
+ * with spaces quoted, a path broken across two lines after a trailing `/` (or put on the line after a bare
+ * `MEDIA:`) joined, and a list item's marker dropped so no empty item is left. A line holding any code
+ * stays as it is, as does one whose rest isn't a whole path with an extension: [MEDIA_TOKEN] still reads
+ * a path at the start of such a line word by word.
+ */
+private fun mendMediaLines(text: String): String {
+    if ("MEDIA:" !in text) return text
+    val masked = maskCode(text)
+    val starts = ArrayList<Int>()
+    var at = 0
+    while (true) {
+        starts += at
+        val next = text.indexOf('\n', at)
+        if (next < 0) break
+        at = next + 1
+    }
+    fun line(i: Int): String = text.substring(starts[i], if (i + 1 < starts.size) starts[i + 1] - 1 else text.length)
+    // A line with no code in it, or null.
+    fun plain(i: Int): String? = line(i).takeIf { it == masked.substring(starts[i], starts[i] + it.length) }
+
+    val out = ArrayList<String>(starts.size)
+    var changed = false
+    var i = 0
+    while (i < starts.size) {
+        val match = plain(i)?.let { MEDIA_LINE.matchEntire(it) }
+        if (match == null) {
+            out += line(i++)
+            continue
+        }
+        val emphasis = match.groupValues[2]
+        val rest = match.groupValues[3].let { if (emphasis.isNotEmpty()) it.removeSuffix(emphasis) else it }
+        var value = unwrapMediaValue(rest)
+        val following = if (i + 1 < starts.size) plain(i + 1) else null
+        var joined = 0
+        if (following != null && (value.endsWith('/') || value.endsWith('\\'))) {
+            mediaContinuation(following)?.let {
+                value += it
+                joined = 1
+            }
+        } else if (following != null && value.isEmpty()) {
+            unwrapMediaValue(following.trim().replace(MEDIA_LIST_MARKER, "")).takeIf(::isCompleteMediaValue)?.let {
+                value = it
+                joined = 1
+            }
+        }
+        val written = when {
+            '"' !in value -> "\"$value\""
+            '<' !in value && '>' !in value -> "<$value>"
+            else -> null
+        }
+        // Unquoted, `/opt/a.png and b.txt` is a path and prose; `/home/me/My Files/a.png` is one path.
+        val prose = value == rest.trim() && ' ' in value && isCompleteMediaValue(value.substringBefore(' '))
+        if (!isCompleteMediaValue(value) || written == null || prose) {
+            out += line(i++)
+            continue
+        }
+        // A quote keeps its marker so it isn't split in two; a list item's goes with the directive.
+        val prefix = match.groupValues[1].takeIf { it.trimStart().startsWith(">") }.orEmpty()
+        out += "${prefix}MEDIA:$written"
+        changed = true
+        i += 1 + joined
+    }
+    return if (changed) out.joinToString("\n") else text
+}
 
 /**
  * A fence's opening line: the list or quote markers it sits in, the run of marks, then the info string.
@@ -109,7 +223,7 @@ fun extractReplyMedia(text: String, generated: List<GeneratedImage> = emptyList(
     val echoes = generated.flatMap { it.echoes }.toSet()
     if ("![" !in text && "MEDIA:" !in text && "::preview" !in text && echoes.none { it in text }) return text to emptyList()
     val media = LinkedHashMap<String, ReplyMedia>()
-    val normalized = text.replace("\r\n", "\n")
+    val normalized = mendMediaLines(text.replace("\r\n", "\n"))
     var cleaned = MARKDOWN_IMAGE.replaceOutsideCode(normalized) { groups ->
         val source = groups[2]
         media.getOrPut(source) { ReplyMedia(source, nameOf(source, groups[1]), isImage = true) }
@@ -124,7 +238,7 @@ fun extractReplyMedia(text: String, generated: List<GeneratedImage> = emptyList(
         ""
     }
     cleaned = MEDIA_TOKEN.replaceOutsideCode(cleaned) { groups ->
-        val source = groups[1]
+        val source = groups[mediaTokenGroup(groups::getOrNull)]
         media.getOrPut(source) { ReplyMedia(source, nameOf(source), isImagePath(source)) }
         ""
     }
@@ -169,7 +283,7 @@ private fun deliveryPositions(text: String): Map<String, Int> {
         record(it, 1)
         CODE_MASK.toString().repeat(it.value.length)
     }
-    MEDIA_TOKEN.findAll(masked).forEach { record(it, 1) }
+    MEDIA_TOKEN.findAll(masked).forEach { match -> record(match, mediaTokenGroup { match.groups[it]?.value }) }
     return positions
 }
 
