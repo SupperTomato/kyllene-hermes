@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna on the watch: the tile's counts (LunaWatchTile.kt). -->
+<resources>
+    <!-- The tile's chip: chats with something new today (the number is drawn in gold). -->
+    <plurals name="luna_wear_tile_chats">
+        <item quantity="one">%d chat</item>
+        <item quantity="other">%d chats</item>
+    </plurals>
+    <!-- What a screen reader says for that chip. -->
+    <plurals name="luna_wear_tile_chats_today">
+        <item quantity="one">%d chat today</item>
+        <item quantity="other">%d chats today</item>
+    </plurals>
+    <!-- The tile's chip: approvals Hermes is waiting on. -->
+    <plurals name="luna_wear_tile_approvals">
+        <item quantity="one">%d approval</item>
+        <item quantity="other">%d approvals</item>
+    </plurals>
+    <!-- The tile's chip: questions Hermes is waiting on. -->
+    <plurals name="luna_wear_tile_questions">
+        <item quantity="one">%d question</item>
+        <item quantity="other">%d questions</item>
+    </plurals>
+</resources>

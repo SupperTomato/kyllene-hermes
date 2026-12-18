@@ -16,7 +16,7 @@ import androidx.wear.watchface.complications.datasource.SuspendingComplicationDa
 
 /**
  * Calls the phone’s current default target; artwork is read from the background-synced cache. A small-image slot
- * shows the target's picture; text and monochrome slots (where it was placed before) keep the call glyph.
+ * shows the target's picture; text and monochrome slots show Luna's crescent, with “Call” in a text slot.
  */
 class AskComplicationService : SuspendingComplicationDataSourceService() {
 
@@ -25,7 +25,8 @@ class AskComplicationService : SuspendingComplicationDataSourceService() {
     override fun getPreviewData(type: ComplicationType): ComplicationData? = data(type, preview = true)
 
     private fun data(type: ComplicationType, preview: Boolean): ComplicationData? {
-        val icon = Icon.createWithResource(this, R.drawable.ic_call)
+        // Luna's crescent: the watch face tints it as it tints its other marks.
+        val icon = Icon.createWithResource(this, R.drawable.ic_luna_moon)
         val description = PlainComplicationText.Builder(
             if (preview) getString(R.string.wear_call_hermes) else getString(R.string.wear_call_target, HeraldWatch.of(this).callDisplay.title),
         ).build()

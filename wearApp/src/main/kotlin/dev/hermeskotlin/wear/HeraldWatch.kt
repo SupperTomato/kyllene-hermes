@@ -34,6 +34,8 @@ class HeraldWatch : Application() {
             WatchOngoing(this, it, speech, rings, scope).start()
             // A buzz for each event, subtle unless turned up, none with Haptics off (wear3).
             Wear3Haptics.of(this).follow(it, scope)
+            // Luna's tile counts today's chats and the rings (LunaWatchTile.kt).
+            followForLunaTile(this, it.chats, rings.ringing, scope)
         }
     }
 

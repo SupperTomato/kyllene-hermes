@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna on the watch: the tile's counts (LunaWatchTile.kt). -->
+<resources>
+    <plurals name="luna_wear_tile_chats">
+        <item quantity="one">%d csevegés</item>
+        <item quantity="other">%d csevegés</item>
+    </plurals>
+    <plurals name="luna_wear_tile_chats_today">
+        <item quantity="one">Ma %d csevegés</item>
+        <item quantity="other">Ma %d csevegés</item>
+    </plurals>
+    <plurals name="luna_wear_tile_approvals">
+        <item quantity="one">%d jóváhagyás</item>
+        <item quantity="other">%d jóváhagyás</item>
+    </plurals>
+    <plurals name="luna_wear_tile_questions">
+        <item quantity="one">%d kérdés</item>
+        <item quantity="other">%d kérdés</item>
+    </plurals>
+</resources>

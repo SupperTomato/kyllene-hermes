@@ -146,6 +146,7 @@ androidx-concurrent-futures ={ module = "androidx.concurrent:concurrent-futures"
 # Folds and hinges (table-top, book posture); Compose UI already ships it at runtime.
 androidx-window = { module = "androidx.window:window", version = "1.5.0" }
 wear-tiles = { module = "androidx.wear.tiles:tiles", version.ref = "wear-tiles" }
+wear-tiles-renderer = { module = "androidx.wear.tiles:tiles-renderer", version.ref = "wear-tiles" }
 wear-ongoing = { module = "androidx.wear:wear-ongoing", version.ref = "wear-ongoing" }
 wear-protolayout = { module = "androidx.wear.protolayout:protolayout", version.ref = "wear-protolayout" }
 wear-protolayout-material3 = { module = "androidx.wear.protolayout:protolayout-material3", version.ref = "wear-protolayout" }
