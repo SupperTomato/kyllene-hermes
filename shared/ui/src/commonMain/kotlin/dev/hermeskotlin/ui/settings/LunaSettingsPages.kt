@@ -339,7 +339,8 @@ private fun AppearancePage(d: LunaSettingsDeps) {
                 onCheckedChange = { on -> onUpdate { it.copy(glow = on) } },
             )
         }
-        // luna/design's Sky switches (LunaSkySettingsRows.kt) take a group of their own here, after the theme.
+        // Luna's sky: stars, the moonlight glow and the real moon (LunaSkySettingsRows.kt).
+        LunaGroup(stringResource(Res.string.luna_sky)) { LunaSkySettingsRows(settings, onUpdate) }
         LunaGroup(stringResource(Res.string.luna_settings_group_style)) {
             // Typeface, the gateway's skin, palette editor and saved themes, high contrast, blob faces, pet, wallpaper.
             dev.hermeskotlin.ui.appearance3.Appearance3SettingsRows(settings, onUpdate)

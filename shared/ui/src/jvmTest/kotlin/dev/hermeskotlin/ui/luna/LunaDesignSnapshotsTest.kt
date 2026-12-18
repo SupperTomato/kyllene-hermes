@@ -55,6 +55,7 @@ import dev.hermeskotlin.ui.chat.ChatView
 import dev.hermeskotlin.ui.chat.ModelPickerState
 import dev.hermeskotlin.ui.preview.PreviewChatActions
 import dev.hermeskotlin.ui.settings.GatewayInfo
+import dev.hermeskotlin.ui.settings.LunaSettingsPage
 import dev.hermeskotlin.ui.settings.SettingsView
 import dev.hermeskotlin.ui.voice.DictationState
 import dev.hermeskotlin.ui.voice.VoiceChatState
@@ -66,7 +67,7 @@ import kotlin.test.assertTrue
 /**
  * Luna's Moonlight drawn to `shared/ui/build/magpie-snapshots/luna-*.png` at 360×880 (2x) in Night and Dawn, to compare
  * with the design's mockup (luna-moonlight.html): the component gallery, the moon orb, the sky, the chat and Settings
- * as they are, two older dark styles, high contrast with a picked typeface, and the Flip's cover screen.
+ * (the new root page and Appearance), two older dark styles, high contrast with a picked typeface, and the Flip's cover screen.
  */
 class LunaDesignSnapshotsTest {
 
@@ -135,7 +136,7 @@ class LunaDesignSnapshotsTest {
     fun settingsAsItIsNow() {
         for ((mode, scheme) in modes) {
             snapshot("luna-settings-$mode", scheme) { Settings() }
-            snapshot("luna-settings-appearance-$mode", scheme, heightDp = 2600) { Settings() }
+            snapshot("luna-settings-appearance-$mode", scheme, heightDp = 1800) { Settings(LunaSettingsPage.Appearance) }
         }
     }
 
@@ -351,7 +352,7 @@ class LunaDesignSnapshotsTest {
     }
 
     @Composable
-    private fun Settings() {
-        SettingsView(AppSettings(), GatewayInfo(), "https://fixture.example", {}, {}, {}, {})
+    private fun Settings(page: LunaSettingsPage = LunaSettingsPage.Root) {
+        SettingsView(AppSettings(), GatewayInfo(), "https://fixture.example", {}, {}, {}, {}, startPage = page)
     }
 }

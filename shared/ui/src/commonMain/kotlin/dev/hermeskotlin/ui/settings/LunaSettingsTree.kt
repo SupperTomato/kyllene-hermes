@@ -162,18 +162,25 @@ internal val LunaSettingsPage.icon: ImageVector
         LunaSettingsPage.NotifyMore, LunaSettingsPage.Approvals -> Lucide.Bell
     }
 
-/** The tint of the page's round icon: theme colours only, so a new theme recolours them. */
+/**
+ * The tint of the page's round icon, as the design gives each category (a sub-page takes its category's): theme tint
+ * tokens only, so a new theme recolours them.
+ */
 internal val LunaSettingsPage.tone: LunaTone
     get() = when (this) {
-        LunaSettingsPage.Account, LunaSettingsPage.Shortcuts -> LunaTone.Warning
-        LunaSettingsPage.Voice, LunaSettingsPage.Phone -> LunaTone.Success
-        LunaSettingsPage.Notifications -> LunaTone.Danger
-        LunaSettingsPage.Privacy, LunaSettingsPage.About, LunaSettingsPage.Desktop -> LunaTone.Neutral
-        else -> LunaTone.Accent
+        LunaSettingsPage.Account, LunaSettingsPage.Shortcuts -> LunaTone.Amber
+        LunaSettingsPage.Appearance -> LunaTone.Lilac
+        LunaSettingsPage.Chats, LunaSettingsPage.Backup -> LunaTone.Periwinkle
+        LunaSettingsPage.Voice -> LunaTone.Mint
+        LunaSettingsPage.Notifications -> LunaTone.Rose
+        LunaSettingsPage.Phone -> LunaTone.Sky
+        LunaSettingsPage.Privacy, LunaSettingsPage.Desktop -> LunaTone.Silver
+        LunaSettingsPage.About -> LunaTone.Accent
+        else -> parent?.takeIf { it != LunaSettingsPage.Root }?.tone ?: LunaTone.Accent
     }
 
-/** The colour pair a round icon takes. */
-internal enum class LunaTone { Accent, Success, Warning, Danger, Neutral }
+/** The tint a round icon takes: the accent (gold by default) or one of the theme's category tints. */
+internal enum class LunaTone { Accent, Amber, Lilac, Periwinkle, Mint, Rose, Sky, Silver }
 
 /** Where a search result goes: the row titled [title], lit up for a moment. [id] tells two visits apart. */
 internal data class LunaSettingsTarget(val title: String, val id: Long)

@@ -35,12 +35,11 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Settings › Appearance › Sky: stars on the home screen, the moonlight glow behind the top of each screen, and whether
- * Hermes's moon follows tonight's real phase (named in the row). Called from the appearance section, after the accent
- * and style rows; each row brings the rule above it.
+ * Hermes's moon follows tonight's real phase (named in the row). Shown on the Appearance page in a group of its own
+ * ("Sky"), with a rule between the rows.
  */
 @Composable
 internal fun LunaSkySettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
-    Divider()
     SwitchRow(
         title = stringResource(Res.string.luna_sky_stars),
         detail = stringResource(Res.string.luna_sky_stars_detail),

@@ -90,23 +90,25 @@ internal val LocalLunaSettingsTags = staticCompositionLocalOf<Map<String, Set<Lu
 /** The row a search result asked for, which scrolls into view and lights up for a moment. */
 internal val LocalLunaSettingsTarget = compositionLocalOf<LunaSettingsTarget?> { null }
 
-/** The background and icon colours of a round icon in [tone]. */
+/** The colour of [tone]: the accent, or the theme's category tint token. */
 @Composable
-internal fun lunaToneColors(tone: LunaTone): Pair<Color, Color> = when (tone) {
-    LunaTone.Accent -> Theme[colors][accentSoft] to Theme[colors][accentText]
-    LunaTone.Success -> Theme[colors][successSoft] to Theme[colors][success]
-    LunaTone.Warning -> Theme[colors][warningSoft] to Theme[colors][warning]
-    LunaTone.Danger -> Theme[colors][dangerSoft] to Theme[colors][danger]
-    LunaTone.Neutral -> Theme[colors][surface3] to Theme[colors][textSecondary]
-}
+internal fun lunaToneColor(tone: LunaTone): Color = Theme[colors][
+    when (tone) {
+        LunaTone.Accent -> dev.hermeskotlin.designsystem.accent
+        LunaTone.Amber -> dev.hermeskotlin.designsystem.tintAmber
+        LunaTone.Lilac -> dev.hermeskotlin.designsystem.tintLilac
+        LunaTone.Periwinkle -> dev.hermeskotlin.designsystem.tintPeriwinkle
+        LunaTone.Mint -> dev.hermeskotlin.designsystem.tintMint
+        LunaTone.Rose -> dev.hermeskotlin.designsystem.tintRose
+        LunaTone.Sky -> dev.hermeskotlin.designsystem.tintSky
+        LunaTone.Silver -> dev.hermeskotlin.designsystem.tintSilver
+    },
+]
 
-/** A round tinted icon, as the link rows have it. */
+/** A round tinted icon, as the link rows have it: the design system's [TintedIcon] in [tone]. */
 @Composable
 internal fun LunaRoundIcon(icon: ImageVector, tone: LunaTone = LunaTone.Accent, size: androidx.compose.ui.unit.Dp = 38.dp) {
-    val (fill, tint) = lunaToneColors(tone)
-    Box(Modifier.size(size).background(fill, CircleShape), contentAlignment = Alignment.Center) {
-        UnstyledIcon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(size * 0.5f))
-    }
+    TintedIcon(icon, lunaToneColor(tone), size = if (size < 38.dp) TintedIconSize.Medium else TintedIconSize.Row)
 }
 
 /**
