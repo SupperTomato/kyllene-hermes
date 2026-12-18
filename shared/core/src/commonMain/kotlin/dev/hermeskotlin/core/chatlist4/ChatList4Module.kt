@@ -10,6 +10,18 @@ import org.koin.dsl.module
 /** The chat list and bots across gateways (chatlist4): the other gateways' bots, and the links to them. */
 val chatList4CoreModule = module {
     single { AwayBotsReader(get(), get(), get()) }
+    single { CrossRoomStore(get()) { kotlin.time.Clock.System.now().toEpochMilliseconds() } }
+    single {
+        val repo = get<dev.hermeskotlin.core.gateway.GatewayRepository>()
+        val auth = get<dev.hermeskotlin.core.auth.AuthApi>()
+        CrossRoomSender(
+            links = get<GatewayLinks>(),
+            store = get(),
+            // Only a gateway still saved and signed in to: a member elsewhere says it can't be reached.
+            gatewayFor = { url -> repo.all().find(url)?.takeIf { auth.hasStoredSession(it.gatewayUrl) } },
+            now = { kotlin.time.Clock.System.now().toEpochMilliseconds() },
+        )
+    }
     single {
         val repo = get<dev.hermeskotlin.core.gateway.GatewayRepository>()
         val auth = get<dev.hermeskotlin.core.auth.AuthApi>()

@@ -34,4 +34,22 @@
     <string name="port4_chatlist4_relay_gw_ok">relays</string>
     <string name="port4_chatlist4_relay_gw_missing">this gateway’s Hermes has no relay (bot_relay)</string>
     <string name="port4_chatlist4_relay_gw_checking">checking…</string>
+    <string name="port4_chatlist4_rooms_section">Rooms across gateways</string>
+    <string name="port4_chatlist4_rooms_new">New room across gateways</string>
+    <string name="port4_chatlist4_rooms_new_detail">Pick two or more bots, from any of your signed-in gateways. The room is kept on this device; each message you send goes only to these bots, each in its own chat on its own gateway.</string>
+    <string name="port4_chatlist4_rooms_none">Make a room with bots from several gateways with +.</string>
+    <string name="port4_chatlist4_rooms_open">Open %1$s</string>
+    <string name="port4_chatlist4_rooms_delete">Delete room</string>
+    <string name="port4_chatlist4_rooms_delete_title">Delete “%1$s”?</string>
+    <string name="port4_chatlist4_rooms_delete_detail">The room and its transcript go from this device. Each bot’s own chat stays on its gateway.</string>
+    <string name="port4_chatlist4_rooms_create">Make room</string>
+    <string name="port4_chatlist4_rooms_name">Name</string>
+    <string name="port4_chatlist4_rooms_name_hint">Optional</string>
+    <string name="port4_chatlist4_rooms_status">%1$d bots across gateways</string>
+    <string name="port4_chatlist4_rooms_empty">Nothing said yet. Your first message goes to every bot here.</string>
+    <string name="port4_chatlist4_rooms_member_failed">%1$s couldn’t answer: %2$s</string>
+    <string name="port4_chatlist4_rooms_waiting">Waiting for %1$s…</string>
+    <string name="port4_chatlist4_rooms_hint">Message the room</string>
+    <string name="port4_chatlist4_rooms_send">Send</string>
+    <string name="port4_chatlist4_rooms_cost">Each message goes to these %1$d bots only, one turn each on its own gateway.</string>
 </resources>

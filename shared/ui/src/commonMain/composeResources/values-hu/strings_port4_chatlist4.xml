@@ -34,4 +34,22 @@
     <string name="port4_chatlist4_relay_gw_ok">továbbít</string>
     <string name="port4_chatlist4_relay_gw_missing">ennek az átjárónak a Hermese nem tud továbbítani (bot_relay)</string>
     <string name="port4_chatlist4_relay_gw_checking">ellenőrzés…</string>
+    <string name="port4_chatlist4_rooms_section">Szobák átjárók között</string>
+    <string name="port4_chatlist4_rooms_new">Új szoba átjárók között</string>
+    <string name="port4_chatlist4_rooms_new_detail">Válassz legalább két botot bármelyik bejelentkezett átjáródról. A szoba ezen az eszközön marad; minden üzenet csak ezekhez a botokhoz megy, mindegyikhez a saját átjáróján lévő saját csevegésébe.</string>
+    <string name="port4_chatlist4_rooms_none">A + gombbal hozz létre szobát több átjáró botjaival.</string>
+    <string name="port4_chatlist4_rooms_open">%1$s megnyitása</string>
+    <string name="port4_chatlist4_rooms_delete">Szoba törlése</string>
+    <string name="port4_chatlist4_rooms_delete_title">Törlöd ezt: „%1$s”?</string>
+    <string name="port4_chatlist4_rooms_delete_detail">A szoba és az átirata eltűnik erről az eszközről. Minden bot saját csevegése megmarad az átjáróján.</string>
+    <string name="port4_chatlist4_rooms_create">Szoba létrehozása</string>
+    <string name="port4_chatlist4_rooms_name">Név</string>
+    <string name="port4_chatlist4_rooms_name_hint">Nem kötelező</string>
+    <string name="port4_chatlist4_rooms_status">%1$d bot átjárók között</string>
+    <string name="port4_chatlist4_rooms_empty">Még nem írt senki. Az első üzeneted minden itteni bothoz megy.</string>
+    <string name="port4_chatlist4_rooms_member_failed">%1$s nem tudott válaszolni: %2$s</string>
+    <string name="port4_chatlist4_rooms_waiting">Várakozás erre: %1$s…</string>
+    <string name="port4_chatlist4_rooms_hint">Üzenet a szobának</string>
+    <string name="port4_chatlist4_rooms_send">Küldés</string>
+    <string name="port4_chatlist4_rooms_cost">Minden üzenet csak ehhez a(z) %1$d bothoz megy, mindegyiknek egy kör a saját átjáróján.</string>
 </resources>

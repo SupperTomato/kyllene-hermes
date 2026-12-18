@@ -793,7 +793,11 @@ private fun Home(
     dev.hermeskotlin.ui.chatlist4.ChatList4RelayHost(settings.chatList4Relay, lifecycleState.isAtLeast(Lifecycle.State.STARTED))
     // A page drawn over the chat (Settings, a plugin, the bot editor) hides it too: a banner there would time out unseen.
     val pageShown = mainPage.content != null
-    val chatShown = lifecycleState.isAtLeast(Lifecycle.State.STARTED) && openRoom == null && desktopRoom == null &&
+    // A room made on this device with bots from several gateways, in the chat's place (chatlist4); any chat opened closes it.
+    val crossRoom by dev.hermeskotlin.ui.chatlist4.CrossRooms.open.collectAsState()
+    LaunchedEffect(route.target) { dev.hermeskotlin.ui.chatlist4.CrossRooms.close() }
+    LaunchedEffect(openRoom != null || desktopRoom != null) { if (openRoom != null || desktopRoom != null) dev.hermeskotlin.ui.chatlist4.CrossRooms.close() }
+    val chatShown = lifecycleState.isAtLeast(Lifecycle.State.STARTED) && openRoom == null && desktopRoom == null && crossRoom == null &&
         !settingsOpen && pluginUrl == null && editing == null && !pageShown
     LaunchedEffect(chatShown) { others.setChatShown(chatShown) }
     // Before the chat list's Back, so that one and any later come first: only leaving the app waits (Dictation3Pill.kt).
@@ -951,6 +955,12 @@ private fun Home(
                 },
                 // Another signed-in gateway's chat or bot (chatlist4): the app switches there and opens it.
                 onOpenAway = { away -> app.openAway(away); closeDrawerToChat() },
+                onOpenCrossRoom = { id ->
+                    rooms.close()
+                    openDesktopRoom = null
+                    dev.hermeskotlin.ui.chatlist4.CrossRooms.open(id)
+                    closeDrawer()
+                },
                 onNewChat = { project ->
                     // Home, or a project made without a folder, is a pick too: a chat with no project.
                     app.newChat(cwd = project?.path?.takeIf { !project.isNoProject }, picked = project != null)
@@ -1036,6 +1046,11 @@ private fun Home(
                         roster.all.firstOrNull { it.name == profile }?.let { roomModelBot = it } ?: rooms.noBotFor(member)
                     },
                     keysEnabled = !settingsOpen && pluginUrl == null && editing == null && roomModelBot == null,
+                )
+                crossRoom != null -> dev.hermeskotlin.ui.chatlist4.CrossRoomScreen(
+                    roomId = crossRoom.orEmpty(),
+                    onOpenSidebar = { scope.launch { shell.toggleList() } },
+                    onBack = dev.hermeskotlin.ui.chatlist4.CrossRooms::close,
                 )
                 desktopRoom != null -> DesktopRoomScreen(
                     room = desktopRoom,

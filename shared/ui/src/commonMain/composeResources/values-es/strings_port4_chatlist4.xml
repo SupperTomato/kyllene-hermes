@@ -34,4 +34,22 @@
     <string name="port4_chatlist4_relay_gw_ok">retransmite</string>
     <string name="port4_chatlist4_relay_gw_missing">el Hermes de este gateway no tiene relé (bot_relay)</string>
     <string name="port4_chatlist4_relay_gw_checking">comprobando…</string>
+    <string name="port4_chatlist4_rooms_section">Salas entre gateways</string>
+    <string name="port4_chatlist4_rooms_new">Nueva sala entre gateways</string>
+    <string name="port4_chatlist4_rooms_new_detail">Elige dos o más bots de cualquiera de tus gateways con sesión iniciada. La sala se guarda en este dispositivo; cada mensaje va solo a estos bots, cada uno en su propio chat de su gateway.</string>
+    <string name="port4_chatlist4_rooms_none">Crea una sala con bots de varios gateways con +.</string>
+    <string name="port4_chatlist4_rooms_open">Abrir %1$s</string>
+    <string name="port4_chatlist4_rooms_delete">Eliminar sala</string>
+    <string name="port4_chatlist4_rooms_delete_title">¿Eliminar «%1$s»?</string>
+    <string name="port4_chatlist4_rooms_delete_detail">La sala y su transcripción se borran de este dispositivo. El chat propio de cada bot sigue en su gateway.</string>
+    <string name="port4_chatlist4_rooms_create">Crear sala</string>
+    <string name="port4_chatlist4_rooms_name">Nombre</string>
+    <string name="port4_chatlist4_rooms_name_hint">Opcional</string>
+    <string name="port4_chatlist4_rooms_status">%1$d bots entre gateways</string>
+    <string name="port4_chatlist4_rooms_empty">Aún no se ha dicho nada. Tu primer mensaje va a cada bot de aquí.</string>
+    <string name="port4_chatlist4_rooms_member_failed">%1$s no pudo responder: %2$s</string>
+    <string name="port4_chatlist4_rooms_waiting">Esperando a %1$s…</string>
+    <string name="port4_chatlist4_rooms_hint">Mensaje a la sala</string>
+    <string name="port4_chatlist4_rooms_send">Enviar</string>
+    <string name="port4_chatlist4_rooms_cost">Cada mensaje va solo a estos %1$d bots, un turno cada uno en su gateway.</string>
 </resources>

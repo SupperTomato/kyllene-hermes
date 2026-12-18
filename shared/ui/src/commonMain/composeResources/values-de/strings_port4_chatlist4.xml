@@ -34,4 +34,22 @@
     <string name="port4_chatlist4_relay_gw_ok">leitet weiter</string>
     <string name="port4_chatlist4_relay_gw_missing">das Hermes dieses Gateways hat kein Relais (bot_relay)</string>
     <string name="port4_chatlist4_relay_gw_checking">wird geprüft…</string>
+    <string name="port4_chatlist4_rooms_section">Räume über Gateways hinweg</string>
+    <string name="port4_chatlist4_rooms_new">Neuer Raum über Gateways hinweg</string>
+    <string name="port4_chatlist4_rooms_new_detail">Wähle zwei oder mehr Bots von beliebigen deiner angemeldeten Gateways. Der Raum bleibt auf diesem Gerät; jede Nachricht geht nur an diese Bots, jeweils in ihren eigenen Chat auf ihrem eigenen Gateway.</string>
+    <string name="port4_chatlist4_rooms_none">Mit + einen Raum mit Bots von mehreren Gateways anlegen.</string>
+    <string name="port4_chatlist4_rooms_open">%1$s öffnen</string>
+    <string name="port4_chatlist4_rooms_delete">Raum löschen</string>
+    <string name="port4_chatlist4_rooms_delete_title">„%1$s“ löschen?</string>
+    <string name="port4_chatlist4_rooms_delete_detail">Der Raum und sein Verlauf verschwinden von diesem Gerät. Der eigene Chat jedes Bots bleibt auf seinem Gateway.</string>
+    <string name="port4_chatlist4_rooms_create">Raum anlegen</string>
+    <string name="port4_chatlist4_rooms_name">Name</string>
+    <string name="port4_chatlist4_rooms_name_hint">Optional</string>
+    <string name="port4_chatlist4_rooms_status">%1$d Bots über Gateways hinweg</string>
+    <string name="port4_chatlist4_rooms_empty">Noch nichts gesagt. Deine erste Nachricht geht an jeden Bot hier.</string>
+    <string name="port4_chatlist4_rooms_member_failed">%1$s konnte nicht antworten: %2$s</string>
+    <string name="port4_chatlist4_rooms_waiting">Warte auf %1$s…</string>
+    <string name="port4_chatlist4_rooms_hint">Nachricht an den Raum</string>
+    <string name="port4_chatlist4_rooms_send">Senden</string>
+    <string name="port4_chatlist4_rooms_cost">Jede Nachricht geht nur an diese %1$d Bots, je ein Zug auf dem eigenen Gateway.</string>
 </resources>

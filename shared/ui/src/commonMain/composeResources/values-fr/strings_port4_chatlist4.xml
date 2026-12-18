@@ -34,4 +34,22 @@
     <string name="port4_chatlist4_relay_gw_ok">relaie</string>
     <string name="port4_chatlist4_relay_gw_missing">le Hermes de cette passerelle n’a pas de relais (bot_relay)</string>
     <string name="port4_chatlist4_relay_gw_checking">vérification…</string>
+    <string name="port4_chatlist4_rooms_section">Salons entre passerelles</string>
+    <string name="port4_chatlist4_rooms_new">Nouveau salon entre passerelles</string>
+    <string name="port4_chatlist4_rooms_new_detail">Choisissez au moins deux bots, sur n’importe laquelle de vos passerelles connectées. Le salon reste sur cet appareil ; chaque message ne va qu’à ces bots, chacun dans sa propre discussion sur sa passerelle.</string>
+    <string name="port4_chatlist4_rooms_none">Créez un salon avec des bots de plusieurs passerelles avec +.</string>
+    <string name="port4_chatlist4_rooms_open">Ouvrir %1$s</string>
+    <string name="port4_chatlist4_rooms_delete">Supprimer le salon</string>
+    <string name="port4_chatlist4_rooms_delete_title">Supprimer « %1$s » ?</string>
+    <string name="port4_chatlist4_rooms_delete_detail">Le salon et sa transcription disparaissent de cet appareil. La discussion de chaque bot reste sur sa passerelle.</string>
+    <string name="port4_chatlist4_rooms_create">Créer le salon</string>
+    <string name="port4_chatlist4_rooms_name">Nom</string>
+    <string name="port4_chatlist4_rooms_name_hint">Facultatif</string>
+    <string name="port4_chatlist4_rooms_status">%1$d bots entre passerelles</string>
+    <string name="port4_chatlist4_rooms_empty">Rien n’a encore été dit. Votre premier message ira à chaque bot ici.</string>
+    <string name="port4_chatlist4_rooms_member_failed">%1$s n’a pas pu répondre : %2$s</string>
+    <string name="port4_chatlist4_rooms_waiting">En attente de %1$s…</string>
+    <string name="port4_chatlist4_rooms_hint">Message au salon</string>
+    <string name="port4_chatlist4_rooms_send">Envoyer</string>
+    <string name="port4_chatlist4_rooms_cost">Chaque message ne va qu’à ces %1$d bots, un tour chacun sur sa passerelle.</string>
 </resources>

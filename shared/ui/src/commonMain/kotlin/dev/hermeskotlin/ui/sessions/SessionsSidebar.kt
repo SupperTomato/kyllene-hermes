@@ -309,6 +309,7 @@ import dev.hermeskotlin.ui.update.UpdateBanner
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import dev.hermeskotlin.ui.chatlist4.awayBotSections
+import dev.hermeskotlin.ui.chatlist4.crossRoomSection
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.withFrameNanos
@@ -395,6 +396,8 @@ fun SessionsSidebar(
     onTalk: () -> Unit = {},
     /** Opens a chat (or bot) of another signed-in gateway: the app switches to that gateway and opens it there. */
     onOpenAway: (ChatAway) -> Unit = {},
+    /** Opens a room made on this device with bots from several gateways (ui/chatlist4/CrossRoomsUi.kt). */
+    onOpenCrossRoom: (String) -> Unit = {},
     viewModel: SessionsViewModel = koinViewModel(),
     bots: BotsViewModel = koinViewModel(),
     rooms: RoomsViewModel = koinViewModel(),
@@ -447,6 +450,10 @@ fun SessionsSidebar(
     val otherGatewaysOn = settings?.chatList4?.otherGatewaysChats ?: true
     LaunchedEffect(otherGatewaysOn) { viewModel.setOtherGatewaysShown(otherGatewaysOn) }
     // The other gateways' bots in the Bots roster (ui/chatlist4/AwayRoster.kt), read only while the roster shows.
+    // Rooms made on this device with bots from several gateways (ui/chatlist4/CrossRoomsUi.kt).
+    val crossRooms = dev.hermeskotlin.ui.chatlist4.rememberCrossRooms()
+    var newCrossRoomOpen by remember { mutableStateOf(false) }
+    val crossRoomScope = rememberCoroutineScope()
     val awayBots = dev.hermeskotlin.ui.chatlist4.rememberAwayBots(
         gateway.gatewayUrl,
         shown = visible && pickedMode == SidebarMode.Bots && (settings?.chatList4?.otherGatewaysBots ?: true),
@@ -1371,6 +1378,28 @@ fun SessionsSidebar(
                             sideChats = sideChatsSection(sideChats, selectedId, statuses, drafts, onOpenBotSession, onNewBotChat),
                             acrossGateways = {
                                 awayBotSections(awayBots) { onOpenAway(it) }
+                                crossRoomSection(
+                                    crossRooms,
+                                    canMake = awayBots.isNotEmpty(),
+                                    onOpen = { onOpenCrossRoom(it.id) },
+                                    onNew = { newCrossRoomOpen = true },
+                                    onDelete = { room -> crossRoomScope.launch { dev.hermeskotlin.ui.chatlist4.crossRoomStoreOrNull()?.delete(room.id) } },
+                                )
+                            },
+                        )
+                        val hereLabel = gateway.savedLabel()
+                        dev.hermeskotlin.ui.chatlist4.CreateCrossRoomDialog(
+                            visible = newCrossRoomOpen,
+                            candidates = remember(botsState.all, awayBots, gateway, hereLabel) {
+                                botsState.all.map { dev.hermeskotlin.core.chatlist4.CrossRoomMember(gateway.url, hereLabel, it.name, it.label) } +
+                                    awayBots.flatMap { away -> away.bots.map { dev.hermeskotlin.core.chatlist4.CrossRoomMember(away.gateway.url, away.gateway.label, it.name, it.label) } }
+                            },
+                            onDismiss = { newCrossRoomOpen = false },
+                            onCreate = { name, members ->
+                                newCrossRoomOpen = false
+                                crossRoomScope.launch {
+                                    dev.hermeskotlin.ui.chatlist4.crossRoomStoreOrNull()?.create(name, members)?.let { onOpenCrossRoom(it.id) }
+                                }
                             },
                         )
                         CreateRoomDialog(

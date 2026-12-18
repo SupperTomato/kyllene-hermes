@@ -34,4 +34,22 @@
     <string name="port4_chatlist4_relay_gw_ok">可转发</string>
     <string name="port4_chatlist4_relay_gw_missing">此网关的 Hermes 不支持转发（bot_relay）</string>
     <string name="port4_chatlist4_relay_gw_checking">检查中…</string>
+    <string name="port4_chatlist4_rooms_section">跨网关房间</string>
+    <string name="port4_chatlist4_rooms_new">新建跨网关房间</string>
+    <string name="port4_chatlist4_rooms_new_detail">从你已登录的任意网关中选择两个或以上的机器人。房间保存在此设备上；你发送的每条消息只发给这些机器人，各自在其网关上的自己的聊天中。</string>
+    <string name="port4_chatlist4_rooms_none">点 + 用多个网关的机器人创建房间。</string>
+    <string name="port4_chatlist4_rooms_open">打开 %1$s</string>
+    <string name="port4_chatlist4_rooms_delete">删除房间</string>
+    <string name="port4_chatlist4_rooms_delete_title">删除“%1$s”？</string>
+    <string name="port4_chatlist4_rooms_delete_detail">房间及其记录会从此设备删除。每个机器人自己的聊天仍保留在其网关上。</string>
+    <string name="port4_chatlist4_rooms_create">创建房间</string>
+    <string name="port4_chatlist4_rooms_name">名称</string>
+    <string name="port4_chatlist4_rooms_name_hint">可选</string>
+    <string name="port4_chatlist4_rooms_status">跨网关的 %1$d 个机器人</string>
+    <string name="port4_chatlist4_rooms_empty">还没有人发言。你的第一条消息会发给这里的每个机器人。</string>
+    <string name="port4_chatlist4_rooms_member_failed">%1$s 无法回答：%2$s</string>
+    <string name="port4_chatlist4_rooms_waiting">正在等待 %1$s…</string>
+    <string name="port4_chatlist4_rooms_hint">给房间发消息</string>
+    <string name="port4_chatlist4_rooms_send">发送</string>
+    <string name="port4_chatlist4_rooms_cost">每条消息只发给这 %1$d 个机器人，每个在自己的网关上回答一次。</string>
 </resources>
