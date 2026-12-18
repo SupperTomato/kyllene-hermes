@@ -1,8 +1,8 @@
 # Builds and targeted tests of work in progress on GitHub's own runners (free and unlimited for a public repository:
-# 4 cores, 16 GB), so nothing builds on the maintainer's PC. The kyllene-fork skill's scripts/kbuild takes a snapshot of
+# 4 cores, 16 GB), so nothing builds on the maintainer's PC. The maintainer's kbuild script takes a snapshot of
 # a worktree (uncommitted edits included), pushes it as a hidden ref, starts this with the Gradle tasks it was given,
 # waits, and brings back Gradle's output and exit code, the test results, Compose snapshots and any APK built:
-#   gh workflow run fork-build.yml -R SupperTomato/kyllene-hermes -f ref=<branch> -f sha=<commit> \
+#   gh workflow run fork-build.yml -R SupperTomato/luna -f ref=<branch> -f sha=<commit> \
 #     -f args=':shared:ui:compileTestKotlinJvm' -f nonce=<id>
 # Full test runs come from fork-tests.yml, phone copies signed with the test app's key from fork-apk.yml.
 name: Fork build

@@ -1,10 +1,10 @@
 # The phone copy of a commit, built on GitHub's runners and signed with the test app's own key, so it installs over the
-# test app already on the phone (dev.herald.android.dev) and keeps its data and sign-in. The key is the Actions secret
-# KYLLENE_DEV_KEYSTORE (a base64 Android debug keystore); only this workflow reads it, and the build fails unless the
+# test app already on the phone (io.github.suppertomato.luna.dev) and keeps its data and sign-in. The key is the Actions secret
+# LUNA_DEV_KEYSTORE (a base64 Android debug keystore); only this workflow reads it, and the build fails unless the
 # APK carries the certificate the caller expects (inputs.cert, its SHA-256: a public value, as in every APK).
-#   gh workflow run fork-apk.yml -R SupperTomato/kyllene-hermes -f ref=<branch> -f sha=<commit> -f nonce=<id> \
+#   gh workflow run fork-apk.yml -R SupperTomato/luna -f ref=<branch> -f sha=<commit> -f nonce=<id> \
 #     -f cert=<sha-256 hex>
-# The kyllene-fork skill's scripts/kapk starts it, waits, checks the signature again and can install the APK.
+# The maintainer's kapk script starts it, waits, checks the signature again and can install the APK.
 name: Fork phone APK
 run-name: Phone APK ${{ inputs.nonce }} of ${{ inputs.ref }}
 
@@ -55,9 +55,9 @@ jobs:
       # Where the Android Gradle plugin looks for the debug keystore the dev build type signs with.
       - name: Signing key
         env:
-          KEYSTORE: ${{ secrets.KYLLENE_DEV_KEYSTORE }}
+          KEYSTORE: ${{ secrets.LUNA_DEV_KEYSTORE }}
         run: |
-          if [ -z "$KEYSTORE" ]; then echo "::error::The KYLLENE_DEV_KEYSTORE secret isn't set"; exit 1; fi
+          if [ -z "$KEYSTORE" ]; then echo "::error::The LUNA_DEV_KEYSTORE secret isn't set"; exit 1; fi
           if [ -n "$ANDROID_USER_HOME" ]; then dir=$ANDROID_USER_HOME
           elif [ -n "$ANDROID_PREFS_ROOT" ]; then dir=$ANDROID_PREFS_ROOT/.android
           elif [ -n "$ANDROID_SDK_HOME" ]; then dir=$ANDROID_SDK_HOME/.android

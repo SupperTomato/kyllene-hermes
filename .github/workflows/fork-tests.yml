@@ -2,8 +2,8 @@
 # repository (4 cores, 16 GB each). Upstream's CI runs on a paid runner service (namespace-profile-*) that this fork
 # can't use, so those workflows stay disabled here. This runs the fork's "full set" (every test task upstream's CI and
 # Linux checks run, plus the dev APK), split over four parallel runners, on whichever branch it's given:
-#   gh workflow run fork-tests.yml -R SupperTomato/kyllene-hermes -f ref=<branch>
-# The kyllene-fork skill's scripts/kci pushes a branch, starts this, waits and reports the totals and failures.
+#   gh workflow run fork-tests.yml -R SupperTomato/luna -f ref=<branch>
+# The maintainer's kci script pushes a branch, starts this, waits and reports the totals and failures.
 name: Fork tests
 run-name: Tests on ${{ inputs.ref }}
 
