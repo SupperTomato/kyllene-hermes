@@ -55,6 +55,10 @@
     <!-- Only with "Let it place calls itself" / "Let it send texts itself" chosen under Calls, texts and emails. -->
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- messages4: the Texts tool and Reveal a code read texts; the SMS relay and watch rules for texts receive them.
+         Each is asked for only when the user turns its feature on (Settings › Phone › Messages and notifications). -->
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <!-- The phone, messages and mail apps, phone_compose fills in. -->
@@ -688,6 +692,21 @@
                 <action android:name="io.rebble.pebblekit2.RECEIVE_DATA_FROM_WATCH" />
             </intent-filter>
         </service>
+
+        <!-- messages4: texts arriving, for the SMS relay and watch rules; off (Android delivers none) until one is on. -->
+        <receiver
+            android:name=".messages4.Messages4SmsReceiver"
+            android:enabled="false"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+        <!-- messages4: Send, Edit and Draft on suggested replies; Allow and Deny on the relay's questions. -->
+        <receiver
+            android:name=".messages4.Messages4ActionReceiver"
+            android:exported="false" />
 
         <!-- Settings › Voice › Read notifications aloud (off by default): bound once the user grants notification access. -->
         <service

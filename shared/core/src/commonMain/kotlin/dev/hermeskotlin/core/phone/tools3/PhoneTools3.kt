@@ -11,7 +11,13 @@ object PhoneTools3 {
     /** The round-3 tools, in the order Settings lists them. */
     val TOOLS: List<PhoneTool> = listOf(PhoneTool.Media, PhoneTool.Speak, PhoneTool.Intent, PhoneTool.Photos, PhoneTool.CallLog, PhoneTool.Compose, PhoneTool.Wifi, PhoneTool.ScreenRecord,
         // Round 3, entry points: Hermes asking to change the app's own settings (core/entry3/Entry3AgentSettings.kt).
-        PhoneTool.LunaSettings)
+        PhoneTool.LunaSettings,
+        // Round 4, messages4 (core/messages4): reading texts, notifications after the privacy filter, watch rules, a code's reveal.
+        PhoneTool.Messages,
+        PhoneTool.Notifications,
+        PhoneTool.Watch,
+        PhoneTool.OtpReveal,
+    )
 
     /** Whether [tool] asks before it acts (its approval switch shows under it). */
     fun confirms(tool: PhoneTool): Boolean = when (tool) {
@@ -24,6 +30,7 @@ object PhoneTools3 {
         PhoneTool.Wifi -> false
         PhoneTool.ScreenRecord -> true
         PhoneTool.LunaSettings -> true
+        PhoneTool.Messages, PhoneTool.Notifications, PhoneTool.Watch, PhoneTool.OtpReveal -> true
         else -> false
     }
 
@@ -33,7 +40,7 @@ object PhoneTools3 {
      */
     fun alwaysAsks(tool: PhoneTool): Boolean = tool in ALWAYS_ASK
 
-    private val ALWAYS_ASK: Set<PhoneTool> get() = setOf(PhoneTool.Intent, PhoneTool.Compose, PhoneTool.ScreenRecord, PhoneTool.LunaSettings)
+    private val ALWAYS_ASK: Set<PhoneTool> get() = setOf(PhoneTool.Intent, PhoneTool.Compose, PhoneTool.ScreenRecord, PhoneTool.LunaSettings, PhoneTool.OtpReveal)
 
     /** The grant an agent the user set up on the Agents' access page needs for [tool]; herald-push only. */
     fun grantFor(tool: PhoneTool): String? = if (tool in TOOLS) GRANT_PREFIX + tool.id.removePrefix("phone_") else null

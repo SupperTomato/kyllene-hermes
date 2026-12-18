@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, messages4: watch alerts, suggested replies, the SMS relay and the phone tools' questions. -->
+<resources>
+    <string name="m4_channel_watch">监视规则</string>
+    <string name="m4_channel_watch_detail">Hermes 设置的规则在手机上匹配。</string>
+    <string name="m4_channel_replies">建议回复</string>
+    <string name="m4_channel_replies_detail">Hermes 为其他应用消息起草的回复。</string>
+    <string name="m4_channel_relay">与 Hermes 的短信</string>
+    <string name="m4_channel_relay_detail">来自你信任号码的短信和 Hermes 的回复。</string>
+    <string name="m4_watch_fired">监视规则：%1$s</string>
+    <string name="m4_watch_not_told">未能通知 Hermes：%1$s</string>
+    <string name="m4_relay_title">与 Hermes 的短信</string>
+    <string name="m4_relay_expired">来自你信任号码的一条短信等待超过 30 分钟，未发给 Hermes。</string>
+    <string name="m4_relay_not_repeated">来自你信任号码的短信可能已到达 Hermes，但没有收到回复。不会重发：请查看聊天。</string>
+    <string name="m4_relay_limit">Hermes 已回复，但 Luna 今天的短信已发完。回复在聊天中。</string>
+    <string name="m4_relay_declined">回复未发送，可在聊天中查看。</string>
+    <string name="m4_relay_send_failed">短信回复发送失败，可在聊天中查看。</string>
+    <string name="m4_relay_replied">Hermes 的回复已通过短信发回。</string>
+    <string name="m4_relay_ask_title">通过短信发送 Hermes 的回复？</string>
+    <string name="m4_relay_ask">发给 %1$s：%2$s</string>
+    <string name="m4_relay_allow">发送</string>
+    <string name="m4_relay_deny">不发送</string>
+    <string name="m4_reply_offer">来自 %1$s 的新消息。要起草回复吗？</string>
+    <string name="m4_reply_draft">起草回复</string>
+    <string name="m4_reply_title">回复 %1$s</string>
+    <string name="m4_reply_next">下一步：%1$s</string>
+    <string name="m4_reply_event">安排：%1$s，%2$s</string>
+    <string name="m4_reply_send">发送</string>
+    <string name="m4_reply_edit">编辑</string>
+    <string name="m4_reply_edit_hint">你的回复</string>
+    <string name="m4_reply_calendar">加入日历</string>
+    <string name="m4_q_messages_title">读取你的短信？</string>
+    <string name="m4_q_messages_search">Hermes 想在你最近 %2$d 天的短信中搜索“%1$s”。</string>
+    <string name="m4_q_messages_from">Hermes 想读取你最近 %2$d 天与 %1$s 的短信。</string>
+    <string name="m4_q_messages_recent">Hermes 想读取你最近 %2$d 天内最新的 %1$d 条短信。</string>
+    <string name="m4_q_draft_title">打开短信草稿？</string>
+    <string name="m4_q_draft">Hermes 想在你的信息应用中打开发给 %1$s 的草稿：“%2$s”。由你在那里点发送。</string>
+    <string name="m4_q_notices_title">读取你的通知？</string>
+    <string name="m4_q_notices">Hermes 想读取所选应用最多 %1$d 条近期通知。</string>
+    <string name="m4_q_watch_title">添加监视规则？</string>
+    <string name="m4_q_watch">Hermes 想让手机监视：%1$s。</string>
+    <string name="m4_q_reveal_title">向 Hermes 显示验证码？</string>
+    <string name="m4_q_reveal">Hermes 请求你最新的一次性验证码，用于：%1$s</string>
+    <string name="m4_q_reveal_from">Hermes 请求你来自 %1$s 的最新一次性验证码，用于：%2$s</string>
+</resources>
