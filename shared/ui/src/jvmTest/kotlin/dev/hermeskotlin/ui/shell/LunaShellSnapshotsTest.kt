@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.use
 import com.composeunstyled.theme.ColorScheme
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.core.appearance3.Appearance3HighContrast
 import dev.hermeskotlin.core.sessions.SessionSummary
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.designsystem.*
@@ -35,7 +36,11 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
+import java.util.Locale
+import javax.imageio.ImageIO
+import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
@@ -46,6 +51,12 @@ import kotlin.test.assertTrue
 class LunaShellSnapshotsTest {
 
     private val modes = listOf("night" to MoonlightNight, "dawn" to MoonlightDawn)
+    private val systemLocale = Locale.getDefault()
+
+    @AfterTest
+    fun restoreLocale() {
+        Locale.setDefault(systemLocale)
+    }
 
     /** The rows say their ages against the wall clock, so the invented chats are dated from it. */
     private val now = System.currentTimeMillis()
@@ -68,17 +79,25 @@ class LunaShellSnapshotsTest {
     )
     private val busyStatuses = statuses + ("deploy" to RowStatus(waiting = Waiting.Approval))
 
-    private fun snapshot(name: String, scheme: ColorScheme, widthDp: Int = 360, heightDp: Int = 880, stars: Boolean = false, content: @Composable () -> Unit): File {
+    private fun snapshot(
+        name: String,
+        scheme: ColorScheme,
+        widthDp: Int = 360,
+        heightDp: Int = 880,
+        stars: Boolean = false,
+        contrast: Appearance3HighContrast? = null,
+        language: String = "en",
+        fontScale: Float = 1f,
+        content: @Composable () -> Unit,
+    ): File {
         val scale = 2f
         val out = File("build/magpie-snapshots/$name.png").absoluteFile
         out.parentFile.mkdirs()
         val errors = mutableListOf<Throwable>()
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
-        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
-            hermesTheme(AccentPalette.Gold, HermesLook.Default)(scheme) {
-                CompositionLocalProvider(LocalLunaMotion provides false, LocalDesktopLayout provides false, LocalAccentPalette provides AccentPalette.Gold) {
-                    SkyBackground(Modifier.fillMaxSize(), stars = stars) { content() }
-                }
+        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale, fontScale), coroutineContext = Dispatchers.Unconfined + handler) {
+            LunaShellTestTheme(scheme, contrast, language, fontScale) {
+                SkyBackground(Modifier.fillMaxSize().background(Theme[colors][background]), stars = stars) { content() }
             }
         }.use { scene ->
             var image = scene.render(0)
@@ -160,6 +179,29 @@ class LunaShellSnapshotsTest {
             onOpenSidebar = {}, onNewChat = null, onOpenMenu = null, onOpenModels = {},
             onAttach = {}, onDictate = {}, onVoiceChat = {}, onOpenPets = {}, onViewImage = {}, onNotice = {},
         )
+    }
+
+    @Test
+    fun homeMenuEditorAndCoverAtLargeTextAndHighContrast() {
+        val edited = AppSettings(lunaMenuHidden = listOf(LunaDestination.Plugins.name))
+        for ((mode, scheme) in modes) {
+            val contrast = if (scheme == MoonlightNight) Appearance3HighContrast.Cobalt else Appearance3HighContrast.Amber
+            snapshot("luna-shell-home-130-$mode", scheme, contrast = contrast, language = "de", fontScale = 1.3f) {
+                LunaHomeSample(chats, statuses, nowMillis = now)
+            }
+            snapshot("luna-shell-menu-130-$mode", scheme, contrast = contrast, language = "de", fontScale = 1.3f) {
+                LunaHomeSample(chats, statuses, menuOpen = true, nowMillis = now)
+            }
+            snapshot("luna-shell-edit-130-$mode", scheme, contrast = contrast, language = "de", fontScale = 1.3f) {
+                LunaHomeSample(chats, statuses, editOpen = true, editSettings = edited, nowMillis = now)
+            }
+            val cover = snapshot("luna-shell-cover-130-$mode", scheme, 340, 350, contrast = contrast, language = "pt-BR", fontScale = 1.3f) {
+                LunaCoverHome(chats.take(2), statuses, onOpen = {}, onTalk = {}, onAll = {})
+            }
+            val image = ImageIO.read(cover)
+            val ground = contrast.swatch(dark = scheme == MoonlightNight).first or 0xFF000000.toInt()
+            assertEquals(ground, image.getRGB(image.width / 2, image.height - 2), "Cover ground in $mode")
+        }
     }
 
     @Test

@@ -225,7 +225,7 @@ fun App(
                         AppLockCover(onUnlock)
                     } else {
                         // Luna's sky behind every screen; a screen that wants stars asks for them (designsystem LunaSky.kt).
-                        dev.hermeskotlin.designsystem.components.SkyBackground(Modifier.fillMaxSize()) {
+                        dev.hermeskotlin.designsystem.components.SkyBackground(Modifier.fillMaxSize().background(ground)) {
                             AdaptiveWindow(compactCover = settings.compactCoverScreen) { Routes() }
                         }
                         PhoneQuestionDialog(phoneQuestion)

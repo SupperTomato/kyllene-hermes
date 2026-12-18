@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -91,10 +92,12 @@ fun LunaCoverHome(
             // The screen's one gold action.
             Button(
                 stringResource(Res.string.luna_shell_cover_talk), onClick = onTalk, leadingIcon = Lucide.AudioLines,
+                modifier = Modifier.heightIn(min = 48.dp),
                 accessibleLabel = stringResource(Res.string.luna_shell_dock_talk),
             )
             Button(
                 stringResource(Res.string.luna_shell_cover_all), onClick = onAll,
+                modifier = Modifier.heightIn(min = 48.dp),
                 variant = ButtonVariant.Ghost, trailingIcon = Lucide.ChevronRight,
             )
         }

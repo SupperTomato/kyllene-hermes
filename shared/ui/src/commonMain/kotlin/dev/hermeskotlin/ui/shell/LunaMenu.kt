@@ -289,8 +289,6 @@ private fun LunaTile(tile: LunaDestination, badge: Int, onClick: () -> Unit, mod
             style = Theme[typography][caption].copy(fontSize = 12.sp, lineHeight = 15.sp),
             color = Theme[colors][text],
             textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }
