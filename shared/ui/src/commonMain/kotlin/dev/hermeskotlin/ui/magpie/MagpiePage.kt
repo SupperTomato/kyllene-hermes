@@ -11,11 +11,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
 import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -25,13 +30,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.foundation.ScrollState
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.ArrowLeft
 import com.composables.icons.lucide.Lucide
@@ -56,6 +65,7 @@ import dev.hermeskotlin.ui.clearOfWindowControls
 import dev.hermeskotlin.ui.components.EmptyState
 import dev.hermeskotlin.ui.gateways.savedLabel
 import dev.hermeskotlin.ui.resources.*
+import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -171,7 +181,6 @@ private fun MagpieTabBar(tab: MagpieTab, onSelect: (MagpieTab) -> Unit, onSelect
             optionLabel = { groupNames.getValue(it) },
             modifier = Modifier.padding(horizontal = 12.dp).widthIn(max = 420.dp).fillMaxWidth(),
         )
-        // A new group's chips start from its first.
         val scroll = key(tab.group) { rememberScrollState() }
         Row(
             Modifier.fillMaxWidth().padding(top = 4.dp).magpieEdgeFade(scroll).horizontalScroll(scroll).padding(horizontal = 12.dp),
@@ -179,7 +188,15 @@ private fun MagpieTabBar(tab: MagpieTab, onSelect: (MagpieTab) -> Unit, onSelect
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MagpieTab.of(tab.group).forEach { each ->
-                Chip(text = stringResource(each.label), selected = each == tab, onClick = { onSelect(each) })
+                key(each) {
+                    val selected = each == tab
+                    Chip(
+                        text = stringResource(each.label),
+                        selected = selected,
+                        onClick = { onSelect(each) },
+                        modifier = if (selected) Modifier.revealMagpieChip() else Modifier,
+                    )
+                }
             }
         }
         Text(
@@ -191,6 +208,19 @@ private fun MagpieTabBar(tab: MagpieTab, onSelect: (MagpieTab) -> Unit, onSelect
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 2.dp),
         )
     }
+}
+
+@Composable
+private fun Modifier.revealMagpieChip(): Modifier {
+    val requester = remember { BringIntoViewRequester() }
+    val size = remember { mutableStateOf(IntSize.Zero) }
+    val gutter = with(LocalDensity.current) { MagpieEdgeFadeWidth.toPx() }
+    // Request once per selection, after placement. Include room for the edge fade.
+    LaunchedEffect(requester) {
+        val laidOut = snapshotFlow { size.value }.first { it.width > 0 }
+        requester.bringIntoView(Rect(-gutter, 0f, laidOut.width + gutter, laidOut.height.toFloat()))
+    }
+    return bringIntoViewRequester(requester).onGloballyPositioned { size.value = it.size }
 }
 
 /** The open tab. Each lives in its own file, `Magpie<Tab>Tab.kt`. */
@@ -218,11 +248,13 @@ internal fun MagpieTabContent(tab: MagpieTab) {
     }
 }
 
+private val MagpieEdgeFadeWidth = 40.dp
+
 /**
  * Fades a sideways-scrolling row out at whichever end has more to scroll to, so a cut chip reads as "more this way"
  * rather than as clipped. Only the row's own pixels are masked; no colour is added.
  */
-internal fun Modifier.magpieEdgeFade(scroll: ScrollState, width: Dp = 40.dp): Modifier = this
+internal fun Modifier.magpieEdgeFade(scroll: ScrollState, width: Dp = MagpieEdgeFadeWidth): Modifier = this
     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     .drawWithContent {
         drawContent()
