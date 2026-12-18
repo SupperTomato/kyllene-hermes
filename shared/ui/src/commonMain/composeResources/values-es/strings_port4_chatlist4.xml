@@ -3,4 +3,22 @@
     <string name="port4_chatlist4_settings_group">Entre gateways</string>
     <string name="port4_chatlist4_other_chats">Chats de otros gateways</string>
     <string name="port4_chatlist4_other_chats_detail">Mientras la lista de chats está en pantalla, Luna también lee los chats de los otros gateways en los que has iniciado sesión y los muestra junto a los de este, cada uno con su gateway y perfil. No se lee nada en segundo plano. Al tocar uno, cambia a su gateway.</string>
+    <string name="port4_chatlist4_sort_recent">Actividad reciente</string>
+    <string name="port4_chatlist4_sort_oldest">Actividad más antigua</string>
+    <string name="port4_chatlist4_sort_created">Iniciados recientemente</string>
+    <string name="port4_chatlist4_sort_title">Título</string>
+    <string name="port4_chatlist4_sort_messages">Más mensajes</string>
+    <string name="port4_chatlist4_sort_chip">Orden: %1$s</string>
+    <string name="port4_chatlist4_filter_sort">Ordenar y filtrar</string>
+    <string name="port4_chatlist4_sort_by">Ordenar por</string>
+    <string name="port4_chatlist4_filter_show">Mostrar</string>
+    <string name="port4_chatlist4_filter_model">Modelo</string>
+    <string name="port4_chatlist4_filter_any_model">Cualquier modelo</string>
+    <string name="port4_chatlist4_filter_pins_first">Chats fijados primero</string>
+    <string name="port4_chatlist4_filter_hide_scheduled">Ocultar ejecuciones programadas</string>
+    <string name="port4_chatlist4_filter_reset">Restablecer</string>
+    <string name="port4_chatlist4_filter_unread">No leídos</string>
+    <string name="port4_chatlist4_filter_pinned">Fijados</string>
+    <string name="port4_chatlist4_filter_drafts">Borradores</string>
+    <string name="port4_chatlist4_none_match">Ningún chat coincide con estos filtros.</string>
 </resources>

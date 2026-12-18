@@ -3,4 +3,22 @@
     <string name="port4_chatlist4_settings_group">Entre gateways</string>
     <string name="port4_chatlist4_other_chats">Conversas de outros gateways</string>
     <string name="port4_chatlist4_other_chats_detail">Enquanto a lista de conversas está na tela, a Luna também lê as conversas dos outros gateways em que você entrou e as lista com as deste, cada uma com seu gateway e perfil. Nada é lido em segundo plano. Tocar em uma muda para o gateway dela.</string>
+    <string name="port4_chatlist4_sort_recent">Atividade recente</string>
+    <string name="port4_chatlist4_sort_oldest">Atividade mais antiga</string>
+    <string name="port4_chatlist4_sort_created">Iniciadas recentemente</string>
+    <string name="port4_chatlist4_sort_title">Título</string>
+    <string name="port4_chatlist4_sort_messages">Mais mensagens</string>
+    <string name="port4_chatlist4_sort_chip">Ordem: %1$s</string>
+    <string name="port4_chatlist4_filter_sort">Ordenar e filtrar</string>
+    <string name="port4_chatlist4_sort_by">Ordenar por</string>
+    <string name="port4_chatlist4_filter_show">Mostrar</string>
+    <string name="port4_chatlist4_filter_model">Modelo</string>
+    <string name="port4_chatlist4_filter_any_model">Qualquer modelo</string>
+    <string name="port4_chatlist4_filter_pins_first">Conversas fixadas primeiro</string>
+    <string name="port4_chatlist4_filter_hide_scheduled">Ocultar execuções agendadas</string>
+    <string name="port4_chatlist4_filter_reset">Redefinir</string>
+    <string name="port4_chatlist4_filter_unread">Não lidas</string>
+    <string name="port4_chatlist4_filter_pinned">Fixadas</string>
+    <string name="port4_chatlist4_filter_drafts">Rascunhos</string>
+    <string name="port4_chatlist4_none_match">Nenhuma conversa corresponde a estes filtros.</string>
 </resources>

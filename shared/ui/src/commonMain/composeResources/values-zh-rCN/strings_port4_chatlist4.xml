@@ -3,4 +3,22 @@
     <string name="port4_chatlist4_settings_group">跨网关</string>
     <string name="port4_chatlist4_other_chats">其他网关的聊天</string>
     <string name="port4_chatlist4_other_chats_detail">聊天列表显示时，Luna 也会读取你已登录的其他网关的聊天，并与本网关的聊天一起列出，每条都注明其网关和配置文件。不会在后台读取。点按一条会切换到它的网关。</string>
+    <string name="port4_chatlist4_sort_recent">最近活动</string>
+    <string name="port4_chatlist4_sort_oldest">最早活动</string>
+    <string name="port4_chatlist4_sort_created">最新开始</string>
+    <string name="port4_chatlist4_sort_title">标题</string>
+    <string name="port4_chatlist4_sort_messages">消息最多</string>
+    <string name="port4_chatlist4_sort_chip">排序：%1$s</string>
+    <string name="port4_chatlist4_filter_sort">排序和筛选</string>
+    <string name="port4_chatlist4_sort_by">排序方式</string>
+    <string name="port4_chatlist4_filter_show">显示</string>
+    <string name="port4_chatlist4_filter_model">模型</string>
+    <string name="port4_chatlist4_filter_any_model">任意模型</string>
+    <string name="port4_chatlist4_filter_pins_first">置顶聊天优先</string>
+    <string name="port4_chatlist4_filter_hide_scheduled">隐藏定时运行</string>
+    <string name="port4_chatlist4_filter_reset">重置</string>
+    <string name="port4_chatlist4_filter_unread">未读</string>
+    <string name="port4_chatlist4_filter_pinned">已置顶</string>
+    <string name="port4_chatlist4_filter_drafts">草稿</string>
+    <string name="port4_chatlist4_none_match">没有符合这些筛选条件的聊天。</string>
 </resources>

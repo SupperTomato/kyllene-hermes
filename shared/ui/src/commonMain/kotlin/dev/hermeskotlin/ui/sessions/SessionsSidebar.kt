@@ -429,6 +429,13 @@ fun SessionsSidebar(
     // key the gateway it is on. Read (REST) while the list shows, without a live socket, so they show no running or
     // waiting mark, and offer no actions here that would go to the wrong gateway.
     val (otherRows, others) = remember(otherGateways) { foreignRows(otherGateways) }
+    // Sort and filter (upstream #741, ChatListFilters.kt): the sheet's model and scheduled-runs filters, the Show
+    // filter, and an order other than the gateway's own, which makes the list one flat list.
+    var filterOpen by remember { mutableStateOf(false) }
+    val listScope = ChatListScope(state.model, state.hideScheduled)
+    val listFiltered = attentionFilter != AttentionFilter.All || listScope.active
+    val ordered = state.sort != ChatSort.Recent || !state.pinsFirst
+    val keeps: (SessionSummary) -> Boolean = { s -> s.matchesList(listScope) && attentionFilter.keeps(s, statuses[s.id], s.id in drafts) }
     val sideChats = rememberSideChats(gateway.gatewayUrl, openProfile, botsState.all, visible)
     val settingsStore = koinInject<SettingsStore>()
     val settings = settingsStore.settings.collectAsStateWithLifecycle().value
@@ -701,7 +708,7 @@ fun SessionsSidebar(
         threadSections(threads, lensListed, state.sessions, state.project, projectIndex)
     }
     // The thread rows as the section shows them; moving one goes past its neighbour here, not in the whole list.
-    val shownThreads = sections.threads.filter { attentionFilter.keeps(statuses[it.session.id]) }
+    val shownThreads = sections.threads.filter { keeps(it.session) }
     val openHere: (SessionSummary) -> Unit = {
         val away = others[it.id]
         if (away != null) {
@@ -759,17 +766,23 @@ fun SessionsSidebar(
         }
     }
     val recentNow = Clock.System.now().toEpochMilliseconds()
-    val recentChats = sections.others.filter { attentionFilter.keeps(statuses[it.id]) }
-    val (priority, remaining) = if (attentionFilter == AttentionFilter.All && !selection.active) {
+    val recentChats = sections.others.filter(keeps)
+    // Narrowed or ordered otherwise, the list is one plain list: what's waiting doesn't jump to the top.
+    val (priority, remaining) = if (!listFiltered && !ordered && !selection.active) {
         splitPriorityWaiting(recentChats, statuses)
     } else {
         emptyList<SessionSummary>() to recentChats
     }
     val (recentPinned, recentUnpinned) = remaining.partition { it.pinned }
-    val visibleRecent = priority +
-        visibleThreads(shownThreads, threadsCollapsed, selectedId, statuses, drafts).map { it.session } +
-        visiblePinned(recentPinned, pinnedCollapsed, selectedId, statuses, drafts, selection.ids) +
-        groupByDateBucket(recentUnpinned, recentNow).flatMap { it.second }
+    val visibleRecent = if (ordered) {
+        // A thread's chat shows under the thread's name, as the Threads section names it.
+        sortChats(shownThreads.map { it.session.copy(title = it.thread.name) } + recentChats, state.sort, state.pinsFirst)
+    } else {
+        priority +
+            visibleThreads(shownThreads, threadsCollapsed, selectedId, statuses, drafts).map { it.session } +
+            visiblePinned(recentPinned, pinnedCollapsed, selectedId, statuses, drafts, selection.ids) +
+            groupByDateBucket(recentUnpinned, recentNow).flatMap { it.second }
+    }
     // The sidebar and desktop navigation use the same visible row order.
     val listed = when {
         isDesktop && sidebarTab == MobileSidebarTab.Hub && MobileSidebarTab.Chats !in sidebarTabs -> emptyList()
@@ -903,11 +916,11 @@ fun SessionsSidebar(
     val selectableSessions = when {
         searchOpen && state.searchResults != null -> state.searchResults
         searchOpen && isDesktop -> sections.others
-        state.filter == SessionListFilter.Recent -> {
-            val (pinned, rest) = sections.others.filter { attentionFilter.keeps(statuses[it.id]) }.partition { it.pinned }
+        state.filter == SessionListFilter.Recent -> if (ordered) visibleRecent else {
+            val (pinned, rest) = recentChats.partition { it.pinned }
             visiblePinned(pinned, pinnedCollapsed, selectedId, statuses, drafts, selection.ids) + rest
         }
-        else -> state.sessions
+        else -> state.sessions.filter(keeps)
     }
     LaunchedEffect(selectableSessions) {
         if (selection.active) {
@@ -1104,6 +1117,28 @@ fun SessionsSidebar(
             else -> true
         }
     }
+    // The sheet's Show filter: on Luna, Unread and Pinned are Home's own chips, so the two never disagree.
+    val showChosen = when {
+        luna && homeNarrow == dev.hermeskotlin.ui.home.LunaHomeFilter.Unread -> AttentionFilter.Unread
+        luna && homeNarrow == dev.hermeskotlin.ui.home.LunaHomeFilter.Pinned -> AttentionFilter.Pinned
+        else -> attentionFilter
+    }
+    val chooseShow: (AttentionFilter) -> Unit = { picked ->
+        when {
+            luna && picked == AttentionFilter.Unread -> {
+                viewModel.setAttentionFilter(AttentionFilter.All)
+                selectChip(dev.hermeskotlin.ui.home.LunaHomeFilter.Unread)
+            }
+            luna && picked == AttentionFilter.Pinned -> {
+                viewModel.setAttentionFilter(AttentionFilter.All)
+                selectChip(dev.hermeskotlin.ui.home.LunaHomeFilter.Pinned)
+            }
+            else -> {
+                if (luna && homeNarrow != dev.hermeskotlin.ui.home.LunaHomeFilter.All) homeNarrow = dev.hermeskotlin.ui.home.LunaHomeFilter.All
+                viewModel.setAttentionFilter(picked)
+            }
+        }
+    }
     val homeNarrowed = luna && homeNarrow != dev.hermeskotlin.ui.home.LunaHomeFilter.All
     val unreadCount = state.listed.count { statuses[it.id]?.newReply == true }
     val runningHere = state.listed.count { statuses[it.id]?.running == true }
@@ -1252,6 +1287,8 @@ fun SessionsSidebar(
                     activeProfile = roster?.active(profile)?.name,
                     // Profiles made or removed on the host since show up, as the account sheet's do.
                     onOpenMenu = viewModel::refreshProfiles,
+                    onFilters = { filterOpen = true }.takeIf { sidebarTab == MobileSidebarTab.Chats },
+                    filtersActive = listFiltered || ordered,
                     onProfile = { picked -> onSwitchProfile(profileToStore(picked, roster)) },
                     onOpenGateways = onOpenGateways,
                 )
@@ -1393,9 +1430,9 @@ fun SessionsSidebar(
                     }
                     state.filter == SessionListFilter.Recent -> SessionList(
                         sessions = interleaveForeign(
-                            sections.others.filter { attentionFilter.keeps(statuses[it.id]) && (!luna || homeKeeps(it)) },
-                            otherRows.takeIf { attentionFilter == AttentionFilter.All && !homeNarrowed && state.project == null && !chatLens.lens.active && !selection.active }.orEmpty(),
-                        ),
+                            sections.others.filter { keeps(it) && (!luna || homeKeeps(it)) },
+                            otherRows.takeIf { !listFiltered && !homeNarrowed && state.project == null && !chatLens.lens.active && !selection.active }.orEmpty(),
+                        ).let { if (ordered) sortChats((if (homeNarrowed) emptyList() else shownThreads.map { t -> t.session.copy(title = t.thread.name) }) + it, state.sort, state.pinsFirst) else it },
                         originOf = originOf,
                         selectedId = selectedId,
                         onOpen = click,
@@ -1404,10 +1441,10 @@ fun SessionsSidebar(
                         listMode = listMode,
                         swipeRight = pinSwipe,
                         swipeLeft = archiveSwipe,
-                        threads = if (homeNarrowed) emptyList() else shownThreads,
+                        threads = if (homeNarrowed || ordered) emptyList() else shownThreads,
                         onOpenThread = { click(it.session) },
                         onThreadActions = { threadActions = it },
-                        reorderingThreads = reorderingThreads && attentionFilter == AttentionFilter.All && !selection.active,
+                        reorderingThreads = reorderingThreads && !listFiltered && !ordered && !selection.active,
                         onReordered = { ids ->
                             reorderingThreads = false
                             if (ids != shownThreads.map { it.thread.id }) viewModel.reorderThreads(ids)
@@ -1415,14 +1452,15 @@ fun SessionsSidebar(
                         // A filtered list stays short, so the end is always in sight: paging on would
                         // fetch the whole history. What's running or waiting is recent anyway. A project's
                         // chats come whole.
-                        canLoadMore = state.canLoadMore && attentionFilter == AttentionFilter.All && state.project == null,
+                        canLoadMore = state.canLoadMore && !listFiltered && !ordered && state.project == null,
                         loadingMore = state.loadingMore,
                         onLoadMore = viewModel::loadMore,
                         statuses = statuses,
                         drafts = drafts,
-                        sectioned = true,
-                        mobileGrouped = true,
-                        showPriorityWaiting = attentionFilter == AttentionFilter.All && !homeNarrowed,
+                        sectioned = !ordered,
+                        pinsFirst = state.pinsFirst,
+                        mobileGrouped = !ordered,
+                        showPriorityWaiting = !listFiltered && !ordered && !homeNarrowed,
                         nowMillis = recentNow,
                         projectIndex = projectIndex,
                         shownProject = state.project,
@@ -1481,6 +1519,9 @@ fun SessionsSidebar(
                                         else dev.hermeskotlin.ui.home.LunaHomeEmptyKind.NoPinned,
                                     )
                                 }
+                                listFiltered && attentionFilter != AttentionFilter.Running && attentionFilter != AttentionFilter.NeedsAttention && state.listed.none(keeps) -> item(key = "none-match") {
+                                    ListNotice(stringResource(Res.string.port4_chatlist4_none_match))
+                                }
                                 attentionFilter == AttentionFilter.Running && state.listed.none { statuses[it.id]?.running == true } -> item(key = "none-running") {
                                     ListNotice(stringResource(Res.string.sessions_none_running))
                                 }
@@ -1510,6 +1551,9 @@ fun SessionsSidebar(
                                     projectsAsChips = isDesktop && !projectsAsDropdown,
                                 )
                             }
+                            item(key = "chat-sort") {
+                                ChatListSortChip(state.sort, changed = listFiltered || ordered || showChosen != AttentionFilter.All, onClick = { filterOpen = true })
+                            }
                             item(key = "chat-lens") {
                                 dev.hermeskotlin.ui.chats3.Chats3ListEntries(gateway, roster) { closePages(); chats3Page = it }
                                 dev.hermeskotlin.ui.roomsbots.RoomsBotsListEntries(roster) { closePages(); roomsBotsPage = it }
@@ -1527,7 +1571,7 @@ fun SessionsSidebar(
                         stringResource(Res.string.sessions_nothing_archived_detail),
                     )
                     else -> SessionList(
-                        sessions = state.sessions,
+                        sessions = state.sessions.filter(keeps).let { if (ordered) sortChats(it, state.sort, state.pinsFirst) else it },
                         selectedId = selectedId,
                         onOpen = open,
                         onActions = rowActions,
@@ -1630,6 +1674,28 @@ fun SessionsSidebar(
         }
     }
 
+    ChatFiltersSheet(
+        visible = filterOpen,
+        sessions = state.listed,
+        sort = state.sort,
+        show = showChosen,
+        model = state.model,
+        hideScheduled = state.hideScheduled,
+        pinsFirst = state.pinsFirst,
+        runningCount = state.listed.count { statuses[it.id]?.running == true },
+        needsAttentionCount = state.listed.count { statuses[it.id]?.needsAttention == true },
+        onDismiss = { filterOpen = false },
+        onSort = viewModel::setSort,
+        onShow = chooseShow,
+        onModel = viewModel::setModel,
+        onHideScheduled = viewModel::setHideScheduled,
+        onPinsFirst = viewModel::setPinsFirst,
+        onReset = {
+            viewModel.resetListFilters()
+            if (luna && homeNarrowed) homeNarrow = dev.hermeskotlin.ui.home.LunaHomeFilter.All
+            filterOpen = false
+        },
+    )
     SessionActionsSheet(
         session = actionTarget,
         onDismiss = { actionTarget = null },
@@ -2138,6 +2204,10 @@ internal fun MainHeader(
     onAccount: () -> Unit,
     onSettings: () -> Unit,
     onSearch: (() -> Unit)?,
+    /** Opens the filter and sort sheet; null, the header has no filter button. */
+    onFilters: (() -> Unit)? = null,
+    /** A filter or another order is set, so the filter button stands out. */
+    filtersActive: Boolean = false,
     /** The gateway's profiles; with more than one, the header names the active one and opens them in a menu. */
     profiles: List<Profile> = emptyList(),
     /** The active profile's name, the launch profile's included. */
@@ -2259,6 +2329,14 @@ internal fun MainHeader(
                     contentDescription = stringResource(Res.string.sessions_search_chats),
                     onClick = onSearch,
                     tint = Theme[colors][textSecondary],
+                )
+            }
+            if (onFilters != null) {
+                IconButton(
+                    Lucide.SlidersHorizontal,
+                    contentDescription = stringResource(Res.string.port4_chatlist4_filter_sort),
+                    onClick = onFilters,
+                    tint = if (filtersActive) Theme[colors][accentText] else Theme[colors][textSecondary],
                 )
             }
             val settingsWord = stringResource(Res.string.common_settings)
@@ -3045,6 +3123,8 @@ private fun SessionList(
     listMode: dev.hermeskotlin.ui.shell.LunaListMode = dev.hermeskotlin.ui.shell.LunaListMode.Classic,
     /** With more than one gateway, where each chat is ("gateway · profile"); null shows no origin. */
     originOf: (SessionSummary) -> String? = { null },
+    /** The pinned chats are moved to the top; off, they stay where [sessions] orders them (upstream #741). */
+    pinsFirst: Boolean = true,
     header: LazyListScope.() -> Unit = {},
 ) {
     val listState = rememberLazyListState()
@@ -3254,7 +3334,7 @@ private fun SessionList(
             emptyList<SessionSummary>() to sessions
         }
         // Pinned chats stay on top, marked with a pin.
-        val (pinned, unnested) = remaining.partition { it.pinned }
+        val (pinned, unnested) = if (pinsFirst) remaining.partition { it.pinned } else emptyList<SessionSummary>() to remaining
         // A branched chat sits under the chat it was branched from, indented, when that one is listed too.
         val nesting = nestBranches(unnested)
         val rest = nesting.map { it.session }
@@ -3756,6 +3836,16 @@ internal fun AttentionFilter.keeps(status: RowStatus?): Boolean = when (this) {
     AttentionFilter.All -> true
     AttentionFilter.Running -> status?.running == true || status?.background?.any == true
     AttentionFilter.NeedsAttention -> status?.needsAttention == true
+    AttentionFilter.Unread -> status?.newReply == true
+    // Pinned and Drafts are the chat's own, not its status: see the overload below.
+    AttentionFilter.Pinned, AttentionFilter.Drafts -> false
+}
+
+/** Whether [session] shows under this filter, given its row's [status] and whether it holds a [draft] (upstream #741). */
+internal fun AttentionFilter.keeps(session: SessionSummary, status: RowStatus?, draft: Boolean): Boolean = when (this) {
+    AttentionFilter.Pinned -> session.pinned
+    AttentionFilter.Drafts -> draft
+    else -> keeps(status)
 }
 
 /** What a row's disc shows, the most pressing first: waiting on the user, running, an unread reply, a draft. */

@@ -3,4 +3,22 @@
     <string name="port4_chatlist4_settings_group">Átjárók között</string>
     <string name="port4_chatlist4_other_chats">Más átjárók csevegései</string>
     <string name="port4_chatlist4_other_chats_detail">Amíg a csevegéslista látható, a Luna a többi átjáró csevegéseit is beolvassa, ahová be vagy jelentkezve, és ezekkel együtt listázza, mindegyiknél az átjáróval és a profillal. A háttérben semmit nem olvas. Egy koppintás az átjárójára vált.</string>
+    <string name="port4_chatlist4_sort_recent">Legutóbbi tevékenység</string>
+    <string name="port4_chatlist4_sort_oldest">Legrégebbi tevékenység</string>
+    <string name="port4_chatlist4_sort_created">Legutóbb indított</string>
+    <string name="port4_chatlist4_sort_title">Cím</string>
+    <string name="port4_chatlist4_sort_messages">Legtöbb üzenet</string>
+    <string name="port4_chatlist4_sort_chip">Rendezés: %1$s</string>
+    <string name="port4_chatlist4_filter_sort">Rendezés és szűrés</string>
+    <string name="port4_chatlist4_sort_by">Rendezés</string>
+    <string name="port4_chatlist4_filter_show">Megjelenítés</string>
+    <string name="port4_chatlist4_filter_model">Modell</string>
+    <string name="port4_chatlist4_filter_any_model">Bármely modell</string>
+    <string name="port4_chatlist4_filter_pins_first">Kitűzött csevegések elöl</string>
+    <string name="port4_chatlist4_filter_hide_scheduled">Ütemezett futások elrejtése</string>
+    <string name="port4_chatlist4_filter_reset">Visszaállítás</string>
+    <string name="port4_chatlist4_filter_unread">Olvasatlan</string>
+    <string name="port4_chatlist4_filter_pinned">Kitűzött</string>
+    <string name="port4_chatlist4_filter_drafts">Piszkozatok</string>
+    <string name="port4_chatlist4_none_match">Egy csevegés sem felel meg ezeknek a szűrőknek.</string>
 </resources>

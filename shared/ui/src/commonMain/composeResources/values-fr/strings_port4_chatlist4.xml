@@ -3,4 +3,22 @@
     <string name="port4_chatlist4_settings_group">Entre passerelles</string>
     <string name="port4_chatlist4_other_chats">Discussions des autres passerelles</string>
     <string name="port4_chatlist4_other_chats_detail">Tant que la liste des discussions est à l’écran, Luna lit aussi les discussions des autres passerelles où vous êtes connecté et les affiche avec celles-ci, chacune avec sa passerelle et son profil. Rien n’est lu en arrière-plan. Toucher une discussion bascule vers sa passerelle.</string>
+    <string name="port4_chatlist4_sort_recent">Activité récente</string>
+    <string name="port4_chatlist4_sort_oldest">Activité la plus ancienne</string>
+    <string name="port4_chatlist4_sort_created">Commencées récemment</string>
+    <string name="port4_chatlist4_sort_title">Titre</string>
+    <string name="port4_chatlist4_sort_messages">Le plus de messages</string>
+    <string name="port4_chatlist4_sort_chip">Tri : %1$s</string>
+    <string name="port4_chatlist4_filter_sort">Trier et filtrer</string>
+    <string name="port4_chatlist4_sort_by">Trier par</string>
+    <string name="port4_chatlist4_filter_show">Afficher</string>
+    <string name="port4_chatlist4_filter_model">Modèle</string>
+    <string name="port4_chatlist4_filter_any_model">Tous les modèles</string>
+    <string name="port4_chatlist4_filter_pins_first">Discussions épinglées en premier</string>
+    <string name="port4_chatlist4_filter_hide_scheduled">Masquer les exécutions planifiées</string>
+    <string name="port4_chatlist4_filter_reset">Réinitialiser</string>
+    <string name="port4_chatlist4_filter_unread">Non lues</string>
+    <string name="port4_chatlist4_filter_pinned">Épinglées</string>
+    <string name="port4_chatlist4_filter_drafts">Brouillons</string>
+    <string name="port4_chatlist4_none_match">Aucune discussion ne correspond à ces filtres.</string>
 </resources>
