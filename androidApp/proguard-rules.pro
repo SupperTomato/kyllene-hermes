@@ -35,3 +35,17 @@
     public <init>();
     public java.lang.String executeMacro(org.scilab.forge.jlatexmath.TeXParser, java.lang.String[]);
 }
+
+# The built-in tailnet node (tailnet/): gomobile's classes, reached by reflection from TailnetNodeAndroid.
+-keep class dev.hermeskotlin.tailnet.** { *; }
+-keep class go.** { *; }
+
+# SSH (transport/ssh, JSch): its algorithms are loaded by class name; its optional helpers aren't in the app.
+-keep class com.jcraft.jsch.** { *; }
+-dontwarn com.jcraft.jsch.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.newsclub.**
+-dontwarn com.sun.jna.**
+-dontwarn org.apache.logging.log4j.**
+-dontwarn org.slf4j.**
+-dontwarn org.ietf.jgss.**

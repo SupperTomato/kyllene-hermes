@@ -735,6 +735,9 @@ data class AppSettings(
     val lunaMenuOrder: List<String> = emptyList(),
     /** The menu's pages Edit this menu hid, by name. Settings can't be hidden; a hidden page stays in search. */
     val lunaMenuHidden: List<String> = emptyList(),
+    /** Ways in, round 4: Luna's own tailnet node, off until turned on (transport/TransportSettings.kt). This device's only. */
+    @DeviceLocal
+    val transports4: dev.hermeskotlin.core.transport.Transports4Settings = dev.hermeskotlin.core.transport.Transports4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

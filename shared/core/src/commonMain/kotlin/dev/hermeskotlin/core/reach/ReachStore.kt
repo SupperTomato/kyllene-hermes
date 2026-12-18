@@ -57,6 +57,8 @@ data class ReachGatewaySettings(
     val wakePort: Int = REACH_WAKE_PORT,
     val wakeHelperUrl: String? = null,
     val autoWake: Boolean = false,
+    /** Through an SSH tunnel or an encrypted relay instead of straight to it (transport/TransportSettings.kt). */
+    val transport: dev.hermeskotlin.core.transport.TransportChoice = dev.hermeskotlin.core.transport.TransportChoice(),
 ) {
     val canWake: Boolean get() = wakeMac?.let(::reachParseMac) != null
 }
