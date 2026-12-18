@@ -1218,6 +1218,7 @@ private fun Home(
     val recentAudio = dev.hermeskotlin.ui.voice.rememberRecentAudioPanel()
     val toolsQuick = dev.hermeskotlin.ui.skilltools.rememberToolsQuickPanel()
     val chatPersonality = dev.hermeskotlin.ui.memorybots.rememberChatPersonalityPanel()
+    val chatextras4Panels = dev.hermeskotlin.ui.chatextras4.rememberChatExtras4Panels()
     ChatMenu(
         visible = menuOpen && openSessionId != null,
         anchor = menuAnchor.takeIf { isDesktop },
@@ -1251,10 +1252,13 @@ private fun Home(
             dev.hermeskotlin.ui.skilltools.ToolsQuickMenuAction(toolsQuick, dismiss)
             dev.hermeskotlin.ui.memorybots.ChatPersonalityMenuAction(chatPersonality, dismiss)
             dev.hermeskotlin.ui.entry3.Entry3PipMenuAction(dismiss)
+            // For me and Share replay (chatextras4).
+            dev.hermeskotlin.ui.chatextras4.ChatExtras4MenuActions(chatextras4Panels, dismiss)
         },
         onFind = { findRequest = FindRequest(openSessionId) },
     )
     ChatFilesOverlays(chatFiles, route.target.gateway.gatewayUrl, route.target.profile, chatState, onOpenChat = app::openSession)
+    dev.hermeskotlin.ui.chatextras4.ChatExtras4Overlays(chatextras4Panels, route.target.gateway.gatewayUrl, route.target.profile, openSessionId, chatState, route.target.bot?.label ?: chatState.title?.takeIf { it.isNotBlank() } ?: route.target.title ?: untitled)
     dev.hermeskotlin.ui.livenotes.LiveNotesOverlay(liveNotes, route.target.gateway.gatewayUrl, route.target.profile)
     dev.hermeskotlin.ui.voice.RecentAudioOverlay(recentAudio, route.target.gateway.gatewayUrl, route.target.profile) { id, title -> app.openSession(id, title) }
     dev.hermeskotlin.ui.skilltools.ToolsQuickOverlay(toolsQuick, route.target.gateway.gatewayUrl, route.target.profile)
