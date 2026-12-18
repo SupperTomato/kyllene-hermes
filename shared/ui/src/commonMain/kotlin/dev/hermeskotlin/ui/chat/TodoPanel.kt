@@ -1,5 +1,11 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.components.lunaMotionAllowed
+import dev.hermeskotlin.designsystem.accentLow
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.tintMint
 import dev.hermeskotlin.designsystem.fade
 import dev.hermeskotlin.ui.frostedPanel
 import dev.hermeskotlin.designsystem.components.Tooltip
@@ -158,7 +164,7 @@ private fun Panel(todos: TodoList, live: Boolean, hazeState: HazeState, onDismis
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            UnstyledIcon(Lucide.ListChecks, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(16.dp))
+            TintedIcon(Lucide.ListChecks, Theme[colors][if (live) accent else tintMint], size = TintedIconSize.Small)
             Text(
                 stringResource(if (live) Res.string.chat_tasks_count else Res.string.chat_last_plan_count, todos.done, todos.total),
                 style = Theme[typography][label],
@@ -265,31 +271,43 @@ private fun DetailLine(name: String, value: String) {
     )
 }
 
-/** The live task card: an opaque surface inside a 1dp edge whose accent highlight sweeps round while the task runs. */
+/**
+ * The live task card: sheet glass inside a 1dp gold edge whose highlight sweeps slowly round while the task runs. With
+ * reduced motion or in battery saver the edge holds still.
+ */
 @Composable
 private fun ShimmerCard(content: @Composable ColumnScope.() -> Unit) {
     val radius = Theme[radii][radiusLarge]
-    val soft = Theme[colors][accentSoft]
+    val soft = Theme[colors][accentStroke]
     val bright = Theme[colors][accentText]
-    val sweep = rememberInfiniteTransition(label = "shimmer").animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(SHIMMER_MS, easing = LinearEasing)),
-        label = "sweep",
-    )
+    val moving = lunaMotionAllowed()
+    val sweep = if (moving) {
+        rememberInfiniteTransition(label = "shimmer").animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(SHIMMER_MS, easing = LinearEasing)),
+            label = "sweep",
+        )
+    } else {
+        null
+    }
     Column(
         Modifier
             .padding(start = 12.dp, end = 12.dp, top = 6.dp)
             .fillMaxWidth()
             // Read in the draw phase only, so the sweep redraws the edge without recomposing the card.
             .drawBehind {
-                val x = size.width * (2 * sweep.value - 1)
-                val brush = Brush.linearGradient(listOf(soft, bright, soft), start = Offset(x, 0f), end = Offset(x + size.width, size.height))
-                drawRoundRect(brush, cornerRadius = CornerRadius(radius.toPx()))
+                if (sweep == null) {
+                    drawRoundRect(soft, cornerRadius = CornerRadius(radius.toPx()))
+                } else {
+                    val x = size.width * (2 * sweep.value - 1)
+                    val brush = Brush.linearGradient(listOf(soft, bright, soft), start = Offset(x, 0f), end = Offset(x + size.width, size.height))
+                    drawRoundRect(brush, cornerRadius = CornerRadius(radius.toPx()))
+                }
             }
             .padding(1.dp)
             .clip(RoundedCornerShape(radius - 1.dp))
-            .background(Theme[colors][surface]),
+            .background(Theme[colors][surfaceElevated]),
         content = content,
     )
 }
@@ -351,7 +369,7 @@ private fun CardHeader(
             Box(
                 Modifier
                     .size(30.dp)
-                    .background(Theme[colors][accentSoft], RoundedCornerShape(Theme[radii][radiusSmall]))
+                    .background(Theme[colors][accentSoft], CircleShape)
                     // The title says it's working; "Loading" from the spinner would only repeat it.
                     .clearAndSetSemantics {},
                 contentAlignment = Alignment.Center,
@@ -460,11 +478,16 @@ private fun StopButton(onStop: () -> Unit, enabled: Boolean) = Tooltip(stringRes
     UnstyledButton(
         onClick = onStop,
         enabled = enabled,
-        modifier = Modifier.size(MinTouchTarget).clip(CircleShape).alpha(if (enabled) 1f else 0.45f),
+        modifier = Modifier.size(MinTouchTarget).clip(CircleShape),
         indication = rememberHoverIndication(Theme[colors][text]),
     ) {
         Box(Modifier.size(34.dp).background(Theme[colors][surface3], CircleShape), contentAlignment = Alignment.Center) {
-            UnstyledIcon(Lucide.Square, contentDescription = stringResource(Res.string.chat_stop_task), tint = Theme[colors][text], modifier = Modifier.size(12.dp))
+            UnstyledIcon(
+                Lucide.Square,
+                contentDescription = stringResource(Res.string.chat_stop_task),
+                tint = Theme[colors][if (enabled) text else textTertiary],
+                modifier = Modifier.size(12.dp),
+            )
         }
     }
 }
@@ -473,8 +496,8 @@ private fun StopButton(onStop: () -> Unit, enabled: Boolean) = Tooltip(stringRes
 @Composable
 private fun PlanBar(fraction: Float, modifier: Modifier) {
     val shown by animateFloatAsState(fraction.coerceIn(0f, 1f), label = "plan")
-    val fill = Brush.horizontalGradient(listOf(Theme[colors][accent], Theme[colors][accentText]))
-    Box(modifier.height(4.dp).clip(CircleShape).background(Theme[colors][surface3])) {
+    val fill = Brush.horizontalGradient(listOf(Theme[colors][accentLow], Theme[colors][accent]))
+    Box(modifier.height(6.dp).clip(CircleShape).background(Theme[colors][surface3])) {
         Box(Modifier.fillMaxWidth(shown).fillMaxHeight().clip(CircleShape).background(fill))
     }
 }

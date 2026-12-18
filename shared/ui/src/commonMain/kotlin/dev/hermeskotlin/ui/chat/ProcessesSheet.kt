@@ -1,5 +1,9 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+import com.composables.icons.lucide.Circle
+import com.composables.icons.lucide.Activity
 import dev.hermeskotlin.designsystem.components.ScrollbarBox
 import dev.hermeskotlin.designsystem.components.handCursor
 import dev.hermeskotlin.ui.isDesktop
@@ -232,7 +236,7 @@ internal fun ProcessesSheetView(
     initiallyExpanded: String? = null,
 ) {
     var expanded by remember { mutableStateOf(initiallyExpanded) }
-    BottomSheet(visible = visible, onDismiss = onDismiss) {
+    LunaChatSheet(visible = visible, onDismiss = onDismiss) {
         val processes = state.processes
         val running = processes?.filter { it.running }.orEmpty()
         val finished = processes?.filterNot { it.running }.orEmpty()
@@ -250,12 +254,12 @@ internal fun ProcessesSheetView(
             live = active > 0,
         )
         when {
-            waiting -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Spinner() }
+            waiting -> LunaSheetSkeleton(rows = 3, modifier = Modifier.padding(bottom = 8.dp))
             else -> ScrollbarBox(Modifier.weight(1f, fill = false)) { listState -> LazyColumn(
                 Modifier.fillMaxWidth().heightIn(max = 560.dp),
                 state = listState,
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(horizontal = LunaSheetCardEdge, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 // Holding back new subagents gateway-wide, and the limits (GatewayEvents3Delegation.kt).
                 item("gev-delegation") { GevDelegationControls() }
@@ -276,7 +280,9 @@ internal fun ProcessesSheetView(
                         item("processes-unavailable") { Note(stringResource(Res.string.chat_available_after_first_reply)) }
                     }
                     processes.isNotEmpty() -> Unit
-                    state.subagents?.isEmpty() == true -> item("empty") { Note(stringResource(Res.string.chat_processes_empty)) }
+                    state.subagents?.isEmpty() == true -> item("empty") {
+                        LunaSheetEmpty(Lucide.Terminal, stringResource(Res.string.chat_processes_empty), tint = Theme[colors][tintMint])
+                    }
                     else -> item("empty-processes") { Note(stringResource(Res.string.chat_processes_shell_empty)) }
                 }
                 items(running, key = { it.id }) { process ->
@@ -315,17 +321,12 @@ private fun SubagentRow.count(): Int = 1 + children.sumOf { it.count() }
 
 @Composable
 private fun SectionLabel(label: String, count: Int? = null, divider: Boolean = false) {
-    Column(
-        Modifier.fillMaxWidth().padding(top = if (divider) 4.dp else 2.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        if (divider) {
-            Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
-        }
+    // Sentence case over its cards, a little more room above when it starts a new group.
+    Column(Modifier.fillMaxWidth().padding(top = if (divider) 12.dp else 4.dp, bottom = 0.dp)) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(start = 4.dp)
+                .padding(start = LunaSheetEdge - LunaSheetCardEdge)
                 .semantics(mergeDescendants = true) {
                     heading()
                     contentDescription = if (count != null) "$label, $count" else label
@@ -334,8 +335,8 @@ private fun SectionLabel(label: String, count: Int? = null, divider: Boolean = f
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                label.uppercase(),
-                style = Theme[typography][eyebrow],
+                label,
+                style = Theme[typography][dev.hermeskotlin.designsystem.label],
                 color = Theme[colors][textTertiary],
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -344,12 +345,9 @@ private fun SectionLabel(label: String, count: Int? = null, divider: Boolean = f
             if (count != null) {
                 Text(
                     count.toString(),
-                    style = Theme[typography][caption].copy(fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold),
-                    color = Theme[colors][textSecondary],
+                    style = Theme[typography][dev.hermeskotlin.designsystem.label],
+                    color = Theme[colors][accentText],
                     singleLine = true,
-                    modifier = Modifier
-                        .background(Theme[colors][surface3], CircleShape)
-                        .padding(horizontal = 6.dp, vertical = 1.dp),
                 )
             }
         }
@@ -359,52 +357,13 @@ private fun SectionLabel(label: String, count: Int? = null, divider: Boolean = f
 /** The sheet's title, matching SheetHeader's desktop scale, with a semantic live status pill. */
 @Composable
 private fun Header(status: String, live: Boolean) {
-    val desktop = LocalDesktopLayout.current
-    val headingStyle = Theme[typography][title]
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(start = 18.dp, end = 18.dp, top = if (desktop) 2.dp else 4.dp, bottom = if (desktop) 8.dp else 10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text(
-            stringResource(Res.string.chat_processes_title),
-            style = if (desktop) headingStyle.copy(fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold) else headingStyle,
-            color = Theme[colors][text],
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.semantics { heading() },
-        )
-        if (live) {
-            Row(
-                Modifier
-                    .clip(CircleShape)
-                    .background(Theme[colors][successSoft])
-                    .padding(horizontal = 9.dp, vertical = 3.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    Modifier
-                        .size(7.dp)
-                        .background(Theme[colors][success], CircleShape),
-                )
-                Text(
-                    status,
-                    style = Theme[typography][label].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
-                    color = Theme[colors][success],
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        } else {
-            Text(
-                status,
-                style = Theme[typography][bodySmall].copy(fontSize = 13.sp),
-                color = Theme[colors][textTertiary],
-            )
-        }
-    }
+    // Live, the count is a green pill by the title; otherwise a quiet line under it.
+    LunaSheetTitle(
+        stringResource(Res.string.chat_processes_title),
+        subtitle = status.takeUnless { live },
+        leading = { TintedIcon(Lucide.Activity, Theme[colors][tintMint], size = TintedIconSize.Medium) },
+        badge = if (live) ({ LunaStatusPill(status, Theme[colors][success], Modifier.padding(top = 4.dp)) }) else null,
+    )
 }
 
 /**
@@ -415,30 +374,22 @@ private fun Header(status: String, live: Boolean) {
 @Composable
 private fun RunningCard(process: BackgroundProcess, expanded: Boolean, stopping: Boolean, onToggle: () -> Unit, onKill: () -> Unit) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
-    val borderColor = if (expanded) Theme[colors][strokeStrong] else Theme[colors][stroke]
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface2])
-            .border(1.dp, borderColor, shape),
+            .glass(shape)
+            .then(if (expanded) Modifier.border(1.dp, Theme[colors][strokeStrong], shape) else Modifier),
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .handCursor()
                 .clickable(role = Role.Button, onClickLabel = outputLabel(expanded), onClick = onToggle)
-                .padding(start = 12.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(start = 12.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                Modifier
-                    .size(14.dp)
-                    .background(Theme[colors][successSoft], CircleShape)
-                    .padding(3.5.dp)
-                    .background(Theme[colors][success], CircleShape),
-            )
+            TintedIcon(Lucide.Terminal, Theme[colors][success], size = TintedIconSize.Small)
             Column(Modifier.weight(1f).padding(vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Command(process, maxLines = if (expanded) 6 else 2, color = Theme[colors][text])
                 ProcessMetadata(process, running = true, failed = false)
@@ -449,7 +400,7 @@ private fun RunningCard(process: BackgroundProcess, expanded: Boolean, stopping:
                 if (expanded) Lucide.ChevronDown else Lucide.ChevronRight,
                 contentDescription = null,
                 tint = Theme[colors][if (expanded) textSecondary else textMuted],
-                modifier = Modifier.size(14.dp),
+                modifier = Modifier.size(16.dp),
             )
         }
         if (expanded) Output(process)
@@ -477,7 +428,7 @@ private fun StopButton(stopping: Boolean, onClick: () -> Unit) {
                 .clip(CircleShape)
                 .background(Theme[colors][dangerSoft])
                 .indication(interaction, rememberHoverIndication(tint))
-                .padding(horizontal = 11.dp),
+                .padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -485,7 +436,7 @@ private fun StopButton(stopping: Boolean, onClick: () -> Unit) {
             else UnstyledIcon(Lucide.Square, contentDescription = null, tint = tint, modifier = Modifier.size(10.dp))
             Text(
                 stringResource(if (stopping) Res.string.chat_process_stopping else Res.string.chat_stop),
-                style = Theme[typography][label].copy(fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold),
+                style = Theme[typography][dev.hermeskotlin.designsystem.label].copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
                 color = tint,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -507,13 +458,11 @@ private fun FinishedRow(process: BackgroundProcess, expanded: Boolean, onToggle:
     // No exit code and not stopped: how it ended isn't known, so the disc claims neither success nor failure.
     val unknown = !process.stopped && process.exitCode == null
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
-    val borderColor = if (expanded) Theme[colors][strokeStrong] else Theme[colors][stroke]
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, borderColor, shape),
+            .glass(shape)
+            .then(if (expanded) Modifier.border(1.dp, Theme[colors][strokeStrong], shape) else Modifier),
     ) {
         Row(
             Modifier
@@ -525,38 +474,21 @@ private fun FinishedRow(process: BackgroundProcess, expanded: Boolean, onToggle:
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                Modifier
-                    .size(26.dp)
-                    .background(
-                        when {
-                            failed -> Theme[colors][dangerSoft]
-                            succeeded -> Theme[colors][successSoft]
-                            else -> Theme[colors][surface3]
-                        },
-                        CircleShape,
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (unknown) {
-                    Box(Modifier.size(6.dp).background(Theme[colors][textMuted], CircleShape))
-                } else {
-                    UnstyledIcon(
-                        when {
-                            process.stopped -> Lucide.Square
-                            failed -> Lucide.X
-                            else -> Lucide.Check
-                        },
-                        contentDescription = null,
-                        tint = when {
-                            failed -> Theme[colors][danger]
-                            succeeded -> Theme[colors][success]
-                            else -> Theme[colors][textSecondary]
-                        },
-                        modifier = Modifier.size(12.dp),
-                    )
-                }
-            }
+            // How it ended, as a tinted circle: green for exit 0, red for a failure, silver for stopped or unknown.
+            TintedIcon(
+                when {
+                    unknown -> Lucide.Circle
+                    process.stopped -> Lucide.Square
+                    failed -> Lucide.X
+                    else -> Lucide.Check
+                },
+                when {
+                    failed -> Theme[colors][danger]
+                    succeeded -> Theme[colors][success]
+                    else -> Theme[colors][tintSilver]
+                },
+                size = TintedIconSize.Small,
+            )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Command(process, maxLines = if (expanded) 6 else 1, color = Theme[colors][textSecondary])
                 ProcessMetadata(process, running = false, failed = failed)
@@ -565,7 +497,7 @@ private fun FinishedRow(process: BackgroundProcess, expanded: Boolean, onToggle:
                 if (expanded) Lucide.ChevronDown else Lucide.ChevronRight,
                 contentDescription = null,
                 tint = Theme[colors][if (expanded) textSecondary else textMuted],
-                modifier = Modifier.size(14.dp),
+                modifier = Modifier.size(16.dp),
             )
         }
         if (expanded) Output(process)
@@ -591,18 +523,18 @@ private fun ProcessMetadata(process: BackgroundProcess, running: Boolean, failed
         if (running) {
             Text(
                 statusText,
-                style = Theme[typography][code].copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
+                style = Theme[typography][code].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
                 color = Theme[colors][success],
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
-                    .background(Theme[colors][successSoft], RoundedCornerShape(Theme[radii][radiusSmall]))
-                    .padding(horizontal = 6.dp, vertical = 1.dp),
+                    .background(Theme[colors][successSoft], CircleShape)
+                    .padding(horizontal = 8.dp, vertical = 1.dp),
             )
         } else {
             Text(
                 statusText,
-                style = Theme[typography][caption].copy(fontSize = 11.5.sp, fontWeight = if (failed) FontWeight.Medium else FontWeight.Normal),
+                style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = if (failed) FontWeight.Medium else FontWeight.Normal),
                 color = Theme[colors][if (failed) danger else textSecondary],
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -611,19 +543,19 @@ private fun ProcessMetadata(process: BackgroundProcess, running: Boolean, failed
         if (pidText != null) {
             Text(
                 pidText,
-                style = Theme[typography][code].copy(fontSize = 11.sp),
+                style = Theme[typography][code].copy(fontSize = 12.sp),
                 color = Theme[colors][textTertiary],
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
-                    .background(Theme[colors][surface3], RoundedCornerShape(Theme[radii][radiusSmall]))
-                    .padding(horizontal = 6.dp, vertical = 1.dp),
+                    .background(Theme[colors][surface2], CircleShape)
+                    .padding(horizontal = 8.dp, vertical = 1.dp),
             )
         }
         if (cwdText != null) {
             Text(
                 cwdText,
-                style = Theme[typography][code].copy(fontSize = 11.sp),
+                style = Theme[typography][code].copy(fontSize = 12.sp),
                 color = Theme[colors][textTertiary],
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -723,7 +655,7 @@ private fun Output(process: BackgroundProcess) {
                 )
                 Text(
                     process.id,
-                    style = Theme[typography][code].copy(fontSize = 11.sp),
+                    style = Theme[typography][code].copy(fontSize = 12.sp),
                     color = Theme[colors][textTertiary],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -739,7 +671,7 @@ private fun Output(process: BackgroundProcess) {
         val log = @Composable {
             Text(
                 logText ?: AnnotatedString(stringResource(Res.string.chat_process_no_output)),
-                style = Theme[typography][code].copy(fontSize = 11.5.sp, lineHeight = 18.sp),
+                style = Theme[typography][code].copy(fontSize = 12.sp, lineHeight = 18.sp),
                 color = dim,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -771,7 +703,7 @@ internal fun Note(text: String, error: Boolean = false) {
         text,
         style = Theme[typography][body],
         color = if (error) Theme[colors][danger] else Theme[colors][textSecondary],
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = LunaSheetEdge + 4.dp, vertical = 16.dp),
     )
 }
 

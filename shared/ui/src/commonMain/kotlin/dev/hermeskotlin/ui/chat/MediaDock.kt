@@ -1,5 +1,10 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.onAccent
+import dev.hermeskotlin.designsystem.surfaceElevated
+import dev.hermeskotlin.designsystem.body
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -131,17 +136,24 @@ private fun MiniPlayerBar(state: PlaybackState, onToggle: () -> Unit, onShow: ()
     val duration = state.durationMs?.takeIf { it > 0 }
     val fraction = duration?.let { (state.positionMs.toFloat() / it).coerceIn(0f, 1f) } ?: 0f
     val pause = stringResource(Res.string.portmedia_media_pause_named, name)
-    Surface(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth(), elevated = true) {
-        Column {
+    // A floating glass pill over the composer: the gold play button, the clip, and Close; how far, as a gold hairline.
+    val gold = Theme[colors][accent]
+    val onGold = Theme[colors][onAccent]
+    Column(
+        Modifier
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .fillMaxWidth()
+            .glass(RoundedCornerShape(Theme[radii][dev.hermeskotlin.designsystem.radiusLarge]), Theme[colors][surfaceElevated], floating = true),
+    ) {
             Row(Modifier.padding(start = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 when (state.phase) {
                     PlaybackPhase.Loading -> Box(
-                        Modifier.size(40.dp).clickable(onClick = onToggle).semantics { contentDescription = pause },
+                        Modifier.size(48.dp).clickable(onClick = onToggle).semantics { contentDescription = pause },
                         contentAlignment = Alignment.Center,
                     ) { Spinner(Modifier.size(18.dp)) }
-                    PlaybackPhase.Playing -> IconButton(Lucide.Pause, contentDescription = pause, onClick = onToggle)
-                    PlaybackPhase.Ended -> IconButton(Lucide.RotateCcw, contentDescription = stringResource(Res.string.portmedia_media_replay_named, name), onClick = onToggle)
-                    else -> IconButton(Lucide.Play, contentDescription = stringResource(Res.string.portmedia_media_play_named, name), onClick = onToggle)
+                    PlaybackPhase.Playing -> IconButton(Lucide.Pause, contentDescription = pause, onClick = onToggle, tint = onGold, containerColor = gold, iconSize = 18.dp)
+                    PlaybackPhase.Ended -> IconButton(Lucide.RotateCcw, contentDescription = stringResource(Res.string.portmedia_media_replay_named, name), onClick = onToggle, tint = onGold, containerColor = gold, iconSize = 18.dp)
+                    else -> IconButton(Lucide.Play, contentDescription = stringResource(Res.string.portmedia_media_play_named, name), onClick = onToggle, tint = onGold, containerColor = gold, iconSize = 18.dp)
                 }
                 Column(
                     Modifier
@@ -149,16 +161,15 @@ private fun MiniPlayerBar(state: PlaybackState, onToggle: () -> Unit, onShow: ()
                         .clickable(onClickLabel = stringResource(Res.string.portmedia_media_show_in_chat), onClick = onShow)
                         .padding(horizontal = 6.dp, vertical = 8.dp),
                 ) {
-                    Text(name, style = Theme[typography][label], color = Theme[colors][textColor], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(name, style = Theme[typography][body].copy(fontWeight = FontWeight.Medium), color = Theme[colors][textColor], maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(playTimeLabel(state.positionMs, state.durationMs), style = Theme[typography][caption], color = Theme[colors][textTertiary], maxLines = 1)
                 }
                 IconButton(Lucide.X, contentDescription = stringResource(Res.string.portmedia_media_stop_named, name), onClick = onClose)
             }
-            // How far through, as a hairline along the bottom; the row in the chat has the seek bar.
-            Box(Modifier.fillMaxWidth().height(2.dp).background(Theme[colors][surface3])) {
-                Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(Theme[colors][accent]))
+            // How far through, as a gold hairline along the bottom; the row in the chat has the seek bar.
+            Box(Modifier.padding(horizontal = 18.dp).padding(bottom = 6.dp).fillMaxWidth().height(3.dp).clip(CircleShape).background(Theme[colors][surface3])) {
+                Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().clip(CircleShape).background(Theme[colors][accent]))
             }
-        }
     }
 }
 

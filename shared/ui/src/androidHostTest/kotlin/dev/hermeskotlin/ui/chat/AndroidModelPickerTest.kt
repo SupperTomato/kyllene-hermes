@@ -90,13 +90,14 @@ class AndroidModelPickerTest {
         compose.onNode(hasSetTextAction()).performTextInput("shared")
         compose.onNodeWithText("Shared OpenAI").assertIsDisplayed()
         compose.onNodeWithText("Shared Anthropic").assertIsDisplayed()
-        // Both result rows carry the provider name, which is also announced by the group headings.
-        compose.onNodeWithText("OpenAI", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText("Anthropic", useUnmergedTree = true).assertIsDisplayed()
+        // Both result rows carry the provider name, and the group headings say it too, in sentence case.
+        compose.onAllNodesWithText("OpenAI", useUnmergedTree = true).assertCountEquals(2)
+        compose.onAllNodesWithText("Anthropic", useUnmergedTree = true).assertCountEquals(2)
 
         compose.onNode(hasSetTextAction()).performTextReplacement("shared-openai")
         compose.onNodeWithText("Shared OpenAI").assertIsDisplayed()
-        compose.onNodeWithText("OpenAI", useUnmergedTree = true).assertDoesNotExist()
+        // One provider matches: only its heading names it, not the row.
+        compose.onAllNodesWithText("OpenAI", useUnmergedTree = true).assertCountEquals(1)
     }
 
     @Test

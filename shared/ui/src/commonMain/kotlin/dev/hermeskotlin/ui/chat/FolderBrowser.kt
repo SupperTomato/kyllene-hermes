@@ -1,5 +1,13 @@
 package dev.hermeskotlin.ui.chat
 
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.runtime.remember
+import dev.hermeskotlin.designsystem.components.SkyBackground
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.body
+import dev.hermeskotlin.designsystem.tintAmber
+import dev.hermeskotlin.core.media.GatewayFile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -149,9 +157,10 @@ internal fun FolderList(state: FolderBrowserState, showFiles: Boolean, onFile: (
                 stringResource(if (showFiles) Res.string.portmedia_folder_empty else Res.string.portmedia_folder_no_subfolders),
                 stringResource(Res.string.portmedia_folder_empty_detail),
             )
-            else -> LazyColumn(Modifier.fillMaxSize()) {
-                items(shown, key = { (if (it.dir) "d:" else "f:") + it.name }) { entry ->
-                    FolderEntryRow(entry, onClick = { if (entry.dir) state.open(entry) else onFile(entry) })
+            else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 4.dp, bottom = 16.dp)) {
+                // One glass card of rows, as Settings lists its pages.
+                itemsIndexed(shown, key = { _, it -> (if (it.dir) "d:" else "f:") + it.name }) { index, entry ->
+                    FolderEntryRow(entry, first = index == 0, last = index == shown.lastIndex, onClick = { if (entry.dir) state.open(entry) else onFile(entry) })
                 }
                 if (contents.more) {
                     item(key = "more") {
@@ -169,33 +178,34 @@ internal fun FolderList(state: FolderBrowserState, showFiles: Boolean, onFile: (
 }
 
 @Composable
-private fun FolderEntryRow(entry: FolderEntry, onClick: () -> Unit) {
+private fun FolderEntryRow(entry: FolderEntry, first: Boolean, last: Boolean, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
+            .lunaSegment(first, last, divider = LunaSheetRowEdge + 30.dp + 12.dp)
             .heightIn(min = PageRowHeight)
             .handCursor()
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = LunaSheetRowEdge, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        UnstyledIcon(
-            if (entry.dir) Lucide.Folder else Lucide.File,
-            contentDescription = null,
-            tint = if (entry.dir) Theme[colors][accentText] else Theme[colors][textTertiary],
-            modifier = Modifier.size(18.dp),
-        )
+        if (entry.dir) {
+            TintedIcon(Lucide.Folder, Theme[colors][tintAmber], size = TintedIconSize.Small)
+        } else {
+            val kind = remember(entry.name) { GatewayFile("/" + entry.name).kind }
+            TintedIcon(kindIcon(kind), kindTint(kind), size = TintedIconSize.Small)
+        }
         Text(
             entry.name,
-            style = Theme[typography][bodySmall],
+            style = Theme[typography][body],
             color = Theme[colors][textColor],
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         if (entry.dir) {
-            UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(16.dp))
+            UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -203,7 +213,10 @@ private fun FolderEntryRow(entry: FolderEntry, onClick: () -> Unit) {
 /** A full-window page frame for the browsers: the app's background, clear of the system bars. */
 @Composable
 internal fun FolderPageFrame(content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().background(Theme[colors][background]).windowInsetsPadding(WindowInsets.safeDrawing)) {
-        content()
+    // Luna's sky behind the page, as behind every screen.
+    SkyBackground(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            content()
+        }
     }
 }

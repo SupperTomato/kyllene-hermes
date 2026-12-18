@@ -152,10 +152,10 @@ class SessionControlPanelTest {
                     }
                 }
             }
-            waitUntil { onAllNodes(hasText("HEARTBEAT")).fetchSemanticsNodes().isNotEmpty() }
-            val headerBounds = onNodeWithText("HEARTBEAT").fetchSemanticsNode().boundsInRoot
+            waitUntil { onAllNodes(hasText("Heartbeat")).fetchSemanticsNodes().isNotEmpty() }
+            val headerBounds = onNodeWithText("Heartbeat").fetchSemanticsNode().boundsInRoot
             val pillBounds = onNode(hasText("Toutes les 12 h 30 min", substring = true)).fetchSemanticsNode().boundsInRoot
-            assertTrue(headerBounds.height < 30f, "HEARTBEAT eyebrow wrapped across lines at 360dp 1.5x font scale: $headerBounds")
+            assertTrue(headerBounds.height < 45f, "Heartbeat heading wrapped across lines at 360dp 1.5x font scale: $headerBounds")
             assertTrue(pillBounds.left >= headerBounds.right, "Status pill overlapped eyebrow: header=$headerBounds pill=$pillBounds")
             assertTrue(pillBounds.right <= 360f, "Status pill overflowed 360dp: $pillBounds")
         }
@@ -250,9 +250,9 @@ class SessionControlPanelTest {
                         }
                     }
                 }
-                waitUntil { onAllNodesWithText("SUB-GOALS").fetchSemanticsNodes().isNotEmpty() }
+                waitUntil { onAllNodesWithText("Sub-goals").fetchSemanticsNodes().isNotEmpty() }
                 val titleBounds = onNodeWithText("Ship the session control sheet").fetchSemanticsNode().boundsInRoot
-                val subgoalsBounds = onNodeWithText("SUB-GOALS").fetchSemanticsNode().boundsInRoot
+                val subgoalsBounds = onNodeWithText("Sub-goals").fetchSemanticsNode().boundsInRoot
                 gap = subgoalsBounds.top - titleBounds.bottom
             }
             return gap
@@ -324,7 +324,7 @@ class SessionControlPanelTest {
                     }
                 }
                 waitUntil { onAllNodesWithText("Goal and loops").fetchSemanticsNodes().isNotEmpty() }
-                onNodeWithText("GOAL").assertIsDisplayed()
+                onNodeWithText("Goal").assertIsDisplayed()
                 onNodeWithText("Working").assertIsDisplayed()
                 onNodeWithText("4 of 20 turns").assertIsDisplayed()
                 onNodeWithText("20%").assertIsDisplayed()
@@ -353,7 +353,7 @@ class SessionControlPanelTest {
                     }
                 }
                 waitUntil { onAllNodesWithText("Goal and loops").fetchSemanticsNodes().isNotEmpty() }
-                onNodeWithText("GOAL").assertIsDisplayed()
+                onNodeWithText("Goal").assertIsDisplayed()
                 onNodeWithText("exit 1").performScrollTo().assertIsDisplayed()
                 val pill = onNodeWithText("Working").fetchSemanticsNode().boundsInRoot
                 assertTrue(pill.right <= 1280f, "Working pill overflowed 1280dp (dark=$dark): $pill")

@@ -1,5 +1,15 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.tintAmber
+import dev.hermeskotlin.designsystem.tintLilac
+import dev.hermeskotlin.designsystem.tintMint
+import dev.hermeskotlin.designsystem.tintPeriwinkle
+import dev.hermeskotlin.designsystem.tintRose
+import dev.hermeskotlin.designsystem.tintSilver
+import dev.hermeskotlin.designsystem.tintSky
+import androidx.compose.ui.unit.sp
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.clearOfWindowControls
@@ -420,16 +430,17 @@ internal fun FileViewerPage(
     Column(Modifier.fillMaxSize().background(Theme[colors][background]).windowInsetsPadding(WindowInsets.safeDrawing)) {
         Row(
             // Full screen on the desktop it's in the title bar's row: Back and Open in app stay clear of its buttons.
-            Modifier.fillMaxWidth().clearOfWindowControls().padding(start = 4.dp, end = 8.dp, top = 6.dp, bottom = 12.dp),
+            Modifier.fillMaxWidth().clearOfWindowControls().padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             IconButton(Lucide.ArrowLeft, contentDescription = stringResource(if (canGoBack) Res.string.common_back else Res.string.chat_close), onClick = { editor.leave(onDismiss) }, tint = Theme[colors][textColor])
             KindTile(kind)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     file.name,
-                    style = Theme[typography][title].copy(fontWeight = FontWeight.SemiBold),
+                    // A viewer's calm chrome: the name in the top bar's Sora heading, not a page title.
+                    style = Theme[typography][dev.hermeskotlin.designsystem.heading],
                     color = Theme[colors][textColor],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -442,7 +453,7 @@ internal fun FileViewerPage(
                         pdf?.pages?.aspects?.size?.let { pluralStringResource(Res.plurals.chat_pdf_pages, it, it) },
                         file.line?.let { stringResource(Res.string.chat_file_line, it) },
                     ).joinToString(" · "),
-                    style = Theme[typography][caption],
+                    style = Theme[typography][caption].copy(fontSize = 12.5.sp),
                     color = Theme[colors][textTertiary],
                     maxLines = 1,
                     overflow = TextOverflow.MiddleEllipsis,
@@ -769,13 +780,11 @@ private fun Unavailable(file: GatewayFile, kind: GatewayFileKind, error: String?
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        val tint = if (error != null) Theme[colors][danger] else Theme[colors][accent]
-        Box(
-            Modifier.size(64.dp).background(if (error != null) Theme[colors][dangerSoft] else Theme[colors][accentSoft], RoundedCornerShape(20.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            UnstyledIcon(if (error != null) Lucide.FileWarning else kindIcon(kind), contentDescription = null, tint = tint, modifier = Modifier.size(28.dp))
-        }
+        TintedIcon(
+            if (error != null) Lucide.FileWarning else kindIcon(kind),
+            if (error != null) Theme[colors][danger] else kindTint(kind),
+            size = TintedIconSize.Tile,
+        )
         Spacer(Modifier.height(16.dp))
         Text(
             when {
@@ -783,8 +792,9 @@ private fun Unavailable(file: GatewayFile, kind: GatewayFileKind, error: String?
                 file.extension.isEmpty() -> stringResource(Res.string.chat_file_no_preview)
                 else -> stringResource(Res.string.chat_file_no_preview_type, file.extension.uppercase())
             },
-            style = Theme[typography][label],
+            style = Theme[typography][dev.hermeskotlin.designsystem.heading].copy(fontSize = 16.sp, lineHeight = 21.sp),
             color = Theme[colors][textColor],
+            textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(6.dp))
         Text(
@@ -829,13 +839,22 @@ private fun Banner(text: String, tint: Color, background: Color) {
 /** The file's type on a tinted tile, the way the viewer's header names it at a glance. */
 @Composable
 private fun KindTile(kind: GatewayFileKind) {
-    Box(
-        Modifier.size(40.dp).background(Theme[colors][accentSoft], RoundedCornerShape(12.dp)),
-        contentAlignment = Alignment.Center,
-    ) {
-        UnstyledIcon(kindIcon(kind), contentDescription = kindLabel(kind), tint = Theme[colors][accentText], modifier = Modifier.size(22.dp))
-    }
+    TintedIcon(kindIcon(kind), kindTint(kind), size = TintedIconSize.Row, contentDescription = kindLabel(kind))
 }
+
+/** A kind of file's category tint, for its round icon: text periwinkle, code mint, tables sky, PDFs rose and so on. */
+@Composable
+internal fun kindTint(kind: GatewayFileKind): Color = Theme[colors][
+    when (kind) {
+        GatewayFileKind.Markdown, GatewayFileKind.Text -> tintPeriwinkle
+        GatewayFileKind.Json, GatewayFileKind.Code -> tintMint
+        GatewayFileKind.Table -> tintSky
+        GatewayFileKind.Html, GatewayFileKind.Svg, GatewayFileKind.Image -> tintLilac
+        GatewayFileKind.Pdf, GatewayFileKind.Video -> tintRose
+        GatewayFileKind.Audio -> tintAmber
+        GatewayFileKind.Other -> tintSilver
+    },
+]
 
 internal fun kindIcon(kind: GatewayFileKind): ImageVector = when (kind) {
     GatewayFileKind.Markdown, GatewayFileKind.Text -> Lucide.FileText

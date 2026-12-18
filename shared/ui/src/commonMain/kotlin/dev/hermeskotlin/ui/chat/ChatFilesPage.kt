@@ -1,5 +1,13 @@
 package dev.hermeskotlin.ui.chat
 
+import androidx.compose.foundation.lazy.itemsIndexed
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.body
+import dev.hermeskotlin.designsystem.tintLilac
+import dev.hermeskotlin.designsystem.tintPeriwinkle
+import dev.hermeskotlin.designsystem.tintSilver
+import dev.hermeskotlin.designsystem.tintSky
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -132,14 +140,18 @@ private fun ThisChatFiles(messages: List<ChatMessage>, cwd: String?, onOpen: (Ga
         }
         return
     }
-    LazyColumn(modifier) {
+    LazyColumn(modifier, contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 16.dp)) {
         if (produced.isNotEmpty()) {
             item(key = "h-produced") { SectionLabel(stringResource(Res.string.portmedia_files_from_agent), produced.size) }
-            items(produced, key = { "p:" + (it.file?.path ?: it.name) }) { DocumentRow(it, null, onOpen) }
+            itemsIndexed(produced, key = { _, it -> "p:" + (it.file?.path ?: it.name) }) { i, it ->
+                DocumentRow(it, null, onOpen, first = i == 0, last = i == produced.lastIndex)
+            }
         }
         if (sent.isNotEmpty()) {
             item(key = "h-sent") { SectionLabel(stringResource(Res.string.portmedia_files_from_you), sent.size) }
-            items(sent, key = { "s:" + (it.file?.path ?: it.name) }) { DocumentRow(it, null, onOpen) }
+            itemsIndexed(sent, key = { _, it -> "s:" + (it.file?.path ?: it.name) }) { i, it ->
+                DocumentRow(it, null, onOpen, first = i == 0, last = i == sent.lastIndex)
+            }
         }
         if (documents.any { it.file == null }) {
             item(key = "note") {
@@ -186,15 +198,17 @@ private fun LibraryFiles(
                         stringResource(Res.string.portmedia_library_summary, read.value.chatsRead),
                         style = Theme[typography][caption],
                         color = Theme[colors][textTertiary],
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 6.dp, bottom = 10.dp),
                     )
                 }
-                items(items, key = { "${it.sessionId}|${it.document?.file?.path ?: it.link}" }) { item ->
+                itemsIndexed(items, key = { _, it -> "${it.sessionId}|${it.document?.file?.path ?: it.link}" }) { i, item ->
                     val document = item.document
+                    val first = i == 0
+                    val last = i == items.lastIndex
                     if (document != null) {
-                        DocumentRow(document, item, onOpen, onOpenChat)
+                        DocumentRow(document, item, onOpen, onOpenChat, first, last)
                     } else {
-                        LinkRow(item, onClick = { runCatching { uriHandler.openUri(item.link.orEmpty()) } }, onOpenChat)
+                        LinkRow(item, onClick = { runCatching { uriHandler.openUri(item.link.orEmpty()) } }, onOpenChat, first, last)
                     }
                 }
             }
@@ -214,9 +228,10 @@ private fun LibraryFiles(
 
 @Composable
 private fun SectionLabel(heading: String, count: Int) {
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(heading, style = Theme[typography][label], color = Theme[colors][textSecondary])
-        Text(count.toString(), style = Theme[typography][caption], color = Theme[colors][textTertiary])
+    // Sentence case at the page's 24dp edge, its count in gold, over a glass card of rows.
+    Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(heading, style = Theme[typography][label], color = Theme[colors][textTertiary])
+        Text(count.toString(), style = Theme[typography][label], color = Theme[colors][accentText])
     }
 }
 
@@ -226,6 +241,8 @@ private fun DocumentRow(
     item: LibraryItem?,
     onOpen: (GatewayFile) -> Unit,
     onOpenChat: ((String, String) -> Unit)? = null,
+    first: Boolean = true,
+    last: Boolean = true,
 ) {
     val file = document.file
     val icon = when {
@@ -235,6 +252,15 @@ private fun DocumentRow(
     }
     EntryRow(
         icon = icon,
+        tint = Theme[colors][
+            when {
+                document.isImage -> tintLilac
+                icon == Lucide.FileText -> tintPeriwinkle
+                else -> tintSilver
+            },
+        ],
+        first = first,
+        last = last,
         title = document.name,
         subtitle = item?.chatTitle ?: file?.folder,
         enabled = file != null,
@@ -244,10 +270,13 @@ private fun DocumentRow(
 }
 
 @Composable
-private fun LinkRow(item: LibraryItem, onClick: () -> Unit, onOpenChat: (String, String) -> Unit) {
+private fun LinkRow(item: LibraryItem, onClick: () -> Unit, onOpenChat: (String, String) -> Unit, first: Boolean = true, last: Boolean = true) {
     val link = item.link.orEmpty()
     EntryRow(
         icon = Lucide.Link,
+        tint = Theme[colors][tintSky],
+        first = first,
+        last = last,
         title = link.substringAfter("://").removePrefix("www.").ifEmpty { link },
         subtitle = item.chatTitle,
         enabled = true,
@@ -259,6 +288,9 @@ private fun LinkRow(item: LibraryItem, onClick: () -> Unit, onOpenChat: (String,
 @Composable
 private fun EntryRow(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
+    tint: androidx.compose.ui.graphics.Color,
+    first: Boolean,
+    last: Boolean,
     title: String,
     subtitle: String?,
     enabled: Boolean,
@@ -269,18 +301,19 @@ private fun EntryRow(
     Row(
         Modifier
             .fillMaxWidth()
+            .lunaSegment(first, last)
             .heightIn(min = PageRowHeight)
             .handCursor()
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = LunaSheetRowEdge, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        UnstyledIcon(icon, contentDescription = null, tint = if (enabled) Theme[colors][accentText] else Theme[colors][textTertiary], modifier = Modifier.size(18.dp))
-        Column(Modifier.weight(1f)) {
+        TintedIcon(icon, if (enabled) tint else Theme[colors][tintSilver])
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 title,
-                style = Theme[typography][bodySmall],
+                style = Theme[typography][body],
                 color = if (enabled) Theme[colors][textColor] else Theme[colors][textTertiary],
                 maxLines = 1,
                 overflow = TextOverflow.MiddleEllipsis,
@@ -288,7 +321,7 @@ private fun EntryRow(
             subtitle?.let {
                 Text(
                     it,
-                    style = Theme[typography][caption],
+                    style = Theme[typography][bodySmall],
                     color = if (onSubtitle != null) Theme[colors][accentText] else Theme[colors][textTertiary],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

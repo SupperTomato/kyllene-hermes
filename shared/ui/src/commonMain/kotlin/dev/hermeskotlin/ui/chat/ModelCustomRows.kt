@@ -57,14 +57,18 @@ private fun ModelCustomRow(icon: androidx.compose.ui.graphics.vector.ImageVector
     Row(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp)
+            .padding(vertical = 4.dp)
+            .lunaSegment(first = true, last = true)
+            .heightIn(min = 52.dp)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = LunaSheetRowEdge, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(16.dp))
-        Text(label, style = Theme[typography][bodySmall], color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        dev.hermeskotlin.designsystem.components.TintedIcon(
+            icon, Theme[colors][dev.hermeskotlin.designsystem.tintSilver], size = dev.hermeskotlin.designsystem.components.TintedIconSize.Small,
+        )
+        Text(label, style = Theme[typography][dev.hermeskotlin.designsystem.body], color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         note?.let { Text(it, style = Theme[typography][caption], color = Theme[colors][textTertiary], maxLines = 1) }
     }
 }

@@ -1,5 +1,9 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+import com.composables.icons.lucide.CloudOff
+import dev.hermeskotlin.designsystem.caption
 import dev.hermeskotlin.designsystem.fade
 import dev.hermeskotlin.designsystem.components.ScrollbarBox
 
@@ -228,28 +232,34 @@ internal fun CheckpointsSheetView(
     var expanded by remember { mutableStateOf(initiallyExpanded) }
     var confirm by remember { mutableStateOf<Checkpoint?>(null) }
     val use24Hour = uses24HourClock()
-    BottomSheet(visible = visible, onDismiss = onDismiss) {
+    LunaChatSheet(visible = visible, onDismiss = onDismiss) {
         val list = state.list
-        SheetHeader(
-            title = stringResource(Res.string.chat_checkpoints_title),
+        LunaSheetTitle(
+            stringResource(Res.string.chat_checkpoints_title),
             subtitle = when {
                 list == null || !list.enabled || list.checkpoints.isEmpty() -> stringResource(Res.string.chat_checkpoints_subtitle)
                 else -> pluralStringResource(Res.plurals.chat_checkpoints_count, list.checkpoints.size, list.checkpoints.size)
             },
+            leading = { TintedIcon(Lucide.History, Theme[colors][tintLilac], size = TintedIconSize.Medium) },
         )
         when {
             list == null && state.error != null ->
-                Note(state.error.ifEmpty { stringResource(Res.string.chat_checkpoints_read_failed) }, error = true)
+                LunaSheetEmpty(Lucide.CloudOff, state.error.ifEmpty { stringResource(Res.string.chat_checkpoints_read_failed) }, error = true)
             list == null && state.unavailable ->
-                Note(stringResource(Res.string.chat_available_after_first_reply))
-            list == null -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Spinner() }
-            !list.enabled -> Note(stringResource(Res.string.chat_checkpoints_off))
-            list.checkpoints.isEmpty() -> Note(stringResource(Res.string.chat_checkpoints_none))
+                LunaSheetEmpty(Lucide.History, stringResource(Res.string.chat_available_after_first_reply), tint = Theme[colors][tintLilac])
+            list == null -> LunaSheetSkeleton(rows = 3, modifier = Modifier.padding(bottom = 8.dp))
+            !list.enabled -> LunaSheetEmpty(Lucide.History, stringResource(Res.string.chat_checkpoints_off), tint = Theme[colors][tintSilver])
+            list.checkpoints.isEmpty() -> LunaSheetEmpty(
+                Lucide.History,
+                stringResource(Res.string.chat_checkpoints_none),
+                body = stringResource(Res.string.luna_sheets_checkpoints_empty_body),
+                tint = Theme[colors][tintLilac],
+            )
             else -> ScrollbarBox { listState -> LazyColumn(
                 Modifier.fillMaxWidth().heightIn(max = 560.dp),
                 state = listState,
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(horizontal = LunaSheetCardEdge, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(list.checkpoints, key = { it.hash }) { checkpoint ->
                     CheckpointRow(
@@ -310,43 +320,31 @@ private fun CheckpointRow(
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface2])
-            .border(1.dp, Theme[colors][if (expanded) strokeStrong else stroke], shape),
+            .glass(shape)
+            .then(if (expanded) Modifier.border(1.dp, Theme[colors][accentStroke], shape) else Modifier),
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .handCursor()
                 .clickable(role = Role.Button, onClickLabel = stringResource(if (expanded) Res.string.chat_checkpoints_hide_changes else Res.string.chat_checkpoints_show_changes), onClick = onToggle)
-                .padding(start = 10.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                Modifier
-                    .size(24.dp)
-                    .background(Theme[colors][if (expanded) accentSoft else surface3], CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                UnstyledIcon(
-                    Lucide.History,
-                    contentDescription = null,
-                    tint = Theme[colors][if (expanded) accentText else textTertiary],
-                    modifier = Modifier.size(13.dp),
-                )
-            }
+            TintedIcon(Lucide.History, Theme[colors][if (expanded) accent else tintLilac], size = TintedIconSize.Small)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
                     checkpoint.message.ifBlank { stringResource(Res.string.chat_checkpoint) },
-                    style = Theme[typography][body].copy(fontSize = 14.5.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium),
+                    style = Theme[typography][body].copy(fontWeight = FontWeight.Medium),
                     color = Theme[colors][text],
                     maxLines = if (expanded) 4 else 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     "$time · ${checkpoint.shortHash}",
-                    style = Theme[typography][code].copy(fontSize = 11.5.sp),
+                    // Geist rather than mono: the narrower face keeps the time and the short hash on the line.
+                    style = Theme[typography][caption].copy(fontSize = 12.5.sp),
                     color = Theme[colors][textTertiary],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -356,7 +354,7 @@ private fun CheckpointRow(
                 if (expanded) Lucide.ChevronDown else Lucide.ChevronRight,
                 contentDescription = null,
                 tint = Theme[colors][if (expanded) accentText else textTertiary],
-                modifier = Modifier.size(14.dp),
+                modifier = Modifier.size(16.dp),
             )
             Button(
                 stringResource(Res.string.chat_restore),
@@ -413,7 +411,7 @@ private fun DiffText(diff: CheckpointDiff) {
     val hunkBg = Theme[colors][accentSoft]
     val header = Theme[colors][textTertiary]
     val plain = Theme[colors][textSecondary]
-    val style = Theme[typography][code].copy(fontSize = 11.5.sp, lineHeight = 18.sp)
+    val style = Theme[typography][code].copy(fontSize = 12.sp, lineHeight = 18.sp)
     val parsedStat = remember(diff.stat) { parseDiffStat(diff.stat) }
     val lines = remember(diff.diff) {
         if (diff.diff.isBlank()) {
@@ -485,7 +483,7 @@ private fun DiffStatBar(rawStat: String, parsed: DiffStat?) {
     Row(
         Modifier
             .fillMaxWidth()
-            .background(Theme[colors][surface2].fade(0.55f))
+            .background(Theme[colors][surface2])
             .drawBehind { drawLine(line, Offset(0f, size.height), Offset(size.width, size.height), 1.dp.toPx()) }
             .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -500,7 +498,7 @@ private fun DiffStatBar(rawStat: String, parsed: DiffStat?) {
             ) {
                 Text(
                     parsed.files.first(),
-                    style = Theme[typography][code].copy(fontSize = 11.5.sp, fontWeight = FontWeight.Medium),
+                    style = Theme[typography][code].copy(fontSize = 12.sp, fontWeight = FontWeight.Medium),
                     color = Theme[colors][text],
                     maxLines = 1,
                     overflow = TextOverflow.MiddleEllipsis,
@@ -509,7 +507,7 @@ private fun DiffStatBar(rawStat: String, parsed: DiffStat?) {
                 if (parsed.extraFiles > 0) {
                     Text(
                         "+${parsed.extraFiles}",
-                        style = Theme[typography][code].copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+                        style = Theme[typography][code].copy(fontSize = 12.sp, fontWeight = FontWeight.Medium),
                         color = Theme[colors][textTertiary],
                         maxLines = 1,
                     )
@@ -524,7 +522,7 @@ private fun DiffStatBar(rawStat: String, parsed: DiffStat?) {
         } else {
             Text(
                 rawStat.trim(),
-                style = Theme[typography][code].copy(fontSize = 11.5.sp),
+                style = Theme[typography][code].copy(fontSize = 12.sp),
                 color = Theme[colors][textSecondary],
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -538,7 +536,7 @@ private fun DiffStatBar(rawStat: String, parsed: DiffStat?) {
 private fun DiffCountPill(text: String, tint: Color, container: Color) {
     Text(
         text,
-        style = Theme[typography][code].copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
+        style = Theme[typography][code].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
         color = tint,
         maxLines = 1,
         modifier = Modifier
