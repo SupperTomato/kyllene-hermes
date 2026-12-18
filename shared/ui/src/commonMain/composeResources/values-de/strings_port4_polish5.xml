@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="port4_polish5_si_phone_guard">Vergleiche ihn mit dem Code auf dem Computer und mach nur weiter, wenn du das dort selbst gestartet hast.</string>
+    <string name="port4_polish5_ahead_voice">Oder antworte laut: „ja“ oder „nein“.</string>
+    <string name="port4_polish5_ahead_listening">Hört zu: sag „ja“ oder „nein“.</string>
+    <string name="port4_polish5_ahead_timeout">Ohne Antwort in %1$d Sekunden wird nichts gesendet.</string>
 </resources>

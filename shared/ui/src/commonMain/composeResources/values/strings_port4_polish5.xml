@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="port4_polish5_si_phone_guard">Compare it with the code on the computer, and go on only if you started this there yourself.</string>
+    <string name="port4_polish5_ahead_voice">Or answer out loud: “yes” or “no”.</string>
+    <string name="port4_polish5_ahead_listening">Listening: say “yes” or “no”.</string>
+    <string name="port4_polish5_ahead_timeout">No answer in %1$d seconds sends nothing.</string>
 </resources>

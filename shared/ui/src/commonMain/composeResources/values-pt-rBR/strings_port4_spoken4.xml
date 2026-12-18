@@ -23,8 +23,8 @@
     <string name="spoken4_stop_detail">A fala pendente aguarda dez segundos e espera você terminar de falar.</string>
     <string name="spoken4_ahead_title">Confirmar ações faladas</string>
     <string name="spoken4_ahead_detail">Pede confirmação antes de encaminhar um pedido falado que possa enviar, comprar, reservar, publicar, excluir ou alterar algo.</string>
-    <string name="spoken4_ahead_card">Enviar esta solicitação?</string>
+    <string name="spoken4_ahead_card">Enviar este pedido ao Hermes?</string>
     <string name="spoken4_ahead_prompt">Enviar esta solicitação? Diga yes para enviar ou no para cancelar.</string>
-    <string name="spoken4_ahead_send">Enviar solicitação</string>
-    <string name="spoken4_ahead_cancel">Cancelar</string>
+    <string name="spoken4_ahead_send">Enviar ao Hermes</string>
+    <string name="spoken4_ahead_cancel">Não enviar</string>
 </resources>

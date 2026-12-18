@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.voice
 
+import androidx.compose.ui.draw.alpha
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -162,35 +163,41 @@ internal fun VoiceScreen(
                         )
                     }
                 },
-                modifier = Modifier.widthIn(max = 640.dp),
+                modifier = Modifier.widthIn(max = 640.dp).then(if (state.spoken4Decision != null) Modifier.alpha(0.45f) else Modifier),
             )
             AnimatedVisibility(tuning && tunable, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                 ListeningTuning(state, Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp))
             }
-            if (compact) {
+            // A request held for the go-ahead dims the stage behind its card, as a scrim would: the call waits on the answer.
+            val holding = state.spoken4Decision != null
+            val held = if (holding) Modifier.alpha(0.3f) else Modifier
+            if (compact && holding) {
+                // The cover has no room for the stage beside the card: the question takes its place.
+            } else if (compact) {
                 // Share a row so the caption still has space above the mode picker and call controls.
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    VoiceStage(state, onSkip, onSendNow, Modifier.size(72.dp))
-                    VoiceStatus(state, Modifier.weight(1f))
+                    val noted = !state.voice4Note.isNullOrBlank()
+                    VoiceStage(state, onSkip, onSendNow, Modifier.size(if (noted) 56.dp else 72.dp).then(held))
+                    VoiceStatus(state, Modifier.weight(1f).then(held), hintLines = if (noted) 1 else 2)
                 }
             } else {
-                VoiceStage(state, onSkip, onSendNow, Modifier.padding(top = if (roomy) 16.dp else 4.dp).height(stage))
-                VoiceStatus(state, Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 24.dp))
+                VoiceStage(state, onSkip, onSendNow, Modifier.padding(top = if (roomy) 16.dp else 4.dp).height(if (holding) (stage * 0.4f).coerceAtLeast(64.dp) else stage).then(held))
+                VoiceStatus(state, Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 24.dp).then(held), hintLines = if (holding) 0 else 2)
             }
             AnimatedVisibility(state.working != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                 LunaWorkingPill(state.working.orEmpty(), Modifier.padding(top = 10.dp).widthIn(max = 300.dp))
             }
-            if (roomy) LunaVoiceLevels(state, Modifier.padding(top = 14.dp))
+            if (roomy && !holding) LunaVoiceLevels(state, Modifier.padding(top = 14.dp))
             VoiceCaptions(
                 state,
                 lastReply,
                 captions,
                 heard,
-                Modifier.weight(1f).widthIn(max = 640.dp).fillMaxWidth(),
+                Modifier.weight(1f).widthIn(max = 640.dp).fillMaxWidth().then(held),
                 roomy,
                 compact,
             )
@@ -203,18 +210,21 @@ internal fun VoiceScreen(
                 SpokenVolumeNotice()
                 // Only noise heard, or the phone's microphone took over (voice4, Voice4VoiceNote.kt).
                 Voice4VoiceNote(state.voice4Note, compact = compact)
-                Spoken4DecisionCard(state.spoken4Decision)
+                Spoken4DecisionCard(state.spoken4Decision, listening = state.phase == VoicePhase.Listening, compact = compact)
                 // Standby, a phone call's pause, the call's tasks and what's better seen than heard (round 3).
                 LiveCallScreenExtras(state, visuals.takeIf { captions }, onWake)
-                if (onInputMode != null && !state.live && mobileControls) VoiceModeChoice(state.inputMode, onInputMode)
+                if (onInputMode != null && !state.live && mobileControls && !(compact && holding)) Box(held) { VoiceModeChoice(state.inputMode, onInputMode) }
             }
-            VoiceControls(state, captions, onToggleCaptions, onSkip, onMute, onEnd, onType, onSendNow, onRepeat, onCamera, photos, roomy)
+            // Still there to mute or end the call, a step back behind the decision.
+            Box(if (state.spoken4Decision != null && !compact) Modifier.alpha(0.6f) else Modifier) {
+                VoiceControls(state, captions, onToggleCaptions, onSkip, onMute, onEnd, onType, onSendNow, onRepeat, onCamera, photos, roomy)
+            }
         }
     }
 }
 
 @Composable
-private fun VoiceStatus(state: VoiceChatState, modifier: Modifier) {
+private fun VoiceStatus(state: VoiceChatState, modifier: Modifier, hintLines: Int = 2) {
     // No live region: the label flips with every breath you take, and the mic could hear TalkBack say so.
     Column(modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
@@ -225,12 +235,12 @@ private fun VoiceStatus(state: VoiceChatState, modifier: Modifier) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        Text(
+        if (hintLines > 0) Text(
             hintText(state),
             style = Theme[typography][bodySmall].copy(fontSize = 13.sp, lineHeight = 18.sp),
             color = Theme[colors][textTertiary],
             textAlign = TextAlign.Center,
-            maxLines = 2,
+            maxLines = hintLines,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(top = 6.dp),
         )

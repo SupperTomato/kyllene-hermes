@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="port4_polish5_si_phone_guard">请与电脑上的代码核对，只有在你本人从那台电脑发起时才继续。</string>
+    <string name="port4_polish5_ahead_voice">也可以直接说“是”或“不”。</string>
+    <string name="port4_polish5_ahead_listening">正在听：说“是”或“不”。</string>
+    <string name="port4_polish5_ahead_timeout">%1$d 秒内不回答则不发送任何内容。</string>
 </resources>

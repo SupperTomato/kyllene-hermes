@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="port4_polish5_si_phone_guard">Comparez-le au code affiché sur l’ordinateur, et ne continuez que si vous l’avez lancé vous-même là-bas.</string>
+    <string name="port4_polish5_ahead_voice">Ou répondez à voix haute : « oui » ou « non ».</string>
+    <string name="port4_polish5_ahead_listening">À l’écoute : dites « oui » ou « non ».</string>
+    <string name="port4_polish5_ahead_timeout">Sans réponse en %1$d secondes, rien n’est envoyé.</string>
 </resources>

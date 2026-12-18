@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="port4_polish5_si_phone_guard">Vesd össze a számítógépen látható kóddal, és csak akkor folytasd, ha ott te magad indítottad.</string>
+    <string name="port4_polish5_ahead_voice">Vagy válaszolj hangosan: „igen” vagy „nem”.</string>
+    <string name="port4_polish5_ahead_listening">Figyel: mondd, hogy „igen” vagy „nem”.</string>
+    <string name="port4_polish5_ahead_timeout">Ha %1$d másodpercig nincs válasz, semmi sem megy el.</string>
 </resources>

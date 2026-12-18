@@ -23,8 +23,8 @@
     <string name="spoken4_stop_detail">Wartende Sprachausgaben warten zehn Sekunden und lassen dich ausreden.</string>
     <string name="spoken4_ahead_title">Gesprochene Aktionen bestätigen</string>
     <string name="spoken4_ahead_detail">Fragt nach, bevor gesprochene Anfragen zum Senden, Kaufen, Buchen, Posten, Löschen oder Ändern weitergegeben werden.</string>
-    <string name="spoken4_ahead_card">Diese Anfrage senden?</string>
+    <string name="spoken4_ahead_card">Diese Bitte an Hermes senden?</string>
     <string name="spoken4_ahead_prompt">Diese Anfrage senden? Sag Ja zum Senden oder Nein zum Abbrechen.</string>
-    <string name="spoken4_ahead_send">Anfrage senden</string>
-    <string name="spoken4_ahead_cancel">Abbrechen</string>
+    <string name="spoken4_ahead_send">An Hermes senden</string>
+    <string name="spoken4_ahead_cancel">Nicht senden</string>
 </resources>

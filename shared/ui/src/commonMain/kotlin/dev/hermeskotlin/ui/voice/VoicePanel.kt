@@ -130,7 +130,7 @@ internal fun VoicePanel(
     ) {
         // A reply about to play with the volume all but off says so (VoiceOutputLine).
         SpokenVolumeNotice()
-        Spoken4DecisionCard(state.spoken4Decision)
+        Spoken4DecisionCard(state.spoken4Decision, listening = state.phase == VoicePhase.Listening)
         // The orb opens the voice chat over the whole screen again.
         val voiceChat = stringResource(Res.string.voice_chat)
         // The voice screen's full moon, small: it ripples with your voice, glows with Hermes's and turns its arc.

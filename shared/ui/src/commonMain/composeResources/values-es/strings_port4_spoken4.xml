@@ -23,8 +23,8 @@
     <string name="spoken4_stop_detail">Las lecturas pendientes esperan diez segundos y te dejan terminar de hablar.</string>
     <string name="spoken4_ahead_title">Confirmar acciones por voz</string>
     <string name="spoken4_ahead_detail">Pregunta antes de pasar una solicitud de voz que pueda enviar, comprar, reservar, publicar, borrar o cambiar algo.</string>
-    <string name="spoken4_ahead_card">¿Enviar esta solicitud?</string>
+    <string name="spoken4_ahead_card">¿Enviar esta petición a Hermes?</string>
     <string name="spoken4_ahead_prompt">¿Enviar esta solicitud? Di sí para enviarla o no para cancelar.</string>
-    <string name="spoken4_ahead_send">Enviar solicitud</string>
-    <string name="spoken4_ahead_cancel">Cancelar</string>
+    <string name="spoken4_ahead_send">Enviar a Hermes</string>
+    <string name="spoken4_ahead_cancel">No enviar</string>
 </resources>

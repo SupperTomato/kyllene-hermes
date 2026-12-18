@@ -23,8 +23,8 @@
     <string name="spoken4_stop_detail">La parole en attente patiente dix secondes et vous laisse finir de parler.</string>
     <string name="spoken4_ahead_title">Confirmer les actions vocales</string>
     <string name="spoken4_ahead_detail">Demande avant de transmettre une demande vocale qui peut envoyer, acheter, réserver, publier, supprimer ou modifier quelque chose.</string>
-    <string name="spoken4_ahead_card">Envoyer cette demande ?</string>
+    <string name="spoken4_ahead_card">Envoyer cette demande à Hermes ?</string>
     <string name="spoken4_ahead_prompt">Envoyer cette demande ? Dites oui pour envoyer ou non pour annuler.</string>
-    <string name="spoken4_ahead_send">Envoyer la demande</string>
-    <string name="spoken4_ahead_cancel">Annuler</string>
+    <string name="spoken4_ahead_send">Envoyer à Hermes</string>
+    <string name="spoken4_ahead_cancel">Ne pas envoyer</string>
 </resources>
