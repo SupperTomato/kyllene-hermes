@@ -83,7 +83,7 @@ class PhoneToolPermissionTest {
         permission.performScrollTo().performClick()
         onNodeWithText(title).assertIsDisplayed()
         // Calendar writes need no app in front: the user is told they happen even while Kyllene is closed.
-        onNodeWithText("even while Kyllene is closed", substring = true).assertIsDisplayed()
+        onNodeWithText("even while Luna is closed", substring = true).assertIsDisplayed()
         onNodeWithText("Cancel").performClick()
         waitUntil { onAllNodesWithText(title).fetchSemanticsNodes().isEmpty() }
         assertEquals(emptyList(), changes)

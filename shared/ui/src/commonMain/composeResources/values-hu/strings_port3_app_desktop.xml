@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The app itself and the desktop build (port3/app-desktop). -->
 <resources>
-    <string name="appdesk_crash_title">A Kyllene váratlanul bezárult</string>
+    <string name="appdesk_crash_title">A Luna váratlanul bezárult</string>
     <string name="appdesk_crash_message">Legutóbb, %1$s-kor ezzel állt le: %2$s. A jelentés ezen az eszközön marad, hacsak el nem küldöd.</string>
     <string name="appdesk_crash_details">Részletek</string>
     <string name="appdesk_crash_hide_details">Részletek elrejtése</string>
@@ -42,7 +42,7 @@
     <string name="appdesk_update_downloading">Letöltés… %1$s</string>
     <string name="appdesk_update_verifying">A letöltés ellenőrzése…</string>
     <string name="appdesk_update_mismatch">A letöltés nem egyezett a közzétett ellenőrzőösszeggel, ezért nem telepítettük.</string>
-    <string name="appdesk_update_permission">Engedélyezd a Kyllene-nek az alkalmazástelepítést, majd koppints újra a Telepítésre.</string>
+    <string name="appdesk_update_permission">Engedélyezd a Lunának az alkalmazástelepítést, majd koppints újra a Telepítésre.</string>
     <string name="appdesk_update_ready">Ellenőrizve. Innen az Android telepítője viszi tovább.</string>
     <string name="appdesk_update_failed">A letöltés nem sikerült. Koppints a Telepítésre az újrapróbáláshoz.</string>
     <string name="appdesk_dock_badge">Számláló az ikonon</string>

@@ -3,9 +3,9 @@
     <!-- Phone access, round 3 (port3/phone-access). -->
     <string name="p3access_section_connector">Jedes Hermes</string>
     <string name="p3access_connector_title">Offiziellen Hermes-Connector nutzen</string>
-    <string name="p3access_connector_detail">Telefon-Tools auf einem Hermes ohne Kyllenes Plugin, über den hermes-mobile-app-connector, den hermes update installiert. Nur die Agenten, die du wählst, bekommen etwas.</string>
+    <string name="p3access_connector_detail">Telefon-Tools auf einem Hermes ohne Lunas Plugin, über den hermes-mobile-app-connector, den hermes update installiert. Nur die Agenten, die du wählst, bekommen etwas.</string>
     <string name="p3access_connector_checking">Gateway wird geprüft …</string>
-    <string name="p3access_connector_herald">Dieses Gateway hat Kyllenes eigenes Plugin: Telefon-Tools laufen darüber, nicht über den Connector.</string>
+    <string name="p3access_connector_herald">Dieses Gateway hat Lunas eigenes Plugin: Telefon-Tools laufen darüber, nicht über den Connector.</string>
     <string name="p3access_connector_missing">Das Gateway hat keinen hermes-mobile-app-connector. hermes update installiert ihn.</string>
     <string name="p3access_connector_no_agents">Noch kein Agent hat etwas: wähle unter Zugriff der Agenten, was jeder nutzen darf.</string>
     <string name="p3access_connector_on">An für %1$s.</string>
@@ -80,7 +80,7 @@
     <string name="p3access_health_sync_intro">Einmal am Tag sendet das Telefon die Summen jedes abgeschlossenen Tages für die gewählten Kategorien ans Gateway, als .kyllene-phone/health/&lt;Tag&gt;.json, damit geplante Aufgaben und Chats sie nutzen können, während das Telefon weg ist. Nur Tagessummen, nie Einzelwerte.</string>
     <string name="p3access_health_sync_switch">Tägliche Übersichten senden</string>
     <string name="p3access_health_sync_last">Gesendet bis %1$s</string>
-    <string name="p3access_health_sync_detail">Aus, bis du es einschaltest. Health Connect bei geschlossenem Kyllene zu lesen braucht dessen Erlaubnis „auch geschlossen“.</string>
+    <string name="p3access_health_sync_detail">Aus, bis du es einschaltest. Health Connect bei geschlossenem Luna zu lesen braucht dessen Erlaubnis „auch geschlossen“.</string>
     <string name="p3access_health_sync_working">Wird gesendet …</string>
     <string name="p3access_health_sync_now">Jetzt synchronisieren</string>
     <string name="p3access_health_delete">Alle gesendeten Übersichten löschen</string>
@@ -93,7 +93,7 @@
     <string name="p3access_grant_contacts">Kontakte nachschlagen</string>
     <string name="p3access_grant_contacts_detail">Wenige Personen auf einmal nach Name, Nummer oder E-Mail, nur mit den unten gewählten Angaben. Die Personenliste antwortet auch.</string>
     <string name="p3access_grant_location">Standort</string>
-    <string name="p3access_grant_location_detail">Wo das Telefon ist, so genau, wie Android es Kyllene sehen lässt.</string>
+    <string name="p3access_grant_location_detail">Wo das Telefon ist, so genau, wie Android es Luna sehen lässt.</string>
     <string name="p3access_grant_health_read">Gesundheit lesen</string>
     <string name="p3access_grant_health_read_detail">Die unten gewählten Kategorien aus Health Connect, bis zu zwei Jahre zurück. Ändert nie etwas.</string>
     <string name="p3access_grant_health_write">In Gesundheit eintragen</string>

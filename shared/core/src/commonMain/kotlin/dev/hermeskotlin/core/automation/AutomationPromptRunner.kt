@@ -181,8 +181,8 @@ interface AutomationWords {
 
     object English : AutomationWords {
         override val nothingToSend = "There was nothing to send."
-        override val signedOut = "Kyllene isn't signed in to a gateway."
-        override val unreachable = "Kyllene can't reach your gateway right now."
+        override val signedOut = "Luna isn't signed in to a gateway."
+        override val unreachable = "Luna can't reach your gateway right now."
         override val notSent = "Couldn't send that."
         override val noReply = "Hermes didn't reply."
         override val failed = "The turn failed."

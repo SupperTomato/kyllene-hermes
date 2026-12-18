@@ -390,7 +390,7 @@ internal fun initialTelecomSpeaker(current: CallEndpointCompat, available: List<
 }
 
 internal fun kylleneCallAttributes(name: String, incoming: Boolean): CallAttributesCompat {
-    val label = name.ifBlank { "Kyllene" }
+    val label = name.ifBlank { "Luna" }
     return CallAttributesCompat(
         displayName = label,
         // Some surfaces show the address while dialing. Telecom assigns the actual call a separate ID.

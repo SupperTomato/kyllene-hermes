@@ -131,7 +131,7 @@
     <string name="screenuse_muted_bots">Notice off for: %1$s</string>
     <string name="screenuse_muted_bots_detail">Switch off to be told about them again.</string>
     <string name="screenuse_notify_setting">Also as a notification</string>
-    <string name="screenuse_notify_setting_detail">When Kyllene is out of sight. Quiet hours and the daily cap apply.</string>
+    <string name="screenuse_notify_setting_detail">When Luna is out of sight. Quiet hours and the daily cap apply.</string>
     <string name="screenuse_screen">%1$s is using the computer’s screen</string>
     <string name="screenuse_setting">Tell me when a bot uses its browser or screen</string>
     <string name="screenuse_setting_detail">A notice over the chat when its bot starts a browser or computer-use tool, once per bot every few minutes.</string>

@@ -94,7 +94,7 @@ internal class Tools3Compose(private val context: Context, private val confirmat
     private fun resolve(request: PhoneComposeRequest): Resolved? = when (request.recipient) {
         PhoneComposeRequest.Recipient.Number, PhoneComposeRequest.Recipient.Address -> Resolved(request.to, null)
         PhoneComposeRequest.Recipient.Name -> {
-            if (!contacts.allowed()) throw PhoneToolException("Kyllene can't look up names in the contacts: give a number or an address.")
+            if (!contacts.allowed()) throw PhoneToolException("Luna can't look up names in the contacts: give a number or an address.")
             val found = matches(request)
             found.singleOrNull()?.let { (name, address) -> Resolved(address, name) }
         }

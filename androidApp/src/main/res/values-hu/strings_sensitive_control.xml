@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sc_keyboard_label">Hermes-billentyűzet (Kyllene)</string>
-    <string name="sc_talk_key_label">Kyllene beszédgomb</string>
-    <string name="sc_talk_key_service_description">Egy nyomva tartott vagy kétszer megnyomott hangerőgombbal bármely alkalmazásból beszélhetsz a Hermesszel a Kyllene hangos csevegésén át. Csak a Kyllene beállításaiban választott hangerőgomb nyomásait látja; a képernyőt nem tudja olvasni, és egy rövid nyomás továbbra is a hangerőt állítja.</string>
+    <string name="sc_keyboard_label">Hermes-billentyűzet (Luna)</string>
+    <string name="sc_talk_key_label">Luna beszédgomb</string>
+    <string name="sc_talk_key_service_description">Egy nyomva tartott vagy kétszer megnyomott hangerőgombbal bármely alkalmazásból beszélhetsz a Hermesszel a Luna hangos csevegésén át. Csak a Luna beállításaiban választott hangerőgomb nyomásait látja; a képernyőt nem tudja olvasni, és egy rövid nyomás továbbra is a hangerőt állítja.</string>
     <string name="sc_ime_paid">Hermes, fizetős kör:</string>
     <string name="sc_ime_rephrase">Átfogalmazás</string>
     <string name="sc_ime_grammar">Nyelvtan</string>
@@ -22,7 +22,7 @@
     <string name="sc_ime_space">Szóköz</string>
     <string name="sc_ime_delete">Törlés</string>
     <string name="sc_ime_enter">Enter</string>
-    <string name="sc_ime_turned_off">A Hermes-billentyűzet ki van kapcsolva a Kyllene beállításaiban.</string>
+    <string name="sc_ime_turned_off">A Hermes-billentyűzet ki van kapcsolva a Luna beállításaiban.</string>
     <string name="sc_ime_password">A Hermes jelszómezőkben ki van kapcsolva.</string>
     <string name="sc_ime_private">Privát mező: csak a telefon saját felismerője. Semmi sem megy a Hermeshez.</string>
     <string name="sc_ime_private_off">Privát mező: semmi sem megy a Hermeshez, és ennek a telefonnak nincs saját felismerője.</string>
@@ -30,8 +30,8 @@
     <string name="sc_ime_where_phone">Diktálás: ezen a telefonon.</string>
     <string name="sc_ime_where_gateway_address">Diktálás: a hang az átjáródra megy. Ennek a mezőnek a szövege nem megy el.</string>
     <string name="sc_ime_where_phone_address">Diktálás: ezen a telefonon. Ennek a mezőnek a szövege nem megy el.</string>
-    <string name="sc_ime_no_mic">Előbb engedélyezd a mikrofont a Kyllene számára.</string>
-    <string name="sc_ime_signed_out">Előbb jelentkezz be a Kyllene-be.</string>
+    <string name="sc_ime_no_mic">Előbb engedélyezd a mikrofont a Luna számára.</string>
+    <string name="sc_ime_signed_out">Előbb jelentkezz be a Lunába.</string>
     <string name="sc_ime_no_recognizer">A telefon felismerője nem tudott elindulni.</string>
     <string name="sc_ime_confirm">Ez elküldi a mező szövegét (vagy a kijelölt részt) a Hermesnek új csevegésként. Minden átalakítás fizetős kör. Elküldöd?</string>
     <string name="sc_ime_send">Küldés a Hermesnek</string>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sc_keyboard_label">Hermes-Tastatur (Kyllene)</string>
-    <string name="sc_talk_key_label">Kyllene-Sprechtaste</string>
-    <string name="sc_talk_key_service_description">Lässt eine Lautstärketaste, gehalten oder zweimal gedrückt, aus jeder App über Kyllenes Sprachchat mit Hermes sprechen. Sie sieht nur Drücke der in Kyllenes Einstellungen gewählten Lautstärketaste; sie kann den Bildschirm nicht lesen, und ein kurzer Druck ändert weiterhin die Lautstärke.</string>
+    <string name="sc_keyboard_label">Hermes-Tastatur (Luna)</string>
+    <string name="sc_talk_key_label">Luna-Sprechtaste</string>
+    <string name="sc_talk_key_service_description">Lässt eine Lautstärketaste, gehalten oder zweimal gedrückt, aus jeder App über Lunas Sprachchat mit Hermes sprechen. Sie sieht nur Drücke der in Lunas Einstellungen gewählten Lautstärketaste; sie kann den Bildschirm nicht lesen, und ein kurzer Druck ändert weiterhin die Lautstärke.</string>
     <string name="sc_ime_paid">Hermes, ein bezahlter Zug:</string>
     <string name="sc_ime_rephrase">Umformulieren</string>
     <string name="sc_ime_grammar">Grammatik</string>
@@ -22,7 +22,7 @@
     <string name="sc_ime_space">Leerzeichen</string>
     <string name="sc_ime_delete">Löschen</string>
     <string name="sc_ime_enter">Eingabe</string>
-    <string name="sc_ime_turned_off">Die Hermes-Tastatur ist in Kyllenes Einstellungen aus.</string>
+    <string name="sc_ime_turned_off">Die Hermes-Tastatur ist in Lunas Einstellungen aus.</string>
     <string name="sc_ime_password">Hermes ist in Passwortfeldern aus.</string>
     <string name="sc_ime_private">Privates Feld: nur die Spracherkennung des Telefons. Nichts geht an Hermes.</string>
     <string name="sc_ime_private_off">Privates Feld: nichts geht an Hermes, und dieses Telefon hat keine eigene Spracherkennung.</string>
@@ -30,8 +30,8 @@
     <string name="sc_ime_where_phone">Diktat: auf diesem Telefon.</string>
     <string name="sc_ime_where_gateway_address">Diktat: Audio geht an dein Gateway. Der Text dieses Felds wird nicht gesendet.</string>
     <string name="sc_ime_where_phone_address">Diktat: auf diesem Telefon. Der Text dieses Felds wird nicht gesendet.</string>
-    <string name="sc_ime_no_mic">Erlaube Kyllene zuerst das Mikrofon.</string>
-    <string name="sc_ime_signed_out">Melde dich zuerst in Kyllene an.</string>
+    <string name="sc_ime_no_mic">Erlaube Luna zuerst das Mikrofon.</string>
+    <string name="sc_ime_signed_out">Melde dich zuerst in Luna an.</string>
     <string name="sc_ime_no_recognizer">Die Spracherkennung des Telefons konnte nicht starten.</string>
     <string name="sc_ime_confirm">Das sendet den Text des Felds (oder die Auswahl) als neuen Chat an Hermes. Jede Umwandlung ist ein bezahlter Zug. Senden?</string>
     <string name="sc_ime_send">An Hermes senden</string>

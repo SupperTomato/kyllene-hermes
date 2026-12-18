@@ -15,7 +15,7 @@
     <string name="wl3_prebuffer_detail">Ab Android 13: Das Mikrofon öffnet sich, sobald Diktat, Assistent oder Weckwort zuhören, noch bevor die Spracherkennung bereit ist, damit deine ersten Wörter nicht fehlen. Eine Erkennung, die es nicht annimmt, hört mit ihrem eigenen Mikrofon.</string>
     <string name="wl3_models_not_in_build_vm">Dieser Build hat keine Modelle auf dem Gerät (F-Droid-Build), daher kein Voice Match.</string>
     <string name="wl3_vm_title">Voice Match</string>
-    <string name="wl3_vm_detail">Nur deine Stimme weckt Kyllene oder spricht in eine Antwort hinein, ein Fernseher, Mitfahrer oder die Stimme des Telefons nicht. Es prüft nur, wenn das Weckwort fällt oder jemand in eine Antwort spricht, und zwar auf dem Telefon: in diesen Momenten etwas mehr Akku. Standardmäßig aus.</string>
+    <string name="wl3_vm_detail">Nur deine Stimme weckt Luna oder spricht in eine Antwort hinein, ein Fernseher, Mitfahrer oder die Stimme des Telefons nicht. Es prüft nur, wenn das Weckwort fällt oder jemand in eine Antwort spricht, und zwar auf dem Telefon: in diesen Momenten etwas mehr Akku. Standardmäßig aus.</string>
     <string name="wl3_vm_model">Sprechermodell</string>
     <string name="wl3_vm_model_detail">3D-Speaker CAM++, %1$s, läuft nur auf diesem Telefon.</string>
     <string name="wl3_vm_print">Dein Stimmabdruck</string>
@@ -45,7 +45,7 @@
     <string name="wl3_vm_record">Aufnehmen</string>
     <string name="wl3_vm_listening">Hört zu… hör einfach auf, wenn du fertig bist.</string>
     <string name="wl3_vm_too_short">Das war zu kurz: bitte den ganzen Satz lesen.</string>
-    <string name="wl3_vm_done">Fertig: Ab jetzt weckt nur deine Stimme Kyllene oder unterbricht.</string>
+    <string name="wl3_vm_done">Fertig: Ab jetzt weckt nur deine Stimme Luna oder unterbricht.</string>
     <string name="wl3_vm_failed">Der Stimmabdruck konnte nicht erstellt werden. Versuch es an einem ruhigeren Ort.</string>
     <string name="wl3_vm_mic_needed">Voice Match braucht das Mikrofon, um deine Stimme zu lernen.</string>
     <string name="wl3_teach_title">Beibringen, wie du es sagst</string>
@@ -68,8 +68,8 @@
     <string name="wl3_charging_title">Beim Laden</string>
     <string name="wl3_charging_detail">Am Ladegerät wird ständig auf das Weckwort gehört, ob der Bildschirm an ist oder nicht, über die Benachrichtigung fürs Zuhören im Hintergrund. Ohne Ladegerät hört es nicht mehr zu (außer Im Hintergrund zuhören ist an): dann kein Akkuverbrauch. Standardmäßig aus.</string>
     <string name="wl3_look_title">Hinschauen zum Sprechen</string>
-    <string name="wl3_look_detail">Während ein Sprachchat auf dem Bildschirm auf Sprechen wartet, drückt ein Blick aufs Telefon die Taste. Die Frontkamera ist nur dann an, mit Kyllene im Blick; ihre Bilder werden ein paar Mal pro Sekunde auf dem Telefon nach einem Gesicht durchsucht und nie gespeichert oder gesendet, und Androids Kamerapunkt zeigt es an. Etwas Akku, solange sie schaut. Standardmäßig aus.</string>
+    <string name="wl3_look_detail">Während ein Sprachchat auf dem Bildschirm auf Sprechen wartet, drückt ein Blick aufs Telefon die Taste. Die Frontkamera ist nur dann an, mit Luna im Blick; ihre Bilder werden ein paar Mal pro Sekunde auf dem Telefon nach einem Gesicht durchsucht und nie gespeichert oder gesendet, und Androids Kamerapunkt zeigt es an. Etwas Akku, solange sie schaut. Standardmäßig aus.</string>
     <string name="wl3_look_camera_needed">Hinschauen zum Sprechen braucht die Kamera. Erlaube sie, um es einzuschalten.</string>
     <string name="wl3_shake_title">Schütteln zum Sprechen</string>
-    <string name="wl3_shake_detail">Kräftiges Schütteln (drei schnelle Stöße) mit Kyllene im Blick drückt Sprechen oder startet einen Sprachchat, wenn keiner läuft. Der Bewegungssensor wird nur gelesen, solange Kyllene bei eingeschaltetem Bildschirm zu sehen ist: kaum Akku. Standardmäßig aus.</string>
+    <string name="wl3_shake_detail">Kräftiges Schütteln (drei schnelle Stöße) mit Luna im Blick drückt Sprechen oder startet einen Sprachchat, wenn keiner läuft. Der Bewegungssensor wird nur gelesen, solange Luna bei eingeschaltetem Bildschirm zu sehen ist: kaum Akku. Standardmäßig aus.</string>
 </resources>

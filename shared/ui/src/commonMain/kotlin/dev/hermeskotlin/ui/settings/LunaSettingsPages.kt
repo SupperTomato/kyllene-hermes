@@ -1133,6 +1133,10 @@ private fun AboutPage(d: LunaSettingsDeps) {
             )
         }
         SupportSection(d.onOpenCredits)
+        LunaGroup(null) {
+            // The app Luna is built from, and its MIT notice (LunaUpstreamCredit.kt): last on the page.
+            LunaUpstreamCredit()
+        }
     }
 }
 

@@ -6,7 +6,7 @@
     <string name="port2_automation_link_edit">Bearbeiten</string>
     <string name="port2_automation_link_send">Senden</string>
     <string name="port2_automation_headset">Sprachtaste am Headset</string>
-    <string name="port2_automation_headset_detail">Langes Drücken der Sprachtaste an Ohrhörern oder im Auto startet einen Sprachchat. Wähle Herald, wenn Android fragt, welche App sie beantwortet.</string>
+    <string name="port2_automation_headset_detail">Langes Drücken der Sprachtaste an Ohrhörern oder im Auto startet einen Sprachchat. Wähle Luna, wenn Android fragt, welche App sie beantwortet.</string>
     <string name="port2_automation_selection">Hermes fragen im Auswahlmenü</string>
     <string name="port2_automation_selection_detail">Markiere Text in einer beliebigen App, um ihn in einem neuen Chat erklären, zusammenfassen, übersetzen oder umschreiben zu lassen.</string>
     <string name="port2_automation_ask_bar">Fragezeile für andere Apps</string>
@@ -28,13 +28,13 @@
     <string name="port2_automation_sel_prompt_grammar">Korrigiere Rechtschreibung und Grammatik dieses Texts. Antworte nur mit dem korrigierten Text:\n\n%1$s</string>
     <string name="port2_automation_sel_prompt_rewrite">Schreibe das so um, dass es sich besser liest. Antworte nur mit dem neuen Text:\n\n%1$s</string>
     <string name="port2_automation_tasker_title">Hermes-Prompt</string>
-    <string name="port2_automation_tasker_no_host">Öffne das aus Tasker oder einer anderen Automations-App, damit Herald weiß, für welche App es ist.</string>
+    <string name="port2_automation_tasker_no_host">Öffne das aus Tasker oder einer anderen Automations-App, damit Luna weiß, für welche App es ist.</string>
     <string name="port2_automation_tasker_approve">Speichern erlaubt %1$s, im Hintergrund Prompts an Hermes zu senden und die Antworten zu lesen. Nur Apps, die du hier erlaubst, können das.</string>
     <string name="port2_automation_tasker_approved">%1$s darf Prompts an Hermes senden.</string>
     <string name="port2_automation_tasker_prompt">Prompt</string>
     <string name="port2_automation_tasker_prompt_hint">Was soll Hermes tun? Tasker-Variablen funktionieren hier.</string>
     <string name="port2_automation_tasker_profile">Profil</string>
-    <string name="port2_automation_tasker_profile_hint">Optional. Leer: das Profil, auf dem Herald gerade ist.</string>
+    <string name="port2_automation_tasker_profile_hint">Optional. Leer: das Profil, auf dem Luna gerade ist.</string>
     <string name="port2_automation_tasker_chat">Chat fortsetzen</string>
     <string name="port2_automation_tasker_chat_hint">Optional: eine Chat-ID, etwa die, die ein früherer Lauf zurückgegeben hat. Leer: jedes Mal ein neuer Chat.</string>
     <string name="port2_automation_tasker_timeout">Auf die Antwort warten (Sekunden)</string>

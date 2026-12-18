@@ -39,7 +39,7 @@ internal suspend fun desktopPushNotice(
             PushNotice(DesktopNotice(title, preview(run.text, getString(if (run.failed) Res.string.notice_run_failed else Res.string.notice_run_finished)),
                 run.key, title), run.bot.takeUnless { it == "default" }, PushDestination.Inbox(run.key))
         }
-        PushMessage.PING -> PushNotice(DesktopNotice("Kyllene", getString(Res.string.notice_push_working), null, null), null, null)
+        PushMessage.PING -> PushNotice(DesktopNotice("Luna", getString(Res.string.notice_push_working), null, null), null, null)
         else -> null
     }?.takeIf { current() }
 }

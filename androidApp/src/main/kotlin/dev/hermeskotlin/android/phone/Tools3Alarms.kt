@@ -32,7 +32,7 @@ internal class Tools3Alarms(private val context: Context, private val confirmati
     fun inApp(): Boolean =
         GlobalContext.getOrNull()?.getOrNull<SettingsStore>()?.settings?.value?.phoneTools3?.alarmsInApp == true && book != null
 
-    private fun kept(): Tools3AlarmBook = book ?: throw PhoneToolException("Kyllene can't keep alarms right now.")
+    private fun kept(): Tools3AlarmBook = book ?: throw PhoneToolException("Luna can't keep alarms right now.")
 
     suspend fun setClock(hour: Int, minute: Int, days: List<String>, label: String?, profile: String?, question: String): JsonObject {
         val book = ready()
@@ -59,7 +59,7 @@ internal class Tools3Alarms(private val context: Context, private val confirmati
         val zone = ZoneId.systemDefault()
         return buildJsonObject {
             put("alarms", JsonArray(alarms.map { Tools3AlarmBook.wire(it, now, zone) }))
-            if (!inApp()) put("note", "Kyllene isn't set to keep alarms: ones set in the clock app can't be listed or cancelled by Kyllene.")
+            if (!inApp()) put("note", "Luna isn't set to keep alarms: ones set in the clock app can't be listed or cancelled by Luna.")
         }
     }
 
@@ -97,7 +97,7 @@ internal class Tools3Alarms(private val context: Context, private val confirmati
 
     private fun answer(alarm: Tools3KeptAlarm): JsonObject = JsonObject(
         Tools3AlarmBook.wire(alarm, System.currentTimeMillis(), ZoneId.systemDefault()) +
-            ("note" to JsonPrimitive("Kyllene keeps it and rings it; the agent can list and cancel it by its id.")),
+            ("note" to JsonPrimitive("Luna keeps it and rings it; the agent can list and cancel it by its id.")),
     )
 
     /** The alarm for the question: its name and when it rings. */

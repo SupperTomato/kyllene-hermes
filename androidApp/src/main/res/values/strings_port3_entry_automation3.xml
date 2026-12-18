@@ -18,14 +18,14 @@
     <string name="ea3_bot_working">working</string>
     <string name="ea3_bot_idle">idle</string>
     <string name="ea3_bot_as_of">As of %1$s</string>
-    <string name="ea3_bot_empty">Open Kyllene once to list your bots.</string>
+    <string name="ea3_bot_empty">Open Luna once to list your bots.</string>
     <string name="ea3_bot_widget_label">Bot status</string>
     <string name="ea3_bot_widget_description">Your bots: who needs you, who is working.</string>
     <string name="ea3_widget_camera_label">Camera</string>
     <string name="ea3_widget_photos_label">Photos</string>
-    <string name="ea3_floating_head">Kyllene chat</string>
-    <string name="ea3_reader_label">Kyllene assistant screen reader</string>
-    <string name="ea3_reader_description">Reads the screen once, only when you call up Kyllene as your assistant and Android gives it no screen. It acts on no events, skips password fields and keeps nothing.</string>
-    <string name="ea3_tasker_event_label">Kyllene event</string>
+    <string name="ea3_floating_head">Luna chat</string>
+    <string name="ea3_reader_label">Luna assistant screen reader</string>
+    <string name="ea3_reader_description">Reads the screen once, only when you call up Luna as your assistant and Android gives it no screen. It acts on no events, skips password fields and keeps nothing.</string>
+    <string name="ea3_tasker_event_label">Luna event</string>
     <string name="ea3_pip_label">Chat in picture in picture</string>
 </resources>

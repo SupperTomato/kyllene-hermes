@@ -1,10 +1,10 @@
 {
   "name": "kyllene",
-  "author": "Kyllene",
+  "author": "Luna",
   "version": "0.1.0",
   "private": true,
   "pebble": {
-    "displayName": "Kyllene",
+    "displayName": "Luna",
     "uuid": "5f539f5a-9395-4cf1-8601-c3882e672ccd",
     "sdkVersion": "3",
     "enableMultiJS": false,

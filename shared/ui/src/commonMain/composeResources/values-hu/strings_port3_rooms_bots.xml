@@ -131,7 +131,7 @@
     <string name="screenuse_muted_bots">Értesítés kikapcsolva: %1$s</string>
     <string name="screenuse_muted_bots_detail">Kapcsold ki, hogy újra szóljon róluk.</string>
     <string name="screenuse_notify_setting">Értesítésként is</string>
-    <string name="screenuse_notify_setting_detail">Amikor a Kyllene nincs előtérben. A csendes órák és a napi korlát érvényes.</string>
+    <string name="screenuse_notify_setting_detail">Amikor a Luna nincs előtérben. A csendes órák és a napi korlát érvényes.</string>
     <string name="screenuse_screen">%1$s a számítógép képernyőjét használja</string>
     <string name="screenuse_setting">Szólj, ha egy bot a böngészőjét vagy a képernyőt használja</string>
     <string name="screenuse_setting_detail">Értesítés a csevegés felett, amikor a bot böngésző- vagy számítógép-eszközt indít, botonként néhány percenként egyszer.</string>

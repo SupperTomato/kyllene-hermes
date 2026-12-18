@@ -50,7 +50,7 @@
     <string name="models_usage_poster_tokens">tokens</string>
     <string name="models_usage_poster_calls">model calls</string>
     <string name="models_usage_poster_tools">tool calls</string>
-    <string name="models_usage_poster_footer">Hermes usage, from Kyllene</string>
+    <string name="models_usage_poster_footer">Hermes usage, from Luna</string>
     <string name="models_usage_retry_on">Retry on another model…</string>
     <string name="models_usage_compare_with">Compare with another model…</string>
     <string name="models_usage_retry_note">Runs this reply again on the model you pick; the chat then goes back to its own model.</string>

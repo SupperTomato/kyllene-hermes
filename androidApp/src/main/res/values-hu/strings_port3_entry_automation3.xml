@@ -18,14 +18,14 @@
     <string name="ea3_bot_working">dolgozik</string>
     <string name="ea3_bot_idle">tétlen</string>
     <string name="ea3_bot_as_of">Állapot: %1$s</string>
-    <string name="ea3_bot_empty">Nyisd meg egyszer a Kyllene-t a botok listázásához.</string>
+    <string name="ea3_bot_empty">Nyisd meg egyszer a Lunát a botok listázásához.</string>
     <string name="ea3_bot_widget_label">Botok állapota</string>
     <string name="ea3_bot_widget_description">A botjaid: ki vár rád, ki dolgozik.</string>
     <string name="ea3_widget_camera_label">Kamera</string>
     <string name="ea3_widget_photos_label">Fotók</string>
-    <string name="ea3_floating_head">Kyllene-csevegés</string>
-    <string name="ea3_reader_label">Kyllene asszisztens képernyőolvasó</string>
-    <string name="ea3_reader_description">Egyszer olvassa be a képernyőt, csak amikor asszisztensként hívod a Kyllene-t, és az Android nem adja át a képernyőt. Eseményekre nem reagál, a jelszómezőket kihagyja, és semmit nem tárol.</string>
-    <string name="ea3_tasker_event_label">Kyllene-esemény</string>
+    <string name="ea3_floating_head">Luna-csevegés</string>
+    <string name="ea3_reader_label">Luna asszisztens képernyőolvasó</string>
+    <string name="ea3_reader_description">Egyszer olvassa be a képernyőt, csak amikor asszisztensként hívod a Lunát, és az Android nem adja át a képernyőt. Eseményekre nem reagál, a jelszómezőket kihagyja, és semmit nem tárol.</string>
+    <string name="ea3_tasker_event_label">Luna-esemény</string>
     <string name="ea3_pip_label">Csevegés kép a képben</string>
 </resources>

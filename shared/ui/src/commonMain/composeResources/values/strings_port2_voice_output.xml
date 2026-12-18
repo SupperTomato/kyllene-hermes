@@ -22,7 +22,7 @@
     <string name="port2_vo_tts_withheld">This phone’s default engine (%1$s) turns other apps away, so it can’t be used here. With Device default, %2$s reads instead.</string>
     <string name="port2_vo_tts_withheld_other">This phone’s default engine (%1$s) turns other apps away, so it can’t be used here. With Device default, another engine the system picks reads instead.</string>
     <string name="port2_vo_bubble">Floating voice bubble</string>
-    <string name="port2_vo_bubble_detail">While a voice chat runs with Herald out of sight, a small bubble over other apps shows how it’s going, opens it and stops it.</string>
+    <string name="port2_vo_bubble_detail">While a voice chat runs with Luna out of sight, a small bubble over other apps shows how it’s going, opens it and stops it.</string>
     <string name="port2_vo_bubble_permission">Allow display over other apps</string>
     <string name="port2_vo_notif">Read notifications aloud</string>
     <string name="port2_vo_notif_detail">New notifications from the apps you pick are read aloud with the phone’s own voice. Nothing is sent to the gateway.</string>

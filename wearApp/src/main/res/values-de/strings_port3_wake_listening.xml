@@ -2,7 +2,7 @@
 <!-- Hands-free listening, round 3 (wake-listening): the watch's gestures. -->
 <resources>
     <string name="wl3_watch_shake">Schütteln zum Sprechen</string>
-    <string name="wl3_watch_shake_detail">Handgelenk schütteln, Kyllene offen</string>
+    <string name="wl3_watch_shake_detail">Handgelenk schütteln, Luna offen</string>
     <string name="wl3_watch_raise">Anheben zum Sprechen</string>
     <string name="wl3_watch_raise_detail">Bildschirm wieder an: hört zu</string>
 </resources>

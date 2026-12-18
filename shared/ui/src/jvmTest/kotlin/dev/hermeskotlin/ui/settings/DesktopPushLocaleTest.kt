@@ -34,13 +34,13 @@ class DesktopPushLocaleTest {
                     }
                 }
             }
-            val off = "Recibe noticias de tus bots incluso fuera de la red de tu Gateway, cifradas de extremo a extremo a través de ntfy.sh. Instala el plugin herald-push en el Gateway. Recibe mientras Kyllene está en ejecución."
+            val off = "Recibe noticias de tus bots incluso fuera de la red de tu Gateway, cifradas de extremo a extremo a través de ntfy.sh. Instala el plugin herald-push en el Gateway. Recibe mientras Luna está en ejecución."
             onNodeWithText(off).performScrollTo().assertExists()
             onNodeWithText("Notificaciones en cualquier lugar").performClick()
-            onNodeWithText("Vigila los chats de tus bots y envía cada respuesta nueva a este ordenador mientras Kyllene está en ejecución, cifrada de extremo a extremo a través de ntfy.sh.", substring = true).assertExists()
+            onNodeWithText("Vigila los chats de tus bots y envía cada respuesta nueva a este ordenador mientras Luna está en ejecución, cifrada de extremo a extremo a través de ntfy.sh.", substring = true).assertExists()
             onNodeWithText("Cancelar").performClick()
             runOnIdle { language = "en" }
-            onNodeWithText("Hear from your bots even off your gateway's network, end-to-end encrypted through ntfy.sh. Installs the herald-push plugin on the gateway. Receives while Kyllene is running.").performScrollTo().assertExists()
+            onNodeWithText("Hear from your bots even off your gateway's network, end-to-end encrypted through ntfy.sh. Installs the herald-push plugin on the gateway. Receives while Luna is running.").performScrollTo().assertExists()
         } finally {
             applyAppLanguage(null)
             Locale.setDefault(locale)

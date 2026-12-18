@@ -8,13 +8,13 @@
     <string name="gateways_via_home">Adresse zu Hause</string>
     <string name="gateways_via_public">öffentliche Adresse</string>
     <string name="settings_push_battery_saver">Im Energiesparmodus ausführen</string>
-    <string name="settings_push_battery_saver_detail">„Überall benachrichtigen“ auch im Energiesparmodus weiterlaufen lassen. Aus: Es pausiert, solange Kyllene nicht zu sehen ist, die Registrierung bleibt erhalten, und es läuft weiter, wenn der Energiesparmodus endet oder du Kyllene öffnest.</string>
+    <string name="settings_push_battery_saver_detail">„Überall benachrichtigen“ auch im Energiesparmodus weiterlaufen lassen. Aus: Es pausiert, solange Luna nicht zu sehen ist, die Registrierung bleibt erhalten, und es läuft weiter, wenn der Energiesparmodus endet oder du Luna öffnest.</string>
     <string name="settings_push_server">ntfy-Server</string>
     <string name="settings_push_server_detail">Dein eigener ntfy-Server für „Überall benachrichtigen“, als https://… Leer lassen für ntfy.sh. Eine Änderung registriert dieses Gerät neu.</string>
     <string name="settings_push_server_invalid">Gib eine https://-Adresse ein, etwa https://ntfy.example.com</string>
     <string name="settings_push_distributor">Push-Verbindung</string>
-    <string name="settings_push_distributor_detail">Eine UnifiedPush-App wie ntfy kann die eine Push-Verbindung für alle Apps halten, das spart Akku. Das herald-push-Plugin deines Gateways muss das unterstützen; bis dahin behält Kyllene seine eigene.</string>
-    <string name="settings_push_distributor_own">Kyllenes eigene</string>
+    <string name="settings_push_distributor_detail">Eine UnifiedPush-App wie ntfy kann die eine Push-Verbindung für alle Apps halten, das spart Akku. Das herald-push-Plugin deines Gateways muss das unterstützen; bis dahin behält Luna seine eigene.</string>
+    <string name="settings_push_distributor_own">Lunas eigene</string>
     <string name="settings_notify_suggested_replies">Antwortvorschlag in Benachrichtigungen</string>
     <string name="settings_notify_suggested_replies_detail">Die Benachrichtigung einer fertigen Antwort bietet den Vorschlag des Next-Prompt-Plugins als Antwort mit einem Tippen an.</string>
     <string name="sessions_mute_notifications">Benachrichtigungen stummschalten</string>

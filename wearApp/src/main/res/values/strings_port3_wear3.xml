@@ -9,7 +9,7 @@
     <string name="wear3_ptt_sending">Sent from the phone</string>
     <string name="wear3_ptt_no_voice_chat">Open a voice chat on the phone first</string>
     <string name="wear3_ptt_busy">The phone’s voice is busy</string>
-    <string name="wear3_ptt_no_answer">No answer. Update Kyllene on the phone.</string>
+    <string name="wear3_ptt_no_answer">No answer. Update Luna on the phone.</string>
     <string name="wear3_haptics">Haptics</string>
     <string name="wear3_haptics_detail">A buzz for each event</string>
     <string name="wear3_strong_haptics">Strong haptics</string>

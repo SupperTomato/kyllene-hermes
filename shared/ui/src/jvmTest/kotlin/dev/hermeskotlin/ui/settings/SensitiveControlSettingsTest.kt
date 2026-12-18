@@ -32,7 +32,7 @@ class SensitiveControlSettingsTest {
             }
         }
         onNodeWithText("Translate into").assertDoesNotExist()
-        onNodeWithText("Offers Kyllene as a keyboard in Android’s keyboard list").performScrollTo().assertIsOff().performClick()
+        onNodeWithText("Offers Luna as a keyboard in Android’s keyboard list").performScrollTo().assertIsOff().performClick()
         assertTrue(settings.sensitiveControl.keyboard)
         onNodeWithText("Translate into").assertExists()
 

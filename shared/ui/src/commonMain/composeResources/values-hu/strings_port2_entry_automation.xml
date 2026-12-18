@@ -6,7 +6,7 @@
     <string name="port2_automation_link_edit">Szerkesztés</string>
     <string name="port2_automation_link_send">Küldés</string>
     <string name="port2_automation_headset">Headset hanggombja</string>
-    <string name="port2_automation_headset_detail">A fülhallgató vagy az autó hanggombjának hosszú nyomása hangos csevegést indít. Válaszd a Heraldot, amikor az Android megkérdezi, melyik alkalmazás kezelje.</string>
+    <string name="port2_automation_headset_detail">A fülhallgató vagy az autó hanggombjának hosszú nyomása hangos csevegést indít. Válaszd a Lunát, amikor az Android megkérdezi, melyik alkalmazás kezelje.</string>
     <string name="port2_automation_selection">Kérdezd Hermest a kijelölési menüben</string>
     <string name="port2_automation_selection_detail">Jelölj ki szöveget bármelyik alkalmazásban, hogy egy új csevegésben elmagyaráztasd, összefoglaltasd, lefordíttasd vagy átírasd.</string>
     <string name="port2_automation_ask_bar">Kérdéssáv más alkalmazásoknak</string>
@@ -28,13 +28,13 @@
     <string name="port2_automation_sel_prompt_grammar">Javítsd ki ennek a szövegnek a helyesírását és nyelvtanát. Csak a javított szöveggel válaszolj:\n\n%1$s</string>
     <string name="port2_automation_sel_prompt_rewrite">Írd át ezt, hogy jobban olvasható legyen. Csak az új szöveggel válaszolj:\n\n%1$s</string>
     <string name="port2_automation_tasker_title">Hermes-kérés</string>
-    <string name="port2_automation_tasker_no_host">Nyisd meg a Taskerből vagy egy másik automatizáló alkalmazásból, hogy a Herald tudja, melyik alkalmazásnak szól.</string>
+    <string name="port2_automation_tasker_no_host">Nyisd meg a Taskerből vagy egy másik automatizáló alkalmazásból, hogy a Luna tudja, melyik alkalmazásnak szól.</string>
     <string name="port2_automation_tasker_approve">A mentéssel %1$s a háttérben küldhet kéréseket Hermesnek, és olvashatja a válaszokat. Csak az itt engedélyezett alkalmazások tehetik ezt.</string>
     <string name="port2_automation_tasker_approved">%1$s küldhet kéréseket Hermesnek.</string>
     <string name="port2_automation_tasker_prompt">Kérés</string>
     <string name="port2_automation_tasker_prompt_hint">Mit tegyen Hermes? A Tasker változói itt is működnek.</string>
     <string name="port2_automation_tasker_profile">Profil</string>
-    <string name="port2_automation_tasker_profile_hint">Nem kötelező. Üresen: az a profil, amelyen a Herald éppen van.</string>
+    <string name="port2_automation_tasker_profile_hint">Nem kötelező. Üresen: az a profil, amelyen a Luna éppen van.</string>
     <string name="port2_automation_tasker_chat">Folytatandó csevegés</string>
     <string name="port2_automation_tasker_chat_hint">Nem kötelező: egy csevegésazonosító, például amit egy korábbi futás visszaadott. Üresen: minden alkalommal új csevegés.</string>
     <string name="port2_automation_tasker_timeout">Várakozás a válaszra (másodperc)</string>

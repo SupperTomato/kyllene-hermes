@@ -21,14 +21,14 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     ScreenTime("phone_screen_time", "Screen time", "Which apps you used and for how long, screen-on time and unlocks, up to a week back."),
     Open("phone_open", "Open links, maps and apps", "Opens a link, a place, an app or the share sheet."),
     Clipboard("phone_clipboard", "Copy to the clipboard", "Puts text on your clipboard. Never reads what's there."),
-    Location("phone_location", "Location", "Where the phone is and the nearest address, as precisely as you allow. While Kyllene is open, unless you also allow it while closed."),
+    Location("phone_location", "Location", "Where the phone is and the nearest address, as precisely as you allow. While Luna is open, unless you also allow it while closed."),
     Geofences("phone_geofence", "Watched places", "Arriving at or leaving a place sends its message to the chat it was added from. Needs precise location all the time."),
     Calendar("phone_calendar", "Calendar", "Your events in a time range; adds or moves an event."),
     Contacts("phone_contacts", "Contacts", "Looks people up by name, number or email: only their names, numbers and emails, a few at a time."),
-    Health("phone_health", "Health", "Steps, sleep and heart rate from Health Connect, as much of it as you allow there. While Kyllene is open, unless you also allow it while closed."),
+    Health("phone_health", "Health", "Steps, sleep and heart rate from Health Connect, as much of it as you allow there. While Luna is open, unless you also allow it while closed."),
     Notify("phone_notify", "Notifications from the agent", "The agent sends you a notification of its own, with a title and how urgent it is; Reply answers in its chat."),
     Music("phone_music", "Music", "Plays a song, artist, album or playlist in your music app, or pauses and skips what plays."),
-    Camera("phone_camera", "Camera", "Takes a photo or a short video after a countdown you can cancel, with Kyllene open, and saves it to your gallery."),
+    Camera("phone_camera", "Camera", "Takes a photo or a short video after a countdown you can cancel, with Luna open, and saves it to your gallery."),
     Record("phone_record_audio", "Record audio", "Records from the microphone, with a notification while it does, up to 30 minutes, for a meeting or a voice note."),
     Sensors("phone_sensors", "Sensors", "Reads the motion, light, pressure, proximity and step sensors once."),
     ShowUi("phone_show_ui", "Screens in the chat (experiment)", "The agent draws a small screen under its reply, with buttons, choices or a form, and waits up to 5 minutes for your tap."),
@@ -42,7 +42,7 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     Wifi("phone_wifi", "Wi-Fi details", "The Wi-Fi network the phone is on and the networks nearby."),
     ScreenRecord("phone_screen_record", "Screen recording", "Records up to 30 seconds of the screen for the agent; asks every time."),
     // Round 3, entry points (core/entry3/Entry3AgentSettings.kt): off like the rest, and every change asks.
-    KylleneSettings("phone_app_settings", "Kyllene's settings", "Asks to change the app settings you share under Triggers and shortcuts; asks every time."),
+    KylleneSettings("phone_app_settings", "Luna's settings", "Asks to change the app settings you share under Triggers and shortcuts; asks every time."),
 
     /** Shown under Calls, not with the tools: it rings, as an approval does with [AppSettings.phoneRings]. */
     CallMe(

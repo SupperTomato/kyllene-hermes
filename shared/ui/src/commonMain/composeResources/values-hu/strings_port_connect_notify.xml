@@ -8,13 +8,13 @@
     <string name="gateways_via_home">otthoni cím</string>
     <string name="gateways_via_public">nyilvános cím</string>
     <string name="settings_push_battery_saver">Futtatás Akkumulátorkímélő módban</string>
-    <string name="settings_push_battery_saver_detail">Az Értesítések bárhol működjenek akkor is, ha az Akkumulátorkímélő mód be van kapcsolva. Kikapcsolva szünetel, amíg a Kyllene nincs a képernyőn, megtartja a regisztrációt, és folytatódik, ha az Akkumulátorkímélő mód véget ér vagy megnyitod a Kyllene-t.</string>
+    <string name="settings_push_battery_saver_detail">Az Értesítések bárhol működjenek akkor is, ha az Akkumulátorkímélő mód be van kapcsolva. Kikapcsolva szünetel, amíg a Luna nincs a képernyőn, megtartja a regisztrációt, és folytatódik, ha az Akkumulátorkímélő mód véget ér vagy megnyitod a Lunát.</string>
     <string name="settings_push_server">ntfy-kiszolgáló</string>
     <string name="settings_push_server_detail">Saját ntfy-kiszolgáló az Értesítések bárhol funkcióhoz, https://… formában. Hagyd üresen az ntfy.sh használatához. Módosításkor az eszköz újra regisztrál.</string>
     <string name="settings_push_server_invalid">Adj meg egy https:// címet, például https://ntfy.example.com</string>
     <string name="settings_push_distributor">Push-kapcsolat</string>
-    <string name="settings_push_distributor_detail">Egy UnifiedPush-alkalmazás, például az ntfy, az összes alkalmazás egyetlen push-kapcsolatát tarthatja, ami kíméli az akkumulátort. Az átjáró herald-push bővítményének támogatnia kell; addig a Kyllene a sajátját tartja.</string>
-    <string name="settings_push_distributor_own">A Kyllene sajátja</string>
+    <string name="settings_push_distributor_detail">Egy UnifiedPush-alkalmazás, például az ntfy, az összes alkalmazás egyetlen push-kapcsolatát tarthatja, ami kíméli az akkumulátort. Az átjáró herald-push bővítményének támogatnia kell; addig a Luna a sajátját tartja.</string>
+    <string name="settings_push_distributor_own">A Luna sajátja</string>
     <string name="settings_notify_suggested_replies">Javasolt válasz az értesítésekben</string>
     <string name="settings_notify_suggested_replies_detail">Egy kész válasz értesítése egy koppintással elküldhető válaszként kínálja a Next Prompt bővítmény javaslatát.</string>
     <string name="sessions_mute_notifications">Értesítések némítása</string>

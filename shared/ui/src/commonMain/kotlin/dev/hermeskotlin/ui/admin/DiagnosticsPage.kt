@@ -41,7 +41,7 @@ internal fun DiagnosticsPage(onBack: () -> Unit, log: DiagnosticsLog = koinInjec
     val scope = rememberCoroutineScope()
     val confirm = rememberAdminConfirm()
     var copied by remember { mutableStateOf(false) }
-    val header = "Kyllene ${LocalAppVersion.current ?: "?"} (${if (isDesktop) "desktop" else "android"})"
+    val header = "Luna ${LocalAppVersion.current ?: "?"} (${if (isDesktop) "desktop" else "android"})"
     AdminScaffold(stringResource(Res.string.gwadmin_diagnostics), onBack, subtitle = stringResource(Res.string.gwadmin_diagnostics_count, events.size)) {
         AdminHint(stringResource(Res.string.gwadmin_diagnostics_intro))
         if (copied) AdminNoticeLine(AdminNotice(res = Res.string.gwadmin_diagnostics_copied))

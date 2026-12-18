@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The app itself and the desktop build (port3/app-desktop). -->
 <resources>
-    <string name="appdesk_crash_title">Kyllene s’est fermé de façon inattendue</string>
+    <string name="appdesk_crash_title">Luna s’est fermé de façon inattendue</string>
     <string name="appdesk_crash_message">La dernière fois, à %1$s, il s’est arrêté sur %2$s. Le rapport reste sur cet appareil sauf si vous l’envoyez.</string>
     <string name="appdesk_crash_details">Détails</string>
     <string name="appdesk_crash_hide_details">Masquer les détails</string>
@@ -42,7 +42,7 @@
     <string name="appdesk_update_downloading">Téléchargement… %1$s</string>
     <string name="appdesk_update_verifying">Vérification du téléchargement…</string>
     <string name="appdesk_update_mismatch">Le téléchargement ne correspondait pas à sa somme de contrôle publiée : il n’a pas été installé.</string>
-    <string name="appdesk_update_permission">Autorisez Kyllene à installer des applis, puis touchez de nouveau Installer.</string>
+    <string name="appdesk_update_permission">Autorisez Luna à installer des applis, puis touchez de nouveau Installer.</string>
     <string name="appdesk_update_ready">Vérifié. L’installateur d’Android prend le relais.</string>
     <string name="appdesk_update_failed">Le téléchargement a échoué. Touchez Installer pour réessayer.</string>
     <string name="appdesk_dock_badge">Compteur sur l’icône</string>

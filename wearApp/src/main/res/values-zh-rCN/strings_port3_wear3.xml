@@ -9,7 +9,7 @@
     <string name="wear3_ptt_sending">已从手机发送</string>
     <string name="wear3_ptt_no_voice_chat">请先在手机上打开语音聊天</string>
     <string name="wear3_ptt_busy">手机语音正忙</string>
-    <string name="wear3_ptt_no_answer">没有回应。请在手机上更新 Kyllene。</string>
+    <string name="wear3_ptt_no_answer">没有回应。请在手机上更新 Luna。</string>
     <string name="wear3_haptics">触感反馈</string>
     <string name="wear3_haptics_detail">每个事件振动一次</string>
     <string name="wear3_strong_haptics">强力触感</string>

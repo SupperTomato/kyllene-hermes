@@ -55,7 +55,7 @@
     <string name="proactive_checkins_nothing">Nada muda no gateway.</string>
     <string name="proactive_checkins_paid">Cada check-in é um turno de modelo pago no modelo do próprio bot. São tarefas cron comuns: pause ou exclua quando quiser em Tarefas agendadas.</string>
     <string name="proactive_checkins_pause">Pausar até amanhã</string>
-    <string name="proactive_checkins_paused_until">Pausado daqui até amanhã; retomam na primeira vez que o Kyllene verificar depois da meia-noite.</string>
+    <string name="proactive_checkins_paused_until">Pausado daqui até amanhã; retomam na primeira vez que o Luna verificar depois da meia-noite.</string>
     <string name="proactive_checkins_prefs">Suas preferências</string>
     <string name="proactive_checkins_prefs_detail">Cada check-in lê isto primeiro. Fica guardado nas tarefas do gateway, então todos os dispositivos veem o mesmo.</string>
     <string name="proactive_checkins_prepare">Só preparar</string>
@@ -146,7 +146,7 @@
     <string name="proactive_panels_from_plugin">Do plugin home-dashboard</string>
     <string name="proactive_panels_from_url">Do seu endereço web</string>
     <string name="proactive_panels_none">Ainda não há painéis</string>
-    <string name="proactive_panels_none_detail">Agentes, habilidades e tarefas cron publicam painéis, um arquivo JSON cada, em ~/.hermes/panels (stat, list, table, text ou progress). O Kyllene lê pelo plugin home-dashboard, direto da pasta ou de um endereço web.</string>
+    <string name="proactive_panels_none_detail">Agentes, habilidades e tarefas cron publicam painéis, um arquivo JSON cada, em ~/.hermes/panels (stat, list, table, text ou progress). O Luna lê pelo plugin home-dashboard, direto da pasta ou de um endereço web.</string>
     <string name="proactive_panels_pin">Mostrar no widget de painel</string>
     <string name="proactive_panels_plugin">Plugin home-dashboard</string>
     <string name="proactive_panels_setup">Configurar painéis</string>

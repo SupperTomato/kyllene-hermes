@@ -50,7 +50,7 @@
     <string name="models_usage_poster_tokens">Tokens</string>
     <string name="models_usage_poster_calls">Modellaufrufe</string>
     <string name="models_usage_poster_tools">Werkzeugaufrufe</string>
-    <string name="models_usage_poster_footer">Hermes-Nutzung, aus Kyllene</string>
+    <string name="models_usage_poster_footer">Hermes-Nutzung, aus Luna</string>
     <string name="models_usage_retry_on">Mit anderem Modell wiederholen…</string>
     <string name="models_usage_compare_with">Mit anderem Modell vergleichen…</string>
     <string name="models_usage_retry_note">Führt diese Antwort mit dem gewählten Modell erneut aus; danach kehrt der Chat zu seinem Modell zurück.</string>

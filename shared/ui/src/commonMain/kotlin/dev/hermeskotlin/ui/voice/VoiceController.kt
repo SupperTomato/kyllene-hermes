@@ -760,7 +760,7 @@ class VoiceController(
         val registered = if (incomingId != null) {
             keepAlive?.attachIncomingLiveCall(incomingId, onMute, onEnd)
         } else {
-            val name = extras.callName ?: session.state.value.title?.takeIf { it.isNotBlank() } ?: "Kyllene"
+            val name = extras.callName ?: session.state.value.title?.takeIf { it.isNotBlank() } ?: "Luna"
             keepAlive?.registerLiveCall(name, onMute, onEnd)
         } ?: return null
         call.useSystemAudioRouting()

@@ -213,7 +213,7 @@ internal class LinuxPushKeys(private val store: KeyValueStore) : PushKeys, PushI
                 checkedState = state
             }
         } catch (_: Exception) {
-            throw IllegalStateException("Kyllene couldn't open its push identity. Existing data has been preserved; restore a known-good backup before retrying.")
+            throw IllegalStateException("Luna couldn't open its push identity. Existing data has been preserved; restore a known-good backup before retrying.")
         }
     }
 

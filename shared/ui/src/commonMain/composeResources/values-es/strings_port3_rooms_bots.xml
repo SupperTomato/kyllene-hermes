@@ -131,7 +131,7 @@
     <string name="screenuse_muted_bots">Aviso desactivado para: %1$s</string>
     <string name="screenuse_muted_bots_detail">Desactívalo para volver a recibir avisos de ellos.</string>
     <string name="screenuse_notify_setting">También como notificación</string>
-    <string name="screenuse_notify_setting_detail">Cuando Kyllene no está a la vista. Se aplican las horas de silencio y el límite diario.</string>
+    <string name="screenuse_notify_setting_detail">Cuando Luna no está a la vista. Se aplican las horas de silencio y el límite diario.</string>
     <string name="screenuse_screen">%1$s está usando la pantalla del ordenador</string>
     <string name="screenuse_setting">Avisarme cuando un bot use su navegador o pantalla</string>
     <string name="screenuse_setting_detail">Un aviso sobre el chat cuando su bot inicia una herramienta de navegador o de uso del ordenador, una vez por bot cada pocos minutos.</string>
