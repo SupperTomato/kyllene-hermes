@@ -26,4 +26,14 @@
     <string name="port4_chatnav4_rail_setting">时间轴</string>
     <string name="port4_chatnav4_rail_setting_detail">在手机上，聊天滚动时右侧边缘会出现一条细轨，每个提问一个刻度；沿着它拖动即可在聊天中移动，手指下的提问会显示在旁边。静止时它会淡出，不接收触摸。</string>
     <string name="port4_chatnav4_rail">提问时间轴</string>
+    <string name="port4_chatnav4_catchup_chip">补看</string>
+    <string name="port4_chatnav4_catchup_title">补看</string>
+    <string name="port4_chatnav4_catchup_left">还剩 %1$d 个</string>
+    <string name="port4_chatnav4_catchup_read">标为已读</string>
+    <string name="port4_chatnav4_catchup_keep">保持未读</string>
+    <string name="port4_chatnav4_catchup_undo">撤销</string>
+    <string name="port4_chatnav4_catchup_open">打开聊天</string>
+    <string name="port4_chatnav4_catchup_none">没有待处理的内容：没有需要你的聊天，也没有未读回复。</string>
+    <string name="port4_chatnav4_catchup_swipe">向右滑动标为已读，向左滑动保持未读</string>
+    <string name="port4_chatnav4_catchup_all_done">全部看完了。</string>
 </resources>

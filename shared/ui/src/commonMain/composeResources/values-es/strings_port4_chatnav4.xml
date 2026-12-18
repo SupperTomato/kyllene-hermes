@@ -26,4 +26,14 @@
     <string name="port4_chatnav4_rail_setting">Barra de línea de tiempo</string>
     <string name="port4_chatnav4_rail_setting_detail">En el teléfono, mientras el chat se desplaza aparece en su borde derecho una barra fina con una marca por mensaje; arrástrala para recorrer el chat, con el mensaje bajo tu dedo mostrado al lado. En reposo se desvanece y no recibe toques.</string>
     <string name="port4_chatnav4_rail">Línea de tiempo de mensajes</string>
+    <string name="port4_chatnav4_catchup_chip">Ponerse al día</string>
+    <string name="port4_chatnav4_catchup_title">Ponerse al día</string>
+    <string name="port4_chatnav4_catchup_left">Quedan %1$d</string>
+    <string name="port4_chatnav4_catchup_read">Marcar como leído</string>
+    <string name="port4_chatnav4_catchup_keep">Dejar sin leer</string>
+    <string name="port4_chatnav4_catchup_undo">Deshacer</string>
+    <string name="port4_chatnav4_catchup_open">Abrir chat</string>
+    <string name="port4_chatnav4_catchup_none">Nada te espera: ningún chat te necesita ni tiene respuestas sin leer.</string>
+    <string name="port4_chatnav4_catchup_swipe">Desliza a la derecha para marcar como leído, a la izquierda para dejarlo sin leer</string>
+    <string name="port4_chatnav4_catchup_all_done">Todo al día.</string>
 </resources>

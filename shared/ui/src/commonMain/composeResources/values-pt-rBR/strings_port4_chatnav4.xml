@@ -26,4 +26,14 @@
     <string name="port4_chatnav4_rail_setting">Barra da linha do tempo</string>
     <string name="port4_chatnav4_rail_setting_detail">No telefone, enquanto a conversa rola, uma barra fina com uma marca por pedido aparece na borda direita; arraste ao longo dela para percorrer a conversa, com o pedido sob seu dedo mostrado ao lado. Em repouso ela some e não recebe toques.</string>
     <string name="port4_chatnav4_rail">Linha do tempo dos pedidos</string>
+    <string name="port4_chatnav4_catchup_chip">Pôr em dia</string>
+    <string name="port4_chatnav4_catchup_title">Pôr em dia</string>
+    <string name="port4_chatnav4_catchup_left">Faltam %1$d</string>
+    <string name="port4_chatnav4_catchup_read">Marcar como lida</string>
+    <string name="port4_chatnav4_catchup_keep">Manter não lida</string>
+    <string name="port4_chatnav4_catchup_undo">Desfazer</string>
+    <string name="port4_chatnav4_catchup_open">Abrir conversa</string>
+    <string name="port4_chatnav4_catchup_none">Nada espera por você: nenhuma conversa precisa de você ou tem resposta não lida.</string>
+    <string name="port4_chatnav4_catchup_swipe">Deslize para a direita para marcar como lida, para a esquerda para manter não lida</string>
+    <string name="port4_chatnav4_catchup_all_done">Tudo em dia.</string>
 </resources>

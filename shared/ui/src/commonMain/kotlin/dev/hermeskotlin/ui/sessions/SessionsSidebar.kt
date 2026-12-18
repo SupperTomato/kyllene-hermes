@@ -436,6 +436,8 @@ fun SessionsSidebar(
     // Sort and filter (upstream #741, ChatListFilters.kt): the sheet's model and scheduled-runs filters, the Show
     // filter, and an order other than the gateway's own, which makes the list one flat list.
     var filterOpen by remember { mutableStateOf(false) }
+    // Catch-up's deck of the chats that wait or have unread replies (chatnav4/ChatNav4CatchUp.kt).
+    var catchUpOpen by remember { mutableStateOf(false) }
     val listScope = ChatListScope(state.model, state.hideScheduled)
     val listFiltered = attentionFilter != AttentionFilter.All || listScope.active
     val ordered = state.sort != ChatSort.Recent || !state.pinsFirst
@@ -1585,7 +1587,10 @@ fun SessionsSidebar(
                                 )
                             }
                             item(key = "chat-sort") {
-                                ChatListSortChip(state.sort, changed = listFiltered || ordered || showChosen != AttentionFilter.All, onClick = { filterOpen = true })
+                                ChatListSortChip(
+                                    state.sort, changed = listFiltered || ordered || showChosen != AttentionFilter.All, onClick = { filterOpen = true },
+                                    catchUp = needsHere, onCatchUp = { catchUpOpen = true },
+                                )
                             }
                             item(key = "chat-lens") {
                                 dev.hermeskotlin.ui.chats3.Chats3ListEntries(gateway, roster) { closePages(); chats3Page = it }
@@ -1707,6 +1712,10 @@ fun SessionsSidebar(
         }
     }
 
+    dev.hermeskotlin.ui.chatnav4.CatchUpSheet(
+        catchUpOpen, rows = state.listed, statuses = statuses,
+        onOpen = { openHere(it) }, onSetUnread = viewModel::setUnread, onDismiss = { catchUpOpen = false },
+    )
     ChatFiltersSheet(
         visible = filterOpen,
         sessions = state.listed,

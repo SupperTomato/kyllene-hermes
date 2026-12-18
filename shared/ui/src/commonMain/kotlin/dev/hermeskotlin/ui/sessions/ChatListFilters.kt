@@ -119,15 +119,29 @@ internal fun naturalCompare(a: String, b: String): Int {
 internal fun chatListModels(sessions: List<SessionSummary>, picked: String?): List<String> =
     (sessions.mapNotNull { it.model?.trim()?.takeIf(String::isNotEmpty) } + listOfNotNull(picked)).distinct().sorted()
 
-/** The button over the list that opens [ChatFiltersSheet]: the order in use, lit while the list is narrowed or reordered. */
+/**
+ * The button over the list that opens [ChatFiltersSheet]: the order in use, lit while the list is narrowed or reordered.
+ * Beside it, while [catchUp] chats wait on the user or have a reply not yet read, Catch up with their count
+ * (chatnav4's deck, [onCatchUp]).
+ */
 @Composable
-internal fun ChatListSortChip(sort: ChatSort, changed: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 4.dp)) {
+internal fun ChatListSortChip(
+    sort: ChatSort,
+    changed: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    catchUp: Int = 0,
+    onCatchUp: (() -> Unit)? = null,
+) {
+    Row(modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Chip(
             text = stringResource(Res.string.port4_chatlist4_sort_chip, stringResource(sort.label)),
             selected = changed,
             onClick = onClick,
         )
+        if (catchUp > 0 && onCatchUp != null) {
+            Chip(stringResource(Res.string.port4_chatnav4_catchup_chip), selected = false, onClick = onCatchUp, count = catchUp, countColor = Theme[colors][warning])
+        }
     }
 }
 
