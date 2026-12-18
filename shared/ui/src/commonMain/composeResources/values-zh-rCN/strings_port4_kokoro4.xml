@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kokoro4_label_phone">本机</string>
+    <string name="kokoro4_label_hermes">Hermes 的语音</string>
+    <string name="kokoro4_label_wyoming">Wyoming 服务器</string>
+    <string name="kokoro4_label_server">语音服务器</string>
+    <string name="kokoro4_choice_phone">离线运行 Kokoro；其他语言用手机语音</string>
+    <string name="kokoro4_choice_hermes">网关的文字转语音</string>
+    <string name="kokoro4_choice_wyoming">你自己的 Piper 服务器</string>
+    <string name="kokoro4_choice_server">你自己的 OpenAI 兼容语音服务器</string>
+    <string name="kokoro4_ready_title">Kokoro 已在本机</string>
+    <string name="kokoro4_ready_detail">离线朗读英语和普通话；其他语言由手机自带语音朗读。不会发送到网关。</string>
+    <string name="kokoro4_missing_title">本机还没有 Kokoro</string>
+    <string name="kokoro4_missing_detail">在此之前，由手机自带语音朗读回复。从 Hugging Face 下载 %1$s，每个文件都会校验。</string>
+    <string name="kokoro4_downloading_title">正在下载 Kokoro…</string>
+    <string name="kokoro4_downloading_detail">%1$s / %2$s。在此期间由手机自带语音朗读回复。</string>
+    <string name="kokoro4_failed_title">Kokoro 下载已中断</string>
+    <string name="kokoro4_meanwhile">在此期间由手机自带语音朗读回复。</string>
+    <string name="kokoro4_unsupported_title">本机无法运行 Kokoro</string>
+    <string name="kokoro4_unsupported_detail">它需要 64 位 ARM 处理器。由手机自带语音朗读回复。</string>
+    <string name="kokoro4_download">下载 · %1$s</string>
+    <string name="kokoro4_download_again">重新下载 · %1$s</string>
+    <string name="kokoro4_hint">Kokoro（%1$s）下载前由手机语音朗读。</string>
+    <string name="kokoro4_hint_downloading">Kokoro：%1$s / %2$s</string>
+    <string name="kokoro4_hint_failed">Kokoro 下载已中断</string>
+    <string name="kokoro4_nothing_speaks">本机没有可以朗读这条回复的语音，因此它保持为文字。请在 设置 › 语音 中下载 Kokoro，或在 Android 的文字转语音设置中添加该语言的语音。</string>
+    <string name="kokoro4_choice_caption">用于朗读、语音聊天、Talk 和手表。</string>
+    <string name="kokoro4_hint_short">Kokoro 语音 · %1$s</string>
+    <string name="kokoro4_hint_retry">重试</string>
+    <string name="kokoro4_resume">重新下载即可从中断处继续。</string>
+</resources>

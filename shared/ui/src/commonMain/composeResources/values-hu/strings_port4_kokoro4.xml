@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kokoro4_label_phone">Ez a telefon</string>
+    <string name="kokoro4_label_hermes">Hermes hangja</string>
+    <string name="kokoro4_label_wyoming">Wyoming-szerver</string>
+    <string name="kokoro4_label_server">Beszédszerver</string>
+    <string name="kokoro4_choice_phone">Kokoro, offline; más nyelvekhez a telefon hangja</string>
+    <string name="kokoro4_choice_hermes">Az átjáród szövegfelolvasója</string>
+    <string name="kokoro4_choice_wyoming">Saját Piper-szervered</string>
+    <string name="kokoro4_choice_server">Saját OpenAI-kompatibilis beszédszervered</string>
+    <string name="kokoro4_ready_title">A Kokoro ezen a telefonon van</string>
+    <string name="kokoro4_ready_detail">Offline olvas angolul és mandarinul; más nyelveket a telefon hangja olvas. Semmi sem megy az átjáróhoz.</string>
+    <string name="kokoro4_missing_title">A Kokoro még nincs ezen a telefonon</string>
+    <string name="kokoro4_missing_detail">Addig a telefon hangja olvassa a válaszokat. %1$s letöltés a Hugging Face-ről, minden fájl ellenőrizve.</string>
+    <string name="kokoro4_downloading_title">A Kokoro letöltése…</string>
+    <string name="kokoro4_downloading_detail">%1$s / %2$s. Addig a telefon hangja olvassa a válaszokat.</string>
+    <string name="kokoro4_failed_title">A Kokoro letöltése megszakadt</string>
+    <string name="kokoro4_meanwhile">Addig a telefon hangja olvassa a válaszokat.</string>
+    <string name="kokoro4_unsupported_title">A Kokoro nem fut ezen a telefonon</string>
+    <string name="kokoro4_unsupported_detail">64 bites ARM processzor kell hozzá. A telefon hangja olvassa a válaszokat.</string>
+    <string name="kokoro4_download">Letöltés · %1$s</string>
+    <string name="kokoro4_download_again">Letöltés újra · %1$s</string>
+    <string name="kokoro4_hint">A telefon hangja olvas, amíg a Kokoro (%1$s) meg nem jön.</string>
+    <string name="kokoro4_hint_downloading">Kokoro: %1$s / %2$s</string>
+    <string name="kokoro4_hint_failed">A Kokoro letöltése megszakadt</string>
+    <string name="kokoro4_nothing_speaks">Semmi ezen a telefonon nem tudta felolvasni ezt a választ, ezért szövegként marad. Töltsd le a Kokorót a Beállítások › Hang alatt, vagy adj hozzá hangot a nyelvéhez az Android szövegfelolvasó-beállításaiban.</string>
+    <string name="kokoro4_choice_caption">A felolvasáshoz, hangos csevegéshez, a Talkhoz és az órához.</string>
+    <string name="kokoro4_hint_short">Kokoro hang · %1$s</string>
+    <string name="kokoro4_hint_retry">Újra</string>
+    <string name="kokoro4_resume">Töltsd le újra, és ott folytatja, ahol abbahagyta.</string>
+</resources>

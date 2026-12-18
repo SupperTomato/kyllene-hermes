@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="engines4_phone_source">Este celular</string>
-    <string name="engines4_phone_detail">O Kokoro, baixado neste celular, lê respostas em inglês e mandarim sem o gateway; outros idiomas, e um celular sem Kokoro, usam a voz do Hermes.</string>
-    <string name="engines4_phone_missing">O Kokoro ainda não foi baixado: obtenha em Voz › Ler em voz alta › Vozes. Até lá, a voz do Hermes lê as respostas.</string>
-    <string name="engines4_phone_ready">O Kokoro está pronto neste celular.</string>
-</resources>

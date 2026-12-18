@@ -66,7 +66,8 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     cues = settings.voiceCues,
     shortReplies = settings.voiceShortReplies,
     // The speech server (voice4) falls back to the phone's own voice whenever it can't voice a reply.
-    deviceSpeech = settings.voiceDeviceSpeech || settings.speechOutputSource == dev.hermeskotlin.core.settings.SpeechOutputSource.SpeechServer,
+    deviceSpeech = settings.voiceDeviceSpeech || settings.speechOutputSource == dev.hermeskotlin.core.settings.SpeechOutputSource.SpeechServer ||
+        settings.speechOutputSource == dev.hermeskotlin.core.settings.SpeechOutputSource.OnPhone,
     // A call that rings has no button to press, and keeps the voice the profile picked.
     inputMode = if (phone) settings.voiceInputMode else VoiceInputMode.Automatic,
     liveCalls = !phone || settings.voiceLiveCalls,

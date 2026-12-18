@@ -40,12 +40,13 @@ internal suspend fun voiceOutput3SayOnDevice(
 }
 
 /**
- * [plan] read with Kokoro where Settings has it on and its pack is here: each run of English or Mandarin by Kokoro (a
+ * [plan] read with Kokoro where Settings has it on (or picked This phone) and its pack is here: each run of English or Mandarin by Kokoro (a
  * phrase of unknown language counts as English), the rest by the phone's own voices. Null when Kokoro isn't used.
  */
 internal suspend fun voiceOutput3KokoroSay(device: DeviceSpeech, plan: DeviceSpeechPlan, prefs: AppSettings?): Boolean? {
     val phone = prefs?.voiceOutput3Phone ?: return null
-    if (!phone.kokoro) return null
+    // This phone (kokoro4) means Kokoro wherever it's here, whatever Read aloud's own switch says.
+    if (!phone.kokoro && prefs.speechOutputSource != dev.hermeskotlin.core.settings.SpeechOutputSource.OnPhone) return null
     val kokoro = VoiceOutput3Services.kokoro() ?: return null
     if (kokoro.state.value != KokoroState.Installed || kokoro.unsupported() != null) return null
     val player = device as? SpeechPlayer ?: return null
@@ -111,6 +112,8 @@ internal expect fun voiceOutput3LanguageName(code: String): String
  */
 internal suspend fun voiceOutput3ReadAloudRoute(prefs: AppSettings, device: DeviceSpeech?, gateway: GatewayUrl, profile: String?): ReadAloudRoute? {
     if (!prefs.voiceOutput3.gatewayLanguageFallback || prefs.voiceOutput3.languageMode == SpokenLanguageMode.Off) return null
+    // This phone (kokoro4): the gateway's voice reads nothing, so there's nothing to route around it.
+    if (prefs.speechOutputSource == dev.hermeskotlin.core.settings.SpeechOutputSource.OnPhone && VoiceOutput3Services.kokoro() != null) return null
     val phrased = device as? PhrasedDeviceSpeech ?: return null
     val voices = VoiceOutput3Services.gatewayVoices() ?: return null
     val setup = withTimeoutOrNull(ROUTE_WAIT_MS) { voices.cachedSetup(gateway, profile, Clock.System.now().toEpochMilliseconds()) } ?: return null

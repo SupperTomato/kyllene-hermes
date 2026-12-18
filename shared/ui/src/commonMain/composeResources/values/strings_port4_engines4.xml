@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="engines4_phone_source">This phone</string>
-    <string name="engines4_phone_detail">Kokoro, downloaded to this phone, reads replies in English and Mandarin without the gateway; other languages, and a phone without Kokoro, use Hermes’s voice.</string>
-    <string name="engines4_phone_missing">Kokoro isn’t downloaded yet: get it under Voice › Read aloud › Voices. Until then Hermes’s voice reads replies.</string>
-    <string name="engines4_phone_ready">Kokoro is ready on this phone.</string>
-</resources>

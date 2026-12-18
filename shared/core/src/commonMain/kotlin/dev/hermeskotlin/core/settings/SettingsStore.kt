@@ -814,6 +814,13 @@ data class AppSettings(
     // --- handsfree4 (round 4) ---
     /** Hands-free calls: the own-voice gate, room asides, quiet notifications, the 'mm-hm', the memory review (Handsfree4Settings.kt). All off. */
     val handsfree4: Handsfree4Settings = Handsfree4Settings(),
+    // --- kokoro4 (round 4) ---
+    /**
+     * This device made its one-time move from Hermes's voice to This phone (Kokoro4PhoneVoice.kt), so a later pick of
+     * Hermes stays. This device's only.
+     */
+    @DeviceLocal
+    val kokoro4PhoneVoiceSet: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

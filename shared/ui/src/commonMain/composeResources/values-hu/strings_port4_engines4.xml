@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="engines4_phone_source">Ez a telefon</string>
-    <string name="engines4_phone_detail">A telefonra letöltött Kokoro átjáró nélkül olvassa fel az angol és mandarin válaszokat; más nyelveken, és Kokoro nélküli telefonon Hermes hangja szól.</string>
-    <string name="engines4_phone_missing">A Kokoro még nincs letöltve: a Hang › Felolvasás › Hangok alatt szerezheted be. Addig Hermes hangja olvassa a válaszokat.</string>
-    <string name="engines4_phone_ready">A Kokoro készen áll ezen a telefonon.</string>
-</resources>

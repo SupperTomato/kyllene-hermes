@@ -2002,7 +2002,7 @@ class VoiceController(
                 val clip = ready ?: keptAs?.let { readAloudVoices.piece(it, chunk) } ?: when (val result = audio.speak(gateway, chunk, profile)) {
                     is ApiResult.Success -> result.value.also { made -> keptAs?.let { readAloudVoices.keep(it, chunk, made) } }
                     else -> {
-                        val why = result.errorMessage ?: getString(Res.string.voice_error_voice_reply)
+                        val why = kokoro4Why(result.errorMessage) ?: getString(Res.string.voice_error_voice_reply)
                         if (device != null) onDevice = chunks.drop(i).joinToString(" ") to why else onError(why)
                         break
                     }

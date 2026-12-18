@@ -127,6 +127,8 @@ class HermesApplication : Application() {
         // The ways in for automations (headset button, selection menu, ask bar, Tasker): off unless turned on in Settings › Phone.
         dev.hermeskotlin.android.automation.AutomationEntryPoints(this, koin.get(), koin.get()).start()
         followLanguageSetting(koin.get(), koin.get())
+        // Kokoro on this phone reads replies: Hermes's voice moves to This phone once, in `full` only (Kokoro4PhoneVoice.kt).
+        dev.hermeskotlin.core.voice.engines.kokoro4SwitchToPhoneOnce(koin.get(), koin.get(), koin.getOrNull<dev.hermeskotlin.core.voice.engines.KokoroVoice>() != null)
         followAssistantLaunchSetting(koin.get(), koin.get())
         // Scheduled-job results from local alarms: off unless turned on in Settings › Notifications.
         dev.hermeskotlin.android.notify.CronAlarms(this, koin.get(), koin.get(), koin.get(), koin.get()).start()

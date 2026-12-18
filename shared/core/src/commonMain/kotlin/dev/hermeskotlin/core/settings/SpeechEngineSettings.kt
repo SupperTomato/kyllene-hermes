@@ -16,7 +16,10 @@ enum class SpeechOutputSource {
     Hermes,
     Wyoming,
     SpeechServer,
-    /** Kokoro on this phone, the gateway where it can't (round 4, engines4: Engines4PhoneVoice.kt). */
+    /**
+     * Kokoro on this phone for English and Mandarin, the phone's own voice for the rest; never the gateway (round 4,
+     * engines4 and kokoro4: Engines4PhoneVoice.kt, Kokoro4PhoneVoice.kt). Hermes's voice where there's no Kokoro.
+     */
     OnPhone,
 }
 

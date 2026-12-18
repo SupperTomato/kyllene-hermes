@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="engines4_phone_source">Dieses Telefon</string>
-    <string name="engines4_phone_detail">Kokoro, auf dieses Telefon geladen, liest Antworten auf Englisch und Mandarin ohne das Gateway; andere Sprachen und ein Telefon ohne Kokoro nutzen Hermes’ Stimme.</string>
-    <string name="engines4_phone_missing">Kokoro ist noch nicht geladen: hol es unter Sprache › Vorlesen › Stimmen. Bis dahin liest Hermes’ Stimme die Antworten.</string>
-    <string name="engines4_phone_ready">Kokoro ist auf diesem Telefon bereit.</string>
-</resources>

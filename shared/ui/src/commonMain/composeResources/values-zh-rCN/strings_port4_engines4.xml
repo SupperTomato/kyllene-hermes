@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="engines4_phone_source">本机</string>
-    <string name="engines4_phone_detail">下载到本机的 Kokoro 无需网关即可朗读英文和普通话回复；其他语言，以及未下载 Kokoro 的手机，仍使用 Hermes 的语音。</string>
-    <string name="engines4_phone_missing">尚未下载 Kokoro：可在 语音 › 朗读 › 音色 中获取。在此之前仍由 Hermes 的语音朗读回复。</string>
-    <string name="engines4_phone_ready">Kokoro 已在本机就绪。</string>
-</resources>

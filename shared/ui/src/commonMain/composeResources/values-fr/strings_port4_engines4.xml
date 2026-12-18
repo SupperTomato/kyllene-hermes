@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="engines4_phone_source">Ce téléphone</string>
-    <string name="engines4_phone_detail">Kokoro, téléchargé sur ce téléphone, lit les réponses en anglais et en mandarin sans la passerelle ; les autres langues, et un téléphone sans Kokoro, utilisent la voix de Hermes.</string>
-    <string name="engines4_phone_missing">Kokoro n’est pas encore téléchargé : récupère-le dans Voix › Lecture à voix haute › Voix. D’ici là, la voix de Hermes lit les réponses.</string>
-    <string name="engines4_phone_ready">Kokoro est prêt sur ce téléphone.</string>
-</resources>
