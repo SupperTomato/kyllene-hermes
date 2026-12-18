@@ -18,4 +18,6 @@ val ops4CoreModule = module {
     // The connection timing log, hooked to the connection code only while its setting is on.
     single { Ops4TimingLog(get(), get()) }
     single(createdAtStart = true) { Ops4TimingRecorder(get(), get(), get()) }
+    // The last 24 hours' replay and digest, read when its page opens (insights/Ops4DayReplay.kt).
+    single { dev.hermeskotlin.core.insights.Ops4DayReplayApi(get(), get(), get(), get()) }
 }
