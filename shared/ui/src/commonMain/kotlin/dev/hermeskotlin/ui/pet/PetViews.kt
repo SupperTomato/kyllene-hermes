@@ -179,7 +179,7 @@ fun PetSheet(visible: Boolean, controller: PetController, onDismiss: () -> Unit,
             gallery != null && matches.isEmpty() -> Note(stringResource(Res.string.port_pet_no_matches, query))
             gallery != null -> LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 96.dp),
-                modifier = Modifier.fillMaxWidth().heightIn(max = 440.dp).padding(horizontal = 14.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(max = 440.dp).padding(horizontal = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -215,7 +215,7 @@ private fun PetCell(pet: PetChoice, controller: PetController, active: Boolean, 
         Modifier
             .clip(shape)
             .background(Theme[colors][if (active) accentSoft else surface2], shape)
-            .border(if (active) 1.5.dp else 1.dp, Theme[colors][if (active) accentText else stroke], shape)
+            .border(if (active) 1.5.dp else 1.dp, Theme[colors][if (active) dev.hermeskotlin.designsystem.accentStroke else stroke], shape)
             .handCursor(!adopting)
             .clickable(enabled = !adopting, onClick = onClick)
             .semantics { selected = active }
@@ -247,7 +247,7 @@ private fun Note(text: String, error: Boolean = false) {
         text,
         style = Theme[typography][bodySmall],
         color = Theme[colors][if (error) danger else textTertiary],
-        modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+        modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
     )
 }
 

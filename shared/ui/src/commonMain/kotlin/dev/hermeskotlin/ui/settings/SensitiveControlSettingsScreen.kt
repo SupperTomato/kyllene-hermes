@@ -1,19 +1,10 @@
 package dev.hermeskotlin.ui.settings
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,7 +12,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Keyboard
@@ -39,12 +29,12 @@ import dev.hermeskotlin.core.settings.SensitiveTalkKeyGestureKind
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.PlatformBackHandler
+import dev.hermeskotlin.ui.components.ScreenScaffold
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
 import dev.hermeskotlin.ui.sensitivecontrol.SensitiveControlPhone
 import dev.hermeskotlin.ui.sensitivecontrol.SensitiveTermuxContract
 import dev.hermeskotlin.ui.sensitivecontrol.rememberSensitiveControlPhone
-import dev.hermeskotlin.ui.sessions.SubpageHeader
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -94,18 +84,11 @@ internal fun SensitiveControlSettingsView(
     onBack: () -> Unit,
 ) {
     val own = settings.sensitiveControl
-    Box(
-        Modifier.fillMaxSize().background(Theme[colors][background]).halo().windowInsetsPadding(WindowInsets.safeDrawing),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
-            SubpageHeader(stringResource(Res.string.sc_title), onBack = onBack)
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 14.dp, end = 14.dp, bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(22.dp),
-            ) {
-                ScNote(stringResource(Res.string.sc_page_note))
-                Section(stringResource(Res.string.sc_section_keyboard)) {
+    ScreenScaffold(title = stringResource(Res.string.sc_title), onBack = onBack, titleMaxLines = 2) {
+        LunaSettingsLook(target = null) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                Surface(Modifier.fillMaxWidth()) { ScNote(stringResource(Res.string.sc_page_note)) }
+                LunaGroup(stringResource(Res.string.sc_section_keyboard)) {
                     ScNote(stringResource(Res.string.sc_keyboard_note))
                     SwitchRow(
                         title = stringResource(Res.string.sc_keyboard),
@@ -136,7 +119,7 @@ internal fun SensitiveControlSettingsView(
                     }
                 }
 
-                Section(stringResource(Res.string.sc_section_talk_key)) {
+                LunaGroup(stringResource(Res.string.sc_section_talk_key)) {
                     ScNote(stringResource(Res.string.sc_talk_key_note))
                     SwitchRow(
                         title = stringResource(Res.string.sc_talk_key),
@@ -182,7 +165,7 @@ internal fun SensitiveControlSettingsView(
                     }
                 }
 
-                Section(stringResource(Res.string.sc_section_termux)) {
+                LunaGroup(stringResource(Res.string.sc_section_termux)) {
                     ScNote(stringResource(Res.string.sc_termux_note))
                     SwitchRow(
                         title = stringResource(Res.string.sc_termux),
@@ -209,7 +192,12 @@ internal fun SensitiveControlSettingsView(
 
 @Composable
 private fun ScNote(said: String) {
-    Text(said, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
+    Text(
+        said,
+        style = Theme[typography][bodySmall],
+        color = Theme[colors][textSecondary],
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
+    )
 }
 
 /** Translate's language, saved a moment after typing stops. */

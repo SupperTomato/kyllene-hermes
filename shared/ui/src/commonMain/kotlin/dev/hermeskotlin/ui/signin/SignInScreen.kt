@@ -1,5 +1,21 @@
 package dev.hermeskotlin.ui.signin
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import dev.hermeskotlin.core.chat.ChatLinks
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.designsystem.text as textColor
+import dev.hermeskotlin.ui.connect.LunaFirstRunSteps
+import dev.hermeskotlin.ui.connect.LunaOnboardingHeading
+import dev.hermeskotlin.ui.connect.LunaOnboardingNotice
+import androidx.compose.foundation.layout.Spacer
+import com.composables.icons.lucide.Clock
+import dev.hermeskotlin.ui.connect.LunaOnboardingPage
+import dev.hermeskotlin.ui.connect.LunaTryView
+import org.koin.compose.getKoin
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -68,6 +84,7 @@ fun SignInScreen(
     onSignedIn: () -> Unit,
     onChangeGateway: () -> Unit,
     viewModel: SignInViewModel = koinViewModel(),
+    firstRun: Boolean = false,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
@@ -77,14 +94,28 @@ fun SignInScreen(
     // browser sign-in still running goes on across a rotation, and only ever signs its own gateway in.
     LaunchedEffect(gateway.url) { viewModel.load(gateway) }
 
+    // Luna's first run ends on a step of its own once signed in: what Hermes can do, and a first Talk. Every other
+    // sign-in goes straight on, as it always has.
+    var trying by rememberSaveable(gateway.url, firstRun) { mutableStateOf(false) }
     LaunchedEffect(state.signedInUrl) {
         if (state.signedInUrl == gateway.url) {
             viewModel.consumeSignedIn()
+            if (firstRun) trying = true else onSignedIn()
+        }
+    }
+    if (trying) {
+        val koin = getKoin()
+        val finish = { talk: Boolean ->
+            // Waits for the chats to open, then starts a fresh voice chat there (AppViewModel's pending links).
+            if (talk) koin.getOrNull<ChatLinks>()?.startFreshVoiceChat()
             onSignedIn()
         }
+        LunaTryView(gateway.label, onTalk = { finish(true) }, onChats = { finish(false) })
+        return
     }
 
     SignInView(
+        firstRun = firstRun,
         host = gateway.gatewayUrl.host,
         notice = notice,
         state = state,
@@ -119,15 +150,17 @@ internal fun SignInView(
     /** The session token field, for a gateway that takes one; null leaves the way out. */
     sessionToken: TextFieldState? = null,
     onSignInWithSessionToken: () -> Unit = {},
+    /** Luna's first run, step 2 of 3: the steps over the title. */
+    firstRun: Boolean = false,
 ) {
     val methods = state.methods
-    ScreenScaffold {
-        GatewayChip(host)
+    LunaOnboardingPage(fill = true) {
+        if (firstRun) LunaFirstRunSteps(2, stringResource(Res.string.luna_onb_step_signin))
+        Box(Modifier.padding(horizontal = 12.dp)) { GatewayChip(host) }
 
-        ScreenHeader(
-            icon = Lucide.KeyRound,
-            title = stringResource(Res.string.signin_title),
-            subtitle = when {
+        LunaOnboardingHeading(
+            stringResource(Res.string.signin_title),
+            when {
                 !methods.password && !methods.browser && methods.sessionToken -> stringResource(Res.string.port2_connect_token_detail, host)
                 !methods.password -> stringResource(Res.string.signin_detail_browser, host)
                 methods.browser -> stringResource(Res.string.signin_detail_both, host)
@@ -135,7 +168,7 @@ internal fun SignInView(
             },
         )
 
-        if (notice != null) StatusDot(Status.Warning, notice)
+        if (notice != null) LunaOnboardingNotice(Lucide.Clock, Theme[colors][tintAmber], notice)
 
         if (methods.password) {
             // With a keyboard, the page opens ready for the username to be typed.
@@ -190,6 +223,7 @@ internal fun SignInView(
                         stringResource(Res.string.signin_finish_in_browser),
                         style = Theme[typography][bodySmall],
                         color = Theme[colors][textSecondary],
+                        modifier = Modifier.padding(horizontal = 12.dp),
                     )
                     // Android drops the browser's way back while battery usage is Restricted: say so, and where to change it.
                     if (state.batteryRestricted && onBatterySettings != null) {
@@ -208,7 +242,7 @@ internal fun SignInView(
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                state.error?.let { Text(signInErrorText(it), style = Theme[typography][bodySmall], color = Theme[colors][danger]) }
+                state.error?.let { Text(signInErrorText(it), style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.padding(horizontal = 12.dp)) }
             }
 
             if (methods.sessionToken && sessionToken != null) {
@@ -221,6 +255,10 @@ internal fun SignInView(
                 )
             }
 
+        }
+        // The way out sits at the foot, apart from the ways in.
+        Spacer(Modifier.weight(1f))
+        Column {
             Button(
                 text = stringResource(Res.string.signin_different_gateway),
                 onClick = onChangeGateway,
@@ -242,7 +280,7 @@ private fun GatewayChip(host: String) {
     val spoken = stringResource(Res.string.signin_gateway_chip, host)
     Row(
         Modifier
-            .heightIn(min = 32.dp)
+            .heightIn(min = 34.dp)
             .background(Theme[colors][surface], CircleShape)
             .border(1.dp, Theme[colors][stroke], CircleShape)
             .padding(start = 6.dp, end = 12.dp)
@@ -255,7 +293,7 @@ private fun GatewayChip(host: String) {
         }
         Text(
             host,
-            style = Theme[typography][code].copy(fontSize = 12.sp),
+            style = Theme[typography][code],
             color = Theme[colors][textSecondary],
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -280,7 +318,7 @@ private fun OrDivider() {
     val line = Theme[colors][stroke]
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f).height(1.dp).background(line))
-        Text(stringResource(Res.string.signin_or), style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp), color = Theme[colors][textMuted])
+        Text(stringResource(Res.string.signin_or), style = Theme[typography][caption], color = Theme[colors][textTertiary])
         Box(Modifier.weight(1f).height(1.dp).background(line))
     }
 }

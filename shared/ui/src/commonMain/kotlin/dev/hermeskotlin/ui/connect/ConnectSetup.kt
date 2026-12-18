@@ -52,8 +52,8 @@ sealed interface LanSearchUi {
 }
 
 /**
- * Under the address: where it came from when a setup link filled it, then Scan a QR code (where the app can) and Search
- * this network, with the gateways the search found to pick from.
+ * Under the address: where it came from when a setup link filled it, then the other ways in on one card: Scan a code
+ * from another device (where the app can) and Search this network, with the gateways the search found to pick from.
  */
 @Composable
 internal fun ConnectSetupHelpers(
@@ -65,92 +65,72 @@ internal fun ConnectSetupHelpers(
     scanner: (suspend () -> String?)? = ConnectQrScanners.scanner,
 ) {
     val scope = rememberCoroutineScope()
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         if (link != null) LinkCard(link)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        LunaOnboardingGroup(stringResource(Res.string.luna_onb_ways)) {
             if (scanner != null) {
-                Button(
-                    text = stringResource(Res.string.port2_connect_scan),
+                LunaOnboardingRow(
+                    Lucide.QrCode,
+                    LunaOnbTint.connect,
+                    stringResource(Res.string.luna_onb_scan_title),
+                    stringResource(Res.string.luna_onb_scan_detail),
                     onClick = { scope.launch { scanner()?.let(onScanned) } },
-                    variant = ButtonVariant.Secondary,
-                    leadingIcon = Lucide.QrCode,
-                    modifier = Modifier.weight(1f),
                 )
+                LunaOnboardingDivider()
             }
-            Button(
-                text = stringResource(Res.string.port2_connect_search),
-                onClick = onSearch,
-                loading = lan == LanSearchUi.Searching,
-                enabled = lan != LanSearchUi.Searching,
-                variant = ButtonVariant.Secondary,
-                leadingIcon = Lucide.Radar,
-                modifier = Modifier.weight(1f),
+            val searching = lan == LanSearchUi.Searching
+            val spinner: @Composable () -> Unit = { Spinner(Modifier.size(18.dp)) }
+            LunaOnboardingRow(
+                Lucide.Radar,
+                LunaOnbTint.voice,
+                stringResource(Res.string.luna_onb_search_title),
+                stringResource(if (searching) Res.string.luna_onb_searching else Res.string.luna_onb_search_detail),
+                onClick = onSearch.takeIf { !searching },
+                trailing = spinner.takeIf { searching },
             )
-        }
-        if (lan is LanSearchUi.Found) {
-            if (lan.gateways.isEmpty()) {
-                Text(
-                    stringResource(Res.string.port2_connect_search_none),
-                    style = Theme[typography][bodySmall],
-                    color = Theme[colors][textSecondary],
-                )
-            } else {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    lan.gateways.forEach { gateway -> FoundGateway(gateway) { onPick(gateway) } }
+            if (lan is LanSearchUi.Found) {
+                LunaOnboardingDivider()
+                if (lan.gateways.isEmpty()) {
+                    Text(
+                        stringResource(Res.string.port2_connect_search_none),
+                        style = Theme[typography][bodySmall],
+                        color = Theme[colors][textSecondary],
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
+                    )
+                } else {
+                    lan.gateways.forEachIndexed { i, gateway ->
+                        if (i > 0) LunaOnboardingDivider()
+                        FoundGateway(gateway) { onPick(gateway) }
+                    }
                 }
             }
         }
     }
 }
 
+/** The setup link that filled the address: where it points, and what happens next. */
 @Composable
 private fun LinkCard(link: ConnectLink) {
-    val shape = RoundedCornerShape(12.dp)
-    Row(
-        Modifier.fillMaxWidth().background(Theme[colors][accentSoft], shape).padding(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        UnstyledIcon(Lucide.Link, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(16.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                stringResource(Res.string.port2_connect_from_link, link.name ?: link.url.substringAfter("://")),
-                style = Theme[typography][bodySmall],
-                color = Theme[colors][text],
-            )
-            Text(
-                stringResource(if (link.sessionToken != null) Res.string.port2_connect_from_link_token else Res.string.port2_connect_from_link_check),
-                style = Theme[typography][caption],
-                color = Theme[colors][textSecondary],
-            )
-        }
+    Surface(Modifier.fillMaxWidth()) {
+        LunaOnboardingRow(
+            Lucide.Link,
+            Theme[colors][accent],
+            stringResource(Res.string.port2_connect_from_link, link.name ?: link.url.substringAfter("://")),
+            stringResource(if (link.sessionToken != null) Res.string.port2_connect_from_link_token else Res.string.port2_connect_from_link_check),
+        )
     }
 }
 
 @Composable
 private fun FoundGateway(gateway: LanGateway, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(10.dp)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = MinTouchTarget)
-            .background(Theme[colors][surface], shape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        UnstyledIcon(Lucide.Server, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(16.dp))
-        Column(Modifier.weight(1f)) {
-            Text(gateway.url.substringAfter("://"), style = Theme[typography][code], color = Theme[colors][text])
-            Text(
-                listOfNotNull(
-                    gateway.version?.let { stringResource(Res.string.port2_connect_found_version, it) },
-                    stringResource(if (gateway.authRequired) Res.string.port2_connect_found_sign_in else Res.string.port2_connect_found_open),
-                ).joinToString(" · "),
-                style = Theme[typography][caption],
-                color = Theme[colors][textSecondary],
-            )
-        }
-    }
+    LunaOnboardingRow(
+        Lucide.Server,
+        LunaOnbTint.network,
+        gateway.url.substringAfter("://"),
+        listOfNotNull(
+            gateway.version?.let { stringResource(Res.string.port2_connect_found_version, it) },
+            stringResource(if (gateway.authRequired) Res.string.port2_connect_found_sign_in else Res.string.port2_connect_found_open),
+        ).joinToString(" · "),
+        onClick = onClick,
+    )
 }

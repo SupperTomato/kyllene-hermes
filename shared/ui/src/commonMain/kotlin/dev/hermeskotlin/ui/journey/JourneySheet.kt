@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.sp
 import dev.hermeskotlin.designsystem.accentSoft
 import dev.hermeskotlin.designsystem.components.MinTouchTarget
-import dev.hermeskotlin.designsystem.eyebrow
+import dev.hermeskotlin.designsystem.label
 import dev.hermeskotlin.designsystem.code
 import dev.hermeskotlin.designsystem.radii
 import dev.hermeskotlin.designsystem.radiusMedium
@@ -144,11 +144,11 @@ internal fun JourneySheetView(
                         item(key = "m-$month") {
                             val title = monthTitle(month)
                             Text(
-                                title.uppercase(),
-                                style = Theme[typography][eyebrow],
+                                title,
+                                style = Theme[typography][label],
                                 color = Theme[colors][textTertiary],
                                 modifier = Modifier
-                                    .padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 6.dp)
+                                    .padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 8.dp)
                                     .semantics {
                                         heading()
                                         contentDescription = title

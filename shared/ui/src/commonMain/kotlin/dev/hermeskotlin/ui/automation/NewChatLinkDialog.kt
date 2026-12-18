@@ -56,7 +56,7 @@ internal fun NewChatLinkDialog(link: ChatLink?, onSend: () -> Unit, onEdit: () -
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(max = 260.dp)
-                .background(Theme[colors][surface], RoundedCornerShape(10.dp))
+                .background(Theme[colors][dev.hermeskotlin.designsystem.well], RoundedCornerShape(16.dp))
                 .verticalScroll(rememberScrollState())
                 .padding(12.dp),
         )

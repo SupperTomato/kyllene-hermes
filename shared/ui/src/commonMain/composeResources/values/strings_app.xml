@@ -314,7 +314,7 @@
 
     <string name="signin_title">Sign in</string>
     <string name="signin_detail_browser">Sign in to %1$s in your browser, with the account its dashboard uses.</string>
-    <string name="signin_detail_both">Use the dashboard username and password configured on %1$s, or sign in in your browser.</string>
+    <string name="signin_detail_both">Use the dashboard username and password configured on %1$s, or use your browser.</string>
     <string name="signin_detail_password">Use the dashboard username and password configured on %1$s.</string>
     <string name="signin_username">Username</string>
     <string name="signin_password">Password</string>

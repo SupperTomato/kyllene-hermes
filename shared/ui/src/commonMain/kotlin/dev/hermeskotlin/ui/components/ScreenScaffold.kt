@@ -67,7 +67,7 @@ import dev.hermeskotlin.designsystem.textSecondary as textSecondaryColor
 /**
  * A page on Luna's sky, inset-aware, with the design's top bar when it has a [title] or [onBack]: Back, the title in
  * Sora, the page's [actions] and an optional search ([onSearch] puts a search button in the bar; [search] puts a field
- * under it, with [searchPlaceholder]). Settings' pages (LunaPageBar) look the same.
+ * under it, with [searchPlaceholder]). [titleMaxLines] lets longer page names wrap at large text sizes.
  *
  * With a bar, [content] runs at the card edge (12dp from the screen's sides: give section labels 12dp more, so they
  * line up with the title at 24dp) and scrolls. With [scrollable] false it gets the whole width and the rest of the
@@ -84,6 +84,7 @@ fun ScreenScaffold(
     search: TextFieldState? = null,
     searchPlaceholder: String = "",
     scrollable: Boolean = true,
+    titleMaxLines: Int = 1,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val bar = title != null || onBack != null
@@ -99,7 +100,7 @@ fun ScreenScaffold(
         val scroll = rememberScrollState()
         if (bar) {
             Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
-                LunaTopBar(title.orEmpty(), onBack = onBack, actions = actions, onSearch = onSearch)
+                LunaTopBar(title.orEmpty(), onBack = onBack, actions = actions, onSearch = onSearch, titleMaxLines = titleMaxLines)
                 if (search != null) {
                     ScreenSearchField(search, searchPlaceholder, Modifier.padding(start = 12.dp, end = 12.dp, bottom = 16.dp))
                 }
@@ -145,6 +146,7 @@ fun LunaTopBar(
     modifier: Modifier = Modifier,
     actions: @Composable RowScope.() -> Unit = {},
     onSearch: (() -> Unit)? = null,
+    titleMaxLines: Int = 1,
 ) {
     Row(
         modifier.fillMaxWidth().clearOfWindowControls().padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 10.dp),
@@ -159,7 +161,7 @@ fun LunaTopBar(
             title,
             style = Theme[typography][dev.hermeskotlin.designsystem.title],
             color = Theme[colors][textColor],
-            maxLines = 1,
+            maxLines = titleMaxLines,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).padding(start = 4.dp).semantics { heading() },
         )
