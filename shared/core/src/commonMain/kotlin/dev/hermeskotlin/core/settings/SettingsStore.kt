@@ -79,7 +79,7 @@ enum class RunningSend { Steer, Queue, StopAndSend,
 annotation class DeviceLocal
 
 /**
- * A setting that only means something on a phone, such as the Pebble's prompts: a backup carries it, and a restore
+ * A setting that only means something on a phone, such as whether the watch rings: a backup carries it, and a restore
  * takes it only from a backup a phone made. Without it, a desktop's backup would reset the phone's, since defaults are
  * written too.
  */
@@ -216,21 +216,6 @@ data class AppSettings(
      */
     @PhoneOnly
     val watchRings: Boolean = true,
-    /**
-     * Luna talks to its Pebble watchapp. Off, the watchapp is told so and nothing goes to it: no turns, no rings,
-     * no requests.
-     */
-    @PhoneOnly
-    val pebble: Boolean = true,
-    /**
-     * Approvals and questions can be answered on a Pebble, as they come or when it rings. Off by default: a watch's
-     * answer doesn't ask for the phone's unlock. Off, the Pebble says to answer on the phone.
-     */
-    @PhoneOnly
-    val pebbleAnswers: Boolean = false,
-    /** What the Pebble's hold-Select menu offers to ask with a press, in order (Settings → Connected devices). */
-    @PhoneOnly
-    val pebblePrompts: List<String> = DEFAULT_PEBBLE_PROMPTS,
     /**
      * Nothing rings from [quietFrom] to [quietUntil], minutes into the day on this phone's clock: the agent's calls
      * don't get through, and an approval or a question is the usual notification (see `quietNow`).
@@ -704,7 +689,7 @@ data class AppSettings(
     /** Triggers, share actions, shortcuts, widgets, the assistant's gestures, Tasker events (EntryAutomation3Settings.kt). */
     @PhoneOnly
     val entryAutomation3: EntryAutomation3Settings = EntryAutomation3Settings(),
-    /** Watch and wearables, round 3: the Pebble's speaker, memos and questions, the camera in voice mode (Wear3Settings.kt). */
+    /** Watch and wearables, round 3: the camera in voice mode (Wear3Settings.kt). */
     @PhoneOnly
     val wear3: Wear3Settings = Wear3Settings(),
     /** This phone's Bluetooth voice pendant, never in a backup (Wear3Settings.kt). */
@@ -805,12 +790,6 @@ data class AppSettings(
     /** Generative cards in replies (uicards4) (UiCards4Settings.kt). */
     val uiCards4: UiCards4Settings = UiCards4Settings(),
 )
-
-/** The Pebble's prompts until they're edited. */
-val DEFAULT_PEBBLE_PROMPTS = listOf("Summarize my day", "What's running?", "What needs my attention?")
-
-/** Approvals and questions are answered on a Pebble: its switch is on, and so is answering there. */
-val AppSettings.answersOnPebble: Boolean get() = pebble && pebbleAnswers
 
 /** Where [AppSettings.lastProjects] keeps [gateway]'s project for [profile] (null: the launch profile). */
 fun lastProjectKey(gateway: GatewayUrl, profile: String?): String = gateway.value + (profile?.let { "#$it" } ?: "")

@@ -12,7 +12,7 @@ import kotlinx.serialization.json.JsonObject
 
 /**
  * Answers an approval or a question wherever it waits: the chat open in Luna, the watch's chat (it has its own
- * session), or a chat [SessionWatcher] follows. For a notification's buttons and for a Pebble.
+ * session), or a chat [SessionWatcher] follows. For a notification's buttons.
  */
 class RequestAnswers(
     private val host: ChatHost,

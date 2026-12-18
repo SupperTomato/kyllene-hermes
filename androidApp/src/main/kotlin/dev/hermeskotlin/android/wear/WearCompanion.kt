@@ -5,7 +5,7 @@ import dev.hermeskotlin.core.settings.CallTarget
 
 /**
  * Phone-side Wear OS companion bridge. Implemented with the Google Play Services Wearable Data Layer
- * in the `full` flavor and as a no-op in the `foss` flavor (where Pebble remains supported).
+ * in the `full` flavor and as a no-op in the `foss` flavor.
  */
 interface WearCompanion {
     val ringer: ChatNotifications.AlsoRings?

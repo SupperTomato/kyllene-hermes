@@ -28,15 +28,4 @@
     <string name="wear3_vision_scenes_detail">Cada fala tira um quadro, enviado só se a vista mudou. Cada turno espera cerca de um segundo pela câmera.</string>
     <string name="wear3_vision_refused">A câmera não foi permitida, então isto continua desligado.</string>
     <string name="wear3_vision_glasses">Os quadros vêm da câmera traseira do celular. Câmeras de óculos inteligentes precisam do SDK do fabricante, que esta versão não inclui.</string>
-    <string name="wear3_pebble_speaker">Respostas no alto-falante do Pebble</string>
-    <string name="wear3_pebble_speaker_detail">A voz da resposta toca num Pebble com alto-falante (Time 2, Pebble 2 Duo, Round 2). Pausar, Parar e Repetir ficam no menu de segurar Select.</string>
-    <string name="wear3_pebble_speech">Perguntas feitas no Pebble</string>
-    <string name="wear3_pebble_speech_detail">Auto usa o ditado do Pebble e, quando não dá, grava no relógio e transcreve neste celular com o mecanismo escolhido em Voz.</string>
-    <string name="wear3_pebble_speech_detail_gateway">Auto usa o ditado do Pebble e, quando não dá, grava no relógio. Seu mecanismo de voz é o do gateway, então a gravação vai para o seu gateway para ser transcrita.</string>
-    <string name="wear3_pebble_speech_auto">Auto</string>
-    <string name="wear3_pebble_speech_pebble">Pebble</string>
-    <string name="wear3_pebble_speech_phone">Celular</string>
-    <string name="wear3_pebble_memos">Memos de voz do Pebble</string>
-    <string name="wear3_pebble_memos_detail">Memos gravados no relógio esperam lá até o celular estar ao alcance e então chegam à caixa de notas, transcritos neste celular.</string>
-    <string name="wear3_pebble_memos_detail_gateway">Memos gravados no relógio chegam à caixa de notas. Seu mecanismo de voz é o do gateway, então esperam lá até você transcrevê-los, o que os envia ao seu gateway.</string>
 </resources>

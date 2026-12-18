@@ -201,7 +201,7 @@ class ChatNotifications(
         fun showsCall(requestId: String, show: Boolean?, by: AlsoRings): Boolean? = show
     }
 
-    /** Each of [rings] rings along: the Wear OS watches and the Pebbles. */
+    /** Each of [rings] rings along: the Wear OS watches. */
     class AllRings(private val rings: List<AlsoRings>) : AlsoRings {
         /** A call's [ringing]: those of [rings] whose watches may still ring, and whether one asked for the call. */
         private class Ringers(val those: MutableSet<AlsoRings>, var asked: Boolean = false)

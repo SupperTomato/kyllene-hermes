@@ -62,7 +62,7 @@ android {
     }
 
     // Two distribution flavors: `full` includes the Wear OS Data Layer (Google Play Services Wearable), while
-    // `foss` omits Google Play Services entirely for F-Droid (Pebble watch support stays enabled in both).
+    // `foss` omits Google Play Services entirely for F-Droid.
     flavorDimensions += "distribution"
     productFlavors {
         create("full") {
@@ -211,8 +211,6 @@ dependencies {
     "fullImplementation"("com.google.ai.edge.litert:litert:${libs.versions.litert.get()}") {
         exclude(group = "com.google.android.play", module = "ai-delivery")
     }
-    // The Pebble companion's link to Luna's Pebble watchapp (pebbleApp), through the Pebble phone app.
-    implementation(libs.pebblekit2.client)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit4)
     testImplementation(libs.kotlin.test)

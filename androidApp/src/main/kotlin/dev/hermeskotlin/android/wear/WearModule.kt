@@ -3,10 +3,6 @@ package dev.hermeskotlin.android.wear
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.core.graphics.scale
-import dev.hermeskotlin.android.pebble.PebbleOutbox
-import dev.hermeskotlin.android.pebble.PebbleRequests
-import dev.hermeskotlin.android.pebble.PebbleRinger
-import dev.hermeskotlin.android.pebble.RoutingOutbox
 import dev.hermeskotlin.core.wear.WatchOutbox
 import dev.hermeskotlin.core.wear.WatchRelay
 import dev.hermeskotlin.ui.calls.PhoneCallModel
@@ -25,25 +21,16 @@ import org.koin.dsl.module
 val wearOsOutbox = named("wearOsOutbox")
 
 /**
- * The watch companion's phone side: the relay to Hermes, its live calls, the Data Layer (in `full`) and the Pebble
- * link under them, and its request notifications.
+ * The watch companion's phone side: the relay to Hermes, its live calls, the Data Layer under them (in `full`), and its
+ * request notifications.
  */
 val wearModule = module {
-    single { PebbleOutbox(androidContext(), get(), get(), get(), audio = { getOrNull() }) }
-    // Pebble audio (wear3): memos into the notes inbox, recorded questions, the reply's voice on the speaker.
-    single {
-        dev.hermeskotlin.android.wear3.Wear3PebbleAudioBridge(
-            androidContext(), get(), get(), relay = { get() }, inbox = { getOrNull() }, engines = { getOrNull() }, gateways = { getOrNull() },
-        )
-    }
-    single<WatchOutbox> { RoutingOutbox(get(wearOsOutbox), get(), get<dev.hermeskotlin.android.wear3.Wear3Pendants>()) }
+    single<WatchOutbox> { WearRoutingOutbox(get(wearOsOutbox), get<dev.hermeskotlin.android.wear3.Wear3Pendants>()) }
     // The Bluetooth voice pendant (wear3): off until turned on; Settings reaches it as a Wear3PendantControl.
     single { dev.hermeskotlin.android.wear3.Wear3Pendants(androidContext(), get(), get(), relay = { get() }, engines = { getOrNull() }) }
     single<dev.hermeskotlin.ui.settings.Wear3PendantControl> { get<dev.hermeskotlin.android.wear3.Wear3Pendants>() }
     // Voice mode's camera (wear3): the back camera, one frame at a time, only when Settings and the words want one.
     single<dev.hermeskotlin.ui.voice.Wear3FrameSource> { dev.hermeskotlin.android.wear3.Wear3PhoneCamera(androidContext()) }
-    single { PebbleRequests(get(), get(), get(), get(), get()) }
-    single { PebbleRinger(androidContext(), get(), get(), get(), get()) }
     // A watch request's reply may be read on the phone with Read replies where your earphones are on (talkwatch4).
     single { WatchRelay(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), CatalogueWatchCallWords, phoneOutput = dev.hermeskotlin.ui.voice.PhoneReplyVoice(get())) }
     // The watch's live calls are kept with the phone's (LiveTranscripts), and take its Watch live call silence.

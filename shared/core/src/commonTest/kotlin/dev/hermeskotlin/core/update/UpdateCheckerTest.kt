@@ -105,10 +105,10 @@ class UpdateCheckerTest {
         assertEquals(null, parseRelease(release("Kyllene-Wear-0.9.0.apk" to "wear.apk"), listOf("arm64-v8a"))?.downloadUrl)
         assertEquals(null, parseRelease(release("kyllene-dev-wear-0.9.0.apk" to "wear.apk"), listOf("arm64-v8a"))?.downloadUrl)
 
-        // Nor the Pebble watchapp, listed before the phone's APKs.
-        val pebble = release("herald-0.9.0.pbw" to "pebble.pbw", "herald-0.9.0.apk" to "universal.apk")
-        assertEquals("https://x/universal.apk", parseRelease(pebble, listOf("x86"))?.downloadUrl)
-        assertEquals(null, parseRelease(release("herald-pebble-0.9.0.pbw" to "pebble.pbw"), listOf("arm64-v8a"))?.downloadUrl)
+        // Nor a file that isn't an APK (an older release's watchapp bundle), listed before the phone's APKs.
+        val bundle = release("herald-0.9.0.pbw" to "watchapp.pbw", "herald-0.9.0.apk" to "universal.apk")
+        assertEquals("https://x/universal.apk", parseRelease(bundle, listOf("x86"))?.downloadUrl)
+        assertEquals(null, parseRelease(release("herald-watch-0.9.0.pbw" to "watchapp.pbw"), listOf("arm64-v8a"))?.downloadUrl)
     }
 
     @Test
