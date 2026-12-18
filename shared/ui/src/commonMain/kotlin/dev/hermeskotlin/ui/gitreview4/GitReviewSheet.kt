@@ -656,7 +656,7 @@ private fun GitReviewDialogs(
             confirm = stringResource(Res.string.port4_gitreview4_remove_button),
             cancel = cancel, compact = compact, onClose = onClose, danger = true, onConfirm = { go(GitAction.RemoveWorktree(ask.path, force = false)) },
         ) {
-            CodeWell(ask.path)
+            CodeWell(ask.path, maxLines = 1)
         }
         null -> Unit
     }
@@ -920,15 +920,15 @@ private fun Facts(facts: List<Fact>) {
     }
 }
 
-/** One path or git's own words in mono, in a well. */
+/** One path or git's own words in mono, in a well; on one line, a path keeps its last folder's name in view. */
 @Composable
 private fun CodeWell(words: String, maxLines: Int = 2) {
     Text(
         words,
         style = Theme[typography][code].copy(fontSize = 12.sp),
-        color = Theme[colors][textSecondary],
+        color = Theme[colors][if (maxLines == 1) dev.hermeskotlin.designsystem.text else textSecondary],
         maxLines = maxLines,
-        overflow = TextOverflow.Ellipsis,
+        overflow = if (maxLines == 1) TextOverflow.MiddleEllipsis else TextOverflow.Ellipsis,
         modifier = Modifier.fillMaxWidth().background(Theme[colors][well], RoundedCornerShape(Theme[radii][radiusMedium])).padding(horizontal = 12.dp, vertical = 8.dp),
     )
 }
