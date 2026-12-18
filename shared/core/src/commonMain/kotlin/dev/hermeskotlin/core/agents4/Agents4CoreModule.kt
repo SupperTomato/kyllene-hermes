@@ -12,4 +12,5 @@ val agents4CoreModule = module {
         val koin = getKoin()
         BotPause(get(), ops = { koin.getOrNull<BotPauseGatewayOps>() })
     }
+    single { ForgetTopic(get(), get()) }
 }

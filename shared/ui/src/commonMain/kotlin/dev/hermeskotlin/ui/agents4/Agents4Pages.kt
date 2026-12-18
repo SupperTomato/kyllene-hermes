@@ -20,6 +20,9 @@ import kotlinx.coroutines.flow.asStateFlow
 sealed interface Agents4Page {
     /** Pause [bot] (or Resume it, when [resume]); [chatIds] are its chats' ids the app knows. */
     data class PauseBot(val bot: String, val label: String, val chatIds: Set<String>, val resume: Boolean) : Agents4Page
+
+    /** Forget a topic across the bots' memories, from [profile]'s Memory page. */
+    data class ForgetTopic(val gateway: GatewayUrl, val profile: String?) : Agents4Page
 }
 
 /** Which of the area's pages is open, if any. The entries (a bot's menu, Memory, Skills) put one here; leaving clears it. */
@@ -57,6 +60,7 @@ fun Agents4Overlay() {
         val back: () -> Unit = Agents4Pages::close
         PlatformBackHandler(enabled = true) { back() }
         when (shown) {
+            is Agents4Page.ForgetTopic -> ForgetTopicPage(shown.gateway, shown.profile, onBack = Agents4Pages::close)
             is Agents4Page.PauseBot -> Unit
         }
     }
