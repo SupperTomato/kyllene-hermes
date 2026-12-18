@@ -7,10 +7,13 @@ import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.Res
 import dev.hermeskotlin.ui.resources.port4_talkwatch4_by_earphones
 import dev.hermeskotlin.ui.resources.port4_talkwatch4_by_earphones_detail
+import dev.hermeskotlin.ui.resources.port4_talkwatch4_watch_wake
+import dev.hermeskotlin.ui.resources.port4_talkwatch4_watch_wake_detail
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Settings › Voice › Voice chat, Talk on the watch (round 4, talkwatch4): Read replies where your earphones are. Off
+ * Settings › Voice › Voice chat, Talk on the watch (round 4, talkwatch4): Read replies where your earphones are, and
+ * Wake phrase on the watch. Off
  * until turned on; phone only (the desktop has no watch). Called from the Voice chat page with one line.
  */
 @Composable
@@ -27,5 +30,12 @@ internal fun ColumnScope.TalkWatch4SettingsRowsBody(settings: AppSettings, onUpd
         detail = stringResource(Res.string.port4_talkwatch4_by_earphones_detail),
         checked = settings.readRepliesByEarphones,
         onCheckedChange = { on -> onUpdate { it.copy(readRepliesByEarphones = on) } },
+    )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port4_talkwatch4_watch_wake),
+        detail = stringResource(Res.string.port4_talkwatch4_watch_wake_detail),
+        checked = settings.watchWakePhrase,
+        onCheckedChange = { on -> onUpdate { it.copy(watchWakePhrase = on) } },
     )
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Talk on the watch, round 4 (talkwatch4): the wake phrase on the watch. -->
+<resources>
+    <string name="port4_talkwatch4_wake_background">Listen out of view</string>
+    <string name="port4_talkwatch4_wake_background_detail">1 h · more battery</string>
+    <string name="port4_talkwatch4_wake_unavailable">No on-device speech</string>
+    <string name="port4_talkwatch4_wake_channel">Wake phrase standby</string>
+    <string name="port4_talkwatch4_wake_standby">Wake phrase standby</string>
+    <string name="port4_talkwatch4_wake_standby_text">Listens briefly at screen-on</string>
+    <string name="port4_talkwatch4_wake_stop">Stop</string>
+    <string name="port4_talkwatch4_wake_heard_channel">Wake phrase heard</string>
+    <string name="port4_talkwatch4_wake_heard">Heard you: tap to talk</string>
+</resources>

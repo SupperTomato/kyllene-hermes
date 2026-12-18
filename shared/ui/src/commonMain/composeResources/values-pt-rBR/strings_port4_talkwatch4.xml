@@ -2,4 +2,6 @@
 <resources>
     <string name="port4_talkwatch4_by_earphones">Ler as respostas onde estão seus fones</string>
     <string name="port4_talkwatch4_by_earphones_detail">Com o relógio pareado, o telefone ou o relógio que é o único com fones conectados lê a resposta: a de um pedido do relógio no telefone, uma resposta do Talk do telefone no relógio. Com os dois ou nenhum, ela é lida onde você perguntou. Nunca no alto-falante, e só uma vez.</string>
+    <string name="port4_talkwatch4_watch_wake">Frase de ativação no relógio</string>
+    <string name="port4_talkwatch4_watch_wake_detail">Quando o Luna vem para a frente no relógio ou a tela acende sobre o Luna, o relógio escuta suas frases de ativação por alguns segundos, só no relógio, e começa um pedido como o botão de microfone. Nada é gravado nem enviado antes. Escutar em segundo plano é uma chave no relógio (uma hora, mais bateria).</string>
 </resources>

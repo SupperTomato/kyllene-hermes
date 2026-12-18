@@ -44,6 +44,8 @@ import dev.hermeskotlin.wearlink.DefaultCallTarget
 import dev.hermeskotlin.wearlink.PhoneReplyStart
 import dev.hermeskotlin.wearlink.PhoneReplyStop
 import dev.hermeskotlin.wearlink.TalkWatch4Paths
+import dev.hermeskotlin.wearlink.WakeGrant
+import dev.hermeskotlin.wearlink.WatchWakePaths
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
@@ -340,6 +342,12 @@ class WatchLink(
         store.phoneNode = phoneNode
         _profileReset.value++
     }
+
+    /** The watch's wake phrase claims to the phone, one start per utterance (talkwatch4, WatchWake.kt). */
+    private val wakeClaims = WatchWakeClaims { path, data -> send(path, data) }
+
+    /** Heard the wake phrase: whether the phone grants this watch the start ([background]: Luna out of view). */
+    suspend fun claimWake(background: Boolean): Boolean = withContext(main) { wakeClaims.claim(background) }
 
     /** The phone node the watch last told what it can play through (talkwatch4). */
     private var reportedOutputTo: String? = null
@@ -837,6 +845,7 @@ class WatchLink(
                 // A reply the phone would read, offered to the watch, or stopped (talkwatch4).
                 TalkWatch4Paths.PHONE_REPLY -> WearJson.decode<PhoneReplyStart>(data)?.let(handoff::onStart)
                 TalkWatch4Paths.PHONE_REPLY_STOP -> WearJson.decode<PhoneReplyStop>(data)?.let(handoff::onStop)
+                WatchWakePaths.GRANT -> WearJson.decode<WakeGrant>(data)?.let(wakeClaims::answer)
                 // Round 3's own messages (the phone mic remote's answers), for their screens.
                 dev.hermeskotlin.wearlink.Wear3PttPaths.STATE -> wear3Messages.tryEmit(path to data)
                 WearPaths.STATUS -> WearJson.decode<PhoneStatus>(data)?.let { status ->
@@ -852,6 +861,8 @@ class WatchLink(
                     botChats = status.botChats
                     historySupported = status.history
                     _gateways.value = status.gateways.orEmpty()
+                    // The wake phrase as the phone sets it; an older phone says nothing, and answers no claim either.
+                    status.wake?.let { WatchWakePrefs.of(context).fromPhone(it) }
                     if (status.botProfile == store.chat.value.botProfile && (store.chat.value.scope == null || status.scope == store.chat.value.scope)) status.liveVoice?.let { _liveVoice.value = it }
                     _phone.value = when {
                         !status.signedIn -> PhoneState.SignedOut

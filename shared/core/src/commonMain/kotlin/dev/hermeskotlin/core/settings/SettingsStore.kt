@@ -775,6 +775,13 @@ data class AppSettings(
      */
     @PhoneOnly
     val readRepliesByEarphones: Boolean = false,
+    /**
+     * The paired watch listens for the wake phrases (wakePhrases) in a short window when Luna comes to the front on it
+     * or its screen turns on over Luna, with its own on-device recognizer (talkwatch4, wearApp WatchWake.kt). Off by
+     * default; listening with Luna out of view is a second switch on the watch.
+     */
+    @PhoneOnly
+    val watchWakePhrase: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -151,12 +151,13 @@ class PhoneWake(
                     WakeMode.Off -> Unit
                     WakeMode.Window -> {
                         val heard = listener.listen(want.phrases + want.resume, want.language, WakePhraseListener.SCREEN_WINDOW_MS, ::busy)
-                        if (heard == WakeListen.Heard && wakeListening3VoiceOk(heardAudio)) {
+                        // Heard on the watch too a moment ago: that one started (talkwatch4, WakeClaims).
+                        if (heard == WakeListen.Heard && wakeListening3VoiceOk(heardAudio) && dev.hermeskotlin.core.wear.WakeOneStart.claims.phoneHeard()) {
                             if (WakeListening3Phrases.isResume(listener.lastWords, want.resume)) links.resumeVoiceChat() else links.follow(AppLink.VoiceChat)
                         }
                     }
                     WakeMode.Standby -> listener.watch(want.phrases + want.resume, want.language, keepOn = { true }, busy = ::busy, onHeard = {
-                        if (wakeListening3VoiceOk(heardAudio)) {
+                        if (wakeListening3VoiceOk(heardAudio) && dev.hermeskotlin.core.wear.WakeOneStart.claims.phoneHeard()) {
                             if (WakeListening3Phrases.isResume(listener.lastWords, want.resume)) heardResumeInBackground() else heardInBackground()
                         }
                     })

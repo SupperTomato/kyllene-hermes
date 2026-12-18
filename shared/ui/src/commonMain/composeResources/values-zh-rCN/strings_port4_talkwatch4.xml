@@ -2,4 +2,6 @@
 <resources>
     <string name="port4_talkwatch4_by_earphones">在连着耳机的设备上朗读回复</string>
     <string name="port4_talkwatch4_by_earphones_detail">已配对手表时，由唯一连着耳机的设备朗读回复：手表上的请求在手机上读，手机 Talk 的回复在手表上读。两台都连着或都没连时，在你提问的设备上读。绝不用扬声器，只读一次。</string>
+    <string name="port4_talkwatch4_watch_wake">手表上的唤醒词</string>
+    <string name="port4_talkwatch4_watch_wake_detail">当 Luna 在手表上回到前台或屏幕在 Luna 上亮起时，手表仅在本机上听几秒你的唤醒词，然后像麦克风按钮那样开始请求。之前不会录音或发送任何内容。后台聆听是手表上的一个开关（一小时，更耗电）。</string>
 </resources>

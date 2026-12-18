@@ -2,4 +2,6 @@
 <resources>
     <string name="port4_talkwatch4_by_earphones">Lire les réponses là où sont vos écouteurs</string>
     <string name="port4_talkwatch4_by_earphones_detail">Avec votre montre associée, le téléphone ou la montre qui seul a des écouteurs connectés lit la réponse : celle d’une demande de la montre sur le téléphone, une réponse Talk du téléphone sur la montre. Avec les deux ou aucun, elle est lue là où vous avez demandé. Jamais sur un haut-parleur, et une seule fois.</string>
+    <string name="port4_talkwatch4_watch_wake">Phrase d’activation sur la montre</string>
+    <string name="port4_talkwatch4_watch_wake_detail">Quand Luna passe au premier plan sur votre montre ou que son écran s’allume sur Luna, la montre écoute quelques secondes vos phrases d’activation, sur la montre seulement, puis lance une demande comme son bouton micro. Rien n’est enregistré ni envoyé avant. Écouter en arrière-plan est un réglage sur la montre (une heure, plus de batterie).</string>
 </resources>
