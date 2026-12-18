@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ops4_mcp_signed_in">Bejelentkezve.</string>
+    <string name="ops4_mcp_sign_in_failed">A bejelentkezés nem sikerült. Próbáld újra.</string>
+    <string name="ops4_mcp_sign_in_timeout">A bejelentkezés túllépte az időt. Próbáld újra.</string>
+    <string name="ops4_mcp_browser">%1$s megnyitása böngészőben</string>
+</resources>

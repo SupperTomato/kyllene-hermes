@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ops4_mcp_signed_in">已登录。</string>
+    <string name="ops4_mcp_sign_in_failed">登录失败，请重试。</string>
+    <string name="ops4_mcp_sign_in_timeout">登录超时，请重试。</string>
+    <string name="ops4_mcp_browser">在浏览器中打开 %1$s</string>
+</resources>

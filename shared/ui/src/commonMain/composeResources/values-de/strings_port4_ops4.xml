@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ops4_mcp_signed_in">Angemeldet.</string>
+    <string name="ops4_mcp_sign_in_failed">Anmeldung fehlgeschlagen. Versuche es erneut.</string>
+    <string name="ops4_mcp_sign_in_timeout">Zeitüberschreitung bei der Anmeldung. Versuche es erneut.</string>
+    <string name="ops4_mcp_browser">%1$s im Browser öffnen</string>
+</resources>

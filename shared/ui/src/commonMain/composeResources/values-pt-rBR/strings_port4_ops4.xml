@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ops4_mcp_signed_in">Conectado.</string>
+    <string name="ops4_mcp_sign_in_failed">Falha ao entrar. Tente de novo.</string>
+    <string name="ops4_mcp_sign_in_timeout">O tempo para entrar esgotou. Tente de novo.</string>
+    <string name="ops4_mcp_browser">Abrir %1$s no navegador</string>
+</resources>
