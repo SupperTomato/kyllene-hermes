@@ -204,7 +204,7 @@ fun DropdownMenuPanelScope.MenuAction(text: String, icon: ImageVector, onClick: 
 /** A menu row's measures: a finger's on a phone, a pointer's (compact, as desktop menus are) on a desktop. */
 private class MenuRowSize(val height: Dp, val horizontal: Dp, val vertical: Dp, val gap: Dp, val icon: Dp, val style: ThemeToken<TextStyle>) {
     companion object {
-        private val Phone = MenuRowSize(44.dp, 16.dp, 10.dp, 12.dp, 18.dp, body)
+        private val Phone = MenuRowSize(48.dp, 16.dp, 12.dp, 12.dp, 18.dp, body)
         private val Desktop = MenuRowSize(32.dp, 12.dp, 6.dp, 10.dp, 16.dp, bodySmall)
 
         @Composable
