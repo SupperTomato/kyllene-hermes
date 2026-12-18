@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_chatnav4_origin_badge">En %1$s</string>
+    <string name="port4_chatnav4_room_detail">Cada bot responde en su gateway.</string>
+    <string name="port4_chatnav4_room_pick">Elige dos o más</string>
+    <string name="port4_chatnav4_room_make_count">Crear sala · %1$d</string>
+    <string name="port4_chatnav4_room_picked">Elegido</string>
+    <string name="port4_chatnav4_sort_title_az">Título A–Z</string>
+    <string name="port4_chatnav4_filter_options">Opciones</string>
+    <string name="port4_chatnav4_filter_done">Listo</string>
+</resources>

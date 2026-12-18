@@ -39,7 +39,7 @@ enum class ChatSort(val label: StringResource) {
     Recent(Res.string.port4_chatlist4_sort_recent),
     Oldest(Res.string.port4_chatlist4_sort_oldest),
     Created(Res.string.port4_chatlist4_sort_created),
-    Title(Res.string.port4_chatlist4_sort_title),
+    Title(Res.string.port4_chatnav4_sort_title_az),
     Messages(Res.string.port4_chatlist4_sort_messages),
 }
 
@@ -183,18 +183,23 @@ internal fun ChatFiltersSheet(
                     models.forEach { value -> Chip(value, selected = model == value, onClick = { onModel(value) }) }
                 }
             }
-            ChatFilterSwitch(stringResource(Res.string.port4_chatlist4_filter_pins_first), pinsFirst, onPinsFirst)
-            ChatFilterSwitch(stringResource(Res.string.port4_chatlist4_filter_hide_scheduled), hideScheduled, onHideScheduled)
+            // The switches are a group of their own, apart from the Model chips above them.
+            Column(Modifier.fillMaxWidth().padding(top = 18.dp)) {
+                SectionLabel(stringResource(Res.string.port4_chatnav4_filter_options), Modifier.padding(bottom = 2.dp), color = Theme[colors][textSecondary])
+                ChatFilterSwitch(stringResource(Res.string.port4_chatlist4_filter_pins_first), pinsFirst, onPinsFirst)
+                ChatFilterSwitch(stringResource(Res.string.port4_chatlist4_filter_hide_scheduled), hideScheduled, onHideScheduled)
+            }
             val changed = sort != ChatSort.Recent || show != AttentionFilter.All || model != null || hideScheduled || !pinsFirst
-            if (changed) {
-                Button(
-                    stringResource(Res.string.port4_chatlist4_filter_reset),
-                    onClick = onReset,
-                    variant = ButtonVariant.Secondary,
-                    modifier = Modifier.padding(top = 8.dp, bottom = 12.dp),
-                )
-            } else {
-                Spacer(Modifier.height(12.dp))
+            // Reset (once something is changed) and Done end the sheet; the choices apply as they are tapped.
+            Row(
+                Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (changed) {
+                    Button(stringResource(Res.string.port4_chatlist4_filter_reset), onClick = onReset, variant = ButtonVariant.Secondary)
+                }
+                Button(stringResource(Res.string.port4_chatnav4_filter_done), onClick = onDismiss)
             }
         }
     }
@@ -204,13 +209,9 @@ internal fun ChatFiltersSheet(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ChatFilterGroup(heading: String, options: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
-        Text(
-            heading,
-            style = Theme[typography][caption].copy(fontWeight = FontWeight.Medium),
-            color = Theme[colors][textSecondary],
-            modifier = Modifier.padding(bottom = 4.dp),
-        )
+    Column(Modifier.fillMaxWidth().padding(top = 18.dp)) {
+        // The app's section label, as the settings pages head their groups, a step stronger on the sheet's glass.
+        SectionLabel(heading, Modifier.padding(bottom = 4.dp), color = Theme[colors][textSecondary])
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) { options() }
     }
 }
