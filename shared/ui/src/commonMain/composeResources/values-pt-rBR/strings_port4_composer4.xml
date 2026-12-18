@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="composer4_expand">Expandir o rascunho</string>
-    <string name="composer4_done">Concluído</string>
+    <string name="composer4_done">Voltar ao chat</string>
     <string name="composer4_send">Enviar</string>
     <string name="composer4_editor_title">Rascunho</string>
     <string name="composer4_editor_placeholder">Escreva sua mensagem. Enter começa uma nova linha.</string>
+    <string name="composer4_editor_kept">O rascunho fica no campo de mensagem.</string>
     <string name="composer4_text_size">Tamanho do texto</string>
     <string name="composer4_text_size_detail">As mensagens desta conversa, além de Configurações › Tamanho do texto.</string>
     <string name="composer4_text_smaller">Texto menor</string>

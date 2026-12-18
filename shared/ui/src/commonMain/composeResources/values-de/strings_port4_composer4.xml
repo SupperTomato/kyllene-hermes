@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="composer4_expand">Entwurf vergrößern</string>
-    <string name="composer4_done">Fertig</string>
+    <string name="composer4_done">Zurück zum Chat</string>
     <string name="composer4_send">Senden</string>
     <string name="composer4_editor_title">Entwurf</string>
     <string name="composer4_editor_placeholder">Schreib deine Nachricht. Die Eingabetaste beginnt eine neue Zeile.</string>
+    <string name="composer4_editor_kept">Der Entwurf bleibt im Eingabefeld.</string>
     <string name="composer4_text_size">Textgröße</string>
     <string name="composer4_text_size_detail">Die Nachrichten dieses Chats, zusätzlich zu Einstellungen › Textgröße.</string>
     <string name="composer4_text_smaller">Kleinerer Text</string>

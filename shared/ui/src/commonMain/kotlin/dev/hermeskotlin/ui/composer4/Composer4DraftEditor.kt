@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.composer4
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,6 +39,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.composables.icons.lucide.ArrowLeft
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Maximize2
 import com.composables.icons.lucide.SendHorizontal
@@ -137,6 +139,7 @@ internal fun Composer4DraftEditorPage(state: TextFieldState, canSend: Boolean, o
     val focus = remember { FocusRequester() }
     if (autoFocus) LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     val words = composer4WordCount(state.text)
+    val cardShape = androidx.compose.foundation.shape.RoundedCornerShape(Theme[radii][radiusLarge])
     Box(
         Modifier
             .fillMaxSize()
@@ -144,43 +147,46 @@ internal fun Composer4DraftEditorPage(state: TextFieldState, canSend: Boolean, o
             .windowInsetsPadding(WindowInsets.safeDrawing),
         contentAlignment = Alignment.TopCenter,
     ) {
-        Column(Modifier.fillMaxSize().widthIn(max = READING_WIDTH)) {
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(stringResource(Res.string.composer4_done), onClick = onDone, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+        // One side margin for the bar, the writing surface and its footer, so Back's left edge and Send's right edge
+        // sit on the surface's edges.
+        Column(Modifier.fillMaxSize().widthIn(max = READING_WIDTH).padding(horizontal = COMPOSER4_EDITOR_MARGIN)) {
+            // Room under the bar for Send's glow, so it fades out before the writing surface.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp)) {
+                val titled = maxWidth >= COMPOSER4_EDITOR_TITLE_MIN_WIDTH
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        stringResource(Res.string.composer4_done),
+                        onClick = onDone,
+                        variant = ButtonVariant.Secondary,
+                        leadingIcon = Lucide.ArrowLeft,
+                        modifier = Modifier.heightIn(min = MinTouchTarget),
+                    )
+                    // The title between the two; a narrow window (the cover screen) leaves it out for the buttons.
                     Text(
-                        stringResource(Res.string.composer4_editor_title),
-                        style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold),
+                        if (titled) stringResource(Res.string.composer4_editor_title) else "",
+                        style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold),
                         color = Theme[colors][text],
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        modifier = Modifier.weight(1f),
                     )
-                    Text(
-                        pluralStringResource(Res.plurals.composer4_words, words, words),
-                        style = Theme[typography][caption],
-                        color = Theme[colors][textTertiary],
-                        maxLines = 1,
+                    Button(
+                        stringResource(Res.string.composer4_send),
+                        onClick = onSend,
+                        enabled = canSend,
+                        trailingIcon = Lucide.SendHorizontal,
+                        modifier = Modifier.heightIn(min = MinTouchTarget),
                     )
                 }
-                Button(
-                    stringResource(Res.string.composer4_send),
-                    onClick = onSend,
-                    enabled = canSend,
-                    size = ButtonSize.Small,
-                    trailingIcon = Lucide.SendHorizontal,
-                )
             }
             Box(
                 Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .padding(start = 12.dp, end = 12.dp, bottom = 12.dp)
-                    .background(Theme[colors][surface], androidx.compose.foundation.shape.RoundedCornerShape(Theme[radii][radiusLarge]))
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                    .background(Theme[colors][surface2], cardShape)
+                    .border(1.dp, Theme[colors][stroke], cardShape)
+                    .padding(horizontal = 14.dp, vertical = 14.dp),
             ) {
                 ComposerTextInput(
                     state = state,
@@ -205,6 +211,33 @@ internal fun Composer4DraftEditorPage(state: TextFieldState, canSend: Boolean, o
                     },
                 )
             }
+            Row(
+                Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    pluralStringResource(Res.plurals.composer4_words, words, words),
+                    style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.Medium),
+                    color = Theme[colors][textSecondary],
+                    maxLines = 1,
+                )
+                Text(
+                    stringResource(Res.string.composer4_editor_kept),
+                    style = Theme[typography][bodySmall],
+                    color = Theme[colors][textSecondary],
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
     }
 }
+
+/** The editor's one side margin: its bar, writing surface and footer all sit inside it. */
+private val COMPOSER4_EDITOR_MARGIN = 10.dp
+
+/** Below this width the editor's bar shows only its two buttons. */
+private val COMPOSER4_EDITOR_TITLE_MIN_WIDTH = 360.dp
