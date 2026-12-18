@@ -93,11 +93,11 @@
     <string name="a3_blob_faces">Blob-arcok a botoknak</string>
     <string name="a3_blob_faces_detail">A kép nélküli botok a nevükből generált arcot kapnak, mint a Hermes Desktopon; a saját forma megmarad.</string>
     <string name="a3_pet_overlay">Kisállat más appok felett</string>
-    <string name="a3_pet_overlay_detail">A csevegésed kisállata kis ablakban lebeg más appok felett, és eljátssza, mit csinál az ügynök; koppintásra megnyitja a Kyllene-t. Az értesítésben van Leállítás. Soha nem jelenik meg a zárolási képernyőn, kikapcsolt kijelzőnél szünetel. Akkumulátor: látható állapotban kb. másodpercenként 8-szor rajzol.</string>
+    <string name="a3_pet_overlay_detail">A csevegésed kisállata kis ablakban lebeg más appok felett, és eljátssza, mit csinál az ügynök; koppintásra megnyitja a Lunát. Az értesítésben van Leállítás. Soha nem jelenik meg a zárolási képernyőn, kikapcsolt kijelzőnél szünetel. Akkumulátor: látható állapotban kb. másodpercenként 8-szor rajzol.</string>
     <string name="a3_overlay_permission">Megjelenítés engedélyezése más appok felett</string>
     <string name="a3_overlay_permission_detail">Az Androidnak erre van szüksége a lebegéshez. Megnyitja a rendszeroldalt.</string>
     <string name="a3_wallpaper">Élő háttérkép</string>
-    <string name="a3_wallpaper_detail">Csillagmező a kezdőképernyőn, amely hullámzik, valahányszor az ügynököd cselekszik, a Kyllene saját kapcsolatából. Kapcsolat nélkül mozdulatlan; rejtve semmit sem rajzol. A rendszer háttérkép-választójában jelöld ki.</string>
+    <string name="a3_wallpaper_detail">Csillagmező a kezdőképernyőn, amely hullámzik, valahányszor az ügynököd cselekszik, a Luna saját kapcsolatából. Kapcsolat nélkül mozdulatlan; rejtve semmit sem rajzol. A rendszer háttérkép-választójában jelöld ki.</string>
     <string name="a3_vscode_open">Importálás VS Code-ból</string>
     <string name="a3_vscode_title">VS Code színtémák</string>
     <string name="a3_vscode_detail">Keress a Visual Studio Code Marketplace-en, és használd egy téma színeit az appban.</string>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tray_open">Abrir o Kyllene</string>
+    <string name="tray_open">Abrir o Luna</string>
     <string name="tray_new_chat">Nova conversa</string>
     <string name="tray_quick_entry">Entrada rápida</string>
-    <string name="tray_quit">Sair do Kyllene</string>
+    <string name="tray_quit">Sair do Luna</string>
 
-    <string name="quick_entry_window_title">Entrada rápida do Kyllene</string>
+    <string name="quick_entry_window_title">Entrada rápida do Luna</string>
     <string name="quick_entry_new_chat">Nova conversa</string>
     <string name="quick_entry_this_chat">Esta conversa</string>
     <string name="quick_entry_field">Pergunte ao Hermes</string>
@@ -22,22 +22,22 @@
     <string name="notice_approve_once">Aprovar uma vez</string>
     <string name="notice_deny">Negar</string>
 
-    <string name="storage_title">Armazenamento do Kyllene</string>
+    <string name="storage_title">Armazenamento do Luna</string>
     <string name="storage_folder">Pasta de configurações:</string>
     <string name="storage_retry">Repetir</string>
     <string name="storage_start_fresh">Do zero</string>
     <string name="storage_quit">Sair</string>
-    <string name="storage_with_start_fresh">%1$s “Do zero” guarda esse arquivo com outro nome e abre o Kyllene sem login.</string>
-    <string name="storage_unavailable">O Kyllene não conseguiu obter sua chave de armazenamento. Desbloqueie o chaveiro do seu desktop, confira se o portal Secret dele está disponível e tente de novo.</string>
+    <string name="storage_with_start_fresh">%1$s “Do zero” guarda esse arquivo com outro nome e abre o Luna sem login.</string>
+    <string name="storage_unavailable">O Luna não conseguiu obter sua chave de armazenamento. Desbloqueie o chaveiro do seu desktop, confira se o portal Secret dele está disponível e tente de novo.</string>
     <string name="storage_cancelled">O desbloqueio do armazenamento foi cancelado. Tente de novo para desbloqueá-lo; os dados existentes foram preservados.</string>
-    <string name="storage_corrupt">O Kyllene não conseguiu abrir suas configurações criptografadas. Restaure um backup em bom estado ou use a identidade original do aplicativo. Os dados existentes foram preservados.</string>
-    <string name="storage_version">Este formato de configurações precisa de outra versão do Kyllene. Os dados existentes foram preservados.</string>
-    <string name="storage_read">O Kyllene não conseguiu ler suas configurações, ou o arquivo passa de 16 MiB. Confira o acesso ao arquivo antes de tentar de novo.</string>
-    <string name="storage_write">O Kyllene não conseguiu terminar de salvar ou limpar suas configurações. As cópias existentes foram preservadas; confira o espaço em disco e o acesso aos arquivos antes de tentar de novo.</string>
-    <string name="storage_uncertain">O Kyllene não conseguiu confirmar que suas configurações foram salvas. Confira o acesso aos arquivos e tente iniciar de novo, ou saia e reinicie antes de fazer outras alterações.</string>
-    <string name="storage_changed">As configurações mudaram fora desta janela. Saia do Kyllene e reinicie-o para recarregá-las antes de salvar.</string>
+    <string name="storage_corrupt">O Luna não conseguiu abrir suas configurações criptografadas. Restaure um backup em bom estado ou use a identidade original do aplicativo. Os dados existentes foram preservados.</string>
+    <string name="storage_version">Este formato de configurações precisa de outra versão do Luna. Os dados existentes foram preservados.</string>
+    <string name="storage_read">O Luna não conseguiu ler suas configurações, ou o arquivo passa de 16 MiB. Confira o acesso ao arquivo antes de tentar de novo.</string>
+    <string name="storage_write">O Luna não conseguiu terminar de salvar ou limpar suas configurações. As cópias existentes foram preservadas; confira o espaço em disco e o acesso aos arquivos antes de tentar de novo.</string>
+    <string name="storage_uncertain">O Luna não conseguiu confirmar que suas configurações foram salvas. Confira o acesso aos arquivos e tente iniciar de novo, ou saia e reinicie antes de fazer outras alterações.</string>
+    <string name="storage_changed">As configurações mudaram fora desta janela. Saia do Luna e reinicie-o para recarregá-las antes de salvar.</string>
     <string name="storage_legacy">Foram encontradas configurações antigas conflitantes ou incompletas. Os arquivos existentes foram preservados. Saia e resolva a cópia mais antiga antes de tentar de novo.</string>
-    <string name="storage_unsupported">O Kyllene não conseguiu verificar sua identidade de aplicativo Flatpak. Confira a instalação antes de tentar de novo. Não há alternativa sem criptografia.</string>
+    <string name="storage_unsupported">O Luna não conseguiu verificar sua identidade de aplicativo Flatpak. Confira a instalação antes de tentar de novo. Não há alternativa sem criptografia.</string>
 
     <string name="web_widget_no_browser">Não foi possível iniciar o navegador onde os widgets aparecem.</string>
     <string name="web_widget_failed">Não foi possível mostrar este widget.</string>
@@ -50,10 +50,10 @@
     <string name="notice_run_failed">A execução falhou.</string>
     <string name="notice_run_finished">A execução terminou.</string>
     <string name="notice_push_working">As notificações push estão funcionando.</string>
-    <string name="push_reconnecting">A conexão push foi interrompida. O Kyllene tentará novamente enquanto estiver em execução.</string>
-    <string name="push_replay_unavailable">O Kyllene não conseguiu abrir seu estado de reprodução push. Os dados existentes foram preservados; restaure um backup válido antes de tentar novamente.</string>
-    <string name="push_notice_failed">O Kyllene não conseguiu mostrar uma notificação push.</string>
-    <string name="push_inbox_write_failed">O Kyllene não conseguiu salvar uma execução agendada na caixa de entrada. Ele tentará novamente.</string>
+    <string name="push_reconnecting">A conexão push foi interrompida. O Luna tentará novamente enquanto estiver em execução.</string>
+    <string name="push_replay_unavailable">O Luna não conseguiu abrir seu estado de reprodução push. Os dados existentes foram preservados; restaure um backup válido antes de tentar novamente.</string>
+    <string name="push_notice_failed">O Luna não conseguiu mostrar uma notificação push.</string>
+    <string name="push_inbox_write_failed">O Luna não conseguiu salvar uma execução agendada na caixa de entrada. Ele tentará novamente.</string>
 
     <!-- Desktop startup. -->
     <string name="startup_at_login">Iniciar ao entrar</string>
@@ -63,8 +63,8 @@
     <string name="startup_not_saved">O ambiente de trabalho atualizou a inicialização automática; a preferência do aplicativo não foi salva.</string>
     <string name="startup_incomplete">A solicitação de inicialização automática não foi concluída.</string>
     <string name="startup_no_answer">O ambiente de trabalho não respondeu à solicitação de inicialização automática.</string>
-    <string name="startup_enable_reason">Iniciar o Kyllene na bandeja ao entrar.</string>
-    <string name="startup_disable_reason">Parar de iniciar o Kyllene automaticamente ao entrar.</string>
+    <string name="startup_enable_reason">Iniciar o Luna na bandeja ao entrar.</string>
+    <string name="startup_disable_reason">Parar de iniciar o Luna automaticamente ao entrar.</string>
     <string name="agent_card_answer_too_large">A resposta é grande demais. Encurte o formulário e envie novamente.</string>
     <string name="agent_card_draft_too_large">O rascunho é grande demais para ser mantido ao sair do cartão.</string>
     <string name="agent_card_draft_lost">O rascunho era grande demais para ser restaurado. O cartão mostra os valores originais.</string>

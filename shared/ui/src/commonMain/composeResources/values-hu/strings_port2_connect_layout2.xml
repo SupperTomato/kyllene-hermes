@@ -39,7 +39,7 @@
     <string name="port2_connect_found_open">nyitott, bejelentkezés nélkül</string>
     <string name="port2_pair_title">Másik eszköz beállítása</string>
     <string name="port2_pair_detail">Az átjáró QR-kódja, amelyet egy telefon beolvashat</string>
-    <string name="port2_pair_scan_hint">Olvasd be a telefon kamerájával vagy a Herald csatlakozási képernyőjén a „QR-kód beolvasása” gombbal. A telefon megmutatja a címet, és csatlakozás előtt rákérdez.</string>
+    <string name="port2_pair_scan_hint">Olvasd be a telefon kamerájával vagy a Luna csatlakozási képernyőjén a „QR-kód beolvasása” gombbal. A telefon megmutatja a címet, és csatlakozás előtt rákérdez.</string>
     <string name="port2_pair_qr_description">Beállítási QR-kód ehhez: %1$s</string>
     <string name="port2_pair_with_token">Munkamenet-token hozzáadása</string>
     <string name="port2_pair_with_token_detail">Aki beolvassa, bejelentkezhet ebbe az átjáróba. Csak a saját eszközeidnek mutasd meg.</string>

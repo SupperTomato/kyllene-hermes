@@ -50,7 +50,7 @@
     <string name="models_usage_poster_tokens">token</string>
     <string name="models_usage_poster_calls">modellhívás</string>
     <string name="models_usage_poster_tools">eszközhívás</string>
-    <string name="models_usage_poster_footer">Hermes-használat a Kyllene-ből</string>
+    <string name="models_usage_poster_footer">Hermes-használat a Lunából</string>
     <string name="models_usage_retry_on">Újra egy másik modellel…</string>
     <string name="models_usage_compare_with">Összevetés egy másik modellel…</string>
     <string name="models_usage_retry_note">A választott modellel újra lefuttatja ezt a választ; utána a csevegés visszaáll a saját modelljére.</string>

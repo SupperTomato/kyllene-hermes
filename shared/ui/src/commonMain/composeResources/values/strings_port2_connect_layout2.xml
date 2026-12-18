@@ -39,7 +39,7 @@
     <string name="port2_connect_found_open">open, no sign-in</string>
     <string name="port2_pair_title">Set up another device</string>
     <string name="port2_pair_detail">A QR code of this gateway for a phone to scan</string>
-    <string name="port2_pair_scan_hint">Scan it with the phone’s camera, or with Scan QR code on Herald’s connect screen. The phone shows the address and asks before it connects.</string>
+    <string name="port2_pair_scan_hint">Scan it with the phone’s camera, or with Scan QR code on Luna’s connect screen. The phone shows the address and asks before it connects.</string>
     <string name="port2_pair_qr_description">Setup QR code for %1$s</string>
     <string name="port2_pair_with_token">Include the session token</string>
     <string name="port2_pair_with_token_detail">Anyone who scans it can sign in to this gateway. Show it only to your own devices.</string>

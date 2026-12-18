@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tray_open">Kyllene megnyitása</string>
+    <string name="tray_open">Luna megnyitása</string>
     <string name="tray_new_chat">Új csevegés</string>
     <string name="tray_quick_entry">Gyorsbevitel</string>
-    <string name="tray_quit">Kilépés a Kyllene-ből</string>
+    <string name="tray_quit">Kilépés a Lunából</string>
 
-    <string name="quick_entry_window_title">Kyllene gyorsbevitel</string>
+    <string name="quick_entry_window_title">Luna gyorsbevitel</string>
     <string name="quick_entry_new_chat">Új csevegés</string>
     <string name="quick_entry_this_chat">Ez a csevegés</string>
     <string name="quick_entry_field">Kérdezd Hermest</string>
@@ -22,22 +22,22 @@
     <string name="notice_approve_once">Jóváhagyás egyszer</string>
     <string name="notice_deny">Elutasítás</string>
 
-    <string name="storage_title">Kyllene tárhely</string>
+    <string name="storage_title">Luna tárhely</string>
     <string name="storage_folder">Beállítások mappája:</string>
     <string name="storage_retry">Újra</string>
     <string name="storage_start_fresh">Újrakezdés</string>
     <string name="storage_quit">Kilépés</string>
-    <string name="storage_with_start_fresh">%1$s Az „Újrakezdés” más néven megőrzi a fájlt, és kijelentkezve nyitja meg a Kyllene-t.</string>
-    <string name="storage_unavailable">A Kyllene nem tudta lekérni a tárolókulcsát. Oldd fel az asztali kulcstartódat, ellenőrizd, hogy elérhető-e a Secret portálja, majd próbáld újra.</string>
+    <string name="storage_with_start_fresh">%1$s Az „Újrakezdés” más néven megőrzi a fájlt, és kijelentkezve nyitja meg a Lunát.</string>
+    <string name="storage_unavailable">A Luna nem tudta lekérni a tárolókulcsát. Oldd fel az asztali kulcstartódat, ellenőrizd, hogy elérhető-e a Secret portálja, majd próbáld újra.</string>
     <string name="storage_cancelled">A tárhely feloldása megszakadt. Próbáld újra a feloldáshoz; a meglévő adatok megmaradtak.</string>
-    <string name="storage_corrupt">A Kyllene nem tudta megnyitni a titkosított beállításait. Állíts vissza egy ép biztonsági mentést, vagy használd az eredeti alkalmazásazonosítót. A meglévő adatok megmaradtak.</string>
-    <string name="storage_version">Ehhez a beállításformátumhoz a Kyllene egy másik verziója kell. A meglévő adatok megmaradtak.</string>
-    <string name="storage_read">A Kyllene nem tudta beolvasni a beállításait, vagy a fájl nagyobb 16 MiB-nál. Újrapróbálás előtt ellenőrizd a fájlhozzáférést.</string>
-    <string name="storage_write">A Kyllene nem tudta befejezni a beállításai mentését vagy rendbetételét. A meglévő példányok megmaradtak; újrapróbálás előtt ellenőrizd a szabad lemezterületet és a fájlhozzáférést.</string>
-    <string name="storage_uncertain">A Kyllene nem tudta megerősíteni, hogy a beállításai mentésre kerültek. Ellenőrizd a fájlhozzáférést, majd próbáld újra az indítást, vagy lépj ki és indítsd újra, mielőtt bármit módosítasz.</string>
-    <string name="storage_changed">A beállítások ezen az ablakon kívül módosultak. Mentés előtt lépj ki, és indítsd újra a Kyllene-t, hogy újratöltse őket.</string>
+    <string name="storage_corrupt">A Luna nem tudta megnyitni a titkosított beállításait. Állíts vissza egy ép biztonsági mentést, vagy használd az eredeti alkalmazásazonosítót. A meglévő adatok megmaradtak.</string>
+    <string name="storage_version">Ehhez a beállításformátumhoz a Luna egy másik verziója kell. A meglévő adatok megmaradtak.</string>
+    <string name="storage_read">A Luna nem tudta beolvasni a beállításait, vagy a fájl nagyobb 16 MiB-nál. Újrapróbálás előtt ellenőrizd a fájlhozzáférést.</string>
+    <string name="storage_write">A Luna nem tudta befejezni a beállításai mentését vagy rendbetételét. A meglévő példányok megmaradtak; újrapróbálás előtt ellenőrizd a szabad lemezterületet és a fájlhozzáférést.</string>
+    <string name="storage_uncertain">A Luna nem tudta megerősíteni, hogy a beállításai mentésre kerültek. Ellenőrizd a fájlhozzáférést, majd próbáld újra az indítást, vagy lépj ki és indítsd újra, mielőtt bármit módosítasz.</string>
+    <string name="storage_changed">A beállítások ezen az ablakon kívül módosultak. Mentés előtt lépj ki, és indítsd újra a Lunát, hogy újratöltse őket.</string>
     <string name="storage_legacy">Ütköző vagy befejezetlen régi beállítások kerültek elő. A meglévő fájlok megmaradtak. Újrapróbálás előtt lépj ki, és rendezd a régebbi példányt.</string>
-    <string name="storage_unsupported">A Kyllene nem tudta ellenőrizni a Flatpak alkalmazásazonosítóját. Újrapróbálás előtt ellenőrizd a telepítést. Titkosítatlan tartalék nem áll rendelkezésre.</string>
+    <string name="storage_unsupported">A Luna nem tudta ellenőrizni a Flatpak alkalmazásazonosítóját. Újrapróbálás előtt ellenőrizd a telepítést. Titkosítatlan tartalék nem áll rendelkezésre.</string>
 
     <string name="web_widget_no_browser">Nem sikerült elindítani a böngészőt, amelyben a widgetek megjelennek.</string>
     <string name="web_widget_failed">Ez a widget nem jeleníthető meg.</string>
@@ -50,10 +50,10 @@
     <string name="notice_run_failed">A futtatás sikertelen.</string>
     <string name="notice_run_finished">A futtatás befejeződött.</string>
     <string name="notice_push_working">A push értesítések működnek.</string>
-    <string name="push_reconnecting">A push kapcsolat megszakadt. A Kyllene újrapróbálkozik, amíg fut.</string>
-    <string name="push_replay_unavailable">A Kyllene nem tudta megnyitni a push újrajátszási állapotát. A meglévő adatok megmaradtak; újrapróbálkozás előtt állíts vissza egy biztosan működő biztonsági másolatot.</string>
-    <string name="push_notice_failed">A Kyllene nem tudott megjeleníteni egy push értesítést.</string>
-    <string name="push_inbox_write_failed">A Kyllene nem tudta menteni az ütemezett futást a beérkezett üzenetek közé. Újra megpróbálja.</string>
+    <string name="push_reconnecting">A push kapcsolat megszakadt. A Luna újrapróbálkozik, amíg fut.</string>
+    <string name="push_replay_unavailable">A Luna nem tudta megnyitni a push újrajátszási állapotát. A meglévő adatok megmaradtak; újrapróbálkozás előtt állíts vissza egy biztosan működő biztonsági másolatot.</string>
+    <string name="push_notice_failed">A Luna nem tudott megjeleníteni egy push értesítést.</string>
+    <string name="push_inbox_write_failed">A Luna nem tudta menteni az ütemezett futást a beérkezett üzenetek közé. Újra megpróbálja.</string>
 
     <!-- Desktop startup. -->
     <string name="startup_at_login">Indítás bejelentkezéskor</string>
@@ -63,8 +63,8 @@
     <string name="startup_not_saved">Az asztali környezet frissítette az automatikus indítást; az alkalmazás beállítása nem lett mentve.</string>
     <string name="startup_incomplete">Az automatikus indítási kérés nem fejeződött be.</string>
     <string name="startup_no_answer">Az asztali környezet nem válaszolt az automatikus indítási kérésre.</string>
-    <string name="startup_enable_reason">A Kyllene indítása a tálcán bejelentkezéskor.</string>
-    <string name="startup_disable_reason">A Kyllene automatikus indításának leállítása bejelentkezéskor.</string>
+    <string name="startup_enable_reason">A Luna indítása a tálcán bejelentkezéskor.</string>
+    <string name="startup_disable_reason">A Luna automatikus indításának leállítása bejelentkezéskor.</string>
     <string name="agent_card_answer_too_large">A válasz túl nagy. Rövidítsd le az űrlapot, majd küldd el újra.</string>
     <string name="agent_card_draft_too_large">Ez a piszkozat túl nagy ahhoz, hogy a kártya elhagyásakor megmaradjon.</string>
     <string name="agent_card_draft_lost">A piszkozat túl nagy volt a visszaállításhoz. A kártyán az eredeti értékek láthatók.</string>

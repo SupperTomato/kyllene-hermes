@@ -23,7 +23,7 @@
     <string name="backup_section_gateways_detail">A címük és a nevük, bejelentkezések nélkül.</string>
     <string name="backup_nothing_chosen">Válassz legalább egy dolgot, amit mentenél.</string>
     <string name="backup_encrypt">Titkosítás jelmondattal</string>
-    <string name="backup_encrypt_on_detail">A jelmondat nélkül ez a mentés nem nyitható meg. A Kyllene nem tudja visszaszerezni.</string>
+    <string name="backup_encrypt_on_detail">A jelmondat nélkül ez a mentés nem nyitható meg. A Luna nem tudja visszaszerezni.</string>
     <string name="backup_encrypt_off_detail">A fájl nincs titkosítva. Bejelentkezést nem tartalmaz, de a Gateway-eid címét és a kezdő utasításodat igen.</string>
     <string name="backup_encrypt_off_gateway">A Gateway-en futó ügynök el tudja olvasni.</string>
     <string name="backup_passphrase">Jelmondat</string>
@@ -79,7 +79,7 @@
     <string name="backup_skip_no_screen_lock">Az alkalmazászár nem lett bekapcsolva: ezen az eszközön nincs képernyőzár.</string>
     <string name="backup_skip_section">Nem sikerült visszaállítani: %1$s.</string>
     <string name="backup_skip_unreadable">Nem sikerült beolvasni: „%1$s”.</string>
-    <string name="backup_notifications_off">A Kyllene értesítései ki vannak kapcsolva.</string>
+    <string name="backup_notifications_off">A Luna értesítései ki vannak kapcsolva.</string>
     <string name="backup_notification_settings">Értesítési beállítások</string>
     <string name="backup_turn_back_on">Kapcsold be újra</string>
     <string name="backup_turn_back_on_detail">A mentésben be voltak kapcsolva, ezen az eszközön újra be kell állítani őket.</string>
@@ -91,9 +91,9 @@
     <string name="backup_delete_detail">A(z) %1$s eszköz %2$s napi mentése törlődik a Gateway-ről. Ez nem vonható vissza.</string>
     <string name="backup_delete_detail_undated">A(z) %1$s eszköz mentése törlődik a Gateway-ről. Ez nem vonható vissza.</string>
     <string name="backup_actions_of">Műveletek a(z) %1$s eszköz mentésével</string>
-    <string name="backup_error_not_a_backup">Ez a fájl nem Kyllene-mentés.</string>
+    <string name="backup_error_not_a_backup">Ez a fájl nem Luna-mentés.</string>
     <string name="backup_error_too_large">Ez a fájl túl nagy ahhoz, hogy mentés legyen.</string>
-    <string name="backup_error_newer">A Kyllene újabb verziójával készült. Frissíts a visszaállításához.</string>
+    <string name="backup_error_newer">A Luna újabb verziójával készült. Frissíts a visszaállításához.</string>
     <string name="backup_error_proxy">A Gateway fájljai nem érhetők el. Ellenőrizd, hogy a proxy továbbítja-e a /api/files útvonalat.</string>
     <string name="backup_error_too_large_gateway">A Gateway elutasította a mentést: túl nagy.</string>
     <string name="backup_error_gateway">A Gateway nem érhető el.</string>

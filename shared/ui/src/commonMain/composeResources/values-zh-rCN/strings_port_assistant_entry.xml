@@ -9,7 +9,7 @@
     <string name="port_ae_assistant_chat">数字助手对话</string>
     <string name="port_ae_assistant_chat_detail">手机助手在哪里回答。在此选择的对话每次都会打开。</string>
     <string name="port_ae_assistant_chat_new">每次新对话</string>
-    <string name="port_ae_assistant_chat_new_detail">每次唤起都新建对话，使用 Kyllene 当前的配置文件。</string>
+    <string name="port_ae_assistant_chat_new_detail">每次唤起都新建对话，使用 Luna 当前的配置文件。</string>
     <string name="port_ae_assistant_chat_existing_detail">始终打开此对话并开始聆听。可按标题或其中的文字搜索。</string>
     <string name="port_ae_assistant_chat_bot_detail">每次唤起都与此机器人新建对话。</string>
     <string name="port_ae_search_chats">搜索对话</string>
@@ -29,11 +29,11 @@
     <string name="port_ae_tool_vision">图片和屏幕</string>
     <string name="port_ae_tool_cronjob">提醒和定时任务</string>
     <string name="port_ae_wake">唤醒短语</string>
-    <string name="port_ae_wake_detail">说出它即可免手动开始呼叫 Hermes。Kyllene 出现在屏幕上时会聆听几秒，使用手机自带的语音识别和听写语言；听到的内容不会离开手机。</string>
+    <string name="port_ae_wake_detail">说出它即可免手动开始呼叫 Hermes。Luna 出现在屏幕上时会聆听几秒，使用手机自带的语音识别和听写语言；听到的内容不会离开手机。</string>
     <string name="port_ae_wake_phrases">短语</string>
     <string name="port_ae_wake_phrases_detail">用逗号分隔。前面加问候语（“嘿”）也可以。</string>
     <string name="port_ae_wake_standby">在后台聆听</string>
-    <string name="port_ae_wake_standby_detail">Kyllene 不在前台且屏幕亮着时也会聆听，并显示一条通知；更耗电。此时听到后会唤起数字助手；若 Kyllene 不是手机的助手，则在通知中提供通话。</string>
+    <string name="port_ae_wake_standby_detail">Luna 不在前台且屏幕亮着时也会聆听，并显示一条通知；更耗电。此时听到后会唤起数字助手；若 Luna 不是手机的助手，则在通知中提供通话。</string>
     <string name="port_ae_later_replies">朗读后台结果</string>
     <string name="port_ae_later_replies_detail">在对话中用语音提问后，之后自行到达的内容（完成的后台工作、定时任务的备注）会朗读一次，直到你输入文字为止。</string>
 </resources>

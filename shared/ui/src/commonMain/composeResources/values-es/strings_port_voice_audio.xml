@@ -25,7 +25,7 @@
     <string name="port_voice_live_calls">Llamadas en directo</string>
     <string name="port_voice_live_calls_detail">Cuando el perfil elige GPT-Live, el botón de voz abre una llamada en directo. Desactivado, siempre usa el chat de voz de arriba. Las llamadas entrantes mantienen la voz del perfil.</string>
     <string name="port_voice_background_button">Botón de auriculares en segundo plano</string>
-    <string name="port_voice_background_button_detail">Pulsar para hablar o Talk sigue esperando el botón de tus auriculares o del coche con Herald fuera de la vista o el teléfono bloqueado. Desactivado, termina y el botón vuelve a la música.</string>
+    <string name="port_voice_background_button_detail">Pulsar para hablar o Talk sigue esperando el botón de tus auriculares o del coche con Luna fuera de la vista o el teléfono bloqueado. Desactivado, termina y el botón vuelve a la música.</string>
     <string name="port_voice_error_headset_lost">Tus auriculares se desconectaron, así que el chat de voz se detuvo en lugar de sonar por el altavoz del teléfono.</string>
     <string name="port_voice_error_headset_mic">El micrófono de tus auriculares no se puede usar aquí, así que escucha el micrófono del teléfono.</string>
     <string name="port_voice_headset_call_audio">Audio de llamada en el auricular</string>

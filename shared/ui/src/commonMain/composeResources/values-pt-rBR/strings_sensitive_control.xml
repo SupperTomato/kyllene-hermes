@@ -3,11 +3,11 @@
     <string name="sc_title">Poderes sensíveis</string>
     <string name="sc_entry_detail">Teclado Hermes, tecla de falar, Executar no Termux. Tudo desligado</string>
     <string name="sc_entry_detail_on">%1$d ligados</string>
-    <string name="sc_page_note">Cada um deixa o Kyllene fazer mais neste telefone do que um app costuma fazer. Todos estão desligados; cada um também precisa de um passo no Android que só você pode dar, e nenhum deixa o Hermes ver ou controlar o telefone.</string>
+    <string name="sc_page_note">Cada um deixa o Luna fazer mais neste telefone do que um app costuma fazer. Todos estão desligados; cada um também precisa de um passo no Android que só você pode dar, e nenhum deixa o Hermes ver ou controlar o telefone.</string>
     <string name="sc_section_keyboard">Teclado Hermes</string>
     <string name="sc_keyboard_note">Um teclado para qualquer app: dite no campo com o mecanismo escolhido em Configurações › Voz, e reescreva, traduza ou responda o texto com o Hermes. Ele nunca registra, guarda ou envia o que você digita. Só uma transformação que você toca envia o texto do campo (ou a parte selecionada) como um chat novo: um turno pago, e na primeira vez ele pergunta. Em campos de senha ele não faz nada; em campos privados (anônimo) só o reconhecedor do próprio telefone funciona, e nada vai para o Hermes.</string>
     <string name="sc_keyboard">Teclado Hermes</string>
-    <string name="sc_keyboard_detail">Oferece o Kyllene como teclado na lista de teclados do Android</string>
+    <string name="sc_keyboard_detail">Oferece o Luna como teclado na lista de teclados do Android</string>
     <string name="sc_keyboard_list">Ative na lista de teclados do Android</string>
     <string name="sc_keyboard_pick">Mudar para o teclado Hermes</string>
     <string name="sc_keyboard_translate">Traduzir para</string>
@@ -15,10 +15,10 @@
     <string name="sc_keyboard_agreed">Transformações enviam sem perguntar</string>
     <string name="sc_keyboard_agreed_detail">Você concordou na primeira vez. Desligue para ser perguntado de novo</string>
     <string name="sc_section_talk_key">Tecla de falar</string>
-    <string name="sc_talk_key_note">Segure uma tecla de volume (ou aperte duas vezes) em qualquer app, com a tela ligada, para falar com o Hermes pelo chat de voz do Kyllene: ele começa a ouvir, e soltar envia o que você disse. Um toque curto continua mudando o volume. O Android precisa da tecla de falar do Kyllene ligada em Acessibilidade; ela só vê toques de teclas, nunca a tela.</string>
+    <string name="sc_talk_key_note">Segure uma tecla de volume (ou aperte duas vezes) em qualquer app, com a tela ligada, para falar com o Hermes pelo chat de voz do Luna: ele começa a ouvir, e soltar envia o que você disse. Um toque curto continua mudando o volume. O Android precisa da tecla de falar do Luna ligada em Acessibilidade; ela só vê toques de teclas, nunca a tela.</string>
     <string name="sc_talk_key">Tecla de falar</string>
     <string name="sc_talk_key_detail">Uma tecla de volume fala com o Hermes de qualquer app</string>
-    <string name="sc_talk_key_open">Ligue a tecla de falar do Kyllene em Acessibilidade</string>
+    <string name="sc_talk_key_open">Ligue a tecla de falar do Luna em Acessibilidade</string>
     <string name="sc_talk_key_which">Tecla</string>
     <string name="sc_talk_key_volume_down">Diminuir volume</string>
     <string name="sc_talk_key_volume_up">Aumentar volume</string>
@@ -38,7 +38,7 @@
     <string name="sc_termux_run">Executar no Termux neste telefone</string>
     <string name="sc_termux_title">Executar no Termux neste telefone?</string>
     <string name="sc_termux_confirm">Este código roda neste telefone, numa nova sessão do Termux, não no seu gateway. Confira antes.</string>
-    <string name="sc_termux_not_allowed">O Kyllene ainda não tem permissão para executar comandos no Termux.</string>
+    <string name="sc_termux_not_allowed">O Luna ainda não tem permissão para executar comandos no Termux.</string>
     <string name="sc_termux_refused">O Termux não aceitou. Confira se ele permite outros apps (allow-external-apps).</string>
     <string name="sc_termux_where">A saída fica no Termux.</string>
     <string name="sc_termux_run_button">Executar</string>

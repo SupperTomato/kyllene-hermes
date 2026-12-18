@@ -2,10 +2,10 @@
 <resources>
     <string name="pt3_tool_media">Commandes multimédia</string>
     <string name="pt3_tool_media_detail">Lance, met en pause, passe ou revient dans ce qui joue, comme les boutons d’un casque. Ne demande jamais : tu l’entends.</string>
-    <string name="pt3_agent_section">Outils du téléphone de Kyllene</string>
-    <string name="pt3_agent_note">Ils n’atteignent l’agent que par le plugin herald-push de Kyllene, jamais par le connecteur officiel.</string>
-    <string name="pt3_alarms_in_app_title">Kyllene les garde et les fait sonner</string>
-    <string name="pt3_alarms_in_app_detail">Au lieu de l’app Horloge : Kyllene sonne par-dessus l’écran de verrouillage et malgré Ne pas déranger, avec Arrêter et Répéter, et l’agent peut les lister et les annuler.</string>
+    <string name="pt3_agent_section">Outils du téléphone de Luna</string>
+    <string name="pt3_agent_note">Ils n’atteignent l’agent que par le plugin herald-push de Luna, jamais par le connecteur officiel.</string>
+    <string name="pt3_alarms_in_app_title">Luna les garde et les fait sonner</string>
+    <string name="pt3_alarms_in_app_detail">Au lieu de l’app Horloge : Luna sonne par-dessus l’écran de verrouillage et malgré Ne pas déranger, avec Arrêter et Répéter, et l’agent peut les lister et les annuler.</string>
     <string name="pt3_alarms_allow_exact">Autoriser alarmes et rappels</string>
     <string name="pt3_alarms_allow_full_screen">Autoriser les alarmes en plein écran</string>
     <string name="pt3_tool_speak">Parler à voix haute</string>
@@ -39,11 +39,11 @@
     <string name="pt3_tool_photos">Dernières photos</string>
     <string name="pt3_tool_photos_detail">Liste les photos et captures d’écran les plus récentes de ta galerie et peut en envoyer jusqu’à trois en petits aperçus que l’agent peut regarder. Demande d’abord.</string>
     <string name="pt3_approval_photos">Demander avant de montrer des photos</string>
-    <string name="pt3_need_photos">Kyllene a besoin d’accéder à tes photos.</string>
+    <string name="pt3_need_photos">Luna a besoin d’accéder à tes photos.</string>
     <string name="pt3_tool_calllog">Journal d’appels</string>
     <string name="pt3_tool_calllog_detail">Tes appels récents, manqués, entrants et sortants, avec le numéro, le nom du contact, quand et combien de temps, pour que l’agent dise qui a appelé. Demande d’abord.</string>
     <string name="pt3_approval_calllog">Demander avant de lire le journal</string>
-    <string name="pt3_need_calllog">Kyllene a besoin d’accéder au journal d’appels.</string>
+    <string name="pt3_need_calllog">Luna a besoin d’accéder au journal d’appels.</string>
     <string name="pt3_tool_compose">Appels, SMS et e-mails</string>
     <string name="pt3_tool_compose_detail">Remplit l’app Téléphone, Messages ou Mail avec le numéro ou l’adresse et le texte, pour que tu appuies sur Appeler ou Envoyer. Un nom est cherché dans tes contacts. Demande à chaque fois, en montrant à qui et tout le texte.</string>
     <string name="pt3_compose_call_direct_title">Le laisser appeler lui-même</string>
@@ -54,7 +54,7 @@
     <string name="pt3_compose_allow_sms">Autoriser l’envoi de SMS</string>
     <string name="pt3_tool_wifi">Détails Wi-Fi</string>
     <string name="pt3_tool_wifi_detail">Le réseau Wi-Fi du téléphone (nom, signal, bande, canal, débit, son adresse dessus) et les réseaux à proximité. Les noms de réseaux demandent la position précise.</string>
-    <string name="pt3_need_wifi">Les noms de réseaux demandent la position précise pour Kyllene.</string>
+    <string name="pt3_need_wifi">Les noms de réseaux demandent la position précise pour Luna.</string>
     <string name="pt3_tool_screenrec">Enregistrement d’écran</string>
     <string name="pt3_tool_screenrec_detail">Enregistre jusqu’à 30 secondes de l’écran, sans son, et les met sur la passerelle pour l’agent, pour montrer un bug ou ce que fait une app. Demande à chaque fois, puis Android demande aussi.</string>
 </resources>

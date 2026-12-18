@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The app itself and the desktop build (port3/app-desktop). -->
 <resources>
-    <string name="appdesk_crash_title">Kyllene wurde unerwartet beendet</string>
+    <string name="appdesk_crash_title">Luna wurde unerwartet beendet</string>
     <string name="appdesk_crash_message">Beim letzten Mal, um %1$s, endete es mit %2$s. Der Bericht bleibt auf diesem Gerät, außer du sendest ihn.</string>
     <string name="appdesk_crash_details">Details</string>
     <string name="appdesk_crash_hide_details">Details ausblenden</string>
@@ -42,7 +42,7 @@
     <string name="appdesk_update_downloading">Wird geladen… %1$s</string>
     <string name="appdesk_update_verifying">Download wird geprüft…</string>
     <string name="appdesk_update_mismatch">Der Download passte nicht zur veröffentlichten Prüfsumme und wurde nicht installiert.</string>
-    <string name="appdesk_update_permission">Erlaube Kyllene, Apps zu installieren, und tippe dann erneut auf Installieren.</string>
+    <string name="appdesk_update_permission">Erlaube Luna, Apps zu installieren, und tippe dann erneut auf Installieren.</string>
     <string name="appdesk_update_ready">Geprüft. Den Rest übernimmt der Android-Installer.</string>
     <string name="appdesk_update_failed">Der Download ist fehlgeschlagen. Tippe auf Installieren für einen neuen Versuch.</string>
     <string name="appdesk_dock_badge">Zähler am App-Symbol</string>

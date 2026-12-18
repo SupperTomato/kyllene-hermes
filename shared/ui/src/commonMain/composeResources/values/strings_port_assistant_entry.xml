@@ -9,7 +9,7 @@
     <string name="port_ae_assistant_chat">Digital assistant chat</string>
     <string name="port_ae_assistant_chat_detail">Where the phone’s assistant answers. A chat picked here opens every time.</string>
     <string name="port_ae_assistant_chat_new">New chat each time</string>
-    <string name="port_ae_assistant_chat_new_detail">A fresh chat on every call-up, as the profile Kyllene is on.</string>
+    <string name="port_ae_assistant_chat_new_detail">A fresh chat on every call-up, as the profile Luna is on.</string>
     <string name="port_ae_assistant_chat_existing_detail">Always opens this chat and starts listening. Search by title or words in it.</string>
     <string name="port_ae_assistant_chat_bot_detail">A new chat with this bot on every call-up.</string>
     <string name="port_ae_search_chats">Search chats</string>
@@ -29,11 +29,11 @@
     <string name="port_ae_tool_vision">Pictures and the screen</string>
     <string name="port_ae_tool_cronjob">Reminders and scheduled jobs</string>
     <string name="port_ae_wake">Wake phrase</string>
-    <string name="port_ae_wake_detail">Say it to start Call Hermes hands-free. Listens for a few seconds when Kyllene comes on screen, with the phone’s own speech recognizer in the dictation language; nothing it hears leaves the phone.</string>
+    <string name="port_ae_wake_detail">Say it to start Call Hermes hands-free. Listens for a few seconds when Luna comes on screen, with the phone’s own speech recognizer in the dictation language; nothing it hears leaves the phone.</string>
     <string name="port_ae_wake_phrases">Phrases</string>
     <string name="port_ae_wake_phrases_detail">Separate them with commas. A greeting first (“Hey”) is fine.</string>
     <string name="port_ae_wake_standby">Listen in the background</string>
-    <string name="port_ae_wake_standby_detail">Also while Kyllene is out of sight and the screen is on, with a notification; uses more battery. Heard there, it calls up the digital assistant, or offers the call in a notification when Kyllene isn’t the phone’s assistant.</string>
+    <string name="port_ae_wake_standby_detail">Also while Luna is out of sight and the screen is on, with a notification; uses more battery. Heard there, it calls up the digital assistant, or offers the call in a notification when Luna isn’t the phone’s assistant.</string>
     <string name="port_ae_later_replies">Read background results aloud</string>
     <string name="port_ae_later_replies_detail">After you ask something by voice in a chat, what arrives there later on its own (finished background work, a scheduled job’s note) is read aloud once, until you type something.</string>
 </resources>

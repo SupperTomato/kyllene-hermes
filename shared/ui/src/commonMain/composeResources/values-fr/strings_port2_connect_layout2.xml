@@ -39,7 +39,7 @@
     <string name="port2_connect_found_open">ouvert, sans connexion</string>
     <string name="port2_pair_title">Configurer un autre appareil</string>
     <string name="port2_pair_detail">Un QR code de cette passerelle à scanner avec un téléphone</string>
-    <string name="port2_pair_scan_hint">Scannez-le avec l’appareil photo du téléphone, ou avec « Scanner un QR code » sur l’écran de connexion de Herald. Le téléphone affiche l’adresse et demande avant de se connecter.</string>
+    <string name="port2_pair_scan_hint">Scannez-le avec l’appareil photo du téléphone, ou avec « Scanner un QR code » sur l’écran de connexion de Luna. Le téléphone affiche l’adresse et demande avant de se connecter.</string>
     <string name="port2_pair_qr_description">QR code de configuration pour %1$s</string>
     <string name="port2_pair_with_token">Inclure le jeton de session</string>
     <string name="port2_pair_with_token_detail">Quiconque le scanne peut se connecter à cette passerelle. Ne le montrez qu’à vos propres appareils.</string>

@@ -93,11 +93,11 @@
     <string name="a3_blob_faces">Caras blob para los bots</string>
     <string name="a3_blob_faces_detail">Los bots sin imagen llevan una cara generada a partir de su nombre, como en Hermes Desktop; una forma propia se mantiene.</string>
     <string name="a3_pet_overlay">Mascota sobre otras apps</string>
-    <string name="a3_pet_overlay_detail">La mascota de tu chat flota en una ventanita sobre otras apps e imita lo que hace el agente; tócala para abrir Kyllene. Una notificación tiene Detener. Nunca aparece en la pantalla de bloqueo y se pausa con la pantalla apagada. Batería: se redibuja unas 8 veces por segundo mientras se ve.</string>
+    <string name="a3_pet_overlay_detail">La mascota de tu chat flota en una ventanita sobre otras apps e imita lo que hace el agente; tócala para abrir Luna. Una notificación tiene Detener. Nunca aparece en la pantalla de bloqueo y se pausa con la pantalla apagada. Batería: se redibuja unas 8 veces por segundo mientras se ve.</string>
     <string name="a3_overlay_permission">Permitir mostrar sobre otras apps</string>
     <string name="a3_overlay_permission_detail">Android lo necesita para que la mascota flote. Abre la página del sistema.</string>
     <string name="a3_wallpaper">Fondo animado</string>
-    <string name="a3_wallpaper_detail">Un campo de estrellas en la pantalla de inicio que ondula cada vez que tu agente actúa, desde la propia conexión de Kyllene. Quieto sin conexión; no dibuja nada mientras está oculto. Elígelo en el selector de fondos del sistema.</string>
+    <string name="a3_wallpaper_detail">Un campo de estrellas en la pantalla de inicio que ondula cada vez que tu agente actúa, desde la propia conexión de Luna. Quieto sin conexión; no dibuja nada mientras está oculto. Elígelo en el selector de fondos del sistema.</string>
     <string name="a3_vscode_open">Importar de VS Code</string>
     <string name="a3_vscode_title">Temas de color de VS Code</string>
     <string name="a3_vscode_detail">Busca en el Marketplace de Visual Studio Code y usa los colores de un tema en la app.</string>

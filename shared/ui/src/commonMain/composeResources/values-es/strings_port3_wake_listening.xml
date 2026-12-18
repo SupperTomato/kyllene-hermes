@@ -15,7 +15,7 @@
     <string name="wl3_prebuffer_detail">Android 13 y posteriores: el micrófono se abre en cuanto el dictado, el asistente o la frase de activación empiezan a escuchar, antes de que el reconocedor esté listo, para no cortar tus primeras palabras. Un reconocedor que no lo acepte escucha con su propio micrófono.</string>
     <string name="wl3_models_not_in_build_vm">Esta versión no tiene modelos en el dispositivo (la de F-Droid), así que no incluye Voice Match.</string>
     <string name="wl3_vm_title">Voice Match</string>
-    <string name="wl3_vm_detail">Solo tu voz despierta a Kyllene o habla encima de una respuesta; una tele, los pasajeros o la propia voz del teléfono no. Solo comprueba cuando se oye la frase de activación o alguien habla encima de una respuesta, y lo hace en el teléfono: algo más de batería en esos momentos. Desactivado por defecto.</string>
+    <string name="wl3_vm_detail">Solo tu voz despierta a Luna o habla encima de una respuesta; una tele, los pasajeros o la propia voz del teléfono no. Solo comprueba cuando se oye la frase de activación o alguien habla encima de una respuesta, y lo hace en el teléfono: algo más de batería en esos momentos. Desactivado por defecto.</string>
     <string name="wl3_vm_model">Modelo de hablante</string>
     <string name="wl3_vm_model_detail">3D-Speaker CAM++, %1$s, funciona solo en este teléfono.</string>
     <string name="wl3_vm_print">Tu huella de voz</string>
@@ -45,7 +45,7 @@
     <string name="wl3_vm_record">Grabar</string>
     <string name="wl3_vm_listening">Escuchando… deja de hablar al terminar.</string>
     <string name="wl3_vm_too_short">Fue demasiado corto: lee la frase entera, por favor.</string>
-    <string name="wl3_vm_done">Listo: desde ahora solo tu voz despierta a Kyllene o interrumpe.</string>
+    <string name="wl3_vm_done">Listo: desde ahora solo tu voz despierta a Luna o interrumpe.</string>
     <string name="wl3_vm_failed">No se pudo crear la huella de voz. Inténtalo en un sitio más tranquilo.</string>
     <string name="wl3_vm_mic_needed">Voice Match necesita el micrófono para aprender tu voz.</string>
     <string name="wl3_teach_title">Enséñale cómo lo dices</string>
@@ -68,8 +68,8 @@
     <string name="wl3_charging_title">Mientras carga</string>
     <string name="wl3_charging_detail">Con el cargador, se escucha la frase de activación todo el tiempo, con la pantalla encendida o apagada, mediante la notificación de escucha en segundo plano. Sin cargador deja de escuchar (salvo que Escuchar en segundo plano esté activado): sin gasto de batería. Desactivado por defecto.</string>
     <string name="wl3_look_title">Mirar para hablar</string>
-    <string name="wl3_look_detail">Mientras un chat de voz en pantalla espera a Hablar, mirar el teléfono lo pulsa. La cámara frontal solo se enciende entonces, con Kyllene a la vista; sus imágenes se revisan en el teléfono unas veces por segundo buscando una cara y nunca se guardan ni se envían, y el punto de cámara de Android lo indica. Algo de batería mientras mira. Desactivado por defecto.</string>
+    <string name="wl3_look_detail">Mientras un chat de voz en pantalla espera a Hablar, mirar el teléfono lo pulsa. La cámara frontal solo se enciende entonces, con Luna a la vista; sus imágenes se revisan en el teléfono unas veces por segundo buscando una cara y nunca se guardan ni se envían, y el punto de cámara de Android lo indica. Algo de batería mientras mira. Desactivado por defecto.</string>
     <string name="wl3_look_camera_needed">Mirar para hablar necesita la cámara. Permítela para activarlo.</string>
     <string name="wl3_shake_title">Agitar para hablar</string>
-    <string name="wl3_shake_detail">Una sacudida firme (tres golpes rápidos) con Kyllene a la vista pulsa Hablar, o inicia un chat de voz si no hay ninguno. El sensor de movimiento solo se lee con Kyllene a la vista y la pantalla encendida: casi sin batería. Desactivado por defecto.</string>
+    <string name="wl3_shake_detail">Una sacudida firme (tres golpes rápidos) con Luna a la vista pulsa Hablar, o inicia un chat de voz si no hay ninguno. El sensor de movimiento solo se lee con Luna a la vista y la pantalla encendida: casi sin batería. Desactivado por defecto.</string>
 </resources>

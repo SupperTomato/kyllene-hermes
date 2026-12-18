@@ -8,13 +8,13 @@
     <string name="gateways_via_home">endereço em casa</string>
     <string name="gateways_via_public">endereço público</string>
     <string name="settings_push_battery_saver">Executar na economia de bateria</string>
-    <string name="settings_push_battery_saver_detail">Mantém Notificações em qualquer lugar ativas enquanto a economia de bateria está ligada. Desligado, pausa enquanto o Kyllene está fora de vista, mantém seu registro e retoma quando a economia de bateria termina ou você abre o Kyllene.</string>
+    <string name="settings_push_battery_saver_detail">Mantém Notificações em qualquer lugar ativas enquanto a economia de bateria está ligada. Desligado, pausa enquanto o Luna está fora de vista, mantém seu registro e retoma quando a economia de bateria termina ou você abre o Luna.</string>
     <string name="settings_push_server">Servidor ntfy</string>
     <string name="settings_push_server_detail">Seu próprio servidor ntfy para Notificações em qualquer lugar, como https://… Deixe em branco para ntfy.sh. Mudar registra este dispositivo de novo.</string>
     <string name="settings_push_server_invalid">Digite um endereço https://, como https://ntfy.example.com</string>
     <string name="settings_push_distributor">Conexão push</string>
-    <string name="settings_push_distributor_detail">Um app UnifiedPush como o ntfy pode manter a única conexão push de todos os seus apps, o que economiza bateria. O plugin herald-push do seu gateway precisa suportar isso; até lá, o Kyllene mantém a própria.</string>
-    <string name="settings_push_distributor_own">A do Kyllene</string>
+    <string name="settings_push_distributor_detail">Um app UnifiedPush como o ntfy pode manter a única conexão push de todos os seus apps, o que economiza bateria. O plugin herald-push do seu gateway precisa suportar isso; até lá, o Luna mantém a própria.</string>
+    <string name="settings_push_distributor_own">A do Luna</string>
     <string name="settings_notify_suggested_replies">Resposta sugerida nas notificações</string>
     <string name="settings_notify_suggested_replies_detail">A notificação de uma resposta pronta oferece a sugestão do plugin Next Prompt como resposta com um toque.</string>
     <string name="sessions_mute_notifications">Silenciar notificações</string>

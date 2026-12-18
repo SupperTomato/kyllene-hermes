@@ -55,7 +55,7 @@
     <string name="proactive_checkins_nothing">No cambia nada en el gateway.</string>
     <string name="proactive_checkins_paid">Cada aviso es un turno de modelo de pago con el modelo del propio bot. Son tareas cron normales: puedes pausarlas o eliminarlas en Tareas programadas.</string>
     <string name="proactive_checkins_pause">Pausar hasta mañana</string>
-    <string name="proactive_checkins_paused_until">En pausa desde aquí hasta mañana; se reanudan la primera vez que Kyllene mire después de medianoche.</string>
+    <string name="proactive_checkins_paused_until">En pausa desde aquí hasta mañana; se reanudan la primera vez que Luna mire después de medianoche.</string>
     <string name="proactive_checkins_prefs">Tus preferencias</string>
     <string name="proactive_checkins_prefs_detail">Cada aviso lee esto primero. Se guarda en las tareas de aviso del gateway, así todos los dispositivos ven lo mismo.</string>
     <string name="proactive_checkins_prepare">Solo preparar</string>
@@ -146,7 +146,7 @@
     <string name="proactive_panels_from_plugin">Desde el plugin home-dashboard</string>
     <string name="proactive_panels_from_url">Desde tu dirección web</string>
     <string name="proactive_panels_none">Aún no hay paneles</string>
-    <string name="proactive_panels_none_detail">Agentes, habilidades y tareas cron publican paneles como un archivo JSON cada uno en ~/.hermes/panels (stat, list, table, text o progress). Kyllene los lee con el plugin home-dashboard, directamente de esa carpeta o desde una dirección web.</string>
+    <string name="proactive_panels_none_detail">Agentes, habilidades y tareas cron publican paneles como un archivo JSON cada uno en ~/.hermes/panels (stat, list, table, text o progress). Luna los lee con el plugin home-dashboard, directamente de esa carpeta o desde una dirección web.</string>
     <string name="proactive_panels_pin">Mostrar en el widget de panel</string>
     <string name="proactive_panels_plugin">Plugin home-dashboard</string>
     <string name="proactive_panels_setup">Configurar paneles</string>

@@ -54,7 +54,7 @@
     <string name="mbots_import_soul_preview">Persona</string>
     <string name="mbots_import_title">Importar un bot</string>
     <string name="mbots_import_too_large">El archivo es demasiado grande para un bot (más de 64 MB).</string>
-    <string name="mbots_import_unreadable">No es un archivo de bot que la app pueda leer. Exporta uno desde Kyllene o Hermes (.tar.gz con una carpeta).</string>
+    <string name="mbots_import_unreadable">No es un archivo de bot que la app pueda leer. Exporta uno desde Luna o Hermes (.tar.gz con una carpeta).</string>
     <string name="mbots_import_working">Trabajando…</string>
     <string name="mbots_incognito_banner">Incógnito: el agente no puede guardar recuerdos en este chat, y el chat se borra al salir.</string>
     <string name="mbots_incognito_explained">Dejar también fuera la memoria: el agente no puede guardar nada de este chat.</string>

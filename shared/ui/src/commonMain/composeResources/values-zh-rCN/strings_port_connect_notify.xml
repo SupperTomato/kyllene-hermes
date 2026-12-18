@@ -8,13 +8,13 @@
     <string name="gateways_via_home">在家地址</string>
     <string name="gateways_via_public">公网地址</string>
     <string name="settings_push_battery_saver">在省电模式下运行</string>
-    <string name="settings_push_battery_saver_detail">省电模式开启时，让“随处通知”继续运行。关闭后，Kyllene 不在前台时会暂停，保留你的注册信息，并在省电模式结束或你打开 Kyllene 时恢复。</string>
+    <string name="settings_push_battery_saver_detail">省电模式开启时，让“随处通知”继续运行。关闭后，Luna 不在前台时会暂停，保留你的注册信息，并在省电模式结束或你打开 Luna 时恢复。</string>
     <string name="settings_push_server">ntfy 服务器</string>
     <string name="settings_push_server_detail">用于“随处通知”的自建 ntfy 服务器，格式为 https://…。留空则使用 ntfy.sh。更改后此设备会重新注册。</string>
     <string name="settings_push_server_invalid">请输入 https:// 地址，例如 https://ntfy.example.com</string>
     <string name="settings_push_distributor">推送连接</string>
-    <string name="settings_push_distributor_detail">ntfy 等 UnifiedPush 应用可以为所有应用维持唯一的推送连接，更省电。需要网关的 herald-push 插件支持；在此之前 Kyllene 保持自己的连接。</string>
-    <string name="settings_push_distributor_own">Kyllene 自己的</string>
+    <string name="settings_push_distributor_detail">ntfy 等 UnifiedPush 应用可以为所有应用维持唯一的推送连接，更省电。需要网关的 herald-push 插件支持；在此之前 Luna 保持自己的连接。</string>
+    <string name="settings_push_distributor_own">Luna 自己的</string>
     <string name="settings_notify_suggested_replies">通知中的建议回复</string>
     <string name="settings_notify_suggested_replies_detail">回复完成的通知会把 Next Prompt 插件的建议作为一键回复提供。</string>
     <string name="sessions_mute_notifications">静音通知</string>

@@ -8,13 +8,13 @@
     <string name="gateways_via_home">home address</string>
     <string name="gateways_via_public">public address</string>
     <string name="settings_push_battery_saver">Run in Battery Saver</string>
-    <string name="settings_push_battery_saver_detail">Keep Notifications anywhere running while Battery Saver is on. Off, it pauses while Kyllene is out of sight, keeps your registration, and picks up again when Battery Saver ends or you open Kyllene.</string>
+    <string name="settings_push_battery_saver_detail">Keep Notifications anywhere running while Battery Saver is on. Off, it pauses while Luna is out of sight, keeps your registration, and picks up again when Battery Saver ends or you open Luna.</string>
     <string name="settings_push_server">ntfy server</string>
     <string name="settings_push_server_detail">Your own ntfy server for Notifications anywhere, as https://… Leave it blank for ntfy.sh. Changing it registers this device again.</string>
     <string name="settings_push_server_invalid">Enter an https:// address, like https://ntfy.example.com</string>
     <string name="settings_push_distributor">Push connection</string>
-    <string name="settings_push_distributor_detail">A UnifiedPush app such as ntfy can hold the one push connection for all your apps, which saves battery. Your gateway’s herald-push plugin has to support it; until it does, Kyllene keeps its own.</string>
-    <string name="settings_push_distributor_own">Kyllene’s own</string>
+    <string name="settings_push_distributor_detail">A UnifiedPush app such as ntfy can hold the one push connection for all your apps, which saves battery. Your gateway’s herald-push plugin has to support it; until it does, Luna keeps its own.</string>
+    <string name="settings_push_distributor_own">Luna’s own</string>
     <string name="settings_notify_suggested_replies">Suggested reply in notifications</string>
     <string name="settings_notify_suggested_replies_detail">A finished reply’s notification offers the Next Prompt plugin’s suggestion as a one-tap answer.</string>
     <string name="sessions_mute_notifications">Mute notifications</string>
