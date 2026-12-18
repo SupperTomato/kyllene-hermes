@@ -136,8 +136,8 @@ internal fun VoiceScreen(
         val roomy = maxHeight >= 600.dp
         // Leave room for both speakers' captions and the mode picker as text grows or the window gets shorter.
         val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
-        val stageFraction = if (roomy) 0.34f else 0.26f
-        val stage = (maxHeight * (stageFraction / fontScale)).coerceIn(72.dp, 336.dp)
+        val stageFraction = if (roomy) 0.34f else 0.21f
+        val stage = (maxHeight * (stageFraction / fontScale)).coerceIn(64.dp, 336.dp)
         Column(
             Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Vertical)),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -196,6 +196,7 @@ internal fun VoiceScreen(
                 captions,
                 heard,
                 Modifier.weight(1f).widthIn(max = 640.dp).fillMaxWidth(),
+                roomy,
             )
             Column(
                 Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 20.dp),
@@ -258,13 +259,14 @@ private fun VoiceStage(state: VoiceChatState, onSkip: () -> Unit, onSendNow: () 
  * is said, Hermes's last reply, dimmed. Squeezed, it loses the oldest words rather than the newest.
  */
 @Composable
-private fun VoiceCaptions(state: VoiceChatState, lastReply: String?, captions: Boolean, heard: String?, modifier: Modifier) {
+private fun VoiceCaptions(state: VoiceChatState, lastReply: String?, captions: Boolean, heard: String?, modifier: Modifier, roomy: Boolean) {
     val said = state.caption
     val mine = said != null && !state.captionIsVoice
     var yours by remember { mutableStateOf(heard) }
     LaunchedEffect(said, mine) { if (mine) yours = said }
     // Clipped outside its padding, so the card's soft shadow (Dawn) isn't cut to a hard band.
-    Box(modifier.clipToBounds().padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 12.dp), contentAlignment = Alignment.TopCenter) {
+    val verticalPadding = if (roomy) 12.dp else 4.dp
+    Box(modifier.clipToBounds().padding(horizontal = 20.dp, vertical = verticalPadding), contentAlignment = Alignment.TopCenter) {
         if (!captions) return@Box
         val you = stringResource(Res.string.voice_you)
         val bot = LocalReplySpeaker.current?.name ?: "Hermes"
@@ -383,7 +385,7 @@ private fun VoiceControls(
         val count = controls.size
         val side = if (count <= 3) 32.dp else if (count == 4) 16.dp else 8.dp
         val share = (maxWidth - side * 2) / count
-        val size: Dp = (share - 8.dp).coerceIn(52.dp, 68.dp)
+        val size: Dp = (share - 8.dp).coerceIn(52.dp, if (roomy) 68.dp else 56.dp)
         val top = if (roomy) 14.dp else 8.dp
         val bottom = if (roomy) 40.dp else 12.dp
         Row(
