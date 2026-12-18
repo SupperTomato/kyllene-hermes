@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna's crescent and sparkle (ic_launcher_monochrome.xml) at icon size, in one colour: the complications' mark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="#FFFFFF" android:pathData="M21.871,8.038A17,17 0,1 0,39.690,28.232A13.5,13.5 0,0 1,21.871,8.038Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M37,6.5l1.3,3.4 3.4,1.3 -3.4,1.3L37,15.9l-1.3,-3.4 -3.4,-1.3 3.4,-1.3Z" />
+</vector>

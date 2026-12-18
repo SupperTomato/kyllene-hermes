@@ -1,4 +1,5 @@
 #include "talk.h"
+#include "theme.h"
 #include "chats.h"
 #include "request.h"
 #include "ring.h"
@@ -178,7 +179,7 @@ static void prv_header_update(Layer *layer, GContext *ctx) {
   if (!gcolor_equal(dot, GColorClear)) {
     graphics_context_set_fill_color(ctx, dot);
     graphics_fill_circle(ctx, GPoint(bounds.size.w - PAD - 4, HEADER_H / 2), 4);
-    graphics_context_set_stroke_color(ctx, s_on_fill);
+    graphics_context_set_stroke_color(ctx, GColorWhite);
     graphics_draw_circle(ctx, GPoint(bounds.size.w - PAD - 4, HEADER_H / 2), 4);
   }
 #endif
@@ -199,8 +200,7 @@ static void prv_redraw(void) {
   if (!s_window) return;
   layer_mark_dirty(s_header_layer);
   bool failed = s_has_turn && s_phase == PHASE_FAILED;
-  text_layer_set_text_color(s_activity_layer, failed ? PBL_IF_COLOR_ELSE(GColorDarkCandyAppleRed, GColorBlack)
-                                                     : PBL_IF_COLOR_ELSE(GColorDarkGray, GColorBlack));
+  text_layer_set_text_color(s_activity_layer, failed ? THEME_DANGER : THEME_TEXT_2);
   text_layer_set_text(s_activity_layer, prv_activity_line());
   text_layer_set_text(s_said_layer, s_said);
   if (s_has_turn && !s_reply[0] && s_phase == PHASE_FAILED) {
@@ -213,7 +213,7 @@ static void prv_redraw(void) {
   } else {
     // Nothing asked yet: what's wrong, or how to start.
     const char *problem = prv_phone_problem();
-    text_layer_set_text(s_reply_layer, problem ? problem : "Press Select and speak to Hermes.\n\nHold Select for prompts and your chats.");
+    text_layer_set_text(s_reply_layer, problem ? problem : "Press Select and talk to Hermes.\n\nHold Select for prompts and your chats.");
   }
   prv_layout();
 }
@@ -265,8 +265,8 @@ void talk_on_status(const LinkStatus *status) {
   }
   if (status->has_accent) {
     // The phone's dark accent: its fill for the header, its on-fill for the header's text.
-    s_fill = PBL_IF_COLOR_ELSE(GColorFromHEX(status->fill), GColorBlack);
-    s_on_fill = PBL_IF_COLOR_ELSE(GColorFromHEX(status->on_fill), GColorWhite);
+    s_fill = PBL_IF_COLOR_ELSE(theme_accent(status->fill), GColorBlack);
+    s_on_fill = PBL_IF_COLOR_ELSE(theme_accent(status->on_fill), GColorWhite);
     strncpy(s_accent_rev, status->accent_rev, sizeof(s_accent_rev) - 1);
     persist_write_string(KEY_ACCENT_REV, s_accent_rev);
     persist_write_int(KEY_ACCENT_FILL, (int32_t)status->fill);
@@ -588,7 +588,7 @@ static void prv_pan(const Recognizer *recognizer, RecognizerEvent event) {
 static void prv_window_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   GRect bounds = layer_get_bounds(root);
-  window_set_background_color(window, GColorWhite);
+  window_set_background_color(window, THEME_SKY);
 
   s_header_layer = layer_create(GRect(0, 0, bounds.size.w, HEADER_H));
   layer_set_update_proc(s_header_layer, prv_header_update);
@@ -596,6 +596,7 @@ static void prv_window_load(Window *window) {
 
   int inset = layout_inset(bounds, HEADER_H, ACTIVITY_H, PAD);
   s_activity_layer = text_layer_create(GRect(inset, HEADER_H, bounds.size.w - inset * 2, ACTIVITY_H));
+  theme_text_layer(s_activity_layer, THEME_TEXT_2);
   text_layer_set_font(s_activity_layer, fonts_get_system_font(FONT_KEY_GOTHIC_18));
   text_layer_set_text_alignment(s_activity_layer, LAYOUT_ALIGN);
   text_layer_set_overflow_mode(s_activity_layer, GTextOverflowModeTrailingEllipsis);
@@ -609,11 +610,12 @@ static void prv_window_load(Window *window) {
 
   s_said_layer = text_layer_create(GRect(PAD, 4, bounds.size.w - PAD * 2, 0));
   text_layer_set_font(s_said_layer, fonts_get_system_font(SAID_FONT));
-  text_layer_set_text_color(s_said_layer, PBL_IF_COLOR_ELSE(GColorDarkGray, GColorBlack));
+  theme_text_layer(s_said_layer, THEME_TEXT_2);
   scroll_layer_add_child(s_scroll_layer, text_layer_get_layer(s_said_layer));
 
   s_reply_layer = text_layer_create(GRect(PAD, 4, bounds.size.w - PAD * 2, 0));
   text_layer_set_font(s_reply_layer, fonts_get_system_font(REPLY_FONT));
+  theme_text_layer(s_reply_layer, THEME_TEXT);
   scroll_layer_add_child(s_scroll_layer, text_layer_get_layer(s_reply_layer));
   layer_add_child(root, scroll_layer_get_layer(s_scroll_layer));
 
@@ -681,17 +683,17 @@ static void prv_glance(AppGlanceReloadSession *session, size_t limit, void *cont
 void talk_init(void) {
   // wear3: a question is recorded for the phone when Pebble's dictation can't be had.
   dictate_on_unavailable(prv_dictation_unavailable);
-  // Kyllene blue on white until the phone tells its accent.
-  s_fill = PBL_IF_COLOR_ELSE(GColorFromHEX(0x2F6BF5), GColorBlack);
-  s_on_fill = GColorWhite;
+  // Luna's gold on the night sky until the phone tells its accent.
+  s_fill = THEME_GOLD;
+  s_on_fill = THEME_ON_GOLD;
   if (persist_exists(KEY_CHAT_ID)) persist_read_string(KEY_CHAT_ID, s_chat_id, sizeof(s_chat_id));
   if (persist_exists(KEY_CHAT_TITLE)) persist_read_string(KEY_CHAT_TITLE, s_chat_title, sizeof(s_chat_title));
   if (persist_exists(KEY_CHAT_SCOPE)) persist_read_string(KEY_CHAT_SCOPE, s_chat_scope, sizeof(s_chat_scope));
   if (persist_exists(KEY_ASK_ID)) persist_read_string(KEY_ASK_ID, s_ask_id, sizeof(s_ask_id));
   if (persist_exists(KEY_ACCENT_REV)) {
     persist_read_string(KEY_ACCENT_REV, s_accent_rev, sizeof(s_accent_rev));
-    s_fill = PBL_IF_COLOR_ELSE(GColorFromHEX(persist_read_int(KEY_ACCENT_FILL)), GColorBlack);
-    s_on_fill = PBL_IF_COLOR_ELSE(GColorFromHEX(persist_read_int(KEY_ACCENT_ON_FILL)), GColorWhite);
+    s_fill = PBL_IF_COLOR_ELSE(theme_accent(persist_read_int(KEY_ACCENT_FILL)), GColorBlack);
+    s_on_fill = PBL_IF_COLOR_ELSE(theme_accent(persist_read_int(KEY_ACCENT_ON_FILL)), GColorWhite);
   }
   if (persist_exists(KEY_PROMPTS_REV)) {
     persist_read_string(KEY_PROMPTS_REV, s_prompts_rev, sizeof(s_prompts_rev));

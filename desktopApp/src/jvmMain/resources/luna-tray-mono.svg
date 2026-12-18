@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="2 2 44 44">
+  <!-- Luna's crescent and sparkle in one colour: macOS draws it as a template image, in the menu bar's own colour. -->
+  <path d="M21.871,8.038A17,17 0,1 0,39.690,28.232A13.5,13.5 0,0 1,21.871,8.038Z" fill="#000000"/>
+  <path d="M37,6.5l1.3,3.4 3.4,1.3 -3.4,1.3L37,15.9l-1.3,-3.4 -3.4,-1.3 3.4,-1.3Z" fill="#000000"/>
+</svg>

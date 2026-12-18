@@ -1,5 +1,9 @@
 package dev.hermeskotlin.desktop
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import dev.hermeskotlin.designsystem.components.skyBackground
+import dev.hermeskotlin.designsystem.lunaCrescent
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -177,8 +181,9 @@ fun ChatWindow(
                 LaunchedEffect(dark) { titleBar?.dark(dark) }
                 val ground = Theme[colors][background]
                 LaunchedEffect(ground) { paintWindowBackground(window, ground) }
-                Column(Modifier.fillMaxSize().background(Theme[colors][background]).keepFocusHeld(focusHeld)) {
-                    titleBar?.Content(icon, title)
+                // On Luna's sky, with the crescent and the chat's name in the title bar.
+                Column(Modifier.fillMaxSize().skyBackground().keepFocusHeld(focusHeld)) {
+                    titleBar?.Content(rememberVectorPainter(lunaCrescent(dark)), title)
                     // The app's zoom, under the title bar as in the main window.
                     val text = LocalDensity.current
                     val zoom = LocalAppSettings.current.zoom / 100f

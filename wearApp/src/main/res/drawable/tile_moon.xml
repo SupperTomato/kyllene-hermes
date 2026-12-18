@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tile's gold moon in Luna's gold (the mockup's .wbig): a sphere lit from the top left inside its soft glow. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="92dp"
+    android:height="92dp"
+    android:viewportWidth="92"
+    android:viewportHeight="92">
+    <path
+        android:fillColor="#26F2CE86"
+        android:pathData="M46,0a46,46 0,1 1,0 92a46,46 0,1 1,0 -92z" />
+    <path android:pathData="M46,8a38,38 0,1 1,0 76a38,38 0,1 1,0 -76z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="33.8"
+                android:centerY="29.3"
+                android:gradientRadius="64">
+                <item android:offset="0" android:color="#FFFFF6DC" />
+                <item android:offset="0.52" android:color="#FFF2CE86" />
+                <item android:offset="1" android:color="#FFC2913F" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

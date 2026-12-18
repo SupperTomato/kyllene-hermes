@@ -128,6 +128,7 @@ private data class PoppedChat(val target: ChatTarget, val key: Int, val raise: I
 
 fun main(args: Array<String>) {
     followSystemAppearance(System.getProperty("os.name"))
+    useTrayTemplateImages(System.getProperty("os.name"))
     // An error that ends the app ends the process too: Compose exits only when the app closes normally, and the
     // gateway's socket would otherwise keep Herald running with no window, its tray icon and the one-Herald lock
     // still held, so the next launch could only ask it to come forward. What went wrong goes to crash.log.
@@ -202,6 +203,8 @@ fun main(args: Array<String>) {
         var frame by remember { mutableStateOf<Frame?>(null) }
         val focused = remember { MutableStateFlow(false) }
         var quickOpen by remember { mutableStateOf(false) }
+        var aboutOpen by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) { followAboutMenu { aboutOpen = true } }
         var quickRaise by remember { mutableStateOf(0) }
         // Bumped by every show(): once the window is visible, Linux asks the window manager to activate it.
         var windowRaise by remember { mutableStateOf(0) }
@@ -456,7 +459,8 @@ fun main(args: Array<String>) {
         }
 
         Tray(
-            icon = icon,
+            // The crescent alone, monochrome where the system wants it (LunaTray.kt).
+            icon = remember { lunaTrayIcon() },
             state = tray,
             tooltip = TITLE,
             // A double-click on the icon, or a click on a notification: the window, at that notification's chat.
@@ -484,6 +488,7 @@ fun main(args: Array<String>) {
                     startupState.message?.let { Item(stringResource(it.text), enabled = false, onClick = {}) }
                     Separator()
                 }
+                Item(stringResource(Res.string.tray_about), onClick = { aboutOpen = true })
                 Item(stringResource(Res.string.tray_quit), onClick = ::exitApplication)
             },
         )
@@ -614,6 +619,8 @@ fun main(args: Array<String>) {
                 )
             }
         }
+
+        LunaAboutWindow(visible = aboutOpen, version = System.getProperty("herald.version"), onClose = { aboutOpen = false })
 
         QuickEntryWindow(
             visible = quickOpen,

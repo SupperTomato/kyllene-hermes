@@ -58,7 +58,7 @@ internal fun WatchGatewaysScreen(link: WatchLink, onPicked: () -> Unit) {
     ScreenScaffold(scrollState = listState, modifier = Modifier.halo(OrbMood.Idle, MaterialTheme.colorScheme.primaryContainer)) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding, modifier = Modifier.fillMaxSize()) {
             item {
-                Text(stringResource(R.string.wear_port_gateways), modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp), style = geist(17, FontWeight.SemiBold), textAlign = TextAlign.Center)
+                Text(stringResource(R.string.wear_port_gateways), modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp), style = sora(16), textAlign = TextAlign.Center)
             }
             gateways.forEach { gateway ->
                 item(key = gateway.url) {

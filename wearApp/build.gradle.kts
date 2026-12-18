@@ -112,6 +112,11 @@ dependencies {
     testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
+    // Luna's screenshots of the watch's screens and its tile (LunaWearSnapshotsTest): Compose's test rule, and the
+    // renderer the system draws tiles with. The renderer brings Android resources that Robolectric's tests find only
+    // in the app's own build, so it is on the debug build (never published: releases and dev builds are release-based).
+    testImplementation(libs.compose.ui.test.junit4)
+    debugImplementation(libs.wear.tiles.renderer)
 }
 
 apply(from = rootProject.file("gradle/robolectric.gradle.kts"))

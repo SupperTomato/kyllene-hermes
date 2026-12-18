@@ -1,5 +1,13 @@
 package dev.hermeskotlin.desktop
 
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import dev.hermeskotlin.designsystem.accentHigh
+import dev.hermeskotlin.designsystem.accentLow
+import dev.hermeskotlin.designsystem.components.MoonOrb
+import dev.hermeskotlin.designsystem.components.glass
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -87,7 +95,6 @@ import dev.hermeskotlin.designsystem.rememberHoverIndication
 import dev.hermeskotlin.designsystem.stroke
 import dev.hermeskotlin.designsystem.strokeStrong
 import dev.hermeskotlin.designsystem.surface
-import dev.hermeskotlin.designsystem.surface2
 import dev.hermeskotlin.designsystem.surface3
 import dev.hermeskotlin.designsystem.surfaceElevated
 import dev.hermeskotlin.designsystem.text as textColor
@@ -159,8 +166,8 @@ fun QuickEntryWindow(visible: Boolean, onDismiss: () -> Unit, onSend: (String, Q
     }
 }
 
-/** The quick entry's corners where macOS rounds them; Windows 11 has its own size. */
-private val CORNER = 12.dp
+/** The quick entry's corners where macOS rounds them, Luna's card radius; Windows 11 has its own size. */
+private val CORNER = 22.dp
 
 @Composable
 private fun QuickEntry(
@@ -231,9 +238,8 @@ internal fun QuickEntryContent(
             .heightIn(min = QUICK_ENTRY_MIN_HEIGHT)
             .then(
                 if (framed) {
-                    Modifier.clip(shape)
-                        .background(Theme[colors][surfaceElevated], shape)
-                        .border(1.dp, Theme[colors][strokeStrong], shape)
+                    // Luna's sheet glass: the elevated surface, a hairline and the top highlight, over the desktop.
+                    Modifier.glass(shape, Theme[colors][surfaceElevated]).clip(shape)
                 } else {
                     Modifier.background(Theme[colors][surfaceElevated])
                 },
@@ -246,12 +252,8 @@ internal fun QuickEntryContent(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Box(
-                Modifier.size(30.dp).background(Theme[colors][accentSoft], RoundedCornerShape(9.dp)),
-                contentAlignment = Alignment.Center,
-            ) {
-                UnstyledIcon(Lucide.Sparkles, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(16.dp))
-            }
+            // Hermes is the moon, as everywhere in Luna.
+            Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) { MoonOrb(28.dp) }
             UnstyledTextField(
                 state = text,
                 textStyle = promptStyle,
@@ -272,13 +274,15 @@ internal fun QuickEntryContent(
                     }
                 },
             ) {
-                TextInput(placeholder = { Text(stringResource(Res.string.quick_entry_placeholder), style = promptStyle, color = Theme[colors][textTertiary]) })
+                TextInput(placeholder = {
+                    Text(stringResource(Res.string.quick_entry_placeholder), style = promptStyle, color = Theme[colors][textSecondary])
+                })
             }
             SendButton(enabled = canSend, contentDescription = sendLabel, onClick = submit)
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
         Row(
-            Modifier.fillMaxWidth().background(Theme[colors][surface]).padding(horizontal = 14.dp, vertical = 5.dp),
+            Modifier.fillMaxWidth().background(Theme[colors][surface]).padding(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -306,17 +310,26 @@ internal fun QuickEntryContent(
 
 @Composable
 private fun SendButton(enabled: Boolean, contentDescription: String, onClick: () -> Unit) {
-    val fill by animateColorAsState(if (enabled) Theme[colors][accent] else Theme[colors][surface3])
-    val iconTint by animateColorAsState(if (enabled) Theme[colors][onAccent] else Theme[colors][textMuted])
+    // Gold when there's something to send, lit from the top left as Luna's send orb; otherwise neutral, never dim gold.
+    val high = Theme[colors][accentHigh]
+    val gold = Theme[colors][accent]
+    val low = Theme[colors][accentLow]
+    val idle = Theme[colors][surface3]
+    val iconTint by animateColorAsState(if (enabled) Theme[colors][onAccent] else Theme[colors][textTertiary])
     val interaction = remember { MutableInteractionSource() }
     val ring = if (enabled) iconTint else Theme[colors][accent]
     Tooltip(contentDescription) {
         Box(
             Modifier
-                .size(32.dp)
+                .size(36.dp)
                 .clip(CircleShape)
-                .background(fill, CircleShape)
-                .then(if (!enabled) Modifier.border(1.dp, Theme[colors][stroke], CircleShape) else Modifier)
+                .drawBehind {
+                    if (enabled) {
+                        drawCircle(Brush.radialGradient(0f to high, 0.52f to gold, 1f to low, center = Offset(size.width * 0.34f, size.height * 0.28f), radius = size.width * 0.85f))
+                    } else {
+                        drawCircle(idle)
+                    }
+                }
                 .handCursor(enabled)
                 .clickable(
                     interactionSource = interaction,
@@ -359,22 +372,22 @@ private fun ShortcutHints(raw: String, modifier: Modifier = Modifier) {
     val capShape = RoundedCornerShape(5.dp)
     FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         hints.forEach { hint ->
             Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     hint.key,
                     style = Theme[typography][code].copy(fontSize = 10.5.sp, fontWeight = FontWeight.Medium),
-                    color = Theme[colors][textSecondary],
+                    color = Theme[colors][textColor],
                     singleLine = true,
                     modifier = Modifier
-                        .background(Theme[colors][surface2], capShape)
+                        .background(Theme[colors][surface3], capShape)
                         .border(1.dp, Theme[colors][stroke], capShape)
                         .padding(horizontal = 5.dp, vertical = 2.dp),
                 )
@@ -382,7 +395,7 @@ private fun ShortcutHints(raw: String, modifier: Modifier = Modifier) {
                     Text(
                         hint.label,
                         style = Theme[typography][caption].copy(fontSize = 11.5.sp),
-                        color = Theme[colors][textTertiary],
+                        color = Theme[colors][textSecondary],
                         singleLine = true,
                     )
                 }

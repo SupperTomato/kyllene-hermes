@@ -30,13 +30,33 @@ import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
 import com.jetbrains.JBR
 import com.jetbrains.WindowDecorations
-import dev.hermeskotlin.designsystem.bodySmall
+import dev.hermeskotlin.designsystem.label
 import dev.hermeskotlin.designsystem.colors
 import dev.hermeskotlin.designsystem.textTertiary
+import dev.hermeskotlin.designsystem.textSecondary
 import dev.hermeskotlin.designsystem.typography
+import androidx.compose.ui.text.style.TextOverflow
 import java.awt.Frame
 
 private val TITLE_BAR_HEIGHT = 40.dp
+
+/**
+ * What a window's own title bar shows, between the system's buttons ([start] and [end] are the room they take): Luna's
+ * crescent ([icon]) and the window's [title], in the label style on the window's sky.
+ */
+@Composable
+internal fun LunaTitleStrip(icon: Painter?, title: String?, modifier: Modifier = Modifier, start: Dp = 0.dp, end: Dp = 0.dp) {
+    Row(
+        modifier.fillMaxWidth().height(TITLE_BAR_HEIGHT).padding(start = start + 16.dp, end = end + 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) Image(icon, contentDescription = null, modifier = Modifier.size(16.dp))
+        if (title != null) {
+            Text(title, style = Theme[typography][label], color = Theme[colors][textSecondary], singleLine = true, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
 
 /**
  * The window's title bar as the JetBrains Runtime lets the app draw it: the app's own strip in its theme, with
@@ -49,20 +69,13 @@ class DesktopTitleBar private constructor(private val bar: WindowDecorations.Cus
     fun dark(on: Boolean) = bar.putProperty("controls.dark", on)
 
     /**
-     * The strip itself; only the space the system's buttons leave is the app's. Without [title] it's bare, for a
-     * window whose own sidebar already names the app.
+     * The strip itself, on the window's sky; only the space the system's buttons leave is the app's. Luna's crescent
+     * ([icon]) and the window's [title] in the label style; without [title] it's bare, for a window whose own sidebar
+     * already names the app.
      */
     @Composable
     fun Content(icon: Painter? = null, title: String? = null) {
-        Row(
-            Modifier.fillMaxWidth().height(TITLE_BAR_HEIGHT).draggable(bar)
-                .padding(start = bar.leftInset.dp + 14.dp, end = bar.rightInset.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (icon != null) Image(icon, contentDescription = null, modifier = Modifier.size(16.dp))
-            if (title != null) Text(title, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
-        }
+        LunaTitleStrip(icon, title, Modifier.draggable(bar), bar.leftInset.dp, bar.rightInset.dp)
     }
 
     /**

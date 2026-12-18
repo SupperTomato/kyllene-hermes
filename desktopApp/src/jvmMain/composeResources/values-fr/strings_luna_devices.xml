@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna’s desktop chrome: the tray’s About and the About window (LunaAbout.kt). -->
+<resources>
+    <string name="tray_about">À propos de Luna</string>
+    <string name="luna_about_version">Version %1$s</string>
+    <string name="luna_about_dev_build">Version de développement</string>
+    <string name="luna_about_line">Parlez à Hermes, votre agent IA, depuis votre ordinateur, votre téléphone et votre montre.</string>
+    <string name="luna_about_close">Fermer</string>
+</resources>

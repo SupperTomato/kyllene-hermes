@@ -62,6 +62,10 @@
         ]
       }
     },
-    "resources": { "media": [] }
+    "resources": {
+      "media": [
+        { "type": "bitmap", "name": "IMAGE_MENU_ICON", "file": "images/menu_icon.png", "menuIcon": true }
+      ]
+    }
   }
 }

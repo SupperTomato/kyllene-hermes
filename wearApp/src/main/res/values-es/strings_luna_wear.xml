@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna on the watch: the tile's counts (LunaWatchTile.kt). -->
+<resources>
+    <plurals name="luna_wear_tile_chats">
+        <item quantity="one">%d chat</item>
+        <item quantity="many">%d chats</item>
+        <item quantity="other">%d chats</item>
+    </plurals>
+    <plurals name="luna_wear_tile_chats_today">
+        <item quantity="one">%d chat hoy</item>
+        <item quantity="many">%d chats hoy</item>
+        <item quantity="other">%d chats hoy</item>
+    </plurals>
+    <plurals name="luna_wear_tile_approvals">
+        <item quantity="one">%d aprobación</item>
+        <item quantity="many">%d aprobaciones</item>
+        <item quantity="other">%d aprobaciones</item>
+    </plurals>
+    <plurals name="luna_wear_tile_questions">
+        <item quantity="one">%d pregunta</item>
+        <item quantity="many">%d preguntas</item>
+        <item quantity="other">%d preguntas</item>
+    </plurals>
+</resources>

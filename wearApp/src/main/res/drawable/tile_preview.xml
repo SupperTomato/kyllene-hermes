@@ -1,25 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The tile as the tile picker shows it: the call icon on Herald blue, in a round watch face. -->
+<!-- The tile as the tile picker shows it: Luna's gold moon with the voice wave, on the night sky of a round face. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="oval">
-            <solid android:color="#0A0A0C" />
+            <solid android:color="#05070C" />
             <size
                 android:width="192dp"
                 android:height="192dp" />
         </shape>
     </item>
     <item
-        android:width="96dp"
-        android:height="96dp"
+        android:width="112dp"
+        android:height="112dp"
         android:gravity="center">
         <shape android:shape="oval">
-            <solid android:color="#2F6BF5" />
+            <solid android:color="#40F2CE86" />
         </shape>
     </item>
     <item
-        android:width="48dp"
-        android:height="48dp"
-        android:drawable="@drawable/ic_call"
-        android:gravity="center" />
+        android:width="88dp"
+        android:height="88dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:centerX="0.34"
+                android:centerY="0.28"
+                android:gradientRadius="90%"
+                android:startColor="#FFF6DC"
+                android:centerColor="#F2CE86"
+                android:endColor="#C2913F" />
+        </shape>
+    </item>
+    <item
+        android:width="36dp"
+        android:height="36dp"
+        android:gravity="center"
+        android:drawable="@drawable/ic_wave_on_gold" />
 </layer-list>

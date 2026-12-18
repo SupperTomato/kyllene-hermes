@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna on the watch: the tile's counts (LunaWatchTile.kt). -->
+<resources>
+    <plurals name="luna_wear_tile_chats">
+        <item quantity="other">%d 个聊天</item>
+    </plurals>
+    <plurals name="luna_wear_tile_chats_today">
+        <item quantity="other">今天 %d 个聊天</item>
+    </plurals>
+    <plurals name="luna_wear_tile_approvals">
+        <item quantity="other">%d 个待批准</item>
+    </plurals>
+    <plurals name="luna_wear_tile_questions">
+        <item quantity="other">%d 个问题</item>
+    </plurals>
+</resources>

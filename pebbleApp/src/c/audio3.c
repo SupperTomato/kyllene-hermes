@@ -1,4 +1,5 @@
 #include "audio3.h"
+#include "theme.h"
 #include "link.h"
 
 // Pebble audio (wear3). Memos and recorded questions are 8 kHz IMA ADPCM (two samples a byte), kept in the watch's
@@ -325,17 +326,21 @@ static void prv_recorder_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   const GRect bounds = layer_get_bounds(root);
   const int top = bounds.size.h / 2 - 50;
+  window_set_background_color(window, THEME_SKY);
   s_title_layer = text_layer_create(GRect(0, top, bounds.size.w, 30));
+  theme_text_layer(s_title_layer, THEME_TEXT);
   text_layer_set_text(s_title_layer, s_question ? "Ask Hermes" : "Voice memo");
   text_layer_set_font(s_title_layer, fonts_get_system_font(FONT_KEY_GOTHIC_24_BOLD));
   text_layer_set_text_alignment(s_title_layer, GTextAlignmentCenter);
   layer_add_child(root, text_layer_get_layer(s_title_layer));
   s_time_layer = text_layer_create(GRect(0, top + 30, bounds.size.w, 34));
+  theme_text_layer(s_time_layer, THEME_GOLD);
   text_layer_set_text(s_time_layer, "0:00");
   text_layer_set_font(s_time_layer, fonts_get_system_font(FONT_KEY_GOTHIC_28));
   text_layer_set_text_alignment(s_time_layer, GTextAlignmentCenter);
   layer_add_child(root, text_layer_get_layer(s_time_layer));
   s_hint_layer = text_layer_create(GRect(8, top + 66, bounds.size.w - 16, 44));
+  theme_text_layer(s_hint_layer, THEME_TEXT_2);
   text_layer_set_text(s_hint_layer, s_question ? "Select: send\nBack: cancel" : "Select: keep for the phone\nBack: drop");
   text_layer_set_font(s_hint_layer, fonts_get_system_font(FONT_KEY_GOTHIC_18));
   text_layer_set_text_alignment(s_hint_layer, GTextAlignmentCenter);

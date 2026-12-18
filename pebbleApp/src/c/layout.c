@@ -1,4 +1,5 @@
 #include "layout.h"
+#include "theme.h"
 
 // Taller than the longest reply (PebbleLink.MAX_REPLY_BYTES) on the narrowest screen, within a frame's int16 height.
 #define MEASURE_H 30000
@@ -30,14 +31,28 @@ int layout_inset(GRect screen, int top, int height, int pad) {
 }
 
 void layout_draw_header(GContext *ctx, GRect bounds, const char *title, GColor fill, GColor on_fill, int right_room) {
-  graphics_context_set_fill_color(ctx, fill);
+  // Luna's night sky with the title in the accent (gold) on colour; on black and white, white on black as before.
+  GColor ground = PBL_IF_COLOR_ELSE(THEME_HEADER, fill);
+  graphics_context_set_fill_color(ctx, ground);
   graphics_fill_rect(ctx, bounds, 0, GCornerNone);
-  graphics_context_set_text_color(ctx, on_fill);
+#ifdef PBL_COLOR
+  graphics_context_set_stroke_color(ctx, THEME_RULE);
+  graphics_draw_line(ctx, GPoint(0, bounds.size.h - 1), GPoint(bounds.size.w, bounds.size.h - 1));
+#endif
+  graphics_context_set_text_color(ctx, PBL_IF_COLOR_ELSE(fill, on_fill));
   int top = bounds.size.h - 26;
   // At the top of the screen and as wide: a round screen is as tall as it's wide.
   int inset = layout_inset(GRect(0, 0, bounds.size.w, bounds.size.w), top, 22, PBL_IF_ROUND_ELSE(2, 6));
+  // Hermes's moon: above the title in a round header's narrow top, before it in a rectangular one.
+#ifdef PBL_ROUND
+  theme_draw_moon(ctx, GPoint(bounds.size.w / 2, top - 7), 6, THEME_MOON, ground);
+  int moon_room = 0;
+#else
+  theme_draw_moon(ctx, GPoint(inset + 7, top + 12), 7, THEME_MOON, ground);
+  int moon_room = 20;
+#endif
   graphics_draw_text(ctx, title, fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD),
-                     GRect(inset, top, bounds.size.w - inset * 2 - PBL_IF_ROUND_ELSE(0, right_room), 22),
+                     GRect(inset + moon_room, top, bounds.size.w - inset * 2 - moon_room - PBL_IF_ROUND_ELSE(0, right_room), 22),
                      GTextOverflowModeTrailingEllipsis, LAYOUT_ALIGN, NULL);
 }
 

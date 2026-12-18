@@ -1,4 +1,5 @@
 #include "ring.h"
+#include "theme.h"
 #include "layout.h"
 
 // ChatNotifications.RING_MS: the phone rings no longer.
@@ -213,7 +214,7 @@ static void prv_click_config(void *context) {
 static TextLayer *prv_text_layer(Layer *root, GRect frame, const char *font, GTextAlignment alignment) {
   TextLayer *layer = text_layer_create(frame);
   text_layer_set_font(layer, fonts_get_system_font(font));
-  text_layer_set_background_color(layer, GColorClear);
+  theme_text_layer(layer, THEME_TEXT);
   text_layer_set_text_alignment(layer, alignment);
   text_layer_set_overflow_mode(layer, GTextOverflowModeTrailingEllipsis);
   layer_add_child(root, text_layer_get_layer(layer));
@@ -223,7 +224,7 @@ static TextLayer *prv_text_layer(Layer *root, GRect frame, const char *font, GTe
 static void prv_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   GRect bounds = layer_get_bounds(root);
-  window_set_background_color(window, GColorWhite);
+  window_set_background_color(window, THEME_SKY);
 
   s_header_layer = layer_create(GRect(0, 0, bounds.size.w, HEADER_H));
   layer_set_update_proc(s_header_layer, prv_header_update);
@@ -266,7 +267,9 @@ static void prv_load(Window *window) {
   s_decline_layer = prv_text_layer(root, GRect(PAD, bounds.size.h - 26, w, 24), FONT_KEY_GOTHIC_18_BOLD, GTextAlignmentRight);
   text_layer_set_text(s_decline_layer, "Decline");
 #endif
-  text_layer_set_text_color(s_decline_layer, PBL_IF_COLOR_ELSE(GColorDarkCandyAppleRed, GColorBlack));
+  // Answer in the accent (Luna's gold), decline in danger, as on the phone.
+  text_layer_set_text_color(s_answer_layer, PBL_IF_COLOR_ELSE(s_fill, GColorBlack));
+  text_layer_set_text_color(s_decline_layer, THEME_DANGER);
   prv_redraw();
 }
 
