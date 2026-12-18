@@ -78,4 +78,17 @@
     <string name="ag4_learned_by_curator">由整理器</string>
     <string name="ag4_learned_by_you">由你</string>
     <string name="ag4_learned_cut">已截断</string>
+    <string name="ag4_skill_offer_title">让 Hermes 了解 Luna？</string>
+    <string name="ag4_skill_offer_body">Luna 可以为你的 Hermes 添加一个描述本应用的技能：它的页面、每个设置的位置以及各种提示的含义，让 Hermes 能回答“那个设置在哪里？”。它不包含任何关于你的信息，你随时可以在技能页面移除它。</string>
+    <string name="ag4_skill_read">查看内容</string>
+    <string name="ag4_skill_hide_text">隐藏</string>
+    <string name="ag4_skill_not_now">暂不</string>
+    <string name="ag4_skill_add">添加技能</string>
+    <string name="ag4_skill_added">已添加。Hermes 将从你的下一次聊天开始使用它。</string>
+    <string name="ag4_skill_failed">无法添加：%1$s</string>
+    <string name="ag4_skill_settings_title">Hermes 的 Luna 技能</string>
+    <string name="ag4_skill_settings_on">已添加到此网关</string>
+    <string name="ag4_skill_settings_older">已添加（旧版本）</string>
+    <string name="ag4_skill_settings_off">未添加</string>
+    <string name="ag4_skill_settings_unknown">正在检查…</string>
 </resources>

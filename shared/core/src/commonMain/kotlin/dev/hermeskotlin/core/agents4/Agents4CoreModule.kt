@@ -14,4 +14,5 @@ val agents4CoreModule = module {
     }
     single { ForgetTopic(get(), get()) }
     single { LearnedSkillsApi(get()) }
+    single { LunaSkill(get(), get()) }
 }

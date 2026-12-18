@@ -78,4 +78,17 @@
     <string name="ag4_learned_by_curator">par le curateur</string>
     <string name="ag4_learned_by_you">par toi</string>
     <string name="ag4_learned_cut">raccourci</string>
+    <string name="ag4_skill_offer_title">Apprendre Luna à Hermes ?</string>
+    <string name="ag4_skill_offer_body">Luna peut ajouter à ton Hermes une compétence qui décrit cette app : ses pages, où se trouve chaque réglage et ce que signifient ses avis, pour qu’Hermes puisse répondre à « où est ce réglage ? ». Elle ne contient rien sur toi et tu peux la retirer à tout moment sur la page Compétences.</string>
+    <string name="ag4_skill_read">La lire</string>
+    <string name="ag4_skill_hide_text">La masquer</string>
+    <string name="ag4_skill_not_now">Pas maintenant</string>
+    <string name="ag4_skill_add">Ajouter la compétence</string>
+    <string name="ag4_skill_added">Ajoutée. Hermes s’en sert dès ta prochaine discussion.</string>
+    <string name="ag4_skill_failed">Impossible de l’ajouter : %1$s</string>
+    <string name="ag4_skill_settings_title">Compétence d’Hermes sur Luna</string>
+    <string name="ag4_skill_settings_on">Ajoutée sur cette passerelle</string>
+    <string name="ag4_skill_settings_older">Ajoutée (une version plus ancienne)</string>
+    <string name="ag4_skill_settings_off">Non ajoutée</string>
+    <string name="ag4_skill_settings_unknown">Vérification…</string>
 </resources>

@@ -78,4 +78,17 @@
     <string name="ag4_learned_by_curator">by the curator</string>
     <string name="ag4_learned_by_you">by you</string>
     <string name="ag4_learned_cut">shortened</string>
+    <string name="ag4_skill_offer_title">Teach Hermes about Luna?</string>
+    <string name="ag4_skill_offer_body">Luna can add a skill to your Hermes that describes this app: its pages, where each setting is and what its notices mean, so Hermes can answer “where is that setting?”. It holds nothing about you, and you can remove it on the Skills page any time.</string>
+    <string name="ag4_skill_read">Read it</string>
+    <string name="ag4_skill_hide_text">Hide it</string>
+    <string name="ag4_skill_not_now">Not now</string>
+    <string name="ag4_skill_add">Add the skill</string>
+    <string name="ag4_skill_added">Added. Hermes uses it from your next chat.</string>
+    <string name="ag4_skill_failed">Couldn’t add it: %1$s</string>
+    <string name="ag4_skill_settings_title">Hermes’s skill about Luna</string>
+    <string name="ag4_skill_settings_on">Added on this gateway</string>
+    <string name="ag4_skill_settings_older">Added (an older version)</string>
+    <string name="ag4_skill_settings_off">Not added</string>
+    <string name="ag4_skill_settings_unknown">Checking…</string>
 </resources>

@@ -78,4 +78,17 @@
     <string name="ag4_learned_by_curator">a kurátor által</string>
     <string name="ag4_learned_by_you">általad</string>
     <string name="ag4_learned_cut">rövidítve</string>
+    <string name="ag4_skill_offer_title">Megtanítod a Hermesnek a Lunát?</string>
+    <string name="ag4_skill_offer_body">A Luna hozzáadhat a Hermesedhez egy képességet, amely leírja ezt az appot: az oldalait, hol van az egyes beállítás, és mit jelentenek az értesítései, így a Hermes meg tudja válaszolni, hogy „hol van az a beállítás?”. Semmit sem tartalmaz rólad, és bármikor eltávolíthatod a Képességek oldalon.</string>
+    <string name="ag4_skill_read">Elolvasom</string>
+    <string name="ag4_skill_hide_text">Elrejtés</string>
+    <string name="ag4_skill_not_now">Most nem</string>
+    <string name="ag4_skill_add">Képesség hozzáadása</string>
+    <string name="ag4_skill_added">Hozzáadva. A Hermes a következő csevegéstől használja.</string>
+    <string name="ag4_skill_failed">Nem sikerült hozzáadni: %1$s</string>
+    <string name="ag4_skill_settings_title">A Hermes Luna-képessége</string>
+    <string name="ag4_skill_settings_on">Hozzáadva ezen az átjárón</string>
+    <string name="ag4_skill_settings_older">Hozzáadva (régebbi változat)</string>
+    <string name="ag4_skill_settings_off">Nincs hozzáadva</string>
+    <string name="ag4_skill_settings_unknown">Ellenőrzés…</string>
 </resources>

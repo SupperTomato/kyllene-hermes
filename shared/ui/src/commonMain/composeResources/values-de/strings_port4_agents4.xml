@@ -78,4 +78,17 @@
     <string name="ag4_learned_by_curator">vom Kurator</string>
     <string name="ag4_learned_by_you">von dir</string>
     <string name="ag4_learned_cut">gekürzt</string>
+    <string name="ag4_skill_offer_title">Hermes etwas über Luna beibringen?</string>
+    <string name="ag4_skill_offer_body">Luna kann deinem Hermes eine Fähigkeit hinzufügen, die diese App beschreibt: ihre Seiten, wo jede Einstellung ist und was ihre Hinweise bedeuten, damit Hermes „Wo ist diese Einstellung?“ beantworten kann. Sie enthält nichts über dich und lässt sich jederzeit auf der Seite Fähigkeiten entfernen.</string>
+    <string name="ag4_skill_read">Lesen</string>
+    <string name="ag4_skill_hide_text">Ausblenden</string>
+    <string name="ag4_skill_not_now">Nicht jetzt</string>
+    <string name="ag4_skill_add">Fähigkeit hinzufügen</string>
+    <string name="ag4_skill_added">Hinzugefügt. Hermes nutzt sie ab deinem nächsten Chat.</string>
+    <string name="ag4_skill_failed">Konnte nicht hinzugefügt werden: %1$s</string>
+    <string name="ag4_skill_settings_title">Hermes’ Fähigkeit über Luna</string>
+    <string name="ag4_skill_settings_on">Auf diesem Gateway hinzugefügt</string>
+    <string name="ag4_skill_settings_older">Hinzugefügt (ältere Version)</string>
+    <string name="ag4_skill_settings_off">Nicht hinzugefügt</string>
+    <string name="ag4_skill_settings_unknown">Wird geprüft…</string>
 </resources>

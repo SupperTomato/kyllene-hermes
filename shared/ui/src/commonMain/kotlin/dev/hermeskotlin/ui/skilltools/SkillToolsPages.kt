@@ -63,6 +63,8 @@ fun SkillUpkeepStrip(gateway: SavedGateway, profile: String?, pages: SkillToolsP
         model.bind(gateway.gatewayUrl, profile)
     }
     Column(Modifier.fillMaxWidth().padding(bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // The one-time offer of a skill about Luna, until it's answered (agents4/LunaSkillOffer.kt).
+        dev.hermeskotlin.ui.agents4.LunaSkillOfferCard(gateway.gatewayUrl)
         CuratorCard(model)
         FlowRow(Modifier.padding(start = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(stringResource(Res.string.st3_teach_open), onClick = { pages.teach = true }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.GraduationCap)
