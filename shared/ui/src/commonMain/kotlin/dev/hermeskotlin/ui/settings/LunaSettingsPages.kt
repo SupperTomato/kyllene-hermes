@@ -966,6 +966,8 @@ private fun NotificationsPage(d: LunaSettingsDeps) {
             CronAlarmSettingsRow(settings, onUpdate)
             // Host health alerts, phone only and off by default (Ops4SettingsRows.kt).
             Ops4HostAlertsRows(settings, onUpdate)
+            // The connector's push, which profiles notify, the push log, outside approvals: Push4Settings.kt.
+            Push4SettingsEntry(settings)
         }
     }
 }

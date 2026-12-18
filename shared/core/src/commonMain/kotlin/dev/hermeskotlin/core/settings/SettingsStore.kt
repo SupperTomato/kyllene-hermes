@@ -784,6 +784,9 @@ data class AppSettings(
     val forMeFromHermes: Boolean = false,
     /** Speech in and out, round 4: Whisper's phantom phrases, priming, the silent headset microphone, the speech server's model and voice, spoken digests, adaptive volume (Voice4Settings.kt). */
     val voice4: Voice4Settings = Voice4Settings(),
+    /** Push and approvals (push4): the connector's push, which profiles may notify, the push log, script and terminal approvals, answering off-network. This device's only. */
+    @DeviceLocal
+    val push4: dev.hermeskotlin.core.push4.Push4Settings = dev.hermeskotlin.core.push4.Push4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

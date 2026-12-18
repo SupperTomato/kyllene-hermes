@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- push4 (round 4): push and approvals. Generated from one table; keep every language in step. -->
+<resources>
+    <string name="port4_push4_all_bots">所有机器人</string>
+    <string name="port4_push4_bot_unread">%1$s，%2$d 条未读</string>
+    <string name="port4_push4_bot_inbox_failed">无法读取 %1$s 的报告：%2$s</string>
+    <string name="port4_push4_title">推送与批准</string>
+    <string name="port4_push4_entry_detail">Hermes 自带推送、哪些机器人可通知、推送记录、来自脚本和终端的批准</string>
+    <string name="port4_push4_entry_paired">已与 Hermes 连接器配对</string>
+    <string name="port4_push4_section_connector">通过 Hermes 连接器推送</string>
+    <string name="port4_push4_connector_note">你的 Hermes 装有官方移动连接器。Luna 可以通过你在网关电脑上运行的小型中继接收它的推送（回复、批准、提问、例行任务结果）；中继把它们转交到本机的推送通道，不保存任何内容。预览仍以只有网关和本机持有的密钥端到端加密；做不到时，推送只说“有新动态”。在此取消配对即可停止。</string>
+    <string name="port4_push4_connector_missing">此网关没有 hermes-mobile-app-connector 插件，Luna 无法与其推送配对。</string>
+    <string name="port4_push4_loading">正在读取网关的配置档…</string>
+    <string name="port4_push4_profile_paired">%1$s 推送到 Luna</string>
+    <string name="port4_push4_profile_other">%1$s 当前推送到另一个应用</string>
+    <string name="port4_push4_profile_operator">%1$s 在网关自身设置中配对：只有其管理员能更改</string>
+    <string name="port4_push4_profile_error">无法读取 %1$s 的配对状态</string>
+    <string name="port4_push4_profile_unpaired">%1$s 未配对</string>
+    <string name="port4_push4_replace_warning">%1$s 已推送到另一个应用（例如官方 Hermes 应用）。配对 Luna 会取代它：另一个应用将不再收到这些推送。</string>
+    <string name="port4_push4_replace">替换这些配对</string>
+    <string name="port4_push4_replace_detail">关闭时：配对会保留它们，只配对其他的。</string>
+    <string name="port4_push4_relay_url">中继地址</string>
+    <string name="port4_push4_relay_url_hint">网关访问它的地址：仅在其本机时可用 http://，否则用 https://</string>
+    <string name="port4_push4_relay_running">中继必须在网关电脑上运行，否则收不到任何推送。用此命令启动（它只接受本机的推送）：</string>
+    <string name="port4_push4_copy_command">复制命令</string>
+    <string name="port4_push4_show_command">显示中继命令</string>
+    <string name="port4_push4_no_target">本机还没有推送通道：请先在“随处通知”中选择 UnifiedPush 应用或 ntfy 服务器。</string>
+    <string name="port4_push4_pair">配对 Luna</string>
+    <string name="port4_push4_pair_again">重新配对</string>
+    <string name="port4_push4_unpair">取消配对</string>
+    <string name="port4_push4_outcome_done">已配对。中继运行后即可收到推送。</string>
+    <string name="port4_push4_outcome_skipped">保持不变（另一个应用接收它们的推送）：%1$s</string>
+    <string name="port4_push4_outcome_failed">未配对：%1$s</string>
+    <string name="port4_push4_section_profiles">哪些机器人可以通知</string>
+    <string name="port4_push4_profiles_note">在此关闭的机器人不能通知、推送或呼叫本机。它的对话和批准仍显示在应用中。使用 herald-push 0.9 时，网关也会排除它。</string>
+    <string name="port4_push4_section_log">推送记录</string>
+    <string name="port4_push4_log">保留每条推送</string>
+    <string name="port4_push4_log_detail">每条推送保存在本机，可在收件箱中完整阅读：最新 200 条，保留 30 天。不会进入备份；在记录中点“清空”即可删除。</string>
+    <string name="port4_push4_proposals">对提案显示批准和拒绝</string>
+    <string name="port4_push4_proposals_detail">带有 [proposal:N] 标记的消息会出现按钮，解锁后向其对话发送 /proposal yes N 或 /proposal no N。</string>
+    <string name="port4_push4_section_outside">来自对话之外的批准</string>
+    <string name="port4_push4_outside_note">网关装有 luna-approvals 插件时，网关电脑上的脚本和终端里的 Hermes 会话可以在行动前询问本机。每个请求至少等待 30 秒，无人回答即拒绝。回答需要解锁手机。两者在你和网关管理员开启之前都保持关闭。</string>
+    <string name="port4_push4_scripts">网关电脑上的脚本</string>
+    <string name="port4_push4_scripts_detail">脚本通过只有那台电脑能访问的本地地址发出询问，例如在修改数据库之前。显示在这里、收件箱和通知中。</string>
+    <string name="port4_push4_cli">终端 Hermes 会话</string>
+    <string name="port4_push4_cli_detail">终端中运行的 hermes 命令会询问本机，而不是在提示符处等待，你可以离开电脑。</string>
+    <string name="port4_push4_outside_missing">网关还没有 luna-approvals 插件：从 Luna 的服务器补丁（port4-push4）安装后才能收到。</string>
+    <string name="port4_push4_outside_scripts_off">网关管理员尚未开启脚本批准（LUNA_APPROVALS_SCRIPTS=1）：脚本还不能询问。</string>
+    <string name="port4_push4_outside_cli_off">网关管理员尚未开启终端批准（LUNA_APPROVALS_CLI=1 及 luna-phone 批准通道）：终端会话仍在提示符处询问。</string>
+    <string name="port4_push4_outside_ready">网关已接受：它们会发到本机。</string>
+    <string name="port4_push4_section_offline">网关无法访问时回答</string>
+    <string name="port4_push4_offline">从推送中回答批准</string>
+    <string name="port4_push4_offline_detail">即使不在你的网络中，批准推送也会显示“允许”和“拒绝”：回答经推送服务器返回，对网关端到端加密并由本机签名，需先解锁。需要“随处通知”和网关上的 herald-push 0.9。</string>
+    <string name="port4_push4_offline_needs_push">“随处通知”已关闭：批准推送及其回答都经由它传递，开启前什么都收不到。</string>
+    <string name="port4_push4_log_title">推送记录</string>
+    <string name="port4_push4_log_subtitle">本机保留 %1$d 条</string>
+    <string name="port4_push4_log_clear">清空推送记录</string>
+    <string name="port4_push4_log_empty">还没有推送</string>
+    <string name="port4_push4_log_empty_detail">本机接收的推送会在此保留 30 天，可完整阅读。</string>
+    <string name="port4_push4_log_untitled">推送</string>
+    <string name="port4_push4_log_read">完整阅读</string>
+    <string name="port4_push4_log_no_text">此推送没有文字。</string>
+    <string name="port4_push4_log_open_chat">打开对话</string>
+    <string name="port4_push4_log_other_gateway">该推送来自另一个网关：切换过去才能打开其对话。</string>
+    <string name="port4_push4_proposal_approve">批准 #%1$d</string>
+    <string name="port4_push4_proposal_deny">拒绝 #%1$d</string>
+    <string name="port4_push4_proposal_sent">已发送到对话。</string>
+    <string name="port4_push4_proposal_not_sent">未发送：Luna 未连接到网关。</string>
+    <string name="port4_push4_outside_from_cli">一个终端会话在询问</string>
+    <string name="port4_push4_outside_from_script">网关上的一个脚本在询问</string>
+    <string name="port4_push4_outside_allow">允许一次</string>
+    <string name="port4_push4_outside_deny">拒绝</string>
+    <string name="port4_push4_outside_too_late">该请求已不再等待（已回答，或超时被拒绝）。</string>
+</resources>

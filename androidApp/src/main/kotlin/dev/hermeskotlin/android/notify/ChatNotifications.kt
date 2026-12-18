@@ -904,6 +904,8 @@ class ChatNotifications(
      * conversations and can be prioritised or bubbled like a person's.
      */
     fun postBotMessage(bot: Bot, picture: ByteArray?, storedSessionId: String, text: String, viaPush: Boolean = false) {
+        // push4: a profile kept off this phone doesn't notify (Push4Android.kt).
+        if (push4?.blocks(bot.name) == true) return
         val preview = text.replyTextOrNull()?.toPlainText()?.take(MAX_PREVIEW)
             // As in postReply: a reply that is only a picture is still a reply.
             ?.ifBlank { if (MARKDOWN_IMAGE.containsMatchIn(text)) finished else "" }
@@ -957,6 +959,8 @@ class ChatNotifications(
                 ).addRemoteInput(input).setAllowGeneratedReplies(true).setAuthenticationRequired(true)
                     .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_REPLY).build(),
             )
+            // push4: Approve and Deny for a [proposal:N] marker in the message (Push4Android.kt).
+            .also { push4?.botMessage(it, bot.name, storedSessionId, text, BOT_ID) }
             .build()
         post(bot.name, BOT_ID, notification)
     }
@@ -1164,6 +1168,9 @@ class ChatNotifications(
 
     /** The round-3 notification rules ([Notify3Gate]); null posts every notification as it is. */
     internal var gate: Notify3Gate? = null
+
+    /** push4's profile list and proposal buttons (Push4Android.kt); null changes nothing. */
+    internal var push4: dev.hermeskotlin.android.push4.Push4NoticeHook? = null
 
     /** Adds Stop and Steer to the notification of a running turn, [chat]'s or the open chat's (null) ([Notify3TurnActions]). */
     internal var turnActions: ((NotificationCompat.Builder, String?) -> Unit)? = null

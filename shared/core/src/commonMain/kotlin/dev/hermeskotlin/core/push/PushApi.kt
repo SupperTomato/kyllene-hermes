@@ -440,6 +440,18 @@ class PushApi(private val connection: GatewayConnection) {
         return output("phone sync $body")?.let(::phoneReply)?.ok
     }
 
+    /**
+     * push4 ([156], herald-push 0.9): the profiles [deviceId] hears from, or every one when [profiles] is null. Null
+     * when the plugin is missing or older (it then doesn't know the command); the app's own filter still applies.
+     */
+    suspend fun profiles(deviceId: String, profiles: List<String>?): Boolean? {
+        val body = kotlinx.serialization.json.buildJsonObject {
+            put("device_id", kotlinx.serialization.json.JsonPrimitive(deviceId))
+            put("profiles", profiles?.let { list -> kotlinx.serialization.json.JsonArray(list.map { kotlinx.serialization.json.JsonPrimitive(it) }) } ?: kotlinx.serialization.json.JsonNull)
+        }
+        return command("profiles $body")?.ok
+    }
+
     /** What `/herald-push cron <arg>` printed (the Inbox's calls), or null when the plugin isn't loaded. */
     suspend fun cron(arg: String): String? = output("cron $arg")
 

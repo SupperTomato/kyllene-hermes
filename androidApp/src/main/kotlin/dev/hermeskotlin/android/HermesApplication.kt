@@ -83,7 +83,7 @@ class HermesApplication : Application() {
         super.onCreate()
         val koin = startKoin {
             androidContext(this@HermesApplication)
-            modules(sharedModules + notifyModule + notify3Module + dev.hermeskotlin.android.approvals3.approvals3AndroidModule + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule + dev.hermeskotlin.android.entry3.entry3AndroidModule)
+            modules(sharedModules + notifyModule + notify3Module + dev.hermeskotlin.android.approvals3.approvals3AndroidModule + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule + dev.hermeskotlin.android.entry3.entry3AndroidModule + dev.hermeskotlin.android.push4.push4AndroidModule)
         }.koin
         // Crashes kept on the phone for the next launch to show (AndroidCrashCatcher.kt); first, to catch the rest.
         installAndroidCrashCatcher(this, koin, BuildConfig.VERSION_NAME)
@@ -102,6 +102,8 @@ class HermesApplication : Application() {
         koin.get<WatchNotifier>().start()
         // Round 3: categories, quiet hours, bubbles, Stop/Steer, Kanban and hook alerts (Notify3Module.kt).
         startNotifications3(koin)
+        // push4: the connector's push, the profile list, the push log, proposal buttons (push4/Push4Android.kt).
+        dev.hermeskotlin.android.push4.startPush4(koin)
         // Round 3 approvals and calls: emergency stop, reminders, call extras (approvals3/Approvals3Android.kt).
         dev.hermeskotlin.android.approvals3.startApprovals3(koin)
         koin.get<PushSetup>().start()

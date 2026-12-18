@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- push4 (round 4): push and approval notifications. Generated from one table. -->
+<resources>
+    <string name="push4_connector_title">Hermes</string>
+    <string name="push4_connector_asks">Hermesnek szüksége van rád</string>
+    <string name="push4_connector_open">Nyisd meg a Lunát a megtekintéshez.</string>
+    <string name="push4_connector_content_free">Új tevékenység. Nyisd meg a Lunát a megtekintéshez.</string>
+    <string name="push4_channel_news">Hermes a csatlakozón keresztül</string>
+    <string name="push4_channel_asks">Hermes rád vár</string>
+    <string name="push4_proposal_approve">#%1$d jóváhagyása</string>
+    <string name="push4_proposal_deny">Elutasítás</string>
+    <string name="push4_proposal_failed">A válasz nem ment el: a Luna nem éri el az átjárót. Nyisd meg a Lunát a válaszhoz.</string>
+    <string name="push4_approval_title">%1$s a jóváhagyásodra vár</string>
+    <string name="push4_answer_once">Egyszer engedélyez</string>
+    <string name="push4_answer_session">Engedélyez ebben a csevegésben</string>
+    <string name="push4_answer_deny">Elutasítás</string>
+    <string name="push4_answer_failed">A válasz nem ment el a push-csatornán. Nyisd meg a Lunát a válaszhoz.</string>
+    <string name="push4_action_failed_title">Nem ment el</string>
+    <string name="push4_outside_allow">Egyszer engedélyez</string>
+    <string name="push4_outside_failed">A válasz nem ment el: a Luna nem éri el az átjárót. Lejáratkor elutasítás lesz.</string>
+</resources>

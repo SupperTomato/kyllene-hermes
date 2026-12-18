@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- push4 (round 4): push and approvals. Generated from one table; keep every language in step. -->
+<resources>
+    <string name="port4_push4_all_bots">Tous les bots</string>
+    <string name="port4_push4_bot_unread">%1$s, %2$d non lus</string>
+    <string name="port4_push4_bot_inbox_failed">Impossible de lire les rapports de %1$s : %2$s</string>
+    <string name="port4_push4_title">Push et approbations</string>
+    <string name="port4_push4_entry_detail">Le push de Hermes, les bots autorisés à notifier, le journal des push, les approbations des scripts et du terminal</string>
+    <string name="port4_push4_entry_paired">Associé au connecteur Hermes</string>
+    <string name="port4_push4_section_connector">Push via le connecteur Hermes</string>
+    <string name="port4_push4_connector_note">Votre Hermes a le connecteur mobile officiel. Luna peut recevoir ses push (réponses, approbations, questions, résultats de routines) via un petit relais que vous lancez sur l’ordinateur de la passerelle ; il les remet au canal push de ce téléphone et ne garde rien. Les aperçus restent chiffrés de bout en bout avec une clé que seuls votre passerelle et ce téléphone possèdent ; sinon, le push dit seulement « Nouvelle activité ». Dissociez ici pour arrêter.</string>
+    <string name="port4_push4_connector_missing">Cette passerelle n’a pas le plugin hermes-mobile-app-connector : Luna ne peut pas s’associer à son push.</string>
+    <string name="port4_push4_loading">Lecture des profils de la passerelle…</string>
+    <string name="port4_push4_profile_paired">%1$s envoie ses push à Luna</string>
+    <string name="port4_push4_profile_other">%1$s envoie ses push à une autre app</string>
+    <string name="port4_push4_profile_operator">%1$s est associé dans les réglages de la passerelle : seul son opérateur peut le changer</string>
+    <string name="port4_push4_profile_error">Impossible de lire l’association de %1$s</string>
+    <string name="port4_push4_profile_unpaired">%1$s n’est pas associé</string>
+    <string name="port4_push4_replace_warning">%1$s envoient déjà leurs push à une autre app (l’app Hermes officielle, par exemple). Associer Luna la remplace : l’autre app ne les reçoit plus.</string>
+    <string name="port4_push4_replace">Remplacer ces associations</string>
+    <string name="port4_push4_replace_detail">Désactivé : Associer les laisse tels quels et associe les autres.</string>
+    <string name="port4_push4_relay_url">Adresse du relais</string>
+    <string name="port4_push4_relay_url_hint">Telle que la passerelle l’atteint : http:// seulement sur son ordinateur, sinon https://</string>
+    <string name="port4_push4_relay_running">Le relais doit tourner sur l’ordinateur de la passerelle, sinon rien n’arrive. Lancez-le avec cette commande (il n’accepte que les push de ce téléphone) :</string>
+    <string name="port4_push4_copy_command">Copier la commande</string>
+    <string name="port4_push4_show_command">Afficher la commande du relais</string>
+    <string name="port4_push4_no_target">Ce téléphone n’a pas encore de canal push : choisissez d’abord une app UnifiedPush ou un serveur ntfy sous Notifications partout.</string>
+    <string name="port4_push4_pair">Associer Luna</string>
+    <string name="port4_push4_pair_again">Associer à nouveau</string>
+    <string name="port4_push4_unpair">Dissocier</string>
+    <string name="port4_push4_outcome_done">Associé. Les push arrivent dès que le relais tourne.</string>
+    <string name="port4_push4_outcome_skipped">Laissés tels quels (une autre app reçoit leurs push) : %1$s</string>
+    <string name="port4_push4_outcome_failed">Non associé : %1$s</string>
+    <string name="port4_push4_section_profiles">Bots autorisés à notifier</string>
+    <string name="port4_push4_profiles_note">Un bot désactivé ici ne peut ni notifier ce téléphone, ni lui envoyer de push, ni l’appeler. Ses chats et approbations restent dans l’app. Avec herald-push 0.9, la passerelle l’écarte aussi.</string>
+    <string name="port4_push4_section_log">Journal des push</string>
+    <string name="port4_push4_log">Garder chaque push</string>
+    <string name="port4_push4_log_detail">Chaque push est gardé sur ce téléphone pour être lu en entier depuis la boîte de réception : les 200 plus récents, pendant 30 jours. Jamais dans une sauvegarde ; Vider dans le journal l’efface.</string>
+    <string name="port4_push4_proposals">Approuver et Refuser sur les propositions</string>
+    <string name="port4_push4_proposals_detail">Un message portant [proposal:N] reçoit des boutons qui envoient /proposal yes N ou /proposal no N dans son chat, après déverrouillage.</string>
+    <string name="port4_push4_section_outside">Approbations hors des chats</string>
+    <string name="port4_push4_outside_note">Avec le plugin luna-approvals sur la passerelle, les scripts de son ordinateur et les sessions Hermes en terminal peuvent demander à ce téléphone avant d’agir. Chaque demande attend au moins 30 secondes et est refusée sans réponse. Répondre exige un téléphone déverrouillé. Les deux restent désactivés tant que vous et l’opérateur de la passerelle ne les activez pas.</string>
+    <string name="port4_push4_scripts">Scripts sur l’ordinateur de la passerelle</string>
+    <string name="port4_push4_scripts_detail">Un script demande via une adresse locale que seul cet ordinateur atteint, par exemple avant de modifier une base de données. Apparaît ici, dans la boîte de réception et en notification.</string>
+    <string name="port4_push4_cli">Sessions Hermes en terminal</string>
+    <string name="port4_push4_cli_detail">Une commande hermes dans un terminal demande à ce téléphone au lieu d’attendre à son invite : vous pouvez quitter l’ordinateur.</string>
+    <string name="port4_push4_outside_missing">La passerelle n’a pas encore le plugin luna-approvals : installez-le depuis les correctifs serveur de Luna (port4-push4) pour les recevoir.</string>
+    <string name="port4_push4_outside_scripts_off">L’opérateur de la passerelle n’a pas activé les approbations de scripts (LUNA_APPROVALS_SCRIPTS=1) : les scripts ne peuvent pas encore demander.</string>
+    <string name="port4_push4_outside_cli_off">L’opérateur de la passerelle n’a pas activé les approbations du terminal (LUNA_APPROVALS_CLI=1 et le transport d’approbation luna-phone) : les sessions en terminal demandent encore à leur invite.</string>
+    <string name="port4_push4_outside_ready">La passerelle les accepte : elles arrivent sur ce téléphone.</string>
+    <string name="port4_push4_section_offline">Répondre quand la passerelle est injoignable</string>
+    <string name="port4_push4_offline">Répondre aux approbations depuis leur push</string>
+    <string name="port4_push4_offline_detail">Un push d’approbation reçoit Autoriser et Refuser même hors de votre réseau : la réponse repart par le serveur push, chiffrée de bout en bout pour la passerelle et signée par ce téléphone, après déverrouillage. Nécessite Notifications partout et herald-push 0.9 sur la passerelle.</string>
+    <string name="port4_push4_offline_needs_push">Notifications partout est désactivé : les push d’approbation et leurs réponses passent par là, rien n’arrive avant de l’activer.</string>
+    <string name="port4_push4_log_title">Journal des push</string>
+    <string name="port4_push4_log_subtitle">%1$d gardés sur ce téléphone</string>
+    <string name="port4_push4_log_clear">Vider le journal</string>
+    <string name="port4_push4_log_empty">Aucun push pour l’instant</string>
+    <string name="port4_push4_log_empty_detail">Les push acceptés par ce téléphone sont gardés ici 30 jours pour être lus en entier.</string>
+    <string name="port4_push4_log_untitled">Push</string>
+    <string name="port4_push4_log_read">Lire en entier</string>
+    <string name="port4_push4_log_no_text">Ce push ne contenait pas de texte.</string>
+    <string name="port4_push4_log_open_chat">Ouvrir le chat</string>
+    <string name="port4_push4_log_other_gateway">Ce push vient d’une autre passerelle : passez-y pour ouvrir son chat.</string>
+    <string name="port4_push4_proposal_approve">Approuver n° %1$d</string>
+    <string name="port4_push4_proposal_deny">Refuser n° %1$d</string>
+    <string name="port4_push4_proposal_sent">Envoyé au chat.</string>
+    <string name="port4_push4_proposal_not_sent">Non envoyé : Luna n’est pas connectée à la passerelle.</string>
+    <string name="port4_push4_outside_from_cli">Une session en terminal demande</string>
+    <string name="port4_push4_outside_from_script">Un script de la passerelle demande</string>
+    <string name="port4_push4_outside_allow">Autoriser une fois</string>
+    <string name="port4_push4_outside_deny">Refuser</string>
+    <string name="port4_push4_outside_too_late">Cette demande n’attendait plus (répondue, ou expirée et refusée).</string>
+</resources>

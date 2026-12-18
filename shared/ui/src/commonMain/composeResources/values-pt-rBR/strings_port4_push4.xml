@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- push4 (round 4): push and approvals. Generated from one table; keep every language in step. -->
+<resources>
+    <string name="port4_push4_all_bots">Todos os bots</string>
+    <string name="port4_push4_bot_unread">%1$s, %2$d não lidos</string>
+    <string name="port4_push4_bot_inbox_failed">Não foi possível ler os relatórios de %1$s: %2$s</string>
+    <string name="port4_push4_title">Push e aprovações</string>
+    <string name="port4_push4_entry_detail">O push do próprio Hermes, quais bots podem notificar, o registro de push, aprovações de scripts e do terminal</string>
+    <string name="port4_push4_entry_paired">Pareado com o conector do Hermes</string>
+    <string name="port4_push4_section_connector">Push pelo conector do Hermes</string>
+    <string name="port4_push4_connector_note">Seu Hermes tem o conector móvel oficial. O Luna pode receber os pushes dele (respostas, aprovações, perguntas, resultados de rotinas) por um pequeno relay que você roda no computador do gateway; ele os entrega ao canal push deste telefone e não guarda nada. As prévias continuam criptografadas de ponta a ponta com uma chave que só seu gateway e este telefone têm; quando não dá, o push diz apenas “Nova atividade”. Desfaça o pareamento aqui para parar.</string>
+    <string name="port4_push4_connector_missing">Este gateway não tem o plugin hermes-mobile-app-connector, então o Luna não pode parear com o push dele.</string>
+    <string name="port4_push4_loading">Lendo os perfis do gateway…</string>
+    <string name="port4_push4_profile_paired">%1$s envia pushes ao Luna</string>
+    <string name="port4_push4_profile_other">%1$s envia pushes a outro app agora</string>
+    <string name="port4_push4_profile_operator">%1$s está pareado nas configurações do próprio gateway: só o operador pode mudar isso</string>
+    <string name="port4_push4_profile_error">Não foi possível ler o pareamento de %1$s</string>
+    <string name="port4_push4_profile_unpaired">%1$s não está pareado</string>
+    <string name="port4_push4_replace_warning">%1$s já enviam pushes para outro app (o app oficial do Hermes, por exemplo). Parear o Luna substitui isso: o outro app deixa de recebê-los.</string>
+    <string name="port4_push4_replace">Substituir esses pareamentos</string>
+    <string name="port4_push4_replace_detail">Desligado: Parear os deixa como estão e pareia os outros.</string>
+    <string name="port4_push4_relay_url">Endereço do relay</string>
+    <string name="port4_push4_relay_url_hint">Como o gateway o alcança: http:// só no próprio computador, senão https://</string>
+    <string name="port4_push4_relay_running">O relay precisa estar rodando no computador do gateway, senão nada chega. Inicie com este comando (ele só aceita os pushes deste telefone):</string>
+    <string name="port4_push4_copy_command">Copiar o comando</string>
+    <string name="port4_push4_show_command">Mostrar o comando do relay</string>
+    <string name="port4_push4_no_target">Este telefone ainda não tem canal push: escolha primeiro um app UnifiedPush ou um servidor ntfy em Notificações em qualquer lugar.</string>
+    <string name="port4_push4_pair">Parear o Luna</string>
+    <string name="port4_push4_pair_again">Parear de novo</string>
+    <string name="port4_push4_unpair">Desfazer pareamento</string>
+    <string name="port4_push4_outcome_done">Pareado. Os pushes chegam assim que o relay estiver rodando.</string>
+    <string name="port4_push4_outcome_skipped">Deixados como estavam (outro app recebe os pushes deles): %1$s</string>
+    <string name="port4_push4_outcome_failed">Não pareado: %1$s</string>
+    <string name="port4_push4_section_profiles">Quais bots podem notificar</string>
+    <string name="port4_push4_profiles_note">Um bot desligado aqui não pode notificar este telefone, enviar pushes nem ligar para ele. Os chats e aprovações dele continuam no app. Com o herald-push 0.9 o gateway também o deixa de fora.</string>
+    <string name="port4_push4_section_log">Registro de push</string>
+    <string name="port4_push4_log">Guardar cada push</string>
+    <string name="port4_push4_log_detail">Cada push fica neste telefone para ler por inteiro na Caixa de entrada: os 200 mais recentes, por 30 dias. Nunca em backup; Limpar no registro o esvazia.</string>
+    <string name="port4_push4_proposals">Aprovar e Recusar em propostas</string>
+    <string name="port4_push4_proposals_detail">Uma mensagem com a marca [proposal:N] ganha botões que enviam /proposal yes N ou /proposal no N ao chat dela, após desbloquear.</string>
+    <string name="port4_push4_section_outside">Aprovações de fora dos chats</string>
+    <string name="port4_push4_outside_note">Com o plugin luna-approvals no gateway, scripts no computador dele e sessões do Hermes no terminal podem perguntar a este telefone antes de agir. Cada pedido espera ao menos 30 segundos e é negado se ninguém responder. Responder exige o telefone desbloqueado. Ambos ficam desligados até você e o operador do gateway ligarem.</string>
+    <string name="port4_push4_scripts">Scripts no computador do gateway</string>
+    <string name="port4_push4_scripts_detail">Um script pergunta por um endereço local que só aquele computador alcança, por exemplo antes de mudar um banco de dados. Aparece aqui, na Caixa de entrada e como notificação.</string>
+    <string name="port4_push4_cli">Sessões do Hermes no terminal</string>
+    <string name="port4_push4_cli_detail">Um comando hermes rodando no terminal pergunta a este telefone em vez de esperar no prompt, para você poder sair do computador.</string>
+    <string name="port4_push4_outside_missing">O gateway ainda não tem o plugin luna-approvals: instale-o pelos patches de servidor do Luna (port4-push4) para recebê-las.</string>
+    <string name="port4_push4_outside_scripts_off">O operador do gateway não ligou as aprovações de scripts (LUNA_APPROVALS_SCRIPTS=1): os scripts ainda não podem perguntar.</string>
+    <string name="port4_push4_outside_cli_off">O operador do gateway não ligou as aprovações do terminal (LUNA_APPROVALS_CLI=1 e o transporte de aprovação luna-phone): as sessões do terminal continuam perguntando no prompt.</string>
+    <string name="port4_push4_outside_ready">O gateway as aceita: elas chegam a este telefone.</string>
+    <string name="port4_push4_section_offline">Responder quando o gateway não está acessível</string>
+    <string name="port4_push4_offline">Responder aprovações pelo push</string>
+    <string name="port4_push4_offline_detail">Um push de aprovação ganha Permitir e Recusar mesmo fora da sua rede: a resposta volta pelo servidor push, criptografada de ponta a ponta para o gateway e assinada por este telefone, após desbloquear. Requer Notificações em qualquer lugar e o herald-push 0.9 no gateway.</string>
+    <string name="port4_push4_offline_needs_push">Notificações em qualquer lugar está desligado: os pushes de aprovação e as respostas passam por ali, então nada chega até ligar.</string>
+    <string name="port4_push4_log_title">Registro de push</string>
+    <string name="port4_push4_log_subtitle">%1$d guardados neste telefone</string>
+    <string name="port4_push4_log_clear">Limpar o registro</string>
+    <string name="port4_push4_log_empty">Nenhum push ainda</string>
+    <string name="port4_push4_log_empty_detail">Os pushes que este telefone aceita ficam aqui por 30 dias para ler por inteiro.</string>
+    <string name="port4_push4_log_untitled">Push</string>
+    <string name="port4_push4_log_read">Ler por inteiro</string>
+    <string name="port4_push4_log_no_text">Este push não tinha texto.</string>
+    <string name="port4_push4_log_open_chat">Abrir chat</string>
+    <string name="port4_push4_log_other_gateway">Esse push veio de outro gateway: mude para ele para abrir o chat.</string>
+    <string name="port4_push4_proposal_approve">Aprovar nº %1$d</string>
+    <string name="port4_push4_proposal_deny">Recusar nº %1$d</string>
+    <string name="port4_push4_proposal_sent">Enviado ao chat.</string>
+    <string name="port4_push4_proposal_not_sent">Não enviado: o Luna não está conectado ao gateway.</string>
+    <string name="port4_push4_outside_from_cli">Uma sessão do terminal pergunta</string>
+    <string name="port4_push4_outside_from_script">Um script no gateway pergunta</string>
+    <string name="port4_push4_outside_allow">Permitir uma vez</string>
+    <string name="port4_push4_outside_deny">Recusar</string>
+    <string name="port4_push4_outside_too_late">Esse pedido não estava mais esperando (respondido, ou expirou e foi negado).</string>
+</resources>
