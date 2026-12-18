@@ -168,6 +168,11 @@ data class WatchAsk(
     /** A bot's permanent conversation, resolved by the phone rather than a possibly stale stored id. */
     val botProfile: String? = null,
     val scope: WatchScope? = null,
+    /**
+     * Whether earphones were connected to the watch when it asked (talkwatch4), for the phone to pick which device
+     * reads the reply with Read replies where your earphones are on. Null from an older watch: the watch keeps it.
+     */
+    val earphones: Boolean? = null,
 )
 
 /** What a [WearPaths.recordingPath] channel carries: the ask's length (4 bytes, big-endian), the ask, then the audio. */
@@ -262,6 +267,11 @@ data class ReplyUpdate(
     /** How full the model's context window is, 0–100, once the gateway has said. */
     val contextPercent: Int? = null,
     val scope: WatchScope? = null,
+    /**
+     * The reply's voice came to the watch because only the watch had earphones (talkwatch4): it plays only while the
+     * watch still has them, never on its speaker. Left out when false, so either side may be older.
+     */
+    val earphonesOnly: Boolean = false,
 )
 
 /** One of the recent chats, for picking which one the watch talks in. [activityAt] is in epoch seconds. */

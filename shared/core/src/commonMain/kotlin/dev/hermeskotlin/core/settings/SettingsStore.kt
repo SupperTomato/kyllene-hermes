@@ -767,6 +767,14 @@ data class AppSettings(
     /** Ways in, round 4: Luna's own tailnet node, off until turned on (transport/TransportSettings.kt). This device's only. */
     @DeviceLocal
     val transports4: dev.hermeskotlin.core.transport.Transports4Settings = dev.hermeskotlin.core.transport.Transports4Settings(),
+    // --- Talk on the watch, round 4 (core/wear/WatchReplyRoute.kt, ui voice/TalkWatch4Replies.kt) ---
+    /**
+     * With a watch paired, a reply is read on whichever of the phone or the watch alone has earphones connected: a
+     * watch request's on the phone, a phone Talk request's on the watch; with both or neither, where it was asked. Off
+     * by default until it has run on the watch: replies stay where they're read today.
+     */
+    @PhoneOnly
+    val readRepliesByEarphones: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

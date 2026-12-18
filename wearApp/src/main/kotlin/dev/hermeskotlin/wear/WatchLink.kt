@@ -41,6 +41,9 @@ import dev.hermeskotlin.wearlink.WearCapabilities
 import dev.hermeskotlin.wearlink.WearJson
 import dev.hermeskotlin.wearlink.WearPaths
 import dev.hermeskotlin.wearlink.DefaultCallTarget
+import dev.hermeskotlin.wearlink.PhoneReplyStart
+import dev.hermeskotlin.wearlink.PhoneReplyStop
+import dev.hermeskotlin.wearlink.TalkWatch4Paths
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
@@ -338,22 +341,37 @@ class WatchLink(
         _profileReset.value++
     }
 
+    /** The phone node the watch last told what it can play through (talkwatch4). */
+    private var reportedOutputTo: String? = null
+
     /** The ask whose voice was stopped here: its clips still arriving are dropped. */
     @Volatile private var silenced: String? = null
 
     /** Earbuds gone mid-reply silence it, here and on the phone making its clips; never on the watch's speaker. */
     private val earphones = WatchEarphonesGuard(context, speech.speaking, scope) { quiet() }
 
+    /** The watch's own microphone is in use (its recording, a wake listen): no phone reply is taken meanwhile. */
+    @Volatile var micInUse = false
+
+    /** Replies the phone hands the watch to read (talkwatch4, WatchReplyHandoff.kt). */
+    private val handoff = WatchReplyHandoff(
+        context, speech, scope, send = { path, data -> send(path, data) },
+        state = { WatchFree(_turn.value?.running == true, speech.speaking.value, micInUse, _call.value?.active == true) },
+        gateway = { store.phoneScope?.gateway }, readAloud = store.speak,
+    )
+
     /**
      * Sends what was said or typed; with [audio] (a recording's file), the phone has the gateway transcribe it first.
      * The file is streamed to the phone and deleted once sent, or once the ask goes no further.
      */
     fun ask(text: String?, audio: File? = null, audioType: String? = null) {
+        handoff.stop()
         speech.stop()
         dismissCall()
         val id = UUID.randomUUID().toString()
         val chat = store.chat.value
-        val ask = WatchAsk(id, text.orEmpty().trim(), chat.id, speak = store.speak.value && speech.canPlay(), audioType = audioType, botProfile = chat.botProfile, scope = chat.scope)
+        val ask = WatchAsk(id, text.orEmpty().trim(), chat.id, speak = store.speak.value && speech.canPlay(), audioType = audioType, botProfile = chat.botProfile, scope = chat.scope,
+            earphones = watchEarphonesConnected(context))
         _turn.value = WatchTurn(id, text?.trim(), ReplyUpdate(id, if (audio != null) ReplyPhase.Transcribing else ReplyPhase.Sending, chatId = chat.id, title = chat.title))
         if (chat.botProfile != null && !botChats) {
             audio?.delete()
@@ -396,6 +414,8 @@ class WatchLink(
      * may still be making them, so it stops (and lets its connection go).
      */
     fun quiet() {
+        // A phone reply read here stops too, and the phone is told.
+        handoff.stop()
         speech.stop()
         val now = _turn.value ?: return
         silenced = now.askId
@@ -814,6 +834,9 @@ class WatchLink(
                     }
                 }
                 WearPaths.RING_END -> WearJson.decode<RingEnd>(data)?.let { rings.stop(it.requestId) }
+                // A reply the phone would read, offered to the watch, or stopped (talkwatch4).
+                TalkWatch4Paths.PHONE_REPLY -> WearJson.decode<PhoneReplyStart>(data)?.let(handoff::onStart)
+                TalkWatch4Paths.PHONE_REPLY_STOP -> WearJson.decode<PhoneReplyStop>(data)?.let(handoff::onStop)
                 // Round 3's own messages (the phone mic remote's answers), for their screens.
                 dev.hermeskotlin.wearlink.Wear3PttPaths.STATE -> wear3Messages.tryEmit(path to data)
                 WearPaths.STATUS -> WearJson.decode<PhoneStatus>(data)?.let { status ->
@@ -837,6 +860,11 @@ class WatchLink(
                         else -> PhoneState.Reconnecting
                     }
                     pending?.second?.complete(valid)
+                    // What the watch can play a reply through, told to this phone once (then as it changes).
+                    if (valid && reportedOutputTo != phoneNode) {
+                        reportedOutputTo = phoneNode
+                        handoff.report(force = true)
+                    }
                     if (valid && _chats.value == null) refreshChats()
                     if (valid && profileSync && store.chat.value.scope != null && status.scope != store.chat.value.scope) {
                         // The reset replaced the conversation whose voice capability was checked.
@@ -852,7 +880,14 @@ class WatchLink(
     fun onSpeech(path: String, bytes: ByteArray, sourceNode: String? = null) {
         if (sourceNode != null && sourceNode != phoneNode) return
         val clip = WearPaths.parseSpeech(path) ?: return
+        // A reply the phone handed over (talkwatch4): its own id, never an ask's.
+        if (TalkWatch4Paths.isPhoneReply(clip.askId)) {
+            scope.launch(main) { if (sourceNode == null || sourceNode == phoneNode) handoff.onClip(clip, bytes) }
+            return
+        }
         val now = _turn.value ?: return
+        // Its voice came here for the watch's earphones, which have gone since: not on the speaker.
+        if (now.update.earphonesOnly && !watchEarphonesConnected(context)) return
         if (clip.askId != now.askId || clip.askId == silenced || !store.speak.value) return
         scope.launch(main) {
             if ((sourceNode == null || sourceNode == phoneNode) && _turn.value?.askId == clip.askId && clip.askId != silenced) speech.clip(clip.askId, clip.index, clip.count, clip.mimeType, bytes)
@@ -879,7 +914,8 @@ class WatchLink(
                 store.lastReply = update.text
                 TileService.getUpdater(context).requestUpdate(AskTileService::class.java)
             }
-            if (update.speech == ReplySpeech.Unavailable && update.askId != silenced && store.speak.value && update.text.isNotBlank()) {
+            if (update.speech == ReplySpeech.Unavailable && update.askId != silenced && store.speak.value && update.text.isNotBlank() &&
+                (!update.earphonesOnly || watchEarphonesConnected(context))) {
                 if (_turn.value?.askId == update.askId) speech.say(update.askId, spokenText(update.text))
             }
             // The gateway's voice is still being made: it's waited for as part of the reply (WatchOngoing).

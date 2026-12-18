@@ -774,6 +774,7 @@ private fun VoiceChatPage(d: LunaSettingsDeps) {
         LunaGroup(stringResource(Res.string.luna_settings_group_voice_chat)) {
             VoiceAudioSettings(settings, onUpdate)
             TalkPhoneSettingsRows(settings, onUpdate)
+            TalkWatch4SettingsRows(settings, onUpdate)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_listening)) {
             // From Short to Very patient, as a menu (Listening2Settings.kt).

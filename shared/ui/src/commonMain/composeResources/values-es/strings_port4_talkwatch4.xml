@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talkwatch4_by_earphones">Leer las respuestas donde estén tus auriculares</string>
+    <string name="port4_talkwatch4_by_earphones_detail">Con el reloj vinculado, el teléfono o el reloj que sea el único con auriculares lee la respuesta: la de una petición del reloj en el teléfono, una respuesta de Talk del teléfono en el reloj. Con ambos o ninguno, se lee donde preguntaste. Nunca por un altavoz, y solo una vez.</string>
+</resources>

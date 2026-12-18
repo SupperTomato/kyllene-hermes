@@ -103,6 +103,8 @@ class MainActivity : ComponentActivity() {
         }
         // Shake to talk and raise to talk, each off until turned on in Settings (WatchMotionTalk.kt).
         lifecycle.addObserver(WatchMotionTalk(this, WatchMotionPrefs.of(this), ::talk))
+        // The watch's own microphone in use: no reply from the phone is taken meanwhile (talkwatch4).
+        lifecycleScope.launch { listening.collect { app.link.micInUse = it.recording || it.waiting } }
         // How the phone stands, for the dot at the top edge: asked again now and then while the app is in sight.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talkwatch4_by_earphones">Read replies where your earphones are</string>
+    <string name="port4_talkwatch4_by_earphones_detail">With your watch paired, the phone or the watch that alone has earphones connected reads the reply: a watch request’s on the phone, a phone Talk reply on the watch. With both or neither, it’s read where you asked. Never on a speaker, and only once.</string>
+</resources>

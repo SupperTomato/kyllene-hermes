@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talkwatch4_by_earphones">在连着耳机的设备上朗读回复</string>
+    <string name="port4_talkwatch4_by_earphones_detail">已配对手表时，由唯一连着耳机的设备朗读回复：手表上的请求在手机上读，手机 Talk 的回复在手表上读。两台都连着或都没连时，在你提问的设备上读。绝不用扬声器，只读一次。</string>
+</resources>

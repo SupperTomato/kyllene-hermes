@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talkwatch4_by_earphones">Antworten dort vorlesen, wo deine Kopfhörer sind</string>
+    <string name="port4_talkwatch4_by_earphones_detail">Mit gekoppelter Uhr liest das Gerät, an dem allein Kopfhörer hängen, die Antwort vor: die einer Uhr-Anfrage am Telefon, eine Talk-Antwort des Telefons an der Uhr. Bei beiden oder keinem dort, wo du gefragt hast. Nie über Lautsprecher und nur einmal.</string>
+</resources>

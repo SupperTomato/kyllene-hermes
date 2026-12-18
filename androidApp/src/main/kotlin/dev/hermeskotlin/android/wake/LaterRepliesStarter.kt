@@ -27,4 +27,6 @@ fun startLaterRepliesAloud(koin: Koin, appScope: CoroutineScope) {
     )
     val enabled = koin.get<SettingsStore>().settings.map { it?.readLaterRepliesAloud == true }.stateIn(main, SharingStarted.Eagerly, false)
     LaterRepliesAloud(koin.get(), voice, enabled, main).start()
+    // The watch's chat too, read on the watch, and the watch as a reader of spoken replies (talkwatch4).
+    dev.hermeskotlin.android.wear.startTalkWatch4(koin, voice, enabled, main)
 }

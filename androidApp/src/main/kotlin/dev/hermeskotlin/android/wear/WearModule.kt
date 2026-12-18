@@ -44,7 +44,8 @@ val wearModule = module {
     single<dev.hermeskotlin.ui.voice.Wear3FrameSource> { dev.hermeskotlin.android.wear3.Wear3PhoneCamera(androidContext()) }
     single { PebbleRequests(get(), get(), get(), get(), get()) }
     single { PebbleRinger(androidContext(), get(), get(), get(), get()) }
-    single { WatchRelay(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), CatalogueWatchCallWords) }
+    // A watch request's reply may be read on the phone with Read replies where your earphones are on (talkwatch4).
+    single { WatchRelay(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), CatalogueWatchCallWords, phoneOutput = dev.hermeskotlin.ui.voice.PhoneReplyVoice(get())) }
     // The watch's live calls are kept with the phone's (LiveTranscripts), and take its Watch live call silence.
     single { WatchCalls(get(), get(), get(), get(), get(), ::callThumbnail, transcripts = getOrNull(), settings = get()) }
     single { WearRequests(get(), get()) }

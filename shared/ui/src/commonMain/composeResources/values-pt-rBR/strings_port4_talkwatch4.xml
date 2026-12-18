@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talkwatch4_by_earphones">Ler as respostas onde estão seus fones</string>
+    <string name="port4_talkwatch4_by_earphones_detail">Com o relógio pareado, o telefone ou o relógio que é o único com fones conectados lê a resposta: a de um pedido do relógio no telefone, uma resposta do Talk do telefone no relógio. Com os dois ou nenhum, ela é lida onde você perguntou. Nunca no alto-falante, e só uma vez.</string>
+</resources>

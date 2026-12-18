@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talkwatch4_by_earphones">Lire les réponses là où sont vos écouteurs</string>
+    <string name="port4_talkwatch4_by_earphones_detail">Avec votre montre associée, le téléphone ou la montre qui seul a des écouteurs connectés lit la réponse : celle d’une demande de la montre sur le téléphone, une réponse Talk du téléphone sur la montre. Avec les deux ou aucun, elle est lue là où vous avez demandé. Jamais sur un haut-parleur, et une seule fois.</string>
+</resources>

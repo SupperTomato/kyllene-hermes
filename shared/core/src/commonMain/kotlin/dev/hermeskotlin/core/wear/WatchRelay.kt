@@ -115,8 +115,40 @@ class WatchRelay(
     private val settings: SettingsStore,
     private val profilesApi: ProfilesApi,
     private val words: WatchCallWords = WatchCallWords.English,
+    /** The phone reading a watch ask's reply when Read replies where your earphones are picks it (WatchReplyRoute.kt). */
+    private val phoneOutput: PhoneReplyOutput? = null,
 ) {
     private val scope = CoroutineScope(appScope.coroutineContext + SupervisorJob(appScope.coroutineContext[Job]))
+
+    /** Replies the phone reads on the watch (talkwatch4, WatchReplyRoute.kt). */
+    val phoneReplies = WatchPhoneReplies(outbox)
+
+    /** A request spoken on the watch went into the watch's chat (talkwatch4): Read background results aloud follows it. */
+    @kotlin.concurrent.Volatile
+    var onSpokenAsk: ((ChatSession) -> Unit)? = null
+
+    /**
+     * Reads [text], a reply in [gateway]'s chat, on the watch in the gateway's voice, when the watch said it can play
+     * ([earphonesOnly]: through earphones). True when it went there; false to read it on the phone (nothing was sent).
+     */
+    suspend fun readOnWatch(gateway: GatewayUrl, profile: String?, text: String, earphonesOnly: Boolean = false): Boolean {
+        val node = phoneReplies.watchNode() ?: return false
+        val output = phoneReplies.watchOutput() ?: return false
+        if (!output.canPlay || earphonesOnly && !output.earphones) return false
+        val spoken = speakableText(text).takeIf(::hasWordsToSay) ?: return false
+        val chunks = speechChunks(spoken, maxChars = WatchPhoneReplies.CLIP_CHARS)
+        val lease = scope.launch { audio.ttsLease(gateway, true, profile) }
+        try {
+            return phoneReplies.play(node, gateway.value, chunks.size, earphonesOnly) { index ->
+                chunks.getOrNull(index)?.let { (audio.speak(gateway, it, profile) as? ApiResult.Success)?.value }
+            } == WatchDelivery.Started
+        } finally {
+            scope.launch {
+                lease.join()
+                audio.ttsLease(gateway, false, profile)
+            }
+        }
+    }
 
     private val _busy = MutableStateFlow(false)
 
@@ -193,6 +225,8 @@ class WatchRelay(
     fun ask(node: String, ask: WatchAsk, recording: ByteArray? = null) {
         // Busy at once, before the caller returns: that is when Android still lets the app keep itself up.
         asking = true
+        // A new request on the watch: a phone reply read there stops.
+        phoneReplies.cancelCurrent()
         scope.launch {
             turnLock.withLock {
                 // Stopped on the watch before it got here: nothing is sent. An ask being answered meanwhile is another
@@ -264,6 +298,8 @@ class WatchRelay(
      * A Stop for an ask that hasn't got here yet is kept, so that ask is never sent.
      */
     fun stop(askId: String) {
+        // The watch's Stop also stops a phone reply read there.
+        phoneReplies.cancelCurrent()
         scope.launch {
             var own: WatchOwnTurn? = null
             var ownStop: (suspend () -> Unit)? = null
@@ -728,6 +764,9 @@ class WatchRelay(
         // A chat picked on the watch loads its history first; sent before it, the reply would be found among the old.
         withTimeoutOrNull(CONNECT_MS) { session.state.first { it.historyLoaded } }
         storedId?.let(::holdChat)
+        // Spoken on the watch: what comes later in its chat is read there (Read background results aloud). Before the
+        // send, so this request's own turn counts as asked, and its reply is left to this relay.
+        if (recording != null) onSpokenAsk?.invoke(session)
         // A recorded ask with Talk reads only its own reply on goes with a one-use receipt (WatchOwnReply.kt).
         val receipt = if (WatchOwnReply.wanted(settings.settings.value, recording != null)) TalkReceipt() else null
         val own = receipt?.let { WatchOwnTurn(session, it) }
@@ -798,9 +837,36 @@ class WatchRelay(
         val replyText = if (receipt == null) reply?.text.orEmpty() else ownFinal?.body.orEmpty()
         // Only punctuation left ("?!", say) has no words to voice and makes no pieces: nothing to read, not "coming".
         val spoken = if (ask.speak && reply?.outcome != TurnOutcome.Interrupted) speakableText(replyText).takeIf(::hasWordsToSay).orEmpty() else ""
-        tell(done.copy(phase = ReplyPhase.Done, text = clipForWatch(replyText), speech = if (spoken.isEmpty()) ReplySpeech.Off else ReplySpeech.Coming))
-        if (spoken.isNotEmpty() && !speak(node, ask.id, spoken, gateway, profile)) {
+        // Read once, on one device: the watch, unless Read replies where your earphones are picks the phone.
+        val (reader, earphonesOnly) = if (spoken.isEmpty()) VoiceDevice.Watch to false
+            else watchAskReader(settings.settings.value?.readRepliesByEarphones == true, ask.earphones, phoneOutput)
+        val onPhone = reader == VoiceDevice.Phone
+        tell(done.copy(phase = ReplyPhase.Done, text = clipForWatch(replyText), speech = if (spoken.isEmpty() || onPhone) ReplySpeech.Off else ReplySpeech.Coming,
+            earphonesOnly = !onPhone && earphonesOnly))
+        if (spoken.isEmpty()) return
+        if (onPhone) return readOnPhone(spoken, gateway, profile, earphonesOnly)
+        if (!speak(node, ask.id, spoken, gateway, profile)) {
             tell(last.copy(speech = ReplySpeech.Unavailable))
+        }
+    }
+
+    /**
+     * Reads [text] on the phone, clip by clip ([earphonesOnly]: only through earphones still there). Part of the turn: a
+     * new watch ask or the watch's Stop stops it too. The watch was told the reply has no voice there, so it's heard once.
+     */
+    private suspend fun readOnPhone(text: String, gateway: GatewayUrl, profile: String?, earphonesOnly: Boolean) {
+        val phone = phoneOutput ?: return
+        val chunks = speechChunks(text, maxChars = WATCH_SPEECH_CHARS)
+        val lease = scope.launch { audio.ttsLease(gateway, true, profile) }
+        try {
+            phone.play(earphonesOnly) { index ->
+                chunks.getOrNull(index)?.let { (audio.speak(gateway, it, profile) as? ApiResult.Success)?.value }
+            }
+        } finally {
+            scope.launch {
+                lease.join()
+                audio.ttsLease(gateway, false, profile)
+            }
         }
     }
 

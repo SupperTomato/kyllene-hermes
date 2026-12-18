@@ -545,6 +545,8 @@ class AndroidSpeechPlayer(
 
     override fun headsetMicUnavailable(): Boolean = synchronized(lock) { VoiceHeadsetRouting.micUnavailable(VoiceHeadsetPorts.of(audioManager)) }
 
+    override fun earphonesConnected(): Boolean = synchronized(lock) { VoiceHeadsetPorts.of(audioManager).privateOutput }
+
     override fun watchOutput(onLost: () -> Unit): () -> Unit = synchronized(lock) {
         outputWatchers += onLost
         listenForNoise()

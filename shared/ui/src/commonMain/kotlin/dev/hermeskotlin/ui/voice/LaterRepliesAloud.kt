@@ -140,6 +140,8 @@ class LaterRepliesAloud(
     private val input: StateFlow<ChatSession?> = LaterRepliesInput.armed,
     /** A voice chat is on anywhere in the app. */
     private val voiceOn: Flow<Boolean> = VoiceChatsOn.flow,
+    /** The chat followed; the app's open one by default, the watch's for a request spoken there (talkwatch4). */
+    private val open: Flow<ChatSession?>? = null,
 ) {
     fun start() {
         // Text sent from anywhere (the assistant panel, a notification's reply, a room) disarms, as the composer's does.
@@ -147,7 +149,7 @@ class LaterRepliesAloud(
         scope.coroutineContext[Job]?.invokeOnCompletion { typed() }
         scope.launch {
             var typedBefore = LaterRepliesInput.typedCount.value
-            combine(host.session, input, enabled) { open, armed, on -> open.takeIf { on && it != null && it === armed } }
+            combine(open ?: host.session, input, enabled) { open, armed, on -> open.takeIf { on && it != null && it === armed } }
                 .distinctUntilChanged()
                 .collectLatest { chat ->
                     if (chat == null) {

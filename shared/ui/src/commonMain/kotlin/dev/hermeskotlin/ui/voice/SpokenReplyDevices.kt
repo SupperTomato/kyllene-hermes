@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.voice
 
 import dev.hermeskotlin.core.chat.ChatSession
+import dev.hermeskotlin.core.wear.WatchOutputState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,6 +37,24 @@ object SpokenReplyDevices {
     @kotlin.concurrent.Volatile
     var watchReader: (suspend (chat: ChatSession, key: String, text: String) -> Boolean)? = null
 
+    /**
+     * Read replies where your earphones are (Settings › Voice, off by default; talkwatch4): a phone Talk reply goes to
+     * the watch when only the watch has earphones (TalkWatchReply). Set from the setting where the watch link is made.
+     */
+    @kotlin.concurrent.Volatile
+    var byEarphones: Boolean = false
+
+    /** What the paired watch last said it can play through; null with none (or an older one). Set by the watch link. */
+    @kotlin.concurrent.Volatile
+    var watchOutput: (() -> WatchOutputState?)? = null
+
+    /**
+     * Reads [text] of [chat] on the watch through its earphones only (picked for them); true when it went there. Set by
+     * the watch link.
+     */
+    @kotlin.concurrent.Volatile
+    var watchEarphonesReader: (suspend (chat: ChatSession, text: String) -> Boolean)? = null
+
     /** Which device should read a reply now, before asking it. */
     fun deviceFor(): SpokenDevice = if (_latest.value == SpokenDevice.Watch && watchReader != null) SpokenDevice.Watch else SpokenDevice.Phone
 
@@ -62,5 +81,8 @@ object SpokenReplyDevices {
     internal fun reset() {
         _latest.value = SpokenDevice.Phone
         watchReader = null
+        byEarphones = false
+        watchOutput = null
+        watchEarphonesReader = null
     }
 }
