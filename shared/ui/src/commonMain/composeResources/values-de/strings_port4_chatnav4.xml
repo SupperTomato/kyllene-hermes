@@ -36,4 +36,23 @@
     <string name="port4_chatnav4_catchup_none">Nichts wartet auf dich: Kein Chat braucht dich oder hat eine ungelesene Antwort.</string>
     <string name="port4_chatnav4_catchup_swipe">Nach rechts wischen: gelesen, nach links: ungelesen lassen</string>
     <string name="port4_chatnav4_catchup_all_done">Alles aufgeholt.</string>
+    <string name="port4_chatnav4_folders_chats">%1$d Chats</string>
+    <string name="port4_chatnav4_folders_one_chat">1 Chat</string>
+    <string name="port4_chatnav4_folders_unread">%1$d ungelesen</string>
+    <string name="port4_chatnav4_folders_waiting">%1$d brauchen dich</string>
+    <string name="port4_chatnav4_folders_open">Offen</string>
+    <string name="port4_chatnav4_folders_folded">Eingeklappt</string>
+    <string name="port4_chatnav4_folders_add">Intelligenten Ordner hinzufügen</string>
+    <string name="port4_chatnav4_folders_edit">Intelligenter Ordner</string>
+    <string name="port4_chatnav4_folders_setting_detail">Sammelt Chats, deren Titel gleich beginnen (Berichte eines Bots, Läufe einer Routine), in einem Ordner oben in der Chatliste, mit der Zahl der ungelesenen und der, die dich brauchen. Bleibt auf diesem Gerät; nichts ändert sich, bis du einen anlegst.</string>
+    <string name="port4_chatnav4_folders_dialog_detail">Chats, deren Titel mit diesen Wörtern beginnen, kommen in den Ordner.</string>
+    <string name="port4_chatnav4_folders_prefix">Titel beginnen mit</string>
+    <string name="port4_chatnav4_folders_prefix_hint">Standup</string>
+    <string name="port4_chatnav4_folders_name">Ordnername</string>
+    <string name="port4_chatnav4_folders_name_hint">Dieselben Wörter, wenn leer</string>
+    <string name="port4_chatnav4_folders_also">Auch in der Liste lassen</string>
+    <string name="port4_chatnav4_folders_save">Speichern</string>
+    <string name="port4_chatnav4_folders_delete">Löschen</string>
+    <string name="port4_chatnav4_folders_row">Titel, die mit „%1$s“ beginnen</string>
+    <string name="port4_chatnav4_folders_row_both">Titel, die mit „%1$s“ beginnen, auch in der Liste</string>
 </resources>

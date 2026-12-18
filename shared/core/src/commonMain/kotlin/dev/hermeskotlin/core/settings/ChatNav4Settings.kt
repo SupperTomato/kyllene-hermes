@@ -23,4 +23,19 @@ data class ChatNav4Settings(
      * chat. At rest it is gone and takes no touches.
      */
     val timelineRail: Boolean = true,
+    /** Smart folders in the chat list, in their order; none until the user makes one. */
+    val smartFolders: List<ChatNav4SmartFolder> = emptyList(),
+    /** The smart folders shown folded, by name. */
+    val smartFoldersClosed: List<String> = emptyList(),
+)
+
+/**
+ * A folder of the chat list that gathers the chats whose titles start with [prefix] (ignoring case), under [name].
+ * [alsoInList] keeps them in the list below as well; otherwise they show in the folder only.
+ */
+@Serializable
+data class ChatNav4SmartFolder(
+    val name: String,
+    val prefix: String,
+    val alsoInList: Boolean = false,
 )

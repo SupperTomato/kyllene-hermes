@@ -36,4 +36,23 @@
     <string name="port4_chatnav4_catchup_none">Nada espera por você: nenhuma conversa precisa de você ou tem resposta não lida.</string>
     <string name="port4_chatnav4_catchup_swipe">Deslize para a direita para marcar como lida, para a esquerda para manter não lida</string>
     <string name="port4_chatnav4_catchup_all_done">Tudo em dia.</string>
+    <string name="port4_chatnav4_folders_chats">%1$d conversas</string>
+    <string name="port4_chatnav4_folders_one_chat">1 conversa</string>
+    <string name="port4_chatnav4_folders_unread">%1$d não lidas</string>
+    <string name="port4_chatnav4_folders_waiting">%1$d precisam de você</string>
+    <string name="port4_chatnav4_folders_open">Aberta</string>
+    <string name="port4_chatnav4_folders_folded">Recolhida</string>
+    <string name="port4_chatnav4_folders_add">Adicionar uma pasta inteligente</string>
+    <string name="port4_chatnav4_folders_edit">Pasta inteligente</string>
+    <string name="port4_chatnav4_folders_setting_detail">Reúne as conversas cujos títulos começam igual (os relatórios de um bot, as execuções de uma rotina) numa pasta no topo da lista, com quantas estão não lidas ou precisam de você. Fica neste aparelho; nada muda até você adicionar uma.</string>
+    <string name="port4_chatnav4_folders_dialog_detail">As conversas cujo título começa com estas palavras vão para a pasta.</string>
+    <string name="port4_chatnav4_folders_prefix">Títulos que começam com</string>
+    <string name="port4_chatnav4_folders_prefix_hint">Standup</string>
+    <string name="port4_chatnav4_folders_name">Nome da pasta</string>
+    <string name="port4_chatnav4_folders_name_hint">As mesmas palavras se vazio</string>
+    <string name="port4_chatnav4_folders_also">Manter também na lista</string>
+    <string name="port4_chatnav4_folders_save">Salvar</string>
+    <string name="port4_chatnav4_folders_delete">Excluir</string>
+    <string name="port4_chatnav4_folders_row">Títulos que começam com “%1$s”</string>
+    <string name="port4_chatnav4_folders_row_both">Títulos que começam com “%1$s”, também na lista</string>
 </resources>

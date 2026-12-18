@@ -3234,6 +3234,8 @@ private fun SessionList(
             modifier = m,
         )
     }
+    // Folders the user made of chats whose titles start alike (chatnav4/ChatNav4SmartFolders.kt); none, no change.
+    val smartFolders = dev.hermeskotlin.ui.chatnav4.rememberSmartFolders()
     val lunaRows: LazyListScope.() -> Unit = lunaRows@{
         header()
         val compact = listMode == dev.hermeskotlin.ui.shell.LunaListMode.Nav
@@ -3355,7 +3357,7 @@ private fun SessionList(
             }
         }
         status()
-        val rest = unnested
+        val rest = dev.hermeskotlin.ui.chatnav4.smartFolderItems(this, smartFolders, unnested, statuses) { s, first, last -> lunaRow(s, first, last, false) }
         if (mobileGrouped && rest.isNotEmpty()) {
             groupByDateBucket(rest, nowMillis).forEach { (bucket, chats) ->
                 item(key = "bucket-${bucket.name}", contentType = SectionLabelType) {
