@@ -64,18 +64,21 @@ fun parseLiveEvent(raw: String): LiveEvent? {
         )
         "session.delegation.created" -> (event["delegation"] as? JsonObject)?.text("id")?.let(LiveEvent::Delegation)
         // The frameless dialect (see [LiveWireProtocol]): its names don't overlap the Live API's, so both are read.
-        "input_transcript.added", "output_transcript.added" -> LiveEvent.Transcript(
-            LiveFragment(
-                if (type == "input_transcript.added") LiveFragment.Speaker.User else LiveFragment.Speaker.Assistant,
-                (event["item"] as? JsonObject)?.text("text").orEmpty(),
-                event.number("start_ms")?.toLong() ?: 0,
-                event.number("end_ms")?.toLong() ?: 0,
-            ),
-        )
-        // Only a hand-off to the client is Hermes's to answer.
+        // A piece without text in it is nothing said (upstream #740).
+        "input_transcript.added", "output_transcript.added" -> (event["item"] as? JsonObject)?.stringField("text")?.let { text ->
+            LiveEvent.Transcript(
+                LiveFragment(
+                    if (type == "input_transcript.added") LiveFragment.Speaker.User else LiveFragment.Speaker.Assistant,
+                    text,
+                    event.number("start_ms")?.toLong() ?: 0,
+                    event.number("end_ms")?.toLong() ?: 0,
+                ),
+            )
+        }
+        // Only a hand-off to the client is Hermes's to answer, and only one it names.
         "delegation.created" -> (event["item"] as? JsonObject)
             ?.takeIf { it.text("type") == "delegation" && it.text("target") == "client" }
-            ?.text("id")?.let(LiveEvent::Delegation)
+            ?.stringField("id")?.takeIf { it.isNotBlank() }?.let(LiveEvent::Delegation)
         "error" -> {
             val error = event["error"] as? JsonObject
             // A late append after the call was closed is expected noise.
@@ -86,6 +89,9 @@ fun parseLiveEvent(raw: String): LiveEvent? {
         else -> null
     }
 }
+
+/** [key] when it holds a JSON string; null for a number, an object or nothing. */
+private fun JsonObject.stringField(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
 
 /** The events Luna sends the voice model. [delegationId] ties progress and results to the request. */
 object LiveCommands {
