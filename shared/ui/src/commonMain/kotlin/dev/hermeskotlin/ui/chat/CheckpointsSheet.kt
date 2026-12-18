@@ -137,6 +137,9 @@ class CheckpointsController(private val scope: CoroutineScope) {
     private var shown: ChatSession? = null
     private var open = false
 
+    /** The chat the sheet shows, for its whole-session card (agents4/SessionChangesCard.kt). */
+    internal val shownChat: ChatSession? get() = shown
+
     /** Bumped whenever the folder or the chat may have changed, so a diff read before then is dropped. */
     private var folderVersion = 0
 
@@ -215,7 +218,11 @@ fun CheckpointsSheet(
     onDismiss: () -> Unit,
 ) {
     LaunchedEffect(visible) { if (visible) onLoad() else controller.close() }
-    CheckpointsSheetView(visible, controller.state.collectAsStateWithLifecycle().value, onDiff, onRestore, running, onDismiss)
+    CheckpointsSheetView(
+        visible, controller.state.collectAsStateWithLifecycle().value, onDiff, onRestore, running, onDismiss,
+        // Everything this session changed, and how it was checked, above the checkpoints (agents4/SessionChangesCard.kt).
+        top = { dev.hermeskotlin.ui.agents4.SessionChangesCard(controller.shownChat) },
+    )
 }
 
 /** The checkpoints sheet's layout, apart from its controller, so previews can draw it from sample data. */
@@ -228,6 +235,8 @@ internal fun CheckpointsSheetView(
     running: Boolean,
     onDismiss: () -> Unit,
     initiallyExpanded: String? = null,
+    /** Drawn above the checkpoints while there are any: the whole session's changes. */
+    top: (@Composable () -> Unit)? = null,
 ) {
     var expanded by remember { mutableStateOf(initiallyExpanded) }
     var confirm by remember { mutableStateOf<Checkpoint?>(null) }
@@ -261,6 +270,7 @@ internal fun CheckpointsSheetView(
                 contentPadding = PaddingValues(horizontal = LunaSheetCardEdge, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                if (top != null) item(key = "agents4:session") { top() }
                 items(list.checkpoints, key = { it.hash }) { checkpoint ->
                     CheckpointRow(
                         checkpoint,
@@ -387,7 +397,7 @@ private fun CheckpointRow(
 
 /** A recessed well under a hairline across the card's foot, as a process's output sits. */
 @Composable
-private fun Well(content: @Composable () -> Unit) {
+internal fun Well(content: @Composable () -> Unit) {
     val line = Theme[colors][stroke]
     Box(
         Modifier
@@ -402,7 +412,7 @@ private fun Well(content: @Composable () -> Unit) {
  * tinted lines for additions, removals, and hunk headers. Long lines scroll sideways.
  */
 @Composable
-private fun DiffText(diff: CheckpointDiff) {
+internal fun DiffText(diff: CheckpointDiff) {
     val added = Theme[colors][success]
     val addedBg = Theme[colors][successSoft]
     val removed = Theme[colors][danger]

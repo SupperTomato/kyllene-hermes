@@ -48,4 +48,16 @@
     <string name="ag4_forget_confirm">Oublier</string>
     <string name="ag4_forget_done">Oubliées : %1$d</string>
     <string name="ag4_forget_done_some">Oubliées : %1$d. Gardées, la passerelle a refusé : %2$s</string>
+    <string name="ag4_session_title">Modifications de cette session</string>
+    <string name="ag4_session_subtitle">Tout ce qui a changé depuis le premier point de contrôle</string>
+    <string name="ag4_session_show">Afficher les modifications de cette session</string>
+    <string name="ag4_session_hide">Masquer les modifications de cette session</string>
+    <string name="ag4_session_off">Cette discussion ne crée pas de points de contrôle : rien à comparer.</string>
+    <string name="ag4_session_empty">Rien dans le dossier ne diffère du premier point de contrôle de la session.</string>
+    <string name="ag4_session_cut">Raccourci : le diff complet fait %1$d lignes.</string>
+    <string name="ag4_verify_passed">Vérifié : la dernière vérification a réussi</string>
+    <string name="ag4_verify_failed">Vérifié : la dernière vérification a échoué</string>
+    <string name="ag4_verify_unverified">Non vérifié : aucun test n’a tourné sur ces modifications</string>
+    <string name="ag4_verify_stale">Vérifié avant les dernières modifications</string>
+    <string name="ag4_verify_other">Vérifications : %1$s</string>
 </resources>

@@ -48,4 +48,16 @@
     <string name="ag4_forget_confirm">Olvidar</string>
     <string name="ag4_forget_done">Olvidadas: %1$d</string>
     <string name="ag4_forget_done_some">Olvidadas: %1$d. Se conservan porque el gateway lo rechazó: %2$s</string>
+    <string name="ag4_session_title">Cambios de esta sesión</string>
+    <string name="ag4_session_subtitle">Todo lo que cambió desde el primer punto de control</string>
+    <string name="ag4_session_show">Mostrar los cambios de esta sesión</string>
+    <string name="ag4_session_hide">Ocultar los cambios de esta sesión</string>
+    <string name="ag4_session_off">Este chat no crea puntos de control, así que no hay con qué comparar.</string>
+    <string name="ag4_session_empty">Nada en la carpeta difiere del primer punto de control de la sesión.</string>
+    <string name="ag4_session_cut">Recortado: el diff completo tiene %1$d líneas.</string>
+    <string name="ag4_verify_passed">Comprobado: la última comprobación pasó</string>
+    <string name="ag4_verify_failed">Comprobado: la última comprobación falló</string>
+    <string name="ag4_verify_unverified">Sin comprobar: no se ejecutó ninguna prueba sobre estos cambios</string>
+    <string name="ag4_verify_stale">Comprobado antes de los últimos cambios</string>
+    <string name="ag4_verify_other">Comprobaciones: %1$s</string>
 </resources>

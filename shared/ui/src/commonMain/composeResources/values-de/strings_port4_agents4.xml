@@ -48,4 +48,16 @@
     <string name="ag4_forget_confirm">Vergessen</string>
     <string name="ag4_forget_done">Vergessen: %1$d</string>
     <string name="ag4_forget_done_some">Vergessen: %1$d. Behalten, weil das Gateway ablehnte: %2$s</string>
+    <string name="ag4_session_title">Änderungen dieser Sitzung</string>
+    <string name="ag4_session_subtitle">Alles, was sich seit dem ersten Prüfpunkt geändert hat</string>
+    <string name="ag4_session_show">Änderungen dieser Sitzung zeigen</string>
+    <string name="ag4_session_hide">Änderungen dieser Sitzung ausblenden</string>
+    <string name="ag4_session_off">Dieser Chat legt keine Prüfpunkte an, es gibt also nichts zu vergleichen.</string>
+    <string name="ag4_session_empty">Im Ordner unterscheidet sich nichts vom ersten Prüfpunkt der Sitzung.</string>
+    <string name="ag4_session_cut">Gekürzt: Der ganze Diff hat %1$d Zeilen.</string>
+    <string name="ag4_verify_passed">Geprüft: Die letzte Prüfung war erfolgreich</string>
+    <string name="ag4_verify_failed">Geprüft: Die letzte Prüfung ist fehlgeschlagen</string>
+    <string name="ag4_verify_unverified">Nicht geprüft: Für diese Änderungen lief kein Test</string>
+    <string name="ag4_verify_stale">Vor den letzten Änderungen geprüft</string>
+    <string name="ag4_verify_other">Prüfungen: %1$s</string>
 </resources>

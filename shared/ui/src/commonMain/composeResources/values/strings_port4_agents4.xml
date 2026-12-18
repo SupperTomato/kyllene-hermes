@@ -48,4 +48,16 @@
     <string name="ag4_forget_confirm">Forget</string>
     <string name="ag4_forget_done">Forgotten: %1$d</string>
     <string name="ag4_forget_done_some">Forgotten: %1$d. Kept, as the gateway refused: %2$s</string>
+    <string name="ag4_session_title">This session’s changes</string>
+    <string name="ag4_session_subtitle">Everything changed since the first checkpoint</string>
+    <string name="ag4_session_show">Show this session’s changes</string>
+    <string name="ag4_session_hide">Hide this session’s changes</string>
+    <string name="ag4_session_off">This chat takes no checkpoints, so there’s nothing to compare with.</string>
+    <string name="ag4_session_empty">Nothing in the folder differs from the session’s first checkpoint.</string>
+    <string name="ag4_session_cut">Shortened: the whole diff has %1$d lines.</string>
+    <string name="ag4_verify_passed">Checked: the latest check passed</string>
+    <string name="ag4_verify_failed">Checked: the latest check failed</string>
+    <string name="ag4_verify_unverified">Not checked: no test or check ran on these changes</string>
+    <string name="ag4_verify_stale">Checked before the latest changes</string>
+    <string name="ag4_verify_other">Checks: %1$s</string>
 </resources>

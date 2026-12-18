@@ -48,4 +48,16 @@
     <string name="ag4_forget_confirm">Esquecer</string>
     <string name="ag4_forget_done">Esquecidas: %1$d</string>
     <string name="ag4_forget_done_some">Esquecidas: %1$d. Mantidas porque o gateway recusou: %2$s</string>
+    <string name="ag4_session_title">Alterações desta sessão</string>
+    <string name="ag4_session_subtitle">Tudo o que mudou desde o primeiro ponto de controle</string>
+    <string name="ag4_session_show">Mostrar as alterações desta sessão</string>
+    <string name="ag4_session_hide">Ocultar as alterações desta sessão</string>
+    <string name="ag4_session_off">Esta conversa não cria pontos de controle, então não há com o que comparar.</string>
+    <string name="ag4_session_empty">Nada na pasta difere do primeiro ponto de controle da sessão.</string>
+    <string name="ag4_session_cut">Encurtado: o diff completo tem %1$d linhas.</string>
+    <string name="ag4_verify_passed">Verificado: a última verificação passou</string>
+    <string name="ag4_verify_failed">Verificado: a última verificação falhou</string>
+    <string name="ag4_verify_unverified">Não verificado: nenhum teste rodou nestas alterações</string>
+    <string name="ag4_verify_stale">Verificado antes das últimas alterações</string>
+    <string name="ag4_verify_other">Verificações: %1$s</string>
 </resources>

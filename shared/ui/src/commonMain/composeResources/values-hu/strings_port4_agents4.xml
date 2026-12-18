@@ -48,4 +48,16 @@
     <string name="ag4_forget_confirm">Elfelejtés</string>
     <string name="ag4_forget_done">Elfelejtve: %1$d</string>
     <string name="ag4_forget_done_some">Elfelejtve: %1$d. Megmaradt, mert az átjáró elutasította: %2$s</string>
+    <string name="ag4_session_title">A munkamenet módosításai</string>
+    <string name="ag4_session_subtitle">Minden változás az első ellenőrzőpont óta</string>
+    <string name="ag4_session_show">A munkamenet módosításainak megjelenítése</string>
+    <string name="ag4_session_hide">A munkamenet módosításainak elrejtése</string>
+    <string name="ag4_session_off">Ez a csevegés nem készít ellenőrzőpontokat, így nincs mihez hasonlítani.</string>
+    <string name="ag4_session_empty">A mappában semmi sem tér el a munkamenet első ellenőrzőpontjától.</string>
+    <string name="ag4_session_cut">Rövidítve: a teljes diff %1$d soros.</string>
+    <string name="ag4_verify_passed">Ellenőrizve: a legutóbbi ellenőrzés sikeres</string>
+    <string name="ag4_verify_failed">Ellenőrizve: a legutóbbi ellenőrzés sikertelen</string>
+    <string name="ag4_verify_unverified">Nincs ellenőrizve: ezekre a változásokra nem futott teszt</string>
+    <string name="ag4_verify_stale">A legutóbbi változások előtt ellenőrizve</string>
+    <string name="ag4_verify_other">Ellenőrzések: %1$s</string>
 </resources>
