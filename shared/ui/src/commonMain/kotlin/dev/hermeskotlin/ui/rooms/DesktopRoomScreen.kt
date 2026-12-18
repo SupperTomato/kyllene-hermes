@@ -69,7 +69,6 @@ fun DesktopRoomScreen(room: DesktopRoom, onOpenSidebar: () -> Unit, onBack: () -
     Box(
         Modifier
             .fillMaxSize()
-            .background(Theme[colors][background])
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)),
         contentAlignment = Alignment.TopCenter,
     ) {

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_inbox_needs_you">Rád vár</string>
+    <string name="luna_inbox_wants_to_run">Hermes egy parancsot futtatna</string>
+    <string name="luna_inbox_has_question">Hermesnek kérdése van</string>
+    <string name="luna_inbox_in_chat">Itt: „%1$s”</string>
+    <string name="luna_inbox_answer">Válasz</string>
+    <string name="luna_inbox_open_chat">Csevegés megnyitása</string>
+    <string name="luna_inbox_all_clear">Minden rendben</string>
+    <string name="luna_inbox_all_clear_detail">Semmi sem vár rád. Az ütemezett feladatok jelentései ide érkeznek, a jóváhagyások pedig felül várnak.</string>
+    <string name="luna_inbox_reports">Jelentések</string>
+    <string name="luna_today_brief_title">Napi összefoglaló</string>
+    <string name="luna_today_date">%2$s, %1$s</string>
+    <string name="luna_today_full_tonight">Ma éjjel telihold</string>
+    <string name="luna_today_full_tomorrow">Holnap telihold</string>
+    <string name="luna_today_full_in">Telihold %1$s nap múlva</string>
+    <string name="luna_today_moon_lit">%1$s megvilágítva</string>
+    <string name="luna_today_coming_up">Hamarosan</string>
+    <string name="luna_today_scheduled_every">Ütemezve · %1$s</string>
+    <string name="luna_today_more">Továbbiak a Mában</string>
+    <string name="luna_today_checkins_detail">Mikor és miről kérdez Hermes</string>
+    <string name="luna_today_goals_detail">Amiért dolgozol</string>
+    <string name="luna_today_ideas_detail">Ötletek a csevegéseidből</string>
+    <string name="luna_today_panels_detail">Élő kártyák a kezdőképernyőre</string>
+    <string name="luna_today_apps_detail">Kis eszközök, amelyeket Hermes készített</string>
+    <string name="luna_today_activity_detail">Amit Hermes magától tett</string>
+    <string name="luna_today_brief_detail">Az összefoglaló külön oldalon</string>
+    <string name="luna_today_read_brief">A teljes összefoglaló</string>
+    <string name="luna_scheduled_on_switch">%1$s ütemezett futtatása</string>
+    <string name="luna_scheduled_section_task">Mit csinál</string>
+    <string name="luna_scheduled_section_when">Mikor fut</string>
+    <string name="luna_scheduled_section_details">Név és modell</string>
+    <string name="luna_scheduled_advanced_detail">Szkriptek, változásfigyelés és készségek</string>
+</resources>

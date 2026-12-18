@@ -125,6 +125,21 @@ import org.koin.compose.viewmodel.koinViewModel
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import dev.hermeskotlin.ui.inbox.LunaFeedEdge
+import dev.hermeskotlin.ui.inbox.LunaFeedEmpty
+import dev.hermeskotlin.ui.inbox.LunaFeedLabel
+import dev.hermeskotlin.ui.inbox.LunaFeedSkeleton
+import dev.hermeskotlin.ui.inbox.lunaFeedTint
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.components.Switch
+import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.tintSilver
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.label
+import dev.hermeskotlin.designsystem.tintPeriwinkle
 
 /**
  * The sidebar's Scheduled page: the gateway's cron jobs, and inside a job its runs. A run is a chat,
@@ -315,6 +330,9 @@ interface ScheduledActions {
     fun askDelete()
     fun cancelDelete()
     fun deleteJob()
+
+    /** Pauses ([paused]) or resumes job [jobId] from its row's switch, without opening it. */
+    fun setPaused(jobId: String, paused: Boolean) {}
 }
 
 /** The jobs list and a job's page, apart from the view model, so previews can draw them from sample data. */
@@ -489,30 +507,30 @@ private fun JobsList(
     owner: RoutineOwner?,
     openId: String?,
     leaveEditor: (() -> Unit) -> Unit,
-    start: Dp = 14.dp,
-    end: Dp = 14.dp,
+    start: Dp = LunaFeedEdge,
+    end: Dp = LunaFeedEdge,
 ) {
     val routines = owner != null
     when {
-        state.loading -> ListSkeleton()
-        state.error != null -> EmptyState(
-            Lucide.CloudOff,
+        state.loading -> LunaFeedSkeleton(cards = 1, rows = 4)
+        state.error != null -> LunaFeedEmpty(
             stringResource(if (routines) Res.string.sessions_routines_load_failed else Res.string.sessions_jobs_load_failed),
             state.error,
+            icon = Lucide.CloudOff,
             error = true,
         ) {
             Button(stringResource(Res.string.sessions_try_again), onClick = actions::refresh, variant = ButtonVariant.Secondary, leadingIcon = Lucide.RefreshCw)
         }
         state.jobs.isEmpty() && owner != null ->
-            EmptyState(
-                Lucide.CalendarClock,
+            LunaFeedEmpty(
                 stringResource(Res.string.sessions_no_routines),
                 stringResource(Res.string.sessions_no_routines_detail, owner.label),
+                icon = Lucide.CalendarClock,
             ) {
                 Button(stringResource(Res.string.sessions_new_routine), onClick = actions::newJob, variant = ButtonVariant.Secondary, leadingIcon = Lucide.Plus)
             }
         state.jobs.isEmpty() ->
-            EmptyState(Lucide.CalendarClock, stringResource(Res.string.sessions_no_jobs), stringResource(Res.string.sessions_no_jobs_detail)) {
+            LunaFeedEmpty(stringResource(Res.string.sessions_no_jobs), stringResource(Res.string.sessions_no_jobs_detail), icon = Lucide.CalendarClock) {
                 Button(stringResource(Res.string.sessions_new_job), onClick = actions::newJob, variant = ButtonVariant.Secondary, leadingIcon = Lucide.Plus)
             }
         else -> {
@@ -530,8 +548,8 @@ private fun JobsList(
                 LazyColumn(
                     Modifier.fillMaxSize().arrowFocus(),
                     state = list,
-                    contentPadding = PaddingValues(start = start, end = end, bottom = PageFoot),
-                    verticalArrangement = Arrangement.spacedBy(if (isDesktop) 6.dp else 8.dp),
+                    contentPadding = PaddingValues(start = start, end = end, top = 4.dp, bottom = PageFoot),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     items(state.jobs, key = { it.id }) { item ->
                         // The job page's own actions, from a right-click on the desktop: each opens the job and
@@ -547,7 +565,7 @@ private fun JobsList(
                         val open = { openThen {} }
                         // While a change is on its way, only Open, as the job page's own buttons wait too.
                         val words = menuWords
-                        JobRow(item, selected = item.id == openId, onClick = open, menu = {
+                        JobRow(item, selected = item.id == openId, onClick = open, onPausedChange = { paused: Boolean -> actions.setPaused(item.id, paused) }.takeIf { !state.busy }, menu = {
                             val opening = listOf(RowMenuItem(words.open, Lucide.CalendarClock, run = open))
                             if (state.busy) opening else opening + listOf(
                                 RowMenuItem(words.runNow, Lucide.Zap) { openThen(actions::runNow) },
@@ -578,14 +596,14 @@ private fun JobDetail(
     onOpenRun: (SessionSummary) -> Unit,
     onPopOutRun: ((SessionSummary) -> Unit)?,
     modifier: Modifier,
-    start: Dp = 14.dp,
+    start: Dp = LunaFeedEdge,
 ) {
     val runsList = rememberLazyListState()
     ScrollbarBox(runsList, modifier, bottomInset = PageFoot) {
         LazyColumn(
             Modifier.fillMaxSize(),
             state = runsList,
-            contentPadding = PaddingValues(start = start, end = 14.dp, bottom = PageFoot),
+            contentPadding = PaddingValues(start = start, end = LunaFeedEdge, top = 4.dp, bottom = PageFoot),
         ) {
             item(key = "summary") {
                 val botChat = botChatName(owner?.label ?: Routines.taggedBot(job.name))
@@ -595,16 +613,7 @@ private fun JobDetail(
                 JobSummary(job, deliversTo, busy = state.busy, onRunNow = actions::runNow, onTogglePaused = actions::togglePaused)
             }
             item(key = "runs-header") {
-                val runs = stringResource(Res.string.sessions_runs)
-                Text(
-                    runs.uppercase(),
-                    style = Theme[typography][eyebrow],
-                    color = Theme[colors][textTertiary],
-                    modifier = Modifier.padding(start = 6.dp, top = 20.dp, bottom = 6.dp).semantics {
-                        heading()
-                        contentDescription = runs
-                    },
-                )
+                LunaFeedLabel(stringResource(Res.string.sessions_runs), Modifier.padding(top = 14.dp, bottom = 4.dp))
             }
             when {
                 state.runsLoading -> item(key = "runs-loading") { ListSpinner() }
@@ -634,45 +643,72 @@ private val CronJob.tone: JobTone
         else -> JobTone.Ok
     }
 
-/** A ringed card: a tinted tile, the name and schedule, and when it runs next (or that it failed or waits). */
+/**
+ * A job as a glass row: its round tinted icon (red when it failed, silver while it waits), the name and schedule, when
+ * it runs next (or that it failed or waits), and an on/off switch that pauses or resumes it ([onPausedChange]; none for
+ * a finished job, or while a change is on its way).
+ */
 @Composable
-private fun JobRow(job: CronJob, selected: Boolean = false, onClick: () -> Unit, menu: () -> List<RowMenuItem>) {
+private fun JobRow(
+    job: CronJob,
+    selected: Boolean = false,
+    onClick: () -> Unit,
+    onPausedChange: ((Boolean) -> Unit)? = null,
+    menu: () -> List<RowMenuItem>,
+) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     var menuOpen by remember { mutableStateOf(false) }
     RowContextMenu(menuOpen, onDismiss = { menuOpen = false }, items = menu)
-    val (tile, tint) = when (job.tone) {
-        JobTone.Ok -> Theme[colors][accentSoft] to Theme[colors][accentText]
-        JobTone.Idle -> Theme[colors][surface2] to Theme[colors][textTertiary]
-        JobTone.Failed -> Theme[colors][dangerSoft] to Theme[colors][danger]
+    val tint = when (job.tone) {
+        JobTone.Ok -> lunaFeedTint(job.id)
+        JobTone.Idle -> Theme[colors][tintSilver]
+        JobTone.Failed -> Theme[colors][danger]
+    }
+    val nextColor = when (job.tone) {
+        JobTone.Ok -> Theme[colors][accentText]
+        JobTone.Idle -> Theme[colors][textTertiary]
+        JobTone.Failed -> Theme[colors][danger]
     }
     val (next, nextLabel) = job.nextColumn()
     Row(
         Modifier
             .fillMaxWidth()
+            .glass(shape, color = Theme[colors][if (selected) surface2 else surface])
+            .then(if (selected) Modifier.border(1.5.dp, Theme[colors][accentStroke], shape) else Modifier)
             .clip(shape)
-            .background(Theme[colors][if (selected) surface2 else surface])
-            .border(if (selected) 1.5.dp else 1.dp, if (selected) Theme[colors][accentText].copy(alpha = 0.55f) else Theme[colors][stroke], shape)
             .handCursor()
             .clickable(onClick = onClick)
             .semantics { this.selected = selected }
             .then(if (isDesktop) Modifier.onSecondaryPress { menuOpen = true } else Modifier)
-            .padding(if (isDesktop) 12.dp else 14.dp),
+            .heightIn(min = 72.dp)
+            .padding(start = 12.dp, end = if (onPausedChange != null && job.state != "completed") 4.dp else 12.dp, top = 12.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(40.dp).background(tile, RoundedCornerShape(Theme[radii][radiusSmall])), contentAlignment = Alignment.Center) {
-            UnstyledIcon(if (job.tone == JobTone.Failed) Lucide.TriangleAlert else Lucide.CalendarClock, contentDescription = null, tint = tint, modifier = Modifier.size(17.dp))
-        }
+        TintedIcon(if (job.tone == JobTone.Failed) Lucide.TriangleAlert else Lucide.CalendarClock, tint, size = TintedIconSize.Large)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(job.displayName, style = Theme[typography][body].copy(fontWeight = FontWeight.Medium), color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis)
             job.scheduleDisplay.takeIf { it.isNotBlank() && it != "?" }?.let {
-                Text(readableScheduleText(it), style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(readableScheduleText(it), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         if (next != null) {
             Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(next, style = Theme[typography][code].copy(fontSize = 12.sp), color = tint, maxLines = 1)
-                nextLabel?.let { Text(it, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textMuted], maxLines = 1) }
+                Text(next, style = Theme[typography][label], color = nextColor, maxLines = 1)
+                nextLabel?.let { Text(it, style = Theme[typography][caption], color = Theme[colors][textTertiary], maxLines = 1) }
+            }
+        }
+        if (onPausedChange != null && job.state != "completed") {
+            val on = !job.paused
+            val switchLabel = stringResource(Res.string.luna_scheduled_on_switch, job.displayName)
+            Box(
+                Modifier
+                    .size(width = 58.dp, height = 48.dp)
+                    .toggleable(value = on, role = Role.Switch, onValueChange = { onPausedChange(!it) })
+                    .semantics { contentDescription = switchLabel },
+                contentAlignment = Alignment.Center,
+            ) {
+                Switch(on)
             }
         }
     }
@@ -719,7 +755,7 @@ internal fun deliveryLabel(id: String, targets: List<DeliveryTarget>, botChat: S
 private fun JobSummary(job: CronJob, deliversTo: String?, busy: Boolean, onRunNow: () -> Unit, onTogglePaused: () -> Unit) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     Column(
-        Modifier.fillMaxWidth().background(Theme[colors][surface], shape).border(1.dp, Theme[colors][stroke], shape).padding(14.dp),
+        Modifier.fillMaxWidth().glass(shape).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (job.prompt.isNotBlank()) {
@@ -735,7 +771,7 @@ private fun JobSummary(job: CronJob, deliversTo: String?, busy: Boolean, onRunNo
             }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(stringResource(Res.string.sessions_run_now), onClick = onRunNow, variant = ButtonVariant.Inverse, leadingIcon = Lucide.Zap, loading = busy)
+            Button(stringResource(Res.string.sessions_run_now), onClick = onRunNow, leadingIcon = Lucide.Zap, loading = busy)
             Button(
                 stringResource(if (job.paused) Res.string.sessions_resume else Res.string.sessions_pause),
                 onClick = onTogglePaused,
@@ -769,9 +805,10 @@ private fun RunRow(run: SessionSummary, selected: Boolean, onOpen: () -> Unit, o
     Row(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = if (isDesktop) 44.dp else 52.dp)
+            .padding(bottom = 8.dp)
+            .heightIn(min = if (isDesktop) 48.dp else 64.dp)
+            .glass(shape, color = Theme[colors][if (selected) surface2 else surface])
             .clip(shape)
-            .then(if (selected) Modifier.background(Theme[colors][surface2], shape) else Modifier)
             .handCursor()
             .clickable(interactionSource = null, indication = if (isDesktop) rememberHoverIndication(Theme[colors][textSecondary], shape) else LocalIndication.current) {
                 val keys = windowInfo.keyboardModifiers
@@ -779,35 +816,38 @@ private fun RunRow(run: SessionSummary, selected: Boolean, onOpen: () -> Unit, o
             }
             .then(if (isDesktop) Modifier.onSecondaryPress { menuOpen = true } else Modifier)
             .semantics { this.selected = selected }
-            .padding(horizontal = 8.dp, vertical = if (isDesktop) 7.dp else 10.dp),
+            .padding(horizontal = 12.dp, vertical = if (isDesktop) 8.dp else 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier
-                .size(28.dp)
-                .background(Theme[colors][if (run.isActive) accentSoft else surface2], CircleShape)
-                .clearAndSetSemantics { if (run.isActive) contentDescription = runningWord },
-            contentAlignment = Alignment.Center,
-        ) {
-            if (run.isActive) Spinner(Modifier.size(13.dp), color = Theme[colors][accentText])
-            else UnstyledIcon(Lucide.MessageSquare, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(13.dp))
+        if (run.isActive) {
+            Box(
+                Modifier
+                    .size(36.dp)
+                    .background(Theme[colors][accentSoft], CircleShape)
+                    .clearAndSetSemantics { contentDescription = runningWord },
+                contentAlignment = Alignment.Center,
+            ) {
+                Spinner(Modifier.size(16.dp), color = Theme[colors][accentText])
+            }
+        } else {
+            TintedIcon(Lucide.MessageSquare, Theme[colors][tintPeriwinkle], size = TintedIconSize.Medium)
         }
         Column(Modifier.weight(1f)) {
             Text(
                 runAge(run.activityAt),
-                style = Theme[typography][body].copy(fontSize = 14.5.sp),
+                style = Theme[typography][body].copy(fontWeight = FontWeight.Medium),
                 color = Theme[colors][text],
             )
             (run.preview ?: run.snippet)?.takeIf { it.isNotBlank() }?.let {
-                Text(it.trim(), style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(it.trim(), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         if (run.messageCount > 0) {
             Text(
                 pluralStringResource(Res.plurals.sessions_run_messages, run.messageCount, run.messageCount),
-                style = Theme[typography][code].copy(fontSize = 11.5.sp),
-                color = Theme[colors][textMuted],
+                style = Theme[typography][caption],
+                color = Theme[colors][textTertiary],
             )
         }
     }

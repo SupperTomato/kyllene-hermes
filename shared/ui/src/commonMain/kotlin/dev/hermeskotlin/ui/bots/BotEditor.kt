@@ -115,6 +115,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.jetbrains.compose.resources.stringResource
+import dev.hermeskotlin.designsystem.components.glass
 
 /**
  * Making a bot or changing one, as a page over the app: its face (a picture, or a shape and colour), name,
@@ -271,7 +272,7 @@ fun BotEditor(
         null
     }
     BoxWithConstraints(
-        Modifier.fillMaxSize().background(Theme[colors][background]).windowInsetsPadding(WindowInsets.safeDrawing),
+        Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
         // Keep the action bar pinned unless a very short viewport (such as phone landscape with the IME up)
         // needs the full height for the form fields.
@@ -297,8 +298,7 @@ fun BotEditor(
                         Modifier
                             .fillMaxWidth()
                             .clip(cardShape)
-                            .background(Theme[colors][surface])
-                            .border(1.dp, Theme[colors][stroke], cardShape),
+                            .glass(cardShape),
                     ) {
                         BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp)) {
                             // Keep title and @handle roomy across locales: only place photo buttons inline when
@@ -486,8 +486,7 @@ fun BotEditor(
                                 Modifier
                                     .fillMaxWidth()
                                     .clip(cardShape)
-                                    .background(Theme[colors][surface])
-                                    .border(1.dp, Theme[colors][stroke], cardShape),
+                                    .glass(cardShape),
                             ) {
                                 SettingRow(
                                     Lucide.Cpu,

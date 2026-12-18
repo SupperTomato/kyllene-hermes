@@ -187,6 +187,7 @@ import dev.hermeskotlin.ui.sessions.ListNotice
 import dev.hermeskotlin.ui.sessions.ListSpinner
 import dev.hermeskotlin.ui.sessions.MessageBanner
 import org.koin.compose.viewmodel.koinViewModel
+import dev.hermeskotlin.designsystem.components.glass
 
 /**
  * One hosted room, open, laid out like a chat: the chat's top bar with the members' faces, the
@@ -284,7 +285,7 @@ internal fun RoomView(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Theme[colors][background])
+            // The app's sky shows through, as behind every Luna screen.
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
         contentAlignment = Alignment.TopCenter,
     ) {
@@ -543,8 +544,7 @@ internal fun MemberLine(line: RoomLine.Message, continued: Boolean, faces: BotFa
                     Modifier
                         .weight(1f, fill = false)
                         .clip(shape)
-                        .background(Theme[colors][surface], shape)
-                        .border(1.dp, Theme[colors][stroke], shape)
+                        .glass(shape)
                         .padding(horizontal = 13.dp, vertical = 9.dp),
                 ) {
                     SelectionContainer {
