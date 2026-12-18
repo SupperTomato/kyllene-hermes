@@ -10,4 +10,6 @@ import dev.hermeskotlin.designsystem.components.ReplyFenceRenderer
  */
 internal val Replies4FenceRenderers: List<ReplyFenceRenderer> = listOf(
     EvidenceFenceRenderer,
+    ReplyFormatFenceRenderer,
+    ReplyFormatDraftRenderer,
 )

@@ -1,5 +1,6 @@
 package dev.hermeskotlin.core.settings
 
+import dev.hermeskotlin.core.replyformats.ReplyFormatSpec
 import kotlinx.serialization.Serializable
 
 /**
@@ -16,4 +17,10 @@ data class Replies4Settings(
     val pinFirstColumn: Boolean = true,
     /** A JSON block in a reply gets "Open as tree". */
     val jsonTree: Boolean = true,
+    /** Replies with a ```luna-format block of an approved format are drawn as its card; "Design a format…" in a reply's menu. */
+    val replyFormats: Boolean = true,
+    /** The formats the user approved, each kept for one gateway and profile ([ReplyFormatSpec.key]). */
+    val formats: List<ReplyFormatSpec> = emptyList(),
+    /** The built-in formats (transit, flights) the user turned off, by id. */
+    val disabledBuiltInFormats: List<String> = emptyList(),
 )
