@@ -38,7 +38,7 @@
     <string name="t4_key_copy">复制公钥</string>
     <string name="t4_key_make">生成密钥</string>
     <string name="t4_key_import">使用我自己的密钥</string>
-    <string name="t4_key_remove">删除密钥</string>
+    <string name="t4_key_remove">删除本机的 SSH 密钥</string>
     <string name="t4_key_paste">私钥（OpenSSH 或 PEM）</string>
     <string name="t4_key_passphrase">密码短语（如有）</string>
     <string name="t4_key_import_go">使用此密钥</string>

@@ -85,9 +85,12 @@ fun ReachOverlay() {
     dev.hermeskotlin.ui.transport.Transports4Overlay()
 }
 
-/** A page of this area: its title, Back, and its content scrolling under them. */
+/**
+ * A page of this area: its title, Back, and its content scrolling under them. [edge] is how far the cards sit in from
+ * the page's sides; 16dp puts them on the title's and subtitle's own edge.
+ */
 @Composable
-internal fun ReachPageScaffold(title: String, subtitle: String? = null, content: @Composable ColumnScope.() -> Unit) {
+internal fun ReachPageScaffold(title: String, subtitle: String? = null, edge: androidx.compose.ui.unit.Dp = 12.dp, content: @Composable ColumnScope.() -> Unit) {
     Box(
         Modifier.fillMaxSize().skyBackground().windowInsetsPadding(WindowInsets.safeDrawing),
         contentAlignment = Alignment.TopCenter,
@@ -95,7 +98,7 @@ internal fun ReachPageScaffold(title: String, subtitle: String? = null, content:
         Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
             SubpageHeader(title, onBack = ReachPages::close, subtitle = subtitle)
             Column(
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, bottom = 32.dp),
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = edge, end = edge, bottom = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
                 content = content,
             )

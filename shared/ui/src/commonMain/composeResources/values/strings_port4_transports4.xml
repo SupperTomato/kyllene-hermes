@@ -38,7 +38,7 @@
     <string name="t4_key_copy">Copy public key</string>
     <string name="t4_key_make">Make a key</string>
     <string name="t4_key_import">Use my own key</string>
-    <string name="t4_key_remove">Remove the key</string>
+    <string name="t4_key_remove">Remove this phone’s SSH key</string>
     <string name="t4_key_paste">Private key (OpenSSH or PEM)</string>
     <string name="t4_key_passphrase">Passphrase, if it has one</string>
     <string name="t4_key_import_go">Use this key</string>

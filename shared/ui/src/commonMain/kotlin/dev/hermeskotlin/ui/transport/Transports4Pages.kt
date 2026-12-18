@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Activity
+import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.ClipboardPaste
 import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.Fingerprint
@@ -221,7 +222,7 @@ internal fun TransportGatewayView(
     lastCheck: T4HostCheck? = null,
 ) {
     val status = api?.status?.collectAsState()?.value?.get(address)
-    ReachPageScaffold(stringResource(Res.string.t4_gateway_title), label) {
+    ReachPageScaffold(stringResource(Res.string.t4_gateway_title), label, edge = T4PageEdge) {
         ReachGroup(stringResource(Res.string.t4_how_group)) {
             val labels = mapOf(
                 TransportKind.Direct to stringResource(Res.string.t4_kind_direct),
@@ -346,8 +347,10 @@ private fun SshHostGroup(
                     it.copy(ssh = TransportSsh(h, p!!, u, t.ifEmpty { null }, keep))
                 }
             },
-            variant = ButtonVariant.Secondary,
-            size = ButtonSize.Small,
+            // The form's commit: filled in the text colour, apart from the outlined checks below it.
+            variant = ButtonVariant.Inverse,
+            size = ButtonSize.Medium,
+            leadingIcon = Lucide.Check,
         )
         if (ssh != null && api != null) {
             val trusted = ssh.hostKey
@@ -364,6 +367,7 @@ private fun SshHostGroup(
                     }
                 },
                 loading = looking,
+                variant = ButtonVariant.Outline,
                 leadingIcon = Lucide.Fingerprint,
             )
             check?.let { c ->
@@ -724,7 +728,7 @@ internal fun TailnetNodePage(deps: Transports4Deps = rememberTransports4Deps()) 
     val gatewayHost = deps.gateways?.list?.collectAsState()?.value?.primary?.url
         ?.let { GatewayUrl.parseOrNull(it)?.host }?.takeIf(::transportIsTailnetHost)
     LaunchedEffect(on) { if (on) node?.refresh() }
-    ReachPageScaffold(stringResource(Res.string.t4_tailnet_title)) {
+    ReachPageScaffold(stringResource(Res.string.t4_tailnet_title), edge = T4PageEdge) {
         // The switch first, so a small screen (the cover) shows it without scrolling; what it does right under it.
         ReachGroup(stringResource(Res.string.t4_tailnet_what)) {
             T4Switch(
@@ -743,8 +747,9 @@ internal fun TailnetNodePage(deps: Transports4Deps = rememberTransports4Deps()) 
             Button(
                 stringResource(Res.string.t4_save),
                 onClick = { deps.settings?.update { it.copy(transports4 = it.transports4.copy(tailnetName = name.text.toString().trim())) } },
-                variant = ButtonVariant.Secondary,
-                size = ButtonSize.Small,
+                variant = ButtonVariant.Inverse,
+                size = ButtonSize.Medium,
+                leadingIcon = Lucide.Check,
             )
         }
         if (on && status != null && node != null) {
@@ -866,3 +871,6 @@ fun Transports4TailnetHint() {
         )
     }
 }
+
+/** The ways-in pages' cards sit on the title's edge, so the gateway's name under it lines up with them. */
+private val T4PageEdge = 16.dp

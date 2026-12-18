@@ -1,6 +1,8 @@
 package dev.hermeskotlin.ui.transport
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.hermeskotlin.designsystem.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
@@ -94,10 +96,18 @@ internal fun T4Field(
 /** A key's fingerprint on its own line under its label, grouped so it can be compared by eye. */
 @Composable
 internal fun T4Fingerprint(label: String, fingerprint: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    // A little air above the label, then the fingerprint set in its own tinted block, so it reads as one thing to compare.
+    Column(Modifier.fillMaxWidth().padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(label, style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textSecondary])
         // Rows of 19 characters at most: short enough for the cover screen, so no row wraps and no group breaks.
-        Text(t4GroupFingerprint(fingerprint), style = Theme[typography][code], color = Theme[colors][text])
+        Text(
+            t4GroupFingerprint(fingerprint),
+            style = Theme[typography][code],
+            color = Theme[colors][text],
+            modifier = Modifier.fillMaxWidth()
+                .background(Theme[colors][surface3], RoundedCornerShape(Theme[radii][radiusSmall]))
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+        )
     }
 }
 
@@ -143,7 +153,7 @@ internal fun T4Remove(button: String, title: String, detail: String, visible: Bo
     // Set apart from the card's safe actions by space and a rule above it.
     Column(Modifier.fillMaxWidth().padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
-        Button(button, onClick = onAsk, variant = ButtonVariant.Danger, size = ButtonSize.Small, leadingIcon = Lucide.Trash2)
+        Button(button, onClick = onAsk, variant = ButtonVariant.Danger, size = ButtonSize.Medium, leadingIcon = Lucide.Trash2)
     }
     if (visible) {
         Dialog(
