@@ -185,9 +185,9 @@ class ProcessesSheetTest {
                 }
             }
 
-            waitUntil { onAllNodesWithText("PARANCSÉRTELMEZŐ-FOLYAMATOK", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+            waitUntil { onAllNodesWithText("Parancsértelmező-folyamatok", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
             onNodeWithContentDescription("Parancsértelmező-folyamatok, 1").assertIsDisplayed()
-            val labelBounds = onNodeWithText("PARANCSÉRTELMEZŐ-FOLYAMATOK", useUnmergedTree = true).getUnclippedBoundsInRoot()
+            val labelBounds = onNodeWithText("Parancsértelmező-folyamatok", useUnmergedTree = true).getUnclippedBoundsInRoot()
             val countNodes = onAllNodesWithText("1", useUnmergedTree = true).fetchSemanticsNodes()
             val shellCountBounds = countNodes.map { it.boundsInRoot }.firstOrNull {
                 it.top < labelBounds.bottom.value && it.bottom > labelBounds.top.value

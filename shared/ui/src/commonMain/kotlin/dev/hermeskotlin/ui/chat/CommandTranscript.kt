@@ -1,5 +1,12 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.tintMint
+import dev.hermeskotlin.designsystem.well
+import dev.hermeskotlin.designsystem.radiusLarge
+import dev.hermeskotlin.designsystem.radiusMedium
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -78,10 +85,13 @@ private fun CommandTranscriptSheet(visible: Boolean, reply: ChatMessage.Assistan
     var filter by remember { mutableStateOf(CommandFilter.Commands) }
     val commandsLabel = stringResource(Res.string.port2_commands_filter_commands)
     val allLabel = stringResource(Res.string.port2_commands_filter_all)
-    BottomSheet(visible = visible, onDismiss = onDismiss) {
+    LunaChatSheet(visible = visible, onDismiss = onDismiss) {
         val entries = remember(reply.tools, filter) { CommandLog.entries(reply, commandsOnly = filter == CommandFilter.Commands) }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(Res.string.port2_commands_title), style = Theme[typography][title], color = Theme[colors][text])
+        LunaSheetTitle(
+            stringResource(Res.string.port2_commands_title),
+            leading = { TintedIcon(Lucide.SquareTerminal, Theme[colors][tintMint], size = TintedIconSize.Medium) },
+        )
+        Column(Modifier.fillMaxWidth().padding(horizontal = LunaSheetCardEdge), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SegmentedControl(
                 options = CommandFilter.entries,
                 selected = filter,
@@ -97,10 +107,14 @@ private fun CommandTranscriptSheet(visible: Boolean, reply: ChatMessage.Assistan
 
 @Composable
 private fun CommandEntryCard(entry: CommandEntry) {
-    val shape = RoundedCornerShape(Theme[radii][radiusSmall])
-    val edge = if (entry.failed) Theme[colors][danger] else Theme[colors][stroke]
+    // A glass card per command; a failed one wears the danger colour on its edge.
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     Column(
-        Modifier.fillMaxWidth().background(Theme[colors][surface2], shape).border(1.dp, edge, shape).padding(10.dp),
+        Modifier
+            .fillMaxWidth()
+            .glass(shape)
+            .then(if (entry.failed) Modifier.border(1.dp, Theme[colors][danger], shape) else Modifier)
+            .padding(start = 14.dp, end = 6.dp, top = 8.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -129,9 +143,17 @@ private fun CommandEntryCard(entry: CommandEntry) {
             )
         }
         entry.output?.let { output ->
+            // The output in the code well, as Luna draws code.
             BasicText(
                 rememberAnsiText(output.takeLast(OUTPUT_SHOWN)),
-                Modifier.fillMaxWidth().heightIn(max = 240.dp).verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState()),
+                Modifier
+                    .padding(end = 8.dp)
+                    .fillMaxWidth()
+                    .background(Theme[colors][well], RoundedCornerShape(Theme[radii][radiusMedium]))
+                    .heightIn(max = 240.dp)
+                    .verticalScroll(rememberScrollState())
+                    .horizontalScroll(rememberScrollState())
+                    .padding(10.dp),
                 style = Theme[typography][code].copy(color = Theme[colors][textSecondary]),
             )
         }

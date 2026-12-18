@@ -1,5 +1,8 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.body
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -85,19 +88,16 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** A surface card; a live one has an accent edge and a soft accent glow, a finished one a hairline. */
+/** A glass card; a live one has Luna's gold edge, a finished one the plain hairline. */
 @Composable
 internal fun SubagentCard(row: SubagentRow, onStop: ((String) -> Unit)? = null) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     val live = row.status.live
-    val soft = Theme[colors][accentSoft]
     Box(
         Modifier
             .fillMaxWidth()
-            .then(if (live) Modifier.glow(shape, Shadow(radius = 20.dp, color = soft)) else Modifier)
-            .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, if (live) soft else Theme[colors][stroke], shape)
+            .glass(shape)
+            .then(if (live) Modifier.border(1.dp, Theme[colors][accentStroke], shape) else Modifier)
             // The end stays put when Stop goes, so the text doesn't shift as the subagent finishes.
             .padding(start = 14.dp, end = 4.dp, top = 8.dp, bottom = 12.dp),
     ) {
@@ -138,7 +138,7 @@ private fun SubagentRowView(row: SubagentRow, onStop: ((String) -> Unit)?) {
             StatusDisc(row.status)
             Text(
                 row.goal,
-                style = Theme[typography][bodySmall].copy(fontSize = 14.5.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium),
+                style = Theme[typography][body].copy(fontWeight = FontWeight.Medium),
                 color = Theme[colors][text],
                 maxLines = if (expanded) Int.MAX_VALUE else 2,
                 overflow = TextOverflow.Ellipsis,
@@ -146,7 +146,7 @@ private fun SubagentRowView(row: SubagentRow, onStop: ((String) -> Unit)?) {
             )
             if (onStop != null) row.subagentId?.let { id -> StopButton { onStop(id) } }
         }
-        Column(Modifier.padding(start = 34.dp, end = 8.dp, bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.padding(start = 40.dp, end = 8.dp, bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             // Collapsed, one line says where it's at: what it's doing now, or how it ended.
             val glance = if (live) row.thinking ?: row.activity.lastOrNull() else row.summary ?: row.activity.lastOrNull()
             if (!expanded && glance != null) {
@@ -165,8 +165,8 @@ private fun SubagentRowView(row: SubagentRow, onStop: ((String) -> Unit)?) {
             subagentMeta(row).takeIf { it.isNotEmpty() }?.let {
                 Text(
                     it,
-                    style = Theme[typography][code].copy(fontSize = 11.5.sp, lineHeight = 16.sp),
-                    color = Theme[colors][textMuted],
+                    style = Theme[typography][code].copy(fontSize = 12.sp, lineHeight = 16.sp),
+                    color = Theme[colors][textTertiary],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -174,13 +174,13 @@ private fun SubagentRowView(row: SubagentRow, onStop: ((String) -> Unit)?) {
         }
         }
         AnimatedVisibility(visible = expanded) {
-            SubagentDetails(row, Modifier.padding(start = 34.dp, end = 8.dp))
+            SubagentDetails(row, Modifier.padding(start = 40.dp, end = 8.dp))
         }
         if (row.children.isNotEmpty()) {
             val line = Theme[colors][stroke]
             Column(
                 Modifier
-                    .padding(start = 11.dp, top = 2.dp)
+                    .padding(start = 15.dp, top = 2.dp)
                     // A rule down the left ties the children to the subagent that started them.
                     .drawBehind { drawLine(line, Offset(0f, 0f), Offset(0f, size.height), strokeWidth = 1.dp.toPx()) }
                     .padding(start = 12.dp),
@@ -241,11 +241,11 @@ private fun StatusDisc(status: SubagentStatus) {
     val said = stringResource(saidRes)
     Box(
         // Clears the spinner's own "Loading", so the disc says its state once.
-        Modifier.size(24.dp).background(fill, CircleShape).clearAndSetSemantics { contentDescription = said },
+        Modifier.size(30.dp).background(fill, CircleShape).clearAndSetSemantics { contentDescription = said },
         contentAlignment = Alignment.Center,
     ) {
-        if (icon == null) Spinner(Modifier.size(12.dp), color = tint)
-        else UnstyledIcon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(12.dp))
+        if (icon == null) Spinner(Modifier.size(14.dp), color = tint)
+        else UnstyledIcon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(15.dp))
     }
 }
 

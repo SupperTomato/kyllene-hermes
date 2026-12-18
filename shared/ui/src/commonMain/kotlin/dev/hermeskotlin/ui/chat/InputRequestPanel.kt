@@ -1,5 +1,15 @@
 package dev.hermeskotlin.ui.chat
 
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.onAccent
+import dev.hermeskotlin.designsystem.surface2
+import dev.hermeskotlin.designsystem.surfaceElevated
+import dev.hermeskotlin.designsystem.well
 import dev.hermeskotlin.ui.approvals3.Approvals3Countdown
 import dev.hermeskotlin.ui.approvals3.Approvals3EditButton
 import dev.hermeskotlin.ui.approvals3.Approvals3SlideToApprove
@@ -288,9 +298,9 @@ private fun InstallRow(server: McpInstall, ready: Boolean, answer: (Boolean, Map
 
 @Composable
 private fun RequestCard(question: Boolean, content: @Composable () -> Unit) {
-    // A floating card ringed in the request's own soft tint: amber for what needs care, the accent for a question.
+    // Luna's "needs you" card: floating sheet glass with a gold edge, the accent's tint washing down from its top.
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
-    val ring = Theme[colors][if (question) accentSoft else warningSoft]
+    val wash = Theme[colors][accentSoft]
     val focusInside = remember { mutableStateOf(false) }
     CompositionLocalProvider(LocalFocusInPanel provides focusInside) {
     Box(
@@ -299,10 +309,9 @@ private fun RequestCard(question: Boolean, content: @Composable () -> Unit) {
             .onFocusChanged { focusInside.value = it.hasFocus }
             .navigationBarsPadding()
             .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp)
-            .shadow(16.dp, shape, ambientColor = Color.Black.copy(alpha = 0.08f), spotColor = Color.Black.copy(alpha = 0.16f))
-            .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, ring, shape),
+            .glass(shape, Theme[colors][surfaceElevated], floating = true)
+            .drawBehind { drawRect(Brush.verticalGradient(0f to wash, 0.62f to Color.Transparent)) }
+            .border(1.dp, Theme[colors][accentStroke], shape),
     ) {
         Column(
             Modifier.heightIn(max = 460.dp).verticalScrollWithBar().padding(16.dp),
@@ -338,7 +347,6 @@ internal fun isMinimized(minimizedWith: Set<String>?, requests: List<InputReques
 @Composable
 private fun RequestPill(request: InputRequest, more: String?, onRestore: () -> Unit) {
     val question = request is InputRequest.Clarify
-    val ring = Theme[colors][if (question) accentSoft else warningSoft]
     val restore = stringResource(Res.string.chat_request_restore)
     Box(
         Modifier
@@ -350,24 +358,19 @@ private fun RequestPill(request: InputRequest, more: String?, onRestore: () -> U
         Row(
             Modifier
                 .heightIn(min = MinTouchTarget)
-                .shadow(12.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.08f), spotColor = Color.Black.copy(alpha = 0.16f))
-                .clip(CircleShape)
-                .background(Theme[colors][surface])
-                .border(1.dp, ring, CircleShape)
+                .glass(CircleShape, Theme[colors][surfaceElevated], floating = true)
+                .border(1.dp, Theme[colors][accentStroke], CircleShape)
                 .handCursor()
                 .clickable(role = Role.Button, onClickLabel = restore, onClick = onRestore)
                 .padding(start = 8.dp, end = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(28.dp).background(ring, CircleShape), contentAlignment = Alignment.Center) {
-                UnstyledIcon(
-                    if (question) Lucide.MessageCircleQuestion else Lucide.ShieldAlert,
-                    contentDescription = null,
-                    tint = Theme[colors][if (question) accentText else warning],
-                    modifier = Modifier.size(16.dp),
-                )
-            }
+            TintedIcon(
+                if (question) Lucide.MessageCircleQuestion else Lucide.ShieldAlert,
+                Theme[colors][if (question) accent else warning],
+                size = TintedIconSize.Small,
+            )
             Text(
                 stringResource(if (question) Res.string.chat_request_pill_question else Res.string.chat_request_pill_approval),
                 style = Theme[typography][label].copy(fontWeight = FontWeight.SemiBold),
@@ -422,12 +425,11 @@ private fun Header(
     onMinimize: (() -> Unit)? = null,
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(36.dp).background(soft, RoundedCornerShape(Theme[radii][radiusSmall])), contentAlignment = Alignment.Center) {
-            UnstyledIcon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
-        }
+        // [soft] was the tile's fill; the tinted circle makes its own from [tint].
+        TintedIcon(icon, tint, size = TintedIconSize.Medium)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = Theme[typography][heading], color = Theme[colors][textColor])
-            subtitle?.let { Text(it, style = Theme[typography][caption], color = Theme[colors][textTertiary]) }
+            subtitle?.let { Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary]) }
         }
         if (trailing != null) Text(trailing, style = Theme[typography][caption], color = Theme[colors][textTertiary])
         // In the top corner: folds the card to a pill, so the chat behind it can be read.
@@ -482,19 +484,34 @@ private fun AnswerKeys(ready: Boolean, onEnter: () -> Unit, onEscape: () -> Unit
     }
 }
 
-/** One of the two answers: a full-height pill, the plain one on surface-3 and the strong one in the inverse color. */
+/**
+ * One of the two answers, a full-height pill: the plain one glass with a hairline, the strong one the card's one gold
+ * action. Disabled (while the card arms, or offline), both are the neutral raised surface with tertiary text.
+ */
 @Composable
 private fun AnswerPill(text: String, strong: Boolean, enabled: Boolean, onClick: () -> Unit, modifier: Modifier, keyHint: String? = null) {
-    val fill = Theme[colors][if (strong) inverse else surface3]
-    val on = Theme[colors][if (strong) onInverse else textColor]
+    val fill = Theme[colors][
+        when {
+            !enabled -> surface3
+            strong -> accent
+            else -> surface2
+        },
+    ]
+    val on = Theme[colors][
+        when {
+            !enabled -> textTertiary
+            strong -> onAccent
+            else -> textColor
+        },
+    ]
     UnstyledButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier
             .handCursor(enabled)
             .defaultMinSize(minHeight = MinTouchTarget)
-            .alpha(if (enabled) 1f else 0.45f)
-            .background(fill, CircleShape),
+            .background(fill, CircleShape)
+            .then(if (enabled && !strong) Modifier.border(1.dp, Theme[colors][stroke], CircleShape) else Modifier),
         indication = rememberHoverIndication(on),
         contentPadding = PaddingValues(horizontal = 12.dp),
     ) {
@@ -506,7 +523,7 @@ private fun AnswerPill(text: String, strong: Boolean, enabled: Boolean, onClick:
             )
             // The key that answers the same, quieter than the answer; a screen reader is told by the button.
             if (keyHint != null) {
-                Text(keyHint, style = Theme[typography][caption], color = on.copy(alpha = 0.55f), modifier = Modifier.clearAndSetSemantics {})
+                Text(keyHint, style = Theme[typography][caption], color = if (strong && enabled) on else Theme[colors][textTertiary], modifier = Modifier.clearAndSetSemantics {})
             }
         }
     }
@@ -535,7 +552,7 @@ private fun CommandBlock(command: String) {
             Modifier
                 .fillMaxWidth()
                 .clip(shape)
-                .background(Theme[colors][background], shape)
+                .background(Theme[colors][well], shape)
                 .border(1.dp, Theme[colors][stroke], shape)
                 .padding(start = 12.dp, top = 2.dp, bottom = 2.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -785,7 +802,9 @@ private fun ChoiceRow(choice: String, question: ClarifyQuestion, selected: Boole
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (selected) Theme[colors][accentSoft] else Theme[colors][input], shape)
+            .background(if (selected) Theme[colors][accentSoft] else Theme[colors][surface2], shape)
+            .border(1.dp, if (selected) Theme[colors][accentStroke] else Theme[colors][stroke], shape)
+            .heightIn(min = MinTouchTarget)
             .handCursor()
             .then(
                 if (question.multiSelect) Modifier.toggleable(selected, role = Role.Checkbox) { onClick() }
@@ -801,7 +820,7 @@ private fun ChoiceRow(choice: String, question: ClarifyQuestion, selected: Boole
             tint = if (selected) Theme[colors][accentText] else Theme[colors][textTertiary],
             modifier = Modifier.size(18.dp),
         )
-        Text(choice, style = Theme[typography][bodySmall], color = Theme[colors][textColor])
+        Text(choice, style = Theme[typography][bodySmall], color = Theme[colors][if (selected) accentText else textColor])
     }
 }
 

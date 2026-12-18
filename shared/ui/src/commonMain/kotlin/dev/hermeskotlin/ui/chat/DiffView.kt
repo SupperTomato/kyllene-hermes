@@ -1,5 +1,12 @@
 package dev.hermeskotlin.ui.chat
 
+import androidx.compose.ui.draw.clip
+import dev.hermeskotlin.designsystem.accentSoft
+import dev.hermeskotlin.designsystem.accentText
+import dev.hermeskotlin.designsystem.label
+import dev.hermeskotlin.designsystem.radiusMedium
+import dev.hermeskotlin.designsystem.surface2
+import dev.hermeskotlin.designsystem.well
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -77,10 +84,11 @@ import dev.hermeskotlin.designsystem.typography
 @Composable
 internal fun DiffView(diff: String, title: String = "Changes", source: CommentSource? = null) {
     val files = remember(diff) { parseUnifiedDiff(diff) }
-    val shape = RoundedCornerShape(Theme[radii][radiusSmall])
+    // Luna's code: a well with a hairline at the code radius, the file names on the raised glass above their lines.
+    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(title, style = Theme[typography][caption], color = Theme[colors][textSecondary], modifier = Modifier.weight(1f))
+            Text(title, style = Theme[typography][label], color = Theme[colors][textTertiary], modifier = Modifier.weight(1f).padding(start = 4.dp))
             CopyButton(diff)
         }
         CommentableSelection(source) {
@@ -88,8 +96,9 @@ internal fun DiffView(diff: String, title: String = "Changes", source: CommentSo
                 Modifier
                     .fillMaxWidth()
                     .heightIn(max = 380.dp)
-                    .border(1.dp, Theme[colors][stroke], shape)
-                    .background(Theme[colors][background], shape),
+                    .clip(shape)
+                    .background(Theme[colors][well], shape)
+                    .border(1.dp, Theme[colors][stroke], shape),
             ) {
                 // A row's tint reaches across the box even when its code is shorter.
                 val viewport = maxWidth
@@ -162,15 +171,15 @@ private fun LazyListScope.DiffFileBlock(rows: FileRows, viewport: Dp) {
         Row(
             Modifier
                 .defaultMinSize(minWidth = viewport)
-                .background(Theme[colors][surface])
-                .padding(horizontal = 10.dp, vertical = 6.dp),
+                .background(Theme[colors][surface2])
+                .padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // The path on one line, cut where it says least and leaving room for the counts beside it.
             BasicText(
                 file.path.ifEmpty { "changes" },
-                style = Theme[typography][code].copy(fontSize = 11.5.sp, color = Theme[colors][textSecondary]),
+                style = Theme[typography][code].copy(fontSize = 12.sp, color = Theme[colors][textSecondary]),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = viewport - 64.dp),
@@ -188,12 +197,12 @@ private fun LazyListScope.DiffFileBlock(rows: FileRows, viewport: Dp) {
             DiffLineKind.Hunk -> Row(
                 Modifier
                     .fillMaxWidth()
-                    .background(Theme[colors][surface])
-                    .padding(horizontal = 10.dp, vertical = 3.dp),
+                    .background(Theme[colors][accentSoft])
+                    .padding(horizontal = 12.dp, vertical = 3.dp),
             ) {
                 BasicText(
                     line.text,
-                    style = rows.style.copy(color = Theme[colors][textTertiary]),
+                    style = rows.style.copy(color = Theme[colors][accentText]),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

@@ -73,7 +73,7 @@ internal fun ModelPresetChips(
     Column(modifier) {
         LazyRow(
             Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 20.dp),
+            contentPadding = PaddingValues(horizontal = LunaSheetCardEdge),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(presets, key = { it.key }) { preset ->

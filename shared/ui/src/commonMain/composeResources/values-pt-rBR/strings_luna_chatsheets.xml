@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_sheets_usage_title">Uso</string>
+    <string name="luna_sheets_checkpoints_empty_body">O Hermes salva um antes de mudar arquivos, para você poder voltar.</string>
+</resources>

@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.accentStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -358,7 +359,7 @@ internal fun AgentScreenCard(view: ScreenView, open: Boolean, askedEarlier: Bool
                 .heightIn(max = 560.dp)
                 .clip(shape)
                 .background(Theme[colors][surface])
-                .border(1.dp, if (takesTaps || heldTap != null) Theme[colors][accentSoft] else Theme[colors][stroke], shape)
+                .border(1.dp, if (takesTaps || heldTap != null) Theme[colors][accentStroke] else Theme[colors][stroke], shape)
                 .padding(horizontal = 14.dp, vertical = 12.dp),
         )
         val note = when {
@@ -455,7 +456,7 @@ internal fun GatewayAgentScreenCard(card: AgentScreens.GatewayCard) {
                 validateOnly = validating,
                 modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp).clip(shape)
                     .background(Theme[colors][surface])
-                    .border(1.dp, if (takesTaps) Theme[colors][accentSoft] else Theme[colors][stroke], shape)
+                    .border(1.dp, if (takesTaps) Theme[colors][accentStroke] else Theme[colors][stroke], shape)
                     .padding(12.dp),
             )
         }

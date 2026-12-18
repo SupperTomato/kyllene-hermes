@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.components.glass
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.heightIn
@@ -174,9 +175,8 @@ internal fun MediaCard(
             )
             .widthIn(max = 420.dp)
             .fillMaxWidth()
-            .clip(shape)
-            .border(1.dp, Theme[colors][stroke], shape)
-            .background(Theme[colors][surface])
+            // Luna's glass: the clip's card is a glass panel with the hairline and the top highlight.
+            .glass(shape)
             .padding(start = 6.dp, end = 4.dp, top = verticalInset, bottom = verticalInset),
     ) {
 

@@ -1,5 +1,11 @@
 package dev.hermeskotlin.ui.chat
 
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.ui.text.font.FontWeight
+import com.composables.icons.lucide.CloudOff
+import com.composables.icons.lucide.SearchX
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -113,11 +119,8 @@ internal fun QuickEffortPanel(
 ) {
     val option = selection.option
     val efforts = ReasoningEffort.choicesFor(option)
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            stringResource(Res.string.chat_quick_model_effort), style = Theme[typography][label],
-            color = Theme[colors][textColor], modifier = Modifier.semantics { heading() },
-        )
+    LunaSheetTitle(stringResource(Res.string.chat_quick_model_effort), modifier = Modifier.padding(top = 2.dp))
+    Column(Modifier.fillMaxWidth().padding(horizontal = LunaSheetEdge), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (efforts.size > 1) {
             key(selection.provider, selection.model) { EffortSlider(efforts, state.effort(option), onSelect) }
         } else if (option != null) {
@@ -128,6 +131,8 @@ internal fun QuickEffortPanel(
             text = selection.model?.let(::displayModelName) ?: stringResource(Res.string.chat_quick_model_title),
             detail = providerLabel,
             onClick = onOpenModels,
+            tintKey = selection.provider,
+            current = selection.model != null,
         )
     }
 }
@@ -143,8 +148,12 @@ private fun EffortSlider(
     val label = stringResource(Res.string.chat_quick_model_effort)
     val choice = effortLabel(choices[active])
     val accentColor = Theme[colors][accent]
+    val accentLowColor = Theme[colors][accentLow]
     val railColor = Theme[colors][surface3]
     val tickColor = Theme[colors][textTertiary]
+    val litTick = Theme[colors][onAccent]
+    val thumbColor = Theme[colors][switchThumbOn]
+    val haloColor = Theme[colors][accentSoft]
     UnstyledSlider(
         value = value,
         onValueChange = { value = it },
@@ -160,22 +169,32 @@ private fun EffortSlider(
             stateDescription = choice
         },
         track = { slider ->
-            Canvas(Modifier.fillMaxWidth().height(12.dp)) {
+            // The design's slider: a 6dp track, its fill running from the gold's shadow to the gold.
+            Canvas(Modifier.fillMaxWidth().height(6.dp)) {
                 val end = size.width * slider.fraction
                 val corner = CornerRadius(size.height / 2)
                 drawRoundRect(railColor, cornerRadius = corner)
                 if (end > 0) {
-                    drawRoundRect(accentColor, size = Size(end, size.height), cornerRadius = corner)
+                    drawRoundRect(
+                        androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(accentLowColor, accentColor), endX = end),
+                        size = Size(end, size.height), cornerRadius = corner,
+                    )
                 }
                 for (stop in choices.indices) {
                     val x = size.width * stop / choices.lastIndex
-                    drawCircle(if (stop <= active) Color.White.copy(alpha = .48f) else tickColor, 1.5.dp.toPx(), Offset(x, size.height / 2))
+                    drawCircle(if (stop <= active) litTick else tickColor, 1.5.dp.toPx(), Offset(x, size.height / 2))
                 }
             }
         },
         thumb = { slider ->
-            Box(Modifier.size(18.dp).background(Color.White, CircleShape)
-                .border(if (slider.isFocused) 3.dp else 1.dp, accentColor, CircleShape))
+            // A 22dp cream thumb in a 4dp halo of the gold's tint; focused, the halo is the gold's edge.
+            Box(
+                Modifier.size(30.dp).background(haloColor, CircleShape)
+                    .border(if (slider.isFocused) 2.dp else 0.dp, if (slider.isFocused) accentColor else Color.Transparent, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(Modifier.size(22.dp).background(thumbColor, CircleShape))
+            }
         },
     )
     val middle = active.takeIf { it in 1 until choices.lastIndex } ?: choices.size / 2
@@ -216,15 +235,15 @@ internal fun ColumnScope.QuickModelList(
     onSettings: ((AppSettings) -> AppSettings) -> Unit,
     currentEffort: ReasoningEffort?,
 ) {
-    Row(Modifier.padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.padding(start = 4.dp, end = 10.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(Lucide.ChevronLeft, stringResource(Res.string.common_back), onClick = onBack)
         Text(stringResource(if (isDesktop) Res.string.chat_quick_model_title else Res.string.chat_model_models),
-            style = if (isDesktop) Theme[typography][label] else Theme[typography][title],
+            style = if (isDesktop) Theme[typography][label] else Theme[typography][dev.hermeskotlin.designsystem.heading],
             color = Theme[colors][textColor], modifier = Modifier.semantics { heading() })
     }
     if (!isDesktop && (selection.model != null || currentEffort != null)) {
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+            Modifier.fillMaxWidth().padding(horizontal = LunaSheetEdge, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -239,7 +258,6 @@ internal fun ColumnScope.QuickModelList(
                 )
             }
         }
-        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(1.dp).background(Theme[colors][stroke]))
     }
     val saveError = picker.saveError.takeUnless { picker.saving }
     val status = if (picker.saving) stringResource(Res.string.chat_model_saving) else saveError ?: note
@@ -250,13 +268,13 @@ internal fun ColumnScope.QuickModelList(
     // Only what you can run: the providers you set up, local and custom endpoints, and free models elsewhere.
     val catalog = picker.catalog?.let { remember(it) { it.usable() } }
     if (catalog == null) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (picker.loading) dev.hermeskotlin.designsystem.components.Spinner()
-            else {
-                Text(picker.error?.ifEmpty { null } ?: stringResource(Res.string.chat_model_load_failed), color = Theme[colors][textSecondary])
-                Button(stringResource(Res.string.chat_try_again), onClick = onRefresh, variant = ButtonVariant.Secondary)
-            }
-        }
+        if (picker.loading) LunaSheetSkeleton(rows = 4, modifier = Modifier.padding(top = 8.dp))
+        else LunaSheetEmpty(
+            Lucide.CloudOff,
+            picker.error?.ifEmpty { null } ?: stringResource(Res.string.chat_model_load_failed),
+            error = true,
+            action = { Button(stringResource(Res.string.chat_try_again), onClick = onRefresh, variant = ButtonVariant.Secondary) },
+        )
         return
     }
     val stars = LocalAppSettings.current.starredModels
@@ -295,7 +313,7 @@ internal fun ColumnScope.QuickModelList(
     TextField(
         state = query, placeholder = stringResource(Res.string.chat_model_search), leadingIcon = Lucide.Search,
         clearable = true, focusRequester = focus,
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).onPreviewKeyEvent {
+        modifier = Modifier.padding(horizontal = LunaSheetCardEdge, vertical = 6.dp).onPreviewKeyEvent {
             if (it.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
             if (it.key == Key.DirectionDown) return@onPreviewKeyEvent focusManager.moveFocus(FocusDirection.Down)
             if ((it.key == Key.Enter || it.key == Key.NumPadEnter) && firstSearchResult != null) {
@@ -305,19 +323,22 @@ internal fun ColumnScope.QuickModelList(
         },
     )
 
-    val rowContent: @Composable (PickerModel, Boolean) -> Unit = { row, showProvider ->
+    val rowContent: @Composable (PickerModel, Boolean, Boolean, Boolean) -> Unit = { row, showProvider, first, last ->
         val option = row.variants.single()
         ModelRow(row, selection, option.starKey in stars, names.takeIf { showProvider },
             showId = row.name in repeatedNames[option.provider].orEmpty(),
             onClick = { onPick(option) }, onPickVariant = onPick,
-            onToggleStar = { onSettings { it.copy(starredModels = it.starredModels.toggleStar(row, option)) } }, compact = true)
+            onToggleStar = { onSettings { it.copy(starredModels = it.starredModels.toggleStar(row, option)) } }, compact = true,
+            first = first, last = last)
     }
     ScrollbarBox(list, Modifier.fillMaxWidth().weight(1f, fill = !isDesktop)) {
         val listHeight = if (isDesktop) Modifier.heightIn(max = 410.dp) else Modifier.fillMaxHeight()
         LazyColumn(Modifier.fillMaxWidth().then(listHeight).arrowFocus(), state = list) {
             if (favoriteRows.isNotEmpty()) {
                 item("favorites") { ModelPickerSectionLabel(stringResource(Res.string.chat_quick_model_favorites)) }
-                items(favoriteRows, key = { "favorite-${it.variants.single().starKey}" }) { rowContent(it, true) }
+                itemsIndexed(favoriteRows, key = { _, it -> "favorite-${it.variants.single().starKey}" }) { at, it ->
+                    rowContent(it, true, at == 0, at == favoriteRows.lastIndex)
+                }
             }
             item("providers") { ModelPickerSectionLabel(stringResource(Res.string.chat_quick_model_providers)) }
             for ((provider, models) in providerRows) {
@@ -327,24 +348,26 @@ internal fun ColumnScope.QuickModelList(
                     if (needle.isNotEmpty()) {
                         ModelPickerSectionLabel(names.getValue(provider))
                     } else {
-                        Box(Modifier.padding(horizontal = 10.dp, vertical = 2.dp)) {
+                        Box(Modifier.padding(horizontal = LunaSheetCardEdge, vertical = if (isDesktop) 2.dp else 3.dp)) {
                             PickerNavigationRow(
                                 names.getValue(provider), expanded = open, onClick = {
                                     expanded = if (provider in expanded) expanded - provider else expanded + provider
                                 },
+                                tintKey = provider,
+                                count = models.size,
                             )
                         }
                     }
                 }
-                if (open) items(models, key = { "model-${it.variants.single().starKey}" }) {
-                    rowContent(it, isDesktop || searchSpansProviders)
+                if (open) itemsIndexed(models, key = { _, it -> "model-${it.variants.single().starKey}" }) { at, it ->
+                    rowContent(it, isDesktop || searchSpansProviders, at == 0, at == models.lastIndex)
                 }
             }
             if (if (needle.isEmpty()) allRows.values.all { it.isEmpty() } else matches.isEmpty()) {
                 item("empty") {
                     val empty = if (needle.isEmpty()) stringResource(Res.string.chat_model_none)
                         else stringResource(Res.string.chat_model_no_match, needle)
-                    Text(empty, Modifier.padding(16.dp), color = Theme[colors][textSecondary])
+                    LunaSheetEmpty(if (needle.isEmpty()) Lucide.Search else Lucide.SearchX, empty)
                 }
             }
         }
@@ -352,24 +375,39 @@ internal fun ColumnScope.QuickModelList(
 }
 
 @Composable
-private fun PickerNavigationRow(text: String, detail: String? = null, expanded: Boolean? = null, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+private fun PickerNavigationRow(
+    text: String,
+    detail: String? = null,
+    expanded: Boolean? = null,
+    /** The provider the row stands for, whose tint its icon takes; null shows no icon. */
+    tintKey: String? = null,
+    count: Int? = null,
+    /** The row names the chat's model: its name in gold. */
+    current: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     val expansion = expanded?.let { stringResource(if (it) Res.string.app_expanded else Res.string.app_collapsed) }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = if (isDesktop) 36.dp else 48.dp).clip(shape).background(Theme[colors][surface2])
-            .border(1.dp, Theme[colors][strokeStrong], shape).handCursor()
+        // A desktop's popover is short: its rows keep the compact height they had.
+        Modifier.fillMaxWidth().heightIn(min = if (isDesktop) 36.dp else 56.dp).glass(shape).handCursor()
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { expansion?.let { stateDescription = it } }
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
+            .padding(horizontal = 12.dp, vertical = if (isDesktop) 3.dp else 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text, Modifier.weight(1f), style = Theme[typography][body], color = Theme[colors][textColor],
-            maxLines = 1, overflow = TextOverflow.Ellipsis)
-        detail?.let {
-            Text(it, Modifier.widthIn(max = 112.dp), style = Theme[typography][caption],
-                color = Theme[colors][textSecondary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (tintKey != null) {
+            TintedIcon(null, lunaTintFor(tintKey), size = TintedIconSize.Small, letter = text.firstOrNull { it.isLetterOrDigit() }?.uppercase().orEmpty())
         }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(text, style = Theme[typography][body].copy(fontWeight = if (current) FontWeight.SemiBold else FontWeight.Medium),
+                color = Theme[colors][if (current) accentText else textColor], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            detail?.let {
+                Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        count?.let { Text("$it", style = Theme[typography][label], color = Theme[colors][textTertiary], maxLines = 1) }
         UnstyledIcon(if (expanded == true) Lucide.ChevronDown else Lucide.ChevronRight,
-            contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(16.dp))
+            contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(18.dp))
     }
 }

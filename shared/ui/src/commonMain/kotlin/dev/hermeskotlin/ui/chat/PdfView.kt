@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -44,6 +46,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.radii
+import dev.hermeskotlin.designsystem.radiusSmall
 import dev.hermeskotlin.designsystem.stroke
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
@@ -152,12 +156,14 @@ internal fun PdfDocumentView(pages: PdfPages, modifier: Modifier = Modifier) {
 private fun PdfPage(pages: PdfPages, index: Int, count: Int) {
     val aspect = pages.aspects[index].takeIf { it.isFinite() && it > 0f }?.coerceIn(0.1f, 10f) ?: (1f / 1.414f)
     val pageLabel = stringResource(Res.string.chat_pdf_page_of, index + 1, count)
+    val paper = RoundedCornerShape(Theme[radii][radiusSmall])
     BoxWithConstraints(
         Modifier
             .fillMaxWidth()
             .aspectRatio(aspect)
+            .clip(paper)
             .background(Color.White)
-            .border(1.dp, Theme[colors][stroke])
+            .border(1.dp, Theme[colors][stroke], paper)
             .semantics { contentDescription = pageLabel },
     ) {
         val target = renderWidth(constraints.maxWidth, aspect)

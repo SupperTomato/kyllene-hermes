@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.components.glass
 import dev.hermeskotlin.ui.fullScreenDialogProperties
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
@@ -245,7 +246,7 @@ internal fun ReplyImage(
     var focused by remember { mutableStateOf(false) }
     Column(
         previewWidth
-            .clip(shape).border(1.dp, Theme[colors][stroke], shape).background(Theme[colors][surface])
+            .glass(shape)
             .then(if (isDesktop) Modifier.hoverable(hover).onFocusChanged { focused = it.hasFocus }.focusGroup() else Modifier),
     ) {
         Box(
@@ -374,7 +375,7 @@ internal fun InlineFilePreviewFrame(
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
     Column(
         Modifier.widthIn(max = maxWidth).fillMaxWidth()
-            .clip(shape).border(1.dp, Theme[colors][stroke], shape).background(Theme[colors][surface]),
+            .glass(shape),
     ) {
         ReplyFile(item, download = download, insidePreview = true)
         Spacer(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
@@ -448,9 +449,7 @@ internal fun ReplyFile(
     val container = if (insidePreview) Modifier.fillMaxWidth() else Modifier
         .widthIn(max = 420.dp)
         .fillMaxWidth()
-        .clip(shape)
-        .border(1.dp, Theme[colors][stroke], shape)
-        .background(Theme[colors][surface])
+        .glass(shape)
     val verticalPadding = if (insidePreview) 0.dp else 6.dp
     Row(
         container

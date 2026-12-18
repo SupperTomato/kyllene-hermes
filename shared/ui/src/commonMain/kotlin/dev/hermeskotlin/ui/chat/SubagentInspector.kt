@@ -1,5 +1,9 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.tintLilac
+import com.composables.icons.lucide.Bot
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -219,10 +223,16 @@ internal fun SubagentInspector(
     Column(modifier.then(keyboard).padding(horizontal = 14.dp)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            TintedIcon(Lucide.Bot, Theme[colors][tintLilac], size = TintedIconSize.Medium)
             Column(Modifier.weight(1f).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(Res.string.chat_subagent_transcript), style = Theme[typography][title], color = Theme[colors][text])
+                Text(
+                    stringResource(Res.string.chat_subagent_transcript),
+                    style = Theme[typography][dev.hermeskotlin.designsystem.heading],
+                    color = Theme[colors][text],
+                )
                 Text(
                     selected.task.goal, color = Theme[colors][textSecondary], style = Theme[typography][bodySmall],
                     maxLines = 2, overflow = TextOverflow.Ellipsis,
@@ -240,7 +250,7 @@ internal fun SubagentInspector(
                     text = stringResource(Res.string.chat_stop),
                     onClick = { onStop(stopId) },
                     modifier = Modifier.heightIn(min = MinTouchTarget).semantics { contentDescription = stopDescription },
-                    size = ButtonSize.Small, variant = ButtonVariant.Ghost, leadingIcon = Lucide.Square,
+                    size = ButtonSize.Small, variant = ButtonVariant.Danger, leadingIcon = Lucide.Square,
                 )
             }
         }

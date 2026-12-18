@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_sheets_usage_title">Usage</string>
+    <string name="luna_sheets_checkpoints_empty_body">Hermes saves one before it changes files, so you can go back.</string>
+</resources>
