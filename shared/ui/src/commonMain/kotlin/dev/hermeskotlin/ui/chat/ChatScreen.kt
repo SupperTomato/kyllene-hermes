@@ -894,7 +894,10 @@ fun ChatScreen(
         dictation = dictation,
         readAloud = readAloud,
         suggestions = viewModel.suggestions.collectAsStateWithLifecycle().value,
-        suggestedReply = viewModel.nextPrompt.suggestion.collectAsStateWithLifecycle().value,
+        // Hermes's own next-prompt suggestion first, then the Next Prompt plugin's (chatextras4/PromptSuggestion4.kt).
+        suggestedReply = dev.hermeskotlin.ui.chatextras4.PromptSuggestion4.shown(
+            state, viewModel.nextPrompt.suggestion.collectAsStateWithLifecycle().value, LocalAppSettings.current.suggestedReplies,
+        ),
         mentions = mentions,
         onMention = { bot ->
             val typed = mention ?: return@ChatView
