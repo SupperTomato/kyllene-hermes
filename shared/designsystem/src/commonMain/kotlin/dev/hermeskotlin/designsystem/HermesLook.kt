@@ -1,6 +1,8 @@
 package dev.hermeskotlin.designsystem
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.composeunstyled.theme.ThemeComposableV2
@@ -30,13 +32,41 @@ private val colorTokensByName: Map<String, ThemeToken<Color>> = listOf(
     background, surface, surface2, surface3, well, thumb, surfaceElevated, input, sidebar, userBubble, userBubbleStroke,
     onUserBubble, text, textSecondary, textTertiary, textMuted, accent, onAccent, accentText, accentSoft, inverse,
     onInverse, stroke, strokeStrong, danger, success, warning, dangerSoft, successSoft, warningSoft,
+    accentHigh, accentLow, accentStroke, accentGlow, navGlass, scrim, moonShade, highlight, cardShadow, lift,
+    skyTop, skyMid, skyGlow, skyWash, skyWash2, switchTrackOff, switchThumbOff, switchThumbOn,
+    tintPeriwinkle, tintLilac, tintMint, tintRose, tintAmber, tintSky, tintSilver,
 ).associateBy { it.name }
 
-/** [base] with [overrides] (by token name) laid over it; names that aren't colour tokens are skipped. */
+/**
+ * [base] with [overrides] (by token name) laid over it; names that aren't colour tokens are skipped. Luna's tokens that
+ * follow an overridden one are worked out again unless the look names them too: a look with its own background has
+ * no sky (its ground is flat), its own accent gets its own highlight, shadow, hairline and glow, its own sheet colour
+ * is the floating glass, and the switch follows its surfaces and accent. So high contrast and the palette editor keep
+ * every part of the app in their colours.
+ */
 internal fun lookColors(base: Map<ThemeToken<Color>, Color>, overrides: Map<String, Color>): Map<ThemeToken<Color>, Color> {
     if (overrides.isEmpty()) return base
     val out = base.toMutableMap()
     overrides.forEach { (name, color) -> colorTokensByName[name]?.let { out[it] = color } }
+    fun follow(from: ThemeToken<Color>, vararg derived: Pair<ThemeToken<Color>, (Color) -> Color>) {
+        if (from.name !in overrides) return
+        val value = out.getValue(from)
+        derived.forEach { (token, make) -> if (token.name !in overrides) out[token] = make(value) }
+    }
+    follow(
+        background,
+        skyTop to { it }, skyMid to { it },
+        skyGlow to { Color.Transparent }, skyWash to { Color.Transparent }, skyWash2 to { Color.Transparent },
+    )
+    follow(
+        accent,
+        accentHigh to { lerp(it, Color.White, 0.55f) }, accentLow to { lerp(it, Color.Black, 0.22f) },
+        accentStroke to { it.copy(alpha = 0.34f) }, accentGlow to { it.copy(alpha = 0.35f) },
+    )
+    follow(surfaceElevated, navGlass to { it })
+    follow(surface3, switchTrackOff to { it.compositeOver(out.getValue(background)) })
+    follow(textTertiary, switchThumbOff to { it })
+    follow(onAccent, switchThumbOn to { it })
     return out
 }
 
@@ -66,13 +96,15 @@ internal fun lookWeight(weight: Int): FontWeight = FontWeight(weight.coerceIn(1,
 
 /**
  * The colours the shipped theme gives [accent]'s light scheme ([dark] false) or its dark one in [darkStyle] (pure
- * black when [pureBlack]), by token name: what the palette editor shows for a colour the user hasn't set.
+ * black when [pureBlack]), by token name: what the palette editor shows for a colour the user hasn't set. The light
+ * side of Moonlight is Dawn.
  */
 fun hermesBaseColors(accent: AccentPalette, dark: Boolean, darkStyle: DarkStyle = DarkStyle.Graphite, pureBlack: Boolean = false): Map<String, Color> {
     val tokens = when {
-        !dark -> lightColors(accent.light)
-        pureBlack -> pureBlackColors(accent.black)
-        else -> darkStyle.colorsFor(accent.dark) ?: darkColors(accent.dark)
+        !dark && darkStyle == DarkStyle.Moonlight -> moonlightDawnColors(accent.dawn)
+        !dark -> withLunaExtras(lightColors(accent.light), dark = false)
+        pureBlack -> withLunaExtras(pureBlackColors(accent.black), dark = true)
+        else -> darkStyle.colorsFor(accent) ?: withLunaExtras(darkColors(accent.dark), dark = true)
     }
     return tokens.mapKeys { it.key.name }
 }

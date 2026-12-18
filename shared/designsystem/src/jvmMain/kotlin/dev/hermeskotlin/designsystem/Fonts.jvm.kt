@@ -16,3 +16,9 @@ internal actual val GeistMono = FontFamily(
     Font("geist_mono_regular.ttf", FontWeight.Normal),
     Font("geist_mono_medium.ttf", FontWeight.Medium),
 )
+
+internal actual val Sora = FontFamily(
+    Font("sora_regular.ttf", FontWeight.Normal),
+    Font("sora_semibold.ttf", FontWeight.SemiBold),
+    Font("sora_bold.ttf", FontWeight.Bold),
+)

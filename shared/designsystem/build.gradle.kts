@@ -17,7 +17,7 @@ kotlin {
         // The RTL layout harness renders the real components under Robolectric, so the host test needs the
         // module's merged Android resources (the bundled Geist fonts) rather than stubs.
         withHostTest { isIncludeAndroidResources = true }
-        // For the bundled Geist fonts in res/font (license: GEIST-OFL.txt).
+        // For the bundled Geist and Sora fonts in res/font (licences: GEIST-OFL.txt, SORA-OFL.txt).
         androidResources { enable = true }
     }
     // The desktop app (experimental). Lambdas as classes, which the app's warm-up loads ahead (see shared/ui).

@@ -9,11 +9,14 @@ import com.composeunstyled.theme.ThemeBuilderV2
 import com.composeunstyled.theme.ThemeToken
 
 /**
- * The extra dark styles beside graphite and pure black. Ayu, Gruvbox, Kanagawa, Vesper and Hyperliquid are editor and
- * app schemes that bring their own accent and ignore the one picked in Settings; Olympus is dusk indigo grounds under
- * the user's own accent (its gold is [AccentPalette.Olympus], a preset to pick).
+ * The dark styles. [Moonlight] is Luna's own and the default: the night sky with glass cards, drawn in the picked
+ * accent, with Dawn ([MoonlightDawn]) as its light side. Graphite (with the plain light scheme as its light side) is the
+ * look before Luna. Ayu, Gruvbox, Kanagawa, Vesper and Hyperliquid are editor and app schemes that bring their own
+ * accent and ignore the one picked in Settings; Olympus is dusk indigo grounds under the user's own accent (its gold
+ * is [AccentPalette.Olympus], a preset to pick).
  */
 enum class DarkStyle(val key: String, val scheme: ColorScheme?) {
+    Moonlight("moonlight", MoonlightNight),
     Graphite("graphite", null),
     Olympus("olympus", ColorScheme("dark_olympus")),
     Ayu("ayu", ColorScheme("dark_ayu")),
@@ -24,24 +27,29 @@ enum class DarkStyle(val key: String, val scheme: ColorScheme?) {
     ;
 
     /** Its ground, for a swatch. */
-    val ground: Color get() = (colorsFor(AccentPalette.Blue.dark) ?: darkColors(AccentPalette.Blue.dark)).getValue(background)
+    val ground: Color get() = (colorsFor(AccentPalette.Gold) ?: darkColors(AccentPalette.Gold.dark)).getValue(background)
 
-    /** Its accent, for a swatch: its own, or (graphite, Olympus) the one in [palette]. */
-    fun accentFor(palette: AccentPalette): Color = (colorsFor(palette.dark) ?: darkColors(palette.dark)).getValue(accent)
+    /** Its accent, for a swatch: its own, or (Moonlight, graphite, Olympus) the one in [palette]. */
+    fun accentFor(palette: AccentPalette): Color = (colorsFor(palette) ?: darkColors(palette.dark)).getValue(accent)
 
-    internal fun colorsFor(accentColors: AccentColors): Map<ThemeToken<Color>, Color>? = when (this) {
+    /** The light scheme that goes with it: Dawn for Moonlight, the plain light scheme for the others. */
+    val lightScheme: ColorScheme get() = if (this == Moonlight) MoonlightDawn else ColorScheme.Light
+
+    /** Its every colour token in [palette] (graphite's are the plain dark scheme's: null). */
+    internal fun colorsFor(palette: AccentPalette): Map<ThemeToken<Color>, Color>? = when (this) {
+        Moonlight -> moonlightNightColors(palette.night)
         Graphite -> null
-        Olympus -> olympusColors(accentColors)
-        Ayu -> ayuColors()
-        Gruvbox -> gruvboxColors()
-        Kanagawa -> kanagawaColors()
-        Vesper -> vesperColors()
-        Hyperliquid -> hyperliquidColors()
+        Olympus -> withLunaExtras(olympusColors(palette.dark), dark = true)
+        Ayu -> withLunaExtras(ayuColors(), dark = true)
+        Gruvbox -> withLunaExtras(gruvboxColors(), dark = true)
+        Kanagawa -> withLunaExtras(kanagawaColors(), dark = true)
+        Vesper -> withLunaExtras(vesperColors(), dark = true)
+        Hyperliquid -> withLunaExtras(hyperliquidColors(), dark = true)
     }
 
     companion object {
-        /** The style called [key]; graphite for one this version doesn't know. */
-        fun of(key: String?): DarkStyle = entries.firstOrNull { it.key == key } ?: Graphite
+        /** The style called [key]; Moonlight, the default, for one this version doesn't know. */
+        fun of(key: String?): DarkStyle = entries.firstOrNull { it.key == key } ?: Moonlight
     }
 }
 
@@ -50,7 +58,7 @@ enum class DarkStyle(val key: String, val scheme: ColorScheme?) {
 internal fun ThemeBuilderV2.darkStyleSchemes(palette: AccentPalette, overrides: Map<String, Color> = emptyMap()) {
     DarkStyle.entries.forEach { style ->
         val scheme = style.scheme ?: return@forEach
-        colorScheme(scheme) { ownColors(lookColors(style.colorsFor(palette.dark)!!, overrides)) }
+        colorScheme(scheme) { ownColors(lookColors(style.colorsFor(palette)!!, overrides)) }
     }
 }
 

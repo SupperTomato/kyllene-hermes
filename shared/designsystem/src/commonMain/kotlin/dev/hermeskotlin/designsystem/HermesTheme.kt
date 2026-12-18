@@ -21,8 +21,8 @@ val PureBlack = ColorScheme("pure_black")
 
 /**
  * The app theme in Herald blue. Light/dark follow the system unless a [ColorScheme] is passed:
- * `HermesTheme(ColorScheme.Dark) { ... }`, or [PureBlack]. [hermesTheme] gives it in another accent.
- * The colors are in ThemeColors.kt.
+ * `HermesTheme(ColorScheme.Dark) { ... }`, [PureBlack], or Luna's [MoonlightNight] and [MoonlightDawn].
+ * [hermesTheme] gives it in another accent. The colors are in ThemeColors.kt, MoonlightColors.kt and DarkStyles.kt.
  */
 val HermesTheme = buildHermesTheme(AccentPalette.Blue)
 
@@ -42,31 +42,35 @@ internal fun buildHermesTheme(palette: AccentPalette, look: HermesLook = HermesL
     colorSchemeTransitionSpec = tween(180)
 
     properties[radii] = mapOf(
-        radiusXSmall to 6.dp,
-        radiusSmall to 10.dp,
-        radiusMedium to 14.dp,
-        radiusLarge to 20.dp,
-        radiusXLarge to 26.dp,
+        radiusXSmall to 9.dp,
+        radiusSmall to 12.dp,
+        radiusMedium to 16.dp,
+        radiusLarge to 22.dp,
+        radiusXLarge to 28.dp,
+        radiusSheet to 36.dp,
         radiusFull to 999.dp,
     )
 
-    // Hierarchy comes from size and color steps, so only 400, 500 and 600 are used.
+    // Sora for display, titles and headings; Geist for the rest; Geist Mono for code. A typeface the user picked
+    // replaces both Sora and Geist.
+    val titles = lookText.copy(fontFamily = look.font ?: Sora, fontWeight = FontWeight.SemiBold)
     properties[typography] = mapOf(
-        display to lookText.copy(fontSize = 32.sp, lineHeight = 35.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.03).em),
-        title to lookText.copy(fontSize = 22.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.02).em),
-        heading to lookText.copy(fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.01).em),
-        body to lookText.copy(fontSize = 15.sp, lineHeight = 22.5.sp),
-        bodySmall to lookText.copy(fontSize = 13.5.sp, lineHeight = 19.5.sp),
-        label to lookText.copy(fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium),
-        caption to lookText.copy(fontSize = 12.sp, lineHeight = 16.sp),
-        code to TextStyle(fontFamily = GeistMono, fontSize = 12.5.sp, lineHeight = 19.5.sp, textDirection = TextDirection.Ltr),
-        eyebrow to lookText.copy(fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.08.em),
-        wordmark to baseText.copy(fontSize = 56.sp, lineHeight = 52.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.08.em),
+        display to titles.copy(fontSize = 34.sp, lineHeight = 37.sp, letterSpacing = (-0.025).em),
+        pageTitle to titles.copy(fontSize = 32.sp, lineHeight = 35.sp, letterSpacing = (-0.022).em),
+        title to titles.copy(fontSize = 22.sp, lineHeight = 27.sp, letterSpacing = (-0.015).em),
+        heading to titles.copy(fontSize = 18.sp, lineHeight = 22.sp, letterSpacing = (-0.01).em),
+        wordmark to titles.copy(fontSize = 22.sp, lineHeight = 26.sp, letterSpacing = (-0.015).em),
+        body to lookText.copy(fontSize = 15.sp, lineHeight = 23.sp),
+        bodySmall to lookText.copy(fontSize = 13.5.sp, lineHeight = 19.sp),
+        label to lookText.copy(fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold),
+        caption to lookText.copy(fontSize = 12.5.sp, lineHeight = 17.sp),
+        code to TextStyle(fontFamily = GeistMono, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, textDirection = TextDirection.Ltr),
+        eyebrow to lookText.copy(fontSize = 13.5.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.01.em),
     )
 
     // Selection keeps a stronger tint than accent soft, which is too faint behind selected text.
     colorScheme(ColorScheme.Light) {
-        val light = lookColors(lightColors(palette.light), look.light)
+        val light = lookColors(withLunaExtras(lightColors(palette.light), dark = false), look.light)
         properties[colors] = light
         defaultContentColor = light.getValue(text)
         defaultIndication = rememberHoverIndication(light.getValue(text), light.getValue(accent))
@@ -74,23 +78,32 @@ internal fun buildHermesTheme(palette: AccentPalette, look: HermesLook = HermesL
     }
 
     colorScheme(ColorScheme.Dark) {
-        val dark = lookColors(darkColors(palette.dark), look.dark)
+        val dark = lookColors(withLunaExtras(darkColors(palette.dark), dark = true), look.dark)
         properties[colors] = dark
         defaultContentColor = dark.getValue(text)
         defaultIndication = rememberHoverIndication(dark.getValue(text), dark.getValue(accent))
         defaultTextSelectionColors = TextSelectionColors(dark.getValue(accentText), dark.getValue(accentText).copy(alpha = 0.35f))
     }
 
-    // Ayu, Gruvbox, Olympus and the other dark styles (DarkStyles.kt).
+    // Moonlight, Ayu, Gruvbox, Olympus and the other dark styles (DarkStyles.kt).
     darkStyleSchemes(palette, look.dark)
 
+    // Moonlight's light side.
+    colorScheme(MoonlightDawn) {
+        val dawn = lookColors(moonlightDawnColors(palette.dawn), look.light)
+        properties[colors] = dawn
+        defaultContentColor = dawn.getValue(text)
+        defaultIndication = rememberHoverIndication(dawn.getValue(text), dawn.getValue(accent))
+        defaultTextSelectionColors = TextSelectionColors(dawn.getValue(accentLow), dawn.getValue(accent).copy(alpha = 0.3f))
+    }
+
     colorScheme(PureBlack) {
-        val black = lookColors(pureBlackColors(palette.black), look.dark)
+        val black = lookColors(withLunaExtras(pureBlackColors(palette.black), dark = true), look.dark)
         properties[colors] = black
         defaultContentColor = black.getValue(text)
         defaultIndication = rememberHoverIndication(black.getValue(text), black.getValue(accent))
         defaultTextSelectionColors = TextSelectionColors(black.getValue(accentText), black.getValue(accentText).copy(alpha = 0.35f))
     }
 
-    defaultTextStyle = lookText.copy(fontSize = 15.sp, lineHeight = 22.5.sp)
+    defaultTextStyle = lookText.copy(fontSize = 15.sp, lineHeight = 23.sp)
 }

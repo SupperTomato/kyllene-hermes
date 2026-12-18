@@ -19,8 +19,8 @@ import kotlinx.serialization.Serializable
 
 enum class ThemeMode { System, Light, Dark }
 
-/** The accent [AppSettings.accent] starts with: Desktop's blue. */
-const val DEFAULT_ACCENT = "Blue"
+/** The accent [AppSettings.accent] starts with: Luna's moonlight gold (the old default, Blue, moves to it once: LunaLookMigration.kt). */
+const val DEFAULT_ACCENT = "Gold"
 
 /** How much bigger or smaller than the system font size the app draws text. */
 enum class TextSize(val scale: Float) {
@@ -311,8 +311,11 @@ data class AppSettings(
     val notifySuggestedReplies: Boolean = true,
     /** Sidebar rows, the Running filter and the chat options button show background processes and subagents. */
     val backgroundWorkIndicators: Boolean = true,
-    /** The dark theme's style (`DarkStyle.key`): graphite, or Ayu, Gruvbox, Kanagawa, Vesper, Hyperliquid, Olympus. */
-    val darkStyle: String = "graphite",
+    /**
+     * The dark theme's style (`DarkStyle.key`): moonlight (Luna's Night, with Dawn as its light side), or graphite, Ayu,
+     * Gruvbox, Kanagawa, Vesper, Hyperliquid, Olympus.
+     */
+    val darkStyle: String = LUNA_DEFAULT_DARK_STYLE,
     /** Model setups saved as one-tap chips in the model sheet, oldest first. */
     val modelPresets: List<dev.hermeskotlin.core.models.ModelPreset> = emptyList(),
     /** A flip phone's cover screen draws everything a little smaller, so the chat and composer fit it. */
@@ -717,6 +720,16 @@ data class AppSettings(
     /** Sensitive Android powers, all off: the Hermes keyboard, the talk key, Run in Termux (SensitiveControlSettings.kt). This device's only. */
     @DeviceLocal
     val sensitiveControl: SensitiveControlSettings = SensitiveControlSettings(),
+    // --- Luna's look (designsystem LunaSky.kt, ui settings/LunaSkySettingsRows.kt) ---
+    /** Stars twinkle slowly in the sky behind the home screen (Night only; still with reduced motion or battery saver). */
+    val lunaSkyStars: Boolean = true,
+    /** The soft moonglow and colour wash behind the top of each screen. */
+    val lunaSkyGlow: Boolean = true,
+    /** Hermes's moon is lit as tonight's real moon; off, it is always a calm crescent. */
+    val lunaRealMoon: Boolean = true,
+    /** The one-time move from the old default look (graphite and Blue) to Moonlight and Gold has run (LunaLookMigration.kt). */
+    @DeviceLocal
+    val lunaLookMigrated: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */
@@ -769,8 +782,12 @@ class SettingsStore(private val store: KeyValueStore, private val scope: Corouti
     init {
         scope.launch {
             val stored = store.get(KEY)?.let { runCatching { HermesJson.decodeFromString(AppSettings.serializer(), it) }.getOrNull() }
+            // Luna's look, once, for stored settings still on the old default one (LunaLookMigration.kt).
+            val start = stored?.let(::lunaMigrateLook) ?: AppSettings()
             // An update made before the read finished wins over the stored copy.
-            _settings.compareAndSet(null, stored ?: AppSettings())
+            if (_settings.compareAndSet(null, start) && stored != null && start != stored) {
+                writes.withLock { if (_settings.value == start) store.put(KEY, HermesJson.encodeToString(AppSettings.serializer(), start)) }
+            }
         }
     }
 
@@ -779,7 +796,8 @@ class SettingsStore(private val store: KeyValueStore, private val scope: Corouti
         scope.launch {
             writes.withLock {
                 // Only the newest value matters if several writes queue up.
-                if (_settings.value == next) store.put(KEY, HermesJson.encodeToString(AppSettings.serializer(), next))
+                // Whatever is written was chosen in Luna's look: the move from the old defaults never applies to it.
+                if (_settings.value == next) store.put(KEY, HermesJson.encodeToString(AppSettings.serializer(), next.copy(lunaLookMigrated = true)))
             }
         }
     }
