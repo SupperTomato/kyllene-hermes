@@ -65,4 +65,13 @@
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">Não nesta conexão</string>
     <string name="port4_endpoints4_api_missing_detail">Configurações, ferramentas e habilidades, arquivos, as páginas dos agentes, notificações e chamadas ao vivo precisam do painel (porta 9119). Adicione o painel como gateway para usá-los; aqui as aprovações só aparecem dentro de uma conversa.</string>
+    <string name="port4_endpoints4_voice_title">Vozes do Hermes</string>
+    <string name="port4_endpoints4_voice_ok">Neste servidor</string>
+    <string name="port4_endpoints4_voice_missing">Não estão neste servidor</string>
+    <string name="port4_endpoints4_voice_missing_detail">O gateway precisa aqui do plugin hermes-audio-api para a voz do Hermes. Até lá, o Luna lê as respostas com o mecanismo de voz escolhido nas Configurações ou com a voz do telefone.</string>
+    <string name="port4_endpoints4_voice_unknown">Não foi possível consultar o servidor</string>
+    <string name="port4_endpoints4_voice_read">Ler em voz alta</string>
+    <string name="port4_endpoints4_voice_stop">Parar de ler</string>
+    <string name="port4_endpoints4_voice_speak">Ditar uma mensagem</string>
+    <string name="port4_endpoints4_voice_listening">Parar de ouvir</string>
 </resources>

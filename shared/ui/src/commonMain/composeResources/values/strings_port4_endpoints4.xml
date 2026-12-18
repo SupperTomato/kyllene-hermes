@@ -65,4 +65,13 @@
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">Not on this connection</string>
     <string name="port4_endpoints4_api_missing_detail">Settings, tools and skills, files, the agents’ pages, push and live calls need the dashboard (port 9119). Add the dashboard as a gateway to use them; approvals come only inside a chat here.</string>
+    <string name="port4_endpoints4_voice_title">Hermes’s voices</string>
+    <string name="port4_endpoints4_voice_ok">On this server</string>
+    <string name="port4_endpoints4_voice_missing">Not on this server</string>
+    <string name="port4_endpoints4_voice_missing_detail">The gateway needs the hermes-audio-api plugin for Hermes’s own voice here. Until then Luna reads replies with the speech engine picked in Settings, or the phone’s voice.</string>
+    <string name="port4_endpoints4_voice_unknown">Couldn’t ask the server</string>
+    <string name="port4_endpoints4_voice_read">Read aloud</string>
+    <string name="port4_endpoints4_voice_stop">Stop reading</string>
+    <string name="port4_endpoints4_voice_speak">Speak a message</string>
+    <string name="port4_endpoints4_voice_listening">Stop listening</string>
 </resources>

@@ -65,4 +65,13 @@
     <string name="port4_endpoints4_api_transport_completions">Chat Completions</string>
     <string name="port4_endpoints4_api_missing">Nicht über diese Verbindung</string>
     <string name="port4_endpoints4_api_missing_detail">Einstellungen, Werkzeuge und Skills, Dateien, die Seiten der Agenten, Push und Live-Anrufe brauchen das Dashboard (Port 9119). Füge das Dashboard als Gateway hinzu, um sie zu nutzen; Freigaben gibt es hier nur im Chat.</string>
+    <string name="port4_endpoints4_voice_title">Stimmen von Hermes</string>
+    <string name="port4_endpoints4_voice_ok">Auf diesem Server</string>
+    <string name="port4_endpoints4_voice_missing">Nicht auf diesem Server</string>
+    <string name="port4_endpoints4_voice_missing_detail">Das Gateway braucht hier das Plugin hermes-audio-api für die Stimme von Hermes. Bis dahin liest Luna Antworten mit der in den Einstellungen gewählten Sprachausgabe oder der Stimme des Telefons vor.</string>
+    <string name="port4_endpoints4_voice_unknown">Server konnte nicht gefragt werden</string>
+    <string name="port4_endpoints4_voice_read">Vorlesen</string>
+    <string name="port4_endpoints4_voice_stop">Vorlesen beenden</string>
+    <string name="port4_endpoints4_voice_speak">Nachricht sprechen</string>
+    <string name="port4_endpoints4_voice_listening">Zuhören beenden</string>
 </resources>

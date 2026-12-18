@@ -65,4 +65,13 @@
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">Pas avec cette connexion</string>
     <string name="port4_endpoints4_api_missing_detail">Les réglages, les outils et compétences, les fichiers, les pages des agents, les notifications et les appels en direct demandent le tableau de bord (port 9119). Ajoutez-le comme passerelle pour les utiliser ; ici, les autorisations n’arrivent que dans une discussion.</string>
+    <string name="port4_endpoints4_voice_title">Voix de Hermes</string>
+    <string name="port4_endpoints4_voice_ok">Sur ce serveur</string>
+    <string name="port4_endpoints4_voice_missing">Pas sur ce serveur</string>
+    <string name="port4_endpoints4_voice_missing_detail">La passerelle a besoin ici du plugin hermes-audio-api pour la voix de Hermes. D’ici là, Luna lit les réponses avec le moteur vocal choisi dans les réglages, ou la voix du téléphone.</string>
+    <string name="port4_endpoints4_voice_unknown">Impossible d’interroger le serveur</string>
+    <string name="port4_endpoints4_voice_read">Lire à voix haute</string>
+    <string name="port4_endpoints4_voice_stop">Arrêter la lecture</string>
+    <string name="port4_endpoints4_voice_speak">Dicter un message</string>
+    <string name="port4_endpoints4_voice_listening">Arrêter l’écoute</string>
 </resources>

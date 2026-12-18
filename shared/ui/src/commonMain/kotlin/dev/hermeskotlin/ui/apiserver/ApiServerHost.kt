@@ -153,6 +153,6 @@ internal fun ApiServerOverlay(reopen: Boolean) {
     )
 }
 
-/** Gateway voice on this page; none until the voice item hooks in here. */
+/** Gateway voice on this page (ApiServerVoiceUi.kt). */
 @Composable
-internal fun apiServerVoiceSlots(model: ApiServerPageModel): ApiServerVoiceSlots = ApiServerVoiceSlots.None
+internal fun apiServerVoiceSlots(model: ApiServerPageModel): ApiServerVoiceSlots = apiServerVoiceSlotsFor(model)

@@ -65,4 +65,13 @@
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">Ezen a kapcsolaton nincs</string>
     <string name="port4_endpoints4_api_missing_detail">A beállításokhoz, eszközökhöz és képességekhez, fájlokhoz, az ügynökök oldalaihoz, az értesítésekhez és az élő hívásokhoz az irányítópult kell (9119-es port). Add hozzá gatewayként az irányítópultot; itt jóváhagyás csak csevegésen belül jön.</string>
+    <string name="port4_endpoints4_voice_title">Hermes hangjai</string>
+    <string name="port4_endpoints4_voice_ok">Ezen a szerveren elérhető</string>
+    <string name="port4_endpoints4_voice_missing">Ezen a szerveren nincs</string>
+    <string name="port4_endpoints4_voice_missing_detail">A gatewaynek itt a hermes-audio-api bővítmény kell Hermes saját hangjához. Addig a Luna a beállításokban választott beszédmotorral vagy a telefon hangján olvassa fel a válaszokat.</string>
+    <string name="port4_endpoints4_voice_unknown">Nem sikerült megkérdezni a szervert</string>
+    <string name="port4_endpoints4_voice_read">Felolvasás</string>
+    <string name="port4_endpoints4_voice_stop">Felolvasás leállítása</string>
+    <string name="port4_endpoints4_voice_speak">Üzenet diktálása</string>
+    <string name="port4_endpoints4_voice_listening">Hallgatás leállítása</string>
 </resources>

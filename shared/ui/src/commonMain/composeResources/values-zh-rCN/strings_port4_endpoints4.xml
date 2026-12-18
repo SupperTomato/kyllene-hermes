@@ -65,4 +65,13 @@
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">此连接不支持</string>
     <string name="port4_endpoints4_api_missing_detail">设置、工具和技能、文件、智能体页面、推送和实时通话需要仪表盘（端口 9119）。将仪表盘添加为网关即可使用；在这里，审批只会出现在对话中。</string>
+    <string name="port4_endpoints4_voice_title">Hermes 的语音</string>
+    <string name="port4_endpoints4_voice_ok">此服务器可用</string>
+    <string name="port4_endpoints4_voice_missing">此服务器没有</string>
+    <string name="port4_endpoints4_voice_missing_detail">网关需要 hermes-audio-api 插件才能在这里使用 Hermes 自己的语音。在此之前，Luna 会用设置中选择的语音引擎或手机自带的语音朗读回复。</string>
+    <string name="port4_endpoints4_voice_unknown">无法询问服务器</string>
+    <string name="port4_endpoints4_voice_read">朗读</string>
+    <string name="port4_endpoints4_voice_stop">停止朗读</string>
+    <string name="port4_endpoints4_voice_speak">说一条消息</string>
+    <string name="port4_endpoints4_voice_listening">停止聆听</string>
 </resources>
