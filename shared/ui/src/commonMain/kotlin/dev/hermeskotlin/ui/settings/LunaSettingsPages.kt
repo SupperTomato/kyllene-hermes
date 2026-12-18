@@ -181,6 +181,8 @@ internal fun LunaSettingsPageBody(page: LunaSettingsPage, d: LunaSettingsDeps, o
             LunaGroup(null) { ScreenUseSettingsRows(d.settings, d.onUpdate) }
             // Watching a bot's screen: what the gateway offers, and Copy and Paste with it (botscreen/).
             dev.hermeskotlin.ui.botscreen.BotScreenSettingsSection(d.settings, d.onUpdate)
+            // Hermes's browser beside the chat, opening by itself while it browses (browser4/).
+            dev.hermeskotlin.ui.browser4.Browser4SettingsSection(d.settings, d.onUpdate)
         }
         LunaSettingsPage.Voice -> VoicePage(d, onOpen)
         LunaSettingsPage.VoiceChat -> VoiceChatPage(d)

@@ -804,6 +804,9 @@ data class AppSettings(
     val watchWakePhrase: Boolean = false,
     /** Generative cards in replies (uicards4) (UiCards4Settings.kt). */
     val uiCards4: UiCards4Settings = UiCards4Settings(),
+    /** The agent's browser docked beside the chat (browser4, core/browser4/BrowserDockSettings.kt). This device's only. */
+    @DeviceLocal
+    val browserDock: dev.hermeskotlin.core.browser4.BrowserDockSettings = dev.hermeskotlin.core.browser4.BrowserDockSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */
