@@ -187,7 +187,11 @@ internal fun LunaSettingsPageBody(page: LunaSettingsPage, d: LunaSettingsDeps, o
         LunaSettingsPage.VoiceDictation -> VoiceDictationPage(d)
         LunaSettingsPage.VoiceWake -> VoiceWakePage(d)
         LunaSettingsPage.VoiceReadAloud -> VoiceReadAloudPage(d)
-        LunaSettingsPage.VoiceEngines -> LunaGroup(null) { SpeechEnginesSettings(d.settings, d.onUpdate, d.gatewayUrl) }
+        LunaSettingsPage.VoiceEngines -> LunaGroup(null) {
+            SpeechEnginesSettings(d.settings, d.onUpdate, d.gatewayUrl)
+            // Whisper's phantom phrases dropped (voice4, Voice4SettingsRows.kt).
+            Voice4PhantomRow(d.settings, d.onUpdate)
+        }
         LunaSettingsPage.Notifications -> NotificationsPage(d)
         LunaSettingsPage.Phone -> PhonePage(d)
         LunaSettingsPage.Shortcuts -> ShortcutsPage(d)

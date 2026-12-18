@@ -139,6 +139,8 @@ data class VoiceChatState(
     val mood: dev.hermeskotlin.core.voice.VoiceMood? = null,
     /** Live calls, round 3: timed captions, standby, tasks, a phone call's pause, the last call's summary (LiveCalls3.kt). */
     val calls3: LiveCalls3View = LiveCalls3View(),
+    /** voice4: "heard only noise", or that the phone's microphone took over from the earphones'; shown on the voice screen. */
+    val voice4Note: String? = null,
 )
 
 data class DictationState(
@@ -232,6 +234,8 @@ class VoiceController(
     private var outOfSight = false
     /** Talk lets the chained chat's audio go while it waits at Ready, and takes it again on the press. */
     private var talkRoute: Pair<() -> Unit, () -> Unit>? = null
+    /** Round 4's speech extras, each behind its own switch in Settings › Voice (Voice4Voice.kt). */
+    private val voice4 = Voice4Hooks(player, deviceLock)
     /** What each spoken line does on its way out: levelled, kept for Repeat, measured for the agent (VoiceOutputLine). */
     private val output = VoiceOutputLine(
         prefs = { listening.prefs },
@@ -1460,6 +1464,7 @@ class VoiceController(
         val heard = HeardAudio(LIVE_PRE_ROLL_BYTES)
         var live: Deferred<String?>? = null
         val open = OpenFlag()
+        val noiseMark = voice4.noiseMark(audio)
         val recording = try {
             unlessMuted({ null }) {
                 if (_chat.value.pressToTalk != held) return@unlessMuted null
@@ -1525,6 +1530,9 @@ class VoiceController(
         if (_chat.value.muted) return@coroutineScope null
         // From here, an error on show is this turn's own.
         _chat.update { it.copy(error = null) }
+        // Whisper heard only noise (its phantom was dropped), or the phone's microphone took over: said on screen.
+        val note = voice4.heardOnlyNoise(audio, noiseMark, transcript)
+        _chat.update { it.copy(voice4Note = note, error = note ?: it.error) }
         if (transcript.isBlank()) Heard.Silence else Heard.Words(transcript)
     }
 

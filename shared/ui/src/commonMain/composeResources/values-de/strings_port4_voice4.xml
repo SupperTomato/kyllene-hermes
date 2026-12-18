@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_voice4_heard_only_noise">Es war nur Rauschen zu hören, deshalb wurde nichts gesendet. Sag es bitte noch einmal.</string>
+    <string name="port4_voice4_phantoms">Whispers Phantomsätze verwerfen</string>
+    <string name="port4_voice4_phantoms_detail">Wenn Whisper auf diesem Telefon oder auf deinem Wyoming-Server bei Rauschen nur einen seiner bekannten Sätze („Danke fürs Zuschauen“, ein Untertitel-Hinweis) oder immer wieder dasselbe Wort aufschreibt, wird das nicht gesendet, und der Sprachchat sagt, dass er nur Rauschen gehört hat. Ein Satz, der solche Wörter nur enthält, wird immer gesendet.</string>
+</resources>

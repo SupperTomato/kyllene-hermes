@@ -16,6 +16,8 @@ import dev.hermeskotlin.core.voice.SpokenAudio
 import dev.hermeskotlin.core.voice.speakableText
 import dev.hermeskotlin.core.voice.speechChunks
 import dev.hermeskotlin.core.voice.wav
+import dev.hermeskotlin.core.voice.PhantomFilteredTranscription
+import dev.hermeskotlin.core.voice.withoutWhisperPhantom
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -49,6 +51,14 @@ class SpeechEngines(
     private val clock: TimeSource = TimeSource.Monotonic,
 ) {
     @Volatile private var sttDown: TimeMark? = null
+
+    /** How many transcripts were dropped as Whisper's phantoms (WhisperPhantoms.kt): a voice chat's "heard only noise". */
+    @Volatile var droppedNoise: Int = 0
+        private set
+
+    private fun noteDropped() {
+        droppedNoise++
+    }
 
     @Volatile private var ttsDown: TimeMark? = null
 
@@ -91,7 +101,8 @@ class SpeechEngines(
             prefs.speechInputSource == SpeechInputSource.OnDevice -> SpeechEngineUsed.OnDevice
             else -> SpeechEngineUsed.Wyoming
         }
-        return text
+        // Whisper's phantom phrases never become a turn: blank, as if nothing was said (WhisperPhantoms.kt).
+        return text?.let { withoutWhisperPhantom(it, prefs.voice4.dropWhisperPhantoms, ::noteDropped) }
     }
 
     /** [text] voiced by the Wyoming server as WAV, or null for the gateway to voice it. */
@@ -135,7 +146,12 @@ class SpeechEngines(
                 val live = attempt(::markSttDown) {
                     wyoming.live(address, sampleRate, whisperLanguage(prefs), onPartial, onEnd, onFailed = ::markSttDown)
                 }
-                if (live == null) Route.Gateway else Route.Engine(live).also { lastInput = SpeechEngineUsed.Wyoming }
+                if (live == null) {
+                    Route.Gateway
+                } else {
+                    // Its final words pass the phantom filter, as a whole recording's do.
+                    Route.Engine(PhantomFilteredTranscription(live, { this.prefs().voice4.dropWhisperPhantoms }, ::noteDropped)).also { lastInput = SpeechEngineUsed.Wyoming }
+                }
             }
         }
     }

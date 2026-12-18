@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_voice4_heard_only_noise">Só se ouviu ruído, então nada foi enviado. Diga de novo.</string>
+    <string name="port4_voice4_phantoms">Descartar as frases fantasma do Whisper</string>
+    <string name="port4_voice4_phantoms_detail">Quando o Whisper deste telefone ou do seu servidor Wyoming escreve só uma das frases conhecidas para ruído (“Obrigado por assistir”, um crédito de legendas) ou a mesma palavra várias vezes, nada é enviado, e o chat de voz avisa que só ouviu ruído. Uma frase que apenas contém essas palavras é sempre enviada.</string>
+</resources>

@@ -132,6 +132,9 @@ class AudioApi(
     suspend fun speak(url: GatewayUrl, text: String, profile: String?): ApiResult<SpokenAudio> =
         engines?.speak(url, text)?.let { ApiResult.Success(it) } ?: speakOnGateway(url, text, profile)
 
+    /** How many transcripts were dropped as Whisper's phantoms so far (WhisperPhantoms.kt); 0 without the engines. */
+    fun droppedNoise(): Int = engines?.droppedNoise ?: 0
+
     @OptIn(ExperimentalEncodingApi::class)
     private suspend fun speakOnGateway(url: GatewayUrl, text: String, profile: String?): ApiResult<SpokenAudio> = apiCall {
         client.post(url.resolve("api/audio/speak")) {
