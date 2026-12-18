@@ -802,6 +802,9 @@ data class AppSettings(
     /** Call engines, round 4: the live call's voice model (GPT-Live or Qwen-Audio); this device's only (Engines4Settings.kt). */
     @DeviceLocal
     val engines4: Engines4Settings = Engines4Settings(),
+    /** Listening engines (listen4): the keyword model for the wake phrase, voice-chat commands, other apps' audio; all off (Listen4Settings.kt). */
+    @PhoneOnly
+    val listen4: Listen4Settings = Listen4Settings(),
 )
 
 /** Where [AppSettings.lastProjects] keeps [gateway]'s project for [profile] (null: the launch profile). */

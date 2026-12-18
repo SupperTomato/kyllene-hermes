@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): transcribing other apps' audio. -->
+<resources>
+    <string name="listen4_capture_channel">Andere Apps mitschreiben</string>
+    <string name="listen4_capture_title">Schreibt mit, was gerade läuft</string>
+    <string name="listen4_capture_text">Auf diesem Telefon mitgeschrieben. Nichts wird gesendet, bis du es sendest.</string>
+    <string name="listen4_capture_stop">Stoppen</string>
+    <string name="listen4_ready_title">Mitschrift fertig</string>
+    <string name="listen4_ready_text">Tippen, um sie in einen neuen Chat zu legen. Nichts wird gesendet, bis du es sendest.</string>
+</resources>

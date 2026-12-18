@@ -105,7 +105,8 @@ class PhoneWake(
 ) {
     /** The last seconds the wake listen heard, for Voice Match to check the voice that said it (WakeListening3Wake.kt). */
     private val heardAudio = VoiceMatchRing()
-    private val listener = WakePhraseListener(AndroidDeviceDictation(app, preBuffer = { wakeListening3PreBuffer(settings) }, tap = heardAudio::add))
+    // Its ears: the recognizer, or the keyword model while it's picked (listen4, Listen4Wake.kt).
+    private val listener = WakePhraseListener(dev.hermeskotlin.android.listen4.listen4WakeDictation(app, settings, AndroidDeviceDictation(app, preBuffer = { wakeListening3PreBuffer(settings) }, tap = heardAudio::add), heardAudio::add))
     private val audio = app.getSystemService(AudioManager::class.java)
     private val screen = MutableStateFlow(app.getSystemService(PowerManager::class.java)?.isInteractive != false)
 
