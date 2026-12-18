@@ -68,7 +68,8 @@ class Push4SnapshotsTest {
             }
             magpieSnapshot("push4-inbox-bots-$mode", heightDp = 620, dark = dark) {
                 Column {
-                    Push4InboxBotRow(InboxUiState(runs = RUNS, botFilter = "work")) {}
+                    // All bots shown, as the approvals below come from more than one.
+                    Push4InboxBotRow(InboxUiState(runs = RUNS)) {}
                     Push4InboxProfileErrors(mapOf("research" to "profile store locked"), onRetry = {})
                     Push4OutsideApprovals(OUTSIDE) { _, _ -> }
                 }

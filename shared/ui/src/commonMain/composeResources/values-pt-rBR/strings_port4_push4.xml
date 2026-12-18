@@ -66,8 +66,8 @@
     <string name="port4_push4_proposal_deny">Recusar nº %1$d</string>
     <string name="port4_push4_proposal_sent">Enviado ao chat.</string>
     <string name="port4_push4_proposal_not_sent">Não enviado: o Luna não está conectado ao gateway.</string>
-    <string name="port4_push4_outside_from_cli">Uma sessão do terminal pergunta</string>
-    <string name="port4_push4_outside_from_script">Um script no gateway pergunta</string>
+    <string name="port4_push4_outside_from_cli">Sessão de terminal</string>
+    <string name="port4_push4_outside_from_script">Script no gateway</string>
     <string name="port4_push4_outside_allow">Permitir uma vez</string>
     <string name="port4_push4_outside_deny">Recusar</string>
     <string name="port4_push4_outside_too_late">Esse pedido não estava mais esperando (respondido, ou expirou e foi negado).</string>
