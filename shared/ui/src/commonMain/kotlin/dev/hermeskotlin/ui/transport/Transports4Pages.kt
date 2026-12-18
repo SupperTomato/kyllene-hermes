@@ -66,6 +66,7 @@ import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.LocalAppSettings
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.isDesktop
+import dev.hermeskotlin.ui.bedside.bedsideTime
 import dev.hermeskotlin.ui.reach.ReachGroup
 import dev.hermeskotlin.ui.reach.ReachPageScaffold
 import dev.hermeskotlin.ui.resources.*
@@ -216,10 +217,12 @@ internal fun TransportGatewayView(
     choice: TransportChoice,
     api: Transports4Api?,
     update: ((TransportChoice) -> TransportChoice) -> Unit,
+    /** The last look at the SSH host's key, for snapshots; the page starts with none. */
+    lastCheck: T4HostCheck? = null,
 ) {
     val status = api?.status?.collectAsState()?.value?.get(address)
     ReachPageScaffold(stringResource(Res.string.t4_gateway_title), label) {
-        ReachGroup(stringResource(Res.string.t4_how_group), stringResource(Res.string.t4_how_detail)) {
+        ReachGroup(stringResource(Res.string.t4_how_group)) {
             val labels = mapOf(
                 TransportKind.Direct to stringResource(Res.string.t4_kind_direct),
                 TransportKind.Ssh to stringResource(Res.string.t4_kind_ssh),
@@ -231,8 +234,19 @@ internal fun TransportGatewayView(
                 onSelect = { k -> update { it.copy(kind = k) } },
                 optionLabel = { labels.getValue(it) },
             )
+            // What the chosen way does, right under the selector.
+            T4WayDetail(
+                stringResource(
+                    when (choice.kind) {
+                        TransportKind.Direct -> Res.string.t4_how_direct
+                        TransportKind.Ssh -> Res.string.t4_how_ssh
+                        TransportKind.Relay -> Res.string.t4_how_relay
+                    },
+                ),
+            )
+            T4Note(stringResource(Res.string.t4_how_note))
             if (choice.kind != TransportKind.Direct) {
-                SwitchRow(
+                T4Switch(
                     stringResource(Res.string.t4_use_fallback),
                     stringResource(Res.string.t4_use_fallback_detail),
                     checked = choice.use == TransportUse.WhenDirectFails,
@@ -243,15 +257,15 @@ internal fun TransportGatewayView(
                 }
             }
             if (status != null) {
-                Text(
+                T4Outcome(
                     if (status.ok) stringResource(Res.string.t4_status_ok) else stringResource(Res.string.t4_status_failed, status.problem.orEmpty()),
-                    style = Theme[typography][bodySmall],
-                    color = if (status.ok) Theme[colors][success] else Theme[colors][danger],
+                    ok = status.ok,
+                    tone = if (status.ok) Theme[colors][success] else Theme[colors][danger],
                 )
             }
         }
         if (choice.kind == TransportKind.Ssh || choice.ssh != null) {
-            SshHostGroup(address, choice, api, update)
+            SshHostGroup(address, choice, api, update, lastCheck)
             SshKeyGroup(api)
         }
         if (choice.kind == TransportKind.Relay || choice.relay != null) {
@@ -260,6 +274,21 @@ internal fun TransportGatewayView(
     }
 }
 
+/** What the last look at an SSH host's key found. */
+internal enum class T4HostOutcome { Trusted, NotTrusted, Changed, Unreachable }
+
+/** The last look at an SSH host's key: when, what it showed ([seen], null when it couldn't be reached), and so what. */
+internal class T4HostCheck(val atMillis: Long, val seen: String?, val outcome: T4HostOutcome)
+
+internal fun t4HostOutcome(trusted: String?, seen: String?): T4HostOutcome = when {
+    seen == null -> T4HostOutcome.Unreachable
+    trusted == null -> T4HostOutcome.NotTrusted
+    sameKeyLine(trusted, seen) -> T4HostOutcome.Trusted
+    else -> T4HostOutcome.Changed
+}
+
+private fun t4Now(): Long = kotlin.time.Clock.System.now().toEpochMilliseconds()
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SshHostGroup(
@@ -267,6 +296,7 @@ private fun SshHostGroup(
     choice: TransportChoice,
     api: Transports4Api?,
     update: ((TransportChoice) -> TransportChoice) -> Unit,
+    initialCheck: T4HostCheck?,
 ) {
     val ssh = choice.ssh
     val host = rememberTextFieldState(ssh?.host.orEmpty())
@@ -274,9 +304,11 @@ private fun SshHostGroup(
     val user = rememberTextFieldState(ssh?.user.orEmpty())
     val target = rememberTextFieldState(ssh?.target.orEmpty())
     var invalid by remember { mutableStateOf(false) }
-    var busy by remember { mutableStateOf(false) }
-    var seen by remember(ssh?.host, ssh?.port) { mutableStateOf<String?>(null) }
+    var looking by remember { mutableStateOf(false) }
+    var testing by remember { mutableStateOf(false) }
+    var check by remember(ssh?.host, ssh?.port) { mutableStateOf(initialCheck) }
     var result by remember(ssh) { mutableStateOf<TransportCheck?>(null) }
+    var askRemove by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(ssh?.host, ssh?.port, ssh?.user, ssh?.target) {
         if (ssh != null) {
@@ -287,19 +319,14 @@ private fun SshHostGroup(
         }
     }
     ReachGroup(stringResource(Res.string.t4_ssh_group), stringResource(Res.string.t4_ssh_detail)) {
-        TextField(state = host, label = stringResource(Res.string.t4_ssh_host), placeholder = "ssh.example.net")
-        TextField(
-            state = port,
-            label = stringResource(Res.string.t4_ssh_port),
-            placeholder = "22",
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        )
-        TextField(state = user, label = stringResource(Res.string.t4_ssh_user))
-        TextField(
-            state = target,
-            label = stringResource(Res.string.t4_ssh_target),
+        T4Field(host, stringResource(Res.string.t4_ssh_host), placeholder = "ssh.example.net")
+        T4Field(port, stringResource(Res.string.t4_ssh_port), placeholder = "22", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+        T4Field(user, stringResource(Res.string.t4_ssh_user))
+        T4Field(
+            target,
+            stringResource(Res.string.t4_ssh_target),
             placeholder = "127.0.0.1:9119",
-            supportingText = stringResource(Res.string.t4_ssh_target_detail),
+            helper = stringResource(Res.string.t4_ssh_target_detail),
             error = if (invalid) stringResource(Res.string.t4_ssh_invalid) else null,
         )
         Button(
@@ -319,63 +346,76 @@ private fun SshHostGroup(
                     it.copy(ssh = TransportSsh(h, p!!, u, t.ifEmpty { null }, keep))
                 }
             },
+            variant = ButtonVariant.Secondary,
             size = ButtonSize.Small,
         )
-        // The host's key: trusted, or looked at and compared before trusting it.
-        val trusted = ssh?.hostKey
-        if (trusted != null && api != null) {
-            Text(stringResource(Res.string.t4_ssh_trusted, api.sshFingerprint(trusted)), style = Theme[typography][code], color = Theme[colors][text])
-        }
-        val shown = seen
-        if (shown != null && api != null) {
-            if (trusted != null && !sameKeyLine(trusted, shown)) {
-                Text(stringResource(Res.string.t4_ssh_changed_warning), style = Theme[typography][bodySmall], color = Theme[colors][danger])
-            }
-            Text(stringResource(Res.string.t4_ssh_seen, api.sshFingerprint(shown)), style = Theme[typography][code], color = Theme[colors][textSecondary])
-            if (trusted == null || !sameKeyLine(trusted, shown)) {
-                Button(
-                    stringResource(Res.string.t4_ssh_trust),
-                    onClick = {
-                        update { it.copy(ssh = it.ssh?.copy(hostKey = shown)) }
-                        seen = null
-                    },
-                    size = ButtonSize.Small,
-                    leadingIcon = Lucide.Fingerprint,
-                )
-            }
-        }
         if (ssh != null && api != null) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Button(
-                    stringResource(Res.string.t4_ssh_look),
-                    onClick = {
-                        busy = true
-                        scope.launch {
-                            seen = api.lookAtSshHostKey(ssh)
-                            if (seen == null) result = TransportCheck.Failed("")
-                            busy = false
-                        }
-                    },
-                    variant = ButtonVariant.Secondary,
-                    size = ButtonSize.Small,
-                    loading = busy,
-                    leadingIcon = Lucide.Fingerprint,
-                )
-                if (trusted != null) {
+            val trusted = ssh.hostKey
+            // The host's key is the check that matters: the trusted one, then looking at what the host shows now.
+            if (trusted != null) T4Fingerprint(stringResource(Res.string.t4_ssh_trusted_label), api.sshFingerprint(trusted))
+            Button(
+                stringResource(Res.string.t4_ssh_look),
+                onClick = {
+                    looking = true
+                    scope.launch {
+                        val seen = api.lookAtSshHostKey(ssh)
+                        check = T4HostCheck(t4Now(), seen, t4HostOutcome(ssh.hostKey, seen))
+                        looking = false
+                    }
+                },
+                loading = looking,
+                leadingIcon = Lucide.Fingerprint,
+            )
+            check?.let { c ->
+                val time = bedsideTime(c.atMillis).clock
+                val (words, tone) = when (c.outcome) {
+                    T4HostOutcome.Trusted -> stringResource(Res.string.t4_last_check_trusted, time) to Theme[colors][success]
+                    T4HostOutcome.NotTrusted -> stringResource(Res.string.t4_last_check_unknown, time) to Theme[colors][warning]
+                    T4HostOutcome.Changed -> stringResource(Res.string.t4_last_check_changed, time) to Theme[colors][danger]
+                    T4HostOutcome.Unreachable -> stringResource(Res.string.t4_last_check_unreachable, time) to Theme[colors][danger]
+                }
+                T4Outcome(words, ok = c.outcome == T4HostOutcome.Trusted, tone = tone)
+                if (c.outcome == T4HostOutcome.Changed) {
+                    Text(stringResource(Res.string.t4_ssh_changed_warning), style = Theme[typography][bodySmall], color = Theme[colors][danger])
+                }
+                val seen = c.seen
+                if (seen != null && c.outcome != T4HostOutcome.Trusted) {
+                    T4Fingerprint(stringResource(Res.string.t4_ssh_seen_label), api.sshFingerprint(seen))
+                    Text(stringResource(Res.string.t4_ssh_seen_compare), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+                    Button(
+                        stringResource(Res.string.t4_ssh_trust),
+                        onClick = {
+                            update { it.copy(ssh = it.ssh?.copy(hostKey = seen)) }
+                            check = T4HostCheck(t4Now(), seen, T4HostOutcome.Trusted)
+                        },
+                        // A changed key is trusted only deliberately: never the page's loudest button.
+                        variant = if (c.outcome == T4HostOutcome.Changed) ButtonVariant.Secondary else ButtonVariant.Primary,
+                        size = ButtonSize.Small,
+                        leadingIcon = Lucide.Fingerprint,
+                    )
+                }
+            }
+            if (trusted != null) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Button(
                         stringResource(Res.string.t4_test),
                         onClick = {
-                            busy = true
+                            testing = true
                             scope.launch {
                                 val gatewayTarget = ssh.target?.let(::transportParseTarget) ?: gatewayHostPort(address)
-                                result = if (gatewayTarget != null) api.checkSshTunnel(ssh, gatewayTarget) else api.checkSsh(ssh)
-                                (result as? TransportCheck.HostKeyChanged)?.let { seen = it.seen }
-                                busy = false
+                                val r = if (gatewayTarget != null) api.checkSshTunnel(ssh, gatewayTarget) else api.checkSsh(ssh)
+                                result = r
+                                when (r) {
+                                    is TransportCheck.HostKeyChanged -> check = T4HostCheck(t4Now(), r.seen, T4HostOutcome.Changed)
+                                    is TransportCheck.HostKeyUnknown -> check = T4HostCheck(t4Now(), r.seen, T4HostOutcome.NotTrusted)
+                                    else -> Unit
+                                }
+                                testing = false
                             }
                         },
                         variant = ButtonVariant.Secondary,
                         size = ButtonSize.Small,
-                        loading = busy,
+                        loading = testing,
                         leadingIcon = Lucide.Activity,
                     )
                     Button(
@@ -386,20 +426,21 @@ private fun SshHostGroup(
                         leadingIcon = Lucide.SquareTerminal,
                     )
                 }
-                Button(
-                    stringResource(Res.string.t4_forget),
-                    onClick = { update { it.copy(kind = if (it.kind == TransportKind.Ssh) TransportKind.Direct else it.kind, ssh = null) } },
-                    variant = ButtonVariant.Ghost,
-                    size = ButtonSize.Small,
-                    leadingIcon = Lucide.Trash2,
-                )
             }
+            result?.let { CheckResult(it) }
+            T4Remove(
+                stringResource(Res.string.t4_ssh_remove),
+                stringResource(Res.string.t4_ssh_remove_title),
+                stringResource(Res.string.t4_ssh_remove_detail),
+                visible = askRemove,
+                onAsk = { askRemove = true },
+                onDismiss = { askRemove = false },
+            ) { update { it.copy(kind = if (it.kind == TransportKind.Ssh) TransportKind.Direct else it.kind, ssh = null) } }
         }
-        result?.let { CheckResult(it) }
     }
 }
 
-/** This device's SSH key: made here or pasted, shown as the public line to put on the host. */
+/** This device's SSH key: made here or pasted, its fingerprint shown and its public line copied to the host. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SshKeyGroup(api: Transports4Api?) {
@@ -411,13 +452,13 @@ private fun SshKeyGroup(api: Transports4Api?) {
     var importing by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<SshKeyProblem?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var askRemove by remember { mutableStateOf(false) }
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     ReachGroup(stringResource(Res.string.t4_key_group), stringResource(Res.string.t4_key_detail)) {
         val key = public
         if (key != null) {
-            Text(key, style = Theme[typography][code], color = Theme[colors][text], maxLines = 4)
-            Text(stringResource(Res.string.t4_key_fingerprint, api.sshFingerprint(key)), style = Theme[typography][code], color = Theme[colors][textSecondary])
+            T4Fingerprint(stringResource(Res.string.t4_key_fingerprint_label), api.sshFingerprint(key))
         } else {
             Text(stringResource(Res.string.t4_key_none), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
         }
@@ -426,6 +467,7 @@ private fun SshKeyGroup(api: Transports4Api?) {
                 Button(
                     stringResource(Res.string.t4_key_copy),
                     onClick = { scope.launch { clipboard.setClipEntry(plainTextClipEntry(key)) } },
+                    variant = ButtonVariant.Secondary,
                     size = ButtonSize.Small,
                     leadingIcon = Lucide.Copy,
                 )
@@ -451,25 +493,16 @@ private fun SshKeyGroup(api: Transports4Api?) {
                 size = ButtonSize.Small,
                 leadingIcon = Lucide.ClipboardPaste,
             )
-            if (key != null) {
-                Button(
-                    stringResource(Res.string.t4_key_remove),
-                    onClick = { scope.launch { api.forgetSshKey() } },
-                    variant = ButtonVariant.Ghost,
-                    size = ButtonSize.Small,
-                    leadingIcon = Lucide.Trash2,
-                )
-            }
         }
         if (importing) {
-            TextField(
-                state = pasted,
-                label = stringResource(Res.string.t4_key_paste),
+            T4Field(
+                pasted,
+                stringResource(Res.string.t4_key_paste),
                 singleLine = false,
                 maxLines = 6,
                 error = problem?.let { stringResource(keyProblemText(it)) },
             )
-            TextField(state = passphrase, label = stringResource(Res.string.t4_key_passphrase), password = true)
+            T4Field(passphrase, stringResource(Res.string.t4_key_passphrase), password = true)
             Button(
                 stringResource(Res.string.t4_key_import_go),
                 onClick = {
@@ -491,6 +524,16 @@ private fun SshKeyGroup(api: Transports4Api?) {
                 loading = busy,
             )
         }
+        if (key != null) {
+            T4Remove(
+                stringResource(Res.string.t4_key_remove),
+                stringResource(Res.string.t4_key_remove_title),
+                stringResource(Res.string.t4_key_remove_detail),
+                visible = askRemove,
+                onAsk = { askRemove = true },
+                onDismiss = { askRemove = false },
+            ) { scope.launch { api.forgetSshKey() } }
+        }
     }
 }
 
@@ -500,7 +543,7 @@ private fun keyProblemText(problem: SshKeyProblem) = when (problem) {
     SshKeyProblem.Unsupported -> Res.string.t4_key_unsupported
 }
 
-/** Pairing with a gateway host through the relay: its link, both fingerprints to compare, and the check. */
+/** Pairing with a gateway host through the relay: its link, both keys' fingerprints to compare, and the check. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RelayGroup(
@@ -517,37 +560,67 @@ private fun RelayGroup(
     var busy by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<TransportCheck?>(null) }
     var mine by remember { mutableStateOf<String?>(null) }
+    var askRemove by remember { mutableStateOf(false) }
+    var pairing by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(api) { mine = runCatching { api.relayDeviceFingerprint() }.getOrNull() }
     ReachGroup(stringResource(Res.string.t4_relay_group), stringResource(Res.string.t4_relay_detail)) {
         if (relay != null) {
             Text(stringResource(Res.string.t4_relay_paired_with, relay.name ?: relay.room, relay.relay.substringAfter("://")), style = Theme[typography][body], color = Theme[colors][text])
-            Text(stringResource(Res.string.t4_relay_host_fingerprint, api.relayFingerprint(relay.hostKey)), style = Theme[typography][code], color = Theme[colors][textSecondary])
+            T4Fingerprint(stringResource(Res.string.t4_relay_host_key_label), api.relayFingerprint(relay.hostKey))
             if (relay.token != null) {
                 Text(stringResource(Res.string.t4_relay_not_paired_yet), style = Theme[typography][bodySmall], color = Theme[colors][warning])
             }
         }
-        mine?.let { Text(stringResource(Res.string.t4_relay_device_fingerprint, it), style = Theme[typography][code], color = Theme[colors][textSecondary]) }
-        TextField(
-            state = link,
-            label = stringResource(Res.string.t4_relay_link),
-            placeholder = "luna-relay://pair?…",
-            supportingText = stringResource(Res.string.t4_relay_link_detail),
-            error = if (bad) stringResource(Res.string.t4_relay_link_bad) else null,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-        )
-        Button(
-            stringResource(Res.string.t4_relay_read),
-            onClick = {
-                pending = api.parseRelayLink(link.text.toString())
-                bad = pending == null
-            },
-            variant = ButtonVariant.Secondary,
-            size = ButtonSize.Small,
-            leadingIcon = Lucide.Link,
-        )
+        mine?.let { T4Fingerprint(stringResource(Res.string.t4_relay_device_key_label), it) }
+        // Once paired, the link field waits behind "Pair again" so the card doesn't ask for what's already done.
+        val paired = relay != null && relay.token == null
+        if (paired) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Button(
+                    stringResource(Res.string.t4_test),
+                    onClick = {
+                        busy = true
+                        scope.launch {
+                            result = api.checkRelay(address, relay!!)
+                            busy = false
+                        }
+                    },
+                    size = ButtonSize.Small,
+                    loading = busy,
+                    leadingIcon = Lucide.Activity,
+                )
+                Button(
+                    stringResource(Res.string.t4_relay_pair_again),
+                    onClick = { pairing = !pairing },
+                    variant = ButtonVariant.Secondary,
+                    size = ButtonSize.Small,
+                    leadingIcon = Lucide.Link,
+                )
+            }
+        }
+        if (!paired || pairing) {
+            T4Field(
+                link,
+                stringResource(Res.string.t4_relay_link),
+                placeholder = "luna-relay://pair?…",
+                helper = stringResource(Res.string.t4_relay_link_detail),
+                error = if (bad) stringResource(Res.string.t4_relay_link_bad) else null,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+            )
+            Button(
+                stringResource(Res.string.t4_relay_read),
+                onClick = {
+                    pending = api.parseRelayLink(link.text.toString())
+                    bad = pending == null
+                },
+                variant = ButtonVariant.Secondary,
+                size = ButtonSize.Small,
+                leadingIcon = Lucide.Link,
+            )
+        }
         pending?.let { p ->
-            Text(stringResource(Res.string.t4_relay_compare, api.relayFingerprint(p.hostKey)), style = Theme[typography][bodySmall], color = Theme[colors][text])
+            T4Fingerprint(stringResource(Res.string.t4_relay_compare_label), api.relayFingerprint(p.hostKey))
             Button(
                 stringResource(Res.string.t4_relay_pair),
                 onClick = {
@@ -558,6 +631,7 @@ private fun RelayGroup(
                         result = api.checkRelay(address, p)
                         if (result == TransportCheck.Ok) {
                             pending = null
+                            pairing = false
                             link.clearText()
                         }
                         busy = false
@@ -568,32 +642,33 @@ private fun RelayGroup(
                 leadingIcon = Lucide.Fingerprint,
             )
         }
-        if (relay != null) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Button(
-                    stringResource(Res.string.t4_test),
-                    onClick = {
-                        busy = true
-                        scope.launch {
-                            result = api.checkRelay(address, relay)
-                            busy = false
-                        }
-                    },
-                    variant = ButtonVariant.Secondary,
-                    size = ButtonSize.Small,
-                    loading = busy,
-                    leadingIcon = Lucide.Activity,
-                )
-                Button(
-                    stringResource(Res.string.t4_forget),
-                    onClick = { update { it.copy(kind = if (it.kind == TransportKind.Relay) TransportKind.Direct else it.kind, relay = null) } },
-                    variant = ButtonVariant.Ghost,
-                    size = ButtonSize.Small,
-                    leadingIcon = Lucide.Trash2,
-                )
-            }
+        if (relay != null && !paired) {
+            Button(
+                stringResource(Res.string.t4_test),
+                onClick = {
+                    busy = true
+                    scope.launch {
+                        result = api.checkRelay(address, relay)
+                        busy = false
+                    }
+                },
+                variant = ButtonVariant.Secondary,
+                size = ButtonSize.Small,
+                loading = busy,
+                leadingIcon = Lucide.Activity,
+            )
         }
         result?.let { CheckResult(it) }
+        if (relay != null) {
+            T4Remove(
+                stringResource(Res.string.t4_relay_remove),
+                stringResource(Res.string.t4_relay_remove_title),
+                stringResource(Res.string.t4_relay_remove_detail),
+                visible = askRemove,
+                onAsk = { askRemove = true },
+                onDismiss = { askRemove = false },
+            ) { update { it.copy(kind = if (it.kind == TransportKind.Relay) TransportKind.Direct else it.kind, relay = null) } }
+        }
     }
 }
 
@@ -644,6 +719,7 @@ internal fun TailnetNodePage(deps: Transports4Deps = rememberTransports4Deps()) 
     val uri = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     var ping by remember { mutableStateOf<TailnetPing?>(null) }
+    var askRemove by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     val gatewayHost = deps.gateways?.list?.collectAsState()?.value?.primary?.url
         ?.let { GatewayUrl.parseOrNull(it)?.host }?.takeIf(::transportIsTailnetHost)
@@ -651,19 +727,18 @@ internal fun TailnetNodePage(deps: Transports4Deps = rememberTransports4Deps()) 
     ReachPageScaffold(stringResource(Res.string.t4_tailnet_title)) {
         // The switch first, so a small screen (the cover) shows it without scrolling; what it does right under it.
         ReachGroup(stringResource(Res.string.t4_tailnet_what)) {
-            SwitchRow(
+            T4Switch(
                 stringResource(Res.string.t4_tailnet_switch),
                 stringResource(Res.string.t4_tailnet_switch_detail),
                 checked = on,
                 onCheckedChange = { v -> deps.settings?.update { it.copy(transports4 = it.transports4.copy(tailnetNode = v)) } },
-                icon = Lucide.Network,
             )
             Text(stringResource(Res.string.t4_tailnet_what_detail), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
-            TextField(
-                state = name,
-                label = stringResource(Res.string.t4_tailnet_name),
+            T4Field(
+                name,
+                stringResource(Res.string.t4_tailnet_name),
                 placeholder = "luna-phone",
-                supportingText = stringResource(Res.string.t4_tailnet_name_detail),
+                helper = stringResource(Res.string.t4_tailnet_name_detail),
             )
             Button(
                 stringResource(Res.string.t4_save),
@@ -708,11 +783,11 @@ internal fun TailnetNodePage(deps: Transports4Deps = rememberTransports4Deps()) 
                                     leadingIcon = Lucide.Activity,
                                 )
                             }
-                            Button(stringResource(Res.string.t4_tailnet_sign_out), onClick = { scope.launch { node.signOut() } }, variant = ButtonVariant.Ghost, size = ButtonSize.Small, leadingIcon = Lucide.LogOut)
+                            Button(stringResource(Res.string.t4_tailnet_sign_out), onClick = { scope.launch { node.signOut() } }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.LogOut)
                         }
                         else -> Unit
                     }
-                    Button(stringResource(Res.string.t4_tailnet_refresh), onClick = { scope.launch { node.refresh() } }, variant = ButtonVariant.Ghost, size = ButtonSize.Small, leadingIcon = Lucide.RefreshCw)
+                    Button(stringResource(Res.string.t4_tailnet_refresh), onClick = { scope.launch { node.refresh() } }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.RefreshCw)
                 }
                 ping?.let { p ->
                     Text(
@@ -743,18 +818,19 @@ internal fun TailnetNodePage(deps: Transports4Deps = rememberTransports4Deps()) 
             }
         }
         ReachGroup(stringResource(Res.string.t4_tailnet_remove_group), stringResource(Res.string.t4_tailnet_remove_detail)) {
-            Button(
+            T4Remove(
                 stringResource(Res.string.t4_tailnet_remove),
-                onClick = {
-                    scope.launch {
-                        deps.settings?.update { it.copy(transports4 = it.transports4.copy(tailnetNode = false)) }
-                        node?.forget()
-                    }
-                },
-                variant = ButtonVariant.Danger,
-                size = ButtonSize.Small,
-                leadingIcon = Lucide.ShieldAlert,
-            )
+                stringResource(Res.string.t4_tailnet_remove_title),
+                stringResource(Res.string.t4_tailnet_remove_detail),
+                visible = askRemove,
+                onAsk = { askRemove = true },
+                onDismiss = { askRemove = false },
+            ) {
+                scope.launch {
+                    deps.settings?.update { it.copy(transports4 = it.transports4.copy(tailnetNode = false)) }
+                    node?.forget()
+                }
+            }
         }
     }
 }
