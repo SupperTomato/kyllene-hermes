@@ -74,6 +74,15 @@
     <string name="cx4_cmd_ok">OK</string>
     <string name="cx4_cmd_restarting">The gateway is restarting…</string>
     <string name="cx4_cmd_back">The gateway is back.</string>
+    <string name="cx4_video_record">Record video</string>
+    <string name="cx4_video_review_title">Use this video?</string>
+    <string name="cx4_video_use">Use</string>
+    <string name="cx4_video_retake">Retake</string>
+    <string name="cx4_video_discard">Discard</string>
+    <string name="cx4_video_frame">The video’s first frame</string>
+    <string name="cx4_video_facts">%1$s · %2$s MB</string>
+    <string name="cx4_video_too_large">Too large to send: the limit is %1$s MB. Record a shorter one.</string>
+    <string name="cx4_video_no_permission">Luna needs the camera permission to record a video. You can allow it in the system settings.</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermes needs you to do %1$d thing</item>
         <item quantity="other">Hermes needs you to do %1$d things</item>

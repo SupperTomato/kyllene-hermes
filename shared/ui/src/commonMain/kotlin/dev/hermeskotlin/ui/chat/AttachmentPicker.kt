@@ -13,6 +13,11 @@ interface AttachmentPicker {
 
     fun pickFiles()
 
+    /** Records a video with the camera, reviewed before it's attached (chatextras4); only where [canRecordVideo]. */
+    fun recordVideo() {}
+
+    val canRecordVideo: Boolean get() = false
+
     /** Files dropped on the chat, by path or `file:` URI (the desktop's). */
     fun attachFiles(paths: List<String>) {}
 

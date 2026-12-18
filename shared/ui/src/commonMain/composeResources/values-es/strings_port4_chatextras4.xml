@@ -74,6 +74,15 @@
     <string name="cx4_cmd_ok">Aceptar</string>
     <string name="cx4_cmd_restarting">El gateway se está reiniciando…</string>
     <string name="cx4_cmd_back">El gateway ha vuelto.</string>
+    <string name="cx4_video_record">Grabar vídeo</string>
+    <string name="cx4_video_review_title">¿Usar este vídeo?</string>
+    <string name="cx4_video_use">Usar</string>
+    <string name="cx4_video_retake">Repetir</string>
+    <string name="cx4_video_discard">Descartar</string>
+    <string name="cx4_video_frame">El primer fotograma del vídeo</string>
+    <string name="cx4_video_facts">%1$s · %2$s MB</string>
+    <string name="cx4_video_too_large">Demasiado grande: el límite es %1$s MB. Graba uno más corto.</string>
+    <string name="cx4_video_no_permission">Luna necesita permiso de cámara para grabar un vídeo. Puedes darlo en los ajustes del sistema.</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermes necesita que hagas %1$d cosa</item>
         <item quantity="other">Hermes necesita que hagas %1$d cosas</item>

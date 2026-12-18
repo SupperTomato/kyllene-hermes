@@ -74,6 +74,15 @@
     <string name="cx4_cmd_ok">OK</string>
     <string name="cx4_cmd_restarting">La passerelle redémarre…</string>
     <string name="cx4_cmd_back">La passerelle est de retour.</string>
+    <string name="cx4_video_record">Filmer une vidéo</string>
+    <string name="cx4_video_review_title">Utiliser cette vidéo ?</string>
+    <string name="cx4_video_use">Utiliser</string>
+    <string name="cx4_video_retake">Refaire</string>
+    <string name="cx4_video_discard">Supprimer</string>
+    <string name="cx4_video_frame">La première image de la vidéo</string>
+    <string name="cx4_video_facts">%1$s · %2$s Mo</string>
+    <string name="cx4_video_too_large">Trop lourde à envoyer : la limite est de %1$s Mo. Filmez plus court.</string>
+    <string name="cx4_video_no_permission">Luna a besoin de l’autorisation Caméra pour filmer. Vous pouvez l’accorder dans les réglages du système.</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermes a besoin que vous fassiez %1$d chose</item>
         <item quantity="other">Hermes a besoin que vous fassiez %1$d choses</item>
