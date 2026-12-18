@@ -44,7 +44,7 @@
     <string name="port4_endpoints4_api_approval_title">Hermes wants to run this</string>
     <string name="port4_endpoints4_api_choice_once">Allow once</string>
     <string name="port4_endpoints4_api_choice_session">Allow in this chat</string>
-    <string name="port4_endpoints4_api_choice_always">Always allow</string>
+    <string name="port4_endpoints4_api_choice_always">Always allow this command</string>
     <string name="port4_endpoints4_api_choice_deny">Deny</string>
     <string name="port4_endpoints4_api_chats_empty">No chats on this server yet.</string>
     <string name="port4_endpoints4_api_chats_failed">Couldn’t read the chats: %1$s</string>
