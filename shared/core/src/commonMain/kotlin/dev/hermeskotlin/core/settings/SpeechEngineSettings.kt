@@ -12,7 +12,13 @@ enum class SpeechInputSource { Hermes, Wyoming, OnDevice }
  * Who voices replies: [Hermes], the gateway's text-to-speech, [Wyoming], a self-hosted Piper server, or [SpeechServer],
  * any server speaking OpenAI's `/v1/audio/speech` (voice4, SpeechServer.kt), with the phone's own voice when it fails.
  */
-enum class SpeechOutputSource { Hermes, Wyoming, SpeechServer }
+enum class SpeechOutputSource {
+    Hermes,
+    Wyoming,
+    SpeechServer,
+    /** Kokoro on this phone, the gateway where it can't (round 4, engines4: Engines4PhoneVoice.kt). */
+    OnPhone,
+}
 
 /** The Wyoming speech-to-text (Whisper) port, used when an address gives none or is left blank. */
 const val WYOMING_STT_PORT = 10300

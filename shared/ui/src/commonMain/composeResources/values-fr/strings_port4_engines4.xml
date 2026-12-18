@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engines4_engine_title">Moteur des appels en direct</string>
+    <string name="engines4_engine_gpt_live">GPT-Live</string>
+    <string name="engines4_engine_qwen">Qwen-Audio</string>
+    <string name="engines4_engine_gpt_live_detail">La voix d’OpenAI via ta passerelle Hermes, quand le profil choisit GPT-Live.</string>
+    <string name="engines4_engine_qwen_detail">La voix en temps réel Qwen-Audio d’Alibaba sur un serveur que tu installes. Les demandes vont toujours à Hermes dans le chat ouvert.</string>
+    <string name="engines4_qwen_address">Adresse du serveur Qwen</string>
+    <string name="engines4_qwen_address_detail">Le proxy Qwen de Luna en hôte:port, ou une adresse wss:// complète avec ?model=.</string>
+    <string name="engines4_qwen_address_invalid">Ce n’est pas une adresse.</string>
+    <string name="engines4_qwen_key">Clé</string>
+    <string name="engines4_qwen_key_detail">Le jeton du proxy, ou ta clé DashScope. Conservée chiffrée sur cet appareil uniquement.</string>
+    <string name="engines4_qwen_voice">Voix</string>
+    <string name="engines4_qwen_voice_detail">Un nom de voix Qwen-Audio ; vide, celle du serveur.</string>
+    <string name="engines4_qwen_check">Vérifier la connexion</string>
+    <string name="engines4_qwen_checking">Vérification…</string>
+    <string name="engines4_qwen_check_ok">Le serveur Qwen a répondu et ouvert une session.</string>
+    <string name="engines4_qwen_check_failed">Le serveur Qwen n’a pas ouvert de session.</string>
+    <string name="engines4_qwen_not_set_up">Pas encore configuré : les appels en direct utilisent GPT-Live tant qu’aucune adresse n’est enregistrée.</string>
+    <string name="engines4_qwen_unavailable">Les appels Qwen-Audio ne sont pas possibles sur cet appareil.</string>
+    <string name="engines4_qwen_privacy_title">Ce qui est partagé</string>
+    <string name="engines4_qwen_privacy">Pendant un appel, ta voix, les messages récents du chat et les réponses de Hermes vont à ce serveur, puis à Alibaba Cloud. L’adresse et la clé restent sur cet appareil, hors sauvegardes et synchronisation. Choisis GPT-Live pour arrêter.</string>
+    <string name="engines4_phone_source">Ce téléphone</string>
+    <string name="engines4_phone_detail">Kokoro, téléchargé sur ce téléphone, lit les réponses en anglais et en mandarin sans la passerelle ; les autres langues, et un téléphone sans Kokoro, utilisent la voix de Hermes.</string>
+    <string name="engines4_phone_missing">Kokoro n’est pas encore téléchargé : récupère-le dans Voix › Lecture à voix haute › Voix. D’ici là, la voix de Hermes lit les réponses.</string>
+    <string name="engines4_phone_ready">Kokoro est prêt sur ce téléphone.</string>
+</resources>

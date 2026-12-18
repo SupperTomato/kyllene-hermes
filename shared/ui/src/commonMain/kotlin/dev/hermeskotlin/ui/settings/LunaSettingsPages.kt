@@ -809,6 +809,8 @@ private fun VoiceChatPage(d: LunaSettingsDeps) {
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_live_calls)) {
             LiveCallSettings(settings, onUpdate, callControls = liveCallControlsAvailable(), watch = !isDesktop)
+            // GPT-Live or Qwen-Audio, and the Qwen server (Engines4SettingsRows.kt).
+            Engines4LiveEngineRows(settings, onUpdate)
             LiveCalls3SettingsRows(settings, onUpdate)
         }
         // Round 4's hands-free calls: own voice, room asides, quiet notifications, 'mm-hm', memory review (Handsfree4SettingsRows.kt).

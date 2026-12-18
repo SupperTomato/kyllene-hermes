@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engines4_engine_title">Live call engine</string>
+    <string name="engines4_engine_gpt_live">GPT-Live</string>
+    <string name="engines4_engine_qwen">Qwen-Audio</string>
+    <string name="engines4_engine_gpt_live_detail">OpenAI’s voice through your Hermes gateway, when the profile picks GPT-Live.</string>
+    <string name="engines4_engine_qwen_detail">Alibaba’s Qwen-Audio realtime voice on a server you set up. Requests still go to Hermes in the open chat.</string>
+    <string name="engines4_qwen_address">Qwen server address</string>
+    <string name="engines4_qwen_address_detail">Luna’s Qwen proxy as host:port, or a full wss:// address with ?model=.</string>
+    <string name="engines4_qwen_address_invalid">That isn’t an address.</string>
+    <string name="engines4_qwen_key">Key</string>
+    <string name="engines4_qwen_key_detail">The proxy’s token, or your DashScope key. Kept encrypted on this device only.</string>
+    <string name="engines4_qwen_voice">Voice</string>
+    <string name="engines4_qwen_voice_detail">A Qwen-Audio voice name; blank uses the server’s.</string>
+    <string name="engines4_qwen_check">Check connection</string>
+    <string name="engines4_qwen_checking">Checking…</string>
+    <string name="engines4_qwen_check_ok">The Qwen server answered and set up a session.</string>
+    <string name="engines4_qwen_check_failed">The Qwen server didn’t set up a session.</string>
+    <string name="engines4_qwen_not_set_up">Not set up yet: live calls use GPT-Live until an address is saved.</string>
+    <string name="engines4_qwen_unavailable">Qwen-Audio calls can’t be made on this device.</string>
+    <string name="engines4_qwen_privacy_title">What it shares</string>
+    <string name="engines4_qwen_privacy">During a call, your voice, the chat’s recent messages and what Hermes answers go to this server, and from it to Alibaba Cloud. The address and key stay on this device, out of backups and sync. Pick GPT-Live to stop.</string>
+    <string name="engines4_phone_source">This phone</string>
+    <string name="engines4_phone_detail">Kokoro, downloaded to this phone, reads replies in English and Mandarin without the gateway; other languages, and a phone without Kokoro, use Hermes’s voice.</string>
+    <string name="engines4_phone_missing">Kokoro isn’t downloaded yet: get it under Voice › Read aloud › Voices. Until then Hermes’s voice reads replies.</string>
+    <string name="engines4_phone_ready">Kokoro is ready on this phone.</string>
+</resources>

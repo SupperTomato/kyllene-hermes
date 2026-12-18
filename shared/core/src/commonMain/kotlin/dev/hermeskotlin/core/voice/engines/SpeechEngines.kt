@@ -149,6 +149,8 @@ class SpeechEngines(
             lastOutput = if (audio == null) SpeechEngineUsed.Hermes else SpeechEngineUsed.SpeechServer
             return audio
         }
+        // This phone's own voice, Kokoro (Engines4PhoneVoice.kt); the gateway where it can't.
+        engines4PhoneSpeak(prefs, text)?.let { lastOutput = SpeechEngineUsed.OnDevice; return it }
         val address = wyomingTts(prefs, gateway)
         val audio = if (address == null) {
             null
@@ -206,6 +208,7 @@ class SpeechEngines(
             lastOutput = SpeechEngineUsed.SpeechServer
             return SpeechServerSpeechStream(engine, access, prefs.voice4.speechServerModel, prefs.voice4.speechServerVoice, onFailed = ::markServerDown)
         }
+        engines4PhoneStream(prefs)?.let { lastOutput = SpeechEngineUsed.OnDevice; return it }
         val address = wyomingTts(prefs, gateway) ?: return null
         lastOutput = SpeechEngineUsed.Wyoming
         return WyomingSpeechStream(wyoming, address, prefs.wyomingTtsVoice, onFailed = ::markTtsDown)

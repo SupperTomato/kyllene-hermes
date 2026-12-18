@@ -814,6 +814,9 @@ data class AppSettings(
     // --- handsfree4 (round 4) ---
     /** Hands-free calls: the own-voice gate, room asides, quiet notifications, the 'mm-hm', the memory review (Handsfree4Settings.kt). All off. */
     val handsfree4: Handsfree4Settings = Handsfree4Settings(),
+    /** Call engines, round 4: the live call's voice model (GPT-Live or Qwen-Audio); this device's only (Engines4Settings.kt). */
+    @DeviceLocal
+    val engines4: Engines4Settings = Engines4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */
