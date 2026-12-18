@@ -22,4 +22,21 @@
     <string name="cx4_pull_failed">Nem sikerült áthozni a csevegést.</string>
     <string name="cx4_pull_confirm_title">Áthozod ide ezt a csevegést?</string>
     <string name="cx4_pull_confirm_body">Használatban van itt: %1$s. Ha áthozod, ebben a csevegésben ez az eszköz beszél Hermesszel; a másik értesítést kap, és visszahozhatja.</string>
+    <string name="cx4_forme_title">Nekem</string>
+    <string name="cx4_forme_subtitle">Amit neked kell megcsinálnod, ehhez a csevegéshez mentve ezen az eszközön.</string>
+    <string name="cx4_forme_empty">Itt még nincs teendőd. Adj hozzá egy lépést, vagy egy válasznál használd a Nekem listához funkciót.</string>
+    <string name="cx4_forme_add_hint">Valami, amit meg kell tenned</string>
+    <string name="cx4_forme_add">Hozzáadás</string>
+    <string name="cx4_forme_add_count">Hozzáadás (%1$d)</string>
+    <string name="cx4_forme_done">Kész (%1$d)</string>
+    <string name="cx4_forme_clear_done">Készek törlése</string>
+    <string name="cx4_forme_remove">Eltávolítás</string>
+    <string name="cx4_forme_tick">Késznek jelölés: %1$s</string>
+    <string name="cx4_forme_untick">Nyitottnak jelölés: %1$s</string>
+    <string name="cx4_forme_by_agent">Hermes adta hozzá</string>
+    <string name="cx4_forme_add_from_reply">Nekem listához</string>
+    <string name="cx4_forme_pick_lines">Jelöld be a lépéseket, amelyek rád várnak.</string>
+    <string name="cx4_forme_section">Nekem · %1$d</string>
+    <string name="cx4_forme_show_all">Összes</string>
+    <string name="cx4_forme_show_less">Kevesebb</string>
 </resources>

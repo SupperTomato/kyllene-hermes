@@ -22,4 +22,21 @@
     <string name="cx4_pull_failed">Impossible de récupérer la conversation ici.</string>
     <string name="cx4_pull_confirm_title">Récupérer cette conversation ici ?</string>
     <string name="cx4_pull_confirm_body">Elle est utilisée sur %1$s. La récupérer ici fait de cet appareil celui qui parle à Hermes dans cette conversation ; l’autre en est averti et peut la reprendre.</string>
+    <string name="cx4_forme_title">Pour moi</string>
+    <string name="cx4_forme_subtitle">Ce que vous devez faire vous-même, gardé avec cette conversation sur cet appareil.</string>
+    <string name="cx4_forme_empty">Rien à faire ici pour l’instant. Ajoutez une étape ou utilisez Ajouter à Pour moi sur une réponse.</string>
+    <string name="cx4_forme_add_hint">Quelque chose à faire</string>
+    <string name="cx4_forme_add">Ajouter</string>
+    <string name="cx4_forme_add_count">Ajouter (%1$d)</string>
+    <string name="cx4_forme_done">Fait (%1$d)</string>
+    <string name="cx4_forme_clear_done">Effacer les terminées</string>
+    <string name="cx4_forme_remove">Supprimer</string>
+    <string name="cx4_forme_tick">Marquer comme fait : %1$s</string>
+    <string name="cx4_forme_untick">Marquer comme à faire : %1$s</string>
+    <string name="cx4_forme_by_agent">Ajouté par Hermes</string>
+    <string name="cx4_forme_add_from_reply">Ajouter à Pour moi</string>
+    <string name="cx4_forme_pick_lines">Cochez les étapes qui vous reviennent.</string>
+    <string name="cx4_forme_section">Pour moi · %1$d</string>
+    <string name="cx4_forme_show_all">Tout afficher</string>
+    <string name="cx4_forme_show_less">Afficher moins</string>
 </resources>

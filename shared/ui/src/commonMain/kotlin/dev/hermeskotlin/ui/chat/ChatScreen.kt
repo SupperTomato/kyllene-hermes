@@ -830,6 +830,8 @@ fun ChatScreen(
         target.gateway.gatewayUrl, target.profile, target.bot?.name, viewModel, state.storedSessionId,
         state.title ?: target.title, state.messages, connected, onOpenChat, onNewChat,
     )
+    // For me, the reply's Add to For me (chatextras4/ChatExtras4Chat.kt).
+    val chatextras4 = dev.hermeskotlin.ui.chatextras4.rememberChatExtras4Chat(target.gateway.gatewayUrl.value, target.profile, state.storedSessionId)
     // Settings › Swipe left in a chat: on a phone, a left swipe opens the next chat with something new, or a new one.
     ChatSwipeLeftHost(
         enabled = swipeEnabled && !dialogOpen,
@@ -841,6 +843,7 @@ fun ChatScreen(
     Box(Modifier.fillMaxSize().onSizeChanged { paneWidth = with(density) { it.width.toDp() } }) {
     CompositionLocalProvider(
         dev.hermeskotlin.ui.composer3.LocalComposer3Chat provides composer3,
+        dev.hermeskotlin.ui.chatextras4.LocalChatExtras4Chat provides chatextras4,
         // This chat's own display settings over the app's (Chat display…).
         *dev.hermeskotlin.ui.composer3.composer3DisplayLocals(composer3),
         LocalReplyModelActions provides replyModelActions,
@@ -1078,6 +1081,7 @@ fun ChatScreen(
         onDismiss = viewModel::dismissConfirm,
     )
     dev.hermeskotlin.ui.composer3.Composer3Sheets(composer3)
+    dev.hermeskotlin.ui.chatextras4.ChatExtras4Sheets(chatextras4)
 }
 
 /**
@@ -4413,7 +4417,7 @@ internal fun AssistantReply(
             onRegenerate?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
         ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) + dev.hermeskotlin.ui.proactive.miniAppReplyItems(text) +
-            dev.hermeskotlin.ui.files.filesReplyItems(message, text) +
+            dev.hermeskotlin.ui.files.filesReplyItems(message, text) + dev.hermeskotlin.ui.chatextras4.chatextras4ReplyItems(message, text) +
             dev.hermeskotlin.ui.composer3.composer3MessageItems(message) else emptyList()
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }

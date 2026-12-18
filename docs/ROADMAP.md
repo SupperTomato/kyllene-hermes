@@ -160,6 +160,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] Reply threads in Bot Chat (upstream PR #678): Reply in thread on a message opens its thread beside the chat (or as a page on a phone), with a Reply threads list; links sync through the bot profile's `ui_meta` with its revision check, and the watch shows and answers them
 - [x] Hermes's suggested next prompt (`prompt.suggestion`, Hermes v1.0.7+) in the chip above the composer; a tap fills an empty composer, never sends
 - [x] Pull a chat open on another device here (`session.takeover`, needs server-patches/port4-chatextras4): asked first, then the refused message goes; the other client is told (`session.taken_over`)
+- [x] For me: a per-chat checklist of steps the user must do, kept on the device: added from the chat menu or a reply's Add to For me, open ones above Pinned in the chat list; Hermes can file them too with the luna-for-me plugin (Settings › Chats › Replies, off by default)
 
 ### 5. Tool activity
 - [x] Tool rows in the reply: name, what it is doing, running spinner → done (`tool.start`, `tool.complete` summary)
