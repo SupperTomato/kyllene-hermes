@@ -804,6 +804,12 @@ data class AppSettings(
     val watchWakePhrase: Boolean = false,
     /** Generative cards in replies (uicards4) (UiCards4Settings.kt). */
     val uiCards4: UiCards4Settings = UiCards4Settings(),
+    /**
+     * desktop4: the notes vault's folder on the gateway, and Hermes running commands on this computer (desktop app; off,
+     * and then only in chats linked to it, each command asked first). This device's only (core/desktop4).
+     */
+    @DeviceLocal
+    val desktop4: dev.hermeskotlin.core.desktop4.Desktop4Settings = dev.hermeskotlin.core.desktop4.Desktop4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -28,4 +28,25 @@
     <string name="d4_clip_fail_desktop_empty">Le presse-papiers du PC de la passerelle est vide.</string>
     <string name="d4_clip_fail_not_text">Le presse-papiers du PC contient autre chose que du texte.</string>
     <string name="d4_clip_fail_failed">La copie n’a pas fonctionné.</string>
+    <string name="d4_lc_menu_link">Lier cet ordinateur</string>
+    <string name="d4_lc_menu_unlink">Délier cet ordinateur</string>
+    <string name="d4_lc_ask_title">Exécuter sur cet ordinateur ?</string>
+    <string name="d4_lc_ask_message">Hermes demande d’exécuter ceci dans le shell de cette discussion sur %1$s, en votre nom. Lisez chaque commande avant d’appuyer sur Exécuter.</string>
+    <string name="d4_lc_command">Étape %1$d sur %2$d : une commande</string>
+    <string name="d4_lc_write">Étape %1$d sur %2$d : écrire %3$s</string>
+    <string name="d4_lc_risky">Peut faire de vrais dégâts : supprime, utilise sudo, touche à des secrets ou écrit hors de votre dossier personnel.</string>
+    <string name="d4_lc_always">Toujours autoriser cette commande exacte</string>
+    <string name="d4_lc_run">Exécuter</string>
+    <string name="d4_lc_run_all">Exécuter les %1$d</string>
+    <string name="d4_lc_scroll_hint">Faites défiler jusqu’à la dernière étape pour les exécuter.</string>
+    <string name="d4_lc_refuse">Refuser</string>
+    <string name="d4_lc_unlink">Délier la discussion</string>
+    <string name="d4_lc_running">Exécution %1$d sur %2$d…</string>
+    <string name="d4_lc_stop">Arrêter</string>
+    <string name="d4_lc_settings_title">Laisser Hermes exécuter des commandes sur cet ordinateur</string>
+    <string name="d4_lc_settings_detail">Désactivé par défaut. Dans une discussion liée (menu de la discussion › Lier cet ordinateur), Hermes peut terminer une réponse par des commandes ou des fichiers pour cet ordinateur. Chacun est affiché et ne s’exécute que si vous appuyez sur Exécuter, dans un shell par discussion, en votre nom ; la sortie (coupée à 8 000 caractères) revient comme votre message suivant. Désactiver délie toutes les discussions.</string>
+    <string name="d4_lc_linked">Discussions liées</string>
+    <string name="d4_lc_unlink_all">Délier toutes les discussions</string>
+    <string name="d4_lc_allowed">Commandes toujours autorisées</string>
+    <string name="d4_lc_clear_allowed">Vider la liste des commandes toujours autorisées</string>
 </resources>

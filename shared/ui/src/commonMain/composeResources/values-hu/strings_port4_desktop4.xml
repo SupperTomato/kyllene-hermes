@@ -28,4 +28,25 @@
     <string name="d4_clip_fail_desktop_empty">A gateway gépének vágólapja üres.</string>
     <string name="d4_clip_fail_not_text">A gateway gépének vágólapján nem szöveg van.</string>
     <string name="d4_clip_fail_failed">A másolás nem sikerült.</string>
+    <string name="d4_lc_menu_link">A számítógép összekapcsolása</string>
+    <string name="d4_lc_menu_unlink">A számítógép leválasztása</string>
+    <string name="d4_lc_ask_title">Futtatod ezen a számítógépen?</string>
+    <string name="d4_lc_ask_message">A Hermes ezeket szeretné futtatni a csevegés parancsértelmezőjében ezen: %1$s, a te nevedben. Olvasd el mindegyiket, mielőtt a Futtatásra koppintasz.</string>
+    <string name="d4_lc_command">%1$d. lépés (%2$d közül): parancs</string>
+    <string name="d4_lc_write">%1$d. lépés (%2$d közül): %3$s írása</string>
+    <string name="d4_lc_risky">Valódi kárt okozhat: töröl, sudót használ, titkokhoz nyúl, vagy a saját mappádon kívülre ír.</string>
+    <string name="d4_lc_always">Pontosan ezt a parancsot mindig engedélyezd</string>
+    <string name="d4_lc_run">Futtatás</string>
+    <string name="d4_lc_run_all">Mind a(z) %1$d futtatása</string>
+    <string name="d4_lc_scroll_hint">Görgess az utolsó lépésig a futtatáshoz.</string>
+    <string name="d4_lc_refuse">Elutasítás</string>
+    <string name="d4_lc_unlink">Csevegés leválasztása</string>
+    <string name="d4_lc_running">Futtatás: %1$d / %2$d…</string>
+    <string name="d4_lc_stop">Leállítás</string>
+    <string name="d4_lc_settings_title">A Hermes parancsokat futtathat ezen a számítógépen</string>
+    <string name="d4_lc_settings_detail">Alapból ki van kapcsolva. Egy összekapcsolt csevegésben (csevegés menü › A számítógép összekapcsolása) a Hermes a válasza végén parancsokat vagy fájlokat adhat ennek a gépnek. Mindegyik megjelenik, és csak a Futtatásra koppintva fut, csevegésenként egy parancsértelmezőben, a te nevedben; a kimenet (8000 karakterre vágva) a következő üzenetedként megy vissza. Kikapcsolva minden csevegés leválik.</string>
+    <string name="d4_lc_linked">Összekapcsolt csevegések</string>
+    <string name="d4_lc_unlink_all">Minden csevegés leválasztása</string>
+    <string name="d4_lc_allowed">Mindig engedélyezett parancsok</string>
+    <string name="d4_lc_clear_allowed">A mindig engedélyezett lista törlése</string>
 </resources>

@@ -28,4 +28,25 @@
     <string name="d4_clip_fail_desktop_empty">The gateway PC’s clipboard is empty.</string>
     <string name="d4_clip_fail_not_text">The gateway PC’s clipboard holds something other than text.</string>
     <string name="d4_clip_fail_failed">The copy didn’t work.</string>
+    <string name="d4_lc_menu_link">Link this computer</string>
+    <string name="d4_lc_menu_unlink">Unlink this computer</string>
+    <string name="d4_lc_ask_title">Run on this computer?</string>
+    <string name="d4_lc_ask_message">Hermes asks to run these in this chat’s shell on %1$s, as you. Read each one before you tap Run.</string>
+    <string name="d4_lc_command">Step %1$d of %2$d: a command</string>
+    <string name="d4_lc_write">Step %1$d of %2$d: write %3$s</string>
+    <string name="d4_lc_risky">Can do real harm: it deletes, uses sudo, touches secrets, or writes outside your home folder.</string>
+    <string name="d4_lc_always">Always allow this exact command</string>
+    <string name="d4_lc_run">Run</string>
+    <string name="d4_lc_run_all">Run all %1$d</string>
+    <string name="d4_lc_scroll_hint">Scroll to the last step to run them.</string>
+    <string name="d4_lc_refuse">Refuse</string>
+    <string name="d4_lc_unlink">Unlink chat</string>
+    <string name="d4_lc_running">Running %1$d of %2$d…</string>
+    <string name="d4_lc_stop">Stop</string>
+    <string name="d4_lc_settings_title">Let Hermes run commands on this computer</string>
+    <string name="d4_lc_settings_detail">Off by default. In a chat you link (chat menu › Link this computer), Hermes may end a reply with commands or files for this computer. Each is shown and runs only when you tap Run, in one shell per chat, as you; the output (cut to 8,000 characters) goes back as your next message. Turning this off unlinks every chat.</string>
+    <string name="d4_lc_linked">Linked chats</string>
+    <string name="d4_lc_unlink_all">Unlink every chat</string>
+    <string name="d4_lc_allowed">Commands always allowed</string>
+    <string name="d4_lc_clear_allowed">Clear the always-allow list</string>
 </resources>

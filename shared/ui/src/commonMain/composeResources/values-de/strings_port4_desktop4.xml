@@ -28,4 +28,25 @@
     <string name="d4_clip_fail_desktop_empty">Die Zwischenablage des Gateway-PCs ist leer.</string>
     <string name="d4_clip_fail_not_text">Die Zwischenablage des Gateway-PCs enthält etwas anderes als Text.</string>
     <string name="d4_clip_fail_failed">Das Kopieren hat nicht geklappt.</string>
+    <string name="d4_lc_menu_link">Diesen Computer verknüpfen</string>
+    <string name="d4_lc_menu_unlink">Diesen Computer trennen</string>
+    <string name="d4_lc_ask_title">Auf diesem Computer ausführen?</string>
+    <string name="d4_lc_ask_message">Hermes möchte dies in der Shell dieses Chats auf %1$s ausführen, als du. Lies jeden Befehl, bevor du auf Ausführen tippst.</string>
+    <string name="d4_lc_command">Schritt %1$d von %2$d: ein Befehl</string>
+    <string name="d4_lc_write">Schritt %1$d von %2$d: %3$s schreiben</string>
+    <string name="d4_lc_risky">Kann echten Schaden anrichten: löscht, nutzt sudo, berührt Geheimnisse oder schreibt außerhalb deines Home-Ordners.</string>
+    <string name="d4_lc_always">Genau diesen Befehl immer erlauben</string>
+    <string name="d4_lc_run">Ausführen</string>
+    <string name="d4_lc_run_all">Alle %1$d ausführen</string>
+    <string name="d4_lc_scroll_hint">Scrolle bis zum letzten Schritt, um sie auszuführen.</string>
+    <string name="d4_lc_refuse">Ablehnen</string>
+    <string name="d4_lc_unlink">Chat trennen</string>
+    <string name="d4_lc_running">Läuft: %1$d von %2$d…</string>
+    <string name="d4_lc_stop">Stopp</string>
+    <string name="d4_lc_settings_title">Hermes Befehle auf diesem Computer ausführen lassen</string>
+    <string name="d4_lc_settings_detail">Standardmäßig aus. In einem verknüpften Chat (Chat-Menü › Diesen Computer verknüpfen) darf Hermes eine Antwort mit Befehlen oder Dateien für diesen Computer beenden. Jeder wird gezeigt und läuft erst, wenn du auf Ausführen tippst, in einer Shell pro Chat, als du; die Ausgabe (auf 8.000 Zeichen gekürzt) geht als deine nächste Nachricht zurück. Ausschalten trennt alle Chats.</string>
+    <string name="d4_lc_linked">Verknüpfte Chats</string>
+    <string name="d4_lc_unlink_all">Alle Chats trennen</string>
+    <string name="d4_lc_allowed">Immer erlaubte Befehle</string>
+    <string name="d4_lc_clear_allowed">Liste der immer erlaubten Befehle leeren</string>
 </resources>

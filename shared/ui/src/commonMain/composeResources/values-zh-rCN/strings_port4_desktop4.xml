@@ -28,4 +28,25 @@
     <string name="d4_clip_fail_desktop_empty">网关电脑的剪贴板是空的。</string>
     <string name="d4_clip_fail_not_text">网关电脑的剪贴板里不是文字。</string>
     <string name="d4_clip_fail_failed">复制没有成功。</string>
+    <string name="d4_lc_menu_link">关联这台电脑</string>
+    <string name="d4_lc_menu_unlink">取消关联这台电脑</string>
+    <string name="d4_lc_ask_title">在这台电脑上运行？</string>
+    <string name="d4_lc_ask_message">Hermes 请求以你的身份在 %1$s 上此对话的 shell 中运行以下内容。点“运行”前请逐条阅读。</string>
+    <string name="d4_lc_command">第 %1$d 步，共 %2$d 步：命令</string>
+    <string name="d4_lc_write">第 %1$d 步，共 %2$d 步：写入 %3$s</string>
+    <string name="d4_lc_risky">可能造成实际损害：会删除文件、使用 sudo、接触密钥，或写入你主目录之外的位置。</string>
+    <string name="d4_lc_always">始终允许这条完全相同的命令</string>
+    <string name="d4_lc_run">运行</string>
+    <string name="d4_lc_run_all">全部运行（%1$d 个）</string>
+    <string name="d4_lc_scroll_hint">滚动到最后一步后才能运行。</string>
+    <string name="d4_lc_refuse">拒绝</string>
+    <string name="d4_lc_unlink">取消关联对话</string>
+    <string name="d4_lc_running">正在运行第 %1$d 个，共 %2$d 个…</string>
+    <string name="d4_lc_stop">停止</string>
+    <string name="d4_lc_settings_title">允许 Hermes 在这台电脑上运行命令</string>
+    <string name="d4_lc_settings_detail">默认关闭。在你关联的对话中（对话菜单 › 关联这台电脑），Hermes 可以在回复末尾给出要在这台电脑上运行的命令或写入的文件。每一项都会显示，只有在你点“运行”后，才会以你的身份在该对话专属的 shell 中运行；输出（截断到 8,000 个字符）会作为你的下一条消息发回。关闭后会取消所有对话的关联。</string>
+    <string name="d4_lc_linked">已关联的对话</string>
+    <string name="d4_lc_unlink_all">取消所有对话的关联</string>
+    <string name="d4_lc_allowed">始终允许的命令</string>
+    <string name="d4_lc_clear_allowed">清空始终允许列表</string>
 </resources>

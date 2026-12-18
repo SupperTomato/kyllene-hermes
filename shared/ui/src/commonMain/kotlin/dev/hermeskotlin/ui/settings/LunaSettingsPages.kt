@@ -1216,6 +1216,8 @@ private fun DesktopPage(d: LunaSettingsDeps) {
         }
         // The count on the app's icon and middle-click paste (AppDesktopSettings.kt), each with a Divider after.
         AppDesktopDesktopRows(settings, onUpdate)
+        // Hermes running commands on this computer, off by default (desktop4/LocalComputer4Chat.kt).
+        dev.hermeskotlin.ui.desktop4.LocalComputer4SettingsRows(settings, onUpdate)
         Field(
             stringResource(Res.string.settings_zoom),
             detail = stringResource(

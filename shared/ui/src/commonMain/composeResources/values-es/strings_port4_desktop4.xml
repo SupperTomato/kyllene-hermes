@@ -28,4 +28,25 @@
     <string name="d4_clip_fail_desktop_empty">El portapapeles del PC del gateway está vacío.</string>
     <string name="d4_clip_fail_not_text">El portapapeles del PC del gateway tiene algo que no es texto.</string>
     <string name="d4_clip_fail_failed">La copia no funcionó.</string>
+    <string name="d4_lc_menu_link">Vincular este ordenador</string>
+    <string name="d4_lc_menu_unlink">Desvincular este ordenador</string>
+    <string name="d4_lc_ask_title">¿Ejecutar en este ordenador?</string>
+    <string name="d4_lc_ask_message">Hermes pide ejecutar esto en el shell de este chat en %1$s, como tú. Lee cada uno antes de tocar Ejecutar.</string>
+    <string name="d4_lc_command">Paso %1$d de %2$d: un comando</string>
+    <string name="d4_lc_write">Paso %1$d de %2$d: escribir %3$s</string>
+    <string name="d4_lc_risky">Puede causar daño real: borra, usa sudo, toca secretos o escribe fuera de tu carpeta personal.</string>
+    <string name="d4_lc_always">Permitir siempre este comando exacto</string>
+    <string name="d4_lc_run">Ejecutar</string>
+    <string name="d4_lc_run_all">Ejecutar los %1$d</string>
+    <string name="d4_lc_scroll_hint">Desplázate hasta el último paso para ejecutarlos.</string>
+    <string name="d4_lc_refuse">Rechazar</string>
+    <string name="d4_lc_unlink">Desvincular chat</string>
+    <string name="d4_lc_running">Ejecutando %1$d de %2$d…</string>
+    <string name="d4_lc_stop">Detener</string>
+    <string name="d4_lc_settings_title">Dejar que Hermes ejecute comandos en este ordenador</string>
+    <string name="d4_lc_settings_detail">Desactivado por defecto. En un chat que vincules (menú del chat › Vincular este ordenador), Hermes puede terminar una respuesta con comandos o archivos para este ordenador. Cada uno se muestra y solo se ejecuta al tocar Ejecutar, en un shell por chat, como tú; la salida (recortada a 8000 caracteres) vuelve como tu siguiente mensaje. Al desactivarlo se desvinculan todos los chats.</string>
+    <string name="d4_lc_linked">Chats vinculados</string>
+    <string name="d4_lc_unlink_all">Desvincular todos los chats</string>
+    <string name="d4_lc_allowed">Comandos siempre permitidos</string>
+    <string name="d4_lc_clear_allowed">Vaciar la lista de permitidos siempre</string>
 </resources>
