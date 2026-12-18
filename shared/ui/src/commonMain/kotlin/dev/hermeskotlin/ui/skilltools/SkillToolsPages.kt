@@ -67,6 +67,8 @@ fun SkillUpkeepStrip(gateway: SavedGateway, profile: String?, pages: SkillToolsP
         FlowRow(Modifier.padding(start = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(stringResource(Res.string.st3_teach_open), onClick = { pages.teach = true }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.GraduationCap)
             Button(stringResource(Res.string.st3_bundles_open), onClick = { pages.bundles = true }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.Layers)
+            // What Hermes made or improved this week (agents4/LearnedThisWeekPage.kt).
+            dev.hermeskotlin.ui.agents4.LearnedThisWeekButton(gateway.gatewayUrl, profile)
         }
     }
 }

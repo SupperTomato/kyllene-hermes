@@ -60,4 +60,22 @@
     <string name="ag4_verify_unverified">Não verificado: nenhum teste rodou nestas alterações</string>
     <string name="ag4_verify_stale">Verificado antes das últimas alterações</string>
     <string name="ag4_verify_other">Verificações: %1$s</string>
+    <string name="ag4_learned_title">Aprendido nesta semana</string>
+    <string name="ag4_learned_headline">habilidades que o Hermes criou ou melhorou nos últimos 7 dias</string>
+    <string name="ag4_learned_needs_plugin">Este gateway não tem o plugin luna-skill-learning, então o Luna só vê quais habilidades do próprio Hermes estiveram ativas nesta semana: não quais são novas nem o que mudou nelas.</string>
+    <string name="ag4_learned_ledger_off">O registro de habilidades do gateway está desligado (skills.ledger), então as alterações não podem ser mostradas.</string>
+    <string name="ag4_learned_none">Nada de novo nesta semana.</string>
+    <string name="ag4_learned_new">Habilidades novas</string>
+    <string name="ag4_learned_improved">Melhoradas</string>
+    <string name="ag4_learned_active">Ativas nesta semana</string>
+    <string name="ag4_learned_made">criada pelo Hermes</string>
+    <string name="ag4_learned_taught">ensinada com /learn</string>
+    <string name="ag4_learned_patched">alterada %1$d×</string>
+    <string name="ag4_learned_used">usada %1$d×</string>
+    <string name="ag4_learned_show_changes">Mostrar as alterações</string>
+    <string name="ag4_learned_hide_changes">Ocultar as alterações</string>
+    <string name="ag4_learned_by_hermes">pelo Hermes</string>
+    <string name="ag4_learned_by_curator">pelo curador</string>
+    <string name="ag4_learned_by_you">por você</string>
+    <string name="ag4_learned_cut">encurtado</string>
 </resources>

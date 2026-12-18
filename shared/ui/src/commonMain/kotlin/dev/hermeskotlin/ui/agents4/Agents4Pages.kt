@@ -23,6 +23,9 @@ sealed interface Agents4Page {
 
     /** Forget a topic across the bots' memories, from [profile]'s Memory page. */
     data class ForgetTopic(val gateway: GatewayUrl, val profile: String?) : Agents4Page
+
+    /** What Hermes learned this week, in [profile]. */
+    data class Learned(val gateway: GatewayUrl, val profile: String?) : Agents4Page
 }
 
 /** Which of the area's pages is open, if any. The entries (a bot's menu, Memory, Skills) put one here; leaving clears it. */
@@ -61,6 +64,7 @@ fun Agents4Overlay() {
         PlatformBackHandler(enabled = true) { back() }
         when (shown) {
             is Agents4Page.ForgetTopic -> ForgetTopicPage(shown.gateway, shown.profile, onBack = Agents4Pages::close)
+            is Agents4Page.Learned -> LearnedThisWeekPage(shown.gateway, shown.profile, onBack = Agents4Pages::close)
             is Agents4Page.PauseBot -> Unit
         }
     }

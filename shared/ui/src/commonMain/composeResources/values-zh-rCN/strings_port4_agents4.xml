@@ -60,4 +60,22 @@
     <string name="ag4_verify_unverified">未验证：这些更改没有运行任何测试或检查</string>
     <string name="ag4_verify_stale">在最近的更改之前已验证</string>
     <string name="ag4_verify_other">检查：%1$s</string>
+    <string name="ag4_learned_title">本周所学</string>
+    <string name="ag4_learned_headline">Hermes 在过去 7 天创建或改进的技能</string>
+    <string name="ag4_learned_needs_plugin">此网关缺少 luna-skill-learning 插件，因此 Luna 只能看到 Hermes 自己的哪些技能本周有活动，看不到哪些是新的，也看不到改了什么。</string>
+    <string name="ag4_learned_ledger_off">网关的技能账本已关闭（skills.ledger），因此无法显示更改。</string>
+    <string name="ag4_learned_none">本周没有新内容。</string>
+    <string name="ag4_learned_new">新技能</string>
+    <string name="ag4_learned_improved">已改进</string>
+    <string name="ag4_learned_active">本周活跃</string>
+    <string name="ag4_learned_made">由 Hermes 创建</string>
+    <string name="ag4_learned_taught">通过 /learn 教授</string>
+    <string name="ag4_learned_patched">修改 %1$d 次</string>
+    <string name="ag4_learned_used">使用 %1$d 次</string>
+    <string name="ag4_learned_show_changes">显示更改</string>
+    <string name="ag4_learned_hide_changes">隐藏更改</string>
+    <string name="ag4_learned_by_hermes">由 Hermes</string>
+    <string name="ag4_learned_by_curator">由整理器</string>
+    <string name="ag4_learned_by_you">由你</string>
+    <string name="ag4_learned_cut">已截断</string>
 </resources>

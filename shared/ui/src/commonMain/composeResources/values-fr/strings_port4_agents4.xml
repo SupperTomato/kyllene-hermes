@@ -60,4 +60,22 @@
     <string name="ag4_verify_unverified">Non vérifié : aucun test n’a tourné sur ces modifications</string>
     <string name="ag4_verify_stale">Vérifié avant les dernières modifications</string>
     <string name="ag4_verify_other">Vérifications : %1$s</string>
+    <string name="ag4_learned_title">Appris cette semaine</string>
+    <string name="ag4_learned_headline">compétences que Hermes a créées ou améliorées ces 7 derniers jours</string>
+    <string name="ag4_learned_needs_plugin">Cette passerelle n’a pas le plugin luna-skill-learning : Luna voit seulement quelles compétences propres à Hermes ont servi cette semaine, ni lesquelles sont nouvelles ni ce qui a changé.</string>
+    <string name="ag4_learned_ledger_off">Le registre des compétences de la passerelle est désactivé (skills.ledger) : impossible d’afficher les modifications.</string>
+    <string name="ag4_learned_none">Rien de neuf cette semaine.</string>
+    <string name="ag4_learned_new">Nouvelles compétences</string>
+    <string name="ag4_learned_improved">Améliorées</string>
+    <string name="ag4_learned_active">Actives cette semaine</string>
+    <string name="ag4_learned_made">créée par Hermes</string>
+    <string name="ag4_learned_taught">apprise avec /learn</string>
+    <string name="ag4_learned_patched">modifiée %1$d×</string>
+    <string name="ag4_learned_used">utilisée %1$d×</string>
+    <string name="ag4_learned_show_changes">Afficher les modifications</string>
+    <string name="ag4_learned_hide_changes">Masquer les modifications</string>
+    <string name="ag4_learned_by_hermes">par Hermes</string>
+    <string name="ag4_learned_by_curator">par le curateur</string>
+    <string name="ag4_learned_by_you">par toi</string>
+    <string name="ag4_learned_cut">raccourci</string>
 </resources>

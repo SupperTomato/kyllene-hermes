@@ -60,4 +60,22 @@
     <string name="ag4_verify_unverified">Nincs ellenőrizve: ezekre a változásokra nem futott teszt</string>
     <string name="ag4_verify_stale">A legutóbbi változások előtt ellenőrizve</string>
     <string name="ag4_verify_other">Ellenőrzések: %1$s</string>
+    <string name="ag4_learned_title">A héten tanult</string>
+    <string name="ag4_learned_headline">képesség, amit a Hermes az elmúlt 7 napban létrehozott vagy javított</string>
+    <string name="ag4_learned_needs_plugin">Ezen az átjárón nincs luna-skill-learning bővítmény, így a Luna csak azt látja, mely saját Hermes-képességek voltak aktívak a héten: azt nem, melyek újak, vagy mi változott bennük.</string>
+    <string name="ag4_learned_ledger_off">Az átjáró képességnaplója ki van kapcsolva (skills.ledger), így a változások nem láthatók.</string>
+    <string name="ag4_learned_none">A héten nincs újdonság.</string>
+    <string name="ag4_learned_new">Új képességek</string>
+    <string name="ag4_learned_improved">Javított</string>
+    <string name="ag4_learned_active">A héten aktív</string>
+    <string name="ag4_learned_made">a Hermes készítette</string>
+    <string name="ag4_learned_taught">/learn paranccsal tanítva</string>
+    <string name="ag4_learned_patched">%1$d× módosítva</string>
+    <string name="ag4_learned_used">%1$d× használva</string>
+    <string name="ag4_learned_show_changes">Változások megjelenítése</string>
+    <string name="ag4_learned_hide_changes">Változások elrejtése</string>
+    <string name="ag4_learned_by_hermes">a Hermes által</string>
+    <string name="ag4_learned_by_curator">a kurátor által</string>
+    <string name="ag4_learned_by_you">általad</string>
+    <string name="ag4_learned_cut">rövidítve</string>
 </resources>
