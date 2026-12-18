@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
  * ([SpeechOutputSource.OnPhone]). Replies in a voice chat (and Read aloud) are spoken by Kokoro on the phone, the pack
  * Settings › Voice › Read aloud › Voices downloads on a tap (pinned to a commit, every file checked), without the
  * gateway's text-to-speech. Kokoro reads English and Mandarin; anything else, a phone without the pack, or a pack that
- * fails, is voiced by the gateway as before.
+ * fails, is voiced by the phone's own voice (kokoro4: Kokoro4PhoneVoice.kt), never the gateway's.
  *
  * A fork's codex/phonon-zoey branch (a70e322cf, MIT) did this with the Phonon runtime and its Zoey voice. Phonon has no
  * Android build to ship (its native library must be compiled with Rust for the APK), so the phone's voice here is the
@@ -66,10 +66,18 @@ internal fun engines4PhoneKokoro(prefs: AppSettings, kokoro: () -> KokoroVoice? 
     return voice.takeIf { it.unsupported() == null && it.state.value == KokoroState.Installed }
 }
 
-/** [text] spoken by Kokoro as WAV, or null for the gateway to voice it ([SpeechEngines.speak]). */
-internal suspend fun engines4PhoneSpeak(prefs: AppSettings, text: String, kokoro: () -> KokoroVoice? = { VoiceOutput3Services.kokoro() }): SpokenAudio? {
+/** [text] spoken by Kokoro as WAV, or null for the phone's own voice to say it ([SpeechEngines.speak]). */
+internal suspend fun engines4PhoneSpeak(
+    prefs: AppSettings,
+    text: String,
+    kokoro: () -> KokoroVoice? = { VoiceOutput3Services.kokoro() },
+    detect: suspend (List<String>) -> List<String?> = ::kokoro4DeviceLanguages,
+): SpokenAudio? {
     val voice = engines4PhoneKokoro(prefs, kokoro) ?: return null
-    val phrases = engines4KokoroPhrases(speakableText(text))?.takeIf { it.isNotEmpty() } ?: return null
+    val speakable = speakableText(text)
+    val phrases = engines4KokoroPhrases(speakable)?.takeIf { it.isNotEmpty() } ?: return null
+    // A reply in Latin letters may still be German or French: the phone's voice for that language reads it.
+    if (!kokoro4KokoroReads(speakable, detect)) return null
     val taken = Engines4PcmTaker()
     val spoke = try {
         voice.speak(phrases, taken, 1f) { language -> engines4Speaker(prefs, language) }
@@ -81,10 +89,14 @@ internal suspend fun engines4PhoneSpeak(prefs: AppSettings, text: String, kokoro
     return if (spoke) taken.audio() else null
 }
 
-/** A reply voiced by Kokoro sentence by sentence while it's written, or null for the gateway's ([SpeechEngines.openSpeech]). */
-internal fun engines4PhoneStream(prefs: AppSettings, kokoro: () -> KokoroVoice? = { VoiceOutput3Services.kokoro() }): SpeechStream? {
+/** A reply voiced by Kokoro sentence by sentence while it's written, or null for none ([SpeechEngines.openSpeech]). */
+internal fun engines4PhoneStream(
+    prefs: AppSettings,
+    kokoro: () -> KokoroVoice? = { VoiceOutput3Services.kokoro() },
+    detect: suspend (List<String>) -> List<String?> = ::kokoro4DeviceLanguages,
+): SpeechStream? {
     val voice = engines4PhoneKokoro(prefs, kokoro) ?: return null
-    return Engines4PhoneSpeechStream(voice) { language -> engines4Speaker(prefs, language) }
+    return Engines4PhoneSpeechStream(voice, detect) { language -> engines4Speaker(prefs, language) }
 }
 
 private fun engines4Speaker(prefs: AppSettings, language: String): Int =
@@ -113,10 +125,12 @@ internal class Engines4PcmTaker : SpeechPlayer {
 /**
  * A reply voiced by Kokoro while it's written: each finished sentence is made as soon as it's there and all of them go
  * out as one stream, as the Wyoming stream does. Nothing made before a failure: [SpeechStreamEvent.Fallback], and the
- * gateway voices it; a sentence Kokoro can't read (another language) is left out once speech has started.
+ * finished reply is read the other way (Kokoro piece by piece, the phone's own voice for the rest); a sentence Kokoro
+ * can't read (another language) is left out once speech has started.
  */
 internal class Engines4PhoneSpeechStream(
     private val voice: KokoroVoice,
+    private val detect: suspend (List<String>) -> List<String?> = { texts -> texts.map { null } },
     private val speaker: (String) -> Int,
 ) : SpeechStream {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -132,9 +146,9 @@ internal class Engines4PhoneSpeechStream(
             var started = false
             try {
                 for (sentence in sentences) {
-                    val phrases = engines4KokoroPhrases(sentence)
+                    val phrases = engines4KokoroPhrases(sentence)?.takeIf { kokoro4KokoroReads(sentence, detect) }
                     if (phrases == null) {
-                        // Not a language Kokoro reads: before any sound, the whole reply goes to the gateway.
+                        // Not a language Kokoro reads: before any sound, the whole reply is read the other way.
                         if (!started) {
                             out.trySend(SpeechStreamEvent.Fallback)
                             return@launch

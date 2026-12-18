@@ -132,7 +132,10 @@ class AudioApi(
     suspend fun speak(url: GatewayUrl, text: String, profile: String?): ApiResult<SpokenAudio> =
         engines?.speak(url, text)?.let { ApiResult.Success(it) }
             // The speech server picked but out of reach: the phone's own voice reads it, not the gateway (voice4).
-            ?: if (engines?.speechServerPicked() == true) ApiResult.Failed(503, SPEECH_SERVER_DOWN) else speakOnGateway(url, text, profile)
+            ?: if (engines?.speechServerPicked() == true) ApiResult.Failed(503, SPEECH_SERVER_DOWN)
+            // This phone picked (kokoro4): what Kokoro can't voice, the phone's own voice says, never the gateway.
+            else if (engines?.phoneVoicePicked() == true) ApiResult.Failed(503, dev.hermeskotlin.core.voice.engines.KOKORO4_ON_PHONE)
+            else speakOnGateway(url, text, profile)
 
     /** How many transcripts were dropped as Whisper's phantoms so far (WhisperPhantoms.kt); 0 without the engines. */
     fun droppedNoise(): Int = engines?.droppedNoise ?: 0

@@ -59,8 +59,6 @@ data class VoiceOptions(
     val spoken4: dev.hermeskotlin.core.settings.Spoken4Settings = dev.hermeskotlin.core.settings.Spoken4Settings(),
     /** Hands-free calls, round 4: the own-voice gate, room asides, the 'mm-hm', the memory review (Handsfree4Voice.kt). */
     val handsfree4: dev.hermeskotlin.core.settings.Handsfree4Settings = dev.hermeskotlin.core.settings.Handsfree4Settings(),
-    /** The live call's voice model: GPT-Live, or Qwen-Audio on the user's own server (Engines4QwenLive.kt). */
-    val liveEngine: dev.hermeskotlin.core.settings.LiveCallEngine = dev.hermeskotlin.core.settings.LiveCallEngine.GptLive,
     /** "Send now" and "hold on" spotted while you talk (listen4, Listen4CallCommands.kt). */
     val listen4Commands: Boolean = false,
 )
@@ -70,7 +68,8 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     cues = settings.voiceCues,
     shortReplies = settings.voiceShortReplies,
     // The speech server (voice4) falls back to the phone's own voice whenever it can't voice a reply.
-    deviceSpeech = settings.voiceDeviceSpeech || settings.speechOutputSource == dev.hermeskotlin.core.settings.SpeechOutputSource.SpeechServer,
+    deviceSpeech = settings.voiceDeviceSpeech || settings.speechOutputSource == dev.hermeskotlin.core.settings.SpeechOutputSource.SpeechServer ||
+        settings.speechOutputSource == dev.hermeskotlin.core.settings.SpeechOutputSource.OnPhone,
     // A call that rings has no button to press, and keeps the voice the profile picked.
     inputMode = if (phone) settings.voiceInputMode else VoiceInputMode.Automatic,
     liveCalls = !phone || settings.voiceLiveCalls,
@@ -85,7 +84,6 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     voice4 = settings.voice4,
     spoken4 = settings.spoken4,
     handsfree4 = settings.handsfree4,
-    liveEngine = settings.engines4.liveEngine,
     listen4Commands = phone && settings.listen4.callCommands,
 )
 

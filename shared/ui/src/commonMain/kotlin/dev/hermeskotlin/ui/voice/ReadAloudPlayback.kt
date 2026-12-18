@@ -256,7 +256,7 @@ class ReadAloudPlayback internal constructor(
                 }
                 val result = make(i).await()
                 if (result !is ApiResult.Success) {
-                    val why = result.errorMessage ?: getString(Res.string.voice_error_voice_reply)
+                    val why = kokoro4Why(result.errorMessage) ?: getString(Res.string.voice_error_voice_reply)
                     val rest = timeline.pieces.drop(i).joinToString(" ")
                     val said = onDevice?.invoke(rest, why) ?: false
                     if (!said) onError(why)
