@@ -83,10 +83,13 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Msi, TargetFormat.Dmg, TargetFormat.Deb)
+            // The app's identity, kept from before it was Luna: the deb's package name (kyllene), /opt/kyllene, the
+            // launcher's desktop id and the Windows install folder, so installs upgrade in place. Linux menus show
+            // this name until a release rewrites it (packaging/desktop/localize-deb-description.py).
             packageName = "Kyllene"
             packageVersion = appVersion
-            description = "Kyllene for Hermes Agent"
-            vendor = "Kyllene"
+            description = "Luna for Hermes Agent"
+            vendor = "Luna"
             // The JDK modules the app reaches: the default set misses DPAPI's JNA, SQLite and the JDK's own HTTP bits.
             // jdk.accessibility carries the Java Access Bridge that Windows screen readers (NVDA, JAWS) talk to; jcef
             // the Chromium that shows widgets and plugin pages, with its own files.
@@ -94,7 +97,7 @@ compose.desktop {
             // D-Bus EXTERNAL authentication reads UnixSystem from this module.
             if (System.getProperty("os.name").startsWith("Linux")) modules("jdk.security.auth")
             windows {
-                menuGroup = "Kyllene"
+                menuGroup = "Luna"
                 // Keeps upgrades in place: one Kyllene in Programs and Features, whatever the version.
                 upgradeUuid = "5b0f3c8e-6f2a-4d0e-9a41-3c7d2e8b9f10"
                 iconFile.set(project.file("icons/herald.ico"))
@@ -104,6 +107,9 @@ compose.desktop {
             }
             macOS {
                 bundleID = "dev.hermeskotlin.herald"
+                // The menu bar's and the Dock's name; the bundle keeps the name above.
+                packageName = "Luna"
+                dockName = "Luna"
                 // macOS takes no version below 1.0.0 for an app; the app itself still shows its real one.
                 if (appVersion.startsWith("0.")) packageVersion = "1.0.0"
                 // herald:// links open in Herald (Windows registers them at launch; see WindowsToasts).
@@ -113,7 +119,7 @@ compose.desktop {
                         <array>
                             <dict>
                                 <key>CFBundleURLName</key>
-                                <string>Kyllene link</string>
+                                <string>Luna link</string>
                                 <key>CFBundleURLSchemes</key>
                                 <array><string>herald</string></array>
                             </dict>

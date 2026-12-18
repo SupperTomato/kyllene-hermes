@@ -222,7 +222,7 @@ class Tools3ScreenRecordService : Service() {
         r.setOutputFile(out.absolutePath)
         r.prepare()
         display = p.createVirtualDisplay(
-            "Kyllene screen recording", width, height, metrics.densityDpi,
+            "Luna screen recording", width, height, metrics.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, r.surface, null, null,
         )
         r.start()

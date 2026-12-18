@@ -54,7 +54,7 @@ internal class NotifyTool(
         createChannels()
         val channel = channelFor(request.urgency)
         if (!manager.areNotificationsEnabled() || system?.getNotificationChannel(channel)?.importance == NotificationManager.IMPORTANCE_NONE) {
-            throw PhoneToolException("Kyllene's notifications for the agent are off on the phone, so nothing was shown.")
+            throw PhoneToolException("Luna's notifications for the agent are off on the phone, so nothing was shown.")
         }
         if (!synchronized(limiter) { limiter.allow(session, now()) }) {
             throw PhoneToolException("Too many notifications from the agent in the last hour; send a message in the chat instead.")

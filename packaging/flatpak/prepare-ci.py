@@ -45,7 +45,7 @@ def stable_files(directory, version, date):
         raise ValueError('Expected a [Desktop Entry] group')
     entry, next_group, actions = groups.partition('\n[')
     # Action groups also use Name keys. Only the main app title changes in a release.
-    entry = re.sub(r'^(Name(?:\[[^\]\n]+\])?)[ \t]*=.*$', r'\1=Kyllene', entry, flags=re.M)
+    entry = re.sub(r'^(Name(?:\[[^\]\n]+\])?)[ \t]*=.*$', r'\1=Luna', entry, flags=re.M)
     desktop = prefix + header + entry + next_group + actions
     metainfo = (directory / (DEVEL + '.metainfo.xml')).read_text(encoding='utf-8')
     metainfo = metainfo.replace(DEVEL, STABLE)
@@ -62,7 +62,7 @@ def stable_files(directory, version, date):
     if sum(xml_lang not in name.attrib for name in names) != 1:
         raise ValueError('Expected one default <name> element in the metainfo')
     for name in names:
-        name.text = 'Kyllene'
+        name.text = 'Luna'
     (directory / (STABLE + '.desktop')).write_text(desktop, encoding='utf-8')
     (directory / (STABLE + '.metainfo.xml')).write_bytes(
         ET.tostring(component, encoding='UTF-8', xml_declaration=True) + b'\n')

@@ -31,7 +31,7 @@ internal class CameraTool(
         val request = parseCameraArgs(args)
         if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) throw PhoneToolException("The phone has no camera.")
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            throw PhoneToolException("Kyllene may not use the camera; the user can allow it in Settings › Phone tools.")
+            throw PhoneToolException("Luna may not use the camera; the user can allow it in Settings › Phone tools.")
         }
         val key = UUID.randomUUID().toString()
         val outcome = CompletableDeferred<CameraOutcome>()

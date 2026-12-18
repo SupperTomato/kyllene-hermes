@@ -613,7 +613,7 @@ class WatchRelay(
             connection.start(saved.gatewayUrl)
             if (withTimeoutOrNull(CONNECT_MS) { connection.state.first { it is ConnectionState.Connected } } == null) {
                 connection.retry()
-                error("Kyllene can't reach your gateway right now.")
+                error("Luna can't reach your gateway right now.")
             }
             if (bots.gateway != saved.gatewayUrl) throw CallRefused(WatchCallLine.ConversationChanged)
             val roster = bots.roster().bots
@@ -669,7 +669,7 @@ class WatchRelay(
         val storedId = if (botProfile == null) ask.chatId else try {
             if (withTimeoutOrNull(CONNECT_MS) { connection.state.first { it is ConnectionState.Connected } } == null) {
                 connection.retry()
-                return fail("Kyllene can't reach your gateway right now.")
+                return fail("Luna can't reach your gateway right now.")
             }
             openBot(botProfile, gateway)
         } catch (e: CancellationException) {
@@ -694,7 +694,7 @@ class WatchRelay(
         tell(last.copy(phase = ReplyPhase.Sending))
         if (withTimeoutOrNull(CONNECT_MS) { connection.state.first { it is ConnectionState.Connected } } == null) {
             connection.retry()
-            return fail("Kyllene can't reach your gateway right now.")
+            return fail("Luna can't reach your gateway right now.")
         }
         val session = sessionFor(gateway, profile, storedId)
         // A chat picked on the watch loads its history first; sent before it, the reply would be found among the old.

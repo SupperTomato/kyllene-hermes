@@ -29,7 +29,7 @@ internal class CallMeTool(private val notifications: ChatNotifications, private 
         val caller = target?.title?.takeIf(String::isNotBlank) ?: callOwner?.profile?.takeUnless { it == ProfilesApi.DEFAULT }
         var note: String? = null
         val outcome = notifications.ringForAgent(chat, caller, CallReason(reason, details), callOwner, onNote = { note = it })
-            ?: throw PhoneToolException("Kyllene may not post notifications on this phone, so it can't ring.")
+            ?: throw PhoneToolException("Luna may not post notifications on this phone, so it can't ring.")
         return buildJsonObject {
             put("status", outcome.status)
             // Declined with a note on the phone (approvals3): why, so the agent can carry on by text.

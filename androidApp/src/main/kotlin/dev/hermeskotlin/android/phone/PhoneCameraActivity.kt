@@ -94,7 +94,7 @@ class PhoneCameraActivity : Activity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         buildViews()
         if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            return done(CameraOutcome.Failed("Kyllene may not use the camera; the user can allow it in Settings › Phone tools."))
+            return done(CameraOutcome.Failed("Luna may not use the camera; the user can allow it in Settings › Phone tools."))
         }
         thread = HandlerThread("phone-camera").also { it.start() }
         background = Handler(thread!!.looper)

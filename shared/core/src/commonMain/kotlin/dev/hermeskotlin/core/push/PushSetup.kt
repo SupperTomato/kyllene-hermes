@@ -203,7 +203,7 @@ class PushSetup(
 
     private companion object {
         const val UNIFIED_PUSH_UNSUPPORTED =
-            "The gateway's herald-push plugin can't send through a UnifiedPush distributor yet, so Kyllene keeps its own connection."
+            "The gateway's herald-push plugin can't send through a UnifiedPush distributor yet, so Luna keeps its own connection."
 
         /** How long leaving a gateway may wait on telling it; the retirement itself is already saved. */
         const val FORGET_BUDGET_MS = 4_000L

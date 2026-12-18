@@ -30,7 +30,7 @@ internal class Tools3CallLog(private val context: Context, private val confirmat
     suspend fun run(args: JsonObject): JsonObject {
         val request = parseCallLogArgs(args)
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALL_LOG) != PackageManager.PERMISSION_GRANTED) {
-            throw PhoneToolException("Kyllene may not read the call log; the user can allow it in Settings › Phone tools › Call log.")
+            throw PhoneToolException("Luna may not read the call log; the user can allow it in Settings › Phone tools › Call log.")
         }
         val question = confirmations.text(R.string.pt3_calllog_question, request.limit, (request.hours + 23) / 24)
         confirmations.confirm(PhoneTool.CallLog, question, confirmations.text(R.string.pt3_calllog_title)) { }

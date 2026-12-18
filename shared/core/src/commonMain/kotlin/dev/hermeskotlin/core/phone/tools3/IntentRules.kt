@@ -117,18 +117,18 @@ object PhoneIntentRules {
     fun refusal(request: PhoneIntentRequest, allowlist: List<String>): String? {
         val action = request.action
         if (action in BLOCKED_ACTIONS || BLOCKED_ACTION_PREFIXES.any { action.startsWith(it) }) {
-            return "The action $action is never sent from Kyllene, for safety."
+            return "The action $action is never sent from Luna, for safety."
         }
         if (request.broadcast && (!action.contains('.') || BROADCAST_BLOCKED_PREFIXES.any { action.startsWith(it) })) {
-            return "System broadcasts ($action) are never sent from Kyllene; only an app's own actions are."
+            return "System broadcasts ($action) are never sent from Luna; only an app's own actions are."
         }
         request.data?.let { data ->
             val scheme = data.lowercase().substringBefore("://").substringBefore(':').trim()
             if (!data.contains(':')) return "data must be a URI with a scheme, like https://…"
-            if (scheme in BLOCKED_SCHEMES) return "URIs starting $scheme: are never sent from Kyllene, for safety."
+            if (scheme in BLOCKED_SCHEMES) return "URIs starting $scheme: are never sent from Luna, for safety."
         }
         val target = request.pkg ?: request.component?.substringBeforeLast('.')
-        if (target != null && OWN_PREFIXES.any { target.startsWith(it) }) return "Kyllene doesn't send intents to itself."
+        if (target != null && OWN_PREFIXES.any { target.startsWith(it) }) return "Luna doesn't send intents to itself."
         val allowed = allowlist.map { it.trim() }.filter { it.isNotEmpty() }
         if (action !in allowed && (request.pkg == null || request.pkg !in allowed)) {
             return "The user hasn't allowed the action $action" + (request.pkg?.let { " or the app $it" } ?: "") +

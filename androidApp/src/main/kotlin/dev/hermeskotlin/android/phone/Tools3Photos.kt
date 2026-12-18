@@ -40,7 +40,7 @@ internal class Tools3Photos(
 
     suspend fun run(args: JsonObject): JsonObject {
         val request = parsePhotosArgs(args)
-        if (!allowed()) throw PhoneToolException("Kyllene may not see the photos; the user can allow it in Settings › Phone tools › Photos.")
+        if (!allowed()) throw PhoneToolException("Luna may not see the photos; the user can allow it in Settings › Phone tools › Photos.")
         val question = confirmations.text(
             if (request.screenshots) R.string.pt3_photos_question_screenshots else R.string.pt3_photos_question, request.count,
         ) + if (request.send > 0) "\n" + confirmations.text(R.string.pt3_photos_question_send, request.send) else ""
@@ -72,7 +72,7 @@ internal class Tools3Photos(
                     sent[p.id]?.let { put("preview_path", it) }
                 }
             }))
-            if (photos.isEmpty()) put("note", "No photos found that Kyllene may see.")
+            if (photos.isEmpty()) put("note", "No photos found that Luna may see.")
             if (sent.isNotEmpty()) put("note", "Previews are on the gateway at preview_path; look at them from there.")
         }
     }

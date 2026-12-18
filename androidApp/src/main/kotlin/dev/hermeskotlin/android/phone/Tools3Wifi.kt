@@ -84,7 +84,7 @@ internal class Tools3Wifi(private val context: Context) {
                 }))
             }
             when {
-                !located -> put("note", "Kyllene may not use precise location, so Android hides network names; the user can allow it in Settings › Phone tools › Wi-Fi.")
+                !located -> put("note", "Luna may not use precise location, so Android hides network names; the user can allow it in Settings › Phone tools › Wi-Fi.")
                 !locationOn -> put("note", "Location is off on the phone, so Android hides network names.")
                 request.scan -> put("note", "Nearby networks are from the phone's last scan; Android limits how often apps may scan.")
             }

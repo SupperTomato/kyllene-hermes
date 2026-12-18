@@ -119,7 +119,7 @@ object Entry3AgentSettings {
      * else why not, as the agent is told.
      */
     fun refusal(settings: AppSettings, key: String, value: String): String? {
-        val setting = byKey(key) ?: return "Kyllene doesn't let Hermes change \"$key\"."
+        val setting = byKey(key) ?: return "Luna doesn't let Hermes change \"$key\"."
         if (setting !in shared(settings)) return "The user hasn't shared \"${setting.title}\" with Hermes."
         setting.normalize(value) ?: return "\"$value\" isn't a value \"${setting.title}\" takes" + when {
             setting.choices.isNotEmpty() -> " (${setting.choices.joinToString(", ")})."

@@ -114,9 +114,9 @@ static bool prv_running(void) {
 static const char *prv_phone_problem_short(void) {
   switch (s_phone) {
     case PHONE_NOT_CONNECTED: return "Phone not connected";
-    case PHONE_NO_HERALD: return "No answer from Kyllene";
+    case PHONE_NO_HERALD: return "No answer from Luna";
     case PHONE_SIGNED_OUT: return "Sign in on your phone";
-    case PHONE_OFF: return "Off in Kyllene";
+    case PHONE_OFF: return "Off in Luna";
     case PHONE_UNREACHABLE: return "Gateway out of reach";
     default: return NULL;
   }
@@ -126,10 +126,10 @@ static const char *prv_phone_problem_short(void) {
 static const char *prv_phone_problem(void) {
   switch (s_phone) {
     case PHONE_NOT_CONNECTED: return "Your phone isn't connected.";
-    case PHONE_NO_HERALD: return "Kyllene on your phone didn't answer. Open it there, or update it.";
-    case PHONE_SIGNED_OUT: return "Sign in to Kyllene on your phone first.";
-    case PHONE_OFF: return "Kyllene on the Pebble is off. Turn it on in Kyllene's settings on your phone.";
-    case PHONE_UNREACHABLE: return "Kyllene can't reach your gateway. Check it on your phone.";
+    case PHONE_NO_HERALD: return "Luna on your phone didn't answer. Open it there, or update it.";
+    case PHONE_SIGNED_OUT: return "Sign in to Luna on your phone first.";
+    case PHONE_OFF: return "Luna on the Pebble is off. Turn it on in Luna's settings on your phone.";
+    case PHONE_UNREACHABLE: return "Luna can't reach your gateway. Check it on your phone.";
     default: return NULL;
   }
 }
@@ -308,7 +308,7 @@ static void prv_ask(const char *text) {
 void talk_on_send_failed(int type) {
   if (type == LINK_ASK && s_has_turn && s_phase == PHASE_SENDING) {
     s_phase = PHASE_FAILED;
-    prv_copy(s_error, sizeof(s_error), "Couldn't reach Kyllene on your phone.");
+    prv_copy(s_error, sizeof(s_error), "Couldn't reach Luna on your phone.");
     vibes_double_pulse();
     prv_redraw();
   } else if (type == LINK_HISTORY_REQ && s_loading_chat) {
