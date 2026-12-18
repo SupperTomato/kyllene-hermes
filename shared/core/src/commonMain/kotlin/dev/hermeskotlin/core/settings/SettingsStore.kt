@@ -749,6 +749,9 @@ data class AppSettings(
     /** Texts, notifications and codes for the agent, all off: Settings › Phone › Messages and notifications (core/messages4). This device's only. */
     @DeviceLocal
     val messages4: dev.hermeskotlin.core.messages4.Messages4Settings = dev.hermeskotlin.core.messages4.Messages4Settings(),
+    /** Push and approvals (push4): the connector's push, which profiles may notify, the push log, script and terminal approvals, answering off-network. This device's only. */
+    @DeviceLocal
+    val push4: dev.hermeskotlin.core.push4.Push4Settings = dev.hermeskotlin.core.push4.Push4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

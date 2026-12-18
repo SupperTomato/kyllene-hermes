@@ -580,6 +580,10 @@
         <receiver
             android:name=".notify.NotificationActionReceiver"
             android:exported="false" />
+        <!-- push4: Approve/Deny on a proposal, answers to an approval off-network (Push4Actions.kt). -->
+        <receiver
+            android:name=".push4.Push4ActionReceiver"
+            android:exported="false" />
 
         <!--
             A gateway tapped on the home-screen widget comes in here (HomeWidget.gatewayAsked). Not exported: only

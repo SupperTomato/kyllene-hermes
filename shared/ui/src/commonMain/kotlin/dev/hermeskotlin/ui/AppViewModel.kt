@@ -701,6 +701,7 @@ class AppViewModel(
             // The saved alias goes with the gateway: no connection made with it is reused.
             if (gateway.clientCertAlias != null) certs.changed(gateway.gatewayUrl.host)
             inbox?.forget(gateway.gatewayUrl.value)
+            dev.hermeskotlin.core.push4.push4ForgetGateway(gateway.gatewayUrl.value) // push4: its push log and connector keys go with it
             forgetUnusedAccessTokens()
             sessionsChanged.update { it + 1 }
             if (wasCurrent) {

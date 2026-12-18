@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- push4 (round 4): push and approval notifications. Generated from one table. -->
+<resources>
+    <string name="push4_connector_title">Hermes</string>
+    <string name="push4_connector_asks">Hermes 需要你</string>
+    <string name="push4_connector_open">打开 Luna 查看。</string>
+    <string name="push4_connector_content_free">有新动态。打开 Luna 查看。</string>
+    <string name="push4_channel_news">通过连接器的 Hermes</string>
+    <string name="push4_channel_asks">Hermes 在等你</string>
+    <string name="push4_proposal_approve">批准 #%1$d</string>
+    <string name="push4_proposal_deny">拒绝</string>
+    <string name="push4_proposal_failed">无法发送回答：Luna 连不上网关。打开 Luna 回答。</string>
+    <string name="push4_approval_title">%1$s 在等你批准</string>
+    <string name="push4_answer_once">允许一次</string>
+    <string name="push4_answer_session">在此对话中允许</string>
+    <string name="push4_answer_deny">拒绝</string>
+    <string name="push4_answer_failed">无法通过推送通道发送回答。打开 Luna 回答。</string>
+    <string name="push4_action_failed_title">未发送</string>
+    <string name="push4_outside_allow">允许一次</string>
+    <string name="push4_outside_failed">无法发送回答：Luna 连不上网关。到时会被拒绝。</string>
+</resources>
