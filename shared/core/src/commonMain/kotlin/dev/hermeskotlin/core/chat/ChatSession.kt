@@ -195,6 +195,8 @@ class ChatSession(
      */
     private var ownTurnsPending = 0
     private var foreignTurn = false
+    /** The Talk request whose own final is followed (TalkReceipt.kt); used under [streamMutex]. */
+    private val talkReceipts = TalkReceiptTracker()
 
     /** Finished subagent trees kept on the gateway: read back on attach, saved when a turn ends. */
     private val spawnTrees = SpawnTreeArchive()
@@ -382,6 +384,22 @@ class ChatSession(
     /** Goes with the next spoken turn ([submit] with `voiceTurn`), then is cleared: see [VoiceTurnNote]. */
     @kotlin.concurrent.Volatile var voiceTurnNote: VoiceTurnNote? = null
 
+    /**
+     * [submit] of a spoken Talk request with its [receipt] ([TalkReceipt]): its own final can then be read back with
+     * [takeTalkFinal], whatever else the chat does meanwhile.
+     */
+    suspend fun submitForTalk(text: String, attachments: List<OutgoingAttachment>, receipt: TalkReceipt): SendOutcome =
+        submitPrompt(text, attachments, null, false, null, resent = emptyList(), voiceTurn = true, talkReceipt = receipt)
+
+    /** [receipt]'s own final, once, and the receipt retired; null when which reply is its own can't be told. */
+    suspend fun takeTalkFinal(receipt: TalkReceipt): TalkFinal? = streamMutex.withLock {
+        talkReceipts.take(receipt, ::sameTalkAttachment)
+    }
+
+    /** [receipt]'s prompt runs here, on the socket and runtime session it went out on. */
+    private fun sameTalkAttachment(client: Any, runtimeId: String): Boolean =
+        (client as? JsonRpcClient)?.let { connectedClient() === it && liveRuntimeId(it) == runtimeId } == true
+
     /** A card answer has no composer draft to restore on an idle send's refusal. */
     suspend fun submitCardAnswer(text: String): SendOutcome =
         submitPrompt(text, emptyList(), display = null, queue = false, voiceLive = null, resent = emptyList(), keepRejected = true)
@@ -500,6 +518,7 @@ class ChatSession(
         hidden: Boolean = false,
         replyReactionRowId: Long? = null,
         voiceTurn: Boolean = false,
+        talkReceipt: TalkReceipt? = null,
     ): SendOutcome {
         val trimmed = text.trim()
         if (trimmed.isEmpty() && attachments.isEmpty() && resent.isEmpty() && resentImages.isEmpty()) return SendOutcome.NotSent
@@ -579,6 +598,12 @@ class ChatSession(
             if (submissionId != null) {
                 _state.update { it.copy(messages = it.messages.updateUser(key) { u -> u.copy(submissionId = submissionId) }) }
             }
+            // A Talk request's own turn is followed from here: the start and end can come before the answer.
+            if (talkReceipt != null) streamMutex.withLock {
+                val attached = held == null && connectedClient() === client && liveRuntimeId(client) == runtimeId
+                val legacyIdle = startsTurn && !_state.value.running && !foreignTurn && !rewound && ownTurnsPending == 1
+                talkReceipts.arm(talkReceipt, client, runtimeId, client.sessionAuthority, attached && (client.sessionAuthority || legacyIdle))
+            }
             submitted = true
             val result = client.request(
                 "prompt.submit",
@@ -622,6 +647,7 @@ class ChatSession(
             val sentText = visible.takeIf { attachments.isEmpty() && resent.isEmpty() && display == null && it.isNotEmpty() }
             // Forwarded reactions also belong to the owner's durable queue and carry its admission id.
             val forwardedReaction = hidden && result.boolean("forwarded") == true
+            if (talkReceipt != null) streamMutex.withLock { talkReceipts.acknowledge(talkReceipt, status, result.string("admission_id")) }
             val admissionId = result.string("admission_id")?.takeIf { client.sessionAuthority || forwardedReaction }
             stashedTurnStartedAtMillis = null
             _state.update { state ->
@@ -3529,6 +3555,8 @@ class ChatSession(
     private suspend fun followConnection() {
         var attachedBefore = false
         connection.state.collectLatest { connectionState ->
+            // A Talk request on the session authority can't be followed onto another socket (TalkReceipt).
+            if (talkReceipts.armed) streamMutex.withLock { talkReceipts.connectionChanged((connectionState as? ConnectionState.Connected)?.client) }
             if (connectionState !is ConnectionState.Connected || connectionState.gateway != gateway) {
                 connectionAttach.value = null
                 _state.update { it.copy(attachment = Attachment.Detached) }
@@ -3722,6 +3750,8 @@ class ChatSession(
             if (connectedClient() !== client || liveRuntimeId(client) != runtimeId) return
             if (pendingGapClient === client) return
             pendingGapClient = client
+            // Its events may be in the hole: a Talk request's own final can't be told now.
+            talkReceipts.connectionChanged(null)
         }
         scope.launch { reattachAfterGap(client, runtimeId) }
     }
@@ -3914,6 +3944,11 @@ class ChatSession(
 
     private fun apply(event: GatewayEvent, toolStartedAt: Double?) {
         event.seq?.let { lastSeq = it }
+        // Before the counts below move: whether this is a Talk request's own turn (TalkReceipt).
+        if (talkReceipts.armed) {
+            val settlement = event.type == "message.complete" && event.isQueuedSettlement(_state.value.startedAdmissions)
+            talkReceipts.observe(event, ::sameTalkAttachment, ownTurnsPending, foreignTurn, settlement)
+        }
         // The session authority stamps a turn's events with its generation beside the payload; a few payloads carry it
         // too. Only ever forward, as Desktop keeps it: a replayed or late event of an older turn must not rewind it.
         (event.executionGeneration ?: (event.payload as? JsonObject).long("execution_generation"))?.let { seen ->

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_own_reply">Talk liest nur die eigene Antwort vor</string>
+    <string name="port4_talk4_own_reply_detail">In Talk wird jede Anfrage ihrem eigenen Durchlauf zugeordnet, und nur dessen endgültige Antwort wird einmal vorgelesen: keine Antwort, die jemand inzwischen auf einem anderen Gerät angefordert hat, und keine spätere. Die Antwort wird dann nicht schon beim Schreiben vorgelesen. Kann Luna nicht erkennen, welche Antwort deine ist (die Verbindung brach ab), wird nichts vorgelesen und die Antwort bleibt im Chat.</string>
+    <string name="port4_talk4_own_reply_unmatched">Die Antwort ließ sich deiner Anfrage nicht zuordnen und wurde daher nicht vorgelesen. Sie steht im Chat.</string>
+    <string name="port4_talk4_headset_out_of_view">Kopfhörertaste startet Talk im Hintergrund</string>
+    <string name="port4_talk4_headset_out_of_view_detail">Wenn du Luna mit offenem Chat verlässt, startet die Wiedergabe/Pause-Taste deiner Kopfhörer in den nächsten 30 Minuten Talk in diesem Chat, auch bei gesperrtem Bildschirm: drücken zum Aufnehmen, erneut drücken zum Senden, und die Antwort wird in den Kopfhörern vorgelesen. Solange es bereit ist, zeigt eine Benachrichtigung das an, mit Ausschalten. Nichts hört zu, bevor du drückst, und das Mikrofon öffnet sich erst, wenn Android Lunas Anrufdienst starten lässt. Luna bekommt die Taste nur, wenn es zuletzt Audio abgespielt hat; läuft Musik, behält die Musik-App sie.</string>
+</resources>

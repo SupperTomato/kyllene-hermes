@@ -735,6 +735,19 @@ data class AppSettings(
     val lunaMenuOrder: List<String> = emptyList(),
     /** The menu's pages Edit this menu hid, by name. Settings can't be hidden; a hidden page stays in search. */
     val lunaMenuHidden: List<String> = emptyList(),
+    // --- Talk on the phone, round 4 (ui voice/TalkOwnReply.kt, TalkHeadsetBackground.kt) ---
+    /**
+     * Talk reads only its own request's final reply, matched by its admission or its own turn (TalkReceipt), once; off,
+     * Talk reads the reply as the rest of the voice chat does. Off by default until it has run on the phone.
+     */
+    @PhoneOnly
+    val talkOwnReplyOnly: Boolean = false,
+    /**
+     * The earphones' play/pause starts Talk on the open chat while Luna is out of view: armed for a while after leaving
+     * it, with a notification that turns it off (TalkHeadsetBackground). Off by default.
+     */
+    @PhoneOnly
+    val talkHeadsetOutOfView: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_own_reply">Talk reads only its own reply</string>
+    <string name="port4_talk4_own_reply_detail">In Talk, each request is matched to its own turn, and only that turn’s final reply is read, once: not an answer someone asked for on another device meanwhile, nor a later one. The reply isn’t read while it’s written then. If Luna can’t tell which reply is yours (the connection dropped), nothing is read and the reply stays in the chat.</string>
+    <string name="port4_talk4_own_reply_unmatched">The reply couldn’t be matched to your request, so it wasn’t read. It’s in the chat.</string>
+    <string name="port4_talk4_headset_out_of_view">Earphone button starts Talk out of view</string>
+    <string name="port4_talk4_headset_out_of_view_detail">When you leave Luna with a chat open, the play/pause button on your earphones starts Talk in that chat for the next 30 minutes, with the screen locked too: press to record, press again to send, and the reply is read in your earphones. A notification shows while it’s ready, with Turn off. Nothing listens until you press, and the microphone opens only once Android lets Luna’s call service start. Luna only gets the button if it played audio last, so a music app keeps it while music plays.</string>
+</resources>

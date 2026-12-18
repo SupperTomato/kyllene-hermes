@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_own_reply">Talk ne lit que sa propre réponse</string>
+    <string name="port4_talk4_own_reply_detail">Dans Talk, chaque demande est reliée à son propre tour, et seule la réponse finale de ce tour est lue, une fois : ni une réponse demandée entre-temps sur un autre appareil, ni une suivante. La réponse n’est alors pas lue pendant qu’elle s’écrit. Si Luna ne peut pas savoir quelle réponse est la vôtre (la connexion a été coupée), rien n’est lu et la réponse reste dans le chat.</string>
+    <string name="port4_talk4_own_reply_unmatched">La réponse n’a pas pu être reliée à votre demande, elle n’a donc pas été lue. Elle est dans le chat.</string>
+    <string name="port4_talk4_headset_out_of_view">Le bouton des écouteurs lance Talk hors de l’app</string>
+    <string name="port4_talk4_headset_out_of_view_detail">Quand vous quittez Luna avec un chat ouvert, le bouton lecture/pause de vos écouteurs lance Talk dans ce chat pendant les 30 minutes suivantes, écran verrouillé aussi : appuyez pour enregistrer, appuyez encore pour envoyer, et la réponse est lue dans vos écouteurs. Une notification l’indique tant qu’il est prêt, avec Désactiver. Rien n’écoute avant votre appui, et le micro ne s’ouvre qu’une fois qu’Android laisse démarrer le service d’appel de Luna. Luna ne reçoit le bouton que si c’est elle qui a joué de l’audio en dernier ; pendant la musique, l’app de musique le garde.</string>
+</resources>
