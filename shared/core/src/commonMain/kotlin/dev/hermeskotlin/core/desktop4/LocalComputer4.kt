@@ -5,11 +5,13 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 /**
- * desktop4's settings, this device's only: Hermes running commands on this computer (the desktop app), off until
- * turned on and then only in the chats linked to it.
+ * desktop4's settings, this device's only: the notes vault's folder on the gateway, and Hermes running commands on
+ * this computer (the desktop app), off until turned on and then only in the chats linked to it.
  */
 @Serializable
 data class Desktop4Settings(
+    /** The notes vault's folder on the gateway (`~/Notes`), empty until picked. */
+    val vaultFolder: String = "",
     /** Hermes may ask to run commands on this computer, in the chats linked to it. Off by default. */
     val localCommands: Boolean = false,
     /** The chats linked to this computer (their [localComputer4ChatKey]), each with the random token its blocks carry. */

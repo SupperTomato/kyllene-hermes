@@ -25,11 +25,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.ClipboardPaste
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Waypoints
 import dev.hermeskotlin.core.gateway.SavedGateway
 import dev.hermeskotlin.designsystem.components.skyBackground
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.resources.*
 import dev.hermeskotlin.ui.sessions.SubpageHeader
+import dev.hermeskotlin.ui.settings.Divider
 import dev.hermeskotlin.ui.settings.LunaGroup
 import dev.hermeskotlin.ui.settings.NavRow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,6 +44,7 @@ sealed interface Desktop4Page {
     val gateway: String
 
     data class Clipboard(override val gateway: String) : Desktop4Page
+    data class Vault(override val gateway: String, val profile: String? = null) : Desktop4Page
 }
 
 /** Which of desktop4's pages is open over the app. */
@@ -67,11 +70,12 @@ fun Desktop4Overlay() {
         PlatformBackHandler(enabled = true) { Desktop4Pages.close() }
         when (shown) {
             is Desktop4Page.Clipboard -> HostClipboardPage(shown.gateway)
+            is Desktop4Page.Vault -> Vault4Page(shown.gateway, shown.profile)
         }
     }
 }
 
-/** Settings › Account: the gateway PC's clipboard. */
+/** Settings › Account: the gateway PC's clipboard and the notes vault on it. */
 @Composable
 fun Desktop4GatewaySection(gateway: SavedGateway?) {
     gateway ?: return
@@ -81,6 +85,13 @@ fun Desktop4GatewaySection(gateway: SavedGateway?) {
             stringResource(Res.string.d4_clip_row_detail),
             Lucide.ClipboardPaste,
             onClick = { Desktop4Pages.show(Desktop4Page.Clipboard(gateway.url)) },
+        )
+        Divider()
+        NavRow(
+            stringResource(Res.string.d4_vault_title),
+            stringResource(Res.string.d4_vault_row_detail),
+            Lucide.Waypoints,
+            onClick = { Desktop4Pages.show(Desktop4Page.Vault(gateway.url)) },
         )
     }
 }
