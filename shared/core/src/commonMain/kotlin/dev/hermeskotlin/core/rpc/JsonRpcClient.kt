@@ -333,7 +333,7 @@ class JsonRpcClient(
                 _sent.tryEmit(SentRequest(method, (params["session_id"] as? JsonPrimitive)?.contentOrNull, clock()))
                 sendText(frame)
                 // withTimeout would throw a cancellation, indistinguishable from the caller being cancelled.
-                return withTimeoutOrNull(timeoutMs) { deferred.await() } ?: throw RpcTimeoutException(method)
+                return dev.hermeskotlin.core.diagnostics.Ops4Timing.timed(method) { withTimeoutOrNull(timeoutMs) { deferred.await() } } ?: throw RpcTimeoutException(method)
             } finally {
                 if (large) largeFrames.unlock()
             }
@@ -419,6 +419,7 @@ class JsonRpcClient(
         if (event.sessionId != null) {
             pendingMutex.withLock { resumeBoundaries.forEach { it.record(event, sessionAuthority) } }
         }
+        dev.hermeskotlin.core.diagnostics.Ops4Timing.event(type)
         _events.emit(event)
     }
 

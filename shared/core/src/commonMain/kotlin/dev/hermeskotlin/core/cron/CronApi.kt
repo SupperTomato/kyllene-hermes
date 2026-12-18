@@ -83,6 +83,16 @@ data class CronJob(
     /** A change monitor: a script, or a web address, checked first each tick; unchanged output skips the agent. */
     @SerialName("monitor_script") val monitorScript: String? = null,
     @SerialName("monitor_url") val monitorUrl: String? = null,
+    /** Where the job was made, on jobs made from a messaging platform (`platform`, `chat_id`, ...); read through [originChatId]. */
+    val origin: JsonElement? = null,
+    /** A run in progress claims the job (`{at, ...}`); read through [ops4Running]. */
+    @SerialName("run_claim") val runClaim: JsonElement? = null,
+    /** The IANA time zone the schedule is read in; none or blank: the profile's ([Ops4CronTiming]). */
+    val timezone: String? = null,
+    /** How many minutes late a missed run may still start (0: never late); none: the scheduler's own window. Kept loose. */
+    @SerialName("grace_minutes") val graceMinutes: JsonElement? = null,
+    /** Missed runs: true runs one catch-up, false skips them, none follows the gateway's default. Kept loose. */
+    @SerialName("catch_up") val catchUp: JsonElement? = null,
 ) {
     /**
      * The job's name without a Bot Mode routine's `[bot:<profile>]` tag (the brief's and check-ins' older names as
@@ -147,6 +157,10 @@ data class CronJobDraft(
     @SerialName("no_agent") val noAgent: Boolean? = null,
     val skills: List<String>? = null,
     @SerialName("context_from") val contextFrom: List<String>? = null,
+    /** The job's own time zone, late-run window and missed-run policy ([Ops4CronTiming.applyTo]); left out when null. */
+    val timezone: String? = null,
+    @SerialName("grace_minutes") val graceMinutes: Int? = null,
+    @SerialName("catch_up") val catchUp: Boolean? = null,
 )
 
 /** A place a job's replies can go, from `GET /api/cron/delivery-targets`. */

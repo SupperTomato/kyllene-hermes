@@ -498,6 +498,11 @@
             android:name=".voice.TalkHeadsetReceiver"
             android:exported="false" />
 
+        <!-- Host health alerts' 15-minute look and their Acknowledge and Snooze (Settings › Notifications; off until chosen). -->
+        <receiver
+            android:name=".ops4.Ops4HostAlertReceiver"
+            android:exported="false" />
+
         <!-- A scheduled job's local alarm (Settings › Notifications › Scheduled jobs without push). -->
         <receiver
             android:name=".notify.CronAlarmReceiver"

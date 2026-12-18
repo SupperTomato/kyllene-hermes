@@ -165,6 +165,7 @@ class GatewayConnection(
      * [retry] while paused connects.
      */
     fun setPaused(paused: Boolean) {
+        dev.hermeskotlin.core.diagnostics.Ops4Timing.mark(if (paused) dev.hermeskotlin.core.diagnostics.Ops4Step.Paused else dev.hermeskotlin.core.diagnostics.Ops4Step.Resumed)
         if (paused) {
             val current = url?.takeIf { job?.isActive == true } ?: return
             val held = Triple(current, session ?: current, saved)
@@ -208,6 +209,7 @@ class GatewayConnection(
         while (true) {
             attempt++
             _state.value = ConnectionState.Connecting(attempt)
+            dev.hermeskotlin.core.diagnostics.Ops4Timing.mark(dev.hermeskotlin.core.diagnostics.Ops4Step.ConnectStart)
             // Android 17 would let the socket time out on the local network unasked: say so now (reach/LocalNetworkGate.kt).
             at = dev.hermeskotlin.core.reach.reachLocalNetworkTarget(localNetwork, at, session) ?: run {
                 _state.value = ConnectionState.Failed("Local network access isn't allowed", GatewayFailure.LocalNetworkBlocked)
@@ -229,6 +231,7 @@ class GatewayConnection(
                 }
                 ApiResult.InvalidCredentials -> null.also { backoff(at, attempt, "Not signed in", GatewayFailure.SessionExpired) }
             } ?: continue
+            dev.hermeskotlin.core.diagnostics.Ops4Timing.mark(dev.hermeskotlin.core.diagnostics.Ops4Step.Ticket)
 
             var connectedAt: Long? = null
             val failure: Exception = try {
@@ -242,6 +245,7 @@ class GatewayConnection(
                 e
             }
 
+            dev.hermeskotlin.core.diagnostics.Ops4Timing.mark(dev.hermeskotlin.core.diagnostics.Ops4Step.Lost)
             // A connection that held for a while starts the backoff ladder (and ticket budget) over.
             if (connectedAt?.let { clock() - it > STABLE_CONNECTION_MS } == true) {
                 attempt = 0
@@ -312,6 +316,7 @@ class GatewayConnection(
      * dies. Never returns normally.
      */
     private suspend fun runSession(session: GatewayUrl, at: GatewayUrl, transport: RpcTransport, clockOffsetMillis: Long, onConnected: () -> Unit): Nothing = coroutineScope {
+        dev.hermeskotlin.core.diagnostics.Ops4Timing.mark(dev.hermeskotlin.core.diagnostics.Ops4Step.Socket)
         val client = JsonRpcClient(transport, answers = { it in InputRequest.METHODS || it in PreviewBridge.METHODS || it == dev.hermeskotlin.core.chat.GEV_TERMINAL_READ })
         // Followed for the socket's whole life, the wait for gateway.ready included: a change made then isn't lost.
         launch { idle.collect { client.setIdle(it) } }
@@ -324,6 +329,7 @@ class GatewayConnection(
             throw e
         }
         onConnected()
+        dev.hermeskotlin.core.diagnostics.Ops4Timing.mark(dev.hermeskotlin.core.diagnostics.Ops4Step.Ready)
         // An answer starts the outage over: the local address may be tried again next time.
         localFallback.reset()
         _state.value = ConnectionState.Connected(client, ready, session, reachedAt = at, clockOffsetMillis = clockOffsetMillis)

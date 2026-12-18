@@ -103,6 +103,9 @@ class ScheduledViewModel(
     /** The form's Advanced section: script, script-only, change monitor, skills, continuity. */
     val advanced = CronAdvancedForm()
 
+    /** The form's time zone, late-run window and missed-run policy (Ops4CronTimingForm.kt). */
+    val timing = Ops4CronTimingForm()
+
     /** The run last opened from the page, marked when it comes back (a desktop puts the page away for the run). */
     var lastOpenedRun by mutableStateOf<String?>(null)
 
@@ -199,6 +202,7 @@ class ScheduledViewModel(
         prompt.setTextAndPlaceCursorAtEnd("")
         schedule.setTextAndPlaceCursorAtEnd("")
         advanced.load(null)
+        timing.load(null)
         editorGeneration++
         // A bot's routine reports to the bot by default, which reads it and answers there.
         _state.update { it.copy(editor = JobEditor(deliver = if (owner != null) Routines.BOT_CHAT_DELIVERY else LOCAL_DELIVERY.id)) }
@@ -212,6 +216,7 @@ class ScheduledViewModel(
         prompt.setTextAndPlaceCursorAtEnd(job.prompt)
         schedule.setTextAndPlaceCursorAtEnd(job.editableSchedule)
         advanced.load(job)
+        timing.load(job)
         editorGeneration++
         // A provider or endpoint without a model still pins the job's runs, so the form shows it and can clear it.
         val editor = JobEditor(
@@ -239,6 +244,7 @@ class ScheduledViewModel(
         prompt.text.toString(), schedule.text.toString(), name.text.toString(),
         _state.value.editor?.deliver, _state.value.editor?.model, _state.value.editor?.provider, _state.value.editor?.baseUrl,
         advanced.snapshot().toString(),
+        timing.formKey(),
     )
 
     /** Whether the open form holds changes that leaving it would drop. */
@@ -308,20 +314,21 @@ class ScheduledViewModel(
         val routineOf = existing?.let { Routines.taggedBot(it.name) } ?: owner?.profile?.takeIf { existing == null }
         val extra = advanced.snapshot()
         val typedPrompt = prompt.text.toString().trim()
-        val draft = extra.applyTo(CronJobDraft(
+        val draft = timing.applyTo(extra.applyTo(CronJobDraft(
             name = if (routineOf != null && title.isNotEmpty()) Routines.name(routineOf, title) else title,
             prompt = prompt.text.toString().trim(),
             schedule = schedule.text.toString().trim(),
             deliver = editor.deliver,
             model = editor.model,
             provider = editor.provider,
-        ))
+        )))
         val problem = when {
             // Removed elsewhere while the form was open; saving would quietly create it again.
             editor.jobId != null && existing == null -> said(Res.string.sessions_job_gone)
             routineOf != null && title.isEmpty() -> said(Res.string.sessions_job_needs_name)
             // A script or skills can stand in for the prompt; a script-only job has none.
             extra.problem(typedPrompt) != null -> said(extra.problem(typedPrompt)!!.message())
+            timing.problem() != null -> said(timing.problem()!!.message())
             draft.schedule.isEmpty() && (existing == null || existing.editableSchedule.isNotEmpty()) -> said(Res.string.sessions_job_needs_schedule)
             else -> null
         }
@@ -364,7 +371,7 @@ class ScheduledViewModel(
                         if (existingBaseUrl != null) put("base_url", editor.baseUrl.orEmpty())
                     }
                 }
-                val fields: Map<String, JsonElement> = changes.mapValues { JsonPrimitive(it.value) } + extra.changes(advanced.opened)
+                val fields: Map<String, JsonElement> = changes.mapValues { JsonPrimitive(it.value) } + extra.changes(advanced.opened) + timing.changes()
                 if (fields.isEmpty()) ApiResult.Success(existing) else api.updateFields(url, existing.id, fields, existing.profile).withProfile(existing.profile)
             }
             // Signed in to a different gateway since; this result belongs to the old one.

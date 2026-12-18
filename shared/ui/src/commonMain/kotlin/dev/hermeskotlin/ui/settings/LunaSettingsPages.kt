@@ -675,6 +675,8 @@ private fun ChatsModelsPage(d: LunaSettingsDeps) {
                 onCheckedChange = { on -> onUpdate { it.copy(showUsage = on) } },
                 icon = Lucide.Gauge,
             )
+            // The running reply's step meter and the chat's scheduled-jobs chip (Ops4SettingsRows.kt).
+            Ops4ChatSettingsRows(settings, onUpdate)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_recaps)) {
             // Recaps, the summary across bots, ticking tasks back into notes (ui/proactive).
@@ -953,6 +955,8 @@ private fun NotificationsPage(d: LunaSettingsDeps) {
             }
             // Scheduled-job results from local alarms: Port2ConnectLayoutSettings.kt.
             CronAlarmSettingsRow(settings, onUpdate)
+            // Host health alerts, phone only and off by default (Ops4SettingsRows.kt).
+            Ops4HostAlertsRows(settings, onUpdate)
         }
     }
 }
@@ -1131,6 +1135,8 @@ private fun AboutPage(d: LunaSettingsDeps) {
             // Release channel, Wi-Fi only, what's new, the crash collector (AppDesktopSettings.kt).
             AppDesktopUpdateRows(settings, onUpdate)
         }
+        // Share diagnostics and the connection timing log (Ops4DiagnosticsRows.kt).
+        LunaGroup(stringResource(Res.string.ops4_diag_group)) { Ops4DiagnosticsRows(settings, onUpdate) }
         LunaGroup(stringResource(Res.string.luna_settings_group_hermes)) {
             InfoRow(
                 stringResource(Res.string.settings_gateway),

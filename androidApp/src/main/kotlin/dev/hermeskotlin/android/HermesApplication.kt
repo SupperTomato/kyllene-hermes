@@ -141,6 +141,8 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.appearance3.Appearance3PetOverlay(this, koin.get(), koin.get()).start()
         // The Now, Chats, Tasks and Scheduled widgets: redrawn when the app has fresh data, only while one is placed (widget/Widgets4.kt).
         dev.hermeskotlin.android.widget.Widgets4.start(this, koin)
+        // Host health alerts: a 15-minute inexact alarm only while turned on in Settings › Notifications (ops4/Ops4HostAlertsAndroid.kt).
+        dev.hermeskotlin.android.ops4.Ops4HostAlertsAndroid.start(this, koin)
     }
 
     /** Mirrors the assistant launch preference for synchronous cold-start reads in LunaAssistSession. */

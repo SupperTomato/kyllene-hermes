@@ -1708,6 +1708,8 @@ internal fun ChatView(
                     ScreenUseCapsule(state, profile, onStop = actions::interrupt)
                     // The bot handed its browser over for a sign-in and waits for Done (BrowserHandoffCard.kt).
                     BrowserHandoffCard(state)
+                    // The jobs this chat scheduled and the running reply's step count (Ops4ChatStatus.kt).
+                    Ops4ChatStatus(state)
                     if (isDesktop) reconnectBanner()
                     // A chat read from the device's copy says so, and how old it is, once the gateway is known to be away;
                     // while it's only being asked, the copy is replaced without a word.

@@ -84,6 +84,7 @@ private class NativeRefresher(private val client: HttpClient, private val tokens
         // Another call refreshed while this one waited.
         if (current.accessToken != used.accessToken) return@withLock Refresh.Done(current)
         failedAt[current.accessToken]?.let { if (clock() - it < RETRY_AFTER_MS) return@withLock Refresh.Unreachable }
+        dev.hermeskotlin.core.diagnostics.Ops4Timing.mark(dev.hermeskotlin.core.diagnostics.Ops4Step.RenewStart)
         val outcome = try {
             val response = client.post(gateway.resolve("auth/native/refresh")) {
                 contentType(ContentType.Application.Json)
@@ -103,6 +104,7 @@ private class NativeRefresher(private val client: HttpClient, private val tokens
             Refresh.Unreachable
         }
         if (outcome == Refresh.Unreachable) failedAt[current.accessToken] = clock() else failedAt.remove(current.accessToken)
+        dev.hermeskotlin.core.diagnostics.Ops4Timing.mark(if (outcome is Refresh.Done) dev.hermeskotlin.core.diagnostics.Ops4Step.Renewed else dev.hermeskotlin.core.diagnostics.Ops4Step.RenewFailed)
         outcome
     }
 

@@ -770,6 +770,12 @@ data class AppSettings(
     /** The E Ink look and volume-key paging, off unless picked; this device's only (EInk4Settings.kt). */
     @DeviceLocal
     val eInk4: EInk4Settings = EInk4Settings(),
+    // --- Round 4 operations (core/ops4/Ops4Settings.kt) ---
+    /** The iteration meter and the chat's scheduled-jobs chip. */
+    val ops4: dev.hermeskotlin.core.ops4.Ops4Settings = dev.hermeskotlin.core.ops4.Ops4Settings(),
+    /** Host health alerts and the connection timing log, this device's only and off until turned on. */
+    @DeviceLocal
+    val ops4Device: dev.hermeskotlin.core.ops4.Ops4DeviceSettings = dev.hermeskotlin.core.ops4.Ops4DeviceSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

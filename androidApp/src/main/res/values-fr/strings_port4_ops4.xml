@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, ops4: host health alert notifications (ops4/Ops4HostAlertsAndroid.kt). -->
+<resources>
+    <string name="ops4_host_title">Alerte hôte : %1$s</string>
+    <string name="ops4_host_cpu_text">CPU à %1$d%% (alerte au-dessus de %2$d%%)</string>
+    <string name="ops4_host_memory_text">Mémoire à %1$d%% (alerte au-dessus de %2$d%%)</string>
+    <string name="ops4_host_disk_text">Disque à %1$d%% (alerte au-dessus de %2$d%%)</string>
+    <string name="ops4_host_unreachable_text">Aucune réponse depuis %1$d minutes</string>
+    <string name="ops4_host_ack">Pris en compte</string>
+    <string name="ops4_host_snooze">Reporter 1 h</string>
+</resources>

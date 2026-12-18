@@ -141,7 +141,10 @@ internal fun InsightsPage(
         }
     }
     ProvideInsightsExtras(gateway, profile, state, onOpenChat) { shown ->
-        InsightsView(shown, place = gateway.savedLabel(), onBack = onBack, onSelectPeriod = viewModel::selectPeriod, onRetry = viewModel::refresh)
+        // The gateway the "Last 24 hours" replay reads (Ops4DayReplayPage.kt).
+        Ops4ReplayScope(gateway.gatewayUrl, profile) {
+            InsightsView(shown, place = gateway.savedLabel(), onBack = onBack, onSelectPeriod = viewModel::selectPeriod, onRetry = viewModel::refresh)
+        }
     }
 }
 
@@ -180,6 +183,8 @@ internal fun InsightsView(
             modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp).widthIn(max = 480.dp).fillMaxWidth(),
         )
         InsightsAllProfilesChip()
+        // "Last 24 hours": the day's replay and digest, read only once opened (Ops4DayReplayPage.kt).
+        Ops4DayReplayEntry()
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
                 report == null && state.error != null -> EmptyState(Lucide.CloudOff, stringResource(Res.string.sessions_insights_load_failed), state.error, error = true) {
