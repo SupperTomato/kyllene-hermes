@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- desktop4 (round 4): the gateway PC's clipboard, commands on this computer, the notes vault. -->
+<resources>
+    <string name="d4_section">A gateway gépe</string>
+    <string name="d4_clip_title">Vágólap a gateway gépével</string>
+    <string name="d4_clip_row_detail">Szöveg küldése a vágólapjára vagy az övé ide hozása, egy-egy koppintással</string>
+    <string name="d4_clip_intro">Szöveget visz át ennek az eszköznek és a gateway gépének vágólapja között, csak ha koppintasz. Magától semmi sem mozdul: a gép vágólapján jelszó is lehet.</string>
+    <string name="d4_clip_page_title">Vágólap</string>
+    <string name="d4_clip_way">Út</string>
+    <string name="d4_clip_way_checking">Ellenőrzés…</string>
+    <string name="d4_clip_way_plugin">A luna-screen bővítmény</string>
+    <string name="d4_clip_way_ssh">SSH ide: %1$s</string>
+    <string name="d4_clip_way_none">Még nincs</string>
+    <string name="d4_clip_way_none_detail">Kell hozzá a luna-screen bővítmény a vágólap-útvonalaival (port4-desktop4 szerverjavítás a port4-screen4-re), vagy egy SSH-út, amelynek gépkulcsát elfogadtad (Fiók › Utak). SSH-n a gépen kell wl-clipboard és egy bejelentkezett asztali munkamenet.</string>
+    <string name="d4_clip_to">Küldés a gateway gépére</string>
+    <string name="d4_clip_from">Másolás a gateway gépéről</string>
+    <string name="d4_clip_sent">%1$d karakter a gateway gépének vágólapjára küldve.</string>
+    <string name="d4_clip_got">%1$d karakter átmásolva a gateway gépéről erre az eszközre.</string>
+    <string name="d4_clip_last_to">Utoljára küldve</string>
+    <string name="d4_clip_last_from">Utoljára fogadva</string>
+    <string name="d4_clip_kept">Csak a memóriában marad, amíg a Luna be nem zárul.</string>
+    <string name="d4_clip_fail_noway">Még nincs út a gateway gépének vágólapjához: lásd fent az Út sort.</string>
+    <string name="d4_clip_fail_phone_empty">Az eszköz vágólapján nincs szöveg.</string>
+    <string name="d4_clip_fail_too_large">Ez több mint %1$s KB.</string>
+    <string name="d4_clip_fail_unreachable">A gateway gépe nem válaszolt.</string>
+    <string name="d4_clip_fail_no_session">Senki sincs bejelentkezve a gateway gépének asztalára.</string>
+    <string name="d4_clip_fail_no_tool">A wl-clipboard nincs telepítve a gateway gépén.</string>
+    <string name="d4_clip_fail_desktop_empty">A gateway gépének vágólapja üres.</string>
+    <string name="d4_clip_fail_not_text">A gateway gépének vágólapján nem szöveg van.</string>
+    <string name="d4_clip_fail_failed">A másolás nem sikerült.</string>
+</resources>

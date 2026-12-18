@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- desktop4 (round 4): the gateway PC's clipboard, commands on this computer, the notes vault. -->
+<resources>
+    <string name="d4_section">网关电脑</string>
+    <string name="d4_clip_title">与网关电脑共享剪贴板</string>
+    <string name="d4_clip_row_detail">把文字发到它的剪贴板，或把它的剪贴板取到这里，每次一点</string>
+    <string name="d4_clip_intro">只在你点按时，在本设备和网关电脑的剪贴板之间传送文字。不会自动传送：电脑的剪贴板里可能有密码。</string>
+    <string name="d4_clip_page_title">剪贴板</string>
+    <string name="d4_clip_way">通道</string>
+    <string name="d4_clip_way_checking">正在检查…</string>
+    <string name="d4_clip_way_plugin">luna-screen 插件</string>
+    <string name="d4_clip_way_ssh">SSH 到 %1$s</string>
+    <string name="d4_clip_way_none">暂无</string>
+    <string name="d4_clip_way_none_detail">需要带剪贴板路由的 luna-screen 插件（服务器补丁 port4-desktop4，基于 port4-screen4），或一个你已信任主机密钥的 SSH 通道（账户 › 接入方式）。走 SSH 时，电脑需要安装 wl-clipboard，并有人登录其桌面。</string>
+    <string name="d4_clip_to">发送到网关电脑</string>
+    <string name="d4_clip_from">从网关电脑复制</string>
+    <string name="d4_clip_sent">已向网关电脑的剪贴板发送 %1$d 个字符。</string>
+    <string name="d4_clip_got">已从网关电脑复制 %1$d 个字符到本设备。</string>
+    <string name="d4_clip_last_to">上次发送</string>
+    <string name="d4_clip_last_from">上次接收</string>
+    <string name="d4_clip_kept">仅保存在内存中，直到 Luna 关闭。</string>
+    <string name="d4_clip_fail_noway">还没有通往网关电脑剪贴板的通道：见上方“通道”。</string>
+    <string name="d4_clip_fail_phone_empty">本设备的剪贴板里没有文字。</string>
+    <string name="d4_clip_fail_too_large">超过了 %1$s KB。</string>
+    <string name="d4_clip_fail_unreachable">网关电脑没有响应。</string>
+    <string name="d4_clip_fail_no_session">没有人登录网关电脑的桌面。</string>
+    <string name="d4_clip_fail_no_tool">网关电脑上没有安装 wl-clipboard。</string>
+    <string name="d4_clip_fail_desktop_empty">网关电脑的剪贴板是空的。</string>
+    <string name="d4_clip_fail_not_text">网关电脑的剪贴板里不是文字。</string>
+    <string name="d4_clip_fail_failed">复制没有成功。</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- desktop4 (round 4): the gateway PC's clipboard, commands on this computer, the notes vault. -->
+<resources>
+    <string name="d4_section">El PC del gateway</string>
+    <string name="d4_clip_title">Portapapeles con el PC del gateway</string>
+    <string name="d4_clip_row_detail">Envía texto a su portapapeles o trae el suyo aquí, con un toque cada vez</string>
+    <string name="d4_clip_intro">Mueve texto entre el portapapeles de este dispositivo y el del PC del gateway, solo cuando tocas. Nada se mueve solo: el portapapeles del PC puede contener una contraseña.</string>
+    <string name="d4_clip_page_title">Portapapeles</string>
+    <string name="d4_clip_way">Vía</string>
+    <string name="d4_clip_way_checking">Comprobando…</string>
+    <string name="d4_clip_way_plugin">El plugin luna-screen</string>
+    <string name="d4_clip_way_ssh">SSH a %1$s</string>
+    <string name="d4_clip_way_none">Ninguna todavía</string>
+    <string name="d4_clip_way_none_detail">Necesita el plugin luna-screen con sus rutas de portapapeles (parche de servidor port4-desktop4, sobre port4-screen4), o una vía SSH cuya clave de host aceptaste (Cuenta › Vías de acceso). Por SSH el PC necesita wl-clipboard y alguien con sesión en su escritorio.</string>
+    <string name="d4_clip_to">Enviar al PC del gateway</string>
+    <string name="d4_clip_from">Copiar desde el PC del gateway</string>
+    <string name="d4_clip_sent">%1$d caracteres enviados al portapapeles del PC del gateway.</string>
+    <string name="d4_clip_got">%1$d caracteres copiados del PC del gateway a este dispositivo.</string>
+    <string name="d4_clip_last_to">Último enviado</string>
+    <string name="d4_clip_last_from">Último recibido</string>
+    <string name="d4_clip_kept">Solo en memoria, hasta que Luna se cierre.</string>
+    <string name="d4_clip_fail_noway">Aún no hay vía al portapapeles del PC del gateway: mira Vía arriba.</string>
+    <string name="d4_clip_fail_phone_empty">El portapapeles de este dispositivo no tiene texto.</string>
+    <string name="d4_clip_fail_too_large">Son más de %1$s KB.</string>
+    <string name="d4_clip_fail_unreachable">El PC del gateway no respondió.</string>
+    <string name="d4_clip_fail_no_session">Nadie tiene sesión en el escritorio del PC del gateway.</string>
+    <string name="d4_clip_fail_no_tool">wl-clipboard no está instalado en el PC del gateway.</string>
+    <string name="d4_clip_fail_desktop_empty">El portapapeles del PC del gateway está vacío.</string>
+    <string name="d4_clip_fail_not_text">El portapapeles del PC del gateway tiene algo que no es texto.</string>
+    <string name="d4_clip_fail_failed">La copia no funcionó.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- desktop4 (round 4): the gateway PC's clipboard, commands on this computer, the notes vault. -->
+<resources>
+    <string name="d4_section">O PC do gateway</string>
+    <string name="d4_clip_title">Área de transferência com o PC do gateway</string>
+    <string name="d4_clip_row_detail">Envie texto para a área de transferência dele ou traga a dele para cá, um toque por vez</string>
+    <string name="d4_clip_intro">Move texto entre a área de transferência deste aparelho e a do PC do gateway, só quando você toca. Nada se move sozinho: a área de transferência do PC pode ter uma senha.</string>
+    <string name="d4_clip_page_title">Área de transferência</string>
+    <string name="d4_clip_way">Caminho</string>
+    <string name="d4_clip_way_checking">Verificando…</string>
+    <string name="d4_clip_way_plugin">O plugin luna-screen</string>
+    <string name="d4_clip_way_ssh">SSH para %1$s</string>
+    <string name="d4_clip_way_none">Nenhum ainda</string>
+    <string name="d4_clip_way_none_detail">Precisa do plugin luna-screen com as rotas de área de transferência (patch de servidor port4-desktop4, sobre port4-screen4), ou de um acesso SSH cuja chave do host você aprovou (Conta › Acessos). Por SSH o PC precisa de wl-clipboard e de alguém conectado à área de trabalho.</string>
+    <string name="d4_clip_to">Enviar para o PC do gateway</string>
+    <string name="d4_clip_from">Copiar do PC do gateway</string>
+    <string name="d4_clip_sent">%1$d caracteres enviados para a área de transferência do PC.</string>
+    <string name="d4_clip_got">%1$d caracteres copiados do PC para este aparelho.</string>
+    <string name="d4_clip_last_to">Último enviado</string>
+    <string name="d4_clip_last_from">Último recebido</string>
+    <string name="d4_clip_kept">Fica só na memória, até o Luna fechar.</string>
+    <string name="d4_clip_fail_noway">Ainda não há caminho até a área de transferência do PC: veja Caminho acima.</string>
+    <string name="d4_clip_fail_phone_empty">A área de transferência deste aparelho não tem texto.</string>
+    <string name="d4_clip_fail_too_large">Isso passa de %1$s KB.</string>
+    <string name="d4_clip_fail_unreachable">O PC do gateway não respondeu.</string>
+    <string name="d4_clip_fail_no_session">Ninguém está conectado à área de trabalho do PC do gateway.</string>
+    <string name="d4_clip_fail_no_tool">O wl-clipboard não está instalado no PC do gateway.</string>
+    <string name="d4_clip_fail_desktop_empty">A área de transferência do PC do gateway está vazia.</string>
+    <string name="d4_clip_fail_not_text">A área de transferência do PC tem algo que não é texto.</string>
+    <string name="d4_clip_fail_failed">A cópia não funcionou.</string>
+</resources>

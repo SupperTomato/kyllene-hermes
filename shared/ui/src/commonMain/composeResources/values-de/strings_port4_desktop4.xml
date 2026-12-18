@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- desktop4 (round 4): the gateway PC's clipboard, commands on this computer, the notes vault. -->
+<resources>
+    <string name="d4_section">Der Gateway-PC</string>
+    <string name="d4_clip_title">Zwischenablage mit dem Gateway-PC</string>
+    <string name="d4_clip_row_detail">Text in seine Zwischenablage senden oder seine hierher holen, jeweils mit einem Tippen</string>
+    <string name="d4_clip_intro">Verschiebt Text zwischen der Zwischenablage dieses Geräts und der des Gateway-PCs, nur wenn du tippst. Nichts geschieht von selbst: Die Zwischenablage des PCs kann ein Passwort enthalten.</string>
+    <string name="d4_clip_page_title">Zwischenablage</string>
+    <string name="d4_clip_way">Zugang</string>
+    <string name="d4_clip_way_checking">Wird geprüft…</string>
+    <string name="d4_clip_way_plugin">Das Plugin luna-screen</string>
+    <string name="d4_clip_way_ssh">SSH zu %1$s</string>
+    <string name="d4_clip_way_none">Noch keiner</string>
+    <string name="d4_clip_way_none_detail">Braucht das Plugin luna-screen mit seinen Zwischenablage-Routen (Server-Patch port4-desktop4, auf port4-screen4), oder einen SSH-Zugang mit vertrautem Host-Schlüssel (Konto › Zugänge). Über SSH braucht der PC wl-clipboard und eine angemeldete Desktop-Sitzung.</string>
+    <string name="d4_clip_to">An den Gateway-PC senden</string>
+    <string name="d4_clip_from">Vom Gateway-PC kopieren</string>
+    <string name="d4_clip_sent">%1$d Zeichen in die Zwischenablage des Gateway-PCs gesendet.</string>
+    <string name="d4_clip_got">%1$d Zeichen vom Gateway-PC auf dieses Gerät kopiert.</string>
+    <string name="d4_clip_last_to">Zuletzt gesendet</string>
+    <string name="d4_clip_last_from">Zuletzt empfangen</string>
+    <string name="d4_clip_kept">Nur im Arbeitsspeicher, bis Luna geschlossen wird.</string>
+    <string name="d4_clip_fail_noway">Noch kein Weg zur Zwischenablage des Gateway-PCs: siehe Zugang oben.</string>
+    <string name="d4_clip_fail_phone_empty">Die Zwischenablage dieses Geräts enthält keinen Text.</string>
+    <string name="d4_clip_fail_too_large">Das sind mehr als %1$s KB.</string>
+    <string name="d4_clip_fail_unreachable">Der Gateway-PC hat nicht geantwortet.</string>
+    <string name="d4_clip_fail_no_session">Niemand ist am Desktop des Gateway-PCs angemeldet.</string>
+    <string name="d4_clip_fail_no_tool">wl-clipboard ist auf dem Gateway-PC nicht installiert.</string>
+    <string name="d4_clip_fail_desktop_empty">Die Zwischenablage des Gateway-PCs ist leer.</string>
+    <string name="d4_clip_fail_not_text">Die Zwischenablage des Gateway-PCs enthält etwas anderes als Text.</string>
+    <string name="d4_clip_fail_failed">Das Kopieren hat nicht geklappt.</string>
+</resources>

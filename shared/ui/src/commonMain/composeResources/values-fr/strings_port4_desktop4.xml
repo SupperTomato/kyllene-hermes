@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- desktop4 (round 4): the gateway PC's clipboard, commands on this computer, the notes vault. -->
+<resources>
+    <string name="d4_section">Le PC de la passerelle</string>
+    <string name="d4_clip_title">Presse-papiers avec le PC de la passerelle</string>
+    <string name="d4_clip_row_detail">Envoyer du texte dans son presse-papiers ou rapatrier le sien, un appui à la fois</string>
+    <string name="d4_clip_intro">Déplace du texte entre le presse-papiers de cet appareil et celui du PC de la passerelle, seulement quand vous appuyez. Rien ne bouge tout seul : le presse-papiers du PC peut contenir un mot de passe.</string>
+    <string name="d4_clip_page_title">Presse-papiers</string>
+    <string name="d4_clip_way">Accès</string>
+    <string name="d4_clip_way_checking">Vérification…</string>
+    <string name="d4_clip_way_plugin">Le plugin luna-screen</string>
+    <string name="d4_clip_way_ssh">SSH vers %1$s</string>
+    <string name="d4_clip_way_none">Aucun pour l’instant</string>
+    <string name="d4_clip_way_none_detail">Nécessite le plugin luna-screen avec ses routes de presse-papiers (correctif serveur port4-desktop4, par-dessus port4-screen4), ou un accès SSH dont vous avez approuvé la clé d’hôte (Compte › Accès). Par SSH, le PC doit avoir wl-clipboard et une session de bureau ouverte.</string>
+    <string name="d4_clip_to">Envoyer au PC de la passerelle</string>
+    <string name="d4_clip_from">Copier depuis le PC de la passerelle</string>
+    <string name="d4_clip_sent">%1$d caractères envoyés dans le presse-papiers du PC.</string>
+    <string name="d4_clip_got">%1$d caractères copiés du PC vers cet appareil.</string>
+    <string name="d4_clip_last_to">Dernier envoi</string>
+    <string name="d4_clip_last_from">Dernière réception</string>
+    <string name="d4_clip_kept">Gardé en mémoire seulement, jusqu’à la fermeture de Luna.</string>
+    <string name="d4_clip_fail_noway">Aucun accès au presse-papiers du PC pour l’instant : voir Accès ci-dessus.</string>
+    <string name="d4_clip_fail_phone_empty">Le presse-papiers de cet appareil ne contient pas de texte.</string>
+    <string name="d4_clip_fail_too_large">Cela dépasse %1$s Ko.</string>
+    <string name="d4_clip_fail_unreachable">Le PC de la passerelle n’a pas répondu.</string>
+    <string name="d4_clip_fail_no_session">Personne n’est connecté au bureau du PC de la passerelle.</string>
+    <string name="d4_clip_fail_no_tool">wl-clipboard n’est pas installé sur le PC de la passerelle.</string>
+    <string name="d4_clip_fail_desktop_empty">Le presse-papiers du PC de la passerelle est vide.</string>
+    <string name="d4_clip_fail_not_text">Le presse-papiers du PC contient autre chose que du texte.</string>
+    <string name="d4_clip_fail_failed">La copie n’a pas fonctionné.</string>
+</resources>

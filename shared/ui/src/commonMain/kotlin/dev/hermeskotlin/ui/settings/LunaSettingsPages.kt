@@ -288,6 +288,8 @@ private fun AccountPage(d: LunaSettingsDeps) {
         dev.hermeskotlin.ui.reach.ReachSettingsSection(d.gateway)
         // Ways in: SSH, the encrypted relay, the built-in tailnet node, the SSH terminal (transport/Transports4Pages.kt).
         dev.hermeskotlin.ui.transport.Transports4SettingsSection(d.gateway)
+        // The gateway PC's clipboard (desktop4/Desktop4Pages.kt).
+        dev.hermeskotlin.ui.desktop4.Desktop4GatewaySection(d.gateway)
         LunaGroup(stringResource(Res.string.luna_settings_group_gateway)) {
             d.gatewayAdminRows()
             Divider()

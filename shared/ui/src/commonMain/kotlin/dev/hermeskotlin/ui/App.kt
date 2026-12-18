@@ -246,6 +246,8 @@ fun App(
                         dev.hermeskotlin.ui.botscreen.BotScreenOverlay()
                         // Pause a bot, forget a topic, what Hermes learned this week, Nous Portal (agents4/Agents4Pages.kt).
                         dev.hermeskotlin.ui.agents4.Agents4Overlay()
+                        // The gateway PC's clipboard (desktop4/Desktop4Pages.kt).
+                        dev.hermeskotlin.ui.desktop4.Desktop4Overlay()
                     }
                 }
             }

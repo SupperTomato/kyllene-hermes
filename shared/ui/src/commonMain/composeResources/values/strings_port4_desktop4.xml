@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- desktop4 (round 4): the gateway PC's clipboard, commands on this computer, the notes vault. -->
+<resources>
+    <string name="d4_section">The gateway PC</string>
+    <string name="d4_clip_title">Clipboard with the gateway PC</string>
+    <string name="d4_clip_row_detail">Send text to its clipboard, or bring its clipboard here, one tap at a time</string>
+    <string name="d4_clip_intro">Moves text between this device’s clipboard and the gateway PC’s, only when you tap. Nothing moves by itself: the PC’s clipboard may hold a password.</string>
+    <string name="d4_clip_page_title">Clipboard</string>
+    <string name="d4_clip_way">Way in</string>
+    <string name="d4_clip_way_checking">Checking…</string>
+    <string name="d4_clip_way_plugin">The luna-screen plugin</string>
+    <string name="d4_clip_way_ssh">SSH to %1$s</string>
+    <string name="d4_clip_way_none">None yet</string>
+    <string name="d4_clip_way_none_detail">Needs the luna-screen plugin with its clipboard routes (server patch port4-desktop4, on top of port4-screen4), or an SSH way in whose host key you trusted (Account › Ways in). Over SSH the PC needs wl-clipboard and someone logged in to its desktop.</string>
+    <string name="d4_clip_to">Send to the gateway PC</string>
+    <string name="d4_clip_from">Copy from the gateway PC</string>
+    <string name="d4_clip_sent">Sent %1$d characters to the gateway PC’s clipboard.</string>
+    <string name="d4_clip_got">Copied %1$d characters from the gateway PC to this device.</string>
+    <string name="d4_clip_last_to">Last sent</string>
+    <string name="d4_clip_last_from">Last received</string>
+    <string name="d4_clip_kept">Kept in memory only, until Luna closes.</string>
+    <string name="d4_clip_fail_noway">There’s no way to the gateway PC’s clipboard yet: see Way in above.</string>
+    <string name="d4_clip_fail_phone_empty">This device’s clipboard has no text.</string>
+    <string name="d4_clip_fail_too_large">That’s more than %1$s KB.</string>
+    <string name="d4_clip_fail_unreachable">The gateway PC didn’t answer.</string>
+    <string name="d4_clip_fail_no_session">Nobody is logged in to the gateway PC’s desktop.</string>
+    <string name="d4_clip_fail_no_tool">wl-clipboard isn’t installed on the gateway PC.</string>
+    <string name="d4_clip_fail_desktop_empty">The gateway PC’s clipboard is empty.</string>
+    <string name="d4_clip_fail_not_text">The gateway PC’s clipboard holds something other than text.</string>
+    <string name="d4_clip_fail_failed">The copy didn’t work.</string>
+</resources>
