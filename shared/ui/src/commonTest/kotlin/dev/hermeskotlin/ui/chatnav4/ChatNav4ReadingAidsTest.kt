@@ -69,6 +69,6 @@ class ChatNav4ReadingAidsTest {
         val defaults = ChatNav4Settings()
         assertFalse(defaults.recentsGestures)
         assertFalse(defaults.stickyPrompt)
-        assertTrue(defaults.timelineRail)
+        assertFalse(defaults.timelineRail, "the timeline rail stays off until it has run on the phone")
     }
 }

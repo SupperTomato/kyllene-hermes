@@ -22,7 +22,7 @@ data class ChatNav4Settings(
      * A phone's timeline rail: a tick per prompt on the transcript's right edge while it scrolls, to drag through the
      * chat. At rest it is gone and takes no touches.
      */
-    val timelineRail: Boolean = true,
+    val timelineRail: Boolean = false,
     /** Smart folders in the chat list, in their order; none until the user makes one. */
     val smartFolders: List<ChatNav4SmartFolder> = emptyList(),
     /** The smart folders shown folded, by name. */
