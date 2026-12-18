@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_reply_in_thread">Im Thread antworten</string>
+    <string name="chat_view_thread_button">Ansehen (%1$d)</string>
+    <string name="chat_view_reply_thread">Thread öffnen (%1$d)</string>
+    <string name="chat_reply_thread">Antwort-Thread</string>
+    <string name="chat_reply_thread_sync_failed">Die Nachricht wurde gesendet. Synchronisiere den Thread erneut.</string>
+    <string name="chat_reply_thread_link_unconfirmed">Die Thread-Verknüpfung konnte nicht bestätigt werden. Die Antwort findest du im Bot-Chat.</string>
+    <string name="chat_threads_empty">Noch keine Antwort-Threads. Tippe bei einer Nachricht auf „Im Thread antworten“, um einen zu starten.</string>
+    <string name="chat_threads_older">Ältere Antwort-Threads laden</string>
+    <string name="chat_reply_threads">Antwort-Threads</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_reply_in_thread">Responder no tópico</string>
+    <string name="chat_view_thread_button">Ver (%1$d)</string>
+    <string name="chat_view_reply_thread">Ver tópico (%1$d)</string>
+    <string name="chat_reply_thread">Tópico de respostas</string>
+    <string name="chat_reply_thread_sync_failed">A mensagem foi enviada. Sincronize o tópico novamente.</string>
+    <string name="chat_reply_thread_link_unconfirmed">Não foi possível confirmar o vínculo com o tópico. Confira a resposta no chat do bot.</string>
+    <string name="chat_threads_empty">Ainda não há tópicos de respostas. Use Responder no tópico em uma mensagem para iniciar um.</string>
+    <string name="chat_threads_older">Carregar tópicos de respostas anteriores</string>
+    <string name="chat_reply_threads">Tópicos de respostas</string>
+</resources>
