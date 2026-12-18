@@ -59,6 +59,7 @@ import dev.hermeskotlin.designsystem.components.SheetHeader
 import dev.hermeskotlin.designsystem.radii
 import dev.hermeskotlin.designsystem.radiusMedium
 import dev.hermeskotlin.designsystem.stroke
+import dev.hermeskotlin.designsystem.textSecondary
 import dev.hermeskotlin.designsystem.surface
 import dev.hermeskotlin.designsystem.text as textColor
 import dev.hermeskotlin.designsystem.textTertiary
