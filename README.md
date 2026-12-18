@@ -1,5 +1,3 @@
-Luna's source: https://github.com/SupperTomato/luna
-
 <div align="center">
 
 <img src="docs/logo.svg" alt="Luna's crescent mark" width="104" height="104">

@@ -10,7 +10,9 @@ import kotlin.test.assertTrue
  * user's other app or other people, the formats old backups use, credits for ported code, and the readers that still
  * take the old names. The names are built from their bytes, so this file doesn't name them.
  *
- * Words and pictures (`*.md`, `docs/`, `fastlane/`) are another part's and are skipped until it lands.
+ * Words and pictures (`*.md`, `docs/`, `fastlane/`) may also name the original project ([keptInDocs]): in prose by its
+ * capitalised name, in links to its repository, in the Pebble port's history and in the README's based-on badge. An
+ * identifier there (a package, a scheme, a class name, a domain) still fails.
  */
 class LunaRebrandGuardTest {
     private val repo = File("../..").canonicalFile
@@ -18,9 +20,9 @@ class LunaRebrandGuardTest {
     private val older = OLD_NAMES[1].lowercase()
     private val oldName = Regex(OLD_NAMES.joinToString("|"), RegexOption.IGNORE_CASE)
 
-    /** A kept use: [pattern] (any case) anywhere, or only in files whose path ends with [file]. */
-    private class Kept(val pattern: String, val file: String? = null) {
-        val regex = Regex(pattern, RegexOption.IGNORE_CASE)
+    /** A kept use: [pattern] (any case unless [exactCase]) anywhere, or only in files whose path ends with [file]. */
+    private class Kept(val pattern: String, val file: String? = null, exactCase: Boolean = false) {
+        val regex = if (exactCase) Regex(pattern) else Regex(pattern, RegexOption.IGNORE_CASE)
     }
 
     private val kept = listOf(
@@ -62,6 +64,17 @@ class LunaRebrandGuardTest {
         Kept("""Luna is based on $old: to support $old's original author""", ".github/workflows/release.yml"),
     )
 
+    private val oldCapitalised = OLD_NAMES[0]
+
+    /** What words and pictures may also say (see the class comment). */
+    private val keptInDocs = listOf(
+        // The capitalised name in prose, not joined to identifier characters as in `x.y`, `x_y`, `x-y` or `XName`.
+        Kept("""(?<![-./_:@\w])$oldCapitalised(?![-_/:@\w]|\.\w)""", exactCase = true),
+        Kept("""Giton22/$old\b[\w./#-]*"""),
+        Kept("""faultoverload/$older\b[\w./#-]*"""),
+        Kept("""based%20on-$oldCapitalised-""", exactCase = true),
+    )
+
     /** Tests of the readers above, which feed them the old names on purpose. */
     private val legacyTests = listOf(
         "core/update/UpdateCheckerTest.kt",
@@ -87,7 +100,8 @@ class LunaRebrandGuardTest {
             .filter { it.isFile && it.name != ".git" } // a worktree's .git is a file
     }
 
-    private fun partB(path: String) = path.endsWith(".md") || path.startsWith("docs/") || path.startsWith("fastlane/")
+    private fun wordsAndPictures(path: String) =
+        path.endsWith(".md") || path.startsWith("docs/") || path.startsWith("fastlane/")
 
     @Test
     fun noFileNamesTheOldAppOutsideWhatIsKept() {
@@ -95,13 +109,13 @@ class LunaRebrandGuardTest {
         val problems = mutableListOf<String>()
         repoFiles().forEach { file ->
             val path = file.relativeTo(repo).invariantSeparatorsPath
-            if (partB(path)) return@forEach
             if (oldName.containsMatchIn(path)) problems += "file name: $path"
             if (legacyTests.any { path.endsWith(it) }) return@forEach
             val bytes = file.readBytes()
             if (bytes.take(8000).any { it == 0.toByte() }) return@forEach
             read++
-            val rules = kept.filter { it.file == null || path.endsWith(it.file) }
+            val rules = kept.filter { it.file == null || path.endsWith(it.file) } +
+                (if (wordsAndPictures(path)) keptInDocs else emptyList())
             bytes.decodeToString().lineSequence().forEachIndexed { i, line ->
                 if (!oldName.containsMatchIn(line)) return@forEachIndexed
                 val rest = rules.fold(line) { acc, rule -> rule.regex.replace(acc, "") }
