@@ -147,7 +147,6 @@ fun UpdateBanner(modifier: Modifier = Modifier) {
             }
         }
         FlowRow(
-            Modifier.padding(start = 50.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
