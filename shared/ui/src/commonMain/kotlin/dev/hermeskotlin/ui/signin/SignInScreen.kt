@@ -7,7 +7,6 @@ import dev.hermeskotlin.core.chat.ChatLinks
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.designsystem.text as textColor
-import dev.hermeskotlin.ui.connect.LunaFirstRun
 import dev.hermeskotlin.ui.connect.LunaFirstRunSteps
 import dev.hermeskotlin.ui.connect.LunaOnboardingHeading
 import dev.hermeskotlin.ui.connect.LunaOnboardingNotice
@@ -85,6 +84,7 @@ fun SignInScreen(
     onSignedIn: () -> Unit,
     onChangeGateway: () -> Unit,
     viewModel: SignInViewModel = koinViewModel(),
+    firstRun: Boolean = false,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
@@ -96,17 +96,16 @@ fun SignInScreen(
 
     // Luna's first run ends on a step of its own once signed in: what Hermes can do, and a first Talk. Every other
     // sign-in goes straight on, as it always has.
-    var trying by rememberSaveable { mutableStateOf(false) }
+    var trying by rememberSaveable(gateway.url, firstRun) { mutableStateOf(false) }
     LaunchedEffect(state.signedInUrl) {
         if (state.signedInUrl == gateway.url) {
             viewModel.consumeSignedIn()
-            if (LunaFirstRun.active) trying = true else onSignedIn()
+            if (firstRun) trying = true else onSignedIn()
         }
     }
     if (trying) {
         val koin = getKoin()
         val finish = { talk: Boolean ->
-            LunaFirstRun.active = false
             // Waits for the chats to open, then starts a fresh voice chat there (AppViewModel's pending links).
             if (talk) koin.getOrNull<ChatLinks>()?.startFreshVoiceChat()
             onSignedIn()
@@ -116,7 +115,7 @@ fun SignInScreen(
     }
 
     SignInView(
-        firstRun = LunaFirstRun.active,
+        firstRun = firstRun,
         host = gateway.gatewayUrl.host,
         notice = notice,
         state = state,

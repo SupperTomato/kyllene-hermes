@@ -2,8 +2,8 @@ package dev.hermeskotlin.ui.files
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -16,11 +16,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog as WindowDialog
+import com.composables.icons.lucide.Check
+import com.composables.icons.lucide.CircleAlert
+import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.X
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.files.FilesDownloadState
@@ -31,11 +34,11 @@ import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.designsystem.text as textColor
 import dev.hermeskotlin.ui.PlatformBackHandler
-import dev.hermeskotlin.ui.chat.FolderPageFrame
 import dev.hermeskotlin.ui.components.EmptyState
+import dev.hermeskotlin.ui.components.ScreenScaffold
+import dev.hermeskotlin.ui.components.ScreenScaffoldEdge
 import dev.hermeskotlin.ui.fullScreenDialogProperties
 import dev.hermeskotlin.ui.resources.*
-import dev.hermeskotlin.ui.sessions.SubpageHeader
 import org.jetbrains.compose.resources.stringResource
 
 /** The download queue, when the app has one. */
@@ -70,50 +73,81 @@ internal fun FilesDownloadsPage(downloads: FilesDownloads, onBack: () -> Unit) {
     val tasks by downloads.tasks.collectAsState()
     WindowDialog(onDismissRequest = onBack, properties = fullScreenDialogProperties()) {
         PlatformBackHandler(enabled = true, onBack = onBack)
-        FolderPageFrame {
-            SubpageHeader(stringResource(Res.string.files3_downloads), onBack = onBack, subtitle = stringResource(Res.string.files3_downloads_detail))
-            if (tasks.isEmpty()) {
+        FilesDownloadsView(tasks, onBack, downloads::cancel, downloads::retry, downloads::clearEnded)
+    }
+}
+
+@Composable
+internal fun FilesDownloadsView(
+    tasks: List<FilesDownloadTask>,
+    onBack: () -> Unit,
+    onCancel: (String) -> Unit,
+    onRetry: (String) -> Unit,
+    onClearEnded: () -> Unit,
+) {
+    ScreenScaffold(title = stringResource(Res.string.files3_downloads), onBack = onBack, scrollable = false) {
+        if (tasks.isEmpty()) {
+            FilesDownloadsNote(Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+            Column(Modifier.weight(1f)) {
                 EmptyState(Lucide.Download, stringResource(Res.string.files3_downloads_none), stringResource(Res.string.files3_downloads_none_detail))
-            } else {
-                LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
-                    items(tasks, key = { it.id }) { task -> FilesDownloadRow(task, downloads) }
+            }
+        } else {
+            LazyColumn(
+                Modifier.weight(1f).fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = ScreenScaffoldEdge, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                item { FilesDownloadsNote(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) }
+                items(tasks, key = { it.id }) { task ->
+                    FilesDownloadRow(task, onCancel, onRetry)
                 }
-                if (tasks.any { it.state == FilesDownloadState.Done || it.state == FilesDownloadState.Failed || it.state == FilesDownloadState.Cancelled }) {
-                    Button(
-                        stringResource(Res.string.files3_downloads_clear),
-                        onClick = downloads::clearEnded,
-                        variant = ButtonVariant.Ghost,
-                        modifier = Modifier.fillMaxWidth().padding(12.dp),
-                    )
-                }
+            }
+            if (tasks.any { it.state == FilesDownloadState.Done || it.state == FilesDownloadState.Failed || it.state == FilesDownloadState.Cancelled }) {
+                Button(
+                    stringResource(Res.string.files3_downloads_clear),
+                    onClick = onClearEnded,
+                    variant = ButtonVariant.Ghost,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenScaffoldEdge, vertical = 8.dp),
+                )
             }
         }
     }
 }
 
 @Composable
-private fun FilesDownloadRow(task: FilesDownloadTask, downloads: FilesDownloads) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.weight(1f)) {
-                Text(task.name, style = Theme[typography][bodySmall], color = Theme[colors][textColor], maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(
-                    filesDownloadStatus(task),
-                    style = Theme[typography][caption],
-                    color = if (task.state == FilesDownloadState.Failed) Theme[colors][danger] else Theme[colors][textTertiary],
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
+private fun FilesDownloadsNote(modifier: Modifier) {
+    Text(stringResource(Res.string.files3_downloads_detail), modifier = modifier, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+}
+
+@Composable
+private fun FilesDownloadRow(task: FilesDownloadTask, onCancel: (String) -> Unit, onRetry: (String) -> Unit) {
+    val (icon, tint) = when (task.state) {
+        FilesDownloadState.Queued -> Lucide.Clock to Theme[colors][tintSky]
+        FilesDownloadState.Running -> Lucide.Download to Theme[colors][accentText]
+        FilesDownloadState.Done -> Lucide.Check to Theme[colors][success]
+        FilesDownloadState.Failed -> Lucide.CircleAlert to Theme[colors][danger]
+        FilesDownloadState.Cancelled -> Lucide.X to Theme[colors][textSecondary]
+    }
+    Surface(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                TintedIcon(icon, tint, size = TintedIconSize.Small)
+                Text(task.name, modifier = Modifier.weight(1f), style = Theme[typography][body], color = Theme[colors][textColor])
             }
+            Text(
+                filesDownloadStatus(task),
+                style = Theme[typography][bodySmall],
+                color = if (task.state == FilesDownloadState.Failed) Theme[colors][danger] else Theme[colors][textSecondary],
+            )
+            if (task.state == FilesDownloadState.Running) task.fraction?.let { FilesProgressBar(it) }
             when (task.state) {
                 FilesDownloadState.Running, FilesDownloadState.Queued ->
-                    Button(stringResource(Res.string.common_cancel), onClick = { downloads.cancel(task.id) }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+                    Button(stringResource(Res.string.common_cancel), onClick = { onCancel(task.id) }, variant = ButtonVariant.Ghost, modifier = Modifier.align(Alignment.End))
                 FilesDownloadState.Failed, FilesDownloadState.Cancelled ->
-                    Button(stringResource(Res.string.chat_retry), onClick = { downloads.retry(task.id) }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+                    Button(stringResource(Res.string.chat_retry), onClick = { onRetry(task.id) }, variant = ButtonVariant.Ghost, modifier = Modifier.align(Alignment.End))
                 FilesDownloadState.Done -> Unit
             }
         }
-        if (task.state == FilesDownloadState.Running) task.fraction?.let { FilesProgressBar(it) }
     }
 }
 

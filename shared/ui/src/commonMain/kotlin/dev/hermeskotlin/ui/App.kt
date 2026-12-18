@@ -359,6 +359,7 @@ private fun callErrorText(error: CallError): String = when (error) {
 private fun Routes() {
     val app: AppViewModel = koinViewModel()
     val route by app.route.collectAsStateWithLifecycle()
+    val firstRun = dev.hermeskotlin.ui.connect.rememberLunaFirstRun(route)
     val callError by app.callError.collectAsStateWithLifecycle()
     val openingCall by app.openingCall.collectAsStateWithLifecycle()
 
@@ -413,6 +414,7 @@ private fun Routes() {
             onContinue = app::onGatewayChosen,
             onCancel = if (r.canCancel) app::cancelAddGateway else null,
             onBackupRestored = app::onBackupRestored,
+            firstRun = firstRun,
         )
 
         is Route.SignIn -> {
@@ -421,6 +423,7 @@ private fun Routes() {
             LaunchedEffect(Unit) { backup.bind(null) }
             SignInScreen(
                 gateway = r.gateway,
+                firstRun = firstRun.includes(r),
                 notice = when (r.notice) {
                     SignInNotice.SessionExpired -> stringResource(Res.string.app_sign_in_again)
                     null -> null
