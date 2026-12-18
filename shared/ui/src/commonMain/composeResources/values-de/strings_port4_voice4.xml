@@ -8,4 +8,16 @@
     <string name="port4_voice4_prime_detail">Bei gesperrtem Telefon spielt der Sprachchat ab den ersten Wörtern der Antwort Stille auf ihrem Audiokanal, bis sie spricht. So erzeugen Samsung-Telefone die Stimme auf ihren schnellen Prozessorkernen. Braucht bei jeder Antwort etwas mehr Akku. Aus, bis es auf deinem Telefon ausprobiert wurde.</string>
     <string name="port4_voice4_silent_mic">Von einem stummen Kopfhörer-Mikrofon wechseln</string>
     <string name="port4_voice4_silent_mic_detail">Wenn das Mikrofon deiner Bluetooth-Kopfhörer zwar öffnet, aber 5 Sekunden lang nur digitale Stille sendet, hört Luna stattdessen über das Mikrofon des Telefons zu und zeigt das an. Leises Sprechen löst das nie aus.</string>
+    <string name="port4_voice4_source_server">Server</string>
+    <string name="port4_voice4_engine_server">der Sprachserver</string>
+    <string name="port4_voice4_output_server_detail">Antworten spricht ein Sprachserver, der OpenAIs /v1/audio/speech versteht (Kokoro-FastAPI, Speaches, LocalAI oder ein Proxy auf deinem Gateway). Vorlesen, Sprachchats und die Uhr nutzen ihn. Ist er nicht erreichbar, liest die Stimme des Telefons die Antwort vor, und der Server wird eine Minute später wieder versucht.</string>
+    <string name="port4_voice4_server_address">Adresse des Sprachservers</string>
+    <string name="port4_voice4_server_address_detail">Seine Grundadresse; /v1/audio/speech wird ergänzt. Wird mit Lunas anderen Zugangsdaten verschlüsselt auf diesem Gerät gespeichert, nie in Einstellungen oder Sicherungen. Leer vergisst Adresse und Schlüssel.</string>
+    <string name="port4_voice4_server_key">API-Schlüssel</string>
+    <string name="port4_voice4_server_key_detail">Wird als Bearer-Token gesendet. Leer lassen, wenn der Server keinen braucht. Wird verschlüsselt auf diesem Gerät gespeichert.</string>
+    <string name="port4_voice4_server_key_saved">Ein Schlüssel ist gespeichert</string>
+    <string name="port4_voice4_server_model">Modell</string>
+    <string name="port4_voice4_server_model_detail">Der Modellname, den der Server erwartet (tts-1, kokoro, …). Leer fragt nach tts-1.</string>
+    <string name="port4_voice4_server_voice">Stimme</string>
+    <string name="port4_voice4_server_voice_detail">Der Name der Stimme (alloy, af_heart, …). Leer fragt nach alloy.</string>
 </resources>

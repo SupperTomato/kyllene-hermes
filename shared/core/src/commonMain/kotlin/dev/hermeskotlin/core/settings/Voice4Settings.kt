@@ -26,4 +26,14 @@ data class Voice4Settings(
      * the first seconds is left for the phone's own microphone, and the screen says so (SilentMicWatch.kt). On.
      */
     val silentHeadsetMicFallback: Boolean = true,
+    /** The OpenAI-compatible speech server's model (`model`); blank, [DEFAULT_SPEECH_SERVER_MODEL]. */
+    val speechServerModel: String = "",
+    /** The speech server's voice (`voice`); blank, [DEFAULT_SPEECH_SERVER_VOICE]. */
+    val speechServerVoice: String = "",
 )
+
+/** The model asked for when none is typed: OpenAI's own name, which Kokoro-FastAPI, Speaches and LocalAI also take. */
+const val DEFAULT_SPEECH_SERVER_MODEL = "tts-1"
+
+/** The voice asked for when none is typed. */
+const val DEFAULT_SPEECH_SERVER_VOICE = "alloy"

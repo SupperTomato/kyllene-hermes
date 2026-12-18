@@ -8,4 +8,16 @@
     <string name="port4_voice4_prime_detail">While the phone is locked, a voice chat plays silence on the reply’s audio from its first words until it speaks, so Samsung phones make the reply’s voice on their fast processor cores. Uses a little more battery during each reply. Off until it has been tried on your phone.</string>
     <string name="port4_voice4_silent_mic">Switch away from a silent earphone microphone</string>
     <string name="port4_voice4_silent_mic_detail">If your Bluetooth earphones’ microphone opens but sends nothing but digital silence for 5 seconds, Luna listens with the phone’s own microphone instead and says so on screen. Quiet speech never sets it off.</string>
+    <string name="port4_voice4_source_server">Server</string>
+    <string name="port4_voice4_engine_server">the speech server</string>
+    <string name="port4_voice4_output_server_detail">Replies are voiced by a speech server that speaks OpenAI’s /v1/audio/speech (Kokoro-FastAPI, Speaches, LocalAI, or a proxy on your gateway). Read aloud, voice chats and the watch use it. When it can’t be reached, the phone’s own voice reads the reply instead, and the server is tried again a minute later.</string>
+    <string name="port4_voice4_server_address">Speech server address</string>
+    <string name="port4_voice4_server_address_detail">Its base address; /v1/audio/speech is added. Kept with Luna’s other credentials, encrypted on this device, never in settings or backups. Empty forgets it and its key.</string>
+    <string name="port4_voice4_server_key">API key</string>
+    <string name="port4_voice4_server_key_detail">Sent as a bearer token. Leave it empty for a server that needs none. Kept encrypted on this device.</string>
+    <string name="port4_voice4_server_key_saved">A key is saved</string>
+    <string name="port4_voice4_server_model">Model</string>
+    <string name="port4_voice4_server_model_detail">The model name the server expects (tts-1, kokoro, …). Empty asks for tts-1.</string>
+    <string name="port4_voice4_server_voice">Voice</string>
+    <string name="port4_voice4_server_voice_detail">The voice name (alloy, af_heart, …). Empty asks for alloy.</string>
 </resources>

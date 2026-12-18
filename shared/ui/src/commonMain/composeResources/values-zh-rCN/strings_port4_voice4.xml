@@ -8,4 +8,16 @@
     <string name="port4_voice4_prime_detail">手机锁屏时，语音聊天会从回复的第一个字起在回复的音频通道上播放静音，直到开始说话，让三星手机在高性能核心上生成语音。每次回复会多耗一点电。在你的手机上试过之前保持关闭。</string>
     <string name="port4_voice4_silent_mic">耳机麦克风无声时切换</string>
     <string name="port4_voice4_silent_mic_detail">如果蓝牙耳机的麦克风已打开，但 5 秒内只传来数字静音，Luna 会改用手机自带的麦克风并在屏幕上说明。轻声说话不会触发。</string>
+    <string name="port4_voice4_source_server">服务器</string>
+    <string name="port4_voice4_engine_server">语音服务器</string>
+    <string name="port4_voice4_output_server_detail">回复由支持 OpenAI /v1/audio/speech 的语音服务器朗读（Kokoro-FastAPI、Speaches、LocalAI 或你网关上的代理）。朗读、语音聊天和手表都会使用它。无法连接时，改由手机自带的语音朗读回复，一分钟后再次尝试该服务器。</string>
+    <string name="port4_voice4_server_address">语音服务器地址</string>
+    <string name="port4_voice4_server_address_detail">它的基础地址，会自动加上 /v1/audio/speech。与 Luna 的其他凭据一起加密保存在本设备上，绝不写入设置或备份。留空会删除地址和密钥。</string>
+    <string name="port4_voice4_server_key">API 密钥</string>
+    <string name="port4_voice4_server_key_detail">作为 Bearer 令牌发送。服务器不需要时留空。加密保存在本设备上。</string>
+    <string name="port4_voice4_server_key_saved">已保存密钥</string>
+    <string name="port4_voice4_server_model">模型</string>
+    <string name="port4_voice4_server_model_detail">服务器所需的模型名称（tts-1、kokoro 等）。留空则使用 tts-1。</string>
+    <string name="port4_voice4_server_voice">语音</string>
+    <string name="port4_voice4_server_voice_detail">语音名称（alloy、af_heart 等）。留空则使用 alloy。</string>
 </resources>
