@@ -37,6 +37,7 @@
     <string name="port4_chatnav4_catchup_swipe">向右滑动标为已读，向左滑动保持未读</string>
     <string name="port4_chatnav4_catchup_all_done">全部看完了。</string>
     <string name="port4_chatnav4_folders_chats">%1$d 个聊天</string>
+    <string name="port4_chatnav4_folders_one_chat">1 个聊天</string>
     <string name="port4_chatnav4_folders_unread">%1$d 个未读</string>
     <string name="port4_chatnav4_folders_waiting">%1$d 个需要你</string>
     <string name="port4_chatnav4_folders_open">已展开</string>

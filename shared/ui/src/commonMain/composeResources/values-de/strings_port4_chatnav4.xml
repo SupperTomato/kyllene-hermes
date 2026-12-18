@@ -37,6 +37,7 @@
     <string name="port4_chatnav4_catchup_swipe">Nach rechts wischen: gelesen, nach links: ungelesen lassen</string>
     <string name="port4_chatnav4_catchup_all_done">Alles aufgeholt.</string>
     <string name="port4_chatnav4_folders_chats">%1$d Chats</string>
+    <string name="port4_chatnav4_folders_one_chat">1 Chat</string>
     <string name="port4_chatnav4_folders_unread">%1$d ungelesen</string>
     <string name="port4_chatnav4_folders_waiting">%1$d brauchen dich</string>
     <string name="port4_chatnav4_folders_open">Offen</string>

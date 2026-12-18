@@ -37,6 +37,7 @@
     <string name="port4_chatnav4_catchup_swipe">Balayez à droite pour marquer comme lu, à gauche pour laisser non lu</string>
     <string name="port4_chatnav4_catchup_all_done">Tout est à jour.</string>
     <string name="port4_chatnav4_folders_chats">%1$d discussions</string>
+    <string name="port4_chatnav4_folders_one_chat">1 discussion</string>
     <string name="port4_chatnav4_folders_unread">%1$d non lues</string>
     <string name="port4_chatnav4_folders_waiting">%1$d vous attendent</string>
     <string name="port4_chatnav4_folders_open">Ouvert</string>

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
@@ -133,11 +134,16 @@ fun smartFolderItems(
 /** A folder's heading: its icon and name, how many chats, unread and waiting, and a chevron; a tap folds it. */
 @Composable
 internal fun SmartFolderHeader(group: SmartFolderGroup, open: Boolean, onToggle: () -> Unit) {
+    // What needs the user first; the number of chats only when nothing does, so the line stays short.
     val counts = listOfNotNull(
-        stringResource(Res.string.port4_chatnav4_folders_chats, group.chats.size),
-        group.unread.takeIf { it > 0 }?.let { stringResource(Res.string.port4_chatnav4_folders_unread, it) },
         group.waiting.takeIf { it > 0 }?.let { stringResource(Res.string.port4_chatnav4_folders_waiting, it) },
-    ).joinToString(" \u00B7 ")
+        group.unread.takeIf { it > 0 }?.let { stringResource(Res.string.port4_chatnav4_folders_unread, it) },
+    ).ifEmpty {
+        listOf(
+            if (group.chats.size == 1) stringResource(Res.string.port4_chatnav4_folders_one_chat)
+            else stringResource(Res.string.port4_chatnav4_folders_chats, group.chats.size),
+        )
+    }.joinToString(" \u00B7 ")
     val state = stringResource(if (open) Res.string.port4_chatnav4_folders_open else Res.string.port4_chatnav4_folders_folded)
     Row(
         Modifier
@@ -161,7 +167,7 @@ internal fun SmartFolderHeader(group: SmartFolderGroup, open: Boolean, onToggle:
             color = Theme[colors][text],
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false),
+            modifier = Modifier.widthIn(max = 180.dp),
         )
         Text(
             counts,

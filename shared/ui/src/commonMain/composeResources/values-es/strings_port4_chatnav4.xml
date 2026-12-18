@@ -37,6 +37,7 @@
     <string name="port4_chatnav4_catchup_swipe">Desliza a la derecha para marcar como leído, a la izquierda para dejarlo sin leer</string>
     <string name="port4_chatnav4_catchup_all_done">Todo al día.</string>
     <string name="port4_chatnav4_folders_chats">%1$d chats</string>
+    <string name="port4_chatnav4_folders_one_chat">1 chat</string>
     <string name="port4_chatnav4_folders_unread">%1$d sin leer</string>
     <string name="port4_chatnav4_folders_waiting">%1$d te necesitan</string>
     <string name="port4_chatnav4_folders_open">Abierta</string>

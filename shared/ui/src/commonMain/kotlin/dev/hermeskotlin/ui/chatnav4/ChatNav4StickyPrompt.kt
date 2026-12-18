@@ -82,7 +82,8 @@ internal fun StickyPrompt(messages: List<ChatMessage>, listState: LazyListState,
                 words,
                 style = Theme[typography][bodySmall],
                 color = Theme[colors][onUserBubble],
-                maxLines = 2,
+                // One line: a reminder of what was asked, covering as little of the reply as it can; a tap shows it all.
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .widthIn(max = 520.dp)

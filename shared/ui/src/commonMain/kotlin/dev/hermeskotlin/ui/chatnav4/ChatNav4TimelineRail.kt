@@ -180,7 +180,7 @@ internal fun TimelineRail(
                 Modifier
                     .align(Alignment.TopEnd)
                     .offset { IntOffset(-with(density) { (RAIL_TOUCH + 4.dp).roundToPx() }, (y - lift).coerceAtLeast(0)) }
-                    .widthIn(max = 260.dp)
+                    .widthIn(max = 220.dp)
                     // The sheet glass is see-through: on the ground first, so the chat under it doesn't show.
                     .background(Theme[colors][background], RoundedCornerShape(Theme[radii][radiusMedium]))
                     .background(Theme[colors][surfaceElevated], RoundedCornerShape(Theme[radii][radiusMedium]))

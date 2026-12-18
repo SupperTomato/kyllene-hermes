@@ -37,6 +37,7 @@
     <string name="port4_chatnav4_catchup_swipe">Jobbra húzva olvasott lesz, balra húzva olvasatlan marad</string>
     <string name="port4_chatnav4_catchup_all_done">Mindent átnéztél.</string>
     <string name="port4_chatnav4_folders_chats">%1$d csevegés</string>
+    <string name="port4_chatnav4_folders_one_chat">1 csevegés</string>
     <string name="port4_chatnav4_folders_unread">%1$d olvasatlan</string>
     <string name="port4_chatnav4_folders_waiting">%1$d rád vár</string>
     <string name="port4_chatnav4_folders_open">Nyitva</string>

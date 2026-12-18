@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -51,6 +52,7 @@ import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.sessions.SessionSummary
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.designsystem.components.tintedIconColors
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.resources.*
 import dev.hermeskotlin.ui.sessions.shortAge
@@ -148,7 +150,7 @@ internal fun RecentsCards(
                 LazyColumn(
                     Modifier.fillMaxWidth().weight(1f).nestedScroll(pull),
                     contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = bottom + 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     items(cards, key = { it.session.id }) { card -> RecentCardRow(card, open = card.session.id == openId, onClick = { onOpen(card.session) }) }
                 }
@@ -171,13 +173,22 @@ private fun RecentCardRow(card: RecentCard, open: Boolean, onClick: () -> Unit) 
         },
     ]
     val kindWords = look.words?.let { stringResource(it) }
+    // Each kind's line in its own ink: unread in the sky tint's ink, so it can't pass for the amber of "Needs you".
+    val night = Theme[colors][background].luminance() < 0.5f
+    val lineInk = when (card.kind) {
+        RecentKind.Waiting -> Theme[colors][warning]
+        RecentKind.Running -> Theme[colors][success]
+        RecentKind.Unread -> tintedIconColors(Theme[colors][tintSky], night, Theme[colors][text], Theme[colors][surface2]).second
+        RecentKind.Recent -> Theme[colors][textSecondary]
+    }
     val openWords = stringResource(Res.string.port4_chatnav4_recents_open_now)
     Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = 68.dp)
-            .glass(shape, color = Theme[colors][if (open) accentSoft else surface])
-            .then(if (open) Modifier.border(1.5.dp, Theme[colors][accentStroke], shape) else Modifier)
+            // The open one: a raised neutral fill and a strong outline, apart from the amber of "Needs you".
+            .glass(shape, color = Theme[colors][if (open) surface3 else surface])
+            .then(if (open) Modifier.border(2.dp, Theme[colors][textSecondary], shape) else Modifier)
             .clip(shape)
             .handCursor()
             .clickable(onClickLabel = card.session.displayTitle, onClick = onClick)
@@ -207,14 +218,7 @@ private fun RecentCardRow(card: RecentCard, open: Boolean, onClick: () -> Unit) 
                 Text(
                     line,
                     style = Theme[typography][bodySmall],
-                    color = Theme[colors][
-                        when (card.kind) {
-                            RecentKind.Waiting -> warning
-                            RecentKind.Running -> success
-                            RecentKind.Unread -> accentText
-                            RecentKind.Recent -> textSecondary
-                        },
-                    ],
+                    color = lineInk,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.semantics { contentDescription = line },
