@@ -22,6 +22,7 @@ import dev.hermeskotlin.ui.magpie.magpieSnapshot
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlin.test.Test
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 /** The ways-in pages drawn from invented data, in Night and Dawn, for review (build/magpie-snapshots/t4-*.png). */
@@ -62,20 +63,20 @@ class Transports4SnapshotTest {
         override suspend fun lookAtSshHostKey(ssh: TransportSsh): String? = HOST_KEY
         override suspend fun checkSsh(ssh: TransportSsh) = TransportCheck.Ok
         override suspend fun checkSshTunnel(ssh: TransportSsh, target: Pair<String, Int>) = TransportCheck.Ok
-        override fun sshFingerprint(keyLine: String) = "SHA256:q5b0Hc7Yv3tJx8m2kZp1Rw9sLd4FfGhAeNiOuTyVcXo"
+        override fun sshFingerprint(keyLine: String) = fakeSha256(keyLine)
         override fun sshTerminalGateway(ssh: () -> TransportSsh?) =
             TerminalGateway({ _, _ -> ApiResult.Success("x") }, { _, _, _ -> error("not in snapshots") })
         override fun parseRelayLink(link: String): TransportRelay? = null
-        override fun relayFingerprint(hostKey: String) = "3fa2 91c0 7d4e b815"
-        override suspend fun relayDeviceFingerprint() = "a0c4 55e1 0b9f 2d73"
+        override fun relayFingerprint(hostKey: String) = fakeHex("host $hostKey")
+        override suspend fun relayDeviceFingerprint() = fakeHex("this phone")
         override suspend fun checkRelay(gateway: String, relay: TransportRelay) = TransportCheck.Ok
         override val status: StateFlow<Map<String, TransportGateStatus>> =
             MutableStateFlow(mapOf(GATEWAY to TransportGateStatus(TransportKind.Ssh, true, null, 0)))
         override val tailnet: TailnetNode = node
     }
 
-    private fun gateway(name: String, dark: Boolean, choice: TransportChoice) = magpieSnapshot(name, 412, 1900, dark) {
-        TransportGatewayView("Home gateway", GATEWAY, choice, FakeApi()) {}
+    private fun gateway(name: String, w: Int, h: Int, dark: Boolean, choice: TransportChoice, check: T4HostCheck? = null) = magpieSnapshot(name, w, h, dark) {
+        TransportGatewayView("Home gateway", GATEWAY, choice, FakeApi(), update = {}, lastCheck = check)
     }
 
     @Test
@@ -88,30 +89,48 @@ class Transports4SnapshotTest {
             TransportKind.Relay,
             relay = TransportRelay("wss://relay.fixture.example", "abcd1234", "AAAA", name = "Home PC"),
         )
+        val checked = T4HostCheck(CHECKED_AT, HOST_KEY, T4HostOutcome.Trusted)
+        val changed = T4HostCheck(CHECKED_AT, OTHER_HOST_KEY, T4HostOutcome.Changed)
         val files = buildList {
             for (dark in listOf(true, false)) {
                 val mode = if (dark) "night" else "dawn"
-                add(gateway("t4-gateway-ssh-$mode", dark, ssh))
-                add(gateway("t4-gateway-relay-$mode", dark, relay))
-                add(gateway("t4-gateway-direct-$mode", dark, TransportChoice()))
-                val deps = Transports4Deps(FakeApi(), null, null, null)
-                val app = AppSettings(transports4 = Transports4Settings(tailnetNode = true, tailnetName = "luna-phone"))
-                add(
-                    magpieSnapshot("t4-tailnet-$mode", 412, 1500, dark) {
-                        CompositionLocalProvider(LocalAppSettings provides app) { TailnetNodePage(deps) }
-                    },
-                )
-                add(
-                    magpieSnapshot("t4-tailnet-cover-$mode", 340, 350, dark) {
-                        CompositionLocalProvider(LocalAppSettings provides app) { TailnetNodePage(deps) }
-                    },
-                )
+                for ((size, w, h) in listOf(Triple("", 412, 1900), Triple("-cover", 340, 350))) {
+                    add(gateway("t4-gateway-ssh$size-$mode", w, h, dark, ssh, checked))
+                    add(gateway("t4-gateway-relay$size-$mode", w, h, dark, relay))
+                    add(gateway("t4-gateway-direct$size-$mode", w, h, dark, TransportChoice()))
+                    val deps = Transports4Deps(FakeApi(), null, null, null)
+                    val app = AppSettings(transports4 = Transports4Settings(tailnetNode = true, tailnetName = "luna-phone"))
+                    add(
+                        magpieSnapshot("t4-tailnet$size-$mode", w, if (size.isEmpty()) 1500 else h, dark) {
+                            CompositionLocalProvider(LocalAppSettings provides app) { TailnetNodePage(deps) }
+                        },
+                    )
+                }
+                add(gateway("t4-gateway-ssh-changed-$mode", 412, 1900, dark, ssh, changed))
             }
         }
         files.forEach { assertTrue(it.length() > 0, it.name) }
     }
 
+    @Test
+    fun theFixturesFingerprintsDiffer() {
+        val api = FakeApi()
+        assertNotEquals(api.sshFingerprint(KEY), api.sshFingerprint(HOST_KEY))
+        assertNotEquals(api.sshFingerprint(HOST_KEY), api.sshFingerprint(OTHER_HOST_KEY))
+        assertNotEquals(api.relayFingerprint("AAAA"), kotlinx.coroutines.runBlocking { api.relayDeviceFingerprint() })
+    }
+
     private companion object {
+        const val CHECKED_AT = 1_797_000_000_000L
+        const val OTHER_HOST_KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAnotherHostKeyAnotherHostKeyAnotherHo"
+
+        /** A fingerprint in OpenSSH's form, different for each key line. */
+        fun fakeSha256(text: String): String =
+            "SHA256:" + java.util.Base64.getEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray()))
+
+        /** A relay fingerprint (four groups of four hex digits), different for each text. */
+        fun fakeHex(text: String): String =
+            java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).take(8).joinToString("") { "%02x".format(it) }.chunked(4).joinToString(" ")
         const val GATEWAY = "https://gw.fixture.example:9119"
         const val KEY = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFixtureFixtureFixture luna"
         const val HOST_KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFixtureHostKeyFixtureHostKey"

@@ -45,6 +45,15 @@ object TransportRuntime {
     @Volatile var tailnet: TransportTailnetDoor? = null
     @Volatile var gates: TransportGateLookup? = null
 
+    @Volatile private var listeners: List<() -> Unit> = emptyList()
+
+    /** Calls [listener] when the tailnet node starts or stops carrying traffic (gateways' own changes: ReachRuntime). */
+    fun onChanged(listener: () -> Unit) {
+        listeners = listeners + listener
+    }
+
+    fun changed() = listeners.forEach { runCatching { it() } }
+
     /**
      * The plan for [host] ([port], when known: DNS lookups don't know it). A gateway's own transport comes first;
      * then the tailnet node for tailnet hosts. Null for direct. Never throws.
