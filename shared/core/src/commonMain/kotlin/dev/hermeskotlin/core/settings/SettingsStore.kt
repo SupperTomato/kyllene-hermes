@@ -808,6 +808,9 @@ data class AppSettings(
     /** Screen control for the agent, all off: Settings › Phone › Screen control (core/phonecontrol4). This device's only. */
     @DeviceLocal
     val phoneControl4: dev.hermeskotlin.core.phonecontrol4.PhoneControl4Settings = dev.hermeskotlin.core.phonecontrol4.PhoneControl4Settings(),
+    /** The anti-theft tools (phonetools4, core/phonetools4/AntiTheft.kt): not armed, SIM watch off. This device's only. */
+    @DeviceLocal
+    val phoneTools4: dev.hermeskotlin.core.phonetools4.PhoneTools4Settings = dev.hermeskotlin.core.phonetools4.PhoneTools4Settings(),
 )
 
 /** Where [AppSettings.lastProjects] keeps [gateway]'s project for [profile] (null: the launch profile). */

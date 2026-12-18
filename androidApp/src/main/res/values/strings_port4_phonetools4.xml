@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, phonetools4: the agent's widget board and the anti-theft tools on Android. -->
+<resources>
+    <string name="ptl4_board_label">Hermes board</string>
+    <string name="ptl4_board_description">A few lines Hermes keeps up to date for you, with the Agent board phone tool.</string>
+    <string name="ptl4_board_title_default">Hermes</string>
+    <string name="ptl4_board_empty">Nothing on the board yet. Hermes writes here when you ask it to.</string>
+    <string name="ptl4_board_off">Agent board is off. Turn it on in Luna › Settings › Phone tools.</string>
+    <string name="ptl4_board_locked">App lock is on: open Luna to read the board.</string>
+    <string name="ptl4_theft_channel">Anti-theft</string>
+    <string name="ptl4_theft_channel_description">Says each time an agent used an anti-theft tool on this phone.</string>
+    <string name="ptl4_theft_notice_title">Luna anti-theft</string>
+    <string name="ptl4_theft_told_photos">Took %1$d photos for the agent. They stay on this phone.</string>
+    <string name="ptl4_theft_told_location">Told the agent where the phone is.</string>
+    <string name="ptl4_theft_told_trail">Started a trail of places for the agent.</string>
+    <string name="ptl4_theft_told_lock">Locked the phone for the agent.</string>
+    <string name="ptl4_theft_told_audio">Recorded %1$d seconds of sound. It stays on this phone.</string>
+    <string name="ptl4_theft_audio_recording">Recording the sound around the phone for anti-theft.</string>
+    <string name="ptl4_theft_audio_stop">Stop</string>
+    <string name="ptl4_theft_audio_not_allowed">Android didn’t let Luna use the microphone in the background.</string>
+    <string name="ptl4_theft_audio_busy">The microphone couldn’t record.</string>
+    <string name="ptl4_theft_sim_changed">The SIM in this phone changed.</string>
+    <string name="ptl4_theft_ask_photos">The agent asks to take silent photos with the cameras for anti-theft.</string>
+    <string name="ptl4_theft_ask_location">The agent asks where the phone is, for anti-theft.</string>
+    <string name="ptl4_theft_ask_audio">The agent asks to record the sound around the phone for anti-theft.</string>
+    <string name="ptl4_theft_ask_lock">The agent asks to lock the phone for anti-theft.</string>
+    <string name="ptl4_theft_ask_response">The agent asks for the theft response: photos, location, then the lock.</string>
+    <string name="ptl4_board_updated">Updated %1$s</string>
+</resources>
