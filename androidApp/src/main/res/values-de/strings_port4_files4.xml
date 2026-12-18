@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w4_now_label">Luna · Jetzt</string>
+    <string name="w4_chats_label">Luna · Chats</string>
+    <string name="w4_tasks_label">Luna · Aufgaben</string>
+    <string name="w4_scheduled_label">Luna · Geplant</string>
+    <string name="w4_now_description">Was dich braucht und woran Hermes arbeitet</string>
+    <string name="w4_chats_description">Deine letzten Chats, wartende zuerst</string>
+    <string name="w4_tasks_description">Die wichtigsten Aufgaben des Kanban-Boards</string>
+    <string name="w4_scheduled_description">Geplante Aufträge: Fehler zuerst, dann die nächsten</string>
+    <string name="w4_locked">App-Sperre ist an: Luna öffnen, um es zu sehen.</string>
+    <string name="w4_waiting">Erscheint, sobald Luna verbunden ist.</string>
+    <string name="w4_no_kanban">Dieses Gateway hat kein Kanban-Board.</string>
+    <string name="w4_quiet">Alles ist ruhig.</string>
+    <string name="w4_empty">Noch nichts hier.</string>
+    <string name="w4_as_of">Stand %1$s</string>
+    <string name="w4_counts_now">%1$d brauchen dich · %2$d laufen</string>
+    <string name="w4_counts_chats">%1$d warten auf dich</string>
+    <string name="w4_counts_tasks">%1$d laufen · %2$d blockiert · %3$d Prüfung · %4$d bereit</string>
+    <string name="w4_counts_scheduled">%1$d aktiv · %2$d fehlgeschlagen</string>
+    <string name="w4_needs_you">braucht dich</string>
+    <string name="w4_failed">fehlgeschlagen</string>
+    <string name="w4_paused">pausiert</string>
+    <string name="w4_next">als Nächstes</string>
+    <string name="w4_lane_blocked">blockiert</string>
+    <string name="w4_lane_review">Prüfung</string>
+    <string name="w4_lane_running">läuft</string>
+    <string name="w4_lane_ready">bereit</string>
+</resources>

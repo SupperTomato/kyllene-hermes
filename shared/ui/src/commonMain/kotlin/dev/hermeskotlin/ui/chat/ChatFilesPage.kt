@@ -39,7 +39,9 @@ import com.composables.icons.lucide.File
 import com.composables.icons.lucide.FileText
 import com.composables.icons.lucide.Files
 import com.composables.icons.lucide.Image as ImageIcon
+import com.composables.icons.lucide.LayoutGrid
 import com.composables.icons.lucide.Library
+import com.composables.icons.lucide.List
 import com.composables.icons.lucide.Link
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
@@ -53,6 +55,7 @@ import dev.hermeskotlin.core.chat.LibraryContents
 import dev.hermeskotlin.core.chat.LibraryItem
 import dev.hermeskotlin.core.chat.SessionDocument
 import dev.hermeskotlin.core.chat.documentsOf
+import dev.hermeskotlin.core.files4.chatFiles4Merge
 import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.media.GatewayFile
 import dev.hermeskotlin.core.media.MediaApi
@@ -89,8 +92,13 @@ internal fun ChatFilesPage(
     onOpenChat: (sessionId: String, title: String) -> Unit,
     onDismiss: () -> Unit,
     initialScope: ChatFilesScope = ChatFilesScope.ThisChat,
+    /** The stored chat, for reading older files from the gateway on a tap; null for a chat not stored yet. */
+    sessionId: String? = null,
 ) {
     val media = koinInject<MediaApi>()
+    var grid by rememberSaveable { mutableStateOf(false) }
+    val older = rememberChatFiles4Older(gateway, profile, sessionId, cwd)
+    val thumbnails = remember(gateway, profile, sessionId) { ChatFiles4Thumbnails() }
     var scope by rememberSaveable { mutableStateOf(initialScope) }
     var viewing by remember { mutableStateOf<GatewayFile?>(null) }
     val thisChat = stringResource(Res.string.portmedia_files_this_chat)
@@ -99,16 +107,30 @@ internal fun ChatFilesPage(
         PlatformBackHandler(enabled = viewing == null, onBack = onDismiss)
         FolderPageFrame {
             SubpageHeader(stringResource(Res.string.portmedia_files_title), onBack = onDismiss)
-            SegmentedControl(
-                options = ChatFilesScope.entries,
-                selected = scope,
-                onSelect = { scope = it },
-                optionLabel = { if (it == ChatFilesScope.ThisChat) thisChat else allChats },
-                optionIcon = { if (it == ChatFilesScope.ThisChat) Lucide.Files else Lucide.Library },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
-            )
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                SegmentedControl(
+                    options = ChatFilesScope.entries,
+                    selected = scope,
+                    onSelect = { scope = it },
+                    optionLabel = { if (it == ChatFilesScope.ThisChat) thisChat else allChats },
+                    optionIcon = { if (it == ChatFilesScope.ThisChat) Lucide.Files else Lucide.Library },
+                    modifier = Modifier.weight(1f),
+                )
+                // List or grid, for this chat's files (upstream PR #690's grid).
+                if (scope == ChatFilesScope.ThisChat) {
+                    IconButton(
+                        if (grid) Lucide.List else Lucide.LayoutGrid,
+                        contentDescription = stringResource(if (grid) Res.string.files4_files_as_list else Res.string.files4_files_as_grid),
+                        onClick = { grid = !grid },
+                    )
+                }
+            }
             when (scope) {
-                ChatFilesScope.ThisChat -> ThisChatFiles(messages, cwd, onOpen = { viewing = it }, modifier = Modifier.weight(1f).fillMaxWidth())
+                ChatFilesScope.ThisChat -> ThisChatFiles(
+                    messages, cwd, onOpen = { viewing = it }, modifier = Modifier.weight(1f).fillMaxWidth(),
+                    older = older, grid = grid, thumbnails = thumbnails,
+                    loadThumbnail = { file -> chatFiles4Thumbnail(media.download(gateway, file.path, profile)) },
+                )
                 ChatFilesScope.AllChats -> LibraryFiles(
                     gateway, profile,
                     onOpen = { viewing = it },
@@ -130,14 +152,34 @@ internal fun ChatFilesPage(
 }
 
 @Composable
-private fun ThisChatFiles(messages: List<ChatMessage>, cwd: String?, onOpen: (GatewayFile) -> Unit, modifier: Modifier) {
-    val documents = remember(messages, cwd) { documentsOf(messages, cwd) }
-    val produced = remember(documents) { documents.filter { it.origin == DocumentOrigin.Produced }.asReversed() }
-    val sent = remember(documents) { documents.filter { it.origin == DocumentOrigin.Sent }.asReversed() }
+private fun ThisChatFiles(
+    messages: List<ChatMessage>,
+    cwd: String?,
+    onOpen: (GatewayFile) -> Unit,
+    modifier: Modifier,
+    older: ChatFiles4OlderState? = null,
+    grid: Boolean = false,
+    thumbnails: ChatFiles4Thumbnails = remember { ChatFiles4Thumbnails() },
+    loadThumbnail: suspend (GatewayFile) -> androidx.compose.ui.graphics.ImageBitmap? = { null },
+) {
+    // The transcript's files, newest first, then older ones read on a tap (core files4/ChatFiles4History.kt).
+    val live = remember(messages, cwd) { runCatching { documentsOf(messages, cwd) }.getOrDefault(emptyList()).asReversed() }
+    val olderFound = older?.found
+    val documents = remember(live, olderFound) { chatFiles4Merge(live, olderFound?.documents.orEmpty()) }
+    val produced = remember(documents) { documents.filter { it.origin == DocumentOrigin.Produced } }
+    val sent = remember(documents) { documents.filter { it.origin == DocumentOrigin.Sent } }
+    val footer: @Composable () -> Unit = {
+        ChatFiles4Footer(available = older != null, older = olderFound, loading = older?.loading == true, onMore = { older?.more(live) })
+    }
     if (documents.isEmpty()) {
         Column(modifier) {
             EmptyState(Lucide.Files, stringResource(Res.string.portmedia_files_none), stringResource(Res.string.portmedia_files_none_detail))
+            footer()
         }
+        return
+    }
+    if (grid) {
+        ChatFiles4Grid(documents, thumbnails, loadThumbnail, onOpen, modifier, footer)
         return
     }
     LazyColumn(modifier, contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 16.dp)) {
@@ -163,6 +205,7 @@ private fun ThisChatFiles(messages: List<ChatMessage>, cwd: String?, onOpen: (Ga
                 )
             }
         }
+        item(key = "older") { footer() }
     }
 }
 

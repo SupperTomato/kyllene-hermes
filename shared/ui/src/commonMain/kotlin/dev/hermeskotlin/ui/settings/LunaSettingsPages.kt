@@ -348,6 +348,8 @@ private fun AppearancePage(d: LunaSettingsDeps) {
         }
         // Luna's sky: stars, the moonlight glow and the real moon (LunaSkySettingsRows.kt).
         LunaGroup(stringResource(Res.string.luna_sky)) { LunaSkySettingsRows(settings, onUpdate) }
+        // The E Ink look and volume-key paging (eink4/EInk4SettingsRows.kt).
+        LunaGroup(stringResource(Res.string.eink4_group)) { dev.hermeskotlin.ui.eink4.EInk4SettingsRows(settings, onUpdate) }
         LunaGroup(stringResource(Res.string.luna_settings_group_style)) {
             // Typeface, the gateway's skin, palette editor and saved themes, high contrast, blob faces, pet, wallpaper.
             dev.hermeskotlin.ui.appearance3.Appearance3SettingsRows(settings, onUpdate)

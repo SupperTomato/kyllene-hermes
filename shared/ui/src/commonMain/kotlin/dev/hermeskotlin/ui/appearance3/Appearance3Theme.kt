@@ -30,7 +30,8 @@ data class Appearance3AppTheme(val palette: AccentPalette, val look: HermesLook)
 fun rememberAppearance3Theme(settings: AppSettings, accent: AccentPalette): Appearance3AppTheme {
     val a3 = settings.appearance3
     val skin = if (a3.gatewaySkin != Appearance3SkinMode.Off) rememberAppearance3Skin() else null
-    val themeLook = remember(a3, skin) { appearance3ThemeLook(a3, skin) }
+    // The E Ink look, when picked, replaces every colour (core settings/EInk4Settings.kt).
+    val themeLook = remember(a3, skin, settings.eInk4) { dev.hermeskotlin.core.settings.eInk4ThemeLook(settings.eInk4, appearance3ThemeLook(a3, skin)) }
     val font = rememberAppearance3Font(a3.typeface, settings.appearance3Device.galaxyFont)
     return remember(accent, themeLook, font) { appearance3AppTheme(accent, themeLook, font) }
 }

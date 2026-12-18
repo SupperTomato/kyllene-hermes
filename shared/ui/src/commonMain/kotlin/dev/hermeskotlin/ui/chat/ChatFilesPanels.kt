@@ -84,6 +84,7 @@ internal fun ChatFilesOverlays(
             cwd = chat.workingFolder,
             onOpenChat = onOpenChat,
             onDismiss = { panels.filesOpen = false },
+            sessionId = chat.storedSessionId,
         )
     }
     if (panels.folderOpen) {

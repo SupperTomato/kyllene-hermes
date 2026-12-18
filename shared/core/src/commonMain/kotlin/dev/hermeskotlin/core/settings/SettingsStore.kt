@@ -767,6 +767,9 @@ data class AppSettings(
     /** Ways in, round 4: Luna's own tailnet node, off until turned on (transport/TransportSettings.kt). This device's only. */
     @DeviceLocal
     val transports4: dev.hermeskotlin.core.transport.Transports4Settings = dev.hermeskotlin.core.transport.Transports4Settings(),
+    /** The E Ink look and volume-key paging, off unless picked; this device's only (EInk4Settings.kt). */
+    @DeviceLocal
+    val eInk4: EInk4Settings = EInk4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -219,6 +219,8 @@ fun App(
             dev.hermeskotlin.designsystem.components.LocalCodeBlockAction provides dev.hermeskotlin.ui.replycards.replies4CodeBlockAction(settings.replies4.jsonTree, dev.hermeskotlin.ui.sensitivecontrol.sensitiveTermuxCodeAction(settings.sensitiveControl.termux)),
             // Sorting reply tables and pinning a wide one's first column (replycards/Replies4Tables.kt).
             dev.hermeskotlin.designsystem.components.LocalReplyTableOptions provides dev.hermeskotlin.ui.replycards.rememberReplies4TableOptions(settings.replies4),
+            // The E Ink look: no decorative motion or glow, tighter spacing (eink4/EInk4Theme.kt). Last, so it wins.
+            *dev.hermeskotlin.ui.eink4.eInk4Locals(settings, density),
         ) {
             // The screens leave composition rather than sit under the cover, so their sheets and dialogs
             // (windows of their own) can't show over it. View models and drafts outlive this.
@@ -342,6 +344,7 @@ fun LunaTheme(content: @Composable () -> Unit) {
             LocalDesktopLayout provides isDesktop,
             LocalDensity provides Density(density.density, density.fontScale * settings.textSize.scale),
             LocalOpenModals provides modals,
+            *dev.hermeskotlin.ui.eink4.eInk4Locals(settings, density),
         ) {
             ProvideAppWords { PlatformTextContextMenu(content) }
         }
