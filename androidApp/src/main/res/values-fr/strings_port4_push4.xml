@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- push4 (round 4): push and approval notifications. Generated from one table. -->
+<resources>
+    <string name="push4_connector_title">Hermes</string>
+    <string name="push4_connector_asks">Hermes a besoin de vous</string>
+    <string name="push4_connector_open">Ouvrez Luna pour le voir.</string>
+    <string name="push4_connector_content_free">Nouvelle activité. Ouvrez Luna pour la voir.</string>
+    <string name="push4_channel_news">Hermes via le connecteur</string>
+    <string name="push4_channel_asks">Hermes vous attend</string>
+    <string name="push4_proposal_approve">Approuver n° %1$d</string>
+    <string name="push4_proposal_deny">Refuser</string>
+    <string name="push4_proposal_failed">Réponse non envoyée : Luna n’atteint pas la passerelle. Ouvrez Luna pour répondre.</string>
+    <string name="push4_approval_title">%1$s attend votre approbation</string>
+    <string name="push4_answer_once">Autoriser une fois</string>
+    <string name="push4_answer_session">Autoriser pour ce chat</string>
+    <string name="push4_answer_deny">Refuser</string>
+    <string name="push4_answer_failed">Réponse non envoyée par le canal push. Ouvrez Luna pour répondre.</string>
+    <string name="push4_action_failed_title">Non envoyé</string>
+    <string name="push4_outside_allow">Autoriser une fois</string>
+    <string name="push4_outside_failed">Réponse non envoyée : Luna n’atteint pas la passerelle. La demande sera refusée à l’expiration.</string>
+</resources>

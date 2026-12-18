@@ -61,6 +61,8 @@ class PushListener(
     private val saver: BatterySaver,
     /** A muted bot chat's message isn't told (ConnectNotify). */
     private val mutes: NotificationMutes? = runCatching { GlobalContext.get().getOrNull<NotificationMutes>() }.getOrNull(),
+    /** push4: the official connector's pushes through Luna's relay, approvals, the profile list and the push log. */
+    private val push4: dev.hermeskotlin.android.push4.Push4Push? = runCatching { GlobalContext.get().getOrNull<dev.hermeskotlin.android.push4.Push4Push>() }.getOrNull(),
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val guard = PushGuard(PushMessage.MAX_AGE_G2P_SECONDS) { System.currentTimeMillis() / 1000 }
@@ -71,14 +73,18 @@ class PushListener(
             // Battery Saver pauses the stream, not the registration; the topic's backlog is read when it ends. A
             // UnifiedPush distributor the gateway posts to holds the connection instead: no stream of Luna's own.
             combine(settings.settings, store.changes, saver.paused, store.up.changes) { prefs, _, paused, _ ->
-                prefs?.pushAnywhere == true && !paused && store.gateway() != null && !distributed(prefs)
+                prefs != null && !paused && (
+                    (prefs.pushAnywhere && store.gateway() != null && !distributed(prefs)) ||
+                        // push4: paired with the connector, whose relay posts to this topic unless a distributor holds it.
+                        (prefs.push4.connectorPush && store.up.endpoint.value == null)
+                    )
             }
                 .distinctUntilChanged()
                 .collectLatest { listen -> if (listen) listen() }
         }
         scope.launch {
             // The distributor picked in Settings, while Notifications anywhere is on: registered with, or left.
-            settings.settings.map { prefs -> prefs?.takeIf { it.pushAnywhere }?.pushDistributor?.takeIf { it.isNotBlank() } }
+            settings.settings.map { prefs -> prefs?.takeIf { it.pushAnywhere || it.push4.connectorPush }?.pushDistributor?.takeIf { it.isNotBlank() } }
                 .distinctUntilChanged()
                 .collect { distributor ->
                     withContext(Dispatchers.IO) {
@@ -137,6 +143,11 @@ class PushListener(
     }
 
     private suspend fun receive(device: PushStore.Device, event: NtfyEvent) {
+        // push4: the relay's envelope of a connector push, which herald-push's keys don't open (Push4ConnectorAndroid.kt).
+        if (event.message?.let { push4?.relay?.handle(it) } == true) {
+            if (event.time > 0) store.sinceSeconds = event.time
+            return
+        }
         // Only the gateway Luna is signed in to may speak: not one it left, not one it never pinned. One look at
         // which that is, so what it says goes to the gateway that signed it even if the app switches meanwhile.
         val gateway = gateways.current()?.gatewayUrl
@@ -146,6 +157,8 @@ class PushListener(
         if (event.time > 0) store.sinceSeconds = event.time
         if (message == null || !guard.accept(message)) return
         store.seen = guard.snapshot()
+        // push4: a profile the user keeps off this phone says nothing; what's told goes into the push log.
+        if (push4?.accept(message, gatewayUrl) == false) return
         when (message.type) {
             PushMessage.BOT_MESSAGE -> showBotMessage(message)
             PushMessage.PING -> notifications.postPushTest()
@@ -155,6 +168,8 @@ class PushListener(
             // backlog read after a restart) is past its time and doesn't ring.
             PushMessage.PHONE_CALL -> phoneTools.ring(message, gateway)
             PushMessage.CRON_RUN -> showCronRun(message, gatewayUrl)
+            // [159]: a bot waits on an approval; answerable off-network when the user allowed it ([178]).
+            PushMessage.APPROVAL -> if (!(visibility.visible.value && connection.state.value is ConnectionState.Connected)) push4?.showApproval(message, gatewayUrl)
         }
     }
 

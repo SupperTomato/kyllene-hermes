@@ -12,8 +12,30 @@ import com.composables.icons.lucide.ArrowUp
 import com.composables.icons.lucide.Lucide
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import androidx.compose.foundation.gestures.snapping.SnapLayoutInfoProvider
+import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.selection.DisableSelection
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.text.style.TextOverflow as Overflow
+import com.composables.icons.lucide.X
+import com.composeunstyled.Text
+import dev.hermeskotlin.designsystem.accent
+import dev.hermeskotlin.designsystem.accentText
 import dev.hermeskotlin.designsystem.background as backgroundToken
+import dev.hermeskotlin.designsystem.caption
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.fade
+import dev.hermeskotlin.designsystem.strokeStrong
+import dev.hermeskotlin.designsystem.typography
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
@@ -99,10 +121,23 @@ internal fun FittedTable(content: String, node: ASTNode, style: TextStyle) {
             runCatching { listOf(rows[0]) + ReplyTableSorting.order(texts, order).map { rows[it + 1] } }.getOrDefault(rows)
         }
     }
-    val pinBase = Theme[colors][backgroundToken]
+    val grid = remember { GridOffsets() }
+    val sideways = rememberScrollState()
+    // While the sorted column is scrolled out of sight, a chip beside Copy table says what the rows are sorted by.
+    val currentSort = sort
+    val sortedOutOfView by remember(grid, sideways, currentSort) { derivedStateOf { sortedColumnHidden(currentSort, grid, sideways.value) } }
+    val sortedName = remember(rows, content, sort) {
+        sort?.let { order -> rows[0].getOrNull(order.column)?.let { ReplyTableSorting.plain(ReplyTableText.cellSource(it.getTextInNode(content).toString())) } }
+    }
+    val edge = LocalMarkdownColors.current.dividerColor
+    val night = Theme[colors][backgroundToken].luminance() < 0.5f
     Column(Modifier.fillMaxWidth()) {
     // Over the table's end, as a code block's Copy is: under it, it would cover a wide table's scrollbar.
-    if (!LocalStreaming.current) TableCopyRow(copies.first, copies.second)
+    val order = sort
+    val chip = if (order != null && sortedName != null && sortedOutOfView) sortedName else null
+    if (!LocalStreaming.current) TableCopyRow(copies.first, copies.second) {
+        if (chip != null && order != null) SortedByChip(chip, order.descending, options.words) { sort = null }
+    }
     BoxWithConstraints(
         Modifier
             .background(LocalMarkdownColors.current.tableBackground, shape)
@@ -110,24 +145,163 @@ internal fun FittedTable(content: String, node: ASTNode, style: TextStyle) {
             .clip(shape),
     ) {
         val available = if (constraints.hasBoundedWidth) constraints.maxWidth else Int.MAX_VALUE
-        val sideways = rememberScrollState()
         CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
-            Box(Modifier.horizontalScroll(sideways)) {
-                TableGrid(
-                    shown, content, style, available, LocalMarkdownColors.current.dividerColor, dimens.dividerThickness,
-                    sort = sort,
-                    onSort = if (sortable) { column -> sort = ReplyTableSortOrder.next(sort, column) } else null,
-                    words = options.words,
-                    // Pinned only left to right: a right-to-left table keeps scrolling whole.
-                    pinned = if (options.pinFirstColumn && !rtl) sideways else null,
-                    pinColors = listOf(pinBase, LocalMarkdownColors.current.tableBackground),
-                )
+            Box { Column {
+                Box {
+                    // Fades where more columns wait to the side, so a cell cut at the edge reads as scrolling on.
+                    // A pinned table settles with a column against the pinned edge, so no sliver of one shows beside it.
+                    val snap = rememberSnapFlingBehavior(remember(grid, sideways) { ColumnSnap(grid, sideways) })
+                    Box(Modifier.edgeFades(sideways, grid).horizontalScroll(sideways, flingBehavior = snap)) {
+                        TableGrid(
+                            shown, content, style, available, LocalMarkdownColors.current.dividerColor, dimens.dividerThickness,
+                            grid = grid,
+                            sort = sort,
+                            onSort = if (sortable) { column -> sort = ReplyTableSortOrder.next(sort, column) } else null,
+                            words = options.words,
+                            // Pinned only left to right: a right-to-left table keeps scrolling whole.
+                            pinned = if (options.pinFirstColumn && !rtl) sideways else null,
+                        )
+                    }
+                }
+                // A table wider than the reply shows the desktop's bar to drag it by, as a wide code block does, in a
+                // band of its own under the last row so it never covers a cell (phones draw no bar: no band). It is in
+                // the table's direction too, so for a right-to-left table it starts at the right and drags the same way.
+                if (sideways.maxValue > 0) {
+                    // Room above it from the last row; its place along the frame's bottom stays where the bar always was.
+                    HorizontalScrollbar(sideways, Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 2.dp))
+                }
             }
-            // A table wider than the reply shows the desktop's bar to drag it by, as a wide code block does. It is in
-            // the table's direction too, so for a right-to-left table it starts at the right and drags the same way.
-            Box(Modifier.matchParentSize()) { HorizontalScrollbar(sideways, Modifier.align(Alignment.BottomStart).fillMaxWidth()) }
+                // The pinned column's edge, once something has gone under it: a hairline and a soft shade, down through
+                // the scrollbar's band to the frame.
+                Box(Modifier.matchParentSize().drawBehind { drawPinnedEdge(grid, sideways.value, edge, night) })
+            }
         }
     }
+    }
+}
+
+/** Whether the sorted column is (mostly) out of sight: less than half of it shows beside the pinned column. */
+private fun sortedColumnHidden(sort: ReplyTableSortOrder?, grid: GridOffsets, scroll: Int): Boolean {
+    val order = sort ?: return false
+    val lefts = grid.columnLefts
+    val column = order.column
+    if (column !in lefts.indices || grid.viewport <= 0) return false
+    if (grid.pinned && column == 0) return false
+    val width = (if (column + 1 < lefts.size) lefts[column + 1] else grid.contentWidth) - lefts[column]
+    if (width <= 0) return false
+    val left = lefts[column] - scroll
+    val from = if (grid.pinned) grid.pinWidth else 0
+    val seen = minOf(left + width, grid.viewport) - maxOf(left, from)
+    return seen < width / 2
+}
+
+/**
+ * The table's content faded to nothing over [FADE] at a side with more columns past it: after the pinned column
+ * (or the start) once scrolled, and at the end while there's more. A mask, so it works over glass too.
+ */
+private fun Modifier.edgeFades(sideways: ScrollState, grid: GridOffsets): Modifier = this
+    .graphicsLayer { compositingStrategy = if (sideways.maxValue > 0) CompositingStrategy.Offscreen else CompositingStrategy.Auto }
+    .drawWithContent {
+        drawContent()
+        if (sideways.maxValue <= 0) return@drawWithContent
+        val fade = FADE.toPx().coerceAtMost(size.width / 4)
+        val rtl = layoutDirection == LayoutDirection.Rtl
+        val startEdge = if (grid.pinned) grid.pinWidth.toFloat() else 0f
+        // At the start, only the part of a column still showing past the edge fades: none once one rests against it.
+        val startFade = minOf(fade, cutRemainder(grid, sideways.value + startEdge.toInt()).toFloat())
+        if (sideways.value > 0 && startFade >= 1f) {
+            val fade = startFade
+            val from = if (rtl) size.width - startEdge - fade else startEdge
+            val colors = if (rtl) listOf(Color.Black, Color.Transparent) else listOf(Color.Transparent, Color.Black)
+            drawRect(Brush.horizontalGradient(colors, startX = from, endX = from + fade), Offset(from, 0f), Size(fade, size.height), blendMode = BlendMode.DstIn)
+        }
+        if (sideways.value < sideways.maxValue) {
+            val from = if (rtl) 0f else size.width - fade
+            // Not quite to nothing: a trace of the next column stays, so the edge reads as more to come.
+            val colors = if (rtl) listOf(Color.Black.copy(alpha = 0.18f), Color.Black) else listOf(Color.Black, Color.Black.copy(alpha = 0.18f))
+            drawRect(Brush.horizontalGradient(colors, startX = from, endX = from + fade), Offset(from, 0f), Size(fade, size.height), blendMode = BlendMode.DstIn)
+        }
+    }
+
+private val FADE = 40.dp
+
+/** How much of the column cut at [edge] (content offset) still shows past it; 0 when [edge] falls on a column's start. */
+private fun cutRemainder(grid: GridOffsets, edge: Int): Int {
+    val lefts = grid.columnLefts
+    for (column in lefts.indices) {
+        val end = if (column + 1 < lefts.size) lefts[column + 1] else grid.contentWidth
+        if (edge <= lefts[column] + 1) return 0
+        if (edge < end) return end - edge
+    }
+    return 0
+}
+
+/**
+ * Where a pinned table's sideways scroll comes to rest: the nearest column start against the pinned edge (or either
+ * end). A table that isn't pinned rests where the fling ends.
+ */
+private class ColumnSnap(private val grid: GridOffsets, private val state: ScrollState) : SnapLayoutInfoProvider {
+    override fun calculateSnapOffset(velocity: Float): Float {
+        val lefts = grid.columnLefts
+        val current = state.value
+        if (!grid.pinned || lefts.size < 2) return 0f
+        var best = 0
+        var bestDistance = current
+        for (column in 1..lefts.size) {
+            val point = if (column == lefts.size) state.maxValue else (lefts[column] - grid.pinWidth).coerceIn(0, state.maxValue)
+            val distance = kotlin.math.abs(point - current)
+            if (distance < bestDistance) {
+                best = point
+                bestDistance = distance
+            }
+        }
+        return (best - current).toFloat()
+    }
+}
+
+/** The pinned column's edge once columns have gone under it: a firm line, and a shade past it. */
+private fun DrawScope.drawPinnedEdge(grid: GridOffsets, scroll: Int, line: Color, night: Boolean) {
+    if (!grid.pinned || scroll <= 0) return
+    val x = grid.pinWidth.toFloat()
+    val thick = 1.dp.toPx()
+    val shade = 14.dp.toPx()
+    drawRect(
+        Brush.horizontalGradient(listOf(Color.Black.copy(alpha = if (night) 0.42f else 0.16f), Color.Transparent), startX = x, endX = x + shade),
+        Offset(x, 0f), Size(shade, size.height),
+    )
+    drawRect(line, Offset(x - thick, 0f), Size(thick, size.height))
+}
+
+/** "Sorted by <column>" beside Copy table while that column is out of sight; a tap gives the reply's order back. */
+@Composable
+private fun RowScope.SortedByChip(name: String, descending: Boolean, words: ReplyTableWords, onClear: () -> Unit) {
+    val ink = Theme[colors][accentText]
+    Row(
+        Modifier
+            .weight(1f, fill = false)
+            .heightIn(min = 32.dp)
+            .clip(CircleShape)
+            .handCursor()
+            .clickable(role = Role.Button, onClickLabel = words.clearSort, onClick = onClear)
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(
+            Modifier.background(Theme[colors][accent].fade(0.16f), CircleShape).padding(horizontal = 8.dp, vertical = 3.dp),
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            UnstyledIcon(if (descending) Lucide.ArrowDown else Lucide.ArrowUp, contentDescription = null, tint = ink, modifier = Modifier.size(11.dp))
+            Text(
+                words.sortedBy.replace("%1\$s", name),
+                style = Theme[typography][caption],
+                color = ink,
+                maxLines = 1,
+                overflow = Overflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            UnstyledIcon(Lucide.X, contentDescription = null, tint = ink, modifier = Modifier.size(11.dp))
+        }
     }
 }
 
@@ -151,12 +325,11 @@ private fun TableGrid(
     words: ReplyTableWords = ReplyTableWords(),
     /** The table's sideways scroll, when its first column stays in place as the rest scrolls; null: it scrolls too. */
     pinned: ScrollState? = null,
-    /** What a pinned cell is painted with, bottom first, so the cells scrolling under it don't show through. */
-    pinColors: List<Color> = emptyList(),
+    grid: GridOffsets = remember { GridOffsets() },
 ) {
     val columnCount = rows.maxOf { it.size }
-    val grid = remember { GridOffsets() }
-    val lastRow = rows.lastIndex
+    val sortInk = Theme[colors][accentText]
+    val sortWash = Theme[colors][accent].fade(0.14f)
     Layout(
         content = {
             rows.forEachIndexed { rowIndex, cells ->
@@ -165,7 +338,9 @@ private fun TableGrid(
                     val sortedHere = header && sort?.column == columnIndex
                     Column(
                         Modifier
-                            .then(if (pinned != null && columnIndex == 0) Modifier.drawBehind { drawPinnedCell(grid, rowIndex, lastRow, pinColors, dividerColor, dividerThickness.toPx().coerceAtLeast(1f), scrolled = pinned.value > 0) } else Modifier)
+                            // A cell scrolled under the pinned column is cut exactly at its edge: no slivers beside it.
+                            .then(if (pinned != null && columnIndex > 0) Modifier.underPinnedEdge(grid, pinned, columnIndex) else Modifier)
+                            .then(if (sortedHere) Modifier.background(sortWash) else Modifier)
                             .then(if (header && onSort != null) Modifier.sortableHeader(columnIndex, cell, content, sortedHere, sort, words, onSort) else Modifier)
                             .padding(horizontal = CELL_PADDING_X, vertical = CELL_PADDING_Y)
                             // The row and column are enough for TalkBack; a heading per header cell would crowd
@@ -175,9 +350,9 @@ private fun TableGrid(
                         if (sortedHere) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Box(Modifier.weight(1f, fill = false)) {
-                                    MarkdownTableBasicText(content = content, cell = cell, style = style.copy(fontWeight = FontWeight.Bold), maxLines = Int.MAX_VALUE, overflow = TextOverflow.Clip)
+                                    MarkdownTableBasicText(content = content, cell = cell, style = style.copy(fontWeight = FontWeight.Bold, color = sortInk), maxLines = Int.MAX_VALUE, overflow = TextOverflow.Clip)
                                 }
-                                SortArrow(sort?.descending == true, style.color)
+                                SortArrow(sort?.descending == true, sortInk)
                             }
                         } else {
                             MarkdownTableBasicText(
@@ -196,7 +371,7 @@ private fun TableGrid(
             .semantics { collectionInfo = CollectionInfo(rowCount = rows.size, columnCount = columnCount) }
             // Drawn rather than laid out as boxes: a box as tall as a table of thousands of lines asks for
             // Constraints Compose can't represent.
-            .drawBehind { drawGrid(grid, dividerColor, dividerThickness.roundToPx().coerceAtLeast(1).toFloat()) },
+            .drawBehind { drawGrid(grid, dividerColor, dividerThickness.roundToPx().coerceAtLeast(1).toFloat(), pinnedEdge = if (grid.pinned && pinned != null) pinned.value + grid.pinWidth else null) },
     ) { measurables, _ ->
         val narrowest = IntArray(columnCount)
         val widest = IntArray(columnCount)
@@ -248,6 +423,9 @@ private fun TableGrid(
         grid.rowTops = rowTops
         grid.columnLefts = columnLefts
         grid.pinned = pin
+        grid.pinWidth = widths[0]
+        grid.contentWidth = widths.sum()
+        grid.viewport = availableWidth
 
         layout(widths.sum(), rowHeights.sum()) {
             var index = 0
@@ -265,29 +443,25 @@ private fun TableGrid(
     }
 }
 
-/** Where the last layout put each row and column, for drawing the grid behind the cells. */
+/** Where the last layout put each row and column, for drawing the grid behind the cells and the pinned edge. */
 private class GridOffsets {
     var rowTops by mutableStateOf(IntArray(0))
     var columnLefts by mutableStateOf(IntArray(0))
     var pinned by mutableStateOf(false)
+    var pinWidth by mutableStateOf(0)
+    var contentWidth by mutableStateOf(0)
+    var viewport by mutableStateOf(0)
 }
 
-/** A pinned cell's own ground, the row stripe and line under it, and the edge the rest scrolls under. */
-private fun DrawScope.drawPinnedCell(grid: GridOffsets, rowIndex: Int, lastRow: Int, colors: List<Color>, dividerColor: Color, line: Float, scrolled: Boolean) {
-    if (!grid.pinned) return
-    colors.forEach { drawRect(it) }
-    if (rowIndex >= 2 && rowIndex % 2 == 0) drawRect(dividerColor.fainter(0.3f))
-    if (rowIndex < lastRow) {
-        drawRect(if (rowIndex == 0) dividerColor else dividerColor.fainter(), Offset(0f, size.height - line), Size(size.width, line))
-    }
-    drawRect(dividerColor, Offset(size.width - line, 0f), Size(line, size.height))
-    // Once the rest has scrolled under it, a soft shade past its edge shows what goes under.
-    if (scrolled) {
-        val shade = 6.dp.toPx()
-        drawRect(
-            Brush.horizontalGradient(listOf(Color.Black.copy(alpha = 0.16f), Color.Transparent), startX = size.width, endX = size.width + shade),
-            Offset(size.width, 0f), Size(shade, size.height),
-        )
+/** Draws a cell only right of the pinned column's edge (left to right only, which is where a column is pinned). */
+private fun Modifier.underPinnedEdge(grid: GridOffsets, sideways: ScrollState, column: Int): Modifier = drawWithContent {
+    val lefts = grid.columnLefts
+    if (!grid.pinned || column !in lefts.indices) return@drawWithContent drawContent()
+    val cut = sideways.value + grid.pinWidth - lefts[column].toFloat()
+    when {
+        cut <= 0f -> drawContent()
+        cut >= size.width -> Unit
+        else -> clipRect(left = cut) { this@drawWithContent.drawContent() }
     }
 }
 
@@ -317,7 +491,7 @@ private fun SortArrow(descending: Boolean, tint: Color) {
         if (descending) Lucide.ArrowDown else Lucide.ArrowUp,
         contentDescription = null,
         tint = tint,
-        modifier = Modifier.padding(start = 4.dp).size(12.dp),
+        modifier = Modifier.padding(start = 4.dp).size(14.dp),
     )
 }
 
@@ -325,7 +499,7 @@ private fun SortArrow(descending: Boolean, tint: Color) {
  * A faint tint behind every second body row, so a long row can be followed across, then the lines between
  * rows (the one under the header a little stronger) and between columns.
  */
-private fun DrawScope.drawGrid(grid: GridOffsets, dividerColor: Color, line: Float) {
+private fun DrawScope.drawGrid(grid: GridOffsets, dividerColor: Color, line: Float, pinnedEdge: Int? = null) {
     val rowTops = grid.rowTops
     val columnLefts = grid.columnLefts
     val bottomOf = { row: Int -> if (row + 1 < rowTops.size) rowTops[row + 1].toFloat() else size.height }
@@ -338,6 +512,8 @@ private fun DrawScope.drawGrid(grid: GridOffsets, dividerColor: Color, line: Flo
     }
     for (column in 1 until columnLefts.size) {
         val start = columnLefts[column] - line
+        // A line scrolled under the pinned column would show through it.
+        if (pinnedEdge != null && start < pinnedEdge - line) continue
         val x = if (layoutDirection == LayoutDirection.Rtl) size.width - start - line else start
         drawRect(dividerColor.fainter(), Offset(x, 0f), Size(line, size.height))
     }

@@ -54,13 +54,16 @@ data class VoiceOptions(
     val captionsInNotification: Boolean = false,
     /** Talk reads only its own request's final reply, once (TalkOwnReply). */
     val talkOwnReply: Boolean = false,
+    /** Speech in and out, round 4: phantoms, priming, the silent headset microphone, digests, adaptive volume (Voice4Voice.kt). */
+    val voice4: dev.hermeskotlin.core.settings.Voice4Settings = dev.hermeskotlin.core.settings.Voice4Settings(),
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
 fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions = VoiceOptions(
     cues = settings.voiceCues,
     shortReplies = settings.voiceShortReplies,
-    deviceSpeech = settings.voiceDeviceSpeech,
+    // The speech server (voice4) falls back to the phone's own voice whenever it can't voice a reply.
+    deviceSpeech = settings.voiceDeviceSpeech || settings.speechOutputSource == dev.hermeskotlin.core.settings.SpeechOutputSource.SpeechServer,
     // A call that rings has no button to press, and keeps the voice the profile picked.
     inputMode = if (phone) settings.voiceInputMode else VoiceInputMode.Automatic,
     liveCalls = !phone || settings.voiceLiveCalls,
@@ -72,6 +75,7 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     pauseForPhoneCalls = settings.liveCalls3.pauseForPhoneCalls,
     captionsInNotification = settings.liveCalls3.captionsInNotification,
     talkOwnReply = phone && settings.talkOwnReplyOnly,
+    voice4 = settings.voice4,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */

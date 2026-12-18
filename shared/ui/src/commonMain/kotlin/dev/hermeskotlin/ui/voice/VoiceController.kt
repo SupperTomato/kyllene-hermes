@@ -139,6 +139,8 @@ data class VoiceChatState(
     val mood: dev.hermeskotlin.core.voice.VoiceMood? = null,
     /** Live calls, round 3: timed captions, standby, tasks, a phone call's pause, the last call's summary (LiveCalls3.kt). */
     val calls3: LiveCalls3View = LiveCalls3View(),
+    /** voice4: "heard only noise", or that the phone's microphone took over from the earphones'; shown on the voice screen. */
+    val voice4Note: String? = null,
 )
 
 data class DictationState(
@@ -232,9 +234,12 @@ class VoiceController(
     private var outOfSight = false
     /** Talk lets the chained chat's audio go while it waits at Ready, and takes it again on the press. */
     private var talkRoute: Pair<() -> Unit, () -> Unit>? = null
+    /** Round 4's speech extras, each behind its own switch in Settings › Voice (Voice4Voice.kt). */
+    private val voice4 = Voice4Hooks(player, deviceLock)
     /** What each spoken line does on its way out: levelled, kept for Repeat, measured for the agent (VoiceOutputLine). */
     private val output = VoiceOutputLine(
         prefs = { listening.prefs },
+        adaptiveGain = { voice4.replyGain(listening.prefs) },
         volume = { player as? dev.hermeskotlin.core.voice.PlaybackVolume },
         onKept = { _chat.update { if (it.phase != VoicePhase.Off && !it.live) it.copy(canRepeat = true) else it } },
     )
@@ -925,7 +930,7 @@ class VoiceController(
     /** Narrates the turn sent at message [sentAt] in [within], the turn's own scope, so it ends with the turn. */
     private fun startNarration(within: CoroutineScope, session: ChatSession, sentAt: Int, gateway: GatewayUrl, profile: String?) {
         narration?.cancel()
-        narration = within.launch { narrateTurn(session.state, sentAt, say = { line -> sayLine(line, gateway, profile) }) }
+        narration = within.launch { narrateTurn(session.state, sentAt, say = { line -> sayLine(line, gateway, profile) }, progressWords = voice4.progressWords(session.state, sentAt, profile, options)) }
     }
 
     /** Stops the narration, waiting for a line being said to stop, so the reply's voice never plays over it. */
@@ -1079,7 +1084,7 @@ class VoiceController(
         val ownReply = TalkOwnReply.receiptFor(_chat.value, options, cutIn)
         val cut = coroutineScope {
             // The speech socket opens while the prompt goes out, so the first words don't wait for it.
-            val opening = async { if (ownReply == null) openSpeech(gateway, profile) else null }
+            val opening = async { if (ownReply == null && !voice4.digests(options)) openSpeech(gateway, profile) else null }
             val sent = try {
                 // How the last spoken line played goes with this turn (VoiceOutputLine).
                 session.voiceTurnNote = output.noteForNextTurn(audio, gateway, profile, session.state.value.storedSessionId)
@@ -1106,7 +1111,9 @@ class VoiceController(
                 return@coroutineScope null
             }
             // The wait for the reply is said, not silent (Settings › Voice › Spoken progress).
-            if (options.narration) startNarration(CoroutineScope(turnContext), session, sentAt, gateway, profile)
+            if (options.narration || options.voice4.spokenProgressFromModel) startNarration(CoroutineScope(turnContext), session, sentAt, gateway, profile)
+            // Locked, the reply's output plays silence from its first words to its first sound (voice4, off by default).
+            voice4.primeWhenReplyLands(CoroutineScope(turnContext), session.state, sentAt, options)
             overVoice(session, gateway, profile, activity) { voiceAsWritten(session, sentAt, opening) }
         } ?: return Turn.Failed
         val voiced = when (cut) {
@@ -1371,7 +1378,7 @@ class VoiceController(
                 stopped = true
                 pointedAt += typed.id
                 val said = if (typed is InputRequest.Approval) {
-                    getString(Res.string.voice_said_unlock_for_approval)
+                    listOfNotNull(voice4.approvalAlert(chat, typed, from, profile, options), getString(Res.string.voice_said_unlock_for_approval)).joinToString(" ")
                 } else {
                     getString(Res.string.voice_said_type_in_chat)
                 }
@@ -1383,7 +1390,9 @@ class VoiceController(
             if (TalkOwnReply.settled(chat, ownReply) && chat.inputRequests.none(VoiceAnswers::canAsk)) break
         }
         val messages = session.state.value.messages
-        val text = when {
+        // A long reply spoken as its digest, where Settings › Voice has it on (Voice4Voice.kt); null reads it as before.
+        val digest = if (ownReply == null && !streamed) voice4.digest(session.state.value, from, profile, options) else null
+        val text = digest ?: when {
             // Talk's own final only, once (TalkOwnReply).
             ownReply != null -> TalkOwnReply.text(session, ownReply, options.shortReplies) { why -> _chat.update { it.copy(error = why) } }
             // All of it was voiced as it was written.
@@ -1422,6 +1431,7 @@ class VoiceController(
 
     /** What's said next, as [Heard] tells. An error on show stays through silence, and goes once words come. */
     private suspend fun hear(gateway: GatewayUrl, profile: String?, activity: VoiceActivity): Heard {
+        voice4.stopPriming()
         while (true) {
             // Muted: the microphone stays shut until it's unmuted, between turns and for a question asked aloud alike.
             _chat.update { it.copy(phase = VoicePhase.Listening, level = 0f, hearing = false, talking = false) }
@@ -1460,6 +1470,7 @@ class VoiceController(
         val heard = HeardAudio(LIVE_PRE_ROLL_BYTES)
         var live: Deferred<String?>? = null
         val open = OpenFlag()
+        val noiseMark = voice4.noiseMark(audio)
         val recording = try {
             unlessMuted({ null }) {
                 if (_chat.value.pressToTalk != held) return@unlessMuted null
@@ -1468,6 +1479,7 @@ class VoiceController(
                     onLevel = { level ->
                         if (held && talkGate.takeSend()) recorder.finish()
                         _chat.update { it.copy(level = level) }
+                        voice4.observeLevel(options, level, speech = _chat.value.hearing, appSound = playing.value)
                     },
                     onSpeech = {
                         _chat.update { it.copy(hearing = true) }
@@ -1506,6 +1518,8 @@ class VoiceController(
             return@coroutineScope null
         }
         lastListenQuiet = !recording.heardSpeech
+        // The earphones' microphone sent only silence, and the phone's own took this listen (voice4).
+        val micNote = voice4.phoneMicNote(recorder)?.also { note -> _chat.update { it.copy(error = note, voice4Note = note) } }
         if (held) _chat.update { it.copy(talking = false) }
         if (!recording.heardSpeech) {
             live?.cancel()
@@ -1525,6 +1539,9 @@ class VoiceController(
         if (_chat.value.muted) return@coroutineScope null
         // From here, an error on show is this turn's own.
         _chat.update { it.copy(error = null) }
+        // Whisper heard only noise (its phantom was dropped), or the phone's microphone took over: said on screen.
+        val note = voice4.heardOnlyNoise(audio, noiseMark, transcript) ?: micNote
+        _chat.update { it.copy(voice4Note = note, error = note ?: it.error) }
         if (transcript.isBlank()) Heard.Silence else Heard.Words(transcript)
     }
 

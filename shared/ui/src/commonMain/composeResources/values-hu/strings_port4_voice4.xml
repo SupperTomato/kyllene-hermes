@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_voice4_heard_only_noise">Csak zaj hallatszott, ezért semmi sem lett elküldve. Mondd el újra.</string>
+    <string name="port4_voice4_phone_mic">A fülhallgató mikrofonja csak csendet küldött, ezért a Luna átváltott a telefon mikrofonjára.</string>
+    <string name="port4_voice4_phantoms">A Whisper fantommondatainak elvetése</string>
+    <string name="port4_voice4_phantoms_detail">Ha a telefon vagy a Wyoming-szervered Whispere zajra csak valamelyik ismert mondatát („Köszönöm, hogy megnézted”, egy feliratkészítői sor) vagy ugyanazt a szót írja le újra és újra, az nem lesz elküldve, és a hangos csevegés jelzi, hogy csak zajt hallott. Az ilyen szavakat csupán tartalmazó mondat mindig elmegy.</string>
+    <string name="port4_voice4_prime">Gyorsabb válaszkezdés zárolt telefonon</string>
+    <string name="port4_voice4_prime_detail">Zárolt telefonon a hangos csevegés a válasz első szavaitól a megszólalásáig csendet játszik le a válasz hangcsatornáján, így a Samsung telefonok a gyors processzormagokon készítik a hangot. Válaszonként kicsit több akkut használ. Ki van kapcsolva, amíg ki nem próbálták a telefonodon.</string>
+    <string name="port4_voice4_silent_mic">Váltás néma fülhallgató-mikrofonról</string>
+    <string name="port4_voice4_silent_mic_detail">Ha a Bluetooth-fülhallgató mikrofonja megnyílik, de 5 másodpercig csak digitális csendet küld, a Luna a telefon saját mikrofonjával figyel tovább, és ezt kiírja. Halk beszéd sosem váltja ki.</string>
+    <string name="port4_voice4_digest">Kimondott válasz-összefoglalók</string>
+    <string name="port4_voice4_digest_detail">A hangos csevegésben a hosszú válasz rövid összefoglalóként hangzik el az eredménnyel, a számokkal és a következő lépéssel, amelyet az átjáród segédmodellje ír: hosszú válaszonként egy további modellhívás. A csevegésben az írott válasz változatlan marad. A válaszok ekkor nem hangzanak el írás közben.</string>
+    <string name="port4_voice4_progress_model">Haladás Hermes saját szavaival</string>
+    <string name="port4_voice4_progress_model_detail">Hosszú hangos köröknél a haladásjelző mondatok elmondják, mit csinál és mit talált Hermes, egy jóváhagyásra váró szünet pedig megnevezi a döntést. Minden mondat egy hívás az átjáród segédmodelljéhez, körönként legfeljebb 4; válasz nélkül a szokásos mondat hangzik el.</string>
+    <string name="port4_voice4_adaptive">Alkalmazkodó válaszhangerő</string>
+    <string name="port4_voice4_adaptive_detail">A kimondott válaszok késő este (22:30 és 6:30 között) halkabban, zajos szobában hangosabban szólnak. A zajt csak abból méri, amit a hangos csevegés a körök között amúgy is hallgat; semmi mást nem rögzít. Az MP3-ként érkező válaszok hangereje nem változik.</string>
+    <string name="port4_voice4_source_server">Szerver</string>
+    <string name="port4_voice4_engine_server">a beszédszerver</string>
+    <string name="port4_voice4_output_server_detail">A válaszokat egy beszédszerver mondja ki, amely ismeri az OpenAI /v1/audio/speech felületét (Kokoro-FastAPI, Speaches, LocalAI vagy egy proxy az átjáródon). A felolvasás, a hangos csevegés és az óra is ezt használja. Ha nem érhető el, a telefon saját hangja olvassa fel a választ, és a szervert egy perc múlva újra megpróbálja.</string>
+    <string name="port4_voice4_server_address">A beszédszerver címe</string>
+    <string name="port4_voice4_server_address_detail">Az alapcíme; a /v1/audio/speech hozzáadódik. A Luna többi hitelesítő adatával együtt titkosítva tárolja ez az eszköz, sosem a beállításokban vagy a mentésekben. Üresen hagyva a cím és a kulcs is törlődik.</string>
+    <string name="port4_voice4_server_key">API-kulcs</string>
+    <string name="port4_voice4_server_key_detail">Bearer tokenként megy el. Hagyd üresen, ha a szervernek nincs rá szüksége. Titkosítva tárolja ez az eszköz.</string>
+    <string name="port4_voice4_server_key_saved">Van mentett kulcs</string>
+    <string name="port4_voice4_server_model">Modell</string>
+    <string name="port4_voice4_server_model_detail">A szerver által várt modellnév (tts-1, kokoro, …). Üresen a tts-1-et kéri.</string>
+    <string name="port4_voice4_server_voice">Hang</string>
+    <string name="port4_voice4_server_voice_detail">A hang neve (alloy, af_heart, …). Üresen az alloy hangot kéri.</string>
+</resources>

@@ -130,7 +130,12 @@ class AudioApi(
 
     /** Voices [text]: by the engine picked in Settings where it can, the gateway otherwise. */
     suspend fun speak(url: GatewayUrl, text: String, profile: String?): ApiResult<SpokenAudio> =
-        engines?.speak(url, text)?.let { ApiResult.Success(it) } ?: speakOnGateway(url, text, profile)
+        engines?.speak(url, text)?.let { ApiResult.Success(it) }
+            // The speech server picked but out of reach: the phone's own voice reads it, not the gateway (voice4).
+            ?: if (engines?.speechServerPicked() == true) ApiResult.Failed(503, SPEECH_SERVER_DOWN) else speakOnGateway(url, text, profile)
+
+    /** How many transcripts were dropped as Whisper's phantoms so far (WhisperPhantoms.kt); 0 without the engines. */
+    fun droppedNoise(): Int = engines?.droppedNoise ?: 0
 
     @OptIn(ExperimentalEncodingApi::class)
     private suspend fun speakOnGateway(url: GatewayUrl, text: String, profile: String?): ApiResult<SpokenAudio> = apiCall {
@@ -286,6 +291,7 @@ class AudioApi(
         const val LIVE_SESSION_MS = 45_000L
         const val LEASE = "android:conversation"
         const val STT_LEASE = "android:voice-input"
+        const val SPEECH_SERVER_DOWN = "The speech server couldn’t voice this."
     }
 }
 

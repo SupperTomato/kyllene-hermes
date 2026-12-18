@@ -222,7 +222,9 @@ val coreModule = module {
     single { SidebarModeStore(get()) }
     single { JourneyApi(get()) }
     // Speech engines picked in Settings › Voice (SpeechEngines.kt): the gateway's own unless another is picked.
-    single { speechEngines(get(), getOrNull()) }
+    // voice4: an OpenAI-compatible speech server, its address and key in the encrypted store (SpeechServer.kt).
+    single { dev.hermeskotlin.core.voice.engines.SpeechServerCredentials(get()) }
+    single { val koin = getKoin(); speechEngines(get(), getOrNull(), dev.hermeskotlin.core.voice.engines.SpeechServerSpeech { koin.getOrNull(named(OUTSIDE_CLIENT)) }, getOrNull()) }
     single { AudioApi(get(), get()) }
     // A live call's parallel tasks, each a chat of its own (LiveTaskChats.kt).
     single<dev.hermeskotlin.core.voice.LiveTaskChats> { dev.hermeskotlin.core.voice.GatewayLiveTaskChats(get(), get(), get(), get()) }

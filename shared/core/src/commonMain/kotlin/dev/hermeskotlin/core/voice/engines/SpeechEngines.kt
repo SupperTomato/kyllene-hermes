@@ -16,6 +16,8 @@ import dev.hermeskotlin.core.voice.SpokenAudio
 import dev.hermeskotlin.core.voice.speakableText
 import dev.hermeskotlin.core.voice.speechChunks
 import dev.hermeskotlin.core.voice.wav
+import dev.hermeskotlin.core.voice.PhantomFilteredTranscription
+import dev.hermeskotlin.core.voice.withoutWhisperPhantom
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,7 +34,7 @@ import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
 /** Which engine wrote the last recording down or voiced the last words. */
-enum class SpeechEngineUsed { Hermes, Wyoming, OnDevice }
+enum class SpeechEngineUsed { Hermes, Wyoming, OnDevice, SpeechServer }
 
 /**
  * Speech engines other than the gateway's, picked in Settings › Voice: a self-hosted Wyoming Whisper server or a model on
@@ -47,8 +49,21 @@ class SpeechEngines(
     /** This phone's models; null where there are none (the desktop, the F-Droid build). */
     private val onDevice: () -> OnDeviceSpeech? = { null },
     private val clock: TimeSource = TimeSource.Monotonic,
+    /** An OpenAI-compatible speech server (SpeechServer.kt) and where it is; null where the app has none. */
+    private val server: SpeechServerSpeech? = null,
+    private val serverCredentials: SpeechServerCredentials? = null,
 ) {
     @Volatile private var sttDown: TimeMark? = null
+
+    @Volatile private var serverDown: TimeMark? = null
+
+    /** How many transcripts were dropped as Whisper's phantoms (WhisperPhantoms.kt): a voice chat's "heard only noise". */
+    @Volatile var droppedNoise: Int = 0
+        private set
+
+    private fun noteDropped() {
+        droppedNoise++
+    }
 
     @Volatile private var ttsDown: TimeMark? = null
 
@@ -91,12 +106,49 @@ class SpeechEngines(
             prefs.speechInputSource == SpeechInputSource.OnDevice -> SpeechEngineUsed.OnDevice
             else -> SpeechEngineUsed.Wyoming
         }
-        return text
+        // Whisper's phantom phrases never become a turn: blank, as if nothing was said (WhisperPhantoms.kt).
+        return text?.let { withoutWhisperPhantom(it, prefs.voice4.dropWhisperPhantoms, ::noteDropped) }
+    }
+
+    /** Settings picked the speech server: what it can't voice goes to the phone's own voice, never to the gateway. */
+    fun speechServerPicked(): Boolean = prefs().speechOutputSource == SpeechOutputSource.SpeechServer
+
+    /** The speech server's address and key, unless it isn't picked, has none, or failed within the last minute. */
+    private suspend fun serverAccess(prefs: AppSettings): SpeechServerAccess? =
+        if (prefs.speechOutputSource != SpeechOutputSource.SpeechServer || server == null || resting(serverDown)) null
+        else serverCredentials?.load()?.takeIf { it.endpoint != null }
+
+    /** [text] voiced by the speech server, whole; null when it isn't picked or it failed. */
+    private suspend fun speakOnServer(prefs: AppSettings, text: String): SpokenAudio? {
+        val access = serverAccess(prefs) ?: return null
+        val engine = server ?: return null
+        return attempt(::markServerDown) {
+            var rate = 0
+            var channels = 1
+            val pcm = ByteArrayBuilder()
+            var other: SpokenAudio? = null
+            engine.synthesize(
+                access, text, prefs.voice4.speechServerModel, prefs.voice4.speechServerVoice,
+                onStart = { r, c -> rate = r; channels = c },
+                onAudio = pcm::add,
+                onOther = { bytes, type -> other = SpokenAudio(bytes, type) },
+            )
+            other ?: if (pcm.size == 0 || rate <= 0) null else SpokenAudio(wav(pcm.bytes(), rate, channels), "audio/wav")
+        }.also { if (it == null) markServerDown() }
+    }
+
+    private fun markServerDown() {
+        serverDown = clock.markNow()
     }
 
     /** [text] voiced by the Wyoming server as WAV, or null for the gateway to voice it. */
     suspend fun speak(gateway: GatewayUrl?, text: String): SpokenAudio? {
         val prefs = prefs()
+        if (prefs.speechOutputSource == SpeechOutputSource.SpeechServer) {
+            val audio = speakOnServer(prefs, text)
+            lastOutput = if (audio == null) SpeechEngineUsed.Hermes else SpeechEngineUsed.SpeechServer
+            return audio
+        }
         val address = wyomingTts(prefs, gateway)
         val audio = if (address == null) {
             null
@@ -135,14 +187,25 @@ class SpeechEngines(
                 val live = attempt(::markSttDown) {
                     wyoming.live(address, sampleRate, whisperLanguage(prefs), onPartial, onEnd, onFailed = ::markSttDown)
                 }
-                if (live == null) Route.Gateway else Route.Engine(live).also { lastInput = SpeechEngineUsed.Wyoming }
+                if (live == null) {
+                    Route.Gateway
+                } else {
+                    // Its final words pass the phantom filter, as a whole recording's do.
+                    Route.Engine(PhantomFilteredTranscription(live, { this.prefs().voice4.dropWhisperPhantoms }, ::noteDropped)).also { lastInput = SpeechEngineUsed.Wyoming }
+                }
             }
         }
     }
 
-    /** A reply's speech voiced by the Wyoming server while it's written, or null for the gateway's. */
-    internal fun openSpeech(gateway: GatewayUrl): SpeechStream? {
+    /** A reply's speech voiced by the Wyoming server or the speech server while it's written, or null for the gateway's. */
+    internal suspend fun openSpeech(gateway: GatewayUrl): SpeechStream? {
         val prefs = prefs()
+        if (prefs.speechOutputSource == SpeechOutputSource.SpeechServer) {
+            val access = serverAccess(prefs) ?: return null
+            val engine = server ?: return null
+            lastOutput = SpeechEngineUsed.SpeechServer
+            return SpeechServerSpeechStream(engine, access, prefs.voice4.speechServerModel, prefs.voice4.speechServerVoice, onFailed = ::markServerDown)
+        }
         val address = wyomingTts(prefs, gateway) ?: return null
         lastOutput = SpeechEngineUsed.Wyoming
         return WyomingSpeechStream(wyoming, address, prefs.wyomingTtsVoice, onFailed = ::markTtsDown)
@@ -171,6 +234,7 @@ class SpeechEngines(
     fun retryNow() {
         sttDown = null
         ttsDown = null
+        serverDown = null
     }
 
     private suspend fun <T> attempt(onFailure: () -> Unit, block: suspend () -> T?): T? = try {
@@ -226,7 +290,9 @@ class SpeechEngineLiveTranscriptions(private val gateway: LiveTranscriptions, pr
 
 /** [SpeechStreams] by the engine Settings picked, the gateway's where that's Hermes or the server failed a moment ago. */
 class SpeechEngineSpeechStreams(private val gateway: SpeechStreams, private val engines: SpeechEngines) : SpeechStreams {
-    override suspend fun open(url: GatewayUrl, profile: String?): SpeechStream? = engines.openSpeech(url) ?: gateway.open(url, profile)
+    override suspend fun open(url: GatewayUrl, profile: String?): SpeechStream? =
+        // The speech server picked but out of reach: no stream, and the phone's own voice reads the reply.
+        engines.openSpeech(url) ?: if (engines.speechServerPicked()) null else gateway.open(url, profile)
 }
 
 /**
@@ -337,5 +403,5 @@ internal class ByteArrayBuilder {
 }
 
 /** The app's [SpeechEngines], reading what Settings picked from [settings]; [onDevice] where the phone has models. */
-fun speechEngines(settings: dev.hermeskotlin.core.settings.SettingsStore, onDevice: OnDeviceSpeech?): SpeechEngines =
-    SpeechEngines(prefs = { settings.settings.value ?: AppSettings() }, onDevice = { onDevice })
+fun speechEngines(settings: dev.hermeskotlin.core.settings.SettingsStore, onDevice: OnDeviceSpeech?, server: SpeechServerSpeech? = null, serverCredentials: SpeechServerCredentials? = null): SpeechEngines =
+    SpeechEngines(prefs = { settings.settings.value ?: AppSettings() }, onDevice = { onDevice }, server = server, serverCredentials = serverCredentials)

@@ -27,6 +27,8 @@
     <string name="replies4_table_sort_by">按“%1$s”排序</string>
     <string name="replies4_table_ascending">升序</string>
     <string name="replies4_table_descending">降序</string>
+    <string name="replies4_table_sorted_by">按“%1$s”排序</string>
+    <string name="replies4_table_clear_sort">恢复回复原顺序</string>
     <string name="replies4_settings_tables">可排序的表格</string>
     <string name="replies4_settings_tables_detail">轻点回复表格的列标题即可排序；再点一次反向，第三次恢复原顺序。只改变显示，不改动回复。</string>
     <string name="replies4_settings_pin">固定第一列</string>

@@ -27,6 +27,8 @@
     <string name="replies4_table_sort_by">Trier par %1$s</string>
     <string name="replies4_table_ascending">Tri croissant</string>
     <string name="replies4_table_descending">Tri décroissant</string>
+    <string name="replies4_table_sorted_by">Trié par %1$s</string>
+    <string name="replies4_table_clear_sort">Afficher l’ordre de la réponse</string>
     <string name="replies4_settings_tables">Tableaux triables</string>
     <string name="replies4_settings_tables_detail">Touchez l’en-tête d’une colonne d’un tableau pour le trier ; encore pour inverser, une troisième fois pour l’ordre de la réponse. Seul l’affichage change, jamais la réponse.</string>
     <string name="replies4_settings_pin">Épingler la première colonne</string>

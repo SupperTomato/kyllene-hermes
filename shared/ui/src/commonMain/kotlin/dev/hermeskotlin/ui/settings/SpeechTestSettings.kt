@@ -113,6 +113,7 @@ private fun engineName(engine: SpeechEngineUsed): String = stringResource(
         SpeechEngineUsed.Hermes -> Res.string.speng_engine_hermes
         SpeechEngineUsed.Wyoming -> Res.string.speng_engine_wyoming
         SpeechEngineUsed.OnDevice -> Res.string.speng_engine_device
+        SpeechEngineUsed.SpeechServer -> Res.string.port4_voice4_engine_server
     },
 )
 
