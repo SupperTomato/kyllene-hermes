@@ -19,7 +19,7 @@ Do not post vulnerability details in public. Luna's repository has issues turned
 
 To help reproduce and assess the issue quickly, please include:
 
-- **Affected component**: Android app (`full` or `foss`), Wear OS companion, desktop app, Pebble watchapp, or shared core.
+- **Affected component**: Android app (`full` or `foss`), Wear OS companion, desktop app, or shared core.
 - **Luna version and commit**: the version under **Settings -> About -> App version**, and the commit you built.
 - **Environment**: device or OS version, Hermes Agent version, and connection setup (for example, local Wi-Fi, Tailscale, HTTPS, or Cloudflare Access), if relevant.
 - **Description and impact**: what the vulnerability is and what an attacker could do with it.
