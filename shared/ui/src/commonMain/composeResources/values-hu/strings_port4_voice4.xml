@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="port4_voice4_heard_only_noise">Csak zaj hallatszott, ezért semmi sem lett elküldve. Mondd el újra.</string>
-    <string name="port4_voice4_phone_mic">A fülhallgató mikrofonja csak csendet küldött, ezért a Luna átváltott a telefon mikrofonjára.</string>
+    <string name="port4_voice4_heard_only_noise">Csak zaj hallatszott. Próbáld újra.</string>
+    <string name="port4_voice4_phone_mic">A telefon mikrofonjára váltott.</string>
     <string name="port4_voice4_phantoms">A Whisper fantommondatainak elvetése</string>
     <string name="port4_voice4_phantoms_detail">Ha a telefon vagy a Wyoming-szervered Whispere zajra csak valamelyik ismert mondatát („Köszönöm, hogy megnézted”, egy feliratkészítői sor) vagy ugyanazt a szót írja le újra és újra, az nem lesz elküldve, és a hangos csevegés jelzi, hogy csak zajt hallott. Az ilyen szavakat csupán tartalmazó mondat mindig elmegy.</string>
     <string name="port4_voice4_prime">Gyorsabb válaszkezdés zárolt telefonon</string>

@@ -9,8 +9,8 @@ import kotlin.test.assertTrue
  * the phone's microphone, in Night and Dawn at phone width and on the 340×350 cover screen. All invented.
  */
 class Voice4VoiceNoteSnapshotTest {
-    private val noise = "Only noise was heard, so nothing was sent. Say it again."
-    private val mic = "Your earphones’ microphone sent only silence, so Luna switched to the phone’s microphone."
+    private val noise = "Only heard noise. Try again."
+    private val mic = VOICE4_PHONE_MIC_FALLBACK
 
     private fun screen(note: String, width: Int, height: Int, name: String, dark: Boolean) = magpieLunaSnapshot(name, widthDp = width, heightDp = height, dark = dark) {
         VoiceScreen(
