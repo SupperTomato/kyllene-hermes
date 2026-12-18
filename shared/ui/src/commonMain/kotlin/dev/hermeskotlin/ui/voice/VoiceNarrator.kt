@@ -27,7 +27,14 @@ internal fun runningTool(chat: ChatState, from: Int): String? =
  * a progress line now and then for a long tool, until the reply is written. Each line goes to [say], which voices it
  * (from cached audio after the first time) and returns once it's said; a line never starts over another.
  */
-internal suspend fun narrateTurn(state: StateFlow<ChatState>, from: Int, say: suspend (String) -> Unit, clock: () -> Long = monotonicClock()) =
+internal suspend fun narrateTurn(
+    state: StateFlow<ChatState>,
+    from: Int,
+    say: suspend (String) -> Unit,
+    clock: () -> Long = monotonicClock(),
+    /** voice4: the model's words for a line, or null for the usual ones (Voice4Hooks.progressWords). */
+    progressWords: (suspend (VoiceNarrationLine) -> String?)? = null,
+) =
     coroutineScope {
         val gate = VoiceAckGate(clock)
         gate.arm()
@@ -36,10 +43,12 @@ internal suspend fun narrateTurn(state: StateFlow<ChatState>, from: Int, say: su
             delay(VOICE_NARRATION_POLL_MS)
             val chat = state.value
             val line = gate.tick(runningTool(chat, from), replyText(chat.messages, from).isNotBlank(), busy) ?: continue
-            val words = runCatching { getString(narrationWords(line)) }.getOrNull() ?: narrationEnglish(line)
+            val canned = runCatching { getString(narrationWords(line)) }.getOrNull() ?: narrationEnglish(line)
             busy = true
             launch {
                 try {
+                    // In Hermes's own words where Settings › Voice has it on; the usual line when the model has none.
+                    val words = progressWords?.let { model -> runCatching { model(line) }.getOrNull() } ?: canned
                     say(words)
                 } catch (e: CancellationException) {
                     throw e

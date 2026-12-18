@@ -8,6 +8,10 @@
     <string name="port4_voice4_prime_detail">Bei gesperrtem Telefon spielt der Sprachchat ab den ersten Wörtern der Antwort Stille auf ihrem Audiokanal, bis sie spricht. So erzeugen Samsung-Telefone die Stimme auf ihren schnellen Prozessorkernen. Braucht bei jeder Antwort etwas mehr Akku. Aus, bis es auf deinem Telefon ausprobiert wurde.</string>
     <string name="port4_voice4_silent_mic">Von einem stummen Kopfhörer-Mikrofon wechseln</string>
     <string name="port4_voice4_silent_mic_detail">Wenn das Mikrofon deiner Bluetooth-Kopfhörer zwar öffnet, aber 5 Sekunden lang nur digitale Stille sendet, hört Luna stattdessen über das Mikrofon des Telefons zu und zeigt das an. Leises Sprechen löst das nie aus.</string>
+    <string name="port4_voice4_digest">Gesprochene Zusammenfassungen</string>
+    <string name="port4_voice4_digest_detail">Eine lange Antwort im Sprachchat wird als kurze Zusammenfassung mit Ergebnis, Zahlen und nächstem Schritt gesprochen, geschrieben vom Hilfsmodell deines Gateways: ein zusätzlicher Modellaufruf je langer Antwort. Die geschriebene Antwort im Chat bleibt, wie sie ist. Antworten werden dann nicht schon beim Schreiben vorgelesen.</string>
+    <string name="port4_voice4_progress_model">Fortschritt in Hermes’ eigenen Worten</string>
+    <string name="port4_voice4_progress_model_detail">Bei langen Sprachrunden sagen die Fortschrittszeilen, was Hermes gerade tut und herausgefunden hat, und eine Pause für eine Freigabe nennt die Entscheidung. Jede Zeile ist ein Aufruf des Hilfsmodells deines Gateways, höchstens 4 pro Runde; ohne Antwort kommt die übliche Zeile.</string>
     <string name="port4_voice4_source_server">Server</string>
     <string name="port4_voice4_engine_server">der Sprachserver</string>
     <string name="port4_voice4_output_server_detail">Antworten spricht ein Sprachserver, der OpenAIs /v1/audio/speech versteht (Kokoro-FastAPI, Speaches, LocalAI oder ein Proxy auf deinem Gateway). Vorlesen, Sprachchats und die Uhr nutzen ihn. Ist er nicht erreichbar, liest die Stimme des Telefons die Antwort vor, und der Server wird eine Minute später wieder versucht.</string>

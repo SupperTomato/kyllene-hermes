@@ -30,6 +30,16 @@ data class Voice4Settings(
     val speechServerModel: String = "",
     /** The speech server's voice (`voice`); blank, [DEFAULT_SPEECH_SERVER_VOICE]. */
     val speechServerVoice: String = "",
+    /**
+     * A long reply in a voice chat is spoken as a short digest the gateway's auxiliary model writes (one `llm.oneshot`
+     * per long answer), instead of its start and a pointer to the chat (SpokenDigest.kt). Opt-in.
+     */
+    val spokenDigest: Boolean = false,
+    /**
+     * While a long voice turn runs, its progress lines are written by the auxiliary model from what the agent is doing
+     * (one `llm.oneshot` per line, a few per turn at most), and a pause for an approval names the decision. Opt-in.
+     */
+    val spokenProgressFromModel: Boolean = false,
 )
 
 /** The model asked for when none is typed: OpenAI's own name, which Kokoro-FastAPI, Speaches and LocalAI also take. */

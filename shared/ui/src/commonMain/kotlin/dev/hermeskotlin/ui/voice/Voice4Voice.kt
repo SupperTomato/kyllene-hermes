@@ -8,10 +8,14 @@ import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.voice.AudioApi
 import dev.hermeskotlin.core.voice.DeviceLock
 import dev.hermeskotlin.core.voice.MicFallbackReport
+import dev.hermeskotlin.core.voice.NarrationInput
+import dev.hermeskotlin.core.voice.NarrationKind
 import dev.hermeskotlin.core.voice.OutputPriming
 import dev.hermeskotlin.core.voice.SpeechPlayer
+import dev.hermeskotlin.core.voice.SpokenNarrator
 import dev.hermeskotlin.core.voice.VoiceNarrationLine
 import dev.hermeskotlin.core.voice.VoiceRecorder
+import dev.hermeskotlin.core.voice.digestWorthy
 import dev.hermeskotlin.ui.resources.Res
 import dev.hermeskotlin.ui.resources.port4_voice4_heard_only_noise
 import dev.hermeskotlin.ui.resources.port4_voice4_phone_mic
@@ -33,6 +37,7 @@ import org.koin.mp.KoinPlatform
 internal class Voice4Hooks(
     private val player: SpeechPlayer,
     private val deviceLock: DeviceLock,
+    private val narrator: () -> SpokenNarrator? = ::appNarrator,
 ) {
     private var primeWatch: Job? = null
 
@@ -78,7 +83,52 @@ internal class Voice4Hooks(
         (player as? OutputPriming)?.stopPriming()
     }
 
+    // --- Spoken digests and progress (item 5) ---
+
+    /** A digest replaces reading the reply as it's written: the reply's voice then waits for the whole of it. */
+    fun digests(options: VoiceOptions): Boolean = options.voice4.spokenDigest
+
+    /** The spoken digest of the turn's reply (sent at [from]), or null to read it as before. */
+    suspend fun digest(chat: ChatState, from: Int, profile: String?, options: VoiceOptions): String? {
+        if (!options.voice4.spokenDigest) return null
+        val reply = (chat.messages.drop(from).lastOrNull { it is ChatMessage.Assistant } as? ChatMessage.Assistant)?.text ?: return null
+        if (!runCatching { digestWorthy(reply) }.getOrDefault(false)) return null
+        return narrator()?.narrate(NarrationInput(NarrationKind.Final, request = requestOf(chat, from), text = reply), profile)
+    }
+
+    /**
+     * The model-written words for a progress line of the turn sent at [from], or null for the usual line; null as a
+     * whole while it's off. A few calls a turn at most, each told what was said already.
+     */
+    fun progressWords(state: StateFlow<ChatState>, from: Int, profile: String?, options: VoiceOptions): (suspend (VoiceNarrationLine) -> String?)? {
+        if (!options.voice4.spokenProgressFromModel) return null
+        val said = ArrayList<String>()
+        var calls = 0
+        return words@{ line ->
+            if (line !is VoiceNarrationLine.Progress || calls >= SpokenNarrator.MAX_PROGRESS_CALLS) return@words null
+            calls++
+            val chat = state.value
+            val turn = chat.messages.drop(from).filterIsInstance<ChatMessage.Assistant>()
+            val thinking = turn.lastOrNull()?.let { (it.reasoning.takeLast(2_500) + " " + it.commentary.takeLast(3).joinToString(" ")).trim() }
+            val tools = turn.flatMap { it.tools }.map { tool -> listOfNotNull(tool.name, tool.detail ?: tool.summary).joinToString(": ") }
+            narrator()?.narrate(NarrationInput(NarrationKind.Progress, requestOf(chat, from), thinking, tools, said.toList()), profile)?.also { said += it }
+        }
+    }
+
+    /** A short alert naming the approval the agent waits on, or null for the usual line alone. */
+    suspend fun approvalAlert(chat: ChatState, request: InputRequest.Approval, from: Int, profile: String?, options: VoiceOptions): String? {
+        if (!options.voice4.spokenProgressFromModel) return null
+        val text = listOf(request.description, request.command).filter { it.isNotBlank() }.joinToString(": ")
+        return narrator()?.narrate(NarrationInput(NarrationKind.Prompt, requestOf(chat, from), text), profile)
+    }
+
+    private fun requestOf(chat: ChatState, from: Int): String? =
+        (chat.messages.take(from).lastOrNull { it is ChatMessage.User } as? ChatMessage.User)?.text
 }
+
+/** The app's narrator, over its gateway connection; null in previews and tests without the app. */
+private fun appNarrator(): SpokenNarrator? =
+    runCatching { KoinPlatform.getKoinOrNull()?.getOrNull<GatewayConnection>() }.getOrNull()?.let { SpokenNarrator.over(it) }
 
 /** The hint a voice chat shows when Whisper heard only noise. English where the catalogue can't be read. */
 internal suspend fun heardOnlyNoiseLine(): String = runCatching { getString(Res.string.port4_voice4_heard_only_noise) }.getOrNull()

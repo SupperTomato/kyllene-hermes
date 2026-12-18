@@ -21,10 +21,14 @@ import dev.hermeskotlin.core.voice.engines.SpeechServerCredentials
 import dev.hermeskotlin.designsystem.components.TextField
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.Res
+import dev.hermeskotlin.ui.resources.port4_voice4_digest
+import dev.hermeskotlin.ui.resources.port4_voice4_digest_detail
 import dev.hermeskotlin.ui.resources.port4_voice4_phantoms
 import dev.hermeskotlin.ui.resources.port4_voice4_phantoms_detail
 import dev.hermeskotlin.ui.resources.port4_voice4_prime
 import dev.hermeskotlin.ui.resources.port4_voice4_prime_detail
+import dev.hermeskotlin.ui.resources.port4_voice4_progress_model
+import dev.hermeskotlin.ui.resources.port4_voice4_progress_model_detail
 import dev.hermeskotlin.ui.resources.port4_voice4_server_address
 import dev.hermeskotlin.ui.resources.port4_voice4_server_address_detail
 import dev.hermeskotlin.ui.resources.port4_voice4_server_key
@@ -89,6 +93,20 @@ internal fun Voice4ChatRowsBody(settings: AppSettings, onUpdate: ((AppSettings) 
             onCheckedChange = { on -> onUpdate { it.withVoice4 { copy(silentHeadsetMicFallback = on) } } },
         )
     }
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port4_voice4_digest),
+        detail = stringResource(Res.string.port4_voice4_digest_detail),
+        checked = v.spokenDigest,
+        onCheckedChange = { on -> onUpdate { it.withVoice4 { copy(spokenDigest = on) } } },
+    )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port4_voice4_progress_model),
+        detail = stringResource(Res.string.port4_voice4_progress_model_detail),
+        checked = v.spokenProgressFromModel,
+        onCheckedChange = { on -> onUpdate { it.withVoice4 { copy(spokenProgressFromModel = on) } } },
+    )
 }
 
 /**

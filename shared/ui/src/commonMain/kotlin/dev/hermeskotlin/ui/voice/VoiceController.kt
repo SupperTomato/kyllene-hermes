@@ -929,7 +929,7 @@ class VoiceController(
     /** Narrates the turn sent at message [sentAt] in [within], the turn's own scope, so it ends with the turn. */
     private fun startNarration(within: CoroutineScope, session: ChatSession, sentAt: Int, gateway: GatewayUrl, profile: String?) {
         narration?.cancel()
-        narration = within.launch { narrateTurn(session.state, sentAt, say = { line -> sayLine(line, gateway, profile) }) }
+        narration = within.launch { narrateTurn(session.state, sentAt, say = { line -> sayLine(line, gateway, profile) }, progressWords = voice4.progressWords(session.state, sentAt, profile, options)) }
     }
 
     /** Stops the narration, waiting for a line being said to stop, so the reply's voice never plays over it. */
@@ -1083,7 +1083,7 @@ class VoiceController(
         val ownReply = TalkOwnReply.receiptFor(_chat.value, options, cutIn)
         val cut = coroutineScope {
             // The speech socket opens while the prompt goes out, so the first words don't wait for it.
-            val opening = async { if (ownReply == null) openSpeech(gateway, profile) else null }
+            val opening = async { if (ownReply == null && !voice4.digests(options)) openSpeech(gateway, profile) else null }
             val sent = try {
                 // How the last spoken line played goes with this turn (VoiceOutputLine).
                 session.voiceTurnNote = output.noteForNextTurn(audio, gateway, profile, session.state.value.storedSessionId)
@@ -1110,7 +1110,7 @@ class VoiceController(
                 return@coroutineScope null
             }
             // The wait for the reply is said, not silent (Settings › Voice › Spoken progress).
-            if (options.narration) startNarration(CoroutineScope(turnContext), session, sentAt, gateway, profile)
+            if (options.narration || options.voice4.spokenProgressFromModel) startNarration(CoroutineScope(turnContext), session, sentAt, gateway, profile)
             // Locked, the reply's output plays silence from its first words to its first sound (voice4, off by default).
             voice4.primeWhenReplyLands(CoroutineScope(turnContext), session.state, sentAt, options)
             overVoice(session, gateway, profile, activity) { voiceAsWritten(session, sentAt, opening) }
@@ -1377,7 +1377,7 @@ class VoiceController(
                 stopped = true
                 pointedAt += typed.id
                 val said = if (typed is InputRequest.Approval) {
-                    getString(Res.string.voice_said_unlock_for_approval)
+                    listOfNotNull(voice4.approvalAlert(chat, typed, from, profile, options), getString(Res.string.voice_said_unlock_for_approval)).joinToString(" ")
                 } else {
                     getString(Res.string.voice_said_type_in_chat)
                 }
@@ -1389,7 +1389,9 @@ class VoiceController(
             if (TalkOwnReply.settled(chat, ownReply) && chat.inputRequests.none(VoiceAnswers::canAsk)) break
         }
         val messages = session.state.value.messages
-        val text = when {
+        // A long reply spoken as its digest, where Settings › Voice has it on (Voice4Voice.kt); null reads it as before.
+        val digest = if (ownReply == null && !streamed) voice4.digest(session.state.value, from, profile, options) else null
+        val text = digest ?: when {
             // Talk's own final only, once (TalkOwnReply).
             ownReply != null -> TalkOwnReply.text(session, ownReply, options.shortReplies) { why -> _chat.update { it.copy(error = why) } }
             // All of it was voiced as it was written.
