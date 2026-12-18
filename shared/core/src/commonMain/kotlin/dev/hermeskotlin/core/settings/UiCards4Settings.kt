@@ -10,4 +10,6 @@ import kotlinx.serialization.Serializable
 data class UiCards4Settings(
     /** A ```ui block (a JSON card the agent writes) drawn as a card instead of code. */
     val uiFences: Boolean = false,
+    /** Draw native OpenUI Lang cards and offer to load documents from the gateway plugin. */
+    val openUiCards: Boolean = false,
 )

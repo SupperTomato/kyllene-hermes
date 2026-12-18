@@ -6,4 +6,13 @@
     <string name="uicards4_skill_enable">Enable the skill on the gateway</string>
     <string name="uicards4_skill_working">Checking the gateway…</string>
     <string name="uicards4_skill_failed">Couldn’t change the reply cards skill.</string>
+    <string name="uicards4_openui_title">OpenUI cards</string>
+    <string name="uicards4_openui_detail">Draw OpenUI Lang in replies. Load cards from the gateway’s hermes-openui plugin with a tap.</string>
+    <string name="uicards4_openui_load">Load OpenUI card</string>
+    <string name="uicards4_openui_missing">The OpenUI plugin or document is unavailable on this gateway.</string>
+    <string name="uicards4_openui_failed">Couldn’t load the OpenUI card. Try again.</string>
+    <string name="uicards4_openui_state_failed">Couldn’t save the card’s state on the gateway.</string>
+    <string name="uicards4_submit">Send</string>
+    <string name="uicards4_choose">Choose…</string>
+    <string name="uicards4_required">This field is required.</string>
 </resources>

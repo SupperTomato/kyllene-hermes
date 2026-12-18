@@ -64,14 +64,15 @@ internal val ReplyCardsFenceRenderers: List<ReplyFenceRenderer> = listOf(
 
 /** The renderers for the reply renderer, reply-cards' first when [on] (Settings › Chat), else only the default ones. */
 @Composable
-internal fun rememberReplyCardsFenceRenderers(on: Boolean, uiFences: Boolean = false): List<ReplyFenceRenderer> =
-    remember(on, uiFences) {
+internal fun rememberReplyCardsFenceRenderers(on: Boolean, uiFences: Boolean = false, openUiCards: Boolean = false): List<ReplyFenceRenderer> =
+    remember(on, uiFences, openUiCards) {
         buildList {
             if (on) {
                 addAll(ReplyCardsFenceRenderers)
                 addAll(Replies4FenceRenderers)
             }
             if (uiFences) add(UiFenceCardRenderer)
+            if (openUiCards) add(OpenUiFenceRenderer)
             addAll(DefaultReplyFenceRenderers)
         }
     }

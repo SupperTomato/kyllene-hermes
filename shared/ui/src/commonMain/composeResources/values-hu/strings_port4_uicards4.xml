@@ -6,4 +6,13 @@
     <string name="uicards4_skill_enable">Készség bekapcsolása az átjárón</string>
     <string name="uicards4_skill_working">Az átjáró ellenőrzése…</string>
     <string name="uicards4_skill_failed">A kártyakészség módosítása sikertelen.</string>
+    <string name="uicards4_openui_title">OpenUI-kártyák</string>
+    <string name="uicards4_openui_detail">OpenUI Lang megjelenítése a válaszokban. Érintéssel töltheted be az átjáró hermes-openui bővítményének kártyáit.</string>
+    <string name="uicards4_openui_load">OpenUI-kártya betöltése</string>
+    <string name="uicards4_openui_missing">Az OpenUI bővítmény vagy dokumentum nem érhető el ezen az átjárón.</string>
+    <string name="uicards4_openui_failed">Az OpenUI-kártya betöltése sikertelen. Próbáld újra.</string>
+    <string name="uicards4_openui_state_failed">A kártya állapotát nem sikerült menteni az átjárón.</string>
+    <string name="uicards4_submit">Küldés</string>
+    <string name="uicards4_choose">Választás…</string>
+    <string name="uicards4_required">Ez a mező kötelező.</string>
 </resources>

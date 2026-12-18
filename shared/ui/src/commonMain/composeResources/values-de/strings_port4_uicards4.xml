@@ -6,4 +6,13 @@
     <string name="uicards4_skill_enable">Skill auf dem Gateway aktivieren</string>
     <string name="uicards4_skill_working">Gateway wird geprüft…</string>
     <string name="uicards4_skill_failed">Der Karten-Skill konnte nicht geändert werden.</string>
+    <string name="uicards4_openui_title">OpenUI-Karten</string>
+    <string name="uicards4_openui_detail">OpenUI Lang in Antworten anzeigen. Karten des hermes-openui-Plugins per Tippen vom Gateway laden.</string>
+    <string name="uicards4_openui_load">OpenUI-Karte laden</string>
+    <string name="uicards4_openui_missing">Das OpenUI-Plugin oder das Dokument ist auf diesem Gateway nicht verfügbar.</string>
+    <string name="uicards4_openui_failed">OpenUI-Karte konnte nicht geladen werden. Erneut versuchen.</string>
+    <string name="uicards4_openui_state_failed">Der Status der Karte konnte nicht auf dem Gateway gespeichert werden.</string>
+    <string name="uicards4_submit">Senden</string>
+    <string name="uicards4_choose">Auswählen…</string>
+    <string name="uicards4_required">Dieses Feld ist erforderlich.</string>
 </resources>

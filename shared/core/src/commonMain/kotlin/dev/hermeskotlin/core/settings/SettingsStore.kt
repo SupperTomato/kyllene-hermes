@@ -787,6 +787,8 @@ data class AppSettings(
     /** Push and approvals (push4): the connector's push, which profiles may notify, the push log, script and terminal approvals, answering off-network. This device's only. */
     @DeviceLocal
     val push4: dev.hermeskotlin.core.push4.Push4Settings = dev.hermeskotlin.core.push4.Push4Settings(),
+    /** Generative cards in replies (uicards4) (UiCards4Settings.kt). */
+    val uiCards4: UiCards4Settings = UiCards4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

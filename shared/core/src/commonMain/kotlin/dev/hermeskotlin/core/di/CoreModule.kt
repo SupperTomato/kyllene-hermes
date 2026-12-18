@@ -145,6 +145,7 @@ val coreModule = module {
     single { dev.hermeskotlin.core.cron.CronAlarmWatcher(get(), get(), get(), get(), get()) }
     single { CapabilitiesApi(get()) }
     single { dev.hermeskotlin.core.uicards4.UiCardsSkillApi(get(), get()) }
+    single { dev.hermeskotlin.core.uicards4.OpenUiApi(get()) }
     single { SkillsHubApi(get()) }
     single { PluginsApi(get()) }
     single { NextPromptApi(get(), get(), get()) }

@@ -6,4 +6,13 @@
     <string name="uicards4_skill_enable">启用网关上的技能</string>
     <string name="uicards4_skill_working">正在检查网关…</string>
     <string name="uicards4_skill_failed">无法更改卡片技能。</string>
+    <string name="uicards4_openui_title">OpenUI 卡片</string>
+    <string name="uicards4_openui_detail">在回复中显示 OpenUI Lang。点击即可加载网关 hermes-openui 插件提供的卡片。</string>
+    <string name="uicards4_openui_load">加载 OpenUI 卡片</string>
+    <string name="uicards4_openui_missing">此网关上的 OpenUI 插件或文档不可用。</string>
+    <string name="uicards4_openui_failed">无法加载 OpenUI 卡片，请重试。</string>
+    <string name="uicards4_openui_state_failed">无法将卡片状态保存到网关。</string>
+    <string name="uicards4_submit">发送</string>
+    <string name="uicards4_choose">选择…</string>
+    <string name="uicards4_required">此字段为必填项。</string>
 </resources>

@@ -856,6 +856,7 @@ fun ChatScreen(
         LocalModelPillBounds provides modelPillBounds,
         LocalAgentScreens provides rememberAgentScreenContext(),
         LocalResultSession provides results,
+        dev.hermeskotlin.ui.replycards.LocalOpenUiChat provides dev.hermeskotlin.ui.replycards.rememberOpenUiChat(target.gateway.gatewayUrl, target.profile, state.storedSessionId),
         // The chat a "where we left off" recap is about (ui/proactive/RecapCard.kt).
         dev.hermeskotlin.ui.proactive.LocalProactiveChat provides dev.hermeskotlin.ui.proactive.ProactiveChatRef(target.gateway.gatewayUrl, target.profile, target.bot?.label, state.storedSessionId),
         // Approving a staged memory write from its tool row (memorybots/MemoryToolBadge.kt).
