@@ -1,5 +1,10 @@
 package dev.hermeskotlin.ui.apiserver
 
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.heightIn
+import com.composables.icons.lucide.Check
+import com.composables.icons.lucide.X
+import dev.hermeskotlin.designsystem.components.DecisionButtons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -405,16 +410,40 @@ private fun ApprovalCard(approval: ApiServerApproval, actions: ApiServerPageActi
                     modifier = Modifier.fillMaxWidth().background(Theme[colors][well], shape).border(1.dp, Theme[colors][stroke], shape).padding(10.dp),
                 )
             }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                // Deny first, so the safe answer is in view however little room there is.
-                for (choice in approval.choices.sortedBy { if (it == "deny") 0 else 1 }) {
-                    Button(
-                        text = choiceLabel(choice),
-                        onClick = { actions.answer(choice) },
-                        // Nothing pushes toward allowing: Deny weighs as much as the rest.
-                        variant = if (choice == "deny") ButtonVariant.Outline else ButtonVariant.Secondary,
-                        size = ButtonSize.Small,
-                    )
+            // The other approval cards' pair: Deny first and Allow once, equal and side by side (DecisionButtons).
+            // Wider allowances follow as quieter text actions, so none is as easy to reach as a one-off yes.
+            val safe = "deny".takeIf { it in approval.choices }
+            val first = listOf("once", "session", "always").firstOrNull { it in approval.choices }
+            val rest = approval.choices.filter { it != safe && it != first }
+            if (safe != null && first != null) {
+                DecisionButtons(
+                    safe = choiceLabel(safe),
+                    onSafe = { actions.answer(safe) },
+                    confirm = choiceLabel(first),
+                    onConfirm = { actions.answer(first) },
+                    safeIcon = Lucide.X,
+                    confirmIcon = Lucide.Check,
+                )
+            }
+            val loose = if (safe != null && first != null) rest else approval.choices.sortedBy { if (it == "deny") 0 else 1 }
+            if (loose.isNotEmpty()) {
+                val paired = safe != null && first != null
+                // Text actions line their words up with the card's edge (a ghost pill's own inset pulled back).
+                FlowRow(
+                    if (paired) Modifier.offset(x = -ButtonSize.Small.horizontalPadding) else Modifier,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(0.dp),
+                ) {
+                    for (choice in loose) {
+                        Button(
+                            text = choiceLabel(choice),
+                            onClick = { actions.answer(choice) },
+                            // Beside the pair they step back; without one, every answer weighs the same.
+                            variant = if (safe != null && first != null) ButtonVariant.Ghost else ButtonVariant.Tonal,
+                            size = ButtonSize.Small,
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        )
+                    }
                 }
             }
         }
