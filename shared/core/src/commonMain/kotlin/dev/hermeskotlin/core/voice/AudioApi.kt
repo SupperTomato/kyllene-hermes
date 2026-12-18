@@ -294,9 +294,11 @@ class AudioApi(
         const val LIVE_SESSION_MS = 45_000L
         const val LEASE = "android:conversation"
         const val STT_LEASE = "android:voice-input"
-        const val SPEECH_SERVER_DOWN = "The speech server couldn’t voice this."
     }
 }
+
+/** Why the gateway didn’t voice something with the speech server picked but out of reach: the phone’s own voice says it (voice4). */
+const val SPEECH_SERVER_DOWN = "The speech server couldn’t voice this."
 
 /** A failed result carries the gateway's sentence about a refused key instead of the bare status. */
 private fun <T> ApiResult<T>.withKeyRejection(sentence: String?): ApiResult<T> = when {

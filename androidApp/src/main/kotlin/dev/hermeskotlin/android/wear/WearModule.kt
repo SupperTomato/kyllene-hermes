@@ -32,7 +32,8 @@ val wearModule = module {
     // Voice mode's camera (wear3): the back camera, one frame at a time, only when Settings and the words want one.
     single<dev.hermeskotlin.ui.voice.Wear3FrameSource> { dev.hermeskotlin.android.wear3.Wear3PhoneCamera(androidContext()) }
     // A watch request's reply may be read on the phone with Read replies where your earphones are on (talkwatch4).
-    single { WatchRelay(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), CatalogueWatchCallWords, phoneOutput = dev.hermeskotlin.ui.voice.PhoneReplyVoice(get())) }
+    single { WatchRelay(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), CatalogueWatchCallWords, phoneOutput = dev.hermeskotlin.ui.voice.PhoneReplyVoice(get()),
+        phoneVoiceClips = getOrNull()) }
     // The watch's live calls are kept with the phone's (LiveTranscripts), and take its Watch live call silence.
     single { WatchCalls(get(), get(), get(), get(), get(), ::callThumbnail, transcripts = getOrNull(), settings = get()) }
     single { WearRequests(get(), get()) }

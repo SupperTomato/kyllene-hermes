@@ -74,6 +74,11 @@ actual val platformModule: Module = module {
         val koin = getKoin()
         AndroidSpeechPlayer(androidContext(), get(), tuning = { koin.getOrNull<dev.hermeskotlin.core.settings.SettingsStore>()?.settings?.value?.let { it.deviceSpeechTuning } ?: dev.hermeskotlin.core.voice.DeviceSpeechTuning() })
     }
+    // The phone's own voice as clips, for the watch and the car where This phone's Kokoro can't voice a reply (voicefix4).
+    single<dev.hermeskotlin.core.voice.PhoneVoiceClips> {
+        val koin = getKoin()
+        dev.hermeskotlin.core.voice.AndroidPhoneVoiceClips(androidContext(), tuning = { koin.getOrNull<dev.hermeskotlin.core.settings.SettingsStore>()?.settings?.value?.let { it.deviceSpeechTuning } ?: dev.hermeskotlin.core.voice.DeviceSpeechTuning() })
+    }
     single<dev.hermeskotlin.core.voice.DeviceSpeechSetup> { dev.hermeskotlin.core.voice.AndroidDeviceSpeechSetup(androidContext()) }
     single<ReadAloudVoices> { FileReadAloudVoices(File(androidContext().cacheDir, "read-aloud")) }
     // One per screen, like the recorder: the chat and the assistant panel each stop only their own.

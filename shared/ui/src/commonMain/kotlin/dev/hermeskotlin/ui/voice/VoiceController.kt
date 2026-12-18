@@ -956,17 +956,27 @@ class VoiceController(
         running.cancelAndJoin()
     }
 
-    /** Says one narration [line] with the gateway's voice, the reply's own, made once and played from then on. */
+    /**
+     * Says one narration [line] with the reply's own voice, made once and played from then on; what This phone's Kokoro
+     * or a speech server that's down can't make, the phone's own voice says (voicefix4).
+     */
     private suspend fun sayLine(line: String, gateway: GatewayUrl, profile: String?) {
         val key = "$gateway\n${profile.orEmpty()}\n$line"
         if (options.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.awaitClear()
-        val clip = narrationClips[key] ?: (audio.speak(gateway, line, profile) as? ApiResult.Success)?.value?.also { narrationClips[key] = it } ?: return
+        val made = narrationClips[key]?.let { ApiResult.Success(it) } ?: audio.speak(gateway, line, profile)
+        val voice = voicefix4LineVoice(made, (player as? DeviceSpeech)?.takeIf { options.deviceSpeech })
+        if (voice is Voicefix4LineVoice.Silent) return
+        if (voice is Voicefix4LineVoice.Clip) narrationClips[key] = voice.audio
         _chat.update { if (it.phase == VoicePhase.Thinking) it.copy(caption = line, captionIsVoice = true) else it }
         // The phone's own voice to someone cutting in, as the reply is.
         voiced = line
         playing.value = true
         try {
-            player.play(clip)
+            when (voice) {
+                is Voicefix4LineVoice.Clip -> player.play(voice.audio)
+                is Voicefix4LineVoice.Device -> voiceOutput3SayOnDevice(voice.device, line, listening.prefs, gateway, profile)
+                Voicefix4LineVoice.Silent -> Unit
+            }
         } finally {
             playing.value = false
         }

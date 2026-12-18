@@ -28,6 +28,8 @@ import dev.hermeskotlin.core.settings.CallTarget
 import dev.hermeskotlin.wearlink.DefaultCallTarget
 import dev.hermeskotlin.core.sessions.SessionsApi
 import dev.hermeskotlin.core.voice.AudioApi
+import dev.hermeskotlin.core.voice.PhoneVoiceClips
+import dev.hermeskotlin.core.voice.speakClip
 import dev.hermeskotlin.core.voice.hasWordsToSay
 import dev.hermeskotlin.core.voice.speakableText
 import dev.hermeskotlin.core.voice.speechChunks
@@ -119,6 +121,8 @@ class WatchRelay(
     private val words: WatchCallWords = WatchCallWords.English,
     /** The phone reading a watch ask's reply when Read replies where your earphones are picks it (WatchReplyRoute.kt). */
     private val phoneOutput: PhoneReplyOutput? = null,
+    /** The phone's own voice, as clips, for what This phone's Kokoro or a speech server that's down can't voice (voicefix4). */
+    private val phoneVoiceClips: PhoneVoiceClips? = null,
 ) {
     private val scope = CoroutineScope(appScope.coroutineContext + SupervisorJob(appScope.coroutineContext[Job]))
 
@@ -146,7 +150,7 @@ class WatchRelay(
         val lease = scope.launch { audio.ttsLease(gateway, true, profile) }
         try {
             return phoneReplies.play(node, gateway.value, chunks.size, earphonesOnly) { index ->
-                chunks.getOrNull(index)?.let { (audio.speak(gateway, it, profile) as? ApiResult.Success)?.value }
+                chunks.getOrNull(index)?.let { audio.speakClip(gateway, it, profile, phoneVoiceClips) }
             } == WatchDelivery.Started
         } finally {
             scope.launch {
@@ -906,7 +910,7 @@ class WatchRelay(
         val lease = scope.launch { audio.ttsLease(gateway, true, profile) }
         try {
             phone.play(earphonesOnly) { index ->
-                chunks.getOrNull(index)?.let { (audio.speak(gateway, it, profile) as? ApiResult.Success)?.value }
+                chunks.getOrNull(index)?.let { audio.speakClip(gateway, it, profile, phoneVoiceClips) }
             }
         } finally {
             scope.launch {
@@ -929,10 +933,7 @@ class WatchRelay(
             // stops waiting 20 s after a clip ends.
             val chunks = speechChunks(text, maxChars = WATCH_SPEECH_CHARS)
             chunks.forEachIndexed { index, chunk ->
-                val clip = when (val result = audio.speak(gateway, chunk, profile)) {
-                    is ApiResult.Success -> result.value
-                    else -> return index > 0
-                }
+                val clip = audio.speakClip(gateway, chunk, profile, phoneVoiceClips) ?: return index > 0
                 if (!outbox.streamSafely(node, WearPaths.speechPath(askId, index, chunks.size, clip.mimeType), clip.bytes)) return index > 0
             }
             return true
