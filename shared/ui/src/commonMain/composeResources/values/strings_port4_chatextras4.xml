@@ -39,6 +39,9 @@
     <string name="cx4_forme_section">For me · %1$d</string>
     <string name="cx4_forme_show_all">Show all</string>
     <string name="cx4_forme_show_less">Show less</string>
+    <string name="cx4_forme_added">On your For me list</string>
+    <string name="cx4_forme_setting">Hermes can add to For me</string>
+    <string name="cx4_forme_setting_detail">When Hermes says there’s something only you can do (sign in, call someone, approve a payment), it goes on that chat’s For me list by itself. Off, you see the steps under the reply and tap Add. Needs the luna-for-me plugin on your gateway.</string>
     <string name="cx4_receipt_job_created">Scheduled “%1$s”</string>
     <string name="cx4_receipt_job_updated">Changed “%1$s”</string>
     <string name="cx4_receipt_job_paused">Paused “%1$s”</string>
@@ -57,6 +60,14 @@
     <string name="cx4_receipt_profile">Your profile updated</string>
     <string name="cx4_receipt_unchanged">Already there; nothing changed.</string>
     <string name="cx4_receipt_pending">Waiting for your review</string>
+    <plurals name="cx4_forme_asked">
+        <item quantity="one">Hermes needs you to do %1$d thing</item>
+        <item quantity="other">Hermes needs you to do %1$d things</item>
+    </plurals>
+    <plurals name="cx4_forme_add_steps">
+        <item quantity="one">Add %1$d to For me</item>
+        <item quantity="other">Add %1$d to For me</item>
+    </plurals>
     <plurals name="cx4_receipt_memory_added">
         <item quantity="one">%1$d added</item>
         <item quantity="other">%1$d added</item>

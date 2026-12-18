@@ -39,6 +39,9 @@
     <string name="cx4_forme_section">我的待办 · %1$d</string>
     <string name="cx4_forme_show_all">显示全部</string>
     <string name="cx4_forme_show_less">收起</string>
+    <string name="cx4_forme_added">已在我的待办中</string>
+    <string name="cx4_forme_setting">Hermes 可添加到我的待办</string>
+    <string name="cx4_forme_setting_detail">当 Hermes 表示有只有你能做的事（登录、打电话、批准付款）时，会自动加入该聊天的“我的待办”。关闭时，你会在回复下方看到这些步骤，点“添加”才会加入。需要网关上安装 luna-for-me 插件。</string>
     <string name="cx4_receipt_job_created">已安排“%1$s”</string>
     <string name="cx4_receipt_job_updated">已修改“%1$s”</string>
     <string name="cx4_receipt_job_paused">已暂停“%1$s”</string>
@@ -57,6 +60,12 @@
     <string name="cx4_receipt_profile">你的档案已更新</string>
     <string name="cx4_receipt_unchanged">已存在，无更改。</string>
     <string name="cx4_receipt_pending">等待你审核</string>
+    <plurals name="cx4_forme_asked">
+        <item quantity="other">Hermes 需要你完成 %1$d 件事</item>
+    </plurals>
+    <plurals name="cx4_forme_add_steps">
+        <item quantity="other">将 %1$d 项加入我的待办</item>
+    </plurals>
     <plurals name="cx4_receipt_memory_added">
         <item quantity="other">新增 %1$d 条</item>
     </plurals>

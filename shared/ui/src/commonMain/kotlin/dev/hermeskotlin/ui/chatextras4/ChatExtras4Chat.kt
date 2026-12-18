@@ -34,6 +34,9 @@ class ChatExtras4Chat internal constructor(
     /** The chat's key in the For me store; null for a chat not stored yet. */
     val forMeKey: String? get() = storedSessionId?.let { forMeChatKey(gateway, profile, it) }
 
+    /** This chat's For me list is open (from a For me card under a reply). */
+    var forMeOpen by mutableStateOf(false)
+
     /** The reply whose lines are offered for Add to For me, while that sheet is open. */
     var addingFrom by mutableStateOf<ChatMessage.Assistant?>(null)
 }
