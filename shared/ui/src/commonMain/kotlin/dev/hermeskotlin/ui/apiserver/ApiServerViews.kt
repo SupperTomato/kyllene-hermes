@@ -105,7 +105,6 @@ import dev.hermeskotlin.ui.connect.LunaOnboardingOpened
 import dev.hermeskotlin.ui.connect.LunaOnboardingRow
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
-import dev.hermeskotlin.ui.settings.LunaPageBar
 import org.jetbrains.compose.resources.stringResource
 
 /*
@@ -249,7 +248,11 @@ internal fun ApiServerPageView(
         // The cover screen with an approval waiting: the tabs step aside so the approval and its choices fit.
         val tabsAside = maxHeight < 420.dp && tab == ApiServerTab.Chat && ui.chat.approval != null
         Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().fillMaxHeight()) {
-            LunaPageBar(ui.title, onBack = actions::back, onSearch = null)
+            val tabsShown = (ui.probe as? ApiServerLoad.Ready)?.value is ApiServerProbe.Ok
+            ApiServerPageBar(
+                ui.title, ui.address, onBack = actions::back,
+                action = { if (tabsShown && tab == ApiServerTab.Chat) ApiServerNewChatButton(enabled = !ui.chat.busy, onClick = actions::newChat) },
+            )
             when (val probe = ui.probe) {
                 ApiServerLoad.Loading -> Box(Modifier.fillMaxWidth().padding(top = 48.dp), contentAlignment = Alignment.Center) { Spinner() }
                 is ApiServerLoad.Failed -> ProblemCard(probe.message, actions)
@@ -311,35 +314,32 @@ private fun ChatTab(ui: ApiServerPageUi, actions: ApiServerPageActions, voice: A
             Modifier.weight(1f).fillMaxWidth(),
             state = list,
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            // Short chats sit down by the message field, as chats do, rather than leaving a gap over the approval.
+            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.Bottom),
         ) {
-            if (chat.lines.isEmpty()) item("empty") {
-                Text(
-                    stringResource(Res.string.port4_endpoints4_api_empty_chat, ui.address),
-                    style = Theme[typography][body],
-                    color = Theme[colors][textSecondary],
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 24.dp),
-                )
-            }
-            items(chat.lines, key = { it.id }) { line -> ChatLine(line, voice) }
+            if (chat.lines.isEmpty()) item("empty") { ApiServerEmptyChat(Modifier.fillParentMaxSize()) }
+            // The reply still being written while an approval waits: its last tool waits for that OK.
+            val waitingId = chat.lines.lastOrNull()?.takeIf { chat.approval != null && it.streaming }?.id
+            items(chat.lines, key = { it.id }) { line -> ChatLine(line, voice, waiting = line.id == waitingId) }
         }
         // Pinned over the message field, so its choices stay in view however short the screen (the cover screen).
         chat.approval?.let { approval ->
             if (approvalOnly) {
                 Box(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) { ApprovalCard(approval, actions, compact) }
             } else {
-                ApprovalCard(approval, actions, compact)
+                // As much room under the card, by the message field, as over it.
+                Box(Modifier.padding(bottom = 6.dp)) { ApprovalCard(approval, actions, compact) }
             }
         }
         val activity = chat.status ?: chat.thinking?.let { stringResource(Res.string.port4_endpoints4_api_thinking) }
         if (chat.busy && activity != null) {
-            Row(Modifier.padding(horizontal = 24.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Spinner()
                 Text(activity, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         chat.error?.let { error ->
-            Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(error, style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.weight(1f))
                 Button(stringResource(Res.string.port4_endpoints4_api_dismiss), onClick = actions::dismissError, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
             }
@@ -349,7 +349,7 @@ private fun ChatTab(ui: ApiServerPageUi, actions: ApiServerPageActions, voice: A
 }
 
 @Composable
-private fun ChatLine(line: ApiServerLine, voice: ApiServerVoiceSlots) {
+private fun ChatLine(line: ApiServerLine, voice: ApiServerVoiceSlots, waiting: Boolean = false) {
     if (line.role == ApiServerLine.Role.User) {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
             val shape = RoundedCornerShape(Theme[radii][radiusLarge])
@@ -366,18 +366,7 @@ private fun ChatLine(line: ApiServerLine, voice: ApiServerVoiceSlots) {
         return
     }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (line.tools.isNotEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                UnstyledIcon(Lucide.Wrench, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(14.dp))
-                Text(
-                    stringResource(Res.string.port4_endpoints4_api_ran_tools, line.tools.distinct().joinToString()),
-                    style = Theme[typography][bodySmall],
-                    color = Theme[colors][textTertiary],
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
+        if (line.tools.isNotEmpty()) ApiServerToolLine(line.tools, waiting)
         if (line.text.isNotEmpty()) MarkdownText(line.text, streaming = line.streaming)
         if (line.cut) Text(stringResource(Res.string.port4_endpoints4_api_cut), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
         if (!line.streaming && line.text.isNotEmpty()) voice.replyActions(line.text)
@@ -437,12 +426,10 @@ private fun Composer(ui: ApiServerPageUi, actions: ApiServerPageActions, voice: 
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(Lucide.SquarePen, contentDescription = stringResource(Res.string.port4_endpoints4_api_new_chat), onClick = actions::newChat, enabled = !ui.chat.busy)
-        TextField(
+        // New chat is in the page's bar, labelled.
+        ApiServerMessageField(
             state = ui.composer,
             placeholder = stringResource(Res.string.port4_endpoints4_api_message),
-            singleLine = false,
-            maxLines = 5,
             keyboardOptions = KeyboardOptions(imeAction = if (isDesktop) ImeAction.Send else ImeAction.Default),
             onKeyboardAction = { if (isDesktop) actions.send() },
             modifier = Modifier.weight(1f),

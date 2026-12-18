@@ -37,7 +37,6 @@
     <string name="port4_endpoints4_api_send">Küldés</string>
     <string name="port4_endpoints4_api_stop">Leállítás</string>
     <string name="port4_endpoints4_api_dismiss">Bezárás</string>
-    <string name="port4_endpoints4_api_empty_chat">Kérdezz bármit Hermestől. Ez a csevegés a(z) %1$s API-szerveren fut.</string>
     <string name="port4_endpoints4_api_thinking">Gondolkodik…</string>
     <string name="port4_endpoints4_api_ran_tools">Futtatta: %1$s</string>
     <string name="port4_endpoints4_api_cut">A vége előtt leállt.</string>

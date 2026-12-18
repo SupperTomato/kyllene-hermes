@@ -37,7 +37,6 @@
     <string name="port4_endpoints4_api_send">发送</string>
     <string name="port4_endpoints4_api_stop">停止</string>
     <string name="port4_endpoints4_api_dismiss">关闭</string>
-    <string name="port4_endpoints4_api_empty_chat">向 Hermes 提任何问题。此对话在 %1$s 的 API 服务器上运行。</string>
     <string name="port4_endpoints4_api_thinking">思考中…</string>
     <string name="port4_endpoints4_api_ran_tools">已运行 %1$s</string>
     <string name="port4_endpoints4_api_cut">在结束前停止了。</string>

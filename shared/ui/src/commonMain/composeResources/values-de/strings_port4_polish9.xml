@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- polish9 (round 4): the API server pages' looks and words. Keep every language in step. -->
+<resources>
+    <string name="port4_polish9_api_where">API-Server · %1$s</string>
+    <string name="port4_polish9_api_new_chat_spoken">Neuen Chat beginnen</string>
+    <string name="port4_polish9_api_tool_waiting">%1$s wartet auf deine Freigabe</string>
+    <string name="port4_polish9_api_empty_title">Frag Hermes, was du willst</string>
+    <string name="port4_polish9_api_empty_detail">Dieser Chat läuft über den API-Server, nicht über dein übliches Gateway.</string>
+</resources>

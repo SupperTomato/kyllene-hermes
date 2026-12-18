@@ -37,7 +37,6 @@
     <string name="port4_endpoints4_api_send">Enviar</string>
     <string name="port4_endpoints4_api_stop">Detener</string>
     <string name="port4_endpoints4_api_dismiss">Cerrar</string>
-    <string name="port4_endpoints4_api_empty_chat">Pregúntale a Hermes lo que quieras. Este chat se ejecuta en el servidor API de %1$s.</string>
     <string name="port4_endpoints4_api_thinking">Pensando…</string>
     <string name="port4_endpoints4_api_ran_tools">Ejecutó %1$s</string>
     <string name="port4_endpoints4_api_cut">Se detuvo antes del final.</string>
