@@ -20,6 +20,7 @@ fun ChatState.reduce(event: GatewayEvent, now: Double? = null, toolStartedAt: Do
         .withReviewSummary(event.type, payload)
         .withReasoningTime(event.type, payload, now)
         .withGevEvent(event, now, before = this)
+        .withPromptSuggestion(event.type, payload)
 }
 
 /**
