@@ -10,8 +10,8 @@
     <string name="botscreen_take_over">Tomar el control</string>
     <string name="botscreen_hand_back">Devolver</string>
     <string name="botscreen_you_in_control">Tienes el control</string>
-    <string name="botscreen_in_control_detail">Tus toques y teclas van a la pantalla del bot. El bot espera hasta que se la devuelvas.</string>
-    <string name="botscreen_watching_detail">Solo estás mirando. Tus toques no hacen nada hasta que tomes el control.</string>
+    <string name="botscreen_in_control_detail">Tus toques y teclas llegan a la pantalla.</string>
+    <string name="botscreen_watching_detail">Tus toques no actúan hasta tomar el control.</string>
     <string name="botscreen_bot_in_control">%1$s tiene el control</string>
     <string name="botscreen_someone_in_control">Otra persona tiene el control</string>
     <string name="botscreen_problem_unreachable">Luna no está conectada a Hermes ahora mismo.</string>
@@ -51,6 +51,8 @@
     <string name="botscreen_key_backspace">Retroceso</string>
     <string name="botscreen_key_enter">Intro</string>
     <string name="botscreen_key_super">Súper</string>
+    <string name="botscreen_more_keys">Más teclas</string>
+    <string name="botscreen_first_keys">Volver a las primeras teclas</string>
     <string name="botscreen_type_here">Escribe aquí para enviar teclas a la pantalla</string>
     <string name="botscreen_paste">Pegar</string>
     <string name="botscreen_copy">Copiar</string>

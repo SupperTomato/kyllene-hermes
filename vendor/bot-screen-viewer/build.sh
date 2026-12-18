@@ -92,7 +92,8 @@ const page = `<!DOCTYPE html>
   LICENSE.pako.txt, in the same place as this file. The glue is adapted from Giton22/kyllene PR #319 (MIT).
 -->
 <style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #0b0b0d; overflow: hidden; }
+  /* Transparent: the app draws the theme's surface behind the page, so any room around the picture is the app's. */
+  html, body { margin: 0; padding: 0; height: 100%; background: transparent; overflow: hidden; }
   /* The page is the screen: the browser may neither scroll nor zoom it. The viewer has a zoom of its own. */
   #screen { width: 100%; height: 100%; overflow: hidden; touch-action: none; overscroll-behavior: none; }
 </style>

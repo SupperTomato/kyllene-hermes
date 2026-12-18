@@ -10,8 +10,8 @@
     <string name="botscreen_take_over">Übernehmen</string>
     <string name="botscreen_hand_back">Zurückgeben</string>
     <string name="botscreen_you_in_control">Du hast die Kontrolle</string>
-    <string name="botscreen_in_control_detail">Deine Tipps und Tasten gehen an den Bildschirm des Bots. Der Bot wartet, bis du zurückgibst.</string>
-    <string name="botscreen_watching_detail">Du siehst nur zu. Deine Tipps bewirken nichts, bis du übernimmst.</string>
+    <string name="botscreen_in_control_detail">Deine Tipps und Tasten erreichen den Bot.</string>
+    <string name="botscreen_watching_detail">Tipps wirken erst nach dem Übernehmen.</string>
     <string name="botscreen_bot_in_control">%1$s hat die Kontrolle</string>
     <string name="botscreen_someone_in_control">Jemand anderes hat die Kontrolle</string>
     <string name="botscreen_problem_unreachable">Luna ist gerade nicht mit Hermes verbunden.</string>
@@ -51,6 +51,8 @@
     <string name="botscreen_key_backspace">Rücktaste</string>
     <string name="botscreen_key_enter">Eingabe</string>
     <string name="botscreen_key_super">Super</string>
+    <string name="botscreen_more_keys">Weitere Tasten</string>
+    <string name="botscreen_first_keys">Zurück zu den ersten Tasten</string>
     <string name="botscreen_type_here">Hier tippen, um Tasten an den Bildschirm zu senden</string>
     <string name="botscreen_paste">Einfügen</string>
     <string name="botscreen_copy">Kopieren</string>

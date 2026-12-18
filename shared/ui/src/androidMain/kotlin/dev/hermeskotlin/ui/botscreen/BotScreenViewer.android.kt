@@ -59,6 +59,8 @@ actual fun BotScreenViewer(
             isHorizontalScrollBarEnabled = false
             // A drag moves the picture: the browser may not take the swipe for itself.
             overScrollMode = View.OVER_SCROLL_NEVER
+            // The page is transparent: the pane's surface shows around the picture.
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
             webChromeClient = object : WebChromeClient() {
                 override fun onConsoleMessage(message: ConsoleMessage): Boolean {
                     Log.i(TAG, "${message.message()} (${message.lineNumber()})")
