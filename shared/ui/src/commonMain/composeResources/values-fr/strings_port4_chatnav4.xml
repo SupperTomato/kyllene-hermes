@@ -57,4 +57,8 @@
     <string name="port4_chatnav4_folders_row_both">Titres commençant par « %1$s », gardés aussi dans la liste</string>
     <string name="port4_chatnav4_emoji_setting">Un emoji pour chaque discussion</string>
     <string name="port4_chatnav4_emoji_setting_detail">Après le premier vrai échange d’une discussion, le modèle de votre passerelle est sollicité une fois, par un court appel, pour un emoji qui en résume le sujet ; la liste l’affiche à la place de la discussion. Les salutations et les commandes slash sont ignorées. Chaque discussion n’est demandée qu’une seule fois ; l’emoji reste sur cet appareil. Désactivé : aucun appel n’est fait.</string>
+    <string name="port4_chatnav4_side_start">Discussion annexe à ce sujet</string>
+    <string name="port4_chatnav4_side_back">Retour à %1$s</string>
+    <string name="port4_chatnav4_side_parent">la discussion d’origine</string>
+    <string name="port4_chatnav4_side_untitled">Discussion annexe</string>
 </resources>

@@ -3169,6 +3169,9 @@ private fun SessionList(
     pinsFirst: Boolean = true,
     header: LazyListScope.() -> Unit = {},
 ) {
+    // Side chats are reached from the chat they came from, not listed (chatnav4/ChatNav4SideChat.kt).
+    @Suppress("NAME_SHADOWING")
+    val sessions = dev.hermeskotlin.ui.chatnav4.withoutSideChats(sessions)
     val listState = rememberLazyListState()
     val nearEnd by remember {
         derivedStateOf {

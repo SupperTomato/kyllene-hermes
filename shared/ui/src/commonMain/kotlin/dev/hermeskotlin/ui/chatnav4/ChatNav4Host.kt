@@ -40,6 +40,12 @@ class ChatNav4Host internal constructor(
     internal val changes: Flow<Any?> = emptyFlow(),
     /** The profile the chats are of; null for the gateway's launch profile. */
     val profile: String? = null,
+    /** Opens a chat by its id (and title, when known). */
+    val openChat: (String, String?) -> Unit = { _, _ -> },
+    /** Starts a new chat with [String] waiting in its composer. */
+    val newChat: (String) -> Unit = {},
+    /** The side chat being started, kept across the host's chats. */
+    internal val sideChats: SideChatStarts = SideChatStarts(),
 ) {
     /** The recents switcher's cards are on screen. */
     var recentsShown by mutableStateOf(false)
@@ -74,10 +80,17 @@ fun rememberChatNav4Host(
     openSessionId: String?,
     settings: ChatNav4Settings,
     profile: String? = null,
+    openChat: (String, String?) -> Unit = { _, _ -> },
+    newChat: (String) -> Unit = {},
     open: (SessionSummary) -> Unit,
 ): ChatNav4Host {
     val opener by rememberUpdatedState(open)
+    val byId by rememberUpdatedState(openChat)
+    val starter by rememberUpdatedState(newChat)
     val attention = remember { attentionOrNull() }
+    // A side chat started here is linked once its new chat exists (ChatNav4SideChat.kt).
+    val starts = remember { SideChatStarts() }
+    SideChatLinker(starts, openSessionId) { kotlin.time.Clock.System.now().toEpochMilliseconds() }
     val host = remember(sessions, openSessionId, settings, profile) {
         ChatNav4Host(
             settings = settings,
@@ -91,6 +104,9 @@ fun rememberChatNav4Host(
             setUnread = sessions::setUnread,
             changes = merge(sessions.state, sessions.seen, attention?.waiting ?: emptyFlow(), attention?.running ?: emptyFlow()),
             profile = profile,
+            openChat = { id, title -> byId(id, title) },
+            newChat = { draft -> starter(draft) },
+            sideChats = starts,
         )
     }
     return host

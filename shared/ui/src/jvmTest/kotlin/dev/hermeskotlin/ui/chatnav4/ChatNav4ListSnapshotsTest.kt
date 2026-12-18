@@ -58,4 +58,29 @@ class ChatNav4ListSnapshotsTest {
             }
         }
     }
+
+    @Test
+    fun emojiFacesAndSideChatStrip() {
+        val emoji = mapOf("k" to "\uD83C\uDFEF", "g" to "\uD83E\uDD5B", "b" to "\uD83D\uDCBE")
+        for ((mode, scheme) in chatNav4Modes) {
+            chatNav4Snapshot("chatnav4-emoji-$mode", scheme, widthDp = 360, heightDp = 300) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    for (s in chats.drop(2)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            ChatEmojiCircle(s.id, emoji.getValue(s.id), 44.dp)
+                            Text(s.displayTitle, style = Theme[typography][body], color = Theme[colors][text])
+                        }
+                    }
+                }
+            }
+            for ((size, w, h) in sizes) {
+                chatNav4Snapshot("chatnav4-side-chats-$size-$mode", scheme, widthDp = w, heightDp = 140) {
+                    Column {
+                        SideChatChipRow(backTitle = "Trip to Kyoto", children = emptyList(), top = 0.dp, onBack = {}, onOpen = {})
+                        SideChatChipRow(backTitle = null, children = listOf("c1" to "Which trains on day two?", "c2" to "Rainy-day plan"), top = 0.dp, onBack = {}, onOpen = {})
+                    }
+                }
+            }
+        }
+    }
 }

@@ -69,7 +69,9 @@ fun ChatNav4TranscriptLayer(
     onJump: () -> Unit = {},
 ) {
     val host = LocalChatNav4Host.current ?: return
-    if (host.settings.stickyPrompt) StickyPrompt(messages, listState, top, onJump)
+    // A side chat's way back, or a chat's side chats, at the top; what else sits there goes below it.
+    val strip = SideChatStrip(host, top)
+    if (host.settings.stickyPrompt) StickyPrompt(messages, listState, if (strip) top + 40.dp else top, onJump)
     if (host.settings.timelineRail && !wideRail) TimelineRail(messages, listState, top, bottom, onJump)
     ChatEmojiAsker(host, messages)
     ChatNav4RecentsLayer(host, top, bottom)

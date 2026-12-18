@@ -4216,7 +4216,7 @@ internal fun AssistantReply(
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
         ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) + dev.hermeskotlin.ui.proactive.miniAppReplyItems(text) +
             dev.hermeskotlin.ui.files.filesReplyItems(message, text) +
-            dev.hermeskotlin.ui.composer3.composer3MessageItems(message) else emptyList()
+            dev.hermeskotlin.ui.composer3.composer3MessageItems(message) + dev.hermeskotlin.ui.chatnav4.sideChatReplyItems(text) else emptyList()
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }
         val hasMore = actions.isNotEmpty() || react != null
