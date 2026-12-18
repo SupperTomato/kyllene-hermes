@@ -163,9 +163,12 @@ open class LunaActivity : FragmentActivity() {
     }
 
     // In front, the earphones' play/pause and the like come here before any media session: the chat's voice first.
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean = voiceKeyEvent(event, inFront = true) || super.onKeyDown(keyCode, event)
+    // With the E Ink look's paging on, the volume keys turn pages first (eink4/EInk4Paging.kt).
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean =
+        dev.hermeskotlin.android.eink4.EInk4Paging.onKey(this, event) || voiceKeyEvent(event, inFront = true) || super.onKeyDown(keyCode, event)
 
-    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean = voiceKeyEvent(event, inFront = true) || super.onKeyUp(keyCode, event)
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean =
+        dev.hermeskotlin.android.eink4.EInk4Paging.onKey(this, event) || voiceKeyEvent(event, inFront = true) || super.onKeyUp(keyCode, event)
 
     override fun onDestroy() {
         voiceButtons?.close()

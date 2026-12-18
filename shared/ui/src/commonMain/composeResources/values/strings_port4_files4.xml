@@ -53,4 +53,9 @@
     <string name="files4_kanban_lane_blocked">Blocked</string>
     <string name="files4_kanban_lane_review">Review</string>
     <string name="files4_kanban_lane_done">Done</string>
+    <string name="eink4_group">E Ink</string>
+    <string name="eink4_look">E Ink look</string>
+    <string name="eink4_look_detail">Black on white for an E Ink screen: no motion, glass or colour, outlines instead of fills, tighter spacing. This device only; switch it off here.</string>
+    <string name="eink4_paging">Volume keys turn pages</string>
+    <string name="eink4_paging_detail">With the E Ink look on, volume down shows the next page of the list on screen and volume up the one before, instead of changing the volume while Luna is open.</string>
 </resources>

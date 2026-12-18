@@ -53,4 +53,9 @@
     <string name="files4_kanban_lane_blocked">受阻</string>
     <string name="files4_kanban_lane_review">审核</string>
     <string name="files4_kanban_lane_done">已完成</string>
+    <string name="eink4_group">电子墨水屏</string>
+    <string name="eink4_look">电子墨水屏外观</string>
+    <string name="eink4_look_detail">适用于电子墨水屏的黑白显示：无动画、无玻璃效果和颜色，以轮廓代替填充，间距更紧凑。仅限本设备；在此关闭。</string>
+    <string name="eink4_paging">音量键翻页</string>
+    <string name="eink4_paging_detail">开启电子墨水屏外观后，在 Luna 打开时，音量减键显示列表下一页，音量加键显示上一页，而不是调节音量。</string>
 </resources>
