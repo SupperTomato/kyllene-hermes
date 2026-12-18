@@ -26,4 +26,14 @@
     <string name="port4_chatnav4_rail_setting">Zeitleiste</string>
     <string name="port4_chatnav4_rail_setting_detail">Auf dem Telefon erscheint beim Scrollen am rechten Rand des Chats eine schmale Leiste mit einer Markierung pro Prompt; zieh daran entlang, um durch den Chat zu springen, der Prompt unter deinem Finger wird daneben angezeigt. In Ruhe verschwindet sie und nimmt keine Berührungen an.</string>
     <string name="port4_chatnav4_rail">Zeitleiste der Prompts</string>
+    <string name="port4_chatnav4_catchup_chip">Aufholen</string>
+    <string name="port4_chatnav4_catchup_title">Aufholen</string>
+    <string name="port4_chatnav4_catchup_left">Noch %1$d</string>
+    <string name="port4_chatnav4_catchup_read">Als gelesen markieren</string>
+    <string name="port4_chatnav4_catchup_keep">Ungelesen lassen</string>
+    <string name="port4_chatnav4_catchup_undo">Rückgängig</string>
+    <string name="port4_chatnav4_catchup_open">Chat öffnen</string>
+    <string name="port4_chatnav4_catchup_none">Nichts wartet auf dich: Kein Chat braucht dich oder hat eine ungelesene Antwort.</string>
+    <string name="port4_chatnav4_catchup_swipe">Nach rechts wischen: gelesen, nach links: ungelesen lassen</string>
+    <string name="port4_chatnav4_catchup_all_done">Alles aufgeholt.</string>
 </resources>

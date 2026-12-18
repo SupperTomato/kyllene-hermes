@@ -26,4 +26,14 @@
     <string name="port4_chatnav4_rail_setting">Timeline rail</string>
     <string name="port4_chatnav4_rail_setting_detail">On a phone, a thin rail with a tick per prompt shows at the chat’s right edge while it scrolls; drag along it to move through the chat, with the prompt under your finger shown beside it. At rest it fades away and takes no touches.</string>
     <string name="port4_chatnav4_rail">Timeline of prompts</string>
+    <string name="port4_chatnav4_catchup_chip">Catch up</string>
+    <string name="port4_chatnav4_catchup_title">Catch up</string>
+    <string name="port4_chatnav4_catchup_left">%1$d to go</string>
+    <string name="port4_chatnav4_catchup_read">Mark as read</string>
+    <string name="port4_chatnav4_catchup_keep">Keep unread</string>
+    <string name="port4_chatnav4_catchup_undo">Undo</string>
+    <string name="port4_chatnav4_catchup_open">Open chat</string>
+    <string name="port4_chatnav4_catchup_none">Nothing waits for you: no chat needs you or has an unread reply.</string>
+    <string name="port4_chatnav4_catchup_swipe">Swipe right to mark it read, left to keep it unread</string>
+    <string name="port4_chatnav4_catchup_all_done">All caught up.</string>
 </resources>

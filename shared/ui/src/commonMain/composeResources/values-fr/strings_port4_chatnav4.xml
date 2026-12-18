@@ -26,4 +26,14 @@
     <string name="port4_chatnav4_rail_setting">Barre chronologique</string>
     <string name="port4_chatnav4_rail_setting_detail">Sur un téléphone, une fine barre avec un trait par demande apparaît au bord droit de la discussion pendant le défilement ; faites-la glisser pour parcourir la discussion, la demande sous votre doigt s’affichant à côté. Au repos, elle disparaît et ne reçoit aucun toucher.</string>
     <string name="port4_chatnav4_rail">Chronologie des demandes</string>
+    <string name="port4_chatnav4_catchup_chip">Rattraper</string>
+    <string name="port4_chatnav4_catchup_title">Rattraper</string>
+    <string name="port4_chatnav4_catchup_left">Encore %1$d</string>
+    <string name="port4_chatnav4_catchup_read">Marquer comme lu</string>
+    <string name="port4_chatnav4_catchup_keep">Laisser non lu</string>
+    <string name="port4_chatnav4_catchup_undo">Annuler</string>
+    <string name="port4_chatnav4_catchup_open">Ouvrir la discussion</string>
+    <string name="port4_chatnav4_catchup_none">Rien ne vous attend : aucune discussion n’a besoin de vous ni de réponse non lue.</string>
+    <string name="port4_chatnav4_catchup_swipe">Balayez à droite pour marquer comme lu, à gauche pour laisser non lu</string>
+    <string name="port4_chatnav4_catchup_all_done">Tout est à jour.</string>
 </resources>
