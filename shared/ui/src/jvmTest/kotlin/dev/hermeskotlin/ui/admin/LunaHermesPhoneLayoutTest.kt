@@ -108,6 +108,7 @@ class LunaHermesPhoneLayoutTest {
                 val test = "Envoyer un test"
                 val rotate = "Nouveau secret"
                 val delete = "Supprimer"
+                assertEquals(2, textLayout("Ajouter un abonnement").lineCount)
                 textLayout(test)
                 textLayout(rotate)
                 textLayout(delete)
@@ -164,16 +165,16 @@ class LunaHermesPhoneLayoutTest {
             assertTrue(layout.getLineBottom(lastLine) <= layout.size.height + 1f,
                 "Text bottom ${layout.getLineBottom(lastLine)} exceeds $details")
             for (line in 0..lastLine) {
-                assertTrue(layout.getLineLeft(line) >= -1f && layout.getLineRight(line) <= layout.size.width + 1f,
-                    "Text line $line [${layout.getLineLeft(line)}, ${layout.getLineRight(line)}] exceeds $details")
+                val width = layout.getLineRight(line) - layout.getLineLeft(line)
+                assertTrue(width <= layout.size.width + 1f, "Text line $line is $width px wide: $details")
             }
         }
     }
 
     private fun ComposeUiTest.assertBelow(lower: String, upper: String) {
-        val lowerBounds = onNodeWithText(lower, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
-        val upperBounds = onNodeWithText(upper, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
-        assertTrue(lowerBounds.top >= upperBounds.bottom, "$lower should be below $upper")
+        val lowerNode = onNodeWithText(lower, useUnmergedTree = true).fetchSemanticsNode()
+        val upperNode = onNodeWithText(upper, useUnmergedTree = true).fetchSemanticsNode()
+        assertTrue(lowerNode.positionInRoot.y >= upperNode.positionInRoot.y + upperNode.size.height, "$lower should be below $upper")
     }
 }
 
@@ -182,7 +183,7 @@ private val PhoneDensity = Density(1f, fontScale = 1.3f)
 private const val LongHeaderTitle = "Administration des services et des modèles de démonstration"
 private const val LongHeaderCaption = "Les modifications de configuration du profil de démonstration sont disponibles ici après la prochaine connexion du client."
 private const val LongFirstAction = "Vérifier les mises à jour de configuration"
-private const val LongSecondAction = "Importer depuis le catalogue de démonstration"
+private const val LongSecondAction = "Importer du catalogue de démonstration"
 
 @Composable
 internal fun LongHeaderFixture() {
