@@ -39,6 +39,9 @@
     <string name="cx4_forme_section">Para mí · %1$d</string>
     <string name="cx4_forme_show_all">Ver todo</string>
     <string name="cx4_forme_show_less">Ver menos</string>
+    <string name="cx4_forme_added">En tu lista Para mí</string>
+    <string name="cx4_forme_setting">Hermes puede añadir a Para mí</string>
+    <string name="cx4_forme_setting_detail">Cuando Hermes dice que hay algo que solo tú puedes hacer (iniciar sesión, llamar a alguien, aprobar un pago), va solo a la lista Para mí de ese chat. Desactivado, ves los pasos bajo la respuesta y tocas Añadir. Necesita el plugin luna-for-me en tu gateway.</string>
     <string name="cx4_receipt_job_created">Programado «%1$s»</string>
     <string name="cx4_receipt_job_updated">Cambiado «%1$s»</string>
     <string name="cx4_receipt_job_paused">En pausa «%1$s»</string>
@@ -57,6 +60,14 @@
     <string name="cx4_receipt_profile">Tu perfil actualizado</string>
     <string name="cx4_receipt_unchanged">Ya estaba; no cambió nada.</string>
     <string name="cx4_receipt_pending">Pendiente de tu revisión</string>
+    <plurals name="cx4_forme_asked">
+        <item quantity="one">Hermes necesita que hagas %1$d cosa</item>
+        <item quantity="other">Hermes necesita que hagas %1$d cosas</item>
+    </plurals>
+    <plurals name="cx4_forme_add_steps">
+        <item quantity="one">Añadir %1$d a Para mí</item>
+        <item quantity="other">Añadir %1$d a Para mí</item>
+    </plurals>
     <plurals name="cx4_receipt_memory_added">
         <item quantity="one">%1$d añadida</item>
         <item quantity="other">%1$d añadidas</item>

@@ -211,3 +211,27 @@ private val LIST_ITEM = Regex("^(?:[-*+•]|\\d{1,3}[.)])\\s+\\S")
 /** A paragraph longer than this reads as an explanation, not a step. */
 private const val MAX_PARAGRAPH = 280
 
+/**
+ * The calls of Hermes's `request_human_task` already filed, so a reply drawn again (scrolled back, reopened, on another
+ * screen) never files its items twice. Kept beside the lists, the newest [MAX_CALLS].
+ */
+class ForMeFiledCalls(private val store: KeyValueStore) {
+    private val mutex = Mutex()
+
+    /** Records [callId]; true the first time only. */
+    suspend fun claim(callId: String): Boolean = mutex.withLock {
+        val seen = store.get(KEY)?.split('\n')?.filter { it.isNotEmpty() }.orEmpty()
+        if (callId in seen) return@withLock false
+        store.put(KEY, (seen + callId).takeLast(MAX_CALLS).joinToString("\n"))
+        true
+    }
+
+    suspend fun filed(callId: String): Boolean = mutex.withLock {
+        store.get(KEY)?.split('\n')?.contains(callId) == true
+    }
+
+    companion object {
+        const val MAX_CALLS = 200
+        private const val KEY = "chatextras4.forme.v1.filed_calls"
+    }
+}

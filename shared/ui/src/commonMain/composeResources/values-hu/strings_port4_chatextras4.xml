@@ -39,6 +39,9 @@
     <string name="cx4_forme_section">Nekem · %1$d</string>
     <string name="cx4_forme_show_all">Összes</string>
     <string name="cx4_forme_show_less">Kevesebb</string>
+    <string name="cx4_forme_added">A Nekem listádon</string>
+    <string name="cx4_forme_setting">Hermes hozzáadhat a Nekem listához</string>
+    <string name="cx4_forme_setting_detail">Ha Hermes szerint valamit csak te tudsz megtenni (bejelentkezés, telefonhívás, fizetés jóváhagyása), az magától a csevegés Nekem listájára kerül. Kikapcsolva a lépéseket a válasz alatt látod, és a Hozzáadásra koppintasz. Ehhez az átjárón kell a luna-for-me bővítmény.</string>
     <string name="cx4_receipt_job_created">Ütemezve: „%1$s”</string>
     <string name="cx4_receipt_job_updated">Módosítva: „%1$s”</string>
     <string name="cx4_receipt_job_paused">Szüneteltetve: „%1$s”</string>
@@ -57,6 +60,14 @@
     <string name="cx4_receipt_profile">A profilod frissítve</string>
     <string name="cx4_receipt_unchanged">Már megvolt; nem változott semmi.</string>
     <string name="cx4_receipt_pending">A jóváhagyásodra vár</string>
+    <plurals name="cx4_forme_asked">
+        <item quantity="one">Hermesnek %1$d dologra van szüksége tőled</item>
+        <item quantity="other">Hermesnek %1$d dologra van szüksége tőled</item>
+    </plurals>
+    <plurals name="cx4_forme_add_steps">
+        <item quantity="one">%1$d hozzáadása a Nekem listához</item>
+        <item quantity="other">%1$d hozzáadása a Nekem listához</item>
+    </plurals>
     <plurals name="cx4_receipt_memory_added">
         <item quantity="one">%1$d hozzáadva</item>
         <item quantity="other">%1$d hozzáadva</item>

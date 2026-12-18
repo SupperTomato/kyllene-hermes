@@ -46,10 +46,16 @@ sealed interface ToolReceipt {
      * removed ([actions]), staged for review ([pending]) or already there ([unchanged]). Never the memory's text.
      */
     data class Memory(val user: Boolean, val actions: Map<String, Int>, val pending: Boolean, val unchanged: Boolean) : ToolReceipt
+
+    /** Steps Hermes asked the user to do (`request_human_task`, the luna-for-me plugin), for the chat's For me list. */
+    data class ForMe(val items: List<String>) : ToolReceipt
 }
 
 /** The tools a receipt is made for. */
-val RECEIPT_TOOLS = setOf("cronjob_manage", "kanban_create", "memory")
+val RECEIPT_TOOLS = setOf("cronjob_manage", "kanban_create", "memory", FOR_ME_TOOL)
+
+/** The luna-for-me plugin's tool (server-patches/port4-chatextras4). */
+const val FOR_ME_TOOL = "request_human_task"
 
 /**
  * The receipt of the call [name] given [args] that returned [result]; null for any other tool, a failure, or a result
@@ -67,6 +73,13 @@ private fun parseReceipt(name: String, rawArgs: Any?, rawResult: Any?): ToolRece
         else -> null
     } ?: return null
     if (data["error"] != null && data["error"] !is JsonNull) return null
+    if (name == FOR_ME_TOOL) {
+        if (data.flag("ok") != true) return null
+        // What the plugin filed (already checked and trimmed there), capped again here.
+        val filed = (data["filed"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content?.trim() }
+            ?.filter { it.isNotEmpty() }?.map { it.take(140) }?.distinct()?.take(10)
+        return filed?.takeIf { it.isNotEmpty() }?.let { ToolReceipt.ForMe(it) }
+    }
     val args = when (rawArgs) {
         is JsonElement -> rawArgs.asObject()
         is String -> parseObject(rawArgs) ?: if (name == "kanban_create") JsonObject(mapOf("title" to JsonPrimitive(rawArgs))) else null
