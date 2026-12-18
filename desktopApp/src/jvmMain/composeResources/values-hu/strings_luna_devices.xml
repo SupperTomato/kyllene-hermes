@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna’s desktop chrome: the tray’s About and the About window (LunaAbout.kt). -->
+<resources>
+    <string name="tray_about">A Luna névjegye</string>
+    <string name="luna_about_version">Verzió: %1$s</string>
+    <string name="luna_about_dev_build">Fejlesztői változat</string>
+    <string name="luna_about_line">Beszélj Hermesszel, az MI-ügynököddel a számítógépeden, a telefonodon és az órádon.</string>
+    <string name="luna_about_close">Bezárás</string>
+</resources>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="2 2 44 44">
+  <!-- Luna's crescent and sparkle alone, for the tray: in a gold deep enough to read on a light panel and a dark one. -->
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="6" y1="8" x2="40" y2="42">
+      <stop offset="0" stop-color="#F6D795"/><stop offset="0.55" stop-color="#DDA746"/><stop offset="1" stop-color="#A9741F"/>
+    </linearGradient>
+  </defs>
+  <path d="M21.871,8.038A17,17 0,1 0,39.690,28.232A13.5,13.5 0,0 1,21.871,8.038Z" fill="url(#gold)"/>
+  <path d="M37,6.5l1.3,3.4 3.4,1.3 -3.4,1.3L37,15.9l-1.3,-3.4 -3.4,-1.3 3.4,-1.3Z" fill="#DDA746"/>
+</svg>
