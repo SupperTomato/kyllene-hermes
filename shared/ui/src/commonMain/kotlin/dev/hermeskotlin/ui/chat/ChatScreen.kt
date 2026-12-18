@@ -3519,8 +3519,8 @@ internal fun UserBubble(
                         Column(
                             Modifier
                                 .weight(1f, fill = false)
-                                // A sent prompt glows faintly in its own color; one still on its way doesn't.
-                                .then(if (waiting) Modifier else Modifier.glow(shape, bubbleGlow(Theme[colors][userBubble])))
+                                // A sent prompt has the design's gold edge; one still on its way doesn't.
+                                .then(if (waiting) Modifier else Modifier.border(1.dp, Theme[colors][dev.hermeskotlin.designsystem.userBubbleStroke], shape))
                                 .clip(shape)
                                 .background(Theme[colors][if (waiting) accentSoft else userBubble], shape)
                                 // The prompt being edited is outlined in the text color, which shows on the accent fill.
