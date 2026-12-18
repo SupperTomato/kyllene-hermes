@@ -20,4 +20,16 @@
     <string name="p6_pc4_rule_ask">Chaque session demande d’abord, sur le téléphone.</string>
     <string name="p6_pc4_rule_again">Envoyer, payer, supprimer, installer et les réglages système redemandent à chaque fois.</string>
     <string name="p6_pc4_rule_lock">Verrouiller le téléphone met fin à la session.</string>
+    <string name="p6_hf4_who">Qui est entendu</string>
+    <string name="p6_hf4_during">Pendant l’appel</string>
+    <string name="p6_hf4_after">Après l’appel</string>
+    <string name="p6_hf4_own_voice_short">Seules les phrases dites avec votre voix vont à Hermes ; les autres voix restent sur le téléphone.</string>
+    <string name="p6_hf4_asides_short">Après un silence, Hermes n’entend que les phrases qui commencent par son nom.</string>
+    <string name="p6_hf4_judge_short">Le petit modèle de votre passerelle décide si une phrase sans le nom s’adressait à Hermes.</string>
+    <string name="p6_hf4_judge_cost">Un court appel au modèle par phrase</string>
+    <string name="p6_hf4_quiet_short">Retient le son des autres notifications pendant que vous êtes en appel avec Hermes.</string>
+    <string name="p6_hf4_dnd_needed">Nécessite l’accès à Ne pas déranger : Luna le demande quand vous l’activez.</string>
+    <string name="p6_hf4_mmhm_short">Un léger « mm-hm » fredonné dans les pauses pendant que vous parlez, pour savoir qu’il écoute toujours.</string>
+    <string name="p6_hf4_review_short">Après un appel, Hermes garde ce qui mérite d’être retenu.</string>
+    <string name="p6_hf4_review_cost">Un tour Hermes de plus par appel</string>
 </resources>

@@ -20,4 +20,16 @@
     <string name="p6_pc4_rule_ask">Every session asks first, on the phone.</string>
     <string name="p6_pc4_rule_again">Sending, paying, deleting, installing and system settings ask again each time.</string>
     <string name="p6_pc4_rule_lock">Locking the phone ends the session.</string>
+    <string name="p6_hf4_who">Who gets heard</string>
+    <string name="p6_hf4_during">During the call</string>
+    <string name="p6_hf4_after">After the call</string>
+    <string name="p6_hf4_own_voice_short">Only lines in your own voice go to Hermes; other voices stay on the phone.</string>
+    <string name="p6_hf4_asides_short">After a quiet spell, Hermes only hears lines that start with its name.</string>
+    <string name="p6_hf4_judge_short">Your gateway’s small model decides whether a line without the name was meant for Hermes.</string>
+    <string name="p6_hf4_judge_cost">One short model call per line</string>
+    <string name="p6_hf4_quiet_short">Holds other notifications’ sounds while you’re in a call with Hermes.</string>
+    <string name="p6_hf4_dnd_needed">Needs Do Not Disturb access: Luna asks for it when you turn this on.</string>
+    <string name="p6_hf4_mmhm_short">A soft hummed “mm-hm” in pauses while you talk, so you know it’s still listening.</string>
+    <string name="p6_hf4_review_short">After a call, Hermes saves what’s worth remembering from it.</string>
+    <string name="p6_hf4_review_cost">One extra Hermes turn per call</string>
 </resources>

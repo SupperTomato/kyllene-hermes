@@ -27,17 +27,23 @@ class Handsfree4SettingsSnapshotTest {
     fun drawsTheHandsFreeRows() {
         for (dark in listOf(true, false)) {
             val mode = if (dark) "night" else "dawn"
-            val file = magpieLunaSnapshot("handsfree4-settings-$mode", widthDp = 360, heightDp = 2300, dark = dark) {
+            // The group as Settings shows it: its own label, nothing written over the shot.
+            val file = magpieLunaSnapshot("handsfree4-settings-$mode", widthDp = 360, heightDp = 1250, dark = dark) {
                 LunaStack {
-                    LunaGroup("Hands-free calls, as it comes") {
-                        Handsfree4SettingsBody(AppSettings(), {}, voicePrint = true, dndGranted = true, onAskDnd = {})
-                    }
-                    LunaGroup("Hands-free calls, all on") {
-                        Handsfree4SettingsBody(on, {}, voicePrint = false, dndGranted = false, onAskDnd = {})
+                    LunaGroup("Hands-free calls") {
+                        Handsfree4SettingsBody(AppSettings(), {}, voicePrint = true, dndGranted = false, onAskDnd = {})
                     }
                 }
             }
             assertTrue(file.length() > 0)
+            val all = magpieLunaSnapshot("handsfree4-settings-on-$mode", widthDp = 360, heightDp = 1500, dark = dark) {
+                LunaStack {
+                    LunaGroup("Hands-free calls") {
+                        Handsfree4SettingsBody(on, {}, voicePrint = false, dndGranted = false, onAskDnd = {})
+                    }
+                }
+            }
+            assertTrue(all.length() > 0)
             val cover = magpieLunaSnapshot("handsfree4-settings-cover-$mode", widthDp = 340, heightDp = 350, dark = dark) {
                 LunaStack {
                     LunaGroup("Hands-free calls") {

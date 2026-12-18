@@ -20,4 +20,16 @@
     <string name="p6_pc4_rule_ask">Minden munkamenet előbb rákérdez, a telefonon.</string>
     <string name="p6_pc4_rule_again">Küldés, fizetés, törlés, telepítés és a rendszerbeállítások minden alkalommal újra rákérdeznek.</string>
     <string name="p6_pc4_rule_lock">A telefon lezárása véget vet a munkamenetnek.</string>
+    <string name="p6_hf4_who">Kit hall meg</string>
+    <string name="p6_hf4_during">Hívás közben</string>
+    <string name="p6_hf4_after">Hívás után</string>
+    <string name="p6_hf4_own_voice_short">Csak a saját hangodon mondott mondatok jutnak el Hermeshez; más hangok a telefonon maradnak.</string>
+    <string name="p6_hf4_asides_short">Csend után Hermes csak azokat a mondatokat hallja, amelyek a nevével kezdődnek.</string>
+    <string name="p6_hf4_judge_short">Az átjáród kis modellje dönti el, hogy egy név nélküli mondat Hermesnek szólt-e.</string>
+    <string name="p6_hf4_judge_cost">Mondatonként egy rövid modellhívás</string>
+    <string name="p6_hf4_quiet_short">Visszatartja más értesítések hangját, amíg Hermesszel beszélsz.</string>
+    <string name="p6_hf4_dnd_needed">Ne zavarjanak-hozzáférés kell hozzá: Luna akkor kéri, amikor bekapcsolod.</string>
+    <string name="p6_hf4_mmhm_short">Halk, dúdolt „aha” a szünetekben, amíg beszélsz, hogy tudd: még figyel.</string>
+    <string name="p6_hf4_review_short">Hívás után Hermes elmenti, amit érdemes megjegyezni.</string>
+    <string name="p6_hf4_review_cost">Hívásonként egy extra Hermes-kör</string>
 </resources>

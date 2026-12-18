@@ -20,4 +20,16 @@
     <string name="p6_pc4_rule_ask">Jede Sitzung fragt zuerst, auf dem Handy.</string>
     <string name="p6_pc4_rule_again">Senden, Bezahlen, Löschen, Installieren und Systemeinstellungen fragen jedes Mal erneut.</string>
     <string name="p6_pc4_rule_lock">Das Sperren des Handys beendet die Sitzung.</string>
+    <string name="p6_hf4_who">Wer gehört wird</string>
+    <string name="p6_hf4_during">Während des Gesprächs</string>
+    <string name="p6_hf4_after">Nach dem Gespräch</string>
+    <string name="p6_hf4_own_voice_short">Nur Sätze in deiner eigenen Stimme gehen an Hermes; andere Stimmen bleiben auf dem Telefon.</string>
+    <string name="p6_hf4_asides_short">Nach einer stillen Phase hört Hermes nur Sätze, die mit seinem Namen beginnen.</string>
+    <string name="p6_hf4_judge_short">Das kleine Modell deines Gateways entscheidet, ob ein Satz ohne Namen für Hermes gedacht war.</string>
+    <string name="p6_hf4_judge_cost">Ein kurzer Modellaufruf pro Satz</string>
+    <string name="p6_hf4_quiet_short">Hält die Töne anderer Benachrichtigungen zurück, während du mit Hermes sprichst.</string>
+    <string name="p6_hf4_dnd_needed">Braucht Zugriff auf „Bitte nicht stören“: Luna fragt danach, wenn du das einschaltest.</string>
+    <string name="p6_hf4_mmhm_short">Ein leises gesummtes „Mhm“ in Pausen, während du sprichst, damit du weißt, dass es noch zuhört.</string>
+    <string name="p6_hf4_review_short">Nach einem Gespräch speichert Hermes, was sich zu merken lohnt.</string>
+    <string name="p6_hf4_review_cost">Eine zusätzliche Hermes-Runde pro Gespräch</string>
 </resources>

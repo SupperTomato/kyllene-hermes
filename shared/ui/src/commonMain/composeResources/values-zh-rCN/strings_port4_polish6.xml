@@ -20,4 +20,16 @@
     <string name="p6_pc4_rule_ask">每次会话都会先在手机上询问。</string>
     <string name="p6_pc4_rule_again">发送、付款、删除、安装和更改系统设置每次都会再问一次。</string>
     <string name="p6_pc4_rule_lock">锁定手机会结束会话。</string>
+    <string name="p6_hf4_who">谁的话会被听到</string>
+    <string name="p6_hf4_during">通话中</string>
+    <string name="p6_hf4_after">通话后</string>
+    <string name="p6_hf4_own_voice_short">只有你本人声音说的话会发给 Hermes，其他声音留在手机上。</string>
+    <string name="p6_hf4_asides_short">安静一段时间后，Hermes 只听以它名字开头的话。</string>
+    <string name="p6_hf4_judge_short">由你网关上的小模型判断没叫名字的话是不是对 Hermes 说的。</string>
+    <string name="p6_hf4_judge_cost">每句话一次简短的模型调用</string>
+    <string name="p6_hf4_quiet_short">与 Hermes 通话时，暂停其他通知的提示音。</string>
+    <string name="p6_hf4_dnd_needed">需要“勿扰”权限：开启时 Luna 会请求。</string>
+    <string name="p6_hf4_mmhm_short">你说话停顿时轻声“嗯嗯”，让你知道它还在听。</string>
+    <string name="p6_hf4_review_short">通话结束后，Hermes 会记下值得记住的内容。</string>
+    <string name="p6_hf4_review_cost">每次通话多一轮 Hermes 回合</string>
 </resources>
