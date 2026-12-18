@@ -103,9 +103,9 @@ class MagpieTrafficSnapshotTest {
 
     @Test
     fun drawsTheTrafficTab() {
-        val phone = magpieSnapshot("traffic-phone-light", heightDp = 2900) { MagpieTrafficView(reply, heat = heat, stacks = stacks, fetchedAt = null) }
-        val dark = magpieSnapshot("traffic-phone-dark", heightDp = 2900, dark = true) { MagpieTrafficView(reply, heat = heat, stacks = null) }
-        val wide = magpieSnapshot("traffic-desktop", widthDp = 1100, heightDp = 1900) { MagpieTrafficView(reply, heat = heat, stacks = stacks) }
+        val phone = magpieLunaSnapshot("traffic-phone-light", heightDp = 2900, page = MagpieTab.Traffic) { MagpieTrafficView(reply, heat = heat, stacks = stacks, fetchedAt = null) }
+        val dark = magpieLunaSnapshot("traffic-phone-dark", heightDp = 2900, dark = true, page = MagpieTab.Traffic) { MagpieTrafficView(reply, heat = heat, stacks = null) }
+        val wide = magpieLunaSnapshot("traffic-desktop", widthDp = 1100, heightDp = 1900) { MagpieTrafficView(reply, heat = heat, stacks = stacks) }
         listOf(phone, dark, wide).forEach { assertTrue(it.length() > 1000, "nothing drawn to $it") }
     }
 
@@ -121,7 +121,7 @@ class MagpieTrafficSnapshotTest {
             ),
             savings = null,
         )
-        val file = magpieSnapshot("traffic-phone-sparse", heightDp = 2300) { MagpieTrafficView(sparse, days = 7, heat = null, heatError = "usage-heatmap: timed out") }
+        val file = magpieLunaSnapshot("traffic-phone-sparse", heightDp = 2300) { MagpieTrafficView(sparse, days = 7, heat = null, heatError = "usage-heatmap: timed out") }
         assertTrue(file.length() > 1000)
     }
 }

@@ -56,26 +56,26 @@ class MagpieVoiceSnapshotTest {
 
     @Test
     fun phoneLight() {
-        val file = magpieSnapshot("voice-phone-light", heightDp = 3000) { MagpieVoiceView(reply, fetchedAt = "2026-12-10T11:58:00+00:00", now = now) }
+        val file = magpieLunaSnapshot("voice-phone-light", heightDp = 3000, page = MagpieTab.Voice) { MagpieVoiceView(reply, fetchedAt = "2026-12-10T11:58:00+00:00", now = now) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun phoneDark() {
-        val file = magpieSnapshot("voice-phone-dark", heightDp = 3000, dark = true) { MagpieVoiceView(reply, now = now) }
+        val file = magpieLunaSnapshot("voice-phone-dark", heightDp = 3000, dark = true, page = MagpieTab.Voice) { MagpieVoiceView(reply, now = now) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun desktop() {
-        val file = magpieSnapshot("voice-desktop", widthDp = 1100, heightDp = 1900) { MagpieVoiceView(reply, now = now) }
+        val file = magpieLunaSnapshot("voice-desktop", widthDp = 1100, heightDp = 1900) { MagpieVoiceView(reply, now = now) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun nothingYet() {
         val empty = MagpieApi.parseReply("""{"errors":["voice: timed out"]}""").decodeMagpie<MagpieVoiceReply>()
-        val file = magpieSnapshot("voice-empty", heightDp = 900) { MagpieVoiceView(empty, notes = listOf("voice: timed out"), now = now) }
+        val file = magpieLunaSnapshot("voice-empty", heightDp = 900) { MagpieVoiceView(empty, notes = listOf("voice: timed out"), now = now) }
         assertTrue(file.length() > 1000)
     }
 }

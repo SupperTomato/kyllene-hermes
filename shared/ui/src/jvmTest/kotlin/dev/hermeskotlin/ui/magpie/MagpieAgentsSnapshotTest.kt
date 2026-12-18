@@ -105,37 +105,37 @@ class MagpieAgentsSnapshotTest {
 
     @Test
     fun drawsThePhoneInLight() {
-        val file = magpieSnapshot("agents-phone-light", 412, 3000) { MagpieTabScroll { MagpieAgentsView(reply) } }
+        val file = magpieLunaSnapshot("agents-phone-light", 360, 3000, page = MagpieTab.Agents) { MagpieTabScroll { MagpieAgentsView(reply) } }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun drawsThePhoneInDark() {
-        val file = magpieSnapshot("agents-phone-dark", 412, 3000, dark = true) { MagpieTabScroll { MagpieAgentsView(reply) } }
+        val file = magpieLunaSnapshot("agents-phone-dark", 360, 3000, dark = true, page = MagpieTab.Agents) { MagpieTabScroll { MagpieAgentsView(reply) } }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun drawsTheDesktop() {
-        val file = magpieSnapshot("agents-desktop", 1100, 1800) { MagpieTabScroll { MagpieAgentsView(reply) } }
+        val file = magpieLunaSnapshot("agents-desktop", 1100, 1800) { MagpieTabScroll { MagpieAgentsView(reply) } }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun drawsAnEmptyReply() {
-        val file = magpieSnapshot("agents-empty", 412, 1400) { MagpieTabScroll { MagpieAgentsView(AgentsReply(days = 1)) } }
+        val file = magpieLunaSnapshot("agents-empty", 360, 1400) { MagpieTabScroll { MagpieAgentsView(AgentsReply(days = 1)) } }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun drawsAnAppAndASession() {
-        val file = magpieSnapshot("agents-detail", 412, 1900) {
+        val file = magpieLunaSnapshot("agents-detail", 360, 1900) {
             Column(Modifier.padding(16.dp)) {
                 MagpieAgentsAppView(reply.apps[1], app, magpieSeriesColor(2), reply.dashboardUrl)
             }
         }
         assertTrue(file.length() > 1000)
-        val session = magpieSnapshot("agents-session", 412, 1100, dark = true) {
+        val session = magpieLunaSnapshot("agents-session", 360, 1100, dark = true) {
             Column(Modifier.padding(16.dp)) {
                 MagpieAgentsSessionView(reply.sessions[0], talk, onToggleTalk = {}, onCopy = {})
             }

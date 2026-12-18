@@ -108,7 +108,7 @@ class MagpieRequestsSnapshotTest {
 
     @Test
     fun drawsTheTabOnAPhoneLight() {
-        val file = magpieSnapshot("requests-phone-light", heightDp = 2600) {
+        val file = magpieLunaSnapshot("requests-phone-light", heightDp = 2600, page = MagpieTab.Requests) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) { MagpieRequestsView(RequestsSamples.reply) }
         }
         assertTrue(file.length() > 1000)
@@ -116,7 +116,7 @@ class MagpieRequestsSnapshotTest {
 
     @Test
     fun drawsTheTabOnAPhoneDarkFiltered() {
-        val file = magpieSnapshot("requests-phone-dark", heightDp = 1500, dark = true) {
+        val file = magpieLunaSnapshot("requests-phone-dark", heightDp = 1500, dark = true, page = MagpieTab.Requests) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
                 MagpieRequestsView(RequestsSamples.reply, filter = RequestsFilter(status = RequestsStatus.Failed, days = 1), page = 2)
             }
@@ -126,7 +126,7 @@ class MagpieRequestsSnapshotTest {
 
     @Test
     fun drawsTheTabOnADesktop() {
-        val file = magpieSnapshot("requests-desktop", widthDp = 1100, heightDp = 1700) {
+        val file = magpieLunaSnapshot("requests-desktop", widthDp = 1100, heightDp = 1700) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) { MagpieRequestsView(RequestsSamples.reply, message = "Copied 14 requests as CSV" to MagpieTone.Good) }
         }
         assertTrue(file.length() > 1000)
@@ -134,7 +134,7 @@ class MagpieRequestsSnapshotTest {
 
     @Test
     fun drawsAnEmptyFilteredPage() {
-        val file = magpieSnapshot("requests-empty", heightDp = 900) {
+        val file = magpieLunaSnapshot("requests-empty", heightDp = 900) {
             Column(Modifier.padding(16.dp)) { MagpieRequestsView(RequestsReply(), filter = RequestsFilter(minCost = 1.0)) }
         }
         assertTrue(file.length() > 1000)
@@ -148,7 +148,7 @@ class MagpieRequestsSnapshotTest {
             Triple("requests-detail-failed", failed, MagpieLoad(value = RequestsTraceReply(found = false, reason = "The dashboard keeps the newest routes of a day; this request is older."))),
             Triple("requests-detail-no-route", RequestsSamples.rows[6], null),
         )) {
-            val file = magpieSnapshot(name, heightDp = 1400) {
+            val file = magpieLunaSnapshot(name, heightDp = 1400) {
                 Column(Modifier.fillMaxWidth().background(Theme[colors][surface]).padding(20.dp)) {
                     MagpieRequestsDetail(row, trace, RequestsSamples.reply.dashboardUrl)
                 }

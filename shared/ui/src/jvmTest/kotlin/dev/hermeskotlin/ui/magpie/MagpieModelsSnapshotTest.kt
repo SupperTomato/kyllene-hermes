@@ -63,15 +63,15 @@ class MagpieModelsSnapshotTest {
 
     @Test
     fun drawsTheModelsTab() {
-        val phone = magpieSnapshot("models-phone-light", heightDp = 3400) { MagpieModelsView(reply) }
-        val dark = magpieSnapshot("models-phone-dark", heightDp = 3400, dark = true) { MagpieModelsView(reply, picked = "model-c-long-name-preview") }
-        val wide = magpieSnapshot("models-desktop", widthDp = 1100, heightDp = 2300) { MagpieModelsView(reply) }
+        val phone = magpieLunaSnapshot("models-phone-light", heightDp = 3400, page = MagpieTab.Models) { MagpieModelsView(reply) }
+        val dark = magpieLunaSnapshot("models-phone-dark", heightDp = 3400, dark = true, page = MagpieTab.Models) { MagpieModelsView(reply, picked = "model-c-long-name-preview") }
+        val wide = magpieLunaSnapshot("models-desktop", widthDp = 1100, heightDp = 2300) { MagpieModelsView(reply) }
         listOf(phone, dark, wide).forEach { assertTrue(it.length() > 1000, "nothing drawn to $it") }
     }
 
     @Test
     fun drawsNoModels() {
-        val file = magpieSnapshot("models-phone-empty", heightDp = 500) { MagpieModelsView(ModelsReply(days = 7), notes = listOf("models: timed out")) }
+        val file = magpieLunaSnapshot("models-phone-empty", heightDp = 500) { MagpieModelsView(ModelsReply(days = 7), notes = listOf("models: timed out")) }
         assertTrue(file.length() > 1000)
     }
 }

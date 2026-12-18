@@ -75,25 +75,25 @@ class MagpiePrivacySnapshotTest {
 
     @Test
     fun phoneLight() {
-        val file = magpieSnapshot("privacy-phone-light", heightDp = 3000) { MagpiePrivacyView(reply, more, PrivacyRange.Week, hourNow = 11) }
+        val file = magpieLunaSnapshot("privacy-phone-light", heightDp = 3000, page = MagpieTab.Privacy) { MagpiePrivacyView(reply, more, PrivacyRange.Week, hourNow = 11) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun phoneDark() {
-        val file = magpieSnapshot("privacy-phone-dark", heightDp = 3000, dark = true) { MagpiePrivacyView(reply, more, PrivacyRange.Week, hourNow = 11) }
+        val file = magpieLunaSnapshot("privacy-phone-dark", heightDp = 3000, dark = true, page = MagpieTab.Privacy) { MagpiePrivacyView(reply, more, PrivacyRange.Week, hourNow = 11) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun desktop() {
-        val file = magpieSnapshot("privacy-desktop", widthDp = 1100, heightDp = 2400) { MagpiePrivacyView(reply, more, PrivacyRange.Week, hourNow = 11) }
+        val file = magpieLunaSnapshot("privacy-desktop", widthDp = 1100, heightDp = 2400) { MagpiePrivacyView(reply, more, PrivacyRange.Week, hourNow = 11) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun withoutTheGrid() {
-        val file = magpieSnapshot("privacy-phone-summary-only", heightDp = 3300) {
+        val file = magpieLunaSnapshot("privacy-phone-summary-only", heightDp = 3300) {
             MagpiePrivacyView(reply.copy(setup = PrivacySetup()), null, PrivacyRange.Month, moreError = "timed out")
         }
         assertTrue(file.length() > 1000)
