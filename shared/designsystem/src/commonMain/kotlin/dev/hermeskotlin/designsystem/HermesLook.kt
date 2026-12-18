@@ -33,7 +33,7 @@ private val colorTokensByName: Map<String, ThemeToken<Color>> = listOf(
     onUserBubble, text, textSecondary, textTertiary, textMuted, accent, onAccent, accentText, accentSoft, inverse,
     onInverse, stroke, strokeStrong, danger, success, warning, dangerSoft, successSoft, warningSoft,
     accentHigh, accentLow, accentStroke, accentGlow, navGlass, scrim, moonShade, highlight, cardShadow, lift,
-    skyTop, skyMid, skyGlow, skyWash, skyWash2, switchTrackOff, switchThumbOff, switchThumbOn,
+    skyTop, skyMid, skyBottom, skyGlow, skyWash, skyWash2, switchTrackOff, switchThumbOff, switchThumbOn,
     tintPeriwinkle, tintLilac, tintMint, tintRose, tintAmber, tintSky, tintSilver,
 ).associateBy { it.name }
 
@@ -55,7 +55,7 @@ internal fun lookColors(base: Map<ThemeToken<Color>, Color>, overrides: Map<Stri
     }
     follow(
         background,
-        skyTop to { it }, skyMid to { it },
+        skyTop to { it }, skyMid to { it }, skyBottom to { it },
         skyGlow to { Color.Transparent }, skyWash to { Color.Transparent }, skyWash2 to { Color.Transparent },
     )
     follow(

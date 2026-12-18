@@ -35,6 +35,8 @@ internal object Moonlight {
     val DawnGround = Color(0xFFF7F2EA)
     val DawnSkyTop = Color(0xFFFCF6EE)
     val DawnSkyMid = Color(0xFFF7F1E7)
+    // The design's `--fade-to`: Dawn's sky settles a shade deeper than its paper ground.
+    val DawnSkyBottom = Color(0xFFF3ECE1)
     val DawnInk = Color(0xFF281E0C)
     val DawnLine = Color(0xFF3C280C)
     val DawnText = Color(0xFF151822)
@@ -48,8 +50,11 @@ internal object Moonlight {
     val DawnSuccess = Color(0xFF268A56)
     val DawnWarning = Color(0xFFA66B14)
 
-    /** The moon's own gold light in the sky, whatever the accent: it is the moon's, not the app's. */
-    val NightMoonglow = Color(0xFFF2CE86).copy(alpha = 0.2f)
+    /**
+     * The moon's own gold light in the sky, whatever the accent: it is the moon's, not the app's. The design's gold
+     * (#F2CE86) mixed over the navy sky reads grey; a slightly warmer gold at the same strength reads as warm light.
+     */
+    val NightMoonglow = Color(0xFFFFC978).copy(alpha = 0.2f)
     val DawnMoonglow = Color(0xFFFFB470).copy(alpha = 0.32f)
 }
 
@@ -110,6 +115,7 @@ internal fun moonlightNightColors(a: AccentColors): Map<ThemeToken<Color>, Color
     lift to Color.Black.copy(alpha = 0.42f),
     skyTop to Moonlight.NightSkyTop,
     skyMid to Moonlight.NightSkyMid,
+    skyBottom to Moonlight.NightGround,
     skyGlow to Moonlight.NightMoonglow,
     skyWash to Color(0xFF7888FF).copy(alpha = 0.17f),
     skyWash2 to Color(0xFF60D2BE).copy(alpha = 0.07f),
@@ -163,6 +169,7 @@ internal fun moonlightDawnColors(a: AccentColors): Map<ThemeToken<Color>, Color>
     lift to Color(0xFF463214).copy(alpha = 0.18f),
     skyTop to Moonlight.DawnSkyTop,
     skyMid to Moonlight.DawnSkyMid,
+    skyBottom to Moonlight.DawnSkyBottom,
     skyGlow to Moonlight.DawnMoonglow,
     skyWash to Color(0xFF9C92FF).copy(alpha = 0.19f),
     skyWash2 to Color.Transparent,
@@ -192,6 +199,7 @@ internal fun withLunaExtras(base: Map<ThemeToken<Color>, Color>, dark: Boolean):
         lift to Color.Black.copy(alpha = if (dark) 0.4f else 0.16f),
         skyTop to ground,
         skyMid to ground,
+        skyBottom to ground,
         skyGlow to Color.Transparent,
         skyWash to Color.Transparent,
         skyWash2 to Color.Transparent,
