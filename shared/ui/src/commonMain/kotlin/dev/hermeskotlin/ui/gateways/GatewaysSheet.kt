@@ -1,5 +1,9 @@
 package dev.hermeskotlin.ui.gateways
 
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.designsystem.text as textColor
+
 import dev.hermeskotlin.designsystem.components.handCursor
 
 import androidx.compose.foundation.background
@@ -134,36 +138,18 @@ fun GatewaysSheet(
 
     BottomSheet(visible = visible, onDismiss = onDismiss) {
         SheetHeader(stringResource(Res.string.gateways_title), stringResource(Res.string.gateways_detail))
-        // A card each; the sheet scrolls only when there are more than fit.
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(max = 480.dp)
-                .verticalScrollWithBar()
-                .padding(horizontal = 14.dp, vertical = 2.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            list.ordered.forEach { gateway ->
-                GatewayRow(
-                    gateway = gateway,
-                    primary = gateway.url == list.primary?.url,
-                    // With one gateway saved, "Primary" says nothing.
-                    showPrimary = list.gateways.size > 1,
-                    active = gateway.url == activeUrl,
-                    connectedAt = connectedAt.takeIf { gateway.url == activeUrl },
-                    signedIn = gateway.url in choices.signedIn,
-                    sameMachine = list.sameMachine(gateway.url).map { it.label },
-                    onClick = { onDismiss(); onSwitch(gateway) },
-                    onSetPrimary = { onSetPrimary(gateway) },
-                    onRename = { renameTarget = gateway },
-                    onRemove = { removeTarget = gateway },
-                    onClientCert = { certTarget = gateway },
-                    // With nothing else saved, there's no other address to pick.
-                    onSameMachine = { machineTarget = gateway }.takeIf { list.gateways.size > 1 },
-                    onLocalUrl = { homeTarget = gateway },
-                )
-            }
-        }
+        GatewaysSheetList(
+            choices = choices,
+            activeUrl = activeUrl,
+            connectedAt = connectedAt,
+            onSwitch = { onDismiss(); onSwitch(it) },
+            onSetPrimary = onSetPrimary,
+            onRename = { renameTarget = it },
+            onRemove = { removeTarget = it },
+            onClientCert = { certTarget = it },
+            onSameMachine = { machineTarget = it },
+            onLocalUrl = { homeTarget = it },
+        )
         Spacer(Modifier.height(6.dp))
         SheetAction(stringResource(Res.string.connect_add_gateway), Lucide.Plus, onClick = { onDismiss(); onAdd() })
     }
@@ -179,6 +165,59 @@ fun GatewaysSheet(
         onPick = { gateway, other -> machineTarget = null; onSetSameMachine(gateway, other) },
     )
     HomeAddressDialog(homeTarget, onDismiss = { homeTarget = null }, onSet = { gateway, url -> homeTarget = null; onSetLocalUrl(gateway, url) })
+}
+
+/**
+ * The saved gateways on one glass card, primary first, dividers inset to the names; the sheet scrolls only when
+ * there are more than fit.
+ */
+@Composable
+internal fun GatewaysSheetList(
+    choices: GatewayChoices,
+    activeUrl: String?,
+    connectedAt: String?,
+    onSwitch: (SavedGateway) -> Unit,
+    onSetPrimary: (SavedGateway) -> Unit,
+    onRename: (SavedGateway) -> Unit,
+    onRemove: (SavedGateway) -> Unit,
+    onClientCert: (SavedGateway) -> Unit,
+    onSameMachine: (SavedGateway) -> Unit,
+    onLocalUrl: (SavedGateway) -> Unit,
+) {
+    val list = choices.list
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(max = 480.dp)
+            .verticalScrollWithBar()
+            .padding(horizontal = 12.dp, vertical = 2.dp),
+    ) {
+        Surface(Modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth()) {
+                list.ordered.forEachIndexed { i, gateway ->
+                    if (i > 0) Box(Modifier.fillMaxWidth().padding(start = 62.dp).height(1.dp).background(Theme[colors][stroke]))
+                    GatewayRow(
+                        gateway = gateway,
+                        primary = gateway.url == list.primary?.url,
+                        // With one gateway saved, "Primary" says nothing.
+                        showPrimary = list.gateways.size > 1,
+                        active = gateway.url == activeUrl,
+                        connectedAt = connectedAt.takeIf { gateway.url == activeUrl },
+                        signedIn = gateway.url in choices.signedIn,
+                        sameMachine = list.sameMachine(gateway.url).map { it.label },
+                        onClick = { onSwitch(gateway) },
+                        onSetPrimary = { onSetPrimary(gateway) },
+                        onRename = { onRename(gateway) },
+                        onRemove = { onRemove(gateway) },
+                        onClientCert = { onClientCert(gateway) },
+                        // With nothing else saved, there's no other address to pick.
+                        onSameMachine = { onSameMachine(gateway) }.takeIf { list.gateways.size > 1 },
+                        onLocalUrl = { onLocalUrl(gateway) },
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -217,57 +256,36 @@ private fun GatewayRow(
             RowMenuItem(remove, Lucide.Trash2, destructive = true, run = onRemove),
         )
     }
-    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     Row(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 60.dp)
-            .clip(shape)
-            .background(Theme[colors][if (active) accentSoft else surface2])
-            .border(1.dp, Theme[colors][stroke], shape)
+            .heightIn(min = 64.dp)
             .handCursor()
             .clickable(onClick = onClick)
             .then(if (isDesktop) Modifier.onSecondaryPress { contextOpen = true } else Modifier)
             .semantics { selected = active }
-            .padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+            .padding(start = 12.dp, end = 0.dp, top = 10.dp, bottom = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier.size(36.dp).background(Theme[colors][if (active) accent else surface3], RoundedCornerShape(10.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            val initial = gateway.label.firstOrNull()?.takeIf { it.isLetter() }
-            // A gateway known only by its address gets a server, not the first digit of its IP.
-            if (initial == null) {
-                UnstyledIcon(Lucide.Server, contentDescription = null, tint = Theme[colors][if (active) onAccent else textSecondary], modifier = Modifier.size(17.dp))
-            } else {
-                Text(
-                    initial.uppercase(),
-                    style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold),
-                    color = Theme[colors][if (active) onAccent else textSecondary],
-                )
-            }
-        }
+        val initial = gateway.label.firstOrNull()?.takeIf { it.isLetter() }
+        // A gateway known only by its address gets a server, not the first digit of its IP. The one in use is gold.
+        TintedIcon(
+            Lucide.Server.takeIf { initial == null },
+            Theme[colors][if (active) accent else tintPeriwinkle],
+            letter = initial?.uppercase(),
+        )
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     gateway.label,
-                    style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold),
-                    color = Theme[colors][text],
+                    style = Theme[typography][body].copy(fontWeight = FontWeight.Medium),
+                    color = Theme[colors][textColor],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                if (primary && showPrimary) {
-                    Text(
-                        stringResource(Res.string.gateways_primary),
-                        style = Theme[typography][caption].copy(fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold),
-                        color = Theme[colors][textSecondary],
-                        maxLines = 1,
-                        modifier = Modifier.background(Theme[colors][surface3], CircleShape).padding(horizontal = 7.dp, vertical = 1.dp),
-                    )
-                }
+                if (primary && showPrimary) Tag(stringResource(Res.string.gateways_primary))
             }
             val address = gateway.url.substringAfter("://").takeIf { gateway.name != null && it != gateway.label }
             if (address != null || !signedIn) {
@@ -275,7 +293,7 @@ private fun GatewayRow(
                     if (address != null) {
                         Text(
                             address,
-                            style = Theme[typography][code].copy(fontSize = 11.5.sp),
+                            style = Theme[typography][code].copy(fontSize = 12.sp),
                             color = Theme[colors][textTertiary],
                             // Two lines: a LAN name beside the buttons does not fit on one, and one line cuts the
                             // host mid-name rather than ending it.
@@ -307,19 +325,18 @@ private fun GatewayRow(
             if (connectedAt != null) {
                 Text(
                     stringResource(Res.string.gateways_connected_at, connectedAt),
-                    style = Theme[typography][caption].copy(fontSize = 11.5.sp),
+                    style = Theme[typography][caption],
                     color = Theme[colors][textSecondary],
-                    maxLines = 2,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 // Through the parsed address: the socket's is normalised, the setting is as typed.
                 val atHome = connectedAt == gateway.localGatewayUrl?.value
                 Text(
                     stringResource(if (atHome) Res.string.gateways_via_home else Res.string.gateways_via_public),
-                    style = Theme[typography][caption].copy(fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold),
+                    style = Theme[typography][caption],
                     color = Theme[colors][if (atHome) accentText else textTertiary],
                     maxLines = 1,
-                    modifier = Modifier.padding(start = 12.dp),
                 )
             }
         }
@@ -339,10 +356,9 @@ private fun GatewayRow(
             },
         ) {
             val moreFor = stringResource(Res.string.gateways_more_for, gateway.label)
-            // 30dp rather than IconButton's 48dp box: that box read as a gap twice the size of the row's own, and
-            // came out of the address beside it.
+            // A 48dp target with the glyph at the row's end, so the gap beside it stays the row's own.
             Box(
-                Modifier.size(30.dp).clip(CircleShape).handCursor().clickable { menuOpen = true }
+                Modifier.size(MinTouchTarget).clip(CircleShape).handCursor().clickable { menuOpen = true }
                     .semantics { contentDescription = moreFor },
                 contentAlignment = Alignment.Center,
             ) {
