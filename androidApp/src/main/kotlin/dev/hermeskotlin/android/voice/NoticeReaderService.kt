@@ -56,6 +56,8 @@ class NoticeReaderService : NotificationListenerService() {
     private var screenWatch: BroadcastReceiver? = null
 
     override fun onListenerConnected() {
+        // The agent-facing features read from this one listener too (messages4/Messages4Listener.kt).
+        dev.hermeskotlin.android.messages4.Messages4Listener.connected(this)
         reading?.cancel()
         reading = scope.launch { for (said in queue) say(said) }
         if (screenWatch == null) {
@@ -74,12 +76,15 @@ class NoticeReaderService : NotificationListenerService() {
     }
 
     override fun onListenerDisconnected() {
+        dev.hermeskotlin.android.messages4.Messages4Listener.disconnected(this)
         reading?.cancel()
         reading = null
         speaking?.cancel()
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification, rankingMap: RankingMap?) {
+        // Watch rules, forwarding, suggested replies and the Notifications tool, each behind its own switch.
+        dev.hermeskotlin.android.messages4.Messages4Listener.posted(this, sbn)
         val prefs = settings.settings.value ?: return
         if (!prefs.readNotificationsAloud) return
         val notice = runCatching { notice(sbn, rankingMap) }.getOrNull() ?: return
@@ -90,6 +95,10 @@ class NoticeReaderService : NotificationListenerService() {
         val said = if (prefs.voiceOutput3Phone.noticeSenderOnly) NoticePrivacy.senderOnly(notice.appLabel, notice.title) else NoticeSpeech.phrase(notice)
         if (!recent.fresh(sbn.key, said, SystemClock.elapsedRealtime())) return
         queue.trySend(said)
+    }
+
+    override fun onNotificationRemoved(sbn: StatusBarNotification) {
+        dev.hermeskotlin.android.messages4.Messages4Listener.removed(sbn)
     }
 
     override fun onDestroy() {

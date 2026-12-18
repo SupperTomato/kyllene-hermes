@@ -40,6 +40,8 @@ class PhoneSwitchesTest {
             PhoneTool.Intent, PhoneTool.Photos, PhoneTool.CallLog, PhoneTool.Compose, PhoneTool.ScreenRecord,
             // Round 3's settings tool (entry3).
             PhoneTool.LunaSettings,
+            // Round 4's (messages4): texts, notifications and watch rules ask first; a code's reveal asks every time.
+            PhoneTool.Messages, PhoneTool.Notifications, PhoneTool.Watch, PhoneTool.OtpReveal,
         )
         for (tool in PhoneTool.entries) {
             assertEquals(tool in changes, defaults.requiresPhoneToolPermission(tool), tool.id)
@@ -55,11 +57,12 @@ class PhoneSwitchesTest {
                 PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record, PhoneTool.Health,
                 PhoneTool.Intent, PhoneTool.Photos, PhoneTool.CallLog, PhoneTool.Compose, PhoneTool.ScreenRecord,
                 PhoneTool.LunaSettings,
+                PhoneTool.Messages, PhoneTool.Notifications, PhoneTool.Watch, PhoneTool.OtpReveal,
             )
             assertEquals(tool in asks, ask.requiresPhoneToolPermission(tool), tool.id)
             assertTrue(ask.enabledPhoneTools().isEmpty())
             // Intents, calls/texts/emails and screen recording ask every time: "don't ask" counts for nothing there.
-            val always = tool in setOf(PhoneTool.Intent, PhoneTool.Compose, PhoneTool.ScreenRecord, PhoneTool.LunaSettings)
+            val always = tool in setOf(PhoneTool.Intent, PhoneTool.Compose, PhoneTool.ScreenRecord, PhoneTool.LunaSettings, PhoneTool.OtpReveal)
             assertEquals(always, ask.copy(phoneToolsAsk = mapOf(tool.id to false)).requiresPhoneToolPermission(tool), tool.id)
         }
     }

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, messages4: watch alerts, suggested replies, the SMS relay and the phone tools' questions. -->
+<resources>
+    <string name="m4_channel_watch">Watch rules</string>
+    <string name="m4_channel_watch_detail">A rule Hermes set matched on the phone.</string>
+    <string name="m4_channel_replies">Suggested replies</string>
+    <string name="m4_channel_replies_detail">Replies Hermes drafted for other apps’ messages.</string>
+    <string name="m4_channel_relay">Texts with Hermes</string>
+    <string name="m4_channel_relay_detail">Texts from your trusted number and Hermes’s replies.</string>
+    <string name="m4_watch_fired">Watch rule: %1$s</string>
+    <string name="m4_watch_not_told">Hermes wasn’t told: %1$s</string>
+    <string name="m4_relay_title">Texts with Hermes</string>
+    <string name="m4_relay_expired">A text from your trusted number waited over 30 minutes and wasn’t sent to Hermes.</string>
+    <string name="m4_relay_not_repeated">A text from your trusted number may have reached Hermes, but no reply came back. It isn’t sent again: look in the chat.</string>
+    <string name="m4_relay_limit">Hermes replied, but Luna has sent its texts for today. The reply is in the chat.</string>
+    <string name="m4_relay_declined">The reply wasn’t sent. It’s in the chat.</string>
+    <string name="m4_relay_send_failed">The reply by text failed to send. It’s in the chat.</string>
+    <string name="m4_relay_replied">Hermes’s reply went back by text.</string>
+    <string name="m4_relay_ask_title">Send Hermes’s reply by text?</string>
+    <string name="m4_relay_ask">To %1$s: %2$s</string>
+    <string name="m4_relay_allow">Send</string>
+    <string name="m4_relay_deny">Don’t send</string>
+    <string name="m4_reply_offer">New message from %1$s. Draft a reply?</string>
+    <string name="m4_reply_draft">Draft reply</string>
+    <string name="m4_reply_title">Reply to %1$s</string>
+    <string name="m4_reply_next">Next: %1$s</string>
+    <string name="m4_reply_event">Plan: %1$s, %2$s</string>
+    <string name="m4_reply_send">Send</string>
+    <string name="m4_reply_edit">Edit</string>
+    <string name="m4_reply_edit_hint">Your reply</string>
+    <string name="m4_reply_calendar">Add to calendar</string>
+    <string name="m4_q_messages_title">Read your texts?</string>
+    <string name="m4_q_messages_search">Hermes wants to search your texts for “%1$s”, from the last %2$d days.</string>
+    <string name="m4_q_messages_from">Hermes wants to read your texts with %1$s, from the last %2$d days.</string>
+    <string name="m4_q_messages_recent">Hermes wants to read your %1$d newest texts, from the last %2$d days.</string>
+    <string name="m4_q_draft_title">Draft a text?</string>
+    <string name="m4_q_draft">Hermes wants to open a draft to %1$s in your messages app: “%2$s”. You press Send there.</string>
+    <string name="m4_q_notices_title">Read your notifications?</string>
+    <string name="m4_q_notices">Hermes wants to read up to %1$d recent notifications from the apps you picked.</string>
+    <string name="m4_q_watch_title">Add a watch rule?</string>
+    <string name="m4_q_watch">Hermes wants the phone to watch for: %1$s.</string>
+    <string name="m4_q_reveal_title">Show Hermes a code?</string>
+    <string name="m4_q_reveal">Hermes asks for your newest one-time code, to: %1$s</string>
+    <string name="m4_q_reveal_from">Hermes asks for your newest one-time code from %1$s, to: %2$s</string>
+</resources>

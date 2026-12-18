@@ -48,7 +48,8 @@ internal val PhoneTool.tools3TitleRes: StringResource
         PhoneTool.Wifi -> Res.string.pt3_tool_wifi
         PhoneTool.ScreenRecord -> Res.string.pt3_tool_screenrec
         PhoneTool.LunaSettings -> Res.string.ea3_tool_settings
-        else -> Res.string.settings_phone_tools
+        // Round 4 (Messages4Settings.kt).
+        else -> messages4TitleRes(this) ?: Res.string.settings_phone_tools
     }
 
 internal val PhoneTool.tools3DetailRes: StringResource
@@ -62,7 +63,7 @@ internal val PhoneTool.tools3DetailRes: StringResource
         PhoneTool.Wifi -> Res.string.pt3_tool_wifi_detail
         PhoneTool.ScreenRecord -> Res.string.pt3_tool_screenrec_detail
         PhoneTool.LunaSettings -> Res.string.ea3_tool_settings_detail
-        else -> Res.string.settings_phone_tools
+        else -> messages4DetailRes(this) ?: Res.string.settings_phone_tools
     }
 
 internal val PhoneTool.tools3Icon: ImageVector
@@ -76,7 +77,7 @@ internal val PhoneTool.tools3Icon: ImageVector
         PhoneTool.Wifi -> Lucide.Wifi
         PhoneTool.ScreenRecord -> Lucide.Video
         PhoneTool.LunaSettings -> Lucide.SlidersHorizontal
-        else -> Lucide.Wrench
+        else -> messages4Icon(this) ?: Lucide.Wrench
     }
 
 /** What [tool] lets the user choose under its switch, once it's on (an empty call for a tool with nothing more). */
@@ -128,7 +129,8 @@ internal fun PhoneTools3ToolRows(tool: PhoneTool, settings: AppSettings, onSetti
             Divider()
             PhoneTools3Allowlist(mine.intentAllow) { list -> change { it.copy(intentAllow = list) } }
         }
-        else -> Unit
+        // Round 4: the way to Messages and notifications (Messages4Settings.kt).
+        else -> Messages4ToolRows(tool)
     }
 }
 
@@ -136,7 +138,7 @@ internal fun PhoneTools3ToolRows(tool: PhoneTool, settings: AppSettings, onSetti
 internal fun tools3ApprovalTitle(tool: PhoneTool): StringResource? = when (tool) {
     PhoneTool.Photos -> Res.string.pt3_approval_photos
     PhoneTool.CallLog -> Res.string.pt3_approval_calllog
-    else -> null
+    else -> messages4ApprovalTitle(tool)
 }
 
 /** A choice under a tool's switch, set in like the approval switch. */

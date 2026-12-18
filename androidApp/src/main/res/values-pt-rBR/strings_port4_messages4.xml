@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, messages4: watch alerts, suggested replies, the SMS relay and the phone tools' questions. -->
+<resources>
+    <string name="m4_channel_watch">Regras de vigilância</string>
+    <string name="m4_channel_watch_detail">Uma regra do Hermes disparou no telefone.</string>
+    <string name="m4_channel_replies">Respostas sugeridas</string>
+    <string name="m4_channel_replies_detail">Respostas que o Hermes rascunhou para mensagens de outros apps.</string>
+    <string name="m4_channel_relay">SMS com o Hermes</string>
+    <string name="m4_channel_relay_detail">SMS do seu número de confiança e respostas do Hermes.</string>
+    <string name="m4_watch_fired">Regra de vigilância: %1$s</string>
+    <string name="m4_watch_not_told">O Hermes não foi avisado: %1$s</string>
+    <string name="m4_relay_title">SMS com o Hermes</string>
+    <string name="m4_relay_expired">Um SMS do seu número de confiança esperou mais de 30 minutos e não foi enviado ao Hermes.</string>
+    <string name="m4_relay_not_repeated">Um SMS do seu número de confiança pode ter chegado ao Hermes, mas nenhuma resposta voltou. Ele não é enviado de novo: veja na conversa.</string>
+    <string name="m4_relay_limit">O Hermes respondeu, mas o Luna já enviou os SMS de hoje. A resposta está na conversa.</string>
+    <string name="m4_relay_declined">A resposta não foi enviada. Está na conversa.</string>
+    <string name="m4_relay_send_failed">A resposta por SMS não pôde ser enviada. Está na conversa.</string>
+    <string name="m4_relay_replied">A resposta do Hermes voltou por SMS.</string>
+    <string name="m4_relay_ask_title">Enviar a resposta do Hermes por SMS?</string>
+    <string name="m4_relay_ask">Para %1$s: %2$s</string>
+    <string name="m4_relay_allow">Enviar</string>
+    <string name="m4_relay_deny">Não enviar</string>
+    <string name="m4_reply_offer">Nova mensagem de %1$s. Rascunhar uma resposta?</string>
+    <string name="m4_reply_draft">Rascunhar resposta</string>
+    <string name="m4_reply_title">Resposta para %1$s</string>
+    <string name="m4_reply_next">Próximo: %1$s</string>
+    <string name="m4_reply_event">Plano: %1$s, %2$s</string>
+    <string name="m4_reply_send">Enviar</string>
+    <string name="m4_reply_edit">Editar</string>
+    <string name="m4_reply_edit_hint">Sua resposta</string>
+    <string name="m4_reply_calendar">Adicionar à agenda</string>
+    <string name="m4_q_messages_title">Ler seus SMS?</string>
+    <string name="m4_q_messages_search">O Hermes quer buscar “%1$s” nos seus SMS dos últimos %2$d dias.</string>
+    <string name="m4_q_messages_from">O Hermes quer ler seus SMS com %1$s dos últimos %2$d dias.</string>
+    <string name="m4_q_messages_recent">O Hermes quer ler seus %1$d SMS mais recentes dos últimos %2$d dias.</string>
+    <string name="m4_q_draft_title">Abrir um rascunho de SMS?</string>
+    <string name="m4_q_draft">O Hermes quer abrir um rascunho para %1$s no seu app de mensagens: “%2$s”. Você toca em Enviar lá.</string>
+    <string name="m4_q_notices_title">Ler suas notificações?</string>
+    <string name="m4_q_notices">O Hermes quer ler até %1$d notificações recentes dos apps escolhidos.</string>
+    <string name="m4_q_watch_title">Adicionar uma regra de vigilância?</string>
+    <string name="m4_q_watch">O Hermes quer que o telefone vigie: %1$s.</string>
+    <string name="m4_q_reveal_title">Mostrar um código ao Hermes?</string>
+    <string name="m4_q_reveal">O Hermes pede seu código de uso único mais recente, para: %1$s</string>
+    <string name="m4_q_reveal_from">O Hermes pede seu código de uso único mais recente de %1$s, para: %2$s</string>
+</resources>

@@ -30,7 +30,8 @@ internal fun tools3Missing(context: Context, tool: PhoneTool): Array<String> {
         PhoneTool.CallLog -> if (granted(Manifest.permission.READ_CALL_LOG)) emptyArray() else arrayOf(Manifest.permission.READ_CALL_LOG)
         PhoneTool.Wifi -> if (granted(Manifest.permission.ACCESS_FINE_LOCATION)) emptyArray()
         else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
-        else -> emptyArray()
+        // Round 4: the Texts tool (Messages4Access.android.kt).
+        else -> messages4Missing(context, tool)
     }
 }
 
@@ -39,5 +40,5 @@ internal fun tools3NeedText(tool: PhoneTool): StringResource? = when (tool) {
     PhoneTool.Photos -> Res.string.pt3_need_photos
     PhoneTool.CallLog -> Res.string.pt3_need_calllog
     PhoneTool.Wifi -> Res.string.pt3_need_wifi
-    else -> null
+    else -> messages4NeedText(tool)
 }

@@ -426,6 +426,20 @@ class PushApi(private val connection: GatewayConnection) {
         return output("phone answer $body", origin)?.let(::phoneReply)?.ok == true
     }
 
+    /**
+     * Sends one batch of the phone's texts to the gateway's expiring copy, kept [days] days there (messages4; needs the
+     * herald-push patch in server-patches/port4-messages4). Null without the plugin, false when it refused.
+     */
+    suspend fun phoneSync(deviceId: String, key: String, days: Int, messages: kotlinx.serialization.json.JsonArray): Boolean? {
+        val body = buildJsonObject {
+            put("device_id", deviceId)
+            put("key", key)
+            put("retention_days", days)
+            put("messages", messages)
+        }
+        return output("phone sync $body")?.let(::phoneReply)?.ok
+    }
+
     /** What `/herald-push cron <arg>` printed (the Inbox's calls), or null when the plugin isn't loaded. */
     suspend fun cron(arg: String): String? = output("cron $arg")
 

@@ -37,6 +37,7 @@ import org.koin.dsl.module
 val notifyModule = module {
     includes(dev.hermeskotlin.android.phone.phoneAccessAndroidModule)
     includes(dev.hermeskotlin.android.phone.phoneTools3AndroidModule)
+    includes(dev.hermeskotlin.android.messages4.messages4AndroidModule)
     single { AppVisibility(androidApplication()) }
     single { BatterySaver(androidContext(), get()) }
     single {

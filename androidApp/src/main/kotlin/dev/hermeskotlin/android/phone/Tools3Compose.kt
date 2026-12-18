@@ -155,9 +155,12 @@ internal class Tools3Compose(private val context: Context, private val confirmat
             val sent = ArrayList(parts.indices.map { i ->
                 PendingIntent.getBroadcast(context, (action + i).hashCode(), Intent(action).setPackage(context.packageName), PendingIntent.FLAG_IMMUTABLE)
             })
+            // One daily limit with the texts Hermes sends back to the trusted number (messages4/Messages4Relay.kt).
+            dev.hermeskotlin.android.messages4.Messages4SmsLimit.claim(action)
             try {
                 sms.sendMultipartTextMessage(to, null, parts, sent, null)
             } catch (e: Exception) {
+                dev.hermeskotlin.android.messages4.Messages4SmsLimit.release(action)
                 throw PhoneToolException("The phone couldn't send the text (${e::class.simpleName}).")
             }
             withTimeoutOrNull(REPORT_WAIT_MS) {

@@ -735,6 +735,9 @@ data class AppSettings(
     val lunaMenuOrder: List<String> = emptyList(),
     /** The menu's pages Edit this menu hid, by name. Settings can't be hidden; a hidden page stays in search. */
     val lunaMenuHidden: List<String> = emptyList(),
+    /** Texts, notifications and codes for the agent, all off: Settings › Phone › Messages and notifications (core/messages4). This device's only. */
+    @DeviceLocal
+    val messages4: dev.hermeskotlin.core.messages4.Messages4Settings = dev.hermeskotlin.core.messages4.Messages4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */
