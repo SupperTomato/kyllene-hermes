@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w4_now_label">Luna · Most</string>
+    <string name="w4_chats_label">Luna · Csevegések</string>
+    <string name="w4_tasks_label">Luna · Feladatok</string>
+    <string name="w4_scheduled_label">Luna · Ütemezett</string>
+    <string name="w4_now_description">Ami rád vár, és amin Hermes dolgozik</string>
+    <string name="w4_chats_description">Legutóbbi csevegéseid, elöl a rád várók</string>
+    <string name="w4_tasks_description">A Kanban-tábla legfontosabb feladatai</string>
+    <string name="w4_scheduled_description">Ütemezett feladatok: elöl a hibásak, aztán a következők</string>
+    <string name="w4_locked">Az alkalmazászár be van kapcsolva: nyisd meg a Lunát.</string>
+    <string name="w4_waiting">Megjelenik, amint a Luna csatlakozik.</string>
+    <string name="w4_no_kanban">Ezen a gatewayen nincs Kanban-tábla.</string>
+    <string name="w4_quiet">Minden csendes.</string>
+    <string name="w4_empty">Még nincs itt semmi.</string>
+    <string name="w4_as_of">Állapot: %1$s</string>
+    <string name="w4_counts_now">%1$d vár rád · %2$d fut</string>
+    <string name="w4_counts_chats">%1$d vár rád</string>
+    <string name="w4_counts_tasks">%1$d fut · %2$d elakadt · %3$d ellenőrzés · %4$d kész</string>
+    <string name="w4_counts_scheduled">%1$d aktív · %2$d hibás</string>
+    <string name="w4_needs_you">rád vár</string>
+    <string name="w4_failed">hibás</string>
+    <string name="w4_paused">szüneteltetve</string>
+    <string name="w4_next">következő</string>
+    <string name="w4_lane_blocked">elakadt</string>
+    <string name="w4_lane_review">ellenőrzés</string>
+    <string name="w4_lane_running">fut</string>
+    <string name="w4_lane_ready">kész</string>
+</resources>

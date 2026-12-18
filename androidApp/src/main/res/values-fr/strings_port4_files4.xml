@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w4_now_label">Luna · Maintenant</string>
+    <string name="w4_chats_label">Luna · Discussions</string>
+    <string name="w4_tasks_label">Luna · Tâches</string>
+    <string name="w4_scheduled_label">Luna · Planifié</string>
+    <string name="w4_now_description">Ce qui vous attend et ce sur quoi Hermes travaille</string>
+    <string name="w4_chats_description">Vos discussions récentes, celles qui vous attendent d’abord</string>
+    <string name="w4_tasks_description">Les tâches les plus importantes du tableau Kanban</string>
+    <string name="w4_scheduled_description">Tâches planifiées : échecs d’abord, puis les prochaines</string>
+    <string name="w4_locked">Le verrouillage est activé : ouvrez Luna pour voir.</string>
+    <string name="w4_waiting">S’affiche dès que Luna est connectée.</string>
+    <string name="w4_no_kanban">Cette passerelle n’a pas de tableau Kanban.</string>
+    <string name="w4_quiet">Tout est calme.</string>
+    <string name="w4_empty">Rien ici pour l’instant.</string>
+    <string name="w4_as_of">À %1$s</string>
+    <string name="w4_counts_now">%1$d vous attendent · %2$d en cours</string>
+    <string name="w4_counts_chats">%1$d vous attendent</string>
+    <string name="w4_counts_tasks">%1$d en cours · %2$d bloquées · %3$d relecture · %4$d prêtes</string>
+    <string name="w4_counts_scheduled">%1$d actives · %2$d en échec</string>
+    <string name="w4_needs_you">vous attend</string>
+    <string name="w4_failed">échec</string>
+    <string name="w4_paused">en pause</string>
+    <string name="w4_next">prochaine</string>
+    <string name="w4_lane_blocked">bloquée</string>
+    <string name="w4_lane_review">relecture</string>
+    <string name="w4_lane_running">en cours</string>
+    <string name="w4_lane_ready">prête</string>
+</resources>
