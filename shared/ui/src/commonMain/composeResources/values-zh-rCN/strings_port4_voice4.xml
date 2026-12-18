@@ -3,4 +3,6 @@
     <string name="port4_voice4_heard_only_noise">只听到了噪音，所以没有发送任何内容。请再说一遍。</string>
     <string name="port4_voice4_phantoms">丢弃 Whisper 的幻听语句</string>
     <string name="port4_voice4_phantoms_detail">当本机或你的 Wyoming 服务器上的 Whisper 只为噪音写下它已知的套话（“谢谢观看”、字幕制作署名）或反复同一个词时，这段内容不会发送，语音聊天会提示只听到了噪音。只是包含这些词的句子始终会发送。</string>
+    <string name="port4_voice4_prime">锁屏时更快开始回复</string>
+    <string name="port4_voice4_prime_detail">手机锁屏时，语音聊天会从回复的第一个字起在回复的音频通道上播放静音，直到开始说话，让三星手机在高性能核心上生成语音。每次回复会多耗一点电。在你的手机上试过之前保持关闭。</string>
 </resources>

@@ -15,4 +15,10 @@ data class Voice4Settings(
      * (WhisperPhantoms.kt). A plain fix: on.
      */
     val dropWhisperPhantoms: Boolean = true,
+    /**
+     * While the phone is locked, a voice chat plays silence on the reply's audio stream from the moment its prompt goes
+     * until the first audio of the reply is ready, so Samsung moves Luna to the fast cores before the reply is made
+     * (ReplyOutputPrimer.kt). A new playback path: off until it has run on the phone.
+     */
+    val primeLockedOutput: Boolean = false,
 )

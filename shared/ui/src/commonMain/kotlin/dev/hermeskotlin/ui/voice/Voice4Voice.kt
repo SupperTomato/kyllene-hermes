@@ -7,6 +7,7 @@ import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.voice.AudioApi
 import dev.hermeskotlin.core.voice.DeviceLock
+import dev.hermeskotlin.core.voice.OutputPriming
 import dev.hermeskotlin.core.voice.SpeechPlayer
 import dev.hermeskotlin.core.voice.VoiceNarrationLine
 import dev.hermeskotlin.core.voice.VoiceRecorder
@@ -31,6 +32,7 @@ internal class Voice4Hooks(
     private val player: SpeechPlayer,
     private val deviceLock: DeviceLock,
 ) {
+    private var primeWatch: Job? = null
 
     // --- Whisper's phantoms (item 1) and the silent headset microphone (item 3) ---
 
@@ -40,6 +42,35 @@ internal class Voice4Hooks(
     /** The hint for a listen whose transcript was dropped as Whisper's phantom since [mark]; null for any other. */
     suspend fun heardOnlyNoise(audio: AudioApi, mark: Int, transcript: String): String? =
         if (transcript.isBlank() && audio.droppedNoise() != mark) heardOnlyNoiseLine() else null
+
+    // --- Priming the output while locked (item 2) ---
+
+    /**
+     * Once the reply of the turn sent at [from] lands (its first words), and the phone is locked, silence plays on the
+     * reply's stream until its first audio ([OutputPriming]); it stops with the next turn or the chat, whichever first.
+     */
+    fun primeWhenReplyLands(scope: CoroutineScope, state: StateFlow<ChatState>, from: Int, options: VoiceOptions) {
+        primeWatch?.cancel()
+        primeWatch = null
+        val primer = player as? OutputPriming ?: return
+        if (!options.voice4.primeLockedOutput) return
+        primeWatch = scope.launch {
+            try {
+                state.first { replyText(it.messages, from).isNotBlank() }
+                if (deviceLock.locked()) primer.primeReply()
+                awaitCancellation()
+            } finally {
+                primer.stopPriming()
+            }
+        }
+    }
+
+    /** The turn is over, or the next listen begins: no silence plays on. */
+    fun stopPriming() {
+        primeWatch?.cancel()
+        primeWatch = null
+        (player as? OutputPriming)?.stopPriming()
+    }
 
 }
 

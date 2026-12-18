@@ -365,7 +365,14 @@ class AndroidSpeechPlayer(
     route: ChatAudioRoute = ChatAudioRoute(),
     /** How the phone's own voice speaks (Settings › Voice): its engine, rate and pitch. */
     tuning: () -> DeviceSpeechTuning = { DeviceSpeechTuning() },
-) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume, PhrasedDeviceSpeech, DeviceVoiceList, CushionedSpeechPlayer, ClipTransport {
+) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume, PhrasedDeviceSpeech, DeviceVoiceList, CushionedSpeechPlayer, ClipTransport, OutputPriming {
+    /** voice4: silence on the reply's stream until its first audio, where a locked voice chat asks (ReplyOutputPrimer). */
+    private val outputPrimer = ReplyOutputPrimer({ AndroidOutputPrimer(speechAttributes()) })
+
+    override fun primeReply(): Boolean = outputPrimer.begin()
+
+    override fun stopPriming() = outputPrimer.end()
+
     /** The phone's own voice, for when the gateway can't voice a reply; it plays where the gateway's would. */
     private val deviceSpeech = AndroidDeviceSpeech(context, tuning) { speechAttributes() }
 
@@ -688,6 +695,8 @@ class AndroidSpeechPlayer(
     }
 
     override suspend fun playPcm(sampleRate: Int, channels: Int, chunks: ReceiveChannel<ByteArray>, onSound: (Boolean) -> Unit) {
+        // Real audio is ready: the priming silence stops before its track starts (voice4).
+        outputPrimer.firstAudio()
         // Only the stream it was asked for: cues and tones after it play as they always did.
         val cushionText = nextStreamText.also { nextStreamText = null }
         // Counted while it runs, so the silence outlasts it; silenced already, it plays nothing.
@@ -911,6 +920,7 @@ class AndroidSpeechPlayer(
     }
 
     override suspend fun play(audio: SpokenAudio) {
+        outputPrimer.firstAudio()
         // Counted while it runs, so the silence outlasts it; silenced already, it plays nothing.
         if (!synchronized(lock) { playing++; !muted }) return synchronized(lock) { playing--; releaseMute() }
         try {

@@ -1111,6 +1111,8 @@ class VoiceController(
             }
             // The wait for the reply is said, not silent (Settings › Voice › Spoken progress).
             if (options.narration) startNarration(CoroutineScope(turnContext), session, sentAt, gateway, profile)
+            // Locked, the reply's output plays silence from its first words to its first sound (voice4, off by default).
+            voice4.primeWhenReplyLands(CoroutineScope(turnContext), session.state, sentAt, options)
             overVoice(session, gateway, profile, activity) { voiceAsWritten(session, sentAt, opening) }
         } ?: return Turn.Failed
         val voiced = when (cut) {
@@ -1426,6 +1428,7 @@ class VoiceController(
 
     /** What's said next, as [Heard] tells. An error on show stays through silence, and goes once words come. */
     private suspend fun hear(gateway: GatewayUrl, profile: String?, activity: VoiceActivity): Heard {
+        voice4.stopPriming()
         while (true) {
             // Muted: the microphone stays shut until it's unmuted, between turns and for a question asked aloud alike.
             _chat.update { it.copy(phase = VoicePhase.Listening, level = 0f, hearing = false, talking = false) }

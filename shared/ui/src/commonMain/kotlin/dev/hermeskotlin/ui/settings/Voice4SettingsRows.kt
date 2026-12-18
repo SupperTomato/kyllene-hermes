@@ -17,6 +17,8 @@ import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.Res
 import dev.hermeskotlin.ui.resources.port4_voice4_phantoms
 import dev.hermeskotlin.ui.resources.port4_voice4_phantoms_detail
+import dev.hermeskotlin.ui.resources.port4_voice4_prime
+import dev.hermeskotlin.ui.resources.port4_voice4_prime_detail
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -42,5 +44,26 @@ internal fun Voice4PhantomRow(settings: AppSettings, onUpdate: ((AppSettings) ->
         checked = settings.voice4.dropWhisperPhantoms,
         onCheckedChange = { on -> onUpdate { it.withVoice4 { copy(dropWhisperPhantoms = on) } } },
     )
+}
+
+/** Settings › Voice › Voice chat: priming, the silent earphone microphone (phone only), digests, progress, volume. */
+@Composable
+internal fun Voice4ChatRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    Voice4ChatRowsBody(settings, onUpdate, phone = !isDesktop)
+}
+
+/** The rows themselves, wherever they're drawn ([phone]: the rows only a phone has, too). */
+@Composable
+internal fun Voice4ChatRowsBody(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit, phone: Boolean = true) {
+    val v = settings.voice4
+    if (phone) {
+        Divider()
+        SwitchRow(
+            title = stringResource(Res.string.port4_voice4_prime),
+            detail = stringResource(Res.string.port4_voice4_prime_detail),
+            checked = v.primeLockedOutput,
+            onCheckedChange = { on -> onUpdate { it.withVoice4 { copy(primeLockedOutput = on) } } },
+        )
+    }
 }
 

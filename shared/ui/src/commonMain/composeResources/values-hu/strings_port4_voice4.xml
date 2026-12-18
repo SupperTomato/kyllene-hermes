@@ -3,4 +3,6 @@
     <string name="port4_voice4_heard_only_noise">Csak zaj hallatszott, ezért semmi sem lett elküldve. Mondd el újra.</string>
     <string name="port4_voice4_phantoms">A Whisper fantommondatainak elvetése</string>
     <string name="port4_voice4_phantoms_detail">Ha a telefon vagy a Wyoming-szervered Whispere zajra csak valamelyik ismert mondatát („Köszönöm, hogy megnézted”, egy feliratkészítői sor) vagy ugyanazt a szót írja le újra és újra, az nem lesz elküldve, és a hangos csevegés jelzi, hogy csak zajt hallott. Az ilyen szavakat csupán tartalmazó mondat mindig elmegy.</string>
+    <string name="port4_voice4_prime">Gyorsabb válaszkezdés zárolt telefonon</string>
+    <string name="port4_voice4_prime_detail">Zárolt telefonon a hangos csevegés a válasz első szavaitól a megszólalásáig csendet játszik le a válasz hangcsatornáján, így a Samsung telefonok a gyors processzormagokon készítik a hangot. Válaszonként kicsit több akkut használ. Ki van kapcsolva, amíg ki nem próbálták a telefonodon.</string>
 </resources>
