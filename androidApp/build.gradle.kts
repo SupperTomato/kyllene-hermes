@@ -211,6 +211,9 @@ dependencies {
     "fullImplementation"("com.google.ai.edge.litert:litert:${libs.versions.litert.get()}") {
         exclude(group = "com.google.android.play", module = "ai-delivery")
     }
+    // Screen control through Shizuku (phonecontrol4): off until turned on, `full` only.
+    "fullImplementation"(libs.shizuku.api)
+    "fullImplementation"(libs.shizuku.provider)
     // The Pebble companion's link to Luna's Pebble watchapp (pebbleApp), through the Pebble phone app.
     implementation(libs.pebblekit2.client)
     debugImplementation(libs.compose.ui.tooling)
