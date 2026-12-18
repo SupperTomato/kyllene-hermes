@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- push4 (round 4): push and approval notifications. Generated from one table. -->
+<resources>
+    <string name="push4_connector_title">Hermes</string>
+    <string name="push4_connector_asks">Hermes needs you</string>
+    <string name="push4_connector_open">Open Luna to see it.</string>
+    <string name="push4_connector_content_free">New activity. Open Luna to see it.</string>
+    <string name="push4_channel_news">Hermes through the connector</string>
+    <string name="push4_channel_asks">Hermes waits for you</string>
+    <string name="push4_proposal_approve">Approve #%1$d</string>
+    <string name="push4_proposal_deny">Deny</string>
+    <string name="push4_proposal_failed">Couldn’t send the answer: Luna can’t reach the gateway. Open Luna to answer.</string>
+    <string name="push4_approval_title">%1$s waits for your approval</string>
+    <string name="push4_answer_once">Allow once</string>
+    <string name="push4_answer_session">Allow for this chat</string>
+    <string name="push4_answer_deny">Deny</string>
+    <string name="push4_answer_failed">Couldn’t send the answer through the push channel. Open Luna to answer.</string>
+    <string name="push4_action_failed_title">Not sent</string>
+    <string name="push4_outside_allow">Allow once</string>
+    <string name="push4_outside_failed">Couldn’t send the answer: Luna can’t reach the gateway. It is denied when its time runs out.</string>
+</resources>

@@ -53,6 +53,15 @@ data class PushMessage(
         /** A cron job the user follows finished a run ([job], [run], [status], [text] its start). */
         const val CRON_RUN = "cron_run"
 
+        /**
+         * A bot waits on an approval ([bot], [label], [session], [requestId], [command], [description], [choices],
+         * [expires]): herald-push 0.9 (push4), so it reaches the phone while the app isn't connected.
+         */
+        const val APPROVAL = "approval"
+
+        /** Phone → gateway (`p2g`): the answer to an [APPROVAL] ([requestId], [choice]), when the socket can't reach it. */
+        const val APPROVAL_ANSWER = "approval_answer"
+
         /** Gateway → phone messages are news; older than a day they're dropped. */
         const val MAX_AGE_G2P_SECONDS = 24 * 3600L
 

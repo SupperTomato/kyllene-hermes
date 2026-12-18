@@ -946,6 +946,8 @@ private fun NotificationsPage(d: LunaSettingsDeps) {
             }
             // Scheduled-job results from local alarms: Port2ConnectLayoutSettings.kt.
             CronAlarmSettingsRow(settings, onUpdate)
+            // The connector's push, which profiles notify, the push log, outside approvals: Push4Settings.kt.
+            Push4SettingsEntry(settings)
         }
     }
 }
