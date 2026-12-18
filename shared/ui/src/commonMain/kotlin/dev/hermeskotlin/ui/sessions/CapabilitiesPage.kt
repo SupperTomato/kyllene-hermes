@@ -74,6 +74,7 @@ import dev.hermeskotlin.ui.PlatformBackHandler
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.Search
+import com.composables.icons.lucide.Store
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.capabilities.McpServer
@@ -264,8 +265,10 @@ internal fun CapabilitiesView(
     /** Opens a toolset's setup; null leaves the toolsets without a Set up button. */
     onToolsetSetup: ((Toolset) -> Unit)? = null,
 ) {
+    // The shared rows (the curator, the reload banner) take their Luna look here.
+    dev.hermeskotlin.ui.admin.LunaHermesLook {
     Column(Modifier.fillMaxSize().then(if (hubOpen) Modifier.alpha(0f).clearAndSetSemantics { } else Modifier)) {
-        SubpageHeader(title, onBack = onBack, subtitle = note ?: stringResource(Res.string.sessions_capabilities_detail))
+        dev.hermeskotlin.ui.admin.LunaHermesBar(title, onBack = onBack, subtitle = note ?: stringResource(Res.string.sessions_capabilities_detail))
         val tabNames = CapabilityTab.entries.associateWith { stringResource(it.label) }
         SegmentedControl(
             options = CapabilityTab.entries,
@@ -280,7 +283,7 @@ internal fun CapabilitiesView(
                     CapabilityTab.Mcp -> state.servers.items?.size
                 }?.toString()
             },
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
+            modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp),
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (state.tab) {
@@ -315,6 +318,7 @@ internal fun CapabilitiesView(
         state.message?.let { MessageBanner(it.text(), onDismiss = actions::dismissMessage, modifier = Modifier.padding(bottom = PageFoot)) }
         hubMessage?.let { MessageBanner(it.text(), onDismiss = onDismissHubMessage, modifier = Modifier.padding(bottom = PageFoot)) }
     }
+    }
 }
 
 @Composable
@@ -335,22 +339,24 @@ private fun SkillsTab(state: CapabilitiesUiState, skillQuery: TextFieldState, ac
         }
         top?.let { content -> item(key = "skills-top") { content() } }
         item(key = "hub") {
-            Button(stringResource(Res.string.sessions_browse_hub), onClick = actions::openHub, variant = ButtonVariant.Secondary, size = ButtonSize.Small, modifier = Modifier.padding(start = 2.dp, bottom = 8.dp))
+            // The hub as a link card: where new skills come from.
+            dev.hermeskotlin.designsystem.components.Surface(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
+                dev.hermeskotlin.ui.settings.LunaLinkRow(
+                    stringResource(Res.string.sessions_browse_hub),
+                    null,
+                    Lucide.Store,
+                    dev.hermeskotlin.ui.settings.LunaTone.Lilac,
+                    onClick = actions::openHub,
+                )
+            }
         }
         if (groups.isEmpty()) item(key = "none") { Hint(stringResource(Res.string.sessions_no_skills_match, query)) }
         groups.forEach { (key, inGroup) ->
             item(key = "c-$key") {
                 // Uncategorised skills group under "other", which is said in the user's language; a category is the skill's own.
                 val category = if (key == OTHER_CATEGORY) stringResource(Res.string.sessions_skills_other) else key
-                Text(
-                    category.uppercase(),
-                    style = Theme[typography][eyebrow],
-                    color = Theme[colors][textTertiary],
-                    modifier = Modifier.padding(start = 6.dp, top = 12.dp, bottom = 6.dp).semantics {
-                        heading()
-                        contentDescription = category
-                    },
-                )
+                // Sentence case, as every section label is, with how many it holds.
+                dev.hermeskotlin.ui.admin.LunaHermesLabel(category.replaceFirstChar { it.uppercase() }, Modifier.padding(top = 22.dp), count = inGroup.size)
             }
             item(key = "g-$key") {
                 RowCard(inGroup, key = { "s-${it.name}" }) { skill -> SkillRow(skill, removing = skill.name in removing, onToggle = { on -> actions.setSkillEnabled(skill, on) }, onMore = { actions.uninstallSkill(skill) }, onLock = { actions.setSkillLocked(skill, !skill.locked) }) }
@@ -387,7 +393,7 @@ internal fun <T> TabList(loadable: Loadable<T>, empty: String, onRetry: () -> Un
         else -> {
             val list = rememberLazyListState()
             ScrollbarBox(list, Modifier.fillMaxSize(), bottomInset = PageFoot) {
-                LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 4.dp, bottom = PageFoot)) {
+                LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = PageFoot)) {
                     content(items)
                 }
             }
@@ -475,20 +481,13 @@ private fun ServerRow(server: McpServer, test: McpTestResult?, testing: Boolean,
     }
 }
 
-/** Rows on one ringed surface card, a hairline between each. */
+/** Rows on one glass card, a hairline inset to their words between each. */
 @Composable
 internal fun <T> RowCard(rows: List<T>, key: (T) -> Any, row: @Composable (T) -> Unit) {
-    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, Theme[colors][stroke], shape),
-    ) {
+    dev.hermeskotlin.ui.admin.LunaHermesCard {
         rows.forEachIndexed { i, item ->
             key(key(item)) {
-                if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
+                if (i > 0) dev.hermeskotlin.ui.admin.LunaHermesDivider()
                 row(item)
             }
         }
@@ -533,44 +532,39 @@ private fun SwitchRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            // The tag goes under a name too long to leave it room.
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+            // The tag always by the name, the name cut short first, so every row's lines sit alike.
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     title,
-                    style = Theme[typography][code].copy(fontSize = 13.5.sp, fontWeight = FontWeight.Medium),
+                    style = Theme[typography][dev.hermeskotlin.designsystem.body],
                     color = if (checked) Theme[colors][text] else Theme[colors][textSecondary],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 tag?.let { Tag(it, accent = tagAccent) }
             }
             detail?.let {
-                Text(it, style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp, lineHeight = 17.5.sp), color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
-        lock?.invoke()
-        Switch(checked)
         onMore?.let {
             if (moreBusy) Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) { Spinner(Modifier.size(16.dp)) }
             else IconButton(Lucide.Ellipsis, contentDescription = stringResource(Res.string.sessions_more_for, title), onClick = it)
         }
+        // The lock, then the switch, last on every row, so each stands in one column whatever comes before.
+        lock?.invoke()
+        Switch(checked)
     }
 }
 
+/** The design system's tag: raised glass, or gold for [accent] (a skill the agent learned). */
 @Composable
 internal fun Tag(text: String, accent: Boolean) {
-    Text(
-        text,
-        style = Theme[typography][caption].copy(fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold),
-        color = if (accent) Theme[colors][accentText] else Theme[colors][textSecondary],
-        maxLines = 1,
-        modifier = Modifier
-            .background(if (accent) Theme[colors][accentSoft] else Theme[colors][surface3], CircleShape)
-            .padding(horizontal = 7.dp, vertical = 1.dp),
-    )
+    dev.hermeskotlin.designsystem.components.Tag(text, gold = accent)
 }
 
 @Composable
 internal fun Hint(text: String) {
-    Text(text, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 4.dp, bottom = 8.dp))
+    Text(text, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 2.dp, bottom = 12.dp))
 }

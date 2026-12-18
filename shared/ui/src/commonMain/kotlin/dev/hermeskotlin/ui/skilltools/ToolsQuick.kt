@@ -71,7 +71,8 @@ fun ToolsQuickOverlay(panel: ToolsQuickPanel, gateway: GatewayUrl, profile: Stri
     val notice by model.notice.collectAsStateWithLifecycle()
     BottomSheet(visible = panel.open, onDismiss = { panel.open = false }) {
         SheetHeader(stringResource(Res.string.st3_quick_title), stringResource(Res.string.st3_quick_detail))
-        Column(Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        LunaHermesLook {
+        Column(Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             AdminNoticeLine(notice)
             state.loadError?.let { AdminNoticeLine(it) }
             val toolsets = state.toolsets
@@ -105,8 +106,9 @@ fun ToolsQuickOverlay(panel: ToolsQuickPanel, gateway: GatewayUrl, profile: Stri
                         )
                     }
                 }
-                Text(stringResource(Res.string.st3_quick_mcp_hint), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(horizontal = 6.dp))
+                Text(stringResource(Res.string.st3_quick_mcp_hint), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(horizontal = 12.dp))
             }
+        }
         }
     }
 }

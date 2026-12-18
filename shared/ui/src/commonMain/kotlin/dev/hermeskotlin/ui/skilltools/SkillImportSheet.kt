@@ -200,7 +200,7 @@ private fun ZipScanCard(scan: ZipSkillScan) {
         )
         for (f in scan.findings) {
             Text(
-                "${f.severity.uppercase()} · ${f.file}${if (f.line > 0) ":${f.line}" else ""} · ${f.description}",
+                "${f.severity.replaceFirstChar { it.uppercase() }} · ${f.file}${if (f.line > 0) ":${f.line}" else ""} · ${f.description}",
                 style = Theme[typography][bodySmall],
                 color = if (f.severity == "critical" || f.severity == "high") Theme[colors][danger] else Theme[colors][textSecondary],
             )

@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.sessions
 
+import com.composables.icons.lucide.Sparkles
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -150,6 +152,7 @@ internal fun SkillsHubPage(
     }
     val into = profileLabel ?: profile
     val extras = dev.hermeskotlin.ui.skilltools.rememberHubExtras()
+    dev.hermeskotlin.ui.admin.LunaHermesLook {
     SkillsHubView(
         state,
         viewModel.query,
@@ -159,6 +162,7 @@ internal fun SkillsHubPage(
         headerActions = { dev.hermeskotlin.ui.skilltools.HubExtrasActions(extras) },
     )
     dev.hermeskotlin.ui.skilltools.HubExtrasSheets(extras, gateway, profile, openInHub = viewModel::open, onSkillsChanged = { viewModel.onSkillsChanged() })
+    }
 }
 
 @Composable
@@ -188,7 +192,7 @@ internal fun SkillsHubView(
 @Composable
 private fun HubBrowse(state: SkillsHubUiState, query: TextFieldState, actions: SkillsHubActions, onBack: () -> Unit, subtitle: String, headerActions: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)?, modifier: Modifier) {
     Column(modifier) {
-        SubpageHeader(
+        dev.hermeskotlin.ui.admin.LunaHermesBar(
             stringResource(Res.string.sessions_hub_title),
             onBack = onBack,
             subtitle = subtitle,
@@ -215,7 +219,7 @@ private fun HubBrowse(state: SkillsHubUiState, query: TextFieldState, actions: S
                         leadingIcon = Lucide.Search,
                         clearable = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+                        modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp),
                     )
                     Box(Modifier.weight(1f).fillMaxWidth()) { HubLists(state, actions) }
                 }
@@ -295,7 +299,7 @@ internal fun officialGroups(skills: List<HubSkill>): Map<String, List<HubSkill>>
         .groupBy { it.category?.trim()?.lowercase()?.takeIf(String::isNotEmpty) ?: OTHER_CATEGORY }
         .toSortedMap(compareBy<String> { it == OTHER_CATEGORY }.thenBy { it })
 
-private val HubPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 32.dp)
+private val HubPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 32.dp)
 
 @Composable
 private fun HubError(message: String, onRetry: () -> Unit) =
@@ -303,46 +307,19 @@ private fun HubError(message: String, onRetry: () -> Unit) =
         Button(stringResource(Res.string.sessions_try_again), onClick = onRetry, variant = ButtonVariant.Secondary, leadingIcon = Lucide.RefreshCw)
     }
 
-/** A top-level section's heading with an optional count pill and trailing hairline, read as written. */
+/** A top-level section's label: sentence case, its count after it in gold, as every list's labels are. */
 @Composable
 private fun HubHeading(label: String, count: Int? = null) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(start = 4.dp, end = 4.dp, top = 16.dp, bottom = 6.dp)
-            .semantics(mergeDescendants = true) {
-                heading()
-                contentDescription = label
-            },
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            label.uppercase(),
-            style = Theme[typography][eyebrow],
-            color = Theme[colors][textTertiary],
-        )
-        if (count != null) {
-            Text(
-                count.toString(),
-                style = Theme[typography][code].copy(fontSize = 10.5.sp, fontWeight = FontWeight.Medium),
-                color = Theme[colors][textSecondary],
-                modifier = Modifier
-                    .background(Theme[colors][surface3], CircleShape)
-                    .padding(horizontal = 6.dp, vertical = 1.dp),
-            )
-        }
-        Box(Modifier.weight(1f).height(1.dp).background(Theme[colors][stroke]))
-    }
+    dev.hermeskotlin.ui.admin.LunaHermesLabel(label, Modifier.padding(top = 22.dp), count = count)
 }
 
-/** A category sub-heading under Official: quieter than [HubHeading] so the two levels stay distinct. */
+/** A category under Official: quieter than [HubHeading], so the two levels stay apart. */
 @Composable
 private fun HubSubheading(label: String, count: Int) {
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(start = 6.dp, end = 6.dp, top = 8.dp, bottom = 5.dp)
+            .padding(start = 12.dp, end = 12.dp, top = 14.dp, bottom = 8.dp)
             .semantics(mergeDescendants = true) {
                 heading()
                 contentDescription = label
@@ -350,16 +327,8 @@ private fun HubSubheading(label: String, count: Int) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            label,
-            style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp, fontWeight = FontWeight.Medium),
-            color = Theme[colors][textSecondary],
-        )
-        Text(
-            count.toString(),
-            style = Theme[typography][code].copy(fontSize = 11.sp),
-            color = Theme[colors][textTertiary],
-        )
+        Text(label, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+        Text(count.toString(), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
     }
 }
 
@@ -374,9 +343,11 @@ private fun HubRows(skills: List<HubSkill>, state: SkillsHubUiState, actions: Sk
                 .handCursor()
                 .clickable { actions.open(skill) }
                 .padding(start = 14.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // A tinted mark per skill, its colour from its category, so a list of them reads as groups.
+            dev.hermeskotlin.designsystem.components.TintedIcon(Lucide.Sparkles, hubSkillTint(skill.category), size = dev.hermeskotlin.designsystem.components.TintedIconSize.Medium)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -385,7 +356,7 @@ private fun HubRows(skills: List<HubSkill>, state: SkillsHubUiState, actions: Sk
                 ) {
                     Text(
                         skill.name,
-                        style = Theme[typography][code].copy(fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold),
+                        style = Theme[typography][dev.hermeskotlin.designsystem.body],
                         color = Theme[colors][text],
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -396,7 +367,7 @@ private fun HubRows(skills: List<HubSkill>, state: SkillsHubUiState, actions: Sk
                 if (skill.description.isNotBlank()) {
                     Text(
                         skill.description,
-                        style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp, lineHeight = 17.5.sp),
+                        style = Theme[typography][bodySmall],
                         color = Theme[colors][textTertiary],
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -407,47 +378,31 @@ private fun HubRows(skills: List<HubSkill>, state: SkillsHubUiState, actions: Sk
                 Lucide.ChevronRight,
                 contentDescription = null,
                 tint = Theme[colors][textTertiary],
-                modifier = Modifier.size(15.dp),
+                modifier = Modifier.size(18.dp),
             )
         }
     }
 }
 
-/** Semantic pill for a skill's trust tier: official/trusted/builtin get a soft green tint; community stays quiet. */
+/** A hub skill's tint, from its category: the same category always gets the same one of the seven. */
+@Composable
+private fun hubSkillTint(category: String?): Color {
+    val tones = dev.hermeskotlin.ui.settings.LunaTone.entries.filter { it != dev.hermeskotlin.ui.settings.LunaTone.Accent }
+    val key = category?.trim()?.lowercase().orEmpty()
+    return dev.hermeskotlin.ui.settings.lunaToneColor(tones[(key.hashCode() and 0x7fffffff) % tones.size])
+}
+
+/** A skill's trust tier as a tag: a shield on official, trusted and built-in ones; community stays plain. */
 @Composable
 private fun TrustTag(level: String) {
     val trusted = level.lowercase() in setOf("trusted", "builtin", "official", "verified")
-    val bg = Theme[colors][if (trusted) successSoft else surface3]
-    val fg = Theme[colors][if (trusted) success else textSecondary]
-    Text(
-        level,
-        style = Theme[typography][caption].copy(fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold),
-        color = fg,
-        maxLines = 1,
-        modifier = Modifier
-            .background(bg, CircleShape)
-            .padding(horizontal = 7.dp, vertical = 1.dp),
-    )
+    dev.hermeskotlin.designsystem.components.Tag(level.replaceFirstChar { it.uppercase() }, icon = if (trusted) Lucide.ShieldCheck else null)
 }
 
-/** Accent pill with a check mark for skills already installed in this profile. */
+/** A gold tag with a tick for skills already installed in this profile. */
 @Composable
 private fun InstalledTag() {
-    Row(
-        Modifier
-            .background(Theme[colors][accentSoft], CircleShape)
-            .padding(horizontal = 7.dp, vertical = 1.dp),
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        UnstyledIcon(Lucide.Check, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(10.dp))
-        Text(
-            stringResource(Res.string.sessions_hub_installed_tag),
-            style = Theme[typography][caption].copy(fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold),
-            color = Theme[colors][accentText],
-            maxLines = 1,
-        )
-    }
+    dev.hermeskotlin.designsystem.components.Tag(stringResource(Res.string.sessions_hub_installed_tag), gold = true, icon = Lucide.Check)
 }
 
 /** A skill's page in the hub: its install button, scan, SKILL.md and files. */
@@ -458,7 +413,7 @@ private fun HubDetailPage(d: HubDetail, state: SkillsHubUiState, actions: Skills
     val installed = id in state.installed
     val blocked = d.scan?.policy == "block"
     Column(modifier) {
-        SubpageHeader(
+        dev.hermeskotlin.ui.admin.LunaHermesBar(
             skill.name,
             onBack = actions::closeDetail,
             subtitle = listOfNotNull(skill.trustLevel.takeIf { it.isNotBlank() }, skill.source.takeIf { it.isNotBlank() }).joinToString(" · ").ifBlank { null },
@@ -485,7 +440,7 @@ private fun HubDetailPage(d: HubDetail, state: SkillsHubUiState, actions: Skills
         // Each skill opens at its top.
         key(id) {
             Column(
-                Modifier.weight(1f).fillMaxWidth().verticalScrollWithBar().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
+                Modifier.weight(1f).fillMaxWidth().verticalScrollWithBar().padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val description = d.preview?.description?.takeIf { it.isNotBlank() } ?: skill.description.takeIf { it.isNotBlank() }
@@ -493,7 +448,7 @@ private fun HubDetailPage(d: HubDetail, state: SkillsHubUiState, actions: Skills
                 if (description != null || skill.repo != null || tags.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         description?.let {
-                            Text(it, style = Theme[typography][bodySmall].copy(lineHeight = 19.sp), color = Theme[colors][textSecondary])
+                            Text(it, style = Theme[typography][dev.hermeskotlin.designsystem.body], color = Theme[colors][textSecondary])
                         }
                         skill.repo?.takeIf { it.isNotBlank() }?.let { repo ->
                             Row(
@@ -509,7 +464,7 @@ private fun HubDetailPage(d: HubDetail, state: SkillsHubUiState, actions: Skills
                                 CopyableOnDesktop {
                                     Text(
                                         repo,
-                                        style = Theme[typography][code].copy(fontSize = 11.5.sp),
+                                        style = Theme[typography][code].copy(fontSize = 12.sp),
                                         color = Theme[colors][textSecondary],
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
@@ -565,28 +520,12 @@ private fun HubDetailPage(d: HubDetail, state: SkillsHubUiState, actions: Skills
     }
 }
 
-/** Semantic left-accent callout for blocked status or load/scan errors. */
+/** A blocked status or a load or scan error: the shared notice in its tone, no coloured rail. */
 @Composable
 private fun HubCallout(icon: ImageVector, tone: Color, soft: Color, text: String) {
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .clip(shape)
-            .background(soft)
-            .border(1.dp, tone.copy(alpha = 0.25f), shape),
-    ) {
-        Box(Modifier.width(3.dp).fillMaxHeight().background(tone))
-        Row(
-            Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            UnstyledIcon(icon, contentDescription = null, tint = tone, modifier = Modifier.size(15.dp))
-            Text(text, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.Medium), color = tone)
-        }
-    }
+    // [tone] and [soft] say which: danger or warning.
+    val which = if (soft == Theme[colors][warningSoft]) dev.hermeskotlin.ui.admin.LunaHermesTone.Warn else dev.hermeskotlin.ui.admin.LunaHermesTone.Bad
+    dev.hermeskotlin.ui.admin.LunaHermesNotice(icon, text, which)
 }
 
 private enum class ScanTone { Safe, Caution, Danger }
@@ -613,24 +552,17 @@ private fun ScanFindings(scan: HubScan, expanded: Boolean) {
         ScanTone.Danger -> Theme[colors][dangerSoft]
     }
     val icon = if (toneKind == ScanTone.Safe) Lucide.ShieldCheck else Lucide.ShieldAlert
-    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, if (toneKind == ScanTone.Safe) Theme[colors][stroke] else tone.copy(alpha = 0.35f), shape),
-    ) {
+    dev.hermeskotlin.ui.admin.LunaHermesCard {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                Modifier.size(28.dp).background(soft, RoundedCornerShape(Theme[radii][radiusSmall])),
+                Modifier.size(36.dp).background(soft, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                UnstyledIcon(icon, contentDescription = null, tint = tone, modifier = Modifier.size(15.dp))
+                UnstyledIcon(icon, contentDescription = null, tint = tone, modifier = Modifier.size(18.dp))
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 FlowRow(
@@ -640,18 +572,18 @@ private fun ScanFindings(scan: HubScan, expanded: Boolean) {
                 ) {
                     if (scan.verdict.isNotBlank()) {
                         Text(
-                            scan.verdict.uppercase(),
-                            style = Theme[typography][caption].copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                            scan.verdict.replaceFirstChar { it.uppercase() },
+                            style = Theme[typography][dev.hermeskotlin.designsystem.label],
                             color = tone,
                             modifier = Modifier
                                 .background(soft, CircleShape)
-                                .padding(horizontal = 7.dp, vertical = 1.dp),
+                                .padding(horizontal = 10.dp, vertical = 3.dp),
                         )
                     }
                     if (scan.summary.isNotBlank()) {
                         Text(
                             scan.summary,
-                            style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp),
+                            style = Theme[typography][bodySmall],
                             color = Theme[colors][textSecondary],
                         )
                     }
@@ -695,7 +627,7 @@ private fun FilesCard(files: List<String>) {
                 CopyableOnDesktop {
                     Text(
                         path,
-                        style = Theme[typography][code].copy(fontSize = 11.5.sp),
+                        style = Theme[typography][code].copy(fontSize = 12.sp),
                         color = Theme[colors][textSecondary],
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -789,12 +721,12 @@ private fun FindingRow(f: HubFinding) {
         ) {
             if (f.severity.isNotBlank()) {
                 Text(
-                    f.severity.uppercase(),
-                    style = Theme[typography][caption].copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                    f.severity.replaceFirstChar { it.uppercase() },
+                    style = Theme[typography][dev.hermeskotlin.designsystem.label],
                     color = fg,
                     modifier = Modifier
                         .background(bg, CircleShape)
-                        .padding(horizontal = 6.dp, vertical = 1.dp),
+                        .padding(horizontal = 10.dp, vertical = 3.dp),
                 )
             }
             if (f.file.isNotBlank()) {
@@ -802,7 +734,7 @@ private fun FindingRow(f: HubFinding) {
                 CopyableOnDesktop {
                     Text(
                         loc,
-                        style = Theme[typography][code].copy(fontSize = 11.sp),
+                        style = Theme[typography][code].copy(fontSize = 12.sp),
                         color = Theme[colors][textSecondary],
                         modifier = Modifier
                             .background(Theme[colors][surface3], RoundedCornerShape(Theme[radii][radiusXSmall]))
@@ -814,7 +746,7 @@ private fun FindingRow(f: HubFinding) {
         if (f.description.isNotBlank()) {
             Text(
                 f.description,
-                style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp, lineHeight = 17.5.sp),
+                style = Theme[typography][bodySmall],
                 color = Theme[colors][text],
             )
         }
