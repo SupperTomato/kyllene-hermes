@@ -9,4 +9,17 @@
     <string name="chat_threads_empty">Aucun fil de réponses pour le moment. Utilisez Répondre dans le fil sur un message pour en créer un.</string>
     <string name="chat_threads_older">Charger les fils de réponses plus anciens</string>
     <string name="chat_reply_threads">Fils de réponses</string>
+    <string name="cx4_pull_action">La récupérer ici</string>
+    <string name="cx4_pull_other_device">un autre appareil</string>
+    <string name="cx4_pull_offer">Vous pouvez récupérer cette conversation depuis %1$s. Votre message partira ensuite.</string>
+    <string name="cx4_pull_busy">Une tâche tourne en ce moment sur %1$s. Arrêtez-la là-bas, puis récupérez la conversation ici.</string>
+    <string name="cx4_pull_pulling">Récupération de la conversation…</string>
+    <string name="cx4_pull_done">Récupérée depuis %1$s.</string>
+    <string name="cx4_pull_raced">L’autre appareil vient de lancer une tâche. Attendez un instant, puis réessayez.</string>
+    <string name="cx4_pull_capacity">La passerelle exécute déjà autant de conversations qu’elle le permet. Réessayez quand l’une se termine.</string>
+    <string name="cx4_pull_elsewhere">Elle est ouverte dans %1$s, qui ne peut pas la céder. Fermez-la là-bas pour l’utiliser ici.</string>
+    <string name="cx4_pull_unsupported">Récupérer une conversation ici demande une mise à jour de Hermes (session.takeover) que cette passerelle n’a pas encore.</string>
+    <string name="cx4_pull_failed">Impossible de récupérer la conversation ici.</string>
+    <string name="cx4_pull_confirm_title">Récupérer cette conversation ici ?</string>
+    <string name="cx4_pull_confirm_body">Elle est utilisée sur %1$s. La récupérer ici fait de cet appareil celui qui parle à Hermes dans cette conversation ; l’autre en est averti et peut la reprendre.</string>
 </resources>

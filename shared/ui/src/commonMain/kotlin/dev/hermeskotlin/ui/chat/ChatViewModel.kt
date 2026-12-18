@@ -2196,6 +2196,8 @@ class ChatViewModel(
 
     override val tidy: DictationTidy = DictationTidy.fromApp(composer, viewModelScope)
 
+    override val chatextras4 = dev.hermeskotlin.ui.chatextras4.ChatExtras4(viewModelScope, { session.value }, composer, send = { send(null) })
+
     // Kept dictations written down by Retry go into the draft as a dictation's words do (DictationClipsModel).
     override val dictationClips = DictationClipsModel.fromApp(
         viewModelScope,

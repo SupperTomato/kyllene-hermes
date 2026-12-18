@@ -9,4 +9,17 @@
     <string name="chat_threads_empty">No reply threads yet. Use Reply in thread on a message to start one.</string>
     <string name="chat_threads_older">Load older reply threads</string>
     <string name="chat_reply_threads">Reply threads</string>
+    <string name="cx4_pull_action">Pull it here</string>
+    <string name="cx4_pull_other_device">another device</string>
+    <string name="cx4_pull_offer">You can pull this chat here from %1$s. Your message is sent once it’s here.</string>
+    <string name="cx4_pull_busy">It’s running a task on %1$s right now. Stop it there, then pull it here.</string>
+    <string name="cx4_pull_pulling">Pulling the chat here…</string>
+    <string name="cx4_pull_done">Pulled here from %1$s.</string>
+    <string name="cx4_pull_raced">The other device just started a new task. Wait a moment, then try again.</string>
+    <string name="cx4_pull_capacity">The gateway is running as many chats as it allows. Try again when one finishes.</string>
+    <string name="cx4_pull_elsewhere">It’s open in %1$s, which can’t hand it over. Close it there to use it here.</string>
+    <string name="cx4_pull_unsupported">Pulling a chat to this device needs a Hermes update (session.takeover), which this gateway doesn’t have yet.</string>
+    <string name="cx4_pull_failed">Couldn’t pull the chat here.</string>
+    <string name="cx4_pull_confirm_title">Pull this chat here?</string>
+    <string name="cx4_pull_confirm_body">It’s in use on %1$s. Pulling it here makes this device the one that talks to Hermes in this chat; the other one is told and can pull it back.</string>
 </resources>

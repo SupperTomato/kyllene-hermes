@@ -3656,6 +3656,20 @@ class ChatSession(
 
     fun dismissError() = _state.update { it.copy(error = null, refused = null) }
 
+    /**
+     * Pulls this chat's turn lease from the client holding it (`session.takeover`, SessionTakeover.kt); [dryRun] only
+     * asks whether it could. Null when not connected. A pull that worked clears the "open on another device" state.
+     */
+    suspend fun takeOver(dryRun: Boolean): TakeoverOutcome? {
+        val client = connectedClient() ?: return null
+        val runtimeId = liveRuntimeId(client) ?: ensureAttached(client)
+        val outcome = requestTakeover(client, runtimeId, dryRun)
+        if (outcome is TakeoverOutcome.Pulled) {
+            _state.update { it.copy(refused = null).withoutNotice(TAKEN_OVER_NOTICE_KEY) }
+        }
+        return outcome
+    }
+
     /** The user closed Hermes's suggested next prompt; the next turn's shows again (PromptSuggestions.kt). */
     fun dismissPromptSuggestion() = _state.update { it.copy(promptSuggestion = it.promptSuggestion.dismiss()) }
 
