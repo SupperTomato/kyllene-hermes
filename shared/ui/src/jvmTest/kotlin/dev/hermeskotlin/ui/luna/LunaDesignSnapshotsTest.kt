@@ -60,6 +60,8 @@ import dev.hermeskotlin.ui.settings.SettingsView
 import dev.hermeskotlin.ui.voice.DictationState
 import dev.hermeskotlin.ui.voice.VoiceChatState
 import org.jetbrains.skia.EncodedImageFormat
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.Dispatchers
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -84,7 +86,11 @@ class LunaDesignSnapshotsTest {
         val scale = 2f
         val out = File("build/magpie-snapshots/$name.png").absoluteFile
         out.parentFile.mkdirs()
-        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale)) {
+        // The chat scrolls its list from an effect, which an offscreen frame can run mid-layout; that throw is the
+        // harness's, not the screen's, so it is kept here instead of leaking into the next test class.
+        val errors = mutableListOf<Throwable>()
+        val handler = CoroutineExceptionHandler { _, e -> errors += e }
+        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
             hermesTheme(palette, look)(scheme) {
                 // Still: one frame of each animation, the same every run.
                 CompositionLocalProvider(LocalLunaMotion provides false, LocalAccentPalette provides palette) {
@@ -99,6 +105,7 @@ class LunaDesignSnapshotsTest {
             }
             out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
         }
+        errors.firstOrNull { "during measure layout" !in it.message.orEmpty() }?.let { throw it }
         assertTrue(out.length() > 1000, "nothing drawn to $out")
         return out
     }

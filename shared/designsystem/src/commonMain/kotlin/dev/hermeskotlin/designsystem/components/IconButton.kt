@@ -1,9 +1,9 @@
 package dev.hermeskotlin.designsystem.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -43,13 +43,13 @@ fun IconButton(
     val size = MinTouchTarget
     val desktop = LocalDesktopLayout.current
     // A desktop's toolbar button is a tighter square with a smaller glyph, as its 36dp size suits; a phone's is round.
-    val shape = if (desktop) RoundedCornerShape(8.dp) else CircleShape
+    val shape = if (desktop) RoundedCornerShape(8.dp) else PressCircle
     val glyph = if (desktop && iconSize == 20.dp) 18.dp else iconSize
     val button = @Composable { outer: Modifier ->
         UnstyledButton(
             onClick = onClick,
             enabled = enabled,
-            modifier = outer.handCursor(enabled).size(size).padding(if (desktop) 0.dp else 3.dp).clip(shape).background(containerColor).alpha(if (enabled) 1f else 0.45f),
+            modifier = outer.handCursor(enabled).size(size).clip(shape).background(containerColor).alpha(if (enabled) 1f else 0.45f),
             // On a filled button the focus ring is in the icon's color, which shows on the fill.
             indication = rememberHoverIndication(tint, ring = if (containerColor.alpha > 0f) tint else Theme[colors][accent], shape = shape),
         ) {
@@ -59,4 +59,10 @@ fun IconButton(
     // On the desktop the button names itself on hover, as there's no long-press to ask. The caller's modifier
     // goes on the outermost node, so an align or weight still reaches the parent.
     if (LocalDesktopLayout.current) Tooltip(contentDescription, modifier) { button(Modifier) } else button(modifier)
+}
+
+/** A phone icon button's press circle: 42dp inside its 48dp touch target, which stays whole for touch and semantics. */
+private val PressCircle = GenericShape { size, _ ->
+    val inset = size.minDimension * 3f / 48f
+    addOval(Rect(inset, inset, size.width - inset, size.height - inset))
 }

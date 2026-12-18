@@ -232,7 +232,8 @@ class SettingsBackupTest {
         // A second restore: undo now goes back to just before it, not to the start.
         restarted.backup.restore(backupFile("""{"settings":{"glow":false}}""")).value()
         assertTrue(restarted.backup.undo())
-        assertEquals(AppSettings(wrapCode = true), restarted.current())
+        // Settings written since Luna carry its look's one-time move as done (LunaLookMigration.kt).
+        assertEquals(AppSettings(wrapCode = true, lunaLookMigrated = true), restarted.current())
     }
 
     @Test
