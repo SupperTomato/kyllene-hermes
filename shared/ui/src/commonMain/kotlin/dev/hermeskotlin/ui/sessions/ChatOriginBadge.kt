@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.sessions
 
+import dev.hermeskotlin.designsystem.textSecondary
+import dev.hermeskotlin.designsystem.fade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -46,16 +48,16 @@ internal fun ChatOriginBadge(origin: String, modifier: Modifier = Modifier) {
     val said = stringResource(Res.string.port4_chatnav4_origin_badge, origin)
     Row(
         modifier
-            .widthIn(max = 132.dp)
+            .widthIn(max = 120.dp)
             .heightIn(min = 18.dp)
             .background(Theme[colors][surface3], CircleShape)
-            .border(1.dp, Theme[colors][strokeStrong], CircleShape)
+            .border(1.dp, Theme[colors][textSecondary].fade(0.8f), CircleShape)
             .padding(start = 6.dp, end = 7.dp)
             .clearAndSetSemantics { contentDescription = said },
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        UnstyledIcon(Lucide.Server, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(10.dp))
+        UnstyledIcon(Lucide.Server, contentDescription = null, tint = ink, modifier = Modifier.size(11.dp))
         Text(
             origin,
             style = Theme[typography][label].copy(fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.SemiBold),

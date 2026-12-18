@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.home
 
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -120,7 +121,12 @@ internal fun Modifier.lunaGroupSegment(first: Boolean, last: Boolean, dividerSta
         }
         clipRect(0f, 0f, w, h) { drawPath(outline, edge, style = Stroke(hair)) }
         if (first) {
-            drawLine(lit, Offset(r, hair * 1.5f), Offset(w - r, hair * 1.5f), strokeWidth = hair)
+            // The lit top edge follows the corners as glass's does (Modifier.glass): a band inside the hairline, never a
+            // straight line stopping short of them.
+            fun inner(dy: Float) = RoundRect(hair, hair + dy, w - hair, h + r + dy, CornerRadius(r - hair), CornerRadius(r - hair), CornerRadius.Zero, CornerRadius.Zero)
+            val upper = Path().apply { addRoundRect(inner(0f)) }
+            val lower = Path().apply { addRoundRect(inner(hair)) }
+            clipRect(0f, 0f, w, h) { drawPath(Path().apply { op(upper, lower, PathOperation.Difference) }, lit) }
         } else {
             drawLine(edge, Offset(dividerStart.toPx(), 0f), Offset(w - 12.dp.toPx(), 0f), strokeWidth = hair)
         }
@@ -238,7 +244,7 @@ internal fun LunaChatRow(
     /** A branched chat sits indented under the chat it was branched from. */
     indent: Dp = 0.dp,
     onAvatarClick: (() -> Unit)? = null,
-    /** Another gateway's chat: its gateway (and profile) in a badge before the line; null for this gateway's. */
+    /** Another gateway's chat: its gateway (and profile) in a badge at the end of the preview line; null for this gateway's. */
     origin: String? = null,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
@@ -307,8 +313,7 @@ internal fun LunaChatRow(
             val sub = listOfNotNull(projectLabel, line).joinToString(" · ").ifEmpty { null }
             if (sub != null || unread || origin != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // The badge keeps its room; a long preview is cut short after it.
-                    if (origin != null) dev.hermeskotlin.ui.sessions.ChatOriginBadge(origin)
+                    // Every preview starts on the title's edge; another gateway's badge closes the line, under the time.
                     Text(
                         sub.orEmpty(),
                         style = Theme[typography][bodySmall],
@@ -317,7 +322,8 @@ internal fun LunaChatRow(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
-                    if (unread) LunaUnreadDot()
+                    if (origin != null) dev.hermeskotlin.ui.sessions.ChatOriginBadge(origin)
+                    if (unread) LunaUnreadDot() else if (origin != null) Spacer(Modifier.size(8.dp))
                 }
             }
         }
