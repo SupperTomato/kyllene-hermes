@@ -784,6 +784,9 @@ data class AppSettings(
     val forMeFromHermes: Boolean = false,
     /** Speech in and out, round 4: Whisper's phantom phrases, priming, the silent headset microphone, the speech server's model and voice, spoken digests, adaptive volume (Voice4Settings.kt). */
     val voice4: Voice4Settings = Voice4Settings(),
+    // --- handsfree4 (round 4) ---
+    /** Hands-free calls: the own-voice gate, room asides, quiet notifications, the 'mm-hm', the memory review (Handsfree4Settings.kt). All off. */
+    val handsfree4: Handsfree4Settings = Handsfree4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

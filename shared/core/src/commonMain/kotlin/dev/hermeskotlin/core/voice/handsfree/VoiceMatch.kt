@@ -19,6 +19,9 @@ enum class VoiceMatchUse {
 
     /** Talking over a reply. */
     CutIn,
+
+    /** Each finished line of a hands-free call, before it's written down or sent (handsfree4's own-voice gate). */
+    Line,
 }
 
 /** Why a voice was let through or not. */
@@ -43,6 +46,9 @@ enum class VoiceMatchVerdict {
 data class VoiceMatchDecision(val verdict: VoiceMatchVerdict, val score: Float? = null) {
     /** Let through: accepted, or nothing to check against. */
     val passes: Boolean get() = verdict != VoiceMatchVerdict.DifferentSpeaker && verdict != VoiceMatchVerdict.TooShort
+
+    /** Let through for [use]: a call's line too short to tell ("yes") goes, as only another voice is turned away. */
+    fun passesFor(use: VoiceMatchUse): Boolean = if (use == VoiceMatchUse.Line) verdict != VoiceMatchVerdict.DifferentSpeaker else passes
 }
 
 /** The arithmetic of speaker embeddings: cosine similarity, and a profile averaged from several samples. */

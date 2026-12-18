@@ -98,17 +98,20 @@ internal class SherpaVoiceMatch(
     }
 
     override fun accepts(use: VoiceMatchUse, samples: FloatArray): Boolean {
-        val prefs = settings.settings.value?.wakeListening3 ?: return true
-        val on = prefs.voiceMatch && when (use) {
-            VoiceMatchUse.Wake -> prefs.voiceMatchWake
-            VoiceMatchUse.CutIn -> prefs.voiceMatchCutIn
+        val all = settings.settings.value ?: return true
+        val prefs = all.wakeListening3
+        val on = when (use) {
+            VoiceMatchUse.Wake -> prefs.voiceMatch && prefs.voiceMatchWake
+            VoiceMatchUse.CutIn -> prefs.voiceMatch && prefs.voiceMatchCutIn
+            // Its own switch (Settings › Voice › Voice chat), with or without Voice Match's other uses (handsfree4).
+            VoiceMatchUse.Line -> all.handsfree4.ownVoiceGate
         }
         if (!on) return true
         val decision = check(samples)
         _last.value = decision
         // The decision only: never the words, the audio or the vectors.
         Log.i(TAG, "${use.name}: ${decision.verdict}${decision.score?.let { " %.2f".format(it) } ?: ""}")
-        return decision.passes
+        return decision.passesFor(use)
     }
 
     /** Lets go of the model (its pack is being deleted). */
