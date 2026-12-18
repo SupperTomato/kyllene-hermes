@@ -148,23 +148,27 @@ private fun SpeechInputRows(settings: AppSettings, onUpdate: ((AppSettings) -> A
 
 @Composable
 private fun SpeechOutputRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit, gateway: GatewayUrl?) {
-    val labels = SpeechOutputSource.entries.associateWith { stringResource(sourceLabel(it.name)) }
+    // This phone (Kokoro) only where Kokoro can be had (Engines4SettingsRows.kt).
+    val outputs = SpeechOutputSource.entries.filter { it != SpeechOutputSource.OnPhone || engines4PhoneVoiceOffered() }
+    val labels = outputs.associateWith { stringResource(sourceLabel(it.name)) }
     Field(
         stringResource(Res.string.speng_output_title),
         detail = stringResource(
             when (settings.speechOutputSource) {
                 SpeechOutputSource.Hermes -> Res.string.speng_output_hermes_detail
                 SpeechOutputSource.Wyoming -> Res.string.speng_output_wyoming_detail
+                SpeechOutputSource.OnPhone -> Res.string.engines4_phone_detail
             },
         ),
     ) {
         SegmentedControl(
-            options = SpeechOutputSource.entries,
-            selected = settings.speechOutputSource,
+            options = outputs,
+            selected = settings.speechOutputSource.takeIf { it in outputs } ?: SpeechOutputSource.Hermes,
             onSelect = { picked -> onUpdate { it.copy(speechOutputSource = picked) } },
             optionLabel = { labels.getValue(it) },
         )
     }
+    if (settings.speechOutputSource == SpeechOutputSource.OnPhone && SpeechOutputSource.OnPhone in outputs) Engines4PhoneVoiceRow()
     if (settings.speechOutputSource == SpeechOutputSource.Wyoming) {
         Divider()
         SpeechTextField(
@@ -186,6 +190,7 @@ private fun SpeechOutputRows(settings: AppSettings, onUpdate: ((AppSettings) -> 
 private fun sourceLabel(name: String): StringResource = when (name) {
     "Wyoming" -> Res.string.speng_source_wyoming
     "OnDevice" -> Res.string.speng_source_device
+    "OnPhone" -> Res.string.engines4_phone_source
     else -> Res.string.speng_source_hermes
 }
 

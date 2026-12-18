@@ -20,4 +20,8 @@
     <string name="engines4_qwen_unavailable">Les appels Qwen-Audio ne sont pas possibles sur cet appareil.</string>
     <string name="engines4_qwen_privacy_title">Ce qui est partagé</string>
     <string name="engines4_qwen_privacy">Pendant un appel, ta voix, les messages récents du chat et les réponses de Hermes vont à ce serveur, puis à Alibaba Cloud. L’adresse et la clé restent sur cet appareil, hors sauvegardes et synchronisation. Choisis GPT-Live pour arrêter.</string>
+    <string name="engines4_phone_source">Ce téléphone</string>
+    <string name="engines4_phone_detail">Kokoro, téléchargé sur ce téléphone, lit les réponses en anglais et en mandarin sans la passerelle ; les autres langues, et un téléphone sans Kokoro, utilisent la voix de Hermes.</string>
+    <string name="engines4_phone_missing">Kokoro n’est pas encore téléchargé : récupère-le dans Voix › Lecture à voix haute › Voix. D’ici là, la voix de Hermes lit les réponses.</string>
+    <string name="engines4_phone_ready">Kokoro est prêt sur ce téléphone.</string>
 </resources>

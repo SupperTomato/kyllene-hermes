@@ -20,4 +20,8 @@
     <string name="engines4_qwen_unavailable">Ezen az eszközön nem lehet Qwen-Audio hívást indítani.</string>
     <string name="engines4_qwen_privacy_title">Mit oszt meg</string>
     <string name="engines4_qwen_privacy">Hívás közben a hangod, a csevegés legutóbbi üzenetei és Hermes válaszai ehhez a szerverhez, onnan pedig az Alibaba Cloudhoz kerülnek. A cím és a kulcs ezen az eszközön marad, mentéseken és szinkronon kívül. A leállításhoz válaszd a GPT-Live-ot.</string>
+    <string name="engines4_phone_source">Ez a telefon</string>
+    <string name="engines4_phone_detail">A telefonra letöltött Kokoro átjáró nélkül olvassa fel az angol és mandarin válaszokat; más nyelveken, és Kokoro nélküli telefonon Hermes hangja szól.</string>
+    <string name="engines4_phone_missing">A Kokoro még nincs letöltve: a Hang › Felolvasás › Hangok alatt szerezheted be. Addig Hermes hangja olvassa a válaszokat.</string>
+    <string name="engines4_phone_ready">A Kokoro készen áll ezen a telefonon.</string>
 </resources>

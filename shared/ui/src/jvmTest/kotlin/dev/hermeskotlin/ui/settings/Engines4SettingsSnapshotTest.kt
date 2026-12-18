@@ -48,6 +48,15 @@ class Engines4SettingsSnapshotTest {
                 }
             }
             assertTrue(cover.length() > 0)
+            val voice = magpieLunaSnapshot("engines4-phone-voice-$mode", widthDp = 360, heightDp = 360, dark = dark) {
+                LunaStack {
+                    LunaGroup("Who voices replies") {
+                        Engines4PhoneVoiceView(ready = false)
+                        Engines4PhoneVoiceView(ready = true)
+                    }
+                }
+            }
+            assertTrue(voice.length() > 0)
         }
     }
 }

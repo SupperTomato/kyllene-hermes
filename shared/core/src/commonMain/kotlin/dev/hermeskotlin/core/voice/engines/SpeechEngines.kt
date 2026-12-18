@@ -97,6 +97,8 @@ class SpeechEngines(
     /** [text] voiced by the Wyoming server as WAV, or null for the gateway to voice it. */
     suspend fun speak(gateway: GatewayUrl?, text: String): SpokenAudio? {
         val prefs = prefs()
+        // This phone's own voice, Kokoro (Engines4PhoneVoice.kt); the gateway where it can't.
+        engines4PhoneSpeak(prefs, text)?.let { lastOutput = SpeechEngineUsed.OnDevice; return it }
         val address = wyomingTts(prefs, gateway)
         val audio = if (address == null) {
             null
@@ -143,6 +145,7 @@ class SpeechEngines(
     /** A reply's speech voiced by the Wyoming server while it's written, or null for the gateway's. */
     internal fun openSpeech(gateway: GatewayUrl): SpeechStream? {
         val prefs = prefs()
+        engines4PhoneStream(prefs)?.let { lastOutput = SpeechEngineUsed.OnDevice; return it }
         val address = wyomingTts(prefs, gateway) ?: return null
         lastOutput = SpeechEngineUsed.Wyoming
         return WyomingSpeechStream(wyoming, address, prefs.wyomingTtsVoice, onFailed = ::markTtsDown)
