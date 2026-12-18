@@ -36,4 +36,8 @@
     <string name="port4_genui4_linked">Tableaux liés</string>
     <string name="port4_genui4_details_failed">Impossible de lire l’historique ou les liens de ce tableau.</string>
     <string name="port4_genui4_copied">Markdown copié</string>
+    <string name="port4_genui4_not_served">Le GenUI de ce Gateway ne peut pas envoyer ce tableau.</string>
+    <string name="port4_genui4_plugin_missing">Hermes GenUI n’est pas sur ce Gateway ou il est désactivé : ce tableau ne peut pas être affiché.</string>
+    <string name="port4_genui4_as_text">Affiché en texte : le GenUI de ce Gateway n’envoie pas encore de tableaux dessinés.</string>
+    <string name="port4_genui4_as_text_cut">Affiché en texte, abrégé : le GenUI de ce Gateway n’envoie pas encore de tableaux dessinés. Copiez son Markdown pour tout avoir.</string>
 </resources>

@@ -35,6 +35,7 @@ import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.chat.extractGenUiBoards
+import dev.hermeskotlin.core.plugins.board
 import dev.hermeskotlin.core.gateway.*
 import dev.hermeskotlin.core.plugins.GenUiApi
 import dev.hermeskotlin.core.plugins.GenUiPage
@@ -43,6 +44,7 @@ import dev.hermeskotlin.designsystem.components.Button
 import dev.hermeskotlin.designsystem.components.ButtonSize
 import dev.hermeskotlin.designsystem.components.ButtonVariant
 import dev.hermeskotlin.designsystem.components.IconButton
+import dev.hermeskotlin.designsystem.components.MarkdownText
 import dev.hermeskotlin.designsystem.components.MinTouchTarget
 import dev.hermeskotlin.designsystem.components.Spinner
 import dev.hermeskotlin.designsystem.components.glass
@@ -103,7 +105,7 @@ internal data class GenUiPreviewKey(val messageKey: String, val boardId: String)
 internal fun GenUiBoard(
     boardId: String,
     source: GenUiBoardSource,
-    cache: WidgetDocumentCache<GenUiPreviewKey, GenUiPage.Ready>,
+    cache: WidgetDocumentCache<GenUiPreviewKey, GenUiPage>,
     messageKey: String,
 ) {
     var active by remember { mutableStateOf(boardId) }
@@ -147,7 +149,7 @@ private val GenUiHeaderButton: androidx.compose.ui.unit.Dp
 internal fun GenUiPageCard(
     previewKey: GenUiPreviewKey,
     source: GenUiBoardSource,
-    cache: WidgetDocumentCache<GenUiPreviewKey, GenUiPage.Ready>,
+    cache: WidgetDocumentCache<GenUiPreviewKey, GenUiPage>,
     reload: Int,
 ) {
     var attempt by remember(reload) { mutableIntStateOf(0) }
@@ -156,10 +158,10 @@ internal fun GenUiPageCard(
         val page by produceState<GenUiPage?>(cached) {
             if (cached == null) {
                 val loaded = withTimeoutOrNull(20_000) {
-                    source.api.page(source.gateway, source.profile, previewKey.boardId)
+                    source.api.board(source.gateway, source.profile, previewKey.boardId)
                 } ?: GenUiPage.TimedOut
                 ensureActive()
-                if (loaded is GenUiPage.Ready) cache.store(previewKey, loaded)
+                if (loaded is GenUiPage.Ready || loaded is GenUiPage.Text) cache.store(previewKey, loaded)
                 value = loaded
             }
         }
@@ -197,7 +199,7 @@ internal fun GenUiBoardFrame(actions: @Composable () -> Unit = {}, content: @Com
 internal fun GenUiPageBody(
     page: GenUiPage?,
     previewKey: GenUiPreviewKey?,
-    cache: WidgetDocumentCache<GenUiPreviewKey, GenUiPage.Ready>?,
+    cache: WidgetDocumentCache<GenUiPreviewKey, GenUiPage>?,
     onRetry: () -> Unit,
 ) {
     val theme = rememberWidgetTheme()
@@ -208,13 +210,16 @@ internal fun GenUiPageBody(
         var browserFailure by remember(page, theme) { mutableStateOf<String?>(null) }
         val problem = browserFailure ?: when (page) {
             GenUiPage.Missing -> stringResource(Res.string.port4_genui4_board_unavailable)
+            GenUiPage.NotServed -> stringResource(Res.string.port4_genui4_not_served)
+            GenUiPage.PluginMissing -> stringResource(Res.string.port4_genui4_plugin_missing)
             GenUiPage.SignInRequired -> stringResource(Res.string.app_session_expired)
             GenUiPage.TimedOut -> stringResource(Res.string.chat_widget_slow)
             GenUiPage.Failed -> stringResource(Res.string.chat_widget_not_loaded)
-            is GenUiPage.Ready, null -> null
+            is GenUiPage.Ready, is GenUiPage.Text, null -> null
         }
         when {
             problem != null -> GenUiBoardProblem(problem, onRetry)
+            page is GenUiPage.Text -> GenUiBoardAsText(page)
             page is GenUiPage.Ready -> {
                 val sizing = remember(page, theme, width) { WidgetHeightTracker() }
                 WidgetWebView(
@@ -248,6 +253,22 @@ internal fun GenUiBoardProblem(problem: String, onRetry: () -> Unit) {
             style = Theme[typography][bodySmall],
             color = Theme[colors][textSecondary],
             modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+/**
+ * A board as GenUI's text of it, where the gateway's GenUI doesn't send drawn pages yet (research note [173]): the
+ * Markdown in the chat's own type, and a line saying why it isn't drawn.
+ */
+@Composable
+internal fun GenUiBoardAsText(page: GenUiPage.Text) {
+    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        MarkdownText(remember(page.markdown) { page.markdown })
+        Text(
+            stringResource(if (page.cut) Res.string.port4_genui4_as_text_cut else Res.string.port4_genui4_as_text),
+            style = Theme[typography][caption],
+            color = Theme[colors][textTertiary],
         )
     }
 }

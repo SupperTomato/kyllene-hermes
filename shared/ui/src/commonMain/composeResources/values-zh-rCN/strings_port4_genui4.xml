@@ -36,4 +36,8 @@
     <string name="port4_genui4_linked">关联的面板</string>
     <string name="port4_genui4_details_failed">无法读取此面板的历史或链接。</string>
     <string name="port4_genui4_copied">已复制 Markdown</string>
+    <string name="port4_genui4_not_served">此网关的 GenUI 无法发送此面板。</string>
+    <string name="port4_genui4_plugin_missing">此网关上没有 Hermes GenUI，或它已关闭，因此无法显示此面板。</string>
+    <string name="port4_genui4_as_text">以文本显示：此网关的 GenUI 尚不发送绘制的面板。</string>
+    <string name="port4_genui4_as_text_cut">以文本显示（已缩短）：此网关的 GenUI 尚不发送绘制的面板。复制其 Markdown 可获取全部内容。</string>
 </resources>

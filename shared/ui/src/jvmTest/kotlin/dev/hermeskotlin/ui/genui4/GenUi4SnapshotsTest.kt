@@ -41,6 +41,10 @@ class GenUi4SnapshotsTest {
 
     private val boardStates: @Composable () -> Unit = {
         inChat {
+            GenUiBoardFrame {
+                GenUiPageBody(GenUiPage.Text("**Kyoto in three days**\n\n| Day | Plan |\n|---|---|\n| 1 | Fushimi Inari, Gion |\n| 2 | Arashiyama |\n| 3 | Nishiki Market |"), null, null, onRetry = {})
+            }
+            GenUiBoardFrame { GenUiPageBody(GenUiPage.PluginMissing, null, null, onRetry = {}) }
             GenUiBoardFrame { GenUiPageBody(GenUiPage.Missing, null, null, onRetry = {}) }
             GenUiBoardFrame { GenUiPageBody(null, null, null, onRetry = {}) }
             GenUiBoardFrame {

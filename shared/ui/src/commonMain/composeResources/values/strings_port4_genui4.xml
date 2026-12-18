@@ -36,4 +36,8 @@
     <string name="port4_genui4_linked">Linked boards</string>
     <string name="port4_genui4_details_failed">Couldn’t read this board’s history or links.</string>
     <string name="port4_genui4_copied">Markdown copied</string>
+    <string name="port4_genui4_not_served">This gateway’s GenUI can’t send this board.</string>
+    <string name="port4_genui4_plugin_missing">Hermes GenUI isn’t on this gateway, or it’s switched off, so this board can’t be shown.</string>
+    <string name="port4_genui4_as_text">Shown as text: this gateway’s GenUI doesn’t send drawn boards yet.</string>
+    <string name="port4_genui4_as_text_cut">Shown as text, shortened: this gateway’s GenUI doesn’t send drawn boards yet. Copy its Markdown for all of it.</string>
 </resources>

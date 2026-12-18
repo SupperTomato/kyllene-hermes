@@ -59,7 +59,7 @@ internal data class WidgetPreviewKey(val messageKey: String, val file: GatewayFi
 
 internal class WidgetPreviewCache(capacity: Int = 12) : WidgetDocumentCache<WidgetPreviewKey, FileText>(capacity) {
     /** GenUI boards' pages carry a renderer of their own: a budget of their own, apart from file previews. */
-    val genUi = WidgetDocumentCache<GenUiPreviewKey, dev.hermeskotlin.core.plugins.GenUiPage.Ready>(capacity = 4)
+    val genUi = WidgetDocumentCache<GenUiPreviewKey, dev.hermeskotlin.core.plugins.GenUiPage>(capacity = 4)
 }
 
 /** The newest [capacity] documents a chat drew, and the heights they measured, so scrolling back redraws neither. */

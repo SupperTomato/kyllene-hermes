@@ -36,4 +36,8 @@
     <string name="port4_genui4_linked">Painéis vinculados</string>
     <string name="port4_genui4_details_failed">Não foi possível ler o histórico ou os links deste painel.</string>
     <string name="port4_genui4_copied">Markdown copiado</string>
+    <string name="port4_genui4_not_served">O GenUI deste Gateway não consegue enviar este painel.</string>
+    <string name="port4_genui4_plugin_missing">O Hermes GenUI não está neste Gateway ou está desativado, então este painel não pode ser exibido.</string>
+    <string name="port4_genui4_as_text">Mostrado como texto: o GenUI deste Gateway ainda não envia painéis desenhados.</string>
+    <string name="port4_genui4_as_text_cut">Mostrado como texto, encurtado: o GenUI deste Gateway ainda não envia painéis desenhados. Copie o Markdown para ver tudo.</string>
 </resources>

@@ -25,7 +25,7 @@ class GenUiApiTest {
         val fixture = "<!doctype html><button>Fixture board</button><!--" + "x".repeat(2_200_000) + "-->"
         createHttpClient(MockEngine { request ->
             seen += request.url.encodedPath + "?" + request.url.encodedQuery
-            if (request.url.encodedPath.endsWith("0badc0de/page")) respond("", HttpStatusCode.NotFound)
+            if (request.url.encodedPath.endsWith("0badc0de/page")) respond("""{"error":"not found"}""", HttpStatusCode.NotFound, headersOf(HttpHeaders.ContentType, "application/json"))
             else respond(fixture, headers = headers)
         }).use { client ->
             val api = GenUiApi(client)

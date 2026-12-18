@@ -36,4 +36,8 @@
     <string name="port4_genui4_linked">Kapcsolt táblák</string>
     <string name="port4_genui4_details_failed">Nem sikerült beolvasni a tábla előzményeit vagy hivatkozásait.</string>
     <string name="port4_genui4_copied">Markdown kimásolva</string>
+    <string name="port4_genui4_not_served">Ennek a Gatewaynek a GenUI-ja nem tudja elküldeni ezt a táblát.</string>
+    <string name="port4_genui4_plugin_missing">A Hermes GenUI nincs ezen a Gatewayen, vagy ki van kapcsolva, ezért ez a tábla nem jeleníthető meg.</string>
+    <string name="port4_genui4_as_text">Szövegként látható: ennek a Gatewaynek a GenUI-ja még nem küld megrajzolt táblákat.</string>
+    <string name="port4_genui4_as_text_cut">Szövegként, rövidítve: ennek a Gatewaynek a GenUI-ja még nem küld megrajzolt táblákat. A teljeshez másold ki a Markdownt.</string>
 </resources>
