@@ -29,9 +29,9 @@
     <string name="proactive_apps_saved_detail">Elle est dans Hub › Aujourd’hui › Apps, sur cet appareil uniquement. Elle s’exécute sans réseau ni votre connexion, sauf si vous l’autorisez.</string>
     <string name="proactive_apps_saved_title">%1$s enregistrée</string>
     <string name="proactive_apps_versions">Versions</string>
-    <string name="proactive_brief_confirm_one">Cela crée sur votre passerelle une tâche cron nommée « Kyllene: daily brief » qui s’exécute chaque jour à %1$s. Chaque exécution est un tour de modèle payant. Vous pouvez la mettre en pause ou la supprimer dans Tâches planifiées.</string>
+    <string name="proactive_brief_confirm_one">Cela crée sur votre passerelle une tâche cron nommée « Luna: daily brief » qui s’exécute chaque jour à %1$s. Chaque exécution est un tour de modèle payant. Vous pouvez la mettre en pause ou la supprimer dans Tâches planifiées.</string>
     <string name="proactive_brief_confirm_title">Créer la tâche du brief ?</string>
-    <string name="proactive_brief_confirm_two">Cela crée sur votre passerelle une tâche cron nommée « Kyllene: daily brief » qui s’exécute chaque jour à %1$s et à %2$s. Chaque exécution est un tour de modèle payant. Vous pouvez la mettre en pause ou la supprimer dans Tâches planifiées.</string>
+    <string name="proactive_brief_confirm_two">Cela crée sur votre passerelle une tâche cron nommée « Luna: daily brief » qui s’exécute chaque jour à %1$s et à %2$s. Chaque exécution est un tour de modèle payant. Vous pouvez la mettre en pause ou la supprimer dans Tâches planifiées.</string>
     <string name="proactive_brief_evening">Brief du soir, tourné vers demain</string>
     <string name="proactive_brief_morning">Brief du matin à</string>
     <string name="proactive_brief_needs_you">Vous attend</string>

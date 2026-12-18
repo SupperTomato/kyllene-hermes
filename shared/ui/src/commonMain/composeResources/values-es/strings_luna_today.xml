@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_inbox_needs_you">Te necesita</string>
+    <string name="luna_inbox_wants_to_run">Hermes quiere ejecutar un comando</string>
+    <string name="luna_inbox_has_question">Hermes tiene una pregunta</string>
+    <string name="luna_inbox_in_chat">En «%1$s»</string>
+    <string name="luna_inbox_answer">Responder</string>
+    <string name="luna_inbox_open_chat">Abrir su chat</string>
+    <string name="luna_inbox_all_clear">Todo en orden</string>
+    <string name="luna_inbox_all_clear_detail">Nada te necesita. Lo que informan tus tareas programadas llega aquí, y las aprobaciones esperan arriba.</string>
+    <string name="luna_inbox_reports">Informes</string>
+    <string name="luna_today_brief_title">Resumen del día</string>
+    <string name="luna_today_date">%1$s, %2$s</string>
+    <string name="luna_today_full_tonight">Luna llena esta noche</string>
+    <string name="luna_today_full_tomorrow">Luna llena mañana</string>
+    <string name="luna_today_full_in">Luna llena en %1$s días</string>
+    <string name="luna_today_moon_lit">%1$s iluminada</string>
+    <string name="luna_today_coming_up">Próximamente</string>
+    <string name="luna_today_scheduled_every">Programada · %1$s</string>
+    <string name="luna_today_more">Más en Hoy</string>
+    <string name="luna_today_checkins_detail">Cuándo pregunta Hermes y sobre qué</string>
+    <string name="luna_today_goals_detail">Lo que quieres lograr</string>
+    <string name="luna_today_ideas_detail">Ideas que Hermes encontró en tus chats</string>
+    <string name="luna_today_panels_detail">Tarjetas en vivo para tu pantalla de inicio</string>
+    <string name="luna_today_apps_detail">Pequeñas herramientas que Hermes hizo para ti</string>
+    <string name="luna_today_activity_detail">Lo que Hermes hizo por su cuenta</string>
+    <string name="luna_today_brief_detail">El resumen en su propia página</string>
+    <string name="luna_today_read_brief">Leer el resumen completo</string>
+    <string name="luna_scheduled_on_switch">Ejecutar %1$s según lo programado</string>
+    <string name="luna_scheduled_section_task">Qué hace</string>
+    <string name="luna_scheduled_section_when">Cuándo se ejecuta</string>
+    <string name="luna_scheduled_section_details">Nombre y modelo</string>
+    <string name="luna_scheduled_advanced_detail">Scripts, vigilancia de cambios y habilidades</string>
+</resources>

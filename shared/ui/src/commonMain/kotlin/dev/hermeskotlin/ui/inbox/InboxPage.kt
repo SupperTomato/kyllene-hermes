@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -29,6 +30,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -102,6 +104,8 @@ import dev.hermeskotlin.designsystem.bodySmall
 import dev.hermeskotlin.designsystem.code
 import dev.hermeskotlin.designsystem.colors
 import dev.hermeskotlin.designsystem.components.Chip
+import dev.hermeskotlin.designsystem.components.Badge
+import dev.hermeskotlin.designsystem.components.glass
 import dev.hermeskotlin.designsystem.components.IconButton
 import dev.hermeskotlin.designsystem.components.MarkdownText
 import dev.hermeskotlin.designsystem.components.SegmentedControl
@@ -120,6 +124,8 @@ import dev.hermeskotlin.designsystem.textMuted
 import dev.hermeskotlin.designsystem.textSecondary
 import dev.hermeskotlin.designsystem.textTertiary
 import dev.hermeskotlin.designsystem.typography
+import dev.hermeskotlin.designsystem.label
+import dev.hermeskotlin.designsystem.caption
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
@@ -128,6 +134,7 @@ import org.jetbrains.compose.resources.stringResource
 import dev.hermeskotlin.ui.components.EmptyState
 import dev.hermeskotlin.ui.components.ListSkeleton
 import dev.hermeskotlin.ui.components.dayHeading
+import dev.hermeskotlin.ui.components.localMoment
 import dev.hermeskotlin.ui.components.messageTime
 import dev.hermeskotlin.ui.components.uses24HourClock
 import dev.hermeskotlin.ui.sessions.MessageBanner
@@ -136,7 +143,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.Flow
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.graphics.RectangleShape
 import org.koin.compose.viewmodel.koinViewModel
+import dev.hermeskotlin.ui.components.clockTime
+import dev.hermeskotlin.ui.components.localMoment
+import dev.hermeskotlin.ui.components.TimeWords
 
 /**
  * The sidebar's Inbox: what the cron jobs the user follows have reported, newest first, and each run read in
@@ -239,13 +250,21 @@ internal fun InboxPage(
                 )
                 state.choosing -> FollowView(state, viewModel)
                 state.grouping -> GroupsView(state, viewModel)
-                else -> InboxView(state, viewModel, onBack = onBack, onOpenSettings = onOpenSettings, foldersList = foldersList, runsList = runsList)
+                else -> InboxView(
+                    state,
+                    viewModel,
+                    onBack = onBack,
+                    onOpenSettings = onOpenSettings,
+                    foldersList = foldersList,
+                    runsList = runsList,
+                    onOpenNeedsYou = { id, title, profile ->
+                        openChat(ReportChat(gateway.gatewayUrl.value, profile ?: NEEDS_YOU_DEFAULT_PROFILE, title, storedSessionId = id))
+                    },
+                )
             }
         }
-        // Over the page's foot, where the lists leave room for it: each page fills the height itself. Above the
-        // sidebar's New chat button, which lies over that foot too.
         state.message?.let {
-            MessageBanner(it.text(), onDismiss = viewModel::dismissMessage, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 96.dp))
+            MessageBanner(it.text(), onDismiss = viewModel::dismissMessage, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = LunaFeedEdge))
         }
     }
 }
@@ -258,6 +277,10 @@ internal fun InboxView(
     onOpenSettings: () -> Unit,
     foldersList: LazyListState = rememberLazyListState(),
     runsList: LazyListState = rememberLazyListState(),
+    /** Opens the chat a Needs-you card is about: its stored id, title and profile (null: the chat open now). */
+    onOpenNeedsYou: (String, String, String?) -> Unit = { _, _, _ -> },
+    /** What waits on the user across chats, for the cards on top; read live by default. */
+    needs: List<LunaNeedsYouItem> = rememberLunaNeedsYouItems(),
 ) {
     val unread = state.unread
     val folders = state.groups.layout == InboxLayout.Folders
@@ -269,25 +292,29 @@ internal fun InboxView(
         InboxFilter.All -> null
     }
     val inbox = stringResource(Res.string.inbox_title)
-    val shownCount = state.shown.size
-    SubpageHeader(
-        if (inFolder) folderName ?: inbox else inbox,
-        onBack = if (inFolder) ({ viewModel.setFilter(InboxFilter.All) }) else onBack,
-        subtitle = when {
-            state.runs.isEmpty() -> null
-            state.shownFilter is InboxFilter.Job ->
-                pluralStringResource(Res.plurals.inbox_reports_from, shownCount, shownCount, state.nameOf(state.shown.first()))
-            state.shownFilter is InboxFilter.Group -> when (val name = (state.shownFilter as InboxFilter.Group).name) {
-                null -> pluralStringResource(Res.plurals.inbox_reports_in_no_group, shownCount, shownCount)
-                else -> pluralStringResource(Res.plurals.inbox_reports_in, shownCount, shownCount, name)
-            }
-            unread > 0 -> pluralStringResource(Res.plurals.inbox_unread_from_jobs, unread, unread)
-            else -> stringResource(Res.string.inbox_from_jobs)
-        },
-    ) {
+    val shown = state.shown
+    val shownCount = shown.size
+    val subtitle = when {
+        shown.isEmpty() -> null
+        state.shownFilter is InboxFilter.Job ->
+            pluralStringResource(Res.plurals.inbox_reports_from, shownCount, shownCount, state.nameOf(shown.first()))
+        state.shownFilter is InboxFilter.Group -> when (val name = (state.shownFilter as InboxFilter.Group).name) {
+            null -> pluralStringResource(Res.plurals.inbox_reports_in_no_group, shownCount, shownCount)
+            else -> pluralStringResource(Res.plurals.inbox_reports_in, shownCount, shownCount, name)
+        }
+        unread > 0 -> pluralStringResource(Res.plurals.inbox_unread_from_jobs, unread, unread)
+        else -> stringResource(Res.string.inbox_from_jobs)
+    }
+    val actions: @Composable RowScope.() -> Unit = {
         if (unread > 0) IconButton(Lucide.CheckCheck, contentDescription = stringResource(Res.string.inbox_mark_all_read), onClick = viewModel::markAllRead)
         IconButton(Lucide.FolderTree, contentDescription = stringResource(Res.string.inbox_folders_and_groups), onClick = viewModel::openGroups)
         IconButton(Lucide.Settings2, contentDescription = stringResource(Res.string.inbox_choose_jobs), onClick = viewModel::chooseJobs)
+    }
+    if (inFolder) {
+        // A folder's user-defined name has the full row below its actions.
+        SubpageHeader(folderName ?: inbox, onBack = { viewModel.setFilter(InboxFilter.All) }, subtitle = subtitle, actions = actions)
+    } else {
+        LunaFeedHeader(inbox, onBack = onBack, subtitle = subtitle, actions = actions)
     }
     state.block?.let { BlockNotice(it, onOpenSettings) }
     var renaming by remember { mutableStateOf<JobChip?>(null) }
@@ -299,74 +326,93 @@ internal fun InboxView(
         viewModel.renameJob(chip, name)
         renaming = null
     }
-    val shown = state.shown
+    // Approvals and questions sit on top of the Inbox itself, not in a job's folder.
+    val showNeeds = needs.isNotEmpty() && !inFolder && state.shownFilter == InboxFilter.All
+    // The shell has already left room for its floating dock when one is present.
+    val listPadding = PaddingValues(start = LunaFeedEdge, end = LunaFeedEdge, top = 4.dp, bottom = 16.dp)
     when {
-        state.loading && shown.isEmpty() -> ListSkeleton()
-        state.error != null && shown.isEmpty() -> EmptyState(Lucide.TriangleAlert, stringResource(Res.string.inbox_load_failed_title), state.error.text())
+        state.loading && shown.isEmpty() && !showNeeds -> LunaFeedSkeleton()
+        state.error != null && shown.isEmpty() && !showNeeds ->
+            LunaFeedEmpty(stringResource(Res.string.inbox_load_failed_title), state.error.text(), icon = Lucide.TriangleAlert, error = true)
         shown.isEmpty() && state.shownFilter == InboxFilter.Failed ->
-            EmptyState(Lucide.Inbox, stringResource(Res.string.inbox_no_failed_runs), stringResource(Res.string.inbox_no_failed_runs_detail))
-        shown.isEmpty() && state.block == null -> EmptyState(
-            Lucide.Inbox,
-            stringResource(Res.string.inbox_empty),
-            stringResource(Res.string.inbox_empty_detail),
+            LunaFeedEmpty(stringResource(Res.string.inbox_no_failed_runs), stringResource(Res.string.inbox_no_failed_runs_detail), icon = Lucide.Inbox)
+        shown.isEmpty() && showNeeds -> LazyColumn(Modifier.fillMaxSize(), contentPadding = listPadding, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            item(key = "needs") { LunaInboxNeedsYou(needs, onOpenNeedsYou) }
+        }
+        shown.isEmpty() && state.block == null -> LunaFeedEmpty(
+            stringResource(Res.string.luna_inbox_all_clear),
+            stringResource(Res.string.luna_inbox_all_clear_detail),
         )
-        state.atFolders -> LazyColumn(
-            Modifier.fillMaxSize(),
-            state = foldersList,
-            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 96.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            items(state.folders, key = { it.filter.key }) { folder ->
-                FolderCard(
-                    folder,
-                    recent = state.more,
-                    newestName = state.nameOf(folder.newest),
-                    onClick = { viewModel.setFilter(folder.filter) },
-                    // A group's folder with nothing unread has nothing to offer: it's renamed on the groups page.
-                    onLongClick = { folderMenu = folder }.takeIf { folder.unread > 0 || folder.filter is InboxFilter.Job },
+        state.atFolders -> LazyColumn(Modifier.fillMaxSize(), state = foldersList, contentPadding = listPadding) {
+            if (showNeeds) item(key = "needs") { LunaInboxNeedsYou(needs, onOpenNeedsYou) }
+            item(key = "folders") {
+                LunaFeedLabel(
+                    stringResource(Res.string.luna_inbox_reports),
+                    Modifier.padding(top = if (showNeeds) 8.dp else 0.dp, bottom = 8.dp),
                 )
             }
-            if (state.failed > 0) {
-                item(key = "failed") { FailedFolder(state.failed, onClick = { viewModel.setFilter(InboxFilter.Failed) }) }
+            val folders = state.folders
+            val failed = state.failed
+            itemsIndexed(folders, key = { _, folder -> folder.filter.key }, contentType = { _, _ -> "folder" }) { index, folder ->
+                LunaFeedGroupRow(first = index == 0, last = index == folders.lastIndex && failed == 0) {
+                    FolderCard(
+                        folder,
+                        recent = state.more,
+                        newestName = state.nameOf(folder.newest),
+                        onClick = { viewModel.setFilter(folder.filter) },
+                        // Groups are renamed on the groups page. Their folder menu marks unread reports as read.
+                        onLongClick = { folderMenu = folder }.takeIf { folder.unread > 0 || folder.filter is InboxFilter.Job },
+                    )
+                }
+            }
+            if (failed > 0) item(key = "failed") {
+                LunaFeedGroupRow(first = folders.isEmpty(), last = true) {
+                    FailedFolder(failed, onClick = { viewModel.setFilter(InboxFilter.Failed) })
+                }
             }
         }
-        else -> LazyColumn(
-            Modifier.fillMaxSize(),
-            state = runsList,
-            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 96.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            var lastDay: String? = null
-            shown.forEach { run ->
-                val day = dayHeading(run.at)
-                if (day != lastDay) {
-                    lastDay = day
-                    item(key = "day-$day") { DayLabel(day) }
-                }
-                item(key = run.key) {
-                    val unread = state.isUnread(run)
-                    // Either way across, the row's read state flips: there is only the one thing to do to a report.
-                    val swipe = when {
-                        unread -> SwipeAction(stringResource(Res.string.inbox_mark_read), Lucide.Check, SwipeKind.Pin) { viewModel.setRead(run, read = true) }
-                        state.canMarkUnread(run) ->
-                            SwipeAction(stringResource(Res.string.inbox_mark_unread), Lucide.CircleDot, SwipeKind.Pin) { viewModel.setRead(run, read = false) }
-                        else -> null
-                    }
-                    SwipeRow(start = swipe, end = swipe, shape = RoundedCornerShape(Theme[radii][radiusLarge])) { swipeActions ->
-                        RunCard(
-                            run,
-                            state.nameOf(run),
-                            unread = unread,
-                            onClick = { viewModel.open(run) },
-                            onLongClick = { runMenu = run },
-                            modifier = swipeActions,
-                            fetching = state.fetching?.key == run.key,
-                        )
+        else -> {
+            val days = remember(shown) { shown.groupBy { localMoment(it.at * 1000).epochDay } }
+            LazyColumn(Modifier.fillMaxSize(), state = runsList, contentPadding = listPadding) {
+                if (showNeeds) {
+                    item(key = "needs") { LunaInboxNeedsYou(needs, onOpenNeedsYou) }
+                    item(key = "reports") {
+                        LunaFeedLabel(stringResource(Res.string.luna_inbox_reports), Modifier.padding(top = 12.dp))
                     }
                 }
-            }
-            if (state.more || state.moreError != null) {
-                item(key = "more") { MoreRow(state.loadingMore, state.moreError, onClick = viewModel::loadMore) }
+                days.entries.forEachIndexed { dayIndex, (day, runs) ->
+                    item(key = "day-$day") {
+                        val gap = if (dayIndex > 0 || showNeeds) 8.dp else 0.dp
+                        LunaFeedLabel(dayHeading(runs.first().at), Modifier.padding(top = gap, bottom = 8.dp))
+                    }
+                    itemsIndexed(runs, key = { _, run -> run.key }, contentType = { _, _ -> "report" }) { index, run ->
+                        LunaFeedGroupRow(first = index == 0, last = index == runs.lastIndex) {
+                            val unread = state.isUnread(run)
+                            val swipe = when {
+                                unread -> SwipeAction(stringResource(Res.string.inbox_mark_read), Lucide.Check, SwipeKind.Pin) { viewModel.setRead(run, read = true) }
+                                state.canMarkUnread(run) ->
+                                    SwipeAction(stringResource(Res.string.inbox_mark_unread), Lucide.CircleDot, SwipeKind.Pin) { viewModel.setRead(run, read = false) }
+                                else -> null
+                            }
+                            SwipeRow(start = swipe, end = swipe, shape = RectangleShape) { swipeActions ->
+                                RunCard(
+                                    run,
+                                    state.nameOf(run),
+                                    unread = unread,
+                                    onClick = { viewModel.open(run) },
+                                    onLongClick = { runMenu = run },
+                                    modifier = swipeActions,
+                                    fetching = state.fetching?.key == run.key,
+                                )
+                            }
+                        }
+                    }
+                }
+                if (state.more || state.moreError != null) item(key = "more") {
+                    Box(Modifier.padding(top = 8.dp)) {
+                        MoreRow(state.loadingMore, state.moreError, onClick = viewModel::loadMore)
+                    }
+                }
             }
         }
     }
@@ -501,107 +547,61 @@ private fun FilterChips(state: InboxUiState, onSelect: (InboxFilter) -> Unit, on
     }
 }
 
-/** A folder: its name, unread count, when it last reported and that report's opening words. */
-@OptIn(ExperimentalFoundationApi::class)
+/** A folder: its name, unread count, when it last reported and that report's opening words; a row of the Reports card. */
 @Composable
 private fun FolderCard(folder: InboxFolder, newestName: String, recent: Boolean, onClick: () -> Unit, onLongClick: (() -> Unit)?) {
-    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     val group = folder.filter is InboxFilter.Group
-    val label = folderLabel(folder.filter, folder.label)
-    val openLabel = stringResource(Res.string.inbox_open_named, label)
-    val moreLabel = stringResource(Res.string.inbox_more_for_named, label)
+    val name = folderLabel(folder.filter, folder.label)
     val unreadLabel = pluralStringResource(Res.plurals.inbox_unread_count, folder.unread, folder.unread)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, Theme[colors][stroke], shape)
-            .then(if (isDesktop && onLongClick != null) Modifier.onSecondaryPress(onPress = onLongClick) else Modifier)
-            .combinedClickable(
-                onClickLabel = openLabel,
-                onClick = onClick,
-                onLongClickLabel = onLongClick?.let { moreLabel },
-                onLongClick = onLongClick,
-            )
-            .padding(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Box(Modifier.size(40.dp).background(Theme[colors][accentSoft], RoundedCornerShape(Theme[radii][radiusSmall])), contentAlignment = Alignment.Center) {
-            UnstyledIcon(if (group) Lucide.FolderOpen else Lucide.Folder, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(18.dp))
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    label,
-                    style = Theme[typography][body].copy(fontWeight = if (folder.unread > 0) FontWeight.SemiBold else FontWeight.Medium),
-                    color = Theme[colors][text],
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                if (folder.unread > 0) {
-                    Text(
-                        folder.unread.toString(),
-                        style = Theme[typography][code].copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
-                        color = Theme[colors][onAccent],
-                        modifier = Modifier
-                            .background(Theme[colors][accent], CircleShape)
-                            .padding(horizontal = 6.dp, vertical = 1.dp)
-                            .semantics { contentDescription = unreadLabel },
-                    )
-                }
-            }
-            // Only the newest runs are on the phone while the gateway has more: the count says so.
-            val reports = if (recent) {
-                pluralStringResource(Res.plurals.inbox_recent_reports, folder.runs, folder.runs)
-            } else {
-                pluralStringResource(Res.plurals.inbox_reports, folder.runs, folder.runs)
-            }
-            val failedRuns = pluralStringResource(Res.plurals.inbox_failed_count, folder.failed, folder.failed)
-            val time = timeLabel(folder.newest.at)
+    // Only the newest runs are on the phone while the gateway has more: the count says so.
+    val reports = if (recent) {
+        pluralStringResource(Res.plurals.inbox_recent_reports, folder.runs, folder.runs)
+    } else {
+        pluralStringResource(Res.plurals.inbox_reports, folder.runs, folder.runs)
+    }
+    val failedRuns = pluralStringResource(Res.plurals.inbox_failed_count, folder.failed, folder.failed)
+    LunaFeedRow(
+        headline = name,
+        detail = (if (group) "$newestName: " else "") + remember(folder.newest.text) { folder.newest.text.lunaRowPreview() },
+        icon = if (group) Lucide.FolderOpen else lunaJobIcon(name),
+        tint = lunaFeedTint(folder.filter.key),
+        time = timeLabel(folder.newest.at),
+        unread = folder.unread > 0,
+        onClick = onClick,
+        onClickLabel = stringResource(Res.string.inbox_open_named, name),
+        onLongClick = onLongClick,
+        onLongClickLabel = onLongClick?.let { stringResource(Res.string.inbox_more_for_named, name) },
+        trailing = if (folder.unread > 0) {
+            { Badge(folder.unread, Modifier.semantics { contentDescription = unreadLabel }) }
+        } else {
+            null
+        },
+        extra = {
             Text(
                 buildString {
                     append(reports)
-                    append(" · ")
-                    append(time)
                     if (folder.failed > 0) append(" · ").append(failedRuns)
                 },
-                style = Theme[typography][code].copy(fontSize = 11.5.sp),
-                color = if (folder.failed > 0) Theme[colors][danger] else Theme[colors][textMuted],
+                style = Theme[typography][caption],
+                color = if (folder.failed > 0) Theme[colors][danger] else Theme[colors][textTertiary],
             )
-            Text(
-                (if (group) "$newestName: " else "") + remember(folder.newest.text) { folder.newest.text.toPreview() },
-                style = Theme[typography][bodySmall].copy(fontSize = 13.sp, lineHeight = 19.sp),
-                color = Theme[colors][textSecondary],
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
+        },
+    )
 }
 
 /** Every failed run, as one more folder after the rest. */
 @Composable
 private fun FailedFolder(count: Int, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, Theme[colors][stroke], shape)
-            .clickable(onClickLabel = stringResource(Res.string.inbox_open_failed_runs), onClick = onClick)
-            .padding(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.size(40.dp).background(Theme[colors][dangerSoft], RoundedCornerShape(Theme[radii][radiusSmall])), contentAlignment = Alignment.Center) {
-            UnstyledIcon(Lucide.TriangleAlert, contentDescription = null, tint = Theme[colors][danger], modifier = Modifier.size(18.dp))
-        }
-        Text(stringResource(Res.string.inbox_failed_runs), style = Theme[typography][body].copy(fontWeight = FontWeight.Medium), color = Theme[colors][text], modifier = Modifier.weight(1f))
-        Text(count.toString(), style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][danger])
-    }
+    LunaFeedRow(
+        headline = stringResource(Res.string.inbox_failed_runs),
+        detail = null,
+        icon = Lucide.TriangleAlert,
+        tint = Theme[colors][danger],
+        onClick = onClick,
+        onClickLabel = stringResource(Res.string.inbox_open_failed_runs),
+        trailing = { Text(count.toString(), style = Theme[typography][label], color = Theme[colors][danger]) },
+        modifier = Modifier.heightIn(min = 56.dp),
+    )
 }
 
 @Composable
@@ -614,10 +614,9 @@ private fun BlockNotice(block: InboxBlock, onOpenSettings: () -> Unit) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     Column(
         Modifier
-            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .padding(horizontal = LunaFeedEdge, vertical = 6.dp)
             .fillMaxWidth()
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
+            .glass(shape)
             .clickable(onClick = onOpenSettings)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -627,21 +626,16 @@ private fun BlockNotice(block: InboxBlock, onOpenSettings: () -> Unit) {
     }
 }
 
+/** A day's label over its card, as written ("Today", a date): sentence case, never capitals. */
 @Composable
 private fun DayLabel(day: String) {
-    Text(
-        day.uppercase(),
-        style = Theme[typography][eyebrow],
-        color = Theme[colors][textTertiary],
-        modifier = Modifier.padding(start = 6.dp, top = 10.dp, bottom = 2.dp),
-    )
+    LunaFeedLabel(day)
 }
 
 /**
- * A run as a card: the job, when, the start of what it said, and a dot while it's unread. [modifier] goes on its
- * clickable node, as [SwipeRow]'s screen-reader actions must.
+ * A run as a row of its day's card: the job (in its tint, or red when it failed), when, the start of what it said, and
+ * a gold dot while it's unread. [modifier] goes on its clickable node, as [SwipeRow]'s screen-reader actions must.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun RunCard(
     run: InboxRun,
@@ -653,58 +647,30 @@ private fun RunCard(
     /** Its whole report is on its way, for Ask or Copy from its menu. */
     fetching: Boolean = false,
 ) {
-    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
-    val (tile, tint) = if (run.failed) Theme[colors][dangerSoft] to Theme[colors][danger] else Theme[colors][accentSoft] to Theme[colors][accentText]
-    Row(
-        modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, Theme[colors][stroke], shape)
-            // A right-click is a desktop's long press, as on the session rows.
-            .then(if (isDesktop) Modifier.onSecondaryPress(onPress = onLongClick) else Modifier)
-            .combinedClickable(
-                onClickLabel = stringResource(Res.string.inbox_read_named, name),
-                onClick = onClick,
-                onLongClickLabel = stringResource(Res.string.inbox_more_for_report),
-                onLongClick = onLongClick,
-            )
-            .padding(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Box(Modifier.size(36.dp).background(tile, RoundedCornerShape(Theme[radii][radiusSmall])), contentAlignment = Alignment.Center) {
-            if (fetching) Spinner(Modifier.size(16.dp), color = tint)
-            else UnstyledIcon(if (run.failed) Lucide.TriangleAlert else Lucide.Inbox, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    name,
-                    style = Theme[typography][body].copy(fontWeight = if (unread) FontWeight.SemiBold else FontWeight.Medium),
-                    color = Theme[colors][text],
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                if (unread) {
-                    val unreadLabel = stringResource(Res.string.inbox_unread)
-                    Box(Modifier.size(8.dp).background(Theme[colors][accentText], CircleShape).clearAndSetSemantics { contentDescription = unreadLabel })
-                }
-            }
-            Text(
-                runWhen(run.failed, timeLabel(run.at)),
-                style = Theme[typography][code].copy(fontSize = 11.5.sp),
-                color = if (run.failed) Theme[colors][danger] else Theme[colors][textMuted],
-            )
-            Text(
-                remember(run.text) { run.text.toPreview() },
-                style = Theme[typography][bodySmall].copy(fontSize = 13.sp, lineHeight = 19.sp),
-                color = Theme[colors][textSecondary],
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
+    val tint = if (run.failed) Theme[colors][danger] else lunaFeedTint(InboxFilter.Job(run.bot, run.job).key)
+    LunaFeedRow(
+        headline = name,
+        detail = remember(run.text) { run.text.lunaRowPreview() },
+        icon = if (run.failed) Lucide.TriangleAlert else lunaJobIcon(name),
+        tint = tint,
+        // The row's own surface, so a swipe slides it over the action behind it.
+        modifier = modifier.background(Theme[colors][surface]),
+        // Under its day's label: the clock alone.
+        time = runWhen(run.failed, clockTime(localMoment(run.at * 1000), uses24HourClock(), TimeWords.current)),
+        timeColor = if (run.failed) Theme[colors][danger] else Theme[colors][textTertiary],
+        unread = unread,
+        unreadLabel = stringResource(Res.string.inbox_unread),
+        onClick = onClick,
+        onClickLabel = stringResource(Res.string.inbox_read_named, name),
+        onLongClick = onLongClick,
+        onLongClickLabel = stringResource(Res.string.inbox_more_for_report),
+        detailLines = 2,
+        lead = if (fetching) {
+            { Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { Spinner(Modifier.size(18.dp), color = tint) } }
+        } else {
+            null
+        },
+    )
 }
 
 /** The foot of the list: the reports before the oldest one shown, from the gateway. */
@@ -755,7 +721,7 @@ internal fun RunView(
         Modifier
             .fillMaxSize()
             .verticalScrollWithBar()
-            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         // On a narrow sidebar Continue goes under Ask, rather than its label breaking over two lines.
@@ -831,7 +797,7 @@ internal fun GroupsView(state: InboxUiState, viewModel: InboxActions) {
     val noJobs = stringResource(Res.string.inbox_no_jobs_yet)
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 96.dp),
+        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item(key = "layout") {
@@ -1001,8 +967,7 @@ private fun GroupRow(name: String, jobs: Int, onRename: () -> Unit, onRemove: ()
     Row(
         Modifier
             .fillMaxWidth()
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
+            .glass(shape)
             .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1029,8 +994,7 @@ private fun JobGroupRow(chip: JobChip, group: String?, enabled: Boolean, onClick
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, Theme[colors][stroke], shape)
+            .glass(shape)
             .clickable(enabled = enabled, onClickLabel = stringResource(Res.string.inbox_choose_group_for, label), onClick = onClick)
             .padding(start = 4.dp, end = 14.dp, top = 6.dp, bottom = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1094,7 +1058,7 @@ internal fun FollowView(state: InboxUiState, viewModel: InboxActions) {
     val enabled = state.canEditFollowing
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 96.dp),
+        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         state.followingError?.let { error ->
@@ -1120,8 +1084,7 @@ private fun FollowingNotice(text: Words, onRetry: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
+            .glass(shape)
             .clickable(onClickLabel = tryAgain, onClick = onRetry)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -1141,8 +1104,7 @@ private fun AllJobsRow(default: Follow, enabled: Boolean, onSet: (Follow) -> Uni
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
+            .glass(shape)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -1180,8 +1142,7 @@ private fun FailuresRow(on: Boolean, enabled: Boolean, onChange: (Boolean) -> Un
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, Theme[colors][stroke], shape)
+            .glass(shape)
             .toggleable(value = on, enabled = enabled, role = Role.Switch, onValueChange = onChange)
             .padding(14.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -1206,8 +1167,7 @@ private fun FollowRow(job: CronJob, follow: Follow, enabled: Boolean, onChange: 
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
+            .glass(shape)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -1243,6 +1203,10 @@ private fun FollowRow(job: CronJob, follow: Follow, enabled: Boolean, onChange: 
 /** A run's start for a card: Markdown markup dropped, lines joined. */
 internal fun String.toPreview(): String = this
     .replace(Regex("```[^\\n]*\\n?"), "")
+    // A Markdown table: its rule lines go, its cells read as "a · b · c".
+    .replace(Regex("(?m)^[ \\t]*\\|[ \\t:|-]*$"), "")
+    .replace(Regex("(?m)^[ \\t]*\\|(.*?)\\|?[ \\t]*$"), "$1")
+    .replace(Regex("[ \\t]*\\|[ \\t]*"), " \u00b7 ")
     .replace(Regex("(?m)^#{1,6}\\s+"), "")
     .replace(Regex("(\\*\\*|__)(.+?)\\1"), "$2")
     .replace(Regex("`([^`]+)`"), "$1")
@@ -1277,3 +1241,6 @@ private suspend fun LazyListState.restore(place: ListPlace) {
     if (firstVisibleItemIndex == place.index && firstVisibleItemScrollOffset == place.offset) return
     scrollToItem(place.index, place.offset)
 }
+
+/** The profile a Needs-you card's chat opens in when the request didn't say (the chat open now). */
+private const val NEEDS_YOU_DEFAULT_PROFILE = "default"

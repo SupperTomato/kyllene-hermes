@@ -47,6 +47,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import dev.hermeskotlin.designsystem.label
 
 data class PendingWritesState(
     /** Memory, then skills; null until read. */
@@ -237,8 +238,8 @@ internal fun KindBadge(kind: PendingWriteKind) {
         PendingWriteKind.Skill -> stringResource(Res.string.mbots_kind_skill) to Theme[colors][accentText]
     }
     Text(
-        words.uppercase(),
-        style = Theme[typography][eyebrow],
+        words,
+        style = Theme[typography][label],
         color = tint,
         modifier = Modifier.background(tint.copy(alpha = 0.12f), RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
     )

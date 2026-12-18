@@ -1,5 +1,6 @@
 package dev.hermeskotlin.core.inbox
 
+import dev.hermeskotlin.core.proactive.proactiveShownJobName
 import dev.hermeskotlin.core.cron.Routines
 import dev.hermeskotlin.core.network.HermesJson
 import dev.hermeskotlin.core.push.PushApi
@@ -68,8 +69,11 @@ data class InboxRun(
 ) {
     val key: String get() = "$bot/$job/$run"
     val failed: Boolean get() = status == FAILED
-    /** The job's name as the gateway has it, without a Bot Mode routine's `[bot:…]` tag. */
-    val title: String get() = Routines.title(label).trim().ifBlank { job }
+    /**
+     * The job's name as the gateway has it, without a Bot Mode routine's `[bot:…]` tag; the brief's and check-ins'
+     * older names as Luna names them ([proactiveShownJobName]).
+     */
+    val title: String get() = proactiveShownJobName(Routines.title(label).trim()).ifBlank { job }
 
     /**
      * Whether the run's chat ([session]) can only be read. From hermes-agent 0.22.3 an agent job's run keeps the

@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.sessions
 
+import dev.hermeskotlin.ui.components.LunaTopBar
+
 import dev.hermeskotlin.ui.PageFoot
 
 import dev.hermeskotlin.designsystem.components.handCursor
@@ -100,6 +102,12 @@ import dev.hermeskotlin.designsystem.textSecondary
 import dev.hermeskotlin.designsystem.typography
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.stringResource
+import dev.hermeskotlin.ui.inbox.LunaFeedEdge
+import dev.hermeskotlin.ui.inbox.LunaFeedCard
+import dev.hermeskotlin.ui.inbox.LunaFeedLabel
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.surface2
+import androidx.compose.foundation.layout.ColumnScope
 
 /**
  * The form for a new or existing scheduled job. The schedule is free text that the gateway parses,
@@ -131,7 +139,7 @@ internal fun JobEditorPage(
     }
     ShortcutHandler(enabled = !editor.saving) { (it == Shortcut.Save).also { save -> if (save) onSave() } }
     Column(Modifier.fillMaxSize()) {
-        SubpageHeader(
+        LunaTopBar(
             stringResource(
                 when {
                     editor.isNew && routine -> Res.string.sessions_new_routine
@@ -151,11 +159,11 @@ internal fun JobEditorPage(
                 // A form's fields stay a form's width on a wide desktop page, not the page's; the scrollbar
                 // stays at the pane's edge. wrapContentWidth frees the width fillMaxWidth fixed, so the cap holds.
                 .then(if (isDesktop) Modifier.wrapContentWidth(Alignment.Start).widthIn(max = 672.dp) else Modifier)
-                .padding(start = 16.dp, end = 16.dp, bottom = PageFoot),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                .padding(start = LunaFeedEdge, end = LunaFeedEdge, top = 4.dp, bottom = PageFoot),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             // A script-only job runs no agent, so it has no prompt to ask for.
-            if (advanced?.runsAgent != false) TextField(
+            if (advanced?.runsAgent != false) JobEditorCard(stringResource(Res.string.luna_scheduled_section_task)) { TextField(
                 state = prompt,
                 label = stringResource(Res.string.sessions_job_prompt),
                 placeholder = stringResource(Res.string.sessions_job_prompt_example),
@@ -166,8 +174,8 @@ internal fun JobEditorPage(
                 enabled = !editor.saving,
                 // A new job starts at its prompt; an edit leaves the focus for what's being changed.
                 autofocus = editor.isNew,
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ) }
+            JobEditorCard(stringResource(Res.string.luna_scheduled_section_when)) {
                 TextField(
                     state = schedule,
                     label = stringResource(Res.string.sessions_job_schedule),
@@ -186,6 +194,7 @@ internal fun JobEditorPage(
                     }
                 }
             }
+            JobEditorCard(stringResource(Res.string.luna_scheduled_section_details)) {
             TextField(
                 state = name,
                 label = stringResource(Res.string.sessions_project_name),
@@ -194,8 +203,8 @@ internal fun JobEditorPage(
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             )
             ModelField(editor, onPick = onPickModel, onClear = onClearModel)
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(Res.string.sessions_deliver_to), style = Theme[typography][label], color = Theme[colors][textSecondary], modifier = Modifier.padding(start = 4.dp))
+            }
+            JobEditorCard(stringResource(Res.string.sessions_deliver_to)) {
                 DeliverTiles(targets, selected = editor.deliver, onSelect = onSetDeliver, botLabel = routineOf)
                 targets.firstOrNull { it.id == editor.deliver && !it.homeTargetSet }?.let {
                     Text(
@@ -212,7 +221,7 @@ internal fun JobEditorPage(
                     )
                 }
             }
-            advanced?.let { CronAdvancedSection(it, enabled = !editor.saving) }
+            advanced?.let { form -> LunaFeedCard { Column(Modifier.padding(12.dp)) { CronAdvancedSection(form, enabled = !editor.saving) } } }
             editor.error?.let { error ->
                 val reason = error.text()
                 CopyableOnDesktop { Text(reason, style = Theme[typography][bodySmall], color = Theme[colors][danger]) }
@@ -319,8 +328,8 @@ private fun Choice(
         modifier
             .heightIn(min = MinTouchTarget)
             .clip(shape)
-            .background(if (selected) Theme[colors][accentSoft] else Theme[colors][surface])
-            .border(if (selected) 1.5.dp else 1.dp, if (selected) Theme[colors][accentText] else Theme[colors][stroke], shape)
+            .background(if (selected) Theme[colors][accentSoft] else Theme[colors][surface2])
+            .border(1.dp, if (selected) Theme[colors][accentStroke] else Theme[colors][stroke], shape)
             .handCursor()
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(horizontal = horizontalPadding, vertical = 4.dp),
@@ -370,8 +379,8 @@ private fun ModelField(editor: JobEditor, onPick: () -> Unit, onClear: () -> Uni
                 .fillMaxWidth()
                 .heightIn(min = if (desktop) 40.dp else 52.dp)
                 .clip(shape)
-                .background(Theme[colors][surface])
-                .border(1.dp, Theme[colors][strokeStrong], shape)
+                .background(Theme[colors][surface2])
+                .border(1.dp, Theme[colors][stroke], shape)
                 .handCursor()
                 .clickable(enabled = !editor.saving, onClickLabel = title, role = Role.Button, onClick = onPick)
                 // The clear button brings its own touch target, so the field keeps to its height round it.
@@ -403,5 +412,14 @@ private fun ModelField(editor: JobEditor, onPick: () -> Unit, onClear: () -> Uni
             color = Theme[colors][textTertiary],
             modifier = Modifier.padding(start = 4.dp),
         )
+    }
+}
+
+/** A part of the job form: its label at the page's 24dp edge, over a glass card of its fields, 24dp in. */
+@Composable
+private fun JobEditorCard(sectionTitle: String, content: @Composable ColumnScope.() -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LunaFeedLabel(sectionTitle)
+        LunaFeedCard { Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content) }
     }
 }

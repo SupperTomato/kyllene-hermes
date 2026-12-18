@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.core.cron.CronApi
 import dev.hermeskotlin.core.cron.CronJob
+import dev.hermeskotlin.core.proactive.proactiveShownJobName
 import dev.hermeskotlin.core.cron.CronJobDraft
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
@@ -174,6 +175,14 @@ class ScheduledViewModel(
         }
     }
 
+    override fun setPaused(jobId: String, paused: Boolean) {
+        val job = _state.value.jobs.firstOrNull { it.id == jobId } ?: return
+        if (job.paused == paused) return
+        act(if (paused) Res.string.sessions_job_pause_failed else Res.string.sessions_job_resume_failed, about = job) { url ->
+            if (paused) api.pause(url, job.id, job.profile) else api.resume(url, job.id, job.profile)
+        }
+    }
+
     override fun runNow() {
         val job = _state.value.openJob ?: return
         act(Res.string.sessions_job_run_failed, success = Res.string.sessions_job_run_started) { url -> api.trigger(url, job.id, job.profile) }
@@ -199,8 +208,7 @@ class ScheduledViewModel(
 
     override fun editJob() {
         val job = _state.value.openJob ?: return
-        // A routine's tag isn't the user's to edit: it's put back on save.
-        name.setTextAndPlaceCursorAtEnd(if (Routines.taggedBot(job.name) != null) job.routineTitle else job.name)
+        name.setTextAndPlaceCursorAtEnd(proactiveShownJobName(job.editableTitle()))
         prompt.setTextAndPlaceCursorAtEnd(job.prompt)
         schedule.setTextAndPlaceCursorAtEnd(job.editableSchedule)
         advanced.load(job)
@@ -283,13 +291,19 @@ class ScheduledViewModel(
     /** The profile [modelPicker] is for; null for the launch profile. */
     private var modelsOf: String? = null
 
+    /** A routine's owner tag stays out of the name field. */
+    private fun CronJob.editableTitle(): String = if (Routines.taggedBot(name) != null) routineTitle else name
+
     /** Creates the job, or sends an existing job only the fields that changed. */
     fun saveJob() {
         val url = gateway?.gatewayUrl ?: return
         val editor = _state.value.editor ?: return
         if (editor.saving) return
         val existing = editor.jobId?.let { id -> _state.value.jobs.firstOrNull { it.id == id } }
-        val title = name.text.toString().trim()
+        val enteredTitle = name.text.toString().trim()
+        val storedTitle = existing?.editableTitle()
+        // Keep legacy job names on the gateway when only other fields were edited.
+        val title = if (storedTitle != null && enteredTitle == proactiveShownJobName(storedTitle)) storedTitle.trim() else enteredTitle
         // Whose routine it is, when it's one: kept from the job, or this page's bot for a new one.
         val routineOf = existing?.let { Routines.taggedBot(it.name) } ?: owner?.profile?.takeIf { existing == null }
         val extra = advanced.snapshot()
@@ -451,10 +465,16 @@ class ScheduledViewModel(
     }
 
     /** Calls a job action and swaps in the job record the server returns. */
-    private fun act(failure: StringResource, success: StringResource? = null, call: suspend (GatewayUrl) -> ApiResult<CronJob>) {
+    private fun act(
+        failure: StringResource,
+        success: StringResource? = null,
+        /** The job acted on, when it isn't the open one (a row's switch). */
+        about: CronJob? = null,
+        call: suspend (GatewayUrl) -> ApiResult<CronJob>,
+    ) {
         val url = gateway?.gatewayUrl ?: return
         if (_state.value.busy) return
-        val before = _state.value.openJob
+        val before = about ?: _state.value.openJob
         _state.update { it.copy(busy = true) }
         viewModelScope.launch {
             val result = call(url).withProfile(before?.profile)

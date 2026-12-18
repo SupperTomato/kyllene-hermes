@@ -13,7 +13,7 @@ import org.w3c.dom.Element
  *
  * Allowed, because they aren't the app's name: the credit line on About (`luna_credit_based_on`), and identifiers a
  * string quotes as they are: the gateway plugins' names (herald-push and the kyllene-… ones), files the app keeps on the
- * gateway, the reply-tile token, and the cron job name the app finds its daily brief by. Comments (translator notes,
+ * gateway, and the reply-tile token. Comments (translator notes,
  * which may quote class names) aren't read here.
  */
 class LunaNameGuardTest {
@@ -31,7 +31,6 @@ class LunaNameGuardTest {
         ".kyllene-phone/",
         ".kyllene-sync/",
         "\u27E6kyllene:",
-        "Kyllene: daily brief",
     )
 
     private val creditKey = "luna_credit_based_on"

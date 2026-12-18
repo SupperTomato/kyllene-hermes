@@ -95,7 +95,7 @@ internal fun Approvals3RingMe(summary: LiveCallSummary?) {
     val scope = rememberCoroutineScope()
     Row(
         Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp)).background(Theme[colors][surface]).border(1.dp, Theme[colors][stroke], RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(12.dp)).glass(RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),

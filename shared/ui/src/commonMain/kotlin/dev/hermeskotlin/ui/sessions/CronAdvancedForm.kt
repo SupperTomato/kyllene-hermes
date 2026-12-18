@@ -38,6 +38,10 @@ import dev.hermeskotlin.ui.resources.*
 import dev.hermeskotlin.ui.settings.SwitchRow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import androidx.compose.foundation.layout.heightIn
+import dev.hermeskotlin.designsystem.body
+import dev.hermeskotlin.designsystem.caption
+import dev.hermeskotlin.designsystem.textTertiary
 
 /**
  * The job form's Advanced section (ported from Conduit's job editor): a pre-run script, or a script-only job
@@ -107,13 +111,16 @@ internal fun CronAdvancedSection(form: CronAdvancedForm, enabled: Boolean) {
                 .fillMaxWidth()
                 .handCursor()
                 .clickable(role = Role.Button, onClick = { form.expanded = !form.expanded })
-                .padding(vertical = 6.dp)
+                .heightIn(min = 48.dp)
                 .semantics { heading() },
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            UnstyledIcon(if (form.expanded) Lucide.ChevronDown else Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(16.dp))
-            Text(title, style = Theme[typography][label], color = Theme[colors][textSecondary])
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(title, style = Theme[typography][body], color = Theme[colors][text])
+                Text(stringResource(Res.string.luna_scheduled_advanced_detail), style = Theme[typography][caption], color = Theme[colors][textTertiary])
+            }
+            UnstyledIcon(if (form.expanded) Lucide.ChevronDown else Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(18.dp))
         }
         if (!form.expanded) return@Column
 
@@ -135,7 +142,7 @@ internal fun CronAdvancedSection(form: CronAdvancedForm, enabled: Boolean) {
 
         if (form.runsAgent) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(Res.string.af2_cron_monitor), style = Theme[typography][label], color = Theme[colors][textSecondary], modifier = Modifier.padding(start = 4.dp))
+                Text(stringResource(Res.string.af2_cron_monitor), style = Theme[typography][label], color = Theme[colors][textSecondary])
                 val off = stringResource(Res.string.af2_cron_monitor_off)
                 val viaScript = stringResource(Res.string.af2_cron_monitor_script)
                 val viaUrl = stringResource(Res.string.af2_cron_monitor_url)

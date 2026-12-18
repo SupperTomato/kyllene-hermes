@@ -136,6 +136,9 @@ import dev.hermeskotlin.ui.sessions.onSecondaryPress
 import dev.hermeskotlin.ui.sessions.ListSpinner
 import dev.hermeskotlin.ui.sessions.MessageBanner
 import dev.hermeskotlin.ui.sessions.LocalFooterInset
+import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.label
 
 /** What a roster card's long-press menu can ask for. */
 interface BotActions {
@@ -256,7 +259,7 @@ fun BotsRoster(
     Box(Modifier.fillMaxSize()) {
         fun LazyListScope.botRows(bots: List<Bot>, prefix: String, hidden: Boolean) {
             items(bots, key = { "$prefix:${it.name}" }) { bot ->
-                card(bot, hidden, Modifier.fillMaxWidth().padding(bottom = 3.dp))
+                card(bot, hidden, Modifier.fillMaxWidth().padding(bottom = 8.dp))
             }
         }
         val list = rememberLazyListState()
@@ -264,7 +267,7 @@ fun BotsRoster(
             modifier = Modifier.fillMaxSize(),
             state = list,
             // Room to scroll the last cards out from under the floating footer.
-            contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 4.dp, bottom = LocalFooterInset.current),
+            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = LocalFooterInset.current),
         ) {
             if (top != null) item(key = "top") { top() }
             // Working now, with Stop, and a quick brief to any bot (approvals3).
@@ -382,16 +385,16 @@ fun BotsRoster(
     DeleteBotDialog(deleting, onDismiss = { deleting = null }, onConfirm = actions::delete)
 }
 
-/** A section's small capitals, with its action (a +) at the other end. */
+/** A section's label, in sentence case at the page's edge, with its action (a +) at the other end. */
 @Composable
 private fun SectionHeader(title: String, top: Dp, action: @Composable () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().heightIn(min = MinTouchTarget).padding(start = 6.dp, top = top),
+        Modifier.fillMaxWidth().heightIn(min = MinTouchTarget).padding(start = 12.dp, top = top),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            title.uppercase(),
-            style = Theme[typography][eyebrow],
+            title,
+            style = Theme[typography][label],
             color = Theme[colors][textTertiary],
             modifier = Modifier.weight(1f).semantics {
                 heading()
@@ -510,10 +513,10 @@ private fun BotCard(
         Row(
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = MinTouchTarget)
+                .heightIn(min = 68.dp)
+                .glass(shape, color = if (selected) Theme[colors][accentSoft] else Theme[colors][surface])
+                .then(if (outlined || selected) Modifier.border(1.dp, Theme[colors][accentStroke], shape) else Modifier)
                 .clip(shape)
-                .background(if (selected) Theme[colors][accentSoft] else Color.Transparent)
-                .then(if (outlined) Modifier.border(1.dp, Theme[colors][accentText].copy(alpha = 0.5f), shape) else Modifier)
                 .drawBehind {
                     if (selected && tone == BotTone.Attention) {
                         val edge = 3.dp.toPx()
@@ -538,11 +541,11 @@ private fun BotCard(
                 .then(if (isDesktop) Modifier.onSecondaryPress { contextMenuOpen = true } else Modifier)
                 .semantics { this.selected = selected }
                 .alpha(if (hidden) 0.6f else 1f)
-                .padding(horizontal = 8.dp, vertical = 7.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(horizontal = 12.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BotAvatar(bot, picture, size = 32.dp)
+            BotAvatar(bot, picture, size = 44.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (pinned) UnstyledIcon(Lucide.Pin, contentDescription = stringResource(Res.string.bots_pinned), tint = Theme[colors][textTertiary], modifier = Modifier.size(12.dp))
@@ -560,7 +563,7 @@ private fun BotCard(
                 }
                 Text(
                     line,
-                    style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp, lineHeight = 17.sp, fontStyle = if (italic) FontStyle.Italic else FontStyle.Normal),
+                    style = Theme[typography][bodySmall].copy(fontStyle = if (italic) FontStyle.Italic else FontStyle.Normal),
                     color = when (tone) {
                         BotTone.Attention -> Theme[colors][textSecondary]
                         BotTone.Active -> Theme[colors][accentText]
@@ -615,11 +618,12 @@ private fun NeedsYouCard(
     onDismiss: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     Row(
         modifier
             .fillMaxWidth()
-            .heightIn(min = MinTouchTarget)
+            .heightIn(min = 64.dp)
+            .glass(shape)
             .clip(shape)
             .handCursor()
             .clickable(
@@ -629,12 +633,12 @@ private fun NeedsYouCard(
                 ),
                 onClick = onClick,
             )
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box {
-            BotAvatar(item.bot, picture, size = 30.dp)
+            BotAvatar(item.bot, picture, size = 40.dp)
             Box(
                 Modifier.align(Alignment.BottomEnd).size(14.dp).background(Theme[colors][surface], CircleShape),
                 contentAlignment = Alignment.Center,
@@ -650,7 +654,7 @@ private fun NeedsYouCard(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(item.reason.text(), style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp), color = Theme[colors][textSecondary], maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(item.reason.text(), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
         if (onDismiss != null) {
@@ -747,13 +751,12 @@ private fun RoomRowLayout(
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(bottom = 6.dp)
-            .heightIn(min = MinTouchTarget)
+            .padding(bottom = 8.dp)
+            .heightIn(min = 64.dp)
+            .glass(shape)
             .clip(shape)
-            .background(Theme[colors][surface])
-            .border(1.dp, Theme[colors][stroke], shape)
             .then(clicks)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = 12.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -762,7 +765,7 @@ private fun RoomRowLayout(
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     name,
-                    style = Theme[typography][body].copy(fontSize = 14.5.sp, fontWeight = if (marked) FontWeight.SemiBold else FontWeight.Medium),
+                    style = Theme[typography][body].copy(fontWeight = if (marked) FontWeight.SemiBold else FontWeight.Medium),
                     color = Theme[colors][text],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -772,7 +775,7 @@ private fun RoomRowLayout(
             }
             Text(
                 subtitle,
-                style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp),
+                style = Theme[typography][bodySmall],
                 color = Theme[colors][textTertiary],
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -780,7 +783,7 @@ private fun RoomRowLayout(
         }
         val last = relativeTime(updatedAt)
         if (last.isNotBlank()) {
-            Text(last, style = Theme[typography][code].copy(fontSize = 11.5.sp), color = Theme[colors][textMuted], maxLines = 1)
+            Text(last, style = Theme[typography][caption], color = Theme[colors][textTertiary], maxLines = 1)
         }
     }
 }

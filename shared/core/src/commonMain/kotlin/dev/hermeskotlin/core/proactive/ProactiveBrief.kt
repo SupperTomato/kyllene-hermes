@@ -101,8 +101,14 @@ data class ProactiveBriefPlan(val morningHour: Int = 7, val evening: Boolean = f
 }
 
 object ProactiveBriefJob {
-    /** The job's name on the gateway, how the app finds it again. */
-    const val NAME = "Kyllene: daily brief"
+    /** The job's name on the gateway, how the app finds it again. New jobs get this one. */
+    const val NAME = "Luna: daily brief"
+
+    /** The name jobs made before the app was called Luna carry: still found, edited and shown as [NAME]. */
+    const val LEGACY_NAME = "Kyllene: daily brief"
+
+    /** Whether [name] is the brief job's, by either name. */
+    fun isBrief(name: String?): Boolean = name == NAME || name == LEGACY_NAME
 
     val PROMPT = """
 You write the owner's daily brief: their at-a-glance summary of the day, shown as cards in the Luna app and its
@@ -144,8 +150,8 @@ Rules:
     fun draft(plan: ProactiveBriefPlan, model: ProactiveModel): CronJobDraft =
         CronJobDraft(name = NAME, prompt = PROMPT, schedule = plan.schedule, deliver = "local", model = model.model, provider = model.provider)
 
-    /** The brief job among [jobs], if the user made one. */
-    fun find(jobs: List<CronJob>): CronJob? = jobs.firstOrNull { it.name == NAME }
+    /** The brief job among [jobs], if the user made one: one named as Luna names it first, else an older one. */
+    fun find(jobs: List<CronJob>): CronJob? = jobs.firstOrNull { it.name == NAME } ?: jobs.firstOrNull { it.name == LEGACY_NAME }
 }
 
 /** Reads the newest brief: the brief job's latest finished run, its last reply parsed. */

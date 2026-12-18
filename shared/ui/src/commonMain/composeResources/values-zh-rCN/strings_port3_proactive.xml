@@ -29,9 +29,9 @@
     <string name="proactive_apps_saved_detail">它在 Hub › 今日 › 小应用 中，仅存于本设备。除非你允许，否则它不能联网，也拿不到你的登录信息。</string>
     <string name="proactive_apps_saved_title">已保存 %1$s</string>
     <string name="proactive_apps_versions">版本</string>
-    <string name="proactive_brief_confirm_one">这会在网关上创建一个名为“Kyllene: daily brief”的定时任务，每天 %1$s 运行。每次运行都是一次付费的模型调用。可在“计划任务”中暂停或删除。</string>
+    <string name="proactive_brief_confirm_one">这会在网关上创建一个名为“Luna: daily brief”的定时任务，每天 %1$s 运行。每次运行都是一次付费的模型调用。可在“计划任务”中暂停或删除。</string>
     <string name="proactive_brief_confirm_title">创建简报任务？</string>
-    <string name="proactive_brief_confirm_two">这会在网关上创建一个名为“Kyllene: daily brief”的定时任务，每天 %1$s 和 %2$s 运行。每次运行都是一次付费的模型调用。可在“计划任务”中暂停或删除。</string>
+    <string name="proactive_brief_confirm_two">这会在网关上创建一个名为“Luna: daily brief”的定时任务，每天 %1$s 和 %2$s 运行。每次运行都是一次付费的模型调用。可在“计划任务”中暂停或删除。</string>
     <string name="proactive_brief_evening">晚间简报（展望明天）</string>
     <string name="proactive_brief_morning">早间简报时间</string>
     <string name="proactive_brief_needs_you">需要你处理</string>
