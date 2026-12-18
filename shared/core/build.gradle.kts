@@ -31,6 +31,8 @@ kotlin {
                 implementation(libs.ktor.client.okhttp)
                 implementation(libs.jsoup)
                 implementation(libs.markdown.parser)
+                // Ways in over SSH (transport/ssh): the tunnel and the SSH terminal.
+                implementation(libs.jsch)
             }
         }
         androidMain.get().dependsOn(jvmShared)
@@ -38,6 +40,8 @@ kotlin {
         val jvmSharedTest by creating { dependsOn(commonTest.get()) }
         getByName("androidHostTest").dependsOn(jvmSharedTest)
         jvmTest.get().dependsOn(jvmSharedTest)
+        // A real SSH server in-process for the SSH transport's tests.
+        jvmTest.dependencies { implementation(libs.sshd.core) }
         jvmMain.dependencies {
             implementation(libs.sqlite.bundled)
             implementation(libs.jna.platform)

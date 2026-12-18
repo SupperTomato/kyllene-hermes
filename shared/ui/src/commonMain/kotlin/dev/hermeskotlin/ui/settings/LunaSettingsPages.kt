@@ -277,6 +277,8 @@ private fun AccountPage(d: LunaSettingsDeps) {
         )
         // The gateway's connection options, troubleshooting, the phone's setup, what works (reach/ReachHooks.kt).
         dev.hermeskotlin.ui.reach.ReachSettingsSection(d.gateway)
+        // Ways in: SSH, the encrypted relay, the built-in tailnet node, the SSH terminal (transport/Transports4Pages.kt).
+        dev.hermeskotlin.ui.transport.Transports4SettingsSection(d.gateway)
         LunaGroup(stringResource(Res.string.luna_settings_group_gateway)) {
             d.gatewayAdminRows()
             Divider()
