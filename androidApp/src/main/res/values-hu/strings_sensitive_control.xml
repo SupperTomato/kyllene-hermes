@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sc_keyboard_label">Hermes-billentyűzet (Kyllene)</string>
+    <string name="sc_talk_key_label">Kyllene beszédgomb</string>
+    <string name="sc_talk_key_service_description">Egy nyomva tartott vagy kétszer megnyomott hangerőgombbal bármely alkalmazásból beszélhetsz a Hermesszel a Kyllene hangos csevegésén át. Csak a Kyllene beállításaiban választott hangerőgomb nyomásait látja; a képernyőt nem tudja olvasni, és egy rövid nyomás továbbra is a hangerőt állítja.</string>
     <string name="sc_ime_paid">Hermes, fizetős kör:</string>
     <string name="sc_ime_rephrase">Átfogalmazás</string>
     <string name="sc_ime_grammar">Nyelvtan</string>

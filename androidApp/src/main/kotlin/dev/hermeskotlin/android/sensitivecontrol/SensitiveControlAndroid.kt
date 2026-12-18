@@ -15,8 +15,8 @@ import kotlinx.coroutines.launch
 import org.koin.core.Koin
 
 /**
- * Starts the sensitive powers with the app (HermesApplication, one line): the keyboard's component follows its switch,
- * so while it is off Android doesn't list it as a keyboard at all.
+ * Starts the sensitive powers with the app (HermesApplication, one line): the keyboard's and the talk key's components
+ * follow their switches, so while one is off Android doesn't list it as a keyboard or an accessibility service at all.
  */
 fun startSensitiveControl(app: Application, koin: Koin) {
     val settings = koin.get<SettingsStore>()
@@ -33,6 +33,7 @@ internal fun sensitiveControlComponents(settings: AppSettings): Map<Class<*>, Bo
     val own = settings.sensitiveControl
     return mapOf(
         SensitiveKeyboardService::class.java to own.keyboard,
+        SensitiveTalkKeyService::class.java to own.talkKey,
     )
 }
 

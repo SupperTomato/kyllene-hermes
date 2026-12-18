@@ -14,4 +14,17 @@
     <string name="sc_keyboard_translate_detail">A nyelv, amelyre a billentyűzet Fordítás gombja fordít</string>
     <string name="sc_keyboard_agreed">Az átalakítások kérdés nélkül küldenek</string>
     <string name="sc_keyboard_agreed_detail">Első alkalommal beleegyeztél. Kapcsold ki, hogy újra rákérdezzen</string>
+    <string name="sc_section_talk_key">Beszédgomb</string>
+    <string name="sc_talk_key_note">Tarts lenyomva egy hangerőgombot (vagy nyomd meg kétszer) bármely alkalmazásban, bekapcsolt képernyővel, hogy a Kyllene hangos csevegésén át beszélj a Hermesszel: elkezd figyelni, és elengedéskor elküldi, amit mondtál. Egy rövid nyomás továbbra is a hangerőt állítja. Az Androidban be kell kapcsolni a Kyllene beszédgombját a Kisegítő lehetőségekben; csak a gombnyomásokat látja, a képernyőt soha.</string>
+    <string name="sc_talk_key">Beszédgomb</string>
+    <string name="sc_talk_key_detail">Egy hangerőgombbal bármely alkalmazásból beszélhetsz a Hermesszel</string>
+    <string name="sc_talk_key_open">Kapcsold be a Kyllene beszédgombját a Kisegítő lehetőségekben</string>
+    <string name="sc_talk_key_which">Gomb</string>
+    <string name="sc_talk_key_volume_down">Hangerő le</string>
+    <string name="sc_talk_key_volume_up">Hangerő fel</string>
+    <string name="sc_talk_key_gesture">Hogyan</string>
+    <string name="sc_talk_key_hold">Nyomva tartás</string>
+    <string name="sc_talk_key_twice">Dupla nyomás</string>
+    <string name="sc_talk_key_hold_detail">Tartsd lenyomva a beszédhez, engedd el a küldéshez. Ha nincs nyitott hangos csevegés, az első nyomás megnyit egyet.</string>
+    <string name="sc_talk_key_twice_detail">Nyomd meg kétszer gyorsan a beszédhez, még egyszer a küldéshez.</string>
 </resources>

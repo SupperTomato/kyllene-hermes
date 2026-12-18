@@ -14,4 +14,17 @@
     <string name="sc_keyboard_translate_detail">键盘“翻译”所用的目标语言</string>
     <string name="sc_keyboard_agreed">转换无需询问即发送</string>
     <string name="sc_keyboard_agreed_detail">你在第一次时已同意。关闭后会再次询问</string>
+    <string name="sc_section_talk_key">说话键</string>
+    <string name="sc_talk_key_note">在任何应用中、屏幕亮着时，按住音量键（或连按两下）即可通过 Kyllene 的语音对话与 Hermes 交谈：它开始聆听，松开即发送你说的话。短按仍然调节音量。需要在 Android 的“无障碍”中开启 Kyllene 的说话键；它只能看到按键，从不读取屏幕。</string>
+    <string name="sc_talk_key">说话键</string>
+    <string name="sc_talk_key_detail">用音量键在任何应用中与 Hermes 交谈</string>
+    <string name="sc_talk_key_open">在“无障碍”中开启 Kyllene 说话键</string>
+    <string name="sc_talk_key_which">按键</string>
+    <string name="sc_talk_key_volume_down">音量减</string>
+    <string name="sc_talk_key_volume_up">音量加</string>
+    <string name="sc_talk_key_gesture">方式</string>
+    <string name="sc_talk_key_hold">按住</string>
+    <string name="sc_talk_key_twice">连按两下</string>
+    <string name="sc_talk_key_hold_detail">按住按键说话，松开发送。若没有打开的语音对话，第一次按住会打开一个。</string>
+    <string name="sc_talk_key_twice_detail">快速连按两下开始说话，再按一下发送。</string>
 </resources>

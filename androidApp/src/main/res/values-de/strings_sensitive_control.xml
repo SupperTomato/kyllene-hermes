@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sc_keyboard_label">Hermes-Tastatur (Kyllene)</string>
+    <string name="sc_talk_key_label">Kyllene-Sprechtaste</string>
+    <string name="sc_talk_key_service_description">Lässt eine Lautstärketaste, gehalten oder zweimal gedrückt, aus jeder App über Kyllenes Sprachchat mit Hermes sprechen. Sie sieht nur Drücke der in Kyllenes Einstellungen gewählten Lautstärketaste; sie kann den Bildschirm nicht lesen, und ein kurzer Druck ändert weiterhin die Lautstärke.</string>
     <string name="sc_ime_paid">Hermes, ein bezahlter Zug:</string>
     <string name="sc_ime_rephrase">Umformulieren</string>
     <string name="sc_ime_grammar">Grammatik</string>

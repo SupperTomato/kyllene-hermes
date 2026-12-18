@@ -28,10 +28,13 @@ import com.composables.icons.lucide.Keyboard
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.ShieldAlert
 import com.composables.icons.lucide.SlidersHorizontal
+import com.composables.icons.lucide.Volume2
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.settings.SensitiveControlSettings
+import dev.hermeskotlin.core.settings.SensitiveTalkKeyButton
+import dev.hermeskotlin.core.settings.SensitiveTalkKeyGestureKind
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.PlatformBackHandler
@@ -55,7 +58,7 @@ internal object SensitiveControlNav {
 internal fun SensitiveControlSettingsEntry(settings: AppSettings) {
     if (isDesktop) return
     val own = settings.sensitiveControl
-    val on = listOf(own.keyboard).count { it }
+    val on = listOf(own.keyboard, own.talkKey).count { it }
     Divider()
     NavRow(
         title = stringResource(Res.string.sc_title),
@@ -126,6 +129,52 @@ internal fun SensitiveControlSettingsView(
                                 detail = stringResource(Res.string.sc_keyboard_agreed_detail),
                                 checked = true,
                                 onCheckedChange = { on -> if (!on) onUpdate.sc { it.copy(keyboardTransformsAgreed = false) } },
+                            )
+                        }
+                    }
+                }
+
+                Section(stringResource(Res.string.sc_section_talk_key)) {
+                    ScNote(stringResource(Res.string.sc_talk_key_note))
+                    SwitchRow(
+                        title = stringResource(Res.string.sc_talk_key),
+                        detail = stringResource(Res.string.sc_talk_key_detail),
+                        checked = own.talkKey,
+                        onCheckedChange = { on -> onUpdate.sc { it.copy(talkKey = on) } },
+                        icon = Lucide.Volume2,
+                    )
+                    if (own.talkKey) {
+                        if (phone != null && !phone.talkKeyOn) {
+                            Divider()
+                            ActionRow(stringResource(Res.string.sc_talk_key_open), Lucide.SlidersHorizontal, phone::openAccessibilitySettings)
+                        }
+                        Divider()
+                        val down = stringResource(Res.string.sc_talk_key_volume_down)
+                        val up = stringResource(Res.string.sc_talk_key_volume_up)
+                        Field(stringResource(Res.string.sc_talk_key_which)) {
+                            SegmentedControl(
+                                options = SensitiveTalkKeyButton.entries,
+                                selected = own.talkKeyButton,
+                                onSelect = { b -> onUpdate.sc { it.copy(talkKeyButton = b) } },
+                                optionLabel = { if (it == SensitiveTalkKeyButton.VolumeDown) down else up },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                        Divider()
+                        val hold = stringResource(Res.string.sc_talk_key_hold)
+                        val twice = stringResource(Res.string.sc_talk_key_twice)
+                        Field(
+                            stringResource(Res.string.sc_talk_key_gesture),
+                            detail = stringResource(
+                                if (own.talkKeyGesture == SensitiveTalkKeyGestureKind.Hold) Res.string.sc_talk_key_hold_detail else Res.string.sc_talk_key_twice_detail,
+                            ),
+                        ) {
+                            SegmentedControl(
+                                options = SensitiveTalkKeyGestureKind.entries,
+                                selected = own.talkKeyGesture,
+                                onSelect = { g -> onUpdate.sc { it.copy(talkKeyGesture = g) } },
+                                optionLabel = { if (it == SensitiveTalkKeyGestureKind.Hold) hold else twice },
+                                modifier = Modifier.fillMaxWidth(),
                             )
                         }
                     }

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sc_keyboard_label">Hermes keyboard (Kyllene)</string>
+    <string name="sc_talk_key_label">Kyllene talk key</string>
+    <string name="sc_talk_key_service_description">Lets a volume key, held or pressed twice, talk to Hermes from any app through Kyllene’s voice chat. It only sees presses of the volume key picked in Kyllene’s settings; it can’t read the screen, and a short press still changes the volume.</string>
     <string name="sc_ime_paid">Hermes, a paid turn:</string>
     <string name="sc_ime_rephrase">Rephrase</string>
     <string name="sc_ime_grammar">Fix grammar</string>

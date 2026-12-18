@@ -14,4 +14,17 @@
     <string name="sc_keyboard_translate_detail">Die Sprache, in die „Übersetzen“ der Tastatur schreibt</string>
     <string name="sc_keyboard_agreed">Umwandlungen senden ohne Nachfrage</string>
     <string name="sc_keyboard_agreed_detail">Du hast beim ersten Mal zugestimmt. Ausschalten, um wieder gefragt zu werden</string>
+    <string name="sc_section_talk_key">Sprechtaste</string>
+    <string name="sc_talk_key_note">Halte eine Lautstärketaste (oder drücke sie zweimal) in jeder App bei eingeschaltetem Bildschirm, um über Kyllenes Sprachchat mit Hermes zu sprechen: Es beginnt zuzuhören, und Loslassen sendet, was du gesagt hast. Ein kurzer Druck ändert weiterhin die Lautstärke. Android braucht Kyllenes Sprechtaste in den Bedienungshilfen eingeschaltet; sie sieht nur Tastendrücke, nie den Bildschirm.</string>
+    <string name="sc_talk_key">Sprechtaste</string>
+    <string name="sc_talk_key_detail">Eine Lautstärketaste spricht aus jeder App mit Hermes</string>
+    <string name="sc_talk_key_open">Kyllenes Sprechtaste in den Bedienungshilfen einschalten</string>
+    <string name="sc_talk_key_which">Taste</string>
+    <string name="sc_talk_key_volume_down">Leiser</string>
+    <string name="sc_talk_key_volume_up">Lauter</string>
+    <string name="sc_talk_key_gesture">Wie</string>
+    <string name="sc_talk_key_hold">Halten</string>
+    <string name="sc_talk_key_twice">Zweimal drücken</string>
+    <string name="sc_talk_key_hold_detail">Taste halten zum Sprechen, loslassen zum Senden. Ist kein Sprachchat offen, öffnet das erste Halten einen.</string>
+    <string name="sc_talk_key_twice_detail">Zweimal schnell drücken zum Sprechen, noch einmal drücken zum Senden.</string>
 </resources>

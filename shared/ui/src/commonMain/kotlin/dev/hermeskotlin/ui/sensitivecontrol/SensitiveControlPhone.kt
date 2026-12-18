@@ -13,11 +13,16 @@ interface SensitiveControlPhone {
     /** The Hermes keyboard is the one in use now. */
     val keyboardInUse: Boolean
 
+    /** The talk key's accessibility service is on. */
+    val talkKeyOn: Boolean
+
     /** Android's keyboard list, where the Hermes keyboard is turned on. */
     fun openKeyboardSettings()
 
     /** Android's keyboard picker, to switch to the Hermes keyboard. */
     fun pickKeyboard()
+
+    fun openAccessibilitySettings()
 }
 
 @Composable

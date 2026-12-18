@@ -14,4 +14,17 @@
     <string name="sc_keyboard_translate_detail">El idioma en que escribe Traducir del teclado</string>
     <string name="sc_keyboard_agreed">Las transformaciones se envían sin preguntar</string>
     <string name="sc_keyboard_agreed_detail">Aceptaste la primera vez. Desactívalo para que vuelva a preguntar</string>
+    <string name="sc_section_talk_key">Tecla para hablar</string>
+    <string name="sc_talk_key_note">Mantén pulsada una tecla de volumen (o púlsala dos veces) en cualquier app, con la pantalla encendida, para hablar con Hermes por el chat de voz de Kyllene: empieza a escuchar, y al soltar envía lo que dijiste. Una pulsación corta sigue cambiando el volumen. Android necesita la tecla para hablar de Kyllene activada en Accesibilidad; solo ve pulsaciones de teclas, nunca la pantalla.</string>
+    <string name="sc_talk_key">Tecla para hablar</string>
+    <string name="sc_talk_key_detail">Una tecla de volumen habla con Hermes desde cualquier app</string>
+    <string name="sc_talk_key_open">Activa la tecla para hablar de Kyllene en Accesibilidad</string>
+    <string name="sc_talk_key_which">Tecla</string>
+    <string name="sc_talk_key_volume_down">Bajar volumen</string>
+    <string name="sc_talk_key_volume_up">Subir volumen</string>
+    <string name="sc_talk_key_gesture">Cómo</string>
+    <string name="sc_talk_key_hold">Mantener</string>
+    <string name="sc_talk_key_twice">Pulsar dos veces</string>
+    <string name="sc_talk_key_hold_detail">Mantén la tecla para hablar; suéltala para enviar. Sin chat de voz abierto, la primera pulsación abre uno.</string>
+    <string name="sc_talk_key_twice_detail">Pulsa dos veces rápido para hablar; pulsa una vez más para enviar.</string>
 </resources>

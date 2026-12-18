@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sc_keyboard_label">Hermes 键盘（Kyllene）</string>
+    <string name="sc_talk_key_label">Kyllene 说话键</string>
+    <string name="sc_talk_key_service_description">让按住或连按两下的音量键在任何应用中通过 Kyllene 的语音对话与 Hermes 交谈。它只能看到在 Kyllene 设置中所选音量键的按压；它无法读取屏幕，短按仍会调节音量。</string>
     <string name="sc_ime_paid">Hermes（付费回合）：</string>
     <string name="sc_ime_rephrase">改写</string>
     <string name="sc_ime_grammar">修正语法</string>

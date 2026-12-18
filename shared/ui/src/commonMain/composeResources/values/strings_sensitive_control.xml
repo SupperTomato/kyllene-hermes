@@ -14,4 +14,17 @@
     <string name="sc_keyboard_translate_detail">The language the keyboard’s Translate writes in</string>
     <string name="sc_keyboard_agreed">Transforms send without asking</string>
     <string name="sc_keyboard_agreed_detail">You agreed the first time. Turn off to be asked again</string>
+    <string name="sc_section_talk_key">Talk key</string>
+    <string name="sc_talk_key_note">Hold a volume key (or press it twice) in any app, with the screen on, to talk to Hermes through Kyllene’s voice chat: it starts listening, and letting go sends what you said. A short press still changes the volume. Android needs Kyllene’s talk key turned on in Accessibility; it can only see presses of keys, never the screen.</string>
+    <string name="sc_talk_key">Talk key</string>
+    <string name="sc_talk_key_detail">A volume key talks to Hermes from any app</string>
+    <string name="sc_talk_key_open">Turn on Kyllene’s talk key in Accessibility</string>
+    <string name="sc_talk_key_which">Key</string>
+    <string name="sc_talk_key_volume_down">Volume down</string>
+    <string name="sc_talk_key_volume_up">Volume up</string>
+    <string name="sc_talk_key_gesture">How</string>
+    <string name="sc_talk_key_hold">Hold</string>
+    <string name="sc_talk_key_twice">Press twice</string>
+    <string name="sc_talk_key_hold_detail">Hold the key to talk; let go to send. With no voice chat open, the first hold opens one.</string>
+    <string name="sc_talk_key_twice_detail">Press twice quickly to talk; press once more to send.</string>
 </resources>

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sc_keyboard_label">Clavier Hermes (Kyllene)</string>
+    <string name="sc_talk_key_label">Touche pour parler Kyllene</string>
+    <string name="sc_talk_key_service_description">Permet à une touche de volume, maintenue ou appuyée deux fois, de parler à Hermes depuis n’importe quelle app via le chat vocal de Kyllene. Elle ne voit que les appuis sur la touche de volume choisie dans les réglages de Kyllene ; elle ne peut pas lire l’écran, et un appui court change toujours le volume.</string>
     <string name="sc_ime_paid">Hermes, un tour payant :</string>
     <string name="sc_ime_rephrase">Reformuler</string>
     <string name="sc_ime_grammar">Corriger</string>

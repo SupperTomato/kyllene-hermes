@@ -22,8 +22,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
-/** The Hermes keyboard's service, as Android names it in its lists (androidApp). */
+/** The Hermes keyboard's and the talk key's services, as Android names them in its lists (androidApp). */
 const val SENSITIVE_KEYBOARD_SERVICE = "dev.hermeskotlin.android.sensitivecontrol.SensitiveKeyboardService"
+const val SENSITIVE_TALK_KEY_SERVICE = "dev.hermeskotlin.android.sensitivecontrol.SensitiveTalkKeyService"
 
 /** A generation that moves on every return to the screen: the person may have just done a step in Android's pages. */
 @Composable
@@ -58,11 +59,18 @@ private class AndroidSensitiveControlPhone(private val context: Context) : Sensi
         ComponentName.unflattenFromString(current.orEmpty()) == keyboardId
     }.getOrDefault(false)
 
+    override val talkKeyOn: Boolean = runCatching {
+        Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
+            .split(':').any { it.equals("${context.packageName}/$SENSITIVE_TALK_KEY_SERVICE", ignoreCase = true) }
+    }.getOrDefault(false)
+
     override fun openKeyboardSettings() = open(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
 
     override fun pickKeyboard() {
         runCatching { imm?.showInputMethodPicker() }
     }
+
+    override fun openAccessibilitySettings() = open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
 
     private fun open(intent: Intent) {
         try {
