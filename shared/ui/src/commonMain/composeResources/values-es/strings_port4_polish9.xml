@@ -10,6 +10,8 @@
     <string name="port4_polish9_api_next_tomorrow">Próxima ejecución mañana a las %1$s</string>
     <string name="port4_polish9_api_next_on">Próxima ejecución: %1$s, %2$s</string>
     <string name="port4_polish9_api_chats_heading">Chats guardados en este servidor</string>
+    <string name="port4_polish9_api_problem_title">Luna no puede usar este servidor</string>
+    <string name="port4_polish9_pangolin_forget">Olvidar el token</string>
     <string name="port4_polish9_api_empty_title">Pregúntale a Hermes lo que quieras</string>
     <string name="port4_polish9_api_empty_detail">Este chat va por el servidor API, no por tu gateway habitual.</string>
 </resources>

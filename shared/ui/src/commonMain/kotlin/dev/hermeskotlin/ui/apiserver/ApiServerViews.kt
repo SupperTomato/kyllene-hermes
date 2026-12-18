@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -70,6 +71,7 @@ import dev.hermeskotlin.designsystem.components.ButtonSize
 import dev.hermeskotlin.designsystem.components.ButtonVariant
 import dev.hermeskotlin.designsystem.components.IconButton
 import dev.hermeskotlin.designsystem.components.MarkdownText
+import dev.hermeskotlin.designsystem.components.MinTouchTarget
 import dev.hermeskotlin.designsystem.components.SegmentedControl
 import dev.hermeskotlin.designsystem.components.Spinner
 import dev.hermeskotlin.designsystem.components.Surface
@@ -281,10 +283,14 @@ internal fun ApiServerPageView(
 
 @Composable
 private fun ProblemCard(message: String, actions: ApiServerPageActions) {
-    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        LunaOnboardingNotice(Lucide.ShieldAlert, Theme[colors][warning], message)
-        Button(stringResource(Res.string.port4_endpoints4_api_retry), onClick = actions::retry, leadingIcon = Lucide.RefreshCw, modifier = Modifier.fillMaxWidth())
-        Button(stringResource(Res.string.port4_endpoints4_api_remove), onClick = actions::remove, variant = ButtonVariant.Ghost, modifier = Modifier.fillMaxWidth())
+    Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp)) {
+        ApiServerProblemNotice(message)
+        Button(stringResource(Res.string.port4_endpoints4_api_retry), onClick = actions::retry, leadingIcon = Lucide.RefreshCw, modifier = Modifier.fillMaxWidth().padding(top = 20.dp))
+        // Removing is the other way out: a button that says it removes, well apart from Try again (it asks first).
+        Button(
+            stringResource(Res.string.port4_endpoints4_api_remove), onClick = actions::remove, variant = ButtonVariant.Danger, size = ButtonSize.Small,
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 28.dp).heightIn(min = MinTouchTarget),
+        )
     }
 }
 

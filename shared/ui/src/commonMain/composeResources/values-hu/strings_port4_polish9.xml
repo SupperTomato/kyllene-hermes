@@ -10,6 +10,8 @@
     <string name="port4_polish9_api_next_tomorrow">Következő futás: holnap %1$s</string>
     <string name="port4_polish9_api_next_on">Következő futás: %1$s %2$s</string>
     <string name="port4_polish9_api_chats_heading">A szerveren tárolt csevegések</string>
+    <string name="port4_polish9_api_problem_title">A Luna nem tudja használni ezt a szervert</string>
+    <string name="port4_polish9_pangolin_forget">Token elfelejtése</string>
     <string name="port4_polish9_api_empty_title">Kérdezz bármit Hermestől</string>
     <string name="port4_polish9_api_empty_detail">Ez a csevegés az API-szerveren fut, nem a szokásos gatewayen.</string>
 </resources>
