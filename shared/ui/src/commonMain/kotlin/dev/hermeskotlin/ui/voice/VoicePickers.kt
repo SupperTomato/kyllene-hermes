@@ -133,7 +133,8 @@ internal fun GatewayVoicePicker(profile: String?, botName: String?, divider: @Co
     ) {
         UnstyledIcon(Lucide.AudioLines, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(18.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, style = Theme[typography][body], color = Theme[colors][text])
+            // With its Gateway tag in Settings.
+            dev.hermeskotlin.ui.settings.LunaRowTitle(title, Theme[colors][text])
             Text("${current.provider} · $voiceLabel", style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
         }
         if (choices.isNotEmpty()) UnstyledIcon(if (open) Lucide.ChevronUp else Lucide.ChevronDown, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
