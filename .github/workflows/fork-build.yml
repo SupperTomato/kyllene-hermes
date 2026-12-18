@@ -1,0 +1,172 @@
+# Builds and targeted tests of work in progress on GitHub's own runners (free and unlimited for a public repository:
+# 4 cores, 16 GB), so nothing builds on the maintainer's PC. The kyllene-fork skill's scripts/kbuild takes a snapshot of
+# a worktree (uncommitted edits included), pushes it as a hidden ref, starts this with the Gradle tasks it was given,
+# waits, and brings back Gradle's output and exit code, the test results, Compose snapshots and any APK built:
+#   gh workflow run fork-build.yml -R SupperTomato/kyllene-hermes -f ref=<branch> -f sha=<commit> \
+#     -f args=':shared:ui:compileTestKotlinJvm' -f nonce=<id>
+# Full test runs come from fork-tests.yml, phone copies signed with the test app's key from fork-apk.yml.
+name: Fork build
+run-name: Build ${{ inputs.nonce }} of ${{ inputs.ref }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch the snapshot was taken from (names the run)
+        required: true
+      sha:
+        description: Commit to build
+        required: true
+      args:
+        description: Gradle tasks and options, quoted as in a shell
+        required: true
+      nonce:
+        description: The caller's id for this run
+        required: true
+      minutes:
+        description: Minutes Gradle may run
+        required: false
+        default: "40"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      # Room on the runner's 14 GB disk for Gradle's caches and an Android build's outputs.
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+
+      # Memory headroom, as in fork-tests.yml: 8 GB more swap, and each JVM test task in one test JVM with a 3 GB heap
+      # (alone, :shared:ui:jvmTest's two JVMs left 274 MB of the runner's 16 GB free, and with the cap still lost a runner).
+      - name: Memory headroom
+        run: |
+          if sudo fallocate -l 8G /mnt/ci.swap && sudo chmod 600 /mnt/ci.swap && sudo mkswap /mnt/ci.swap >/dev/null \
+            && sudo swapon /mnt/ci.swap; then :; else echo "::warning::Could not add swap"; fi
+          free -m
+          cat > "$RUNNER_TEMP/ci.init.gradle" <<'EOF'
+          allprojects {
+              // After the build script, whose own maxParallelForks (2 for :shared:ui on 4 cores) would win otherwise.
+              afterEvaluate {
+                  tasks.withType(Test).matching { it.name == 'jvmTest' }.configureEach {
+                      maxHeapSize = '3g'
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          EOF
+
+      # Pinned to commits, as upstream's CI.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: jetbrains
+          java-version: "25"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # Starts from the newest Gradle state a fork-tests part saved (its dependencies and build cache: modules nobody
+      # changed since that merge come from the cache instead of compiling again) and never saves its own: every build
+      # saving hundreds of MB would push fork-tests' state out of the repository's 10 GB of cache, and as every build
+      # runs on the same master commit, the first one's state would shadow all newer ones.
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: true
+
+      # The tasks as given, split as a shell would but never run through one. Under Xvfb, for the desktop UI tests. A
+      # download refused or timed out (Maven Central's 429s when many runners start at once) is tried again, three
+      # tries in all, as in fork-tests.yml. A build still running after inputs.minutes is stopped; kbuild then reports
+      # exit code 124, as the local kbuild did.
+      - name: Gradle
+        timeout-minutes: ${{ fromJSON(inputs.minutes) }}
+        env:
+          ARGS: ${{ inputs.args }}
+        run: |
+          mkdir -p kbuild-out
+          python3 - <<'EOF'
+          import os
+          import re
+          import shlex
+          import subprocess
+          import sys
+          import time
+          from pathlib import Path
+
+          out = Path('kbuild-out')
+          log = out / 'gradle.log'
+          cmd = ['xvfb-run', '-a', './gradlew', *shlex.split(os.environ['ARGS']), '--no-daemon', '--max-workers=4',
+                 '--init-script', os.path.join(os.environ['RUNNER_TEMP'], 'ci.init.gradle'),
+                 '-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8',
+                 '-Dkotlin.daemon.jvmargs=-Xmx3g',
+                 '-Dorg.gradle.internal.repository.max.retries=6',
+                 '-Dorg.gradle.internal.repository.initial.backoff=2000']
+          download = re.compile(r'Plugin \[id: .* was not found|Could not resolve all|Could not download|Could not GET|'
+                                r'Could not HEAD|Received status code (429|5[0-9][0-9])|Read timed out|'
+                                r'Connect timed out|Connection reset')
+          not_download = re.compile(r'(?m)^e: |There were failing tests|Compilation error|Compilation failed|'
+                                    r'Could not find [a-z]|No space left')
+          for attempt in (1, 2, 3):
+              with log.open('w', encoding='utf-8') as f:
+                  p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                       errors='replace')
+                  for line in p.stdout:
+                      sys.stdout.write(line)
+                      f.write(line)
+                  code = p.wait()
+              text = log.read_text(encoding='utf-8', errors='replace')
+              if code == 0 or attempt == 3 or not download.search(text) or not_download.search(text):
+                  break
+              print(f'::warning::A download failed (not the code); trying again in {attempt * 60} s '
+                    f'(attempt {attempt} of 3).', flush=True)
+              time.sleep(attempt * 60)
+          (out / 'exit_code').write_text(str(code))
+          sys.exit(code)
+          EOF
+
+      # For a build stopped from outside (exit code 143): the kernel's out-of-memory kills, if any, and what was left.
+      - name: Why it stopped
+        if: failure()
+        run: |
+          sudo dmesg -T 2>/dev/null | grep -iE 'killed process|out of memory|oom-kill' | tail -20 || true
+          free -m
+          df -h / | tail -1
+
+      - name: Collect what goes back
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import shutil
+          from pathlib import Path
+
+          files = Path('kbuild-out/files')
+          n = 0
+          for pattern in ('*/build/test-results/*/TEST-*.xml', '*/*/build/test-results/*/TEST-*.xml',
+                          '*/build/magpie-snapshots/**/*', '*/*/build/magpie-snapshots/**/*',
+                          '*/build/outputs/apk/**/*.apk'):
+              for p in Path('.').glob(pattern):
+                  if p.is_file():
+                      dest = files / p
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copyfile(p, dest)
+                      n += 1
+          print(f'{n} file(s) go back to the worktree')
+          EOF
+
+      # kbuild downloads this as soon as this step ends.
+      - name: Upload what goes back
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kbuild-${{ inputs.nonce }}
+          path: kbuild-out/
+          retention-days: 1
+          if-no-files-found: ignore
+          # A run kbuild starts again (its runner was stopped) replaces its earlier upload.
+          overwrite: true
