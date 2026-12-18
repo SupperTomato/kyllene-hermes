@@ -2,4 +2,25 @@
 <resources>
     <string name="port4_genui4_board">GenUI 面板</string>
     <string name="port4_genui4_board_unavailable">此 GenUI 面板不可用。</string>
+    <string name="port4_genui4_title">Hermes GenUI</string>
+    <string name="port4_genui4_dashboards_detail">“今日”和为此配置文件保存的仪表板。</string>
+    <string name="port4_genui4_dashboards">仪表板</string>
+    <string name="port4_genui4_today_detail">由 GenUI 的助手保持更新</string>
+    <string name="port4_genui4_saved_detail">已保存的仪表板</string>
+    <string name="port4_genui4_dashboards_empty">还没有仪表板</string>
+    <string name="port4_genui4_dashboards_empty_detail">让 Hermes 用 GenUI 创建一个，它就会显示在这里。</string>
+    <string name="port4_genui4_dashboards_failed">无法读取 GenUI 的仪表板</string>
+    <string name="port4_genui4_dashboards_failed_detail">网关未响应 Hermes GenUI。请确认插件已开启，然后重试。</string>
+    <string name="port4_genui4_dashboards_partial">部分列表无法读取。</string>
+    <string name="port4_genui4_dashboard_subtitle">GenUI 仪表板</string>
+    <string name="port4_genui4_snapshot">快照</string>
+    <string name="port4_genui4_snapshot_none">还没有快照。</string>
+    <string name="port4_genui4_snapshot_now">上次快照：刚刚</string>
+    <string name="port4_genui4_snapshot_ago">上次快照：%1$s 前</string>
+    <string name="port4_genui4_snapshot_at">上次快照：%1$s</string>
+    <string name="port4_genui4_refreshing">正在刷新… GenUI 正在拍摄新快照。</string>
+    <string name="port4_genui4_refresh">刷新</string>
+    <string name="port4_genui4_check_status">检查状态</string>
+    <string name="port4_genui4_status_failed">无法读取此仪表板的状态。</string>
+    <string name="port4_genui4_refresh_unconfirmed">GenUI 未确认刷新。请先检查状态再重试。</string>
 </resources>

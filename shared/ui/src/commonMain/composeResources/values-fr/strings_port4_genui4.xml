@@ -2,4 +2,25 @@
 <resources>
     <string name="port4_genui4_board">Tableau GenUI</string>
     <string name="port4_genui4_board_unavailable">Ce tableau GenUI est indisponible.</string>
+    <string name="port4_genui4_title">Hermes GenUI</string>
+    <string name="port4_genui4_dashboards_detail">Aujourd’hui et les tableaux de bord enregistrés pour ce profil.</string>
+    <string name="port4_genui4_dashboards">Tableaux de bord</string>
+    <string name="port4_genui4_today_detail">Tenu à jour par l’assistant de GenUI</string>
+    <string name="port4_genui4_saved_detail">Un tableau de bord enregistré</string>
+    <string name="port4_genui4_dashboards_empty">Pas encore de tableau de bord</string>
+    <string name="port4_genui4_dashboards_empty_detail">Demandez à Hermes d’en créer un avec GenUI, il apparaîtra ici.</string>
+    <string name="port4_genui4_dashboards_failed">Impossible de lire les tableaux de bord de GenUI</string>
+    <string name="port4_genui4_dashboards_failed_detail">Le Gateway n’a pas répondu pour Hermes GenUI. Vérifiez que le plugin est activé, puis réessayez.</string>
+    <string name="port4_genui4_dashboards_partial">Une partie de la liste n’a pas pu être lue.</string>
+    <string name="port4_genui4_dashboard_subtitle">Tableau de bord GenUI</string>
+    <string name="port4_genui4_snapshot">Instantané</string>
+    <string name="port4_genui4_snapshot_none">Pas encore d’instantané.</string>
+    <string name="port4_genui4_snapshot_now">Dernier instantané : à l’instant</string>
+    <string name="port4_genui4_snapshot_ago">Dernier instantané : il y a %1$s</string>
+    <string name="port4_genui4_snapshot_at">Dernier instantané : %1$s</string>
+    <string name="port4_genui4_refreshing">Actualisation… GenUI prend un nouvel instantané.</string>
+    <string name="port4_genui4_refresh">Actualiser</string>
+    <string name="port4_genui4_check_status">Vérifier l’état</string>
+    <string name="port4_genui4_status_failed">Impossible de lire l’état de ce tableau de bord.</string>
+    <string name="port4_genui4_refresh_unconfirmed">GenUI n’a pas confirmé l’actualisation. Vérifiez son état avant de redemander.</string>
 </resources>

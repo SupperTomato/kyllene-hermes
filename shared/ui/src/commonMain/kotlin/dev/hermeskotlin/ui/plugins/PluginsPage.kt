@@ -87,7 +87,8 @@ internal fun PluginsPage(
     onOpenPlugin: (DashboardPlugin) -> Unit,
     viewModel: PluginsViewModel = koinViewModel(),
 ) {
-    val state = viewModel.state.collectAsStateWithLifecycle().value
+    // A list read for another gateway or profile never shows under this one, even for the frame before bind() runs.
+    val state = viewModel.state.collectAsStateWithLifecycle().value.takeIf { it.owner == (gateway.gatewayUrl to profile) } ?: PluginsUiState()
     LaunchedEffect(gateway, profile) { viewModel.bind(gateway, profile) }
     // Consume before the callback: the route changes on it, and the view model outlives the screen,
     // so a stale flag must not bounce the next mount after a fresh sign-in.
@@ -97,7 +98,8 @@ internal fun PluginsPage(
             onSessionExpired()
         }
     }
-    PluginsView(state, onBack = onBack, onOpenPlugin = onOpenPlugin, onRetry = viewModel::refresh)
+    // Hermes GenUI opens its dashboards in the app (GenUiDashboardsPage.kt); the rest open their pages.
+    GenUiPluginsHost(gateway, profile, onOpenPlugin) { open -> PluginsView(state, onBack = onBack, onOpenPlugin = open, onRetry = viewModel::refresh) }
 }
 
 /** The page's layout, apart from its view model, so a preview can draw it from sample data. */

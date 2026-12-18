@@ -2,4 +2,25 @@
 <resources>
     <string name="port4_genui4_board">GenUI board</string>
     <string name="port4_genui4_board_unavailable">This GenUI board is unavailable.</string>
+    <string name="port4_genui4_title">Hermes GenUI</string>
+    <string name="port4_genui4_dashboards_detail">Today and the dashboards saved for this profile.</string>
+    <string name="port4_genui4_dashboards">Dashboards</string>
+    <string name="port4_genui4_today_detail">Kept up to date by GenUI’s assistant</string>
+    <string name="port4_genui4_saved_detail">A saved dashboard</string>
+    <string name="port4_genui4_dashboards_empty">No dashboards yet</string>
+    <string name="port4_genui4_dashboards_empty_detail">Ask Hermes to build one with GenUI, and it shows here.</string>
+    <string name="port4_genui4_dashboards_failed">Couldn’t read GenUI’s dashboards</string>
+    <string name="port4_genui4_dashboards_failed_detail">The gateway didn’t answer for Hermes GenUI. Check that the plugin is on, then try again.</string>
+    <string name="port4_genui4_dashboards_partial">Part of the list couldn’t be read.</string>
+    <string name="port4_genui4_dashboard_subtitle">GenUI dashboard</string>
+    <string name="port4_genui4_snapshot">Snapshot</string>
+    <string name="port4_genui4_snapshot_none">No snapshot yet.</string>
+    <string name="port4_genui4_snapshot_now">Last snapshot: just now</string>
+    <string name="port4_genui4_snapshot_ago">Last snapshot: %1$s ago</string>
+    <string name="port4_genui4_snapshot_at">Last snapshot: %1$s</string>
+    <string name="port4_genui4_refreshing">Refreshing… GenUI is taking a new snapshot.</string>
+    <string name="port4_genui4_refresh">Refresh</string>
+    <string name="port4_genui4_check_status">Check status</string>
+    <string name="port4_genui4_status_failed">Couldn’t read this dashboard’s status.</string>
+    <string name="port4_genui4_refresh_unconfirmed">GenUI didn’t confirm the refresh. Check its status before asking again.</string>
 </resources>

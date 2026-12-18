@@ -2,4 +2,25 @@
 <resources>
     <string name="port4_genui4_board">Painel do GenUI</string>
     <string name="port4_genui4_board_unavailable">Este painel do GenUI está indisponível.</string>
+    <string name="port4_genui4_title">Hermes GenUI</string>
+    <string name="port4_genui4_dashboards_detail">Hoje e os painéis salvos para este perfil.</string>
+    <string name="port4_genui4_dashboards">Painéis</string>
+    <string name="port4_genui4_today_detail">Mantido em dia pelo assistente do GenUI</string>
+    <string name="port4_genui4_saved_detail">Um painel salvo</string>
+    <string name="port4_genui4_dashboards_empty">Nenhum painel ainda</string>
+    <string name="port4_genui4_dashboards_empty_detail">Peça ao Hermes para criar um com o GenUI e ele aparece aqui.</string>
+    <string name="port4_genui4_dashboards_failed">Não foi possível ler os painéis do GenUI</string>
+    <string name="port4_genui4_dashboards_failed_detail">O Gateway não respondeu pelo Hermes GenUI. Verifique se o plugin está ativado e tente de novo.</string>
+    <string name="port4_genui4_dashboards_partial">Parte da lista não pôde ser lida.</string>
+    <string name="port4_genui4_dashboard_subtitle">Painel do GenUI</string>
+    <string name="port4_genui4_snapshot">Instantâneo</string>
+    <string name="port4_genui4_snapshot_none">Nenhum instantâneo ainda.</string>
+    <string name="port4_genui4_snapshot_now">Último instantâneo: agora mesmo</string>
+    <string name="port4_genui4_snapshot_ago">Último instantâneo: há %1$s</string>
+    <string name="port4_genui4_snapshot_at">Último instantâneo: %1$s</string>
+    <string name="port4_genui4_refreshing">Atualizando… O GenUI está tirando um novo instantâneo.</string>
+    <string name="port4_genui4_refresh">Atualizar</string>
+    <string name="port4_genui4_check_status">Verificar status</string>
+    <string name="port4_genui4_status_failed">Não foi possível ler o status deste painel.</string>
+    <string name="port4_genui4_refresh_unconfirmed">O GenUI não confirmou a atualização. Verifique o status antes de pedir de novo.</string>
 </resources>
