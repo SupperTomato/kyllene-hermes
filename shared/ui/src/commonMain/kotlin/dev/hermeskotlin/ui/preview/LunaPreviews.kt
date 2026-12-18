@@ -221,7 +221,7 @@ enum class PreviewScene(val label: String) {
     BackupPreview("A backup about to be restored: where it's from and what it changes"),
     BackupSummary("A restore's summary: applied, skipped, and what to turn back on"),
     BackupGatewayList("The backups kept on the gateway"),
-    ConnectedDevices("Connected devices: the Pebble and its prompts"),
+    ConnectedDevices("Connected devices: the Wear OS watch, the voice pendant and the camera"),
     Vault("Saved logins in the gateway's vault"),
     VaultAdd("Adding a login to the vault"),
     SidebarPages("The sidebar's page buttons, a few hidden"),
@@ -812,7 +812,7 @@ fun LunaPreview(
                     actions = BackupPageActions(),
                 )
                 PreviewScene.ConnectedDevices -> ConnectedDevicesView(
-                    settings = AppSettings(theme = if (dark) ThemeMode.Dark else ThemeMode.Light, glow = glow, pebbleAnswers = true),
+                    settings = AppSettings(theme = if (dark) ThemeMode.Dark else ThemeMode.Light, glow = glow),
                     onUpdate = {},
                     onBack = {},
                 )

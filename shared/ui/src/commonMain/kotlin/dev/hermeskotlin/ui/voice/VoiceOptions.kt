@@ -61,6 +61,8 @@ data class VoiceOptions(
     val handsfree4: dev.hermeskotlin.core.settings.Handsfree4Settings = dev.hermeskotlin.core.settings.Handsfree4Settings(),
     /** The live call's voice model: GPT-Live, or Qwen-Audio on the user's own server (Engines4QwenLive.kt). */
     val liveEngine: dev.hermeskotlin.core.settings.LiveCallEngine = dev.hermeskotlin.core.settings.LiveCallEngine.GptLive,
+    /** "Send now" and "hold on" spotted while you talk (listen4, Listen4CallCommands.kt). */
+    val listen4Commands: Boolean = false,
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
@@ -84,6 +86,7 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     spoken4 = settings.spoken4,
     handsfree4 = settings.handsfree4,
     liveEngine = settings.engines4.liveEngine,
+    listen4Commands = phone && settings.listen4.callCommands,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */

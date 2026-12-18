@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): the keyword wake model, voice-chat commands, other apps' audio. -->
+<resources>
+    <string name="listen4_engine_title">Hallgatás ezzel</string>
+    <string name="listen4_engine_recognizer">Beszédfelismerő</string>
+    <string name="listen4_engine_keyword">Kulcsszómodell</string>
+    <string name="listen4_engine_recognizer_detail">A telefon beszédfelismerője leírja, amit mondasz, és a kifejezést keresi az elején, bármely általa ismert nyelven.</string>
+    <string name="listen4_engine_keyword_detail">Egy kis kulcsszómodell ezen a telefonon magát a kifejezést figyeli: kíméli az akkumulátort, zajban is megbízhatóbb, és bárhol meghallja a kifejezést. Csak angol betűk; amit nem tud lebetűzni, azt a beszédfelismerő hallja.</string>
+    <string name="listen4_model_title">Kulcsszómodell</string>
+    <string name="listen4_model_detail">A k2-fsa GigaSpeech kulcsszóészlelője (Apache-2.0), %1$s, ezen a telefonon fut a sherpa-onnx-szel. Semmit sem tárol vagy küld el abból, amit hall.</string>
+    <string name="listen4_sensitivity_title">Mennyire könnyen ébred</string>
+    <string name="listen4_sensitivity_detail">A Könnyen a halk vagy távoli kifejezést is elkapja, de néha másra is felébred; a Szigorú csak tiszta kifejezésre ébred.</string>
+    <string name="listen4_sensitivity_relaxed">Könnyen</string>
+    <string name="listen4_sensitivity_normal">Normál</string>
+    <string name="listen4_sensitivity_strict">Szigorú</string>
+    <string name="listen4_commands_title">„Send now” és „hold on”</string>
+    <string name="listen4_commands_detail">Hangos csevegés közben mondd, hogy „send now”, és azonnal elküldi, vagy „hold on”, és a következő szünet után is nyitva marad a köröd. A telefon kulcsszómodellje hallja, angolul; nyomva beszélésnél és a telefon saját felismerőjével nem.</string>
+    <string name="listen4_commands_needs_model">Várakozás a kulcsszómodell letöltésére.</string>
+    <string name="listen4_group_playback">Más appok hangja</string>
+    <string name="listen4_playback_title">Más appok hangjának leírása</string>
+    <string name="listen4_playback_detail">Leírja, amit egy másik app lejátszik – videót vagy podcastot – a telefon beszédmodelljével, hogy átadhasd Hermesnek. Az Android minden alkalommal rákérdez, és értesítést mutat, amíg hallgat. Csak a rögzítést engedő appok hallhatók (egyes zene- és videóappok nem, hívások soha). Semmi sem megy el, amíg el nem küldöd.</string>
+    <string name="listen4_playback_unsupported">Android 10 vagy újabb és ennek a változatnak a beszédmodelljei kellenek hozzá (Beszédmotorok).</string>
+    <string name="listen4_capture_heading">Ami szól</string>
+    <string name="listen4_capture_idle">Nyomd meg az Indítást, majd játssz le valamit egy másik appban.</string>
+    <string name="listen4_capture_asking">Várakozás az Android engedélyére…</string>
+    <string name="listen4_capture_listening">Hallgatja, ami szól, és leírja.</string>
+    <string name="listen4_capture_silent">Hallgat… még semmi sem hallatszik. Lehet, hogy a lejátszó app nem engedi a rögzítést.</string>
+    <string name="listen4_capture_finishing">Az utolsó rész leírása…</string>
+    <string name="listen4_capture_done">Kész. Tedd egy új csevegésbe, hogy elküldd Hermesnek.</string>
+    <string name="listen4_capture_nothing">Nem hallatszott semmi, amit le lehetne írni.</string>
+    <string name="listen4_capture_refused">Az Android engedélyét elutasítottad.</string>
+    <string name="listen4_capture_no_model">Először tölts le egy beszédmodellt a Beszédmotorok alatt.</string>
+    <string name="listen4_capture_failed">Az Android lejátszásrögzítése nem tudott elindulni.</string>
+    <string name="listen4_capture_transcribe_failed">A beszédmodell nem tudta leírni.</string>
+    <string name="listen4_capture_mic_needed">Más appok hangjának rögzítéséhez mikrofonengedély kell.</string>
+    <string name="listen4_capture_start">Indítás</string>
+    <string name="listen4_capture_stop">Leállítás</string>
+    <string name="listen4_capture_to_chat">Új csevegésbe</string>
+    <string name="listen4_capture_clear">Törlés</string>
+</resources>

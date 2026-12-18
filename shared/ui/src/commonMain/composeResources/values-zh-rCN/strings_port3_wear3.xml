@@ -28,15 +28,4 @@
     <string name="wear3_vision_scenes_detail">每句话都会拍一帧，只有画面变化时才发送。每轮会等待相机约一秒。</string>
     <string name="wear3_vision_refused">未允许相机，因此保持关闭。</string>
     <string name="wear3_vision_glasses">画面来自手机后置摄像头。智能眼镜的相机需要厂商 SDK，此版本未包含。</string>
-    <string name="wear3_pebble_speaker">在 Pebble 扬声器上播放回复</string>
-    <string name="wear3_pebble_speaker_detail">回复语音会在带扬声器的 Pebble（Time 2、Pebble 2 Duo、Round 2）上播放。暂停、停止和重播在长按 Select 菜单中。</string>
-    <string name="wear3_pebble_speech">在 Pebble 上提问</string>
-    <string name="wear3_pebble_speech_detail">自动：使用 Pebble 听写；不可用时在手表上录音，并用语音设置中选择的引擎在此手机上转写。</string>
-    <string name="wear3_pebble_speech_detail_gateway">自动：使用 Pebble 听写；不可用时在手表上录音。你的语音引擎是网关的，因此录音会发送到你的网关进行转写。</string>
-    <string name="wear3_pebble_speech_auto">自动</string>
-    <string name="wear3_pebble_speech_pebble">Pebble</string>
-    <string name="wear3_pebble_speech_phone">手机</string>
-    <string name="wear3_pebble_memos">来自 Pebble 的语音备忘</string>
-    <string name="wear3_pebble_memos_detail">手表上录制的备忘会留在手表上，直到手机可连接，然后进入笔记收件箱，并在此手机上转写。</string>
-    <string name="wear3_pebble_memos_detail_gateway">手表上录制的备忘会进入笔记收件箱。你的语音引擎是网关的，因此它们会在那里等你转写，转写时会发送到你的网关。</string>
 </resources>

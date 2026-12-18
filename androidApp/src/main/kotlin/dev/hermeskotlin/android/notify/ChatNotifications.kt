@@ -70,6 +70,9 @@ class ChatNotifications(
     init {
         // Running turns once had a louder channel of their own (a Live Update); everything ongoing is quiet now.
         manager.deleteNotificationChannel(CHANNEL_WORKING_OLD)
+        // Luna's Pebble companion is gone (2026-12-18): its voice memo channel and its ringer's prefs file go too.
+        manager.deleteNotificationChannel(CHANNEL_PEBBLE_MEMOS_OLD)
+        context.deleteSharedPreferences(PEBBLE_RINGER_PREFS_OLD)
         createChannels()
     }
 
@@ -201,7 +204,7 @@ class ChatNotifications(
         fun showsCall(requestId: String, show: Boolean?, by: AlsoRings): Boolean? = show
     }
 
-    /** Each of [rings] rings along: the Wear OS watches and the Pebbles. */
+    /** Each of [rings] rings along: the Wear OS watches. */
     class AllRings(private val rings: List<AlsoRings>) : AlsoRings {
         /** A call's [ringing]: those of [rings] whose watches may still ring, and whether one asked for the call. */
         private class Ringers(val those: MutableSet<AlsoRings>, var asked: Boolean = false)
@@ -1236,6 +1239,8 @@ class ChatNotifications(
         const val MAX_SUGGESTION = 200
 
         private const val CHANNEL_WORKING_OLD = "working"
+        private const val CHANNEL_PEBBLE_MEMOS_OLD = "wear3_pebble_memos"
+        private const val PEBBLE_RINGER_PREFS_OLD = "pebble_ringer"
         private const val LIVE_UPDATE_ID = 73
         private const val CHANNEL_LIVE_UPDATE = "live_update"
         private const val CHANNEL_CONNECTION = "connection"

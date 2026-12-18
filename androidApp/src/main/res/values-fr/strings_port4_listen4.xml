@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): transcribing other apps' audio. -->
+<resources>
+    <string name="listen4_capture_channel">Transcription des autres apps</string>
+    <string name="listen4_capture_title">Transcription de ce qui joue</string>
+    <string name="listen4_capture_text">Transcrit sur ce téléphone. Rien n’est envoyé avant que vous l’envoyiez.</string>
+    <string name="listen4_capture_stop">Arrêter</string>
+    <string name="listen4_ready_title">Transcription prête</string>
+    <string name="listen4_ready_text">Touchez pour la mettre dans un nouveau chat. Rien n’est envoyé avant que vous l’envoyiez.</string>
+</resources>

@@ -136,6 +136,7 @@ internal fun planSettingsRestore(current: AppSettings, backup: JsonElement, devi
     for ((written, value) in theirs) {
         val key = FIELD_NAMES[written]
         when {
+            key == null && written in RETIRED -> Unit
             key == null -> unknown += written
             key in DEVICE_LOCAL || key in NEVER_TURNED_ON -> Unit
             key in PHONE_ONLY && !device.fromPhone -> Unit
@@ -195,6 +196,12 @@ private fun withoutUserInfo(address: String): String = GatewayUrl.parseOrNull(ad
 private const val PHONE_PLATFORM = "android"
 
 private const val APP_LOCK = "appLock"
+
+/**
+ * Settings an older version (or the original app, whose backups these are too) wrote and this one dropped: read and
+ * left out quietly, not counted as a newer version's ([SettingsRestorePlan.unknownKeys]).
+ */
+private val RETIRED = setOf("pebble", "pebbleAnswers", "pebblePrompts")
 
 /** The settings kept per gateway, by its address: a call's default destination, the last project, the assistant's chat. */
 private val BY_GATEWAY = setOf("callTargets", "lastProjects", "assistantTargets")

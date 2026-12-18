@@ -699,19 +699,6 @@
             android:name=".phone.GeofenceReceiver"
             android:exported="false" />
 
-        <!--
-            Messages from Luna's Pebble watchapp, handed over by the Pebble phone app while the watchapp is open.
-            Exported for the Pebble app to bind; PebbleKit's base class answers only the Pebble app Luna picked
-            (PebbleApps), checked by the caller's uid.
-        -->
-        <service
-            android:name=".pebble.PebbleBridgeService"
-            android:exported="true"
-            tools:ignore="ExportedService">
-            <intent-filter>
-                <action android:name="io.rebble.pebblekit2.RECEIVE_DATA_FROM_WATCH" />
-            </intent-filter>
-        </service>
 
         <!-- messages4: texts arriving, for the SMS relay and watch rules; off (Android delivers none) until one is on. -->
         <receiver
@@ -777,6 +764,21 @@
             android:name=".wear3.Wear3PendantService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+
+        <!-- Settings › Voice › Other apps' audio (listen4, off by default): Android's capture consent, then the capture with
+             its notification. Both disabled until the switch is on (startListen4). -->
+        <activity
+            android:name=".listen4.Listen4CaptureActivity"
+            android:enabled="false"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service
+            android:name=".listen4.Listen4PlaybackService"
+            android:enabled="false"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
 
         <!-- Wake phrase › Listen in the background: hears the wake phrase with the app out of sight (WakeStandbyService). -->
         <service

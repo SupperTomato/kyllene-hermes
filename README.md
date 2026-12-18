@@ -8,7 +8,6 @@
 
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-F2CE86?style=flat&logo=android&logoColor=white&labelColor=0D1324)](#getting-started)
 [![Wear OS](https://img.shields.io/badge/Wear%20OS-companion-F2CE86?style=flat&logo=wearos&logoColor=white&labelColor=0D1324)](#features)
-[![Pebble](https://img.shields.io/badge/Pebble-watchapp-F2CE86?style=flat&labelColor=0D1324)](pebbleApp/README.md)
 [![Desktop](https://img.shields.io/badge/Desktop-Linux%20%C2%B7%20Windows%20%C2%B7%20macOS-F2CE86?style=flat&labelColor=0D1324)](#the-desktop-app)
 [![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin-Multiplatform-9DB4FF?style=flat&logo=kotlin&logoColor=white&labelColor=0D1324)](#development)
 [![License: MIT](https://img.shields.io/badge/license-MIT-82DCC6?style=flat&labelColor=0D1324)](LICENSE)
@@ -19,7 +18,7 @@
 </div>
 
 Luna is a free, open-source client for [Hermes Agent](https://github.com/NousResearch/hermes-agent) on **Android**,
-**Wear OS**, **Pebble** and the **desktop**. Chat with your own Hermes agent, talk to it, approve what it wants to do
+**Wear OS** and the **desktop**. Chat with your own Hermes agent, talk to it, approve what it wants to do
 and follow its work, wherever you are.
 
 It connects to the `hermes dashboard` you already run on a server, homelab, VPS or Tailnet, the same way Hermes
@@ -115,7 +114,7 @@ Every screen comes in Night and Dawn. All of them show sample data, not a real g
 - Several saved gateways, each kept signed in
 - An encrypted offline copy of recent chats, readable while the gateway can't be reached
 - App lock with fingerprint, face or screen lock
-- Wear OS and Pebble watches: talk to Hermes, pick a chat, and ring along with the phone when the agent needs you
+- Wear OS watches: talk to Hermes, pick a chat, and ring along with the phone when the agent needs you
 
 The full feature list, and what's planned, is in the [roadmap](docs/ROADMAP.md).
 
@@ -139,7 +138,7 @@ with USB debugging (Android 8.0 or newer):
 ./gradlew :androidApp:installFullDebug
 ```
 
-`full` includes the Wear OS link through Google Play Services; `foss` leaves it out and keeps Pebble support
+`full` includes the Wear OS link through Google Play Services; `foss` leaves it out
 (`./gradlew :androidApp:assembleFossDebug`). Luna installs as its own app, `io.github.suppertomato.luna`, beside the
 original Kyllene app if you have it.
 
@@ -156,10 +155,6 @@ connection one at a time and says what to fix.
 
 - **Wear OS:** build `./gradlew :wearApp:assembleDebug` and install the APK on the watch; it talks through Luna on
   the phone.
-- **Pebble:** build the watchapp with pebble-tool (`cd pebbleApp && pebble build`) and open the `.pbw` on the phone,
-  and the Pebble app installs it on the watch. It works on every Pebble with a microphone and needs no setup beyond
-  Luna being signed in on the phone. What it does, and how, is in [pebbleApp/README.md](pebbleApp/README.md) and
-  [docs/pebble.md](docs/pebble.md).
 
 ### The desktop app
 
@@ -216,7 +211,6 @@ shared/ui            screens and view models (commonMain)
 androidApp           Android host: Application, Activity, notifications, manifest
 desktopApp           desktop host (experimental): the window, Escape as back
 wearApp              Wear OS companion
-pebbleApp            Pebble watchapp, in C (built with pebble-tool: `cd pebbleApp && pebble build`)
 ```
 
 The gateway protocol notes are in [docs/hermes-protocol-research.md](docs/hermes-protocol-research.md).

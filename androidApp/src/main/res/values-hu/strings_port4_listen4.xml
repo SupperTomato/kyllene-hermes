@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): transcribing other apps' audio. -->
+<resources>
+    <string name="listen4_capture_channel">Más appok leírása</string>
+    <string name="listen4_capture_title">Leírja, ami szól</string>
+    <string name="listen4_capture_text">Ezen a telefonon készül. Semmi sem megy el, amíg el nem küldöd.</string>
+    <string name="listen4_capture_stop">Leállítás</string>
+    <string name="listen4_ready_title">Kész a leirat</string>
+    <string name="listen4_ready_text">Koppints, hogy új csevegésbe kerüljön. Semmi sem megy el, amíg el nem küldöd.</string>
+</resources>

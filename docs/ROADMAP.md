@@ -50,7 +50,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] Robolectric tests don't download Android at test time: Gradle fetches the `android-all-instrumented` jars for the SDK levels the tests use (cached in CI), and Robolectric is pointed at them
 - [x] Releases: a `v1.2.3` tag builds a signed APK into a draft GitHub release; the app offers newer releases
 - [x] Per-ABI APKs beside the universal one, a "Which APK?" table in the notes, and the update banner downloads the device's own and links to the release history of the repository offering the update
-- [x] F-Droid `foss` product flavor: strips Google Play Services Wearable (`play-services-wearable`) while keeping Pebble watch support, omits Play's encrypted `dependenciesInfo` block, builds unsigned release APKs with optional `-PabiFilter` per-ABI splits, tracks default `versionName`/`versionCode` in `version.properties` for F-Droid AutoUpdate, verifies zero GMS classes in CI, and includes a `packaging/fdroid/io.github.suppertomato.luna.yml` recipe
+- [x] F-Droid `foss` product flavor: strips Google Play Services Wearable (`play-services-wearable`), omits Play's encrypted `dependenciesInfo` block, builds unsigned release APKs with optional `-PabiFilter` per-ABI splits, tracks default `versionName`/`versionCode` in `version.properties` for F-Droid AutoUpdate, verifies zero GMS classes in CI, and includes a `packaging/fdroid/io.github.suppertomato.luna.yml` recipe
 
 ### Design system (`shared/designsystem`)
 - [x] Tokens: colors (light/dark), radii, typography
@@ -63,7 +63,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] `MarkdownText` (themed GFM via multiplatform-markdown-renderer core, no Material) and `CopyButton`
 - [x] `Switch` and `SegmentedControl`; a pure black dark scheme (`PureBlack`)
 - [x] The app mark (`LunaMark`), also the launcher, themed and notification icons
-- [x] Luna: a redesigned fork of Kyllene by Giton22 (MIT licence), with the Moonlight look (Night and Dawn), the crescent mark and icon, and its own app id (`io.github.suppertomato.luna`), deep links (`luna://`) and Pebble UUID, so it installs beside the original app
+- [x] Luna: a redesigned fork of Kyllene by Giton22 (MIT licence), with the Moonlight look (Night and Dawn), the crescent mark and icon, and its own app id (`io.github.suppertomato.luna`) and deep links (`luna://`), so it installs beside the original app
 - [x] `DropdownMenu`, and `Toast` with an action ("Archived · Undo")
 - [ ] Chat bubble, tool card, approval card as design-system components (they live in `shared/ui` for now)
 - [x] Theme picker (system / light / dark) and pure black
@@ -462,9 +462,5 @@ Agent tools that run on the phone: a gateway plugin registers them, Luna answers
 - [x] Wear OS assistant: the watch's assist entry opens Luna and it listens at once (an `ASSIST` filter on the talk screen, and an invisible activity for watches whose button can only name one, both starting the same listening as the listen action), and Luna can be picked under Settings → Digital assistant app — a `VoiceInteractionService` with a session, ported from the phone's, shows the orb over the watch face instead of bringing the app up; "Assistant" in the watch's settings opens that screen
 - [x] watch follows phone accent colors
 - [ ] Wear OS direct mode: the watch talks to the gateway itself, without the phone
-- [x] Pebble companion (`pebbleApp`, `PebbleLink` in `shared/wearlink`), for every Pebble with a microphone: talk to Hermes through Luna on the phone (PebbleKit 2 and the Pebble app, which wakes Luna when it's closed); the reply as it comes, Stop, chats and each one's last exchange; a turn that ends while the watchapp is closed comes as the usual notification. See [pebble.md](pebble.md)
-- [x] Pebble: approvals and questions answered on the watch (Settings → Connected devices → Answer on the Pebble, off by default: it skips the phone's unlock), and rings along with the phone, opening Luna there, with a ringtone on watches that have a speaker
-- [x] Pebble: quick launch into dictation, a launcher glance with the last reply, prompts edited on the phone (Settings → Connected devices), tap and drag on the talk screen, and an on/off switch
-- [ ] Pebble: a choice of Pebble phone app other than the Core app
-- [ ] Pebble: the gateway's voice on the watch's speaker
+- [x] Pebble support removed: the watchapp, its phone companion, settings and CI job are gone; Wear OS stays. Settings and backups that still hold the old Pebble settings load as before, without them
 - [ ] Localization (`i18n.catalog`): the catalogue, German, French, Spanish, Portuguese (Brazil), Chinese (Simplified) and Hungarian are in for Settings and everything it opens, on the phone and in the desktop window (`composeResources`, `docs/i18n.md`), with Settings › Appearance › Language to pick one in the app on both, and for the desktop app's own words (tray, quick entry, notifications, storage prompt, file dialogs, the product description in Settings › About), for the installers' metadata (the Flatpak desktop entry and its actions, the Flatpak metainfo, the Debian launcher's comment and the Windows MSI's description in Programs and Features, read from the same catalogue), and for why a call from the watch couldn't start, which the phone sends to the watch's call screen; chat, sessions, inbox, capabilities and Phone tools still hold their words in code

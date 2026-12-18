@@ -21,7 +21,7 @@
     <string name="luna_settings_notifications">通知与收件箱</string>
     <string name="luna_settings_notifications_detail">提醒、免打扰、审批</string>
     <string name="luna_settings_phone">手机与设备</string>
-    <string name="luna_settings_phone_detail">手机工具、手表、Pebble、键盘</string>
+    <string name="luna_settings_phone_detail">手机工具、手表、键盘</string>
     <string name="luna_settings_shortcuts">快捷方式与自动化</string>
     <string name="luna_settings_shortcuts_detail">助理、触发器、小组件、Tasker</string>
     <string name="luna_settings_privacy">隐私与安全</string>

@@ -21,9 +21,6 @@ import dev.hermeskotlin.android.notify.startNotifications3
 import dev.hermeskotlin.android.notify.Notify3Gate
 import dev.hermeskotlin.android.phone.Geofences
 import dev.hermeskotlin.android.push.PushListener
-import dev.hermeskotlin.android.pebble.PebbleApps
-import dev.hermeskotlin.android.pebble.PebbleRequests
-import dev.hermeskotlin.android.pebble.PebbleRinger
 import dev.hermeskotlin.android.wear.WearCompanion
 import dev.hermeskotlin.android.wear.WearRequests
 import dev.hermeskotlin.android.wear.wearModule
@@ -83,19 +80,16 @@ class HermesApplication : Application() {
         super.onCreate()
         val koin = startKoin {
             androidContext(this@HermesApplication)
-            modules(sharedModules + notifyModule + notify3Module + dev.hermeskotlin.android.approvals3.approvals3AndroidModule + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule + dev.hermeskotlin.android.entry3.entry3AndroidModule + dev.hermeskotlin.android.push4.push4AndroidModule)
+            modules(sharedModules + notifyModule + notify3Module + dev.hermeskotlin.android.approvals3.approvals3AndroidModule + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule + dev.hermeskotlin.android.entry3.entry3AndroidModule + dev.hermeskotlin.android.push4.push4AndroidModule + dev.hermeskotlin.android.listen4.listen4AndroidModule + dev.hermeskotlin.android.listen4.listen4PlatformModule)
         }.koin
         // Crashes kept on the phone for the next launch to show (AndroidCrashCatcher.kt); first, to catch the rest.
         installAndroidCrashCatcher(this, koin, BuildConfig.VERSION_NAME)
-        // Before anything the Pebble app hands over is read: only the picked Pebble app is heard.
-        PebbleApps.choose(this, koin.get())
         slowHeartbeatWhenUnused(koin.get(), koin.get(), koin.get(), koin.get(), koin.get(), koin.get(), koin.get())
         koin.get<WearRequests>().start()
-        koin.get<PebbleRequests>().start()
         val wear = koin.get<WearCompanion>()
         wear.start()
-        // Wear OS watches (in `full`) and Pebbles ring along with the phone.
-        koin.get<ChatNotifications>().alsoRings = ChatNotifications.AllRings(listOfNotNull(wear.ringer, koin.get<PebbleRinger>()))
+        // Wear OS watches (in `full`) ring along with the phone.
+        koin.get<ChatNotifications>().alsoRings = ChatNotifications.AllRings(listOfNotNull(wear.ringer))
         koin.get<ChatNotifier>().start()
         koin.get<BotNotifier>().start()
         koin.get<RoomNotifier>().start()
@@ -136,6 +130,8 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.entry3.startEntryAutomation3(this, koin)
         // The Hermes keyboard and the talk key: their components stay disabled until turned on (sensitivecontrol/).
         dev.hermeskotlin.android.sensitivecontrol.startSensitiveControl(this, koin)
+        // Other apps' audio (listen4): its consent screen and capture service stay disabled until turned on.
+        dev.hermeskotlin.android.listen4.startListen4(this, koin)
         dev.hermeskotlin.android.messages4.startMessages4(this, koin)
         // Wearables (wear3): the Bluetooth voice pendant's link, off unless turned on in Settings › Connected devices.
         koin.get<dev.hermeskotlin.android.wear3.Wear3Pendants>().start()

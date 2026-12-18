@@ -111,7 +111,7 @@ class SettingsRestoreTest {
     }
 
     private val phoneOnly = AppSettings(
-        pebble = false, pebbleAnswers = true, pebblePrompts = listOf("Status?"), watchRings = false, phoneRings = true,
+        watchRings = false, phoneRings = true,
         phoneRingsTalk = false, quietHours = true, quietFrom = 60, quietUntil = 120, openWebLinksInBrowser = true,
         dictationEngine = DictationEngine.Gateway, otherChatsVibrate = false, phoneToolsAsk = mapOf("phone_sound" to false),
     )
@@ -120,7 +120,7 @@ class SettingsRestoreTest {
     fun aDesktopsBackupLeavesThePhonesOwnSettingsAlone() {
         // What a desktop writes for them: the defaults it never showed a switch for.
         val desktop = HermesJson.encodeToString(AppSettings.serializer(), AppSettings(wrapCode = true))
-        assertTrue("\"pebble\":true" in desktop && "\"quietHours\":false" in desktop)
+        assertTrue("\"watchRings\":true" in desktop && "\"quietHours\":false" in desktop)
         val plan = plan(phoneOnly, desktop, fromPhone = false)
         assertEquals(phoneOnly.copy(wrapCode = true), plan.settings)
         assertEquals(1, plan.changed)
@@ -135,13 +135,13 @@ class SettingsRestoreTest {
         // The header's platform decides: the same settings in a backup from a laptop don't come over.
         val install = TestInstall(this)
         val section = SettingsSection(install.settings, install.checks, install.gateways)
-        val settings = Json.parseToJsonElement("""{"pebble":false,"quietHours":true,"wrapCode":true}""")
+        val settings = Json.parseToJsonElement("""{"watchRings":false,"quietHours":true,"wrapCode":true}""")
         assertEquals(1, section.preview(settings, headerFrom("linux")).changes)
         assertEquals(3, section.preview(settings, headerFrom("android")).changes)
         section.restore(settings, headerFrom("macos"))
         assertEquals(AppSettings(wrapCode = true), install.current())
         section.restore(settings, headerFrom("android"))
-        assertEquals(AppSettings(wrapCode = true, pebble = false, quietHours = true), install.current())
+        assertEquals(AppSettings(wrapCode = true, watchRings = false, quietHours = true), install.current())
     }
 
     @Test
@@ -150,7 +150,7 @@ class SettingsRestoreTest {
         install.current()
         install.settings.update { phoneOnly }
         val written = SettingsSection(install.settings, install.checks, install.gateways).export().jsonObject
-        for (key in listOf("pebble", "pebbleAnswers", "pebblePrompts", "watchRings", "phoneRings", "phoneRingsTalk", "quietHours", "quietFrom", "quietUntil", "openWebLinksInBrowser", "dictationEngine", "otherChatsVibrate", "phoneToolsAsk")) {
+        for (key in listOf("watchRings", "phoneRings", "phoneRingsTalk", "quietHours", "quietFrom", "quietUntil", "openWebLinksInBrowser", "dictationEngine", "otherChatsVibrate", "phoneToolsAsk")) {
             assertTrue(key in written, key)
         }
     }
