@@ -50,6 +50,9 @@ Neither side hands the other a credential:
 The page's parameters, in the fragment: `ws`, the display stream's address with the gateway's single-use ticket
 in it, and `viewOnly`.
 
+The page draws no background of its own (the body and noVNC's screen are transparent): the app draws the theme's
+surface behind it, so the room around a screen of another shape is the app's colour, not a black of the page's.
+
 ## Licence
 
 noVNC is MPL-2.0 and the bundled page is covered by it; noVNC's core carries pako, which is MIT. Both licences and

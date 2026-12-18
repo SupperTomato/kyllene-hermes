@@ -88,21 +88,26 @@ class BotScreenSnapshotTest {
     }
 }
 
-/** A made-up remote desktop: a dark desk with a sign-in window, the way a bot waiting for a human looks. */
+/**
+ * A made-up remote desktop filling the whole stream, as the real viewer does: a panel along the top, a wallpaper, a
+ * few desktop icons, and a browser window waiting at a sign-in, the way a bot waiting for a human looks.
+ */
 @Composable
 private fun SampleDesktop(modifier: Modifier) {
-    Box(modifier.background(Color(0xFF0B0B0D)).clipToBounds(), contentAlignment = Alignment.Center) {
-        Column(
-            Modifier.fillMaxWidth().aspectRatio(1.6f).background(Color(0xFF1B1E24)),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Column(Modifier.fillMaxWidth(0.55f).aspectRatio(1.4f).background(Color(0xFFF2F4F8))) {
-                Box(Modifier.fillMaxWidth().height(14.dp).background(Color(0xFF3B6EA5)))
+    Column(modifier.background(Color(0xFF2B3A55)).clipToBounds()) {
+        Box(Modifier.fillMaxWidth().height(10.dp).background(Color(0xFF5B6B86)))
+        Box(Modifier.fillMaxWidth().weight(1f).padding(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                repeat(3) { Box(Modifier.width(18.dp).height(18.dp).background(Color(0xFF9FB4D6))) }
+            }
+            Column(
+                Modifier.align(Alignment.Center).fillMaxWidth(0.62f).aspectRatio(1.5f).background(Color(0xFFF2F4F8)),
+            ) {
+                Box(Modifier.fillMaxWidth().height(12.dp).background(Color(0xFF3B6EA5)))
                 Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.fillMaxWidth().height(16.dp).background(Color.White))
-                    Box(Modifier.fillMaxWidth().height(16.dp).background(Color.White))
-                    Box(Modifier.width(56.dp).height(18.dp).background(Color(0xFF3B6EA5)))
+                    Box(Modifier.fillMaxWidth().height(14.dp).background(Color.White))
+                    Box(Modifier.fillMaxWidth().height(14.dp).background(Color.White))
+                    Box(Modifier.width(48.dp).height(16.dp).background(Color(0xFF3B6EA5)))
                 }
             }
         }

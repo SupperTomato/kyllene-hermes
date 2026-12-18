@@ -95,7 +95,7 @@ internal class JcefBotScreenWeb(private val gateways: GatewayRepository) : Deskt
                 file.delete()
             }
         }
-        val page = remember(client, file) { OffscreenBrowser(client, botScreenPageAddress(file, streamUrl, viewOnly), transparent = false) }
+        val page = remember(client, file) { OffscreenBrowser(client, botScreenPageAddress(file, streamUrl, viewOnly), transparent = true) }
         LaunchedEffect(page) {
             handle(BotScreenScriptHandleFactory.of { script -> page.browser.executeJavaScript(script, page.browser.url ?: "", 0) })
         }

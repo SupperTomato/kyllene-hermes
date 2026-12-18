@@ -10,8 +10,8 @@
     <string name="botscreen_take_over">接管</string>
     <string name="botscreen_hand_back">交还</string>
     <string name="botscreen_you_in_control">你正在控制</string>
-    <string name="botscreen_in_control_detail">你的点按和按键会发送到机器人的屏幕。机器人会等你交还。</string>
-    <string name="botscreen_watching_detail">你正在观看。接管之前，你的点按不会有任何作用。</string>
+    <string name="botscreen_in_control_detail">你的点按和按键会发送到屏幕。</string>
+    <string name="botscreen_watching_detail">接管之前，你的点按不起作用。</string>
     <string name="botscreen_bot_in_control">%1$s 正在控制</string>
     <string name="botscreen_someone_in_control">其他人正在控制</string>
     <string name="botscreen_problem_unreachable">Luna 现在没有连接到 Hermes。</string>
@@ -51,6 +51,8 @@
     <string name="botscreen_key_backspace">退格</string>
     <string name="botscreen_key_enter">回车</string>
     <string name="botscreen_key_super">Super</string>
+    <string name="botscreen_more_keys">更多按键</string>
+    <string name="botscreen_first_keys">回到最前面的按键</string>
     <string name="botscreen_type_here">在此输入以向屏幕发送按键</string>
     <string name="botscreen_paste">粘贴</string>
     <string name="botscreen_copy">复制</string>

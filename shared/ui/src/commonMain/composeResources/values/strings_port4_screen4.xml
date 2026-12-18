@@ -10,8 +10,8 @@
     <string name="botscreen_take_over">Take over</string>
     <string name="botscreen_hand_back">Hand back</string>
     <string name="botscreen_you_in_control">You’re in control</string>
-    <string name="botscreen_in_control_detail">Your taps and keys go to the bot’s screen. The bot waits until you hand back.</string>
-    <string name="botscreen_watching_detail">You’re watching. Your taps do nothing until you take over.</string>
+    <string name="botscreen_in_control_detail">Your taps and keys go to the bot.</string>
+    <string name="botscreen_watching_detail">Your taps do nothing until you take over.</string>
     <string name="botscreen_bot_in_control">%1$s is in control</string>
     <string name="botscreen_someone_in_control">Someone else is in control</string>
     <string name="botscreen_problem_unreachable">Luna isn’t connected to Hermes right now.</string>
@@ -51,6 +51,8 @@
     <string name="botscreen_key_backspace">Backspace</string>
     <string name="botscreen_key_enter">Enter</string>
     <string name="botscreen_key_super">Super</string>
+    <string name="botscreen_more_keys">More keys</string>
+    <string name="botscreen_first_keys">Back to the first keys</string>
     <string name="botscreen_type_here">Type here to send keys to the screen</string>
     <string name="botscreen_paste">Paste</string>
     <string name="botscreen_copy">Copy</string>

@@ -3,8 +3,8 @@ package dev.hermeskotlin.ui.botscreen
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
@@ -35,7 +34,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
@@ -47,17 +45,12 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.composables.icons.lucide.ArrowDown
-import com.composables.icons.lucide.ArrowLeft
-import com.composables.icons.lucide.ArrowRight
-import com.composables.icons.lucide.ArrowUp
 import com.composables.icons.lucide.ClipboardCopy
 import com.composables.icons.lucide.ClipboardPaste
-import com.composables.icons.lucide.CornerDownLeft
-import com.composables.icons.lucide.Delete
 import com.composables.icons.lucide.Eye
 import com.composables.icons.lucide.Hand
 import com.composables.icons.lucide.Lucide
@@ -195,7 +188,7 @@ internal fun BotScreenView(
             Modifier
                 .fillMaxSize()
                 .imePadding()
-                .padding(bottom = 8.dp)
+                .padding(bottom = 12.dp)
                 // On a keyboard, the keys with no character go to the bot's screen while the user holds it.
                 .onPreviewKeyEvent { event ->
                     if (event.type != KeyEventType.KeyDown || !state.holding) return@onPreviewKeyEvent false
@@ -223,30 +216,38 @@ internal fun BotScreenView(
                 BotScreenProblemLine(botScreenProblemText(it))
             }
             val shape = RoundedCornerShape(Theme[radii][radiusMedium])
-            Box(
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 6.dp)
-                    .clip(shape)
-                    // In control, the picture carries the accent's frame, as Hermes Desktop's viewer does.
-                    .then(if (state.holding) Modifier.border(BorderStroke(2.dp, Theme[colors][accent]), shape) else Modifier.border(BorderStroke(1.dp, Theme[colors][stroke]), shape)),
-            ) {
-                state.streamUrl?.let { screen({ handle = it }, Modifier.fillMaxSize()) }
-                BotScreenStageContent(stage, state, botName, onStart, onWatch, onRefresh)
+            // With a stream, the frame takes the screen's own shape with its zoom and keys just below, so a portrait phone
+            // shows no tall box around a short picture; the page reads top to bottom and any spare room is at its foot.
+            val aspect = state.status?.geometry?.let(::botScreenAspect)?.takeIf { state.streamUrl != null }
+            val frame = Modifier
+                .clip(shape)
+                // The viewer page is transparent: around the picture, and before it paints, the theme's surface.
+                .background(Theme[colors][surface], shape)
+                // In control, the picture carries the accent's frame, as Hermes Desktop's viewer does.
+                .then(if (state.holding) Modifier.border(BorderStroke(2.dp, Theme[colors][accent]), shape) else Modifier.border(BorderStroke(1.dp, Theme[colors][stroke]), shape))
+            Column(Modifier.weight(1f, fill = aspect == null).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(
+                    Modifier
+                        .padding(horizontal = 8.dp, vertical = 6.dp)
+                        .then(if (aspect != null) Modifier.weight(1f, fill = false).aspectRatio(aspect) else Modifier.weight(1f).fillMaxWidth())
+                        .then(frame),
+                ) {
+                    state.streamUrl?.let { screen({ handle = it }, Modifier.fillMaxSize()) }
+                    BotScreenStageContent(stage, state, botName, onStart, onWatch, onRefresh)
+                }
+                // On the cover screen the picture needs the room; a pinch still zooms it there.
+                if (stage == BotScreenPaneStage.Watching && !compact) BotScreenZoomRow(state.zoom, onZoom)
             }
             if (stage == BotScreenPaneStage.Watching) {
-                // On the cover screen the picture needs the room; a pinch still zooms it there.
-                if (!compact) BotScreenZoomRow(state.zoom, onZoom)
                 if (state.holding) {
-                    BotScreenKeys(
+                    BotScreenKeyBar(
                         held = held,
                         compact = compact,
                         onKey = ::press,
                         onToggle = { mod -> if (mod in held) held.remove(mod) else held.add(mod) },
                         onCtrlAltDel = { send(BOT_SCREEN_CTRL_ALT_DEL); held.clear() },
-                        onTyped = { typed -> send(botScreenTyping(typed, held.toList())); held.clear() },
                     )
+                    if (!compact) BotScreenTypeField { typed -> send(botScreenTyping(typed, held.toList())); held.clear() }
                     if (clipboard) BotScreenClipRow(state, onCopy = onCopy, onPaste = { onPaste(handle) })
                 }
             }
@@ -279,7 +280,9 @@ private fun botScreenSubtitle(state: BotScreenUiState): String? {
 private fun BotScreenControl(state: BotScreenUiState, compact: Boolean, onTakeOver: () -> Unit, onHandBack: () -> Unit, canTakeOver: Boolean) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     val inControl = state.holding
-    Row(
+    // Who holds it and the button on one line; the line about what taps do runs the banner's whole width beneath, so
+    // it stays on one line rather than squeezing beside the button.
+    Column(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 8.dp)
@@ -287,48 +290,49 @@ private fun BotScreenControl(state: BotScreenUiState, compact: Boolean, onTakeOv
                 if (inControl) Modifier.clip(shape).background(Theme[colors][accentSoft]).border(BorderStroke(1.dp, Theme[colors][accentStroke]), shape)
                 else Modifier.glass(shape),
             )
-            .padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)
+            .padding(start = 14.dp, end = 8.dp, top = 6.dp, bottom = if (compact) 6.dp else 10.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        com.composeunstyled.UnstyledIcon(
-            if (inControl) Lucide.Hand else Lucide.Eye,
-            contentDescription = null,
-            tint = Theme[colors][if (inControl) accentText else textSecondary],
-            modifier = Modifier.size(20.dp),
-        )
-        Column(Modifier.weight(1f)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            com.composeunstyled.UnstyledIcon(
+                if (inControl) Lucide.Hand else Lucide.Eye,
+                contentDescription = null,
+                tint = Theme[colors][if (inControl) accentText else textSecondary],
+                modifier = Modifier.size(20.dp),
+            )
             Text(
                 botScreenHolderLabel(state),
                 style = Theme[typography][label],
                 color = Theme[colors][if (inControl) accentText else dev.hermeskotlin.designsystem.text],
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
-            if (!compact) Text(
-                stringResource(if (inControl) Res.string.botscreen_in_control_detail else Res.string.botscreen_watching_detail),
-                style = Theme[typography][caption],
-                color = Theme[colors][textSecondary],
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (inControl) {
+                Button(stringResource(Res.string.botscreen_hand_back), onClick = onHandBack, size = ButtonSize.Small, loading = state.busy)
+            } else {
+                Button(
+                    stringResource(Res.string.botscreen_take_over),
+                    onClick = onTakeOver,
+                    size = ButtonSize.Small,
+                    variant = ButtonVariant.Secondary,
+                    leadingIcon = Lucide.MousePointerClick,
+                    enabled = canTakeOver && !state.busy,
+                    loading = state.busy,
+                )
+            }
         }
-        if (inControl) {
-            Button(stringResource(Res.string.botscreen_hand_back), onClick = onHandBack, size = ButtonSize.Small, loading = state.busy)
-        } else {
-            Button(
-                stringResource(Res.string.botscreen_take_over),
-                onClick = onTakeOver,
-                size = ButtonSize.Small,
-                variant = ButtonVariant.Secondary,
-                leadingIcon = Lucide.MousePointerClick,
-                enabled = canTakeOver && !state.busy,
-                loading = state.busy,
-            )
-        }
+        if (!compact) Text(
+            stringResource(if (inControl) Res.string.botscreen_in_control_detail else Res.string.botscreen_watching_detail),
+            style = Theme[typography][caption],
+            color = Theme[colors][textSecondary],
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(start = 30.dp, end = 6.dp),
+        )
     }
 }
+
 
 @Composable
 private fun botScreenHolderLabel(state: BotScreenUiState): String = when {
@@ -483,56 +487,9 @@ private fun BotScreenZoomRow(zoom: Float, onZoom: (Float) -> Unit) {
         horizontalArrangement = Arrangement.Center,
     ) {
         IconButton(Lucide.ZoomOut, stringResource(Res.string.botscreen_zoom_out), onClick = { onZoom(botScreenZoomOut(zoom)) }, enabled = zoom > 1f)
-        Text("${(zoom * 100).roundToInt()}%", style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], modifier = Modifier.widthIn(min = 48.dp))
+        Text("${(zoom * 100).roundToInt()}%", style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 48.dp))
         IconButton(Lucide.ZoomIn, stringResource(Res.string.botscreen_zoom_in), onClick = { onZoom(botScreenZoomIn(zoom)) }, enabled = zoom < BOT_SCREEN_ZOOM_STEPS.last())
     }
-}
-
-/**
- * The keys a phone keyboard lacks (PR #321's phone controls): sticky Ctrl, Alt, Shift and Super for the next key,
- * Esc, Tab, the arrows, Enter, Backspace and Ctrl+Alt+Del, then a field whose typing goes straight to the bot's screen.
- */
-@Composable
-private fun BotScreenKeys(
-    held: List<BotScreenModifier>,
-    compact: Boolean,
-    onKey: (Int) -> Unit,
-    onToggle: (BotScreenModifier) -> Unit,
-    onCtrlAltDel: () -> Unit,
-    onTyped: (String) -> Unit,
-) {
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        for (mod in BotScreenModifier.entries) {
-            Chip(botScreenModifierLabel(mod), selected = mod in held, onClick = { onToggle(mod) })
-        }
-        Chip("Esc", selected = false, onClick = { onKey(BotScreenKey.Escape.keysym) })
-        Chip("Tab", selected = false, onClick = { onKey(BotScreenKey.Tab.keysym) })
-        BotScreenKeyIcon(Lucide.ArrowLeft, stringResource(Res.string.botscreen_key_left)) { onKey(BotScreenKey.Left.keysym) }
-        BotScreenKeyIcon(Lucide.ArrowUp, stringResource(Res.string.botscreen_key_up)) { onKey(BotScreenKey.Up.keysym) }
-        BotScreenKeyIcon(Lucide.ArrowDown, stringResource(Res.string.botscreen_key_down)) { onKey(BotScreenKey.Down.keysym) }
-        BotScreenKeyIcon(Lucide.ArrowRight, stringResource(Res.string.botscreen_key_right)) { onKey(BotScreenKey.Right.keysym) }
-        BotScreenKeyIcon(Lucide.Delete, stringResource(Res.string.botscreen_key_backspace)) { onKey(BotScreenKey.Backspace.keysym) }
-        BotScreenKeyIcon(Lucide.CornerDownLeft, stringResource(Res.string.botscreen_key_enter)) { onKey(BotScreenKey.Enter.keysym) }
-        Chip("Ctrl+Alt+Del", selected = false, onClick = onCtrlAltDel)
-    }
-    if (!compact) BotScreenTypeField(onTyped)
-}
-
-@Composable
-private fun botScreenModifierLabel(mod: BotScreenModifier): String = when (mod) {
-    BotScreenModifier.Ctrl -> "Ctrl"
-    BotScreenModifier.Alt -> "Alt"
-    BotScreenModifier.Shift -> "Shift"
-    BotScreenModifier.Super -> stringResource(Res.string.botscreen_key_super)
-}
-
-@Composable
-private fun BotScreenKeyIcon(icon: ImageVector, description: String, onClick: () -> Unit) {
-    IconButton(icon, description, onClick = onClick, iconSize = 18.dp)
 }
 
 /** A field whose typing goes to the bot's screen as keys: a key, not a message, so it empties as it sends. */
@@ -558,16 +515,19 @@ private fun BotScreenTypeField(onTyped: (String) -> Unit) {
 /** Copy and Paste with this device's clipboard, when Settings allows it (off by default). */
 @Composable
 private fun BotScreenClipRow(state: BotScreenUiState, onCopy: () -> Unit, onPaste: () -> Unit) {
+    // Two halves of the row, so it reads as a pair; without Copy, the half says what it needs.
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Button(stringResource(Res.string.botscreen_paste), onClick = onPaste, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.ClipboardPaste)
-        if (state.copy == BotScreenCopySupport.Available) {
-            Button(stringResource(Res.string.botscreen_copy), onClick = onCopy, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.ClipboardCopy)
-        } else if (state.copy == BotScreenCopySupport.MissingPlugin) {
-            Text(stringResource(Res.string.botscreen_copy_needs_plugin), style = Theme[typography][caption], color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
+        Button(stringResource(Res.string.botscreen_paste), onClick = onPaste, modifier = Modifier.weight(1f), variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.ClipboardPaste)
+        when (state.copy) {
+            BotScreenCopySupport.Available ->
+                Button(stringResource(Res.string.botscreen_copy), onClick = onCopy, modifier = Modifier.weight(1f), variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.ClipboardCopy)
+            BotScreenCopySupport.MissingPlugin ->
+                Text(stringResource(Res.string.botscreen_copy_needs_plugin), style = Theme[typography][caption], color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
+            BotScreenCopySupport.Checking -> Box(Modifier.weight(1f))
         }
     }
 }
@@ -601,4 +561,14 @@ internal fun botScreenKeyFor(key: Key): BotScreenKey? = when (key) {
     Key.F11 -> BotScreenKey.F11
     Key.F12 -> BotScreenKey.F12
     else -> null
+}
+
+/** The width over the height of a screen of [geometry] (`1440x900`), or null when it doesn't say. */
+internal fun botScreenAspect(geometry: String): Float? {
+    val parts = geometry.trim().lowercase().split('x')
+    if (parts.size != 2) return null
+    val w = parts[0].toIntOrNull() ?: return null
+    val h = parts[1].toIntOrNull() ?: return null
+    if (w <= 0 || h <= 0) return null
+    return (w.toFloat() / h).takeIf { it in 0.25f..4f }
 }

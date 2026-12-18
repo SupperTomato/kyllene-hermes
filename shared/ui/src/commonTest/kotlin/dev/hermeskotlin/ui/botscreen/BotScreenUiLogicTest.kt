@@ -84,6 +84,28 @@ class BotScreenUiLogicTest {
     }
 
     @Test
+    fun theFrameTakesTheScreensShape() {
+        assertEquals(1.6f, botScreenAspect("1440x900"))
+        assertEquals(0.5f, botScreenAspect(" 900X1800 "))
+        assertNull(botScreenAspect(""))
+        assertNull(botScreenAspect("0x900"))
+        assertNull(botScreenAspect("wide"))
+    }
+
+    @Test
+    fun theKeyBarShowsEveryKeyOnceAndTheCoverRowStopsOnWholeKeys() {
+        val named = dev.hermeskotlin.core.botscreen.BotScreenKey.entries.filter { it.name in setOf("Escape", "Tab", "Left", "Up", "Down", "Right", "Backspace", "Enter") }
+        val rows = BOT_SCREEN_KEY_ROWS.flatten()
+        assertEquals(rows.size, rows.toSet().size)
+        assertTrue(named.all { BotScreenBarKey.Named(it) in rows })
+        assertTrue(dev.hermeskotlin.core.botscreen.BotScreenModifier.entries.all { BotScreenBarKey.Held(it) in rows })
+        assertTrue(BotScreenBarKey.CtrlAltDel in rows)
+        assertEquals(rows.toSet(), BOT_SCREEN_KEY_LINE.toSet())
+        assertEquals(5, botScreenWholeKeys(androidx.compose.ui.unit.Dp(276f), androidx.compose.ui.unit.Dp(52f)))
+        assertEquals(1, botScreenWholeKeys(androidx.compose.ui.unit.Dp(10f), androidx.compose.ui.unit.Dp(52f)))
+    }
+
+    @Test
     fun theLaunchProfileIsSentAsNone() {
         val target = BotScreenTarget(null, "Hermes")
         assertNull(target.profile)

@@ -10,8 +10,8 @@
     <string name="botscreen_take_over">Átvétel</string>
     <string name="botscreen_hand_back">Visszaadás</string>
     <string name="botscreen_you_in_control">Te irányítasz</string>
-    <string name="botscreen_in_control_detail">Az érintéseid és billentyűid a bot képernyőjére mennek. A bot vár, amíg vissza nem adod.</string>
-    <string name="botscreen_watching_detail">Csak nézed. Az érintéseid semmit sem tesznek, amíg át nem veszed.</string>
+    <string name="botscreen_in_control_detail">Érintéseid és billentyűid a botéhoz jutnak.</string>
+    <string name="botscreen_watching_detail">Az érintések csak átvétel után hatnak.</string>
     <string name="botscreen_bot_in_control">%1$s irányít</string>
     <string name="botscreen_someone_in_control">Valaki más irányít</string>
     <string name="botscreen_problem_unreachable">A Luna most nem kapcsolódik a Hermeshez.</string>
@@ -51,6 +51,8 @@
     <string name="botscreen_key_backspace">Visszatörlés</string>
     <string name="botscreen_key_enter">Enter</string>
     <string name="botscreen_key_super">Super</string>
+    <string name="botscreen_more_keys">További billentyűk</string>
+    <string name="botscreen_first_keys">Vissza az első billentyűkhöz</string>
     <string name="botscreen_type_here">Gépelj ide, hogy billentyűket küldj a képernyőre</string>
     <string name="botscreen_paste">Beillesztés</string>
     <string name="botscreen_copy">Másolás</string>

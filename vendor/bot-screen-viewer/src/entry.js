@@ -148,6 +148,8 @@ window.addEventListener('error', () => {
 if (socketUrl) {
     rfb = new RFB(container, socketUrl, { shared: true });
     rfb.viewOnly = wantedViewOnly;
+    // No colour of the page's own around the picture: what shows there is the app's, behind the page.
+    rfb.background = 'transparent';
     // The screen is a fixed size on the host; the page shows all of it, scaled to fit.
     rfb.scaleViewport = true;
     rfb.resizeSession = false;
