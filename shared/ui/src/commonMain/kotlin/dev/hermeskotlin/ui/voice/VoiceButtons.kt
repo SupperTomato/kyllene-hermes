@@ -116,16 +116,31 @@ object VoiceButton {
      */
     fun press(key: VoiceKey, down: Boolean, repeat: Int, downTime: Long, device: Int, inFront: Boolean = true): Boolean {
         val target = targets.value.lastOrNull() ?: return false
+        return pressFor(target.voice, target.start, key, down, repeat, downTime, device, canStart = inFront)
+    }
+
+    /**
+     * [press] for [voice], bound or not (the Talk the earphones start out of view, TalkHeadsetBackground), sharing what
+     * counts as one press with the bound chat's. [start] starts its voice where [canStart].
+     */
+    internal fun pressFor(
+        voice: VoiceController,
+        start: () -> Unit,
+        key: VoiceKey,
+        down: Boolean,
+        repeat: Int,
+        downTime: Long,
+        device: Int,
+        canStart: Boolean,
+    ): Boolean {
         val id = device to downTime
         // A press's up and its repeats follow its down: taken if that was.
         if (!down || repeat > 0 || id in acted) return id in acted
-        val voice = target.voice
-        val action = voicePress(key, voice.chat.value, canStart = inFront, reading = voice.reading.value.key != null)
+        val action = voicePress(key, voice.chat.value, canStart = canStart, reading = voice.reading.value.key != null)
         if (action == VoicePress.None) return false
-        acted.addLast(id)
-        while (acted.size > MAX_REMEMBERED) acted.removeFirst()
+        markActed(id)
         when (action) {
-            VoicePress.Start -> target.start()
+            VoicePress.Start -> start()
             VoicePress.Talk -> voice.talk()
             VoicePress.Send -> voice.sendNow()
             VoicePress.Skip -> voice.skipSpeech()
@@ -133,6 +148,15 @@ object VoiceButton {
             VoicePress.None -> Unit
         }
         return true
+    }
+
+    /** Whether the press [device] put down at [downTime] was acted on already (its up, its repeats, told twice). */
+    internal fun alreadyActed(downTime: Long, device: Int): Boolean = (device to downTime) in acted
+
+    /** The press [id] was acted on: its up, repeats and a second telling are taken, and do nothing more. */
+    internal fun markActed(id: Pair<Int, Long>) {
+        acted.addLast(id)
+        while (acted.size > MAX_REMEMBERED) acted.removeFirst()
     }
 
     /** For tests: forgets every binding and press. */

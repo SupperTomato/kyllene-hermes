@@ -179,6 +179,9 @@ class VoiceCallKeeper(
     /** The service is in the foreground, so it may be stopped. */
     private var foreground = false
 
+    /** Held and in the foreground now: the microphone may open from the background (TalkHeadsetAndroid). */
+    val inForeground: Boolean get() = foreground && wanted
+
     override fun hold(onEnd: () -> Unit, onLost: () -> Unit): Boolean = try {
         this.onEnd = onEnd
         this.onLost = onLost

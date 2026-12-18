@@ -120,6 +120,8 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.voice.LiveCalls3Android.install(this)
         // Read background results aloud: off unless turned on in Settings › Voice.
         startLaterRepliesAloud(koin, koin.get())
+        // The earphones' button starts Talk out of view: off unless turned on in Settings › Voice (TalkHeadsetAndroid.kt).
+        dev.hermeskotlin.android.voice.startTalkHeadsetBackground(this, koin)
         // The ways in for automations (headset button, selection menu, ask bar, Tasker): off unless turned on in Settings › Phone.
         dev.hermeskotlin.android.automation.AutomationEntryPoints(this, koin.get(), koin.get()).start()
         followLanguageSetting(koin.get(), koin.get())

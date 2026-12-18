@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_ready_channel">Fülhallgató gombja a Talkhoz</string>
+    <string name="port4_talk4_ready_title">A fülhallgató gombja készen áll a Talkhoz</string>
+    <string name="port4_talk4_ready_text">Nyomd meg a fülhallgató lejátszás/szünet gombját, hogy beszélj Hermesszel. Eddig áll készen: %1$s.</string>
+    <string name="port4_talk4_ready_text_chat">Nyomd meg a fülhallgató lejátszás/szünet gombját, hogy beszélj Hermesszel itt: „%1$s”. Eddig áll készen: %2$s.</string>
+    <string name="port4_talk4_ready_turn_off">Kikapcsolás</string>
+</resources>
