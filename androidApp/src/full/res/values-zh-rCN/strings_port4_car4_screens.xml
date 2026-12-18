@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto (car4). Generated from one table; keep the 7 languages in step. -->
+<resources>
+    <string name="car4_chats">聊天</string>
+    <string name="car4_chats_detail">最近的聊天，朗读出来</string>
+    <string name="car4_call">呼叫 Hermes</string>
+    <string name="car4_call_detail">通过车辆进行实时语音聊天</string>
+    <string name="car4_call_started">正在手机上开始语音聊天…</string>
+    <string name="car4_call_failed">请在手机上的 Luna 里开始语音聊天。</string>
+    <string name="car4_bot">机器人</string>
+    <string name="car4_untitled">无标题</string>
+    <string name="car4_no_messages">还没有消息。用语音回复来问 Hermes。</string>
+    <string name="car4_working">Hermes 正在处理…</string>
+    <string name="car4_read_aloud">朗读</string>
+</resources>

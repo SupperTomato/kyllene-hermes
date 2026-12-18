@@ -219,6 +219,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
     testImplementation(libs.ktor.client.mock)
+    // Android Auto's screens in host tests (car4): TestCarContext and the fake host, `full` only like the library.
+    "testFullImplementation"(libs.androidx.car.app.testing)
 }
 
 apply(from = rootProject.file("gradle/robolectric.gradle.kts"))

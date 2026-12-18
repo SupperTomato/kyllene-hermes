@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto (car4). Generated from one table; keep the 7 languages in step. -->
+<resources>
+    <string name="car4_chats">Chats</string>
+    <string name="car4_chats_detail">Chats recentes, lidos em voz alta</string>
+    <string name="car4_call">Ligar para o Hermes</string>
+    <string name="car4_call_detail">Um chat de voz ao vivo pelo carro</string>
+    <string name="car4_call_started">Iniciando um chat de voz no seu celular…</string>
+    <string name="car4_call_failed">Inicie o chat de voz no Luna no seu celular.</string>
+    <string name="car4_bot">Bot</string>
+    <string name="car4_untitled">Sem título</string>
+    <string name="car4_no_messages">Ainda não há mensagens. Responda por voz para perguntar ao Hermes.</string>
+    <string name="car4_working">Hermes está trabalhando…</string>
+    <string name="car4_read_aloud">Ler em voz alta</string>
+</resources>
