@@ -193,6 +193,7 @@ internal fun ConnectScreen(
         onCancel = onCancel,
         // A fresh install can't open Settings yet, so its Import is here; adding a gateway, Settings has it.
         onImportBackup = importBackup.takeIf { onCancel == null },
+        others = { dev.hermeskotlin.ui.apiserver.ApiServerConnectSection() },
         setup = {
             ConnectSetupHelpers(fromLink, lan, viewModel::scanned, viewModel::searchLan, viewModel::pickLan)
             // The desktop: signed in from the phone by a QR code (signin4/Signin4PairFromPhone.kt).
@@ -200,6 +201,8 @@ internal fun ConnectScreen(
         },
     )
     BackupPages(backup, pushAvailable = koinInject<PushSetup>().available, onRestored = onBackupRestored)
+    // endpoints4: an API server's page, opened from its card above (apiserver/ApiServerHost.kt).
+    dev.hermeskotlin.ui.apiserver.ApiServerOverlay(reopen = onCancel == null)
     }
 }
 
@@ -239,6 +242,8 @@ internal fun ConnectView(
     firstRun: Boolean = false,
     /** The Pangolin access token fields (ConnectPangolin.kt); null leaves its help row out. */
     pangolin: PangolinToken? = null,
+    /** Other ways to connect, under the help: Hermes's API server (apiserver/ApiServerHost.kt). */
+    others: (@Composable () -> Unit)? = null,
 ) {
     val result = state.result
     val parsed = GatewayUrl.parseOrNull(url.text.toString())
@@ -384,6 +389,8 @@ internal fun ConnectView(
                 if (certOpen) LunaOnboardingOpened { ClientCertFields(cert, demanded = result is ProbeResult.ClientCertRequired, onPick = picker::pick) }
             }
         }
+
+        others?.invoke()
 
         if (onImportBackup != null) {
             Button(
