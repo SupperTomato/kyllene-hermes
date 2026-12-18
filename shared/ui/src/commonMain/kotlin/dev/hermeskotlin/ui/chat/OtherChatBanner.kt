@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.ArrowLeft
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircle
 import com.composables.icons.lucide.PanelLeft
@@ -133,7 +134,13 @@ internal fun SessionsButton(badge: SessionsBadge, onClick: () -> Unit, onNext: (
             .semantics { contentDescription = spoken },
         contentAlignment = Alignment.Center,
     ) {
-        UnstyledIcon(Lucide.PanelLeft, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(19.dp))
+        // A phone's chat goes back to the chats; a desktop's opens and closes its sidebar.
+        UnstyledIcon(
+            if (isDesktop) Lucide.PanelLeft else Lucide.ArrowLeft,
+            contentDescription = null,
+            tint = Theme[colors][if (isDesktop) textTertiary else dev.hermeskotlin.designsystem.textSecondary],
+            modifier = Modifier.size(if (isDesktop) 19.dp else 22.dp),
+        )
         if (!badge.none) {
             val dot = if (badge.urgent) Theme[colors][warning] else Theme[colors][accent]
             // Ringed in the bar's background, so it reads over the icon's corner.

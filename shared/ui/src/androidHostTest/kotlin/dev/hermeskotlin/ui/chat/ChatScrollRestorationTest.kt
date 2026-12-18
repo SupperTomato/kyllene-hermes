@@ -188,7 +188,7 @@ class ChatScrollRestorationTest {
         val domainTop = domain.fetchSemanticsNode().positionInRoot.y
         composeRule.mainClock.advanceTimeBy(600)
         val end = top("Read ")
-        assertTrue(end < during && during < start, "The preview should open over several frames")
+        assertTrue(end < during && during < start, "The preview should open over several frames: start $start, during $during, end $end")
         // In history the bottom of the card stays put. At the end its top follows the reply text.
         val distance = domainTop - domain.fetchSemanticsNode().positionInRoot.y
         assertTrue(kotlin.math.abs(distance - (if (history) 0f else during - end)) <= 1f)

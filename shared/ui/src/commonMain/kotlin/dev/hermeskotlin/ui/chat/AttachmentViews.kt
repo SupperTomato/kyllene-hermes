@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -52,6 +53,7 @@ import dev.hermeskotlin.designsystem.bodySmall
 import dev.hermeskotlin.designsystem.caption
 import dev.hermeskotlin.designsystem.colors
 import dev.hermeskotlin.designsystem.components.BottomSheet
+import dev.hermeskotlin.designsystem.components.glass
 import dev.hermeskotlin.designsystem.components.SheetAction
 import dev.hermeskotlin.designsystem.components.SheetHeader
 import dev.hermeskotlin.designsystem.radii
@@ -62,6 +64,7 @@ import dev.hermeskotlin.designsystem.text as textColor
 import dev.hermeskotlin.designsystem.textTertiary
 import dev.hermeskotlin.designsystem.typography
 import dev.hermeskotlin.ui.resources.*
+import dev.hermeskotlin.ui.files.filesMarkupTap
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -72,6 +75,7 @@ internal fun ComposerTray(
     onRemove: (String) -> Unit,
     /** A tap on a picture: drawing on it before it's sent (files/FilesMarkup.kt); null leaves the tiles still. */
     onOpen: ((OutgoingAttachment) -> Unit)? = null,
+    compact: Boolean = false,
 ) {
     Row(
         Modifier.horizontalScroll(rememberScrollState()).padding(start = 4.dp, end = 4.dp, bottom = 12.dp),
@@ -79,7 +83,23 @@ internal fun ComposerTray(
     ) {
         attachments.forEach { attachment ->
             val drawable = onOpen != null && attachment.kind == AttachmentKind.Image && attachment.source == null
-            Box(if (drawable) dev.hermeskotlin.ui.files.filesMarkupTap(attachment.name) { onOpen?.invoke(attachment) } else Modifier) {
+            if (compact) {
+                Row(Modifier.glass(CircleShape).heightIn(min = 48.dp).padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        (if (drawable) filesMarkupTap(attachment.name) { onOpen?.invoke(attachment) } else Modifier)
+                            .heightIn(min = 48.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        UnstyledIcon(Lucide.Paperclip, null, Modifier.size(16.dp), tint = Theme[colors][textSecondary])
+                        Text(attachment.name, Modifier.widthIn(max = 112.dp), style = Theme[typography][caption],
+                            color = Theme[colors][textSecondary], maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                    }
+                    BarButton(Lucide.X, stringResource(Res.string.chat_remove_named, attachment.name), onClick = { onRemove(attachment.id) })
+                }
+                return@forEach
+            }
+            Box(if (drawable) filesMarkupTap(attachment.name) { onOpen?.invoke(attachment) } else Modifier) {
                 AttachmentTile(attachment.name, attachment.kind, attachment.thumbnail, size = 64.dp)
                 // Named on hover on the desktop, as an icon button is.
                 Tooltip(stringResource(Res.string.common_remove), Modifier.align(Alignment.TopEnd)) { UnstyledButton(

@@ -26,7 +26,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.util.lerp
 import androidx.compose.ui.platform.LocalClipboard
@@ -130,10 +129,9 @@ private fun previewReveal(fromBottom: Boolean, onFrame: (Int) -> Unit): Modifier
     } ?: return Modifier
     val reveal = replyReveal(0, progress, fromBottom = fromBottom)
     if (!fromBottom) return reveal
-    // Never pull the reader down for a card opening outside the viewport.
-    return reveal.onGloballyPositioned {
-        height = if (it.boundsInWindow().height > 0f) it.size.height else 0
-    }
+    // The card can start below the viewport even when its reply is visible. The list checks the reply's
+    // visibility before using this height to keep its place.
+    return reveal.onGloballyPositioned { height = it.size.height }
 }
 
 @Composable

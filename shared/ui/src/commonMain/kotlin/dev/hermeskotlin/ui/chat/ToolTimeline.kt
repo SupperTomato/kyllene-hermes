@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.chat
 
+import androidx.compose.ui.unit.sp
+import dev.hermeskotlin.designsystem.components.glass
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
@@ -62,6 +64,7 @@ import com.composables.icons.lucide.ArrowLeft
 import com.composables.icons.lucide.ChevronDown
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Wrench
 import com.composables.icons.lucide.ShieldAlert
 import com.composables.icons.lucide.X
 import com.composeunstyled.Text
@@ -105,9 +108,11 @@ internal fun ToolsRun(
     // A long opened timeline offers a floating Close once the reader is deep in it.
     TranscriptCollapseSection(expanded, stringResource(Res.string.chat_close_activity), onClose = { expanded = false }) {
     Column {
+        // Luna's compact glass row: the kind of work in a gold-tinted circle, what was done, how long, and a chevron.
+        val rowShape = RoundedCornerShape(Theme[radii][dev.hermeskotlin.designsystem.radiusMedium])
         Row(
-            Modifier.heightIn(min = MinTouchTarget)
-                .clip(RoundedCornerShape(Theme[radii][radiusSmall]))
+            Modifier.fillMaxWidth().heightIn(min = MinTouchTarget)
+                .glass(rowShape)
                 .handCursor()
                 .clickable(
                     interaction,
@@ -115,18 +120,12 @@ internal fun ToolsRun(
                     role = Role.Button,
                 ) { expanded = !expanded }
                 .semantics { stateDescription = expandedState }
-                .padding(horizontal = 2.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(start = 8.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val name = routine?.name
-            if (name != null) {
-                UnstyledIcon(Lucide.AlarmClock, null, Modifier.size(16.dp), tint = Theme[colors][textMuted])
-            } else {
-                Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) {
-                    icons.forEach { ToolKindIcon(it) }
-                }
-            }
+            ToolKindIcon(if (name != null) Lucide.AlarmClock else icons.firstOrNull() ?: Lucide.Wrench)
             Text(
                 when {
                     name != null -> pluralStringResource(Res.plurals.chat_silent_routine_tools, tools.size, name, tools.size)
@@ -134,21 +133,24 @@ internal fun ToolsRun(
                     // Hermes Desktop's words: "Explored 3 files, ran 2 commands" (ToolRunText.kt).
                     else -> toolRunTitle(tools)
                 },
-                modifier = Modifier.weight(1f, fill = false),
-                style = Theme[typography][caption],
+                modifier = Modifier.weight(1f),
+                style = Theme[typography][dev.hermeskotlin.designsystem.bodySmall].copy(fontSize = 13.sp, lineHeight = 18.sp),
                 color = Theme[colors][textSecondary],
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
             if (!silent) total?.let {
-                Text("· " + formatDuration(it), style = Theme[typography][caption], color = Theme[colors][textTertiary])
+                Text(formatDuration(it), style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary])
             }
             UnstyledIcon(
                 if (expanded) Lucide.ChevronDown else Lucide.ChevronRight,
                 contentDescription = null,
-                tint = Theme[colors][textMuted],
-                modifier = Modifier.size(13.dp),
+                tint = Theme[colors][textTertiary],
+                modifier = Modifier.size(16.dp),
             )
         }
         if (expanded) {
+            Box(Modifier.height(8.dp))
             routine?.body?.takeIf { it.isNotBlank() }?.let { MarkdownText(it) }
             if (!reasoning.isNullOrBlank()) Reasoning(reasoning, streaming = false)
             val limit = if (inlineDetails) tools.size else INLINE_TOOL_LIMIT
@@ -276,18 +278,16 @@ private fun liveToolPreview(tool: ToolActivity, detail: String): String {
         })
 }
 
-/** One kind of tool, using the existing circles and overlap from the original Tools header. */
+/** The kind of work a tool run did, in the design's 28dp gold-tinted circle. */
 @Composable
 private fun ToolKindIcon(icon: ImageVector) {
     Box(
         Modifier
-            .size(24.dp)
-            .border(2.dp, Theme[colors][surface], CircleShape)
-            .padding(1.dp)
-            .background(Theme[colors][surface3], CircleShape),
+            .size(28.dp)
+            .background(Theme[colors][dev.hermeskotlin.designsystem.accentSoft], CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(11.dp))
+        UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][dev.hermeskotlin.designsystem.accentText], modifier = Modifier.size(15.dp))
     }
 }
 
