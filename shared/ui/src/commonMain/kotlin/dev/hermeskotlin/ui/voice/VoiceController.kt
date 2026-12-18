@@ -971,11 +971,18 @@ class VoiceController(
     /** Push to talk and Talk wait here for a press, the microphone shut; Talk lets its audio go meanwhile. */
     private suspend fun awaitTalk(): Boolean {
         val letGo = _chat.value.inputMode == VoiceInputMode.Talk
-        val pressed = talkGate.awaitPress(handsFree = { !_chat.value.pressToTalk }) {
-            // Out of sight, waiting stays only to keep the earphones' button (Settings › Voice).
-            if (outOfSight && !options.backgroundButton) stopChat()
-            if (letGo) talkRoute?.first?.invoke()
-            _chat.update { it.copy(phase = VoicePhase.Listening, waitingToTalk = true, talking = false, level = 0f, hearing = false, working = null, bargeIn = false) }
+        // Talk at Ready has let its audio go, so nothing else hears the earphones go: they ending it here keeps the next
+        // reply off the phone's speaker (TalkEarphones.kt).
+        val earphones = if (letGo) talkEarphonesWatch(player, chatJob, ::outputLost) else null
+        val pressed = try {
+            talkGate.awaitPress(handsFree = { !_chat.value.pressToTalk }) {
+                // Out of sight, waiting stays only to keep the earphones' button (Settings › Voice).
+                if (outOfSight && !options.backgroundButton) stopChat()
+                if (letGo) talkRoute?.first?.invoke()
+                _chat.update { it.copy(phase = VoicePhase.Listening, waitingToTalk = true, talking = false, level = 0f, hearing = false, working = null, bargeIn = false) }
+            }
+        } finally {
+            earphones?.invoke()
         }
         _chat.update { it.copy(waitingToTalk = false) }
         talkRoute?.second?.invoke()
