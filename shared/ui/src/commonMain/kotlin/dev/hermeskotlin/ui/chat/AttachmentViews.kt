@@ -228,6 +228,7 @@ internal fun AttachSheet(visible: Boolean, onDismiss: () -> Unit, picker: Attach
         )
         SheetAction(stringResource(Res.string.chat_attach_photos), Lucide.ImageIcon, onClick = { pick(picker::pickPhotos) })
         SheetAction(stringResource(Res.string.chat_attach_camera), Lucide.Camera, onClick = { pick(picker::takePhoto) })
+        dev.hermeskotlin.ui.chatextras4.ChatExtras4AttachVideo(picker, ::pick) // Record video (chatextras4)
         SheetAction(stringResource(Res.string.chat_attach_files), Lucide.Paperclip, onClick = { pick(picker::pickFiles) })
     }
 }

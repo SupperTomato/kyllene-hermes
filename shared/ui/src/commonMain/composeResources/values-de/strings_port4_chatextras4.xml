@@ -74,6 +74,15 @@
     <string name="cx4_cmd_ok">OK</string>
     <string name="cx4_cmd_restarting">Das Gateway startet neu …</string>
     <string name="cx4_cmd_back">Das Gateway ist wieder da.</string>
+    <string name="cx4_video_record">Video aufnehmen</string>
+    <string name="cx4_video_review_title">Dieses Video verwenden?</string>
+    <string name="cx4_video_use">Verwenden</string>
+    <string name="cx4_video_retake">Neu aufnehmen</string>
+    <string name="cx4_video_discard">Verwerfen</string>
+    <string name="cx4_video_frame">Das erste Bild des Videos</string>
+    <string name="cx4_video_facts">%1$s · %2$s MB</string>
+    <string name="cx4_video_too_large">Zu groß zum Senden: Das Limit ist %1$s MB. Nimm ein kürzeres auf.</string>
+    <string name="cx4_video_no_permission">Luna braucht die Kamera-Berechtigung, um ein Video aufzunehmen. Du kannst sie in den Systemeinstellungen erlauben.</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermes braucht dich für %1$d Sache</item>
         <item quantity="other">Hermes braucht dich für %1$d Sachen</item>

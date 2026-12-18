@@ -74,6 +74,15 @@
     <string name="cx4_cmd_ok">确定</string>
     <string name="cx4_cmd_restarting">网关正在重启…</string>
     <string name="cx4_cmd_back">网关已恢复。</string>
+    <string name="cx4_video_record">录制视频</string>
+    <string name="cx4_video_review_title">使用这段视频？</string>
+    <string name="cx4_video_use">使用</string>
+    <string name="cx4_video_retake">重拍</string>
+    <string name="cx4_video_discard">放弃</string>
+    <string name="cx4_video_frame">视频的第一帧</string>
+    <string name="cx4_video_facts">%1$s · %2$s MB</string>
+    <string name="cx4_video_too_large">太大无法发送：上限为 %1$s MB。请录制更短的视频。</string>
+    <string name="cx4_video_no_permission">Luna 需要相机权限才能录制视频。你可以在系统设置中允许。</string>
     <plurals name="cx4_forme_asked">
         <item quantity="other">Hermes 需要你完成 %1$d 件事</item>
     </plurals>
