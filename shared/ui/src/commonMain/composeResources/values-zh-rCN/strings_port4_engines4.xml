@@ -1,25 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="engines4_engine_title">实时通话引擎</string>
-    <string name="engines4_engine_gpt_live">GPT-Live</string>
-    <string name="engines4_engine_qwen">Qwen-Audio</string>
-    <string name="engines4_engine_gpt_live_detail">当配置选择 GPT-Live 时，通过你的 Hermes 网关使用 OpenAI 的语音。</string>
-    <string name="engines4_engine_qwen_detail">在你自己搭建的服务器上使用阿里巴巴的 Qwen-Audio 实时语音。请求仍交给当前聊天中的 Hermes。</string>
-    <string name="engines4_qwen_address">Qwen 服务器地址</string>
-    <string name="engines4_qwen_address_detail">Luna 的 Qwen 代理（主机:端口），或带 ?model= 的完整 wss:// 地址。</string>
-    <string name="engines4_qwen_address_invalid">这不是有效的地址。</string>
-    <string name="engines4_qwen_key">密钥</string>
-    <string name="engines4_qwen_key_detail">代理的令牌或你的 DashScope 密钥。仅加密保存在此设备上。</string>
-    <string name="engines4_qwen_voice">音色</string>
-    <string name="engines4_qwen_voice_detail">Qwen-Audio 音色名称；留空则使用服务器的默认音色。</string>
-    <string name="engines4_qwen_check">检查连接</string>
-    <string name="engines4_qwen_checking">正在检查…</string>
-    <string name="engines4_qwen_check_ok">Qwen 服务器已响应并建立了会话。</string>
-    <string name="engines4_qwen_check_failed">Qwen 服务器未能建立会话。</string>
-    <string name="engines4_qwen_not_set_up">尚未设置：保存地址之前，实时通话仍使用 GPT-Live。</string>
-    <string name="engines4_qwen_unavailable">此设备无法进行 Qwen-Audio 通话。</string>
-    <string name="engines4_qwen_privacy_title">会共享什么</string>
-    <string name="engines4_qwen_privacy">通话期间，你的语音、聊天的最近消息和 Hermes 的回答会发送到此服务器，再由它发往阿里云。地址和密钥只保存在此设备上，不进入备份和同步。选择 GPT-Live 即可停止。</string>
     <string name="engines4_phone_source">本机</string>
     <string name="engines4_phone_detail">下载到本机的 Kokoro 无需网关即可朗读英文和普通话回复；其他语言，以及未下载 Kokoro 的手机，仍使用 Hermes 的语音。</string>
     <string name="engines4_phone_missing">尚未下载 Kokoro：可在 语音 › 朗读 › 音色 中获取。在此之前仍由 Hermes 的语音朗读回复。</string>
