@@ -60,6 +60,11 @@
     <string name="cx4_receipt_profile">你的档案已更新</string>
     <string name="cx4_receipt_unchanged">已存在，无更改。</string>
     <string name="cx4_receipt_pending">等待你审核</string>
+    <string name="cx4_cut_truncated_title">回复被截断</string>
+    <string name="cx4_cut_truncated_hint">已达到模型的长度上限。点“继续”在此接着写；调高此模型的 max_tokens 可留出更多空间。</string>
+    <string name="cx4_cut_steps_title">本轮步骤已用完</string>
+    <string name="cx4_cut_steps_hint">Hermes 用完了本轮预算。点“继续”在此接着做；在 Hermes 配置中调高 max_iterations 可让每轮有更多步骤。</string>
+    <string name="cx4_cut_continue">继续</string>
     <plurals name="cx4_forme_asked">
         <item quantity="other">Hermes 需要你完成 %1$d 件事</item>
     </plurals>

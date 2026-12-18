@@ -231,6 +231,8 @@ sealed interface ChatMessage {
         val reasoningSpans: List<ReasoningSpan> = emptyList(),
         /** The memory the gateway said it recalled for this turn (MemoryRecallState.kt); kept for showing only. */
         val memoryRecall: dev.hermeskotlin.core.replycards.MemoryRecall.Note? = null,
+        /** A failed turn's `error_surface.code` ("truncated", "max_iterations_no_summary"…), for its card (CutShort.kt). */
+        val failureCode: String? = null,
     ) : ChatMessage
 
     /**
