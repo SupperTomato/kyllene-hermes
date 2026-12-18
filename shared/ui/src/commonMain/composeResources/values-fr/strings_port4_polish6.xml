@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4 polish6: visual fixes' wording. -->
+<resources>
+    <string name="p6_pc4_lead">Permet à Hermes d’agir sur ce téléphone à votre place.</string>
+    <string name="p6_pc4_off">Pour tout couper, désactivez les deux voies sous Accès à l’écran, ou Contrôle de l’écran dans Outils du téléphone.</string>
+    <string name="p6_pc4_risk_shell">Droits du shell</string>
+    <string name="p6_pc4_risk_pictures">Envoie des images</string>
+    <string name="p6_pc4_now_service">Une session utiliserait maintenant le service de contrôle de Luna.</string>
+    <string name="p6_pc4_now_shizuku">Une session utiliserait maintenant Shizuku.</string>
+    <string name="p6_pc4_now_none">Aucune voie n’est encore prête : Hermes ne peut pas lancer de session.</string>
+    <string name="p6_pc4_kept_title">Toujours exclus</string>
+    <string name="p6_pc4_kept_luna">Luna elle-même</string>
+    <string name="p6_pc4_kept_shade">Le volet des notifications</string>
+    <string name="p6_pc4_kept_prompts">Les demandes d’autorisation</string>
+    <string name="p6_pc4_kept_money">Les applis de banque et de paiement</string>
+    <string name="p6_pc4_kept_passwords">Les applis de mots de passe et d’authentification</string>
+    <string name="p6_pc4_kept_fields">Les champs de mot de passe</string>
+    <string name="p6_pc4_kept_secure">Les fenêtres marquées sécurisées</string>
+    <string name="p6_pc4_apps_none">Aucune pour l’instant</string>
+    <string name="p6_pc4_rule_ask">Chaque session demande d’abord, sur le téléphone.</string>
+    <string name="p6_pc4_rule_again">Envoyer, payer, supprimer, installer et les réglages système redemandent à chaque fois.</string>
+    <string name="p6_pc4_rule_lock">Verrouiller le téléphone met fin à la session.</string>
+</resources>

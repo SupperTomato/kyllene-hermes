@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4 polish6: visual fixes' wording. -->
+<resources>
+    <string name="p6_pc4_lead">Hermes ezen a telefonon cselekedhet helyetted.</string>
+    <string name="p6_pc4_off">Teljes kikapcsoláshoz kapcsold ki mindkét utat az Út a képernyőhöz alatt, vagy a Képernyővezérlést a Telefoneszközök között.</string>
+    <string name="p6_pc4_risk_shell">Shell-jogok</string>
+    <string name="p6_pc4_risk_pictures">Képeket küld</string>
+    <string name="p6_pc4_now_service">Most egy munkamenet Luna vezérlőszolgáltatását használná.</string>
+    <string name="p6_pc4_now_shizuku">Most egy munkamenet a Shizukut használná.</string>
+    <string name="p6_pc4_now_none">Még egyik út sem kész, így Hermes nem indíthat munkamenetet.</string>
+    <string name="p6_pc4_kept_title">Mindig kizárva</string>
+    <string name="p6_pc4_kept_luna">Maga a Luna</string>
+    <string name="p6_pc4_kept_shade">Az értesítési sáv</string>
+    <string name="p6_pc4_kept_prompts">Engedélykérések</string>
+    <string name="p6_pc4_kept_money">Banki és fizetési appok</string>
+    <string name="p6_pc4_kept_passwords">Jelszókezelő és hitelesítő appok</string>
+    <string name="p6_pc4_kept_fields">Jelszómezők</string>
+    <string name="p6_pc4_kept_secure">Biztonságosnak jelölt ablakok</string>
+    <string name="p6_pc4_apps_none">Még nincs</string>
+    <string name="p6_pc4_rule_ask">Minden munkamenet előbb rákérdez, a telefonon.</string>
+    <string name="p6_pc4_rule_again">Küldés, fizetés, törlés, telepítés és a rendszerbeállítások minden alkalommal újra rákérdeznek.</string>
+    <string name="p6_pc4_rule_lock">A telefon lezárása véget vet a munkamenetnek.</string>
+</resources>

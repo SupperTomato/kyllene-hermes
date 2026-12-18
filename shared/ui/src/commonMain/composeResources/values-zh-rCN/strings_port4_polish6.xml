@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4 polish6: visual fixes' wording. -->
+<resources>
+    <string name="p6_pc4_lead">让 Hermes 替你操作这台手机。</string>
+    <string name="p6_pc4_off">要全部关闭：关掉“通往屏幕的方式”下的两种方式，或关掉“手机工具”下的“屏幕控制”。</string>
+    <string name="p6_pc4_risk_shell">Shell 权限</string>
+    <string name="p6_pc4_risk_pictures">会发送图片</string>
+    <string name="p6_pc4_now_service">现在开始的会话会使用 Luna 的控制服务。</string>
+    <string name="p6_pc4_now_shizuku">现在开始的会话会使用 Shizuku。</string>
+    <string name="p6_pc4_now_none">两种方式都还没就绪，所以 Hermes 还不能开始会话。</string>
+    <string name="p6_pc4_kept_title">始终排除</string>
+    <string name="p6_pc4_kept_luna">Luna 自身</string>
+    <string name="p6_pc4_kept_shade">通知栏</string>
+    <string name="p6_pc4_kept_prompts">权限请求</string>
+    <string name="p6_pc4_kept_money">银行和支付应用</string>
+    <string name="p6_pc4_kept_passwords">密码和身份验证应用</string>
+    <string name="p6_pc4_kept_fields">密码输入框</string>
+    <string name="p6_pc4_kept_secure">标记为安全的窗口</string>
+    <string name="p6_pc4_apps_none">暂无</string>
+    <string name="p6_pc4_rule_ask">每次会话都会先在手机上询问。</string>
+    <string name="p6_pc4_rule_again">发送、付款、删除、安装和更改系统设置每次都会再问一次。</string>
+    <string name="p6_pc4_rule_lock">锁定手机会结束会话。</string>
+</resources>

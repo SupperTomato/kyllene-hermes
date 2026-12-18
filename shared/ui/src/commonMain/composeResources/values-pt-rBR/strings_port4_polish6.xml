@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4 polish6: visual fixes' wording. -->
+<resources>
+    <string name="p6_pc4_lead">Deixa o Hermes agir neste telefone por você.</string>
+    <string name="p6_pc4_off">Para desligar tudo, desative os dois caminhos em Caminhos até a tela, ou Controle de tela em Ferramentas do telefone.</string>
+    <string name="p6_pc4_risk_shell">Permissões de shell</string>
+    <string name="p6_pc4_risk_pictures">Envia imagens</string>
+    <string name="p6_pc4_now_service">Uma sessão agora usaria o serviço de controle da Luna.</string>
+    <string name="p6_pc4_now_shizuku">Uma sessão agora usaria o Shizuku.</string>
+    <string name="p6_pc4_now_none">Nenhum caminho está pronto ainda, então o Hermes não pode iniciar uma sessão.</string>
+    <string name="p6_pc4_kept_title">Sempre fora</string>
+    <string name="p6_pc4_kept_luna">A própria Luna</string>
+    <string name="p6_pc4_kept_shade">A aba de notificações</string>
+    <string name="p6_pc4_kept_prompts">Pedidos de permissão</string>
+    <string name="p6_pc4_kept_money">Apps de banco e pagamento</string>
+    <string name="p6_pc4_kept_passwords">Apps de senhas e autenticação</string>
+    <string name="p6_pc4_kept_fields">Campos de senha</string>
+    <string name="p6_pc4_kept_secure">Janelas marcadas como seguras</string>
+    <string name="p6_pc4_apps_none">Nenhum ainda</string>
+    <string name="p6_pc4_rule_ask">Cada sessão pergunta antes, no telefone.</string>
+    <string name="p6_pc4_rule_again">Enviar, pagar, apagar, instalar e as configurações do sistema perguntam de novo a cada vez.</string>
+    <string name="p6_pc4_rule_lock">Bloquear o telefone encerra a sessão.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4 polish6: visual fixes' wording. -->
+<resources>
+    <string name="p6_pc4_lead">Lässt Hermes auf diesem Handy für dich handeln.</string>
+    <string name="p6_pc4_off">Ganz ausschalten: beide Wege unter „Wege zum Bildschirm“ ausschalten oder Bildschirmsteuerung unter Telefon-Tools.</string>
+    <string name="p6_pc4_risk_shell">Shell-Rechte</string>
+    <string name="p6_pc4_risk_pictures">Sendet Bilder</string>
+    <string name="p6_pc4_now_service">Eine Sitzung würde jetzt Lunas Steuerdienst nutzen.</string>
+    <string name="p6_pc4_now_shizuku">Eine Sitzung würde jetzt Shizuku nutzen.</string>
+    <string name="p6_pc4_now_none">Noch ist kein Weg bereit, also kann Hermes keine Sitzung starten.</string>
+    <string name="p6_pc4_kept_title">Immer ausgeschlossen</string>
+    <string name="p6_pc4_kept_luna">Luna selbst</string>
+    <string name="p6_pc4_kept_shade">Die Benachrichtigungsleiste</string>
+    <string name="p6_pc4_kept_prompts">Berechtigungsabfragen</string>
+    <string name="p6_pc4_kept_money">Banking- und Bezahl-Apps</string>
+    <string name="p6_pc4_kept_passwords">Passwort- und Authenticator-Apps</string>
+    <string name="p6_pc4_kept_fields">Passwortfelder</string>
+    <string name="p6_pc4_kept_secure">Als sicher markierte Fenster</string>
+    <string name="p6_pc4_apps_none">Noch keine</string>
+    <string name="p6_pc4_rule_ask">Jede Sitzung fragt zuerst, auf dem Handy.</string>
+    <string name="p6_pc4_rule_again">Senden, Bezahlen, Löschen, Installieren und Systemeinstellungen fragen jedes Mal erneut.</string>
+    <string name="p6_pc4_rule_lock">Das Sperren des Handys beendet die Sitzung.</string>
+</resources>

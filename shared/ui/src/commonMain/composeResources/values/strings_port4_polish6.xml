@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4 polish6: visual fixes' wording. -->
+<resources>
+    <string name="p6_pc4_lead">Lets Hermes act on this phone for you.</string>
+    <string name="p6_pc4_off">To turn it all off, switch off both ways under Ways to the screen, or Screen control under Phone tools.</string>
+    <string name="p6_pc4_risk_shell">Shell’s rights</string>
+    <string name="p6_pc4_risk_pictures">Sends pictures</string>
+    <string name="p6_pc4_now_service">A session now would use Luna’s control service.</string>
+    <string name="p6_pc4_now_shizuku">A session now would use Shizuku.</string>
+    <string name="p6_pc4_now_none">Neither way is ready yet, so Hermes can’t start a session.</string>
+    <string name="p6_pc4_kept_title">Always kept out</string>
+    <string name="p6_pc4_kept_luna">Luna itself</string>
+    <string name="p6_pc4_kept_shade">The notification shade</string>
+    <string name="p6_pc4_kept_prompts">Permission prompts</string>
+    <string name="p6_pc4_kept_money">Banking and payment apps</string>
+    <string name="p6_pc4_kept_passwords">Password and authenticator apps</string>
+    <string name="p6_pc4_kept_fields">Password fields</string>
+    <string name="p6_pc4_kept_secure">Windows marked secure</string>
+    <string name="p6_pc4_apps_none">None yet</string>
+    <string name="p6_pc4_rule_ask">Every session asks first, on the phone.</string>
+    <string name="p6_pc4_rule_again">Sending, paying, deleting, installing and system settings ask again each time.</string>
+    <string name="p6_pc4_rule_lock">Locking the phone ends the session.</string>
+</resources>

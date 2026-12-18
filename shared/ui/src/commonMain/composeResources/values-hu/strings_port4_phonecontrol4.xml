@@ -7,7 +7,7 @@
     <string name="pc4ui_way_service">Luna vezérlőszolgáltatása</string>
     <string name="pc4ui_way_shizuku">Shizuku</string>
     <string name="pc4ui_way_both">Luna vezérlőszolgáltatása és a Shizuku</string>
-    <string name="pc4ui_note">Hermes olvashatja a képernyőt, és koppinthat, gépelhet, húzhat és görgethet helyetted, de csak olyan munkamenetben, amelyet minden alkalommal engedélyezel a telefonon. Amíg tart, egy értesítés Leállítás gombot mutat; a telefon lezárása vagy az időkorlát is véget vet neki. Amit Hermes a képernyőről olvas, a Hermes-átjáródhoz és annak modelljéhez kerül.</string>
+    <string name="pc4ui_note">Olvashatja a képernyőt, koppinthat, gépelhet, húzhat és görgethet, de csak egy munkamenetben, amelyet minden alkalommal a telefonon engedélyezel, és amíg fut, egy értesítésben ott a Leállítás. Amit a képernyőről olvas, a Hermes-átjáródhoz és annak modelljéhez kerül.</string>
     <string name="pc4ui_running">Hermes irányít</string>
     <string name="pc4ui_running_detail">Még %1$d perc · eddig %2$d lépés</string>
     <string name="pc4ui_stop">Leállítás</string>
@@ -18,7 +18,7 @@
     <string name="pc4ui_service_open">Kisegítő lehetőségek megnyitása</string>
     <string name="pc4ui_service_ready">Fut: Hermes kérhet munkamenetet.</string>
     <string name="pc4ui_shizuku">Shizukun keresztül</string>
-    <string name="pc4ui_shizuku_detail">Akkor használja, ha Luna vezérlőszolgáltatása nincs bekapcsolva. A shell jogaival fut.</string>
+    <string name="pc4ui_shizuku_detail">Akkor használja, ha Luna vezérlőszolgáltatása nincs bekapcsolva.</string>
     <string name="pc4ui_shizuku_note">A Shizuku a shell jogaival rendelkezik, mint egy USB-hibakereséssel csatlakoztatott számítógép. Luna csak koppintást, gépelést, gombokat, a képernyő felépítését és képernyőképet kér tőle, semmi mást.</string>
     <string name="pc4ui_shizuku_missing">A Shizuku nincs telepítve.</string>
     <string name="pc4ui_shizuku_get">Shizuku beszerzése</string>
@@ -35,13 +35,10 @@
     <string name="pc4ui_minutes_value">%1$d perc</string>
     <string name="pc4ui_screenshots">Képernyőképek</string>
     <string name="pc4ui_screenshots_detail">Mindegyik kis képként kerül az átjáródhoz; a védett ablakok feketék.</string>
-    <string name="pc4ui_asks_note">Minden munkamenet előbb rákérdez a telefonon. A küldés, fizetés, törlés, telepítés és a rendszerbeállítások módosítása minden alkalommal újra rákérdez. A telefon lezárása véget vet a munkamenetnek.</string>
     <string name="pc4ui_section_apps">Appok, amelyekhez Hermes sosem nyúl</string>
-    <string name="pc4ui_apps_note">Mindig kimarad: maga Luna, az értesítési sáv, az engedélykérések, a banki, fizetési, jelszókezelő és hitelesítő appok, a jelszómezők és a védettként jelölt ablakok.</string>
     <string name="pc4ui_apps_pick">További kizárt appok</string>
-    <string name="pc4ui_apps_count">%1$d kiválasztva</string>
     <string name="pc4ui_tool_off">Kapcsold be a Képernyővezérlést a Telefoneszközök között is: addig Hermes nem kérhet munkamenetet.</string>
-    <string name="pc4ui_footer">Itt vagy a Telefoneszközök között mindent kikapcsolhatsz. Munkameneten kívül semmit sem olvas vagy tárol a képernyőről.</string>
+    <string name="pc4ui_footer">Munkameneten kívül semmit sem olvas vagy őriz meg a képernyőről.</string>
     <string name="pc4ui_tool_title">Képernyővezérlés</string>
     <string name="pc4ui_tool_detail">Olvassa a képernyőt, koppint, gépel, húz és görget, minden alkalommal engedélyezett munkamenetben; a küldés, fizetés, törlés és telepítés újra rákérdez.</string>
     <string name="pc4ui_tool_choose">Válaszd ki, hogyan éri el a képernyőt</string>
