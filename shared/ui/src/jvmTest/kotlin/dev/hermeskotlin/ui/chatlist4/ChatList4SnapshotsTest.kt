@@ -33,8 +33,7 @@ import dev.hermeskotlin.ui.sessions.ChatFiltersSheet
 import dev.hermeskotlin.ui.sessions.ChatListSortChip
 import dev.hermeskotlin.ui.sessions.ChatSort
 import dev.hermeskotlin.ui.sessions.RowStatus
-import dev.hermeskotlin.ui.sessions.chatOrigin
-import dev.hermeskotlin.ui.sessions.withOrigin
+import dev.hermeskotlin.ui.sessions.chatOriginBadge
 import dev.hermeskotlin.ui.shell.LunaShellTestTheme
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
@@ -93,9 +92,9 @@ class ChatList4SnapshotsTest {
     @Test
     fun chatListWithAnotherGateway() {
         val rows = listOf(
-            Triple(SessionSummary("c", title = "Grocery list", preview = "Added oat milk", lastActive = ago(90)), chatOrigin("Home", "default"), null),
-            Triple(SessionSummary("b", title = "Nightly backups", preview = "All 3 disks are fine", lastActive = ago(30)), chatOrigin("Box", "ops"), null),
-            Triple(SessionSummary("a", title = "Trip to Kyoto", preview = "Plan two easy days", lastActive = ago(2)), chatOrigin("Home", "default"), RowStatus(unread = true)),
+            Triple(SessionSummary("c", title = "Grocery list", preview = "Added oat milk", lastActive = ago(90)), null, null),
+            Triple(SessionSummary("b", title = "Nightly backups", preview = "All 3 disks are fine", lastActive = ago(30)), chatOriginBadge("Box", "ops"), null),
+            Triple(SessionSummary("a", title = "Trip to Kyoto", preview = "Plan two easy days", lastActive = ago(2)), null, RowStatus(unread = true)),
         )
         for ((mode, scheme) in modes) {
             snapshot("chatlist4-list-$mode", scheme, heightDp = 360) {
@@ -103,7 +102,7 @@ class ChatList4SnapshotsTest {
                     ChatListSortChip(ChatSort.Title, changed = true, onClick = {})
                     Column(Modifier.padding(horizontal = 12.dp)) {
                         rows.forEachIndexed { i, (s, origin, status) ->
-                            LunaChatRow(s, status, draft = false, selected = false, first = i == 0, last = i == rows.lastIndex, onClick = {}, onActions = {}, projectLabel = withOrigin(origin, null))
+                            LunaChatRow(s, status, draft = false, selected = false, first = i == 0, last = i == rows.lastIndex, onClick = {}, onActions = {}, origin = origin)
                         }
                     }
                 }

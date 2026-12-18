@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_chatnav4_origin_badge">位于 %1$s</string>
+    <string name="port4_chatnav4_room_detail">每个机器人在自己的网关上回复。</string>
+    <string name="port4_chatnav4_room_pick">选择两个或更多</string>
+    <string name="port4_chatnav4_room_make_count">创建房间 · %1$d</string>
+    <string name="port4_chatnav4_room_picked">已选</string>
+    <string name="port4_chatnav4_sort_title_az">标题 A–Z</string>
+    <string name="port4_chatnav4_filter_options">选项</string>
+    <string name="port4_chatnav4_filter_done">完成</string>
+</resources>

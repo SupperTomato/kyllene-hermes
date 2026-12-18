@@ -737,13 +737,8 @@ fun SessionsSidebar(
     // Another gateway's chat: the row sheet's actions (pin, archive, rename, delete) would go to the gateway in
     // use, so none is offered here; a tap opens the chat on its own gateway.
     val rowActions: (SessionSummary) -> Unit = { if (it.id !in others) actionTarget = it }
-    // With another gateway signed in, every row names where its chat is: "gateway · profile", as Desktop's do.
-    val ownOrigin = chatOrigin(gateway.savedLabel(), roster?.profiles?.firstOrNull { it.name == profile }?.label ?: profile ?: roster?.launch)
-    val originOf: (SessionSummary) -> String? = origin@{ s ->
-        if (otherGateways.isEmpty()) return@origin null
-        val away = others[s.id]
-        if (away != null) chatOrigin(away.gateway.label, away.profile) else ownOrigin
-    }
+    // Another gateway's row names where its chat is in a badge ("Box · ops"); this gateway's rows stay unlabelled.
+    val originOf: (SessionSummary) -> String? = { s -> others[s.id]?.let { away -> chatOriginBadge(away.gateway.label, away.profile) } }
     // A click with keys held, on the desktop: pin, archive, or the chat in a window of its own.
     val windowInfo = LocalWindowInfo.current
     val shortcutBus = LocalShortcuts.current
@@ -3263,7 +3258,8 @@ private fun SessionList(
                     menu = if (selectionMode) null else menu?.let { items -> { items(session) } },
                     selectionMode = selectionMode,
                     checked = session.id in selectedIds,
-                    projectLabel = withOrigin(originOf(session), if (sectioned && session.pinned) projectIndex.labelFor(session, shownProject) else null),
+                    projectLabel = if (sectioned && session.pinned) projectIndex.labelFor(session, shownProject) else null,
+                    origin = originOf(session),
                     snippet = showSnippets,
                     compact = compact,
                     indent = if (branch) BRANCH_INDENT else 0.dp,
@@ -3404,7 +3400,8 @@ private fun SessionList(
                     status = statuses[session.id],
                     draft = session.id in drafts,
                     // Pinned chats sit apart from their project's others, so their row names it.
-                    projectLabel = withOrigin(originOf(session), if (sectioned && session.pinned) projectIndex.labelFor(session, shownProject) else null),
+                    projectLabel = if (sectioned && session.pinned) projectIndex.labelFor(session, shownProject) else null,
+                    origin = originOf(session),
                     selectionMode = selectionMode,
                     checked = session.id in selectedIds,
                     onDiscClick = if (!isDesktop && !selectionMode && onStartSelect != null) ({ onStartSelect(session) }) else null,
@@ -3949,13 +3946,16 @@ internal fun SessionRow(
     menu: (() -> List<RowMenuItem>)? = null,
     /** Goes on the row's clickable node, as [SwipeRow]'s screen-reader actions must. */
     modifier: Modifier = Modifier,
+    /** Another gateway's chat: its gateway (and profile) in a badge after the title; null for this gateway's. */
+    origin: String? = null,
 ) {
-    if (menu == null) return SessionRowContent(session, selected, showSnippet, status, draft, projectLabel, thread, selectionMode, checked, onDiscClick, onClick, onActions, modifier)
+    if (menu == null) return SessionRowContent(session, selected, showSnippet, status, draft, projectLabel, thread, selectionMode, checked, onDiscClick, onClick, onActions, modifier, origin = origin)
     var menuOpen by remember { mutableStateOf(false) }
     SessionRowContent(
         session, selected, showSnippet, status, draft, projectLabel, thread, selectionMode, checked, onDiscClick, onClick, onActions,
         modifier.onSecondaryPress { menuOpen = true }.menuKeys(menu),
         menuOpen = menuOpen,
+        origin = origin,
     )
     RowContextMenu(menuOpen, onDismiss = { menuOpen = false }, items = menu)
 }
@@ -4032,6 +4032,7 @@ private fun SessionRowContent(
     modifier: Modifier,
     /** Its right-click menu is open: it stays lit as under the pointer, so it's clear which chat the menu is for. */
     menuOpen: Boolean = false,
+    origin: String? = null,
 ) {
     // A desktop row is cut to a mouse's scale, as desktop sidebars list their items; a phone's to a thumb's.
     val shape = RoundedCornerShape(Theme[radii][if (isDesktop) radiusSmall else radiusMedium])
@@ -4130,6 +4131,7 @@ private fun SessionRowContent(
                 if (marked && (!pinOnly || selectionMode)) {
                     UnstyledIcon(mark, contentDescription = markLabel, tint = Theme[colors][textMuted], modifier = Modifier.size(12.dp))
                 }
+                if (origin != null) ChatOriginBadge(origin)
                 ChatDoneCheck(done)
                 dev.hermeskotlin.ui.chats3.Chats3TagChips(session.title)
             }

@@ -236,6 +236,8 @@ internal fun LunaChatRow(
     /** A branched chat sits indented under the chat it was branched from. */
     indent: Dp = 0.dp,
     onAvatarClick: (() -> Unit)? = null,
+    /** Another gateway's chat: its gateway (and profile) in a badge before the line; null for this gateway's. */
+    origin: String? = null,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val shape = lunaSegmentShape(first, last)
@@ -301,8 +303,10 @@ internal fun LunaChatRow(
                 Text(shortAge(session.activityAt), style = Theme[typography][caption], color = Theme[colors][textTertiary], singleLine = true)
             }
             val sub = listOfNotNull(projectLabel, line).joinToString(" · ").ifEmpty { null }
-            if (sub != null || unread) {
+            if (sub != null || unread || origin != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // The badge keeps its room; a long preview is cut short after it.
+                    if (origin != null) dev.hermeskotlin.ui.sessions.ChatOriginBadge(origin)
                     Text(
                         sub.orEmpty(),
                         style = Theme[typography][bodySmall],

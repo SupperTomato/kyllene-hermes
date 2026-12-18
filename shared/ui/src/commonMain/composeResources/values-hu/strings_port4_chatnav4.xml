@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_chatnav4_origin_badge">Itt: %1$s</string>
+    <string name="port4_chatnav4_room_detail">Minden bot a saját gatewayén válaszol.</string>
+    <string name="port4_chatnav4_room_pick">Válassz kettőt vagy többet</string>
+    <string name="port4_chatnav4_room_make_count">Szoba létrehozása · %1$d</string>
+    <string name="port4_chatnav4_room_picked">Kiválasztva</string>
+    <string name="port4_chatnav4_sort_title_az">Cím A–Z</string>
+    <string name="port4_chatnav4_filter_options">Beállítások</string>
+    <string name="port4_chatnav4_filter_done">Kész</string>
+</resources>
