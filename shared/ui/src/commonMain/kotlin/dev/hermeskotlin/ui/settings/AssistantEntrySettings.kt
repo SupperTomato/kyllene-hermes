@@ -105,6 +105,8 @@ internal fun AssistantEntrySettingsRows(
     gatewayUrl: String,
     onUpdate: ((AppSettings) -> AppSettings) -> Unit,
     chat: @Composable () -> Unit = {},
+    /** False where the wake phrase has a page of its own (Settings › Voice › Wake phrase draws [WakePhraseRows]). */
+    wakeRows: Boolean = true,
 ) {
     if (isDesktop) return
     Field(
@@ -125,7 +127,7 @@ internal fun AssistantEntrySettingsRows(
     }
     Divider()
     chat()
-    WakePhraseRows(settings, onUpdate)
+    if (wakeRows) WakePhraseRows(settings, onUpdate)
     SwitchRow(
         title = stringResource(Res.string.port_ae_later_replies),
         detail = stringResource(Res.string.port_ae_later_replies_detail),
@@ -137,7 +139,8 @@ internal fun AssistantEntrySettingsRows(
 
 /** The wake phrase: on or off, its phrases, and listening in the background too. */
 @Composable
-private fun WakePhraseRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+internal fun WakePhraseRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    if (isDesktop) return
     SwitchRow(
         title = stringResource(Res.string.port_ae_wake),
         detail = stringResource(Res.string.port_ae_wake_detail),
