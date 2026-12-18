@@ -56,4 +56,8 @@
     <string name="port4_chatnav4_folders_row_both">Títulos que empiezan por «%1$s», también en la lista</string>
     <string name="port4_chatnav4_emoji_setting">Un emoji para cada chat</string>
     <string name="port4_chatnav4_emoji_setting_detail">Tras el primer intercambio real de un chat, se pide una vez al modelo de tu gateway, en una llamada breve, un emoji que represente el tema; la lista de chats lo muestra en lugar del chat. Se omiten saludos y comandos con barra. Cada chat se consulta una sola vez; el emoji se guarda en este dispositivo. Desactivado: no se hace ninguna llamada.</string>
+    <string name="port4_chatnav4_side_start">Chat aparte sobre esto</string>
+    <string name="port4_chatnav4_side_back">Volver a %1$s</string>
+    <string name="port4_chatnav4_side_parent">el chat de origen</string>
+    <string name="port4_chatnav4_side_untitled">Chat aparte</string>
 </resources>

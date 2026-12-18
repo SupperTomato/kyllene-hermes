@@ -56,4 +56,8 @@
     <string name="port4_chatnav4_folders_row_both">标题以“%1$s”开头，同时保留在列表中</string>
     <string name="port4_chatnav4_emoji_setting">为每个聊天配一个表情</string>
     <string name="port4_chatnav4_emoji_setting_detail">在聊天第一次真正的问答之后，会用一次简短调用请你的网关模型挑选一个代表话题的表情，聊天列表会把它显示在该聊天的位置。问候语和斜杠命令会被跳过。每个聊天只会询问一次；表情保存在此设备上。关闭时不会发出任何调用。</string>
+    <string name="port4_chatnav4_side_start">就此开个旁聊</string>
+    <string name="port4_chatnav4_side_back">返回 %1$s</string>
+    <string name="port4_chatnav4_side_parent">原聊天</string>
+    <string name="port4_chatnav4_side_untitled">旁聊</string>
 </resources>

@@ -56,4 +56,8 @@
     <string name="port4_chatnav4_folders_row_both">Titel, die mit „%1$s“ beginnen, auch in der Liste</string>
     <string name="port4_chatnav4_emoji_setting">Ein Emoji für jeden Chat</string>
     <string name="port4_chatnav4_emoji_setting_detail">Nach dem ersten echten Austausch eines Chats wird das Modell deines Gateways einmal, in einem kurzen Aufruf, nach einem Emoji für das Thema gefragt; die Chatliste zeigt es an der Stelle des Chats. Begrüßungen und Slash-Befehle werden übersprungen. Jeder Chat wird nur ein einziges Mal gefragt; das Emoji bleibt auf diesem Gerät. Aus: Es wird nichts aufgerufen.</string>
+    <string name="port4_chatnav4_side_start">Nebenchat dazu</string>
+    <string name="port4_chatnav4_side_back">Zurück zu %1$s</string>
+    <string name="port4_chatnav4_side_parent">dem Ursprungschat</string>
+    <string name="port4_chatnav4_side_untitled">Nebenchat</string>
 </resources>

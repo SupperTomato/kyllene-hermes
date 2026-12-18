@@ -1032,6 +1032,8 @@ private fun Home(
         // The chat screen's way around chats (chatnav4): the recents switcher, catch-up and side chats open chats here.
         val chatNav4 = dev.hermeskotlin.ui.chatnav4.rememberChatNav4Host(
             sessions, openSessionId, settings.chatNav4, profile = chatsProfile,
+            openChat = { id, title -> app.openSession(id, title) },
+            newChat = { text -> app.newChat(draft = dev.hermeskotlin.core.chat.ComposeDraft(text = text)) },
         ) { s -> app.openSession(s.id, s.displayTitle, sessions.readUpTo(s)) }
         CompositionLocalProvider(LocalBotFaces provides faces, dev.hermeskotlin.ui.chatnav4.LocalChatNav4Host provides chatNav4) {
             val page = mainPage.content

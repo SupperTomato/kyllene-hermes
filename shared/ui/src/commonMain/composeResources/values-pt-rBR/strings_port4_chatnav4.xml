@@ -56,4 +56,8 @@
     <string name="port4_chatnav4_folders_row_both">Títulos que começam com “%1$s”, também na lista</string>
     <string name="port4_chatnav4_emoji_setting">Um emoji para cada conversa</string>
     <string name="port4_chatnav4_emoji_setting_detail">Depois da primeira troca real de uma conversa, o modelo do seu gateway é consultado uma vez, numa chamada curta, por um emoji que represente o assunto; a lista de conversas o mostra no lugar da conversa. Saudações e comandos com barra são ignorados. Cada conversa é consultada uma única vez; o emoji fica neste aparelho. Desligado: nenhuma chamada é feita.</string>
+    <string name="port4_chatnav4_side_start">Conversa paralela sobre isto</string>
+    <string name="port4_chatnav4_side_back">Voltar para %1$s</string>
+    <string name="port4_chatnav4_side_parent">a conversa de origem</string>
+    <string name="port4_chatnav4_side_untitled">Conversa paralela</string>
 </resources>
