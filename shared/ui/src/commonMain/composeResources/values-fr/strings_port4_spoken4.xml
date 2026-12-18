@@ -8,4 +8,16 @@
     <string name="spoken4_queue_speed">Vitesse de lecture · %1$s×</string>
     <string name="spoken4_queue_remove">Retirer</string>
     <string name="spoken4_queue_add">Ajouter à la liste d’écoute</string>
+    <string name="spoken4_prefix_title">Préfixes vocaux</string>
+    <string name="spoken4_prefix_detail">Les règles s’appliquent aux appels et aux dictées envoyées telles quelles. La première règle correspondante retire les premiers mots.</string>
+    <string name="spoken4_prefix_add">Ajouter une règle</string>
+    <string name="spoken4_prefix_trigger">Mots de début</string>
+    <string name="spoken4_prefix_text">Texte à ajouter avant la demande</string>
+    <string name="spoken4_prefix_bot">Profil du bot (facultatif)</string>
+    <string name="spoken4_prefix_model">ID du modèle (facultatif)</string>
+    <string name="spoken4_prefix_provider">Fournisseur du modèle (facultatif)</string>
+    <string name="spoken4_prefix_save">Enregistrer la règle</string>
+    <string name="spoken4_prefix_edit">Modifier</string>
+    <string name="spoken4_prefix_failed">Impossible d’ouvrir la destination de la demande vocale.</string>
+    <string name="spoken4_ahead_cancel">Annuler</string>
 </resources>

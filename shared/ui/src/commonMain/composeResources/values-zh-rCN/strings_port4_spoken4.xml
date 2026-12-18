@@ -8,4 +8,16 @@
     <string name="spoken4_queue_speed">朗读语速 · %1$s×</string>
     <string name="spoken4_queue_remove">移除</string>
     <string name="spoken4_queue_add">加入收听列表</string>
+    <string name="spoken4_prefix_title">语音前缀</string>
+    <string name="spoken4_prefix_detail">规则适用于语音聊天和原样发送的听写。第一条匹配规则会移除开头词语。</string>
+    <string name="spoken4_prefix_add">添加规则</string>
+    <string name="spoken4_prefix_trigger">开头词语</string>
+    <string name="spoken4_prefix_text">在请求前添加的文字</string>
+    <string name="spoken4_prefix_bot">机器人配置名称（可选）</string>
+    <string name="spoken4_prefix_model">模型 ID（可选）</string>
+    <string name="spoken4_prefix_provider">模型提供方（可选）</string>
+    <string name="spoken4_prefix_save">保存规则</string>
+    <string name="spoken4_prefix_edit">编辑</string>
+    <string name="spoken4_prefix_failed">无法打开语音请求的目标。</string>
+    <string name="spoken4_ahead_cancel">取消</string>
 </resources>

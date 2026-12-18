@@ -8,4 +8,16 @@
     <string name="spoken4_queue_speed">Felolvasás sebessége · %1$s×</string>
     <string name="spoken4_queue_remove">Eltávolítás</string>
     <string name="spoken4_queue_add">Hozzáadás a hallgatási listához</string>
+    <string name="spoken4_prefix_title">Beszélt előtagok</string>
+    <string name="spoken4_prefix_detail">A szabályok hangbeszélgetésre és változtatás nélkül küldött diktálásra érvényesek. Az első egyezés eltávolítja a kezdőszavakat.</string>
+    <string name="spoken4_prefix_add">Szabály hozzáadása</string>
+    <string name="spoken4_prefix_trigger">Kezdőszavak</string>
+    <string name="spoken4_prefix_text">A kérés elé kerülő szöveg</string>
+    <string name="spoken4_prefix_bot">Botprofil (opcionális)</string>
+    <string name="spoken4_prefix_model">Modellazonosító (opcionális)</string>
+    <string name="spoken4_prefix_provider">Modellszolgáltató (opcionális)</string>
+    <string name="spoken4_prefix_save">Szabály mentése</string>
+    <string name="spoken4_prefix_edit">Szerkesztés</string>
+    <string name="spoken4_prefix_failed">A hangkérés célja nem nyitható meg.</string>
+    <string name="spoken4_ahead_cancel">Mégse</string>
 </resources>

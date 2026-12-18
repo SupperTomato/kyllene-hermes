@@ -108,6 +108,7 @@ internal class LiveConversation(
     private val tasks: LiveTaskDesk? = null,
     /** Plays a short sound on the device: the link dropping and back, a task starting and its result. */
     private val sounds: (LiveCallSound) -> Unit = {},
+    private val spoken4: () -> dev.hermeskotlin.core.settings.Spoken4Settings = { dev.hermeskotlin.core.settings.Spoken4Settings() },
 ) {
     /** This call's silence, read when the call starts: a change in settings applies from the next one. */
     private val silence = liveSilenceSeconds(silenceSeconds)?.let { LiveSilence(it, now) }
@@ -717,6 +718,22 @@ internal class LiveConversation(
     }
 
     private fun CoroutineScope.delegate(id: String, prompt: String, context: String) {
+        val route = dev.hermeskotlin.core.voice.spoken4Route(prompt, spoken4().prefixRules)
+        val words = route?.text ?: prompt
+        if (words.isBlank()) return
+        dispatchSpoken4(id, words, context, route)
+    }
+
+    private fun CoroutineScope.dispatchSpoken4(id: String, words: String, context: String, route: dev.hermeskotlin.core.voice.Spoken4Routed?) {
+        if (route?.model == null && route?.bot == null) return dispatch(id, words, context)
+        launch {
+            spoken4WithRoute(session, route, failure = { speak(id, spoken4RouteError()); Unit }) { routed ->
+                if (routed === session && tasks == null) dispatch(id, words, context) else answer(id, words, context, routed)
+            }
+        }
+    }
+
+    private fun CoroutineScope.dispatch(id: String, prompt: String, context: String) {
         // Parallel tasks: each request is its own task, or asks about them (LiveTaskDesk).
         tasks?.let { desk ->
             desk.handle(this, id, prompt, context, taskVoice)
@@ -752,7 +769,7 @@ internal class LiveConversation(
     private suspend fun CoroutineScope.followUp(id: String, prompt: String, context: String) {
         withTimeoutOrNull(STEER_WAIT_MS) { session.state.first { it.running || delegation?.isActive != true } }
         if (!session.state.value.running) {
-            delegate(id, prompt, context)
+            dispatch(id, prompt, context)
             return
         }
         val said = when (session.steer(prompt, fallbackToPrompt = false)) {
@@ -767,7 +784,7 @@ internal class LiveConversation(
     }
 
     /** Sends the request to Hermes and feeds the reply to the voice as it streams. */
-    private suspend fun answer(id: String, prompt: String, context: String) {
+    private suspend fun answer(id: String, prompt: String, context: String, session: ChatSession = this.session) {
         val shown = photos.take()
         val sent = session.stopAndSubmit(prompt, shown, voiceLive = VoiceLiveTurn(context)).outcome
         if (sent != SendOutcome.Sent) photos.restore(shown)
@@ -791,14 +808,14 @@ internal class LiveConversation(
             }
         }
         withTimeoutOrNull(TURN_START_MS) { session.state.first { it.running } }
-        relayTurn(id, askedKey)
+        relayTurn(id, askedKey, session = session)
     }
 
     /**
      * Feeds the voice the replies to the prompt [askedKey] as they stream, until its turn ends. [alreadySaid] is
      * what of each reply was there before, not to be said again.
      */
-    private suspend fun relayTurn(id: String?, askedKey: String?, alreadySaid: List<String> = emptyList()) {
+    private suspend fun relayTurn(id: String?, askedKey: String?, alreadySaid: List<String> = emptyList(), session: ChatSession = this.session) {
         fun asked(chat: ChatState) = chat.messages.indexOfFirst { it.key == askedKey }.takeIf { it >= 0 }
             ?: chat.messages.indexOfLast { it is ChatMessage.User }
         // The markdown spoken so far of each reply of the turn, in order. A reply reloaded from history that

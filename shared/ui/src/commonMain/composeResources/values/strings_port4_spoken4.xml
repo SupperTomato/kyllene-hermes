@@ -8,4 +8,16 @@
     <string name="spoken4_queue_speed">Reading speed · %1$s×</string>
     <string name="spoken4_queue_remove">Remove</string>
     <string name="spoken4_queue_add">Add to Listening</string>
+    <string name="spoken4_prefix_title">Spoken prefixes</string>
+    <string name="spoken4_prefix_detail">Rules apply in voice chats and dictation sent as spoken. The first matching rule removes its opening words.</string>
+    <string name="spoken4_prefix_add">Add rule</string>
+    <string name="spoken4_prefix_trigger">Opening words</string>
+    <string name="spoken4_prefix_text">Text to put before the request</string>
+    <string name="spoken4_prefix_bot">Bot profile (optional)</string>
+    <string name="spoken4_prefix_model">Model ID (optional)</string>
+    <string name="spoken4_prefix_provider">Model provider (optional)</string>
+    <string name="spoken4_prefix_save">Save rule</string>
+    <string name="spoken4_prefix_edit">Edit</string>
+    <string name="spoken4_prefix_failed">The spoken request’s route could not be opened.</string>
+    <string name="spoken4_ahead_cancel">Cancel</string>
 </resources>

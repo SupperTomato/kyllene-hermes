@@ -8,4 +8,16 @@
     <string name="spoken4_queue_speed">Lesetempo · %1$s×</string>
     <string name="spoken4_queue_remove">Entfernen</string>
     <string name="spoken4_queue_add">Zur Hörliste hinzufügen</string>
+    <string name="spoken4_prefix_title">Gesprochene Präfixe</string>
+    <string name="spoken4_prefix_detail">Regeln gelten in Sprachchats und unverändert gesendeten Diktaten. Die erste passende Regel entfernt die Anfangswörter.</string>
+    <string name="spoken4_prefix_add">Regel hinzufügen</string>
+    <string name="spoken4_prefix_trigger">Anfangswörter</string>
+    <string name="spoken4_prefix_text">Text vor der Anfrage</string>
+    <string name="spoken4_prefix_bot">Bot-Profil (optional)</string>
+    <string name="spoken4_prefix_model">Modell-ID (optional)</string>
+    <string name="spoken4_prefix_provider">Modellanbieter (optional)</string>
+    <string name="spoken4_prefix_save">Regel speichern</string>
+    <string name="spoken4_prefix_edit">Bearbeiten</string>
+    <string name="spoken4_prefix_failed">Das Ziel der gesprochenen Anfrage konnte nicht geöffnet werden.</string>
+    <string name="spoken4_ahead_cancel">Abbrechen</string>
 </resources>

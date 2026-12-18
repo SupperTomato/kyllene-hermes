@@ -8,4 +8,16 @@
     <string name="spoken4_queue_speed">Velocidade de leitura · %1$s×</string>
     <string name="spoken4_queue_remove">Remover</string>
     <string name="spoken4_queue_add">Adicionar à lista de escuta</string>
+    <string name="spoken4_prefix_title">Prefixos falados</string>
+    <string name="spoken4_prefix_detail">As regras valem para conversas por voz e ditados enviados como foram falados. A primeira regra correspondente remove as palavras iniciais.</string>
+    <string name="spoken4_prefix_add">Adicionar regra</string>
+    <string name="spoken4_prefix_trigger">Palavras iniciais</string>
+    <string name="spoken4_prefix_text">Texto antes da solicitação</string>
+    <string name="spoken4_prefix_bot">Perfil do bot (opcional)</string>
+    <string name="spoken4_prefix_model">ID do modelo (opcional)</string>
+    <string name="spoken4_prefix_provider">Provedor do modelo (opcional)</string>
+    <string name="spoken4_prefix_save">Salvar regra</string>
+    <string name="spoken4_prefix_edit">Editar</string>
+    <string name="spoken4_prefix_failed">Não foi possível abrir o destino da solicitação de voz.</string>
+    <string name="spoken4_ahead_cancel">Cancelar</string>
 </resources>

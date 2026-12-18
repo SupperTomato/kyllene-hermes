@@ -693,6 +693,7 @@ class VoiceController(
             calls3 = extras.calls3.forCall(),
             tasks = liveTaskDeskFor(extras.calls3, gateway, profile, liveClock),
             sounds = ::liveSound,
+            spoken4 = { options.spoken4 },
         )
         liveAppMuted = false
         liveSystemMuted = false
@@ -1055,7 +1056,7 @@ class VoiceController(
             return finishTurn(session, from, gateway, profile, activity, streamed = false)
         }
         // What was said over the last reply was heard and written down already.
-        val transcript = cutIn ?: when (val heard = hear(gateway, profile, activity)) {
+        val heardWords = cutIn ?: when (val heard = hear(gateway, profile, activity)) {
             Heard.Broken -> return Turn.End
             Heard.Silence -> return Turn.Quiet
             Heard.Unclear -> return Turn.Failed
@@ -1068,6 +1069,9 @@ class VoiceController(
                 }
             }
         }
+        val route = dev.hermeskotlin.core.voice.spoken4Route(heardWords, options.spoken4.prefixRules)
+        val transcript = route?.text ?: heardWords
+        if (transcript.isBlank()) return Turn.Done
         // "Set a timer for 5 minutes": done on the phone at once and said, with no turn through Hermes.
         instantCommandReply(transcript)?.let { said ->
             _chat.update { it.copy(phase = VoicePhase.Thinking, caption = said, captionIsVoice = true) }
@@ -1075,6 +1079,24 @@ class VoiceController(
             return Turn.Done
         }
 
+        return spoken4WithRoute(session, route, failure = {
+            val why = spoken4RouteError()
+            _chat.update { it.copy(error = why) }
+            Turn.Failed
+        }) { routed ->
+            sendChainedTurn(routed, gateway, if (routed === session) profile else routed.profile, activity, cutIn, transcript, turnContext)
+        }
+    }
+
+    private suspend fun sendChainedTurn(
+        session: ChatSession,
+        gateway: GatewayUrl,
+        profile: String?,
+        activity: VoiceActivity,
+        cutIn: String?,
+        transcript: String,
+        turnContext: kotlin.coroutines.CoroutineContext,
+    ): Turn {
         _chat.update { it.copy(phase = VoicePhase.Thinking, caption = transcript.trim(), captionIsVoice = false) }
         val sentAt = session.state.value.messages.size
         voicedSoFar = ""
