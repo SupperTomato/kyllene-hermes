@@ -55,19 +55,18 @@
     <string name="port4_gitreview4_unstage_all_title">Alles zurücknehmen?</string>
     <string name="port4_gitreview4_unstage_all_body">Die vorgemerkten Änderungen verlassen den nächsten Commit. Keine Datei ändert sich.</string>
     <string name="port4_gitreview4_discard_title">Änderungen an %1$s verwerfen?</string>
-    <string name="port4_gitreview4_discard_body">Die Datei kehrt zum letzten Commit zurück. Verlorene geänderte Zeilen: %1$d. Das lässt sich nicht rückgängig machen.</string>
+    <string name="port4_gitreview4_discard_body">Die Datei kehrt zum letzten Commit zurück.</string>
     <string name="port4_gitreview4_delete_title">%1$s löschen?</string>
-    <string name="port4_gitreview4_delete_body">Es ist eine neue Datei, die Git nicht verfolgt: Verwerfen löscht sie. Verlorene Zeilen: %1$d. Das lässt sich nicht rückgängig machen.</string>
-    <string name="port4_gitreview4_delete_button">Löschen</string>
+    <string name="port4_gitreview4_delete_body">Endgültig gelöscht: Sie wurde nie committet, Git kann sie nicht zurückholen.</string>
+    <string name="port4_gitreview4_delete_button">Datei löschen</string>
     <string name="port4_gitreview4_discard_all_title">Alle Änderungen verwerfen?</string>
-    <string name="port4_gitreview4_discard_all_restore">Auf den letzten Commit zurückgesetzte verfolgte Dateien: %1$d. Verlorene geänderte Zeilen: %2$d.</string>
-    <string name="port4_gitreview4_discard_all_delete">Gelöschte nicht verfolgte Dateien: %1$d</string>
+    <string name="port4_gitreview4_discard_all_delete">Neue Dateien werden endgültig gelöscht: Sie wurden nie committet, Git kann sie nicht zurückholen.</string>
     <string name="port4_gitreview4_discard_all_keep">Vorgemerkte neue Dateien bleiben (%1$d): Nimm sie erst zurück, um sie zu löschen.</string>
-    <string name="port4_gitreview4_undo_never">Das lässt sich nicht rückgängig machen.</string>
-    <string name="port4_gitreview4_more">…und %1$d weitere</string>
+    <string name="port4_gitreview4_undo_never">Das lässt sich nicht rückgängig machen</string>
+    <string name="port4_gitreview4_more">+%1$d weitere</string>
     <string name="port4_gitreview4_commit_title">Committen</string>
-    <string name="port4_gitreview4_commit_staged">Committet nur die vorgemerkten Änderungen (Dateien: %1$d). Nicht vorgemerkte bleiben draußen.</string>
-    <string name="port4_gitreview4_commit_everything">Nichts ist vorgemerkt, daher werden alle geänderten Dateien vorgemerkt und committet, auch neue (Dateien: %1$d):</string>
+    <string name="port4_gitreview4_commit_staged">Committet nur die vorgemerkten Änderungen. Nicht vorgemerkte bleiben draußen.</string>
+    <string name="port4_gitreview4_commit_everything">Nichts ist vorgemerkt: Alle geänderten Dateien, auch neue, werden vorgemerkt und committet.</string>
     <string name="port4_gitreview4_commit_message">Commit-Nachricht</string>
     <string name="port4_gitreview4_commit_no_push">Es wird nichts gepusht: Pushen fragt eigens.</string>
     <string name="port4_gitreview4_push_title">%1$s nach %2$s pushen?</string>
@@ -94,9 +93,8 @@
     <string name="port4_gitreview4_add_button">Anlegen</string>
     <string name="port4_gitreview4_remove">Entfernen</string>
     <string name="port4_gitreview4_remove_title">Worktree %1$s entfernen?</string>
-    <string name="port4_gitreview4_remove_body">Löscht den Ordner %1$s. Sein Branch bleibt. Git lehnt ab, wenn er nicht committete Änderungen hat.</string>
+    <string name="port4_gitreview4_remove_body">Löscht diesen Ordner. Sein Branch bleibt. Hat der Ordner nicht committete Änderungen, lehnt Git ab und nichts wird entfernt.</string>
     <string name="port4_gitreview4_force_title">Trotzdem entfernen?</string>
-    <string name="port4_gitreview4_force_body">Git sagt: %1$s\nTrotzdem entfernen löscht den Ordner samt nicht committeter Änderungen. Das lässt sich nicht rückgängig machen.</string>
     <string name="port4_gitreview4_force_button">Trotzdem entfernen</string>
     <string name="port4_gitreview4_lowdisk_title">Der Speicherplatz ist knapp</string>
     <string name="port4_gitreview4_lowdisk_body">Die Festplatte des Gateway-Rechners liegt unter dem Minimum, das Hermes für Worktrees frei hält. Ein Worktree ist ein vollständiger Checkout des Repositorys.</string>
@@ -108,4 +106,23 @@
     <string name="port4_gitreview4_notice_wt_added">Worktree angelegt unter %1$s.</string>
     <string name="port4_gitreview4_notice_wt_removed">Worktree entfernt.</string>
     <string name="port4_gitreview4_commit_hint">Beschreibe deine Änderungen</string>
+    <string name="port4_gitreview4_fact_reverted">Zurückgesetzte Dateien</string>
+    <string name="port4_gitreview4_fact_lines">Verlorene Zeilen</string>
+    <string name="port4_gitreview4_fact_deleted">Gelöschte neue Dateien</string>
+    <string name="port4_gitreview4_discard_staged_one">Auch seine vorgemerkten Änderungen werden zurückgesetzt.</string>
+    <string name="port4_gitreview4_discard_back_one">Die gelöschte Datei kommt zurück.</string>
+    <string name="port4_gitreview4_discard_all_staged">Vorgemerkte Änderungen werden ebenfalls zurückgesetzt.</string>
+    <string name="port4_gitreview4_discard_all_back">Gelöschte Dateien kommen zurück.</string>
+    <string name="port4_gitreview4_discard_button">Änderungen verwerfen</string>
+    <string name="port4_gitreview4_remove_button">Worktree entfernen</string>
+    <string name="port4_gitreview4_force_git_says">Git hat das Entfernen abgelehnt:</string>
+    <string name="port4_gitreview4_force_lost">Trotzdem entfernen löscht seine nicht committeten Änderungen und neuen Dateien endgültig.</string>
+    <plurals name="port4_gitreview4_discard_count">
+        <item quantity="one">%1$d Datei verwerfen</item>
+        <item quantity="other">%1$d Dateien verwerfen</item>
+    </plurals>
+    <plurals name="port4_gitreview4_commit_count">
+        <item quantity="one">%1$d Datei committen</item>
+        <item quantity="other">%1$d Dateien committen</item>
+    </plurals>
 </resources>

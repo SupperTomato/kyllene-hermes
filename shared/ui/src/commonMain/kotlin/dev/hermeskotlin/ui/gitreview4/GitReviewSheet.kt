@@ -37,7 +37,10 @@ import com.composables.icons.lucide.FolderX
 import com.composables.icons.lucide.GitBranch
 import com.composables.icons.lucide.GitPullRequest
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.RefreshCw
+import com.composables.icons.lucide.Trash2
+import com.composables.icons.lucide.TriangleAlert
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
@@ -69,6 +72,7 @@ import dev.hermeskotlin.ui.chat.LunaSheetSkeleton
 import dev.hermeskotlin.ui.chat.LunaSheetTitle
 import dev.hermeskotlin.ui.chat.Well
 import dev.hermeskotlin.ui.resources.*
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** The sheet's three tabs. */
@@ -87,8 +91,8 @@ internal sealed interface GitAsk {
     data class RemoveWorktree(val path: String) : GitAsk
 }
 
-/** How many file names a dialog lists before "…and N more". */
-private const val LISTED_FILES = 5
+/** How many file names a dialog lists before "+N more". */
+private const val LISTED_FILES = 3
 
 /** The Git review sheet, driven by [model]. */
 @Composable
@@ -612,15 +616,15 @@ private fun GitReviewDialogs(
             title = if (ask.file != null) stringResource(Res.string.port4_gitreview4_stage_title, ask.file) else stringResource(Res.string.port4_gitreview4_stage_all_title),
             message = if (ask.file != null) stringResource(Res.string.port4_gitreview4_stage_body) else stringResource(Res.string.port4_gitreview4_stage_all_body, status?.changed ?: files.size),
             confirm = stringResource(Res.string.port4_gitreview4_stage),
-            cancel = cancel, onClose = onClose, onConfirm = { go(GitAction.Stage(ask.file)) },
+            cancel = cancel, compact = compact, onClose = onClose, onConfirm = { go(GitAction.Stage(ask.file)) },
         )
         is GitAsk.Unstage -> Confirm(
             title = if (ask.file != null) stringResource(Res.string.port4_gitreview4_unstage_title, ask.file) else stringResource(Res.string.port4_gitreview4_unstage_all_title),
             message = stringResource(if (ask.file != null) Res.string.port4_gitreview4_unstage_body else Res.string.port4_gitreview4_unstage_all_body),
             confirm = stringResource(Res.string.port4_gitreview4_unstage),
-            cancel = cancel, onClose = onClose, onConfirm = { go(GitAction.Unstage(ask.file)) },
+            cancel = cancel, compact = compact, onClose = onClose, onConfirm = { go(GitAction.Unstage(ask.file)) },
         )
-        is GitAsk.Discard -> DiscardDialog(files, ask.file, cancel, onClose) { go(GitAction.Discard(ask.file)) }
+        is GitAsk.Discard -> DiscardDialog(files, ask.file, compact, cancel, onClose) { go(GitAction.Discard(ask.file)) }
         GitAsk.Commit -> if (status != null) CommitDialog(status, compact, cancel, onClose) { message -> go(GitAction.Commit(message)) }
         is GitAsk.Push -> Confirm(
             title = stringResource(Res.string.port4_gitreview4_push_title, ask.target.branch, ask.target.remote),
@@ -630,27 +634,29 @@ private fun GitReviewDialogs(
                 stringResource(Res.string.port4_gitreview4_push_body_new, ask.target.remote, ask.target.url, "${ask.target.remote}/${ask.target.branch}")
             },
             confirm = stringResource(Res.string.port4_gitreview4_push),
-            cancel = cancel, onClose = onClose, onConfirm = { go(GitAction.Push(ask.target)) },
+            cancel = cancel, compact = compact, onClose = onClose, onConfirm = { go(GitAction.Push(ask.target)) },
         )
         is GitAsk.PullRequest -> Confirm(
             title = stringResource(Res.string.port4_gitreview4_pr_title),
             message = stringResource(Res.string.port4_gitreview4_pr_body, ask.target.branch, ask.target.remote, ask.target.url),
             confirm = stringResource(Res.string.port4_gitreview4_create_pr),
-            cancel = cancel, onClose = onClose, onConfirm = { go(GitAction.CreatePullRequest(ask.target)) },
+            cancel = cancel, compact = compact, onClose = onClose, onConfirm = { go(GitAction.CreatePullRequest(ask.target)) },
         )
         is GitAsk.Switch -> Confirm(
             title = stringResource(Res.string.port4_gitreview4_switch_title, ask.branch),
             message = stringResource(Res.string.port4_gitreview4_switch_body),
             confirm = stringResource(Res.string.port4_gitreview4_switch_button),
-            cancel = cancel, onClose = onClose, onConfirm = { go(GitAction.SwitchBranch(ask.branch)) },
+            cancel = cancel, compact = compact, onClose = onClose, onConfirm = { go(GitAction.SwitchBranch(ask.branch)) },
         )
-        GitAsk.AddWorktree -> AddWorktreeDialog(cancel, onClose) { name -> go(GitAction.AddWorktree(name)) }
+        GitAsk.AddWorktree -> AddWorktreeDialog(compact, cancel, onClose) { name -> go(GitAction.AddWorktree(name)) }
         is GitAsk.RemoveWorktree -> Confirm(
             title = stringResource(Res.string.port4_gitreview4_remove_title, ask.path.trimEnd('/').substringAfterLast('/')),
-            message = stringResource(Res.string.port4_gitreview4_remove_body, ask.path),
-            confirm = stringResource(Res.string.port4_gitreview4_remove),
-            cancel = cancel, onClose = onClose, danger = true, onConfirm = { go(GitAction.RemoveWorktree(ask.path, force = false)) },
-        )
+            message = stringResource(Res.string.port4_gitreview4_remove_body),
+            confirm = stringResource(Res.string.port4_gitreview4_remove_button),
+            cancel = cancel, compact = compact, onClose = onClose, danger = true, onConfirm = { go(GitAction.RemoveWorktree(ask.path, force = false)) },
+        ) {
+            CodeWell(ask.path)
+        }
         null -> Unit
     }
     state.lowDiskWorktree?.let { refused ->
@@ -658,83 +664,121 @@ private fun GitReviewDialogs(
             title = stringResource(Res.string.port4_gitreview4_lowdisk_title),
             message = stringResource(Res.string.port4_gitreview4_lowdisk_body),
             confirm = stringResource(Res.string.port4_gitreview4_lowdisk_button),
-            cancel = cancel, onClose = onDismissMessages,
+            cancel = cancel, compact = compact, onClose = onDismissMessages,
             onConfirm = { onDismissMessages(); onAction(refused.copy(ignoreDiskSpace = true)) },
         )
     }
     state.refusedRemoval?.let { refused ->
         Confirm(
             title = stringResource(Res.string.port4_gitreview4_force_title),
-            message = stringResource(Res.string.port4_gitreview4_force_body, state.error.orEmpty()),
+            message = stringResource(Res.string.port4_gitreview4_force_git_says),
             confirm = stringResource(Res.string.port4_gitreview4_force_button),
-            cancel = cancel, onClose = onDismissMessages, danger = true,
+            cancel = cancel, compact = compact, onClose = onDismissMessages, danger = true,
+            warning = stringResource(Res.string.port4_gitreview4_undo_never),
             onConfirm = { onDismissMessages(); onAction(refused.copy(force = true)) },
-        )
+        ) {
+            CodeWell(state.error.orEmpty(), maxLines = 4)
+            DangerLine(stringResource(Res.string.port4_gitreview4_force_lost))
+        }
     }
 }
 
+/**
+ * Git review's confirm dialog: an opaque panel (the sheet's text never shows through), [warning] leading in red
+ * under the title when the action can't be undone, then [message], [content], and Cancel and [confirm] as two
+ * buttons of one size.
+ */
 @Composable
 private fun Confirm(
     title: String,
-    message: String,
+    message: String?,
     confirm: String,
     cancel: String,
+    compact: Boolean,
     onClose: () -> Unit,
     onConfirm: () -> Unit,
     danger: Boolean = false,
     enabled: Boolean = true,
+    warning: String? = null,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
+    val size = if (compact) ButtonSize.Small else ButtonSize.Medium
     Dialog(
         visible = true,
         onDismissRequest = onClose,
         title = title,
+        solid = true,
         actions = {
-            Button(cancel, onClick = onClose, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-            Button(confirm, onClick = onConfirm, variant = if (danger) ButtonVariant.Danger else ButtonVariant.Primary, size = ButtonSize.Small, enabled = enabled)
+            Button(cancel, onClick = onClose, variant = ButtonVariant.Secondary, size = size, modifier = Modifier.weight(1f))
+            Button(confirm, onClick = onConfirm, variant = if (danger) ButtonVariant.Danger else ButtonVariant.Primary, size = size, enabled = enabled, modifier = Modifier.weight(1f))
         },
         content = {
-            Column(Modifier.weight(1f, fill = false).verticalScrollWithBar(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                DialogNote(message)
+            Column(Modifier.weight(1f, fill = false).verticalScrollWithBar(), verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)) {
+                if (warning != null) WarningLead(warning)
+                if (message != null) DialogNote(message)
                 content()
             }
         },
     )
 }
 
-/** Discarding one file or all of them: what goes back to the last commit, what is DELETED, and what stays. */
+/** Discarding one file or all of them: what goes back to the last commit, what is deleted for good, and what stays. */
 @Composable
-private fun DiscardDialog(files: List<GitReviewFile>, file: String?, cancel: String, onClose: () -> Unit, onConfirm: () -> Unit) {
+private fun DiscardDialog(files: List<GitReviewFile>, file: String?, compact: Boolean, cancel: String, onClose: () -> Unit, onConfirm: () -> Unit) {
     val plan = discardPlan(files, file)
     val one = plan.deleted.singleOrNull()?.takeIf { file != null }
+    val undo = stringResource(Res.string.port4_gitreview4_undo_never)
+    val linesLost = stringResource(Res.string.port4_gitreview4_fact_lines)
     when {
         file != null && one != null -> Confirm(
             title = stringResource(Res.string.port4_gitreview4_delete_title, file),
-            message = stringResource(Res.string.port4_gitreview4_delete_body, plan.linesLost),
+            message = null,
             confirm = stringResource(Res.string.port4_gitreview4_delete_button),
-            cancel = cancel, onClose = onClose, danger = true, onConfirm = onConfirm,
-        )
-        file != null -> Confirm(
-            title = stringResource(Res.string.port4_gitreview4_discard_title, file),
-            message = stringResource(Res.string.port4_gitreview4_discard_body, plan.linesLost),
-            confirm = stringResource(Res.string.port4_gitreview4_discard),
-            cancel = cancel, onClose = onClose, danger = true, onConfirm = onConfirm,
-        )
-        else -> {
-            val restoredLines = plan.restored.sumOf { it.added + it.removed }
-            val parts = buildList {
-                if (plan.restored.isNotEmpty()) add(stringResource(Res.string.port4_gitreview4_discard_all_restore, plan.restored.size, restoredLines))
-                if (plan.deleted.isNotEmpty()) add(stringResource(Res.string.port4_gitreview4_discard_all_delete, plan.deleted.size))
+            cancel = cancel, compact = compact, onClose = onClose, danger = true, warning = undo, onConfirm = onConfirm,
+        ) {
+            DangerLine(stringResource(Res.string.port4_gitreview4_delete_body))
+            Facts(listOf(Fact(linesLost, plan.linesLost.toString())))
+        }
+        file != null -> {
+            val restored = plan.restored.singleOrNull()
+            Confirm(
+                title = stringResource(Res.string.port4_gitreview4_discard_title, file),
+                message = listOfNotNull(
+                    stringResource(Res.string.port4_gitreview4_discard_body),
+                    if (restored?.staged == true) stringResource(Res.string.port4_gitreview4_discard_staged_one) else null,
+                    if (restored?.status == "D") stringResource(Res.string.port4_gitreview4_discard_back_one) else null,
+                ).joinToString(" "),
+                confirm = stringResource(Res.string.port4_gitreview4_discard_button),
+                cancel = cancel, compact = compact, onClose = onClose, danger = true, warning = undo, onConfirm = onConfirm,
+            ) {
+                Facts(listOf(Fact(linesLost, plan.linesLost.toString())))
             }
+        }
+        else -> {
+            val count = plan.restored.size + plan.deleted.size
+            val also = listOfNotNull(
+                if (plan.restored.any { it.staged }) stringResource(Res.string.port4_gitreview4_discard_all_staged) else null,
+                if (plan.restored.any { it.status == "D" }) stringResource(Res.string.port4_gitreview4_discard_all_back) else null,
+            )
             Confirm(
                 title = stringResource(Res.string.port4_gitreview4_discard_all_title),
-                message = parts.joinToString("\n"),
-                confirm = stringResource(Res.string.port4_gitreview4_discard_all),
-                cancel = cancel, onClose = onClose, danger = true, enabled = !plan.empty, onConfirm = onConfirm,
+                message = null,
+                confirm = pluralStringResource(Res.plurals.port4_gitreview4_discard_count, count, count),
+                cancel = cancel, compact = compact, onClose = onClose, danger = true, enabled = !plan.empty, warning = undo, onConfirm = onConfirm,
             ) {
-                if (plan.deleted.isNotEmpty()) FileList(plan.deleted.map { it.path })
+                Facts(
+                    buildList {
+                        if (plan.restored.isNotEmpty()) add(Fact(stringResource(Res.string.port4_gitreview4_fact_reverted), plan.restored.size.toString()))
+                        add(Fact(linesLost, plan.linesLost.toString()))
+                        if (plan.deleted.isNotEmpty()) add(Fact(stringResource(Res.string.port4_gitreview4_fact_deleted), plan.deleted.size.toString(), danger = true))
+                    },
+                )
+                if (plan.deleted.isNotEmpty()) {
+                    DangerLine(stringResource(Res.string.port4_gitreview4_discard_all_delete))
+                    FileList(plan.deleted.map { it.path })
+                }
+                if (also.isNotEmpty()) DialogNote(also.joinToString(" "))
                 if (plan.kept.isNotEmpty()) DialogNote(stringResource(Res.string.port4_gitreview4_discard_all_keep, plan.kept.size))
-                DialogNote(stringResource(Res.string.port4_gitreview4_undo_never))
             }
         }
     }
@@ -748,37 +792,38 @@ private fun CommitDialog(status: GitStatus, compact: Boolean, cancel: String, on
     val message = field.text.toString()
     Confirm(
         title = stringResource(Res.string.port4_gitreview4_commit_title),
-        message = if (plan.stagesEverything) {
-            stringResource(Res.string.port4_gitreview4_commit_everything, plan.count)
-        } else {
-            stringResource(Res.string.port4_gitreview4_commit_staged, plan.count)
-        },
-        confirm = stringResource(Res.string.port4_gitreview4_commit),
+        message = if (plan.stagesEverything) null else stringResource(Res.string.port4_gitreview4_commit_staged),
+        confirm = pluralStringResource(Res.plurals.port4_gitreview4_commit_count, plan.count, plan.count),
         cancel = cancel,
+        compact = compact,
         onClose = onClose,
         enabled = message.isNotBlank(),
         onConfirm = { onConfirm(message.trim()) },
     ) {
+        if (plan.stagesEverything) Callout(Lucide.Info, stringResource(Res.string.port4_gitreview4_commit_everything))
         TextField(
             field,
             label = stringResource(Res.string.port4_gitreview4_commit_message),
             placeholder = stringResource(Res.string.port4_gitreview4_commit_hint),
             singleLine = false,
-            maxLines = 4,
+            maxLines = if (compact) 2 else 4,
             modifier = Modifier.fillMaxWidth(),
         )
         if (!compact) FileList(plan.files.sorted(), total = plan.count)
+        // The cover screen keeps the field and the buttons in view.
+        if (!compact) DialogNote(stringResource(Res.string.port4_gitreview4_commit_no_push))
     }
 }
 
 @Composable
-private fun AddWorktreeDialog(cancel: String, onClose: () -> Unit, onConfirm: (String?) -> Unit) {
+private fun AddWorktreeDialog(compact: Boolean, cancel: String, onClose: () -> Unit, onConfirm: (String?) -> Unit) {
     val field = rememberTextFieldState()
     Confirm(
         title = stringResource(Res.string.port4_gitreview4_new_worktree),
         message = stringResource(Res.string.port4_gitreview4_add_body),
         confirm = stringResource(Res.string.port4_gitreview4_add_button),
         cancel = cancel,
+        compact = compact,
         onClose = onClose,
         onConfirm = { onConfirm(field.text.toString().trim().ifEmpty { null }) },
     ) {
@@ -786,12 +831,82 @@ private fun AddWorktreeDialog(cancel: String, onClose: () -> Unit, onConfirm: (S
     }
 }
 
-/** Up to [LISTED_FILES] paths in mono, then how many more. */
+/** "This can't be undone", leading the dialog in red with a warning sign. */
+@Composable
+private fun WarningLead(words: String) {
+    Row(
+        Modifier.fillMaxWidth().background(Theme[colors][dangerSoft], RoundedCornerShape(Theme[radii][radiusMedium])).padding(horizontal = 12.dp, vertical = 9.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        UnstyledIcon(Lucide.TriangleAlert, contentDescription = null, tint = Theme[colors][danger], modifier = Modifier.size(16.dp))
+        Text(words, style = Theme[typography][label].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][danger])
+    }
+}
+
+/** The part of an action that is gone for good, in red beside a bin. */
+@Composable
+private fun DangerLine(words: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        UnstyledIcon(Lucide.Trash2, contentDescription = null, tint = Theme[colors][danger], modifier = Modifier.padding(top = 2.dp).size(15.dp))
+        Text(words, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.Medium), color = Theme[colors][danger])
+    }
+}
+
+/** A plain fact the user should notice before going on, beside [icon]. */
+@Composable
+private fun Callout(icon: androidx.compose.ui.graphics.vector.ImageVector, words: String) {
+    Row(
+        Modifier.fillMaxWidth().background(Theme[colors][warningSoft], RoundedCornerShape(Theme[radii][radiusMedium])).padding(horizontal = 12.dp, vertical = 9.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][warning], modifier = Modifier.padding(top = 2.dp).size(16.dp))
+        Text(words, style = Theme[typography][bodySmall], color = Theme[colors][dev.hermeskotlin.designsystem.text])
+    }
+}
+
+private data class Fact(val label: String, val value: String, val danger: Boolean = false, val mono: Boolean = false)
+
+/** Short label-and-value rows in a well, so the numbers scan. */
+@Composable
+private fun Facts(facts: List<Fact>) {
+    Column(
+        Modifier.fillMaxWidth().background(Theme[colors][well], RoundedCornerShape(Theme[radii][radiusMedium])).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        facts.forEach { fact ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(fact.label, style = Theme[typography][bodySmall], color = Theme[colors][if (fact.danger) danger else textSecondary], modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    fact.value,
+                    style = Theme[typography][code].copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
+                    color = Theme[colors][if (fact.danger) danger else dev.hermeskotlin.designsystem.text],
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+/** One path or git's own words in mono, in a well. */
+@Composable
+private fun CodeWell(words: String, maxLines: Int = 2) {
+    Text(
+        words,
+        style = Theme[typography][code].copy(fontSize = 12.sp),
+        color = Theme[colors][textSecondary],
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.fillMaxWidth().background(Theme[colors][well], RoundedCornerShape(Theme[radii][radiusMedium])).padding(horizontal = 12.dp, vertical = 8.dp),
+    )
+}
+
+/** Up to [LISTED_FILES] paths in mono, then "+N more". */
 @Composable
 private fun FileList(paths: List<String>, total: Int = paths.size) {
     Column(
         Modifier.fillMaxWidth().background(Theme[colors][well], RoundedCornerShape(Theme[radii][radiusMedium])).padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         paths.take(LISTED_FILES).forEach { path ->
             Text(path, style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][textSecondary], maxLines = 1, overflow = TextOverflow.MiddleEllipsis)

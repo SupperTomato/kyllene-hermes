@@ -55,19 +55,18 @@
     <string name="port4_gitreview4_unstage_all_title">全部取消暂存?</string>
     <string name="port4_gitreview4_unstage_all_body">已暂存的更改将移出下一次提交。不会改动任何文件。</string>
     <string name="port4_gitreview4_discard_title">放弃对 %1$s 的更改?</string>
-    <string name="port4_gitreview4_discard_body">文件将恢复到上一次提交。丢失的更改行数:%1$d。此操作无法撤销。</string>
+    <string name="port4_gitreview4_discard_body">文件会恢复到上次提交时的状态。</string>
     <string name="port4_gitreview4_delete_title">删除 %1$s?</string>
-    <string name="port4_gitreview4_delete_body">这是 Git 未跟踪的新文件,放弃会删除它。丢失的行数:%1$d。此操作无法撤销。</string>
-    <string name="port4_gitreview4_delete_button">删除</string>
+    <string name="port4_gitreview4_delete_body">将被永久删除：它从未提交过，Git 无法找回。</string>
+    <string name="port4_gitreview4_delete_button">删除文件</string>
     <string name="port4_gitreview4_discard_all_title">放弃所有更改?</string>
-    <string name="port4_gitreview4_discard_all_restore">恢复到上一次提交的已跟踪文件:%1$d 个。丢失的更改行数:%2$d。</string>
-    <string name="port4_gitreview4_discard_all_delete">删除的未跟踪文件:%1$d 个</string>
+    <string name="port4_gitreview4_discard_all_delete">新文件会被永久删除：它们从未提交过，Git 无法找回。</string>
     <string name="port4_gitreview4_discard_all_keep">已暂存的新文件会保留(%1$d 个):请先取消暂存再删除。</string>
-    <string name="port4_gitreview4_undo_never">此操作无法撤销。</string>
-    <string name="port4_gitreview4_more">……另有 %1$d 个</string>
+    <string name="port4_gitreview4_undo_never">此操作无法撤销</string>
+    <string name="port4_gitreview4_more">另有 %1$d 个</string>
     <string name="port4_gitreview4_commit_title">提交</string>
-    <string name="port4_gitreview4_commit_staged">只提交已暂存的更改(文件:%1$d 个)。未暂存的更改不包括在内。</string>
-    <string name="port4_gitreview4_commit_everything">没有暂存任何内容,因此将暂存并提交所有已更改的文件,包括新文件(文件:%1$d 个):</string>
+    <string name="port4_gitreview4_commit_staged">只提交已暂存的更改。未暂存的更改不包括在内。</string>
+    <string name="port4_gitreview4_commit_everything">没有暂存任何内容，因此会暂存所有已更改的文件（包括新文件）并全部提交。</string>
     <string name="port4_gitreview4_commit_message">提交信息</string>
     <string name="port4_gitreview4_commit_no_push">不会推送:推送会单独询问。</string>
     <string name="port4_gitreview4_push_title">将 %1$s 推送到 %2$s?</string>
@@ -94,9 +93,8 @@
     <string name="port4_gitreview4_add_button">创建</string>
     <string name="port4_gitreview4_remove">移除</string>
     <string name="port4_gitreview4_remove_title">移除工作树 %1$s?</string>
-    <string name="port4_gitreview4_remove_body">删除文件夹 %1$s。其分支会保留。如果有未提交的更改,Git 会拒绝。</string>
+    <string name="port4_gitreview4_remove_body">删除此文件夹。其分支会保留。如果文件夹中有未提交的更改，Git 会拒绝，什么也不会移除。</string>
     <string name="port4_gitreview4_force_title">仍要移除?</string>
-    <string name="port4_gitreview4_force_body">Git 提示:%1$s\n仍要移除会连同未提交的更改一起删除该文件夹。此操作无法撤销。</string>
     <string name="port4_gitreview4_force_button">仍要移除</string>
     <string name="port4_gitreview4_lowdisk_title">磁盘空间不足</string>
     <string name="port4_gitreview4_lowdisk_body">网关机器的磁盘低于 Hermes 为工作树保留的最小可用空间。工作树是仓库的完整检出。</string>
@@ -108,4 +106,21 @@
     <string name="port4_gitreview4_notice_wt_added">已在 %1$s 创建工作树。</string>
     <string name="port4_gitreview4_notice_wt_removed">已移除工作树。</string>
     <string name="port4_gitreview4_commit_hint">描述你的更改</string>
+    <string name="port4_gitreview4_fact_reverted">恢复的文件</string>
+    <string name="port4_gitreview4_fact_lines">丢失的行</string>
+    <string name="port4_gitreview4_fact_deleted">删除的新文件</string>
+    <string name="port4_gitreview4_discard_staged_one">它已暂存的更改也会被重置。</string>
+    <string name="port4_gitreview4_discard_back_one">已删除的文件会恢复。</string>
+    <string name="port4_gitreview4_discard_all_staged">已暂存的更改也会被重置。</string>
+    <string name="port4_gitreview4_discard_all_back">已删除的文件会恢复。</string>
+    <string name="port4_gitreview4_discard_button">放弃更改</string>
+    <string name="port4_gitreview4_remove_button">移除工作树</string>
+    <string name="port4_gitreview4_force_git_says">Git 拒绝移除它：</string>
+    <string name="port4_gitreview4_force_lost">仍要移除会永久删除其中未提交的更改和新文件。</string>
+    <plurals name="port4_gitreview4_discard_count">
+        <item quantity="other">放弃 %1$d 个文件</item>
+    </plurals>
+    <plurals name="port4_gitreview4_commit_count">
+        <item quantity="other">提交 %1$d 个文件</item>
+    </plurals>
 </resources>

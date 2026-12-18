@@ -55,19 +55,18 @@
     <string name="port4_gitreview4_unstage_all_title">¿Quitar todo?</string>
     <string name="port4_gitreview4_unstage_all_body">Los cambios preparados salen del próximo commit. Ningún archivo cambia.</string>
     <string name="port4_gitreview4_discard_title">¿Descartar los cambios de %1$s?</string>
-    <string name="port4_gitreview4_discard_body">El archivo vuelve al último commit. Líneas cambiadas perdidas: %1$d. No se puede deshacer.</string>
+    <string name="port4_gitreview4_discard_body">El archivo vuelve al último commit.</string>
     <string name="port4_gitreview4_delete_title">¿Eliminar %1$s?</string>
-    <string name="port4_gitreview4_delete_body">Es un archivo nuevo que Git no sigue, así que descartarlo lo elimina. Líneas perdidas: %1$d. No se puede deshacer.</string>
-    <string name="port4_gitreview4_delete_button">Eliminar</string>
+    <string name="port4_gitreview4_delete_body">Se elimina para siempre: nunca se confirmó, así que Git no puede recuperarlo.</string>
+    <string name="port4_gitreview4_delete_button">Eliminar archivo</string>
     <string name="port4_gitreview4_discard_all_title">¿Descartar todos los cambios?</string>
-    <string name="port4_gitreview4_discard_all_restore">Archivos seguidos devueltos al último commit: %1$d. Líneas cambiadas perdidas: %2$d.</string>
-    <string name="port4_gitreview4_discard_all_delete">Archivos sin seguimiento eliminados: %1$d</string>
+    <string name="port4_gitreview4_discard_all_delete">Los archivos nuevos se eliminan para siempre: nunca se confirmaron, así que Git no puede recuperarlos.</string>
     <string name="port4_gitreview4_discard_all_keep">Los archivos nuevos preparados se quedan (%1$d): quítalos primero para eliminarlos.</string>
-    <string name="port4_gitreview4_undo_never">No se puede deshacer.</string>
-    <string name="port4_gitreview4_more">…y %1$d más</string>
+    <string name="port4_gitreview4_undo_never">No se puede deshacer</string>
+    <string name="port4_gitreview4_more">+%1$d más</string>
     <string name="port4_gitreview4_commit_title">Confirmar</string>
-    <string name="port4_gitreview4_commit_staged">Confirma solo los cambios preparados (archivos: %1$d). Los no preparados se quedan fuera.</string>
-    <string name="port4_gitreview4_commit_everything">No hay nada preparado, así que se preparan y confirman todos los archivos cambiados, incluidos los nuevos (archivos: %1$d):</string>
+    <string name="port4_gitreview4_commit_staged">Confirma solo los cambios preparados. Los no preparados se quedan fuera.</string>
+    <string name="port4_gitreview4_commit_everything">No hay nada preparado, así que se preparan todos los archivos cambiados, incluidos los nuevos, y se confirman todos.</string>
     <string name="port4_gitreview4_commit_message">Mensaje del commit</string>
     <string name="port4_gitreview4_commit_no_push">No se envía nada: enviar pregunta aparte.</string>
     <string name="port4_gitreview4_push_title">¿Enviar %1$s a %2$s?</string>
@@ -94,9 +93,8 @@
     <string name="port4_gitreview4_add_button">Crear</string>
     <string name="port4_gitreview4_remove">Quitar</string>
     <string name="port4_gitreview4_remove_title">¿Quitar el worktree %1$s?</string>
-    <string name="port4_gitreview4_remove_body">Elimina la carpeta %1$s. Su rama se queda. Git se niega si tiene cambios sin confirmar.</string>
+    <string name="port4_gitreview4_remove_body">Elimina esta carpeta. Su rama se queda. Si la carpeta tiene cambios sin confirmar, Git se niega y no se quita nada.</string>
     <string name="port4_gitreview4_force_title">¿Quitar de todos modos?</string>
-    <string name="port4_gitreview4_force_body">Git dice: %1$s\nQuitarlo de todos modos elimina la carpeta con sus cambios sin confirmar. No se puede deshacer.</string>
     <string name="port4_gitreview4_force_button">Quitar de todos modos</string>
     <string name="port4_gitreview4_lowdisk_title">Queda poco espacio en disco</string>
     <string name="port4_gitreview4_lowdisk_body">El disco de la máquina del gateway está por debajo del mínimo que Hermes deja libre para worktrees. Un worktree es una copia completa del repositorio.</string>
@@ -108,4 +106,23 @@
     <string name="port4_gitreview4_notice_wt_added">Worktree creado en %1$s.</string>
     <string name="port4_gitreview4_notice_wt_removed">Worktree quitado.</string>
     <string name="port4_gitreview4_commit_hint">Describe tus cambios</string>
+    <string name="port4_gitreview4_fact_reverted">Archivos revertidos</string>
+    <string name="port4_gitreview4_fact_lines">Líneas perdidas</string>
+    <string name="port4_gitreview4_fact_deleted">Archivos nuevos eliminados</string>
+    <string name="port4_gitreview4_discard_staged_one">Sus cambios preparados también se restablecen.</string>
+    <string name="port4_gitreview4_discard_back_one">El archivo eliminado vuelve.</string>
+    <string name="port4_gitreview4_discard_all_staged">Los cambios preparados también se restablecen.</string>
+    <string name="port4_gitreview4_discard_all_back">Los archivos eliminados vuelven.</string>
+    <string name="port4_gitreview4_discard_button">Descartar cambios</string>
+    <string name="port4_gitreview4_remove_button">Quitar worktree</string>
+    <string name="port4_gitreview4_force_git_says">Git se negó a quitarlo:</string>
+    <string name="port4_gitreview4_force_lost">Quitarlo de todos modos elimina para siempre sus cambios sin confirmar y archivos nuevos.</string>
+    <plurals name="port4_gitreview4_discard_count">
+        <item quantity="one">Descartar %1$d archivo</item>
+        <item quantity="other">Descartar %1$d archivos</item>
+    </plurals>
+    <plurals name="port4_gitreview4_commit_count">
+        <item quantity="one">Confirmar %1$d archivo</item>
+        <item quantity="other">Confirmar %1$d archivos</item>
+    </plurals>
 </resources>

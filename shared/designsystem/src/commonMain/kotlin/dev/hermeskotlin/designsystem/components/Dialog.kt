@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalInputModeManager
 import dev.hermeskotlin.designsystem.LocalDesktopLayout
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.focusable
@@ -49,6 +50,7 @@ import com.composeunstyled.Scrim
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledDialog
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.background as groundColor
 import dev.hermeskotlin.designsystem.body
 import dev.hermeskotlin.designsystem.colors
 import dev.hermeskotlin.designsystem.heading as headingStyle
@@ -115,7 +117,8 @@ private val DIALOG_RADIUS = 26.dp
 
 /**
  * Centered modal panel in sheet glass: [title] (Sora 17), optional [message], free [content] (e.g. a text field) and a
- * right-aligned row of [actions]. Tapping the scrim or Back calls [onDismissRequest].
+ * right-aligned row of [actions]. Tapping the scrim or Back calls [onDismissRequest]. [solid] draws the panel opaque
+ * (the sheet's colour laid on the ground) for a dialog over busy text, where glass would let it show through.
  */
 @Composable
 fun Dialog(
@@ -124,6 +127,7 @@ fun Dialog(
     title: String,
     message: String? = null,
     actions: @Composable RowScope.() -> Unit,
+    solid: Boolean = false,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     RestoreInputMode(visible)
@@ -162,7 +166,7 @@ fun Dialog(
                         },
                 ),
             ) {
-                DialogCard(title, message, actions = actions, content = content)
+                DialogCard(title, message, actions = actions, content = content, solid = solid)
             }
         }
     }
@@ -171,6 +175,7 @@ fun Dialog(
 /**
  * A [Dialog]'s panel on its own: sheet glass at radius 26 lifted on the floating shadow, [title] in Sora at 17, an
  * optional [message], free [content] and a right-aligned row of [actions]. For showing a dialog in place (a gallery).
+ * [solid]: opaque, as [Dialog]'s.
  */
 @Composable
 fun DialogCard(
@@ -178,10 +183,13 @@ fun DialogCard(
     message: String? = null,
     modifier: Modifier = Modifier,
     actions: @Composable RowScope.() -> Unit,
+    solid: Boolean = false,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val desktop = LocalDesktopLayout.current
-    Box(modifier.fillMaxWidth().glass(RoundedCornerShape(DIALOG_RADIUS), Theme[colors][surfaceElevated], floating = true)) {
+    val sheet = Theme[colors][surfaceElevated]
+    val fill = if (solid) sheet.compositeOver(Theme[colors][groundColor]) else sheet
+    Box(modifier.fillMaxWidth().glass(RoundedCornerShape(DIALOG_RADIUS), fill, floating = true)) {
         Column(Modifier.padding(if (desktop) 18.dp else 20.dp), verticalArrangement = Arrangement.spacedBy(if (desktop) 10.dp else 12.dp)) {
             Text(
                 title,

@@ -55,19 +55,18 @@
     <string name="port4_gitreview4_unstage_all_title">Tout désindexer ?</string>
     <string name="port4_gitreview4_unstage_all_body">Les modifications indexées sortent du prochain commit. Aucun fichier ne change.</string>
     <string name="port4_gitreview4_discard_title">Annuler les modifications de %1$s ?</string>
-    <string name="port4_gitreview4_discard_body">Le fichier revient au dernier commit. Lignes modifiées perdues : %1$d. C’est irréversible.</string>
+    <string name="port4_gitreview4_discard_body">Le fichier revient au dernier commit.</string>
     <string name="port4_gitreview4_delete_title">Supprimer %1$s ?</string>
-    <string name="port4_gitreview4_delete_body">C’est un nouveau fichier que Git ne suit pas : l’annuler le supprime. Lignes perdues : %1$d. C’est irréversible.</string>
-    <string name="port4_gitreview4_delete_button">Supprimer</string>
+    <string name="port4_gitreview4_delete_body">Supprimé pour de bon : il n’a jamais été validé, Git ne peut pas le récupérer.</string>
+    <string name="port4_gitreview4_delete_button">Supprimer le fichier</string>
     <string name="port4_gitreview4_discard_all_title">Annuler toutes les modifications ?</string>
-    <string name="port4_gitreview4_discard_all_restore">Fichiers suivis remis au dernier commit : %1$d. Lignes modifiées perdues : %2$d.</string>
-    <string name="port4_gitreview4_discard_all_delete">Fichiers non suivis supprimés : %1$d</string>
+    <string name="port4_gitreview4_discard_all_delete">Les nouveaux fichiers sont supprimés pour de bon : ils n’ont jamais été validés, Git ne peut pas les récupérer.</string>
     <string name="port4_gitreview4_discard_all_keep">Les nouveaux fichiers indexés restent (%1$d) : désindexez-les d’abord pour les supprimer.</string>
-    <string name="port4_gitreview4_undo_never">C’est irréversible.</string>
-    <string name="port4_gitreview4_more">…et %1$d de plus</string>
+    <string name="port4_gitreview4_undo_never">C’est irréversible</string>
+    <string name="port4_gitreview4_more">+%1$d de plus</string>
     <string name="port4_gitreview4_commit_title">Valider</string>
-    <string name="port4_gitreview4_commit_staged">Valide seulement les modifications indexées (fichiers : %1$d). Celles non indexées restent dehors.</string>
-    <string name="port4_gitreview4_commit_everything">Rien n’est indexé : tous les fichiers modifiés, nouveaux compris, sont indexés et validés (fichiers : %1$d) :</string>
+    <string name="port4_gitreview4_commit_staged">Valide seulement les modifications indexées. Celles non indexées restent dehors.</string>
+    <string name="port4_gitreview4_commit_everything">Rien n’est indexé : tous les fichiers modifiés, nouveaux compris, sont indexés puis validés.</string>
     <string name="port4_gitreview4_commit_message">Message de commit</string>
     <string name="port4_gitreview4_commit_no_push">Rien n’est poussé : le push demande à part.</string>
     <string name="port4_gitreview4_push_title">Pousser %1$s vers %2$s ?</string>
@@ -94,9 +93,8 @@
     <string name="port4_gitreview4_add_button">Créer</string>
     <string name="port4_gitreview4_remove">Retirer</string>
     <string name="port4_gitreview4_remove_title">Retirer le worktree %1$s ?</string>
-    <string name="port4_gitreview4_remove_body">Supprime le dossier %1$s. Sa branche reste. Git refuse s’il contient des modifications non validées.</string>
+    <string name="port4_gitreview4_remove_body">Supprime ce dossier. Sa branche reste. S’il contient des modifications non validées, Git refuse et rien n’est retiré.</string>
     <string name="port4_gitreview4_force_title">Retirer quand même ?</string>
-    <string name="port4_gitreview4_force_body">Git dit : %1$s\nLe retirer quand même supprime le dossier et ses modifications non validées. C’est irréversible.</string>
     <string name="port4_gitreview4_force_button">Retirer quand même</string>
     <string name="port4_gitreview4_lowdisk_title">Le disque manque de place</string>
     <string name="port4_gitreview4_lowdisk_body">Le disque de la machine du gateway est sous le minimum que Hermes garde libre pour les worktrees. Un worktree est une copie complète du dépôt.</string>
@@ -108,4 +106,23 @@
     <string name="port4_gitreview4_notice_wt_added">Worktree créé dans %1$s.</string>
     <string name="port4_gitreview4_notice_wt_removed">Worktree retiré.</string>
     <string name="port4_gitreview4_commit_hint">Décrivez vos modifications</string>
+    <string name="port4_gitreview4_fact_reverted">Fichiers rétablis</string>
+    <string name="port4_gitreview4_fact_lines">Lignes perdues</string>
+    <string name="port4_gitreview4_fact_deleted">Nouveaux fichiers supprimés</string>
+    <string name="port4_gitreview4_discard_staged_one">Ses modifications indexées sont aussi annulées.</string>
+    <string name="port4_gitreview4_discard_back_one">Le fichier supprimé revient.</string>
+    <string name="port4_gitreview4_discard_all_staged">Les modifications indexées sont aussi annulées.</string>
+    <string name="port4_gitreview4_discard_all_back">Les fichiers supprimés reviennent.</string>
+    <string name="port4_gitreview4_discard_button">Annuler les modifications</string>
+    <string name="port4_gitreview4_remove_button">Retirer le worktree</string>
+    <string name="port4_gitreview4_force_git_says">Git a refusé de le retirer :</string>
+    <string name="port4_gitreview4_force_lost">Le retirer quand même supprime pour de bon ses modifications non validées et ses nouveaux fichiers.</string>
+    <plurals name="port4_gitreview4_discard_count">
+        <item quantity="one">Annuler %1$d fichier</item>
+        <item quantity="other">Annuler %1$d fichiers</item>
+    </plurals>
+    <plurals name="port4_gitreview4_commit_count">
+        <item quantity="one">Valider %1$d fichier</item>
+        <item quantity="other">Valider %1$d fichiers</item>
+    </plurals>
 </resources>
