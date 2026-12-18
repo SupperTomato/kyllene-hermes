@@ -60,4 +60,7 @@ sealed interface ChatAway {
 
     /** One of its chats, as its list gave it (its own id, not the row's key). */
     data class Chat(override val gateway: SavedGateway, val session: SessionSummary) : ChatAway
+
+    /** One of its bots, by profile, from the Bots roster's other gateways: its Bot Chat opens there. */
+    data class Bot(override val gateway: SavedGateway, val profile: String, val label: String) : ChatAway
 }

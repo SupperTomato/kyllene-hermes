@@ -742,6 +742,16 @@ class AppViewModel(
                     open(saved, target = ChatTarget(saved, away.session.id, away.session.displayTitle, profile = profile))
                 }
             }
+            is dev.hermeskotlin.ui.sessions.ChatAway.Bot -> {
+                // The bot's chat is looked up once the gateway's socket is up, as a shortcut to a bot is.
+                if (here) return openBotLink(away.profile, away.label, storedSessionId = null)
+                userMoved()
+                failover.reset()
+                switching = viewModelScope.launch {
+                    val saved = gateways.all().find(away.gateway.url) ?: away.gateway
+                    if (open(saved)) openBotLink(away.profile, away.label, storedSessionId = null)
+                }
+            }
         }
     }
 

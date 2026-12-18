@@ -221,6 +221,8 @@ fun BotsRoster(
     openProfile: String? = null,
     /** The open bot's Side chats, drawn under the bots and above the rooms. */
     sideChats: LazyListScope.() -> Unit = {},
+    /** Under the rooms: the other signed-in gateways' bots and the rooms across gateways (ui/chatlist4). */
+    acrossGateways: LazyListScope.() -> Unit = {},
 ) {
     val heldUp = remember(needsYou) { needsYou.filterIsInstance<NeedsYou.Answer>().associate { it.bot.name to it.waiting } }
     var roomAsk by remember { mutableStateOf<RoomAsk?>(null) }
@@ -375,6 +377,7 @@ fun BotsRoster(
                     }
                 }
             }
+            acrossGateways()
         }
         VerticalScrollbar(list, Modifier.align(Alignment.TopEnd).fillMaxHeight().padding(top = 2.dp, bottom = LocalFooterInset.current, end = 1.dp))
         state.notice?.let { message ->

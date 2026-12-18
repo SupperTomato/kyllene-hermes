@@ -21,4 +21,10 @@
     <string name="port4_chatlist4_filter_pinned">Angeheftet</string>
     <string name="port4_chatlist4_filter_drafts">Entwürfe</string>
     <string name="port4_chatlist4_none_match">Keine Chats passen zu diesen Filtern.</string>
+    <string name="port4_chatlist4_other_bots">Bots anderer Gateways</string>
+    <string name="port4_chatlist4_other_bots_detail">Solange die Bot-Liste zu sehen ist, liest Luna auch die Bots der anderen Gateways, bei denen du angemeldet bist, und listet sie unter dem Namen des jeweiligen Gateways. Im Hintergrund wird nichts gelesen. Ein Tippen wechselt zu dessen Gateway und öffnet seinen Chat.</string>
+    <string name="port4_chatlist4_away_section">Auf %1$s</string>
+    <string name="port4_chatlist4_away_loading">Bots werden gelesen…</string>
+    <string name="port4_chatlist4_away_failed">Die Bots konnten gerade nicht gelesen werden.</string>
+    <string name="port4_chatlist4_away_open">%1$s auf %2$s öffnen</string>
 </resources>

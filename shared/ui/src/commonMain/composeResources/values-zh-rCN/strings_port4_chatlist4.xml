@@ -21,4 +21,10 @@
     <string name="port4_chatlist4_filter_pinned">已置顶</string>
     <string name="port4_chatlist4_filter_drafts">草稿</string>
     <string name="port4_chatlist4_none_match">没有符合这些筛选条件的聊天。</string>
+    <string name="port4_chatlist4_other_bots">其他网关的机器人</string>
+    <string name="port4_chatlist4_other_bots_detail">机器人列表显示时，Luna 也会读取你已登录的其他网关的机器人，并按网关名称列出。不会在后台读取。点按一个会切换到它的网关并打开它的聊天。</string>
+    <string name="port4_chatlist4_away_section">在 %1$s 上</string>
+    <string name="port4_chatlist4_away_loading">正在读取机器人…</string>
+    <string name="port4_chatlist4_away_failed">暂时无法读取它的机器人。</string>
+    <string name="port4_chatlist4_away_open">在 %2$s 上打开 %1$s</string>
 </resources>

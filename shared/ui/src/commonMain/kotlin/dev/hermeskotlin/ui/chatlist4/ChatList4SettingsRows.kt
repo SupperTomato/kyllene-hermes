@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.chatlist4
 
 import androidx.compose.runtime.Composable
+import com.composables.icons.lucide.Bot
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Server
 import dev.hermeskotlin.core.settings.AppSettings
@@ -22,5 +23,13 @@ internal fun ChatList4SettingsRows(settings: AppSettings, onUpdate: ((AppSetting
         checked = chatList4.otherGatewaysChats,
         onCheckedChange = { on -> onUpdate { it.copy(chatList4 = it.chatList4.copy(otherGatewaysChats = on)) } },
         icon = Lucide.Server,
+    )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port4_chatlist4_other_bots),
+        detail = stringResource(Res.string.port4_chatlist4_other_bots_detail),
+        checked = chatList4.otherGatewaysBots,
+        onCheckedChange = { on -> onUpdate { it.copy(chatList4 = it.chatList4.copy(otherGatewaysBots = on)) } },
+        icon = Lucide.Bot,
     )
 }

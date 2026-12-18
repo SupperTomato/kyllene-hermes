@@ -21,4 +21,10 @@
     <string name="port4_chatlist4_filter_pinned">Épinglées</string>
     <string name="port4_chatlist4_filter_drafts">Brouillons</string>
     <string name="port4_chatlist4_none_match">Aucune discussion ne correspond à ces filtres.</string>
+    <string name="port4_chatlist4_other_bots">Bots des autres passerelles</string>
+    <string name="port4_chatlist4_other_bots_detail">Tant que la liste des bots est à l’écran, Luna lit aussi les bots des autres passerelles où vous êtes connecté et les affiche sous le nom de chaque passerelle. Rien n’est lu en arrière-plan. Toucher un bot bascule vers sa passerelle et ouvre sa discussion.</string>
+    <string name="port4_chatlist4_away_section">Sur %1$s</string>
+    <string name="port4_chatlist4_away_loading">Lecture de ses bots…</string>
+    <string name="port4_chatlist4_away_failed">Impossible de lire ses bots pour l’instant.</string>
+    <string name="port4_chatlist4_away_open">Ouvrir %1$s sur %2$s</string>
 </resources>

@@ -308,6 +308,7 @@ import dev.hermeskotlin.ui.update.SupportBanner
 import dev.hermeskotlin.ui.update.UpdateBanner
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import dev.hermeskotlin.ui.chatlist4.awayBotSections
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.withFrameNanos
@@ -445,6 +446,11 @@ fun SessionsSidebar(
     // Settings › Chat list › Other gateways' chats (on unless turned off).
     val otherGatewaysOn = settings?.chatList4?.otherGatewaysChats ?: true
     LaunchedEffect(otherGatewaysOn) { viewModel.setOtherGatewaysShown(otherGatewaysOn) }
+    // The other gateways' bots in the Bots roster (ui/chatlist4/AwayRoster.kt), read only while the roster shows.
+    val awayBots = dev.hermeskotlin.ui.chatlist4.rememberAwayBots(
+        gateway.gatewayUrl,
+        shown = visible && pickedMode == SidebarMode.Bots && (settings?.chatList4?.otherGatewaysBots ?: true),
+    )
     // Luna's Home and wide sidebar (ui/shell, ui/home); the old sidebar in previews and tests that draw it alone.
     val listMode = dev.hermeskotlin.ui.shell.LocalLunaListMode.current
     val luna = listMode != dev.hermeskotlin.ui.shell.LunaListMode.Classic
@@ -1363,6 +1369,9 @@ fun SessionsSidebar(
                             onDismissRoomsNotice = rooms::dismissActionNotice,
                             openProfile = openProfile,
                             sideChats = sideChatsSection(sideChats, selectedId, statuses, drafts, onOpenBotSession, onNewBotChat),
+                            acrossGateways = {
+                                awayBotSections(awayBots) { onOpenAway(it) }
+                            },
                         )
                         CreateRoomDialog(
                             visible = newRoomOpen,

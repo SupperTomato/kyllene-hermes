@@ -21,4 +21,10 @@
     <string name="port4_chatlist4_filter_pinned">Fixadas</string>
     <string name="port4_chatlist4_filter_drafts">Rascunhos</string>
     <string name="port4_chatlist4_none_match">Nenhuma conversa corresponde a estes filtros.</string>
+    <string name="port4_chatlist4_other_bots">Bots de outros gateways</string>
+    <string name="port4_chatlist4_other_bots_detail">Enquanto a lista de bots está na tela, a Luna também lê os bots dos outros gateways em que você entrou e os lista sob o nome de cada gateway. Nada é lido em segundo plano. Tocar em um muda para o gateway dele e abre a conversa.</string>
+    <string name="port4_chatlist4_away_section">Em %1$s</string>
+    <string name="port4_chatlist4_away_loading">Lendo os bots…</string>
+    <string name="port4_chatlist4_away_failed">Não foi possível ler os bots agora.</string>
+    <string name="port4_chatlist4_away_open">Abrir %1$s em %2$s</string>
 </resources>

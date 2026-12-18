@@ -21,4 +21,10 @@
     <string name="port4_chatlist4_filter_pinned">Kitűzött</string>
     <string name="port4_chatlist4_filter_drafts">Piszkozatok</string>
     <string name="port4_chatlist4_none_match">Egy csevegés sem felel meg ezeknek a szűrőknek.</string>
+    <string name="port4_chatlist4_other_bots">Más átjárók botjai</string>
+    <string name="port4_chatlist4_other_bots_detail">Amíg a botlista látható, a Luna a többi átjáró botjait is beolvassa, ahová be vagy jelentkezve, és az átjáró neve alatt listázza őket. A háttérben semmit nem olvas. Egy koppintás az átjárójára vált, és megnyitja a csevegését.</string>
+    <string name="port4_chatlist4_away_section">Itt: %1$s</string>
+    <string name="port4_chatlist4_away_loading">Botok beolvasása…</string>
+    <string name="port4_chatlist4_away_failed">A botjait most nem sikerült beolvasni.</string>
+    <string name="port4_chatlist4_away_open">%1$s megnyitása itt: %2$s</string>
 </resources>
