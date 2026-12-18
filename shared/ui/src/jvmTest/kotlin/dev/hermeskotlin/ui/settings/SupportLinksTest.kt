@@ -6,19 +6,15 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * Settings › Support Kyllene against `.github/FUNDING.yml` (GitHub's Sponsor button) and the README, so a changed
- * account in one place can't leave the app sending people to the old one.
+ * Settings › Support against the README, so a changed link in one place can't leave the app sending people to the old
+ * one. (The repo has no `.github/FUNDING.yml`: its accounts are the original author's, and a Sponsor button on Luna's
+ * repo would send money meant for them the wrong way.)
  */
 class SupportLinksTest {
 
-    private val funding = File("../../.github/FUNDING.yml").readLines()
-        .mapNotNull { line -> line.split(':', limit = 2).takeIf { it.size == 2 }?.let { (k, v) -> k.trim() to v.trim() } }
-        .toMap()
-
     @Test
-    fun theLinksAreTheFundingAccounts() {
-        assertEquals("https://ko-fi.com/${funding.getValue("ko_fi")}", KOFI_URL)
-        assertEquals("https://github.com/sponsors/${funding.getValue("github")}", SPONSORS_URL)
+    fun theProjectLinkIsLunas() {
+        assertEquals("https://github.com/SupperTomato/luna", REPO_URL)
     }
 
     @Test
