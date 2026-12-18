@@ -7,6 +7,8 @@ import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.network.ApiResult
 import dev.hermeskotlin.core.network.errorMessage
 import dev.hermeskotlin.core.voice.AudioApi
+import dev.hermeskotlin.core.voice.PhoneVoiceClips
+import dev.hermeskotlin.core.voice.speakClip
 import dev.hermeskotlin.core.voice.speechChunks
 import dev.hermeskotlin.core.wear.PhoneReplyOutput
 import dev.hermeskotlin.core.wear.WatchRelay
@@ -35,12 +37,14 @@ class WatchRelayCar4(private val relay: WatchRelay) : Car4Relay {
 /**
  * A reply read aloud on the phone in the gateway's voice, through [phone] (PhoneReplyVoice: the phone's own reply
  * route, quiet while a voice chat is on). Android Auto plays the phone's sound in the car. One at a time: a new one, or
- * [stop], ends the last.
+ * [stop], ends the last. What This phone's Kokoro or a speech server that's down can't voice, the phone's own voice
+ * says ([clips], voicefix4).
  */
 class PhoneCar4Speaker(
     private val audio: AudioApi,
     private val phone: PhoneReplyOutput,
     private val scope: CoroutineScope,
+    private val clips: PhoneVoiceClips? = null,
 ) : Car4Speaker {
     private val _speaking = MutableStateFlow(false)
     override val speaking: StateFlow<Boolean> = _speaking.asStateFlow()
@@ -61,7 +65,7 @@ class PhoneCar4Speaker(
             val lease = launch { audio.ttsLease(gateway, true, profile) }
             try {
                 phone.play(earphonesOnly = false) { index ->
-                    chunks.getOrNull(index)?.let { (audio.speak(gateway, it, profile) as? ApiResult.Success)?.value }
+                    chunks.getOrNull(index)?.let { audio.speakClip(gateway, it, profile, clips) }
                 }
             } finally {
                 withContext(NonCancellable) {

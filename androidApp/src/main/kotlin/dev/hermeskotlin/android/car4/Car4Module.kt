@@ -24,7 +24,7 @@ val car4Module = module {
         WatchRelay(
             gateways = get(), auth = get(), profiles = get(), connection = get(), sessions = get(), audio = get(), host = get(),
             appScope = get(), outbox = get<Car4Outbox>(), bots = get(), botChats = get(), settings = get(), profilesApi = get(),
-            words = CatalogueWatchCallWords,
+            words = CatalogueWatchCallWords, phoneVoiceClips = getOrNull(),
         )
     }
     single {
@@ -32,7 +32,7 @@ val car4Module = module {
         Car4Hermes(
             relay = WatchRelayCar4(get(car4Relay)),
             outbox = get(),
-            speaker = PhoneCar4Speaker(get(), PhoneReplyVoice(get()), get<CoroutineScope>()),
+            speaker = PhoneCar4Speaker(get(), PhoneReplyVoice(get()), get<CoroutineScope>(), clips = getOrNull()),
             jobSource = CronCar4Jobs(get(), get()),
             scope = get<CoroutineScope>(),
             moreInChat = { context.getString(R.string.car4_more_in_chat) },
