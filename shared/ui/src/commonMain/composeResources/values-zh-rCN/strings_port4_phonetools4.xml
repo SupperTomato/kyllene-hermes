@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, phonetools4: the record of phone-tool calls, the agent's widget board and the anti-theft tools. -->
+<resources>
+    <string name="ptl4_rec_note">每条记录也会简要写出代理请求了什么：不含消息正文、搜索词和验证码。超过 90 天的记录会自动删除。</string>
+    <string name="ptl4_rec_refused_user">你拒绝了</string>
+    <string name="ptl4_rec_refused_setting">被设置阻止</string>
+    <string name="ptl4_rec_asked">请求：%1$s</string>
+</resources>

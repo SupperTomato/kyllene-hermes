@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, phonetools4: the record of phone-tool calls, the agent's widget board and the anti-theft tools. -->
+<resources>
+    <string name="ptl4_rec_note">Minden bejegyzés röviden azt is mutatja, mit kért az ügynök: az üzenetek szövege, a keresett szavak és a kódok kimaradnak. A 90 napnál régebbi bejegyzések maguktól törlődnek.</string>
+    <string name="ptl4_rec_refused_user">elutasítottad</string>
+    <string name="ptl4_rec_refused_setting">egy beállítás letiltotta</string>
+    <string name="ptl4_rec_asked">Kérés: %1$s</string>
+</resources>

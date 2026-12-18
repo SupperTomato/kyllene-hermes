@@ -110,7 +110,7 @@ class PhoneAccessTest {
         assertEquals(2, log.value.value.size)
         assertNull(log.value.value.first().profile)
         val csv = PhoneActivityLog.csv(log.value.value)
-        assertTrue(csv.startsWith("time,what,agent,path,outcome,reason\n"))
+        assertTrue(csv.startsWith("time,what,agent,path,outcome,reason,asked,refused_by\n"))
         assertTrue("connector,done" in csv)
         assertTrue("\"'=HYPERLINK(\"\"x\"\")\"" in csv)
         log.clear()

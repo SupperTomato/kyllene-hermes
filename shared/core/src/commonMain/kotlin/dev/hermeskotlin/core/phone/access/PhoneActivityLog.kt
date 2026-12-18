@@ -3,6 +3,8 @@ package dev.hermeskotlin.core.phone.access
 import dev.hermeskotlin.core.storage.KeyValueStore
 import io.ktor.util.date.getTimeMillis
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlin.time.Instant
@@ -21,8 +23,14 @@ data class PhoneActivity(
     val path: Path = Path.HeraldPush,
     /** Why it was refused or failed, as the agent was told. */
     val reason: String? = null,
+    /** What the agent asked, in one short line with free text left out (phonetools4 PhoneCallRecord.asked). */
+    val asked: String? = null,
+    /** Who held a refused call back: the user on the phone, or a setting (phonetools4 PhoneCallRecord.refusedBy). */
+    val refusedBy: RefusedBy? = null,
 ) {
     enum class Outcome { Done, Refused, Failed }
+
+    enum class RefusedBy { User, Setting }
 
     enum class Path { HeraldPush, Connector }
 
@@ -39,11 +47,19 @@ data class PhoneActivity(
 
 /**
  * The phone-tool activity log: every action and lookup the agent ran on the phone, allowed or refused, newest first,
- * kept on the phone (encrypted) up to [MAX] entries. The user reads it in Settings → Phone tools, copies it out, or
- * clears it.
+ * kept on the phone (encrypted) up to [MAX] entries and [MAX_AGE_MS] old. The user reads it in Settings → Phone tools,
+ * copies it out, or clears it.
  */
 class PhoneActivityLog(store: KeyValueStore, scope: CoroutineScope, private val now: () -> Long = ::getTimeMillis) :
     PhoneAccessKept<List<PhoneActivity>>(store, scope, "phone.access.log.v1", ListSerializer(PhoneActivity.serializer()), emptyList()) {
+
+    init {
+        // Entries past their age go once the stored copy is read, not only when the next call is written.
+        scope.launch {
+            loaded.first { it }
+            if (value.value.any { it.atMillis < now() - MAX_AGE_MS }) update { kept(it) }
+        }
+    }
 
     fun record(
         what: String,
@@ -51,9 +67,18 @@ class PhoneActivityLog(store: KeyValueStore, scope: CoroutineScope, private val 
         profile: String? = null,
         path: PhoneActivity.Path = PhoneActivity.Path.HeraldPush,
         reason: String? = null,
+        asked: String? = null,
+        refusedBy: PhoneActivity.RefusedBy? = null,
     ) {
-        val entry = PhoneActivity(what, now(), outcome, profile?.takeIf { it.isNotBlank() }, path, reason?.take(MAX_REASON))
-        update { (listOf(entry) + it).take(MAX) }
+        val entry = PhoneActivity(what, now(), outcome, profile?.takeIf { it.isNotBlank() }, path, reason?.take(MAX_REASON),
+            asked?.take(MAX_ASKED), refusedBy)
+        update { kept(listOf(entry) + it) }
+    }
+
+    /** The newest [MAX], none older than [MAX_AGE_MS]. */
+    private fun kept(entries: List<PhoneActivity>): List<PhoneActivity> {
+        val oldest = now() - MAX_AGE_MS
+        return entries.filter { it.atMillis >= oldest }.take(MAX)
     }
 
     fun clear() {
@@ -62,18 +87,24 @@ class PhoneActivityLog(store: KeyValueStore, scope: CoroutineScope, private val 
 
     companion object {
         const val MAX = 500
-        private const val MAX_REASON = 200
 
-        /** The log as CSV, oldest first, for the user to keep: time (UTC), what, agent, path, outcome, reason. */
+        /** How long an entry is kept: 90 days. */
+        const val MAX_AGE_MS = 90L * 24 * 60 * 60 * 1000
+        private const val MAX_REASON = 200
+        private const val MAX_ASKED = 200
+
+        /** The log as CSV, oldest first, for the user to keep: time (UTC), what, agent, path, outcome, reason, asked, by. */
         fun csv(entries: List<PhoneActivity>): String = buildString {
-            append("time,what,agent,path,outcome,reason\n")
+            append("time,what,agent,path,outcome,reason,asked,refused_by\n")
             for (e in entries.sortedBy { it.atMillis }) {
                 append(Instant.fromEpochMilliseconds(e.atMillis).toString()).append(',')
                 append(cell(e.what)).append(',')
                 append(cell(e.profile.orEmpty())).append(',')
                 append(if (e.path == PhoneActivity.Path.Connector) "connector" else "herald-push").append(',')
                 append(e.outcome.name.lowercase()).append(',')
-                append(cell(e.reason.orEmpty())).append('\n')
+                append(cell(e.reason.orEmpty())).append(',')
+                append(cell(e.asked.orEmpty())).append(',')
+                append(e.refusedBy?.name?.lowercase().orEmpty()).append('\n')
             }
         }
 

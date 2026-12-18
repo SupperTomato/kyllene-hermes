@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, phonetools4: the record of phone-tool calls, the agent's widget board and the anti-theft tools. -->
+<resources>
+    <string name="ptl4_rec_note">Jeder Eintrag sagt auch, worum der Agent gebeten hat, gekürzt: Nachrichtentext, Suchwörter und Codes bleiben weg. Einträge, die älter als 90 Tage sind, verschwinden von selbst.</string>
+    <string name="ptl4_rec_refused_user">von dir abgelehnt</string>
+    <string name="ptl4_rec_refused_setting">von einer Einstellung blockiert</string>
+    <string name="ptl4_rec_asked">Angefragt: %1$s</string>
+</resources>
