@@ -222,7 +222,7 @@ class SidebarHeaderTest {
     }
 
     @Test
-    fun botsUseSingleColumnRowsAndOpenChatFromTheCompactNeedsYouRow() {
+    fun botsUseSingleColumnRowsAndOpenChatFromTheNeedsYouCard() {
         val research = Bot("research", displayName = "Research")
         val writing = Bot("writing", displayName = "Writing")
         var opened: Bot? = null
@@ -250,7 +250,7 @@ class SidebarHeaderTest {
 
         val needsYou = composeRule.onNodeWithText("Research needs you").assertIsDisplayed()
         val alertBounds = needsYou.getUnclippedBoundsInRoot()
-        assertTrue(alertBounds.bottom - alertBounds.top <= 52.dp, "The alert should fit one compact row")
+        assertTrue(alertBounds.bottom - alertBounds.top >= 64.dp, "The alert must retain its glass row height")
         needsYou.performClick()
         assertEquals(research, opened)
     }
