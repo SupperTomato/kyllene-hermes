@@ -3,6 +3,7 @@ package dev.hermeskotlin.desktop
 import dev.hermeskotlin.ui.update.ManagedUpdateFailure
 import dev.hermeskotlin.ui.update.ManagedUpdatePhase
 import java.io.IOException
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -12,6 +13,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -147,6 +149,7 @@ class FlatpakUpdateControllerTest {
             f.startUpdate()
             val requested = f.latest
             withTimeout(2_000) { f.controller.state.first { it.phase == ManagedUpdatePhase.Failed } }
+            f.settle()
             assertEquals(ManagedUpdateFailure.Uncertain, f.controller.state.value.failure)
             assertTrue(requested.closed)
             assertEquals(1, requested.updates)
@@ -215,6 +218,7 @@ class FlatpakUpdateControllerTest {
             f.latest.restartGate = CompletableDeferred()
             f.controller.restart()
             withTimeout(2_000) { f.controller.state.first { it.phase == ManagedUpdatePhase.Failed } }
+            f.settle()
             f.controller.restart()
             assertEquals(ManagedUpdateFailure.RestartFailed, f.controller.state.value.failure)
             assertEquals(1, f.monitors.sumOf { it.spawns })
@@ -310,26 +314,37 @@ class FlatpakUpdateControllerTest {
             assertEquals(0, f.restarts)
         }
 
+    /**
+     * The scope is unconfined, so a timeout's handler (and the quiet reopen it starts) runs on kotlinx's timer thread
+     * while the test thread reads: everything the controller writes is thread-safe here, and timeout tests [settle].
+     */
     private class Fixture(val supported: Boolean = true, timeoutMillis: Long = 60_000,
         val earlyProgress: Boolean = false, val updateError: Exception? = null,
         val terminalBeforeReply: Boolean = false) : AutoCloseable {
-        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
-        val monitors = mutableListOf<Monitor>()
-        var restarts = 0
-        var openGate: CompletableDeferred<Unit>? = null
-        var opens = 0
+        private val job = SupervisorJob()
+        val scope = CoroutineScope(job + Dispatchers.Unconfined)
+        private val opened = mutableListOf<Monitor>()
+        /** A snapshot: the controller may open another monitor on its own thread meanwhile. */
+        val monitors: List<Monitor> get() = synchronized(opened) { opened.toList() }
+        private val restartCount = AtomicInteger()
+        val restarts get() = restartCount.get()
+        @Volatile var openGate: CompletableDeferred<Unit>? = null
+        private val openCount = AtomicInteger()
+        val opens get() = openCount.get()
         val controller = FlatpakUpdateController(scope, open = { emit ->
-            opens++
+            openCount.incrementAndGet()
             if (!supported) null else Monitor(emit).also {
-                monitors += it
+                synchronized(opened) { opened += it }
                 it.updateError = updateError
                 if (terminalBeforeReply) it.updateGate = CompletableDeferred()
                 openGate?.await()
                 emit(FlatpakUpdateEvent.Info(FlatpakUpdateInfo("A", "A", "B")))
                 if (earlyProgress) emit(FlatpakUpdateEvent.Progress(2))
             }
-        }, onRestartAccepted = { restarts++ }, operationTimeoutMillis = timeoutMillis)
+        }, onRestartAccepted = { restartCount.incrementAndGet() }, operationTimeoutMillis = timeoutMillis)
         val latest get() = monitors.last()
+        /** Waits until the controller's coroutines are done: after a timeout it fails, then reopens a monitor. */
+        suspend fun settle() = withTimeout(2_000) { while (job.children.any()) delay(1) }
         val phase get() = controller.state.value.phase
         fun startUpdate() {
             controller.setEnabled(true)
@@ -340,9 +355,9 @@ class FlatpakUpdateControllerTest {
     }
 
     private class Monitor(val emit: (FlatpakUpdateEvent) -> Unit) : FlatpakUpdateMonitor {
-        var updates = 0
-        var spawns = 0
-        var closed = false
+        @Volatile var updates = 0
+        @Volatile var spawns = 0
+        @Volatile var closed = false
         var restartPid = 42L
         var restartError: Exception? = null
         var updateError: Exception? = null

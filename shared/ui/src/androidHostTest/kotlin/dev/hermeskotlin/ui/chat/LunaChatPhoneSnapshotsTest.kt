@@ -32,7 +32,7 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isPopup
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -91,6 +91,10 @@ import kotlin.test.assertTrue
 @Config(sdk = [35], qualifiers = "w360dp-h880dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class LunaChatPhoneSnapshotsTest {
+    // The v2 rule queues effects on a StandardTestDispatcher, as the main thread does in the app. The v1 rule's
+    // unconfined dispatcher resumed a coroutine on whichever thread woke it: reply Markdown parses on
+    // Dispatchers.Default, and the chat's follow-the-end collector then called scrollToItem, which measures, on that
+    // worker while the main thread was laying the same view out ("performMeasureAndLayout called during measure layout").
     private val compose = createAndroidComposeRule<LunaChatSnapshotActivity>()
 
     @get:Rule
