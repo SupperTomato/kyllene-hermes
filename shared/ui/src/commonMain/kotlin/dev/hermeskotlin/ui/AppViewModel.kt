@@ -280,11 +280,38 @@ class AppViewModel(
      */
     private fun newChatFromLink(link: ChatLink, draft: ComposeDraft? = link.draft) {
         val gateway = signedInGateway() ?: return
+        askChat()
         link.title?.let { viewModelScope.nameNewChatFromLink(host, it) }
         val profile = link.profile?.takeIf { it != currentProfile() }
         if (profile == null) return newChat(draft, title = link.title)
         cancelPendingCall()
         _route.value = Route.Chat(newChatTarget(gateway, profile).copy(draft = draft, title = link.title))
+    }
+
+    private val _chatAsked = MutableStateFlow(false)
+
+    /**
+     * Something outside the chat list asked for a chat to show (a notification, a link, a shortcut, a link's Send): a
+     * phone on Home shows the chat then, once ([consumeChatAsked]). Opening a chat from the list says so itself.
+     */
+    val chatAsked: StateFlow<Boolean> = _chatAsked.asStateFlow()
+
+    /** The screen showed the chat [chatAsked] asked for. */
+    fun consumeChatAsked() {
+        _chatAsked.value = false
+    }
+
+    private fun askChat() {
+        _chatAsked.value = true
+    }
+
+    /**
+     * Talk, the dock's moon: a fresh voice chat in the chats' gateway and profile, as the assistant's Talk opens one.
+     * With a voice chat already going, the chat it's in shows instead.
+     */
+    fun talk() {
+        if (voiceCallActive()) return askChat()
+        openFreshVoiceChat()
     }
 
     fun dismissCallError() { _callError.value = null }
@@ -382,6 +409,8 @@ class AppViewModel(
                     val open = (_route.value as? Route.Chat)?.target?.storedSessionId
                     val bot = link.bot
                     val stored = link.storedSessionId
+                    // A phone on Home shows the chat the link opens; a share's chat picker or a link's Send waits there.
+                    if (bot != null || stored != null || !link.chooseTarget && !link.confirmSend) askChat()
                     when {
                         bot != null -> {
                             val readUpTo = stored?.let { lastLook(it, profile = bot) }
@@ -930,6 +959,7 @@ class AppViewModel(
         // A share waiting for its chat was for this account's chats, and so was a link's text waiting for Send.
         _sharePicker.value = null
         _linkSend.value = null
+        _chatAsked.value = false
         launchTransition {
             // First, so the chats are put away even if what follows waits on an unreachable gateway and the app is
             // closed: the account's copies stay on the device for when it signs in again (OfflineCache.setAside).

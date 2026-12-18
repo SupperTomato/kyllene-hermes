@@ -77,6 +77,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.lazy.itemsIndexed
+import dev.hermeskotlin.designsystem.components.skyBackground
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -387,6 +390,8 @@ fun SessionsSidebar(
     undoToast: Boolean = false,
     /** The open chat's profile: the Bots list's Side chats follow it to its bot. */
     openProfile: String? = null,
+    /** Talk, Home's moon on the dock and the cover screen: a voice chat. */
+    onTalk: () -> Unit = {},
     viewModel: SessionsViewModel = koinViewModel(),
     bots: BotsViewModel = koinViewModel(),
     rooms: RoomsViewModel = koinViewModel(),
@@ -423,9 +428,13 @@ fun SessionsSidebar(
     val pinnedCollapsed = settings?.pinnedCollapsed ?: false
     val threadsCollapsed = settings?.threadsCollapsed ?: false
     val projectsAsDropdown = settings?.projectsAsDropdown ?: false
+    // Luna's Home and wide sidebar (ui/shell, ui/home); the old sidebar in previews and tests that draw it alone.
+    val listMode = dev.hermeskotlin.ui.shell.LocalLunaListMode.current
+    val luna = listMode != dev.hermeskotlin.ui.shell.LunaListMode.Classic
     // Without its switch, the sidebar shows the view picked in Settings, whatever was last picked on this gateway.
-    val modeSwitch = settings?.sidebarModeSwitch ?: true
-    val mode = settings?.sidebarMode(pickedMode) ?: pickedMode
+    // Luna's Bots is a filter chip, always there.
+    val modeSwitch = luna || (settings?.sidebarModeSwitch ?: true)
+    val mode = if (luna) pickedMode else settings?.sidebarMode(pickedMode) ?: pickedMode
     // The bots' side is read from the gateway only while it shows, so the view model shows it too; not kept as
     // the gateway's pick, which stays for when the switch is back.
     LaunchedEffect(modeSwitch, mode, pickedMode) {
@@ -444,6 +453,12 @@ fun SessionsSidebar(
         shownNavPages(settings, isDesktop, pushAvailable)
     }
     var profilesOpen by remember { mutableStateOf(false) }
+    // Home's chips narrow the chats to the Unread or Pinned ones; Bots and Archived are the lists they always were.
+    var homeNarrow by rememberSaveable { mutableStateOf(dev.hermeskotlin.ui.home.LunaHomeFilter.All) }
+    // Luna's menu sheet and Edit this menu (ui/shell/LunaMenu.kt); All chats on the cover screen.
+    var menuOpen by remember { mutableStateOf(false) }
+    var editMenuOpen by remember { mutableStateOf(false) }
+    var coverAll by rememberSaveable { mutableStateOf(false) }
 
     var searchOpen by remember { mutableStateOf(false) }
     var searchFocusAsks by remember { mutableIntStateOf(0) }
@@ -583,7 +598,8 @@ fun SessionsSidebar(
     }
     val pageOpen = scheduledOpen || inboxOpen || routinesOf != null || capabilitiesOpen || configOpen || pluginsOpen || insightsOpen || magpieOpen || subscriptionUsageOpen || filesProject != null || chats3Page != null || roomsBotsPage != null || todayOpen
 
-    val showHubTab = navPages.isNotEmpty()
+    // Luna's menu and the wide sidebar's rows hold Hub's pages: no Hub tab there.
+    val showHubTab = navPages.isNotEmpty() && !luna
     LaunchedEffect(showHubTab) { if (!showHubTab) hubOpen = false }
     // The Bots tab cannot show while Hub is open.
     LaunchedEffect(visible, hubOpen, showHubTab) {
@@ -631,12 +647,18 @@ fun SessionsSidebar(
     // sidebar (handled below), and closes an open page even when its docked sidebar is folded away.
     val filterBacks = !isDesktop && state.filter != SessionListFilter.Recent
     val hubBacks = !isDesktop && hubOpen && showHubTab
-    PlatformBackHandler(enabled = visible && (selection.active || searchOpen || pageOpen || filterBacks || hubBacks) || pageInMain && pageOpen) {
+    // Home's other chips step back to All, as Archived steps back to the chats.
+    val chipBacks = luna && !isDesktop && (homeNarrow != dev.hermeskotlin.ui.home.LunaHomeFilter.All || mode == SidebarMode.Bots)
+    PlatformBackHandler(enabled = visible && (selection.active || searchOpen || pageOpen || filterBacks || hubBacks || chipBacks) || pageInMain && pageOpen) {
         when {
             selection.active && visible -> selection = selection.clear()
             searchOpen && visible -> closeSearch()
             pageOpen -> backFromPage()
             filterBacks -> viewModel.setFilter(SessionListFilter.Recent)
+            chipBacks -> {
+                homeNarrow = dev.hermeskotlin.ui.home.LunaHomeFilter.All
+                pickMode(SidebarMode.Chats)
+            }
             else -> hubOpen = false
         }
     }
@@ -768,6 +790,7 @@ fun SessionsSidebar(
                 hubOpen = false
                 closePages()
                 if (state.filter != SessionListFilter.Recent) viewModel.setFilter(SessionListFilter.Recent)
+                homeNarrow = dev.hermeskotlin.ui.home.LunaHomeFilter.All
                 when (shortcut.page) {
                     SidebarPage.Chats -> pickMode(SidebarMode.Chats)
                     SidebarPage.Bots -> pickMode(SidebarMode.Bots)
@@ -786,6 +809,9 @@ fun SessionsSidebar(
                     SidebarPage.Today -> todayOpen = true
                 }
             }
+            // Luna's menu and its editor, from the palette; left to the app too, which shows the list.
+            Shortcut.LunaMenu -> false.also { if (luna) menuOpen = true }
+            Shortcut.LunaEditMenu -> false.also { if (luna) editMenuOpen = true }
             else -> false
         }
     }
@@ -898,6 +924,8 @@ fun SessionsSidebar(
                 onSessionExpired = onSessionExpired,
                 owner = RoutineOwner(bot.name, bot.label),
             )
+            // Luna: Skills & tools is one page over the profile's skills and tools and the Skills Hub (ui/shell).
+            capabilitiesOpen && luna -> dev.hermeskotlin.ui.shell.LunaSkillsToolsHost(gateway, profile, onBack = ::backFromPage, onSessionExpired = onSessionExpired)
             capabilitiesOpen -> CapabilitiesPage(
                 gateway = gateway,
                 profile = profile,
@@ -917,6 +945,20 @@ fun SessionsSidebar(
                 onBack = ::backFromPage,
                 onSessionExpired = onSessionExpired,
                 onOpenPlugin = onOpenPlugin,
+            )
+            // Luna: Insights & usage is one page with both halves (ui/shell); switching halves reopens it on the other.
+            (insightsOpen || subscriptionUsageOpen) && luna -> dev.hermeskotlin.ui.shell.LunaInsightsUsageHost(
+                gateway = gateway,
+                profile = profile,
+                initial = if (subscriptionUsageOpen) dev.hermeskotlin.ui.shell.LunaInsightsTab.Usage else dev.hermeskotlin.ui.shell.LunaInsightsTab.Insights,
+                visible = pageVisible,
+                onBack = ::backFromPage,
+                onSessionExpired = onSessionExpired,
+                onOpenChat = { id, title -> onOpenSession(SessionSummary(id, title = title), null) },
+                onTab = { tab ->
+                    subscriptionUsageOpen = tab == dev.hermeskotlin.ui.shell.LunaInsightsTab.Usage
+                    insightsOpen = tab == dev.hermeskotlin.ui.shell.LunaInsightsTab.Insights
+                },
             )
             subscriptionUsageOpen -> SubscriptionUsagePage(gateway, profile, visible = pageVisible, onBack = ::backFromPage)
             insightsOpen -> InsightsPage(
@@ -975,6 +1017,78 @@ fun SessionsSidebar(
             }
         }
     }
+    // Luna: the pages the menu sheet and the wide sidebar's rows open (ui/shell/LunaDestinations.kt), and Home's chips.
+    val menuDestinations = remember(settings?.lunaMenuOrder, settings?.lunaMenuHidden, settings?.sidebarNavHidden, pushAvailable) {
+        dev.hermeskotlin.ui.shell.lunaMenuShown(settings) { it != dev.hermeskotlin.ui.shell.LunaDestination.Inbox || !isDesktop || pushAvailable }
+    }
+    fun openDestination(destination: dev.hermeskotlin.ui.shell.LunaDestination) {
+        if (searchOpen) closeSearch()
+        if (selection.active) selection = selection.clear()
+        hubOpen = false
+        closePages()
+        when (destination) {
+            dev.hermeskotlin.ui.shell.LunaDestination.Today -> todayOpen = true
+            dev.hermeskotlin.ui.shell.LunaDestination.Chats -> {
+                homeNarrow = dev.hermeskotlin.ui.home.LunaHomeFilter.All
+                if (state.filter != SessionListFilter.Recent) viewModel.setFilter(SessionListFilter.Recent)
+                pickMode(SidebarMode.Chats)
+            }
+            dev.hermeskotlin.ui.shell.LunaDestination.BotsRooms -> {
+                if (state.filter != SessionListFilter.Recent) viewModel.setFilter(SessionListFilter.Recent)
+                pickMode(SidebarMode.Bots)
+            }
+            dev.hermeskotlin.ui.shell.LunaDestination.Inbox -> inboxOpen = true
+            dev.hermeskotlin.ui.shell.LunaDestination.Scheduled -> scheduledOpen = true
+            dev.hermeskotlin.ui.shell.LunaDestination.SkillsTools -> capabilitiesOpen = true
+            dev.hermeskotlin.ui.shell.LunaDestination.Plugins -> pluginsOpen = true
+            dev.hermeskotlin.ui.shell.LunaDestination.Config -> configOpen = true
+            dev.hermeskotlin.ui.shell.LunaDestination.InsightsUsage -> insightsOpen = true
+            dev.hermeskotlin.ui.shell.LunaDestination.Magpie -> magpieOpen = true
+            dev.hermeskotlin.ui.shell.LunaDestination.Settings -> onOpenSettings()
+        }
+    }
+    val shownDestination = lunaShownDestination(pageKey, mode == SidebarMode.Bots)
+    val homeChip = when {
+        state.filter == SessionListFilter.Archived -> dev.hermeskotlin.ui.home.LunaHomeFilter.Archived
+        mode == SidebarMode.Bots -> dev.hermeskotlin.ui.home.LunaHomeFilter.Bots
+        else -> homeNarrow
+    }
+    val selectChip: (dev.hermeskotlin.ui.home.LunaHomeFilter) -> Unit = { chip ->
+        if (selection.active) selection = selection.clear()
+        if (searchOpen) closeSearch()
+        closePages()
+        homeNarrow = if (chip == dev.hermeskotlin.ui.home.LunaHomeFilter.Unread || chip == dev.hermeskotlin.ui.home.LunaHomeFilter.Pinned) chip else dev.hermeskotlin.ui.home.LunaHomeFilter.All
+        val archived = chip == dev.hermeskotlin.ui.home.LunaHomeFilter.Archived
+        if ((state.filter == SessionListFilter.Archived) != archived) viewModel.setFilter(if (archived) SessionListFilter.Archived else SessionListFilter.Recent)
+        pickMode(if (chip == dev.hermeskotlin.ui.home.LunaHomeFilter.Bots) SidebarMode.Bots else SidebarMode.Chats)
+    }
+    // Unread and Pinned narrow the chats; a chat is unread with a reply not yet read.
+    val homeKeeps: (SessionSummary) -> Boolean = { s ->
+        when (homeNarrow) {
+            dev.hermeskotlin.ui.home.LunaHomeFilter.Unread -> statuses[s.id]?.newReply == true
+            dev.hermeskotlin.ui.home.LunaHomeFilter.Pinned -> s.pinned
+            else -> true
+        }
+    }
+    val homeNarrowed = luna && homeNarrow != dev.hermeskotlin.ui.home.LunaHomeFilter.All
+    val unreadCount = state.listed.count { statuses[it.id]?.newReply == true }
+    val runningHere = state.listed.count { statuses[it.id]?.running == true }
+    val waitingHere = state.listed.count { statuses[it.id]?.waiting != null }
+    val needsHere = state.listed.count { statuses[it.id]?.needsAttention == true }
+    // The floating dock: on Home, the Inbox and Today, not over a search, a selection or the keyboard.
+    val imeUp = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    val coverHome = listMode == dev.hermeskotlin.ui.shell.LunaListMode.Home && dev.hermeskotlin.ui.LocalWindowFit.current == dev.hermeskotlin.ui.WindowFit.Cover &&
+        !coverAll && pageKey == null && !searchOpen && !selection.active
+    PlatformBackHandler(enabled = visible && coverAll && dev.hermeskotlin.ui.LocalWindowFit.current == dev.hermeskotlin.ui.WindowFit.Cover && pageKey == null && !searchOpen) {
+        coverAll = false
+    }
+    val dockShown = listMode == dev.hermeskotlin.ui.shell.LunaListMode.Home && !selection.active && !searchOpen && !imeUp && !coverHome &&
+        (pageKey == null || inboxOpen || todayOpen)
+    val dockPlace = when {
+        inboxOpen -> dev.hermeskotlin.ui.shell.LunaDockPlace.Inbox
+        todayOpen -> dev.hermeskotlin.ui.shell.LunaDockPlace.Today
+        else -> dev.hermeskotlin.ui.shell.LunaDockPlace.Chats
+    }
     if (pageInMain && mainPage != null) {
         val latest by rememberUpdatedState(pageView)
         DisposableEffect(pageKey) {
@@ -987,7 +1101,8 @@ fun SessionsSidebar(
     }
 
     SidebarFrame(
-        modifier = Modifier.onPreviewKeyEvent { event ->
+        // Home stands on the sky, with its stars (Settings › Appearance › Sky); the wide sidebar on its nav glass.
+        modifier = Modifier.then(if (listMode == dev.hermeskotlin.ui.shell.LunaListMode.Home) Modifier.skyBackground(stars = true) else Modifier).onPreviewKeyEvent { event ->
             if (isDesktop && sidebarTab == MobileSidebarTab.Hub && !pageOpen && !searchOpen &&
                 !selection.active && state.filter == SessionListFilter.Recent &&
                 event.type == KeyEventType.KeyDown && event.key == Key.Escape
@@ -1000,7 +1115,19 @@ fun SessionsSidebar(
             }
         },
     ) { footer ->
-        if (pageKey != null && !pageInMain && !searchOpen) pageView() else Column(Modifier.fillMaxSize()) {
+        if (coverHome) {
+            // The flip phone's cover screen: the moon, the last chats and Talk (ui/home/LunaCoverHome.kt).
+            dev.hermeskotlin.ui.home.LunaCoverHome(
+                chats = visibleRecent.take(2),
+                statuses = statuses,
+                onOpen = open,
+                onTalk = onTalk,
+                onAll = { coverAll = true },
+            )
+        } else if (pageKey != null && !pageInMain && !searchOpen) {
+            // The Inbox and Today keep the dock below them on Home.
+            Box(Modifier.fillMaxSize().padding(bottom = if (dockShown) dev.hermeskotlin.ui.shell.LunaDockReserve else 0.dp)) { pageView() }
+        } else Column(Modifier.fillMaxSize()) {
             when {
                 selection.active -> SelectionHeader(
                     count = selectedSessions.size,
@@ -1020,7 +1147,7 @@ fun SessionsSidebar(
                     }
                     shown?.firstOrNull()?.let(open)
                 })
-                state.filter != SessionListFilter.Recent -> SubpageHeader(
+                !luna && state.filter != SessionListFilter.Recent -> SubpageHeader(
                     title = stringResource(state.filter.label),
                     onBack = {
                         restoreHubOnBack()
@@ -1037,6 +1164,44 @@ fun SessionsSidebar(
                         }
                     },
                 )
+                // Luna: the wordmark, then Home's greeting or the wide sidebar's pages, then the chips (ui/home, ui/shell).
+                luna -> Column(Modifier.fillMaxWidth()) {
+                    dev.hermeskotlin.ui.home.LunaHomeBar(
+                        onSearch = { searchOpen = true },
+                        onNewChat = {
+                            closePages()
+                            onNewChat(state.project.takeIf { state.filter == SessionListFilter.Recent })
+                        },
+                        modifier = Modifier.clearOfWindowControls(),
+                    )
+                    if (listMode == dev.hermeskotlin.ui.shell.LunaListMode.Home && roomyHome()) {
+                        dev.hermeskotlin.ui.home.LunaGreetingBlock(
+                            greeting = dev.hermeskotlin.ui.home.lunaGreetingFor(dev.hermeskotlin.ui.components.localMoment(recentNow).hour),
+                            moon = if (dev.hermeskotlin.designsystem.components.LocalLunaSky.current.realMoon) dev.hermeskotlin.designsystem.components.rememberShownMoon() else null,
+                            working = runningHere,
+                            waiting = waitingHere,
+                        )
+                    }
+                    if (listMode == dev.hermeskotlin.ui.shell.LunaListMode.Nav) {
+                        dev.hermeskotlin.ui.shell.LunaNavRows(
+                            menuDestinations, shownDestination.takeIf { pageInMain || pageKey == null }, inboxUnread, ::openDestination,
+                            modifier = Modifier.padding(bottom = 6.dp),
+                            rowHeight = if (isDesktop) 38.dp else 48.dp,
+                        )
+                    }
+                    dev.hermeskotlin.ui.home.LunaHomeChips(
+                        selected = homeChip,
+                        unread = unreadCount,
+                        onSelect = selectChip,
+                        modifier = Modifier.padding(bottom = 6.dp),
+                        needsYou = needsHere,
+                        needsYouOn = attentionFilter == AttentionFilter.NeedsAttention,
+                        onNeedsYou = { viewModel.setAttentionFilter(if (attentionFilter == AttentionFilter.NeedsAttention) AttentionFilter.All else AttentionFilter.NeedsAttention) },
+                        working = runningHere,
+                        workingOn = attentionFilter == AttentionFilter.Running,
+                        onWorking = { viewModel.setAttentionFilter(if (attentionFilter == AttentionFilter.Running) AttentionFilter.All else AttentionFilter.Running) },
+                    )
+                }
                 else -> MainHeader(
                     gatewayLabel = gateway.savedLabel(),
                     connection = connection,
@@ -1151,6 +1316,7 @@ fun SessionsSidebar(
                     searchOpen && searchResults == null -> SessionList(
                         sections.others, selectedId, click, rowActions,
                         menu = rowMenu,
+                        listMode = listMode,
                         swipeRight = pinSwipe,
                         swipeLeft = archiveSwipe,
                         statuses = statuses,
@@ -1177,6 +1343,7 @@ fun SessionsSidebar(
                         else -> SessionList(
                             searchResults, selectedId, click, rowActions,
                             menu = rowMenu,
+                            listMode = listMode,
                             swipeRight = pinSwipe,
                             swipeLeft = archiveSwipe,
                             showSnippets = true,
@@ -1191,14 +1358,15 @@ fun SessionsSidebar(
                     } }
                     }
                     state.filter == SessionListFilter.Recent -> SessionList(
-                        sessions = sections.others.filter { attentionFilter.keeps(statuses[it.id]) },
+                        sessions = sections.others.filter { attentionFilter.keeps(statuses[it.id]) && (!luna || homeKeeps(it)) },
                         selectedId = selectedId,
                         onOpen = click,
                         onActions = rowActions,
                         menu = rowMenu,
+                        listMode = listMode,
                         swipeRight = pinSwipe,
                         swipeLeft = archiveSwipe,
-                        threads = shownThreads,
+                        threads = if (homeNarrowed) emptyList() else shownThreads,
                         onOpenThread = { click(it.session) },
                         onThreadActions = { threadActions = it },
                         reorderingThreads = reorderingThreads && attentionFilter == AttentionFilter.All && !selection.active,
@@ -1216,7 +1384,7 @@ fun SessionsSidebar(
                         drafts = drafts,
                         sectioned = true,
                         mobileGrouped = true,
-                        showPriorityWaiting = attentionFilter == AttentionFilter.All,
+                        showPriorityWaiting = attentionFilter == AttentionFilter.All && !homeNarrowed,
                         nowMillis = recentNow,
                         projectIndex = projectIndex,
                         shownProject = state.project,
@@ -1242,6 +1410,13 @@ fun SessionsSidebar(
                                 // Stand-in rows rather than a spinner: switching profile keeps the sidebar open, and
                                 // the list then fills in where it will be.
                                 state.loading -> item(key = "loading") { ListSkeleton() }
+                                luna && state.error != null && state.listed.isEmpty() -> item(key = "error") {
+                                    dev.hermeskotlin.ui.home.LunaHomeEmpty(
+                                        dev.hermeskotlin.ui.home.LunaHomeEmptyKind.Offline,
+                                        detail = state.error,
+                                        onAction = viewModel::refresh,
+                                    )
+                                }
                                 state.error != null -> item(key = "error") {
                                     ListNotice(
                                         stringResource(Res.string.sessions_load_failed_detail, state.error.orEmpty()),
@@ -1250,9 +1425,22 @@ fun SessionsSidebar(
                                     )
                                 }
                                 state.project != null && state.projectSessions == null -> item(key = "project-loading") { ListSkeleton() }
+                                // Luna's designed empty states: a first run, and a gateway out of reach with nothing saved.
+                                luna && state.listed.isEmpty() && state.project == null -> item(key = "empty") {
+                                    dev.hermeskotlin.ui.home.LunaHomeEmpty(
+                                        dev.hermeskotlin.ui.home.LunaHomeEmptyKind.FirstRun,
+                                        onAction = { onNewChat(null) },
+                                    )
+                                }
                                 state.listed.isEmpty() -> item(key = "empty") {
                                     ListNotice(
                                         stringResource(if (state.project != null) Res.string.sessions_empty_project else Res.string.sessions_empty),
+                                    )
+                                }
+                                homeNarrowed && state.listed.none(homeKeeps) -> item(key = "narrow-empty") {
+                                    dev.hermeskotlin.ui.home.LunaHomeEmpty(
+                                        if (homeNarrow == dev.hermeskotlin.ui.home.LunaHomeFilter.Unread) dev.hermeskotlin.ui.home.LunaHomeEmptyKind.NoUnread
+                                        else dev.hermeskotlin.ui.home.LunaHomeEmptyKind.NoPinned,
                                     )
                                 }
                                 attentionFilter == AttentionFilter.Running && state.listed.none { statuses[it.id]?.running == true } -> item(key = "none-running") {
@@ -1276,9 +1464,10 @@ fun SessionsSidebar(
                                         projectAnchor = button
                                         projectActions = project
                                     },
-                                    attentionFilter = attentionFilter,
-                                    runningCount = runningCount,
-                                    needsAttentionCount = needsAttentionCount,
+                                    // Luna's chips carry Needs you and Working: the row keeps the projects alone.
+                                    attentionFilter = if (luna) AttentionFilter.All else attentionFilter,
+                                    runningCount = if (luna) 0 else runningCount,
+                                    needsAttentionCount = if (luna) 0 else needsAttentionCount,
                                     onSelectAttention = viewModel::setAttentionFilter,
                                     projectsAsChips = isDesktop && !projectsAsDropdown,
                                 )
@@ -1305,6 +1494,7 @@ fun SessionsSidebar(
                         onOpen = open,
                         onActions = rowActions,
                         menu = rowMenu,
+                        listMode = listMode,
                         swipeRight = archiveSwipe,
                         swipeLeft = deleteSwipe,
                         canLoadMore = state.canLoadMore,
@@ -1344,7 +1534,27 @@ fun SessionsSidebar(
                     modifier = footer,
                     onMove = { bulkMove = selectedSessions }.takeIf { state.projects.any { it.path != null && !it.isNoProject } },
                 )
-            } else if (!searchOpen && state.filter == SessionListFilter.Recent && (pageKey == null || pageInMain)) {
+            } else if (listMode == dev.hermeskotlin.ui.shell.LunaListMode.Home) {
+                // Home's floating dock: Chats, Inbox, Talk, Today and Menu (ui/shell/LunaMenu.kt).
+                Column(footer.fillMaxWidth()) {
+                    state.message?.let { MessageBanner(it.text(), onDismiss = viewModel::dismissMessage, modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)) }
+                    if (dockShown) {
+                        dev.hermeskotlin.ui.shell.LunaHomeDock(
+                            place = dockPlace.takeIf { pageKey == null || inboxOpen || todayOpen },
+                            inboxUnread = inboxUnread > 0,
+                            onPlace = { place ->
+                                when (place) {
+                                    dev.hermeskotlin.ui.shell.LunaDockPlace.Chats -> openDestination(dev.hermeskotlin.ui.shell.LunaDestination.Chats)
+                                    dev.hermeskotlin.ui.shell.LunaDockPlace.Inbox -> openDestination(dev.hermeskotlin.ui.shell.LunaDestination.Inbox)
+                                    dev.hermeskotlin.ui.shell.LunaDockPlace.Today -> openDestination(dev.hermeskotlin.ui.shell.LunaDestination.Today)
+                                }
+                            },
+                            onTalk = onTalk,
+                            onMenu = { menuOpen = true },
+                        )
+                    }
+                }
+            } else if (!luna && !searchOpen && state.filter == SessionListFilter.Recent && (pageKey == null || pageInMain)) {
                 MobileBottomDock(
                     tabs = sidebarTabs,
                     selectedTab = sidebarTab,
@@ -1525,6 +1735,28 @@ fun SessionsSidebar(
             onSwitchProfile(profileToStore(picked, roster))
         },
     )
+    if (luna) {
+        // Luna's menu sheet and Edit this menu (ui/shell/LunaMenu.kt).
+        val profileWords = activeProfile?.label?.takeIf { (roster?.profiles?.size ?: 0) > 1 }
+        dev.hermeskotlin.ui.shell.LunaMenuSheet(
+            visible = menuOpen,
+            tiles = menuDestinations,
+            where = listOfNotNull(gateway.savedLabel(), profileWords).joinToString(" · "),
+            connected = connection?.let { it is ConnectionState.Connected },
+            inboxUnread = inboxUnread,
+            onPick = ::openDestination,
+            onAccount = openAccount,
+            onSearch = { shortcutBus.fire(Shortcut.CommandPalette) },
+            onEdit = { editMenuOpen = true },
+            onDismiss = { menuOpen = false },
+        )
+        dev.hermeskotlin.ui.shell.LunaMenuEditSheet(
+            visible = editMenuOpen,
+            settings = settings,
+            onUpdate = { change -> settingsStore.update(change) },
+            onDismiss = { editMenuOpen = false },
+        )
+    }
 }
 
 /** The launch profile is stored as "none picked", so calls stay exactly as before profiles. */
@@ -1684,6 +1916,113 @@ internal fun SessionsSidebarSample(
             )
         }
     }
+}
+
+/**
+ * Luna's Home ([mode] Home) or wide sidebar ([mode] Nav) drawn from [sessions] alone, for previews and snapshots: the
+ * same bar, greeting, chips, list and dock as [SessionsSidebar] draws them there, with nothing to load or act on.
+ * [menuOpen], [editOpen] and [actionsFor] draw the menu sheet, Edit this menu or a chat's long-press sheet open.
+ */
+@Composable
+internal fun LunaHomeSample(
+    sessions: List<SessionSummary>,
+    statuses: Map<String, RowStatus> = emptyMap(),
+    mode: dev.hermeskotlin.ui.shell.LunaListMode = dev.hermeskotlin.ui.shell.LunaListMode.Home,
+    hour: Int = 20,
+    moon: dev.hermeskotlin.designsystem.components.MoonPhase? = dev.hermeskotlin.designsystem.components.MoonPhase.ofAge(10.5),
+    chip: dev.hermeskotlin.ui.home.LunaHomeFilter = dev.hermeskotlin.ui.home.LunaHomeFilter.All,
+    selectedId: String? = null,
+    selectedPage: dev.hermeskotlin.ui.shell.LunaDestination? = dev.hermeskotlin.ui.shell.LunaDestination.Chats,
+    inboxUnread: Int = 3,
+    empty: dev.hermeskotlin.ui.home.LunaHomeEmptyKind? = null,
+    menuOpen: Boolean = false,
+    editOpen: Boolean = false,
+    editSettings: AppSettings = AppSettings(),
+    actionsFor: SessionSummary? = null,
+    nowMillis: Long = Clock.System.now().toEpochMilliseconds(),
+) {
+    val home = mode == dev.hermeskotlin.ui.shell.LunaListMode.Home
+    val keeps: (SessionSummary) -> Boolean = { s ->
+        when (chip) {
+            dev.hermeskotlin.ui.home.LunaHomeFilter.Unread -> statuses[s.id]?.newReply == true
+            dev.hermeskotlin.ui.home.LunaHomeFilter.Pinned -> s.pinned
+            else -> true
+        }
+    }
+    val shown = sessions.filter(keeps)
+    val running = sessions.count { statuses[it.id]?.running == true }
+    val waiting = sessions.count { statuses[it.id]?.waiting != null }
+    CompositionLocalProvider(dev.hermeskotlin.ui.shell.LocalLunaListMode provides mode) {
+        SidebarFrame(Modifier.then(if (home) Modifier.skyBackground(stars = true) else Modifier)) { footer ->
+            Column(Modifier.fillMaxSize()) {
+                dev.hermeskotlin.ui.home.LunaHomeBar(onSearch = {}, onNewChat = {})
+                if (home) {
+                    dev.hermeskotlin.ui.home.LunaGreetingBlock(dev.hermeskotlin.ui.home.lunaGreetingFor(hour), moon, running, waiting)
+                } else {
+                    dev.hermeskotlin.ui.shell.LunaNavRows(
+                        dev.hermeskotlin.ui.shell.lunaMenuShown(AppSettings()), selectedPage, inboxUnread, onPick = {},
+                        modifier = Modifier.padding(bottom = 6.dp), rowHeight = 38.dp,
+                    )
+                }
+                dev.hermeskotlin.ui.home.LunaHomeChips(
+                    selected = chip,
+                    unread = sessions.count { statuses[it.id]?.newReply == true },
+                    onSelect = {},
+                    modifier = Modifier.padding(bottom = 6.dp),
+                    needsYou = sessions.count { statuses[it.id]?.needsAttention == true }.takeIf { !home } ?: 0,
+                    onNeedsYou = {},
+                )
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    SessionList(
+                        sessions = if (empty != null) emptyList() else shown,
+                        selectedId = selectedId,
+                        onOpen = {},
+                        onActions = {},
+                        statuses = statuses,
+                        sectioned = true,
+                        mobileGrouped = true,
+                        showPriorityWaiting = chip == dev.hermeskotlin.ui.home.LunaHomeFilter.All,
+                        nowMillis = nowMillis,
+                        listMode = mode,
+                        status = {
+                            if (empty != null) item(key = "empty") { dev.hermeskotlin.ui.home.LunaHomeEmpty(empty, onAction = {}) }
+                        },
+                    )
+                }
+            }
+            if (home) {
+                dev.hermeskotlin.ui.shell.LunaHomeDock(
+                    place = dev.hermeskotlin.ui.shell.LunaDockPlace.Chats,
+                    inboxUnread = inboxUnread > 0,
+                    onPlace = {},
+                    onTalk = {},
+                    onMenu = {},
+                    modifier = Modifier.align(Alignment.BottomCenter).then(footer),
+                )
+            }
+        }
+    }
+    dev.hermeskotlin.ui.shell.LunaMenuSheet(
+        visible = menuOpen,
+        tiles = dev.hermeskotlin.ui.shell.lunaMenuShown(AppSettings()),
+        where = "Home · Hermes",
+        connected = true,
+        inboxUnread = inboxUnread,
+        onPick = {}, onAccount = {}, onSearch = {}, onEdit = {}, onDismiss = {},
+    )
+    dev.hermeskotlin.ui.shell.LunaMenuEditSheet(visible = editOpen, settings = editSettings, onUpdate = {}, onDismiss = {})
+    SessionActionsSheet(
+        session = actionsFor,
+        onDismiss = {},
+        onSelect = {},
+        onTogglePinned = {},
+        onSetUnread = { _, _ -> },
+        readMark = true,
+        onRename = {},
+        onToggleArchived = {},
+        onDelete = {},
+        onMakeThread = {},
+    )
 }
 
 /** The sidebar's Bots side drawn from [state] alone, for previews: the header, the roster and the bottom dock. */
@@ -2664,6 +3003,8 @@ private fun SessionList(
     onStartSelect: ((SessionSummary) -> Unit)? = null,
     onToggleSelect: (SessionSummary) -> Unit = {},
     status: LazyListScope.() -> Unit = {},
+    /** Luna's Home (pinned chats as cards) or wide sidebar draws the rows in glass lists; Classic as they were. */
+    listMode: dev.hermeskotlin.ui.shell.LunaListMode = dev.hermeskotlin.ui.shell.LunaListMode.Classic,
     header: LazyListScope.() -> Unit = {},
 ) {
     val listState = rememberLazyListState()
@@ -2718,7 +3059,154 @@ private fun SessionList(
         }
     }
 
+    val luna = listMode != dev.hermeskotlin.ui.shell.LunaListMode.Classic
+    // Home's pinned chats as cards (ui/home/LunaHomeRows.kt).
+    val lunaPinCard: @Composable (SessionSummary, Modifier) -> Unit = { session, m ->
+        dev.hermeskotlin.ui.home.LunaPinnedCard(
+            session,
+            status = statuses[session.id],
+            draft = session.id in drafts,
+            selected = session.id == selectedId,
+            onClick = { onOpen(session) },
+            onActions = { onActions(session) },
+            modifier = m,
+        )
+    }
+    val lunaRows: LazyListScope.() -> Unit = lunaRows@{
+        header()
+        val compact = listMode == dev.hermeskotlin.ui.shell.LunaListMode.Nav
+        val cards = listMode == dev.hermeskotlin.ui.shell.LunaListMode.Home && !selectionMode
+        val (priorityWaiting, remaining) = if (sectioned && showPriorityWaiting && !selectionMode) {
+            splitPriorityWaiting(sessions, statuses)
+        } else {
+            emptyList<SessionSummary>() to sessions
+        }
+        val (pinned, unnested) = if (sectioned) remaining.partition { it.pinned } else emptyList<SessionSummary>() to remaining
+        val lunaRow: @Composable (SessionSummary, Boolean, Boolean, Boolean) -> Unit = { session, first, last, branch ->
+            val focus = remember(session.id) { FocusRequester() }
+            DisposableEffect(session.id) {
+                requesters[session.id] = focus
+                onDispose { if (requesters[session.id] === focus) requesters.remove(session.id) }
+            }
+            SwipeRow(
+                start = if (selectionMode) null else swipeRight(session),
+                end = if (selectionMode) null else swipeLeft(session),
+                shape = dev.hermeskotlin.ui.home.lunaSegmentShape(first, last),
+            ) { swipeActions ->
+                dev.hermeskotlin.ui.home.LunaChatRow(
+                    session,
+                    status = statuses[session.id],
+                    draft = session.id in drafts,
+                    selected = !selectionMode && session.id == selectedId,
+                    first = first,
+                    last = last,
+                    onClick = { if (selectionMode) onToggleSelect(session) else onOpen(session) },
+                    onActions = { if (selectionMode) onToggleSelect(session) else onActions(session) },
+                    menu = if (selectionMode) null else menu?.let { items -> { items(session) } },
+                    selectionMode = selectionMode,
+                    checked = session.id in selectedIds,
+                    projectLabel = if (sectioned && session.pinned) projectIndex.labelFor(session, shownProject) else null,
+                    snippet = showSnippets,
+                    compact = compact,
+                    indent = if (branch) BRANCH_INDENT else 0.dp,
+                    onAvatarClick = if (!isDesktop && !selectionMode && onStartSelect != null) ({ onStartSelect(session) }) else null,
+                    modifier = swipeActions.focusRequester(focus),
+                )
+            }
+        }
+        // A glass list of [chats], its branches nested under the chats they came from.
+        fun LazyListScope.lunaGroup(chats: List<SessionSummary>) {
+            val nested = nestBranches(chats)
+            val shown = nested.map { it.session }
+            val branched = nested.filter { it.nested }.mapTo(HashSet()) { it.session.id }
+            itemsIndexed(shown, key = { _, s -> s.id }, contentType = { _, _ -> SessionRowType }) { i, s ->
+                lunaRow(s, i == 0, i == shown.lastIndex, s.id in branched)
+            }
+        }
+        if (!sectioned) {
+            lunaGroup(pinned + unnested)
+            if (loadingMore) item(key = "loading-more") { ListSpinner() }
+            return@lunaRows
+        }
+        if (priorityWaiting.isNotEmpty()) {
+            item(key = "label-needs-you", contentType = SectionLabelType) {
+                dev.hermeskotlin.ui.home.LunaSectionLabel(stringResource(Res.string.luna_shell_section_needs_you), tint = Theme[colors][warning])
+            }
+            lunaGroup(priorityWaiting)
+        }
+        if (threads.isNotEmpty()) {
+            if (reorderingThreads) {
+                item(key = "threads-reorder") {
+                    ThreadReorder(threads, { projectIndex.labelFor(it.session, shownProject) }, onDone = onReordered)
+                }
+            } else {
+                item(key = "label-threads", contentType = SectionLabelType) {
+                    dev.hermeskotlin.ui.home.LunaSectionLabel(
+                        stringResource(Res.string.luna_shell_section_threads),
+                        collapsed = threadsCollapsed.takeIf { onToggleThreads != null },
+                        onToggle = onToggleThreads,
+                        toggleLabel = stringResource(if (threadsCollapsed) Res.string.sessions_show_threads else Res.string.sessions_hide_threads),
+                    )
+                }
+                val shownThreads = visibleThreads(threads, threadsCollapsed, selectedId, statuses, drafts)
+                itemsIndexed(shownThreads, key = { _, t -> "thread-${t.thread.id}" }, contentType = { _, _ -> SessionRowType }) { i, t ->
+                    dev.hermeskotlin.ui.home.LunaChatRow(
+                        t.session.copy(title = t.thread.name),
+                        status = statuses[t.session.id],
+                        draft = t.session.id in drafts,
+                        selected = !selectionMode && (t.session.id == selectedId || t.thread.sessionId == selectedId),
+                        first = i == 0,
+                        last = i == shownThreads.lastIndex,
+                        onClick = { if (!selectionMode) onOpenThread(t) },
+                        onActions = { if (!selectionMode) onThreadActions(t) },
+                        thread = true,
+                        projectLabel = projectIndex.labelFor(t.session, shownProject),
+                        compact = compact,
+                        modifier = Modifier
+                            .then(if (selectionMode) Modifier.alpha(0.45f) else Modifier)
+                            .then(if (isDesktop && !selectionMode) Modifier.onSecondaryPress { onThreadActions(t) } else Modifier),
+                    )
+                }
+            }
+        }
+        if (pinned.isNotEmpty()) {
+            item(key = "label-pinned", contentType = SectionLabelType) {
+                dev.hermeskotlin.ui.home.LunaSectionLabel(
+                    stringResource(Res.string.luna_shell_section_pinned),
+                    collapsed = pinnedCollapsed.takeIf { onTogglePinned != null },
+                    onToggle = onTogglePinned,
+                    toggleLabel = stringResource(if (pinnedCollapsed) Res.string.sessions_show_pinned else Res.string.sessions_hide_pinned),
+                )
+            }
+            val shownPinned = visiblePinned(pinned, pinnedCollapsed, selectedId, statuses, drafts, selectedIds)
+            if (cards) {
+                // Two to a row (the mockup's pinned cards).
+                items(shownPinned.chunked(2), key = { pair -> "pins-${pair.first().id}" }, contentType = { "luna-pins" }) { pair ->
+                    dev.hermeskotlin.ui.home.LunaPinnedPair(
+                        left = { m -> lunaPinCard(pair[0], m) },
+                        right = pair.getOrNull(1)?.let { second -> { m: Modifier -> lunaPinCard(second, m) } },
+                    )
+                }
+            } else {
+                lunaGroup(shownPinned)
+            }
+        }
+        status()
+        val rest = unnested
+        if (mobileGrouped && rest.isNotEmpty()) {
+            groupByDateBucket(rest, nowMillis).forEach { (bucket, chats) ->
+                item(key = "bucket-${bucket.name}", contentType = SectionLabelType) {
+                    dev.hermeskotlin.ui.home.LunaSectionLabel(stringResource(bucket.lunaLabel))
+                }
+                lunaGroup(chats)
+            }
+        } else {
+            lunaGroup(rest)
+        }
+        if (loadingMore) item(key = "loading-more") { ListSpinner() }
+    }
     val rows: LazyListScope.() -> Unit = rows@{
+        if (luna) return@rows lunaRows()
         header()
         val (priorityWaiting, remaining) = if (sectioned && showPriorityWaiting && !selectionMode) {
             splitPriorityWaiting(sessions, statuses)
@@ -2868,7 +3356,7 @@ private fun SessionList(
             state = listState,
             modifier = Modifier.fillMaxSize().arrowFocus().then(if (isDesktop) Modifier.onKeyEvent(jump) else Modifier),
             // Room to scroll the last rows out from under the floating footer.
-            contentPadding = PaddingValues(start = 8.dp, end = 8.dp, bottom = LocalFooterInset.current),
+            contentPadding = PaddingValues(start = if (luna) 12.dp else 8.dp, end = if (luna) 12.dp else 8.dp, bottom = LocalFooterInset.current + if (luna) 16.dp else 0.dp),
             content = {
                 positions.clear()
                 PositionsScope(this, positions).rows()
@@ -3333,7 +3821,7 @@ private fun keyName(key: Key): String? = when (key) {
 }
 
 /** A focused row's [RowMenuItem.key]s, pressed alone. */
-private fun Modifier.menuKeys(menu: () -> List<RowMenuItem>): Modifier = onKeyEvent { event ->
+internal fun Modifier.menuKeys(menu: () -> List<RowMenuItem>): Modifier = onKeyEvent { event ->
     if (event.type != KeyEventType.KeyDown || event.isCtrlPressed || event.isAltPressed || event.isMetaPressed || event.isShiftPressed) {
         return@onKeyEvent false
     }
@@ -4132,3 +4620,31 @@ internal fun MessageBanner(message: String, onDismiss: () -> Unit, modifier: Mod
 
 /** How far a branched chat sits in from the chat it was branched from. */
 private val BRANCH_INDENT = 16.dp
+
+/** The page a wide sidebar's rows mark as showing, from the open page's [pageKey]; the chats or the bots without one. */
+internal fun lunaShownDestination(pageKey: String?, bots: Boolean): dev.hermeskotlin.ui.shell.LunaDestination? = when {
+    pageKey == "inbox" -> dev.hermeskotlin.ui.shell.LunaDestination.Inbox
+    pageKey == "today" -> dev.hermeskotlin.ui.shell.LunaDestination.Today
+    pageKey == "scheduled" -> dev.hermeskotlin.ui.shell.LunaDestination.Scheduled
+    pageKey == "capabilities" -> dev.hermeskotlin.ui.shell.LunaDestination.SkillsTools
+    pageKey == "plugins" -> dev.hermeskotlin.ui.shell.LunaDestination.Plugins
+    pageKey == "config" -> dev.hermeskotlin.ui.shell.LunaDestination.Config
+    pageKey == "insights" || pageKey == "subscription-usage" -> dev.hermeskotlin.ui.shell.LunaDestination.InsightsUsage
+    pageKey == "magpie" -> dev.hermeskotlin.ui.shell.LunaDestination.Magpie
+    pageKey != null -> null
+    bots -> dev.hermeskotlin.ui.shell.LunaDestination.BotsRooms
+    else -> dev.hermeskotlin.ui.shell.LunaDestination.Chats
+}
+
+/** Home has room for its greeting: not a phone on its side, where the chats would be squeezed under it. */
+@Composable
+internal fun roomyHome(): Boolean = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } >= 560.dp
+
+/** A day group's label in Luna's lists: Today, Yesterday, This week, Earlier. */
+private val SessionDateBucket.lunaLabel: StringResource
+    get() = when (this) {
+        SessionDateBucket.Today -> Res.string.luna_shell_section_today
+        SessionDateBucket.Yesterday -> Res.string.luna_shell_section_yesterday
+        SessionDateBucket.Previous7Days -> Res.string.luna_shell_section_week
+        SessionDateBucket.Older -> Res.string.luna_shell_section_earlier
+    }

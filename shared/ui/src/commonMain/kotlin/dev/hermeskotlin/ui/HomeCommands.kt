@@ -11,6 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Archive
+import com.composables.icons.lucide.AudioLines
+import com.composables.icons.lucide.House
+import com.composables.icons.lucide.LayoutGrid
+import com.composables.icons.lucide.ListOrdered
 import com.composables.icons.lucide.AppWindow
 import com.composables.icons.lucide.Blocks
 import com.composables.icons.lucide.Bot
@@ -76,6 +80,8 @@ internal class HomeCommands(
     val theme: (ThemeMode) -> Unit,
     /** Hands a shortcut's action on, as its keys would. */
     val fire: (Shortcut) -> Unit,
+    /** Talk: a voice chat, as the dock's moon starts one; null leaves it out. */
+    val talk: (() -> Unit)? = null,
 )
 
 /**
@@ -119,14 +125,28 @@ internal fun paletteItems(
     val system = stringResource(Res.string.app_theme_system)
     val shortcuts = stringResource(Res.string.app_keyboard_shortcuts)
     val inboxAvailable = SidebarPage.Inbox in navPages(isDesktop, pushAvailable)
+    // Luna's names for the pages its menu renamed; the old names still find them (ui/shell/LunaDestinations.kt).
+    val lunaNames = mapOf(
+        SidebarPage.Capabilities to stringResource(Res.string.luna_shell_dest_skills_tools),
+        SidebarPage.Insights to stringResource(Res.string.luna_shell_dest_insights_usage),
+        SidebarPage.Bots to stringResource(Res.string.luna_shell_dest_bots_rooms),
+    )
+    val home = stringResource(Res.string.luna_shell_palette_home)
+    val talk = stringResource(Res.string.luna_shell_palette_talk)
+    val menu = stringResource(Res.string.luna_shell_palette_menu)
+    val editMenu = stringResource(Res.string.luna_shell_palette_edit_menu)
     return buildList {
         add(PaletteItem(go, newChat, Lucide.SquarePen, keysLabel("Ctrl+N"), "start", commands.newChat))
         add(PaletteItem(go, searchChats, Lucide.Search, keysLabel("Ctrl+Shift+F"), "find history") { commands.fire(Shortcut.SearchChats) })
+        commands.talk?.let { add(PaletteItem(go, talk, Lucide.AudioLines, keywords = "voice call speak moon", run = it)) }
+        add(PaletteItem(go, home, Lucide.House, keywords = "chats list start") { commands.fire(Shortcut.Go(SidebarPage.Chats)) })
+        add(PaletteItem(go, menu, Lucide.LayoutGrid, keywords = "pages navigation") { commands.fire(Shortcut.LunaMenu) })
+        add(PaletteItem(go, editMenu, Lucide.ListOrdered, keywords = "reorder hide pages sidebar") { commands.fire(Shortcut.LunaEditMenu) })
         for ((page, icon, label) in pages) {
             if (page == SidebarPage.Inbox && !inboxAvailable) continue
             // Without the switch the sidebar stays on the view picked in Settings, so neither side is a place to go.
             if (!modeSwitch && (page == SidebarPage.Chats || page == SidebarPage.Bots)) continue
-            add(PaletteItem(go, label, icon, keywords = "sidebar page") { commands.fire(Shortcut.Go(page)) })
+            add(PaletteItem(go, lunaNames[page] ?: label, icon, keywords = "sidebar page $label") { commands.fire(Shortcut.Go(page)) })
         }
         add(PaletteItem(go, settings, Lucide.Settings, keysLabel("Ctrl+,"), "preferences options", commands.settings))
         for ((page, label) in settingsPages) {

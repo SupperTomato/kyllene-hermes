@@ -52,7 +52,6 @@ import dev.hermeskotlin.designsystem.components.LocalOpenModals
 import dev.hermeskotlin.designsystem.components.OpenModals
 import dev.hermeskotlin.designsystem.background
 import dev.hermeskotlin.designsystem.colors
-import dev.hermeskotlin.designsystem.components.SidebarLayout
 import dev.hermeskotlin.designsystem.components.Spinner
 import dev.hermeskotlin.designsystem.components.rememberSidebarState
 import dev.hermeskotlin.core.bots.Bot
@@ -100,7 +99,6 @@ import dev.hermeskotlin.ui.connect.ConnectScreen
 import dev.hermeskotlin.ui.gateways.FailoverToast
 import dev.hermeskotlin.ui.gateways.GatewaysSheet
 import dev.hermeskotlin.ui.sessions.ArchiveUndoToast
-import dev.hermeskotlin.ui.sessions.drawerOver
 import dev.hermeskotlin.ui.sessions.ChatMenu
 import dev.hermeskotlin.ui.sessions.SessionsSidebar
 import dev.hermeskotlin.ui.sessions.ShownChats
@@ -568,6 +566,9 @@ private fun Home(
     val sidebar = rememberSidebarState(settings.dockedSidebarOpen) { open ->
         settingsStore.update { it.copy(dockedSidebarOpen = open) }
     }
+    // Luna's frame: a phone shows Home (the chat list, with the floating dock) or the chat; a wide window docks the
+    // list beside the chat (ui/shell/LunaShell.kt).
+    val shell = dev.hermeskotlin.ui.shell.rememberLunaShellState(sidebar)
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     // Open again after a language picked in Settings redraws the screens.
@@ -636,14 +637,15 @@ private fun Home(
         if (open != liveChat.id && open != next && !chatState.running) app.openBotChat(bot, next)
     }
 
-    // On a desktop, the sidebar's pages open in the chat's place while it's docked beside it.
+    // Where the list is docked beside it (a desktop, a tablet, an unfolded phone), the list's pages open in the
+    // chat's place.
     val mainPage = remember { MainPageSlot() }
-    mainPage.enabled = isDesktop && sidebar.docked
+    mainPage.enabled = shell.docked
 
-    /** Whatever the sidebar opened next (a chat, a room) takes the place of a page beside it. */
+    /** Whatever the list opened next (a chat, a room) takes the place of a page beside it, or of Home on a phone. */
     fun closeDrawer() {
         mainPage.close()
-        if (!sidebar.docked) scope.launch { sidebar.close() }
+        shell.showContent()
     }
 
     /** Picking a chat in the sidebar leaves the open room, so the chat is what shows. */
@@ -653,8 +655,6 @@ private fun Home(
         closeDrawer()
     }
 
-    // A phone's open drawer is the chat list, whose Back leaves the app (ChatListBackHandler); a desktop's closes.
-    PlatformBackHandler(enabled = isDesktop && sidebar.isOpen && !sidebar.docked) { closeDrawer() }
     // A hosted room closes back to the chat before anything else.
     PlatformBackHandler(enabled = openRoom != null) { rooms.close() }
     // A Desktop room's read-only copy closes back to the chat too.
@@ -709,7 +709,7 @@ private fun Home(
         if (!link.current()) { inboxLinks.consume(link); return@LaunchedEffect }
         app.cancelPendingCall()
         try {
-            sidebar.open()
+            shell.showList()
         } finally {
             if (link.current()) shownInboxLink = link else inboxLinks.consume(link)
         }
@@ -793,9 +793,18 @@ private fun Home(
     LaunchedEffect(chatShown) { others.setChatShown(chatShown) }
     // Before the chat list's Back, so that one and any later come first: only leaving the app waits (Dictation3Pill.kt).
     dev.hermeskotlin.ui.chat.Dictation3LeaveHold(chat, chatShown)
-    ChatListBackHandler(sidebar, chatShown)
-    // The phone's drawer over the chat: the sidebar says it all there, so the banner waits until it closes.
-    val drawerOver by remember { derivedStateOf { sidebar.drawerOver } }
+    // A phone's Back in the chat goes Home, and on Home leaves the app (ui/shell/LunaShell.kt).
+    dev.hermeskotlin.ui.shell.LunaHomeBackHandler(shell, chatShown, onShowContent = ::closeDrawer)
+    // Home over the chat on a phone: the list says it all there, so the banner waits until the chat shows.
+    val drawerOver by remember { derivedStateOf { shell.listOver } }
+    // A notification, a link or a shortcut asked for a chat: a phone on Home shows it.
+    val chatAsked by app.chatAsked.collectAsStateWithLifecycle()
+    LaunchedEffect(chatAsked) {
+        if (chatAsked) {
+            closeDrawer()
+            app.consumeChatAsked()
+        }
+    }
     DisposableEffect(others) { onDispose { others.setChatShown(false) } }
     // Every id the open chat goes by (a bot's chat moves on after /compress), so it never counts as another.
     val openIds = setOfNotNull(openSessionId, route.target.storedSessionId, openBot?.canonicalSession?.id, openBot?.canonicalSession?.openId)
@@ -876,7 +885,9 @@ private fun Home(
             Shortcut.CommandPalette -> true.also { paletteOpen = !paletteOpen }
             Shortcut.ShortcutsHelp -> true.also { shortcutsOpen = true }
             // The sidebar has opened the page already; it has to show to be used.
-            is Shortcut.Go -> true.also { scope.launch { sidebar.open() } }
+            is Shortcut.Go -> true.also { scope.launch { shell.showList() } }
+            // The list has opened its menu or the menu's editor (ui/shell/LunaMenu.kt); Home has to show.
+            Shortcut.LunaMenu, Shortcut.LunaEditMenu -> true.also { scope.launch { shell.showList() } }
             Shortcut.NewChat -> true.also {
                 app.newChat()
                 closeDrawerToChat()
@@ -893,20 +904,20 @@ private fun Home(
                     pendingReveal = shortcut
                 }
             }
-            Shortcut.ToggleSidebar -> true.also { scope.launch { sidebar.toggle() } }
+            Shortcut.ToggleSidebar -> true.also { scope.launch { shell.toggleList() } }
             // The sidebar has opened its search already; it has to show to be used.
-            Shortcut.SearchChats -> true.also { scope.launch { sidebar.open() } }
+            Shortcut.SearchChats -> true.also { scope.launch { shell.showList() } }
             else -> false
         }
     }
 
-    // On phones the keyboard makes way for the drawer.
-    LaunchedEffect(sidebar) {
-        snapshotFlow { sidebar.fraction > 0f && !sidebar.docked }.filter { it }.collect { focusManager.clearFocus() }
+    // On phones the keyboard makes way for Home.
+    LaunchedEffect(shell) {
+        snapshotFlow { shell.listOver }.filter { it }.collect { focusManager.clearFocus() }
     }
 
-    SidebarLayout(
-        state = sidebar,
+    dev.hermeskotlin.ui.shell.LunaShellLayout(
+        shell = shell,
         // A desktop window keeps its sidebar docked down to the window's smallest size: a phone's drawer, with a
         // scrim and the chat dragged aside, has no place in one. A phone or tablet docks it where the chat keeps a
         // phone's width beside it.
@@ -914,14 +925,16 @@ private fun Home(
         // A desktop's sidebar is as wide as its edge was last dragged.
         dockedWidth = hingeSidebarWidth() ?: settings.sidebarWidth.dp,
         onDockedWidthChange = if (isDesktop) { width -> settingsStore.update { it.copy(sidebarWidth = width.value.roundToInt()) } } else null,
-        sidebar = {
-            SessionsSidebar(
+        list = {
+            // Home on a phone, the nav glass sidebar where it's docked (ui/home, ui/shell).
+            val listMode = if (shell.docked) dev.hermeskotlin.ui.shell.LunaListMode.Nav else dev.hermeskotlin.ui.shell.LunaListMode.Home
+            CompositionLocalProvider(dev.hermeskotlin.ui.shell.LocalLunaListMode provides listMode) { SessionsSidebar(
                 gateway = route.gateway,
                 profile = chatsProfile,
                 // A page in the chat's place: no chat is showing, so none is marked.
                 selectedId = openSessionId.takeIf { mainPage.content == null },
                 openSessionId = openSessionId,
-                visible = sidebar.isOpen,
+                visible = shell.listShown,
                 // Over the chat, the drawer shows the archive's Undo itself (ArchiveUndoToast waits): the window's
                 // would reach past its edge.
                 undoToast = drawerOver,
@@ -991,9 +1004,10 @@ private fun Home(
                     if (app.openReportChat(chat, launch = profileRoster?.takeIf { it.launchKnown }?.launch)) closeDrawerToChat()
                 },
                 mainPage = mainPage,
-                onRestoreSubscriptionUsage = { if (!sidebar.isOpen) sidebar.open() },
+                onRestoreSubscriptionUsage = { if (!shell.listShown) shell.showList() },
                 shownChats = shownChats,
-            )
+                onTalk = app::talk,
+            ) }
         },
     ) {
         CompositionLocalProvider(LocalBotFaces provides faces) {
@@ -1007,7 +1021,7 @@ private fun Home(
                 }
                 openRoom != null -> RoomScreen(
                     viewModel = rooms,
-                    onOpenSidebar = { scope.launch { sidebar.toggle() } },
+                    onOpenSidebar = { scope.launch { shell.toggleList() } },
                     onBack = rooms::close,
                     onOpenFile = openRoomFile,
                     onPickModel = { member ->
@@ -1018,7 +1032,7 @@ private fun Home(
                 )
                 desktopRoom != null -> DesktopRoomScreen(
                     room = desktopRoom,
-                    onOpenSidebar = { scope.launch { sidebar.toggle() } },
+                    onOpenSidebar = { scope.launch { shell.toggleList() } },
                     onBack = { openDesktopRoom = null },
                     onOpenFile = openRoomFile,
                 )
@@ -1044,7 +1058,7 @@ private fun Home(
                     dev.hermeskotlin.ui.split.SplitChatPanes(isDesktop, route.target, chat, sessions) { paneTarget, paneChat, main, paneKeys, paneNewChat ->
                     if (!main) ChatScreen(
                         target = paneTarget,
-                        onOpenSidebar = { scope.launch { sidebar.toggle() } },
+                        onOpenSidebar = { scope.launch { shell.toggleList() } },
                         onNewChat = paneNewChat,
                         onOpenMenu = null,
                         onOpenChat = app::openSession,
@@ -1054,7 +1068,7 @@ private fun Home(
                         greetingPlaces = greetingPlaces,
                     ) else ChatScreen(
                         target = route.target,
-                        onOpenSidebar = { scope.launch { sidebar.toggle() } },
+                        onOpenSidebar = { scope.launch { shell.toggleList() } },
                         onNewChat = { app.newChatBeside(route.target) },
                         onOpenMenu = openSessionId?.let {
                             { button ->
@@ -1108,7 +1122,8 @@ private fun Home(
         }
     }
 
-    ArchiveUndoToast(sidebar)
+    // Over the chat, not across Home: Home shows it above its dock.
+    if (!drawerOver) ArchiveUndoToast()
     val failedOver by app.failedOver.collectAsStateWithLifecycle()
     // Over the chat, as the archive's Undo is: not out across the drawer's scrim.
     if (!drawerOver) FailoverToast(failedOver, onDismiss = app::dismissFailover)
@@ -1153,6 +1168,7 @@ private fun Home(
                 checkpoints = chat::openCheckpoints.takeIf { openSessionId != null },
                 theme = { mode -> settingsStore.update { it.copy(theme = mode) } },
                 fire = { shortcutBus.fire(it) },
+                talk = app::talk,
             ),
         ),
         onDismiss = { paletteOpen = false },
