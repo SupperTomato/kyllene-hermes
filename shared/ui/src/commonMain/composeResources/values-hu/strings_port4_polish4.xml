@@ -2,4 +2,6 @@
 <resources>
     <string name="pl4_asst_chat_gone">Az asszisztenshez választott csevegés már nincs meg ezen az átjárón.</string>
     <string name="pl4_asst_choose_chat">Másik csevegés választása</string>
+    <string name="pl4_kanban_priority">Prioritás: %1$d</string>
+    <string name="pl4_kanban_progress">%1$d/%2$d kész</string>
 </resources>

@@ -2,4 +2,6 @@
 <resources>
     <string name="pl4_asst_chat_gone">El chat elegido para el asistente ya no existe en este gateway.</string>
     <string name="pl4_asst_choose_chat">Elegir otro chat</string>
+    <string name="pl4_kanban_priority">Prioridad %1$d</string>
+    <string name="pl4_kanban_progress">%1$d de %2$d hechas</string>
 </resources>

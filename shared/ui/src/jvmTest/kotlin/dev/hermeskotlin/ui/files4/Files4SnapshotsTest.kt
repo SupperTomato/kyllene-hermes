@@ -103,12 +103,12 @@ class Files4SnapshotsTest {
     fun kanbanBoard() {
         both("kanban-board", heightDp = 1200) {
             AdminScaffold("Board", onBack = {}, onRefresh = {}) {
-                Kanban4BoardView(state, busy = false, onPickBoard = {}, onPickLane = {}, onOpen = {}, onNewTask = {}, onNewBoard = {}, onRename = { _, _ -> }, onArchive = { _, _ -> })
+                Kanban4BoardView(state, busy = false, onPickBoard = {}, onPickLane = {}, onOpen = {}, onNewTask = {}, onNewBoard = {}, onRename = { _, _ -> }, onArchive = { _, _ -> }, onMove = {})
             }
         }
         both("kanban-board-cover", widthDp = 340, heightDp = 350) {
             AdminScaffold("Board", onBack = {}, onRefresh = {}) {
-                Kanban4BoardView(state, busy = false, onPickBoard = {}, onPickLane = {}, onOpen = {}, onNewTask = {}, onNewBoard = {}, onRename = { _, _ -> }, onArchive = { _, _ -> })
+                Kanban4BoardView(state, busy = false, onPickBoard = {}, onPickLane = {}, onOpen = {}, onNewTask = {}, onNewBoard = {}, onRename = { _, _ -> }, onArchive = { _, _ -> }, onMove = {})
             }
         }
     }

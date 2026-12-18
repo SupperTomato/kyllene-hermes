@@ -2,4 +2,6 @@
 <resources>
     <string name="pl4_asst_chat_gone">为助手选定的聊天已不在此网关上。</string>
     <string name="pl4_asst_choose_chat">选择其他聊天</string>
+    <string name="pl4_kanban_priority">优先级 %1$d</string>
+    <string name="pl4_kanban_progress">已完成 %1$d/%2$d</string>
 </resources>
