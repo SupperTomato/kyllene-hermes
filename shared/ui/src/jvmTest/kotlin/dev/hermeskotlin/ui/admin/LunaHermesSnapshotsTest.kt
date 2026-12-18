@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import dev.hermeskotlin.core.capabilities.HubSkill
 import dev.hermeskotlin.core.capabilities.McpServer
+import dev.hermeskotlin.core.capabilities.McpTestResult
 import dev.hermeskotlin.core.capabilities.Skill
 import dev.hermeskotlin.core.capabilities.Toolset
 import dev.hermeskotlin.core.config.ConfigEntry
@@ -38,6 +39,7 @@ import dev.hermeskotlin.ui.sessions.ConfigView
 import dev.hermeskotlin.ui.sessions.InsightsExtrasHost
 import dev.hermeskotlin.ui.sessions.InsightsExtrasState
 import dev.hermeskotlin.ui.sessions.InsightsView
+import dev.hermeskotlin.ui.sessions.Loadable
 import dev.hermeskotlin.ui.sessions.LocalInsightsExtras
 import dev.hermeskotlin.ui.sessions.SkillsHubActions
 import dev.hermeskotlin.ui.sessions.SkillsHubView
@@ -86,7 +88,9 @@ class LunaHermesSnapshotsTest {
     @Test
     fun skillsAndTools() {
         shoot("capabilities") { CapabilitiesView(PageSamples.capabilities, remember { TextFieldState() }, NoCapabilities, onBack = {}) }
-        shoot("capabilities-tools") { CapabilitiesView(PageSamples.capabilities.copy(tab = CapabilityTab.Tools), remember { TextFieldState() }, NoCapabilities, onBack = {}) }
+        shoot("capabilities-tools") { ToolsFixture() }
+        shoot("capabilities-tools-compact", compact = true) { ToolsFixture() }
+        shoot("capabilities-mcp-compact", compact = true) { McpFixture() }
         shoot("capabilities-compact", compact = true) { CapabilitiesView(PageSamples.capabilities, remember { TextFieldState() }, NoCapabilities, onBack = {}) }
         shoot("hub") { HubFixture() }
         shoot("hub-detail") { LunaHermesLook { SkillsHubView(PageSamples.skillsHubDetail, remember { TextFieldState() }, NoHub, onBack = {}, subtitle = "Demo profile") } }
@@ -154,6 +158,29 @@ private fun HubFixture() {
         SkillsHubView(PageSamples.skillsHub, remember { TextFieldState() }, NoHub, onBack = {}, subtitle = "Demo profile",
             headerActions = { HubExtrasActions(extras) })
     }
+}
+
+@Composable
+private fun ToolsFixture() {
+    val state = PageSamples.capabilities.copy(
+        tab = CapabilityTab.Tools,
+        toolsets = Loadable(listOf(
+            Toolset("search", "Search the demo catalogue", "Find documents in the workshop catalogue and read the descriptions attached to them.", enabled = true, tools = listOf("search")),
+            Toolset("archive", "Workshop archive", "Find older workshop reports and shared workshop notes.", configured = false),
+        )),
+    )
+    CapabilitiesView(state, remember { TextFieldState() }, NoCapabilities, onBack = {}, onToolsetSetup = {})
+}
+
+@Composable
+private fun McpFixture() {
+    val server = McpServer("Workshop catalogue", transport = "http", url = "https://catalogue.fixture.example/mcp")
+    val state = PageSamples.capabilities.copy(
+        tab = CapabilityTab.Mcp,
+        servers = Loadable(listOf(server)),
+        tests = mapOf(server.name to McpTestResult(error = "The demonstration service took too long to respond. Check that the workshop catalogue is running and try again.")),
+    )
+    CapabilitiesView(state, remember { TextFieldState() }, NoCapabilities, onBack = {})
 }
 
 @Composable
