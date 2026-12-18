@@ -22,7 +22,7 @@ class OpaqueComposerSettingsTest {
         var settings by mutableStateOf(AppSettings())
         setContent {
             HermesTheme(ColorScheme.Light) {
-                SettingsView(settings, GatewayInfo(), "https://fixture.example", { settings = it(settings) }, {}, {}, {})
+                SettingsView(settings, GatewayInfo(), "https://fixture.example", { settings = it(settings) }, {}, {}, {}, startPage = LunaSettingsPage.Appearance)
             }
         }
 

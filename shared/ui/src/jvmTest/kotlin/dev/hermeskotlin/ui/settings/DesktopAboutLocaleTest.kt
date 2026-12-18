@@ -25,7 +25,7 @@ class DesktopAboutLocaleTest {
                 ProvideAppLanguage(language.value) {
                     HermesTheme(ColorScheme.Light) {
                         CompositionLocalProvider(LocalDesktopLayout provides true) {
-                            SettingsView(AppSettings(), GatewayInfo(), "https://fixture.example", {}, {}, {}, {})
+                            SettingsView(AppSettings(), GatewayInfo(), "https://fixture.example", {}, {}, {}, {}, startPage = LunaSettingsPage.About)
                         }
                     }
                 }

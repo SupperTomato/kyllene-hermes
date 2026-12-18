@@ -28,7 +28,7 @@ class SidebarSettingsTest {
         var available by mutableStateOf(true)
         setContent {
             HermesTheme(ColorScheme.Light) {
-                SettingsView(AppSettings(closeToTray = true), GatewayInfo(), "https://fixture.example", {}, {}, {}, {}, trayAvailable = available)
+                SettingsView(AppSettings(closeToTray = true), GatewayInfo(), "https://fixture.example", {}, {}, {}, {}, trayAvailable = available, startPage = LunaSettingsPage.Desktop)
             }
         }
         val row = onNodeWithText("Keep running in the tray")
@@ -84,7 +84,7 @@ class SidebarSettingsTest {
         var settings by mutableStateOf(AppSettings())
         setContent {
             HermesTheme(ColorScheme.Light) {
-                SettingsView(settings, GatewayInfo(), "https://fixture.example", { change -> settings = change(settings) }, {}, {}, {})
+                SettingsView(settings, GatewayInfo(), "https://fixture.example", { change -> settings = change(settings) }, {}, {}, {}, startPage = LunaSettingsPage.Appearance)
             }
         }
         // With the switch, there's no view to pick here.

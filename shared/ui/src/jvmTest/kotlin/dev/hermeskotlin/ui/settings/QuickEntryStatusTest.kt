@@ -20,7 +20,7 @@ class QuickEntryStatusTest {
     @Test fun unsupportedShortcutIsHiddenWithoutRemovingZoom() = runComposeUiTest {
         setContent {
             HermesTheme(ColorScheme.Light) {
-                SettingsView(AppSettings(), GatewayInfo(), "https://fixture.example", {}, {}, {}, {}, quickEntryAvailable = false)
+                SettingsView(AppSettings(), GatewayInfo(), "https://fixture.example", {}, {}, {}, {}, quickEntryAvailable = false, startPage = LunaSettingsPage.Desktop)
             }
         }
         onNodeWithText("Zoom").performScrollTo().assertExists()
@@ -37,7 +37,7 @@ class QuickEntryStatusTest {
                 ProvideAppLanguage("de") {
                     HermesTheme(ColorScheme.Light) {
                         CompositionLocalProvider(LocalDesktopLayout provides true) {
-                            SettingsView(AppSettings(), GatewayInfo(), "https://fixture.example", {}, {}, {}, {}, quickEntryAvailable = true)
+                            SettingsView(AppSettings(), GatewayInfo(), "https://fixture.example", {}, {}, {}, {}, quickEntryAvailable = true, startPage = LunaSettingsPage.Desktop)
                         }
                     }
                 }

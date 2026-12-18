@@ -29,7 +29,7 @@ class DesktopPushLocaleTest {
                     HermesTheme(ColorScheme.Light) {
                         CompositionLocalProvider(LocalDesktopLayout provides true) {
                             SettingsView(AppSettings(), GatewayInfo(), "https://fixture.example", {}, {}, {}, {},
-                                pushAvailable = true, onPushAnywhere = { error("Consent must not install in this test") })
+                                pushAvailable = true, startPage = LunaSettingsPage.Notifications, onPushAnywhere = { error("Consent must not install in this test") })
                         }
                     }
                 }

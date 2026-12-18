@@ -41,7 +41,7 @@ class DefaultBrowserSettingsTest {
         var settings by mutableStateOf(AppSettings())
         composeRule.setContent {
             HermesTheme(ColorScheme.Light) {
-                SettingsView(settings, GatewayInfo(), "https://fixture.example", { settings = it(settings) }, {}, {}, {})
+                SettingsView(settings, GatewayInfo(), "https://fixture.example", { settings = it(settings) }, {}, {}, {}, startPage = LunaSettingsPage.ChatsReading)
             }
         }
 
