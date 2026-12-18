@@ -241,14 +241,13 @@ private fun BrowserDockFor(target: ChatTarget, chatState: StateFlow<ChatState>, 
                 Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topHeight).background(Theme[colors][background])
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
             ) { pane(Modifier) }
-            Browser4Layout.Sheet, Browser4Layout.Bar -> Column(
-                Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topHeight)
-                    .background(Theme[colors][background])
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
-            ) {
-                pane(Modifier.weight(1f))
-                if (layout == Browser4Layout.Sheet && expanded) {
-                    Browser4SheetHandle(Modifier.clickable(onClickLabel = stringResource(Res.string.browser4_fold)) { expanded = false })
+            Browser4Layout.Sheet, Browser4Layout.Bar -> Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topHeight)) {
+                Browser4SheetBackdrop(this@BoxWithConstraints.maxHeight - topHeight, Modifier.matchParentSize())
+                Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
+                    pane(Modifier.weight(1f))
+                    if (layout == Browser4Layout.Sheet && expanded) {
+                        Browser4SheetHandle(Modifier.clickable(onClickLabel = stringResource(Res.string.browser4_fold)) { expanded = false })
+                    }
                 }
             }
         }
