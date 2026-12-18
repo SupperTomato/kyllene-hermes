@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.composer4
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -205,14 +206,25 @@ fun DeskScreenSettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> Ap
     }
 }
 
-/** What the glance asks Hermes, word for word. */
+/** What the glance asks Hermes, word for word: a quoted block on the row's own text edge. */
 @Composable
 internal fun DeskGlancePrompt() {
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
-    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(Res.string.composer4_desk_prompt_label), style = Theme[typography][caption], color = Theme[colors][textTertiary])
-        Box(Modifier.fillMaxWidth().background(Theme[colors][well], shape).padding(10.dp)) {
-            Text(DESK_GLANCE_PROMPT, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+    // 14dp: SwitchRow's own side padding, so the label and the block line up with the row's title.
+    Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            stringResource(Res.string.composer4_desk_prompt_label),
+            style = Theme[typography][caption].copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium),
+            color = Theme[colors][textSecondary],
+        )
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .background(Theme[colors][well], shape)
+                .border(1.dp, Theme[colors][stroke], shape)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+        ) {
+            Text(DESK_GLANCE_PROMPT, style = Theme[typography][caption], color = Theme[colors][textSecondary])
         }
     }
 }
