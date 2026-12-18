@@ -43,6 +43,7 @@ data class GitStatus(
     val files: List<GitStatusFile> = emptyList(),
     val upstream: String? = null,
     val pushRemote: String? = null,
+    val confirmedShip: Boolean = false,
     val remotes: List<GitRemote>? = null,
 )
 
@@ -102,7 +103,7 @@ data class GitWorktreeAdded(val path: String = "", val branch: String? = null)
 data class GitCreatedPr(val url: String = "")
 
 @Serializable
-internal data class GitPathBody(val path: String)
+internal data class GitShipBody(val path: String, val remote: String, val url: String, val branch: String)
 
 @Serializable
 internal data class GitFileBody(val path: String, val file: String? = null)
@@ -156,25 +157,25 @@ class GitReviewApi(client: HttpClient) : AdminRest(client) {
 
     /** `git add` of [file], or of everything (`add -A`) when null. */
     suspend fun stage(url: GatewayUrl, folder: String, file: String?): ApiResult<Unit> =
-        sendJson(url, Verb.Post, "api/git/review/stage", null, GitFileBody(folder, file))
+        sendJson(url, Verb.Post, "api/git/review/stage", null, GitFileBody(folder, file?.let { ":(literal)$it" }))
 
     suspend fun unstage(url: GatewayUrl, folder: String, file: String?): ApiResult<Unit> =
-        sendJson(url, Verb.Post, "api/git/review/unstage", null, GitFileBody(folder, file))
+        sendJson(url, Verb.Post, "api/git/review/unstage", null, GitFileBody(folder, file?.let { ":(literal)$it" }))
 
     /** Back to the last commit: tracked changes restored and untracked files DELETED (`checkout HEAD` + `clean -fd`). */
     suspend fun discard(url: GatewayUrl, folder: String, file: String?): ApiResult<Unit> =
-        sendJson(url, Verb.Post, "api/git/review/revert", null, GitFileBody(folder, file))
+        sendJson(url, Verb.Post, "api/git/review/revert", null, GitFileBody(folder, file?.let { ":(literal)$it" }))
 
     /** Commits what is staged; with nothing staged the gateway stages every change first (`add -A`). Never pushes. */
     suspend fun commit(url: GatewayUrl, folder: String, message: String): ApiResult<Unit> =
         sendJson(url, Verb.Post, "api/git/review/commit", null, GitCommitBody(folder, message, push = false)) { slow() }
 
-    suspend fun push(url: GatewayUrl, folder: String): ApiResult<Unit> =
-        sendJson(url, Verb.Post, "api/git/review/push", null, GitPathBody(folder)) { slow() }
+    suspend fun push(url: GatewayUrl, folder: String, target: GitPushTarget.Known): ApiResult<Unit> =
+        sendJson(url, Verb.Post, "api/git/review/push", null, GitShipBody(folder, target.remote, target.url, target.branch)) { slow() }
 
     /** Pushes the branch, then `gh pr create --fill`. */
-    suspend fun createPullRequest(url: GatewayUrl, folder: String): ApiResult<GitCreatedPr> =
-        sendJson(url, Verb.Post, "api/git/review/create-pr", null, GitPathBody(folder)) { slow() }
+    suspend fun createPullRequest(url: GatewayUrl, folder: String, target: GitPushTarget.Known): ApiResult<GitCreatedPr> =
+        sendJson(url, Verb.Post, "api/git/review/create-pr", null, GitShipBody(folder, target.remote, target.url, target.branch)) { slow() }
 
     suspend fun switchBranch(url: GatewayUrl, folder: String, branch: String): ApiResult<Unit> =
         sendJson(url, Verb.Post, "api/git/branch/switch", null, GitBranchSwitchBody(folder, branch))

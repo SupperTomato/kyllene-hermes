@@ -38,6 +38,7 @@ sealed interface GitPushTarget {
 }
 
 fun GitStatus.pushTarget(): GitPushTarget {
+    if (!confirmedShip) return GitPushTarget.NeedsPatch
     val remotes = remotes ?: return GitPushTarget.NeedsPatch
     val branch = branch?.takeIf { !detached } ?: return GitPushTarget.Detached
     val remote = pushRemote ?: return GitPushTarget.Detached
@@ -89,9 +90,9 @@ sealed interface GitAction {
     data class Unstage(val file: String?) : GitAction
     data class Discard(val file: String?) : GitAction
     data class Commit(val message: String) : GitAction
-    /** [remote] is the one the dialog named; the gateway picks the same from the branch's config. */
-    data class Push(val remote: String) : GitAction
-    data class CreatePullRequest(val remote: String) : GitAction
+    /** The gateway verifies the destination shown in the dialog before pushing. */
+    data class Push(val target: GitPushTarget.Known) : GitAction
+    data class CreatePullRequest(val target: GitPushTarget.Known) : GitAction
     data class SwitchBranch(val branch: String) : GitAction
     data class AddWorktree(val name: String?, val ignoreDiskSpace: Boolean = false) : GitAction
     data class RemoveWorktree(val path: String, val force: Boolean) : GitAction
@@ -146,6 +147,9 @@ class GitReviewModel(private val api: GitReviewApi, private val scope: Coroutine
     private var gateway: GatewayUrl? = null
     private var folder: String? = null
     private var loading: Job? = null
+    private var root: String? = null
+    private var operation: Job? = null
+    private var targetVersion = 0
 
     /** Bumped on every (re)load and action, so a read started before is dropped. */
     private var version = 0
@@ -162,34 +166,53 @@ class GitReviewModel(private val api: GitReviewApi, private val scope: Coroutine
 
     /** Opens the sheet on [folder] (blank or null: the chat has none). */
     fun open(gateway: GatewayUrl, folder: String?) {
+        if (this.gateway == gateway && this.folder == folder && operation?.isActive == true) return
+        loading?.cancel()
+        version++
+        targetVersion++
+        root = null
         this.gateway = gateway
-        this.folder = folder?.trim()?.takeIf { it.isNotEmpty() }
+        this.folder = folder?.takeIf { it.isNotBlank() }
         _state.value = GitReviewState(folder = this.folder)
         refresh()
     }
 
     /** Reads the status and the changed files again, keeping the tabs already read until they are read again. */
     fun refresh(keepNotice: Boolean = false) {
+        if (current().busy != null) return
         val url = gateway ?: return
         val path = folder ?: return _state.update { it.copy(phase = GitReviewPhase.NoFolder) }
         loading?.cancel()
         val asked = ++version
+        _state.update { it.copy(phase = GitReviewPhase.Loading, error = if (keepNotice) it.error else null) }
         loading = launch {
             when (val status = api.status(url, path)) {
                 is ApiResult.Success -> {
                     val value = status.value
                     if (value == null) return@launch apply(asked) { it.copy(phase = GitReviewPhase.NotRepo, status = null) }
+                    val trees = api.worktrees(url, path)
+                    val worktrees = (trees as? ApiResult.Success)?.value?.worktrees
+                    // Porcelain paths are relative to the worktree root, even when the chat uses a subfolder.
+                    val worktree = worktrees.orEmpty().filter { tree ->
+                        val base = tree.path.trimEnd('/', '\\')
+                        path == tree.path || path.startsWith("$base/") || path.startsWith("$base\\")
+                    }.maxByOrNull { it.path.length }
+                    val repoPath = worktree?.path ?: path
+                    val files = api.changes(url, repoPath)
+                    if (asked != version) return@launch
+                    root = worktree?.path
                     apply(asked) {
                         it.copy(
-                            phase = GitReviewPhase.Ready, status = value, diffs = emptyMap(),
+                            phase = GitReviewPhase.Ready, status = value, diffs = emptyMap(), worktrees = worktrees,
+                            files = (files as? ApiResult.Success)?.value?.files,
+                            error = it.error ?: files.errorMessage ?: trees.errorMessage,
                             notice = if (keepNotice) it.notice else null,
                         )
                     }
-                    val files = api.changes(url, path)
-                    apply(asked) { it.copy(files = (files as? ApiResult.Success)?.value?.files ?: it.files, error = it.error ?: files.errorMessage) }
-                    if (current().branches != null) readBranches(url, path, asked)
-                    if (current().worktrees != null) readWorktrees(url, path, asked)
-                    (api.shipInfo(url, path) as? ApiResult.Success)?.value?.let { ship -> apply(asked) { s -> s.copy(ship = ship) } }
+                    if (current().branches != null) readBranches(url, repoPath, asked)
+                    if (value.pushTarget() is GitPushTarget.Known) {
+                        (api.shipInfo(url, repoPath) as? ApiResult.Success)?.value?.let { ship -> apply(asked) { s -> s.copy(ship = ship) } }
+                    }
                 }
                 is ApiResult.Failed -> apply(asked) {
                     it.copy(phase = if (status.status == 404) GitReviewPhase.NoRoutes else GitReviewPhase.Failed(status.message))
@@ -204,7 +227,7 @@ class GitReviewModel(private val api: GitReviewApi, private val scope: Coroutine
     /** The Branches tab opened. */
     fun loadBranches() {
         val url = gateway ?: return
-        val path = folder ?: return
+        val path = root ?: folder ?: return
         val asked = version
         launch { readBranches(url, path, asked) }
     }
@@ -212,7 +235,7 @@ class GitReviewModel(private val api: GitReviewApi, private val scope: Coroutine
     /** The Worktrees tab opened. */
     fun loadWorktrees() {
         val url = gateway ?: return
-        val path = folder ?: return
+        val path = root ?: folder ?: return
         val asked = version
         launch { readWorktrees(url, path, asked) }
     }
@@ -234,7 +257,7 @@ class GitReviewModel(private val api: GitReviewApi, private val scope: Coroutine
     /** Reads [file]'s diff once (the staged part when [staged]); a failed read is tried again on the next call. */
     fun loadDiff(file: String, staged: Boolean) {
         val url = gateway ?: return
-        val path = folder ?: return
+        val path = root ?: folder ?: return
         val key = diffKey(file, staged)
         val known = _state.value.diffs[key]
         if (known != null && known.error == null) return
@@ -252,19 +275,27 @@ class GitReviewModel(private val api: GitReviewApi, private val scope: Coroutine
     /** Performs [action], which the user has just confirmed; one at a time. */
     fun run(action: GitAction) {
         val url = gateway ?: return
-        val path = folder ?: return
-        if (_state.value.busy != null) return
+        val path = root ?: folder ?: return
+        val state = current()
+        if (state.phase != GitReviewPhase.Ready || state.busy != null || operation?.isActive == true) return
+        val target = when (action) {
+            is GitAction.Push -> action.target
+            is GitAction.CreatePullRequest -> action.target
+            else -> null
+        }
+        if (target != null && state.pushTarget != target) return
+        val asked = targetVersion
         version++
         _state.update { it.copy(busy = action, error = null, notice = null, lowDiskWorktree = null, refusedRemoval = null) }
-        launch {
+        operation = launch {
             var notice: GitNotice? = null
             val result: ApiResult<*> = when (action) {
                 is GitAction.Stage -> api.stage(url, path, action.file)
                 is GitAction.Unstage -> api.unstage(url, path, action.file)
                 is GitAction.Discard -> api.discard(url, path, action.file)
                 is GitAction.Commit -> api.commit(url, path, action.message).also { notice = GitNotice.Committed }
-                is GitAction.Push -> api.push(url, path).also { notice = GitNotice.Pushed(action.remote) }
-                is GitAction.CreatePullRequest -> api.createPullRequest(url, path).also {
+                is GitAction.Push -> api.push(url, path, action.target).also { notice = GitNotice.Pushed(action.target.remote) }
+                is GitAction.CreatePullRequest -> api.createPullRequest(url, path, action.target).also {
                     if (it is ApiResult.Success) notice = GitNotice.PullRequestOpened(it.value.url)
                 }
                 is GitAction.SwitchBranch -> api.switchBranch(url, path, action.branch).also { notice = GitNotice.Switched(action.branch) }
@@ -273,13 +304,14 @@ class GitReviewModel(private val api: GitReviewApi, private val scope: Coroutine
                 }
                 is GitAction.RemoveWorktree -> api.removeWorktree(url, path, action.path, action.force).also { notice = GitNotice.WorktreeRemoved }
             }
+            if (asked != targetVersion) return@launch
             val lowDisk = action is GitAction.AddWorktree && !action.ignoreDiskSpace &&
                 result is ApiResult.Unavailable && (result.failure as? GatewayFailure.ServerError)?.status == 507
             _state.update {
                 when {
                     result is ApiResult.Success -> it.copy(busy = null, notice = notice)
                     lowDisk -> it.copy(busy = null, lowDiskWorktree = action as GitAction.AddWorktree)
-                    action is GitAction.RemoveWorktree && !action.force && result is ApiResult.Failed ->
+                    action is GitAction.RemoveWorktree && !action.force && result is ApiResult.Failed && result.status == 400 && "--force" in result.message ->
                         it.copy(busy = null, error = result.message, refusedRemoval = action)
                     else -> it.copy(busy = null, error = result.errorMessage)
                 }

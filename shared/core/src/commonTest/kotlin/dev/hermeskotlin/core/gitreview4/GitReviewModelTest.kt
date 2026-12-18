@@ -67,7 +67,7 @@ class GitReviewModelTest {
                  {"path":"notes.txt","staged":false,"unstaged":true,"untracked":true,"conflicted":false}]}"""
 
     private val patchedStatus = stockStatus.trimEnd('}') +
-        ""","upstream":"origin/feature","pushRemote":"origin","remotes":[{"name":"origin","url":"https://git.fixture.example/team/project.git"}]}"""
+        ""","upstream":"origin/feature","pushRemote":"origin","confirmedShip":true,"remotes":[{"name":"origin","url":"https://git.fixture.example/team/project.git"}]}"""
 
     private val list = """{"files":[{"path":"notes.txt","added":5,"removed":0,"status":"?","staged":false},
         {"path":"src/a.kt","added":4,"removed":3,"status":"M","staged":false},
@@ -82,7 +82,7 @@ class GitReviewModelTest {
     @Test
     fun readsStatusChangesAndShipInfoForTheFolder() = runTest {
         val seen = mutableListOf<Seen>()
-        val model = model(seen, routes())
+        val model = model(seen, routes(patchedStatus))
         model.open(url, folder)
         settle()
 
@@ -91,10 +91,10 @@ class GitReviewModelTest {
         assertEquals("feature", state.status?.branch)
         assertEquals(listOf("notes.txt", "src/a.kt", "src/b.kt"), state.files?.map { it.path })
         assertEquals(true, state.ship?.ghReady)
-        assertEquals(listOf("/api/git/status", "/api/git/review/list", "/api/git/review/ship-info"), seen.map { it.path })
+        assertEquals(listOf("/api/git/status", "/api/git/worktrees", "/api/git/review/list", "/api/git/review/ship-info"), seen.map { it.path })
         assertTrue(seen.all { it.method == HttpMethod.Get })
         assertTrue(seen.first().query.startsWith("path=") && "project" in seen.first().query)
-        assertTrue("scope=uncommitted" in seen[1].query)
+        assertTrue("scope=uncommitted" in seen.first { it.path == "/api/git/review/list" }.query)
     }
 
     @Test
@@ -120,10 +120,10 @@ class GitReviewModelTest {
     @Test
     fun pushTargetCoversDetachedAndMissingRemotes() {
         val remotes = listOf(GitRemote("origin", "https://git.fixture.example/r.git"))
-        assertEquals(GitPushTarget.Detached, GitStatus(detached = true, remotes = remotes).pushTarget())
-        assertEquals(GitPushTarget.Detached, GitStatus(branch = "main", pushRemote = null, remotes = remotes).pushTarget())
-        assertEquals(GitPushTarget.NoRemote("origin"), GitStatus(branch = "main", pushRemote = "origin", remotes = emptyList()).pushTarget())
-        assertEquals(GitPushTarget.NoRemote("fork"), GitStatus(branch = "main", pushRemote = "fork", remotes = remotes).pushTarget())
+        assertEquals(GitPushTarget.Detached, GitStatus(detached = true, remotes = remotes, confirmedShip = true).pushTarget())
+        assertEquals(GitPushTarget.Detached, GitStatus(branch = "main", pushRemote = null, remotes = remotes, confirmedShip = true).pushTarget())
+        assertEquals(GitPushTarget.NoRemote("origin"), GitStatus(branch = "main", pushRemote = "origin", remotes = emptyList(), confirmedShip = true).pushTarget())
+        assertEquals(GitPushTarget.NoRemote("fork"), GitStatus(branch = "main", pushRemote = "fork", remotes = remotes, confirmedShip = true).pushTarget())
     }
 
     @Test
@@ -199,7 +199,7 @@ class GitReviewModelTest {
         assertEquals("/api/git/review/stage", seen.first().path)
         assertEquals(HttpMethod.Post, seen.first().method)
         assertEquals(folder, seen.first().json()["path"]?.jsonPrimitive?.content)
-        assertEquals("src/a.kt", seen.first().json()["file"]?.jsonPrimitive?.content)
+        assertEquals(":(literal)src/a.kt", seen.first().json()["file"]?.jsonPrimitive?.content)
         assertEquals("/api/git/status", seen[1].path)
 
         seen.clear()
@@ -219,9 +219,12 @@ class GitReviewModelTest {
         assertEquals(GitNotice.Committed, model.state.value.notice)
 
         seen.clear()
-        model.run(GitAction.Push("origin"))
+        model.run(GitAction.Push(assertIs<GitPushTarget.Known>(model.state.value.pushTarget)))
         settle()
         assertEquals("/api/git/review/push", seen.first().path)
+        assertEquals("origin", seen.first().json()["remote"]?.jsonPrimitive?.content)
+        assertEquals("feature", seen.first().json()["branch"]?.jsonPrimitive?.content)
+        assertEquals("https://git.fixture.example/team/project.git", seen.first().json()["url"]?.jsonPrimitive?.content)
         assertEquals(GitNotice.Pushed("origin"), model.state.value.notice)
     }
 
@@ -305,6 +308,21 @@ class GitReviewModelTest {
         // Tabs already read are read again after the action.
         assertTrue(seen.any { it.path == "/api/git/branches" })
         assertTrue(seen.any { it.path == "/api/git/worktrees" })
+    }
+
+    @Test
+    fun aChatInASubfolderReviewsPathsFromTheWorktreeRoot() = runTest {
+        val seen = mutableListOf<Seen>()
+        val answers = routes() + ("/api/git/worktrees" to (HttpStatusCode.OK to
+            """{"worktrees":[{"path":"$folder","branch":"main","isMain":true}]}"""))
+        val model = model(seen, answers)
+        model.open(url, "$folder/docs")
+        settle()
+        model.run(GitAction.Stage("src/a.kt"))
+        settle()
+        val request = seen.first { it.path == "/api/git/review/stage" }
+        assertEquals(folder, request.json()["path"]?.jsonPrimitive?.content)
+        assertEquals(":(literal)src/a.kt", request.json()["file"]?.jsonPrimitive?.content)
     }
 
     @Test
