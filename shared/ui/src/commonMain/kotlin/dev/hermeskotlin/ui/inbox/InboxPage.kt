@@ -268,6 +268,7 @@ internal fun InboxPage(
                     onOpenSettings = onOpenSettings,
                     foldersList = foldersList,
                     runsList = runsList,
+                    onRetryReports = viewModel::refresh,
                     onOpenNeedsYou = { id, title, profile ->
                         openChat(ReportChat(gateway.gatewayUrl.value, profile ?: NEEDS_YOU_DEFAULT_PROFILE, title, storedSessionId = id))
                     },
@@ -292,6 +293,7 @@ internal fun InboxView(
     onOpenNeedsYou: (String, String, String?) -> Unit = { _, _, _ -> },
     /** What waits on the user across chats, for the cards on top; read live by default. */
     needs: List<LunaNeedsYouItem> = rememberLunaNeedsYouItems(),
+    onRetryReports: () -> Unit = {},
 ) {
     val unread = state.unread
     val folders = state.groups.layout == InboxLayout.Folders
@@ -334,7 +336,7 @@ internal fun InboxView(
     state.block?.let { BlockNotice(it, onOpenSettings) }
     // Every bot's reports, a pill per bot, and the bots whose Inbox couldn't be read (push4, Push4InboxBots.kt).
     if (!inFolder) Push4InboxBotRow(state, viewModel::setBotFilter)
-    Push4InboxProfileErrors(state.profileErrors)
+    Push4InboxProfileErrors(state.profileErrors, onRetryReports)
     Push4OutsideApprovals(state.outside, viewModel::answerOutside)
     var renaming by remember { mutableStateOf<JobChip?>(null) }
     var folderMenu by remember { mutableStateOf<InboxFolder?>(null) }

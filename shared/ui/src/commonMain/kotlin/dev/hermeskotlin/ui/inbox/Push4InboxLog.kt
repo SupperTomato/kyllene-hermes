@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.inbox
 
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -140,8 +142,12 @@ private fun Push4PushLogEntryView(
             }
             if (proposals && entry.session != null) {
                 push4Proposals(entry.text).forEach { number ->
-                    Button(stringResource(Res.string.port4_push4_proposal_approve, number), onClick = { onProposal(entry, number, true) }, size = ButtonSize.Small, leadingIcon = Lucide.Check)
-                    Button(stringResource(Res.string.port4_push4_proposal_deny, number), onClick = { onProposal(entry, number, false) }, variant = ButtonVariant.Ghost, size = ButtonSize.Small, leadingIcon = Lucide.X)
+                    Push4ApprovalButtons(
+                        allow = stringResource(Res.string.port4_push4_proposal_approve, number),
+                        deny = stringResource(Res.string.port4_push4_proposal_deny, number),
+                        onAllow = { onProposal(entry, number, true) },
+                        onDeny = { onProposal(entry, number, false) },
+                    )
                 }
             }
         }
@@ -173,13 +179,36 @@ internal fun Push4OutsideApprovals(requests: List<Push4OutsideApproval>, onAnswe
                         color = Theme[colors][warning],
                     )
                 }
+                val time = request.createdAt.takeIf { it.isFinite() && it > 0 }?.let { messageTime(it, uses24HourClock()) }
+                if (request.profile != null || !time.isNullOrBlank()) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        request.profile?.let { bot ->
+                            Push4BotFace(bot, 22.dp)
+                            Text(push4BotLabel(bot), style = Theme[typography][caption], color = Theme[colors][text], modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                        if (!time.isNullOrBlank()) Text(time, style = Theme[typography][caption], color = Theme[colors][textSecondary])
+                    }
+                }
                 Text(request.title, style = Theme[typography][bodySmall].copy(fontFamily = Theme[typography][code].fontFamily), color = Theme[colors][text])
                 if (request.detail.isNotBlank()) Text(request.detail, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(stringResource(Res.string.port4_push4_outside_allow), onClick = { onAnswer(request, true) }, size = ButtonSize.Small)
-                    Button(stringResource(Res.string.port4_push4_outside_deny), onClick = { onAnswer(request, false) }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-                }
+                Push4ApprovalButtons(
+                    allow = stringResource(Res.string.port4_push4_outside_allow),
+                    deny = stringResource(Res.string.port4_push4_outside_deny),
+                    onAllow = { onAnswer(request, true) },
+                    onDeny = { onAnswer(request, false) },
+                )
             }
         }
+    }
+}
+
+/** An approval gives both choices the same prominence and a separate touch target. */
+@Composable
+private fun Push4ApprovalButtons(allow: String, deny: String, onAllow: () -> Unit, onDeny: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Button(deny, onClick = onDeny, variant = ButtonVariant.Secondary, size = ButtonSize.Small,
+            leadingIcon = Lucide.X, modifier = Modifier.weight(1f).heightIn(min = 48.dp))
+        Button(allow, onClick = onAllow, variant = ButtonVariant.Secondary, size = ButtonSize.Small,
+            leadingIcon = Lucide.Check, modifier = Modifier.weight(1f).heightIn(min = 48.dp))
     }
 }

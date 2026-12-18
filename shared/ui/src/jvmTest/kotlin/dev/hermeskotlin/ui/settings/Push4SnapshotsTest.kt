@@ -69,7 +69,7 @@ class Push4SnapshotsTest {
             magpieSnapshot("push4-inbox-bots-$mode", heightDp = 620, dark = dark) {
                 Column {
                     Push4InboxBotRow(InboxUiState(runs = RUNS, botFilter = "work")) {}
-                    Push4InboxProfileErrors(mapOf("research" to "profile store locked"))
+                    Push4InboxProfileErrors(mapOf("research" to "profile store locked"), onRetry = {})
                     Push4OutsideApprovals(OUTSIDE) { _, _ -> }
                 }
             }
@@ -122,8 +122,8 @@ class Push4SnapshotsTest {
             InboxRun(bot = "research", job = "papers", run = "2026-12-18_06-00-00", label = "Papers", at = 1_800_000_100, text = "Two new papers"),
         )
         val OUTSIDE = listOf(
-            Push4OutsideApproval("a".repeat(32), Push4OutsideApproval.SCRIPT, "UPDATE invoices SET paid = 1 WHERE id = 42", "backup.sh wants to mark an invoice paid"),
-            Push4OutsideApproval("b".repeat(32), Push4OutsideApproval.CLI, "rm -rf build/", "A terminal session wants to delete the build folder"),
+            Push4OutsideApproval("a".repeat(32), Push4OutsideApproval.SCRIPT, "UPDATE invoices SET paid = 1 WHERE id = 42", "backup.sh wants to mark an invoice paid", profile = "research", createdAt = 1_797_600_000.0),
+            Push4OutsideApproval("b".repeat(32), Push4OutsideApproval.CLI, "rm -rf build/", "A terminal session wants to delete the build folder", profile = "ops", createdAt = 1_797_600_300.0),
         )
         val LOG = listOf(
             Push4LogEntry("e1", 1_800_000_300, source = "connector", kind = "approval", bot = "work", title = "Approve a command?", text = "rm -rf build/ [proposal:7]", session = "s-1"),
