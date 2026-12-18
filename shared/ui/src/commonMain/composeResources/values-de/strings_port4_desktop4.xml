@@ -13,7 +13,9 @@
     <string name="d4_clip_way_plugin">Das Plugin luna-screen</string>
     <string name="d4_clip_way_ssh">SSH zu %1$s</string>
     <string name="d4_clip_way_none">Noch keiner</string>
-    <string name="d4_clip_way_none_detail">Braucht das Plugin luna-screen mit seinen Zwischenablage-Routen (Server-Patch port4-desktop4, auf port4-screen4), oder einen SSH-Zugang mit vertrautem Host-Schlüssel (Konto › Zugänge). Über SSH braucht der PC wl-clipboard und eine angemeldete Desktop-Sitzung.</string>
+    <string name="d4_clip_need_title">Eines davon wird gebraucht:</string>
+    <string name="d4_clip_need_plugin">Das Plugin luna-screen mit seinen Zwischenablage-Routen: Server-Patch port4-desktop4, auf port4-screen4.</string>
+    <string name="d4_clip_need_ssh">Oder ein SSH-Zugang mit vertrautem Host-Schlüssel (Konto › Zugänge). Über SSH braucht der PC wl-clipboard und eine angemeldete Desktop-Sitzung.</string>
     <string name="d4_clip_to">An den Gateway-PC senden</string>
     <string name="d4_clip_from">Vom Gateway-PC kopieren</string>
     <string name="d4_clip_sent">%1$d Zeichen in die Zwischenablage des Gateway-PCs gesendet.</string>

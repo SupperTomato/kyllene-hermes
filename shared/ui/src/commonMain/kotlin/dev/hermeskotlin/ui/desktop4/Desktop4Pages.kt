@@ -21,7 +21,21 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import com.composables.icons.lucide.ArrowLeft
+import com.composeunstyled.Text
+import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.components.IconButton
+import dev.hermeskotlin.designsystem.textSecondary
+import dev.hermeskotlin.designsystem.typography
+import dev.hermeskotlin.designsystem.text as textColor
+import dev.hermeskotlin.designsystem.heading
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.ClipboardPaste
 import com.composables.icons.lucide.Lucide
@@ -96,7 +110,10 @@ fun Desktop4GatewaySection(gateway: SavedGateway?) {
     }
 }
 
-/** A page of this area: its title, Back, and its content (scrolling unless [scroll] is off). */
+/**
+ * A page of this area: its title, Back, and its content (scrolling unless [scroll] is off). On a short window (the
+ * cover screen) Back, the title and the actions share one line, leaving the page's own rows the room.
+ */
 @Composable
 internal fun Desktop4Scaffold(
     title: String,
@@ -106,19 +123,42 @@ internal fun Desktop4Scaffold(
     actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val short = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < 480.dp
     Box(
         Modifier.fillMaxSize().skyBackground().windowInsetsPadding(WindowInsets.safeDrawing),
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(Modifier.widthIn(max = maxWidth).fillMaxSize()) {
-            SubpageHeader(title, onBack = Desktop4Pages::close, subtitle = subtitle, actions = actions)
+            if (short) Desktop4ShortHeader(title, actions) else SubpageHeader(title, onBack = Desktop4Pages::close, subtitle = subtitle, actions = actions)
             Column(
                 Modifier.fillMaxWidth().weight(1f)
                     .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)
-                    .padding(start = 12.dp, end = 12.dp, bottom = if (scroll) 32.dp else 12.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                    .padding(start = 12.dp, end = 12.dp, bottom = if (scroll) (if (short) 16.dp else 32.dp) else 12.dp),
+                verticalArrangement = Arrangement.spacedBy(if (short) 12.dp else 16.dp),
                 content = content,
             )
         }
+    }
+}
+
+/** The cover screen's header: Back, the title at the heading size, and the page's actions, on one line. */
+@Composable
+private fun Desktop4ShortHeader(title: String, actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
+    androidx.compose.foundation.layout.Row(
+        Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 2.dp, bottom = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(0.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(Lucide.ArrowLeft, contentDescription = stringResource(Res.string.common_back), onClick = Desktop4Pages::close, tint = Theme[colors][textSecondary])
+        Text(
+            title,
+            // The heading size, so the whole title fits beside four actions on the cover screen.
+            style = Theme[typography][heading],
+            color = Theme[colors][textColor],
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).semantics { heading() },
+        )
+        androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
     }
 }

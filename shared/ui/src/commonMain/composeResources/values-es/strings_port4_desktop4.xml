@@ -13,7 +13,9 @@
     <string name="d4_clip_way_plugin">El plugin luna-screen</string>
     <string name="d4_clip_way_ssh">SSH a %1$s</string>
     <string name="d4_clip_way_none">Ninguna todavía</string>
-    <string name="d4_clip_way_none_detail">Necesita el plugin luna-screen con sus rutas de portapapeles (parche de servidor port4-desktop4, sobre port4-screen4), o una vía SSH cuya clave de host aceptaste (Cuenta › Vías de acceso). Por SSH el PC necesita wl-clipboard y alguien con sesión en su escritorio.</string>
+    <string name="d4_clip_need_title">Hace falta una de estas:</string>
+    <string name="d4_clip_need_plugin">El plugin luna-screen con sus rutas de portapapeles: parche de servidor port4-desktop4, sobre port4-screen4.</string>
+    <string name="d4_clip_need_ssh">O una vía SSH cuya clave de host aceptaste (Cuenta › Vías de acceso). Por SSH el PC necesita wl-clipboard y alguien con sesión en su escritorio.</string>
     <string name="d4_clip_to">Enviar al PC del gateway</string>
     <string name="d4_clip_from">Copiar desde el PC del gateway</string>
     <string name="d4_clip_sent">%1$d caracteres enviados al portapapeles del PC del gateway.</string>

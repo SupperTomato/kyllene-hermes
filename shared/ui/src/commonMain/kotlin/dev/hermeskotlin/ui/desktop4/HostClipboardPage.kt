@@ -1,5 +1,21 @@
 package dev.hermeskotlin.ui.desktop4
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
+import com.composables.icons.lucide.CircleAlert
+import com.composables.icons.lucide.CircleCheck
+import com.composables.icons.lucide.KeyRound
+import com.composables.icons.lucide.Plug
+import com.composeunstyled.UnstyledIcon
+import dev.hermeskotlin.designsystem.dangerSoft
+import dev.hermeskotlin.designsystem.label
+import dev.hermeskotlin.designsystem.radii
+import dev.hermeskotlin.designsystem.radiusMedium
+import dev.hermeskotlin.designsystem.successSoft
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -147,8 +163,9 @@ internal fun HostClipboardView(
                 ways.ssh -> stringResource(Res.string.d4_clip_way_ssh, sshHost.orEmpty())
                 else -> stringResource(Res.string.d4_clip_way_none)
             },
-            alert = if (none) stringResource(Res.string.d4_clip_way_none_detail) else null,
         )
+        // No way in yet: the two ways to set one up, each on its own line.
+        if (none) HostClipboardNeeds()
         Divider()
         // One above the other: each label whole in every language, at phone width and on the cover screen.
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -178,12 +195,22 @@ internal fun HostClipboardView(
                 ) to true
                 is HostClipboardNotice.Failed -> hostClipboardFailureText(notice.kind, notice.detail) to false
             }
-            Text(
-                words,
-                style = Theme[typography][bodySmall],
-                color = if (ok) Theme[colors][success] else Theme[colors][danger],
-                modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp),
-            )
+            // Done or not, said by an icon and a tint as well as the colour, in the text colour for contrast.
+            Row(
+                Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp)
+                    .background(Theme[colors][if (ok) successSoft else dangerSoft], RoundedCornerShape(Theme[radii][radiusMedium]))
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                UnstyledIcon(
+                    if (ok) Lucide.CircleCheck else Lucide.CircleAlert,
+                    contentDescription = null,
+                    tint = Theme[colors][if (ok) success else danger],
+                    modifier = Modifier.padding(top = 1.dp).size(16.dp),
+                )
+                Text(words, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.Medium), color = Theme[colors][textColor])
+            }
         }
     }
     if (last != null) {
@@ -193,6 +220,24 @@ internal fun HostClipboardView(
                 Text(stringResource(Res.string.d4_clip_kept), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
             }
         }
+    }
+}
+
+/** What a way in to the gateway PC's clipboard needs: the plugin, or SSH. */
+@Composable
+private fun HostClipboardNeeds() {
+    Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(Res.string.d4_clip_need_title), style = Theme[typography][label], color = Theme[colors][textColor])
+        HostClipboardNeed(Lucide.Plug, stringResource(Res.string.d4_clip_need_plugin))
+        HostClipboardNeed(Lucide.KeyRound, stringResource(Res.string.d4_clip_need_ssh))
+    }
+}
+
+@Composable
+private fun HostClipboardNeed(icon: androidx.compose.ui.graphics.vector.ImageVector, words: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+        UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.padding(top = 2.dp).size(15.dp))
+        Text(words, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], modifier = Modifier.weight(1f))
     }
 }
 

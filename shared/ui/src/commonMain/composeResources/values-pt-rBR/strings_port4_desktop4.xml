@@ -13,7 +13,9 @@
     <string name="d4_clip_way_plugin">O plugin luna-screen</string>
     <string name="d4_clip_way_ssh">SSH para %1$s</string>
     <string name="d4_clip_way_none">Nenhum ainda</string>
-    <string name="d4_clip_way_none_detail">Precisa do plugin luna-screen com as rotas de área de transferência (patch de servidor port4-desktop4, sobre port4-screen4), ou de um acesso SSH cuja chave do host você aprovou (Conta › Acessos). Por SSH o PC precisa de wl-clipboard e de alguém conectado à área de trabalho.</string>
+    <string name="d4_clip_need_title">É preciso um destes:</string>
+    <string name="d4_clip_need_plugin">O plugin luna-screen com as rotas de área de transferência: patch de servidor port4-desktop4, sobre port4-screen4.</string>
+    <string name="d4_clip_need_ssh">Ou um acesso SSH cuja chave do host você aprovou (Conta › Acessos). Por SSH o PC precisa de wl-clipboard e de alguém conectado à área de trabalho.</string>
     <string name="d4_clip_to">Enviar para o PC do gateway</string>
     <string name="d4_clip_from">Copiar do PC do gateway</string>
     <string name="d4_clip_sent">%1$d caracteres enviados para a área de transferência do PC.</string>

@@ -13,7 +13,9 @@
     <string name="d4_clip_way_plugin">A luna-screen bővítmény</string>
     <string name="d4_clip_way_ssh">SSH ide: %1$s</string>
     <string name="d4_clip_way_none">Még nincs</string>
-    <string name="d4_clip_way_none_detail">Kell hozzá a luna-screen bővítmény a vágólap-útvonalaival (port4-desktop4 szerverjavítás a port4-screen4-re), vagy egy SSH-út, amelynek gépkulcsát elfogadtad (Fiók › Utak). SSH-n a gépen kell wl-clipboard és egy bejelentkezett asztali munkamenet.</string>
+    <string name="d4_clip_need_title">Ezek egyike kell:</string>
+    <string name="d4_clip_need_plugin">A luna-screen bővítmény a vágólap-útvonalaival: port4-desktop4 szerverjavítás a port4-screen4-re.</string>
+    <string name="d4_clip_need_ssh">Vagy egy SSH-út, amelynek gépkulcsát elfogadtad (Fiók › Utak). SSH-n a gépen kell wl-clipboard és egy bejelentkezett asztali munkamenet.</string>
     <string name="d4_clip_to">Küldés a gateway gépére</string>
     <string name="d4_clip_from">Másolás a gateway gépéről</string>
     <string name="d4_clip_sent">%1$d karakter a gateway gépének vágólapjára küldve.</string>

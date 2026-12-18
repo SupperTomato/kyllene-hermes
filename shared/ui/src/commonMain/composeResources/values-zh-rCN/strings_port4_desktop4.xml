@@ -13,7 +13,9 @@
     <string name="d4_clip_way_plugin">luna-screen 插件</string>
     <string name="d4_clip_way_ssh">SSH 到 %1$s</string>
     <string name="d4_clip_way_none">暂无</string>
-    <string name="d4_clip_way_none_detail">需要带剪贴板路由的 luna-screen 插件（服务器补丁 port4-desktop4，基于 port4-screen4），或一个你已信任主机密钥的 SSH 通道（账户 › 接入方式）。走 SSH 时，电脑需要安装 wl-clipboard，并有人登录其桌面。</string>
+    <string name="d4_clip_need_title">需要以下其中一项：</string>
+    <string name="d4_clip_need_plugin">带剪贴板路由的 luna-screen 插件：服务器补丁 port4-desktop4，基于 port4-screen4。</string>
+    <string name="d4_clip_need_ssh">或一个你已信任主机密钥的 SSH 通道（账户 › 接入方式）。走 SSH 时，电脑需要安装 wl-clipboard，并有人登录其桌面。</string>
     <string name="d4_clip_to">发送到网关电脑</string>
     <string name="d4_clip_from">从网关电脑复制</string>
     <string name="d4_clip_sent">已向网关电脑的剪贴板发送 %1$d 个字符。</string>

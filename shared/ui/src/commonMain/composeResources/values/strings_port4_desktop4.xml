@@ -13,7 +13,9 @@
     <string name="d4_clip_way_plugin">The luna-screen plugin</string>
     <string name="d4_clip_way_ssh">SSH to %1$s</string>
     <string name="d4_clip_way_none">None yet</string>
-    <string name="d4_clip_way_none_detail">Needs the luna-screen plugin with its clipboard routes (server patch port4-desktop4, on top of port4-screen4), or an SSH way in whose host key you trusted (Account › Ways in). Over SSH the PC needs wl-clipboard and someone logged in to its desktop.</string>
+    <string name="d4_clip_need_title">One of these is needed:</string>
+    <string name="d4_clip_need_plugin">The luna-screen plugin with its clipboard routes: server patch port4-desktop4, on top of port4-screen4.</string>
+    <string name="d4_clip_need_ssh">Or an SSH way in whose host key you trusted (Account › Ways in). Over SSH the PC needs wl-clipboard and someone logged in to its desktop.</string>
     <string name="d4_clip_to">Send to the gateway PC</string>
     <string name="d4_clip_from">Copy from the gateway PC</string>
     <string name="d4_clip_sent">Sent %1$d characters to the gateway PC’s clipboard.</string>

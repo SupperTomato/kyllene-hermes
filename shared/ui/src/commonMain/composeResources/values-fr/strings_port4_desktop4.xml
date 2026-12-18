@@ -13,7 +13,9 @@
     <string name="d4_clip_way_plugin">Le plugin luna-screen</string>
     <string name="d4_clip_way_ssh">SSH vers %1$s</string>
     <string name="d4_clip_way_none">Aucun pour l’instant</string>
-    <string name="d4_clip_way_none_detail">Nécessite le plugin luna-screen avec ses routes de presse-papiers (correctif serveur port4-desktop4, par-dessus port4-screen4), ou un accès SSH dont vous avez approuvé la clé d’hôte (Compte › Accès). Par SSH, le PC doit avoir wl-clipboard et une session de bureau ouverte.</string>
+    <string name="d4_clip_need_title">Il faut l’un des deux :</string>
+    <string name="d4_clip_need_plugin">Le plugin luna-screen avec ses routes de presse-papiers : correctif serveur port4-desktop4, par-dessus port4-screen4.</string>
+    <string name="d4_clip_need_ssh">Ou un accès SSH dont vous avez approuvé la clé d’hôte (Compte › Accès). Par SSH, le PC doit avoir wl-clipboard et une session de bureau ouverte.</string>
     <string name="d4_clip_to">Envoyer au PC de la passerelle</string>
     <string name="d4_clip_from">Copier depuis le PC de la passerelle</string>
     <string name="d4_clip_sent">%1$d caractères envoyés dans le presse-papiers du PC.</string>
