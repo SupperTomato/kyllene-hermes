@@ -27,4 +27,13 @@
     <string name="port4_genui4_open_in_browser">Megnyitás böngészőben</string>
     <string name="port4_genui4_webapp_off">Az irányítópult megtekintéséhez kapcsold be a Hermes Webapp webes hozzáférését ezen a Gatewayen. Addig a Luna itt mutatja az állapotát.</string>
     <string name="port4_genui4_webapp_unknown">Nem sikerült beolvasni a Gateway webes hozzáférési beállításait, ezért az irányítópult innen nem nyitható meg.</string>
+    <string name="port4_genui4_reload">Tábla újratöltése</string>
+    <string name="port4_genui4_original">Vissza az eredeti táblához</string>
+    <string name="port4_genui4_markdown">Markdown</string>
+    <string name="port4_genui4_copy_markdown">Aktuális Markdown másolása</string>
+    <string name="port4_genui4_copy_current">Aktuális másolása (v%1$d)</string>
+    <string name="port4_genui4_copy_revision">v%1$d másolása</string>
+    <string name="port4_genui4_linked">Kapcsolt táblák</string>
+    <string name="port4_genui4_details_failed">Nem sikerült beolvasni a tábla előzményeit vagy hivatkozásait.</string>
+    <string name="port4_genui4_copied">Markdown kimásolva</string>
 </resources>

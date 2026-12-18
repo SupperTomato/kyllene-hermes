@@ -27,4 +27,13 @@
     <string name="port4_genui4_open_in_browser">Ouvrir dans le navigateur</string>
     <string name="port4_genui4_webapp_off">Pour voir le tableau de bord lui-même, activez l’accès web de la Webapp Hermes sur ce Gateway. En attendant, Luna affiche son état ici.</string>
     <string name="port4_genui4_webapp_unknown">Impossible de lire les réglages d’accès web de ce Gateway : le tableau de bord ne peut pas être ouvert d’ici.</string>
+    <string name="port4_genui4_reload">Recharger le tableau</string>
+    <string name="port4_genui4_original">Revenir au tableau d’origine</string>
+    <string name="port4_genui4_markdown">Markdown</string>
+    <string name="port4_genui4_copy_markdown">Copier le Markdown actuel</string>
+    <string name="port4_genui4_copy_current">Copier l’actuelle (v%1$d)</string>
+    <string name="port4_genui4_copy_revision">Copier v%1$d</string>
+    <string name="port4_genui4_linked">Tableaux liés</string>
+    <string name="port4_genui4_details_failed">Impossible de lire l’historique ou les liens de ce tableau.</string>
+    <string name="port4_genui4_copied">Markdown copié</string>
 </resources>

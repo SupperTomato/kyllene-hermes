@@ -27,4 +27,13 @@
     <string name="port4_genui4_open_in_browser">Open in browser</string>
     <string name="port4_genui4_webapp_off">To see the dashboard itself, turn on Web Access for the Hermes Webapp on this gateway. Luna shows its status here meanwhile.</string>
     <string name="port4_genui4_webapp_unknown">Couldn’t read this gateway’s Web Access settings, so the dashboard can’t be opened from here.</string>
+    <string name="port4_genui4_reload">Reload board</string>
+    <string name="port4_genui4_original">Back to the original board</string>
+    <string name="port4_genui4_markdown">Markdown</string>
+    <string name="port4_genui4_copy_markdown">Copy current Markdown</string>
+    <string name="port4_genui4_copy_current">Copy current (v%1$d)</string>
+    <string name="port4_genui4_copy_revision">Copy v%1$d</string>
+    <string name="port4_genui4_linked">Linked boards</string>
+    <string name="port4_genui4_details_failed">Couldn’t read this board’s history or links.</string>
+    <string name="port4_genui4_copied">Markdown copied</string>
 </resources>

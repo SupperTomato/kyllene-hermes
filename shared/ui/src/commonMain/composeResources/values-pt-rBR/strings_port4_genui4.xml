@@ -27,4 +27,13 @@
     <string name="port4_genui4_open_in_browser">Abrir no navegador</string>
     <string name="port4_genui4_webapp_off">Para ver o painel em si, ative o acesso web da Webapp do Hermes neste Gateway. Enquanto isso, a Luna mostra o status aqui.</string>
     <string name="port4_genui4_webapp_unknown">Não foi possível ler as configurações de acesso web deste Gateway, então o painel não pode ser aberto daqui.</string>
+    <string name="port4_genui4_reload">Recarregar painel</string>
+    <string name="port4_genui4_original">Voltar ao painel original</string>
+    <string name="port4_genui4_markdown">Markdown</string>
+    <string name="port4_genui4_copy_markdown">Copiar Markdown atual</string>
+    <string name="port4_genui4_copy_current">Copiar atual (v%1$d)</string>
+    <string name="port4_genui4_copy_revision">Copiar v%1$d</string>
+    <string name="port4_genui4_linked">Painéis vinculados</string>
+    <string name="port4_genui4_details_failed">Não foi possível ler o histórico ou os links deste painel.</string>
+    <string name="port4_genui4_copied">Markdown copiado</string>
 </resources>

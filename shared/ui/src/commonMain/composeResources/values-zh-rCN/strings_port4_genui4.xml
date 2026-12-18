@@ -27,4 +27,13 @@
     <string name="port4_genui4_open_in_browser">在浏览器中打开</string>
     <string name="port4_genui4_webapp_off">要查看仪表板本身，请在此网关上为 Hermes Webapp 开启网页访问。在此之前，Luna 会在这里显示它的状态。</string>
     <string name="port4_genui4_webapp_unknown">无法读取此网关的网页访问设置，因此无法从这里打开仪表板。</string>
+    <string name="port4_genui4_reload">重新加载面板</string>
+    <string name="port4_genui4_original">返回原面板</string>
+    <string name="port4_genui4_markdown">Markdown</string>
+    <string name="port4_genui4_copy_markdown">复制当前 Markdown</string>
+    <string name="port4_genui4_copy_current">复制当前（v%1$d）</string>
+    <string name="port4_genui4_copy_revision">复制 v%1$d</string>
+    <string name="port4_genui4_linked">关联的面板</string>
+    <string name="port4_genui4_details_failed">无法读取此面板的历史或链接。</string>
+    <string name="port4_genui4_copied">已复制 Markdown</string>
 </resources>
