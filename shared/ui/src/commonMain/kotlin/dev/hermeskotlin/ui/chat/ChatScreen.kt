@@ -2837,7 +2837,13 @@ internal fun Messages(
             when (followStep(pinned, info.hiddenBelow(), listState.isScrollInProgress)) {
                 FollowStep.Unpin -> pinned = false
                 FollowStep.Pin -> pinned = true
-                FollowStep.ScrollToEnd -> listState.scrollToItem(info.totalItemsCount - 1, LIST_END)
+                FollowStep.ScrollToEnd -> try {
+                    listState.scrollToItem(info.totalItemsCount - 1, LIST_END)
+                } catch (_: IllegalArgumentException) {
+                    // Read while a dialog was measuring (the phone's reply-thread page): scroll on the next frame.
+                    androidx.compose.runtime.withFrameNanos { }
+                    listState.scrollToItem(info.totalItemsCount - 1, LIST_END)
+                }
                 FollowStep.None -> Unit
             }
         }
