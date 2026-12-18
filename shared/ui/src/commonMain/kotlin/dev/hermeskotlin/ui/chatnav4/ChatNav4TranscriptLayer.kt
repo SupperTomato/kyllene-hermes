@@ -71,6 +71,7 @@ fun ChatNav4TranscriptLayer(
     val host = LocalChatNav4Host.current ?: return
     if (host.settings.stickyPrompt) StickyPrompt(messages, listState, top, onJump)
     if (host.settings.timelineRail && !wideRail) TimelineRail(messages, listState, top, bottom, onJump)
+    ChatEmojiAsker(host, messages)
     ChatNav4RecentsLayer(host, top, bottom)
 }
 

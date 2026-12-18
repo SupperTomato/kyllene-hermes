@@ -179,6 +179,8 @@ internal fun LunaChatAvatar(session: SessionSummary, status: RowStatus?, draft: 
                 null, Theme[colors][tintSky], size = iconSize,
                 letter = session.source.orEmpty().trim().take(1).uppercase(),
             )
+            // The chat's emoji when the user turned it on and one was picked (chatnav4); a running turn keeps the moon.
+            tone != RowTone.Running && dev.hermeskotlin.ui.chatnav4.ChatEmojiFace(session.id, size) -> Unit
             else -> MoonOrb(
                 size * 0.8f,
                 state = if (tone == RowTone.Running) MoonOrbState.Thinking else MoonOrbState.Idle,
