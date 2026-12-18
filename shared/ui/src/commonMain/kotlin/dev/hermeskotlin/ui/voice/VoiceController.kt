@@ -288,7 +288,7 @@ class VoiceController(
             endedByTyping = true
             stopChat()
         } else {
-            skipSpeech()
+            skipSpeech(user = false)
         }
     }
     private var speechJob: Job? = null
@@ -820,7 +820,7 @@ class VoiceController(
             conversation?.otherCall(true)
             if (conversation == null && chained != null) {
                 _chat.update { it.copy(muted = true) }
-                skipSpeech()
+                skipSpeech(user = false)
             }
         } else {
             conversation?.otherCall(false)
@@ -869,7 +869,11 @@ class VoiceController(
     }
 
     /** Cuts the reply being read aloud and listens again. */
-    fun skipSpeech() {
+    fun skipSpeech(user: Boolean = true) {
+        if (user && options.spoken4.stopHold && (speechJob?.isActive == true || narration?.isActive == true)) {
+            dev.hermeskotlin.core.voice.StopHolds.stopped()
+            narration?.cancel()
+        }
         speechJob?.cancel()
     }
 
@@ -944,6 +948,7 @@ class VoiceController(
     /** Says one narration [line] with the gateway's voice, the reply's own, made once and played from then on. */
     private suspend fun sayLine(line: String, gateway: GatewayUrl, profile: String?) {
         val key = "$gateway\n${profile.orEmpty()}\n$line"
+        if (options.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.awaitClear()
         val clip = narrationClips[key] ?: (audio.speak(gateway, line, profile) as? ApiResult.Success)?.value?.also { narrationClips[key] = it } ?: return
         _chat.update { if (it.phase == VoicePhase.Thinking) it.copy(caption = line, captionIsVoice = true) else it }
         // The phone's own voice to someone cutting in, as the reply is.
@@ -1340,6 +1345,7 @@ class VoiceController(
                 _chat.update { it.copy(phase = phase, level = 0f, hearing = false) }
                 return null
             }
+            if (options.spoken4.stopHold && (stop || control != null)) dev.hermeskotlin.core.voice.StopHolds.stopped()
             reply.cancelAndJoin()
             playing.value = false
             _chat.update { it.copy(working = null) }
@@ -1468,7 +1474,9 @@ class VoiceController(
             val ready = _chat.value
             if (ready.muted || (ready.pressToTalk && !pressed)) continue
             _chat.update { it.copy(talking = ready.pressToTalk) }
-            return listenOnce(gateway, profile, activity, ready.pressToTalk) ?: continue
+            val heard = try { listenOnce(gateway, profile, activity, ready.pressToTalk) }
+            finally { if (options.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.doneTalking() }
+            return heard ?: continue
         }
     }
 
@@ -1504,6 +1512,7 @@ class VoiceController(
                         voice4.observeLevel(options, level, speech = _chat.value.hearing, appSound = playing.value)
                     },
                     onSpeech = {
+                        if (prefs.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.talking()
                         _chat.update { it.copy(hearing = true) }
                         if (transcriptions != null && live == null) {
                             heard.start()
@@ -1838,6 +1847,7 @@ class VoiceController(
 
     /** Plays the voice as it streams in; false when the player failed. */
     private suspend fun playStreamed(format: SpeechStreamEvent.Start, audio: Channel<ByteArray>): Boolean = try {
+        if (options.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.awaitClear()
         // The reply's own voice cuts the narration off.
         stopNarration()
         // Held back as much as the measured pace says, so a slow voice doesn't stutter (StreamedSpeechCushion.kt).
@@ -1925,6 +1935,7 @@ class VoiceController(
         clock: CallClock? = null,
         onError: (String) -> Unit,
     ) = coroutineScope {
+        if (options.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.awaitClear()
         val clips = Channel<SpokenAudio>(capacity = 1)
         // What the gateway couldn't voice, for the phone's own voice to say once the clips before it have played.
         var onDevice: Pair<String, String>? = null
@@ -2069,6 +2080,7 @@ class VoiceController(
                         route = route,
                     ).let { it && (queued == null || error == null) }
                 }
+                if (respectHold && listening.prefs.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.awaitClear()
                 whole = if (queued == null) play(key, text, profile, listening.prefs.voiceOutput3.readAloudSpeed)
                 else queued.read(gateway) { entry, speed -> play(entry.key, entry.paragraphs[entry.next], entry.profile, speed) }
             } finally {
@@ -2090,6 +2102,7 @@ class VoiceController(
 
     /** Stops the reply being read aloud, and clears why the last one couldn't be. */
     fun stopReading(user: Boolean = true) {
+        if (user && listening.prefs.spoken4.stopHold && readingJob?.isActive == true) dev.hermeskotlin.core.voice.StopHolds.stopped()
         automaticReading = false
         readingJob?.cancel()
         readingJob = null

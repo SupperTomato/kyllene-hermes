@@ -19,5 +19,7 @@
     <string name="spoken4_prefix_save">Enregistrer la règle</string>
     <string name="spoken4_prefix_edit">Modifier</string>
     <string name="spoken4_prefix_failed">Impossible d’ouvrir la destination de la demande vocale.</string>
+    <string name="spoken4_stop_title">Pause après l’arrêt de la lecture</string>
+    <string name="spoken4_stop_detail">La parole en attente patiente dix secondes et vous laisse finir de parler.</string>
     <string name="spoken4_ahead_cancel">Annuler</string>
 </resources>

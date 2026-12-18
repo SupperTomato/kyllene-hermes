@@ -19,5 +19,7 @@
     <string name="spoken4_prefix_save">保存规则</string>
     <string name="spoken4_prefix_edit">编辑</string>
     <string name="spoken4_prefix_failed">无法打开语音请求的目标。</string>
+    <string name="spoken4_stop_title">停止播放后暂停</string>
+    <string name="spoken4_stop_detail">待播放内容会等待十秒，并等你说完。</string>
     <string name="spoken4_ahead_cancel">取消</string>
 </resources>

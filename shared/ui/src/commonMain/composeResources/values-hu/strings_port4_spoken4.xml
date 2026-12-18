@@ -19,5 +19,7 @@
     <string name="spoken4_prefix_save">Szabály mentése</string>
     <string name="spoken4_prefix_edit">Szerkesztés</string>
     <string name="spoken4_prefix_failed">A hangkérés célja nem nyitható meg.</string>
+    <string name="spoken4_stop_title">Szünet a lejátszás leállítása után</string>
+    <string name="spoken4_stop_detail">A várakozó felolvasás tíz másodpercig és a beszéded végéig vár.</string>
     <string name="spoken4_ahead_cancel">Mégse</string>
 </resources>

@@ -19,5 +19,7 @@
     <string name="spoken4_prefix_save">Save rule</string>
     <string name="spoken4_prefix_edit">Edit</string>
     <string name="spoken4_prefix_failed">The spoken request’s route could not be opened.</string>
+    <string name="spoken4_stop_title">Pause after stopping playback</string>
+    <string name="spoken4_stop_detail">Queued speech waits ten seconds and gives you time to finish what you start saying.</string>
     <string name="spoken4_ahead_cancel">Cancel</string>
 </resources>

@@ -25,6 +25,9 @@ import org.jetbrains.compose.resources.stringResource
 internal fun Spoken4ChatSettings(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
     val prefs = settings.spoken4
     Divider()
+    SwitchRow(stringResource(Res.string.spoken4_stop_title), stringResource(Res.string.spoken4_stop_detail),
+        prefs.stopHold, { on -> onUpdate { it.copy(spoken4 = it.spoken4.copy(stopHold = on)) } })
+    Divider()
     var editing by remember { mutableStateOf<Int?>(null) }
     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(Res.string.spoken4_prefix_title), style = Theme[typography][body])

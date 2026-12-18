@@ -387,7 +387,8 @@ internal class LiveConversation(
                     LiveCallCap.Step.None -> Unit
                 }
                 // A task's result, told at a quiet moment (LiveTaskDesk).
-                if (!standingBy && !reconnecting && !pausedForCall) tasks?.release(speaking, mic)?.let { speak(null, it) }
+                val holdingSpeech = spoken4().stopHold && dev.hermeskotlin.core.voice.StopHolds.holding()
+                if (!standingBy && !reconnecting && !pausedForCall && !holdingSpeech) tasks?.release(speaking, mic)?.let { speak(null, it) }
                 // Standby: closed while only Hermes works, back when there's something to say or hear (LiveStandby).
                 if (redial != null && started.isCompleted && !reconnecting && !standingBy && !ended.isCompleted && !pausedForCall &&
                     standby.sample(speaking, mic, working, asking = asking != null || waitingOnYou || tasks?.hasResults == true, linked = linkUp)
@@ -496,6 +497,7 @@ internal class LiveConversation(
                         val fragment = event.fragment
                         if (asking != null) heard += fragment to (if (timed(fragment)) fragment.startMs else heard.lastOrNull()?.second ?: 0)
                         if (fragment.speaker != LiveFragment.Speaker.User) continue
+                        if (spoken4().stopHold && fragment.text.isNotBlank()) dev.hermeskotlin.core.voice.StopHolds.talking()
                         // Words from them: they're there, and a result waits until they're done.
                         if (fragment.text.any { it.isLetterOrDigit() }) {
                             stillThere.heard()
@@ -520,6 +522,7 @@ internal class LiveConversation(
                             delay(UTTERANCE_SETTLE_MS)
                             val canDelegate = eligible
                             eligible = true
+                            if (spoken4().stopHold) dev.hermeskotlin.core.voice.StopHolds.doneTalking()
                             val said = utterance.toString()
                             utterance = StringBuilder()
                             if (isVoiceStopCommand(said)) {
@@ -669,6 +672,7 @@ internal class LiveConversation(
             poll.cancel()
             reader.cancel()
             taking?.cancel()
+            if (spoken4().stopHold) dev.hermeskotlin.core.voice.StopHolds.doneTalking()
             delegation?.cancel()
             redial?.gap?.cancel()
             send(LiveCommands.close())

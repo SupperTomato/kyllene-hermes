@@ -19,5 +19,7 @@
     <string name="spoken4_prefix_save">Regel speichern</string>
     <string name="spoken4_prefix_edit">Bearbeiten</string>
     <string name="spoken4_prefix_failed">Das Ziel der gesprochenen Anfrage konnte nicht geöffnet werden.</string>
+    <string name="spoken4_stop_title">Pause nach Wiedergabestopp</string>
+    <string name="spoken4_stop_detail">Wartende Sprachausgaben warten zehn Sekunden und lassen dich ausreden.</string>
     <string name="spoken4_ahead_cancel">Abbrechen</string>
 </resources>
