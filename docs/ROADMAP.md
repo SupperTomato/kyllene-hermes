@@ -162,6 +162,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] Pull a chat open on another device here (`session.takeover`, needs server-patches/port4-chatextras4): asked first, then the refused message goes; the other client is told (`session.taken_over`)
 - [x] For me: a per-chat checklist of steps the user must do, kept on the device: added from the chat menu or a reply's Add to For me, open ones above Pinned in the chat list; Hermes can file them too with the luna-for-me plugin (Settings › Chats › Replies, off by default)
 - [x] Continue under a reply cut short (length limit or out of steps, `error_surface.code`): one tap sends `continue`
+- [x] Share replay from the chat menu: a redacted web page, Markdown, JSON or a 1200×630 picture card, made on the device, Safe Share on by default
 
 ### 5. Tool activity
 - [x] Tool rows in the reply: name, what it is doing, running spinner → done (`tool.start`, `tool.complete` summary)

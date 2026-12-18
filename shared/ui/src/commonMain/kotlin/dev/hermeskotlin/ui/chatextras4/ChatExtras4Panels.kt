@@ -32,6 +32,7 @@ import org.jetbrains.compose.resources.stringResource
 @Stable
 class ChatExtras4Panels {
     var forMeOpen by mutableStateOf(false)
+    var replayOpen by mutableStateOf(false)
 }
 
 @Composable
@@ -44,6 +45,10 @@ fun ChatExtras4MenuActions(panels: ChatExtras4Panels, dismiss: () -> Unit) {
         dismiss()
         panels.forMeOpen = true
     })
+    SheetAction(stringResource(Res.string.cx4_replay_menu), Lucide.Share2, {
+        dismiss()
+        panels.replayOpen = true
+    })
 }
 
 /** The sheets the chat menu's rows open, for the chat [sessionId] in [profile] on [gateway]. */
@@ -51,6 +56,7 @@ fun ChatExtras4MenuActions(panels: ChatExtras4Panels, dismiss: () -> Unit) {
 fun ChatExtras4Overlays(panels: ChatExtras4Panels, gateway: GatewayUrl, profile: String?, sessionId: String?, state: ChatState, title: String) {
     val store = remember { forMeStore() }
     ForMeSheet(panels.forMeOpen, store, sessionId?.let { forMeChatKey(gateway.value, profile, it) }, onDismiss = { panels.forMeOpen = false })
+    ReplaySheet(panels.replayOpen, state, title, sessionId, onDismiss = { panels.replayOpen = false })
 }
 
 /**
