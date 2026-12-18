@@ -86,26 +86,31 @@ fun FloatingDock(
 ) {
     val shape = CircleShape
     val edge = Theme[colors][highlight]
-    Row(
-        modifier
-            .outerShadow(shape, Shadow(radius = 34.dp, color = Theme[colors][lift], offset = DpOffset(0.dp, 12.dp)))
-            .clip(shape)
-            .background(Theme[colors][navGlass], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
-            .drawBehind {
-                // The glass's lit top edge.
-                drawLine(edge, Offset(size.height / 2, 0.5f), Offset(size.width - size.height / 2, 0.5f), strokeWidth = 1.dp.toPx())
+    Box(modifier) {
+        // Clip only the glass frame. The raised Talk button and its glow draw over the frame.
+        Box(
+            Modifier.matchParentSize()
+                .padding(top = TALK_RISE)
+                .outerShadow(shape, Shadow(radius = 34.dp, color = Theme[colors][lift], offset = DpOffset(0.dp, 12.dp)))
+                .clip(shape)
+                .background(Theme[colors][navGlass], shape)
+                .border(1.dp, Theme[colors][stroke], shape)
+                .drawBehind {
+                    drawLine(edge, Offset(size.height / 2, 0.5f), Offset(size.width - size.height / 2, 0.5f), strokeWidth = 1.dp.toPx())
+                },
+        )
+        Row(
+            Modifier.height(DOCK_HEIGHT + TALK_RISE).padding(horizontal = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val talk = Modifier.align(Alignment.Top).padding(horizontal = 6.dp)
+            items.forEachIndexed { i, item ->
+                if (i == talkAt) TalkMoonButton(onTalk, talkLabel, talkIcon, talk)
+                DockPlace(item)
             }
-            .height(DOCK_HEIGHT)
-            .padding(horizontal = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        items.forEachIndexed { i, item ->
-            if (i == talkAt) TalkMoonButton(onTalk, talkLabel, talkIcon, Modifier.padding(horizontal = 6.dp))
-            DockPlace(item)
+            if (talkAt >= items.size) TalkMoonButton(onTalk, talkLabel, talkIcon, talk)
         }
-        if (talkAt >= items.size) TalkMoonButton(onTalk, talkLabel, talkIcon, Modifier.padding(horizontal = 6.dp))
     }
 }
 
@@ -118,6 +123,7 @@ private fun DockPlace(item: DockItem) {
     val ring = Theme[colors][sidebar]
     Box(
         Modifier
+            .padding(top = TALK_RISE)
             .size(52.dp, 46.dp)
             .clip(pill)
             .background(if (item.selected) Theme[colors][accentSoft] else androidx.compose.ui.graphics.Color.Transparent, pill)
@@ -185,3 +191,4 @@ fun TalkMoonButton(
 }
 
 private val DOCK_HEIGHT = 60.dp
+private val TALK_RISE = 14.dp
