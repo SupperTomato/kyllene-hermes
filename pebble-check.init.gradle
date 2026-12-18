@@ -1,0 +1,15 @@
+gradle.rootProject { project ->
+    project.tasks.register('verifyPebbleWatchapp', Exec) {
+        workingDir project.file('pebbleApp')
+        commandLine 'bash', '-ec', '''
+set -euo pipefail
+pipx install pebble-tool==5.0.40
+pebble sdk install 4.33.1
+pebble build
+test -s build/pebbleApp.pbw
+mkdir -p build/magpie-snapshots/pebble
+cp build/pebbleApp.pbw build/magpie-snapshots/pebble/luna-pebble.pbw
+sha256sum build/magpie-snapshots/pebble/luna-pebble.pbw
+'''
+    }
+}
