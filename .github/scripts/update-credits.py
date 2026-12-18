@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Adds new people to the credits: `Credits` in SupportScreen.kt (Settings › Contributors and supporters) and the
-"Support Kyllene" part of the README.
+"Support Luna" part of the README.
 
     update-credits.py <contributors file> <sponsors file>
 

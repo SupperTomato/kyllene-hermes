@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Herald doesn't work as it should.
+description: Something in Luna doesn't work as it should.
 labels: ["bug"]
 body:
   - type: markdown
@@ -29,9 +29,9 @@ body:
       required: false
 
   - type: input
-    id: herald-version
+    id: luna-version
     attributes:
-      label: Herald version
+      label: Luna version
       description: Settings → About → App version.
       placeholder: "0.1.0"
     validations:
@@ -57,7 +57,7 @@ body:
   - type: dropdown
     id: connection
     attributes:
-      label: How Herald reaches your gateway
+      label: How Luna reaches your gateway
       options:
         - Tailscale
         - Same Wi-Fi / local network

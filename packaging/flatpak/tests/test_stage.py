@@ -19,15 +19,15 @@ class StageTest(unittest.TestCase):
         app = self.image / 'lib/app'
         app.mkdir(parents=True)
         (self.image / 'bin').mkdir()
-        native_launcher = self.image / 'bin/Kyllene'
+        native_launcher = self.image / 'bin/luna'
         native_launcher.write_text('#!' + sys.executable + '\nimport json,sys\nprint(json.dumps(sys.argv[1:]))\n')
         native_launcher.chmod(0o755)
-        (app / 'Kyllene.cfg').write_text('''[Application]
+        (app / 'luna.cfg').write_text('''[Application]
 app.classpath=$APPDIR/main.jar
 app.mainclass=fixture.Main
 
 [JavaOptions]
-java-options=-Dherald.version=1.2.3
+java-options=-Dluna.version=1.2.3
 java-options=-Dcompose.application.resources.dir=$APPDIR/resources
 java-options=-Dliteral=space;$(touch INJECTED) café
 ''')
@@ -51,41 +51,41 @@ java-options=-Dliteral=space;$(touch INJECTED) café
         result = self.stage()
         self.assertEqual(result.returncode, 0, result.stderr)
         args = ['--argument', 'two words', 'café', '$(touch INJECTED)']
-        run = subprocess.run([str(self.prefix / 'bin/kyllene'), *args],
+        run = subprocess.run([str(self.prefix / 'bin/luna'), *args],
                              cwd=self.root, capture_output=True, text=True, check=True)
         actual = json.loads(run.stdout)
         self.assertEqual(actual[-len(args):], args)
         self.assertFalse((self.root / 'INJECTED').exists())
 
     def test_matching_java_uses_generated_configuration(self):
-        config = self.image / 'lib/app/Kyllene.cfg'
+        config = self.image / 'lib/app/luna.cfg'
         config.write_text(config.read_text() + '\n[ArgOptions]\narguments=default café\n')
         result = self.stage()
         self.assertEqual(result.returncode, 0, result.stderr)
-        launcher = self.prefix / 'bin/kyllene'
+        launcher = self.prefix / 'bin/luna'
         self.assertFalse(launcher.is_symlink())
         run = subprocess.run([str(launcher)], cwd=self.root,
                              capture_output=True, text=True, check=True)
-        app = self.prefix / 'lib/kyllene/lib/app'
+        app = self.prefix / 'lib/luna/lib/app'
         actual = json.loads(run.stdout)
         self.assertEqual(actual, [
-            '-classpath', str(app / 'main.jar'), '-Dherald.version=1.2.3',
+            '-classpath', str(app / 'main.jar'), '-Dluna.version=1.2.3',
             '-Dcompose.application.resources.dir=' + str(app / 'resources'),
             '-Dliteral=space;$(touch INJECTED) café',
             'fixture.Main', 'default café'])
         self.assertFalse((self.root / 'INJECTED').exists())
-        self.assertEqual((app / 'Kyllene.cfg').read_bytes(), config.read_bytes())
-        self.assertEqual((self.prefix / 'lib/kyllene/bin/Kyllene').read_bytes(),
-                         (self.image / 'bin/Kyllene').read_bytes())
+        self.assertEqual((app / 'luna.cfg').read_bytes(), config.read_bytes())
+        self.assertEqual((self.prefix / 'lib/luna/bin/luna').read_bytes(),
+                         (self.image / 'bin/luna').read_bytes())
 
     def test_runtime_uses_the_packaged_x11_transport(self):
         self.assertEqual(self.stage().returncode, 0)
         env = dict(os.environ, XDG_SESSION_TYPE='wayland', WAYLAND_DISPLAY='wayland-0')
         env.pop('LD_LIBRARY_PATH', None)
         env.pop('SKIKO_RENDER_API', None)
-        run = subprocess.run([str(self.prefix / 'bin/kyllene')], env=env,
+        run = subprocess.run([str(self.prefix / 'bin/luna')], env=env,
                              capture_output=True, text=True, check=True)
-        app = str(self.prefix / 'lib/kyllene/lib/app')
+        app = str(self.prefix / 'lib/luna/lib/app')
         self.assertEqual(json.loads(run.stderr),
                          {'XDG_SESSION_TYPE': 'x11', 'WAYLAND_DISPLAY': None,
                           'LD_LIBRARY_PATH': app, '_JPACKAGE_LAUNCHER': None,
@@ -94,36 +94,36 @@ java-options=-Dliteral=space;$(touch INJECTED) café
     def test_render_api_set_by_the_user_is_kept(self):
         self.assertEqual(self.stage().returncode, 0)
         env = dict(os.environ, SKIKO_RENDER_API='OPENGL')
-        run = subprocess.run([str(self.prefix / 'bin/kyllene')], env=env,
+        run = subprocess.run([str(self.prefix / 'bin/luna')], env=env,
                              capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(run.stderr)['SKIKO_RENDER_API'], 'OPENGL')
 
     def test_library_path_keeps_inherited_entries_without_an_empty_one(self):
         self.assertEqual(self.stage().returncode, 0)
         env = dict(os.environ, LD_LIBRARY_PATH='/opt/inherited')
-        run = subprocess.run([str(self.prefix / 'bin/kyllene')], env=env,
+        run = subprocess.run([str(self.prefix / 'bin/luna')], env=env,
                              capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(run.stderr)['LD_LIBRARY_PATH'],
-                         '/opt/inherited:' + str(self.prefix / 'lib/kyllene/lib/app'))
+                         '/opt/inherited:' + str(self.prefix / 'lib/luna/lib/app'))
 
     def test_unsupported_launcher_keys_refuse_staging(self):
-        config = self.image / 'lib/app/Kyllene.cfg'
+        config = self.image / 'lib/app/luna.cfg'
         config.write_text(config.read_text().replace(
             '[Application]\n', '[Application]\napp.mainjar=$APPDIR/main.jar\n'))
         result = self.stage()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('app.mainjar', result.stderr)
-        self.assertFalse((self.prefix / 'bin/kyllene').exists())
+        self.assertFalse((self.prefix / 'bin/luna').exists())
 
     def test_classpath_larger_than_native_pipe_is_preserved(self):
-        config = self.image / 'lib/app/Kyllene.cfg'
+        config = self.image / 'lib/app/luna.cfg'
         entries = ['$APPDIR/' + ('x' * 100) + str(i) + '.jar' for i in range(160)]
         config.write_text('[Application]\napp.mainclass=fixture.Main\n' +
                           ''.join('app.classpath=' + x + '\n' for x in entries))
         self.assertEqual(self.stage().returncode, 0)
-        run = subprocess.run([str(self.prefix / 'bin/kyllene')],
+        run = subprocess.run([str(self.prefix / 'bin/luna')],
                              capture_output=True, text=True, check=True)
-        expected = ':'.join(x.replace('$APPDIR', str(self.prefix / 'lib/kyllene/lib/app'))
+        expected = ':'.join(x.replace('$APPDIR', str(self.prefix / 'lib/luna/lib/app'))
                             for x in entries)
         self.assertEqual(json.loads(run.stdout)[:2], ['-classpath', expected])
 
@@ -132,7 +132,7 @@ java-options=-Dliteral=space;$(touch INJECTED) café
         result = self.stage()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('icudtl.dat', result.stderr)
-        self.assertFalse((self.prefix / 'bin/kyllene').exists())
+        self.assertFalse((self.prefix / 'bin/luna').exists())
 
     def test_restored_chromium_helper_can_be_executed(self):
         helper = self.image / 'lib/runtime/lib/jcef_helper'
@@ -140,12 +140,12 @@ java-options=-Dliteral=space;$(touch INJECTED) café
         helper.chmod(0o644)
         result = self.stage()
         self.assertEqual(result.returncode, 0, result.stderr)
-        run = subprocess.run([str(self.prefix / 'lib/kyllene/lib/runtime/lib/jcef_helper')],
+        run = subprocess.run([str(self.prefix / 'lib/luna/lib/runtime/lib/jcef_helper')],
                              check=True, capture_output=True, text=True)
         self.assertEqual(run.stdout.strip(), 'helper-ready')
 
     def test_missing_main_class_refuses_staging(self):
-        config = self.image / 'lib/app/Kyllene.cfg'
+        config = self.image / 'lib/app/luna.cfg'
         config.write_text('[Application]\napp.classpath=$APPDIR/main.jar\n')
         result = self.stage()
         self.assertNotEqual(result.returncode, 0)

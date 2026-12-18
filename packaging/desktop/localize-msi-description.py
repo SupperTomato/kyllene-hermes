@@ -26,7 +26,7 @@ def localized_actions():
         # A single Windows Installer condition can contain at most 255 characters.
         for offset in range(0, len(languages), 8):
             selected = ' OR '.join(f'UserLanguageID={lcid}' for lcid in languages[offset:offset + 8])
-            yield f'KylleneDescription_{locale}_{offset // 8}', f'{INSTALL_OR_REPAIR} AND ({selected})', description
+            yield f'LunaDescription_{locale}_{offset // 8}', f'{INSTALL_OR_REPAIR} AND ({selected})', description
 
 
 def checked(result):

@@ -29,7 +29,7 @@ if [ "$#" -ge 2 ] && [ "$1" = --bundle ]; then
 fi
 
 if [ "$#" = 1 ] && [ "$1" = --fixture ] && [ -z "$candidate_bundle" ]; then
-  app=app.kyllene.RepositoryTest branch=stable build="$work/source"
+  app=io.github.suppertomato.RepositoryTest branch=stable build="$work/source"
   mkdir -p "$work/app/files" "$work/app/export"
   printf '[Application]\nname=%s\nruntime=org.freedesktop.Platform/x86_64/26.08\n' "$app" > "$work/app/metadata"
   printf 'repository fixture\n' > "$work/app/files/payload"
@@ -43,7 +43,7 @@ ref="app/$app/x86_64/$branch"
 
 export GNUPGHOME="$work/gnupg"
 mkdir -m 700 "$GNUPGHOME"
-gpg --batch --quiet --passphrase '' --quick-gen-key "Kyllene repo smoke" rsa2048 sign never
+gpg --batch --quiet --passphrase '' --quick-gen-key "Luna repo smoke" rsa2048 sign never
 key="$(gpg --list-keys --with-colons | awk -F: '/^fpr/ { print $10; exit }')"
 gpg --export "$key" > "$work/key.gpg"
 served="$work/served"
@@ -109,10 +109,10 @@ release 1
 route=bundle
 fp install --user --noninteractive --no-deps --no-related -y "$work/release-1.flatpak"
 same
-printf '[Flatpak Ref]\nName=%s\nBranch=%s\nTitle=Kyllene\nUrl=%s\nSuggestRemoteName=kyllene-smoke\nIsRuntime=false\nGPGKey=%s\n' \
-  "$app" "$branch" "$url" "$(base64 -w0 "$work/key.gpg")" > "$work/kyllene.flatpakref"
+printf '[Flatpak Ref]\nName=%s\nBranch=%s\nTitle=Luna\nUrl=%s\nSuggestRemoteName=luna-smoke\nIsRuntime=false\nGPGKey=%s\n' \
+  "$app" "$branch" "$url" "$(base64 -w0 "$work/key.gpg")" > "$work/luna.flatpakref"
 route=ref
-fp install --user --noninteractive --no-deps --no-related -y --from "$work/kyllene.flatpakref"
+fp install --user --noninteractive --no-deps --no-related -y --from "$work/luna.flatpakref"
 same
 before="$(published)"
 release 2
@@ -126,7 +126,7 @@ done
 # Wrong-key commit in a correctly signed summary must fail for BOTH origins, retaining release 2.
 other="$work/other"
 mkdir -m 700 "$other"
-GNUPGHOME="$other" gpg --batch --quiet --passphrase '' --quick-gen-key "Not Kyllene" rsa2048 sign never
+GNUPGHOME="$other" gpg --batch --quiet --passphrase '' --quick-gen-key "Not Luna" rsa2048 sign never
 before="$(published)"
 flatpak build-commit-from --force --src-repo="$build" --src-ref="$ref" --subject=forged \
   --gpg-sign="$(GNUPGHOME="$other" gpg --list-keys --with-colons | awk -F: '/^fpr/ { print $10; exit }')" \

@@ -18,12 +18,9 @@ on:
       - ".github/workflows/linux.yml"
       - ".github/workflows/linux-checks.yml"
       - ".github/workflows/release.yml"
-      - ".github/workflows/flatpak-repo.yml"
       - ".github/actions/apt-install/**"
       # The credits script's test runs in the checks.
       - ".github/scripts/**"
-      - "website/*.flatpakref"
-      - "website/*.flatpakrepo"
       - "gradlew*"
   pull_request:
     paths: *paths
@@ -130,7 +127,7 @@ jobs:
         run: |
           git update-ref refs/heads/flatpak-ci-tested "$GITHUB_SHA"
           python3 packaging/flatpak/prepare-ci.py \
-            packaging/flatpak/app.kyllene.Kyllene.Devel.json \
+            packaging/flatpak/io.github.suppertomato.Luna.Devel.json \
             --repository "file://$GITHUB_WORKSPACE" \
             --ref flatpak-ci-tested --commit "$GITHUB_SHA"
       # Maven Central answers a burst of requests from a shared runner address with HTTP 429. Downloads restored
@@ -139,7 +136,7 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .flatpak-builder/downloads
-          key: flatpak-downloads-${{ hashFiles('packaging/flatpak/app.kyllene.Kyllene.Devel.json', 'packaging/flatpak/gradle-sources.json') }}
+          key: flatpak-downloads-${{ hashFiles('packaging/flatpak/io.github.suppertomato.Luna.Devel.json', 'packaging/flatpak/gradle-sources.json') }}
           restore-keys: flatpak-downloads-
       - name: Download sources
         run: python3 packaging/flatpak/download-sources.py build/flatpak packaging/flatpak/ci.json
@@ -150,7 +147,7 @@ jobs:
       # build/flatpak-repo for the sandbox smoke. Manual workflow_dispatch still builds and uploads the bundle.
       - name: Bundle
         if: github.event_name == 'workflow_dispatch'
-        run: flatpak build-bundle build/flatpak-repo build/kyllene.flatpak app.kyllene.Kyllene.Devel devel
+        run: flatpak build-bundle build/flatpak-repo build/luna.flatpak io.github.suppertomato.Luna.Devel devel
       # The app reads its settings key from the Secret portal at startup, so the smoke runs in a session as a
       # desktop has one: its own bus, and an unlocked keyring answering the portal.
       - name: Installed sandbox smoke
@@ -158,8 +155,8 @@ jobs:
           mkdir -p ~/.config/xdg-desktop-portal
           printf '[preferred]\ndefault=*\norg.freedesktop.impl.portal.Secret=gnome-keyring\n' \
             > ~/.config/xdg-desktop-portal/portals.conf
-          if [ -f build/kyllene.flatpak ]; then
-            target="build/kyllene.flatpak"
+          if [ -f build/luna.flatpak ]; then
+            target="build/luna.flatpak"
           else
             target="--repo build/flatpak-repo --branch devel"
           fi
@@ -168,7 +165,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.event_name == 'workflow_dispatch'
         with:
-          name: kyllene-flatpak-x86_64
-          path: build/kyllene.flatpak
+          name: luna-flatpak-x86_64
+          path: build/luna.flatpak
           if-no-files-found: error
           retention-days: 14

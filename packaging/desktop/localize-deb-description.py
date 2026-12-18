@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 from product_descriptions import descriptions
 
-LAUNCHER = Path('opt/kyllene/lib/kyllene-Kyllene.desktop')
+LAUNCHER = Path('opt/luna/lib/luna-luna.desktop')
 # The menu's name for the app. jpackage writes its --name there, which also names the package's files
 # and stays as it was so installs upgrade in place.
 DISPLAY_NAME = 'Luna'

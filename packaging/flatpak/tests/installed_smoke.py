@@ -15,7 +15,7 @@ import time
 from PIL import ImageGrab
 from smoke_gateway import SESSION, server
 
-APP = 'app.kyllene.Kyllene.Devel'
+APP = 'io.github.suppertomato.Luna.Devel'
 BUTTON = (18, 69, 171)
 # The widget's background: before any click, after the first, after the second.
 LOADED, CLICKED, CLICKED_TWICE = (25, 195, 125), (195, 25, 224), (224, 160, 25)
@@ -68,7 +68,7 @@ def main(bundle, from_repo=False, branch=None):
         raise RuntimeError('Refusing to replace an installed app; use a disposable Flatpak user installation')
     with ExitStack() as resources:
         if from_repo:
-            remote = f'kyllene-smoke-{os.getpid()}'
+            remote = f'luna-smoke-{os.getpid()}'
             if remote in run('flatpak', 'remotes', '--user', '--columns=name').splitlines():
                 raise RuntimeError(f'Refusing to overwrite existing remote {remote}')
             run('flatpak', 'build-update-repo', str(bundle))
@@ -95,17 +95,17 @@ def main(bundle, from_repo=False, branch=None):
         resources.callback(service.server_close)
         threading.Thread(target=service.serve_forever, daemon=True).start()
         resources.callback(service.shutdown)
-        profile = resources.enter_context(tempfile.TemporaryDirectory(prefix='kyllene smoke café '))
+        profile = resources.enter_context(tempfile.TemporaryDirectory(prefix='luna smoke café '))
         log = resources.enter_context(tempfile.TemporaryFile(mode='w+'))
         app = subprocess.Popen(['flatpak', 'run', '--command=env', APP,
             'XDG_DATA_HOME=' + profile + '/data', 'XDG_CONFIG_HOME=' + profile + '/config',
-            'XDG_CACHE_HOME=' + profile + '/cache', '/app/bin/kyllene'],
+            'XDG_CACHE_HOME=' + profile + '/cache', '/app/bin/luna'],
             stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
         resources.callback(stop, app)
         try:
             def windows():
                 # Flatpak's wrapper PID differs from Java; this display has exactly one app.
-                result = subprocess.run(['xdotool', 'search', '--onlyvisible', '--name', '^Kyllene$'], capture_output=True, text=True, timeout=10)
+                result = subprocess.run(['xdotool', 'search', '--onlyvisible', '--name', '^Luna$'], capture_output=True, text=True, timeout=10)
                 found = result.stdout.splitlines()
                 return found[0] if len(found) == 1 else None
             window = until(windows, 'mapped window', app)
@@ -203,7 +203,7 @@ def remove_remote(remote):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('bundle', type=Path)
-    # A release bundle is the stable app, app.kyllene.Kyllene.
+    # A release bundle is the stable app, io.github.suppertomato.Luna.
     parser.add_argument('--app', default=APP)
     parser.add_argument('--repo', action='store_true',
                         help='Install from a local OSTree repository directory instead of a .flatpak bundle')

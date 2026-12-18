@@ -2,14 +2,14 @@ Categories:
   - Internet
 License: MIT
 AuthorName: Giton22
-WebSite: https://kyllene.app
-SourceCode: https://github.com/Giton22/kyllene
-IssueTracker: https://github.com/Giton22/kyllene/issues
-Changelog: https://github.com/Giton22/kyllene/releases
+WebSite: https://github.com/SupperTomato/luna
+SourceCode: https://github.com/SupperTomato/luna
+IssueTracker: https://github.com/SupperTomato/luna/issues
+Changelog: https://github.com/SupperTomato/luna/releases
 Donate: https://ko-fi.com/giton
 
 RepoType: git
-Repo: https://github.com/Giton22/kyllene.git
+Repo: https://github.com/SupperTomato/luna.git
 
 Builds:
   - versionName: 0.21.0

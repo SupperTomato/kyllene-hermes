@@ -58,10 +58,10 @@ compose.desktop {
         mainClass = "dev.hermeskotlin.desktop.MainKt"
         // Installers need a JetBrains Runtime SDK with JCEF (jpackage, and Chromium for widgets); Android Studio's
         // runtime, which Gradle often runs on, has neither. `run` uses it too.
-        providers.environmentVariable("HERALD_PACKAGING_JDK").orNull?.let { javaHome = it }
-        jvmArgs += "-Dherald.version=$appVersion"
-        if (releasesRepo.isNotEmpty()) jvmArgs += "-Dherald.releasesRepo=$releasesRepo"
-        // Herald sits in the tray for hours: G1 hands an idle heap back to the system each minute (JEP 346),
+        providers.environmentVariable("LUNA_PACKAGING_JDK").orNull?.let { javaHome = it }
+        jvmArgs += "-Dluna.version=$appVersion"
+        if (releasesRepo.isNotEmpty()) jvmArgs += "-Dluna.releasesRepo=$releasesRepo"
+        // Luna sits in the tray for hours: G1 hands an idle heap back to the system each minute (JEP 346),
         // and the many equal strings of chat JSON share their bytes.
         jvmArgs += listOf("-XX:G1PeriodicGCInterval=60000", "-XX:+UseStringDeduplication")
         // JNA (DPAPI, the global hotkey), Skia and JCEF's Chromium load native code, which newer JDKs warn about and
@@ -83,10 +83,10 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Msi, TargetFormat.Dmg, TargetFormat.Deb)
-            // The app's identity, kept from before it was Luna: the deb's package name (kyllene), /opt/kyllene, the
-            // launcher's desktop id and the Windows install folder, so installs upgrade in place. Linux menus show
-            // this name until a release rewrites it (packaging/desktop/localize-deb-description.py).
-            packageName = "Kyllene"
+            // The app's identity: the deb's package name (luna), /opt/luna, the launcher (bin/luna, lib/app/luna.cfg), its
+            // desktop id (luna-luna) and the Windows install folder. Luna installs beside the app it was based on, never
+            // over it. Menus show "Luna": localize-deb-description.py names the Linux entry, menuGroup the Windows one.
+            packageName = "luna"
             packageVersion = appVersion
             description = "Luna for Hermes Agent"
             vendor = "Luna"
@@ -98,21 +98,22 @@ compose.desktop {
             if (System.getProperty("os.name").startsWith("Linux")) modules("jdk.security.auth")
             windows {
                 menuGroup = "Luna"
-                // Keeps upgrades in place: one Kyllene in Programs and Features, whatever the version.
-                upgradeUuid = "5b0f3c8e-6f2a-4d0e-9a41-3c7d2e8b9f10"
-                iconFile.set(project.file("icons/herald.ico"))
-                // Herald keeps its data in the user's profile, so it installs there too, with no admin prompt.
+                // Keeps upgrades in place: one Luna in Programs and Features, whatever the version. Luna's own, so it never
+                // replaces the app it was based on.
+                upgradeUuid = "839e0dfc-22be-4585-8883-f58ce1d861f7"
+                iconFile.set(project.file("icons/luna.ico"))
+                // Luna keeps its data in the user's profile, so it installs there too, with no admin prompt.
                 perUserInstall = true
                 shortcut = true
             }
             macOS {
-                bundleID = "dev.hermeskotlin.herald"
+                bundleID = "io.github.suppertomato.luna"
                 // The menu bar's and the Dock's name; the bundle keeps the name above.
                 packageName = "Luna"
                 dockName = "Luna"
                 // macOS takes no version below 1.0.0 for an app; the app itself still shows its real one.
                 if (appVersion.startsWith("0.")) packageVersion = "1.0.0"
-                // herald:// links open in Herald (Windows registers them at launch; see WindowsToasts).
+                // luna:// links open in Luna (Windows registers them at launch; see WindowsToasts).
                 infoPlist {
                     extraKeysRawXml = """
                         <key>CFBundleURLTypes</key>
@@ -121,15 +122,15 @@ compose.desktop {
                                 <key>CFBundleURLName</key>
                                 <string>Luna link</string>
                                 <key>CFBundleURLSchemes</key>
-                                <array><string>herald</string></array>
+                                <array><string>luna</string></array>
                             </dict>
                         </array>
                     """.trimIndent()
                 }
-                iconFile.set(project.file("icons/herald.icns"))
+                iconFile.set(project.file("icons/luna.icns"))
             }
             linux {
-                iconFile.set(project.file("icons/herald.png"))
+                iconFile.set(project.file("icons/luna.png"))
                 shortcut = true
                 appCategory = "Network"
             }
@@ -137,7 +138,7 @@ compose.desktop {
     }
 }
 
-// The installer bundles the runtime it's made with. Herald's title bar is drawn through JetBrains Runtime's window
+// The installer bundles the runtime it's made with. Luna's title bar is drawn through JetBrains Runtime's window
 // decorations; any other JDK shows the OS's own bar over the app, so an installer made with one stops here.
 afterEvaluate {
     val runtime = File(compose.desktop.application.javaHome, "release")
@@ -145,7 +146,7 @@ afterEvaluate {
         it.doFirst {
             check(runtime.isFile && runtime.readText().contains("IMPLEMENTOR=\"JetBrains") && runtime.readText().contains(" jcef")) {
                 "The installer needs JetBrains Runtime (a JBR SDK with JCEF, jbrsdk_jcef, which has jpackage), " +
-                    "not ${runtime.parent}: set HERALD_PACKAGING_JDK to one."
+                    "not ${runtime.parent}: set LUNA_PACKAGING_JDK to one."
             }
         }
     }
@@ -178,7 +179,7 @@ afterEvaluate {
             check(list.waitFor() == 0) { "Couldn't list jcef.jmod:\n${entries.joinToString("\n")}" }
             val bin = runtime.get().asFile.resolve("bin")
             entries.filter { it.startsWith("bin/") }.map { it.removePrefix("bin/") }
-                // The remote-process server is for JCEF's out-of-process mode, which Herald doesn't use.
+                // The remote-process server is for JCEF's out-of-process mode, which Luna doesn't use.
                 .filterNot { it.startsWith("cef_server") }
                 .forEach { File(jdk, "bin/$it").copyTo(File(bin, it), overwrite = true) }
             // On Linux Chromium's helper process is a native-lib entry, lib/jcef_helper, and jlink writes those without
@@ -191,17 +192,17 @@ afterEvaluate {
     }
 }
 
-// An installed Herald on Windows reads its classes from a shared archive beside the app (AppCDS), so a launch skips
-// reading and checking them again: about 2.1s to the window becomes 1.2s. Herald makes the archive itself, in the
-// background, after the first launch and after each update (see ClassArchive). Only Windows: Herald installs into the
+// An installed Luna on Windows reads its classes from a shared archive beside the app (AppCDS), so a launch skips
+// reading and checking them again: about 2.1s to the window becomes 1.2s. Luna makes the archive itself, in the
+// background, after the first launch and after each update (see ClassArchive). Only Windows: Luna installs into the
 // user's own profile there, where it can write; on macOS and Linux the app's folder is read-only. Only the installer:
 // `run` has no $APPDIR. Until the archive exists, the JVM goes on without it.
 if (System.getProperty("os.name").startsWith("Windows")) {
     afterEvaluate {
         tasks.withType<org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask>().configureEach {
-            launcherJvmArgs.add("-XX:SharedArchiveFile=\$APPDIR/herald.jsa")
+            launcherJvmArgs.add("-XX:SharedArchiveFile=\$APPDIR/luna.jsa")
         }
-        // Herald's archive sits on top of the JDK's own (classes.jsa), which jlink leaves out of the trimmed runtime
+        // Luna's archive sits on top of the JDK's own (classes.jsa), which jlink leaves out of the trimmed runtime
         // unless asked, and Compose doesn't ask. The runtime's java.exe (put back above for the PDF viewer) makes it:
         // it starts the runtime's own JVM, which archives the runtime's own modules.
         // On the runtime image itself, which both the app folder and the installers copy.

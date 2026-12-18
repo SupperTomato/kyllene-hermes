@@ -1,11 +1,11 @@
 name: Feature request
-description: Something Herald should do, or do better.
+description: Something Luna should do, or do better.
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Check the [roadmap](https://github.com/Giton22/kyllene/blob/master/docs/ROADMAP.md) first: it may already be planned.
+        Check the [roadmap](https://github.com/SupperTomato/luna/blob/master/docs/ROADMAP.md) first: it may already be planned.
 
   - type: textarea
     id: need

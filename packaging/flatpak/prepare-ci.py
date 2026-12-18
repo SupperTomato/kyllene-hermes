@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Select the public Git revision tested by CI, preserving locked build inputs.
 
-With --release VERSION it writes release.json instead of ci.json: the stable app, app.kyllene.Kyllene on the
+With --release VERSION it writes release.json instead of ci.json: the stable app, io.github.suppertomato.Luna on the
 stable branch, built as that version, with a .desktop file and metainfo of its own beside the manifest.
 """
 import argparse
@@ -11,8 +11,8 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
-DEVEL = 'app.kyllene.Kyllene.Devel'
-STABLE = 'app.kyllene.Kyllene'
+DEVEL = 'io.github.suppertomato.Luna.Devel'
+STABLE = 'io.github.suppertomato.Luna'
 # What a tag carries after its "v" (1.2.3, 1.2.3-rc.1): no spaces or shell characters, so it reaches the build
 # command as one word.
 VERSION = re.compile(r'\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?')
@@ -80,9 +80,9 @@ if __name__ == '__main__':
         raise ValueError('A release version is major.minor.patch, optionally with a -suffix of letters, digits and dots')
     manifest = json.loads(args.manifest.read_text(encoding='utf-8'))
     # By name, so a dependency module added before the app can't take its place.
-    modules = [m for m in manifest['modules'] if isinstance(m, dict) and m.get('name') == 'kyllene']
+    modules = [m for m in manifest['modules'] if isinstance(m, dict) and m.get('name') == 'luna']
     if len(modules) != 1:
-        raise ValueError('Expected exactly one kyllene module')
+        raise ValueError('Expected exactly one luna module')
     sources = [s for s in modules[0]['sources'] if isinstance(s, dict) and s.get('type') in ('git', 'dir')]
     if len(sources) != 1 or sources[0]['type'] != 'git':
         raise ValueError('CI requires a pinned Git source, never a workspace directory')

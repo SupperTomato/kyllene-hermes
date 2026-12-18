@@ -20,9 +20,9 @@ def prepare(manifest, ref='refs/heads/master', *extra):
 def devel_files(root):
     """The Devel manifest, .desktop file and metainfo, copied into [root]; returns the manifest's path."""
     for suffix in ('.json', '.desktop', '.metainfo.xml'):
-        name = 'app.kyllene.Kyllene.Devel' + suffix
+        name = 'io.github.suppertomato.Luna.Devel' + suffix
         (root / name).write_text((FLATPAK / name).read_text(encoding='utf-8'), encoding='utf-8')
-    return root / 'app.kyllene.Kyllene.Devel.json'
+    return root / 'io.github.suppertomato.Luna.Devel.json'
 
 
 class CiSourceTest(unittest.TestCase):
@@ -30,7 +30,7 @@ class CiSourceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             manifest = root / 'app.json'
-            original = json.loads((FLATPAK / 'app.kyllene.Kyllene.Devel.json').read_text(encoding='utf-8'))
+            original = json.loads((FLATPAK / 'io.github.suppertomato.Luna.Devel.json').read_text(encoding='utf-8'))
             manifest.write_text(json.dumps(original), encoding='utf-8')
             result = prepare(manifest, 'flatpak-ci-tested')
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -50,7 +50,7 @@ class CiSourceTest(unittest.TestCase):
             manifest = root / 'app.json'
             dependency = {'name': 'dependency', 'sources': [
                 {'type': 'git', 'url': 'https://example.org/dep.git', 'commit': 'b' * 40}]}
-            app = {'name': 'kyllene', 'sources': [
+            app = {'name': 'luna', 'sources': [
                 {'type': 'file', 'path': 'x'},
                 {'type': 'git', 'url': 'https://example.org/app.git', 'commit': 'c' * 40}]}
             manifest.write_text(json.dumps({'modules': [dependency, app]}), encoding='utf-8')
@@ -63,7 +63,7 @@ class CiSourceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             manifest = root / 'app.json'
-            manifest.write_text(json.dumps({'modules': [{'name': 'kyllene', 'sources': [{'type': 'dir'}]}]}), encoding='utf-8')
+            manifest.write_text(json.dumps({'modules': [{'name': 'luna', 'sources': [{'type': 'dir'}]}]}), encoding='utf-8')
             result = prepare(manifest)
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse((root / 'ci.json').exists())
@@ -76,7 +76,7 @@ class CiSourceTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertFalse((root / 'ci.json').exists())
             prepared = json.loads((root / 'release.json').read_text(encoding='utf-8'))
-            self.assertEqual(prepared['app-id'], 'app.kyllene.Kyllene')
+            self.assertEqual(prepared['app-id'], 'io.github.suppertomato.Luna')
             self.assertEqual(prepared['branch'], 'stable')
             module = prepared['modules'][0]
             self.assertEqual(module['sources'][0]['commit'], 'a' * 40)
@@ -89,15 +89,15 @@ class CiSourceTest(unittest.TestCase):
             self.assertNotIn('releasesRepo', text)
             # Every file the manifest installs or copies exists under the stable name.
             for source in module['sources']:
-                if isinstance(source, dict) and source.get('type') == 'file' and 'Kyllene' in source['path']:
+                if isinstance(source, dict) and source.get('type') == 'file' and 'Luna' in source['path']:
                     self.assertTrue((root / source['path']).is_file(), source['path'])
-            desktop = (root / 'app.kyllene.Kyllene.desktop').read_text(encoding='utf-8')
+            desktop = (root / 'io.github.suppertomato.Luna.desktop').read_text(encoding='utf-8')
             self.assertIn('Name=Luna\n', desktop)
-            self.assertIn('Icon=app.kyllene.Kyllene\n', desktop)
-            metainfo = (root / 'app.kyllene.Kyllene.metainfo.xml').read_text(encoding='utf-8')
-            self.assertIn('<id>app.kyllene.Kyllene</id>', metainfo)
+            self.assertIn('Icon=io.github.suppertomato.Luna\n', desktop)
+            metainfo = (root / 'io.github.suppertomato.Luna.metainfo.xml').read_text(encoding='utf-8')
+            self.assertIn('<id>io.github.suppertomato.Luna</id>', metainfo)
             self.assertIn('<name>Luna</name>', metainfo)
-            self.assertIn('app.kyllene.Kyllene.desktop</launchable>', metainfo)
+            self.assertIn('io.github.suppertomato.Luna.desktop</launchable>', metainfo)
             self.assertRegex(metainfo, r'<release version="1\.2\.3" date="\d{4}-\d\d-\d\d" type="stable"\s*/>')
             self.assertNotIn('Devel', desktop + metainfo)
 
@@ -107,7 +107,7 @@ class CiSourceTest(unittest.TestCase):
             self.assertEqual(prepare(devel_files(root), 'flatpak-release', '--release', '1.2.3-rc.1').returncode, 0)
             prepared = json.loads((root / 'release.json').read_text(encoding='utf-8'))
             self.assertIn(' -PappVersion=1.2.3-rc.1', json.dumps(prepared))
-            metainfo = (root / 'app.kyllene.Kyllene.metainfo.xml').read_text(encoding='utf-8')
+            metainfo = (root / 'io.github.suppertomato.Luna.metainfo.xml').read_text(encoding='utf-8')
             self.assertIn('<release version="1.2.3-rc.1"', metainfo)
             self.assertIn('type="development"', metainfo)
 
@@ -115,20 +115,20 @@ class CiSourceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             manifest = devel_files(root)
-            desktop = root / 'app.kyllene.Kyllene.Devel.desktop'
+            desktop = root / 'io.github.suppertomato.Luna.Devel.desktop'
             desktop.write_text(desktop.read_text(encoding='utf-8').replace('[Desktop Entry]\n',
-                '[Desktop Entry]\nName[ja]=Kyllene（開発版）\n'), encoding='utf-8')
-            metainfo = root / 'app.kyllene.Kyllene.Devel.metainfo.xml'
+                '[Desktop Entry]\nName[ja]=Luna（開発版）\n'), encoding='utf-8')
+            metainfo = root / 'io.github.suppertomato.Luna.Devel.metainfo.xml'
             metainfo.write_text(metainfo.read_text(encoding='utf-8').replace('</name>',
-                '</name>\n  <name xml:lang="ja">Kyllene（開発版）</name>', 1), encoding='utf-8')
+                '</name>\n  <name xml:lang="ja">Luna（開発版）</name>', 1), encoding='utf-8')
 
             result = prepare(manifest, 'flatpak-release', '--release', '1.2.3')
             self.assertEqual(result.returncode, 0, result.stderr)
             entry = configparser.ConfigParser(interpolation=None)
-            entry.read(root / 'app.kyllene.Kyllene.desktop', encoding='utf-8')
+            entry.read(root / 'io.github.suppertomato.Luna.desktop', encoding='utf-8')
             self.assertEqual(entry['Desktop Entry']['Name[ja]'], 'Luna')
             self.assertEqual(entry['Desktop Action NewChat']['Name[de]'], 'Neuer Chat')
-            component = ET.parse(root / 'app.kyllene.Kyllene.metainfo.xml').getroot()
+            component = ET.parse(root / 'io.github.suppertomato.Luna.metainfo.xml').getroot()
             self.assertEqual(component.findtext('name[@xml:lang="ja"]', namespaces={
                 'xml': 'http://www.w3.org/XML/1998/namespace'}), 'Luna')
 
@@ -139,10 +139,10 @@ class CiSourceTest(unittest.TestCase):
             result = prepare(manifest, 'flatpak-release', '--release', '1.2.3')
             self.assertEqual(result.returncode, 0, result.stderr)
             devel, stable = (configparser.ConfigParser(interpolation=None) for _ in range(2))
-            devel.read(root / 'app.kyllene.Kyllene.Devel.desktop', encoding='utf-8')
-            stable.read(root / 'app.kyllene.Kyllene.desktop', encoding='utf-8')
+            devel.read(root / 'io.github.suppertomato.Luna.Devel.desktop', encoding='utf-8')
+            stable.read(root / 'io.github.suppertomato.Luna.desktop', encoding='utf-8')
             components = [ET.parse(root / (app + '.metainfo.xml')).getroot() for app in
-                          ('app.kyllene.Kyllene.Devel', 'app.kyllene.Kyllene')]
+                          ('io.github.suppertomato.Luna.Devel', 'io.github.suppertomato.Luna')]
             ns = {'xml': 'http://www.w3.org/XML/1998/namespace'}
             for locale in ('de', 'fr', 'es', 'pt-BR', 'zh-CN', 'hu'):
                 with self.subTest(locale=locale):

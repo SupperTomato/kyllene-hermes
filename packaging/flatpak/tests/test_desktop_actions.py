@@ -3,7 +3,7 @@ from pathlib import Path
 import shlex
 import unittest
 
-ENTRY = Path(__file__).resolve().parents[1] / 'app.kyllene.Kyllene.Devel.desktop'
+ENTRY = Path(__file__).resolve().parents[1] / 'io.github.suppertomato.Luna.Devel.desktop'
 
 
 class DesktopActionsTest(unittest.TestCase):
@@ -13,20 +13,20 @@ class DesktopActionsTest(unittest.TestCase):
 
     def test_primary_launcher_forwards_one_uri_without_claiming_the_hermes_scheme(self):
         main = self.entry['Desktop Entry']
-        self.assertEqual(shlex.split(main['Exec']), ['kyllene', '%u'])
+        self.assertEqual(shlex.split(main['Exec']), ['luna', '%u'])
         types = main.get('MimeType', '').split(';')
-        self.assertIn('x-scheme-handler/herald', types)
+        self.assertIn('x-scheme-handler/luna', types)
         self.assertNotIn('x-scheme-handler/hermes', types)
 
     def test_menu_actions_use_the_existing_entry_point(self):
         main = self.entry['Desktop Entry']
         actions = [item for item in main.get('Actions', '').split(';') if item]
         self.assertTrue({'NewChat', 'QuickEntry'}.issubset(actions))
-        for action, name, uri in [('NewChat', 'New chat', 'herald://new-chat'),
-                                  ('QuickEntry', 'Quick entry', 'herald://quick-entry')]:
+        for action, name, uri in [('NewChat', 'New chat', 'luna://new-chat'),
+                                  ('QuickEntry', 'Quick entry', 'luna://quick-entry')]:
             group = self.entry['Desktop Action ' + action]
             self.assertEqual(group['Name'], name)
-            self.assertEqual(shlex.split(group['Exec']), ['kyllene', uri])
+            self.assertEqual(shlex.split(group['Exec']), ['luna', uri])
 
     def test_every_shipped_locale_has_launcher_labels(self):
         for locale in ('de', 'fr', 'es', 'pt_BR', 'zh_CN', 'hu'):

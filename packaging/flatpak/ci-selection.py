@@ -14,9 +14,7 @@ def package_required(event, paths):
                or path.endswith('.gradle.kts')
                or path in ('gradle.properties', 'gradlew', 'gradlew.bat',
                            '.github/workflows/linux.yml', '.github/workflows/linux-checks.yml',
-                           '.github/workflows/release.yml',
-                           '.github/workflows/flatpak-repo.yml',
-                           'website/kyllene.flatpakref', 'website/kyllene.flatpakrepo')
+                           '.github/workflows/release.yml')
                for path in paths)
 
 

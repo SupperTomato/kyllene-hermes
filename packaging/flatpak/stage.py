@@ -8,7 +8,7 @@ import shlex
 
 def stage(image, prefix, java):
     values = {}
-    for line in (image / 'lib/app/Kyllene.cfg').read_text().splitlines():
+    for line in (image / 'lib/app/luna.cfg').read_text().splitlines():
         if '=' in line:
             key, value = line.split('=', 1)
             values.setdefault(key, []).append(value)
@@ -27,16 +27,16 @@ def stage(image, prefix, java):
             raise ValueError(f'Missing Chromium payload: {name}')
     if not java.is_file():
         raise ValueError('Missing bundled Java launcher')
-    if not (image / 'bin/Kyllene').is_file():
+    if not (image / 'bin/luna').is_file():
         raise ValueError('Missing Compose native launcher')
 
-    target = prefix / 'lib/kyllene'
+    target = prefix / 'lib/luna'
     shutil.copytree(image, target)
     (target / 'lib/runtime/bin').mkdir(exist_ok=True)
     shutil.copy2(java, target / 'lib/runtime/bin/java')
     # jcef_helper is a native-lib entry of jcef.jmod, and jlink writes those without the executable bit.
     (target / 'lib/runtime/lib/jcef_helper').chmod(0o755)
-    launcher = prefix / 'bin/kyllene'
+    launcher = prefix / 'bin/luna'
     launcher.parent.mkdir(parents=True, exist_ok=True)
     app = target / 'lib/app'
     def quote(value):

@@ -87,66 +87,65 @@ jobs:
       - name: Draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        # The universal APK is kyllene-1.2.3.apk; one APK per ABI, about a third of its size, goes beside it after
-        # an underscore (kyllene-1.2.3_arm64-v8a.apk). GitHub lists assets by name and app versions up to 0.5.1
+        # The universal APK is luna-1.2.3.apk; one APK per ABI, about a third of its size, goes beside it after
+        # an underscore (luna-1.2.3_arm64-v8a.apk). GitHub lists assets by name and app versions up to 0.5.1
         # offer the first APK listed, so the universal one must sort first: "." comes before "_".
-        # The Wear OS app is kyllene-wear-1.2.3.apk, which sorts after them all and which the app never offers
+        # The Wear OS app is luna-wear-1.2.3.apk, which sorts after them all and which the app never offers
         # (0.13.0 and newer know it by "-wear-"; older apps can't follow the renamed repo to see this release). Nor
-        # does it offer the Pebble watchapp, kyllene-pebble-1.2.3.pbw, which isn't an APK.
+        # does it offer the Pebble watchapp, luna-pebble-1.2.3.pbw, which isn't an APK.
         run: |
           v="${GITHUB_REF_NAME#v}"
           out=androidApp/build/outputs/apk/full/release
-          cp "$out/androidApp-full-universal-release.apk" "kyllene-$v.apk"
-          for abi in arm64-v8a armeabi-v7a x86_64 x86; do cp "$out/androidApp-full-$abi-release.apk" "kyllene-${v}_$abi.apk"; done
-          cp wearApp/build/outputs/apk/release/wearApp-release.apk "kyllene-wear-$v.apk"
-          cp pebbleApp/build/pebbleApp.pbw "kyllene-pebble-$v.pbw"
-          for file in kyllene-*.apk kyllene-pebble-*.pbw; do sha256sum "$file" > "$file.sha256"; done
-          # Above the generated changelog: which APK to take, then how to support the app. Its "## " heading ends
-          # the part the Discord post leaves out (announce.yml), so the post keeps the support line.
+          cp "$out/androidApp-full-universal-release.apk" "luna-$v.apk"
+          for abi in arm64-v8a armeabi-v7a x86_64 x86; do cp "$out/androidApp-full-$abi-release.apk" "luna-${v}_$abi.apk"; done
+          cp wearApp/build/outputs/apk/release/wearApp-release.apk "luna-wear-$v.apk"
+          cp pebbleApp/build/pebbleApp.pbw "luna-pebble-$v.pbw"
+          for file in luna-*.apk luna-pebble-*.pbw; do sha256sum "$file" > "$file.sha256"; done
+          # Above the generated changelog: which APK to take, then how to support the app.
           cat > which-apk.md <<EOF
           ### Which APK?
 
           | Your device | Download |
           |---|---|
-          | **Almost any phone or tablet** (64-bit ARM, nearly every phone since 2017) | \`kyllene-${v}_arm64-v8a.apk\` |
-          | An older or low-cost 32-bit phone | \`kyllene-${v}_armeabi-v7a.apk\` |
-          | An emulator or Chromebook with an Intel or AMD chip | \`kyllene-${v}_x86_64.apk\` |
-          | A 32-bit Intel or AMD device | \`kyllene-${v}_x86.apk\` |
-          | Not sure | \`kyllene-$v.apk\`: runs on all of them, about 2.7× the size |
+          | **Almost any phone or tablet** (64-bit ARM, nearly every phone since 2017) | \`luna-${v}_arm64-v8a.apk\` |
+          | An older or low-cost 32-bit phone | \`luna-${v}_armeabi-v7a.apk\` |
+          | An emulator or Chromebook with an Intel or AMD chip | \`luna-${v}_x86_64.apk\` |
+          | A 32-bit Intel or AMD device | \`luna-${v}_x86.apk\` |
+          | Not sure | \`luna-$v.apk\`: runs on all of them, about 2.7× the size |
 
-          Once Kyllene is installed, its update banner downloads the right one by itself.
+          Once Luna is installed, its update banner downloads the right one by itself.
 
-          **Wear OS watch:** \`kyllene-wear-$v.apk\`. Install it on the watch with \`adb install\` (Developer options → Wireless debugging); it pairs with Kyllene on the phone by itself. Update it the same way.
+          **Wear OS watch:** \`luna-wear-$v.apk\`. Install it on the watch with \`adb install\` (Developer options → Wireless debugging); it pairs with Luna on the phone by itself. Update it the same way.
 
-          **Pebble watch:** \`kyllene-pebble-$v.pbw\`. Open it on the phone, and the Pebble app installs it on the watch. Every Pebble with a microphone: Pebble Time, Time Round, Pebble 2, Pebble 2 Duo, Time 2 and Round 2.
+          **Pebble watch:** \`luna-pebble-$v.pbw\`. Open it on the phone, and the Pebble app installs it on the watch. Every Pebble with a microphone: Pebble Time, Time Round, Pebble 2, Pebble 2 Duo, Time 2 and Round 2.
 
           ### Desktop
 
           | Your computer | Download |
           |---|---|
-          | Windows 10 or 11 | \`kyllene-desktop-$v.msi\`: installs for you alone, no administrator needed |
-          | A Mac with Apple silicon | \`kyllene-desktop-$v.dmg\`: drag Kyllene into Applications |
-          | Debian, Ubuntu and the like | \`kyllene-desktop-${v}_amd64.deb\` |
-          | Any Linux with Flatpak (x86_64) | \`flatpak install --user https://kyllene.app/kyllene.flatpakref\`, or the file \`kyllene-desktop-${v}_x86_64.flatpak\` |
+          | Windows 10 or 11 | \`luna-desktop-$v.msi\`: installs for you alone, no administrator needed |
+          | A Mac with Apple silicon | \`luna-desktop-$v.dmg\`: drag Luna into Applications |
+          | Debian, Ubuntu and the like | \`luna-desktop-${v}_amd64.deb\` |
+          | Any Linux with Flatpak (x86_64) | \`luna-desktop-${v}_x86_64.flatpak\`: \`flatpak install --user\` it |
 
-          Once Kyllene is installed, Settings → About offers each new version; on Windows, Install updates it in place.
-          The Flatpak updates like any other, with \`flatpak update\` or your software centre, from either install.
+          Once Luna is installed, Settings → About offers each new version; on Windows, Install updates it in place.
+          The Flatpak has no repository to update from: install the next version's file the same way.
 
-          ## Support Kyllene
+          ## Support
 
-          Kyllene is free and built by volunteers. If it helps you, [star it on GitHub](https://github.com/Giton22/kyllene), or chip in on [Ko-fi](https://ko-fi.com/giton) or [GitHub Sponsors](https://github.com/sponsors/Giton22). Thank you!
+          If Luna helps you, [star it on GitHub](https://github.com/SupperTomato/luna). Luna is based on Kyllene: to support Kyllene's original author, chip in on [Ko-fi](https://ko-fi.com/giton) or [GitHub Sponsors](https://github.com/sponsors/Giton22). Thank you!
           EOF
-          gh release create "$GITHUB_REF_NAME" "kyllene-$v.apk" "kyllene-$v.apk.sha256" --draft --generate-notes --notes-file which-apk.md --title "$GITHUB_REF_NAME"
-          for abi in arm64-v8a armeabi-v7a x86_64 x86; do gh release upload "$GITHUB_REF_NAME" "kyllene-${v}_$abi.apk" "kyllene-${v}_$abi.apk.sha256"; done
-          gh release upload "$GITHUB_REF_NAME" "kyllene-wear-$v.apk" "kyllene-wear-$v.apk.sha256"
-          gh release upload "$GITHUB_REF_NAME" "kyllene-pebble-$v.pbw" "kyllene-pebble-$v.pbw.sha256"
+          gh release create "$GITHUB_REF_NAME" "luna-$v.apk" "luna-$v.apk.sha256" --draft --generate-notes --notes-file which-apk.md --title "$GITHUB_REF_NAME"
+          for abi in arm64-v8a armeabi-v7a x86_64 x86; do gh release upload "$GITHUB_REF_NAME" "luna-${v}_$abi.apk" "luna-${v}_$abi.apk.sha256"; done
+          gh release upload "$GITHUB_REF_NAME" "luna-wear-$v.apk" "luna-wear-$v.apk.sha256"
+          gh release upload "$GITHUB_REF_NAME" "luna-pebble-$v.pbw" "luna-pebble-$v.pbw.sha256"
 
       - name: Remove the signing key
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks" keystore.properties
 
   # The desktop installers, each built on its own system (jpackage makes only the one it runs on), added to the draft
-  # above as kyllene-desktop-1.2.3.msi, kyllene-desktop-1.2.3.dmg and kyllene-desktop-1.2.3_amd64.deb: the names the
+  # above as luna-desktop-1.2.3.msi, luna-desktop-1.2.3.dmg and luna-desktop-1.2.3_amd64.deb: the names the
   # desktop app looks for when it checks for an update.
   #
   # Signing is optional; without these secrets the installers are unsigned, and Windows SmartScreen and macOS
@@ -178,7 +177,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # JetBrains Runtime, which the installer bundles: Kyllene's own title bar needs its window decorations API, and
+      # JetBrains Runtime, which the installer bundles: Luna's own title bar needs its window decorations API, and
       # widgets and plugin pages its Chromium (JCEF). Another JDK gives the OS's title bar and opens those in the
       # browser. The SDK build has jpackage.
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -232,7 +231,7 @@ jobs:
         # The installer bundles this JDK, not whichever one Gradle's own toolchain settings pick to run on.
         # Keep gradle.properties's -Xmx4g here: macos-latest standard runners have 7 GB RAM.
         env:
-          HERALD_PACKAGING_JDK: ${{ env.JAVA_HOME }}
+          LUNA_PACKAGING_JDK: ${{ env.JAVA_HOME }}
         run: >
           ./gradlew --no-daemon
           :desktopApp:${{ matrix.task }} ${{ env.NOTARIZE && ':desktopApp:notarizeReleaseDmg' || '' }}
@@ -243,7 +242,7 @@ jobs:
         shell: pwsh
         run: |
           $packages = @(Get-ChildItem desktopApp/build/compose/binaries/main-release/msi -Filter *.msi)
-          if ($packages.Count -ne 1) { throw "Expected one Kyllene MSI" }
+          if ($packages.Count -ne 1) { throw "Expected one Luna MSI" }
           python packaging/desktop/localize-msi-description.py ($packages[0].FullName)
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
@@ -261,7 +260,7 @@ jobs:
             Where-Object { $_.FullName -like "*\x64\*" } | Sort-Object FullName -Descending | Select-Object -First 1
           $msi = Get-ChildItem desktopApp/build/compose/binaries/main-release/msi -Filter *.msi | Select-Object -First 1
           try {
-            & $signtool.FullName sign /f $pfx /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d Kyllene $msi.FullName
+            & $signtool.FullName sign /f $pfx /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d Luna $msi.FullName
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           } finally {
             Remove-Item $pfx
@@ -273,17 +272,17 @@ jobs:
           out=desktopApp/build/compose/binaries/main-release
           mkdir -p dist
           case "${{ runner.os }}" in
-            Windows) cp "$out"/msi/*.msi "dist/kyllene-desktop-$v.msi" ;;
-            macOS) cp "$out"/dmg/*.dmg "dist/kyllene-desktop-$v.dmg" ;;
+            Windows) cp "$out"/msi/*.msi "dist/luna-desktop-$v.msi" ;;
+            macOS) cp "$out"/dmg/*.dmg "dist/luna-desktop-$v.dmg" ;;
             Linux)
-              dest="dist/kyllene-desktop-${v}_amd64.deb"
+              dest="dist/luna-desktop-${v}_amd64.deb"
               cp "$out"/deb/*.deb "$dest"
               python3 packaging/desktop/localize-deb-description.py "$dest"
               ;;
           esac
           (
             cd dist
-            for file in kyllene-desktop-*; do
+            for file in luna-desktop-*; do
               if command -v sha256sum > /dev/null; then sha256sum "$file"; else shasum -a 256 "$file"; fi > "$file.sha256"
             done
           )
@@ -325,13 +324,11 @@ jobs:
           fi
           gh release upload --clobber --repo "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "${files[@]}"
 
-  # The stable Flatpak, app.kyllene.Kyllene, added to the draft as kyllene-desktop-1.2.3_x86_64.flatpak for a manual
+  # The stable Flatpak, io.github.suppertomato.Luna, added to the draft as luna-desktop-1.2.3_x86_64.flatpak for a manual
   # install. It is built offline from this tag's commit, like the Linux workflow's Devel build, and installing it
   # fetches the Freedesktop runtime from Flathub. It never checks GitHub for updates (no -PreleasesRepo): a Flatpak
-  # takes new versions from its remote. The bundle's commit is signed and names our repository
-  # (https://flatpak.kyllene.app/repo/, see flatpak-repo.yml) as that remote, so `flatpak update` reaches it.
-  #   FLATPAK_GPG_PRIVATE_KEY   the repository's signing key (ASCII-armoured, no passphrase); its public half is
-  #                             packaging/flatpak/kyllene-repo.asc. Without it the bundle has no remote and never updates.
+  # would take new versions from a remote, and Luna has no Flatpak repository: the bundle names none, so each
+  # version is installed from its file.
   flatpak-checks:
     uses: ./.github/workflows/linux-checks.yml
     secrets:
@@ -388,7 +385,7 @@ jobs:
         run: |
           git update-ref refs/heads/flatpak-release "$GITHUB_SHA"
           python3 packaging/flatpak/prepare-ci.py \
-            packaging/flatpak/app.kyllene.Kyllene.Devel.json \
+            packaging/flatpak/io.github.suppertomato.Luna.Devel.json \
             --repository "file://$GITHUB_WORKSPACE" \
             --ref flatpak-release --commit "$GITHUB_SHA" --release "${GITHUB_REF_NAME#v}"
 
@@ -399,7 +396,7 @@ jobs:
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .flatpak-builder/downloads
-          key: flatpak-downloads-${{ hashFiles('packaging/flatpak/app.kyllene.Kyllene.Devel.json', 'packaging/flatpak/gradle-sources.json') }}
+          key: flatpak-downloads-${{ hashFiles('packaging/flatpak/io.github.suppertomato.Luna.Devel.json', 'packaging/flatpak/gradle-sources.json') }}
           restore-keys: flatpak-downloads-
 
       - name: Download sources
@@ -408,28 +405,10 @@ jobs:
       - name: Build offline
         run: flatpak-builder --user --disable-download --repo=build/flatpak-repo build/flatpak packaging/flatpak/release.json
 
-      - name: Sign and bundle
-        env:
-          GPG_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
+      - name: Bundle
         run: |
-          remote=""
-          if [ -n "$GPG_KEY" ]; then
-            export GNUPGHOME="$RUNNER_TEMP/gnupg"
-            mkdir -m 700 "$GNUPGHOME"
-            printf '%s\n' "$GPG_KEY" | gpg --batch --import
-            key="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/ { print $10; exit }')"
-            flatpak build-sign --arch=x86_64 --gpg-sign="$key" --gpg-homedir="$GNUPGHOME" build/flatpak-repo app.kyllene.Kyllene stable
-            gpg --dearmor < packaging/flatpak/kyllene-repo.asc > "$RUNNER_TEMP/kyllene-repo.gpg"
-            remote="--repo-url=https://flatpak.kyllene.app/repo/ --gpg-keys=$RUNNER_TEMP/kyllene-repo.gpg"
-          else
-            echo "::warning::No FLATPAK_GPG_PRIVATE_KEY: the Flatpak bundle has no repository and won't update"
-          fi
-          flatpak build-bundle $remote --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo \
-            build/flatpak-repo build/kyllene.flatpak app.kyllene.Kyllene stable
-
-      - name: Remove the signing key
-        if: always()
-        run: rm -rf "$RUNNER_TEMP/gnupg"
+          flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo \
+            build/flatpak-repo build/luna.flatpak io.github.suppertomato.Luna stable
 
       # As in the Linux workflow: its own bus, and an unlocked keyring answering the Secret portal.
       - name: Installed sandbox smoke
@@ -438,17 +417,17 @@ jobs:
           printf '[preferred]\ndefault=*\norg.freedesktop.impl.portal.Secret=gnome-keyring\n' \
             > ~/.config/xdg-desktop-portal/portals.conf
           dbus-run-session -- sh -c 'printf smoke | gnome-keyring-daemon --unlock --components=secrets >/dev/null &&
-            python3 packaging/flatpak/tests/installed_smoke.py --app app.kyllene.Kyllene build/kyllene.flatpak'
+            python3 packaging/flatpak/tests/installed_smoke.py --app io.github.suppertomato.Luna build/luna.flatpak'
 
       # Real candidate bundle on release (reused from Sign and bundle so we don't re-bundle twice); the PR workflow
       # uses the tiny fixture for this matrix.
       - name: Repository update qualification
-        run: timeout 1200 sh packaging/flatpak/tests/repo_smoke.sh --bundle build/kyllene.flatpak build/flatpak-repo app.kyllene.Kyllene stable
+        run: timeout 1200 sh packaging/flatpak/tests/repo_smoke.sh --bundle build/luna.flatpak build/flatpak-repo io.github.suppertomato.Luna stable
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: qualified-flatpak
-          path: build/kyllene.flatpak
+          path: build/luna.flatpak
           if-no-files-found: error
           # Long enough to re-run a failed Android job days later without rebuilding the Flatpak.
           retention-days: 14
@@ -466,7 +445,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          file="kyllene-desktop-${GITHUB_REF_NAME#v}_x86_64.flatpak"
-          cp build/kyllene.flatpak "$file"
+          file="luna-desktop-${GITHUB_REF_NAME#v}_x86_64.flatpak"
+          cp build/luna.flatpak "$file"
           sha256sum "$file" > "$file.sha256"
           gh release upload --repo "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$file" "$file.sha256"

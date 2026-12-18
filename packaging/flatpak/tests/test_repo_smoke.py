@@ -46,7 +46,7 @@ class RepoSmokeTest(unittest.TestCase):
             app_dir = root / 'app'
             (app_dir / 'files').mkdir(parents=True)
             (app_dir / 'export').mkdir()
-            app = 'app.kyllene.RepositoryTest'
+            app = 'io.github.suppertomato.RepositoryTest'
             (app_dir / 'metadata').write_text(
                 f'[Application]\nname={app}\nruntime=org.freedesktop.Platform/x86_64/26.08\n')
             (app_dir / 'files/payload').write_text('candidate payload\n')

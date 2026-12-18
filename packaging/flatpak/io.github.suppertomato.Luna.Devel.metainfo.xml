@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>app.kyllene.Kyllene.Devel</id>
+  <id>io.github.suppertomato.Luna.Devel</id>
   <name>Luna (Development)</name>
   <name xml:lang="de">Luna (Entwicklung)</name>
   <name xml:lang="fr">Luna (développement)</name>
@@ -26,10 +26,10 @@
     <p xml:lang="zh-CN">使用 Luna 桌面应用连接你的 Hermes 网关。</p>
     <p xml:lang="hu">Csatlakoztasd a Luna asztali alkalmazást a Hermes-átjáródhoz.</p>
   </description>
-  <launchable type="desktop-id">app.kyllene.Kyllene.Devel.desktop</launchable>
-  <url type="homepage">https://kyllene.app/</url>
-  <url type="vcs-browser">https://github.com/Giton22/kyllene</url>
-  <url type="bugtracker">https://github.com/Giton22/kyllene/issues</url>
+  <launchable type="desktop-id">io.github.suppertomato.Luna.Devel.desktop</launchable>
+  <url type="homepage">https://github.com/SupperTomato/luna</url>
+  <url type="vcs-browser">https://github.com/SupperTomato/luna</url>
+  <url type="bugtracker">https://github.com/SupperTomato/luna/issues</url>
   <content_rating type="oars-1.1"/>
   <releases><release version="0.1.0" date="2026-10-31" type="development"/></releases>
 </component>

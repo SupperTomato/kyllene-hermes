@@ -113,7 +113,7 @@ class InstalledSmokeTest(unittest.TestCase):
     def test_an_app_that_ignores_terminate_is_killed(self):
         app = Mock(pid=12345)
         app.poll.return_value = None
-        app.wait.side_effect = [smoke.subprocess.TimeoutExpired('kyllene', 15), 0]
+        app.wait.side_effect = [smoke.subprocess.TimeoutExpired('luna', 15), 0]
         with patch.object(smoke, 'run', return_value=''):
             smoke.stop(app)
         app.terminate.assert_called_once()
@@ -159,7 +159,7 @@ class InstalledSmokeTest(unittest.TestCase):
              patch.object(smoke, 'server', side_effect=OSError('fixture bind failed')):
             with self.assertRaisesRegex(OSError, 'fixture bind failed'):
                 smoke.main(Path('flatpak-repo'), from_repo=True, branch='devel')
-        remote = f'kyllene-smoke-{os.getpid()}'
+        remote = f'luna-smoke-{os.getpid()}'
         self.assertIn(('flatpak', 'build-update-repo', 'flatpak-repo'), commands)
         self.assertIn(('flatpak', 'remote-add', '--user', '--no-gpg-verify', remote, Path('flatpak-repo').resolve().as_uri()), commands)
         self.assertIn(('flatpak', 'install', '--user', '--noninteractive', '-y', remote, f'{smoke.APP}//devel'), commands)
@@ -168,7 +168,7 @@ class InstalledSmokeTest(unittest.TestCase):
         self.assertLess(uninstall_idx, delete_idx)
 
     def test_repo_install_refuses_to_overwrite_existing_remote(self):
-        remote = f'kyllene-smoke-{os.getpid()}'
+        remote = f'luna-smoke-{os.getpid()}'
         commands = []
         def run(*args):
             commands.append(args)

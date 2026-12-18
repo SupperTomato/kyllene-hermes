@@ -1,4 +1,4 @@
-"""Verify Kyllene's MSI description on a disposable Windows CI runner."""
+"""Verify Luna's MSI description on a disposable Windows CI runner."""
 import ctypes
 import os
 from pathlib import Path
@@ -25,7 +25,7 @@ def build_fixture(root):
     run('jar', '--create', '--file', jars / 'fixture.jar', '-C', root, 'Fixture.class')
     runtime = root / 'runtime'
     run('jlink', '--add-modules', 'java.base', '--output', runtime)
-    run('jpackage', '--type', 'msi', '--name', 'KylleneDescriptionFixture',
+    run('jpackage', '--type', 'msi', '--name', 'LunaDescriptionFixture',
         '--input', jars, '--main-jar', 'fixture.jar', '--main-class', 'Fixture',
         '--app-version', '1.0.0', '--description', 'Original fixture description',
         '--win-per-user-install', '--runtime-image', runtime, '--dest', root)
@@ -74,7 +74,7 @@ def verify_installed(package, product, expected, action):
         for log in (install_log, repair_log):
             if log.exists():
                 relevant = [line for line in installer_log(log).splitlines() if any(key in line for key in
-                            ('UserLanguageID', 'ARPCOMMENTS', 'Doing action: KylleneDescription_',
+                            ('UserLanguageID', 'ARPCOMMENTS', 'Doing action: LunaDescription_',
                              'RegisterProduct', 'Return value 3'))]
                 print(log.name, *relevant[-30:], sep='\n', flush=True)
         raise
@@ -99,8 +99,8 @@ def main():
                 (product,), = db.execute("SELECT `Value` FROM `Property` WHERE `Property` = 'ProductCode'",
                                          columns=(str,))
             for culture, langid, action, expected in (
-                ('de-DE', 1031, 'KylleneDescription_de_', 'Ein Desktop-Client für Hermes Agent.'),
-                ('zh-CN', 2052, 'KylleneDescription_zh_CN_', 'Hermes Agent 的桌面客户端。'),
+                ('de-DE', 1031, 'LunaDescription_de_', 'Ein Desktop-Client für Hermes Agent.'),
+                ('zh-CN', 2052, 'LunaDescription_zh_CN_', 'Hermes Agent 的桌面客户端。'),
                 ('en-US', 1033, 'JpSetARPCOMMENTS', 'A desktop client for Hermes Agent.'),
             ):
                 set_culture(culture)
