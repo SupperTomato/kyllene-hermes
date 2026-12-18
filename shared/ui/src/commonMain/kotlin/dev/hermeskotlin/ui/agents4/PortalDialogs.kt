@@ -1,5 +1,17 @@
 package dev.hermeskotlin.ui.agents4
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -77,12 +89,16 @@ internal fun PortalDialogs(
         is PortalAsk.ConfirmTopUp -> Ask(
             inPlace, ask != null, onDismiss,
             title = stringResource(Res.string.pt4_top_up_confirm_title, current.shown),
-            message = current.card?.let { stringResource(Res.string.pt4_top_up_confirm_card, current.shown, it) } ?: stringResource(Res.string.pt4_top_up_confirm_nocard, current.shown),
-            actions = {
-                cancel()
-                Button(stringResource(Res.string.pt4_top_up_buy, current.shown), onClick = { onConfirmTopUp(current.amount) }, variant = ButtonVariant.Primary, size = ButtonSize.Small)
-            },
-        )
+            message = null,
+            actions = { MoneyButtons(onDismiss, stringResource(Res.string.pt4_top_up_buy, current.shown)) { onConfirmTopUp(current.amount) } },
+        ) {
+            // What the user gets and where it's charged, each on its own line, before the one sentence about when.
+            MoneySummary(
+                stringResource(Res.string.pl4_portal_you_get) to stringResource(Res.string.pl4_portal_credits, portalCents(current.amount, current.shown)),
+                stringResource(Res.string.pl4_portal_charged_to) to (current.card ?: stringResource(Res.string.pt4_your_card)),
+            )
+            MoneyNote(stringResource(Res.string.pl4_portal_charged_now))
+        }
         is PortalAsk.AutoRefill -> {
             var on by remember(current) { mutableStateOf(current.current?.enabled ?: true) }
             val threshold = rememberTextFieldState(current.current?.thresholdUsd.orEmpty())
@@ -113,14 +129,20 @@ internal fun PortalDialogs(
         is PortalAsk.ConfirmAutoRefill -> Ask(
             inPlace, ask != null, onDismiss,
             title = stringResource(if (current.enabled) Res.string.pt4_auto_refill_confirm_on else Res.string.pt4_auto_refill_confirm_off),
-            message = if (current.enabled) {
-                stringResource(Res.string.pt4_auto_refill_confirm_detail, "$" + current.threshold, "$" + current.reloadTo, current.card ?: stringResource(Res.string.pt4_your_card))
-            } else stringResource(Res.string.pt4_auto_refill_confirm_off_detail),
-            actions = {
-                cancel()
-                Button(stringResource(Res.string.pt4_save), onClick = { onConfirmAutoRefill(current.enabled, current.threshold, current.reloadTo) }, variant = ButtonVariant.Primary, size = ButtonSize.Small)
-            },
-        )
+            message = null,
+            actions = { MoneyButtons(onDismiss, stringResource(Res.string.pt4_save)) { onConfirmAutoRefill(current.enabled, current.threshold, current.reloadTo) } },
+        ) {
+            if (current.enabled) {
+                MoneySummary(
+                    stringResource(Res.string.pl4_portal_refill_below) to portalCents(current.threshold, "$" + current.threshold),
+                    stringResource(Res.string.pl4_portal_refill_to) to portalCents(current.reloadTo, "$" + current.reloadTo),
+                    stringResource(Res.string.pl4_portal_charged_to) to (current.card ?: stringResource(Res.string.pt4_your_card)),
+                )
+                MoneyNote(stringResource(Res.string.pl4_portal_refill_note))
+            } else {
+                MoneyNote(stringResource(Res.string.pt4_auto_refill_confirm_off_detail))
+            }
+        }
         is PortalAsk.StepUp -> Ask(
             inPlace, ask != null, onDismiss,
             title = stringResource(Res.string.pt4_step_up_title),
@@ -197,6 +219,50 @@ private fun Ask(
 @Composable
 private fun Chips(content: @Composable () -> Unit) {
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+}
+
+/** A money step's facts, one per row: the name quiet on the left, the value plain on the right. */
+@Composable
+private fun MoneySummary(vararg rows: Pair<String, String>) {
+    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+    Column(
+        Modifier.fillMaxWidth().clip(shape).background(Theme[colors][surface2], shape).border(1.dp, Theme[colors][stroke], shape)
+            .padding(horizontal = 14.dp, vertical = 4.dp),
+    ) {
+        rows.forEachIndexed { i, (name, value) ->
+            if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
+            Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(name, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], modifier = Modifier.weight(1f))
+                Text(value, style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text], textAlign = TextAlign.End)
+            }
+        }
+    }
+}
+
+/** The sentence under the facts, at reading contrast, with room before the buttons. */
+@Composable
+private fun MoneyNote(words: String) {
+    Text(words, style = Theme[typography][bodySmall], color = Theme[colors][text], modifier = Modifier.padding(bottom = 8.dp))
+}
+
+/**
+ * Cancel and the paying button, side by side at a full 48dp: Cancel a tonal button, not a bare link, and the paying
+ * one the primary without its glow, so neither looks like a lure.
+ */
+@Composable
+private fun RowScope.MoneyButtons(onDismiss: () -> Unit, confirm: String, onConfirm: () -> Unit) {
+    CompositionLocalProvider(LocalGlow provides false) {
+        Button(stringResource(Res.string.common_cancel), onClick = onDismiss, variant = ButtonVariant.Secondary, modifier = Modifier.heightIn(min = 48.dp))
+        Button(confirm, onClick = onConfirm, variant = ButtonVariant.Primary, modifier = Modifier.heightIn(min = 48.dp))
+    }
+}
+
+/** "25" as "$25.00" when it's a plain amount in dollars; otherwise what the gateway showed. */
+internal fun portalCents(amount: String, shown: String): String {
+    val value = amount.trim().toDoubleOrNull() ?: return shown
+    if (!shown.trim().startsWith("$") || value < 0 || value > 1_000_000) return shown
+    val cents = kotlin.math.round(value * 100).toLong()
+    return "$" + (cents / 100) + "." + (cents % 100).toString().padStart(2, '0')
 }
 
 @Composable

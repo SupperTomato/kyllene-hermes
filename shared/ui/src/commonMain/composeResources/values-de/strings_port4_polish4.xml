@@ -4,4 +4,11 @@
     <string name="pl4_asst_choose_chat">Anderen Chat wählen</string>
     <string name="pl4_kanban_priority">Priorität %1$d</string>
     <string name="pl4_kanban_progress">%1$d von %2$d erledigt</string>
+    <string name="pl4_portal_you_get">Sie erhalten</string>
+    <string name="pl4_portal_credits">%1$s Guthaben</string>
+    <string name="pl4_portal_charged_to">Belastet wird</string>
+    <string name="pl4_portal_charged_now">Einmal belastet, jetzt, über das Nous-Konto, das Ihr Gateway nutzt.</string>
+    <string name="pl4_portal_refill_below">Wenn das Guthaben unter</string>
+    <string name="pl4_portal_refill_to">Wird es aufgefüllt auf</string>
+    <string name="pl4_portal_refill_note">Wird jedes Mal von selbst belastet, ohne weitere Nachfrage.</string>
 </resources>
