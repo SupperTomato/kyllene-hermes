@@ -735,6 +735,8 @@ data class AppSettings(
     val lunaMenuOrder: List<String> = emptyList(),
     /** The menu's pages Edit this menu hid, by name. Settings can't be hidden; a hidden page stays in search. */
     val lunaMenuHidden: List<String> = emptyList(),
+    /** The chat list and bots across signed-in gateways (chatlist4, ChatList4Settings.kt). */
+    val chatList4: ChatList4Settings = ChatList4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

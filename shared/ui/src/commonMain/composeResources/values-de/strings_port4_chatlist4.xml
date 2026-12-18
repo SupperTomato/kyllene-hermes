@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_chatlist4_settings_group">Über Gateways hinweg</string>
+    <string name="port4_chatlist4_other_chats">Chats anderer Gateways</string>
+    <string name="port4_chatlist4_other_chats_detail">Solange die Chatliste zu sehen ist, liest Luna auch die Chats der anderen Gateways, bei denen du angemeldet bist, und listet sie mit denen dieses Gateways auf, jeweils mit Gateway und Profil. Im Hintergrund wird nichts gelesen. Ein Tippen wechselt zu dessen Gateway.</string>
+</resources>

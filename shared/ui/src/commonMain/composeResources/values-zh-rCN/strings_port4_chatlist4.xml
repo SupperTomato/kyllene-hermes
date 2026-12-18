@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_chatlist4_settings_group">跨网关</string>
+    <string name="port4_chatlist4_other_chats">其他网关的聊天</string>
+    <string name="port4_chatlist4_other_chats_detail">聊天列表显示时，Luna 也会读取你已登录的其他网关的聊天，并与本网关的聊天一起列出，每条都注明其网关和配置文件。不会在后台读取。点按一条会切换到它的网关。</string>
+</resources>

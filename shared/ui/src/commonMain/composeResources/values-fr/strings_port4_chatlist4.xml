@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_chatlist4_settings_group">Entre passerelles</string>
+    <string name="port4_chatlist4_other_chats">Discussions des autres passerelles</string>
+    <string name="port4_chatlist4_other_chats_detail">Tant que la liste des discussions est à l’écran, Luna lit aussi les discussions des autres passerelles où vous êtes connecté et les affiche avec celles-ci, chacune avec sa passerelle et son profil. Rien n’est lu en arrière-plan. Toucher une discussion bascule vers sa passerelle.</string>
+</resources>

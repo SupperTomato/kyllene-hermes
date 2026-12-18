@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_chatlist4_settings_group">Átjárók között</string>
+    <string name="port4_chatlist4_other_chats">Más átjárók csevegései</string>
+    <string name="port4_chatlist4_other_chats_detail">Amíg a csevegéslista látható, a Luna a többi átjáró csevegéseit is beolvassa, ahová be vagy jelentkezve, és ezekkel együtt listázza, mindegyiknél az átjáróval és a profillal. A háttérben semmit nem olvas. Egy koppintás az átjárójára vált.</string>
+</resources>

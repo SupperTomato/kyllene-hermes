@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_chatlist4_settings_group">Entre gateways</string>
+    <string name="port4_chatlist4_other_chats">Conversas de outros gateways</string>
+    <string name="port4_chatlist4_other_chats_detail">Enquanto a lista de conversas está na tela, a Luna também lê as conversas dos outros gateways em que você entrou e as lista com as deste, cada uma com seu gateway e perfil. Nada é lido em segundo plano. Tocar em uma muda para o gateway dela.</string>
+</resources>

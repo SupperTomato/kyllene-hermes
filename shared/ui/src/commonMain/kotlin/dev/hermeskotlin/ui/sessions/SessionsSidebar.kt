@@ -392,6 +392,8 @@ fun SessionsSidebar(
     openProfile: String? = null,
     /** Talk, Home's moon on the dock and the cover screen: a voice chat. */
     onTalk: () -> Unit = {},
+    /** Opens a chat (or bot) of another signed-in gateway: the app switches to that gateway and opens it there. */
+    onOpenAway: (ChatAway) -> Unit = {},
     viewModel: SessionsViewModel = koinViewModel(),
     bots: BotsViewModel = koinViewModel(),
     rooms: RoomsViewModel = koinViewModel(),
@@ -422,12 +424,20 @@ fun SessionsSidebar(
     val statuses by viewModel.statuses.collectAsStateWithLifecycle()
     val attentionFilter by viewModel.attentionFilter.collectAsStateWithLifecycle()
     val drafts by viewModel.draftChats.collectAsStateWithLifecycle()
+    val otherGateways by viewModel.otherGateways.collectAsStateWithLifecycle()
+    // Another gateway's chats, listed beside this one's (upstream #742): each row keyed with its gateway, and by that
+    // key the gateway it is on. Read (REST) while the list shows, without a live socket, so they show no running or
+    // waiting mark, and offer no actions here that would go to the wrong gateway.
+    val (otherRows, others) = remember(otherGateways) { foreignRows(otherGateways) }
     val sideChats = rememberSideChats(gateway.gatewayUrl, openProfile, botsState.all, visible)
     val settingsStore = koinInject<SettingsStore>()
     val settings = settingsStore.settings.collectAsStateWithLifecycle().value
     val pinnedCollapsed = settings?.pinnedCollapsed ?: false
     val threadsCollapsed = settings?.threadsCollapsed ?: false
     val projectsAsDropdown = settings?.projectsAsDropdown ?: false
+    // Settings › Chat list › Other gateways' chats (on unless turned off).
+    val otherGatewaysOn = settings?.chatList4?.otherGatewaysChats ?: true
+    LaunchedEffect(otherGatewaysOn) { viewModel.setOtherGatewaysShown(otherGatewaysOn) }
     // Luna's Home and wide sidebar (ui/shell, ui/home); the old sidebar in previews and tests that draw it alone.
     val listMode = dev.hermeskotlin.ui.shell.LocalLunaListMode.current
     val luna = listMode != dev.hermeskotlin.ui.shell.LunaListMode.Classic
@@ -538,14 +548,16 @@ fun SessionsSidebar(
     val openInWindowWord = stringResource(Res.string.sessions_open_in_new_window)
     val makeThreadWord = stringResource(Res.string.sessions_make_a_thread)
     val pinSwipe = { s: SessionSummary ->
-        if (s.pinned) SwipeAction(unpinWord, Lucide.PinOff, SwipeKind.Pin) { viewModel.togglePinned(s) }
+        if (s.id in others) null
+        else if (s.pinned) SwipeAction(unpinWord, Lucide.PinOff, SwipeKind.Pin) { viewModel.togglePinned(s) }
         else SwipeAction(pinWord, Lucide.Pin, SwipeKind.Pin) { viewModel.togglePinned(s) }
     }
     val archiveSwipe = { s: SessionSummary ->
-        if (s.archived) SwipeAction(unarchiveWord, Lucide.ArchiveRestore, SwipeKind.Archive) { viewModel.toggleArchived(s) }
+        if (s.id in others) null
+        else if (s.archived) SwipeAction(unarchiveWord, Lucide.ArchiveRestore, SwipeKind.Archive) { viewModel.toggleArchived(s) }
         else SwipeAction(archiveWord, Lucide.Archive, SwipeKind.Archive) { viewModel.toggleArchived(s) }
     }
-    val deleteSwipe = { s: SessionSummary -> SwipeAction(deleteWord, Lucide.Trash2, SwipeKind.Delete) { deleteTarget = s } }
+    val deleteSwipe = { s: SessionSummary -> if (s.id in others) null else SwipeAction(deleteWord, Lucide.Trash2, SwipeKind.Delete) { deleteTarget = s } }
     var projectActions by remember { mutableStateOf<Project?>(null) }
     // The button a desktop menu was opened from, for it to hang from; null for a right-click, which opens it at the pointer.
     var projectAnchor by remember { mutableStateOf<Rect?>(null) }
@@ -691,21 +703,39 @@ fun SessionsSidebar(
     // The thread rows as the section shows them; moving one goes past its neighbour here, not in the whole list.
     val shownThreads = sections.threads.filter { attentionFilter.keeps(statuses[it.session.id]) }
     val openHere: (SessionSummary) -> Unit = {
-        // The viewport decides when the new messages have actually been read.
-        val readUpTo = viewModel.readUpTo(it)
-        onOpenSession(it, readUpTo)
+        val away = others[it.id]
+        if (away != null) {
+            // Another gateway's chat: the app switches to that gateway and opens the chat there.
+            onOpenAway(ChatAway.Chat(away.gateway, away.session))
+        } else {
+            // The viewport decides when the new messages have actually been read.
+            val readUpTo = viewModel.readUpTo(it)
+            onOpenSession(it, readUpTo)
+        }
         if (searchOpen) closeSearch()
     }
-    val rowActions: (SessionSummary) -> Unit = { actionTarget = it }
+    // Another gateway's chat: the row sheet's actions (pin, archive, rename, delete) would go to the gateway in
+    // use, so none is offered here; a tap opens the chat on its own gateway.
+    val rowActions: (SessionSummary) -> Unit = { if (it.id !in others) actionTarget = it }
+    // With another gateway signed in, every row names where its chat is: "gateway · profile", as Desktop's do.
+    val ownOrigin = chatOrigin(gateway.savedLabel(), roster?.profiles?.firstOrNull { it.name == profile }?.label ?: profile ?: roster?.launch)
+    val originOf: (SessionSummary) -> String? = origin@{ s ->
+        if (otherGateways.isEmpty()) return@origin null
+        val away = others[s.id]
+        if (away != null) chatOrigin(away.gateway.label, away.profile) else ownOrigin
+    }
     // A click with keys held, on the desktop: pin, archive, or the chat in a window of its own.
     val windowInfo = LocalWindowInfo.current
     val shortcutBus = LocalShortcuts.current
     // The chat in a window of its own; where no window can open (a phone), it opens as a plain click does.
     val popOut: (SessionSummary) -> Unit = { s ->
-        // Opening a window preserves the unread boundary too.
-        val readUpTo = viewModel.readUpTo(s)
-        val popped = shortcutBus.fire(Shortcut.PopOut(ChatTarget(gateway, s.id, s.displayTitle, profile = profile, readUpTo = readUpTo)))
-        if (!popped) openHere(s) else if (s.id == selectedId) onNewChat(null)
+        // Another gateway's chat opens by switching to it, not in a window of this gateway's chat.
+        if (s.id in others) openHere(s) else {
+            // Opening a window preserves the unread boundary too.
+            val readUpTo = viewModel.readUpTo(s)
+            val popped = shortcutBus.fire(Shortcut.PopOut(ChatTarget(gateway, s.id, s.displayTitle, profile = profile, readUpTo = readUpTo)))
+            if (!popped) openHere(s) else if (s.id == selectedId) onNewChat(null)
+        }
     }
     // A chat a window of its own shows comes forward there, so no chat runs in two windows at once.
     val windowed by chatHost.sideChats.collectAsStateWithLifecycle()
@@ -717,6 +747,8 @@ fun SessionsSidebar(
         statuses[s.id].readMark(open = s.id in chatsBeingRead(openSessionId, if (isDesktop) windowed else emptySet()))
     }
     val click: (SessionSummary) -> Unit = click@{ s ->
+        // Another gateway's chat opens on its own gateway, whatever keys are held.
+        if (s.id in others) return@click openHere(s)
         if (!isDesktop) return@click open(s)
         val keys = windowInfo.keyboardModifiers
         when (rowClick(shift = keys.isShiftPressed, primary = keys.isCtrlPressed || keys.isMetaPressed, alt = keys.isAltPressed)) {
@@ -820,7 +852,8 @@ fun SessionsSidebar(
         viewModel.refreshProfiles()
     }
     // A right-click on a chat, on the desktop: its actions in a menu at the pointer, as the long-press sheet has them.
-    val rowMenu: ((SessionSummary) -> List<RowMenuItem>)? = if (!isDesktop) null else { s ->
+    val rowMenu: ((SessionSummary) -> List<RowMenuItem>)? = if (!isDesktop) null else menu@{ s ->
+        if (s.id in others) return@menu emptyList()
         listOfNotNull(
             RowMenuItem(openInWindowWord, Lucide.AppWindow) { popOut(s) }.takeIf { !s.archived },
             RowMenuItem(selectWord, Lucide.ListChecks) { selection = selection.start(s.id) },
@@ -883,8 +916,9 @@ fun SessionsSidebar(
         }
     }
     val selectedSessions = if (selection.active) selectableSessions.filter { it.id in selection.ids } else emptyList()
-    val startSelect: (SessionSummary) -> Unit = { selection = selection.start(it.id) }
-    val toggleSelect: (SessionSummary) -> Unit = { selection = selection.toggle(it.id) }
+    // Another gateway's chats stay out of multi-select: every bulk action goes to this gateway.
+    val startSelect: (SessionSummary) -> Unit = { if (it.id !in others) selection = selection.start(it.id) }
+    val toggleSelect: (SessionSummary) -> Unit = { if (it.id !in others) selection = selection.toggle(it.id) }
     // Beside the sidebar, a page stays live while the sidebar is folded away.
     val pageVisible = visible || pageInMain
     val pageView: @Composable () -> Unit = {
@@ -1358,7 +1392,11 @@ fun SessionsSidebar(
                     } }
                     }
                     state.filter == SessionListFilter.Recent -> SessionList(
-                        sessions = sections.others.filter { attentionFilter.keeps(statuses[it.id]) && (!luna || homeKeeps(it)) },
+                        sessions = interleaveForeign(
+                            sections.others.filter { attentionFilter.keeps(statuses[it.id]) && (!luna || homeKeeps(it)) },
+                            otherRows.takeIf { attentionFilter == AttentionFilter.All && !homeNarrowed && state.project == null && !chatLens.lens.active && !selection.active }.orEmpty(),
+                        ),
+                        originOf = originOf,
                         selectedId = selectedId,
                         onOpen = click,
                         onActions = rowActions,
@@ -3005,6 +3043,8 @@ private fun SessionList(
     status: LazyListScope.() -> Unit = {},
     /** Luna's Home (pinned chats as cards) or wide sidebar draws the rows in glass lists; Classic as they were. */
     listMode: dev.hermeskotlin.ui.shell.LunaListMode = dev.hermeskotlin.ui.shell.LunaListMode.Classic,
+    /** With more than one gateway, where each chat is ("gateway · profile"); null shows no origin. */
+    originOf: (SessionSummary) -> String? = { null },
     header: LazyListScope.() -> Unit = {},
 ) {
     val listState = rememberLazyListState()
@@ -3105,7 +3145,7 @@ private fun SessionList(
                     menu = if (selectionMode) null else menu?.let { items -> { items(session) } },
                     selectionMode = selectionMode,
                     checked = session.id in selectedIds,
-                    projectLabel = if (sectioned && session.pinned) projectIndex.labelFor(session, shownProject) else null,
+                    projectLabel = withOrigin(originOf(session), if (sectioned && session.pinned) projectIndex.labelFor(session, shownProject) else null),
                     snippet = showSnippets,
                     compact = compact,
                     indent = if (branch) BRANCH_INDENT else 0.dp,
@@ -3246,7 +3286,7 @@ private fun SessionList(
                     status = statuses[session.id],
                     draft = session.id in drafts,
                     // Pinned chats sit apart from their project's others, so their row names it.
-                    projectLabel = if (sectioned && session.pinned) projectIndex.labelFor(session, shownProject) else null,
+                    projectLabel = withOrigin(originOf(session), if (sectioned && session.pinned) projectIndex.labelFor(session, shownProject) else null),
                     selectionMode = selectionMode,
                     checked = session.id in selectedIds,
                     onDiscClick = if (!isDesktop && !selectionMode && onStartSelect != null) ({ onStartSelect(session) }) else null,

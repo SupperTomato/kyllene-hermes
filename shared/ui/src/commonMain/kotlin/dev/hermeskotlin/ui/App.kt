@@ -947,6 +947,8 @@ private fun Home(
                     if (session.id != openSessionId) app.openSession(session.id, session.displayTitle, readUpTo)
                     closeDrawerToChat()
                 },
+                // Another signed-in gateway's chat or bot (chatlist4): the app switches there and opens it.
+                onOpenAway = { away -> app.openAway(away); closeDrawerToChat() },
                 onNewChat = { project ->
                     // Home, or a project made without a folder, is a pick too: a chat with no project.
                     app.newChat(cwd = project?.path?.takeIf { !project.isNoProject }, picked = project != null)
