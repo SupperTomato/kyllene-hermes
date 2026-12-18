@@ -27,12 +27,17 @@ internal fun Tools(
 ) {
     val runs = remember(tools) { ToolRuns.split(tools) }
     if (silent || routine != null || runs.size <= 1) {
-        ToolsRun(tools, messageKey, inlineDetails, silent, routine, reasoning)
+        // A lone schedule, board or memory call shows its receipt card (chatextras4/ReceiptCards.kt).
+        dev.hermeskotlin.ui.chatextras4.ChatExtras4ReceiptOr(if (silent || routine != null) emptyList() else tools) {
+            ToolsRun(tools, messageKey, inlineDetails, silent, routine, reasoning)
+        }
         return
     }
     runs.forEachIndexed { index, run ->
         key(run.first().id) {
-            ToolsRun(run, messageKey, inlineDetails, reasoning = reasoning.takeIf { index == 0 })
+            dev.hermeskotlin.ui.chatextras4.ChatExtras4ReceiptOr(run) {
+                ToolsRun(run, messageKey, inlineDetails, reasoning = reasoning.takeIf { index == 0 })
+            }
         }
     }
 }

@@ -41,6 +41,8 @@ data class ToolActivity(
     val completed: Boolean = false,
     /** Stored before a compression, or under a session the chat moved on from: the live agent no longer holds it. */
     val earlier: Boolean = false,
+    /** What a schedule, board or memory call did, for its receipt card (ToolReceipts.kt); null for other calls. */
+    val receipt: ToolReceipt? = null,
 )
 
 /** Why a tool's output was flagged (`tool.output_risk`): the scanner's finding ids. Advisory; nothing was blocked. */
