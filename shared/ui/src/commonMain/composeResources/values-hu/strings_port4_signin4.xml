@@ -14,5 +14,8 @@
     <string name="port4_signin4_proxy_needed">A(z) %1$s fordított proxy saját felhasználónevet és jelszót kér.</string>
     <string name="port4_signin4_proxy_refused">A(z) %1$s fordított proxy elutasította a mentett felhasználónevet és jelszót.</string>
     <string name="port4_signin4_proxy_fix">Add meg a proxy felhasználónevét és jelszavát a csatlakozási képernyő „Proxy mögött jelszóval?” részében.</string>
+    <string name="port4_signin4_tailnet_button">Belépés a tailnet-identitásoddal</string>
+    <string name="port4_signin4_tailnet_detail">Jelszó nélkül: az átjáró a tailnet-fiókja alapján ismeri fel ezt az eszközt.</string>
+    <string name="port4_signin4_tailnet_missing">A tailnet-identitással való belépéshez a Luna tailnet-belépési bővítménye kell az átjárón; ez az átjáró nem kínálja.</string>
     <string name="port4_signin4_proxy_settings">Proxy jelszó</string>
 </resources>

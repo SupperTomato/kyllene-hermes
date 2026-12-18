@@ -14,5 +14,8 @@
     <string name="port4_signin4_proxy_needed">Der Reverse-Proxy unter %1$s fragt nach eigenem Benutzernamen und Passwort.</string>
     <string name="port4_signin4_proxy_refused">Der Reverse-Proxy unter %1$s hat den gespeicherten Benutzernamen und das Passwort abgelehnt.</string>
     <string name="port4_signin4_proxy_fix">Gib Benutzername und Passwort des Proxys unter „Hinter einem Proxy mit Passwort?“ auf dem Verbindungsbildschirm ein.</string>
+    <string name="port4_signin4_tailnet_button">Mit deiner Tailnet-Identität anmelden</string>
+    <string name="port4_signin4_tailnet_detail">Kein Passwort: Das Gateway erkennt dieses Gerät an seinem Tailnet-Konto.</string>
+    <string name="port4_signin4_tailnet_missing">Die Anmeldung per Tailnet-Identität braucht Lunas Tailnet-Anmelde-Plugin auf dem Gateway; dieses Gateway führt es nicht.</string>
     <string name="port4_signin4_proxy_settings">Proxy-Passwort</string>
 </resources>

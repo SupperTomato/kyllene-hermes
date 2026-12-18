@@ -128,6 +128,7 @@ fun SignInScreen(
         onBatterySettings = openBatterySettings,
         sessionToken = viewModel.sessionToken,
         onSignInWithSessionToken = { viewModel.signInWithSessionToken(gateway) },
+        onSignInWithTailnet = { viewModel.signInWithTailnet(gateway) },
     )
 }
 
@@ -152,6 +153,8 @@ internal fun SignInView(
     onSignInWithSessionToken: () -> Unit = {},
     /** Luna's first run, step 2 of 3: the steps over the title. */
     firstRun: Boolean = false,
+    /** Signs in by tailnet identity, for a gateway that lists it (signin4/Signin4TailnetSignIn.kt). */
+    onSignInWithTailnet: () -> Unit = {},
 ) {
     val methods = state.methods
     LunaOnboardingPage(fill = true) {
@@ -255,6 +258,8 @@ internal fun SignInView(
                 )
             }
 
+            // Sign-in by tailnet identity, or what the gateway is missing for it (signin4/Signin4TailnetSignIn.kt).
+            dev.hermeskotlin.ui.signin4.Signin4TailnetSignIn(methods, state, onSignInWithTailnet)
         }
         // The way out sits at the foot, apart from the ways in.
         Spacer(Modifier.weight(1f))
@@ -303,7 +308,7 @@ private fun GatewayChip(host: String) {
 
 /** Why the sign-in didn't work, in the app's language; the gateway's and the network's own words as they came. */
 @Composable
-private fun signInErrorText(error: SignInError): String = when (error) {
+internal fun signInErrorText(error: SignInError): String = when (error) {
     SignInError.MissingFields -> stringResource(Res.string.signin_error_missing)
     SignInError.WrongCredentials -> stringResource(Res.string.signin_error_wrong)
     SignInError.Rejected -> stringResource(Res.string.signin_error_rejected)
@@ -314,7 +319,7 @@ private fun signInErrorText(error: SignInError): String = when (error) {
 
 /** "or" between two hairlines, between the password and the browser. */
 @Composable
-private fun OrDivider() {
+internal fun OrDivider() {
     val line = Theme[colors][stroke]
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f).height(1.dp).background(line))

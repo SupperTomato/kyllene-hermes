@@ -14,5 +14,8 @@
     <string name="port4_signin4_proxy_needed">O proxy reverso em %1$s pede o próprio usuário e senha.</string>
     <string name="port4_signin4_proxy_refused">O proxy reverso em %1$s recusou o usuário e a senha salvos.</string>
     <string name="port4_signin4_proxy_fix">Digite o usuário e a senha do proxy em “Atrás de um proxy com senha?” na tela de conexão.</string>
+    <string name="port4_signin4_tailnet_button">Entrar com sua identidade da tailnet</string>
+    <string name="port4_signin4_tailnet_detail">Sem senha: o gateway reconhece este aparelho pela conta da tailnet.</string>
+    <string name="port4_signin4_tailnet_missing">Entrar pela identidade da tailnet precisa do plugin de login por tailnet do Luna no gateway; este gateway não o oferece.</string>
     <string name="port4_signin4_proxy_settings">Senha do proxy</string>
 </resources>

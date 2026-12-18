@@ -14,5 +14,8 @@
     <string name="port4_signin4_proxy_needed">The reverse proxy at %1$s asks for its own user name and password.</string>
     <string name="port4_signin4_proxy_refused">The reverse proxy at %1$s turned down the saved user name and password.</string>
     <string name="port4_signin4_proxy_fix">Enter the proxy’s user name and password under “Behind a proxy with a password?” on the connect screen.</string>
+    <string name="port4_signin4_tailnet_button">Sign in with your tailnet identity</string>
+    <string name="port4_signin4_tailnet_detail">No password: the gateway knows this device by its tailnet account.</string>
+    <string name="port4_signin4_tailnet_missing">Signing in by tailnet identity needs Luna’s tailnet sign-in plugin on the gateway; this gateway doesn’t list it.</string>
     <string name="port4_signin4_proxy_settings">Proxy password</string>
 </resources>

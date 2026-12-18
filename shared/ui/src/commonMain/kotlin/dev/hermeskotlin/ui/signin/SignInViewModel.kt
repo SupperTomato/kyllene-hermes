@@ -17,6 +17,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import dev.hermeskotlin.core.signin4.TailnetSignIn
+import dev.hermeskotlin.core.signin4.signin4IsTailnetHost
+import dev.hermeskotlin.core.signin4.signin4SupportsTailnet
+import org.koin.mp.KoinPlatform
 
 /** The ways in the gateway offers. Until its status answers, the password form shows, as before browser sign-in. */
 data class SignInMethods(
@@ -24,6 +28,10 @@ data class SignInMethods(
     val browser: Boolean = false,
     /** The gateway takes its deployment session token (`session-token` provider), as Hermes Desktop's token connection. */
     val sessionToken: Boolean = false,
+    /** The gateway lists the tailnet-identity sign-in (signin4/TailnetSignIn.kt). */
+    val tailnet: Boolean = false,
+    /** A tailnet address whose gateway doesn't list it: the screen says what the gateway is missing. */
+    val tailnetMissing: Boolean = false,
 )
 
 /** Why a sign-in didn't work; the screen words it. */
@@ -101,6 +109,8 @@ class SignInViewModel(
                 password = status.supportsPasswordLogin,
                 browser = status.supportsNativeSignIn,
                 sessionToken = status.supportsSessionToken,
+                tailnet = status.signin4SupportsTailnet,
+                tailnetMissing = !status.signin4SupportsTailnet && signin4IsTailnetHost(gateway.gatewayUrl.host),
             )
             _state.update { it.copy(methods = methods) }
         }
@@ -146,6 +156,16 @@ class SignInViewModel(
         browserJob = viewModelScope.launch {
             // The gateway picks the provider, or asks in the page when it has several.
             finish(gateway, browserSignIn.signIn(gateway.gatewayUrl, provider = null, openBrowser), wrongCredentials = SignInError.Rejected)
+        }
+    }
+
+    /** Signs in by the device's tailnet identity, no password (the gateway's tailnet sign-in plugin). */
+    fun signInWithTailnet(gateway: SavedGateway) {
+        val tailnet = runCatching { KoinPlatform.getKoinOrNull()?.getOrNull<TailnetSignIn>() }.getOrNull() ?: return
+        if (_state.value.signingIn) return
+        _state.update { it.copy(signingIn = true, error = null) }
+        viewModelScope.launch {
+            finish(gateway, tailnet.signIn(gateway.gatewayUrl), wrongCredentials = SignInError.Rejected)
         }
     }
 

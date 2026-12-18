@@ -14,5 +14,8 @@
     <string name="port4_signin4_proxy_needed">%1$s 的反向代理要求它自己的用户名和密码。</string>
     <string name="port4_signin4_proxy_refused">%1$s 的反向代理拒绝了已保存的用户名和密码。</string>
     <string name="port4_signin4_proxy_fix">在连接屏幕的“在需要密码的代理之后？”中输入代理的用户名和密码。</string>
+    <string name="port4_signin4_tailnet_button">使用你的 tailnet 身份登录</string>
+    <string name="port4_signin4_tailnet_detail">无需密码：网关通过 tailnet 账户识别此设备。</string>
+    <string name="port4_signin4_tailnet_missing">通过 tailnet 身份登录需要网关安装 Luna 的 tailnet 登录插件；此网关未列出该插件。</string>
     <string name="port4_signin4_proxy_settings">代理密码</string>
 </resources>

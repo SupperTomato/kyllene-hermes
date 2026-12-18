@@ -14,5 +14,8 @@
     <string name="port4_signin4_proxy_needed">Le proxy inverse à %1$s demande son propre nom d’utilisateur et mot de passe.</string>
     <string name="port4_signin4_proxy_refused">Le proxy inverse à %1$s a refusé le nom d’utilisateur et le mot de passe enregistrés.</string>
     <string name="port4_signin4_proxy_fix">Saisissez le nom d’utilisateur et le mot de passe du proxy sous « Derrière un proxy avec mot de passe ? » sur l’écran de connexion.</string>
+    <string name="port4_signin4_tailnet_button">Se connecter avec votre identité tailnet</string>
+    <string name="port4_signin4_tailnet_detail">Sans mot de passe : la passerelle reconnaît cet appareil par son compte tailnet.</string>
+    <string name="port4_signin4_tailnet_missing">La connexion par identité tailnet nécessite le plugin de connexion tailnet de Luna sur la passerelle ; celle-ci ne le propose pas.</string>
     <string name="port4_signin4_proxy_settings">Mot de passe du proxy</string>
 </resources>
