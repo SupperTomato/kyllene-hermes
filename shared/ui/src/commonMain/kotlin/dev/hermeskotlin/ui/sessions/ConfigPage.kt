@@ -263,9 +263,9 @@ internal fun ConfigView(
                     TwoPaneConfig(state, pane, schema, values, query, actions, onEntry, title = title, note = note, onBack = onBack)
                 } else Column(Modifier.fillMaxSize()) {
                 when (view) {
-                    is ConfigPlace.Section -> SubpageHeader(sectionLabel(view.section), onBack = { actions.back() }, subtitle = sectionNote(view.section))
-                    ConfigPlace.AllSettings -> SubpageHeader(stringResource(Res.string.sessions_config_all), onBack = { actions.back() }, subtitle = stringResource(Res.string.sessions_config_all_detail))
-                    else -> SubpageHeader(title, onBack = onBack, subtitle = note ?: stringResource(Res.string.sessions_config_detail)) {
+                    is ConfigPlace.Section -> dev.hermeskotlin.ui.admin.LunaHermesBar(sectionLabel(view.section), onBack = { actions.back() }, subtitle = sectionNote(view.section))
+                    ConfigPlace.AllSettings -> dev.hermeskotlin.ui.admin.LunaHermesBar(stringResource(Res.string.sessions_config_all), onBack = { actions.back() }, subtitle = stringResource(Res.string.sessions_config_all_detail))
+                    else -> dev.hermeskotlin.ui.admin.LunaHermesBar(title, onBack = onBack, subtitle = note ?: stringResource(Res.string.sessions_config_detail)) {
                         IconButton(Lucide.FileCode, contentDescription = stringResource(Res.string.sessions_config_edit_yaml), onClick = { actions.open(ConfigPlace.Yaml) })
                     }
                 }
@@ -364,17 +364,19 @@ private fun Overview(
             }
         } else {
             item(key = "gev-config-issues") { GevConfigIssuesBanner() }
+            item(key = "sections-label") { Eyebrow(stringResource(Res.string.luna_hermes_config_sections), top = 6.dp) }
             item(key = "sections") {
                 NavCard(sections) { (section, count) ->
-                    NavRow(sectionIcon(section.id), sectionLabel(section), pluralStringResource(Res.plurals.sessions_config_settings, count, count)) { actions.open(ConfigPlace.Section(section)) }
+                    NavRow(sectionIcon(section.id), sectionLabel(section), pluralStringResource(Res.plurals.sessions_config_settings, count, count), tone = sectionTone(section.id)) { actions.open(ConfigPlace.Section(section)) }
                 }
             }
+            item(key = "more-label") { Eyebrow(stringResource(Res.string.luna_hermes_config_more), top = 22.dp) }
             item(key = "more") {
-                NavCard(listOf("all", "yaml"), modifier = Modifier.padding(top = 14.dp)) { which ->
+                NavCard(listOf("all", "yaml")) { which ->
                     if (which == "all") {
-                        NavRow(Lucide.ListTree, stringResource(Res.string.sessions_config_all), stringResource(Res.string.sessions_config_all_row_detail)) { actions.open(ConfigPlace.AllSettings) }
+                        NavRow(Lucide.ListTree, stringResource(Res.string.sessions_config_all), stringResource(Res.string.sessions_config_all_row_detail), tone = dev.hermeskotlin.ui.settings.LunaTone.Silver) { actions.open(ConfigPlace.AllSettings) }
                     } else {
-                        NavRow(Lucide.FileCode, stringResource(Res.string.sessions_config_edit_yaml), stringResource(Res.string.sessions_config_yaml_row_detail)) { actions.open(ConfigPlace.Yaml) }
+                        NavRow(Lucide.FileCode, stringResource(Res.string.sessions_config_edit_yaml), stringResource(Res.string.sessions_config_yaml_row_detail), tone = dev.hermeskotlin.ui.settings.LunaTone.Amber) { actions.open(ConfigPlace.Yaml) }
                     }
                 }
             }
@@ -456,7 +458,7 @@ private fun TwoPaneConfig(
     }
     val typed = query.text.toString()
     Column(Modifier.fillMaxSize()) {
-        SubpageHeader(title, onBack = onBack, subtitle = note ?: stringResource(Res.string.sessions_config_detail)) {
+        dev.hermeskotlin.ui.admin.LunaHermesBar(title, onBack = onBack, subtitle = note ?: stringResource(Res.string.sessions_config_detail)) {
             IconButton(Lucide.FileCode, contentDescription = stringResource(Res.string.sessions_config_edit_yaml), onClick = { actions.open(ConfigPlace.Yaml) })
         }
         Row(Modifier.weight(1f).fillMaxWidth()) {
@@ -574,62 +576,62 @@ private fun PageList(content: androidx.compose.foundation.lazy.LazyListScope.() 
     val list = rememberLazyListState()
     ScrollbarBox(list, Modifier.fillMaxSize().imePadding(), bottomInset = PageFoot) {
         // 4dp on top leaves room for a focused search field's ring, which the list would clip.
-        LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 4.dp, bottom = PageFoot), content = content)
+        LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = PageFoot), content = content)
     }
 }
 
 @Composable
 private fun Eyebrow(text: String, top: Dp = 2.dp) {
-    Text(
-        text.uppercase(),
-        style = Theme[typography][eyebrow],
-        color = Theme[colors][textTertiary],
-        modifier = Modifier.padding(start = 6.dp, top = top, bottom = 8.dp).semantics {
-            heading()
-            contentDescription = text
-        },
-    )
+    // A section label in sentence case, level with the others on Luna's pages.
+    dev.hermeskotlin.ui.admin.LunaHermesLabel(text, Modifier.padding(top = top))
 }
 
-/** Rows on one ringed surface card, a hairline between each. */
+/** Rows on one glass card, a hairline inset to their words between each. */
 @Composable
 private fun <T> NavCard(rows: List<T>, modifier: Modifier = Modifier, row: @Composable (T) -> Unit) {
-    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
-    Column(modifier.fillMaxWidth().clip(shape).background(Theme[colors][surface]).border(1.dp, Theme[colors][stroke], shape)) {
+    dev.hermeskotlin.ui.admin.LunaHermesCard(modifier) {
         rows.forEachIndexed { i, item ->
-            if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
+            if (i > 0) dev.hermeskotlin.ui.admin.LunaHermesDivider()
             row(item)
         }
     }
 }
 
 @Composable
-private fun NavRow(icon: ImageVector?, title: String, detail: String, onClick: () -> Unit) {
+private fun NavRow(icon: ImageVector?, title: String, detail: String, tone: dev.hermeskotlin.ui.settings.LunaTone = dev.hermeskotlin.ui.settings.LunaTone.Accent, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().heightIn(min = PageRowHeight).handCursor().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().heightIn(min = 60.dp).handCursor().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (icon != null) {
-            Box(Modifier.size(32.dp).background(Theme[colors][surface2], RoundedCornerShape(Theme[radii][radiusSmall])), contentAlignment = Alignment.Center) {
-                UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(16.dp))
-            }
-        }
+        // A round icon in the section's tint, as Settings' categories have it.
+        if (icon != null) dev.hermeskotlin.designsystem.components.TintedIcon(icon, dev.hermeskotlin.ui.admin.lunaHermesTint(tone))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(title, style = Theme[typography][body], color = Theme[colors][text])
             Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
+        UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(18.dp))
     }
+}
+
+/** Each section's tint, so the list reads at a glance. */
+private fun sectionTone(id: String): dev.hermeskotlin.ui.settings.LunaTone = when (id) {
+    "model" -> dev.hermeskotlin.ui.settings.LunaTone.Periwinkle
+    "chat" -> dev.hermeskotlin.ui.settings.LunaTone.Sky
+    "workspace" -> dev.hermeskotlin.ui.settings.LunaTone.Amber
+    "safety" -> dev.hermeskotlin.ui.settings.LunaTone.Mint
+    "browser" -> dev.hermeskotlin.ui.settings.LunaTone.Rose
+    "memory" -> dev.hermeskotlin.ui.settings.LunaTone.Lilac
+    "voice" -> dev.hermeskotlin.ui.settings.LunaTone.Rose
+    else -> dev.hermeskotlin.ui.settings.LunaTone.Silver
 }
 
 @Composable
 private fun EntryCard(entries: List<ConfigEntry>, saving: Set<String>, showKeys: Boolean, onEntry: (ConfigEntry) -> Unit) {
-    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
-    Column(Modifier.fillMaxWidth().clip(shape).background(Theme[colors][surface]).border(1.dp, Theme[colors][stroke], shape)) {
+    dev.hermeskotlin.ui.admin.LunaHermesCard {
         entries.forEachIndexed { i, entry ->
             key(entry.key) {
-                if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
+                if (i > 0) dev.hermeskotlin.ui.admin.LunaHermesDivider()
                 EntryRow(entry, saving = entry.key in saving, showKey = showKeys, onClick = { onEntry(entry) })
             }
         }
@@ -692,10 +694,10 @@ private fun EntryRow(entry: ConfigEntry, saving: Boolean, showKey: Boolean, onCl
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(entryLabel(entry), style = Theme[typography][body], color = Theme[colors][text])
             if (showKey) {
-                Text(entry.key, style = Theme[typography][code].copy(fontSize = 11.5.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(entry.key, style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             entry.description?.let {
-                Text(it, style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp, lineHeight = 17.5.sp), color = Theme[colors][textTertiary], maxLines = 4, overflow = TextOverflow.Ellipsis)
+                Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 4, overflow = TextOverflow.Ellipsis)
             }
             if (!toggle) {
                 val summary = entry.summary()
@@ -852,7 +854,7 @@ private fun ColumnScope.YamlEditor(state: YamlState?, file: TextFieldState, onBa
     val changed = state?.loaded != null && file.text.toString() != state.loaded
     // Ctrl+S asks as the Save button does: the whole file is replaced.
     ShortcutHandler(enabled = changed && state?.saving != true && !confirming) { (it == Shortcut.Save).also { save -> if (save) confirming = true } }
-    SubpageHeader("config.yaml", onBack = onBack, subtitle = state?.path?.ifEmpty { null } ?: stringResource(Res.string.sessions_config_yaml_detail)) {
+    dev.hermeskotlin.ui.admin.LunaHermesBar("config.yaml", onBack = onBack, subtitle = state?.path?.ifEmpty { null } ?: stringResource(Res.string.sessions_config_yaml_detail)) {
         Button(
             stringResource(Res.string.sessions_save),
             onClick = { confirming = true },
@@ -868,7 +870,7 @@ private fun ColumnScope.YamlEditor(state: YamlState?, file: TextFieldState, onBa
             else -> {
                 val scroll = rememberScrollState()
                 ScrollbarBox(scroll, Modifier.fillMaxSize().imePadding(), bottomInset = PageFoot) {
-                    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 14.dp, end = 14.dp, bottom = PageFoot)) {
+                    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, bottom = PageFoot)) {
                         state.error?.let { CopyableOnDesktop { Text(it, style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)) } }
                         YamlField(file)
                     }
@@ -890,7 +892,8 @@ private fun ColumnScope.YamlEditor(state: YamlState?, file: TextFieldState, onBa
 
 @Composable
 private fun YamlField(file: TextFieldState) {
-    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+    // The file as code: in the well, as code blocks are.
+    val shape = RoundedCornerShape(Theme[radii][dev.hermeskotlin.designsystem.radiusMedium])
     androidx.compose.foundation.text.BasicTextField(
         state = file,
         textStyle = Theme[typography][code].copy(fontSize = 12.5.sp, lineHeight = 18.sp, color = Theme[colors][text]),
@@ -900,7 +903,7 @@ private fun YamlField(file: TextFieldState) {
             .fillMaxWidth()
             .heightIn(min = 240.dp)
             .clip(shape)
-            .background(Theme[colors][surface])
+            .background(Theme[colors][dev.hermeskotlin.designsystem.well])
             .border(1.dp, Theme[colors][stroke], shape)
             .padding(12.dp)
             // YAML takes no tabs: on a desktop Tab indents by two spaces and Shift+Tab takes two off the lines, as
