@@ -24,6 +24,14 @@ class MagpieOverviewSnapshotTest {
     private val key = MagpieApi.parseReply(keySample()).decodeMagpie<OverviewKeyReply>().key
 
     @Test
+    fun phoneViewport() {
+        val longLabels = live.copy(hermes = live.hermes.copy(inflight = live.hermes.inflight.map {
+            it.copy(model = "Aurora Multilingual Reasoning Preview 2026-12")
+        }))
+        magpieLunaPhoneSnapshots(MagpieTab.Overview) { MagpieOverviewView(reply, health, longLabels, key, nowMs = now) }
+    }
+
+    @Test
     fun phoneLight() {
         val file = magpieLunaSnapshot("overview-phone-light", heightDp = 3900, page = MagpieTab.Overview) { MagpieOverviewView(reply, health, live, key, nowMs = now) }
         assertTrue(file.length() > 1000)

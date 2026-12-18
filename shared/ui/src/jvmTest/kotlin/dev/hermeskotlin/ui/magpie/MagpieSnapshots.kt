@@ -67,6 +67,7 @@ internal fun magpieLunaSnapshot(
     heightDp: Int = 1600,
     dark: Boolean = false,
     page: MagpieTab? = null,
+    place: String = "Home gateway",
     content: @Composable () -> Unit,
 ): File {
     val scale = 2f
@@ -79,7 +80,7 @@ internal fun magpieLunaSnapshot(
                     if (page == null) {
                         content()
                     } else {
-                        MagpieView(MagpieUiState(tab = page), onBack = {}, onSelect = {}, onSelectGroup = {}, onRefresh = {}, place = "Home gateway") { content() }
+                        MagpieView(MagpieUiState(tab = page), onBack = {}, onSelect = {}, onSelectGroup = {}, onRefresh = {}, place = place) { content() }
                     }
                 }
             }
@@ -93,6 +94,25 @@ internal fun magpieLunaSnapshot(
         out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
     }
     return out
+}
+
+/** A phone's visible area with long synthetic labels, using the same content in both themes. */
+internal fun magpieLunaPhoneSnapshots(
+    page: MagpieTab,
+    name: String = page.name.lowercase(),
+    content: @Composable () -> Unit,
+) {
+    for ((mode, dark) in listOf("night" to true, "dawn" to false)) {
+        val file = magpieLunaSnapshot(
+            "$name-viewport-$mode",
+            heightDp = 800,
+            dark = dark,
+            page = page,
+            place = "Northern Research and Development Gateway",
+            content = content,
+        )
+        assertTrue(file.length() > 1000, "nothing drawn to $file")
+    }
 }
 
 class MagpieSnapshotsTest {

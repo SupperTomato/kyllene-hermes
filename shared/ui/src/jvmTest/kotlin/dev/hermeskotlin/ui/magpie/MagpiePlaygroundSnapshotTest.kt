@@ -5,6 +5,7 @@ import dev.hermeskotlin.core.magpie.PlaygroundReply
 import dev.hermeskotlin.core.magpie.PlaygroundResult
 import dev.hermeskotlin.core.magpie.decodeMagpie
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.runtime.remember
 import dev.hermeskotlin.core.network.ApiResult
 import kotlinx.serialization.json.JsonObject
 import kotlin.test.Test
@@ -56,6 +57,15 @@ class MagpiePlaygroundSnapshotTest {
         override suspend fun speech(body: JsonObject): ApiResult<JsonObject> = ApiResult.Unavailable("test")
         override suspend fun play(clip: MagpiePlaygroundClip) = Unit
         override fun copy(value: String) = Unit
+    }
+
+    @Test
+    fun phoneViewport() {
+        val longLabels = reply.copy(chat = reply.chat.map { it.copy(name = "Aurora ${it.id.substringAfter('/')} Multilingual Reasoning Preview 2026-12") })
+        magpieLunaPhoneSnapshots(MagpieTab.Playground) {
+            val composer = remember { state().apply { models = listOf("acme/model-b", "gamma/model-d") } }
+            MagpiePlaygroundView(longLabels, composer, inert)
+        }
     }
 
     @Test
