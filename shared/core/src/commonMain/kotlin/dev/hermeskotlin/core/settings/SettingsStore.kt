@@ -738,6 +738,14 @@ data class AppSettings(
     /** A bot's screen (core/botscreen): Copy and Paste with it while in control, off. This device's only. */
     @DeviceLocal
     val botScreen: dev.hermeskotlin.core.botscreen.BotScreenSettings = dev.hermeskotlin.core.botscreen.BotScreenSettings(),
+    /** The chat list and bots across signed-in gateways (chatlist4, ChatList4Settings.kt). */
+    val chatList4: ChatList4Settings = ChatList4Settings(),
+    /**
+     * The app relays messages between bots on different signed-in gateways while it is open (chatlist4, BotRelay.kt).
+     * Off until turned on; this device's only, so two devices never relay the same gateways at once.
+     */
+    @DeviceLocal
+    val chatList4Relay: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

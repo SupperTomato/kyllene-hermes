@@ -722,6 +722,39 @@ class AppViewModel(
         _route.value = Route.Chat(ChatTarget(gateway, sessionId, title, profile = currentProfile(), readUpTo = readUpTo, draft = draft))
     }
 
+    /**
+     * Opens something on [away]'s gateway, another signed-in gateway than the one in use (upstream #742): the app
+     * switches to it and opens the chat there in its picked profile, as if picked from that gateway's own list.
+     */
+    fun openAway(away: dev.hermeskotlin.ui.sessions.ChatAway) {
+        cancelPendingCall()
+        val here = away.gateway.url == signedInGateway()?.url
+        when (away) {
+            is dev.hermeskotlin.ui.sessions.ChatAway.Chat -> {
+                if (here) return openSession(away.session.id, away.session.displayTitle)
+                userMoved()
+                failover.reset()
+                switching = viewModelScope.launch {
+                    val saved = gateways.all().find(away.gateway.url) ?: away.gateway
+                    val profile = profiles.get(saved.gatewayUrl)
+                    // The list and the next new chat show this profile: it is the one the chat runs in.
+                    _chatsProfile.value = profile
+                    open(saved, target = ChatTarget(saved, away.session.id, away.session.displayTitle, profile = profile))
+                }
+            }
+            is dev.hermeskotlin.ui.sessions.ChatAway.Bot -> {
+                // The bot's chat is looked up once the gateway's socket is up, as a shortcut to a bot is.
+                if (here) return openBotLink(away.profile, away.label, storedSessionId = null)
+                userMoved()
+                failover.reset()
+                switching = viewModelScope.launch {
+                    val saved = gateways.all().find(away.gateway.url) ?: away.gateway
+                    if (open(saved)) openBotLink(away.profile, away.label, storedSessionId = null)
+                }
+            }
+        }
+    }
+
     /** Back to the chat a dictation is going on for (the dictation pill), when it's on the gateway signed in. */
     fun dictation3Return(target: ChatTarget) {
         if (target.gateway.url != signedInGateway()?.url) return
