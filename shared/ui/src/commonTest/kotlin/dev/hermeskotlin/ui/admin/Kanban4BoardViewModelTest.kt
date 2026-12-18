@@ -16,6 +16,7 @@ import io.ktor.http.headersOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
@@ -54,9 +55,9 @@ class Kanban4BoardViewModelTest {
         when (req.url.encodedPath.substringAfter("/api/plugins/kanban/")) {
             "boards" -> respond("""{"boards":[{"slug":"default","name":"Default","is_current":true,"total":1}],"current":"default"}""", HttpStatusCode.OK, json)
             "board" -> {
-                g.boardReads.value++
+                val read = ++g.boardReads.value
                 respond(
-                    """{"columns":[{"name":"${g.status}","tasks":[{"id":"t_1","title":"Plan","status":"${g.status}"}]}],"assignees":["alpha"],"latest_event_id":5,"now":100}""",
+                    """{"columns":[{"name":"${g.status}","tasks":[{"id":"t_1","title":"Plan","status":"${g.status}"}]}],"assignees":["alpha"],"latest_event_id":$read,"now":100}""",
                     HttpStatusCode.OK, json,
                 )
             }
@@ -89,8 +90,9 @@ class Kanban4BoardViewModelTest {
         // Before the gateway answers, the card is already in Ready.
         assertEquals("ready", model.state.value.view!!.task("t_1")!!.status)
         g.hold!!.complete(Unit)
-        g.boardReads.first { it >= 2 }
-        model.state.first { it.view?.task("t_1")?.status == "ready" }
+        // The read after the change has landed: nothing is left running when the test ends.
+        model.state.first { (it.view?.latestEventId ?: 0) >= 2 }
+        assertEquals("ready", model.state.value.view!!.task("t_1")!!.status)
         assertEquals(1, g.patches.size)
         assertTrue("ready" in g.patches.single())
     }
@@ -118,6 +120,8 @@ class Kanban4BoardViewModelTest {
         model.assign("t_1", "alpha")
         assertEquals("alpha", model.state.value.view!!.task("t_1")!!.assignee)
         g.hold!!.complete(Unit)
+        // Wait for the read after the change, so no work outlives the test (it would reach Dispatchers.Main after resetMain).
+        model.state.first { (it.view?.latestEventId ?: 0) >= 2 }
     }
 
     @Test
@@ -126,16 +130,19 @@ class Kanban4BoardViewModelTest {
         val sinces = mutableListOf<Long?>()
         val events = Kanban4Events { _, _, _, since ->
             sinces += since
-            flow { emit(Kanban4EventBatch(listOf(Kanban4Event(id = 6, taskId = "t_1", kind = "moved")), cursor = 6)) }
+            // One batch, then the socket stays open until the page closes (no reconnect loop in the test).
+            flow {
+                emit(Kanban4EventBatch(listOf(Kanban4Event(id = 6, taskId = "t_1", kind = "moved")), cursor = 6))
+                awaitCancellation()
+            }
         }
         val model = Kanban4BoardViewModel(api(g), events, null)
         model.bind(gw, null)
         model.state.first { it.view != null }
-        val reads = g.boardReads.value
         val job = launch { model.follow() }
-        // An event read the board again, from the cursor the board gave.
-        g.boardReads.first { it > reads }
-        assertEquals(5L, sinces.first())
+        // An event read the board again (its answer landed), from the cursor the board gave.
+        model.state.first { (it.view?.latestEventId ?: 0) >= 2 }
+        assertEquals(1L, sinces.first())
         job.cancel()
     }
 }
