@@ -101,6 +101,15 @@ android {
         }
     }
 
+    // A bot's screen's viewer page (vendor/bot-screen-viewer): the WebView loads it from file:///android_asset/, a page
+    // without a web origin, the only kind the gateway lets open a display stream. Its licences travel beside it.
+    sourceSets {
+        getByName("main") {
+            assets.srcDir(rootProject.file("vendor/bot-screen-viewer/dist"))
+        }
+    }
+    tasks.named("preBuild") { dependsOn(":shared:ui:verifyBotScreenViewerNotices") }
+
     // WebRTC's native library is 7–16 MB per ABI; compressed in the APK it is about a third of that.
     packaging {
         jniLibs.useLegacyPackaging = true

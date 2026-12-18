@@ -79,6 +79,8 @@ kotlin {
             }
             implementation(libs.pdfbox)
         }
+        // A bot's screen's viewer page (vendor/bot-screen-viewer): served from a file:, so it travels in the resources.
+        jvmMain.get().resources.srcDir(rootProject.file("vendor/bot-screen-viewer/dist"))
         jvmTest.dependencies {
             implementation(compose.desktop.uiTestJUnit4)
             implementation(compose.desktop.currentOs)
@@ -104,6 +106,22 @@ tasks.matching { it.name == "lintAnalyzeAndroidHostTest" }.configureEach { enabl
 compose.resources {
     packageOfResClass = "dev.hermeskotlin.ui.resources"
 }
+
+// The bot's screen's viewer page carries noVNC and pako: their notices travel with it in dist/, which the apps package.
+// A build that would package the page without them stops here.
+val verifyBotScreenViewerNotices = tasks.register("verifyBotScreenViewerNotices") {
+    val dist = rootProject.file("vendor/bot-screen-viewer/dist")
+    val notices = listOf("bot-screen-viewer.html", "LICENSE.noVNC.txt", "AUTHORS.noVNC.txt", "LICENSE.pako.txt")
+    inputs.dir(dist).withPropertyName("viewer")
+    outputs.upToDateWhen { false }
+    doLast {
+        val missing = notices.filter { !File(dist, it).isFile }
+        if (missing.isNotEmpty()) {
+            throw GradleException("The bot's screen viewer would ship without ${missing.joinToString()}: run vendor/bot-screen-viewer/build.sh.")
+        }
+    }
+}
+tasks.matching { it.name == "jvmJar" }.configureEach { dependsOn(verifyBotScreenViewerNotices) }
 
 // `-Drtl.geometry=<dir>` asks the RTL layout tests to write their geometry and pixels there.
 providers.systemProperty("rtl.geometry").orNull?.let { dir ->
