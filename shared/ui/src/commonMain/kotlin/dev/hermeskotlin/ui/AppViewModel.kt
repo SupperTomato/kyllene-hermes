@@ -713,6 +713,7 @@ class AppViewModel(
     /** An Access token belongs to a host: it stays while a saved gateway uses that host, and goes with the last one. */
     private suspend fun forgetUnusedAccessTokens() {
         access.retainOnly(gateways.all().gateways.map { it.gatewayUrl.host })
+        dev.hermeskotlin.ui.signin4.signin4ForgetUnusedLogins(gateways.all().gateways)
     }
 
     /** Opens a stored chat; [readUpTo] is how far it had been read, when it has new messages since. */

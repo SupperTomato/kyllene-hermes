@@ -38,6 +38,8 @@ fun createHttpClient(
     sessionTokens: SessionTokens? = null,
     /** Each gateway's own extra headers for its reverse proxy (reach/ExtraHeaders.kt); the gateway client's only. */
     gatewayHeaders: Boolean = false,
+    /** Reverse proxies' basic-auth logins, each sent to its own gateway (signin4/ProxyBasicAuth.kt). */
+    proxyLogins: dev.hermeskotlin.core.signin4.ProxyBasicLogins? = null,
 ): HttpClient {
     val config: HttpClientConfig<*>.() -> Unit = {
         expectSuccess = false
@@ -54,6 +56,7 @@ fun createHttpClient(
         if (bearer != null) install(nativeBearer(bearer))
         if (sessionTokens != null) install(hermesSessionToken(sessionTokens))
         if (gatewayHeaders) install(dev.hermeskotlin.core.reach.reachExtraHeaders())
+        if (proxyLogins != null) install(dev.hermeskotlin.core.signin4.proxyBasicAuth(proxyLogins))
     }
     return if (engine != null) HttpClient(engine, config) else HttpClient(config)
 }

@@ -44,6 +44,9 @@ internal suspend fun apiCall(isLogin: Boolean = false, block: suspend () -> Http
         val status = response.status
         when {
             status.isSuccess() -> ApiResult.Success(response)
+            // The reverse proxy's own basic auth, not the gateway's sign-in: never a sign-out (signin4/ProxyBasicAuth.kt).
+            dev.hermeskotlin.core.signin4.signin4ProxyLoginFailure(response) != null ->
+                ApiResult.Failed(status.value, dev.hermeskotlin.core.signin4.PROXY_LOGIN_NEEDED, dev.hermeskotlin.core.signin4.signin4ProxyLoginFailure(response))
             status == HttpStatusCode.Unauthorized ->
                 if (isLogin) ApiResult.InvalidCredentials else ApiResult.SessionExpired
             status == HttpStatusCode.TooManyRequests -> ApiResult.RateLimited
