@@ -42,4 +42,14 @@
     <string name="p6_look_role_text">文字</string>
     <string name="p6_look_role_accent">强调色</string>
     <string name="p6_look_role_bubble">你的气泡</string>
+    <string name="p6_at_armed">已启用</string>
+    <string name="p6_at_not_armed">未启用</string>
+    <string name="p6_at_tools_on">已开启 %1$d / %2$d 个工具</string>
+    <string name="p6_at_disarm">要解除，关闭此开关：在你重新启用前，任何工具都不会动作。防盗码保持不变。</string>
+    <string name="p6_at_risk_audio">会录音</string>
+    <string name="p6_at_risk_trail">持续追踪</string>
+    <string name="p6_at_risk_response">一次多项</string>
+    <string name="p6_at_ask_title">“先询问”可能会挡住它</string>
+    <string name="p6_at_ask_open">打开“手机工具”</string>
+    <string name="p6_at_trail_always">需要始终允许定位</string>
 </resources>

@@ -42,4 +42,14 @@
     <string name="p6_look_role_text">Text</string>
     <string name="p6_look_role_accent">Accent</string>
     <string name="p6_look_role_bubble">Your bubble</string>
+    <string name="p6_at_armed">Armed</string>
+    <string name="p6_at_not_armed">Not armed</string>
+    <string name="p6_at_tools_on">%1$d of %2$d tools on</string>
+    <string name="p6_at_disarm">To disarm, switch this off: no tool acts until you arm it again. The theft code stays set.</string>
+    <string name="p6_at_risk_audio">Records sound</string>
+    <string name="p6_at_risk_trail">Tracks over time</string>
+    <string name="p6_at_risk_response">Several at once</string>
+    <string name="p6_at_ask_title">Ask first can block it</string>
+    <string name="p6_at_ask_open">Open Phone tools</string>
+    <string name="p6_at_trail_always">Needs location all the time</string>
 </resources>

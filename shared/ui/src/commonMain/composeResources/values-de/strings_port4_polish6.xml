@@ -42,4 +42,14 @@
     <string name="p6_look_role_text">Text</string>
     <string name="p6_look_role_accent">Akzent</string>
     <string name="p6_look_role_bubble">Deine Blase</string>
+    <string name="p6_at_armed">Scharf geschaltet</string>
+    <string name="p6_at_not_armed">Nicht scharf geschaltet</string>
+    <string name="p6_at_tools_on">%1$d von %2$d Werkzeugen an</string>
+    <string name="p6_at_disarm">Zum Entschärfen hier ausschalten: Kein Werkzeug handelt, bis du wieder scharf schaltest. Der Diebstahlcode bleibt gesetzt.</string>
+    <string name="p6_at_risk_audio">Nimmt Ton auf</string>
+    <string name="p6_at_risk_trail">Verfolgt über Zeit</string>
+    <string name="p6_at_risk_response">Mehreres auf einmal</string>
+    <string name="p6_at_ask_title">„Zuerst fragen“ kann es blockieren</string>
+    <string name="p6_at_ask_open">Telefon-Tools öffnen</string>
+    <string name="p6_at_trail_always">Braucht Standort immer</string>
 </resources>

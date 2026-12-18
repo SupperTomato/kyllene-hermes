@@ -42,4 +42,14 @@
     <string name="p6_look_role_text">Texto</string>
     <string name="p6_look_role_accent">Acento</string>
     <string name="p6_look_role_bubble">Tu burbuja</string>
+    <string name="p6_at_armed">Activado</string>
+    <string name="p6_at_not_armed">No activado</string>
+    <string name="p6_at_tools_on">%1$d de %2$d herramientas activas</string>
+    <string name="p6_at_disarm">Para desactivarlo, apaga esto: ninguna herramienta actúa hasta que lo vuelvas a activar. El código antirrobo se mantiene.</string>
+    <string name="p6_at_risk_audio">Graba sonido</string>
+    <string name="p6_at_risk_trail">Sigue en el tiempo</string>
+    <string name="p6_at_risk_response">Varias a la vez</string>
+    <string name="p6_at_ask_title">«Preguntar antes» puede bloquearlo</string>
+    <string name="p6_at_ask_open">Abrir Herramientas del teléfono</string>
+    <string name="p6_at_trail_always">Necesita la ubicación todo el tiempo</string>
 </resources>

@@ -42,4 +42,14 @@
     <string name="p6_look_role_text">Texto</string>
     <string name="p6_look_role_accent">Destaque</string>
     <string name="p6_look_role_bubble">Seu balão</string>
+    <string name="p6_at_armed">Ativado</string>
+    <string name="p6_at_not_armed">Não ativado</string>
+    <string name="p6_at_tools_on">%1$d de %2$d ferramentas ativas</string>
+    <string name="p6_at_disarm">Para desativar, desligue isto: nenhuma ferramenta age até você ativar de novo. O código antirroubo continua definido.</string>
+    <string name="p6_at_risk_audio">Grava som</string>
+    <string name="p6_at_risk_trail">Rastreia ao longo do tempo</string>
+    <string name="p6_at_risk_response">Várias de uma vez</string>
+    <string name="p6_at_ask_title">“Perguntar antes” pode bloquear</string>
+    <string name="p6_at_ask_open">Abrir Ferramentas do telefone</string>
+    <string name="p6_at_trail_always">Precisa da localização o tempo todo</string>
 </resources>

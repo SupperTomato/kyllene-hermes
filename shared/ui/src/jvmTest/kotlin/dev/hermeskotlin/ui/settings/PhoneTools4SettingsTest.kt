@@ -118,7 +118,7 @@ class PhoneTools4SettingsTest {
                 AntiTheftSettingsView(AppSettings(), {}, AntiTheftState(), phone = null, files = emptyList(), onSetCode = { true }, onClearKept = {}, onBack = {})
             }
             magpieSnapshot("phonetools4-antitheft-armed-$mode", heightDp = 3000, dark = dark) {
-                AntiTheftSettingsView(ARMED, {}, KEPT, phone = null, files = FILES, onSetCode = { true }, onClearKept = {}, onBack = {})
+                AntiTheftSettingsView(ARMED, {}, KEPT, phone = null, files = FILES, onSetCode = { true }, onClearKept = {}, onBack = {}, onOpenPhoneTools = {})
             }
             magpieSnapshot("phonetools4-antitheft-cover-$mode", widthDp = 340, heightDp = 350, dark = dark) {
                 AntiTheftSettingsView(ARMED, {}, KEPT, phone = null, files = FILES, onSetCode = { true }, onClearKept = {}, onBack = {})

@@ -42,4 +42,14 @@
     <string name="p6_look_role_text">Szöveg</string>
     <string name="p6_look_role_accent">Kiemelés</string>
     <string name="p6_look_role_bubble">A te buborékod</string>
+    <string name="p6_at_armed">Élesítve</string>
+    <string name="p6_at_not_armed">Nincs élesítve</string>
+    <string name="p6_at_tools_on">%2$d eszközből %1$d bekapcsolva</string>
+    <string name="p6_at_disarm">A hatástalanításhoz kapcsold ki: egyik eszköz sem cselekszik, amíg újra nem élesíted. A lopásgátló kód megmarad.</string>
+    <string name="p6_at_risk_audio">Hangot rögzít</string>
+    <string name="p6_at_risk_trail">Időben követ</string>
+    <string name="p6_at_risk_response">Egyszerre több</string>
+    <string name="p6_at_ask_title">Az „Előbb kérdezzen” megakaszthatja</string>
+    <string name="p6_at_ask_open">Telefoneszközök megnyitása</string>
+    <string name="p6_at_trail_always">Mindig szükséges a helymeghatározás</string>
 </resources>

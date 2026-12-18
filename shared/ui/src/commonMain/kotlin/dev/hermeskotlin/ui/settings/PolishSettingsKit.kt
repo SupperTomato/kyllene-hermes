@@ -2,6 +2,10 @@ package dev.hermeskotlin.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.Role
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -69,5 +73,35 @@ internal fun PolishLine(icon: ImageVector, said: String, color: Color) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
         UnstyledIcon(icon, contentDescription = null, tint = color, modifier = Modifier.padding(top = 2.dp).size(14.dp))
         Text(said, style = Theme[typography][bodySmall], color = color, modifier = Modifier.weight(1f))
+    }
+}
+
+/**
+ * A switch with its title, a [risk] mark under it when it reaches further, and what it does in full (never folded
+ * away: these words are the safeguards). The switch sits level with the title; the whole row toggles it.
+ */
+@Composable
+internal fun PolishSwitch(title: String, detail: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, risk: String? = null, enabled: Boolean = true) {
+    if (!settingRowShown(title, detail)) return
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .lunaSettingTarget(title)
+            .handCursor(enabled)
+            .alpha(if (enabled) 1f else 0.5f)
+            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
+            .padding(horizontal = PolishEdge, vertical = 13.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(title, style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text], modifier = Modifier.weight(1f))
+            Switch(checked)
+        }
+        if (risk != null) PolishRiskMark(risk)
+        Text(detail, style = Theme[typography][bodySmall].copy(fontSize = 13.5.sp), color = Theme[colors][text])
     }
 }
