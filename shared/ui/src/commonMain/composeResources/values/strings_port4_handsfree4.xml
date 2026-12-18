@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_handsfree4_group">Hands-free calls</string>
+    <string name="port4_handsfree4_own_voice">Only my voice is sent</string>
+    <string name="port4_handsfree4_own_voice_detail">In a hands-free voice chat, each line is checked on this phone against your Voice Match voice print before it’s written down. Another voice (a TV, a passenger) stays on the phone and starts nothing. Lines are then recorded whole, so the words show once you stop.</string>
+    <string name="port4_handsfree4_own_voice_needs_print">Set up Voice Match first: Settings › Voice › Wake phrase › Hands-free. Until then every voice is let through.</string>
+    <string name="port4_handsfree4_asides">Hold back room asides</string>
+    <string name="port4_handsfree4_asides_detail">After a quiet spell in a hands-free voice chat, a line goes to Hermes only when it calls it by name (“Hermes, …”). One held back is sent if you say “Hermes” within 10 seconds. Held lines start no turn and stay out of the chat. Decided on the phone.</string>
+    <string name="port4_handsfree4_aside_quiet">Quiet before the name is needed</string>
+    <string name="port4_handsfree4_aside_quiet_detail">How long the call may go with nothing said to Hermes and no reply before a line needs its name.</string>
+    <string name="port4_handsfree4_seconds">%1$d s</string>
+    <string name="port4_handsfree4_minutes">%1$d min</string>
+    <string name="port4_handsfree4_aside_judge">Quick check for asides</string>
+    <string name="port4_handsfree4_aside_judge_detail">Each line without the name is sent to your gateway’s small task model, with the end of the last reply, to ask whether it was for Hermes or for someone in the room. One short model call per line (a few hundred tokens); if it’s slow or fails, the phone’s rules decide.</string>
+    <string name="port4_handsfree4_quiet">Quiet notifications during calls</string>
+    <string name="port4_handsfree4_quiet_detail">While a voice chat or call with Hermes is on, Do Not Disturb (priority only) holds other notifications’ sounds, so a chime doesn’t cut into the voice or the microphone. Your own exceptions still come through. Your setting comes back when the call ends or this is turned off, and Luna doesn’t touch Do Not Disturb you turned on yourself.</string>
+    <string name="port4_handsfree4_quiet_needs_access">Luna needs Do Not Disturb access for this. Allow it in the screen that opens, then come back.</string>
+    <string name="port4_handsfree4_quiet_allow">Allow access</string>
+    <string name="port4_handsfree4_mmhm">“Mm-hm” while I talk</string>
+    <string name="port4_handsfree4_mmhm_detail">When you talk for a while in a hands-free voice chat, a soft hummed “mm-hm” now and then, in a short pause, so you know it’s still listening. The hum is made by Luna, no words and no voice engine. The microphone can hear it; Luna takes it out of what’s written down.</string>
+    <string name="port4_handsfree4_review">Memory review after a call</string>
+    <string name="port4_handsfree4_review_detail">When a voice chat or live call ends, what was said in it (both sides, Hermes’s lines cut short) is sent to Hermes as one hidden turn on the call’s profile, which may only save what’s worth remembering with its memory tool. It costs one extra agent turn per call, and stops if it tries any other tool.</string>
+    <string name="port4_handsfree4_held_room">That sounded meant for someone else, so it wasn’t sent. Say “Hermes” within 10 seconds to send it.</string>
+    <string name="port4_handsfree4_held_quiet">After a quiet spell, start with “Hermes”. Say “Hermes” within 10 seconds to send that.</string>
+    <string name="port4_handsfree4_other_voice">That didn’t sound like your voice, so it stayed on the phone.</string>
+</resources>

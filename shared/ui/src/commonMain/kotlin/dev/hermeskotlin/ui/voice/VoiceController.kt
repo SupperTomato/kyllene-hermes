@@ -236,6 +236,8 @@ class VoiceController(
     private var talkRoute: Pair<() -> Unit, () -> Unit>? = null
     /** Round 4's speech extras, each behind its own switch in Settings › Voice (Voice4Voice.kt). */
     private val voice4 = Voice4Hooks(player, deviceLock)
+    /** Round 4's hands-free call extras, each behind its own switch in Settings › Voice (Handsfree4Voice.kt). */
+    private val handsfree4 = Handsfree4Hooks(player)
     /** What each spoken line does on its way out: levelled, kept for Repeat, measured for the agent (VoiceOutputLine). */
     private val output = VoiceOutputLine(
         prefs = { listening.prefs },
@@ -565,6 +567,8 @@ class VoiceController(
         chained = running
         // Not a live call after all: it's this chat, and Mute is offered from here.
         _chat.update { if (it.phase == VoicePhase.Connecting) it.copy(phase = VoicePhase.Listening) else it }
+        // The own-voice gate, room asides and the memory review count this chat from here (handsfree4).
+        handsfree4.chatStarted(this, _chat, session, profile, options)
         var failures = 0
         var cutIn: String? = null
         try {
@@ -601,6 +605,7 @@ class VoiceController(
             }
         } finally {
             tone.cancel()
+            handsfree4.chatEnded(appScope, options)
             // A line it ended in the middle of is offered on the next call in this conversation.
             output.chatEnded(session.state.value.storedSessionId)
             bargeIn = null
@@ -724,6 +729,7 @@ class VoiceController(
             // Its length, cost and why it ended for the panel; its span and (when kept) its words for the chat.
             val summary = conversation.summary()
             keepLiveCall(appScope, session, summary, callStartedAt, conversation.spoken(), extras.calls3)
+            handsfree4.liveCallEnded(appScope, profile, conversation.spoken(), options)
             // A session billed on Nous credits ends with the call.
             releaseLiveSession(audio, appScope, gateway, profile, conversation.answer)
             // A chat started again on this screen meanwhile has its own call and panel; this one leaves them be.
@@ -1066,7 +1072,7 @@ class VoiceController(
                     if (control == VoiceControlPhrase.CancelTask && session.state.value.running) appScope.launch { session.interrupt() }
                     return Turn.Done
                 }
-            }
+            }.let { said -> handsfree4.admit(said, options, _chat.value.pressToTalk, ::showHandsfree4Note) ?: return Turn.Quiet }
         }
         // "Set a timer for 5 minutes": done on the phone at once and said, with no turn through Hermes.
         instantCommandReply(transcript)?.let { said ->
@@ -1461,16 +1467,17 @@ class VoiceController(
     private suspend fun listenOnce(gateway: GatewayUrl, profile: String?, activity: VoiceActivity, held: Boolean = false): Heard? = coroutineScope {
         val prefs = listening.prefs
         // Push to talk and Talk ([held]) record until Send: not with the phone's recognizer, which ends on a pause.
-        if (!held) chatRecognizerFor(prefs)?.let { device ->
+        if (!held && !handsfree4.checksLine(options, held)) chatRecognizerFor(prefs)?.let { device ->
             // Null for Mute; or, where no recognizer could start, the recording takes this listen and the rest.
             return@coroutineScope hearOnDevice(device, prefs) ?: if (chatRecognizerFailed) listenOnce(gateway, profile, activity) else null
         }
-        val transcriptions = listening.transcriptions?.takeIf { prefs.listenLiveWords }
+        val transcriptions = listening.transcriptions?.takeIf { prefs.listenLiveWords && !handsfree4.checksLine(options, held) }
         val endpoint = if (transcriptions != null && prefs.listenSmartPause && !held) TurnEndpoint() else null
         val heard = HeardAudio(LIVE_PRE_ROLL_BYTES)
         var live: Deferred<String?>? = null
         val open = OpenFlag()
         val noiseMark = voice4.noiseMark(audio)
+        val mmHm = handsfree4.mmHm(this, options, activity, held)
         val recording = try {
             unlessMuted({ null }) {
                 if (_chat.value.pressToTalk != held) return@unlessMuted null
@@ -1480,6 +1487,7 @@ class VoiceController(
                         if (held && talkGate.takeSend()) recorder.finish()
                         _chat.update { it.copy(level = level) }
                         voice4.observeLevel(options, level, speech = _chat.value.hearing, appSound = playing.value)
+                        mmHm?.level(level)
                     },
                     onSpeech = {
                         _chat.update { it.copy(hearing = true) }
@@ -1490,6 +1498,7 @@ class VoiceController(
                                     transcriptions, gateway, profile, LiveTranscriptPurpose.Conversation, heard,
                                     onPartial = { words ->
                                         endpoint?.heard(words)
+                                        mmHm?.words(words)
                                         _chat.update {
                                             if (it.phase == VoicePhase.Listening || it.phase == VoicePhase.Transcribing) it.copy(caption = words, captionIsVoice = false) else it
                                         }
@@ -1525,6 +1534,8 @@ class VoiceController(
             live?.cancel()
             return@coroutineScope Heard.Silence
         }
+        // The own-voice gate (handsfree4): a line in another voice is dropped here, before it's written down.
+        if (!handsfree4.ownVoice(options, recording, held, ::showHandsfree4Note)) return@coroutineScope Heard.Silence
         _chat.update { it.copy(phase = VoicePhase.Transcribing, level = 0f, hearing = false) }
         // Taken: alongside the transcription, which needn't wait for it. The listen over the reply does (listenOver).
         if (options.cues) gotIt = launch { playVoiceCue(player, VoiceCue.GotIt) }
@@ -1542,8 +1553,13 @@ class VoiceController(
         // Whisper heard only noise (its phantom was dropped), or the phone's microphone took over: said on screen.
         val note = voice4.heardOnlyNoise(audio, noiseMark, transcript) ?: micNote
         _chat.update { it.copy(voice4Note = note, error = note ?: it.error) }
-        if (transcript.isBlank()) Heard.Silence else Heard.Words(transcript)
+        // The hums the microphone heard back aren't what was said (handsfree4).
+        val said = mmHm?.clean(transcript) ?: transcript
+        if (said.isBlank()) Heard.Silence else Heard.Words(said)
     }
+
+    /** A line held back or dropped by the hands-free gates (handsfree4), said on the voice screen and the chat's banner. */
+    private fun showHandsfree4Note(note: String) = _chat.update { it.copy(voice4Note = note, error = note, level = 0f, hearing = false) }
 
     /**
      * Writes down what [heard] hears while it's said: the words once the listen is over, or null where the gateway

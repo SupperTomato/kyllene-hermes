@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_handsfree4_group">免提通话</string>
+    <string name="port4_handsfree4_own_voice">只发送我的声音</string>
+    <string name="port4_handsfree4_own_voice_detail">在免提语音聊天中，每句话在转写之前都会先在本机与你的 Voice Match 声纹比对。其他人的声音（电视、乘客）只留在手机上，不会触发任何操作。此时整句录音后再转写，所以要等你说完才显示文字。</string>
+    <string name="port4_handsfree4_own_voice_needs_print">请先设置 Voice Match：设置 › 语音 › 唤醒词 › 免提。在此之前任何声音都会放行。</string>
+    <string name="port4_handsfree4_asides">拦下对旁人说的话</string>
+    <string name="port4_handsfree4_asides_detail">免提语音聊天安静一段时间后，只有叫出名字（“Hermes，……”）的话才会发给 Hermes。被拦下的那句话，如果你在 10 秒内说“Hermes”，就会发送。被拦下的话不会开启对话轮次，也不会进入聊天记录。由手机判断。</string>
+    <string name="port4_handsfree4_aside_quiet">多久不说话后需要叫名字</string>
+    <string name="port4_handsfree4_aside_quiet_detail">通话中多久没对 Hermes 说话、也没有回复之后，说话就需要带上它的名字。</string>
+    <string name="port4_handsfree4_seconds">%1$d 秒</string>
+    <string name="port4_handsfree4_minutes">%1$d 分钟</string>
+    <string name="port4_handsfree4_aside_judge">快速判断是否对旁人说话</string>
+    <string name="port4_handsfree4_aside_judge_detail">每句没带名字的话都会连同上一条回复的结尾发给你网关的小任务模型，询问这句话是对 Hermes 说的还是对旁人说的。每句一次简短的模型调用（几百个 token）；若太慢或失败，则由手机上的规则决定。</string>
+    <string name="port4_handsfree4_quiet">通话时静音通知</string>
+    <string name="port4_handsfree4_quiet_detail">与 Hermes 进行语音聊天或通话期间，勿扰模式（仅限优先）会拦下其他通知的提示音，避免提示音打断语音或被麦克风收进去。你自己设的例外仍会响。通话结束或关闭此项后恢复你的设置；你自己开启的勿扰模式，Luna 不会改动。</string>
+    <string name="port4_handsfree4_quiet_needs_access">此功能需要允许 Luna 访问勿扰模式。请在打开的页面中允许，然后返回。</string>
+    <string name="port4_handsfree4_quiet_allow">允许访问</string>
+    <string name="port4_handsfree4_mmhm">我说话时轻声“嗯嗯”</string>
+    <string name="port4_handsfree4_mmhm_detail">在免提语音聊天中你说得比较久时，会在短暂停顿里偶尔轻轻哼一声“嗯嗯”，让你知道它还在听。这个哼声由 Luna 自己生成，不含文字，也不用语音引擎。麦克风可能会听到它，Luna 会把它从转写里去掉。</string>
+    <string name="port4_handsfree4_review">通话后整理记忆</string>
+    <string name="port4_handsfree4_review_detail">语音聊天或实时通话结束时，通话内容（双方的话，Hermes 的话会截短）会作为一个隐藏轮次，在该通话的配置中发给 Hermes，它只能用记忆工具保存值得记住的内容。每次通话多花一次智能体轮次；若它尝试使用其他工具则立即停止。</string>
+    <string name="port4_handsfree4_held_room">这句话听起来是对别人说的，所以没有发送。10 秒内说“Hermes”即可发送。</string>
+    <string name="port4_handsfree4_held_quiet">安静一段时间后，请以“Hermes”开头。10 秒内说“Hermes”即可发送刚才那句。</string>
+    <string name="port4_handsfree4_other_voice">这听起来不是你的声音，所以只留在了手机上。</string>
+</resources>

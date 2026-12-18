@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_handsfree4_group">Freihändige Gespräche</string>
+    <string name="port4_handsfree4_own_voice">Nur meine Stimme wird gesendet</string>
+    <string name="port4_handsfree4_own_voice_detail">In einem freihändigen Sprachchat wird jede Äußerung auf diesem Telefon mit deinem Voice-Match-Stimmabdruck verglichen, bevor sie aufgeschrieben wird. Eine andere Stimme (Fernseher, Mitfahrer) bleibt auf dem Telefon und löst nichts aus. Äußerungen werden dann ganz aufgenommen, die Wörter erscheinen also erst, wenn du aufhörst.</string>
+    <string name="port4_handsfree4_own_voice_needs_print">Richte zuerst Voice Match ein: Einstellungen › Sprache › Aktivierungswort › Freihändig. Bis dahin wird jede Stimme durchgelassen.</string>
+    <string name="port4_handsfree4_asides">Nebenbemerkungen zurückhalten</string>
+    <string name="port4_handsfree4_asides_detail">Nach einer stillen Phase in einem freihändigen Sprachchat geht eine Äußerung nur an Hermes, wenn du ihn beim Namen nennst („Hermes, …“). Eine zurückgehaltene wird gesendet, wenn du innerhalb von 10 Sekunden „Hermes“ sagst. Zurückgehaltenes startet keinen Zug und bleibt aus dem Chat. Entschieden auf dem Telefon.</string>
+    <string name="port4_handsfree4_aside_quiet">Stille, ab der der Name nötig ist</string>
+    <string name="port4_handsfree4_aside_quiet_detail">Wie lange das Gespräch ohne Äußerung an Hermes und ohne Antwort laufen darf, bevor eine Äußerung seinen Namen braucht.</string>
+    <string name="port4_handsfree4_seconds">%1$d s</string>
+    <string name="port4_handsfree4_minutes">%1$d min</string>
+    <string name="port4_handsfree4_aside_judge">Schnellprüfung für Nebenbemerkungen</string>
+    <string name="port4_handsfree4_aside_judge_detail">Jede Äußerung ohne Namen wird mit dem Ende der letzten Antwort an das kleine Aufgabenmodell deines Gateways geschickt, um zu fragen, ob sie für Hermes oder für jemanden im Raum war. Ein kurzer Modellaufruf pro Äußerung (einige hundert Tokens); ist er langsam oder schlägt fehl, entscheiden die Regeln des Telefons.</string>
+    <string name="port4_handsfree4_quiet">Benachrichtigungen während Gesprächen stummschalten</string>
+    <string name="port4_handsfree4_quiet_detail">Solange ein Sprachchat oder Gespräch mit Hermes läuft, hält „Bitte nicht stören“ (nur Priorität) die Töne anderer Benachrichtigungen zurück, damit kein Ton in die Stimme oder das Mikrofon fährt. Deine eigenen Ausnahmen kommen weiter durch. Deine Einstellung kehrt zurück, wenn das Gespräch endet oder dies ausgeschaltet wird, und Luna ändert kein „Bitte nicht stören“, das du selbst eingeschaltet hast.</string>
+    <string name="port4_handsfree4_quiet_needs_access">Luna braucht dafür Zugriff auf „Bitte nicht stören“. Erlaube ihn im sich öffnenden Bildschirm und kehre dann zurück.</string>
+    <string name="port4_handsfree4_quiet_allow">Zugriff erlauben</string>
+    <string name="port4_handsfree4_mmhm">„Mhm“, während ich spreche</string>
+    <string name="port4_handsfree4_mmhm_detail">Wenn du in einem freihändigen Sprachchat länger sprichst, ab und zu in einer kurzen Pause ein leises gesummtes „Mhm“, damit du weißt, dass zugehört wird. Das Summen erzeugt Luna selbst, ohne Wörter und ohne Sprachausgabe. Das Mikrofon kann es hören; Luna nimmt es aus dem Aufgeschriebenen heraus.</string>
+    <string name="port4_handsfree4_review">Erinnerungen nach einem Gespräch prüfen</string>
+    <string name="port4_handsfree4_review_detail">Wenn ein Sprachchat oder Live-Gespräch endet, wird das Gesagte (beide Seiten, die Zeilen von Hermes gekürzt) als ein verborgener Zug im Profil des Gesprächs an Hermes geschickt, der nur mit seinem Gedächtniswerkzeug Merkenswertes speichern darf. Das kostet einen zusätzlichen Agenten-Zug pro Gespräch und bricht ab, wenn ein anderes Werkzeug versucht wird.</string>
+    <string name="port4_handsfree4_held_room">Das klang nach jemand anderem, daher wurde es nicht gesendet. Sag innerhalb von 10 Sekunden „Hermes“, um es zu senden.</string>
+    <string name="port4_handsfree4_held_quiet">Nach einer stillen Phase fang mit „Hermes“ an. Sag innerhalb von 10 Sekunden „Hermes“, um das zu senden.</string>
+    <string name="port4_handsfree4_other_voice">Das klang nicht nach deiner Stimme, daher blieb es auf dem Telefon.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_handsfree4_group">Appels mains libres</string>
+    <string name="port4_handsfree4_own_voice">Seule ma voix est envoyée</string>
+    <string name="port4_handsfree4_own_voice_detail">Dans un chat vocal mains libres, chaque phrase est comparée sur ce téléphone à votre empreinte vocale Voice Match avant d’être transcrite. Une autre voix (une télé, un passager) reste sur le téléphone et ne lance rien. Les phrases sont alors enregistrées en entier : les mots s’affichent quand vous avez fini.</string>
+    <string name="port4_handsfree4_own_voice_needs_print">Configurez d’abord Voice Match : Réglages › Voix › Phrase d’activation › Mains libres. D’ici là, toutes les voix passent.</string>
+    <string name="port4_handsfree4_asides">Retenir les apartés</string>
+    <string name="port4_handsfree4_asides_detail">Après un moment de silence dans un chat vocal mains libres, une phrase ne part vers Hermes que si vous l’appelez par son nom (« Hermes, … »). Une phrase retenue est envoyée si vous dites « Hermes » dans les 10 secondes. Ce qui est retenu ne lance aucun tour et reste hors du chat. Décidé sur le téléphone.</string>
+    <string name="port4_handsfree4_aside_quiet">Silence avant que le nom soit nécessaire</string>
+    <string name="port4_handsfree4_aside_quiet_detail">Combien de temps l’appel peut durer sans rien dire à Hermes ni recevoir de réponse avant qu’une phrase ait besoin de son nom.</string>
+    <string name="port4_handsfree4_seconds">%1$d s</string>
+    <string name="port4_handsfree4_minutes">%1$d min</string>
+    <string name="port4_handsfree4_aside_judge">Vérification rapide des apartés</string>
+    <string name="port4_handsfree4_aside_judge_detail">Chaque phrase sans le nom est envoyée au petit modèle de tâches de votre passerelle, avec la fin de la dernière réponse, pour demander si elle était pour Hermes ou pour quelqu’un dans la pièce. Un court appel au modèle par phrase (quelques centaines de jetons) ; s’il est lent ou échoue, les règles du téléphone décident.</string>
+    <string name="port4_handsfree4_quiet">Notifications silencieuses pendant les appels</string>
+    <string name="port4_handsfree4_quiet_detail">Pendant un chat vocal ou un appel avec Hermes, Ne pas déranger (prioritaires uniquement) retient le son des autres notifications, pour qu’aucun carillon ne coupe la voix ni le micro. Vos exceptions passent toujours. Votre réglage revient à la fin de l’appel ou quand ceci est désactivé, et Luna ne touche pas à un Ne pas déranger que vous avez activé vous-même.</string>
+    <string name="port4_handsfree4_quiet_needs_access">Luna a besoin de l’accès à Ne pas déranger pour cela. Autorisez-le dans l’écran qui s’ouvre, puis revenez.</string>
+    <string name="port4_handsfree4_quiet_allow">Autoriser l’accès</string>
+    <string name="port4_handsfree4_mmhm">« Mm-hm » pendant que je parle</string>
+    <string name="port4_handsfree4_mmhm_detail">Quand vous parlez longtemps dans un chat vocal mains libres, de temps en temps, dans une courte pause, un doux « mm-hm » fredonné, pour que vous sachiez qu’il écoute toujours. Le fredonnement est créé par Luna, sans mots ni moteur de voix. Le micro peut l’entendre ; Luna le retire de la transcription.</string>
+    <string name="port4_handsfree4_review">Revue des souvenirs après un appel</string>
+    <string name="port4_handsfree4_review_detail">À la fin d’un chat vocal ou d’un appel en direct, ce qui a été dit (des deux côtés, les phrases d’Hermes raccourcies) est envoyé à Hermes comme un tour masqué sur le profil de l’appel, qui ne peut enregistrer que ce qui mérite d’être retenu avec son outil de mémoire. Cela coûte un tour d’agent de plus par appel, et s’arrête s’il essaie un autre outil.</string>
+    <string name="port4_handsfree4_held_room">Cela semblait destiné à quelqu’un d’autre, donc rien n’a été envoyé. Dites « Hermes » dans les 10 secondes pour l’envoyer.</string>
+    <string name="port4_handsfree4_held_quiet">Après un silence, commencez par « Hermes ». Dites « Hermes » dans les 10 secondes pour envoyer cela.</string>
+    <string name="port4_handsfree4_other_voice">Ce n’était pas votre voix, donc c’est resté sur le téléphone.</string>
+</resources>
