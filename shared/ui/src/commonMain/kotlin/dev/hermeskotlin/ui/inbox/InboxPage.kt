@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -29,6 +30,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -132,6 +134,7 @@ import org.jetbrains.compose.resources.stringResource
 import dev.hermeskotlin.ui.components.EmptyState
 import dev.hermeskotlin.ui.components.ListSkeleton
 import dev.hermeskotlin.ui.components.dayHeading
+import dev.hermeskotlin.ui.components.localMoment
 import dev.hermeskotlin.ui.components.messageTime
 import dev.hermeskotlin.ui.components.uses24HourClock
 import dev.hermeskotlin.ui.sessions.MessageBanner
@@ -140,7 +143,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.Flow
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.key
 import androidx.compose.ui.graphics.RectangleShape
 import org.koin.compose.viewmodel.koinViewModel
 import dev.hermeskotlin.ui.components.clockTime
@@ -261,10 +263,8 @@ internal fun InboxPage(
                 )
             }
         }
-        // Over the page's foot, where the lists leave room for it: each page fills the height itself. Above the
-        // sidebar's New chat button, which lies over that foot too.
         state.message?.let {
-            MessageBanner(it.text(), onDismiss = viewModel::dismissMessage, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 96.dp))
+            MessageBanner(it.text(), onDismiss = viewModel::dismissMessage, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = LunaFeedEdge))
         }
     }
 }
@@ -292,25 +292,29 @@ internal fun InboxView(
         InboxFilter.All -> null
     }
     val inbox = stringResource(Res.string.inbox_title)
-    val shownCount = state.shown.size
-    SubpageHeader(
-        if (inFolder) folderName ?: inbox else inbox,
-        onBack = if (inFolder) ({ viewModel.setFilter(InboxFilter.All) }) else onBack,
-        subtitle = when {
-            state.runs.isEmpty() -> null
-            state.shownFilter is InboxFilter.Job ->
-                pluralStringResource(Res.plurals.inbox_reports_from, shownCount, shownCount, state.nameOf(state.shown.first()))
-            state.shownFilter is InboxFilter.Group -> when (val name = (state.shownFilter as InboxFilter.Group).name) {
-                null -> pluralStringResource(Res.plurals.inbox_reports_in_no_group, shownCount, shownCount)
-                else -> pluralStringResource(Res.plurals.inbox_reports_in, shownCount, shownCount, name)
-            }
-            unread > 0 -> pluralStringResource(Res.plurals.inbox_unread_from_jobs, unread, unread)
-            else -> stringResource(Res.string.inbox_from_jobs)
-        },
-    ) {
+    val shown = state.shown
+    val shownCount = shown.size
+    val subtitle = when {
+        shown.isEmpty() -> null
+        state.shownFilter is InboxFilter.Job ->
+            pluralStringResource(Res.plurals.inbox_reports_from, shownCount, shownCount, state.nameOf(shown.first()))
+        state.shownFilter is InboxFilter.Group -> when (val name = (state.shownFilter as InboxFilter.Group).name) {
+            null -> pluralStringResource(Res.plurals.inbox_reports_in_no_group, shownCount, shownCount)
+            else -> pluralStringResource(Res.plurals.inbox_reports_in, shownCount, shownCount, name)
+        }
+        unread > 0 -> pluralStringResource(Res.plurals.inbox_unread_from_jobs, unread, unread)
+        else -> stringResource(Res.string.inbox_from_jobs)
+    }
+    val actions: @Composable RowScope.() -> Unit = {
         if (unread > 0) IconButton(Lucide.CheckCheck, contentDescription = stringResource(Res.string.inbox_mark_all_read), onClick = viewModel::markAllRead)
         IconButton(Lucide.FolderTree, contentDescription = stringResource(Res.string.inbox_folders_and_groups), onClick = viewModel::openGroups)
         IconButton(Lucide.Settings2, contentDescription = stringResource(Res.string.inbox_choose_jobs), onClick = viewModel::chooseJobs)
+    }
+    if (inFolder) {
+        // A folder's user-defined name has the full row below its actions.
+        SubpageHeader(folderName ?: inbox, onBack = { viewModel.setFilter(InboxFilter.All) }, subtitle = subtitle, actions = actions)
+    } else {
+        LunaFeedHeader(inbox, onBack = onBack, subtitle = subtitle, actions = actions)
     }
     state.block?.let { BlockNotice(it, onOpenSettings) }
     var renaming by remember { mutableStateOf<JobChip?>(null) }
@@ -322,10 +326,10 @@ internal fun InboxView(
         viewModel.renameJob(chip, name)
         renaming = null
     }
-    val shown = state.shown
     // Approvals and questions sit on top of the Inbox itself, not in a job's folder.
     val showNeeds = needs.isNotEmpty() && !inFolder && state.shownFilter == InboxFilter.All
-    val listPadding = PaddingValues(start = LunaFeedEdge, end = LunaFeedEdge, top = 4.dp, bottom = 120.dp)
+    // The shell has already left room for its floating dock when one is present.
+    val listPadding = PaddingValues(start = LunaFeedEdge, end = LunaFeedEdge, top = 4.dp, bottom = 16.dp)
     when {
         state.loading && shown.isEmpty() && !showNeeds -> LunaFeedSkeleton()
         state.error != null && shown.isEmpty() && !showNeeds ->
@@ -339,81 +343,76 @@ internal fun InboxView(
             stringResource(Res.string.luna_inbox_all_clear),
             stringResource(Res.string.luna_inbox_all_clear_detail),
         )
-        state.atFolders -> LazyColumn(
-            Modifier.fillMaxSize(),
-            state = foldersList,
-            contentPadding = listPadding,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+        state.atFolders -> LazyColumn(Modifier.fillMaxSize(), state = foldersList, contentPadding = listPadding) {
             if (showNeeds) item(key = "needs") { LunaInboxNeedsYou(needs, onOpenNeedsYou) }
             item(key = "folders") {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LunaFeedLabel(stringResource(Res.string.luna_inbox_reports))
-                    LunaFeedCard {
-                        state.folders.forEachIndexed { i, folder ->
-                            if (i > 0) LunaFeedDivider()
-                            FolderCard(
-                                folder,
-                                recent = state.more,
-                                newestName = state.nameOf(folder.newest),
-                                onClick = { viewModel.setFilter(folder.filter) },
-                                // A group's folder with nothing unread has nothing to offer: it's renamed on the groups page.
-                                onLongClick = { folderMenu = folder }.takeIf { folder.unread > 0 || folder.filter is InboxFilter.Job },
-                            )
-                        }
-                        if (state.failed > 0) {
-                            if (state.folders.isNotEmpty()) LunaFeedDivider()
-                            FailedFolder(state.failed, onClick = { viewModel.setFilter(InboxFilter.Failed) })
-                        }
-                    }
+                LunaFeedLabel(
+                    stringResource(Res.string.luna_inbox_reports),
+                    Modifier.padding(top = if (showNeeds) 8.dp else 0.dp, bottom = 8.dp),
+                )
+            }
+            val folders = state.folders
+            val failed = state.failed
+            itemsIndexed(folders, key = { _, folder -> folder.filter.key }, contentType = { _, _ -> "folder" }) { index, folder ->
+                LunaFeedGroupRow(first = index == 0, last = index == folders.lastIndex && failed == 0) {
+                    FolderCard(
+                        folder,
+                        recent = state.more,
+                        newestName = state.nameOf(folder.newest),
+                        onClick = { viewModel.setFilter(folder.filter) },
+                        // Groups are renamed on the groups page. Their folder menu marks unread reports as read.
+                        onLongClick = { folderMenu = folder }.takeIf { folder.unread > 0 || folder.filter is InboxFilter.Job },
+                    )
+                }
+            }
+            if (failed > 0) item(key = "failed") {
+                LunaFeedGroupRow(first = folders.isEmpty(), last = true) {
+                    FailedFolder(failed, onClick = { viewModel.setFilter(InboxFilter.Failed) })
                 }
             }
         }
-        else -> LazyColumn(
-            Modifier.fillMaxSize(),
-            state = runsList,
-            contentPadding = listPadding,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            if (showNeeds) item(key = "needs") { LunaInboxNeedsYou(needs, onOpenNeedsYou) }
-            // A day's reports share one card, under the day's name.
-            val days = LinkedHashMap<String, MutableList<InboxRun>>()
-            shown.forEach { run -> days.getOrPut(dayHeading(run.at)) { mutableListOf() } += run }
-            days.forEach { (day, runs) ->
-                item(key = "day-$day") {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        DayLabel(day)
-                        LunaFeedCard {
-                            runs.forEachIndexed { i, run ->
-                                if (i > 0) LunaFeedDivider()
-                                key(run.key) {
-                                    val unread = state.isUnread(run)
-                                    // Either way across, the row's read state flips: there is only the one thing to do to a report.
-                                    val swipe = when {
-                                        unread -> SwipeAction(stringResource(Res.string.inbox_mark_read), Lucide.Check, SwipeKind.Pin) { viewModel.setRead(run, read = true) }
-                                        state.canMarkUnread(run) ->
-                                            SwipeAction(stringResource(Res.string.inbox_mark_unread), Lucide.CircleDot, SwipeKind.Pin) { viewModel.setRead(run, read = false) }
-                                        else -> null
-                                    }
-                                    SwipeRow(start = swipe, end = swipe, shape = RectangleShape) { swipeActions ->
-                                        RunCard(
-                                            run,
-                                            state.nameOf(run),
-                                            unread = unread,
-                                            onClick = { viewModel.open(run) },
-                                            onLongClick = { runMenu = run },
-                                            modifier = swipeActions,
-                                            fetching = state.fetching?.key == run.key,
-                                        )
-                                    }
-                                }
+        else -> {
+            val days = remember(shown) { shown.groupBy { localMoment(it.at * 1000).epochDay } }
+            LazyColumn(Modifier.fillMaxSize(), state = runsList, contentPadding = listPadding) {
+                if (showNeeds) {
+                    item(key = "needs") { LunaInboxNeedsYou(needs, onOpenNeedsYou) }
+                    item(key = "reports") {
+                        LunaFeedLabel(stringResource(Res.string.luna_inbox_reports), Modifier.padding(top = 12.dp))
+                    }
+                }
+                days.entries.forEachIndexed { dayIndex, (day, runs) ->
+                    item(key = "day-$day") {
+                        val gap = if (dayIndex > 0 || showNeeds) 8.dp else 0.dp
+                        LunaFeedLabel(dayHeading(runs.first().at), Modifier.padding(top = gap, bottom = 8.dp))
+                    }
+                    itemsIndexed(runs, key = { _, run -> run.key }, contentType = { _, _ -> "report" }) { index, run ->
+                        LunaFeedGroupRow(first = index == 0, last = index == runs.lastIndex) {
+                            val unread = state.isUnread(run)
+                            val swipe = when {
+                                unread -> SwipeAction(stringResource(Res.string.inbox_mark_read), Lucide.Check, SwipeKind.Pin) { viewModel.setRead(run, read = true) }
+                                state.canMarkUnread(run) ->
+                                    SwipeAction(stringResource(Res.string.inbox_mark_unread), Lucide.CircleDot, SwipeKind.Pin) { viewModel.setRead(run, read = false) }
+                                else -> null
+                            }
+                            SwipeRow(start = swipe, end = swipe, shape = RectangleShape) { swipeActions ->
+                                RunCard(
+                                    run,
+                                    state.nameOf(run),
+                                    unread = unread,
+                                    onClick = { viewModel.open(run) },
+                                    onLongClick = { runMenu = run },
+                                    modifier = swipeActions,
+                                    fetching = state.fetching?.key == run.key,
+                                )
                             }
                         }
                     }
                 }
-            }
-            if (state.more || state.moreError != null) {
-                item(key = "more") { MoreRow(state.loadingMore, state.moreError, onClick = viewModel::loadMore) }
+                if (state.more || state.moreError != null) item(key = "more") {
+                    Box(Modifier.padding(top = 8.dp)) {
+                        MoreRow(state.loadingMore, state.moreError, onClick = viewModel::loadMore)
+                    }
+                }
             }
         }
     }
@@ -722,7 +721,7 @@ internal fun RunView(
         Modifier
             .fillMaxSize()
             .verticalScrollWithBar()
-            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         // On a narrow sidebar Continue goes under Ask, rather than its label breaking over two lines.
@@ -798,7 +797,7 @@ internal fun GroupsView(state: InboxUiState, viewModel: InboxActions) {
     val noJobs = stringResource(Res.string.inbox_no_jobs_yet)
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 96.dp),
+        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item(key = "layout") {
@@ -1059,7 +1058,7 @@ internal fun FollowView(state: InboxUiState, viewModel: InboxActions) {
     val enabled = state.canEditFollowing
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 96.dp),
+        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         state.followingError?.let { error ->

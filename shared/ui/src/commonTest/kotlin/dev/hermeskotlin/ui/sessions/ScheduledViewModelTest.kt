@@ -11,6 +11,8 @@ import dev.hermeskotlin.core.models.ModelOption
 import dev.hermeskotlin.core.models.ModelProvider
 import dev.hermeskotlin.core.models.ModelsApi
 import dev.hermeskotlin.core.network.createHttpClient
+import dev.hermeskotlin.core.proactive.ProactiveCheckIns
+import dev.hermeskotlin.core.proactive.ProactiveSlot
 import dev.hermeskotlin.core.storage.InMemoryKeyValueStore
 import dev.hermeskotlin.core.chat.ChatState
 import dev.hermeskotlin.ui.chat.ModelPickerState
@@ -62,6 +64,7 @@ class ScheduledViewModelTest {
     private var createdQuery: String? = null
     private var createdBody: String? = null
     private var updatedBody: String? = null
+    private var updatedPath: String? = null
 
     private fun viewModel(jobs: suspend (String) -> String = { jobsBody }): ScheduledViewModel {
         // On the test dispatcher, so no request is still finishing on another thread when a test ends.
@@ -87,6 +90,7 @@ class ScheduledViewModelTest {
                 request.url.encodedPath == "/api/cron/jobs/r2/runs" ->
                     respond("""{"runs":[{"id":"run2","source":"cron","started_at":1700000000}]}""", HttpStatusCode.OK, json)
                 request.method == HttpMethod.Put -> {
+                    updatedPath = request.url.encodedPath
                     updatedBody = request.body.toByteArray().decodeToString()
                     respond("""{"id":"a1","name":"Briefing","prompt":"Brief me","schedule":{"kind":"cron","expr":"0 9 * * *"}}""", HttpStatusCode.OK, json)
                 }
@@ -221,6 +225,27 @@ class ScheduledViewModelTest {
         vm.editJob()
 
         assertEquals("Morning brief", vm.name.text.toString())
+    }
+
+    @Test
+    fun editingALegacyCheckInUsesItsJobIdAndKeepsItsStoredName() = runTest(dispatcher) {
+        val legacy = ProactiveCheckIns.legacyName(ProactiveSlot.Morning)
+        jobsBody = """[{"id":"a1","name":"$legacy","prompt":"Brief me","schedule":{"kind":"cron","expr":"0 9 * * *"}}]"""
+        val vm = viewModel()
+        vm.bind(gateway)
+        vm.awaitLoaded()
+        vm.openJob("a1")
+        vm.editJob()
+
+        assertEquals("Luna: check-in (morning)", vm.name.text.toString())
+        assertFalse(vm.editorChanged())
+
+        vm.prompt.setTextAndPlaceCursorAtEnd("Use the updated brief")
+        vm.saveJob()
+        vm.state.first { it.editor == null }
+
+        assertEquals("/api/cron/jobs/a1", updatedPath)
+        assertEquals("""{"updates":{"prompt":"Use the updated brief"}}""", updatedBody)
     }
 
     @Test
