@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna: the Hermes pages (Skills & tools, Plugins, Config, Insights & usage, gateway admin). -->
+<resources>
+    <string name="luna_hermes_admin_running">运行维护</string>
+    <string name="luna_hermes_admin_models">模型和密钥</string>
+    <string name="luna_hermes_admin_connections">连接</string>
+    <string name="luna_hermes_admin_agent">智能体</string>
+    <string name="luna_hermes_admin_chats">聊天和导入</string>
+    <string name="luna_hermes_skills_installed">已安装</string>
+    <string name="luna_hermes_insights_spent">花费</string>
+    <string name="luna_hermes_config_sections">分区</string>
+    <string name="luna_hermes_config_more">其他所有</string>
+    <string name="luna_hermes_plugins_pages">页面</string>
+</resources>

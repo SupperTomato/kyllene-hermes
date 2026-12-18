@@ -109,10 +109,10 @@ internal fun LogsPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit,
         snapshotFlow { search.text.toString() }.debounce(500).collect { if (it != model.state.value.search) model.pick(search = it) }
     }
     AdminScaffold(stringResource(Res.string.gwadmin_logs), onBack, loading = state.loading, onRefresh = model::refresh) {
-        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for (file in MaintenanceApi.LOG_FILES) Chip(file, selected = state.file == file, onClick = { model.pick(file = file) })
         }
-        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for (level in MaintenanceApi.LOG_LEVELS) Chip(level.lowercase(), selected = state.level == level, onClick = { model.pick(level = level) })
         }
         TextField(state = search, placeholder = stringResource(Res.string.gwadmin_logs_search), leadingIcon = Lucide.Search, clearable = true)

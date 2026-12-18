@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.sessions
 
+import dev.hermeskotlin.designsystem.components.glass
+
 import dev.hermeskotlin.ui.gateways.savedLabel
 import dev.hermeskotlin.ui.PageFoot
 
@@ -56,7 +58,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -165,19 +166,19 @@ internal fun InsightsView(
     val periodNames = InsightsPeriod.entries.associateWith { pluralStringResource(Res.plurals.sessions_insights_days, it.days, it.days) }
     Column(Modifier.fillMaxSize()) {
         // The period sits in the back row, as in the design; the title says which days it covers and where.
-        SubpageHeader(
+        dev.hermeskotlin.ui.admin.LunaHermesBar(
             stringResource(Res.string.sessions_nav_insights),
             onBack = onBack,
             subtitle = listOfNotNull("${shortDate(range.first)} – ${shortDate(range.second)}", place).joinToString(" · "),
-        ) {
-            SegmentedControl(
-                options = InsightsPeriod.entries,
-                selected = state.period,
-                onSelect = onSelectPeriod,
-                optionLabel = { periodNames.getValue(it) },
-                modifier = Modifier.widthIn(max = 228.dp).weight(1f, fill = false),
-            )
-        }
+        )
+        // The period under the bar, the width of the cards, as a page's one switch.
+        SegmentedControl(
+            options = InsightsPeriod.entries,
+            selected = state.period,
+            onSelect = onSelectPeriod,
+            optionLabel = { periodNames.getValue(it) },
+            modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp).widthIn(max = 480.dp).fillMaxWidth(),
+        )
         InsightsAllProfilesChip()
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
@@ -205,7 +206,7 @@ private fun Report(report: UsageReport, days: List<UsageDay>) {
 @Composable
 private fun ReportBody(report: UsageReport, days: List<UsageDay>, scroll: ScrollState) {
     BoxWithConstraints(Modifier.fillMaxSize().verticalScroll(scroll)) {
-        val padding = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = PageFoot)
+        val padding = Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = PageFoot)
         // A wide desktop page reads it as a dashboard: the totals and the chart on the left, what they went on on the
         // right. A phone, or a narrow window, keeps one column.
         if (isDesktop && maxWidth >= TWO_COLUMNS_FROM) {
@@ -234,15 +235,17 @@ private fun Summary(report: UsageReport, days: List<UsageDay>) {
     val totals = report.totals
     val cost = usd(totals.cost)
     val costCaption = stringResource(if (totals.actualCost > 0) Res.string.sessions_insights_billed else Res.string.sessions_insights_estimated)
-    Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    // The period's cost, the page's one big number, level with the section labels.
+    Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        dev.hermeskotlin.designsystem.components.SectionLabel(stringResource(Res.string.luna_hermes_insights_spent))
         // Shrinks to fit rather than wrapping mid-number.
         BasicText(
             cost,
-            style = Theme[typography][display].copy(color = Theme[colors][text], fontWeight = FontWeight.SemiBold, letterSpacing = (-0.035).em),
+            style = Theme[typography][display].copy(color = Theme[colors][text]),
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(minFontSize = 24.sp, maxFontSize = 44.sp),
         )
-        Text(costCaption, style = Theme[typography][bodySmall].copy(fontSize = 13.sp), color = Theme[colors][textTertiary])
+        Text(costCaption, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
     }
     val tiles = listOf(
         compactCount(totals.sessions.toLong()) to pluralStringResource(Res.plurals.sessions_insights_chats, totals.sessions),
@@ -283,15 +286,14 @@ private fun MetricStrip(tiles: List<Pair<String, String>>) {
     BoxWithConstraints(
         Modifier
             .fillMaxWidth()
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, dividerColor, shape),
+            .glass(shape),
     ) {
         val fontScale = LocalDensity.current.fontScale
         if (fontScale > 1.3f || maxWidth < 252.dp * fontScale) {
             Column(Modifier.fillMaxWidth()) {
                 tiles.forEachIndexed { index, (value, caption) ->
                     if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(dividerColor))
-                    MetricCell(value, caption, Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp))
+                    MetricCell(value, caption, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp))
                 }
             }
         } else {
@@ -309,7 +311,7 @@ private fun MetricStrip(tiles: List<Pair<String, String>>) {
                     MetricCell(
                         value,
                         caption,
-                        Modifier.weight(1f).fillMaxHeight().padding(horizontal = 8.dp, vertical = 10.dp),
+                        Modifier.weight(1f).fillMaxHeight().padding(horizontal = 12.dp, vertical = 14.dp),
                     )
                 }
             }
@@ -323,18 +325,17 @@ private fun MetricCell(value: String, note: String, modifier: Modifier) {
         modifier.semantics(mergeDescendants = true) {},
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
+        // A big Sora number over what it counts.
         BasicText(
             value,
-            style = Theme[typography][title].copy(color = Theme[colors][text], fontSize = 19.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.02).em),
+            style = Theme[typography][title].copy(color = Theme[colors][text]),
             maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 19.sp),
+            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 22.sp),
         )
         Text(
             note,
-            style = Theme[typography][caption].copy(fontSize = 11.sp, lineHeight = 14.sp),
+            style = Theme[typography][caption],
             color = Theme[colors][textTertiary],
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -362,7 +363,7 @@ private fun DailyChart(report: UsageReport, days: List<UsageDay>) {
     val shortDate = rememberShortDate()
     val showLabel = stringResource(Res.string.sessions_insights_show_numbers)
     Column(
-        Modifier.fillMaxWidth().background(Theme[colors][surface], shape).border(1.dp, Theme[colors][stroke], shape).padding(14.dp),
+        Modifier.fillMaxWidth().glass(shape).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         FlowRow(
@@ -400,7 +401,7 @@ private fun DailyChart(report: UsageReport, days: List<UsageDay>) {
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .height(120.dp)
+                    .height(140.dp)
                     .drawWithCache {
                         val strokePx = 1.dp.toPx()
                         val dash = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()))
@@ -488,7 +489,7 @@ private fun DailyChart(report: UsageReport, days: List<UsageDay>) {
                 }
             }
             Row(Modifier.fillMaxWidth()) {
-                val dates = Theme[typography][code].copy(fontSize = 11.sp)
+                val dates = Theme[typography][code].copy(fontSize = 12.sp)
                 Text(shortDate(days.first().day), style = dates, color = Theme[colors][textMuted], modifier = Modifier.weight(1f))
                 Text(shortDate(days.last().day), style = dates, color = Theme[colors][textMuted])
             }
@@ -545,13 +546,14 @@ private fun ModelsCard(models: List<ModelUsage>) {
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
-            .padding(14.dp),
+            .glass(shape)
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SectionTitle(stringResource(Res.string.sessions_insights_models))
-        rows.forEach { row ->
+        rows.forEachIndexed { index, row ->
+            // Each model in its own colour of the chart palette: gold, then the tints.
+            val series = dev.hermeskotlin.ui.admin.lunaHermesSeries(index)
             val tokensLabel = stringResource(Res.string.sessions_insights_tokens, compactCount(row.tokens))
             Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Row(
@@ -563,8 +565,6 @@ private fun ModelsCard(models: List<ModelUsage>) {
                         row.name,
                         style = Theme[typography][body].copy(fontSize = 14.sp, fontWeight = FontWeight.Medium),
                         color = Theme[colors][text],
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
@@ -574,7 +574,6 @@ private fun ModelsCard(models: List<ModelUsage>) {
                             fontWeight = if (row.cost != null) FontWeight.SemiBold else FontWeight.Normal,
                         ),
                         color = Theme[colors][if (row.cost != null) text else textSecondary],
-                        maxLines = 1,
                     )
                 }
                 if (row.cost != null || row.sharePercent != null) {
@@ -586,10 +585,8 @@ private fun ModelsCard(models: List<ModelUsage>) {
                         if (row.cost != null) {
                             Text(
                                 tokensLabel,
-                                style = Theme[typography][caption].copy(fontSize = 11.sp),
+                                style = Theme[typography][caption].copy(fontSize = 12.sp),
                                 color = Theme[colors][textTertiary],
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f),
                             )
                         } else {
@@ -598,7 +595,7 @@ private fun ModelsCard(models: List<ModelUsage>) {
                         row.sharePercent?.let { share ->
                             Text(
                                 "$share%",
-                                style = Theme[typography][code].copy(fontSize = 11.sp),
+                                style = Theme[typography][code].copy(fontSize = 12.sp),
                                 color = Theme[colors][textMuted],
                                 maxLines = 1,
                             )
@@ -611,7 +608,7 @@ private fun ModelsCard(models: List<ModelUsage>) {
                             Modifier
                                 .fillMaxWidth(row.shareFraction.coerceAtLeast(0.03f))
                                 .fillMaxHeight()
-                                .background(Theme[colors][accent], CircleShape),
+                                .background(series, CircleShape),
                         )
                     }
                 }
@@ -629,9 +626,8 @@ private fun Chips(title: String, rows: List<Pair<String, Long>>, spoken: StringR
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
-            .padding(14.dp),
+            .glass(shape)
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         SectionTitle(title)
@@ -649,7 +645,7 @@ private fun Chips(title: String, rows: List<Pair<String, Long>>, spoken: StringR
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     val mono = Theme[typography][code].copy(fontSize = 12.sp)
-                    Text(name, style = mono, color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                    Text(name, style = mono, color = Theme[colors][text], modifier = Modifier.weight(1f, fill = false))
                     Text(compactCount(value), style = mono, color = Theme[colors][textTertiary], maxLines = 1)
                 }
             }
@@ -659,14 +655,12 @@ private fun Chips(title: String, rows: List<Pair<String, Long>>, spoken: StringR
 
 @Composable
 private fun SectionTitle(text: String) {
+    // A card's title in sentence case, as Settings' group labels are.
     Text(
-        text.uppercase(),
-        style = Theme[typography][eyebrow],
-        color = Theme[colors][textTertiary],
-        modifier = Modifier.semantics {
-            heading()
-            contentDescription = text
-        },
+        text,
+        style = Theme[typography][headingStyle],
+        color = Theme[colors][dev.hermeskotlin.designsystem.text],
+        modifier = Modifier.semantics { heading() },
     )
 }
 

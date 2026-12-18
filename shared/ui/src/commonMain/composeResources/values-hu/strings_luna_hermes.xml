@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna: the Hermes pages (Skills & tools, Plugins, Config, Insights & usage, gateway admin). -->
+<resources>
+    <string name="luna_hermes_admin_running">Üzemeltetés</string>
+    <string name="luna_hermes_admin_models">Modellek és kulcsok</string>
+    <string name="luna_hermes_admin_connections">Kapcsolatok</string>
+    <string name="luna_hermes_admin_agent">Az ügynök</string>
+    <string name="luna_hermes_admin_chats">Csevegések és importálás</string>
+    <string name="luna_hermes_skills_installed">Telepítve</string>
+    <string name="luna_hermes_insights_spent">Elköltve</string>
+    <string name="luna_hermes_config_sections">Részek</string>
+    <string name="luna_hermes_config_more">Minden más</string>
+    <string name="luna_hermes_plugins_pages">Oldalak</string>
+</resources>

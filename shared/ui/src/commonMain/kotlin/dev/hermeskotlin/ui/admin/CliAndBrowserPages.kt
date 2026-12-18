@@ -93,7 +93,7 @@ internal fun CliPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, 
     }
     AdminScaffold(stringResource(Res.string.gwa3_cli), onBack, subtitle = profile) {
         AdminHint(stringResource(Res.string.gwa3_cli_intro))
-        Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             TextField(
                 state = input,
                 modifier = Modifier.weight(1f),

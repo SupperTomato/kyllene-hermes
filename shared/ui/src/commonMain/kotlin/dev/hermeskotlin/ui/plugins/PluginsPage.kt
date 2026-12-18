@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.plugins
 
+import dev.hermeskotlin.designsystem.components.glass
+
 import dev.hermeskotlin.designsystem.components.handCursor
 
 import androidx.compose.foundation.background
@@ -38,7 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.ChevronRight
@@ -59,7 +60,6 @@ import dev.hermeskotlin.designsystem.colors
 import dev.hermeskotlin.designsystem.components.Button
 import dev.hermeskotlin.designsystem.components.ButtonVariant
 import dev.hermeskotlin.designsystem.components.MinTouchTarget
-import dev.hermeskotlin.designsystem.components.Tooltip
 import dev.hermeskotlin.designsystem.radii
 import dev.hermeskotlin.designsystem.radiusMedium
 import dev.hermeskotlin.designsystem.stroke
@@ -109,7 +109,7 @@ internal fun PluginsView(
     onRetry: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
-        SubpageHeader(
+        dev.hermeskotlin.ui.admin.LunaHermesBar(
             stringResource(Res.string.plugins_title),
             onBack = onBack,
             subtitle = stringResource(Res.string.plugins_detail),
@@ -120,7 +120,7 @@ internal fun PluginsView(
                 plugins == null && state.error != null -> EmptyState(Lucide.CloudOff, stringResource(Res.string.plugins_error), state.error, error = true) {
                     Button(stringResource(Res.string.app_try_again), onClick = onRetry, variant = ButtonVariant.Secondary, leadingIcon = Lucide.RefreshCw)
                 }
-                plugins == null -> CenteredSpinner()
+                plugins == null -> dev.hermeskotlin.ui.components.ListSkeleton(rows = 4)
                 state.openable.isEmpty() -> EmptyState(Lucide.Puzzle, stringResource(Res.string.plugins_empty), stringResource(Res.string.plugins_empty_detail))
                 else -> BoxWithConstraints(Modifier.fillMaxSize()) {
                     val list = rememberLazyListState()
@@ -130,12 +130,13 @@ internal fun PluginsView(
                         LazyColumn(
                             Modifier.fillMaxSize(),
                             state = list,
-                            contentPadding = PaddingValues(start = 14.dp, end = 14.dp, bottom = 24.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 24.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
+                            item(key = "label") { dev.hermeskotlin.ui.admin.LunaHermesLabel(stringResource(Res.string.luna_hermes_plugins_pages), count = state.openable.size) }
                             // A ringed card each, laid out lazily, so a gateway with many plugins scrolls as lightly as one with two.
                             items(state.openable.chunked(columns), key = { row -> row.first().name }) { row ->
-                                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     row.forEach { plugin -> PluginRow(plugin, Modifier.weight(1f).fillMaxHeight()) { onOpenPlugin(plugin) } }
                                     // The last row's cards keep the others' width.
                                     repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -158,50 +159,45 @@ private fun PluginRow(plugin: DashboardPlugin, modifier: Modifier = Modifier.fil
     val open = stringResource(Res.string.plugins_open, plugin.label)
     Row(
         modifier
-            .heightIn(min = MinTouchTarget)
-            .clip(RoundedCornerShape(Theme[radii][radiusLarge]))
-            .background(Theme[colors][surface])
-            .border(1.dp, Theme[colors][stroke], RoundedCornerShape(Theme[radii][radiusLarge]))
+            .heightIn(min = 72.dp)
+            .glass(RoundedCornerShape(Theme[radii][radiusLarge]))
             .handCursor()
             .clickable(onClickLabel = open) { onClick() }
-            .padding(start = 14.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+            .padding(start = 14.dp, end = 12.dp, top = 14.dp, bottom = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier.size(36.dp).background(Theme[colors][accentSoft], RoundedCornerShape(10.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            UnstyledIcon(Lucide.Puzzle, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(18.dp))
-        }
+        // A tinted circle per plugin, its colour from its name, so two plugins never look alike side by side.
+        dev.hermeskotlin.designsystem.components.TintedIcon(Lucide.Puzzle, pluginTint(plugin.name), size = dev.hermeskotlin.designsystem.components.TintedIconSize.Large)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
                 plugin.label,
-                style = Theme[typography][body].copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
+                style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold),
                 color = Theme[colors][text],
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
             if (plugin.description.isNotBlank()) {
-                // Two lines cut most descriptions short; on the desktop, resting the pointer on them shows the rest.
-                Tooltip(plugin.description) {
-                    Text(
-                        plugin.description,
-                        style = Theme[typography][bodySmall],
-                        color = Theme[colors][textSecondary],
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                Text(plugin.description, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
             }
             Text(
                 listOfNotNull(plugin.version?.takeIf { it.isNotBlank() }?.let { "v$it" }, plugin.source).joinToString(" · "),
-                style = Theme[typography][code].copy(fontSize = 11.5.sp),
+                style = Theme[typography][caption],
                 color = Theme[colors][textTertiary],
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
         }
-        UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
+        UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(18.dp))
     }
+}
+
+/** A plugin's tint, the same one each time from its name. */
+@Composable
+private fun pluginTint(name: String): androidx.compose.ui.graphics.Color {
+    val tones = listOf(
+        dev.hermeskotlin.ui.settings.LunaTone.Lilac,
+        dev.hermeskotlin.ui.settings.LunaTone.Mint,
+        dev.hermeskotlin.ui.settings.LunaTone.Periwinkle,
+        dev.hermeskotlin.ui.settings.LunaTone.Rose,
+        dev.hermeskotlin.ui.settings.LunaTone.Amber,
+        dev.hermeskotlin.ui.settings.LunaTone.Sky,
+    )
+    return dev.hermeskotlin.ui.admin.lunaHermesTint(tones[(name.hashCode() and 0x7fffffff) % tones.size])
 }

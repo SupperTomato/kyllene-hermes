@@ -83,11 +83,13 @@ internal fun HubUpdatesSheet(gateway: SavedGateway, profile: String?, onDismiss:
         title = stringResource(Res.string.st3_updates_title),
         message = if (profile != null) stringResource(Res.string.st3_updates_ask_profile, names, profile) else stringResource(Res.string.st3_updates_ask, names),
         actions = {
-            Button(stringResource(Res.string.common_cancel), onClick = { asking = false }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-            Button(stringResource(Res.string.st3_updates_confirm), onClick = {
-                asking = false
-                model.updateAll()
-            }, size = ButtonSize.Small)
+            dev.hermeskotlin.ui.admin.LunaHermesActions(alignment = androidx.compose.ui.Alignment.End) {
+                Button(stringResource(Res.string.common_cancel), onClick = { asking = false }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+                Button(stringResource(Res.string.st3_updates_confirm), onClick = {
+                    asking = false
+                    model.updateAll()
+                }, size = ButtonSize.Small)
+            }
         },
     )
 }

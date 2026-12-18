@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna: the Hermes pages (Skills & tools, Plugins, Config, Insights & usage, gateway admin). -->
+<resources>
+    <string name="luna_hermes_admin_running">Manutenção</string>
+    <string name="luna_hermes_admin_models">Modelos e chaves</string>
+    <string name="luna_hermes_admin_connections">Conexões</string>
+    <string name="luna_hermes_admin_agent">O agente</string>
+    <string name="luna_hermes_admin_chats">Conversas e importações</string>
+    <string name="luna_hermes_skills_installed">Instalados</string>
+    <string name="luna_hermes_insights_spent">Gasto</string>
+    <string name="luna_hermes_config_sections">Seções</string>
+    <string name="luna_hermes_config_more">Todo o resto</string>
+    <string name="luna_hermes_plugins_pages">Páginas</string>
+</resources>

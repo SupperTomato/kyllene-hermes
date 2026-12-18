@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.sessions
 
+import dev.hermeskotlin.designsystem.components.glass
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -70,9 +72,10 @@ internal fun GevConfigIssuesBanner() {
     Row(
         Modifier.fillMaxWidth()
             .padding(bottom = 10.dp)
-            .background(if (errors > 0) Theme[colors][dangerSoft] else Theme[colors][surface], shape)
+            // Errors on the danger's soft fill; warnings on glass.
+            .then(if (errors > 0) Modifier.background(Theme[colors][dangerSoft], shape) else Modifier.glass(shape))
             .clickable(role = Role.Button) { open = true }
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -80,7 +83,7 @@ internal fun GevConfigIssuesBanner() {
             if (errors > 0) Lucide.CircleAlert else Lucide.TriangleAlert,
             contentDescription = null,
             tint = if (errors > 0) Theme[colors][danger] else Theme[colors][warning],
-            modifier = Modifier.size(16.dp),
+            modifier = Modifier.size(18.dp),
         )
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(stringResource(Res.string.gev_config_issues_title, found.size), style = Theme[typography][body], color = Theme[colors][textColor])
@@ -93,7 +96,7 @@ internal fun GevConfigIssuesBanner() {
             Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(stringResource(Res.string.gev_config_issues_sheet), style = Theme[typography][title], color = Theme[colors][textColor])
+            Text(stringResource(Res.string.gev_config_issues_sheet), style = Theme[typography][dev.hermeskotlin.designsystem.heading], color = Theme[colors][textColor])
             Text(stringResource(Res.string.gev_config_issues_sheet_detail), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
             found.forEach { issue -> GevConfigIssueRow(issue) }
         }

@@ -130,7 +130,7 @@ internal fun ForeignImportPage(
     LaunchedEffect(search) { snapshotFlow { search.text.toString() }.collect(model::search) }
     AdminScaffold(stringResource(Res.string.gwa3_import), onBack, subtitle = profile, loading = state.loading, onRefresh = model::refresh) {
         AdminHint(stringResource(Res.string.gwadmin_foreign_intro))
-        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Chip(stringResource(Res.string.gwa3_import_all), selected = state.source == null, onClick = { model.pickSource(null) })
             Chip("Claude Code", selected = state.source == "claude", onClick = { model.pickSource("claude") })
             Chip("Codex", selected = state.source == "codex", onClick = { model.pickSource("codex") })
