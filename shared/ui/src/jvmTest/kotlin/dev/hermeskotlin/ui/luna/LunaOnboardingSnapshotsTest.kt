@@ -48,6 +48,7 @@ import com.composables.icons.lucide.Plus
 import dev.hermeskotlin.core.backup.GatewayBackupEntry
 import dev.hermeskotlin.core.backup.GatewaysSection
 import dev.hermeskotlin.core.backup.SettingsSection
+import dev.hermeskotlin.core.backup.RestoreSummary
 import dev.hermeskotlin.core.files.FolderEntry
 import dev.hermeskotlin.core.gateway.GatewayList
 import dev.hermeskotlin.core.gateway.SavedGateway
@@ -81,6 +82,7 @@ class LunaOnboardingSnapshotsTest {
         scheme: ColorScheme,
         widthDp: Int = 360,
         heightDp: Int = 880,
+        fontScale: Float = 1f,
         content: @Composable () -> Unit,
     ): File {
         val scale = 2f
@@ -88,7 +90,7 @@ class LunaOnboardingSnapshotsTest {
         out.parentFile.mkdirs()
         val errors = mutableListOf<Throwable>()
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
-        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
+        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale, fontScale), coroutineContext = Dispatchers.Unconfined + handler) {
             hermesTheme(AccentPalette.Gold, HermesLook.Default)(scheme) {
                 CompositionLocalProvider(LocalLunaMotion provides false, LocalAccentPalette provides AccentPalette.Gold) {
                     SkyBackground(Modifier.fillMaxSize()) { content() }
@@ -249,6 +251,12 @@ class LunaOnboardingSnapshotsTest {
                     TerminalStartPage(TerminalStarts(hostAllowed = true, onHostAllowed = {}, onTui = {}, onShell = {}, onTmux = {}))
                 }
             }
+            snapshot("luna-onb-terminal-narrow-$mode", scheme, widthDp = 300, heightDp = 650, fontScale = 1.3f) {
+                FilesPageFrame {
+                    SubpageHeader("Terminal", onBack = {}, subtitle = "default")
+                    TerminalStartPage(TerminalStarts(hostAllowed = false, onHostAllowed = {}, onTui = {}, onShell = {}, onTmux = {}))
+                }
+            }
             snapshot("luna-onb-backup-$mode", scheme) {
                 BackupPageView(
                     BackupStep.Gateway(
@@ -266,6 +274,14 @@ class LunaOnboardingSnapshotsTest {
                     BackupStep.Export(BackupTarget.File, listOf(SettingsSection.ID, GatewaysSection.ID), setOf(SettingsSection.ID, GatewaysSection.ID)),
                     BackupFields(),
                     BackupPageActions(),
+                )
+            }
+            snapshot("luna-onb-backup-restored-$mode", scheme, widthDp = 300, heightDp = 560, fontScale = 1.3f) {
+                BackupPageView(
+                    BackupStep.Summary(RestoreSummary(mapOf(SettingsSection.ID to 3, GatewaysSection.ID to 1))),
+                    BackupFields(),
+                    BackupPageActions(),
+                    canUndo = true,
                 )
             }
             snapshot("luna-onb-update-$mode", scheme, heightDp = 300) {
