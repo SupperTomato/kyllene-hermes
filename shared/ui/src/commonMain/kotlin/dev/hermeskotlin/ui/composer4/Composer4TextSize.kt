@@ -3,6 +3,9 @@ package dev.hermeskotlin.ui.composer4
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
@@ -78,24 +81,33 @@ fun Composer4TextSizeRow(scale: Float?, onChange: (Float?) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             stringResource(Res.string.composer4_text_size),
-            style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.Medium),
+            style = Theme[typography][body].copy(fontWeight = FontWeight.Medium),
             color = Theme[colors][text],
         )
         Text(
             stringResource(Res.string.composer4_text_size_detail),
             style = Theme[typography][caption],
-            color = Theme[colors][textTertiary],
+            color = Theme[colors][textSecondary],
         )
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        // The stepper on the text's left edge (its buttons' press circles drawn as tonal discs), Reset on the right.
+        Row(
+            Modifier.fillMaxWidth().padding(top = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
             IconButton(
                 Lucide.Minus,
                 stringResource(Res.string.composer4_text_smaller),
                 onClick = { onChange(composer4StepTextScale(shown, up = false)) },
                 enabled = (shown ?: 1f) > COMPOSER4_TEXT_SCALES.first() + 0.001f,
+                tint = Theme[colors][text],
+                containerColor = Theme[colors][surface3],
+                modifier = Modifier.offset(x = (-3).dp),
             )
             Text(
                 composer4TextScaleLabel(shown),
                 style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold),
+                // Gold once the chat has a size of its own, as Reset then can act.
                 color = Theme[colors][if (shown == null) textSecondary else accentText],
                 textAlign = TextAlign.Center,
                 modifier = Modifier.widthIn(min = 56.dp),
@@ -105,14 +117,18 @@ fun Composer4TextSizeRow(scale: Float?, onChange: (Float?) -> Unit) {
                 stringResource(Res.string.composer4_text_larger),
                 onClick = { onChange(composer4StepTextScale(shown, up = true)) },
                 enabled = (shown ?: 1f) < COMPOSER4_TEXT_SCALES.last() - 0.001f,
+                tint = Theme[colors][text],
+                containerColor = Theme[colors][surface3],
             )
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
                 Button(
                     stringResource(Res.string.composer4_text_reset),
                     onClick = { onChange(null) },
-                    variant = ButtonVariant.Ghost,
+                    variant = ButtonVariant.Outline,
                     size = ButtonSize.Small,
                     enabled = shown != null,
+                    // As tall as the stepper's discs beside it.
+                    modifier = Modifier.heightIn(min = 42.dp),
                 )
             }
         }
