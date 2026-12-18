@@ -5,7 +5,7 @@
     <string name="p3access_connector_title">A hivatalos Hermes-csatoló használata</string>
     <string name="p3access_connector_detail">Telefoneszközök Luna bővítménye nélküli Hermesen, a hermes update által telepített hermes-mobile-app-connectoron át. Csak az általad választott ágensek kapnak bármit.</string>
     <string name="p3access_connector_checking">Az átjáró ellenőrzése…</string>
-    <string name="p3access_connector_herald">Ezen az átjárón Luna saját bővítménye fut: a telefoneszközök azon mennek, nem a csatolón.</string>
+    <string name="p3access_connector_herald_push">Ezen az átjárón Luna saját bővítménye fut: a telefoneszközök azon mennek, nem a csatolón.</string>
     <string name="p3access_connector_missing">Az átjárón nincs hermes-mobile-app-connector. A hermes update telepíti.</string>
     <string name="p3access_connector_no_agents">Még egyik ágens sem kapott semmit: az Ágensek hozzáférése alatt választhatod ki, mit használhat.</string>
     <string name="p3access_connector_on">Bekapcsolva: %1$s.</string>

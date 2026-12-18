@@ -172,7 +172,7 @@ private fun StageRow(title: String, result: StageResult?, checking: Boolean, pen
             // What went wrong and what to do can be selected and copied on a desktop, for a bug report.
             CopyableOnDesktop { Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary]) }
             if (result is StageResult.Failed) FixHint(checkNoteText(result.fix))
-            // A passed stage can still need something done, such as a Hermes older than Kyllene supports.
+            // A passed stage can still need something done, such as a Hermes older than Luna supports.
             (result as? StageResult.Passed)?.warning?.let { FixHint(checkNoteText(it)) }
         }
     }

@@ -125,7 +125,7 @@ class UpdateChecker(
 
     private suspend fun latest(url: String, etag: String?) = client.get(url) {
         header(HttpHeaders.Accept, "application/vnd.github+json")
-        header(HttpHeaders.UserAgent, "herald-android")
+        header(HttpHeaders.UserAgent, "luna-android")
         if (etag != null) header(HttpHeaders.IfNoneMatch, etag)
     }
 
@@ -141,12 +141,12 @@ class UpdateChecker(
 }
 
 /**
- * A release names one APK per ABI (`kyllene-1.2.3_arm64-v8a.apk`) beside the universal one (`kyllene-1.2.3.apk`):
+ * A release names one APK per ABI (`luna-1.2.3_arm64-v8a.apk`) beside the universal one (`luna-1.2.3.apk`):
  * the one for the first of [abis] that has its own wins, then the universal one, then any APK. The watch app's APK
- * (`kyllene-wear-1.2.3.apk`) is never offered: it installs on the watch, not the phone. It is known by `-wear-` after
- * the app's name, whatever that name is, so older `herald-wear-1.2.3.apk` releases are skipped too.
+ * (`luna-wear-1.2.3.apk`) is never offered: it installs on the watch, not the phone. It is known by `-wear-` after
+ * the app's name, whatever that name is, so older `luna-wear-1.2.3.apk` releases are skipped too.
  *
- * A desktop ([installer] set) takes the installer for its system instead (`kyllene-desktop-1.2.3.msi`).
+ * A desktop ([installer] set) takes the installer for its system instead (`luna-desktop-1.2.3.msi`).
  */
 internal fun parseRelease(release: JsonObject, abis: List<String>, installer: String? = null): AppUpdate? {
     val tag = release.text("tag_name") ?: return null
@@ -166,7 +166,7 @@ internal fun parseRelease(release: JsonObject, abis: List<String>, installer: St
     }
     if (installer != null) {
         val file = assets.firstOrNull { asset ->
-            asset.text("name")?.let { it.startsWith(DESKTOP_PREFIX, ignoreCase = true) && it.endsWith(installer, ignoreCase = true) } == true
+            asset.text("name")?.let { DESKTOP_PREFIXES.any { p -> it.startsWith(p, ignoreCase = true) } && it.endsWith(installer, ignoreCase = true) } == true
         }
         return offer(file)
     }
@@ -200,8 +200,8 @@ private val APK_ABIS = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
 /** How release.yml names the Wear OS app's APK: the app's name, then `-wear-` and the version. */
 private val WEAR_APK = Regex("-wear-\\d", RegexOption.IGNORE_CASE)
 
-/** How release.yml names the desktop installers. */
-private const val DESKTOP_PREFIX = "kyllene-desktop-"
+/** How release.yml names the desktop installers; releases from before Luna used the old app name. */
+private val DESKTOP_PREFIXES = listOf("luna-desktop-", "kyllene-desktop-")
 
 /** True when [candidate] is a higher `major.minor.patch` than [current]; a leading `v` and any `-suffix` are ignored. */
 internal fun isNewer(candidate: String, current: String): Boolean {

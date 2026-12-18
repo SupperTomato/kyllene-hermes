@@ -26,7 +26,7 @@ import kotlinx.coroutines.tasks.await
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Rings Herald on the watch along with the phone, when Hermes calls for an answer: Answer there starts a live call
+ * Rings Luna on the watch along with the phone, when Hermes calls for an answer: Answer there starts a live call
  * from the watch in that chat, which asks it aloud. Only when the gateway talks live, since the watch has no chat
  * to open instead; else the phone's own call shows on the watch as any notification does.
  */
@@ -42,11 +42,11 @@ class WatchRinger(
     private val capabilities = Wearable.getCapabilityClient(context)
     private val prefs = context.getSharedPreferences("watch_ringer", Context.MODE_PRIVATE)
 
-    /** The watches advertising Herald. Its capability can take minutes to reach the phone, or not come at all. */
+    /** The watches advertising Luna. Its capability can take minutes to reach the phone, or not come at all. */
     @Volatile
     private var advertised: Set<String> = emptySet()
 
-    /** The watches Herald heard from: whatever the capabilities say, Herald runs there. */
+    /** The watches Luna heard from: whatever the capabilities say, Luna runs there. */
     @Volatile
     private var heard: Set<String> = prefs.getStringSet(HEARD, null).orEmpty().toSet()
 
@@ -82,7 +82,7 @@ class WatchRinger(
         if (nodes.isNotEmpty()) relay.checkLiveVoice()
     }
 
-    /** Herald on watch [node] sent something: it can ring there. */
+    /** Luna on watch [node] sent something: it can ring there. */
     @Synchronized
     fun heardFrom(node: String) {
         if (node in heard) return
@@ -112,7 +112,7 @@ class WatchRinger(
         val path = if (ring.scope == null) WearPaths.RING else WearPaths.SCOPED_RING
         scope.launch {
             to.forEach { send(it, path, WearJson.encode(ring)) }
-            // No watch said it rings (no Herald there any more, its notifications off, on a call): the phone's call
+            // No watch said it rings (no Luna there any more, its notifications off, on a call): the phone's call
             // shows there instead.
             delay(RING_ON_MS)
             if (rung.containsKey(id) && id !in ringingOn && phoneCallShown.add(id)) {
@@ -123,7 +123,7 @@ class WatchRinger(
         return true
     }
 
-    /** Herald on a watch rings for [on]; should that come late, the phone's call shown there meanwhile goes. */
+    /** Luna on a watch rings for [on]; should that come late, the phone's call shown there meanwhile goes. */
     fun ringsOn(on: RingOn) {
         if (!rung.containsKey(on.requestId) || !ringingOn.add(on.requestId)) return
         if (phoneCallShown.remove(on.requestId)) notifications.showOnWatch(on.requestId, want = false, by = this)

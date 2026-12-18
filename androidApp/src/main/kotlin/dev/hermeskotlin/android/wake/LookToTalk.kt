@@ -87,7 +87,7 @@ internal class LookToTalk(private val app: Application) {
                 }.onFailure { if (continuation.isActive) continuation.resume(null) }
             } ?: return
             val camera = device
-            @Suppress("DEPRECATION") // The list form runs on every Android Kyllene does.
+            @Suppress("DEPRECATION") // The list form runs on every Android Luna does.
             camera.createCaptureSession(listOf(reader.surface), object : CameraCaptureSession.StateCallback() {
                 override fun onConfigured(session: CameraCaptureSession) {
                     runCatching {

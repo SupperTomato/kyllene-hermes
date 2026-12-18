@@ -1,7 +1,7 @@
 package dev.hermeskotlin.core.chat
 
 /**
- * What another app shared with Herald (Android's share sheet), as read off its intent: the text and
+ * What another app shared with Luna (Android's share sheet), as read off its intent: the text and
  * subject it sent, and the files (content URIs) it attached. Becomes a draft in a new chat, never a
  * message on its own.
  */

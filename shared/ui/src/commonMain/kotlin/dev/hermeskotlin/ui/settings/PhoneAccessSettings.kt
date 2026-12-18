@@ -186,7 +186,7 @@ private fun connectorLine(settings: AppSettings, status: ConnectorStatus): Strin
     return when (status.state) {
         ConnectorStatus.State.Off, ConnectorStatus.State.Checking -> stringResource(Res.string.p3access_connector_checking)
         ConnectorStatus.State.Offline -> stringResource(Res.string.phone_status_offline)
-        ConnectorStatus.State.HeraldPush -> stringResource(Res.string.p3access_connector_herald)
+        ConnectorStatus.State.HeraldPush -> stringResource(Res.string.p3access_connector_herald_push)
         ConnectorStatus.State.NotInstalled -> stringResource(Res.string.p3access_connector_missing)
         ConnectorStatus.State.NoAgents -> stringResource(Res.string.p3access_connector_no_agents)
         ConnectorStatus.State.On -> stringResource(Res.string.p3access_connector_on, status.registered.sorted().joinToString(", "))
@@ -221,7 +221,7 @@ private fun ApprovalRow(grant: PhoneApprovalGrant, nowMillis: Long, onRevoke: ()
     }
 }
 
-/** Allow for a while, under a phone tool's question in Herald: the next changes of that tool run without asking. */
+/** Allow for a while, under a phone tool's question in Luna: the next changes of that tool run without asking. */
 @Composable
 internal fun PhoneQuestionTimedAllow(allowFor: (PhoneApprovalSpan) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -172,7 +172,7 @@ internal class HealthConnectSummary(private val context: Context) : HealthDayRea
             put("end", end)
             put("interval", "day")
         }
-        // Only what Kyllene may read: a category not allowed in Health Connect is left out, not a failure.
+        // Only what Luna may read: a category not allowed in Health Connect is left out, not a failure.
         val granted = guarded { client().permissionController.getGrantedPermissions() }
         val readable = metrics.filter { m -> PhoneHealthRecords.readPermission(m)?.let { it in granted } == true }
         if (readable.isEmpty()) return JsonObject(emptyMap())

@@ -5,7 +5,7 @@
     <string name="p3access_connector_title">Utiliser le connecteur Hermes officiel</string>
     <string name="p3access_connector_detail">Les outils du téléphone sur un Hermes sans le plugin de Luna, via le hermes-mobile-app-connector qu’installe hermes update. Seuls les agents que tu choisis reçoivent quelque chose.</string>
     <string name="p3access_connector_checking">Vérification de la passerelle…</string>
-    <string name="p3access_connector_herald">Cette passerelle a le plugin de Luna : les outils du téléphone passent par lui, pas par le connecteur.</string>
+    <string name="p3access_connector_herald_push">Cette passerelle a le plugin de Luna : les outils du téléphone passent par lui, pas par le connecteur.</string>
     <string name="p3access_connector_missing">La passerelle n’a pas de hermes-mobile-app-connector. hermes update l’installe.</string>
     <string name="p3access_connector_no_agents">Aucun agent n’a encore rien : choisis ce que chacun peut utiliser dans Accès des agents.</string>
     <string name="p3access_connector_on">Activé pour %1$s.</string>

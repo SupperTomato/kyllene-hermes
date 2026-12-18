@@ -25,7 +25,7 @@ class PhoneTools3ReadAndComposeTest {
             assertTrue(tool !in all.enabledPhoneTools(), tool.id)
             assertEquals(tool, PhoneTools3.toolForGrant(PhoneTools3.grantFor(tool)!!))
         }
-        // Eight tools; alarms Kyllene keeps and the reply tiles are choices, not tools.
+        // Eight tools; alarms Luna keeps and the reply tiles are choices, not tools.
         // The eight of phone-tools3 and entry-automation3's settings tool.
         assertEquals(9, PhoneTools3.TOOLS.size)
         assertEquals(PhoneTools3.TOOLS.size, PhoneTools3.GRANTS.toSet().size)

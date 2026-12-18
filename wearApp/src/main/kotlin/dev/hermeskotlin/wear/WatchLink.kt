@@ -116,23 +116,23 @@ enum class PhoneState {
     /** No phone is connected to the watch. */
     NotConnected,
 
-    /** A phone is connected, but without Herald (or with one too old to answer). */
-    NoHerald,
+    /** A phone is connected, but without Luna (or with one too old to answer). */
+    NoLuna,
 
-    /** Herald is there, signed in to no gateway. */
+    /** Luna is there, signed in to no gateway. */
     SignedOut,
 
-    /** Herald is signed in, but not connected to its gateway right now; an ask waits for it a little. */
+    /** Luna is signed in, but not connected to its gateway right now; an ask waits for it a little. */
     Reconnecting,
 
-    /** Herald gave up on its gateway (a setting or the server is wrong); asking won't help until that's fixed. */
+    /** Luna gave up on its gateway (a setting or the server is wrong); asking won't help until that's fixed. */
     Unreachable,
 
     Ready,
 }
 
 /**
- * The watch's side of the companion: it sends what's asked to Herald on the phone, and turns what comes back into
+ * The watch's side of the companion: it sends what's asked to Luna on the phone, and turns what comes back into
  * [turn], [chats] and [phone]. It lives as long as the app, so updates that arrive with the screen off (through
  * [WatchListenerService]) are there when it's looked at again.
  *
@@ -309,7 +309,7 @@ class WatchLink(
                     }
                 } else if (withTimeoutOrNull(20_000) { waiting.await() } == null && statusRequest?.first == id) {
                     profileChecked = false
-                    _phone.value = PhoneState.NoHerald
+                    _phone.value = PhoneState.NoLuna
                     _chats.value = null
                 }
             } finally {
@@ -373,8 +373,8 @@ class WatchLink(
             delay(ANSWER_WITHIN_MS)
             val now = _turn.value
             if (now != null && now.askId == id && now.update.seq == 0 && now.running) {
-                _phone.value = PhoneState.NoHerald
-                fail(id, NO_HERALD.text(context))
+                _phone.value = PhoneState.NoLuna
+                fail(id, NO_LUNA.text(context))
             }
         }
     }
@@ -497,8 +497,8 @@ class WatchLink(
                 launch {
                     delay(ANSWER_WITHIN_MS)
                     if (_call.value?.id == id && callUpdateSeq == 0) {
-                        _phone.value = PhoneState.NoHerald
-                        finishCall(id, NO_HERALD.text(context))
+                        _phone.value = PhoneState.NoLuna
+                        finishCall(id, NO_LUNA.text(context))
                     }
                 }
                 launch {
@@ -683,7 +683,7 @@ class WatchLink(
         }
     }
 
-    /** What Herald says to the voice model, in the order it was said, though messages may overtake each other. */
+    /** What Luna says to the voice model, in the order it was said, though messages may overtake each other. */
     private fun onCallSend(events: CallEvents) {
         val now = _call.value ?: return
         if (events.callId != now.id || !now.active) return
@@ -763,7 +763,7 @@ class WatchLink(
                     phoneNode = sourceNode
                     profileChecked = false
                     clearHistory()
-                    HeraldWatch.of(context).callDisplay.bindPhone(sourceNode)
+                    LunaWatch.of(context).callDisplay.bindPhone(sourceNode)
                 }
             }
             when (path) {
@@ -894,10 +894,10 @@ class WatchLink(
     /** Round 3's messages from the phone ([dev.hermeskotlin.wearlink.Wear3PttPaths.STATE]), path and data. */
     val wear3Messages = kotlinx.coroutines.flow.MutableSharedFlow<Pair<String, ByteArray>>(extraBufferCapacity = 16)
 
-    /** Sends one of round 3's messages to Kyllene on the phone; null when it went, else what to tell the person. */
+    /** Sends one of round 3's messages to Luna on the phone; null when it went, else what to tell the person. */
     suspend fun sendWear3(path: String, data: ByteArray): String? = send(path, data)
 
-    /** Sends a message to Herald on the phone; null when it went, else what to tell the person. */
+    /** Sends a message to Luna on the phone; null when it went, else what to tell the person. */
     private suspend fun send(path: String, data: ByteArray, current: () -> Boolean = { true }): String? = reach(path, { data }, current) { node ->
         messages.sendMessage(node, path, data).await()
     }
@@ -914,7 +914,7 @@ class WatchLink(
         }
     }
 
-    /** Runs [block] with Herald's phone node; [path] and [data] go to the fake phone when it stands in. */
+    /** Runs [block] with Luna's phone node; [path] and [data] go to the fake phone when it stands in. */
     private suspend fun reach(path: String, data: () -> ByteArray, current: () -> Boolean = { true }, block: suspend (String) -> Unit): String? {
         return try {
             val node = reachablePhone()
@@ -931,7 +931,7 @@ class WatchLink(
             }
             if (path != WearPaths.STATUS && phoneNode != null && phoneNode != node.id) { profileChecked = false; return say(R.string.wear_phone_changed) }
             phoneNode = node.id
-            HeraldWatch.of(context).callDisplay.bindPhone(node.id)
+            LunaWatch.of(context).callDisplay.bindPhone(node.id)
             block(node.id)
             null
         } catch (e: CancellationException) {
@@ -941,11 +941,11 @@ class WatchLink(
         }
     }
 
-    /** The phone Herald talks to now. */
+    /** The phone Luna talks to now. */
     private suspend fun reachablePhone(): Node? {
         val phone = capabilities.getCapability(WearCapabilities.PHONE, CapabilityClient.FILTER_REACHABLE).await().nodes
-        // A phone's capabilities can reach the watch minutes after Herald is installed or updated there: until
-        // then the connected phone is tried anyway, and one without Herald never answers (ANSWER_WITHIN_MS).
+        // A phone's capabilities can reach the watch minutes after Luna is installed or updated there: until
+        // then the connected phone is tried anyway, and one without Luna never answers (ANSWER_WITHIN_MS).
         val connected = if (phone.isEmpty()) nodes.connectedNodes.await() else emptyList()
         return phone.firstOrNull { it.isNearby } ?: phone.firstOrNull() ?: connected.firstOrNull { it.isNearby } ?: connected.firstOrNull()
     }
@@ -959,8 +959,8 @@ class WatchLink(
     }
 
     companion object {
-        /** Kyllene on the phone didn't answer, for a screen to say. */
-        val NO_HERALD = WatchLine.Res(R.string.wear_phone_no_app)
+        /** Luna on the phone didn't answer, for a screen to say. */
+        val NO_LUNA = WatchLine.Res(R.string.wear_phone_no_app)
         private const val ANSWER_WITHIN_MS = 30_000L
         private const val CALL_POLL_MS = 100L
         private const val EVENT_GATHER_MS = 120L

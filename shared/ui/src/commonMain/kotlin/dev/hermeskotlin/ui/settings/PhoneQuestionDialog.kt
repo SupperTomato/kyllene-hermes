@@ -13,7 +13,7 @@ import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A phone tool asking before it changes something, while Herald is open: the same question as its notification,
+ * A phone tool asking before it changes something, while Luna is open: the same question as its notification,
  * answered here instead. [allow] runs from the tap, as Android wants for starting an alarm, a link or the share sheet.
  */
 class PhoneQuestion(

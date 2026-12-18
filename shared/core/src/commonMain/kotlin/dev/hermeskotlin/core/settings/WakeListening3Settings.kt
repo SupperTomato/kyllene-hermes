@@ -57,7 +57,7 @@ data class WakeListening3Settings(
      * looked at on the phone and never kept or sent. Off.
      */
     val lookToTalk: Boolean = false,
-    /** A deliberate shake with Kyllene in sight (screen on) presses Talk, or starts a voice chat when none is on. Off. */
+    /** A deliberate shake with Luna in sight (screen on) presses Talk, or starts a voice chat when none is on. Off. */
     val shakeToTalk: Boolean = false,
 )
 

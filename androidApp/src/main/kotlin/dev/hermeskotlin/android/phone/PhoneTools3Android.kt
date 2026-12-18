@@ -15,6 +15,6 @@ val phoneTools3AndroidModule = module {
 
 /** Starts them with the app: one line in HermesApplication. */
 fun startPhoneTools3(context: Context, koin: Koin) {
-    // Android forgets exact alarms on a restart or an update, which also start the app: Kyllene's own are set again.
+    // Android forgets exact alarms on a restart or an update, which also start the app: Luna's own are set again.
     koin.get<CoroutineScope>().launch { runCatching { koin.get<Tools3AlarmBook>().rescheduleAll() } }
 }

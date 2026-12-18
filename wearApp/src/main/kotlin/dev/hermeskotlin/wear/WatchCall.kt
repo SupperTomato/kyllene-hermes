@@ -35,7 +35,7 @@ import kotlin.math.sqrt
 /**
  * A live voice call on the watch, over WebRTC straight to the voice model: the watch's microphone with WebRTC's echo
  * cancelling (the voice comes out of the watch's speaker), and the `oai-events` channel. The phone trades the
- * [offer] for the model's answer ([answer]), since only it reaches the gateway. Herald's phone call, on the wrist.
+ * [offer] for the model's answer ([answer]), since only it reaches the gateway. Luna's phone call, on the wrist.
  * One call per instance.
  */
 class WatchCall(context: Context) {

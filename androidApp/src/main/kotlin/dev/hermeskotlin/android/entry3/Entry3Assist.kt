@@ -19,7 +19,7 @@ import dev.hermeskotlin.ui.assistant.ScreenRegion
 import org.koin.core.context.GlobalContext
 
 /**
- * The assistant's round-3 entry (R3-14-4, R3-14-3, R3-14-10), called from HeraldAssistSession with a few lines: which
+ * The assistant's round-3 entry (R3-14-4, R3-14-3, R3-14-10), called from LunaAssistSession with a few lines: which
  * gesture called it up, whether the screen's text goes through the privacy rules, and the accessibility service's
  * snapshot when Android hands the assistant no screen.
  */
@@ -40,7 +40,7 @@ object Entry3Assist {
     fun privacy(): Boolean = own().screenPrivacy
 
     /**
-     * The screen, read once through Kyllene's accessibility service, while the fallback is on and the service is enabled;
+     * The screen, read once through Luna's accessibility service, while the fallback is on and the service is enabled;
      * null otherwise. Taken in the show itself, before the panel's window can cover the app.
      */
     fun snapshot(): List<ScreenItem>? {

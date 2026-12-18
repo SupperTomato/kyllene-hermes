@@ -3,7 +3,7 @@ package dev.hermeskotlin.core.phone.tools3
 import kotlinx.serialization.Serializable
 
 /**
- * An alarm or a timer the agent set that Kyllene keeps and rings itself (Settings → Phone tools → Alarms → Kyllene
+ * An alarm or a timer the agent set that Luna keeps and rings itself (Settings → Phone tools → Alarms → Luna
  * keeps and rings them). [at] is a one-off ring (a timer, or an alarm for a date); a clock alarm has [hour], [minute]
  * and the [days] it repeats on (`mon`…`sun`), none for once. [profile] is the agent that set it, when the gateway said.
  */

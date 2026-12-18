@@ -325,7 +325,7 @@ private fun MathFormula.source() = if (display) "$$$latex$$" else "$$latex$"
 
 /** The pictures of the formulas [prepared] puts in its text, each sized to sit in the line. */
 private fun inlineFormulas(prepared: String, math: MathStyle, density: Density): Map<String, InlineTextContent> {
-    if ("herald-math:" !in prepared) return emptyMap()
+    if ("luna-math:" !in prepared) return emptyMap()
     return FORMULA_LINK.findAll(prepared).mapNotNull { match ->
         val link = match.groupValues[1]
         val formula = MathMarkup.formula(link) ?: return@mapNotNull null
@@ -339,7 +339,7 @@ private fun inlineFormulas(prepared: String, math: MathStyle, density: Density):
     }.toMap()
 }
 
-private val FORMULA_LINK = Regex("""!\[math]\((herald-math:[di]:[A-Za-z0-9_-]*)\)""")
+private val FORMULA_LINK = Regex("""!\[math]\((luna-math:[di]:[A-Za-z0-9_-]*)\)""")
 
 private fun ASTNode.linkDestination(content: String): String? {
     if (type == MarkdownElementTypes.LINK_DESTINATION) return getTextInNode(content).toString()

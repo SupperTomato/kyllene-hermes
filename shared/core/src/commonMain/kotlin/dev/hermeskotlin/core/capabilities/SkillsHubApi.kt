@@ -44,7 +44,7 @@ private data class OfficialResponse(val skills: List<HubSkill> = emptyList())
 class SkillsHubApi(
     private val client: HttpClient,
     private val pollIntervalMs: Long = 1_000,
-    /** How long, in waits between status reads, an action is polled before Herald stops waiting; the gateway keeps it going. */
+    /** How long, in waits between status reads, an action is polled before Luna stops waiting; the gateway keeps it going. */
     private val actionTimeoutMs: Long = 10 * 60_000,
 ) {
 
@@ -117,7 +117,7 @@ class SkillsHubApi(
         if (start.name.isBlank()) return ApiResult.Success(HubActionResult.Failed(listOf("The gateway didn't name the action.")))
 
         var outages = 0
-        // Time spent between reads; past actionTimeoutMs Herald stops waiting on an action that never ends.
+        // Time spent between reads; past actionTimeoutMs Luna stops waiting on an action that never ends.
         var waited = 0L
         while (true) {
             currentCoroutineContext().ensureActive() // a zero interval never suspends in delay

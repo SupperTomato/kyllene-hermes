@@ -26,19 +26,19 @@ import kotlin.system.exitProcess
 
 /**
  * Installs a release from the update banner. The installer is downloaded first, then:
- * - Windows: the MSI installs over this copy with only its progress bar showing, and Herald opens again after it.
- *   Herald quits first, as the installer can't replace the files of a running app.
+ * - Windows: the MSI installs over this copy with only its progress bar showing, and Luna opens again after it.
+ *   Luna quits first, as the installer can't replace the files of a running app.
  * - macOS and Linux: the DMG or DEB opens in the system's own installer (Finder, the software centre), which asks
  *   the user to finish there.
  *
- * Only an installed Herald does this; one run from a build opens the download in the browser instead.
+ * Only an installed Luna does this; one run from a build opens the download in the browser instead.
  */
 internal object DesktopUpdater : VerifyingUpdateInstaller {
 
     private val _download = MutableStateFlow<UpdateDownload>(UpdateDownload.Idle)
     override val download: StateFlow<UpdateDownload> = _download.asStateFlow()
 
-    /** Where jpackage's launcher put this copy of Herald; null when it wasn't installed. */
+    /** Where jpackage's launcher put this copy of Luna; null when it wasn't installed. */
     private val launcher: String? = System.getProperty("jpackage.app-path")?.takeIf { File(it).isFile }
 
     override suspend fun install(update: AppUpdate): Boolean {
@@ -49,7 +49,7 @@ internal object DesktopUpdater : VerifyingUpdateInstaller {
         val file = if (update.verifiable) {
             _download.value = UpdateDownload.Downloading(null)
             val checked = downloadVerified(
-                update, File(System.getProperty("java.io.tmpdir"), "herald-update"),
+                update, File(System.getProperty("java.io.tmpdir"), "luna-update"),
                 onProgress = { _download.value = UpdateDownload.Downloading(it) },
                 onVerifying = { _download.value = UpdateDownload.Verifying },
             )
@@ -83,8 +83,8 @@ internal object DesktopUpdater : VerifyingUpdateInstaller {
             .followRedirects(HttpClient.Redirect.NORMAL)
             .connectTimeout(Duration.ofSeconds(20))
             .build()
-        val name = url.substringAfterLast('/').substringBefore('?').ifBlank { "herald-update" }
-        val dir = File(System.getProperty("java.io.tmpdir"), "herald-update").apply { mkdirs() }
+        val name = url.substringAfterLast('/').substringBefore('?').ifBlank { "luna-update" }
+        val dir = File(System.getProperty("java.io.tmpdir"), "luna-update").apply { mkdirs() }
         val part = File(dir, "$name.part")
         val body = HttpResponse.BodyHandlers.ofFile(
             part.toPath(), StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING,
@@ -98,8 +98,8 @@ internal object DesktopUpdater : VerifyingUpdateInstaller {
     }
 
     /**
-     * Hands the MSI to a hidden PowerShell that waits for Herald to quit, installs it (a per-user install, so no
-     * admin prompt) and opens Herald again; then quits.
+     * Hands the MSI to a hidden PowerShell that waits for Luna to quit, installs it (a per-user install, so no
+     * admin prompt) and opens Luna again; then quits.
      */
     private fun runMsi(msi: File, launcher: String): Boolean {
         fun quoted(path: String) = "'" + path.replace("'", "''") + "'"

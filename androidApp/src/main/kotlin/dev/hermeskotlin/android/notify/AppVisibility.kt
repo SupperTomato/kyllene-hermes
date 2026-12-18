@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** An activity that shows none of Herald's chats, so it doesn't count as Herald being in sight: the call screen. */
+/** An activity that shows none of Luna's chats, so it doesn't count as Luna being in sight: the call screen. */
 interface OutOfSight
 
 /** Whether any of our activities is on screen; notifications only matter while none is. */
@@ -18,7 +18,7 @@ class AppVisibility(application: Application) {
 
     private val _assistant = MutableStateFlow(false)
 
-    /** The assistant panel is up over another app: Herald in use, though none of its chats is in sight. */
+    /** The assistant panel is up over another app: Luna in use, though none of its chats is in sight. */
     val assistant: StateFlow<Boolean> = _assistant.asStateFlow()
 
     private var started = 0

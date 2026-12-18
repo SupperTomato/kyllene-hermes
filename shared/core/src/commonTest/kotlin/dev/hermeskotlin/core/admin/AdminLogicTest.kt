@@ -82,9 +82,9 @@ class AdminLogicTest {
         log.record("c", "third")
 
         assertEquals(listOf("b", "c"), log.events.value.map { it.category })
-        val text = log.exportText("Kyllene test")
+        val text = log.exportText("Luna test")
         assertFalse("abcdef123" in text)
-        assertTrue(text.lines().first() == "Kyllene test")
+        assertTrue(text.lines().first() == "Luna test")
     }
 
     @Test

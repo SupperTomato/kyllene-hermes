@@ -18,7 +18,7 @@ class VoiceLiveTest {
     private fun voice(text: String, at: Long) = LiveFragment(LiveFragment.Speaker.Assistant, text, at, at + 100)
 
     @Test
-    fun readsTheEventsHeraldActsOn() {
+    fun readsTheEventsLunaActsOn() {
         val transcript = assertIs<LiveEvent.Transcript>(parseLiveEvent("""{"type":"session.input_transcript.delta","delta":"hi ","start_ms":10,"end_ms":250}"""))
         assertEquals(user("hi ", 10).copy(endMs = 250), transcript.fragment)
         assertEquals(LiveFragment.Speaker.Assistant, (parseLiveEvent("""{"type":"session.output_transcript.delta","delta":"yo"}""") as LiveEvent.Transcript).fragment.speaker)

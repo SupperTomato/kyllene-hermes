@@ -5,7 +5,7 @@ import kotlinx.serialization.json.jsonObject
 
 /**
  * Real snapshots produced by the server's `_snapshot_control`, verbatim from
- * herald-goals/control-snapshots.json (`empty`, `goal_active`, `goal_paused`, `goal_waiting`,
+ * luna-goals/control-snapshots.json (`empty`, `goal_active`, `goal_paused`, `goal_waiting`,
  * `goal_loop_heartbeat`, `goal_done`).
  */
 internal object ControlFixtures {

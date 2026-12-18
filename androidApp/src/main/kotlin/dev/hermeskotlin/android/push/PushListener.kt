@@ -69,7 +69,7 @@ class PushListener(
         scope.launch {
             withContext(Dispatchers.IO) { guard.remember(store.seen) }
             // Battery Saver pauses the stream, not the registration; the topic's backlog is read when it ends. A
-            // UnifiedPush distributor the gateway posts to holds the connection instead: no stream of Herald's own.
+            // UnifiedPush distributor the gateway posts to holds the connection instead: no stream of Luna's own.
             combine(settings.settings, store.changes, saver.paused, store.up.changes) { prefs, _, paused, _ ->
                 prefs?.pushAnywhere == true && !paused && store.gateway() != null && !distributed(prefs)
             }
@@ -137,7 +137,7 @@ class PushListener(
     }
 
     private suspend fun receive(device: PushStore.Device, event: NtfyEvent) {
-        // Only the gateway Herald is signed in to may speak: not one it left, not one it never pinned. One look at
+        // Only the gateway Luna is signed in to may speak: not one it left, not one it never pinned. One look at
         // which that is, so what it says goes to the gateway that signed it even if the app switches meanwhile.
         val gateway = gateways.current()?.gatewayUrl
         val gatewayUrl = gateway?.value

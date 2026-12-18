@@ -29,7 +29,7 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.HermesApplication
 import dev.hermeskotlin.android.entry3.Entry3Assist
 import dev.hermeskotlin.core.entry3.Entry3PanelOpening
@@ -62,7 +62,7 @@ import org.koin.core.component.get
  * Compose needs the owners an activity would provide, so the session is its own lifecycle, saved-state
  * and view-model owner, alive from [onCreate] to [onDestroy] and resumed while shown.
  */
-class HeraldAssistSession(context: Context) :
+class LunaAssistSession(context: Context) :
     VoiceInteractionSession(context),
     LifecycleOwner,
     SavedStateRegistryOwner,
@@ -114,15 +114,15 @@ class HeraldAssistSession(context: Context) :
     }
 
     override fun onCreateContentView(): View = ComposeView(context).apply {
-        setViewTreeLifecycleOwner(this@HeraldAssistSession)
-        setViewTreeSavedStateRegistryOwner(this@HeraldAssistSession)
-        setViewTreeViewModelStoreOwner(this@HeraldAssistSession)
-        setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnLifecycleDestroyed(this@HeraldAssistSession))
+        setViewTreeLifecycleOwner(this@LunaAssistSession)
+        setViewTreeSavedStateRegistryOwner(this@LunaAssistSession)
+        setViewTreeViewModelStoreOwner(this@LunaAssistSession)
+        setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnLifecycleDestroyed(this@LunaAssistSession))
         setContent {
             AssistantPanel(
                 model = model,
                 microphoneAllowed = microphone.value,
-                onOpenHerald = ::openInHerald,
+                onOpenLuna = ::openInLuna,
                 onAllowMicrophone = ::askForMicrophone,
                 onOpenScreenSettings = ::openScreenSettings,
                 onClose = ::hide,
@@ -145,12 +145,12 @@ class HeraldAssistSession(context: Context) :
         val action = resolveAction(args, showFlags)
         currentAction = action
         // Which gesture called it up (entry3/Entry3Assist.kt): a corner swipe opens it quietly, with no microphone.
-        val opening = if (args?.getBoolean(HeraldAssistService.EXTRA_RESUME) == true) Entry3PanelOpening.AsBefore else Entry3Assist.opening(args, showFlags)
+        val opening = if (args?.getBoolean(LunaAssistService.EXTRA_RESUME) == true) Entry3PanelOpening.AsBefore else Entry3Assist.opening(args, showFlags)
         when (action) {
             AssistantEntryAction.ShowPanel -> {
                 // Read on every show: it may have just been allowed, which is why the panel came back.
                 microphone.value = microphoneAllowed()
-                if (args?.getBoolean(HeraldAssistService.EXTRA_RESUME) == true) {
+                if (args?.getBoolean(LunaAssistService.EXTRA_RESUME) == true) {
                     model.resume()
                 } else {
                     screenshot = null
@@ -192,7 +192,7 @@ class HeraldAssistSession(context: Context) :
         }
     }
 
-    // The one-structure form: Android calls it for the app in front on every version Herald runs on.
+    // The one-structure form: Android calls it for the app in front on every version Luna runs on.
     @Deprecated("Superseded by onHandleAssist(AssistState) on API 29, which calls this for the app in front")
     override fun onHandleAssist(data: Bundle?, structure: AssistStructure?, content: AssistContent?) {
         if (currentAction != AssistantEntryAction.ShowPanel) return
@@ -242,14 +242,14 @@ class HeraldAssistSession(context: Context) :
     /** Resolves the entry action synchronously using in-memory settings or the cold-start SharedPreferences mirror. */
     private fun resolveAction(args: Bundle?, showFlags: Int): AssistantEntryAction {
         // A corner swipe with the gestures told apart always opens the panel, quietly, whatever Assistant launch says.
-        if (args?.getBoolean(HeraldAssistService.EXTRA_RESUME) != true && Entry3Assist.opening(args, showFlags) == Entry3PanelOpening.Quiet) {
+        if (args?.getBoolean(LunaAssistService.EXTRA_RESUME) != true && Entry3Assist.opening(args, showFlags) == Entry3PanelOpening.Quiet) {
             return AssistantEntryAction.ShowPanel
         }
         val mode = get<SettingsStore>().settings.value?.assistantLaunch
             ?: parseAssistantLaunch(context.getSharedPreferences(PREF_WINDOW_NAME, Context.MODE_PRIVATE).getString(KEY_ASSISTANT_LAUNCH, null))
         val activeCall = get<VoiceCallKeeper>().holding || isVoiceChatActiveOrStarting() || PhoneCallActivity.isActive
         return decideAssistantEntry(
-            isResume = args?.getBoolean(HeraldAssistService.EXTRA_RESUME) == true,
+            isResume = args?.getBoolean(LunaAssistService.EXTRA_RESUME) == true,
             mode = mode,
             activeVoiceCall = activeCall,
         )
@@ -257,23 +257,23 @@ class HeraldAssistSession(context: Context) :
 
     /** Brings an already-active voice call forward without creating a new chat or restarting audio. */
     private fun revealActiveCall() {
-        val target = if (PhoneCallActivity.isActive) PhoneCallActivity::class.java else HeraldActivity::class.java
+        val target = if (PhoneCallActivity.isActive) PhoneCallActivity::class.java else LunaActivity::class.java
         val intent = Intent(context, target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         startActivityFromAssist(intent)
     }
 
-    /** Hands off to [HeraldActivity] to open a fresh chat in the active profile and start voice automatically. */
+    /** Hands off to [LunaActivity] to open a fresh chat in the active profile and start voice automatically. */
     private fun launchFreshVoiceChat() {
         (context.applicationContext as? HermesApplication)?.pendingAssistantFreshVoice = true
-        val intent = Intent(context, HeraldActivity::class.java)
+        val intent = Intent(context, LunaActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            .putExtra(HeraldActivity.EXTRA_ASSISTANT_FRESH_VOICE, true)
+            .putExtra(LunaActivity.EXTRA_ASSISTANT_FRESH_VOICE, true)
         startActivityFromAssist(intent)
     }
 
     /**
-     * Prefer [Context.startActivity] (same path as [openInHerald] and notifications) so the
-     * `singleTask` [HeraldActivity] reliably receives `onNewIntent` with extras even when originally
+     * Prefer [Context.startActivity] (same path as [openInLuna] and notifications) so the
+     * `singleTask` [LunaActivity] reliably receives `onNewIntent` with extras even when originally
      * launched via its `MainActivity` launcher alias; fall back to [startAssistantActivity] if restricted.
      */
     private fun startActivityFromAssist(intent: Intent) {
@@ -299,9 +299,9 @@ class HeraldAssistSession(context: Context) :
         hide()
     }
 
-    /** Herald, on the panel's chat once it has one; also where the microphone is allowed. */
-    private fun openInHerald(storedSessionId: String?) {
-        val intent = Intent(context, HeraldActivity::class.java)
+    /** Luna, on the panel's chat once it has one; also where the microphone is allowed. */
+    private fun openInLuna(storedSessionId: String?) {
+        val intent = Intent(context, LunaActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         storedSessionId?.let { intent.putExtra(ChatNotifications.EXTRA_OPEN_SESSION, it) }
         context.startActivity(intent)

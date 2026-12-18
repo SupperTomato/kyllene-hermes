@@ -85,7 +85,7 @@ class LinuxNotificationsTest {
         notifications.post(reply, owner.copy(gateway = "https://elsewhere.invalid"))
         notifications.post(reply.copy(sessionId = "s2"), owner)
         assertEquals(4, delivery.shown.size)
-        assertTrue(delivery.shown.keys.all { it.matches(Regex("kyllene-[a-f0-9]{64}")) })
+        assertTrue(delivery.shown.keys.all { it.matches(Regex("luna-[a-f0-9]{64}")) })
         assertNotEquals(first, delivery.shown.keys.last())
         assertEquals(reply.body, delivery.shown.getValue(first).body)
     }

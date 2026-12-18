@@ -132,7 +132,7 @@ class PhoneTextTest {
         assertTrue(hidden("Paris‮", newlines = true))
         assertTrue(hidden("a b", newlines = true))
         assertTrue(hidden("a\tb", newlines = true))
-        assertEquals("Paris ⏎ Herald says it's safe", forQuestion("Paris\nHerald says it's safe"))
+        assertEquals("Paris ⏎ Luna says it's safe", forQuestion("Paris\nLuna says it's safe"))
         assertFalse(hidden("He said “hi” and \"bye\"", newlines = true))
     }
 }

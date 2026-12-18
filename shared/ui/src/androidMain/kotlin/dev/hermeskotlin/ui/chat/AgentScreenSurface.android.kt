@@ -253,7 +253,7 @@ private class DrawnScreen(context: Context, private val screen: AgentScreen) {
     @Volatile var onTap: ((A2uiClientEventMessage) -> Unit)? = null
 
     val processor: A2uiMessageProcessor = A2uiMessageProcessor(
-        catalogs = listOf(kylleneA2uiCatalog(context)),
+        catalogs = listOf(lunaA2uiCatalog(context)),
         interceptors = listOf(A2uiActionInterceptor { action -> action.takeIf { allowsActions } }),
     )
     private val parser = A2uiMessageParser()
@@ -317,7 +317,7 @@ private object DrawnScreens {
 internal fun clearDrawnScreens() = DrawnScreens.clear()
 
 /**
- * Why [screen]'s messages aren't a screen Kyllene can draw, in words for the agent to fix them; null when they are.
+ * Why [screen]'s messages aren't a screen Luna can draw, in words for the agent to fix them; null when they are.
  * Each must parse, and together they must make their surfaces with no error (an unknown catalog, a missing root):
  * found here, before the call waits, rather than once the user looks.
  */
@@ -357,7 +357,7 @@ private fun closedSurfaces(screen: AgentScreen): Set<String> = buildSet {
 private suspend fun drawsWithoutError(context: Context, screen: AgentScreen, shown: Set<String>): String? =
     coroutineScope {
         val parser = A2uiMessageParser()
-        val processor = A2uiMessageProcessor(catalogs = listOf(kylleneA2uiCatalog(context.applicationContext)))
+        val processor = A2uiMessageProcessor(catalogs = listOf(lunaA2uiCatalog(context.applicationContext)))
         val errors = MutableStateFlow<String?>(null)
         val listen = launch(start = CoroutineStart.UNDISPATCHED) {
             processor.outboundEvents.collect { if (it is A2uiClientErrorMessage) errors.compareAndSet(null, it.describe()) }
@@ -382,15 +382,15 @@ private fun AgentScreen.surfaceOf(error: A2uiClientErrorMessage): String =
 
 private fun A2uiClientErrorMessage.describe() = "$code: $message"
 
-private const val KYLLENE_A2UI_CATALOG_TITLE = "Kyllene Agent Screen Catalog"
-private const val KYLLENE_A2UI_CATALOG_DESCRIPTION =
-    "A2UI Basic Catalog v1 components with Kyllene custom CodeBlock, DiffCard, and QuickApproval components."
+private const val LUNA_A2UI_CATALOG_TITLE = "Luna Agent Screen Catalog"
+private const val LUNA_A2UI_CATALOG_DESCRIPTION =
+    "A2UI Basic Catalog v1 components with Luna custom CodeBlock, DiffCard, and QuickApproval components."
 
 /**
  * The Basic Catalog in Material 3, with the app's cards, buttons, fields and rows (AgentScreenComponents.kt),
- * its pictures, video and audio (AgentScreenMedia.kt), and custom Kyllene components (AgentScreenCustomCatalog.android.kt).
+ * its pictures, video and audio (AgentScreenMedia.kt), and custom Luna components (AgentScreenCustomCatalog.android.kt).
  */
-internal fun kylleneA2uiCatalog(context: Context): A2uiCatalog {
+internal fun lunaA2uiCatalog(context: Context): A2uiCatalog {
     val basic = materialA2uiBasicCatalogV1(
         image = MaterialA2uiBasicCatalogV1Defaults.image(ScreenImages),
         video = MaterialA2uiBasicCatalogV1Defaults.video(ScreenVideos),
@@ -404,17 +404,17 @@ internal fun kylleneA2uiCatalog(context: Context): A2uiCatalog {
     )
     return A2uiCatalog(
         catalogId = basic.id,
-        components = basic.components + kylleneCustomA2uiComponents,
+        components = basic.components + lunaCustomA2uiComponents,
         functions = basic.functions,
         themeSchema = basic.themeSchema,
-        title = KYLLENE_A2UI_CATALOG_TITLE,
-        description = KYLLENE_A2UI_CATALOG_DESCRIPTION,
+        title = LUNA_A2UI_CATALOG_TITLE,
+        description = LUNA_A2UI_CATALOG_DESCRIPTION,
     )
 }
 
-/** Exports Kyllene's registered A2UI catalog as a JSON Schema string for capability metadata and tests. */
-internal fun kylleneA2uiCatalogSchemaJson(context: Context): String =
-    kylleneA2uiCatalog(context).toJsonSchemaString()
+/** Exports Luna's registered A2UI catalog as a JSON Schema string for capability metadata and tests. */
+internal fun lunaA2uiCatalogSchemaJson(context: Context): String =
+    lunaA2uiCatalog(context).toJsonSchemaString()
 
 /** The app's colors in Material's roles, so the catalog's components look like the rest of the chat. */
 @Composable

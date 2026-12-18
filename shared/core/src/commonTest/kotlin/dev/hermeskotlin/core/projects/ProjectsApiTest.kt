@@ -21,7 +21,7 @@ class ProjectsApiTest {
     private val tree = HermesJson.parseToJsonElement(
         """[
           {"id":"__no_project__","label":"Home","path":null,"isAuto":false,"isNoProject":true,"sessionCount":7,"repos":[]},
-          {"id":"p1","label":"herald","path":"/srv/herald","color":"blue","isAuto":false,"isNoProject":false,"sessionCount":3,"repos":[]},
+          {"id":"p1","label":"luna","path":"/srv/luna","color":"blue","isAuto":false,"isNoProject":false,"sessionCount":3,"repos":[]},
           {"id":"/srv/scratch","label":"scratch","path":"/srv/scratch","isAuto":true,"isNoProject":false,"sessionCount":12,"repos":[]},
           {"id":"/srv/empty","label":"empty","path":"/srv/empty","isAuto":true,"sessionCount":0,"repos":[]},
           {"id":"/srv/cron-only","label":"cron-only","path":"/srv/cron-only","isAuto":true,"sessionCount":14,"sessionIds":[],"repos":[]},
@@ -36,7 +36,7 @@ class ProjectsApiTest {
         // Held by the tree's own window...
         assertEquals("/srv/real", projects.projectOf("x", cwd = null)?.id)
         // ...or, for a chat the window doesn't reach, by the folder it works in.
-        assertEquals("p1", projects.projectOf("unknown", cwd = "/srv/herald")?.id)
+        assertEquals("p1", projects.projectOf("unknown", cwd = "/srv/luna")?.id)
         assertNull(projects.projectOf("unknown", cwd = "/nowhere"))
 
         // Where it can go: every project with a folder, but not the one it is in, and never Home.
@@ -45,8 +45,8 @@ class ProjectsApiTest {
         assertTrue(targets.none { it.isNoProject })
 
         // Trailing slashes still match the chat's current project.
-        assertEquals("p1", projects.projectOf("unknown", cwd = "/srv/herald/")?.id)
-        assertTrue(projects.moveTargetsFor("unknown", cwd = "/srv/herald/").none { it.id == "p1" })
+        assertEquals("p1", projects.projectOf("unknown", cwd = "/srv/luna/")?.id)
+        assertTrue(projects.moveTargetsFor("unknown", cwd = "/srv/luna/").none { it.id == "p1" })
 
         // A compressed chat whose tip id is newer than the tree snapshot still matches via lineageIds.
         val compressed = dev.hermeskotlin.core.sessions.SessionSummary(
@@ -201,16 +201,16 @@ class ProjectsApiTest {
         val home = projects.last()
         assertTrue(home.isNoProject)
         assertEquals(null, home.path)
-        assertEquals("/srv/herald", projects[1].path)
+        assertEquals("/srv/luna", projects[1].path)
         assertTrue(projects.first().isAuto)
     }
 
     @Test
     fun aProjectsChatsAreEveryLanesRowsOnceNewestFirst() {
         val project = HermesJson.parseToJsonElement(
-            """{"id":"p1","label":"herald","repos":[
+            """{"id":"p1","label":"luna","repos":[
                 {"id":"r1","groups":[
-                  {"id":"main","sessions":[{"id":"a","title":"Old","last_active":100,"cwd":"/srv/herald"},{"id":"b","title":"New","last_active":300}]},
+                  {"id":"main","sessions":[{"id":"a","title":"Old","last_active":100,"cwd":"/srv/luna"},{"id":"b","title":"New","last_active":300}]},
                   {"id":"wt","sessions":[{"id":"c","started_at":200},{"id":"a","title":"Old","last_active":100}]}
                 ]},
                 {"id":"r2","groups":[{"id":"x","sessions":[{"title":"no id"}]}]}
@@ -244,17 +244,17 @@ class ProjectsApiTest {
         fake.answer = { call ->
             when (call.method) {
                 "projects.delete" -> """{"projects":[],"active_id":null}"""
-                "projects.create" -> """{"project":{"id":"p_herald","name":"Herald","folders":[]}}"""
+                "projects.create" -> """{"project":{"id":"p_luna","name":"Luna","folders":[]}}"""
                 else -> """{"project":null}"""
             }
         }
         val api = ProjectsApi(fake.start())
 
-        assertEquals("p_herald", api.create("work", "  Herald  ", " /srv/herald "))
+        assertEquals("p_luna", api.create("work", "  Luna  ", " /srv/luna "))
         val create = fake.sent("projects.create").single().params
-        assertEquals("Herald", create["name"]?.jsonPrimitive?.content)
+        assertEquals("Luna", create["name"]?.jsonPrimitive?.content)
         assertEquals("work", create["profile"]?.jsonPrimitive?.content)
-        assertEquals(listOf("/srv/herald"), create["folders"]?.jsonArray?.map { it.jsonPrimitive.content })
+        assertEquals(listOf("/srv/luna"), create["folders"]?.jsonArray?.map { it.jsonPrimitive.content })
 
         api.create(null, "No folder", "  ")
         val bare = fake.sent("projects.create").last().params
@@ -273,9 +273,9 @@ class ProjectsApiTest {
     @Test
     fun aRefusedFolderComesBackAsTheGatewaysMessage() = runTest {
         val fake = FakeGateway(backgroundScope)
-        fake.answer = { call -> call.error(5063, "folder already belongs to project 'herald'") }
+        fake.answer = { call -> call.error(5063, "folder already belongs to project 'luna'") }
         val api = ProjectsApi(fake.start())
-        val e = assertFailsWith<RpcException> { api.create(null, "Dup", "/srv/herald") }
+        val e = assertFailsWith<RpcException> { api.create(null, "Dup", "/srv/luna") }
         assertTrue(e.message.orEmpty().contains("already belongs"))
     }
 

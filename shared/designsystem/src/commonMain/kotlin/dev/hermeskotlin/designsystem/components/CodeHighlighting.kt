@@ -94,7 +94,7 @@ object CodeHighlighter {
     )
 
     private val TOKEN_THEME = SyntaxTheme(
-        key = "herald-tokens",
+        key = "luna-tokens",
         code = 0,
         keyword = 1,
         string = 2,

@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
 /**
- * Keeps Kyllene answering while the browser is in front during a sign-in in the browser. The browser comes back
+ * Keeps Luna answering while the browser is in front during a sign-in in the browser. The browser comes back
  * through a listener on 127.0.0.1 inside the app; without this, Android freezes the app in the background and the
  * browser's redirect to it never gets an answer (#555). Up only from just before the browser opens until the sign-in
  * ends, and never longer than the gateway waits for one.
@@ -84,7 +84,7 @@ class SignInService : Service() {
 /**
  * [SignInKeepAlive] on Android: holds [SignInService] up while a sign-in waits for the browser. With battery usage
  * Restricted, Android drops the browser's connection to the app however it is held, so the service isn't started then
- * and [restricted] tells the sign-in screen to say so; it is checked again whenever Kyllene comes back in sight, and a
+ * and [restricted] tells the sign-in screen to say so; it is checked again whenever Luna comes back in sight, and a
  * sign-in still waiting is held up once the restriction is lifted. All on the main thread, as the service's callbacks
  * and the sign-in are.
  */

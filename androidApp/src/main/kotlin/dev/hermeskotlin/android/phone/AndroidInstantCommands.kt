@@ -25,7 +25,7 @@ import java.util.Locale
 /**
  * The instant commands on Android ([InstantCommand]): each hands its intent to the clock, phone, maps, music app or
  * the app named, or works the flashlight, the volume or the media keys itself, and says what it did in the app's
- * language. The user asked for it in their own words, so nothing asks first. An app is only started while Kyllene (or
+ * language. The user asked for it in their own words, so nothing asks first. An app is only started while Luna (or
  * its assistant panel) is in front, as Android allows; otherwise, and when it can't be done here (no contact by that
  * name, no clock app), the words go to Hermes instead.
  */
@@ -100,7 +100,7 @@ class AndroidInstantCommands(
         }
         is InstantCommand.Call -> {
             val (name, number) = if (command.number) command.who to command.who else contact(command.who) ?: (null to null)
-            // The dialer with the number in it: the user presses call, as Kyllene may not place calls itself.
+            // The dialer with the number in it: the user presses call, as Luna may not place calls itself.
             number?.let { start(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", it, null))) }?.let { text(R.string.pt2_instant_call, name ?: it) }
         }
         is InstantCommand.Navigate -> {
@@ -117,7 +117,7 @@ class AndroidInstantCommands(
         }
     }
 
-    /** Starts [intent] while Kyllene is in front and something takes it; null otherwise. */
+    /** Starts [intent] while Luna is in front and something takes it; null otherwise. */
     private fun start(intent: Intent): Unit? {
         if (!inFront()) return null
         if (intent.resolveActivity(context.packageManager) == null) return null

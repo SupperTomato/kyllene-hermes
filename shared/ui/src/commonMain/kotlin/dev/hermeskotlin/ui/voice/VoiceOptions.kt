@@ -38,7 +38,7 @@ data class VoiceOptions(
     /** A profile that picked GPT-Live gets a live call; off, the chained chat, whatever it picked. */
     val liveCalls: Boolean = true,
     /**
-     * Push to talk or Talk waiting for a press keeps going with Herald out of sight, holding the earphones' button and
+     * Push to talk or Talk waiting for a press keeps going with Luna out of sight, holding the earphones' button and
      * the microphone service, so a press still records with the phone in a pocket or locked. Off, it ends there.
      */
     val backgroundButton: Boolean = false,

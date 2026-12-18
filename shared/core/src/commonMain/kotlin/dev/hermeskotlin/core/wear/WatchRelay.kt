@@ -88,7 +88,7 @@ interface WatchOutbox {
 }
 
 /**
- * Kyllene's side of the watch companion: what the watch asks goes to Hermes from here, over the phone's gateway
+ * Luna's side of the watch companion: what the watch asks goes to Hermes from here, over the phone's gateway
  * connection and sign-in, and the turn goes back to the watch as it runs ([ReplyUpdate]s), then read aloud in the
  * gateway's voice. The watch's chat runs in its own [ChatSession], never the one open in the app, so talking
  * on the watch doesn't move the phone off its chat; [ChatHost.sideChats] keeps its replies out of the phone's
@@ -317,7 +317,7 @@ class WatchRelay(
         val saved = gateways.current()
         val state = connection.state.value
         val signedIn = saved != null && auth.hasStoredSession(saved.gatewayUrl) && state !is ConnectionState.SessionExpired
-        // Idle counts: Kyllene connects when asked, it just holds no connection while in the background.
+        // Idle counts: Luna connects when asked, it just holds no connection while in the background.
         val reachable = state is ConnectionState.Connected || state is ConnectionState.Idle
         val gateway = saved?.gatewayUrl?.takeIf { signedIn }
         val profile = gateway?.let { if (owner != null && owner.gateway == it.value) owner.profile else botProfile ?: profiles.get(it) }

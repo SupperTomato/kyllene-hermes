@@ -29,15 +29,20 @@ sealed interface AppLink {
         const val SCHEME = "hermes"
 
         /**
-         * The desktop app's own scheme (`herald://session/<id>`): Hermes Desktop owns `hermes://` on a computer,
-         * so Herald registers this one there instead.
+         * Luna's own scheme (`luna://session/<id>`). The desktop registers only this one (Hermes Desktop owns
+         * `hermes://` on a computer); Android registers it beside [SCHEME].
          */
-        const val DESKTOP_SCHEME = "herald"
+        const val DESKTOP_SCHEME = "luna"
+
+        /** Schemes of the app's names before Luna, still read when a link with one reaches the app. */
+        val LEGACY_SCHEMES = setOf("herald", "kyllene")
 
         /** The link [uri] names, or null when it isn't one of ours. */
         fun parse(uri: String): AppLink? {
             val scheme = uri.substringBefore(':', "")
-            if (!scheme.equals(SCHEME, ignoreCase = true) && !scheme.equals(DESKTOP_SCHEME, ignoreCase = true)) return null
+            if (!scheme.equals(SCHEME, ignoreCase = true) && !scheme.equals(DESKTOP_SCHEME, ignoreCase = true) &&
+                scheme.lowercase() !in LEGACY_SCHEMES
+            ) return null
             val rest = uri.substringAfter(':').removePrefix("//").substringBefore('?').substringBefore('#')
             val query = uri.substringAfter('?', "").substringBefore('#')
             val host = rest.substringBefore('/').lowercase()

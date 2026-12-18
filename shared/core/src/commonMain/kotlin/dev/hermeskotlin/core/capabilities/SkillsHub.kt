@@ -114,7 +114,7 @@ sealed interface HubActionResult {
 
     data class Failed(override val lines: List<String>) : HubActionResult
 
-    /** Herald stopped waiting; the gateway may still finish it. [lines] says so. */
+    /** Luna stopped waiting; the gateway may still finish it. [lines] says so. */
     data class StillRunning(override val lines: List<String>) : HubActionResult
 }
 

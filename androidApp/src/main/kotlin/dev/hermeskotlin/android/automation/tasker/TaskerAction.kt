@@ -4,7 +4,7 @@ import android.os.Bundle
 import dev.hermeskotlin.core.automation.AutomationPrompt
 
 /**
- * The Locale plugin API and Tasker's extensions to it, as Herald's action uses them: Tasker opens the action's settings
+ * The Locale plugin API and Tasker's extensions to it, as Luna's action uses them: Tasker opens the action's settings
  * with [ACTION_EDIT] and fires it with [ACTION_FIRE]; a host that runs actions synchronously waits for the reply
  * ([RESULT_PENDING], then the completion intent) and gets it back as local variables. The values are TaskerPlugin.java's
  * (joaomgcd/TaskerPluginSample, taskerpluginlibrary).

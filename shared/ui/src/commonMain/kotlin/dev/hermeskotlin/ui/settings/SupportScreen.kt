@@ -49,13 +49,13 @@ import dev.hermeskotlin.ui.sessions.SubpageHeader
 import dev.hermeskotlin.ui.update.LocalSupportOffer
 import org.jetbrains.compose.resources.stringResource
 
-/** Where Kyllene's code lives; a star there helps other people find it. */
-internal const val REPO_URL = "https://github.com/Giton22/kyllene"
+/** Where Luna's code lives: its source, a star, and problems reported. A star there helps other people find it. */
+internal const val REPO_URL = "https://github.com/SupperTomato/luna"
 
-/** One-time tips, by card or PayPal. The same account as `ko_fi` in `.github/FUNDING.yml`. */
+/** One-time tips, by card or PayPal, for the original author of Kyllene, the app Luna is built on. */
 internal const val KOFI_URL = "https://ko-fi.com/giton"
 
-/** Monthly or one-time sponsorship. The same account as `github` in `.github/FUNDING.yml`. */
+/** Monthly or one-time sponsorship of the original author of Kyllene, the app Luna is built on. */
 internal const val SPONSORS_URL = "https://github.com/sponsors/Giton22"
 
 /**
@@ -79,7 +79,7 @@ internal object Credits {
     fun profile(login: String) = "https://github.com/$login"
 }
 
-/** Settings › Support Kyllene: a star, the two ways to give, and the people behind the app. */
+/** Settings › Support: a star for Luna, the two ways to give to the original app's author, and the people behind it. */
 @Composable
 internal fun SupportSection(onOpenCredits: () -> Unit) {
     val open = rememberSupportLink()

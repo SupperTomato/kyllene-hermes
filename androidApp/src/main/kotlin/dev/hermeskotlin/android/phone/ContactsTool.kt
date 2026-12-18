@@ -64,7 +64,7 @@ internal class ContactsTool(private val context: Context) {
         var address: String? = null
     }
 
-    /** Whether Kyllene may read the contacts at all; without it, only the people list answers. */
+    /** Whether Luna may read the contacts at all; without it, only the people list answers. */
     fun allowed(): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
 

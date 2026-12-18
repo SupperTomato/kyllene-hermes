@@ -48,7 +48,7 @@ class BackupWiringTest {
         val header = (backup.readHeader(export.bytes) as BackupResult.Success).value
         assertEquals("android", header.platform)
         assertFalse(header.encrypted)
-        assertTrue(export.fileName, export.fileName.startsWith("kyllene-backup-${header.device}-"))
+        assertTrue(export.fileName, export.fileName.startsWith("luna-backup-${header.device}-"))
 
         val preview = (backup.preview(export.bytes) as BackupResult.Success).value
         // Nothing differs from what was just exported, and there's no chat background to carry.

@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 
 /**
  * The reply-finished sound on the computer (Settings › Notifications › More notification settings): a short tone,
- * made in the app, when the open chat's reply ends while Kyllene's window has the focus. Out of focus the desktop's
+ * made in the app, when the open chat's reply ends while Luna's window has the focus. Out of focus the desktop's
  * own notification tells it. A computer has no buzzes.
  */
 class Notify3DesktopCues(

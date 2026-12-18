@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Approvals and questions in the watch's chat, as the phone's usual notifications: the watch says to answer on
- * the phone, where an approval asks for an unlock first. Posted whether or not Herald is in sight, since the
+ * the phone, where an approval asks for an unlock first. Posted whether or not Luna is in sight, since the
  * app never shows the watch's chat; answered through [dev.hermeskotlin.android.notify.NotificationActionReceiver].
  */
 @OptIn(ExperimentalCoroutinesApi::class)

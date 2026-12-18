@@ -51,7 +51,7 @@ actual val platformModule: Module = module {
     single<NetworkChanges> { AndroidNetworkChanges(androidContext()) }
     // The gateway engine's KeyChain lookup needs an application context at handshake time.
     single<Unit>(createdAtStart = true) { MtlsAppContext.context = androidContext() }
-    // The browser sign-in comes back through this link; the app's manifest gives it to HeraldActivity.
+    // The browser sign-in comes back through this link; the app's manifest gives it to LunaActivity.
     single<LoopbackReceiver> { LoopbackHttpReceiver("${androidContext().packageName}:/signed-in") }
     single { WallpaperStore(FileBlobFile(File(androidContext().filesDir, "wallpaper.jpg")), get()) }
     single { dev.hermeskotlin.core.proactive.ProactiveFiles { name -> FileBlobFile(File(File(androidContext().filesDir, "mini-apps"), name)) } }

@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * The open chat's bot starting to use its browser or the computer's screen while Kyllene is out of sight: a phone
+ * The open chat's bot starting to use its browser or the computer's screen while Luna is out of sight: a phone
  * notification through [Notify3Gate] under its own category ([Notify3Kind.ScreenUse], off until turned on in
  * Settings › Chat), so quiet hours and the daily cap apply. In sight, the chat's own capsule says it instead. It reads
  * only the chat the app already follows; nothing more is polled.

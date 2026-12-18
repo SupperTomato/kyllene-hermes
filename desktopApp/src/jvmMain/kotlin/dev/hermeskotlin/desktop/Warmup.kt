@@ -2,7 +2,7 @@ package dev.hermeskotlin.desktop
 
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.unit.Density
-import dev.hermeskotlin.ui.preview.HeraldPreview
+import dev.hermeskotlin.ui.preview.LunaPreview
 import dev.hermeskotlin.ui.preview.PreviewScene
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -94,7 +94,7 @@ internal object Warmup {
 
     internal fun draw(scene: PreviewScene, dispatcher: CoroutineDispatcher) {
         val composed = ImageComposeScene(width = 1280, height = 800, density = Density(1f), coroutineContext = dispatcher) {
-            HeraldPreview(scene)
+            LunaPreview(scene)
         }
         try {
             composed.render(0).close()

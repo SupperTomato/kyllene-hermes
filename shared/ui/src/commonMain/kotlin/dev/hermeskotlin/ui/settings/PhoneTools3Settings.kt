@@ -47,7 +47,7 @@ internal val PhoneTool.tools3TitleRes: StringResource
         PhoneTool.Compose -> Res.string.pt3_tool_compose
         PhoneTool.Wifi -> Res.string.pt3_tool_wifi
         PhoneTool.ScreenRecord -> Res.string.pt3_tool_screenrec
-        PhoneTool.KylleneSettings -> Res.string.ea3_tool_settings
+        PhoneTool.LunaSettings -> Res.string.ea3_tool_settings
         else -> Res.string.settings_phone_tools
     }
 
@@ -61,7 +61,7 @@ internal val PhoneTool.tools3DetailRes: StringResource
         PhoneTool.Compose -> Res.string.pt3_tool_compose_detail
         PhoneTool.Wifi -> Res.string.pt3_tool_wifi_detail
         PhoneTool.ScreenRecord -> Res.string.pt3_tool_screenrec_detail
-        PhoneTool.KylleneSettings -> Res.string.ea3_tool_settings_detail
+        PhoneTool.LunaSettings -> Res.string.ea3_tool_settings_detail
         else -> Res.string.settings_phone_tools
     }
 
@@ -75,7 +75,7 @@ internal val PhoneTool.tools3Icon: ImageVector
         PhoneTool.Compose -> Lucide.Send
         PhoneTool.Wifi -> Lucide.Wifi
         PhoneTool.ScreenRecord -> Lucide.Video
-        PhoneTool.KylleneSettings -> Lucide.SlidersHorizontal
+        PhoneTool.LunaSettings -> Lucide.SlidersHorizontal
         else -> Lucide.Wrench
     }
 
@@ -170,7 +170,7 @@ internal fun PhoneTools3Sections(settings: AppSettings, onSettings: ((AppSetting
 }
 
 /**
- * On an agent's access page: Kyllene's own round-3 tools, each given to this agent or not. Like the other grants,
+ * On an agent's access page: Luna's own round-3 tools, each given to this agent or not. Like the other grants,
  * one only counts while its tool is switched on.
  */
 @Composable

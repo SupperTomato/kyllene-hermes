@@ -52,7 +52,7 @@ class GatewayBackupsTest {
 
         val entry = setup.backups.upload(home, bytes, name(15)).value()
 
-        val path = "/home/tester/.kyllene-backups/kyllene-backup-test-phone-8-2026-12-04-1115.json"
+        val path = "/home/tester/.kyllene-backups/luna-backup-test-phone-8-2026-12-04-1115.json"
         assertEquals(GatewayBackupEntry(name(15), path, bytes.size.toLong(), 1_800_000_060.0, setup.install.codec.readHeader(bytes)), entry)
         assertContentEquals(bytes, setup.files.files.getValue(path).bytes)
         val form = setup.files.uploads.single()
@@ -69,13 +69,13 @@ class GatewayBackupsTest {
 
         val entry = setup.backups.upload(home, setup.mine(), name(15)).value()
 
-        assertEquals("kyllene-backup-test-phone-8-2026-12-04-1115-2.json", entry.name)
+        assertEquals("luna-backup-test-phone-8-2026-12-04-1115-2.json", entry.name)
         assertEquals(setup.files.path(entry.name), entry.path)
         assertEquals(listOf(entry.name, name(15)), setup.files.names())
         assertEquals(2, setup.files.uploads.size)
 
         // A third the same minute takes the next free name.
-        assertEquals("kyllene-backup-test-phone-8-2026-12-04-1115-3.json", setup.backups.upload(home, setup.mine(), name(15)).value().name)
+        assertEquals("luna-backup-test-phone-8-2026-12-04-1115-3.json", setup.backups.upload(home, setup.mine(), name(15)).value().name)
         assertEquals(5, setup.files.uploads.size)
     }
 
@@ -122,7 +122,7 @@ class GatewayBackupsTest {
         setup.files.put(name(10), setup.mine())
         setup.files.put("notes.json", "{}".encodeToByteArray())
         setup.files.put(name(12, "test-laptop"), backupFile("{}"))
-        setup.files.put("kyllene-backup-test-phone-8.json.upload", ByteArray(3))
+        setup.files.put("luna-backup-test-phone-8.json.upload", ByteArray(3))
         setup.files.put(name(11), setup.mine())
         setup.files.folders += setup.files.path(name(30))
 

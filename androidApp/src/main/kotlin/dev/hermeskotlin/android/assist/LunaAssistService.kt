@@ -9,13 +9,13 @@ import android.speech.RecognitionService
 import android.speech.SpeechRecognizer
 
 /**
- * Makes Herald selectable as the phone's digital assistant (Settings → Default apps → Digital assistant
+ * Makes Luna selectable as the phone's digital assistant (Settings → Default apps → Digital assistant
  * app). Once picked, the assist gesture — holding the power or home button, or swiping up from a bottom
- * corner — opens [HeraldAssistSession] over whatever is on screen. Nothing runs here: Android keeps this
- * service bound while Herald is the assistant, and it has nothing to listen for (hotwords are for
+ * corner — opens [LunaAssistSession] over whatever is on screen. Nothing runs here: Android keeps this
+ * service bound while Luna is the assistant, and it has nothing to listen for (hotwords are for
  * preinstalled assistants).
  */
-class HeraldAssistService : VoiceInteractionService() {
+class LunaAssistService : VoiceInteractionService() {
 
     override fun onReady() {
         super.onReady()
@@ -28,7 +28,7 @@ class HeraldAssistService : VoiceInteractionService() {
     }
 
     companion object {
-        private var running: HeraldAssistService? = null
+        private var running: LunaAssistService? = null
 
         /** Set on a show that picks the panel up where it left off, rather than a new call-up. */
         const val EXTRA_RESUME = "resume"
@@ -43,7 +43,7 @@ class HeraldAssistService : VoiceInteractionService() {
 
         /**
          * Calls the assistant up as its gesture does, for the wake phrase heard in the background (PhoneWake). False
-         * when Herald isn't the phone's assistant, so the caller can offer the call another way.
+         * when Luna isn't the phone's assistant, so the caller can offer the call another way.
          */
         fun wake(): Boolean {
             val service = running ?: return false
@@ -52,15 +52,15 @@ class HeraldAssistService : VoiceInteractionService() {
     }
 }
 
-class HeraldAssistSessionService : VoiceInteractionSessionService() {
-    override fun onNewSession(args: Bundle?): VoiceInteractionSession = HeraldAssistSession(this)
+class LunaAssistSessionService : VoiceInteractionSessionService() {
+    override fun onNewSession(args: Bundle?): VoiceInteractionSession = LunaAssistSession(this)
 }
 
 /**
- * Android only accepts an assistant that names a speech recognizer of its own. Herald's dictation goes
+ * Android only accepts an assistant that names a speech recognizer of its own. Luna's dictation goes
  * through the gateway from inside the panel, so this one turns every other app away.
  */
-class HeraldRecognitionService : RecognitionService() {
+class LunaRecognitionService : RecognitionService() {
     override fun onStartListening(recognizerIntent: Intent?, listener: Callback) {
         listener.error(SpeechRecognizer.ERROR_RECOGNIZER_BUSY)
     }

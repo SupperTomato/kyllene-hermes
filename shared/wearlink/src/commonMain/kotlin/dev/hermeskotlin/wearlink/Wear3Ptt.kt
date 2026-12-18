@@ -11,13 +11,13 @@ import kotlinx.serialization.Serializable
 /** The remote's Data Layer paths. Under [WearPaths.PREFIX], so both apps' listeners take them; older apps ignore them. */
 object Wear3PttPaths {
     /** Watch → phone: a [Wear3PttPress], the remote went down: start listening on the phone. */
-    const val START = "/herald/ptt/start"
+    const val START = "/luna/ptt/start"
 
     /** Watch → phone: a [Wear3PttPress], the remote came up: send what the phone heard. */
-    const val STOP = "/herald/ptt/stop"
+    const val STOP = "/luna/ptt/stop"
 
     /** Phone → watch: a [Wear3PttState], what the phone did with the last press. */
-    const val STATE = "/herald/ptt/state"
+    const val STATE = "/luna/ptt/state"
 }
 
 /** One press of the remote; [id] names it, so the phone's answer is matched to it. */

@@ -140,7 +140,7 @@ internal actual fun Appearance3PhoneRows(settings: AppSettings, onUpdate: ((AppS
     )
 }
 
-/** The system's live wallpaper preview with Kyllene's set in it; the wallpaper list where that isn't offered. */
+/** The system's live wallpaper preview with Luna's set in it; the wallpaper list where that isn't offered. */
 private fun openWallpaperPicker(context: Context) {
     val component = ComponentName(context.packageName, APPEARANCE3_WALLPAPER_SERVICE)
     val direct = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)

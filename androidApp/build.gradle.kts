@@ -51,7 +51,7 @@ android {
 
     defaultConfig {
         // The installed identity; the Kotlin packages keep their original dev.hermeskotlin name.
-        applicationId = "dev.herald.android"
+        applicationId = "io.github.suppertomato.luna"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         // 1.2.3 -> 10203: each release installs over the last, as long as the tags only go up.
@@ -163,7 +163,7 @@ android {
             signingConfig = signingConfigs.findByName("release")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
-        // "Kyllene Dev": a build that installs beside the real app, with its own data and sign-in, for trying work
+        // "Luna Dev": a build that installs beside the real app, with its own data and sign-in, for trying work
         // in progress on a phone without touching the installed app. It's built like a release (R8, not
         // debuggable), so it scrolls and animates as the real app will; a debuggable Compose build runs far slower.
         // It keeps the debug key, so each one installs over the last.
@@ -189,7 +189,7 @@ dependencies {
     implementation(libs.androidx.fragment)
     implementation(libs.koin.android)
     implementation(libs.androidx.health.connect)
-    // The Wear OS companion's link to Kyllene's Wear OS app (wearApp), kept out of the `foss` flavor for F-Droid.
+    // The Wear OS companion's link to Luna's Wear OS app (wearApp), kept out of the `foss` flavor for F-Droid.
     "fullImplementation"(libs.play.services.wearable)
     "fullImplementation"(libs.kotlinx.coroutines.play.services)
     // Scans a gateway's setup QR code on the connect screen (Google's code scanner: no camera permission).
@@ -202,7 +202,7 @@ dependencies {
     "fullImplementation"("com.google.ai.edge.litert:litert:${libs.versions.litert.get()}") {
         exclude(group = "com.google.android.play", module = "ai-delivery")
     }
-    // The Pebble companion's link to Kyllene's Pebble watchapp (pebbleApp), through the Pebble phone app.
+    // The Pebble companion's link to Luna's Pebble watchapp (pebbleApp), through the Pebble phone app.
     implementation(libs.pebblekit2.client)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit4)

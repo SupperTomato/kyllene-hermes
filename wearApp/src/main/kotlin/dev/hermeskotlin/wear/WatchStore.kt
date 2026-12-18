@@ -18,7 +18,7 @@ data class WatchChatChoice(val id: String?, val title: String?, val model: Strin
 /** What the watch remembers between launches: its chat, whether replies are read aloud, and the last reply (for the tile). */
 class WatchStore(context: Context) {
 
-    private val prefs = context.getSharedPreferences("herald_watch", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("luna_watch", Context.MODE_PRIVATE)
 
     var phoneScope: WatchScope?
         get() = prefs.getString(PHONE_SCOPE, null)?.let { WearJson.decode<WatchScope>(it.encodeToByteArray()) }

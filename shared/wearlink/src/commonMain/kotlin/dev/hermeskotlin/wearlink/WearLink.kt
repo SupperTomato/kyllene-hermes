@@ -6,7 +6,7 @@ import kotlinx.serialization.json.Json
 import kotlin.io.encoding.Base64
 
 /**
- * The Data Layer paths Herald's phone and watch apps talk on. The watch asks and the phone answers: the phone
+ * The Data Layer paths Luna's phone and watch apps talk on. The watch asks and the phone answers: the phone
  * holds the gateway connection; the watch remembers routing scope but never a gateway sign-in.
  *
  * Messages carry JSON ([WearJson]). Audio, too large for a message, goes over a channel whose path says what
@@ -14,85 +14,85 @@ import kotlin.io.encoding.Base64
  */
 object WearPaths {
     /** Watch → phone: a [WatchAsk]. */
-    const val ASK = "/herald/ask"
+    const val ASK = "/luna/ask"
     /** Dedicated bot paths keep an older phone from interpreting these as ordinary-chat requests. */
-    const val BOT_ASK = "/herald/bot/ask"
+    const val BOT_ASK = "/luna/bot/ask"
 
     /** Watch → phone: a [WatchStop], to end the running turn. */
-    const val STOP = "/herald/stop"
+    const val STOP = "/luna/stop"
 
     /** Watch → phone: an optional [ChatListRequest] for the recent chats. Phone → watch: a [ChatList]. */
-    const val CHATS = "/herald/chats"
+    const val CHATS = "/luna/chats"
 
     /** Read-only stored conversation pages; large replies use a channel on the same path. */
-    const val HISTORY = "/herald/history"
+    const val HISTORY = "/luna/history"
 
     /** Watch → phone: an optional [PhoneStatusRequest] asking how the phone stands. Phone → watch: a [PhoneStatus]. */
-    const val STATUS = "/herald/status"
+    const val STATUS = "/luna/status"
 
     /**
      * Watch → phone: a [GatewaySwitch], to move the phone to another of its saved gateways ([PhoneStatus.gateways]).
      * The phone answers on [STATUS] as for a [PhoneStatusRequest], once it has switched.
      */
-    const val GATEWAY = "/herald/gateway"
+    const val GATEWAY = "/luna/gateway"
 
     /** Phone → watch: pull the current browsing context again. */
-    const val PROFILE_CHANGED = "/herald/profile/changed"
+    const val PROFILE_CHANGED = "/luna/profile/changed"
 
     /** Phone → watch: a [ReplyUpdate], again each time the turn moves on. */
-    const val REPLY = "/herald/reply"
+    const val REPLY = "/luna/reply"
 
     /** Watch → phone: a request ID; phone → watch: its resolved [DefaultCallTarget]. */
-    const val DEFAULT_CALL = "/herald/call/default"
+    const val DEFAULT_CALL = "/luna/call/default"
     /** Phone-owned display snapshot and optional image Asset, synchronized by Data Layer. */
-    const val CALL_DISPLAY = "/herald/call/display"
+    const val CALL_DISPLAY = "/luna/call/display"
     /** A [CallStart] carrying a validated default request ID; older phones ignore this path. */
-    const val DEFAULT_CALL_START = "/herald/call/default/start"
+    const val DEFAULT_CALL_START = "/luna/call/default/start"
     /** The offer for a still-active scoped ring; only phones that understand the ring may accept it. */
-    const val SCOPED_CALL_START = "/herald/call/scoped/start"
+    const val SCOPED_CALL_START = "/luna/call/scoped/start"
     /** Watch → phone: a [CallStart], the watch's WebRTC offer for a selected conversation. */
-    const val CALL_START = "/herald/call/start"
-    const val BOT_CALL_START = "/herald/bot/call/start"
+    const val CALL_START = "/luna/call/start"
+    const val BOT_CALL_START = "/luna/bot/call/start"
 
     /** Watch → phone: [CallEvents], what the voice model sent on the call's event channel. */
-    const val CALL_EVENTS = "/herald/call/events"
+    const val CALL_EVENTS = "/luna/call/events"
 
     /** Phone → watch: [CallEvents] for the watch to send on the call's event channel. */
-    const val CALL_SEND = "/herald/call/send"
+    const val CALL_SEND = "/luna/call/send"
 
     /** Phone → watch: a [CallUpdate], again each time the call moves on. */
-    const val CALL_UPDATE = "/herald/call/update"
+    const val CALL_UPDATE = "/luna/call/update"
 
     /** Phone → watch: an optional bounded [CallPicture] for the active call. */
-    const val CALL_PICTURE = "/herald/call/picture"
+    const val CALL_PICTURE = "/luna/call/picture"
 
     /** Watch → phone: a [CallEnd], hung up on the watch. */
-    const val CALL_END = "/herald/call/end"
+    const val CALL_END = "/luna/call/end"
 
     /** Phone → watch: a [WatchRing], Hermes calling for an answer. */
-    const val RING = "/herald/ring"
+    const val RING = "/luna/ring"
 
     /** Older watches ignore scoped rings and receive the phone notification instead. */
-    const val SCOPED_RING = "/herald/ring/scoped"
+    const val SCOPED_RING = "/luna/ring/scoped"
 
     /**
      * Phone → watch: a [RingEnd], the ring is over (answered or declined on the phone, rung out, or answered
      * elsewhere). Watch → phone: a [RingEnd], picked up ([RingEnd.answered]) or declined on the watch.
      */
-    const val RING_END = "/herald/ring/end"
+    const val RING_END = "/luna/ring/end"
 
     /**
-     * Watch → phone: a [RingOn], the watch rings. Without it (no Herald there, notifications off, on a call) the
+     * Watch → phone: a [RingOn], the watch rings. Without it (no Luna there, notifications off, on a call) the
      * phone's own call shows on the watch, as any notification does.
      */
-    const val RING_ON = "/herald/ring/on"
+    const val RING_ON = "/luna/ring/on"
 
     /** Every path above and below starts with this; the apps' listeners filter on it. */
-    const val PREFIX = "/herald/"
+    const val PREFIX = "/luna/"
 
-    private const val RECORDING = "/herald/recording/"
-    private const val BOT_RECORDING = "/herald/bot/recording/"
-    private const val SPEECH = "/herald/speech/"
+    private const val RECORDING = "/luna/recording/"
+    private const val BOT_RECORDING = "/luna/bot/recording/"
+    private const val SPEECH = "/luna/speech/"
 
     /**
      * Watch → phone channel: a spoken ask, for the gateway to transcribe. Its stream is a [RecordedAsk]: the
@@ -145,8 +145,8 @@ object WearPaths {
 
 /** The capability names each app declares (res/values/wear.xml), so each finds the other among the paired nodes. */
 object WearCapabilities {
-    const val PHONE = "herald_phone"
-    const val WATCH = "herald_watch"
+    const val PHONE = "luna_phone"
+    const val WATCH = "luna_watch"
 }
 
 /** A conversation's owner; a present null profile means the gateway's launch profile. */
@@ -298,7 +298,7 @@ data class WatchAccent(val revision: String, val fill: Int, val text: Int, val o
 }
 
 /**
- * Whether Herald on the phone is signed in to a gateway, and [connected]: connected to it, or ready to connect
+ * Whether Luna on the phone is signed in to a gateway, and [connected]: connected to it, or ready to connect
  * when asked; false while it's (re)connecting or failing to. [failed]: it gave up, and won't connect on its own.
  */
 @Serializable
@@ -345,7 +345,7 @@ data class GatewaySwitch(val url: String, val requestId: String? = null, val acc
  * to the voice model), but it has no gateway: the phone trades its offer for the model's answer through the
  * gateway, and runs the conversation. What the model sends on the event channel goes to the phone; when it hands
  * a request over, the phone runs it as a Hermes turn in the watch's chat and sends the reply back for the voice
- * to say, as Herald does for its own calls.
+ * to say, as Luna does for its own calls.
  */
 
 /** Starts call [id] in [chatId] (null: a new chat), with the watch's WebRTC [offerSdp]. */

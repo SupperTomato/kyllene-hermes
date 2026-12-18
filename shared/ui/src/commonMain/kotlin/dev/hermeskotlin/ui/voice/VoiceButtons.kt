@@ -52,7 +52,7 @@ internal fun voicePress(key: VoiceKey, chat: VoiceChatState, canStart: Boolean, 
 
 /**
  * The earphones' and the car's buttons for the chat's voice. The chat screen binds its controller while it shows
- * ([bind]); the platform tells each key event ([press]): the activity's own keys while Herald is in front, and its
+ * ([bind]); the platform tells each key event ([press]): the activity's own keys while Luna is in front, and its
  * media session ([voiceOn]) while the voice is on, out of sight or with the screen locked too.
  *
  * A press is one press however it's told: its down and up, the repeats while held, or the same event from both the

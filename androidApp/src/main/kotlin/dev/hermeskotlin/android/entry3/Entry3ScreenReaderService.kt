@@ -19,7 +19,7 @@ import dev.hermeskotlin.ui.assistant.ScreenRegion
 import org.koin.core.context.GlobalContext
 
 /**
- * Kyllene's screen reader for the assistant (R3-14-10, after hermes-mobile-build's ScreenReaderService, Apache-2.0): read
+ * Luna's screen reader for the assistant (R3-14-10, after hermes-mobile-build's ScreenReaderService, Apache-2.0): read
  * only when the assistant is called up and Android handed it no screen. It acts on no events, skips password fields and
  * everything under them, masks codes, and keeps nothing. Its component is disabled unless Settings › Triggers and
  * shortcuts › Read the screen when Android gives none is on, so it isn't even listed in Accessibility before that.

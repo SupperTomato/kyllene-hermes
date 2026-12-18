@@ -15,7 +15,7 @@ import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.phone.PhoneTool
 import dev.hermeskotlin.core.phone.PhoneToolException
@@ -58,7 +58,7 @@ class PhoneConfirmations(
     )
 
     /**
-     * A question as Herald shows it: [key] answers it through [allow] or [deny]. [timed] when Allow may also be given
+     * A question as Luna shows it: [key] answers it through [allow] or [deny]. [timed] when Allow may also be given
      * for a while; a destructive action always asks, so it never is.
      */
     data class Asked(val key: String, val title: String, val what: String, val timed: Boolean = false)
@@ -77,7 +77,7 @@ class PhoneConfirmations(
     }
 
     /**
-     * The channel questions go on. It gets through Do Not Disturb (priority only) once Herald may manage Do Not
+     * The channel questions go on. It gets through Do Not Disturb (priority only) once Luna may manage Do Not
      * Disturb, which the Sound tool needs anyway: else the agent could never ask to turn it off. Created again
      * before each question, since that access can come after the channel was first made, and when the language
      * changes, so it takes the new name.
@@ -176,7 +176,7 @@ class PhoneConfirmations(
                         } else if (!pending.done.isCompleted) {
                             val cant = cantAsk()
                                 ?: if (post(id, key, title, what, timed = keep != null)) null else "Android didn't show the question, so the phone couldn't ask the user."
-                            // Seen in Herald already: it's there again when the user comes back.
+                            // Seen in Luna already: it's there again when the user comes back.
                             if (cant != null && !askedInApp) throw PhoneToolException(cant)
                         }
                     }
@@ -200,14 +200,14 @@ class PhoneConfirmations(
     }
 
     /**
-     * Tells the user something a tool did on its own (a watched place fired), on the same channel; a tap opens Herald.
+     * Tells the user something a tool did on its own (a watched place fired), on the same channel; a tap opens Luna.
      * Not a question: nothing waits for it.
      */
     @SuppressLint("MissingPermission") // Without the permission Android drops it, which is all that can be done.
     fun tell(id: String, title: String, text: String) {
         createChannel()
         // The activity, not the launch intent: that names the app icon's alias, which a new icon turns off.
-        val launch = Intent(context, HeraldActivity::class.java)
+        val launch = Intent(context, LunaActivity::class.java)
             .setAction(Intent.ACTION_MAIN)
             .addCategory(Intent.CATEGORY_LAUNCHER)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
@@ -253,7 +253,7 @@ class PhoneConfirmations(
                 .setAuthenticationRequired(true)
                 .build())
             .apply {
-                // A third button: Allow, and the next ones for 10 minutes. The longer spans are in Herald's own question.
+                // A third button: Allow, and the next ones for 10 minutes. The longer spans are in Luna's own question.
                 if (timed) {
                     val forAWhile = PendingIntent.getActivity(
                         context, id + 1,
@@ -284,10 +284,10 @@ class PhoneConfirmations(
         /** Process-wide: the activity and receiver Android makes find the waiting question here. */
         internal val waiting = ConcurrentHashMap<String, Pending>()
 
-        /** The questions waiting, oldest first, for Herald to ask while it's open. */
+        /** The questions waiting, oldest first, for Luna to ask while it's open. */
         val asking = MutableStateFlow<List<Asked>>(emptyList())
 
-        /** Whether Herald is open and unlocked, so a question is asked there and not in a notification. */
+        /** Whether Luna is open and unlocked, so a question is asked there and not in a notification. */
         val inApp = MutableStateFlow(false)
 
         private inline fun withToolFailure(action: () -> Unit) {

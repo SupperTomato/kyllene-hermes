@@ -1,7 +1,7 @@
 package dev.hermeskotlin.core.voice
 
 /*
- * Where a live call's audio goes: headphones first. Ported from the kyllene fork's LiveAudioRoute
+ * Where a live call's audio goes: headphones first. Ported from the luna fork's LiveAudioRoute
  * (kyllene/v0.18.0-voice-default-and-cache, 9248f590c, MIT): a call headset as before, else any other private output
  * such as music-only (A2DP) Bluetooth earbuds or glasses, played as media, else the phone's speaker.
  */

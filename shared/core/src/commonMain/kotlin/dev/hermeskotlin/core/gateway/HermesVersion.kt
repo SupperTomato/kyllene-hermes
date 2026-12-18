@@ -13,7 +13,7 @@ data class HermesVersion(val major: Int, val minor: Int, val patch: Int) : Compa
     override fun compareTo(other: HermesVersion): Int = compareValuesBy(this, other, { it.major }, { it.minor }, { it.patch })
 
     companion object {
-        /** The oldest Hermes Agent Kyllene supports. Older ones still connect, with a warning. */
+        /** The oldest Hermes Agent Luna supports. Older ones still connect, with a warning. */
         val OLDEST_SUPPORTED = HermesVersion(0, 22, 0)
 
         /** What a build that isn't a release reports. */

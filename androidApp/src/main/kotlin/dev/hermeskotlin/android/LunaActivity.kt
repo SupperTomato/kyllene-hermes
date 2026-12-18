@@ -67,7 +67,7 @@ import org.koin.android.ext.android.inject
  * A FragmentActivity because BiometricPrompt (App lock) needs one. Open for the chat bubble's copy of it
  * (notify/Notify3BubbleActivity.kt).
  */
-open class HeraldActivity : FragmentActivity() {
+open class LunaActivity : FragmentActivity() {
 
     // The last theme shown, read synchronously so the window behind the first frame already matches it.
     private val windowPrefs by lazy { getSharedPreferences("window", MODE_PRIVATE) }
@@ -109,7 +109,7 @@ open class HeraldActivity : FragmentActivity() {
         if (windowPrefs.contains(KEY_DARK)) applyWindowTheme(windowPrefs.getBoolean(KEY_DARK, false))
         // The stored setting is read asynchronously; this copy decides the very first frame.
         val lockOn = windowPrefs.getBoolean(KEY_APP_LOCK, false)
-        // Switching the app icon restarts Herald in a new task: that's no fresh open, so it stays unlocked.
+        // Switching the app icon restarts Luna in a new task: that's no fresh open, so it stays unlocked.
         appLock.onLaunch(lockOn, fresh = savedInstanceState == null && !AppIconRestart.take())
         lockGate.hideFromRecents(lockOn)
         promptOnResume = appLock.locked.value
@@ -270,14 +270,14 @@ open class HeraldActivity : FragmentActivity() {
         val room = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_ROOM)
         val sessionId = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_SESSION)
         val title = intent.getStringExtra(ChatNotifications.EXTRA_OPEN_TITLE)
-        // hermes://bedside: bedside mode over the app.
-        if (intent.data?.toString()?.startsWith("hermes://bedside", ignoreCase = true) == true) {
+        // hermes://bedside (or luna://bedside): bedside mode over the app.
+        if (intent.data?.toString()?.let { it.startsWith("hermes://bedside", true) || it.startsWith("luna://bedside", true) } == true) {
             dev.hermeskotlin.ui.bedside.BedsideMode.show()
             intent.data = null
             return
         }
         // A gateway's setup link (its QR code, read by the camera): the connect screen takes it from here.
-        intent.data?.toString()?.takeIf { it.startsWith("hermes://connect", ignoreCase = true) }?.let { uri ->
+        intent.data?.toString()?.takeIf { dev.hermeskotlin.core.gateway.isConnectLinkScheme(it.substringBefore("://")) && it.substringAfter("://").startsWith("connect", true) }?.let { uri ->
             dev.hermeskotlin.core.gateway.ConnectLink.parse(uri)?.let(dev.hermeskotlin.core.gateway.ConnectLinkInbox::offer)
             intent.data = null
             return
@@ -411,7 +411,7 @@ open class HeraldActivity : FragmentActivity() {
     }
 
     companion object {
-        /** Internal extra from [dev.hermeskotlin.android.assist.HeraldAssistSession] for direct fresh voice mode. */
+        /** Internal extra from [dev.hermeskotlin.android.assist.LunaAssistSession] for direct fresh voice mode. */
         const val EXTRA_ASSISTANT_FRESH_VOICE = "dev.hermeskotlin.assistant.FRESH_VOICE"
         private const val KEY_DARK = "dark"
         private const val KEY_ASKED_NOTIFICATIONS = "asked_notifications"

@@ -18,7 +18,7 @@ internal interface NotificationPortal : DBusInterface {
     class Icon(@field:Position(0) val kind: String, @field:Position(1) val value: Variant<*>) : Struct()
 }
 
-internal fun notificationPayload(notice: PortalNotice, appId: String = System.getenv("FLATPAK_ID") ?: "app.kyllene.Kyllene"): Map<String, Variant<*>> = mapOf(
+internal fun notificationPayload(notice: PortalNotice, appId: String = System.getenv("FLATPAK_ID") ?: "io.github.suppertomato.Luna"): Map<String, Variant<*>> = mapOf(
     "title" to Variant(notice.title),
     "body" to Variant(notice.body),
     "icon" to Variant(NotificationPortal.Icon("themed", Variant(listOf(appId, "dialog-information"), "as"))),

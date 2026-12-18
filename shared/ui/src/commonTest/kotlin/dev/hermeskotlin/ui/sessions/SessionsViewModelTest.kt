@@ -352,7 +352,7 @@ class SessionsViewModelTest {
         vm.awaitLoaded()
         assertEquals(null, vm.roster.value)
 
-        // Herald opened out of reach; the gateway comes back.
+        // Luna opened out of reach; the gateway comes back.
         offline = false
         connection!!.start(gateway.gatewayUrl)
 
@@ -493,7 +493,7 @@ class SessionsViewModelTest {
             projects = mapOf(
                 "projects.tree" to """{"projects":[
                     {"id":"__no_project__","label":"Home","isNoProject":true,"sessionCount":1},
-                    {"id":"p1","label":"herald","path":"/srv/herald","sessionCount":1}]}""",
+                    {"id":"p1","label":"luna","path":"/srv/luna","sessionCount":1}]}""",
                 "projects.project_sessions" to """{"project":{"id":"p1","repos":[{"groups":[{"sessions":[{"id":"z","title":"Older work","last_active":200},{"id":"a","title":"Alpha","last_active":100}]}]}]}}""",
             ),
         )
@@ -581,7 +581,7 @@ class SessionsViewModelTest {
     }
 
     private fun tree(chats: Int) = """{"projects":[
-        {"id":"p1","label":"herald","path":"/srv/herald","sessionCount":$chats},
+        {"id":"p1","label":"luna","path":"/srv/luna","sessionCount":$chats},
         {"id":"__no_project__","label":"Home","isNoProject":true,"sessionCount":1}]}"""
 
     @Test
@@ -590,7 +590,7 @@ class SessionsViewModelTest {
         val socket = LiveGateway(
             live = emptyMap(),
             projects = mapOf(
-                "projects.tree" to """{"projects":[{"id":"p1","label":"herald","path":"/srv/herald","sessionIds":["z"]}]}""",
+                "projects.tree" to """{"projects":[{"id":"p1","label":"luna","path":"/srv/luna","sessionIds":["z"]}]}""",
                 "projects.project_sessions" to """{"project":{"id":"p1","repos":[{"groups":[{"sessions":[{"id":"z","title":"Older work"}]}]}]}}""",
             ),
         )
@@ -660,8 +660,8 @@ class SessionsViewModelTest {
         val socket = LiveGateway(
             live = emptyMap(),
             projects = mapOf(
-                "projects.tree" to """{"projects":[{"id":"p1","label":"herald","path":"/srv/herald","sessionIds":["z"]}]}""",
-                "session.workspace.move" to """{"cwd":"/srv/herald","branch":"main","git_repo_root":"/srv/herald"}""",
+                "projects.tree" to """{"projects":[{"id":"p1","label":"luna","path":"/srv/luna","sessionIds":["z"]}]}""",
+                "session.workspace.move" to """{"cwd":"/srv/luna","branch":"main","git_repo_root":"/srv/luna"}""",
             ),
         )
         val vm = viewModel(socket = socket)
@@ -686,7 +686,7 @@ class SessionsViewModelTest {
         val socket = LiveGateway(
             live = emptyMap(),
             projects = mapOf(
-                "projects.tree" to """{"projects":[{"id":"p1","label":"herald","path":"/srv/herald","sessionIds":["z"]}]}""",
+                "projects.tree" to """{"projects":[{"id":"p1","label":"luna","path":"/srv/luna","sessionIds":["z"]}]}""",
                 "session.workspace.move" to "busy:session busy",
             ),
         )
@@ -707,7 +707,7 @@ class SessionsViewModelTest {
             live = emptyMap(),
             sessionAuthority = true,
             projects = mapOf(
-                "projects.tree" to """{"projects":[{"id":"p1","label":"herald","path":"/srv/herald","sessionIds":["z"]}]}""",
+                "projects.tree" to """{"projects":[{"id":"p1","label":"luna","path":"/srv/luna","sessionIds":["z"]}]}""",
                 "session.resume" to """{"session_id":"z","stored_session_id":"z","subscription_id":"sub-1","revision":2,"execution_generation":1}""",
                 "session.mutate" to "reason:session_busy",
                 "session.detach" to """{"session_id":"z","subscription_id":"sub-1","detached":true}""",
@@ -734,8 +734,8 @@ class SessionsViewModelTest {
         val socket = LiveGateway(
             live = emptyMap(),
             projects = mapOf(
-                "projects.tree" to """{"projects":[{"id":"p1","label":"herald","path":"/srv/herald","sessionIds":["z"]}]}""",
-                "session.workspace.move" to """{"cwd":"/srv/herald","branch":"main","git_repo_root":"/srv/herald"}""",
+                "projects.tree" to """{"projects":[{"id":"p1","label":"luna","path":"/srv/luna","sessionIds":["z"]}]}""",
+                "session.workspace.move" to """{"cwd":"/srv/luna","branch":"main","git_repo_root":"/srv/luna"}""",
             ),
             gate = { method ->
                 if (method == "projects.tree" && ++treeCalls == 2) secondTree.await()
@@ -762,7 +762,7 @@ class SessionsViewModelTest {
             live = emptyMap(),
             sessionAuthority = true,
             projects = mapOf(
-                "projects.tree" to """{"projects":[{"id":"p1","label":"herald","path":"/srv/herald","sessionIds":["z"]}]}""",
+                "projects.tree" to """{"projects":[{"id":"p1","label":"luna","path":"/srv/luna","sessionIds":["z"]}]}""",
                 "session.resume" to """{"session_id":"z","stored_session_id":"z","subscription_id":"sub-1","revision":1,"execution_generation":0}""",
                 "session.mutate" to "reason:invalid_params",
                 "session.detach" to """{"session_id":"z","subscription_id":"sub-1","detached":true}""",
@@ -785,7 +785,7 @@ class SessionsViewModelTest {
         val socket = LiveGateway(
             live = emptyMap(),
             projects = mapOf(
-                "projects.tree" to """{"projects":[{"id":"p1","label":"herald","path":"/srv/herald","sessionIds":["z"]}]}""",
+                "projects.tree" to """{"projects":[{"id":"p1","label":"luna","path":"/srv/luna","sessionIds":["z"]}]}""",
                 "session.workspace.move" to "error:stale profile failure",
             ),
             gate = { method -> if (method == "session.workspace.move") gate.await() },
@@ -812,8 +812,8 @@ class SessionsViewModelTest {
         val socket = LiveGateway(
             live = emptyMap(),
             projects = mapOf(
-                "projects.tree" to """{"projects":[{"id":"p1","label":"herald","path":"/srv/herald","sessionIds":["z"]}]}""",
-                "session.workspace.move" to """{"cwd":"/srv/herald","branch":"main","git_repo_root":"/srv/herald"}""",
+                "projects.tree" to """{"projects":[{"id":"p1","label":"luna","path":"/srv/luna","sessionIds":["z"]}]}""",
+                "session.workspace.move" to """{"cwd":"/srv/luna","branch":"main","git_repo_root":"/srv/luna"}""",
             ),
             gate = { method -> if (method == "session.workspace.move") gate.await() },
         )
@@ -837,7 +837,7 @@ class SessionsViewModelTest {
         val socket = LiveGateway(
             live = emptyMap(),
             projects = mapOf(
-                "projects.tree" to """{"projects":[{"id":"p1","label":"herald","path":"/srv/herald","isAuto":false,"sessionIds":["z"]}]}""",
+                "projects.tree" to """{"projects":[{"id":"p1","label":"luna","path":"/srv/luna","isAuto":false,"sessionIds":["z"]}]}""",
                 "projects.update" to "error:name taken",
             ),
         )
@@ -849,18 +849,18 @@ class SessionsViewModelTest {
         socket.projects["projects.tree"] = "error:tree down"
         vm.renameProject(project, "Taken")
         val after = vm.state.first { it.message != null }
-        assertEquals("herald", after.projects.single().label)
+        assertEquals("luna", after.projects.single().label)
         assertEquals(Said.Verbatim("name taken"), after.message)
     }
 
     @Test
     fun aRefusedProjectKeepsTheFormOpenWithTheReason() = runTest(dispatcher) {
-        val socket = LiveGateway(live = emptyMap(), projects = mapOf("projects.create" to "error:folder already belongs to project 'herald'"))
+        val socket = LiveGateway(live = emptyMap(), projects = mapOf("projects.create" to "error:folder already belongs to project 'luna'"))
         val vm = viewModel(socket = socket)
         vm.bind(gateway)
         vm.awaitLoaded()
         var done: Said? = null
-        vm.createProject("Dup", "/srv/herald") { done = it }
+        vm.createProject("Dup", "/srv/luna") { done = it }
         vm.state.first { done != null }
         assertTrue(assertIs<Said.Verbatim>(done).text.contains("already belongs"))
     }
@@ -870,7 +870,7 @@ class SessionsViewModelTest {
         val socket = LiveGateway(
             live = emptyMap(),
             projects = mapOf(
-                "projects.tree" to """{"projects":[{"id":"p1","label":"herald","path":"/srv/herald","sessionIds":["z"]}]}""",
+                "projects.tree" to """{"projects":[{"id":"p1","label":"luna","path":"/srv/luna","sessionIds":["z"]}]}""",
                 "projects.project_sessions" to """{"project":{"id":"p1","repos":[{"groups":[{"sessions":[{"id":"z","title":"Older work"}]}]}]}}""",
             ),
         )
@@ -881,10 +881,10 @@ class SessionsViewModelTest {
         vm.selectProject(project)
         vm.state.first { it.projectSessions != null }
 
-        socket.projects["projects.tree"] = """{"projects":[{"id":"p1","label":"Herald app","path":"/srv/herald","sessionIds":["z"]}]}"""
-        vm.renameProject(project, "Herald app")
-        assertEquals("Herald app", vm.state.value.project?.label)
-        assertEquals("Herald app", vm.state.value.projects.single().label)
+        socket.projects["projects.tree"] = """{"projects":[{"id":"p1","label":"Luna app","path":"/srv/luna","sessionIds":["z"]}]}"""
+        vm.renameProject(project, "Luna app")
+        assertEquals("Luna app", vm.state.value.project?.label)
+        assertEquals("Luna app", vm.state.value.projects.single().label)
 
         socket.projects["projects.tree"] = """{"projects":[{"id":"__no_project__","label":"Home","isNoProject":true,"sessionCount":3}]}"""
         vm.deleteProject(project)
@@ -1192,7 +1192,7 @@ class SessionsViewModelTest {
 
     @Test
     fun aSavedArchiveLeavesOutPinnedChatsThatArentArchived() = runTest(dispatcher) {
-        // Saved before Kyllene left the back-filled pins out.
+        // Saved before Luna left the back-filled pins out.
         val cache = OfflineCache(InMemoryOfflineDao(), PlainSealer, EmptyCoroutineContext) { 7_000L }
         cache.saveList(
             gateway.gatewayUrl, null, SessionListFilter.Archived,

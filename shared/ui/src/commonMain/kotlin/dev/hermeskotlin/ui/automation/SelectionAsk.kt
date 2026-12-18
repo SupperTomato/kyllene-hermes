@@ -194,7 +194,7 @@ private fun SelectionActionRow(icon: ImageVector, label: String, onClick: () -> 
 }
 
 /**
- * Herald's theme for a window of its own over another app (the selection picker, the ask bar's host): the app's
+ * Luna's theme for a window of its own over another app (the selection picker, the ask bar's host): the app's
  * light or dark look, accent and text size, whatever the app behind looks like. Nothing until the settings are read.
  */
 @Composable

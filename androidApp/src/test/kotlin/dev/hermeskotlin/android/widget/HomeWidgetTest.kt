@@ -8,7 +8,7 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.core.net.toUri
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.gateway.GatewayList
 import dev.hermeskotlin.core.gateway.GatewayRepository
@@ -118,8 +118,8 @@ class HomeWidgetTest {
         assertEquals(ComponentName(context, HomeWidget.SWITCH_ALIAS), asked.component)
 
         // The same address sent to the activity other apps can start asks for nothing.
-        assertNull(HomeWidget.gatewayAsked(Intent(asked).setClass(context, HeraldActivity::class.java)))
+        assertNull(HomeWidget.gatewayAsked(Intent(asked).setClass(context, LunaActivity::class.java)))
         assertNull(HomeWidget.gatewayAsked(Intent(Intent.ACTION_VIEW, asked.data)))
-        assertNull(HomeWidget.gatewayAsked(Intent(Intent.ACTION_VIEW, "hermes://new-chat".toUri(), context, HeraldActivity::class.java)))
+        assertNull(HomeWidget.gatewayAsked(Intent(Intent.ACTION_VIEW, "hermes://new-chat".toUri(), context, LunaActivity::class.java)))
     }
 }

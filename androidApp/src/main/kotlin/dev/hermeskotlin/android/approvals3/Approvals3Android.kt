@@ -151,7 +151,7 @@ class Approvals3PhoneStop(private val notifications: ChatNotifications) : Emerge
     }
 }
 
-/** A missed call's Call back: Kyllene in front, where the chat opens on a voice call (App.kt's Approvals3CallBacks). */
+/** A missed call's Call back: Luna in front, where the chat opens on a voice call (App.kt's Approvals3CallBacks). */
 class Approvals3AndroidCallBack(private val context: Context) : Approvals3CallBack {
     override fun callBack(entry: AgentCallLogEntry) {
         val chat = entry.chatId ?: return

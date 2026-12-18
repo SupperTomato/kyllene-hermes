@@ -63,7 +63,7 @@ data class PluginAutoUpdate(@SerialName("auto_apply") val autoApply: Boolean = f
 /**
  * The agent-plugin market (dashboard_ui.py): browse the curated catalog, install from it, and enable, disable,
  * update or remove what's installed, plus automatic updates. An install that would give a plugin new capabilities
- * comes back asking first; Herald then shows it and doesn't retry by itself.
+ * comes back asking first; Luna then shows it and doesn't retry by itself.
  */
 class PluginMarketApi(client: HttpClient) : AdminRest(client) {
 

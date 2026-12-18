@@ -169,7 +169,7 @@ internal fun NewProjectDialog(
         TextField(
             state = folder,
             label = stringResource(Res.string.sessions_project_folder),
-            placeholder = "/home/you/projects/herald",
+            placeholder = "/home/you/projects/luna",
             supportingText = stringResource(Res.string.sessions_project_folder_hint),
             enabled = !busy,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),

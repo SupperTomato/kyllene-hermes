@@ -17,26 +17,26 @@ import javax.imageio.ImageIO
 internal data class NoticeAnswer(val sessionId: String?, val request: InputRequest.Approval, val choice: ApprovalChoice)
 
 /**
- * Windows' own notifications for an installed Herald: they stay in the Action Center, name Herald with its icon, and
- * carry buttons, which the tray's balloons can't. A click opens a `herald://` link, which Windows hands to Herald
- * (registered here for the user, as the installer can't), and a running Herald takes over from the launch it starts.
+ * Windows' own notifications for an installed Luna: they stay in the Action Center, name Luna with its icon, and
+ * carry buttons, which the tray's balloons can't. A click opens a `luna://` link, which Windows hands to Luna
+ * (registered here for the user, as the installer can't), and a running Luna takes over from the launch it starts.
  *
- * - The notification itself opens its chat: `herald://session/<id>`.
- * - An approval's Approve and Deny buttons answer it: `herald://answer/<token>`. The token is random and known only
- *   to this run of Herald, so no web page can approve a command by guessing a link.
+ * - The notification itself opens its chat: `luna://session/<id>`.
+ * - An approval's Approve and Deny buttons answer it: `luna://answer/<token>`. The token is random and known only
+ *   to this run of Luna, so no web page can approve a command by guessing a link.
  */
 internal object WindowsToasts {
     private val launcher: File? = System.getProperty("jpackage.app-path")?.let(::File)?.takeIf { it.isFile }
 
-    /** Only an installed Herald on Windows: one run from a build has no Herald.exe for Windows to start. */
+    /** Only an installed Luna on Windows: one run from a build has no luna.exe for Windows to start. */
     val available: Boolean = launcher != null && System.getProperty("os.name").orEmpty().startsWith("Windows")
 
     private val answers = ConcurrentHashMap<String, NoticeAnswer>()
     private val random = SecureRandom()
 
     /**
-     * Registers the `herald://` scheme and Herald's name and [icon] for its notifications, for this user. Each launch
-     * writes them again, so a Herald that moved or updated is the one they start.
+     * Registers the `luna://` scheme and Luna's name and [icon] for its notifications, for this user. Each launch
+     * writes them again, so a Luna that moved or updated is the one they start.
      */
     fun register(icon: Image, iconDir: File) {
         val launcher = launcher?.takeIf { available } ?: return
@@ -119,6 +119,6 @@ internal object WindowsToasts {
 
     private fun encode(value: String) = java.net.URLEncoder.encode(value, Charsets.UTF_8).replace("+", "%20")
 
-    /** The name Windows files Herald's notifications under. */
-    private const val APP_ID = "dev.hermeskotlin.herald"
+    /** The name Windows files Luna's notifications under. */
+    private const val APP_ID = "io.github.suppertomato.luna"
 }

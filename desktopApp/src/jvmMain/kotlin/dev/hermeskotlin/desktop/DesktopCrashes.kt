@@ -16,7 +16,7 @@ internal object DesktopCrashes {
     val reports: FileCrashReports by lazy {
         FileCrashReports(
             File(appDataDir, "last-crash.json"),
-            appVersion = System.getProperty("herald.version").orEmpty(),
+            appVersion = System.getProperty("luna.version").orEmpty(),
             platform = desktopPlatform(System.getProperty("os.name")),
             os = "${System.getProperty("os.name").orEmpty()} ${System.getProperty("os.version").orEmpty()} (${System.getProperty("os.arch").orEmpty()})".trim(),
         )

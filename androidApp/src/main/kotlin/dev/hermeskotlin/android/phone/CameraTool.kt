@@ -18,7 +18,7 @@ import java.util.UUID
 
 /**
  * `phone_camera`: a photo or a short video with the back or front camera. Asked first while approval is on; either
- * way it opens Kyllene's capture screen, which counts down in large numbers with Cancel before anything is taken, as
+ * way it opens Luna's capture screen, which counts down in large numbers with Cancel before anything is taken, as
  * Android only lets an app in front use the camera. Saved to the gallery; only its details go back to the agent,
  * unless it asked to `send` it, when it's put on the gateway for the agent to look at.
  */

@@ -25,7 +25,7 @@ class AppIconsManifestTest {
     @Test
     fun everyIconHasItsLauncherAlias() {
         assertEquals(AppIcon.entries.map { it.aliasClass }.toSet(), aliases.keys)
-        aliases.values.forEach { assertEquals(".HeraldActivity", it.getAttributeNS(android, "targetActivity")) }
+        aliases.values.forEach { assertEquals(".LunaActivity", it.getAttributeNS(android, "targetActivity")) }
     }
 
     @Test

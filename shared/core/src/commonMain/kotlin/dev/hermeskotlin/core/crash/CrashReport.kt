@@ -94,7 +94,7 @@ fun crashOtlpPayload(record: CrashRecord): JsonObject = buildJsonObject {
         addJsonObject {
             putJsonObject("resource") {
                 putJsonArray("attributes") {
-                    attribute("service.name", "kyllene")
+                    attribute("service.name", "luna")
                     attribute("service.version", record.appVersion)
                     attribute("os.type", record.platform)
                     attribute("os.description", record.os)
@@ -102,7 +102,7 @@ fun crashOtlpPayload(record: CrashRecord): JsonObject = buildJsonObject {
             }
             putJsonArray("scopeLogs") {
                 addJsonObject {
-                    putJsonObject("scope") { put("name", "kyllene.crash") }
+                    putJsonObject("scope") { put("name", "luna.crash") }
                     putJsonArray("logRecords") {
                         addJsonObject {
                             put("timeUnixNano", (record.atMillis * 1_000_000L).toString())
@@ -112,9 +112,9 @@ fun crashOtlpPayload(record: CrashRecord): JsonObject = buildJsonObject {
                             putJsonArray("attributes") {
                                 attribute("exception.type", record.type)
                                 attribute("exception.stacktrace", record.bare)
-                                attribute("kyllene.crash.kind", record.kind)
+                                attribute("luna.crash.kind", record.kind)
                                 addJsonObject {
-                                    put("key", "kyllene.crash.count")
+                                    put("key", "luna.crash.count")
                                     putJsonObject("value") { put("intValue", record.count.toString()) }
                                 }
                             }

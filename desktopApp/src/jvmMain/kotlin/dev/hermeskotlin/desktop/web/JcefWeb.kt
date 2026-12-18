@@ -359,7 +359,7 @@ internal class JcefWeb(private val cookies: WebCookieJar, private val gateways: 
 }
 
 /** Where a widget's document is served from: a name no network has, which the client answers itself. */
-private const val WIDGET_URL = "https://herald-widget.invalid/"
+private const val WIDGET_URL = "https://luna-widget.invalid/"
 
 /**
  * A plugin's page is a route inside the whole dashboard. This keeps only the page: no sidebar (the dashboard's
@@ -368,7 +368,7 @@ private const val WIDGET_URL = "https://herald-widget.invalid/"
  * own ids and roles, the same since its first plugin pages; a dashboard without them shows as it did.
  */
 private const val PLUGIN_ONLY = """(function () {
-  var id = 'herald-plugin-only';
+  var id = 'luna-plugin-only';
   var css = '#app-sidebar, header:has(button[aria-controls="app-sidebar"]),'
     + ' header:has(button[aria-controls="app-sidebar"]) ~ div[aria-hidden="true"].h-14,'
     + ' header[role="banner"]:has(> div > div:only-child > h1:only-child),'

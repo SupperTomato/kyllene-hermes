@@ -39,13 +39,13 @@ internal fun voiceKeyEvent(
 
 /**
  * Holds the earphones' and the car's media buttons while the chat's voice is on, so Play/Pause still talks, sends or
- * skips with Herald out of sight or the phone locked. Android sends the buttons to the app that last played media,
+ * skips with Luna out of sight or the phone locked. Android sends the buttons to the app that last played media,
  * and the voice plays as media outside call routing, so they come here rather than to the music app. Inactive while
- * no voice is on, so Read aloud's session and music apps keep the buttons as before. With Herald in front, the
+ * no voice is on, so Read aloud's session and music apps keep the buttons as before. With Luna in front, the
  * activity gets the key first (its onKeyDown and onKeyUp).
  */
 class VoiceMediaSession(context: Context, scope: CoroutineScope) : AutoCloseable {
-    private val session = MediaSession(context.applicationContext, "Herald voice").apply {
+    private val session = MediaSession(context.applicationContext, "Luna voice").apply {
         setCallback(object : MediaSession.Callback() {
             override fun onMediaButtonEvent(mediaButtonIntent: Intent): Boolean {
                 val key = mediaButtonIntent.keyEvent() ?: return false

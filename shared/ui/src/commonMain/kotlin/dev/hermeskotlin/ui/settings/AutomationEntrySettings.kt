@@ -13,7 +13,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Settings › Phone rows for the ways in for automations (phone only), each off until turned on, since each lets
- * something outside Herald start it: the headset's voice-command button, "Ask Hermes" in the text-selection menu, the
+ * something outside Luna start it: the headset's voice-command button, "Ask Hermes" in the text-selection menu, the
  * ask bar other apps may open, and Tasker's action, which sends without the user seeing it.
  */
 @Composable

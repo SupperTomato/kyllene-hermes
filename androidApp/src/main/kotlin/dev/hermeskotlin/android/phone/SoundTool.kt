@@ -119,8 +119,8 @@ internal class SoundTool(private val context: Context, private val confirmations
     }
 
     /**
-     * Whether Kyllene may turn Do Not Disturb off. From Android 15 an app turns on and off only its own mode, so
-     * only one Kyllene turned on; before that, any.
+     * Whether Luna may turn Do Not Disturb off. From Android 15 an app turns on and off only its own mode, so
+     * only one Luna turned on; before that, any.
      */
     private fun ownsDnd(): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return true

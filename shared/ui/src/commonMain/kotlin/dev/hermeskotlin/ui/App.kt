@@ -316,7 +316,7 @@ private fun schemeFor(settings: AppSettings, dark: Boolean): ColorScheme = when 
  * Nothing is drawn until the settings are read.
  */
 @Composable
-fun HeraldTheme(content: @Composable () -> Unit) {
+fun LunaTheme(content: @Composable () -> Unit) {
     val settings = koinInject<SettingsStore>().settings.collectAsStateWithLifecycle().value ?: return
     val appTheme = dev.hermeskotlin.ui.appearance3.rememberAppearance3Theme(settings, rememberAppAccent(settings.accent))
     val palette = appTheme.palette
@@ -739,7 +739,7 @@ private fun Home(
         }
     }
     // Other chats that need the user: the Sessions badge, the banner over the chat, Next and the buzz, with
-    // "Alerts for other chats" on (off by default). Watched only while the chat itself is on screen with Herald in
+    // "Alerts for other chats" on (off by default). Watched only while the chat itself is on screen with Luna in
     // the foreground; that keeps the gateway's live list polled then (every 10 s, as while the sidebar shows), and
     // never in the background.
     val sessions: SessionsViewModel = koinViewModel()

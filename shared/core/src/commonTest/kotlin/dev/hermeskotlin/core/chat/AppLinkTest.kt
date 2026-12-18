@@ -22,9 +22,17 @@ class AppLinkTest {
     }
 
     @Test
-    fun theDesktopsOwnSchemeReadsTheSame() {
+    fun lunasOwnSchemeReadsTheSame() {
+        assertEquals(AppLink.Session("s1"), AppLink.parse("luna://session/s1"))
+        assertEquals(AppLink.NewChat, AppLink.parse("Luna://new-chat"))
+        assertNull(AppLink.parse("lunax://new-chat"))
+    }
+
+    @Test
+    fun theOlderAppNamesSchemesStillRead() {
         assertEquals(AppLink.Session("s1"), AppLink.parse("herald://session/s1"))
         assertEquals(AppLink.NewChat, AppLink.parse("Herald://new-chat"))
+        assertEquals(AppLink.VoiceChat, AppLink.parse("kyllene://voice-chat"))
         assertNull(AppLink.parse("heraldx://new-chat"))
     }
 

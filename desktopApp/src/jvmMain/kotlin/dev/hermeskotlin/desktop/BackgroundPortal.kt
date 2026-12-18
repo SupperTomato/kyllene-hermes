@@ -60,7 +60,7 @@ internal class BackgroundPortal(private val address: String? = null, private val
             check(supported()) { "Background startup requires Linux Flatpak." }
             connection { bus ->
                 val owner = owner(bus)
-                val token = "kyllene" + UUID.randomUUID().toString().replace("-", "")
+                val token = "luna" + UUID.randomUUID().toString().replace("-", "")
                 val expected = "$PATH/request/${bus.uniqueName.substring(1).replace('.', '_')}/$token"
                 var path = expected
                 var dispatched = false
@@ -75,7 +75,7 @@ internal class BackgroundPortal(private val address: String? = null, private val
                         "handle_token" to Variant(token),
                         "reason" to Variant(reason),
                         "autostart" to Variant(enabled),
-                        "commandline" to Variant(listOf("kyllene", "--background"), "as"),
+                        "commandline" to Variant(listOf("luna", "--background"), "as"),
                         "dbus-activatable" to Variant(false),
                     )
                     dispatched = true

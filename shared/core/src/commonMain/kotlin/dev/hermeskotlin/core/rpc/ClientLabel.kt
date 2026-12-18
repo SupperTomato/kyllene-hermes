@@ -25,7 +25,7 @@ data class ClientLabel(
     }
 
     companion object {
-        const val CLIENT_NAME = "kyllene"
+        const val CLIENT_NAME = "luna"
     }
 }
 

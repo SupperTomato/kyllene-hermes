@@ -34,7 +34,7 @@ internal class PortalNotificationDelivery(
     private val closed = AtomicBoolean(false)
     private val active = AtomicReference<Binding?>()
     private val updates = ArrayBlockingQueue<Update>(128)
-    private val worker = thread(name = "kyllene-notification-portal", isDaemon = true) { run() }
+    private val worker = thread(name = "luna-notification-portal", isDaemon = true) { run() }
 
     override fun add(id: String, notice: PortalNotice) = submit(Update(id, notice))
     override fun remove(id: String) = submit(Update(id, null))

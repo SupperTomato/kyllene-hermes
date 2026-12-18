@@ -113,7 +113,7 @@ internal fun rememberAgentScreenContext(): AgentScreenContext {
             onShown = { chat, ids, call -> agentScreens.shown(chat, ids, transcriptId = call) },
             onAnswer = { chat, id, result, call -> agentScreens.answer(chat, id, result, transcriptId = call) },
             onFail = { chat, id, message, call -> agentScreens.fail(chat, id, message, transcriptId = call) },
-            // Only a chat Kyllene knows the id of: the phone's calls are kept by it.
+            // Only a chat Luna knows the id of: the phone's calls are kept by it.
             onDrawn = { chat, screen -> if (chat != null) agentScreens.drawn(screen, chat) },
             took = { chat, screen -> AgentScreens.took(screen, chat, screensGot) },
             registry = agentScreens,
@@ -389,7 +389,7 @@ private fun heldTap(saved: String): Pair<String, JsonElement>? {
     return surface to (parts.getOrNull(1) ?: return null)
 }
 
-/** A live, request-scoped card whose provenance is displayed by Kyllene outside the remote surface. */
+/** A live, request-scoped card whose provenance is displayed by Luna outside the remote surface. */
 @Composable
 internal fun GatewayAgentScreenCard(card: AgentScreens.GatewayCard) {
     val registry = LocalAgentScreens.current.registry ?: return

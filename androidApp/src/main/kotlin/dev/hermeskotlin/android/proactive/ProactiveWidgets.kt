@@ -8,7 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.view.View
 import android.widget.RemoteViews
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.proactive.ProactiveStore
 import dev.hermeskotlin.core.proactive.ProactiveWidgetSnapshot
@@ -77,7 +77,7 @@ object ProactiveWidgets {
     private fun openApp(context: Context): PendingIntent = PendingIntent.getActivity(
         context,
         "proactive-widget".hashCode(),
-        Intent(context, HeraldActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
+        Intent(context, LunaActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 

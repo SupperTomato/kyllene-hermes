@@ -19,7 +19,7 @@ import dev.hermeskotlin.core.insights.UsageTotals
 import dev.hermeskotlin.designsystem.HermesTheme
 import dev.hermeskotlin.designsystem.LocalDesktopLayout
 import dev.hermeskotlin.ui.ProvideAppLanguage
-import dev.hermeskotlin.ui.preview.HeraldPreview
+import dev.hermeskotlin.ui.preview.LunaPreview
 import dev.hermeskotlin.ui.preview.PageSamples
 import dev.hermeskotlin.ui.preview.PreviewScene
 import kotlin.math.abs
@@ -120,7 +120,7 @@ class InsightsLayoutTest {
             runSkikoComposeUiTest(size = Size(360f, 800f), density = Density(1f)) {
                 setContent {
                     ProvideAppLanguage("en") {
-                        HeraldPreview(PreviewScene.Insights, dark = dark)
+                        LunaPreview(PreviewScene.Insights, dark = dark)
                     }
                 }
                 waitUntil { onAllNodes(hasText("Tokens by day", substring = true)).fetchSemanticsNodes().isNotEmpty() }

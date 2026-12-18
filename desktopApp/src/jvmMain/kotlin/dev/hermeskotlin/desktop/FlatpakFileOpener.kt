@@ -63,7 +63,7 @@ internal class FlatpakFileOpener(
                     bus.call<UInt32>(daemon, "StartServiceByName", NAME, UInt32(0))
                 }
                 val owner = bus.call<String>(daemon, "GetNameOwner", NAME)
-                val token = "kyllene" + UUID.randomUUID().toString().replace("-", "")
+                val token = "luna" + UUID.randomUUID().toString().replace("-", "")
                 val path = "$PATH/request/${bus.uniqueName.substring(1).replace('.', '_')}/$token"
                 val response = CompletableFuture<UInt32>()
                 val portal = bus.getRemoteObject(owner, PATH, OpenFilePortal::class.java)

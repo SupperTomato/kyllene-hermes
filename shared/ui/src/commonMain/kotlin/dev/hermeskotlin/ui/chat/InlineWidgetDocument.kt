@@ -24,7 +24,7 @@ internal fun widgetProblem(file: FileText): FileProblem? = when {
     else -> null
 }
 
-/** Resolved Herald appearance, using Desktop's public widget token names. */
+/** Resolved Luna appearance, using Desktop's public widget token names. */
 internal data class WidgetTheme(
     val foreground: String,
     val muted: String,
@@ -35,7 +35,7 @@ internal data class WidgetTheme(
     val fontSize: Float,
 )
 
-/** A CSS `#rrggbbaa` color for [argb]: Herald's lines and muted text are translucent, and lose that as `#rrggbb`. */
+/** A CSS `#rrggbbaa` color for [argb]: Luna's lines and muted text are translucent, and lose that as `#rrggbb`. */
 internal fun cssColor(argb: Int): String {
     val value = argb.toLong() and 0xffffffff
     return "#" + (((value and 0xffffff) shl 8) or (value ushr 24)).toString(16).padStart(8, '0')
@@ -71,7 +71,7 @@ private const val REPORT_SCRIPT = "<script>(function(){var last=null,queued=fals
     "r.push([b.left,b.top,b.width,b.height].map(Math.round).join(','))}" +
     "while(r.join(';').length>500)r.pop();" +
     "var v=(m?(m.scrollTop<=0?'t':'')+(m.scrollTop+m.clientHeight>=m.scrollHeight-1?'b':''):'tb')+'|'+r.join(';')+'|'+id+'|'+height()+','+innerHeight;" +
-    "if(v!==last){last=v;parent.postMessage({heraldReport:v},'*')}}" +
+    "if(v!==last){last=v;parent.postMessage({lunaReport:v},'*')}}" +
     // Scrolling only moves the areas; a full scan (styles of every element) runs at most every 250 ms.
     "function run(){queued=false;if(dirty){var wait=scanned+250-Date.now();" +
     "if(wait<=0){dirty=false;scanned=Date.now();scan()}else if(!timer)timer=setTimeout(function(){timer=0;soon()},wait)}report()}" +
@@ -160,11 +160,11 @@ internal fun widgetKeepsDrag(report: WidgetReport, x: Float, y: Float, dx: Float
 internal fun widgetDocument(html: String, theme: WidgetTheme, font: String): String {
     val prelude = "<meta http-equiv=\"Content-Security-Policy\" content=\"frame-src 'none'\">" +
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" + REPORT_SCRIPT +
-        "<style>@font-face{font-family:Herald;src:url(data:font/ttf;base64,$font)}" +
+        "<style>@font-face{font-family:Luna;src:url(data:font/ttf;base64,$font)}" +
         ":root{color-scheme:${if (theme.dark) "dark" else "light"};--foreground:${theme.foreground};" +
         "--muted-foreground:${theme.muted};--accent:${theme.accent};--border:${theme.border};--card:${theme.card}}" +
         "html,body{margin:0;padding:0;background:transparent;color:var(--foreground);" +
-        "font-family:Herald,sans-serif;font-size:${theme.fontSize}px}" +
+        "font-family:Luna,sans-serif;font-size:${theme.fontSize}px}" +
         "canvas{max-width:100%;height:auto}</style>"
     val content = ("<!doctype html>" + prelude + html).replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;").replace(">", "&gt;")
     return "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
@@ -172,7 +172,7 @@ internal fun widgetDocument(html: String, theme: WidgetTheme, font: String): Str
         "script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; " +
         "frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'\">" +
         "<style>html,body{margin:0;height:100%;background:transparent}iframe{display:block;width:100%;height:100%;border:0}</style>" +
-        "<script>addEventListener('message',function(e){var f=document.querySelector('iframe'),v=e.data&&e.data.heraldReport;" +
+        "<script>addEventListener('message',function(e){var f=document.querySelector('iframe'),v=e.data&&e.data.lunaReport;" +
         "if(f&&e.source===f.contentWindow&&typeof v==='string'&&/^t?b?\\|[0-9,;-]{0,500}\\|[0-9a-z]{1,8}\\|[0-9]{1,5},[0-9]{1,5}$/.test(v))document.title='$WIDGET_REPORT'+v})</script>" +
         "</head><body><iframe title=\"HTML widget\" sandbox=\"allow-scripts\" srcdoc=\"$content\"></iframe></body></html>"
 }

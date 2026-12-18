@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 72 72">
-  <!-- Luna's mark: the crescent and its sparkle in moonlit gold on a night-blue tile (designsystem HeraldMark.kt). -->
+  <!-- Luna's mark: the crescent and its sparkle in moonlit gold on a night-blue tile (designsystem LunaMark.kt). -->
   <defs>
     <clipPath id="tile"><rect x="0" y="0" width="72" height="72" rx="21"/></clipPath>
     <radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="50.4" cy="15.84" r="75.5">

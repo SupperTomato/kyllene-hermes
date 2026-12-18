@@ -48,7 +48,7 @@ private class AndroidPhoneTools3Platform(
 
     override fun request(need: PhoneTools3Need) {
         when (need) {
-            // Android 12 and later: "Alarms & reminders", a switch on Kyllene's own page.
+            // Android 12 and later: "Alarms & reminders", a switch on Luna's own page.
             PhoneTools3Need.ExactAlarms -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 open(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).setData(Uri.fromParts("package", context.packageName, null)))
             }

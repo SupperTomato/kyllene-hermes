@@ -86,7 +86,7 @@ class InlineWidgetTest {
 
     @Test
     fun themeColorsKeepTheirTransparency() {
-        // Herald's dark-theme line: white at 7%, which as #ffffff drew solid white widget borders.
+        // Luna's dark-theme line: white at 7%, which as #ffffff drew solid white widget borders.
         assertEquals("#ffffff12", cssColor(0x12ffffff))
         assertEquals("#16161aff", cssColor(0xff16161a.toInt()))
         assertEquals("#00000000", cssColor(0))
@@ -96,7 +96,7 @@ class InlineWidgetTest {
     fun theWidgetReportsOnlyThroughTheWrapperTitle() {
         val result = widgetDocument("<p>tall</p>", theme, "")
         // Inside the sandboxed document, ahead of the widget's own markup.
-        assertTrue(result.indexOf("parent.postMessage({heraldReport:v},'*')") in 0 until result.indexOf("&lt;p&gt;tall"))
+        assertTrue(result.indexOf("parent.postMessage({lunaReport:v},'*')") in 0 until result.indexOf("&lt;p&gt;tall"))
         // The wrapper takes only a well-formed report from its own frame, and only as its title.
         assertTrue(result.contains("e.source===f.contentWindow"))
         assertTrue(result.contains("iframe{display:block;width:100%;height:100%;border:0}"))

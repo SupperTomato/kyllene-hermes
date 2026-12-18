@@ -67,7 +67,7 @@ class Tools3Speaker(private val koin: Koin) {
 /**
  * `phone_speak`: says a short line aloud on the phone, without a call or an open chat, queued after the last one or
  * cutting it off, or stops it. Never in quiet hours or while Do Not Disturb is on: nothing is said then. Behaviour after
- * hermes-android's android_speak / android_speak_stop (TtsExecutor, MIT), spoken with Kyllene's own read-aloud voice.
+ * hermes-android's android_speak / android_speak_stop (TtsExecutor, MIT), spoken with Luna's own read-aloud voice.
  */
 internal class Tools3Speak(private val context: Context) {
     private val speaker: Tools3Speaker? get() = GlobalContext.getOrNull()?.getOrNull()

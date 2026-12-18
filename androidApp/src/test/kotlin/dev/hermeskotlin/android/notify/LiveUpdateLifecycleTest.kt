@@ -18,7 +18,7 @@ class LiveUpdateLifecycleTest {
     fun theIdleCardIsNotPostedAgainOnceTheAppWasOpened() {
         assertEquals(LiveStep(Post), step(Working))
         assertEquals(LiveStep(Post), step(Idle))
-        // The user opens Kyllene and reads the reply.
+        // The user opens Luna and reads the reply.
         assertEquals(LiveStep(End), step(Idle, visible = true))
         // Back to the home screen: the old Idle card stays gone.
         assertEquals(LiveStep(End), step(Idle))

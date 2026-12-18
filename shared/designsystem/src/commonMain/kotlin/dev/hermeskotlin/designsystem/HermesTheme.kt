@@ -20,7 +20,7 @@ private val baseText = TextStyle(fontFamily = Geist, letterSpacing = (-0.005).em
 val PureBlack = ColorScheme("pure_black")
 
 /**
- * The app theme in Herald blue. Light/dark follow the system unless a [ColorScheme] is passed:
+ * The app theme in Luna blue. Light/dark follow the system unless a [ColorScheme] is passed:
  * `HermesTheme(ColorScheme.Dark) { ... }`, [PureBlack], or Luna's [MoonlightNight] and [MoonlightDawn].
  * [hermesTheme] gives it in another accent. The colors are in ThemeColors.kt, MoonlightColors.kt and DarkStyles.kt.
  */

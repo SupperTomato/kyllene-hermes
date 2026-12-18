@@ -4,7 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.notify.OutOfSight
 import dev.hermeskotlin.core.chat.AppLink
 import dev.hermeskotlin.core.settings.AppSettings
@@ -21,7 +21,7 @@ import org.koin.android.ext.android.inject
 /**
  * A headset's or car's voice-command button (a long press on Bluetooth earbuds or a head unit sends
  * `android.intent.action.VOICE_COMMAND`, after storm546's hermes-companion-app): starts a voice chat as
- * `hermes://voice-chat` does, with the Default Call Target. Herald has to be the phone's voice-command app for it, which
+ * `hermes://voice-chat` does, with the Default Call Target. Luna has to be the phone's voice-command app for it, which
  * Android asks the first time. Invisible; only while Settings › Phone › Headset voice button is on (AutomationEntryPoints).
  */
 class VoiceCommandActivity : Activity(), OutOfSight {
@@ -33,7 +33,7 @@ class VoiceCommandActivity : Activity(), OutOfSight {
         scope.launch {
             if (automationAllows(settings) { it.automationHeadsetButton }) {
                 startActivity(
-                    Intent(this@VoiceCommandActivity, HeraldActivity::class.java)
+                    Intent(this@VoiceCommandActivity, LunaActivity::class.java)
                         .setAction(Intent.ACTION_VIEW)
                         .setData(Uri.parse("${AppLink.SCHEME}://voice-chat"))
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),

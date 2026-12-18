@@ -12,7 +12,7 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.notify.AppVisibility
 import dev.hermeskotlin.android.notify.ChatNotifications
 import dev.hermeskotlin.android.notify.OutOfSight
@@ -70,7 +70,7 @@ class AskBarActivity : ComponentActivity(), OutOfSight {
             AssistantPanel(
                 model = panel,
                 microphoneAllowed = microphone.value,
-                onOpenHerald = ::openInHerald,
+                onOpenLuna = ::openInLuna,
                 onAllowMicrophone = { microphonePermission.launch(Manifest.permission.RECORD_AUDIO) },
                 // No screen is shared from here: the bar isn't the phone's assistant.
                 onOpenScreenSettings = {},
@@ -124,9 +124,9 @@ class AskBarActivity : ComponentActivity(), OutOfSight {
     private fun microphoneAllowed() =
         ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
-    /** Herald, on the bar's chat once it has one. */
-    private fun openInHerald(storedSessionId: String?) {
-        val intent = Intent(this, HeraldActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    /** Luna, on the bar's chat once it has one. */
+    private fun openInLuna(storedSessionId: String?) {
+        val intent = Intent(this, LunaActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         storedSessionId?.let { intent.putExtra(ChatNotifications.EXTRA_OPEN_SESSION, it) }
         startActivity(intent)
         finish()

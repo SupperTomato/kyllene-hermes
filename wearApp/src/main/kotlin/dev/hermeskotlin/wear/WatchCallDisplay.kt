@@ -30,7 +30,7 @@ import java.util.concurrent.atomic.AtomicLong
 /** Display-only cache, coherent across restarts; the phone still resolves every call. */
 internal class WatchCallDisplay(private val context: Context, private val scope: CoroutineScope) {
     private data class Cached(val display: CallDisplay, val image: String? = null)
-    private val prefs = context.getSharedPreferences("herald_call_display", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("luna_call_display", Context.MODE_PRIVATE)
     private val serial = Any()
     private val generation = AtomicLong()
     @Volatile private var phone = prefs.getString("phone", null)

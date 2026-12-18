@@ -37,8 +37,8 @@ class SpeechRecognizerChoiceTest {
 
     @Test
     fun offlineIsAskedForOnlyWhenPicked() {
-        assertTrue(recognizerIntent("dev.herald.android", "en-US", offline = true).getBooleanExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, false))
-        assertFalse(recognizerIntent("dev.herald.android", "en-US").hasExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE))
+        assertTrue(recognizerIntent("io.github.suppertomato.luna", "en-US", offline = true).getBooleanExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, false))
+        assertFalse(recognizerIntent("io.github.suppertomato.luna", "en-US").hasExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE))
     }
 
     @Test

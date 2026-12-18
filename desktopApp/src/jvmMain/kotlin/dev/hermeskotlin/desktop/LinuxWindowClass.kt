@@ -3,7 +3,7 @@ package dev.hermeskotlin.desktop
 import java.awt.Toolkit
 
 /**
- * The X11 window class (WM_CLASS) Kyllene's windows carry in the Flatpak: its app ID, which is also the name of its
+ * The X11 window class (WM_CLASS) Luna's windows carry in the Flatpak: its app ID, which is also the name of its
  * desktop entry, so docks, task switchers and shells find the entry and show its icon. AWT would otherwise name them
  * after the main class (dev-hermeskotlin-desktop-MainKt), which no entry claims. Null keeps AWT's name: outside a
  * Flatpak there's no ID to use.
@@ -22,7 +22,7 @@ internal fun useX11WindowClass(name: String?) {
         val toolkit = Toolkit.getDefaultToolkit()
         if (toolkit.javaClass.name != X11_TOOLKIT) return
         toolkit.javaClass.getDeclaredField(APP_CLASS_FIELD).apply { isAccessible = true }.set(null, name)
-    }.onFailure { System.err.println("Kyllene: couldn't set the window class to $name: $it") }
+    }.onFailure { System.err.println("Luna: couldn't set the window class to $name: $it") }
 }
 
 internal const val X11_TOOLKIT = "sun.awt.X11.XToolkit"

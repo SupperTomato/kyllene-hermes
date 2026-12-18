@@ -34,9 +34,9 @@ import javax.crypto.spec.GCMParameterSpec
  */
 class PushStore(context: Context) : PushKeys {
 
-    private val prefs = context.getSharedPreferences("herald_push", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("luna_push", Context.MODE_PRIVATE)
 
-    /** A UnifiedPush distributor's endpoint, when one holds the push connection instead of Herald's own stream. */
+    /** A UnifiedPush distributor's endpoint, when one holds the push connection instead of Luna's own stream. */
     val up = UnifiedPushStore(context)
 
     override val registrationChanges get() = up.changes
@@ -249,7 +249,7 @@ class PushStore(context: Context) : PushKeys {
 
     private companion object {
         const val ANDROID_KEYSTORE = "AndroidKeyStore"
-        const val WRAP_ALIAS = "herald_push_wrap"
+        const val WRAP_ALIAS = "luna_push_wrap"
         const val KEY_ID = "device_id"
         const val KEY_ENC = "enc_priv"
         const val KEY_SIG = "sig_priv"

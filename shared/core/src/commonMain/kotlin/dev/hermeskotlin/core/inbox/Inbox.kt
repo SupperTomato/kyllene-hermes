@@ -448,7 +448,7 @@ class InboxStore(private val store: KeyValueStore, private val work: CoroutineCo
 
     /**
      * The runs [keys] names ([InboxRun.key]) count as read in [gatewayUrl]'s Inbox, whether or not it is the one
-     * shown: a notification's Mark read can come for any gateway, and after Herald's process was gone, before
+     * shown: a notification's Mark read can come for any gateway, and after Luna's process was gone, before
      * anything bound the store. An Inbox never started on this phone is left alone.
      */
     suspend fun markReadByKey(gatewayUrl: String, keys: Collection<String>) = lock.withLock {

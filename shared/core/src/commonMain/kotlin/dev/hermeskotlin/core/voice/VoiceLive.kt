@@ -35,7 +35,7 @@ data class LiveHistoryMessage(val role: String, val content: List<LiveText>, val
 @Serializable
 data class LiveText(val type: String, val text: String)
 
-/** What the voice model sends over the call's `oai-events` channel, the parts Herald acts on. */
+/** What the voice model sends over the call's `oai-events` channel, the parts Luna acts on. */
 sealed interface LiveEvent {
     data object Started : LiveEvent
     data class Transcript(val fragment: LiveFragment) : LiveEvent
@@ -47,7 +47,7 @@ sealed interface LiveEvent {
 
 private val eventJson = Json { ignoreUnknownKeys = true }
 
-/** Reads one `oai-events` message; null for events Herald has no use for, or garbage. */
+/** Reads one `oai-events` message; null for events Luna has no use for, or garbage. */
 fun parseLiveEvent(raw: String): LiveEvent? {
     val event = runCatching { eventJson.parseToJsonElement(raw).jsonObject }.getOrNull() ?: return null
     fun JsonObject.text(key: String) = (this[key] as? JsonPrimitive)?.contentOrNull
@@ -87,7 +87,7 @@ fun parseLiveEvent(raw: String): LiveEvent? {
     }
 }
 
-/** The events Herald sends the voice model. [delegationId] ties progress and results to the request. */
+/** The events Luna sends the voice model. [delegationId] ties progress and results to the request. */
 object LiveCommands {
     /** Quiet progress the voice may mention ("still checking"), never read out as is. */
     fun thinking(id: String, delegationId: String?, content: String) = append("session.thinking.append", id, delegationId, content)

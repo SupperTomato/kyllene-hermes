@@ -43,7 +43,7 @@ private class AndroidAppIcons(
 ) : AppIcons {
     private val packages = context.packageManager
 
-    // The launcher entry Android opens Herald from is the enabled alias: one lookup instead of one per icon.
+    // The launcher entry Android opens Luna from is the enabled alias: one lookup instead of one per icon.
     override val current: AppIcon = packages.getLaunchIntentForPackage(context.packageName)?.component?.className
         .let { entry -> AppIcon.entries.firstOrNull { it.aliasClass == entry } } ?: AppIcon.Blue
 
@@ -59,7 +59,7 @@ private class AndroidAppIcons(
 
     override fun apply(icon: AppIcon) {
         if (icon == current) return
-        // The new one is turned on before the others go off, so the launcher always has an entry for Herald.
+        // The new one is turned on before the others go off, so the launcher always has an entry for Luna.
         val changes = listOf(icon to PackageManager.COMPONENT_ENABLED_STATE_ENABLED) +
             AppIcon.entries.filter { it != icon }.map { it to PackageManager.COMPONENT_ENABLED_STATE_DISABLED }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -69,8 +69,8 @@ private class AndroidAppIcons(
         } else {
             changes.forEach { (it, state) -> packages.setComponentEnabledSetting(component(it), state, PackageManager.DONT_KILL_APP) }
         }
-        // Android closes the task the old icon opened once that alias is off, and Herald's activity is singleTask,
-        // so it would reopen in that same task. Close it first, then open Herald in a new task from the new icon,
+        // Android closes the task the old icon opened once that alias is off, and Luna's activity is singleTask,
+        // so it would reopen in that same task. Close it first, then open Luna in a new task from the new icon,
         // which Android leaves alone: a restart, not the app disappearing.
         AppIconRestart.pending = true
         activity?.finishAndRemoveTask()
@@ -89,7 +89,7 @@ private class AndroidAppIcons(
 }
 
 /**
- * Set while Herald restarts itself from a new app icon, so the new activity doesn't count as a fresh open (App
+ * Set while Luna restarts itself from a new app icon, so the new activity doesn't count as a fresh open (App
  * lock asks again on those). Kept in the process, not on the intent: another app could put an extra there.
  */
 object AppIconRestart {
@@ -102,7 +102,7 @@ object AppIconRestart {
 
 /**
  * The icon's launcher alias in androidApp's AndroidManifest.xml (AppIconsManifestTest checks they match). Named in
- * the app module's namespace, not its application id, which Herald Dev's suffix changes.
+ * the app module's namespace, not its application id, which Luna Dev's suffix changes.
  */
 internal val AppIcon.aliasClass: String
     get() = "dev.hermeskotlin.android." + if (this == AppIcon.Blue) "MainActivity" else "AppIcon$name"

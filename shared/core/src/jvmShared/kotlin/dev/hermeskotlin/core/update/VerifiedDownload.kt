@@ -82,7 +82,7 @@ fun sha256Of(file: File): String {
 private fun open(url: String): URLConnection = URL(url).openConnection().apply {
     connectTimeout = 20_000
     readTimeout = 60_000
-    setRequestProperty("User-Agent", "herald-android")
+    setRequestProperty("User-Agent", "luna-android")
     (this as? HttpURLConnection)?.instanceFollowRedirects = true
 }
 

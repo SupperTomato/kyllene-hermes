@@ -26,7 +26,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import androidx.core.content.ContextCompat
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.android.notify.AppVisibility
 import dev.hermeskotlin.core.appearance3.Appearance3AgentPulse
@@ -50,7 +50,7 @@ import org.koin.core.context.GlobalContext
  * The pet floating over other apps (Settings › Appearance › Pet over other apps; nawnie/hermes-companion-android's
  * PetOverlayService, MIT, adapted): the chat's pet in a small window that acts out what the agent does, read from the
  * app's own connection ([Appearance3AgentPulse]). A tap opens the app; it can be dragged; the notification's Stop turns
- * the setting off. It hides while Kyllene's own screens are in sight (the pet is on the composer there) and while the
+ * the setting off. It hides while Luna's own screens are in sight (the pet is on the composer there) and while the
  * phone is locked, stops animating while the screen is off, never takes focus or the keyboard, and Android hides it
  * over windows that ask for no overlays (password and payment screens that set it, Settings).
  */
@@ -123,7 +123,7 @@ class Appearance3PetOverlayService : Service() {
 
     private fun keyguardLocked(): Boolean = getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
 
-    /** Shown only with the phone unlocked and none of Kyllene's screens in sight. */
+    /** Shown only with the phone unlocked and none of Luna's screens in sight. */
     private fun refresh() {
         val v = view ?: return
         val show = !locked && !appInSight
@@ -161,7 +161,7 @@ class Appearance3PetOverlayService : Service() {
     }
 
     private fun openApp() {
-        val launch = Intent(this, HeraldActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        val launch = Intent(this, LunaActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         runCatching { startActivity(launch) }
     }
 
@@ -173,7 +173,7 @@ class Appearance3PetOverlayService : Service() {
 
     private fun notification(): Notification {
         val open = PendingIntent.getActivity(
-            this, 0, Intent(this, HeraldActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            this, 0, Intent(this, LunaActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val stop = PendingIntent.getService(

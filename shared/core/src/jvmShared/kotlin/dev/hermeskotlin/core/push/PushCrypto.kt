@@ -37,7 +37,7 @@ enum class PushDirection(val wire: String) { GatewayToPhone("g2p"), PhoneToGatew
 class PushRejected(message: String) : Exception(message)
 
 /**
- * Herald push's cryptography, protocol v1: P-256 ECDH to an ephemeral key, HKDF-SHA256, AES-256-GCM bound to
+ * Luna push's cryptography, protocol v1: P-256 ECDH to an ephemeral key, HKDF-SHA256, AES-256-GCM bound to
  * the ntfy topic, and an ECDSA P-256 signature over everything, checked before anything is decrypted.
  */
 object PushCrypto {

@@ -12,7 +12,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.notify.AppVisibility
 import dev.hermeskotlin.core.chat.AppLink
 import dev.hermeskotlin.core.chat.ChatLinks
@@ -100,7 +100,7 @@ class SensitiveTalkKeyService : AccessibilityService() {
         }
     }
 
-    /** Works the voice chat as the watch's remote does; with none open and Kyllene out of sight, opens one. */
+    /** Works the voice chat as the watch's remote does; with none open and Luna out of sight, opens one. */
     private fun press(down: Boolean) {
         buzz()
         val koin = GlobalContext.getOrNull() ?: return
@@ -109,14 +109,14 @@ class SensitiveTalkKeyService : AccessibilityService() {
         val phase = runCatching {
             Wear3PttRemote.press(down, canStart = visible) { links?.follow(AppLink.VoiceChat) }
         }.getOrDefault(Wear3PttPhase.Idle)
-        // No voice chat on the phone: open Kyllene's (an accessibility service may bring an app forward).
+        // No voice chat on the phone: open Luna's (an accessibility service may bring an app forward).
         if (down && phase == Wear3PttPhase.NoVoiceChat) openVoiceChat()
     }
 
     private fun openVoiceChat() {
         runCatching {
             startActivity(
-                Intent(this, HeraldActivity::class.java)
+                Intent(this, LunaActivity::class.java)
                     .setAction(Intent.ACTION_VIEW)
                     .setData(Uri.parse("${AppLink.SCHEME}://voice-chat"))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),

@@ -24,10 +24,10 @@ import java.util.Locale
  */
 internal class AlarmTool(private val context: Context, private val confirmations: PhoneConfirmations) {
 
-    /** Alarms Kyllene keeps itself, when the user chose that (Tools3Alarms.kt). */
+    /** Alarms Luna keeps itself, when the user chose that (Tools3Alarms.kt). */
     private val kept = Tools3Alarms(context, confirmations)
 
-    /** [profile]: the agent that asked, on the connector path (alarms Kyllene keeps are listed per agent there). */
+    /** [profile]: the agent that asked, on the connector path (alarms Luna keeps are listed per agent there). */
     suspend fun run(args: JsonObject, profile: String? = null): JsonObject = when (args.string("action") ?: "set") {
         "list" -> kept.list(profile)
         "cancel" -> kept.cancel(args.string("id"), profile)

@@ -51,7 +51,7 @@ import org.koin.mp.KoinPlatform
 
 /** Where a chat came from, as the chat list's source chips group it. */
 sealed interface ChatSourceGroup {
-    /** Herald, Hermes Desktop, the dashboard and the gateway's other own clients. */
+    /** Luna, Hermes Desktop, the dashboard and the gateway's other own clients. */
     data object App : ChatSourceGroup
 
     /** The terminal: `hermes` (cli) and its TUI. */

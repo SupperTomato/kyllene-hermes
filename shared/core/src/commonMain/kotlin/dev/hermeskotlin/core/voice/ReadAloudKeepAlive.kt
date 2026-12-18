@@ -1,7 +1,7 @@
 package dev.hermeskotlin.core.voice
 
 /**
- * Keeps a reply read aloud going while Herald is out of sight (the screen locked, another app in front), the way
+ * Keeps a reply read aloud going while Luna is out of sight (the screen locked, another app in front), the way
  * music does. On Android, a media-playback foreground service with a media session: the lock screen and the
  * notification shade show its Pause, Resume and Stop.
  */

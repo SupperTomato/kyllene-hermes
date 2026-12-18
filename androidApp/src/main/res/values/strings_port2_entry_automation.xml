@@ -4,7 +4,7 @@
     <!-- The entry in other apps' text-selection menu -->
     <string name="port2_automation_selection_label">Ask Hermes</string>
     <string name="port2_automation_ask_bar_label">Ask Hermes</string>
-    <!-- What Android calls Herald when asking which app answers the headset's voice button -->
+    <!-- What Android calls Luna when asking which app answers the headset's voice button -->
     <string name="port2_automation_voice_command_label">Hermes voice chat</string>
     <!-- The action's name in Tasker's plugin list -->
     <string name="port2_automation_tasker_label">Hermes prompt</string>

@@ -25,7 +25,7 @@ import androidx.core.app.RemoteInput
 import dev.hermeskotlin.core.bots.Bot
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.chat.replyTextOrNull
 import dev.hermeskotlin.core.voice.VoiceCallNotice
@@ -176,7 +176,7 @@ class ChatNotifications(
 
     private fun quietNow() = quietUntil() != null
 
-    /** Somewhere else that rings along with this phone, Herald on the watch. */
+    /** Somewhere else that rings along with this phone, Luna on the watch. */
     interface AlsoRings {
         /**
          * Rings for [call] there too; true when it tries, so this phone's call isn't shown there as well. Should it
@@ -241,7 +241,7 @@ class ChatNotifications(
     /** The calls ringing now, by request id: the call screen closes once its own is gone. */
     val ringing: StateFlow<Map<String, Ringing>> = _ringing.asStateFlow()
 
-    /** Requests that already rang: one that comes back (Herald was opened and left again) is a plain notification. */
+    /** Requests that already rang: one that comes back (Luna was opened and left again) is a plain notification. */
     private val rang = LinkedHashSet<String>()
 
     private val main = Handler(Looper.getMainLooper())
@@ -346,7 +346,7 @@ class ChatNotifications(
 
     /**
      * The ongoing notification of [SignInService] while a sign-in waits for the browser to come back: quiet, and gone
-     * as soon as the sign-in ends. A tap brings Kyllene back, where the sign-in can be cancelled.
+     * as soon as the sign-in ends. A tap brings Luna back, where the sign-in can be cancelled.
      */
     fun signIn(): Notification = base(CHANNEL_CONNECTION)
         .setContentTitle(str(R.string.notification_sign_in_title))
@@ -442,7 +442,7 @@ class ChatNotifications(
      * asks for an unlock first: from a locked phone, Approve would run a command for whoever holds it.
      * With [ring] an approval or a question rings like a call instead, once ([postCall]); passwords and codes never
      * ring, they're typed in the app. With [talk] too, answering puts Hermes on the line instead of opening the chat.
-     * False when Herald may not post notifications.
+     * False when Luna may not post notifications.
      */
     fun postRequest(
         storedSessionId: String?,
@@ -546,7 +546,7 @@ class ChatNotifications(
             }
         }
         _ringing.update { it + (call.id to call) }
-        // Herald on the watch rings itself, with an Answer that talks there: this phone's call isn't shown on it too,
+        // Luna on the watch rings itself, with an Answer that talks there: this phone's call isn't shown on it too,
         // unless the watch doesn't say it rings ([showOnWatch]).
         val watchRings = alsoRings?.ring(call) == true
         // A call the agent placed rings through Android's call controls too (when they're on): a headset, Wear OS or
@@ -571,7 +571,7 @@ class ChatNotifications(
      * Rings for a call the agent placed ([dev.hermeskotlin.core.phone.PhoneTool.CallMe]) and waits for how it ends:
      * Answer puts Hermes on the line in [storedSessionId]'s chat (a new one when null), which opens with [reason].
      * Never over a call or a voice chat already on: that's [CallOutcome.Busy]. Never in quiet hours either:
-     * [CallOutcome.Quiet]. Null when Herald may not ring.
+     * [CallOutcome.Quiet]. Null when Luna may not ring.
      */
     suspend fun ringForAgent(
         storedSessionId: String?,
@@ -617,7 +617,7 @@ class ChatNotifications(
     }
 
     /**
-     * Whether this phone's call for [requestId] shows on the watch too, as [by] [want]s: it does once Kyllene didn't
+     * Whether this phone's call for [requestId] shows on the watch too, as [by] [want]s: it does once Luna didn't
      * say it rings on any watch rung for it ([AlsoRings.showsCall]), and stops again should one say so late. Ringing
      * on as it is, from where it got to.
      */
@@ -678,7 +678,7 @@ class ChatNotifications(
             .setContentIntent(screen)
             .setOngoing(true)
             .setAutoCancel(false)
-            // Should Herald be gone before it rings out, Android takes it down itself.
+            // Should Luna be gone before it rings out, Android takes it down itself.
             .setTimeoutAfter(RING_MS + RING_GRACE_MS)
             .setLocalOnly(localOnly)
             .setOnlyAlertOnce(again)
@@ -930,7 +930,7 @@ class ChatNotifications(
         unreadBotMessages[bot.name] = history
         val input = RemoteInput.Builder(NotificationActionReceiver.KEY_TEXT).setLabel(str(R.string.notification_message_bot, bot.label)).build()
         val notification = NotificationCompat.Builder(context, CHANNEL_BOTS)
-            // The bot's own silhouette in the status bar, not Herald's.
+            // The bot's own silhouette in the status bar, not Luna's.
             .setSmallIcon(BotIcons.statusIcon(bot))
             .setColor(ContextCompat.getColor(context, R.color.notification_accent))
             .setContentIntent(openBot(bot, storedSessionId))
@@ -995,11 +995,11 @@ class ChatNotifications(
     private val unreadRoomLines = mutableMapOf<String, List<RoomNotice>>()
 
     /**
-     * Opens Herald like its launcher icon does. Named by the activity, not the launch intent, which names the
+     * Opens Luna like its launcher icon does. Named by the activity, not the launch intent, which names the
      * app icon's alias: picking another icon turns that alias off, and a notification posted before then would
      * open nothing.
      */
-    private fun appIntent(): Intent = Intent(context, HeraldActivity::class.java)
+    private fun appIntent(): Intent = Intent(context, LunaActivity::class.java)
         .setAction(Intent.ACTION_MAIN)
         .addCategory(Intent.CATEGORY_LAUNCHER)
 
@@ -1074,7 +1074,7 @@ class ChatNotifications(
      * What tells one run's Mark read apart from another's: intents that differ only in their extras are one
      * PendingIntent to Android, so two runs whose request codes collide would share the newer run's key.
      */
-    private fun inboxUri(gatewayUrl: String, key: String): Uri = ("herald-inbox:" + Uri.encode("$gatewayUrl/$key")).toUri()
+    private fun inboxUri(gatewayUrl: String, key: String): Uri = ("luna-inbox:" + Uri.encode("$gatewayUrl/$key")).toUri()
 
     /** Takes down the Inbox notifications that show one of [keys], [gatewayUrl]'s runs just read. */
     override fun runsRead(gatewayUrl: String, keys: Collection<String>) {
@@ -1134,20 +1134,20 @@ class ChatNotifications(
     fun cancelAttention() {
         unreadBotMessages.clear()
         unreadRoomLines.clear()
-        // A call stays: Herald starting behind its full screen isn't the user looking ([hangUp] is).
+        // A call stays: Luna starting behind its full screen isn't the user looking ([hangUp] is).
         manager.activeNotifications.filter { it.id != WORKING_ID && it.id != VOICE_ID && it.id != READ_ALOUD_ID && it.id != CALL_ID }
             // A bubble open over the app is its notification: taking that down would close it (Notify3Gate.kt).
             .filterNot { Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && it.notification.bubbleMetadata != null }
             .forEach { manager.cancel(it.tag, it.id) }
     }
 
-    /** Herald is in front: every call ringing is answered by looking, and posts no notification later. */
+    /** Luna is in front: every call ringing is answered by looking, and posts no notification later. */
     fun hangUp() {
         // A call from the agent isn't about a chat on screen: it rings on, to be answered or declined.
         _ringing.value.filterValues { it.agent == null }.keys.forEach(::stopRinging)
     }
 
-    /** Tapping it opens Herald on [storedSessionId]'s chat, when the notification is about one. */
+    /** Tapping it opens Luna on [storedSessionId]'s chat, when the notification is about one. */
     private fun base(channel: String, storedSessionId: String? = null, title: String? = null, profile: String? = null) = NotificationCompat.Builder(context, channel)
         .setSmallIcon(R.drawable.ic_notification)
         .setColor(ContextCompat.getColor(context, R.color.notification_accent))

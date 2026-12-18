@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
 
 /**
  * The floating voice-chat bubble (Settings › Voice › Floating voice bubble): while a voice chat runs and none of
- * Herald's screens is in sight, a small pill over other apps says how the chat is going (the call notification's own
+ * Luna's screens is in sight, a small pill over other apps says how the chat is going (the call notification's own
  * line: Listening…, Thinking…, the tool at work), opens it on a tap and ends it with its Stop. It can be dragged out
  * of the way. It needs "Display over other apps"; without it, there's only the notification, as before.
  */

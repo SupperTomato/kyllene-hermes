@@ -51,7 +51,7 @@ internal fun keepTalkScreenOn(call: WatchCallState?, callHeld: Boolean, mic: Lis
  */
 class MainActivity : ComponentActivity() {
 
-    private val app get() = HeraldWatch.of(this)
+    private val app get() = LunaWatch.of(this)
     private val recorder = WatchRecorder(this)
     private val listening = MutableStateFlow(Listening())
     private var recordingJob: Job? = null
@@ -91,7 +91,7 @@ class MainActivity : ComponentActivity() {
                 inputGeneration = savedInstanceState.getLong(STATE_RING_GENERATION)
             }
         setContent {
-            HeraldWatchApp(
+            LunaWatchApp(
                 link = app.link,
                 store = app.store,
                 speech = app.speech,
@@ -251,7 +251,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun talk() {
-        // A second call-up while Herald already hears (the assistant button pressed twice) changes nothing: its own
+        // A second call-up while Luna already hears (the assistant button pressed twice) changes nothing: its own
         // recording, or a live call.
         if (recordingJob?.isActive == true || app.link.call.value?.active == true) return
         defaultCallJob?.cancel()
@@ -277,7 +277,7 @@ class MainActivity : ComponentActivity() {
     private suspend fun ready(): Boolean {
         lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.STARTED) }
         if (app.link.synchronizeProfile()) return true
-        listening.value = Listening(error = WatchLink.NO_HERALD)
+        listening.value = Listening(error = WatchLink.NO_LUNA)
         return false
     }
 
@@ -354,7 +354,7 @@ class MainActivity : ComponentActivity() {
 
         /** A ring answered: starts the call in its scoped target or the watch's legacy chat selection. */
         fun answerCallIntent(context: Context, ring: WatchRing): Intent = Intent(context, MainActivity::class.java)
-            .putExtra(EXTRA_ANSWER_CALL, HeraldWatch.of(context).callToken)
+            .putExtra(EXTRA_ANSWER_CALL, LunaWatch.of(context).callToken)
             .apply { if (ring.scope != null) putExtra(EXTRA_SCOPED_RING, WearJson.encode(ring).decodeToString()) }
     }
 }

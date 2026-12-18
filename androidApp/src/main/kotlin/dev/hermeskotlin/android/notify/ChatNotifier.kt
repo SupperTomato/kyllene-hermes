@@ -90,15 +90,15 @@ class ChatNotifier(
                     shown = Shown(link.state::class, prefs.pushAnywhere, link.paused, state.running)
                 }
                 if (!wanted) service.release()
-                // Its line says only whether Herald is connected, so it changes with the link, never with a turn.
+                // Its line says only whether Luna is connected, so it changes with the link, never with a turn.
                 val now = Shown(link.state::class, prefs.pushAnywhere, link.paused, state.running)
                 if (service.wanted && now != shown) {
                     notifications.postOngoing(link.state, prefs.pushAnywhere, link.paused)
                     shown = now
                 }
 
-                // Only what was actually posted counts: a question that came in while Herald was in sight
-                // still needs its notification once Herald isn't. In sight, cancelAttention took them down.
+                // Only what was actually posted counts: a question that came in while Luna was in sight
+                // still needs its notification once Luna isn't. In sight, cancelAttention took them down.
                 if (visible) {
                     notified.clear()
                 } else if (prefs.notifyRequests) {

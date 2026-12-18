@@ -18,8 +18,8 @@ import kotlinx.coroutines.launch
 
 /**
  * The hands-free gestures (round 3), started with the wake phrase ([PhoneWake.start]); each off until it's turned on.
- * Look to talk: the front camera, only while Kyllene is in sight, Look to talk is on and a voice chat on screen waits
- * for its Talk press; looking at the phone then presses it. Shake to talk: the accelerometer, only while Kyllene is in
+ * Look to talk: the front camera, only while Luna is in sight, Look to talk is on and a voice chat on screen waits
+ * for its Talk press; looking at the phone then presses it. Shake to talk: the accelerometer, only while Luna is in
  * sight with it on.
  */
 internal object WakeListening3Gestures {
@@ -32,7 +32,7 @@ internal object WakeListening3Gestures {
                 .distinctUntilChanged()
                 .collectLatest { armed -> if (armed) look.watch { VoiceButton.gesture(talkOnly = true) } }
         }
-        // Shake to talk: the accelerometer only while Kyllene is in sight with it on.
+        // Shake to talk: the accelerometer only while Luna is in sight with it on.
         val shake = PhoneShake(app)
         scope.launch(Dispatchers.Main) {
             val on = settings.settings.filterNotNull().map { it.wakeListening3.shakeToTalk }.distinctUntilChanged()

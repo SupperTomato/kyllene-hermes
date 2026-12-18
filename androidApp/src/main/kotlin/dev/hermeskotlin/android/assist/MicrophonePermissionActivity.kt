@@ -13,7 +13,7 @@ import androidx.core.content.edit
  * Asks for the microphone on the assistant's behalf: the panel is a window, not an activity, so it
  * can't show Android's prompt, and the prompt would open behind it anyway. Invisible; the panel steps
  * aside while it asks and comes back listening once the answer is yes. When Android no longer shows the
- * prompt (refused twice), Herald's page in system settings is the only place left to allow it.
+ * prompt (refused twice), Luna's page in system settings is the only place left to allow it.
  */
 class MicrophonePermissionActivity : ComponentActivity() {
 
@@ -26,7 +26,7 @@ class MicrophonePermissionActivity : ComponentActivity() {
         when {
             granted -> {
                 prefs.edit { remove(KEY_REFUSED) }
-                HeraldAssistService.reopen()
+                LunaAssistService.reopen()
             }
             explainNow -> prefs.edit { putBoolean(KEY_REFUSED, true) }
             // No explanation either way also means the prompt was just closed unanswered (back, or a tap

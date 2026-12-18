@@ -134,7 +134,7 @@ class ActiveSessions(
     private val backgroundPollMs: Long = 30_000,
     private val profiles: ProfileStore? = null,
 ) {
-    /** Herald is out of sight: nobody reads the list, only notifications need the statuses, so ask less often. */
+    /** Luna is out of sight: nobody reads the list, only notifications need the statuses, so ask less often. */
     @Volatile
     var inBackground: Boolean = false
         set(value) {
@@ -144,7 +144,7 @@ class ActiveSessions(
             if (back) wakes.trySend(Unit)
         }
 
-    /** Ends the wait between asks when Herald comes back in sight or the watched profile set changes. */
+    /** Ends the wait between asks when Luna comes back in sight or the watched profile set changes. */
     private val wakes = Channel<Unit>(Channel.CONFLATED)
 
     /** Extra named profiles to poll on session-authority gateways (e.g., bots roster, open chat), keyed by caller. */

@@ -48,7 +48,7 @@ internal class Entry3SettingsTool(private val context: Context, private val conf
         val what = context.getString(R.string.ea3_settings_question, setting.title, previous, value)
         return try {
             confirmations.confirm(
-                PhoneTool.KylleneSettings,
+                PhoneTool.LunaSettings,
                 what,
                 title = context.getString(R.string.ea3_settings_question_title),
                 always = true,

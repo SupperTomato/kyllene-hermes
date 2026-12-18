@@ -29,7 +29,7 @@
         </intent>
     </queries>
 
-    <!-- The watch's own text-to-speech; apps are hidden from Herald unless it says which it looks up. -->
+    <!-- The watch's own text-to-speech; apps are hidden from Luna unless it says which it looks up. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
@@ -37,7 +37,7 @@
     </queries>
 
     <application
-        android:name=".HeraldWatch"
+        android:name=".LunaWatch"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -48,7 +48,7 @@
         android:supportsRtl="true"
         android:theme="@android:style/Theme.DeviceDefault">
 
-        <!-- It needs Herald on the phone: it talks to Hermes through the phone's sign-in and connection. -->
+        <!-- It needs Luna on the phone: it talks to Hermes through the phone's sign-in and connection. -->
         <meta-data
             android:name="com.google.android.wearable.standalone"
             android:value="false" />
@@ -63,7 +63,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
             <!-- The watch's assistant: Wear OS counts this exported activity as qualified for the assistant
-                 role (AssistantRoleBehavior), so Herald can be picked in Settings → Digital assistant app. -->
+                 role (AssistantRoleBehavior), so Luna can be picked in Settings → Digital assistant app. -->
             <intent-filter>
                 <action android:name="android.intent.action.ASSIST" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -76,7 +76,7 @@
             android:name=".RingActivity"
             android:exported="false"
             android:launchMode="singleTop"
-            android:taskAffinity="dev.herald.ring" />
+            android:taskAffinity="${applicationId}.ring" />
 
         <receiver
             android:name=".RingDeclineReceiver"
@@ -88,7 +88,7 @@
             android:exported="false"
             android:foregroundServiceType="microphone" />
 
-        <!-- Herald on the phone answers here: the turn's updates, the chats, its status, and the reply's voice. -->
+        <!-- Luna on the phone answers here: the turn's updates, the chats, its status, and the reply's voice. -->
         <service
             android:name=".WatchListenerService"
             android:exported="true">
@@ -98,7 +98,7 @@
                 <action android:name="com.google.android.gms.wearable.CHANNEL_EVENT" />
                 <data
                     android:host="*"
-                    android:pathPrefix="/herald/"
+                    android:pathPrefix="/luna/"
                     android:scheme="wear" />
             </intent-filter>
         </service>
@@ -136,10 +136,10 @@
                 android:value="0" />
         </service>
 
-        <!-- Herald as the watch's assistant: the assist gesture opens Herald's own listening screen over the
+        <!-- Luna as the watch's assistant: the assist gesture opens Luna's own listening screen over the
              watch face, instead of bringing the app up. -->
         <service
-            android:name=".assist.HeraldWearAssistService"
+            android:name=".assist.LunaWearAssistService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION">
             <meta-data
@@ -151,7 +151,7 @@
         </service>
 
         <service
-            android:name=".assist.HeraldWearAssistSessionService"
+            android:name=".assist.LunaWearAssistSessionService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION" />
 
@@ -166,7 +166,7 @@
             android:theme="@android:style/Theme.NoDisplay"
             tools:ignore="CustomSplashScreen" />
 
-        <!-- Shows the microphone prompt for the assistant's session, which can't; invisible and kept out of Herald's task.
+        <!-- Shows the microphone prompt for the assistant's session, which can't; invisible and kept out of Luna's task.
              Not noHistory: Wear opens the prompt in a task of its own, which stops this one before the answer. -->
         <activity
             android:name=".assist.MicrophonePermissionActivity"
@@ -178,7 +178,7 @@
 
         <!-- Android only accepts an assistant that names a recognizer of its own; this one turns other apps away. -->
         <service
-            android:name=".assist.HeraldWearRecognitionService"
+            android:name=".assist.LunaWearRecognitionService"
             android:exported="true"
             android:permission="android.permission.BIND_RECOGNITION_SERVICE">
             <intent-filter>

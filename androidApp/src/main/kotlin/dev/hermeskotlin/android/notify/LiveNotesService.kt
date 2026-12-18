@@ -13,7 +13,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.livenotes.LiveNotes
 import dev.hermeskotlin.core.livenotes.LiveNotesKeepAlive
@@ -87,7 +87,7 @@ class LiveNotesService : Service() {
         .setContentIntent(
             PendingIntent.getActivity(
                 this, 0,
-                Intent(this, HeraldActivity::class.java)
+                Intent(this, LunaActivity::class.java)
                     .setAction(Intent.ACTION_MAIN)
                     .addCategory(Intent.CATEGORY_LAUNCHER)
                     .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)

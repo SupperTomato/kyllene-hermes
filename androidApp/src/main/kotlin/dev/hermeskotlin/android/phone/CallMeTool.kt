@@ -12,7 +12,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 /**
- * `phone_call_me`: the agent rings this phone like an incoming call (and Kyllene on the watch), and hears how it
+ * `phone_call_me`: the agent rings this phone like an incoming call (and Luna on the watch), and hears how it
  * ended. It rings only the user: there's no number to give. Answer puts Hermes on the line in the chat the agent
  * called from, which opens with the reason.
  */

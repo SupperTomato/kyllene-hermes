@@ -104,7 +104,7 @@ import dev.hermeskotlin.designsystem.textTertiary
 import dev.hermeskotlin.designsystem.typography
 import dev.hermeskotlin.desktop.WindowChrome.dragsWindow
 import dev.hermeskotlin.desktop.resources.*
-import dev.hermeskotlin.ui.HeraldTheme
+import dev.hermeskotlin.ui.LunaTheme
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import java.awt.GraphicsEnvironment
@@ -152,7 +152,7 @@ fun QuickEntryWindow(visible: Boolean, onDismiss: () -> Unit, onSend: (String, Q
             if (raise != 0) javax.swing.SwingUtilities.invokeLater { LinuxWindowActivation.request(window) }
         }
         CompositionLocalProvider(desktopScrolling(window), LocalClipboard provides rememberPatientClipboard()) {
-            HeraldTheme {
+            LunaTheme {
                 QuickEntry(
                     window = window,
                     framed = !native,

@@ -96,14 +96,14 @@ internal fun dockBadgeLabel(count: Int): String = if (count > 9) "9+" else count
 
 /**
  * The desktop entry the launcher API names this app by: the Flatpak's ID, or the entry the .deb installs (jpackage
- * names it `<package>-<app>.desktop`, here `kyllene-Kyllene.desktop`).
+ * names it `<package>-<app>.desktop`, here `luna-luna.desktop`).
  */
 internal fun launcherAppUri(flatpakId: String?, inFlatpak: Boolean): String {
     val id = flatpakId?.trim()?.takeIf { inFlatpak && it.isNotEmpty() } ?: DEB_DESKTOP_ID
     return "application://$id.desktop"
 }
 
-private const val DEB_DESKTOP_ID = "kyllene-Kyllene"
+private const val DEB_DESKTOP_ID = "luna-luna"
 
 /** `com.canonical.Unity.LauncherEntry.Update(app_uri, {"count": x, "count-visible": b})`, as Telegram and others send it. */
 @DBusInterfaceName("com.canonical.Unity.LauncherEntry")
@@ -127,7 +127,7 @@ private class LinuxLauncherEntry(private val appUri: String) : DockBadgeSink {
             val connection = bus ?: DBusConnectionBuilder.forSessionBus().withShared(false).build().also { bus = it }
             connection.sendMessage(
                 LauncherEntryWire.Update(
-                    "/app/kyllene/LauncherEntry",
+                    "/app/luna/LauncherEntry",
                     appUri,
                     mapOf("count" to Variant(count.toLong()), "count-visible" to Variant(count > 0)),
                 ),

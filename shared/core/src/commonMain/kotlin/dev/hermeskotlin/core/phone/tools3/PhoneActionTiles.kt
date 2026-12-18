@@ -93,7 +93,7 @@ data class PhoneActionTile(val kind: Kind, val args: List<String>) {
 data class PhoneActionTilesFound(val text: String, val tiles: List<PhoneActionTile>)
 
 object PhoneActionTiles {
-    /** Kyllene's own marker and keryx's, so a skill written for either works. */
+    /** Luna's own marker and keryx's, so a skill written for either works. */
     private val MARKER = Regex("""⟦(?:kyllene|keryx):do\|([^⟧\n]{1,1200})⟧""")
     private val FENCE = Regex("""^\s*(```|~~~)""")
 

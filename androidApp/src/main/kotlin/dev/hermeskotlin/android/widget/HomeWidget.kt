@@ -13,7 +13,7 @@ import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.net.toUri
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.gateway.GatewayList
 import dev.hermeskotlin.core.gateway.GatewayRepository
@@ -127,7 +127,7 @@ class HomeWidget : AppWidgetProvider(), KoinComponent {
         private fun link(context: Context, uri: String, code: Int): PendingIntent = PendingIntent.getActivity(
             context,
             code,
-            Intent(Intent.ACTION_VIEW, uri.toUri(), context, HeraldActivity::class.java)
+            Intent(Intent.ACTION_VIEW, uri.toUri(), context, LunaActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

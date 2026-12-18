@@ -51,7 +51,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Herald's circle to search: the screen as it was when the assistant was called up, frozen and dimmed,
+ * Luna's circle to search: the screen as it was when the assistant was called up, frozen and dimmed,
  * to circle (or tap) the part to ask about. The stroke is drawn in the edge's light; once the finger
  * lifts, what was picked lights up for a moment and goes to [onCircled].
  */

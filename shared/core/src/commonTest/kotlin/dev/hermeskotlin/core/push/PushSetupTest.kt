@@ -444,7 +444,7 @@ class PushSetupTest {
 
     @Test
     fun aPluginNewerThanTheReviewedOneWorksAndIsNeverReplaced() = runTest {
-        // A gateway updated past the commit this Herald pins (a later plugin release): no update is offered, and
+        // A gateway updated past the commit this Luna pins (a later plugin release): no update is offered, and
         // asking for one changes nothing on the gateway.
         val newer = PushApi.PLUGIN_VERSION.split('.').let { (major, minor, patch) -> "$major.$minor.${patch.toInt() + 1}" }
         val s = setup(FakeKeys())

@@ -22,7 +22,7 @@ import javax.swing.Timer
 import java.awt.event.KeyEvent as AwtKeyEvent
 
 /**
- * Linux's PRIMARY selection, as native Linux apps have it: text selected anywhere in Kyllene fills it, and a middle
+ * Linux's PRIMARY selection, as native Linux apps have it: text selected anywhere in Luna fills it, and a middle
  * click in a text field pastes it there. Compose has no API for it, so it rides on the app's own copy and paste:
  *
  * - After a mouse selection (a drag, or a double or triple click) the focused text gets a Copy that [PrimaryRouter]

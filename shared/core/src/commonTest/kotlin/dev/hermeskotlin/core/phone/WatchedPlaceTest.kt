@@ -36,7 +36,7 @@ class WatchedPlaceTest {
         // Android re-arms with no memory and reports "entered" for a phone that never left.
         assertFalse(home.copy(inside = true).changes(entering = true))
         assertTrue(home.copy(inside = false).changes(entering = true))
-        // Unknown: Herald can't tell, so it's taken as news.
+        // Unknown: Luna can't tell, so it's taken as news.
         assertTrue(home.changes(entering = true))
         assertFalse(home.copy(inside = false).changes(entering = false))
     }

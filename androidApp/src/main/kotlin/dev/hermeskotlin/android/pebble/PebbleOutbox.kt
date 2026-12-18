@@ -32,8 +32,8 @@ import java.util.concurrent.ConcurrentHashMap
 /**
  * [WatchOutbox] for Pebbles: what [dev.hermeskotlin.core.wear.WatchRelay] writes for a watch in WearLink's JSON goes
  * to the Pebble as the watchapp's dictionaries ([PebbleLink]), through the Pebble phone app. Each Pebble gets a
- * [PebbleWatch], which streams the reply in pieces and sends nothing while Kyllene isn't open on the watch.
- * Voice clips never go: a Pebble can't play them, and its asks never ask for them. A turn that ends while Kyllene
+ * [PebbleWatch], which streams the reply in pieces and sends nothing while Luna isn't open on the watch.
+ * Voice clips never go: a Pebble can't play them, and its asks never ask for them. A turn that ends while Luna
  * isn't open on the watch is told the way a phone's is, as the usual reply notification, which the Pebble app
  * shows on the watch.
  */
@@ -79,11 +79,11 @@ class PebbleOutbox(
         return true
     }
 
-    /** Opens Kyllene on the Pebble [node] names; false when that can't be done (not connected, or no Pebble app). */
+    /** Opens Luna on the Pebble [node] names; false when that can't be done (not connected, or no Pebble app). */
     suspend fun launch(node: String): Boolean {
         val watch = watchOf(node)
         val result = sender.startAppOnTheWatch(APP_UUID, listOf(watch))?.get(watch)
-        Log.d(TAG, "Opening Kyllene on the Pebble: $result")
+        Log.d(TAG, "Opening Luna on the Pebble: $result")
         return result == TransmissionResult.Success
     }
 
@@ -101,8 +101,8 @@ class PebbleOutbox(
             }
             TransmissionResult.FailedDifferentAppOpen, TransmissionResult.FailedWatchNotConnected -> PebbleSent.NotOpen
             TransmissionResult.FailedNoPermissions -> {
-                // The watchapp's package.json doesn't name this build of Kyllene.
-                Log.w(TAG, "The Pebble app refused Kyllene for the watchapp")
+                // The watchapp's package.json doesn't name this build of Luna.
+                Log.w(TAG, "The Pebble app refused Luna for the watchapp")
                 PebbleSent.NotOpen
             }
             else -> {
@@ -117,7 +117,7 @@ class PebbleOutbox(
 
         /** A Pebble's node in the relay, told apart from a Wear OS watch's by its prefix. */
         const val NODE_PREFIX = "pebble:"
-        private const val TAG = "HeraldPebble"
+        private const val TAG = "LunaPebble"
 
         fun nodeOf(watch: WatchIdentifier): String = NODE_PREFIX + watch.value
 

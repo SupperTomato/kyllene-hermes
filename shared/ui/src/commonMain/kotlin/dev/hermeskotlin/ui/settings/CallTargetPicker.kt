@@ -61,7 +61,7 @@ import dev.hermeskotlin.designsystem.components.Spinner
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.stringResource
 
-/** A bounded, paged picker using the same profile and conversation APIs as Herald's sidebars. */
+/** A bounded, paged picker using the same profile and conversation APIs as Luna's sidebars. */
 @Composable
 internal fun CallTargetPicker(
     gateway: SavedGateway,
@@ -150,7 +150,7 @@ internal fun CallTargetPicker(
     }
 }
 
-/** Same rounded surfaces and selected wash as Herald's bot cards; the entire row is selectable. */
+/** Same rounded surfaces and selected wash as Luna's bot cards; the entire row is selectable. */
 @Composable
 private fun CallTargetCard(title: String, detail: String?, selected: Boolean, onClick: () -> Unit, leading: @Composable () -> Unit) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])

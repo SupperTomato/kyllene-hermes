@@ -25,7 +25,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
-/** Kyllene's screen-reading fallback, as Android lists it among the enabled accessibility services. */
+/** Luna's screen-reading fallback, as Android lists it among the enabled accessibility services. */
 const val ENTRY3_READER_SERVICE = "dev.hermeskotlin.android.entry3.Entry3ScreenReaderService"
 
 @Composable

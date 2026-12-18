@@ -377,7 +377,7 @@ private fun LoginRow(login: VaultLogin, removing: Boolean, onRemove: () -> Unit,
     }
 }
 
-/** A password manager's name as its own app calls it; one Kyllene doesn't know keeps the gateway's. */
+/** A password manager's name as its own app calls it; one Luna doesn't know keeps the gateway's. */
 @Composable
 private fun sourceName(backend: String): String = when (backend) {
     "onepassword" -> "1Password"

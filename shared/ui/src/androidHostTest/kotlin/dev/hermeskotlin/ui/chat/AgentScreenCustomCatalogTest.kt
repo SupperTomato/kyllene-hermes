@@ -55,7 +55,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
- * Verifies Kyllene's custom A2UI catalog components (CodeBlock, DiffCard, QuickApproval),
+ * Verifies Luna's custom A2UI catalog components (CodeBlock, DiffCard, QuickApproval),
  * catalog JSON Schema export, and quiet-card action interception on a2ui 1.0.0-alpha03.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -70,8 +70,8 @@ class AgentScreenCustomCatalogTest {
     @Test
     fun exportsCatalogJsonSchemaWithMetadataAndCustomComponentDefinitions() {
         val context = RuntimeEnvironment.getApplication()
-        val catalog = kylleneA2uiCatalog(context)
-        val schemaJson = kylleneA2uiCatalogSchemaJson(context)
+        val catalog = lunaA2uiCatalog(context)
+        val schemaJson = lunaA2uiCatalogSchemaJson(context)
         val root = HermesJson.parseToJsonElement(schemaJson).jsonObject
 
         assertEquals(A2uiBasicCatalogV1.CatalogId, (root["catalogId"] as? JsonPrimitive)?.contentOrNull)

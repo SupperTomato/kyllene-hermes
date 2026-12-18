@@ -476,8 +476,8 @@ private fun buildAnnotatedLink(shown: String, target: String, style: SpanStyle):
 /** A table's rows as Markdown or as tab-separated text, from its cells as the reply wrote them. */
 internal object ReplyTableText {
     private val ISOLATES = Regex("[\u2066-\u2069]")
-    private val MATH_LINK = Regex("""!\[math]\((herald-math:[^)]*)\)""")
-    private val CHIP_LINK = Regex("""\[((?:\\.|[^\]\\])*)]\((?:kyllene-[a-z]+:|obsidian:)[^)]*\)""")
+    private val MATH_LINK = Regex("""!\[math]\((luna-math:[^)]*)\)""")
+    private val CHIP_LINK = Regex("""\[((?:\\.|[^\]\\])*)]\((?:luna-[a-z]+:|obsidian:)[^)]*\)""")
     private val MD_LINK = Regex("""\[((?:\\.|[^\]\\])*)]\([^)]*\)""")
 
     /** A cell's text as written: the renderer's own marks (direction isolates, typeset formulas, chips) undone. */

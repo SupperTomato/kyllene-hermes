@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Herald's fixed launcher shortcuts; each opens a hermes:// link (AppLink). Any dynamic shortcuts
+    Luna's fixed launcher shortcuts; each opens a hermes:// link (AppLink). Any dynamic shortcuts
     share the launcher's slots with these, so they must leave room for them.
     The targetPackage is the installed app id, so the dev build has its own copy (src/dev/res/xml).
 -->
@@ -14,8 +14,8 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="hermes://new-chat"
-            android:targetClass="dev.hermeskotlin.android.HeraldActivity"
-            android:targetPackage="dev.herald.android" />
+            android:targetClass="dev.hermeskotlin.android.LunaActivity"
+            android:targetPackage="io.github.suppertomato.luna" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -26,8 +26,8 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="hermes://new-chat-voice"
-            android:targetClass="dev.hermeskotlin.android.HeraldActivity"
-            android:targetPackage="dev.herald.android" />
+            android:targetClass="dev.hermeskotlin.android.LunaActivity"
+            android:targetPackage="io.github.suppertomato.luna" />
     </shortcut>
     <!--
         The old fixed Call Hermes, now the dynamic default_call (CallShortcut). Kept, disabled, so a copy pinned
@@ -44,7 +44,7 @@
         Bots in the share sheet: Android offers each bot's conversation shortcut (BotShortcuts, this
         category) as a direct share target. The share opens that bot's chat with the content as a draft.
     -->
-    <share-target android:targetClass="dev.hermeskotlin.android.HeraldActivity">
+    <share-target android:targetClass="dev.hermeskotlin.android.LunaActivity">
         <data android:mimeType="*/*" />
         <category android:name="dev.hermeskotlin.category.BOT_SHARE" />
     </share-target>

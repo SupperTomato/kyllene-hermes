@@ -116,7 +116,7 @@ internal class ScreenTimeTool(private val context: Context) {
         private const val MAX_APPS = 20
         private const val LOOK_BACK = 24 * 60 * MINUTE
 
-        /** Whether the user gave Kyllene Usage access in Android's settings. */
+        /** Whether the user gave Luna Usage access in Android's settings. */
         fun allowed(context: Context): Boolean {
             val ops = context.getSystemService(AppOpsManager::class.java) ?: return false
             val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {

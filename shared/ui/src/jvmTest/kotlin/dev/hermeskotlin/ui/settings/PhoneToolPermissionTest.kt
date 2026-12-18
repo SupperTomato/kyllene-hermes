@@ -82,7 +82,7 @@ class PhoneToolPermissionTest {
         // Cancel keeps approval on and changes nothing.
         permission.performScrollTo().performClick()
         onNodeWithText(title).assertIsDisplayed()
-        // Calendar writes need no app in front: the user is told they happen even while Kyllene is closed.
+        // Calendar writes need no app in front: the user is told they happen even while Luna is closed.
         onNodeWithText("even while Luna is closed", substring = true).assertIsDisplayed()
         onNodeWithText("Cancel").performClick()
         waitUntil { onAllNodesWithText(title).fetchSemanticsNodes().isEmpty() }

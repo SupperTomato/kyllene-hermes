@@ -134,12 +134,12 @@ class BackupCodecTest {
         assertEquals("device", backupDeviceLabel("手机"))
 
         val name = backupFileName("pixel-8-pro", "2026-12-04-1015")
-        assertEquals("kyllene-backup-pixel-8-pro-2026-12-04-1015.json", name)
+        assertEquals("luna-backup-pixel-8-pro-2026-12-04-1015.json", name)
         assertTrue(isBackupFileName(name))
         assertEquals("pixel-8-pro", backupFileDevice(name))
         // A second one made the same minute.
-        assertEquals("pixel-8-pro", backupFileDevice("kyllene-backup-pixel-8-pro-2026-12-04-1015-2.json"))
-        for (other in listOf("notes.json", "kyllene-backup-.json", "kyllene-backup-pixel-8-2026-12-04.json", "kyllene-backup-pixel-8-2026-12-04-1015.json.part")) {
+        assertEquals("pixel-8-pro", backupFileDevice("luna-backup-pixel-8-pro-2026-12-04-1015-2.json"))
+        for (other in listOf("notes.json", "luna-backup-.json", "luna-backup-pixel-8-2026-12-04.json", "luna-backup-pixel-8-2026-12-04-1015.json.part")) {
             assertFalse(isBackupFileName(other), other)
             assertNull(backupFileDevice(other))
         }

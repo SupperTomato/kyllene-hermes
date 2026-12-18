@@ -65,7 +65,7 @@ class PhoneAccessStore(store: KeyValueStore, scope: CoroutineScope) : PhoneAcces
     fun agent(gateway: String, profile: String): PhoneAgentAccess? = forGateway(gateway).firstOrNull { it.profile == profile }
 
     /**
-     * Sets [access] for its profile on [gateway]. An entry with nothing in it stays: on a gateway with Kyllene's own
+     * Sets [access] for its profile on [gateway]. An entry with nothing in it stays: on a gateway with Luna's own
      * plugin it still limits that agent, where an agent with no entry keeps every tool switched on.
      */
     fun set(gateway: String, access: PhoneAgentAccess) {

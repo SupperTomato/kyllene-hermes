@@ -184,13 +184,13 @@
     <string name="settings_hermes_version">Hermes %1$s</string>
     <string name="settings_join_discord">加入 Discord</string>
     <string name="settings_join_discord_detail">Luna 所基于的应用的社区：获取帮助、报告问题、建议功能，并了解新版本。</string>
-    <string name="settings_section_support">支持原版应用</string>
+    <string name="settings_section_support">支持</string>
     <string name="settings_support_star">在 GitHub 上加星</string>
-    <string name="settings_support_star_detail">一颗星能帮助更多人找到 Luna 所基于的应用。</string>
+    <string name="settings_support_star_detail">一颗星能帮助更多人找到 Luna。</string>
     <string name="settings_support_kofi">在 Ko-fi 上打赏</string>
-    <string name="settings_support_kofi_detail">一次性，使用银行卡或 PayPal。</string>
+    <string name="settings_support_kofi_detail">给 Kyllene 的原作者（Luna 基于这款应用）。一次性，使用银行卡或 PayPal。</string>
     <string name="settings_support_sponsors">在 GitHub 上赞助</string>
-    <string name="settings_support_sponsors_detail">每月或一次性，通过 GitHub。</string>
+    <string name="settings_support_sponsors_detail">给 Kyllene 的原作者（Luna 基于这款应用）。每月或一次性，通过 GitHub。</string>
     <string name="settings_credits">贡献者和支持者</string>
     <string name="settings_credits_detail">打造 Luna 所基于的应用并帮助承担费用的人。</string>
     <string name="settings_credits_intro">Luna 基于一款免费的开源应用。它由志愿者开发，捐款用于支付所需的工具和开发者费用。感谢这里的每一个人。</string>
@@ -202,7 +202,7 @@
     <string name="settings_credits_all">所有贡献者</string>
     <string name="settings_credits_all_detail">每个人的提交记录，在 GitHub 上。</string>
     <string name="support_card_title">喜欢 Luna 吗？</string>
-    <string name="support_card_detail">它基于一款由志愿者开发的免费应用。给他们一颗星或一点打赏，都能让它继续下去。</string>
+    <string name="support_card_detail">一颗星能帮助更多人找到 Luna。一点打赏可以支持 Kyllene 的作者，Luna 基于这款免费应用。</string>
     <string name="support_card_star">加星</string>
     <string name="update_available">%1$s 版已发布</string>
     <string name="update_install_hint">直接覆盖安装；登录状态和设置都会保留。</string>

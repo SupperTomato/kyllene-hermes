@@ -77,8 +77,8 @@ fun startPhoneAccess(context: Context, koin: Koin) {
 
 /**
  * Once a day, with a network, sends the finished days' Health summaries to the gateway ([HealthDailySync]): only while
- * Settings → Phone tools → Daily Health summaries is on. Reading Health Connect with Kyllene closed needs the user's
- * "while closed" permission; without it the day waits for the next time Kyllene is open.
+ * Settings → Phone tools → Daily Health summaries is on. Reading Health Connect with Luna closed needs the user's
+ * "while closed" permission; without it the day waits for the next time Luna is open.
  */
 class HealthDailyJob : JobService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)

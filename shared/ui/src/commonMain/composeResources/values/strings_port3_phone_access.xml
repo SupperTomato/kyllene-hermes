@@ -5,7 +5,7 @@
     <string name="p3access_connector_title">Use the official Hermes connector</string>
     <string name="p3access_connector_detail">Phone tools on a Hermes without Luna’s plugin, through the hermes-mobile-app-connector that hermes update installs. Only the agents you choose get anything.</string>
     <string name="p3access_connector_checking">Looking at the gateway…</string>
-    <string name="p3access_connector_herald">This gateway has Luna’s own plugin: phone tools go through it, not the connector.</string>
+    <string name="p3access_connector_herald_push">This gateway has Luna’s own plugin: phone tools go through it, not the connector.</string>
     <string name="p3access_connector_missing">The gateway has no hermes-mobile-app-connector. hermes update installs it.</string>
     <string name="p3access_connector_no_agents">No agent has anything yet: choose what each may use under Agents’ access.</string>
     <string name="p3access_connector_on">On for %1$s.</string>

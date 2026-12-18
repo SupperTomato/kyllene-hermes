@@ -10,7 +10,7 @@ class MathMarkupTest {
 
     /** The formulas [MathMarkup.prepare] put in [markdown], in order. */
     private fun formulas(markdown: String): List<MathFormula> =
-        Regex("""\((herald-math:[^)]*)\)""").findAll(MathMarkup.prepare(markdown)).map { MathMarkup.formula(it.groupValues[1])!! }.toList()
+        Regex("""\((luna-math:[^)]*)\)""").findAll(MathMarkup.prepare(markdown)).map { MathMarkup.formula(it.groupValues[1])!! }.toList()
 
     @Test
     fun pricesStayAsTheyAre() {
@@ -51,7 +51,7 @@ class MathMarkupTest {
     fun displayMathOnItsOwnLinesBecomesItsOwnParagraph() {
         val prepared = MathMarkup.prepare("The area:\n$$\n\\pi r^2\n$$\nwhere r is the radius.")
         val link = prepared.substringAfter("The area:\n\n").substringBefore("\n")
-        assertTrue(link.startsWith("![math](herald-math:d:"), prepared)
+        assertTrue(link.startsWith("![math](luna-math:d:"), prepared)
         assertTrue(prepared.endsWith(")\n\nwhere r is the radius."), prepared)
         assertEquals(listOf(MathFormula("\\pi r^2", true)), formulas("The area:\n$$\n\\pi r^2\n$$\nwhere r is the radius."))
     }
@@ -59,14 +59,14 @@ class MathMarkupTest {
     @Test
     fun displayMathInAListItemKeepsItsIndent() {
         val prepared = MathMarkup.prepare("1. First\n   $$ a = b $$\n2. Second")
-        assertTrue(prepared.startsWith("1. First\n   \n   ![math](herald-math:d:"), prepared)
+        assertTrue(prepared.startsWith("1. First\n   \n   ![math](luna-math:d:"), prepared)
         assertTrue(prepared.endsWith(")\n\n2. Second"), prepared)
     }
 
     @Test
     fun displayMathMidSentenceStaysInTheLine() {
         val prepared = MathMarkup.prepare("So $$" + "x$$ is it")
-        assertTrue(prepared.startsWith("So ![math](herald-math:d:"), prepared)
+        assertTrue(prepared.startsWith("So ![math](luna-math:d:"), prepared)
         assertTrue(prepared.endsWith(") is it"), prepared)
     }
 
@@ -129,7 +129,7 @@ class MathMarkupTest {
         val latex = "\\int_0^1 f(x)\\,dx = \\left[ F \\right]_0^1 \\; ü ∑"
         assertEquals(listOf(MathFormula(latex, true)), formulas("$$$latex$$"))
         assertNull(MathMarkup.formula("https://example.com/x.png"))
-        assertNull(MathMarkup.formula("herald-math:x:abc"))
+        assertNull(MathMarkup.formula("luna-math:x:abc"))
     }
 
     @Test

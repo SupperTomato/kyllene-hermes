@@ -149,7 +149,7 @@ internal fun geist(size: Int, weight: FontWeight = FontWeight.Normal, color: Col
     TextStyle(fontFamily = Geist, fontSize = size.sp, fontWeight = weight, color = color, lineHeight = if (line > 0) line.sp else (size * 1.3f).sp)
 
 @Composable
-fun HeraldWatchApp(
+fun LunaWatchApp(
     link: WatchLink,
     store: WatchStore,
     speech: SpeechOut,
@@ -194,7 +194,7 @@ fun HeraldWatchApp(
 
 /**
  * The clock along the top edge, then a dot for how the phone stands (green: connected to the gateway; amber:
- * getting there; red: no phone, no Herald or signed out) and the chat's model once a turn has named it.
+ * getting there; red: no phone, no Luna or signed out) and the chat's model once a turn has named it.
  */
 @Composable
 private fun EdgeStatus(link: WatchLink, store: WatchStore) {
@@ -226,7 +226,7 @@ private val Connected = LunaSuccess
 private fun phoneDot(phone: PhoneState): Color? = when (phone) {
     PhoneState.Ready -> Connected
     PhoneState.Reconnecting -> Amber
-    PhoneState.NotConnected, PhoneState.NoHerald, PhoneState.SignedOut, PhoneState.Unreachable -> Danger
+    PhoneState.NotConnected, PhoneState.NoLuna, PhoneState.SignedOut, PhoneState.Unreachable -> Danger
     PhoneState.Unknown -> null
 }
 
@@ -924,7 +924,7 @@ private fun BotInitial(title: String) {
 private val BotTint = Color(0xFFC6A8FF)
 
 /**
- * The assistant's screen, when Android calls Herald through the assistant role: the orb and what it's doing,
+ * The assistant's screen, when Android calls Luna through the assistant role: the orb and what it's doing,
  * nothing else. The talk screen in [MainActivity] keeps the chats and the settings; this one is a glance over
  * the watch face, so it closes when the user swipes it away. Without [showsLast] (a locked watch) it shows no
  * turn it didn't ask itself: the session window is shown over the lock screen.
@@ -1140,7 +1140,7 @@ internal fun ago(epochSeconds: Double?, nowMillis: Long = System.currentTimeMill
 @StringRes
 private fun phoneProblem(phone: PhoneState): Int? = when (phone) {
     PhoneState.NotConnected -> R.string.wear_phone_not_connected_detail
-    PhoneState.NoHerald -> R.string.wear_phone_no_app
+    PhoneState.NoLuna -> R.string.wear_phone_no_app
     PhoneState.SignedOut -> R.string.wear_phone_signed_out
     PhoneState.Unreachable -> R.string.wear_phone_unreachable
     PhoneState.Unknown, PhoneState.Ready, PhoneState.Reconnecting -> null

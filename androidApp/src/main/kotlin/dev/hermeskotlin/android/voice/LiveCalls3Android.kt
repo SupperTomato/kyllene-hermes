@@ -109,7 +109,7 @@ private class AndroidProximityLock(context: Context) : LiveProximityLock {
         if (lock?.isHeld == true) return
         if (!manager.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) return
         lock = runCatching {
-            manager.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "Kyllene:proximity").apply {
+            manager.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "Luna:proximity").apply {
                 setReferenceCounted(false)
                 // Never held past a call that forgot it.
                 acquire(MAX_HOLD_MS)

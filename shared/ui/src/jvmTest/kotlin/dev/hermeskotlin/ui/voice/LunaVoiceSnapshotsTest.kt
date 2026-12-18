@@ -194,7 +194,7 @@ class LunaVoiceSnapshotsTest {
                     state = state,
                     actions = PreviewAssistantActions,
                     microphoneAllowed = true,
-                    onOpenHerald = {},
+                    onOpenLuna = {},
                     onSignIn = {},
                     onAllowMicrophone = {},
                     onOpenScreenSettings = {},

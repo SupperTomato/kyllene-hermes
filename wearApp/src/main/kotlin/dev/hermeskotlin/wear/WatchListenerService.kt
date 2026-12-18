@@ -14,10 +14,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 
-/** Where Herald on the phone answers, with the app open or not: each message and voice clip goes to [WatchLink]. */
+/** Where Luna on the phone answers, with the app open or not: each message and voice clip goes to [WatchLink]. */
 class WatchListenerService : WearableListenerService() {
 
-    private val app get() = HeraldWatch.of(this)
+    private val app get() = LunaWatch.of(this)
 
     override fun onDataChanged(events: DataEventBuffer) {
         events.filter { it.type == DataEvent.TYPE_CHANGED }.forEach { app.callDisplay.receive(it.dataItem) }

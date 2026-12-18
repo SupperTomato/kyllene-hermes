@@ -22,7 +22,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.koin.android.ext.android.inject
 
 /**
- * Wake phrase › Listen in the background: a microphone foreground service, so the wake phrase is heard with Kyllene out
+ * Wake phrase › Listen in the background: a microphone foreground service, so the wake phrase is heard with Luna out
  * of sight while the screen is on ([PhoneWake] does the listening). Its notification says so and has Stop, which turns
  * the setting off. Started only from in sight, as Android requires of a microphone service; never restarted by the
  * system after it is stopped or killed.

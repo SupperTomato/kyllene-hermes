@@ -28,7 +28,7 @@ internal fun header(encrypted: Boolean = false, device: String = "pixel-8") = Ba
     encryption = BackupEncryption(iterations = 1, salt = "c2FsdA", nonce = "bm9uY2U").takeIf { encrypted },
 )
 
-internal fun entry(name: String = "kyllene-backup-pixel-8-2026-12-03-1015.json", size: Long = 2_048) =
+internal fun entry(name: String = "luna-backup-pixel-8-2026-12-03-1015.json", size: Long = 2_048) =
     GatewayBackupEntry(name = name, path = "/home/agent/.kyllene-backups/$name", size = size, mtime = 1_796_292_900.0)
 
 internal val samplePreview = BackupPreview(
@@ -47,7 +47,7 @@ internal class FakeBackupOps : BackupOps {
     override val canUndo = MutableStateFlow(false)
 
     val exports = mutableListOf<Pair<Set<String>, String?>>()
-    var exportResult: BackupResult<BackupExport> = BackupResult.Success(BackupExport(byteArrayOf(1, 2, 3), "kyllene-backup-test-2026-12-04-1015.json"))
+    var exportResult: BackupResult<BackupExport> = BackupResult.Success(BackupExport(byteArrayOf(1, 2, 3), "luna-backup-test-2026-12-04-1015.json"))
 
     /** When set, [export] waits for it. */
     var exportGate: CompletableDeferred<Unit>? = null

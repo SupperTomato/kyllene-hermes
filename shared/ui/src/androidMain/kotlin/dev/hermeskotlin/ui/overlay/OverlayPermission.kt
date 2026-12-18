@@ -7,7 +7,7 @@ import android.net.Uri
 import android.provider.Settings
 
 /**
- * "Display over other apps", the one permission every window Kyllene floats over other apps needs (the voice-chat
+ * "Display over other apps", the one permission every window Luna floats over other apps needs (the voice-chat
  * bubble, the pet): whether it's granted, and the system page that grants it. Asked for only when such a window is
  * turned on.
  */

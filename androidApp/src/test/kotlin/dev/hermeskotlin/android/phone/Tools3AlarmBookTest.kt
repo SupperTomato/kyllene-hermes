@@ -16,7 +16,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** Alarms Kyllene keeps: set, listed per agent, rung, stopped, snoozed, cancelled, set again after a restart. */
+/** Alarms Luna keeps: set, listed per agent, rung, stopped, snoozed, cancelled, set again after a restart. */
 class Tools3AlarmBookTest {
     private val zone: ZoneId = ZoneOffset.UTC
 

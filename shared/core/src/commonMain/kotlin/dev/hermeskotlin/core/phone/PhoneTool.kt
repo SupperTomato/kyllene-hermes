@@ -42,7 +42,7 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     Wifi("phone_wifi", "Wi-Fi details", "The Wi-Fi network the phone is on and the networks nearby."),
     ScreenRecord("phone_screen_record", "Screen recording", "Records up to 30 seconds of the screen for the agent; asks every time."),
     // Round 3, entry points (core/entry3/Entry3AgentSettings.kt): off like the rest, and every change asks.
-    KylleneSettings("phone_app_settings", "Luna's settings", "Asks to change the app settings you share under Triggers and shortcuts; asks every time."),
+    LunaSettings("phone_app_settings", "Luna's settings", "Asks to change the app settings you share under Triggers and shortcuts; asks every time."),
 
     /** Shown under Calls, not with the tools: it rings, as an approval does with [AppSettings.phoneRings]. */
     CallMe(
@@ -66,7 +66,7 @@ fun AppSettings.enabledPhoneTools(): Set<PhoneTool> =
 val PhoneTool.hasWriteConfirmation: Boolean
     get() = when (this) {
         PhoneTool.Sound, PhoneTool.Alarms, PhoneTool.Open, PhoneTool.Clipboard, PhoneTool.Geofences, PhoneTool.Calendar,
-        PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record, PhoneTool.Health, PhoneTool.KylleneSettings -> true
+        PhoneTool.Music, PhoneTool.Camera, PhoneTool.Record, PhoneTool.Health, PhoneTool.LunaSettings -> true
         PhoneTool.Battery, PhoneTool.Network, PhoneTool.ScreenTime, PhoneTool.Location,
         PhoneTool.Contacts, PhoneTool.ShowUi, PhoneTool.CallMe, PhoneTool.Torch, PhoneTool.Find,
         PhoneTool.Notify, PhoneTool.Sensors -> false

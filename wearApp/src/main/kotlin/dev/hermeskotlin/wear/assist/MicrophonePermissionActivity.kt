@@ -13,7 +13,7 @@ import androidx.core.content.edit
 /**
  * Asks for the microphone on the assistant's behalf, as the phone does: the session is a window, not an
  * activity, so it can't show Android's prompt. Invisible; the session steps aside while it asks and comes back
- * listening once the answer is yes. When Android no longer shows the prompt (refused twice), Herald's page in
+ * listening once the answer is yes. When Android no longer shows the prompt (refused twice), Luna's page in
  * the watch's settings is the only place left to allow it.
  */
 class MicrophonePermissionActivity : ComponentActivity() {
@@ -27,7 +27,7 @@ class MicrophonePermissionActivity : ComponentActivity() {
         when {
             granted -> {
                 prefs.edit { remove(KEY_REFUSED) }
-                HeraldWearAssistService.reopen()
+                LunaWearAssistService.reopen()
             }
             explainNow -> prefs.edit { putBoolean(KEY_REFUSED, true) }
             // No explanation either way also means the prompt was just closed unanswered the first time; only

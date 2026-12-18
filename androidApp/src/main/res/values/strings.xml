@@ -31,7 +31,7 @@
     <string name="channel_phone_tools_name">Phone tools</string>
     <string name="channel_phone_tools_description">When the agent wants to change something on this phone</string>
 
-    <!-- The ongoing notification while Kyllene stays connected -->
+    <!-- The ongoing notification while Luna stays connected -->
     <string name="notification_connected">Connected to Hermes</string>
     <string name="notification_reconnecting">Reconnecting to Hermes…</string>
     <string name="notification_push_anywhere">Bot messages reach you through Notifications anywhere</string>

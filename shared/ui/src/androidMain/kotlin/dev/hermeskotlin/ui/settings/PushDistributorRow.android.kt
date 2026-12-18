@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 
-/** The apps that answer UnifiedPush's register broadcast, Kyllene itself left out. */
+/** The apps that answer UnifiedPush's register broadcast, Luna itself left out. */
 @Composable
 internal actual fun rememberPushDistributors(): List<PushDistributorChoice> {
     val context = LocalContext.current

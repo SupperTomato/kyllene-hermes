@@ -43,7 +43,7 @@ data class PhoneIntentRequest(
  * then. The denylists follow hermes-android's AppIntentExecutor (MIT): package install and removal, factory reset and
  * shutdown, placing calls, every settings and provider action, the URI schemes that get around them (intent:, market:,
  * tel:, sms: and the like, file: and content:), and system namespaces for broadcasts; added here: device-admin and
- * policy actions, and Kyllene itself (an intent must never answer Kyllene's own questions).
+ * policy actions, and Luna itself (an intent must never answer Luna's own questions).
  */
 object PhoneIntentRules {
     val BLOCKED_ACTIONS = setOf(
@@ -57,8 +57,8 @@ object PhoneIntentRules {
     val BLOCKED_SCHEMES = setOf("intent", "market", "tel", "sms", "smsto", "mms", "mmsto", "content", "file", "javascript", "data", "package", "android-app")
     val BROADCAST_BLOCKED_PREFIXES = listOf("android.", "com.android.", "java.", "javax.", "kotlin.", "com.google.", "google.")
 
-    /** Kyllene's own packages (the release, dev and upstream builds): nothing is ever sent to them. */
-    val OWN_PREFIXES = listOf("dev.herald.", "dev.hermeskotlin.")
+    /** Luna's own packages (the release, dev and upstream builds): nothing is ever sent to them. */
+    val OWN_PREFIXES = listOf("io.github.suppertomato.luna", "dev.herald.", "dev.hermeskotlin.")
 
     private val NAME = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)*$")
     private val ACTION = Regex("^[A-Za-z0-9_.:-]{1,200}$")

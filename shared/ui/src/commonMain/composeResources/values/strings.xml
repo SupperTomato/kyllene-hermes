@@ -184,13 +184,13 @@
     <string name="settings_hermes_version">Hermes %1$s</string>
     <string name="settings_join_discord">Join the Discord</string>
     <string name="settings_join_discord_detail">The community of the app Luna is built on: get help, report bugs, suggest features and hear about new releases.</string>
-    <string name="settings_section_support">Support the original app</string>
+    <string name="settings_section_support">Support</string>
     <string name="settings_support_star">Star on GitHub</string>
-    <string name="settings_support_star_detail">A star helps other people find the app Luna is built on.</string>
+    <string name="settings_support_star_detail">A star helps other people find Luna.</string>
     <string name="settings_support_kofi">Tip on Ko-fi</string>
-    <string name="settings_support_kofi_detail">Give once, by card or PayPal.</string>
+    <string name="settings_support_kofi_detail">For the original author of Kyllene, the app Luna is built on. Once, by card or PayPal.</string>
     <string name="settings_support_sponsors">Sponsor on GitHub</string>
-    <string name="settings_support_sponsors_detail">Give every month, or once, through GitHub.</string>
+    <string name="settings_support_sponsors_detail">For the original author of Kyllene, the app Luna is built on. Every month, or once, through GitHub.</string>
     <string name="settings_credits">Contributors and supporters</string>
     <string name="settings_credits_detail">The people who make the app Luna is built on, and help pay for it.</string>
     <string name="settings_credits_intro">Luna is built on a free, open-source app. Volunteers build it, and donations pay for the tools and developer fees it needs. Thank you to everyone here.</string>
@@ -202,7 +202,7 @@
     <string name="settings_credits_all">All contributors</string>
     <string name="settings_credits_all_detail">Everyone’s commits, on GitHub.</string>
     <string name="support_card_title">Enjoying Luna?</string>
-    <string name="support_card_detail">It’s built on a free app made by volunteers. A star or a small tip for them keeps it going.</string>
+    <string name="support_card_detail">A star helps other people find Luna. A small tip supports the author of Kyllene, the free app Luna is built on.</string>
     <string name="support_card_star">Star</string>
     <string name="update_available">Version %1$s is out</string>
     <string name="update_install_hint">Install it over this one; your sign-in and settings stay.</string>

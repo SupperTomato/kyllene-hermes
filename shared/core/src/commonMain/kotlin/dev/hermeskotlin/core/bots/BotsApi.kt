@@ -172,7 +172,7 @@ class BotsApi(private val connection: GatewayConnection) : BotChatBackend {
 
     /**
      * Makes the voice assistant's bot: [ASSISTANT_SOUL], and only [toolsets] on (`profiles.configure` pins them as the
-     * profile's CLI toolsets, which is what a Herald session reads). Everything else (the model, the skills, the
+     * profile's CLI toolsets, which is what a Luna session reads). Everything else (the model, the skills, the
      * memory) comes from the default, as with any new bot. If the pin fails after the bot was made, [rollback] is
      * called with the profile's name so the caller can delete it — a bot left behind would make a retry report that
      * it already exists. The pin's error is the one thrown; a rollback that also fails doesn't mask it.

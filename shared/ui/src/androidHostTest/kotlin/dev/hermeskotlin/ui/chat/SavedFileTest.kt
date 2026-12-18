@@ -35,7 +35,7 @@ class SavedFileTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
     private val manager = context.getSystemService(NotificationManager::class.java)
     private val authority = SavedCopyProvider.authority
-    private val uri: Uri get() = Uri.parse("content://$authority/Downloads/Kyllene/notes.txt")
+    private val uri: Uri get() = Uri.parse("content://$authority/Downloads/Luna/notes.txt")
 
     @Before
     fun publishTheSavedCopy() {
@@ -87,7 +87,7 @@ class SavedFileTest {
 
     @Test
     fun aCopyThatIsGoneSaysSoRatherThanFetchingAnother() {
-        val missing = Uri.parse("content://$authority/Downloads/Kyllene/nothing-here.txt")
+        val missing = Uri.parse("content://$authority/Downloads/Luna/nothing-here.txt")
 
         val load = runBlocking { readSavedText(context.contentResolver, missing) }
 

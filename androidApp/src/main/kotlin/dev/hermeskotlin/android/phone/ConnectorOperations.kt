@@ -50,7 +50,7 @@ class ConnectorOperations(
     private val location = LocationTool(context)
     private val alarms = AlarmTool(context, confirmations)
 
-    /** Alarms Kyllene keeps (round 3), which the agent can list and cancel. */
+    /** Alarms Luna keeps (round 3), which the agent can list and cancel. */
     private val kept = Tools3Alarms(context, confirmations)
     private val healthRead = HealthConnectSummary(context)
     private val healthLog = HealthConnectLog(context, confirmations)
@@ -67,7 +67,7 @@ class ConnectorOperations(
             }
             "alarms.create" -> alarmCreate(arguments, access.profile)
             "timers.start" -> timerStart(arguments, access.profile)
-            // Answered from the alarms Kyllene keeps; unavailable as before while they go to the clock app.
+            // Answered from the alarms Luna keeps; unavailable as before while they go to the clock app.
             "alarms.list" -> kept.connectorList(access.profile)
             "alarms.cancel" -> kept.connectorCancel(arguments, access.profile)
             "health.summary" -> {
@@ -133,7 +133,7 @@ class ConnectorOperations(
     private suspend fun alarmCreate(arguments: JsonObject, profile: String): JsonObject {
         val label = (arguments["label"] as? JsonPrimitive)?.takeIf { it.isString }?.content
         val time = (arguments["time"] as? JsonPrimitive)?.takeIf { it.isString }?.content
-        // Kept by Kyllene, an alarm can be for any date: it rings at that moment, not at a time of day.
+        // Kept by Luna, an alarm can be for any date: it rings at that moment, not at a time of day.
         if (time == null && kept.inApp()) {
             val at = (arguments["at"] as? JsonPrimitive)?.takeIf { it.isString }?.content
                 ?.let { runCatching { OffsetDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull() }

@@ -92,8 +92,8 @@ private fun hiddenChar(c: Char, newlines: Boolean): Boolean =
     }
 
 /**
- * [text] for the end of a question: line breaks shown as ⏎, so it can't start a line that looks like Herald's. It goes
- * last, after a colon and without quotes, so nothing in it can close a quote and add words of Herald's after it.
+ * [text] for the end of a question: line breaks shown as ⏎, so it can't start a line that looks like Luna's. It goes
+ * last, after a colon and without quotes, so nothing in it can close a quote and add words of Luna's after it.
  */
 fun forQuestion(text: String): String = text.replace("\n", " ⏎ ")
 

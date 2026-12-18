@@ -12,7 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.IconCompat
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 
 /** One mutable shortcut: its destination is read from Settings when tapped, including pinned copies. */
@@ -24,7 +24,7 @@ internal object CallShortcut {
             .apply { context.packageManager.getLaunchIntentForPackage(context.packageName)?.component?.let(::setActivity) }
             .setShortLabel(context.getString(R.string.shortcut_voice_chat))
             .setIcon(icon(context, picture))
-            .setIntent(Intent(Intent.ACTION_VIEW, "hermes://voice-chat".toUri(), context, HeraldActivity::class.java)
+            .setIntent(Intent(Intent.ACTION_VIEW, "hermes://voice-chat".toUri(), context, LunaActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
             .setRank(0)
             .build()

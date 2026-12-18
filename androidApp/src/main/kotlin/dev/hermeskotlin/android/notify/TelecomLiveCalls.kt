@@ -67,7 +67,7 @@ internal class TelecomLiveCalls(private val context: Context, private val settin
         return runCatching {
             calls.registerAppWithTelecom(CallsManager.CAPABILITY_BASELINE)
             accountReady = true
-        }.onFailure { Log.w(TAG, "Couldn't register Kyllene with Telecom", it) }.isSuccess
+        }.onFailure { Log.w(TAG, "Couldn't register Luna with Telecom", it) }.isSuccess
     }
 
     /** Settings › Voice › Android call controls is on, and this device has Telecom. */
@@ -114,7 +114,7 @@ internal class TelecomLiveCalls(private val context: Context, private val settin
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                Log.w(TAG, "Couldn't register the Kyllene voice session with Telecom", error)
+                Log.w(TAG, "Couldn't register the Luna voice session with Telecom", error)
             } finally {
                 call.created.complete(false)
                 if (pending === call) call.registrationEnded()
@@ -122,7 +122,7 @@ internal class TelecomLiveCalls(private val context: Context, private val settin
         }
     }
 
-    /** A tap on Kyllene's incoming notification uses the same pending call as Android Auto. */
+    /** A tap on Luna's incoming notification uses the same pending call as Android Auto. */
     fun answerFromPhone(id: String): Boolean {
         val call = pending?.takeIf { it.incomingId == id && it.control != null } ?: return false
         call.claimFromPhone()
@@ -163,7 +163,7 @@ internal class TelecomLiveCalls(private val context: Context, private val settin
         private val answer: () -> Unit = {},
         private val rejection: () -> Unit = {},
     ) : LiveSystemCall {
-        val attributes = kylleneCallAttributes(name, incomingId != null)
+        val attributes = lunaCallAttributes(name, incomingId != null)
         val created = CompletableDeferred<Boolean>()
         var job: Job? = null
         var control: CallControlScope? = null
@@ -253,7 +253,7 @@ internal class TelecomLiveCalls(private val context: Context, private val settin
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    Log.w(TAG, "Couldn't answer the Kyllene call in Telecom", e)
+                    Log.w(TAG, "Couldn't answer the Luna call in Telecom", e)
                     null
                 }
                 val answered = result is CallControlResult.Success || answeredByTelecom
@@ -303,7 +303,7 @@ internal class TelecomLiveCalls(private val context: Context, private val settin
         fun registrationEnded() {
             val wasRegistered = control != null
             clear()
-            // If Telecom refused registration, Kyllene's ordinary voice or ringing UI can carry on.
+            // If Telecom refused registration, Luna's ordinary voice or ringing UI can carry on.
             if (wasRegistered) end?.invoke() ?: rejection()
         }
 
@@ -320,7 +320,7 @@ internal class TelecomLiveCalls(private val context: Context, private val settin
     }
 
     private companion object {
-        const val TAG = "KylleneTelecom"
+        const val TAG = "LunaTelecom"
     }
 }
 
@@ -376,7 +376,7 @@ private suspend fun CallControlScope.preferInitialSpeaker(
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        Log.w("KylleneTelecom", "Couldn't prefer the speaker for the call", e)
+        Log.w("LunaTelecom", "Couldn't prefer the speaker for the call", e)
     }
 }
 
@@ -389,12 +389,12 @@ internal fun initialTelecomSpeaker(current: CallEndpointCompat, available: List<
     return available.firstOrNull { it.type == CallEndpointCompat.TYPE_SPEAKER }
 }
 
-internal fun kylleneCallAttributes(name: String, incoming: Boolean): CallAttributesCompat {
+internal fun lunaCallAttributes(name: String, incoming: Boolean): CallAttributesCompat {
     val label = name.ifBlank { "Luna" }
     return CallAttributesCompat(
         displayName = label,
         // Some surfaces show the address while dialing. Telecom assigns the actual call a separate ID.
-        address = "sip:${Uri.encode(label)}@kyllene.invalid".toUri(),
+        address = "sip:${Uri.encode(label)}@luna.invalid".toUri(),
         direction = if (incoming) CallAttributesCompat.DIRECTION_INCOMING else CallAttributesCompat.DIRECTION_OUTGOING,
         callCapabilities = 0,
         isLogExcluded = true,

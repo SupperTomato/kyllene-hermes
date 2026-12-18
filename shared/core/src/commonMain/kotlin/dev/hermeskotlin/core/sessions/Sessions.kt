@@ -127,7 +127,7 @@ const val CRON_SOURCE = "cron"
 /** Machine-originated session sources that Recent hides (matches Desktop's SIDEBAR_EXCLUDED_SOURCES). */
 val MACHINE_SOURCES = listOf("acp", CRON_SOURCE, "kanban", "oneshot", "subagent", "tool")
 
-/** Sources of chats held in the gateway's own clients, Herald's (`desktop`) among them (Desktop's LOCAL_SESSION_SOURCE_IDS). */
+/** Sources of chats held in the gateway's own clients, Luna's (`desktop`) among them (Desktop's LOCAL_SESSION_SOURCE_IDS). */
 val LOCAL_SOURCES = setOf("acp", "cli", "codex", "desktop", "gateway", "kanban", "local", "oneshot", "tui")
 
 /**

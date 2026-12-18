@@ -190,7 +190,7 @@ class Notify3Gate(
 
     private fun openApp(): PendingIntent = PendingIntent.getActivity(
         context, DIGEST_ID,
-        Intent(context, dev.hermeskotlin.android.HeraldActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        Intent(context, dev.hermeskotlin.android.LunaActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
             .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )

@@ -36,7 +36,7 @@ import dev.hermeskotlin.designsystem.HermesTheme
 import dev.hermeskotlin.designsystem.LocalDesktopLayout
 import dev.hermeskotlin.ui.ProvideAppLanguage
 import dev.hermeskotlin.ui.applyAppLanguage
-import dev.hermeskotlin.ui.preview.HeraldPreview
+import dev.hermeskotlin.ui.preview.LunaPreview
 import dev.hermeskotlin.ui.preview.PreviewScene
 import java.util.Locale
 import kotlin.math.abs
@@ -320,7 +320,7 @@ class SessionControlPanelTest {
             runSkikoComposeUiTest(size = Size(360f, 800f), density = Density(1f)) {
                 setContent {
                     ProvideAppLanguage("en") {
-                        HeraldPreview(PreviewScene.Goal, dark = dark)
+                        LunaPreview(PreviewScene.Goal, dark = dark)
                     }
                 }
                 waitUntil { onAllNodesWithText("Goal and loops").fetchSemanticsNodes().isNotEmpty() }
@@ -336,7 +336,7 @@ class SessionControlPanelTest {
             runSkikoComposeUiTest(size = Size(360f, 800f), density = Density(1f)) {
                 setContent {
                     ProvideAppLanguage("en") {
-                        HeraldPreview(PreviewScene.GoalStrip, dark = dark)
+                        LunaPreview(PreviewScene.GoalStrip, dark = dark)
                     }
                 }
                 waitUntil { onAllNodes(hasContentDescription("Goal · Working", substring = true)).fetchSemanticsNodes().isNotEmpty() }
@@ -348,7 +348,7 @@ class SessionControlPanelTest {
                 setContent {
                     ProvideAppLanguage("en") {
                         CompositionLocalProvider(LocalDesktopLayout provides true) {
-                            HeraldPreview(PreviewScene.Goal, dark = dark)
+                            LunaPreview(PreviewScene.Goal, dark = dark)
                         }
                     }
                 }

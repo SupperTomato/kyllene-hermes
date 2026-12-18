@@ -7,11 +7,11 @@ import android.os.Build
 import androidx.core.app.Person
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.core.bots.Bot
 
 /**
- * Each bot as an Android conversation shortcut: in the launcher's long-press menu on Herald, as a
+ * Each bot as an Android conversation shortcut: in the launcher's long-press menu on Luna, as a
  * home-screen shortcut, and behind the bot's notifications, which Android then shows as a conversation.
  * Opening one goes to `hermes://bot/<profile>`, the link Hermes Desktop uses for a bot.
  */
@@ -114,7 +114,7 @@ object BotShortcuts {
             .setShortLabel(bot.label)
             .setLongLabel(bot.label)
             .setIcon(BotIcons.icon(bot, picture))
-            .setIntent(Intent(Intent.ACTION_VIEW, Uri.parse("hermes://bot/${Uri.encode(bot.name)}"), context, HeraldActivity::class.java))
+            .setIntent(Intent(Intent.ACTION_VIEW, Uri.parse("hermes://bot/${Uri.encode(bot.name)}"), context, LunaActivity::class.java))
             .setLongLived(true)
             .setPerson(person(bot, picture))
             .setCategories(setOf(SHARE_CATEGORY))

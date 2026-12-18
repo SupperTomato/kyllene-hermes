@@ -36,9 +36,9 @@ import org.koin.android.ext.android.get
 import org.koin.android.ext.android.inject
 
 /**
- * Where the watch's messages land on the phone, even with Herald closed: each goes to [WatchRelay], which answers
+ * Where the watch's messages land on the phone, even with Luna closed: each goes to [WatchRelay], which answers
  * over the app's gateway connection. Android wakes this service for messages on [WearPaths.PREFIX] only (the
- * manifest's filter), and only from Herald's own watch app, which shares its package name and signing key.
+ * manifest's filter), and only from Luna's own watch app, which shares its package name and signing key.
  */
 class WearBridgeService : WearableListenerService() {
 

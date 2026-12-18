@@ -24,7 +24,7 @@ import kotlin.coroutines.resumeWithException
 /**
  * Dictation with the phone's own [SpeechRecognizer]. Recognizers are tried in turn — the on-device one
  * where Android has it, then the installed recognition services, Google's app first — and the next one
- * takes over when one can't start (its language pack is missing, say). Never Herald's own: as the
+ * takes over when one can't start (its language pack is missing, say). Never Luna's own: as the
  * digital assistant it becomes the system's default recognizer, and that one only turns requests away.
  *
  * [choice] is what Settings › Voice picked: a recognizer to try first, and whether to ask for offline recognition.
@@ -183,7 +183,7 @@ class AndroidDeviceDictation(
     private fun onDevice(): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
 
-    /** The installed recognition services other than Herald's, in the order to try them. */
+    /** The installed recognition services other than Luna's, in the order to try them. */
     private fun services(): List<ComponentName> =
         context.packageManager.queryIntentServices(Intent(RecognitionService.SERVICE_INTERFACE), 0)
             .mapNotNull { it.serviceInfo }

@@ -44,7 +44,7 @@ class SettingsBackupTest {
         val install = filled()
         val export = install.backup.export().value()
 
-        assertEquals("kyllene-backup-test-phone-8-2026-12-04-1115.json", export.fileName)
+        assertEquals("luna-backup-test-phone-8-2026-12-04-1115.json", export.fileName)
         val header = install.backup.readHeader(export.bytes).value()
         assertEquals(BackupHeader(1, "1.42.0", "android", "test-phone-8", install.installs.id(), "2026-12-04T10:15:42Z"), header)
 

@@ -16,7 +16,7 @@ import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -53,7 +53,7 @@ object PhoneRecordings {
 
 /**
  * Records from the microphone for `phone_record_audio`, as a foreground service of the microphone type with a
- * notification (and its Stop) up the whole time, into the phone's Recordings/Kyllene folder as AAC in MP4 (.m4a). It
+ * notification (and its Stop) up the whole time, into the phone's Recordings/Luna folder as AAC in MP4 (.m4a). It
  * stops at the cap it was started with.
  */
 class PhoneRecordingService : Service() {
@@ -83,7 +83,7 @@ class PhoneRecordingService : Service() {
             val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0
             ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(), type)
         } catch (e: Exception) {
-            // Android 14 and later refuse a microphone service started while Kyllene isn't in front.
+            // Android 14 and later refuse a microphone service started while Luna isn't in front.
             fail(getString(R.string.pt2_record_not_allowed))
             return
         }
@@ -170,7 +170,7 @@ class PhoneRecordingService : Service() {
         )
         val open = PendingIntent.getActivity(
             this, 0,
-            Intent(this, HeraldActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            Intent(this, LunaActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED),
             PendingIntent.FLAG_IMMUTABLE,
         )

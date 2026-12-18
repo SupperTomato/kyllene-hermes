@@ -187,7 +187,7 @@ class ConnectorBridgeTest {
         val runner: Runner,
     )
 
-    private var herald = false
+    private var hasHeraldPush = false
 
     private suspend fun TestScope.setup(
         connector: FakeConnector = FakeConnector(),
@@ -218,7 +218,7 @@ class ConnectorBridgeTest {
         val log = PhoneActivityLog(InMemoryKeyValueStore(), backgroundScope) { currentTime }
         val runner = Runner()
         val bridge = ConnectorBridge(
-            ConnectorApi(client), heraldPush = { herald }, store, access, connection, settings, runner, backgroundScope,
+            ConnectorApi(client), heraldPush = { hasHeraldPush }, store, access, connection, settings, runner, backgroundScope,
             deviceName = { "Flip" }, log = log, now = { 1_800_000_000_000L + currentTime }, pollMs = 1_000,
         )
         bridge.start()
@@ -315,7 +315,7 @@ class ConnectorBridgeTest {
     fun heraldPushOnTheGatewayWinsAndTheConnectorRegistrationIsWithdrawn() = runTest {
         val s = setup()
         until { s.bridge.status.value.state == ConnectorStatus.State.On }
-        herald = true
+        hasHeraldPush = true
         s.bridge.refresh()
         until { s.bridge.status.value.state == ConnectorStatus.State.HeraldPush }
         val last = s.connector.registrations.last()

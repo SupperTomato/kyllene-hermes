@@ -121,7 +121,7 @@ class AssistantPanelModelTest {
         cookies.addCookie(Url(gateway.url + "/"), Cookie("hermes_session_at", "token", path = "/"))
 
     @Test
-    fun aCallUpAfterHeraldSwitchedGatewaysStartsTheChatOnTheNewOne() = runTest {
+    fun aCallUpAfterLunaSwitchedGatewaysStartsTheChatOnTheNewOne() = runTest {
         gateways.save(home)
         signedIn(home)
         gateways.save(work)
@@ -131,7 +131,7 @@ class AssistantPanelModelTest {
         val first = model.session.first { it != null }
         model.phase.first { it == AssistantPhase.Ready }
 
-        // Herald switches to the other gateway while the panel is hidden, then the user calls it up again.
+        // Luna switches to the other gateway while the panel is hidden, then the user calls it up again.
         gateways.select(work.url)
         model.begin(expectText = false, expectScreenshot = false)
 
@@ -204,7 +204,7 @@ class AssistantPanelModelTest {
     }
 
     @Test
-    fun aCallUpAfterKylleneSwitchedProfilesStartsTheChatInTheNewOne() = runTest {
+    fun aCallUpAfterLunaSwitchedProfilesStartsTheChatInTheNewOne() = runTest {
         gateways.save(home)
         signedIn(home)
         profiles.set(home.gatewayUrl, "coder")
@@ -214,7 +214,7 @@ class AssistantPanelModelTest {
         runCurrent()
         assertEquals("coder", first?.profile)
 
-        // Kyllene switches to another profile while the panel is hidden, then the user calls it up again.
+        // Luna switches to another profile while the panel is hidden, then the user calls it up again.
         profiles.set(home.gatewayUrl, "writer")
         runCurrent()
         model.begin(expectText = false, expectScreenshot = false)
@@ -287,7 +287,7 @@ class AssistantPanelModelTest {
         gateways.save(home)
         signedIn(home)
         signedIn(work)
-        // The panel's first bind reads the pick on home; Kyllene moves to work meanwhile.
+        // The panel's first bind reads the pick on home; Luna moves to work meanwhile.
         val read = slow.hold()
         val model = model(ProfileStore(slow))
         runCurrent()
@@ -379,7 +379,7 @@ class AssistantPanelModelTest {
     }
 
     /**
-     * A bind to another gateway reads its pick, Kyllene goes back to the first one meanwhile, and the first one's pick
+     * A bind to another gateway reads its pick, Luna goes back to the first one meanwhile, and the first one's pick
      * can't be read: the fallback is the profile of the chat held there, not the other gateway's pick.
      */
     @Test
@@ -397,7 +397,7 @@ class AssistantPanelModelTest {
         runCurrent()
         assertEquals("coder", model.session.value?.profile)
 
-        // Kyllene moves to work; the call-up's bind reads work's pick ("writer"), held.
+        // Luna moves to work; the call-up's bind reads work's pick ("writer"), held.
         gateways.select(work.url)
         val read = failing.hold()
         model.begin(expectText = false, expectScreenshot = false)

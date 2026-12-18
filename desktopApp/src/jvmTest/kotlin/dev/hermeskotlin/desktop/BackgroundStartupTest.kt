@@ -124,7 +124,7 @@ class BackgroundStartupTest {
         try {
             java.io.RandomAccessFile(java.io.File(dir, "instance.lock"), "rw").use { file ->
                 file.channel.lock().use {
-                    // A port nothing listens on: the holder is on its way out, or hung. A second Kyllene beside it
+                    // A port nothing listens on: the holder is on its way out, or hung. A second Luna beside it
                     // would hold no claim, so no later launch could reach it.
                     val port = java.net.ServerSocket(0, 1, java.net.InetAddress.getLoopbackAddress()).use { it.localPort }
                     java.io.File(dir, "instance.port").writeText(port.toString())
@@ -179,7 +179,7 @@ class BackgroundStartupTest {
     @Test fun `ordinary launches and links never become quiet background handoffs`() {
         assertFalse(backgroundInvocation(arrayOf("--background"), false))
         assertFalse(backgroundInvocation(emptyArray(), true))
-        assertFalse(backgroundInvocation(arrayOf("--background", "herald://new-chat"), true))
+        assertFalse(backgroundInvocation(arrayOf("--background", "luna://new-chat"), true))
     }
 
     @Test fun `hidden launch needs consent tray and an unambiguous background argument`() {
@@ -189,6 +189,6 @@ class BackgroundStartupTest {
         }
         assertFalse(backgroundLaunch(arrayOf("--background"), StartupChoice.Background, false))
         assertFalse(backgroundLaunch(emptyArray(), StartupChoice.Background, true))
-        assertFalse(backgroundLaunch(arrayOf("--background", "herald://new-chat"), StartupChoice.Background, true))
+        assertFalse(backgroundLaunch(arrayOf("--background", "luna://new-chat"), StartupChoice.Background, true))
     }
 }

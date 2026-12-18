@@ -115,7 +115,7 @@ internal fun samePath(a: String, b: String): Boolean = a.trimEnd('/', '\\') == b
 
 /**
  * The greeting's question with the project in it, as a pill that opens the projects:
- * "What are we building in (herald ⌄)?". The words keep each language's order around it.
+ * "What are we building in (luna ⌄)?". The words keep each language's order around it.
  */
 @Composable
 internal fun ProjectQuestion(places: GreetingPlaces, cwd: String?) {

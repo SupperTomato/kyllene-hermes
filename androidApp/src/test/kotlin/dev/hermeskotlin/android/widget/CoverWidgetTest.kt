@@ -4,7 +4,7 @@ import android.app.Application
 import android.content.Intent
 import android.view.View
 import android.widget.FrameLayout
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -49,7 +49,7 @@ class CoverWidgetTest {
             val started = shadowOf(context).nextStartedActivity
             assertEquals(Intent.ACTION_VIEW, started.action)
             assertEquals(link, started.dataString)
-            assertEquals(HeraldActivity::class.java.name, started.component?.className)
+            assertEquals(LunaActivity::class.java.name, started.component?.className)
         }
     }
 }

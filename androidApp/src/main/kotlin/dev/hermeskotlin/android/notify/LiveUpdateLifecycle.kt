@@ -11,7 +11,7 @@ internal data class LiveStep(val action: LiveAction, val resetDismissal: Boolean
 /**
  * When the Live Update shows, hides or ends. A swipe-away holds for the rest of the run, also across a dropped
  * link: a reconnect is not a new turn. The Idle card after a run is shown once: when the app has been open
- * since, it isn't posted again each time Kyllene goes to the background.
+ * since, it isn't posted again each time Luna goes to the background.
  */
 internal class LiveUpdateLifecycle {
     private var lastPhase: LivePhase? = null

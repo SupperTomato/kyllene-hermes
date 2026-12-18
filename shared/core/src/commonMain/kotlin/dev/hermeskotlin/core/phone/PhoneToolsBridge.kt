@@ -589,7 +589,7 @@ class PhoneToolsBridge(
     ) {
         try {
             if (origin != null && (connection.state.value as? ConnectionState.Connected)?.client !== origin) return
-            // A call rung from a push may end while Kyllene can't reach the gateway: the answer waits for it, trying
+            // A call rung from a push may end while Luna can't reach the gateway: the answer waits for it, trying
             // again every few seconds rather than sitting out a long backoff once the network is back.
             fun matches(state: ConnectionState): Boolean =
                 state is ConnectionState.Connected && (gateway == null || state.gateway == gateway)

@@ -184,13 +184,13 @@
     <string name="settings_hermes_version">Hermes %1$s</string>
     <string name="settings_join_discord">Únete al Discord</string>
     <string name="settings_join_discord_detail">La comunidad de la app en la que se basa Luna: pide ayuda, informa de errores, sugiere funciones y entérate de las nuevas versiones.</string>
-    <string name="settings_section_support">Apoya la app original</string>
+    <string name="settings_section_support">Apoyo</string>
     <string name="settings_support_star">Dale una estrella en GitHub</string>
-    <string name="settings_support_star_detail">Una estrella ayuda a otras personas a encontrar la app en la que se basa Luna.</string>
+    <string name="settings_support_star_detail">Una estrella ayuda a otras personas a encontrar Luna.</string>
     <string name="settings_support_kofi">Deja una propina en Ko-fi</string>
-    <string name="settings_support_kofi_detail">Una sola vez, con tarjeta o PayPal.</string>
+    <string name="settings_support_kofi_detail">Para el autor original de Kyllene, la app en la que se basa Luna. Una sola vez, con tarjeta o PayPal.</string>
     <string name="settings_support_sponsors">Patrocina en GitHub</string>
-    <string name="settings_support_sponsors_detail">Cada mes o una sola vez, a través de GitHub.</string>
+    <string name="settings_support_sponsors_detail">Para el autor original de Kyllene, la app en la que se basa Luna. Cada mes o una sola vez, a través de GitHub.</string>
     <string name="settings_credits">Colaboradores y patrocinadores</string>
     <string name="settings_credits_detail">Las personas que crean la app en la que se basa Luna y ayudan a pagarla.</string>
     <string name="settings_credits_intro">Luna se basa en una app gratuita y de código abierto. La crean voluntarios, y las donaciones pagan las herramientas y las cuotas de desarrollador que necesita. Gracias a todas las personas de esta lista.</string>
@@ -202,7 +202,7 @@
     <string name="settings_credits_all">Todos los colaboradores</string>
     <string name="settings_credits_all_detail">Los commits de todos, en GitHub.</string>
     <string name="support_card_title">¿Te gusta Luna?</string>
-    <string name="support_card_detail">Se basa en una app gratuita hecha por voluntarios. Una estrella o una pequeña propina para ellos la mantiene en marcha.</string>
+    <string name="support_card_detail">Una estrella ayuda a otras personas a encontrar Luna. Una pequeña propina apoya al autor de Kyllene, la app gratuita en la que se basa Luna.</string>
     <string name="support_card_star">Estrella</string>
     <string name="update_available">Ya está disponible la versión %1$s</string>
     <string name="update_install_hint">Instálala sobre esta; tu inicio de sesión y tus ajustes se mantienen.</string>

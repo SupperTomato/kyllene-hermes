@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
 
 class StorageStartupTest {
     @Test fun everyFailurePromptFitsA360PixelDisplayInEveryLanguage() {
-        val folder = "/home/a-much-longer-user-name/.var/app/app.kyllene.Kyllene.Devel/data/herald"
+        val folder = "/home/a-much-longer-user-name/.var/app/io.github.suppertomato.Luna.Devel/data/luna"
         // Every prompt that's too wide, not only the first: fonts differ by system, so one run should name them all.
         val tooWide = mutableListOf<String>()
         for (language in LANGUAGES) withLocale(language) {
@@ -106,9 +106,9 @@ class StorageStartupTest {
     @Test fun thePromptNamesTheSettingsFolder() {
         val words = StoragePromptWords("title", "folder", StorageChoice.entries.associateWith { it.name })
         SwingUtilities.invokeAndWait {
-            val pane = storageUnlockPane(SecureStorageException.Reason.Legacy, "guidance", words, "/fixture/herald")
+            val pane = storageUnlockPane(SecureStorageException.Reason.Legacy, "guidance", words, "/fixture/luna")
             val field = (pane.message as Array<*>).filterIsInstance<javax.swing.JTextField>().single()
-            assertEquals("/fixture/herald", field.text)
+            assertEquals("/fixture/luna", field.text)
             assertFalse(field.isEditable)
         }
     }

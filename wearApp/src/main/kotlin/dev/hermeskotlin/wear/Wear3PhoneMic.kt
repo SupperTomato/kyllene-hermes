@@ -146,7 +146,7 @@ internal fun Wear3PhoneMic(link: WatchLink) {
                 on = false
                 return@launch
             }
-            // An older Kyllene on the phone doesn't know the remote, and never answers.
+            // An older Luna on the phone doesn't know the remote, and never answers.
             delay(ANSWER_WITHIN_MS)
             if (pending == id && phase == null) noAnswer = true
         }

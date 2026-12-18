@@ -120,8 +120,8 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Ellipsis
 import com.composables.icons.lucide.EllipsisVertical
-import dev.hermeskotlin.designsystem.HeraldBrandBlue
-import dev.hermeskotlin.designsystem.HeraldMark
+import dev.hermeskotlin.designsystem.LunaMarkGlow
+import dev.hermeskotlin.designsystem.LunaMark
 import dev.hermeskotlin.designsystem.components.commitComposingOnEnter
 import dev.hermeskotlin.designsystem.components.glow
 import dev.hermeskotlin.designsystem.components.halo
@@ -624,14 +624,14 @@ fun ChatScreen(
             if (!changingConfigurations()) viewModel.stopReading()
         }
     }
-    // The chat's audio and video: one clip at a time, app-wide. It pauses when Kyllene goes out of sight and lets go
+    // The chat's audio and video: one clip at a time, app-wide. It pauses when Luna goes out of sight and lets go
     // when the chat is left or another one opens; a turn of the phone or a fold keeps it playing.
     val mediaPlayer = rememberChatMediaPlayer()
     val playing = remember(target) { target.copy(readUpTo = null, draft = null) }
     LaunchedEffect(mediaPlayer, viewModel, playing) { mediaPlayer.bindChat(viewModel to playing) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (!changingConfigurations()) mediaPlayer.pause() }
     DisposableEffect(mediaPlayer) { onDispose { if (!changingConfigurations()) mediaPlayer.stop() } }
-    // Kyllene's own voice has the speaker: a voice chat, dictation or a reply read aloud pauses the clip.
+    // Luna's own voice has the speaker: a voice chat, dictation or a reply read aloud pauses the clip.
     val voiceBusy = viewModel.voice.chat.collectAsStateWithLifecycle().value.phase != VoicePhase.Off ||
         viewModel.voice.dictation.collectAsStateWithLifecycle().value.active ||
         viewModel.voice.reading.collectAsStateWithLifecycle().value.key != null
@@ -2472,10 +2472,10 @@ internal fun AppMark(size: Dp, glow: Boolean = true) {
     val shape = RoundedCornerShape(size * 0.29f)
     val frame = Modifier
         .size(size)
-        .then(if (glow) Modifier.glow(shape, bubbleGlow(HeraldBrandBlue)) else Modifier)
+        .then(if (glow) Modifier.glow(shape, bubbleGlow(LunaMarkGlow)) else Modifier)
         .clip(shape)
     // The user's own picture stands in for the summit when one is chosen (Settings › Appearance).
-    if (!dev.hermeskotlin.ui.ChosenAppMark(frame)) Image(HeraldMark, contentDescription = null, modifier = frame)
+    if (!dev.hermeskotlin.ui.ChosenAppMark(frame)) Image(LunaMark, contentDescription = null, modifier = frame)
 }
 
 /** A suggestion chip on the empty chat: the accent's hairline and text, 36dp tall in a full touch target. */

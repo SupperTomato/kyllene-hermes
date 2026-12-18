@@ -107,8 +107,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Custom Kyllene A2UI components registered alongside the Basic Catalog v1 components. */
-internal val kylleneCustomA2uiComponents: List<A2uiComponent> = listOf(
+/** Custom Luna A2UI components registered alongside the Basic Catalog v1 components. */
+internal val lunaCustomA2uiComponents: List<A2uiComponent> = listOf(
     ScreenCodeBlock,
     ScreenDiffCard,
     ScreenQuickApproval,
@@ -601,7 +601,7 @@ private fun AgentScreenCustomCatalogDarkPreview() = AgentScreenCustomCatalogPrev
 @Composable
 private fun AgentScreenCustomCatalogPreviewContent(scheme: ColorScheme) {
     val context = LocalContext.current
-    val catalog = remember(context) { kylleneA2uiCatalog(context) }
+    val catalog = remember(context) { lunaA2uiCatalog(context) }
     val surfaceModel = rememberA2uiPreviewSurface(
         catalog = catalog,
         jsonMessages = listOf(

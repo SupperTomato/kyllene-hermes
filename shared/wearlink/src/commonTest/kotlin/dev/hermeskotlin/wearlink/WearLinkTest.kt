@@ -78,7 +78,7 @@ class WearLinkTest {
         val bot = WearPaths.recordingPath("ask/1", bot = true)
         assertTrue(WearPaths.isRecording(bot))
         assertTrue(WearPaths.isBotRecording(bot))
-        assertFalse(bot.startsWith("/herald/recording/"))
+        assertFalse(bot.startsWith("/luna/recording/"))
         assertFalse(WearPaths.isBotRecording(WearPaths.recordingPath("ask/1")))
         val ask = WatchAsk("a", botProfile = "assistant")
         assertEquals(ask, RecordedAsk.read(RecordedAsk.write(ask, byteArrayOf(1, 2, 3)))?.first)
@@ -193,10 +193,10 @@ class WearLinkTest {
     @Test
     fun otherPathsAndBrokenOnesParseToNull() {
         assertFalse(WearPaths.isRecording(WearPaths.speechPath("a", 0, 1, "audio/mpeg")))
-        assertFalse(WearPaths.isRecording("/herald/recording/"))
+        assertFalse(WearPaths.isRecording("/luna/recording/"))
         assertNull(WearPaths.parseSpeech(WearPaths.recordingPath("a")))
-        assertNull(WearPaths.parseSpeech("/herald/speech/a/3/3/audio"))
-        assertNull(WearPaths.parseSpeech("/herald/speech/a/x/3/audio"))
+        assertNull(WearPaths.parseSpeech("/luna/speech/a/3/3/audio"))
+        assertNull(WearPaths.parseSpeech("/luna/speech/a/x/3/audio"))
         assertNull(WearPaths.parseSpeech(WearPaths.ASK))
     }
 

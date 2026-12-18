@@ -43,7 +43,7 @@ fun taskerTimeoutFrom(typed: String, fallback: Int, min: Int = 5, max: Int = 30 
     typed.trim().toIntOrNull()?.coerceIn(min, max) ?: fallback
 
 /**
- * The settings of Herald's Tasker action (after l3ad3r1's Hermes-Agent-Android TaskerPluginActivity): the prompt, the
+ * The settings of Luna's Tasker action (after l3ad3r1's Hermes-Agent-Android TaskerPluginActivity): the prompt, the
  * profile or chat it goes to, how long to wait and whether to read the reply aloud. [host] is the automation app that
  * opened it (null when it can't be told, and then nothing can be saved); saving lets it send prompts unless it already
  * may ([approved]).

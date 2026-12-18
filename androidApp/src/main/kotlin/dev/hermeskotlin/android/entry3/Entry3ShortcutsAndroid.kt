@@ -6,7 +6,7 @@ import android.net.Uri
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.android.notify.BotShortcuts
 import dev.hermeskotlin.core.entry3.Entry3Capture
@@ -80,7 +80,7 @@ internal class Entry3Shortcuts(private val context: Context) : Entry3ShortcutPub
             .setLongLabel(chat.title)
             .setIcon(IconCompat.createWithResource(context, R.mipmap.ic_shortcut_new_chat))
             .setIntent(
-                Intent(Intent.ACTION_VIEW, Uri.parse("hermes://session/" + Uri.encode(chat.sessionId)), context, HeraldActivity::class.java)
+                Intent(Intent.ACTION_VIEW, Uri.parse("hermes://session/" + Uri.encode(chat.sessionId)), context, LunaActivity::class.java)
                     .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             )
             .setLongLived(true)
@@ -95,7 +95,7 @@ internal class Entry3Shortcuts(private val context: Context) : Entry3ShortcutPub
             .setShortLabel(label)
             .setLongLabel(label)
             .setIcon(IconCompat.createWithResource(context, R.mipmap.ic_shortcut_new_chat))
-            .setIntent(Intent(Intent.ACTION_VIEW, Uri.parse(entry3CaptureLink(capture)), context, HeraldActivity::class.java))
+            .setIntent(Intent(Intent.ACTION_VIEW, Uri.parse(entry3CaptureLink(capture)), context, LunaActivity::class.java))
             .setRank(rank)
             .build()
     }

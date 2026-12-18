@@ -18,8 +18,8 @@ import kotlinx.serialization.json.put
 
 /**
  * `phone_record_audio`: start, stop or ask about a recording from the phone's microphone. Starting is asked first
- * while approval is on, and runs from the user's tap or with Kyllene in front, as Android wants for the microphone; a
- * notification with Stop stays up the whole time. Stop hands the file over: saved in the phone's Recordings/Kyllene,
+ * while approval is on, and runs from the user's tap or with Luna in front, as Android wants for the microphone; a
+ * notification with Stop stays up the whole time. Stop hands the file over: saved in the phone's Recordings/Luna,
  * and (unless send is false) put on the gateway for the agent to transcribe.
  */
 internal class RecordTool(

@@ -55,7 +55,7 @@ class PhoneTools3IntentTest {
     @Test
     fun dangerousOnesStayBlockedEvenWhenAllowed() {
         val everything = listOf("android.intent.action.DELETE", "android.settings.WIFI_SETTINGS", "android.intent.action.VIEW",
-            "android.intent.action.CALL", "com.example.app", "dev.herald.android", "android.intent.action.BOOT_COMPLETED")
+            "android.intent.action.CALL", "com.example.app", "io.github.suppertomato.luna", "android.intent.action.BOOT_COMPLETED")
         fun refused(build: kotlinx.serialization.json.JsonObjectBuilder.() -> Unit) = assertNotNull(PhoneIntentRules.refusal(req(build), everything))
         refused { put("action", "android.intent.action.DELETE"); put("data", "package:com.example.app") }
         refused { put("action", "android.settings.WIFI_SETTINGS") }
@@ -65,8 +65,8 @@ class PhoneTools3IntentTest {
         refused { put("action", "android.intent.action.VIEW"); put("data", "  file:///sdcard/x") }
         refused { put("action", "android.intent.action.VIEW"); put("data", "SMSTO:123") }
         refused { put("kind", "broadcast"); put("action", "android.intent.action.BOOT_COMPLETED") }
-        refused { put("action", "android.intent.action.VIEW"); put("package", "dev.herald.android") }
-        refused { put("action", "android.intent.action.VIEW"); put("package", "dev.herald.android.dev"); put("data", "https://x.test") }
+        refused { put("action", "android.intent.action.VIEW"); put("package", "io.github.suppertomato.luna") }
+        refused { put("action", "android.intent.action.VIEW"); put("package", "io.github.suppertomato.luna.dev"); put("data", "https://x.test") }
     }
 
     @Test
@@ -81,7 +81,7 @@ class PhoneTools3IntentTest {
         assertEquals("com.example.app.Main", req { put("action", "a.b"); put("package", "com.example.app"); put("component", ".Main") }.component)
         assertEquals(tasker, PhoneIntentRules.entry("  $tasker "))
         assertNull(PhoneIntentRules.entry("tasker"))
-        assertNull(PhoneIntentRules.entry("dev.herald.android"))
+        assertNull(PhoneIntentRules.entry("io.github.suppertomato.luna"))
         assertNull(PhoneIntentRules.entry("a b.c"))
     }
 

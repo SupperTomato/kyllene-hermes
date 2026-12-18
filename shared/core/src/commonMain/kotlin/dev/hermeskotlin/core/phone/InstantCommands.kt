@@ -41,7 +41,7 @@ sealed interface InstantCommand {
 
 /**
  * Runs an [InstantCommand] on this device. Returns the short confirmation to say and show, or null when it couldn't be
- * done here (no such contact, no clock app, Kyllene out of sight): then the words go to Hermes after all.
+ * done here (no such contact, no clock app, Luna out of sight): then the words go to Hermes after all.
  */
 interface InstantCommandRunner {
     /** Whether instant commands are switched on. */

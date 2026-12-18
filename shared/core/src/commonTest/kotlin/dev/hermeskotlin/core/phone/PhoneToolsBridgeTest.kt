@@ -429,7 +429,7 @@ class PhoneToolsBridgeTest {
         until { plugin.pendingReads >= 1 }
 
         val beforePluginStart = currentTime
-        transport.push("""{"jsonrpc":"2.0","method":"event","params":{"type":"tool.start","payload":{"name":"kyllene_tasks"}}}""")
+        transport.push("""{"jsonrpc":"2.0","method":"event","params":{"type":"tool.start","payload":{"name":"luna_tasks"}}}""")
         delay(100)
         plugin.call("step-1", PhoneTool.ShowUi.id, buildJsonObject { put("value", "first") })
         until { "step-1" in plugin.answers }

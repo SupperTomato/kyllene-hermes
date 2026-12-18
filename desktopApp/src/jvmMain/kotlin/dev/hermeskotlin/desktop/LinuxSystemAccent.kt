@@ -17,7 +17,7 @@ import org.freedesktop.dbus.types.Variant
 internal object LinuxSystemAccent {
     fun start() {
         if (System.getProperty("os.name") != "Linux") return
-        thread(name = "kyllene-system-accent", isDaemon = true) {
+        thread(name = "luna-system-accent", isDaemon = true) {
             read()?.let { SystemAccent.color = Color(it) }
         }
     }

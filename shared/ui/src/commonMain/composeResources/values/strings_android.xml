@@ -34,6 +34,6 @@
     <string name="android_save_needs_android_10">Saving needs Android 10. Use Share instead.</string>
     <!-- %1$s: the file's name -->
     <string name="android_save_failed">Couldn’t save %1$s.</string>
-    <!-- %1$s: the folder, such as Pictures/Kyllene -->
+    <!-- %1$s: the folder, such as Pictures/Luna -->
     <string name="android_saved_to">Saved to %1$s</string>
 </resources>

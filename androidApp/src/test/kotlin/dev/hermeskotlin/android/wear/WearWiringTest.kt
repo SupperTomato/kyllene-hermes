@@ -58,8 +58,8 @@ class WearWiringTest {
             assertNull("foss flavor must not wire a Wear OS ringer", wear.ringer)
             wear.start()
             wear.publishCallDisplay(gateway = null, target = null, picture = null, pictureKnown = true)
-            assertFalse(outbox.send("wear-node", "/herald/status", ByteArray(0)))
-            assertFalse(outbox.stream("wear-node", "/herald/recording", ByteArray(0)))
+            assertFalse(outbox.send("wear-node", "/luna/status", ByteArray(0)))
+            assertFalse(outbox.stream("wear-node", "/luna/recording", ByteArray(0)))
         } else {
             assertNotNull("full flavor must wire a Wear OS ringer", wear.ringer)
         }

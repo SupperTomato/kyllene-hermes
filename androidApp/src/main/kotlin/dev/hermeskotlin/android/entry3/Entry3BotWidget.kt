@@ -11,7 +11,7 @@ import android.net.Uri
 import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.bots.BotsApi
 import dev.hermeskotlin.core.chat.AttentionTracker
@@ -150,9 +150,9 @@ class Entry3BotWidget : AppWidgetProvider(), KoinComponent {
 
         private fun open(context: Context, bot: String?): PendingIntent {
             val intent = if (bot == null) {
-                Intent(context, HeraldActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+                Intent(context, LunaActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
             } else {
-                Intent(Intent.ACTION_VIEW, Uri.parse("hermes://bot/" + Uri.encode(bot)), context, HeraldActivity::class.java)
+                Intent(Intent.ACTION_VIEW, Uri.parse("hermes://bot/" + Uri.encode(bot)), context, LunaActivity::class.java)
                     .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
             return PendingIntent.getActivity(context, ("ea3bot:" + bot).hashCode(), intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)

@@ -58,7 +58,7 @@ class FlatpakFileOpenerTest {
             fixture.bus.requestBusName("org.freedesktop.portal.Desktop")
             val portal = Portal(fixture.bus, code)
             fixture.bus.exportObject(portal)
-            val path = Files.createTempFile("kyllene-file-ö-", ".zip")
+            val path = Files.createTempFile("luna-file-ö-", ".zip")
             try {
                 Files.write(path, byteArrayOf(0, 45, -1))
                 runBlocking { test(FlatpakFileOpener(fixture.address, responseTimeoutMillis = responseTimeoutMillis), path.toFile(), portal) }

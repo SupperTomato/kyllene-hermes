@@ -27,7 +27,7 @@ import dev.hermeskotlin.designsystem.HermesTheme
 import dev.hermeskotlin.designsystem.LocalDesktopLayout
 import dev.hermeskotlin.ui.ProvideAppLanguage
 import dev.hermeskotlin.ui.applyAppLanguage
-import dev.hermeskotlin.ui.preview.HeraldPreview
+import dev.hermeskotlin.ui.preview.LunaPreview
 import dev.hermeskotlin.ui.preview.PageSamples
 import dev.hermeskotlin.ui.preview.PreviewScene
 import java.util.Locale
@@ -239,7 +239,7 @@ class ProcessesSheetTest {
                     setContent {
                         ProvideAppLanguage("en") {
                             CompositionLocalProvider(LocalDesktopLayout provides false) {
-                                HeraldPreview(PreviewScene.Processes, dark = dark)
+                                LunaPreview(PreviewScene.Processes, dark = dark)
                             }
                         }
                     }
@@ -265,7 +265,7 @@ class ProcessesSheetTest {
                     setContent {
                         ProvideAppLanguage("en") {
                             CompositionLocalProvider(LocalDesktopLayout provides true) {
-                                HeraldPreview(PreviewScene.Processes, dark = dark)
+                                LunaPreview(PreviewScene.Processes, dark = dark)
                             }
                         }
                     }

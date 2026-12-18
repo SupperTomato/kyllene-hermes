@@ -29,7 +29,7 @@ import kotlin.math.roundToInt
 /**
  * `phone_location`: where the phone is, from Android's own location service (no Google services): the last known
  * place when it's recent, else measured now, and the nearest address when the phone can look it up. Only as precise
- * as the user allowed, and only while Kyllene is open unless they allowed it all the time.
+ * as the user allowed, and only while Luna is open unless they allowed it all the time.
  */
 internal class LocationTool(private val context: Context) {
 
@@ -80,7 +80,7 @@ internal class LocationTool(private val context: Context) {
     private fun backgroundAllowed() =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
 
-    /** Whether one of Kyllene's screens is showing: what "while in use" means to Android (a running service isn't). */
+    /** Whether one of Luna's screens is showing: what "while in use" means to Android (a running service isn't). */
     private fun visible(): Boolean {
         val state = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
         return state.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND ||

@@ -76,7 +76,7 @@ class NextPromptApi(
 
     /**
      * Puts the plugin on the gateway for [profile]: switched on when a copy is there but off, else installed from
-     * its repository at [PLUGIN_REF], the commit this Herald was reviewed with, the way herald-push is (live
+     * its repository at [PLUGIN_REF], the commit this Luna was reviewed with, the way herald-push is (live
      * without a restart). Then the gateway's plugin list is read afresh, so [installed] finds it. Throws with
      * the gateway's reason when it can't.
      */

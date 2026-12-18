@@ -68,22 +68,22 @@ object ReactComponents {
         val boot = """
             (function(){
               var root=document.getElementById('root');
-              function fail(e){root.innerHTML='';var p=document.createElement('pre');p.className='herald-error';p.textContent=String(e&&e.stack||e);root.appendChild(p);}
+              function fail(e){root.innerHTML='';var p=document.createElement('pre');p.className='luna-error';p.textContent=String(e&&e.stack||e);root.appendChild(p);}
               window.addEventListener('error',function(e){fail(e.error||e.message)});
               try{
-                var code=HeraldSucrase.transform($src,{transforms:['typescript','jsx','imports'],production:true}).code;
-                window.__heraldModule={exports:{}};
-                window.__heraldRequire=function(n){if(n==='react')return React;if(n==='react-dom'||n==='react-dom/client')return ReactDOM;throw new Error('Only react can be imported here, not '+n)};
-                window.__heraldMount=function(){var m=window.__heraldModule.exports;var C=m&&(m.default||m);
+                var code=LunaSucrase.transform($src,{transforms:['typescript','jsx','imports'],production:true}).code;
+                window.__lunaModule={exports:{}};
+                window.__lunaRequire=function(n){if(n==='react')return React;if(n==='react-dom'||n==='react-dom/client')return ReactDOM;throw new Error('Only react can be imported here, not '+n)};
+                window.__lunaMount=function(){var m=window.__lunaModule.exports;var C=m&&(m.default||m);
                   if(typeof C!=='function')throw new Error('No component is exported by default');
                   ReactDOM.createRoot(root).render(React.createElement(C));};
                 var s=document.createElement('script');
-                s.text='(function(module,exports,require){'+code+'\n})(window.__heraldModule,window.__heraldModule.exports,window.__heraldRequire);window.__heraldMount();';
+                s.text='(function(module,exports,require){'+code+'\n})(window.__lunaModule,window.__lunaModule.exports,window.__lunaRequire);window.__lunaMount();';
                 document.body.appendChild(s);
               }catch(e){fail(e)}
             })();
         """.trimIndent()
-        return "<style>body{padding:12px}.herald-error{white-space:pre-wrap;color:var(--foreground);opacity:.85;font:12px monospace}</style>" +
+        return "<style>body{padding:12px}.luna-error{white-space:pre-wrap;color:var(--foreground);opacity:.85;font:12px monospace}</style>" +
             "<div id=\"root\"></div><script>" + scriptSafe(runtime) + "</script><script>" + scriptSafe(boot) + "</script>"
     }
 

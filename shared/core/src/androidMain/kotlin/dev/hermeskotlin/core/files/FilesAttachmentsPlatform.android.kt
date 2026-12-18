@@ -20,12 +20,12 @@ actual val filesAttachmentsPlatformModule: Module = module {
     }
 }
 
-/** Copies [file] into Downloads/Kyllene through MediaStore (Android 10 and later); the folder it went to. */
+/** Copies [file] into Downloads/Luna through MediaStore (Android 10 and later); the folder it went to. */
 private suspend fun filesPublishToDownloads(context: Context, file: File, name: String): String = withContext(Dispatchers.IO) {
     check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) { "Saving to Downloads needs Android 10 or later" }
     val safe = filesSafeFileName(name)
     val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(safe.substringAfterLast('.', "").lowercase()) ?: "application/octet-stream"
-    val folder = Environment.DIRECTORY_DOWNLOADS + "/Kyllene"
+    val folder = Environment.DIRECTORY_DOWNLOADS + "/Luna"
     val values = ContentValues().apply {
         put(MediaStore.MediaColumns.DISPLAY_NAME, safe)
         put(MediaStore.MediaColumns.MIME_TYPE, mime)

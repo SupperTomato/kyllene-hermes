@@ -14,7 +14,7 @@ import com.composeunstyled.theme.ColorScheme
 import dev.hermeskotlin.core.bots.SidebarMode
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.designsystem.HermesTheme
-import dev.hermeskotlin.ui.preview.HeraldPreview
+import dev.hermeskotlin.ui.preview.LunaPreview
 import dev.hermeskotlin.ui.preview.PreviewScene
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -75,7 +75,7 @@ class SidebarSettingsTest {
 
     @Test
     fun desktopPreviewShowsTheInboxSwitch() = runComposeUiTest {
-        setContent { HeraldPreview(PreviewScene.SidebarPages) }
+        setContent { LunaPreview(PreviewScene.SidebarPages) }
         onNodeWithText("Inbox").performScrollTo().assertIsOn()
     }
 

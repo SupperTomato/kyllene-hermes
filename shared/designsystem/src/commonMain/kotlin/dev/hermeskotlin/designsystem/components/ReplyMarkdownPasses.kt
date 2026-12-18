@@ -30,14 +30,14 @@ val LocalReplyMarkdownOptions = staticCompositionLocalOf { ReplyMarkdownOptions(
  */
 object ReplyMarkdown {
     /** Link schemes the passes write for chips that open in the app rather than in a browser. */
-    const val CITE = "kyllene-cite:"
-    const val PILL = "kyllene-pill:"
-    const val SESSION = "kyllene-session:"
-    const val CONFIRM = "kyllene-confirm:"
+    const val CITE = "luna-cite:"
+    const val PILL = "luna-pill:"
+    const val SESSION = "luna-session:"
+    const val CONFIRM = "luna-confirm:"
     const val OBSIDIAN = "obsidian:"
 
     /** Fence languages the passes write for blocks drawn as something other than code (see [ReplyFenceRenderer]). */
-    const val DETAILS_LANGUAGE = "herald-details"
+    const val DETAILS_LANGUAGE = "luna-details"
 
     fun prepare(markdown: String, options: ReplyMarkdownOptions = ReplyMarkdownOptions()): String {
         var text = stripCitations(markdown)

@@ -106,9 +106,9 @@ fun interface ScreenCropper {
 }
 
 /**
- * The assistant panel shown over another app: a new chat with the gateway Kyllene is signed in to, whose
+ * The assistant panel shown over another app: a new chat with the gateway Luna is signed in to, whose
  * first prompt carries what was on the screen. The chat is its own, not the app's open one, so calling
- * the assistant up never takes the user away from a chat running in Kyllene; "Open in Kyllene" hands it over.
+ * the assistant up never takes the user away from a chat running in Luna; "Open in Luna" hands it over.
  *
  * Lives as long as one panel; [close] when the platform tears it down.
  */
@@ -212,7 +212,7 @@ class AssistantPanelModel(
     private var route = AssistantRoute(null, null)
     private var sessionScope: CoroutineScope? = null
 
-    /** Kyllene picked another profile on the panel's gateway since [bind] read it: the next call-up takes it up. */
+    /** Luna picked another profile on the panel's gateway since [bind] read it: the next call-up takes it up. */
     private val profileMoved = MutableStateFlow(false)
 
     /** The bind, or the read of the pick on a call-up, while the panel is Loading for it. */
@@ -236,13 +236,13 @@ class AssistantPanelModel(
 
     init {
         taking = scope.launch { bind() }
-        // The gateway taken up now, or the one Kyllene is on, which a bind under way may be about to take up.
+        // The gateway taken up now, or the one Luna is on, which a bind under way may be about to take up.
         scope.launch {
             profiles.changes.collect { if (it == gateway?.gatewayUrl || it == gateways.list.value.current?.gatewayUrl) profileMoved.value = true }
         }
     }
 
-    /** Takes up the gateway Kyllene is on, its picked profile and a new chat there. */
+    /** Takes up the gateway Luna is on, its picked profile and a new chat there. */
     private suspend fun bind() {
         // The last gateway's bot doesn't answer here, signed in or not. Under the lock, so a read that's just
         // finishing (cancelling is only a request) can't put it back.
@@ -266,12 +266,12 @@ class AssistantPanelModel(
         // Loading for good. Kept here until the checks below pass: a bind that starts over reads again.
         val held = _session.value?.takeIf { it.gateway == saved.gatewayUrl }?.profile
         val picked = readOr(held) { profiles.get(saved.gatewayUrl) }
-        // Kyllene moved to another gateway while this one was read, or a call-up came that may follow a pick saved
+        // Luna moved to another gateway while this one was read, or a call-up came that may follow a pick saved
         // meanwhile: start again from what's current now.
         if (gateways.current()?.url != saved.url || seen != callUps.value) return bind()
         route = assistantRoute(loadedSettings(), saved.url, picked)
         profile = route.profile
-        // Already running when Kyllene is open; otherwise the panel brings the socket up while the user speaks.
+        // Already running when Luna is open; otherwise the panel brings the socket up while the user speaks.
         connection.start(saved)
         newChat(route.sessionId)
         _phase.value = AssistantPhase.Ready
@@ -367,7 +367,7 @@ class AssistantPanelModel(
             // "Add" on a screen that never came would send nothing with the question.
             if (_screen.value.let { it.callUp == callUp && it.missed }) _includeScreen.value = false
         }
-        // The panel outlives a call-up, and Kyllene may have switched gateways or profiles since: the socket is
+        // The panel outlives a call-up, and Luna may have switched gateways or profiles since: the socket is
         // shared, so the chat must move along with it, and answer as the profile picked now.
         val current = gateways.list.value.current
         val moved = current?.url != gateway?.url || profileMoved.value
@@ -731,7 +731,7 @@ class AssistantPanelModel(
         scope.launch { session.answer(request, result) }
     }
 
-    /** The chat's id once it exists on the gateway, for opening it in Kyllene. */
+    /** The chat's id once it exists on the gateway, for opening it in Luna. */
     fun storedSessionId(): String? = _session.value?.state?.value?.storedSessionId?.takeIf { _session.value?.state?.value?.hasConversation == true }
 
     fun close() {

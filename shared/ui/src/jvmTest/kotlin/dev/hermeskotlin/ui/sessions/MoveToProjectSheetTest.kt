@@ -21,11 +21,11 @@ import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 class MoveToProjectSheetTest {
-    private val chat = SessionSummary(id = "s1", title = "Older work", cwd = "/srv/herald")
+    private val chat = SessionSummary(id = "s1", title = "Older work", cwd = "/srv/luna")
 
     private val projects = listOf(
         // The chat is in this one: moving it there would be no move.
-        Project(id = "p_herald", label = "herald", path = "/srv/herald", sessionCount = 3, sessionIds = setOf("s1")),
+        Project(id = "p_luna", label = "luna", path = "/srv/luna", sessionCount = 3, sessionIds = setOf("s1")),
         Project(id = "p_site", label = "site", path = "/srv/site", sessionCount = 1),
         // Home has no folder to move into.
         Project(id = ProjectsApi.NO_PROJECT_ID, label = "Home", path = null, sessionCount = 4, isNoProject = true),
@@ -41,7 +41,7 @@ class MoveToProjectSheetTest {
 
         onNodeWithText("Move to project").assertExists()
         onNodeWithText("site").assertExists()
-        onNodeWithText("herald").assertDoesNotExist()
+        onNodeWithText("luna").assertDoesNotExist()
         onNodeWithText("Home").assertDoesNotExist()
     }
 
@@ -105,7 +105,7 @@ class MoveToProjectSheetTest {
         }
 
         onNodeWithText("site").assertExists()
-        onNodeWithText("herald").assertDoesNotExist()
+        onNodeWithText("luna").assertDoesNotExist()
         onNodeWithText("site").performClick()
 
         assertEquals("s1" to "p_site", moved)
@@ -116,13 +116,13 @@ class MoveToProjectSheetTest {
         val archived = chat.copy(archived = true)
         val external = chat.copy(source = "telegram")
         val onlyOneFolder = listOf(
-            Project(id = "p_herald", label = "herald", path = "/srv/herald", sessionCount = 3, sessionIds = setOf("s1")),
+            Project(id = "p_luna", label = "luna", path = "/srv/luna", sessionCount = 3, sessionIds = setOf("s1")),
             Project(id = ProjectsApi.NO_PROJECT_ID, label = "Home", path = null, sessionCount = 4, isNoProject = true),
         )
         val compressedInOnlyProject = SessionSummary(
             id = "s1-tip",
             title = "Compressed work",
-            cwd = "/srv/herald/sub",
+            cwd = "/srv/luna/sub",
             lineageIds = listOf("s1", "s1-tip"),
         )
 

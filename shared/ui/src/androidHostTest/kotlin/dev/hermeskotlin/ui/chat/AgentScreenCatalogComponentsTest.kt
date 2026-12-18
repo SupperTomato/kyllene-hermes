@@ -116,7 +116,7 @@ class AgentScreenCatalogComponentsTest {
                     "action" to mapOf("event" to mapOf("name" to "confirm", "context" to mapOf("slot" to mapOf("path" to "/slot")))),
                 ),
                 A2uiComponentPayload(id = "primary_lbl"),
-                // Omitted variant maps to Button.Variant.Secondary, styled with Kyllene's quiet fill.
+                // Omitted variant maps to Button.Variant.Secondary, styled with Luna's quiet fill.
                 node(
                     "secondary_btn", "Button", "child" to "secondary_lbl",
                     "action" to mapOf("event" to mapOf("name" to "skip", "context" to emptyMap<String, Any>())),
@@ -140,7 +140,7 @@ class AgentScreenCatalogComponentsTest {
             expectedQuietColors = Theme[colors][surface3] to Theme[colors][text]
         }
         assertEquals(outerPrimary, primaryBtnColors?.first, "primary button should keep outer accent color")
-        assertEquals(expectedQuietColors, secondaryBtnColors, "secondary button should use Kyllene quiet fill")
+        assertEquals(expectedQuietColors, secondaryBtnColors, "secondary button should use Luna quiet fill")
         assertNotEquals(outerPrimary, expectedQuietColors?.first)
 
         composeRule.onNode(hasText("Confirm") and hasClickAction()).performClick()

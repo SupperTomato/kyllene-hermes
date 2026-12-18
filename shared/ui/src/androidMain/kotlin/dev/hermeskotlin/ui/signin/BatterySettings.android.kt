@@ -14,7 +14,7 @@ internal actual fun rememberBatterySettingsOpener(): (() -> Unit)? {
     val context = LocalContext.current
     return remember<() -> Unit>(context) {
         {
-            // In Kyllene's own task, so the app's page opens fresh and Back comes back to the sign-in. A device that
+            // In Luna's own task, so the app's page opens fresh and Back comes back to the sign-in. A device that
             // won't open it (or the settings at all) leaves the button doing nothing rather than crashing.
             fun open(intent: Intent): Boolean {
                 if (context !is Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

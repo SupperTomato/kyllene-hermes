@@ -10,7 +10,7 @@ class Wear3PttRemoteTest {
     private fun decide(chat: VoiceChatState?, down: Boolean, canStart: Boolean = false) = wear3PttDecision(chat, down, canStart)
 
     @Test
-    fun noVoiceChatOpensOneOnlyWithKylleneInFront() {
+    fun noVoiceChatOpensOneOnlyWithLunaInFront() {
         assertEquals(Wear3PttAction.OpenVoiceChat to Wear3PttPhase.Starting, decide(null, down = true, canStart = true))
         assertEquals(Wear3PttAction.Nothing to Wear3PttPhase.NoVoiceChat, decide(null, down = true, canStart = false))
         val off = VoiceChatState(phase = VoicePhase.Off)

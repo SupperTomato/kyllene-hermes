@@ -53,7 +53,7 @@ class BackupInstall(private val store: KeyValueStore, private val random: Random
 fun backupDeviceLabel(name: String): String =
     name.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').take(MAX_LABEL).trimEnd('-').ifEmpty { "device" }
 
-/** `kyllene-backup-<device>-<yyyy-MM-dd-HHmm>.json`: what an export from [deviceLabel] at [stamp] is saved as. */
+/** `luna-backup-<device>-<yyyy-MM-dd-HHmm>.json`: what an export from [deviceLabel] at [stamp] is saved as. */
 fun backupFileName(deviceLabel: String, stamp: String): String = "$FILE_PREFIX$deviceLabel-$stamp$FILE_SUFFIX"
 
 /** Whether a file called [name] is a backup, by its name alone. */
@@ -66,6 +66,7 @@ fun isBackupFileName(name: String): Boolean = FILE_NAME.matches(name)
 fun backupFileDevice(name: String): String? = FILE_NAME.matchEntire(name)?.groupValues?.get(1)
 
 private const val MAX_LABEL = 40
-private const val FILE_PREFIX = "kyllene-backup-"
+private const val FILE_PREFIX = "luna-backup-"
 private const val FILE_SUFFIX = ".json"
-private val FILE_NAME = Regex("""kyllene-backup-([a-z0-9-]+)-\d{4}-\d{2}-\d{2}-\d{4}(?:-\d+)?\.json""")
+// Backups made before Luna start with the old app name, and still restore.
+private val FILE_NAME = Regex("""(?:luna|kyllene)-backup-([a-z0-9-]+)-\d{4}-\d{2}-\d{2}-\d{4}(?:-\d+)?\.json""")

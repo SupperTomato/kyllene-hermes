@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
  */
 class RingActivity : ComponentActivity() {
 
-    private val app get() = HeraldWatch.of(this)
+    private val app get() = LunaWatch.of(this)
     private val ring = MutableStateFlow<WatchRing?>(null)
     private var watching: Job? = null
     private var answering = false
@@ -143,7 +143,7 @@ class RingActivity : ComponentActivity() {
         private const val EXTRA_RING = "ring"
         private const val EXTRA_ANSWER = "answer"
 
-        /** [ring] whole, so its screen still has it should Herald have been restarted since it began. */
+        /** [ring] whole, so its screen still has it should Luna have been restarted since it began. */
         fun intent(context: Context, ring: WatchRing, answer: Boolean): Intent = Intent(context, RingActivity::class.java)
             .putExtra(EXTRA_RING, WearJson.encode(ring).decodeToString())
             .putExtra(EXTRA_ANSWER, answer)

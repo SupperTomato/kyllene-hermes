@@ -51,7 +51,7 @@ internal fun ApprovalOffDialog(tool: PhoneTool?, onDismiss: () -> Unit, onTurnOf
         visible = tool != null,
         onDismissRequest = onDismiss,
         title = stringResource(Res.string.phone_approval_off_title, stringResource(t.titleRes)),
-        // Android starts another app only while Kyllene is in front; the other changes happen whenever unlocked.
+        // Android starts another app only while Luna is in front; the other changes happen whenever unlocked.
         message = stringResource(
             if (t == PhoneTool.Open || t == PhoneTool.Alarms || t == PhoneTool.Music || t == PhoneTool.Camera || t == PhoneTool.Record) Res.string.phone_approval_off_message_open else Res.string.phone_approval_off_message,
         ),

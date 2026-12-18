@@ -34,7 +34,7 @@ class BackgroundPortalTest {
     @Test fun `early response needs the actual owner and path and explicit startup command`() = withLocale("en") { fixture { service, portal ->
         assertEquals(StartupGrant(true, true), portal.request(true))
         assertEquals(true, service.options["autostart"]?.value)
-        assertEquals(listOf("kyllene", "--background"), service.options["commandline"]?.value)
+        assertEquals(listOf("luna", "--background"), service.options["commandline"]?.value)
         assertEquals(false, service.options["dbus-activatable"]?.value)
         assertEquals(StartupGrant(true, true), portal.request(false))
         assertEquals(false, service.options["autostart"]?.value)

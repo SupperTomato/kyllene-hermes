@@ -117,9 +117,9 @@ class AppDesktopPortTest {
 
     @Test
     fun theLauncherEntryNamesTheDesktopEntry() {
-        assertEquals("application://app.kyllene.Kyllene.Devel.desktop", launcherAppUri("app.kyllene.Kyllene.Devel", inFlatpak = true))
-        assertEquals("application://kyllene-Kyllene.desktop", launcherAppUri(null, inFlatpak = false))
-        assertEquals("application://kyllene-Kyllene.desktop", launcherAppUri("app.kyllene.Kyllene.Devel", inFlatpak = false))
+        assertEquals("application://io.github.suppertomato.Luna.Devel.desktop", launcherAppUri("io.github.suppertomato.Luna.Devel", inFlatpak = true))
+        assertEquals("application://luna-luna.desktop", launcherAppUri(null, inFlatpak = false))
+        assertEquals("application://luna-luna.desktop", launcherAppUri("io.github.suppertomato.Luna.Devel", inFlatpak = false))
         assertEquals("9+", dockBadgeLabel(12))
         assertEquals("3", dockBadgeLabel(3))
         assertNull(DockBadge.sinkFor("Plan 9") { null })

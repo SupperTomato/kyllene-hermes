@@ -14,9 +14,9 @@ import java.util.Locale
 
 /**
  * A photo, a video or a recording a phone tool makes, in the phone's own media (Pictures, Movies or Recordings, in a
- * Kyllene folder) so the user finds it in the gallery. Written through [descriptor], hidden from other apps until
- * [publish]. Before Android 10 a shared folder needs a storage permission Kyllene doesn't ask for: it goes in
- * Kyllene's own folder on the phone's storage then.
+ * Luna folder) so the user finds it in the gallery. Written through [descriptor], hidden from other apps until
+ * [publish]. Before Android 10 a shared folder needs a storage permission Luna doesn't ask for: it goes in
+ * Luna's own folder on the phone's storage then.
  */
 internal class PhoneMediaFile private constructor(val uri: Uri, val name: String, val descriptor: ParcelFileDescriptor, private val file: File?) {
 
@@ -46,10 +46,10 @@ internal class PhoneMediaFile private constructor(val uri: Uri, val name: String
 
     companion object {
         fun create(context: Context, kind: Kind, mime: String): PhoneMediaFile {
-            val name = "Kyllene_${kind.prefix}_" + SimpleDateFormat("yyyyMMdd_HHmmss", Locale.ROOT).format(Date()) + "." + kind.extension
+            val name = "Luna_${kind.prefix}_" + SimpleDateFormat("yyyyMMdd_HHmmss", Locale.ROOT).format(Date()) + "." + kind.extension
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
                 val base = context.getExternalFilesDir(environmentFolder(kind)) ?: File(context.filesDir, environmentFolder(kind))
-                val dir = File(base, "Kyllene").apply { mkdirs() }
+                val dir = File(base, "Luna").apply { mkdirs() }
                 val file = File(dir, name)
                 val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_CREATE or ParcelFileDescriptor.MODE_WRITE_ONLY)
                 return PhoneMediaFile(Uri.fromFile(file), name, descriptor, file)
@@ -62,7 +62,7 @@ internal class PhoneMediaFile private constructor(val uri: Uri, val name: String
             val values = ContentValues().apply {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, name)
                 put(MediaStore.MediaColumns.MIME_TYPE, mime)
-                put(MediaStore.MediaColumns.RELATIVE_PATH, environmentFolder(kind) + "/Kyllene")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, environmentFolder(kind) + "/Luna")
                 put(MediaStore.MediaColumns.IS_PENDING, 1)
             }
             val uri = context.contentResolver.insert(collection, values) ?: error("The phone didn't make a media entry.")
@@ -80,9 +80,9 @@ internal class PhoneMediaFile private constructor(val uri: Uri, val name: String
         }
 
         private fun folderOf(uri: Uri, file: File?): String = file?.parentFile?.absolutePath ?: when {
-            uri.toString().contains("images") -> Environment.DIRECTORY_PICTURES + "/Kyllene"
-            uri.toString().contains("video") -> Environment.DIRECTORY_MOVIES + "/Kyllene"
-            else -> (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Environment.DIRECTORY_RECORDINGS else Environment.DIRECTORY_MUSIC) + "/Kyllene"
+            uri.toString().contains("images") -> Environment.DIRECTORY_PICTURES + "/Luna"
+            uri.toString().contains("video") -> Environment.DIRECTORY_MOVIES + "/Luna"
+            else -> (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Environment.DIRECTORY_RECORDINGS else Environment.DIRECTORY_MUSIC) + "/Luna"
         }
     }
 }

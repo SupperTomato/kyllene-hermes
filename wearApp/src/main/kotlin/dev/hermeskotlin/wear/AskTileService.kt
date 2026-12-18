@@ -16,7 +16,7 @@ import com.google.common.util.concurrent.ListenableFuture
 class AskTileService : TileService() {
 
     override fun onTileRequest(requestParams: RequestBuilders.TileRequest): ListenableFuture<TileBuilders.Tile> {
-        val app = HeraldWatch.of(this)
+        val app = LunaWatch.of(this)
         val store = app.store
         val last = store.lastReply?.let(::spokenText)?.takeIf { it.isNotBlank() }
         val accent = store.accent.value

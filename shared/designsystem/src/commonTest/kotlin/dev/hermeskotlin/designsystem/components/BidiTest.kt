@@ -335,7 +335,7 @@ class BidiTest {
 
     @Test
     fun aFormulaImageIsLeftExactlyAsItIs() {
-        val input = "قبل ![math](herald-math:i:YWJj) بعد"
+        val input = "قبل ![math](luna-math:i:YWJj) بعد"
         assertEquals(input, Bidi.isolateLtrRuns(input))
     }
 

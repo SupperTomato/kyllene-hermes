@@ -15,8 +15,8 @@ import org.koin.core.component.inject
 import java.util.UUID
 
 /**
- * Notifications anywhere through a UnifiedPush distributor (the ntfy app, say) instead of Herald's own ntfy stream:
- * the distributor holds the one push connection for every app on the phone, and hands Herald what the gateway's
+ * Notifications anywhere through a UnifiedPush distributor (the ntfy app, say) instead of Luna's own ntfy stream:
+ * the distributor holds the one push connection for every app on the phone, and hands Luna what the gateway's
  * herald-push plugin posted to the endpoint it gave out.
  *
  * Speaks the UnifiedPush Android broadcast protocol itself (unifiedpush.org/developers/spec/android), so no library
@@ -25,7 +25,7 @@ import java.util.UUID
  */
 class UnifiedPushStore(private val context: Context) {
 
-    private val prefs = context.getSharedPreferences("herald_unifiedpush", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("luna_unifiedpush", Context.MODE_PRIVATE)
 
     /** Ticks when the endpoint or whether the gateway takes it changes. */
     val changes = MutableStateFlow(0)
@@ -38,7 +38,7 @@ class UnifiedPushStore(private val context: Context) {
     /** The distributor registered with (its package), or null. */
     val distributor: String? get() = prefs.getString(KEY_DISTRIBUTOR, null)
 
-    /** The gateway's plugin said it posts to [endpoint]; until then Herald's own stream keeps listening. */
+    /** The gateway's plugin said it posts to [endpoint]; until then Luna's own stream keeps listening. */
     val accepted: Boolean get() = prefs.getBoolean(KEY_ACCEPTED, false) && _endpoint.value != null
 
     /** This app's instance token with the distributor; a new one each time a distributor is picked. */
@@ -61,11 +61,11 @@ class UnifiedPushStore(private val context: Context) {
             .putExtra(EXTRA_MESSAGE, "Notifications anywhere")
             .putExtra(EXTRA_FEATURES, arrayOf(FEATURE_BYTES_MESSAGE))
             // Lets the distributor check which app registers (the AND_3 form of the spec).
-            .putExtra(EXTRA_PI, PendingIntent.getBroadcast(context, 0, Intent("dev.herald.unifiedpush.AUTH").setPackage(context.packageName), PendingIntent.FLAG_IMMUTABLE))
+            .putExtra(EXTRA_PI, PendingIntent.getBroadcast(context, 0, Intent("io.github.suppertomato.luna.unifiedpush.AUTH").setPackage(context.packageName), PendingIntent.FLAG_IMMUTABLE))
         runCatching { context.sendBroadcast(intent) }.onFailure { Log.w(TAG, "couldn't reach the distributor") }
     }
 
-    /** Leaves the distributor: its endpoint stops, and Herald's own stream takes over again. */
+    /** Leaves the distributor: its endpoint stops, and Luna's own stream takes over again. */
     fun unregister() {
         val distributor = distributor
         val token = token
@@ -132,7 +132,7 @@ class UnifiedPushStore(private val context: Context) {
         private const val KEY_ENDPOINT = "endpoint"
         private const val KEY_ACCEPTED = "accepted"
 
-        /** The UnifiedPush distributors installed (package to app name), Herald itself left out. */
+        /** The UnifiedPush distributors installed (package to app name), Luna itself left out. */
         fun distributors(context: Context): List<Pair<String, String>> = runCatching {
             val pm = context.packageManager
             @Suppress("DEPRECATION")

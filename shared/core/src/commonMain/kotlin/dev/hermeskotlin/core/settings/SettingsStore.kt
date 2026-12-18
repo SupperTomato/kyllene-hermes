@@ -174,12 +174,12 @@ data class AppSettings(
     /** Notify when the agent waits on an approval or a question while the app is in the background. */
     val notifyRequests: Boolean = true,
     /**
-     * Replies and requests in chats other than the one on screen notify while Herald is open too, as they do
+     * Replies and requests in chats other than the one on screen notify while Luna is open too, as they do
      * in the background.
      */
     val notifyOtherChatsInApp: Boolean = false,
     /**
-     * While in a chat, Herald tells of the other chats: a dot on Sessions, the banner, Next and the buzz. Off by
+     * While in a chat, Luna tells of the other chats: a dot on Sessions, the banner, Next and the buzz. Off by
      * default; off, nothing watches them and the gateway's live list isn't polled for them.
      */
     val otherChatsAlerts: Boolean = false,
@@ -190,7 +190,7 @@ data class AppSettings(
     val otherChatsVibrate: Boolean = true,
     /**
      * Bot messages reach the phone off the gateway's network too, end-to-end encrypted through ntfy (herald-push).
-     * The one thing that keeps Herald up in the background, with a quiet notification.
+     * The one thing that keeps Luna up in the background, with a quiet notification.
      */
     val pushAnywhere: Boolean = false,
     val liveUpdates: Boolean = false,
@@ -211,13 +211,13 @@ data class AppSettings(
     @PhoneOnly
     val phoneRingsTalk: Boolean = true,
     /**
-     * Such a call rings Herald on the watch too, where answering puts Hermes on the line in a live call. Only when the
+     * Such a call rings Luna on the watch too, where answering puts Hermes on the line in a live call. Only when the
      * gateway talks live, since the watch has no chat to open instead.
      */
     @PhoneOnly
     val watchRings: Boolean = true,
     /**
-     * Herald talks to its Pebble watchapp. Off, the watchapp is told so and nothing goes to it: no turns, no rings,
+     * Luna talks to its Pebble watchapp. Off, the watchapp is told so and nothing goes to it: no turns, no rings,
      * no requests.
      */
     @PhoneOnly
@@ -243,7 +243,7 @@ data class AppSettings(
     val quietUntil: Int = 7 * 60,
     /** Ask GitHub, where the app is published, whether a newer release is out. */
     val checkForUpdates: Boolean = true,
-    /** Ask for a fingerprint, face or the screen lock when Herald opens, and keep it out of Recents. */
+    /** Ask for a fingerprint, face or the screen lock when Luna opens, and keep it out of Recents. */
     val appLock: Boolean = false,
     /** Models starred in the model picker (`provider/id`, see `ModelOption.starKey`), first starred first. */
     val starredModels: List<String> = emptyList(),
@@ -267,7 +267,7 @@ data class AppSettings(
      * so a page a newer version adds shows until it's turned off. Kept while [sidebarNav] is off, for when it's back on.
      */
     val sidebarNavHidden: List<String> = emptyList(),
-    /** Desktop: closing the window keeps Herald in the tray, still telling of replies and questions. */
+    /** Desktop: closing the window keeps Luna in the tray, still telling of replies and questions. */
     @DeviceLocal
     val closeToTray: Boolean = false,
     /** Desktop: Ctrl+Shift+Space from any app opens a small composer that sends to the open chat. */
@@ -287,7 +287,7 @@ data class AppSettings(
     // --- Connection, notifications and offline (port/connect-notify) ---
     /**
      * Notifications anywhere keeps working while Android's Battery Saver is on. Off (the default), it pauses while
-     * Herald is out of sight and picks up again when Battery Saver ends or Herald is opened: the registration and the
+     * Luna is out of sight and picks up again when Battery Saver ends or Luna is opened: the registration and the
      * Inbox subscriptions stay as they are (see [pausedByBatterySaver]).
      */
     @PhoneOnly
@@ -295,8 +295,8 @@ data class AppSettings(
     /** The ntfy server Notifications anywhere uses (`https://…`); blank for ntfy.sh. See [pushServerOrDefault]. */
     val pushServer: String = "",
     /**
-     * The UnifiedPush distributor app (its package) that holds the push connection instead of Herald's own ntfy
-     * stream; blank for Herald's own. Its own on each phone: the app is installed there.
+     * The UnifiedPush distributor app (its package) that holds the push connection instead of Luna's own ntfy
+     * stream; blank for Luna's own. Its own on each phone: the app is installed there.
      */
     @DeviceLocal
     val pushDistributor: String = "",
@@ -403,7 +403,7 @@ data class AppSettings(
      */
     val voiceLiveCalls: Boolean = true,
     /**
-     * Push to talk or Talk waiting for a press keeps going with Herald out of sight, so the earphones' or the car's
+     * Push to talk or Talk waiting for a press keeps going with Luna out of sight, so the earphones' or the car's
      * button still records with the phone locked or in a pocket. Off, it ends there and the button goes back to music.
      */
     @PhoneOnly
@@ -425,7 +425,7 @@ data class AppSettings(
     val assistantLaunch: AssistantLaunch = AssistantLaunch.Panel,
     /**
      * Android: the chat or bot the digital assistant answers in, per saved gateway (its URL). Absent, or a new chat: a
-     * new chat each call-up as the profile Kyllene is on. A bot (the voice assistant profile set up in Settings is one)
+     * new chat each call-up as the profile Luna is on. A bot (the voice assistant profile set up in Settings is one)
      * answers in a new chat as that profile; a stored chat is opened every time.
      */
     @PhoneOnly
@@ -531,7 +531,7 @@ data class AppSettings(
     val deviceSpeechPitch: Float = 1f,
     /** New chats let the model tag replies with a mood, which tints the voice's orb; the tags are never shown or said. */
     val voiceMoodTags: Boolean = false,
-    /** Android: a small bubble floats over other apps while a voice chat runs with Herald out of sight. */
+    /** Android: a small bubble floats over other apps while a voice chat runs with Luna out of sight. */
     @PhoneOnly
     val voiceChatBubble: Boolean = false,
     /** Android: new notifications from the apps picked ([readNotificationsApps]) are read aloud. Off by default. */
@@ -555,7 +555,7 @@ data class AppSettings(
     val liveNotesContext: String = "",
     /** Live notes: seconds between insight cards. */
     val liveNotesCardSeconds: Int = 15,
-    // Ways in for automations (AutomationEntrySettings.kt), each off until turned on: each lets something outside start Herald.
+    // Ways in for automations (AutomationEntrySettings.kt), each off until turned on: each lets something outside start Luna.
     /** Android: a headset's or car's voice-command button (a long press) starts a voice chat. */
     @PhoneOnly
     val automationHeadsetButton: Boolean = false,
@@ -619,9 +619,9 @@ data class AppSettings(
     // --- Notifications, round 3 (core/notify3, Notify3*.kt) ---
     /** Automations and deliveries: a finished cron run's notification. On, as before. */
     val notifyAutomations: Boolean = true,
-    /** The gateway going away and coming back, while Kyllene holds the connection out of sight. */
+    /** The gateway going away and coming back, while Luna holds the connection out of sight. */
     val notifyGatewayStatus: Boolean = false,
-    /** A sub-agent finishing its delegated task while Kyllene is out of sight. */
+    /** A sub-agent finishing its delegated task while Luna is out of sight. */
     val notifySubagents: Boolean = false,
     /** Finished replies to prompts sent from another device: always, only when away from it, never. */
     @PhoneOnly
@@ -642,14 +642,14 @@ data class AppSettings(
     /** A prompt queued behind a running turn shows as a notification with Send now and Cancel, out of sight. */
     @PhoneOnly
     val notifyQueuedPrompts: Boolean = false,
-    /** Kanban cards: a bot asking, a card stopping, or a bot finishing one, while Kyllene is out of sight. */
+    /** Kanban cards: a bot asking, a card stopping, or a bot finishing one, while Luna is out of sight. */
     val notifyKanban: Boolean = false,
     /** Per cron job (`bot/job`): a pattern its report must match for the run to notify; none notifies every run. */
     val cronNotifyPatterns: Map<String, String> = emptyMap(),
     /** The ntfy topic the gateway's shell hooks post to; blank while push through hooks is off. This phone's own. */
     @DeviceLocal
     val hookPushTopic: String = "",
-    /** A short sound when a reply finishes while Kyllene is in sight. */
+    /** A short sound when a reply finishes while Luna is in sight. */
     val replyFinishedSound: Boolean = false,
     val replyFinishedTone: dev.hermeskotlin.core.notify3.Notify3Tone = dev.hermeskotlin.core.notify3.Notify3Tone.Chime,
     /** Short buzzes as a turn goes (starts, tools, finishes, fails, needs you), in sight. */

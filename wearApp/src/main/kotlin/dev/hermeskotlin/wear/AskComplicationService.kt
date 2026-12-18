@@ -28,7 +28,7 @@ class AskComplicationService : SuspendingComplicationDataSourceService() {
         // Luna's crescent: the watch face tints it as it tints its other marks.
         val icon = Icon.createWithResource(this, R.drawable.ic_luna_moon)
         val description = PlainComplicationText.Builder(
-            if (preview) getString(R.string.wear_call_hermes) else getString(R.string.wear_call_target, HeraldWatch.of(this).callDisplay.title),
+            if (preview) getString(R.string.wear_call_hermes) else getString(R.string.wear_call_target, LunaWatch.of(this).callDisplay.title),
         ).build()
         val tap = PendingIntent.getActivity(this, 0, MainActivity.callIntent(this), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         return when (type) {
@@ -40,7 +40,7 @@ class AskComplicationService : SuspendingComplicationDataSourceService() {
                 .setTapAction(tap)
                 .build()
             ComplicationType.SMALL_IMAGE -> {
-                val picture = if (preview) null else HeraldWatch.of(this).callDisplay.icon()
+                val picture = if (preview) null else LunaWatch.of(this).callDisplay.icon()
                 val imageType = if (picture == null) SmallImageType.ICON else SmallImageType.PHOTO
                 SmallImageComplicationData.Builder(SmallImage.Builder(picture ?: icon, imageType).build(), description)
                     .setTapAction(tap)

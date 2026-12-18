@@ -141,7 +141,7 @@ internal fun ongoingCall(call: WatchCallState?): OngoingCall? = call?.takeIf { i
  * hears the room: such a service isn't held.
  */
 private fun ongoingShown(context: Context, channel: String): Boolean =
-    HeraldWatch.of(context).rings.canRing &&
+    LunaWatch.of(context).rings.canRing &&
         NotificationManagerCompat.from(context).getNotificationChannelCompat(channel)?.importance != NotificationManagerCompat.IMPORTANCE_NONE
 
 private fun ongoingChannel(context: Context, channel: String, @StringRes name: Int) {
@@ -164,7 +164,7 @@ class CallService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val app = HeraldWatch.of(this)
+        val app = LunaWatch.of(this)
         val call = ongoingCall(app.link.call.value)
         ongoingChannel(this, CHANNEL, R.string.wear_port_channel_call)
         // In front first, even for a call already over: Android ends the app when a service started this way stops

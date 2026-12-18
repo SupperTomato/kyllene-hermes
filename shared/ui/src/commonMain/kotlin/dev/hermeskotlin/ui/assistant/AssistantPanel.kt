@@ -161,14 +161,14 @@ import org.koin.compose.koinInject
 /**
  * The assistant panel, drawn over whatever app was in front: a card at the bottom with the chat so far,
  * the screen it will ask about, and a composer. Tapping above the card closes it, as with any assistant.
- * Themed like the app, since it is Herald, whatever the app behind looks like.
+ * Themed like the app, since it is Luna, whatever the app behind looks like.
  */
 @Composable
 fun AssistantPanel(
     model: AssistantPanelModel,
     /** Whether the app may record; without it the microphone asks first ([onAllowMicrophone]). */
     microphoneAllowed: Boolean,
-    onOpenHerald: (storedSessionId: String?) -> Unit,
+    onOpenLuna: (storedSessionId: String?) -> Unit,
     onAllowMicrophone: () -> Unit,
     /** The system's assistant settings, where the screen is shared with the assistant or not. */
     onOpenScreenSettings: () -> Unit,
@@ -194,7 +194,7 @@ fun AssistantPanel(
             LocalGlow provides settings.glow,
             LocalDensity provides Density(density.density, density.fontScale * settings.textSize.scale),
         ) {
-            ProvideAppWords { Panel(model, microphoneAllowed, onOpenHerald, onAllowMicrophone, onOpenScreenSettings, onClose) }
+            ProvideAppWords { Panel(model, microphoneAllowed, onOpenLuna, onAllowMicrophone, onOpenScreenSettings, onClose) }
         }
     }
 }
@@ -204,7 +204,7 @@ fun AssistantPanel(
 private fun Panel(
     model: AssistantPanelModel,
     microphoneAllowed: Boolean,
-    onOpenHerald: (storedSessionId: String?) -> Unit,
+    onOpenLuna: (storedSessionId: String?) -> Unit,
     onAllowMicrophone: () -> Unit,
     onOpenScreenSettings: () -> Unit,
     onClose: () -> Unit,
@@ -221,7 +221,7 @@ private fun Panel(
         } else {
             MessengerEdge(model, Modifier.fillMaxSize())
             Box(Modifier.assistantCardEntrance(entrance)) {
-                Card(model, microphoneAllowed, onOpenHerald, onAllowMicrophone, onOpenScreenSettings, onClose)
+                Card(model, microphoneAllowed, onOpenLuna, onAllowMicrophone, onOpenScreenSettings, onClose)
             }
         }
     }
@@ -284,7 +284,7 @@ internal interface AssistantActions {
 private fun Card(
     model: AssistantPanelModel,
     microphoneAllowed: Boolean,
-    onOpenHerald: (String?) -> Unit,
+    onOpenLuna: (String?) -> Unit,
     onAllowMicrophone: () -> Unit,
     onOpenScreenSettings: () -> Unit,
     onClose: () -> Unit,
@@ -343,8 +343,8 @@ private fun Card(
             ),
             actions = actions,
             microphoneAllowed = microphoneAllowed,
-            onOpenHerald = { onOpenHerald(model.storedSessionId()) },
-            onSignIn = { onOpenHerald(null) },
+            onOpenLuna = { onOpenLuna(model.storedSessionId()) },
+            onSignIn = { onOpenLuna(null) },
             onAllowMicrophone = onAllowMicrophone,
             onOpenScreenSettings = onOpenScreenSettings,
             onClose = onClose,
@@ -362,7 +362,7 @@ internal fun AssistantCard(
     state: AssistantCardState,
     actions: AssistantActions,
     microphoneAllowed: Boolean,
-    onOpenHerald: () -> Unit,
+    onOpenLuna: () -> Unit,
     onSignIn: () -> Unit,
     onAllowMicrophone: () -> Unit,
     onOpenScreenSettings: () -> Unit,
@@ -401,7 +401,7 @@ internal fun AssistantCard(
                 onCircle = actions::startCircling.takeIf {
                     state.phase == AssistantPhase.Ready && state.chat.inputRequests.isNotEmpty() && state.screen.screenshot != null
                 },
-                onOpenHerald = onOpenHerald,
+                onOpenLuna = onOpenLuna,
                 onClose = onClose,
             )
             when (state.phase) {
@@ -422,7 +422,7 @@ internal fun AssistantCard(
 
 /** The chat's top bar in small: the moon, "Luna" in Sora over its status line, and Circle, Open and Close. */
 @Composable
-private fun Header(moon: MoonOrbState, status: BarStatus?, onCircle: (() -> Unit)?, onOpenHerald: () -> Unit, onClose: () -> Unit) {
+private fun Header(moon: MoonOrbState, status: BarStatus?, onCircle: (() -> Unit)?, onOpenLuna: () -> Unit, onClose: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(start = 12.dp, top = 2.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -439,7 +439,7 @@ private fun Header(moon: MoonOrbState, status: BarStatus?, onCircle: (() -> Unit
             if (status != null && status.text.isNotBlank()) StatusLine(status)
         }
         onCircle?.let { IconButton(Lucide.LassoSelect, stringResource(Res.string.assistant_circle_part), onClick = it) }
-        IconButton(Lucide.Maximize2, stringResource(Res.string.assistant_open_in_app), onClick = onOpenHerald)
+        IconButton(Lucide.Maximize2, stringResource(Res.string.assistant_open_in_app), onClick = onOpenLuna)
         IconButton(Lucide.X, stringResource(Res.string.assistant_close), onClick = onClose)
     }
 }
@@ -487,14 +487,14 @@ private fun AssistantHero(state: AssistantCardState) {
 }
 
 @Composable
-private fun SignedOut(onOpenHerald: () -> Unit) {
+private fun SignedOut(onOpenLuna: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text(
             stringResource(Res.string.assistant_sign_in),
             style = Theme[typography][body],
             color = Theme[colors][textSecondary],
         )
-        Button(stringResource(Res.string.assistant_open_app), onClick = onOpenHerald, modifier = Modifier.fillMaxWidth())
+        Button(stringResource(Res.string.assistant_open_app), onClick = onOpenLuna, modifier = Modifier.fillMaxWidth())
     }
 }
 

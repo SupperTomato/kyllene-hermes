@@ -30,7 +30,7 @@ class ProactiveAndroidTest {
     fun theBridgeComesFirstInTheHead() {
         val html = "<!doctype html><html><head><title>t</title></head><body><script>x()</script></body></html>"
         val shimmed = MiniAppActivity.withShim(html)
-        assertTrue(shimmed.indexOf("KylleneBridge") in 0 until shimmed.indexOf("<title>"))
+        assertTrue(shimmed.indexOf("LunaBridge") in 0 until shimmed.indexOf("<title>"))
         assertTrue(shimmed.startsWith("<!doctype html><html><head><script>"))
     }
 

@@ -136,7 +136,7 @@ class Notify3ChatWatch(
 }
 
 /**
- * The gateway going away and coming back while Kyllene keeps the connection out of sight (Notifications anywhere,
+ * The gateway going away and coming back while Luna keeps the connection out of sight (Notifications anywhere,
  * or a turn running): "Lost the gateway" once it's been gone a minute, "back online" when it returns. Off by
  * default (Settings › Notifications › Gateway status). Battery Saver's pause and signing out aren't losing it.
  */
@@ -214,9 +214,9 @@ internal fun notify3DesktopRule(settings: SettingsStore, connection: GatewayConn
     Notify3DesktopAway.notifies(setting, here, startedAt, System.currentTimeMillis(), presence)
 }
 
-/** A tap that opens Kyllene, on [storedId]'s chat when given. */
+/** A tap that opens Luna, on [storedId]'s chat when given. */
 internal fun openChat(context: Context, storedId: String?, title: String?): android.app.PendingIntent {
-    val intent = android.content.Intent(context, dev.hermeskotlin.android.HeraldActivity::class.java)
+    val intent = android.content.Intent(context, dev.hermeskotlin.android.LunaActivity::class.java)
         .setAction(android.content.Intent.ACTION_MAIN)
         .addCategory(android.content.Intent.CATEGORY_LAUNCHER)
         .setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
@@ -288,7 +288,7 @@ class Notify3AndroidCues(private val context: Context) : Notify3CuePlayer {
 
 /**
  * Settings › Notifications › Send a test: one notification through the same rules as the rest (so quiet hours and
- * hiding text show as they would), proof that Kyllene may post and how its notifications look.
+ * hiding text show as they would), proof that Luna may post and how its notifications look.
  */
 class Notify3AndroidTester(private val context: Context, private val gate: Notify3Gate) : Notify3Tester {
     override fun sendTest(): Boolean {

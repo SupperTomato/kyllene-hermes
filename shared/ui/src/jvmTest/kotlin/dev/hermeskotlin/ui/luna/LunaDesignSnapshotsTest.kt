@@ -390,7 +390,7 @@ class LunaDesignSnapshotsTest {
             Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 TintedIcon(Lucide.Clock, Theme[colors][tintRose], size = TintedIconSize.Tile, glow = true)
                 TintedIcon(null, Theme[colors][tintPeriwinkle], size = TintedIconSize.Large, letter = "C")
-                androidx.compose.foundation.Image(HeraldMark, contentDescription = null, modifier = Modifier.size(48.dp))
+                androidx.compose.foundation.Image(LunaMark, contentDescription = null, modifier = Modifier.size(48.dp))
                 androidx.compose.foundation.Image(lunaCrescent(Theme[colors][background].luminanceBelowHalfForTest()), contentDescription = null, modifier = Modifier.size(40.dp))
             }
             Box(Modifier.fillMaxWidth().weight(1f).padding(bottom = 22.dp), contentAlignment = Alignment.BottomCenter) {

@@ -218,7 +218,7 @@ enum class GatewayFileKind(val label: String) {
         private val JSON = setOf("json", "jsonc", "json5", "geojson", "ipynb")
         private val TABLE = setOf("csv", "tsv")
         // What Android decodes: HEIC/HEIF from Android 9, AVIF from 12; on an older phone the viewer says it
-        // can't show the picture and still saves or shares it. TIFF has a small decoder of Herald's own (baseline
+        // can't show the picture and still saves or shares it. TIFF has a small decoder of Luna's own (baseline
         // strips only; anything else gets the same message), and SVG is a [Svg] drawing.
         private val IMAGE = setOf("png", "jpg", "jpeg", "gif", "webp", "bmp", "heic", "heif", "avif", "ico", "tif", "tiff")
         private val HTML = setOf("html", "htm")

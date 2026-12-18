@@ -1,6 +1,6 @@
 package dev.hermeskotlin.android.notify
 
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.core.notify3.Notify3CuePlayer
 import dev.hermeskotlin.core.notify3.Notify3Digest
 import dev.hermeskotlin.core.notify3.Notify3Tester
@@ -10,11 +10,11 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 
 /**
- * A bot's chat in an Android conversation bubble ([Notify3Gate] adds the bubble to its notification): Kyllene itself,
+ * A bot's chat in an Android conversation bubble ([Notify3Gate] adds the bubble to its notification): Luna itself,
  * opened on that bot's chat in a small resizable window over the other app. Its own entry in the manifest makes it
- * embeddable; everything else is [HeraldActivity]'s, so it opens, locks and follows the settings the same way.
+ * embeddable; everything else is [LunaActivity]'s, so it opens, locks and follows the settings the same way.
  */
-class Notify3BubbleActivity : HeraldActivity()
+class Notify3BubbleActivity : LunaActivity()
 
 /** Round 3's notification parts. */
 val notify3Module = module {

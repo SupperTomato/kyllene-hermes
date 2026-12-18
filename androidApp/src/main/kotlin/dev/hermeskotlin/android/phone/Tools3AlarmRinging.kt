@@ -41,7 +41,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 /**
- * How Kyllene's own alarms ring: an exact alarm clock (AlarmManager.setAlarmClock, which also shows the next one in
+ * How Luna's own alarms ring: an exact alarm clock (AlarmManager.setAlarmClock, which also shows the next one in
  * the status bar), then the alarm sound over and over on an alarm channel that gets through Do Not Disturb, with a
  * full-screen alarm over the lock screen and Stop and Snooze. It stops by itself after [RING_MS] (counted as stopped).
  * After talaria's AlarmRinging (dawnforge-lab/talaria, MIT).
@@ -163,7 +163,7 @@ class Tools3AlarmReceiver : BroadcastReceiver() {
 
 /**
  * The alarm over the lock screen while one rings, with Stop and Snooze; opened from the status bar's alarm clock,
- * the alarms and timers Kyllene keeps, each with Cancel. Plain views: it must draw at once, on any screen.
+ * the alarms and timers Luna keeps, each with Cancel. Plain views: it must draw at once, on any screen.
  */
 class Tools3AlarmActivity : Activity() {
     private val scope = MainScope()

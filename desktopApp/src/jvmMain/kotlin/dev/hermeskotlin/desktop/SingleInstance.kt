@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
 /**
- * One Herald per user, as Hermes Desktop: a second launch hands over to the running one, which comes to the
+ * One Luna per user, as Hermes Desktop: a second launch hands over to the running one, which comes to the
  * front, and quits. The first holds a lock file in its folder and listens on a loopback port written next to it.
  */
 class SingleInstance private constructor(private val lock: FileLock?, private val server: ServerSocket?) : AutoCloseable {
@@ -22,11 +22,11 @@ class SingleInstance private constructor(private val lock: FileLock?, private va
 
     /**
      * Calls [onShow] (on its own thread) each time another launch asks this one to come forward, with the link that
-     * launch was opened with (a `herald://` link from a notification or a browser), if any.
+     * launch was opened with (a `luna://` link from a notification or a browser), if any.
      */
     fun listen(onShow: (link: String?) -> Unit) {
         val server = server ?: return
-        thread(name = "herald-instance", isDaemon = true) {
+        thread(name = "luna-instance", isDaemon = true) {
             while (!server.isClosed) {
                 // A caller that connects and says nothing gives up after a second, so it can't hold up the next "show".
                 runCatching {
@@ -48,7 +48,7 @@ class SingleInstance private constructor(private val lock: FileLock?, private va
         private const val OPEN = "open"
 
         /**
-         * This launch's claim, or null when another Herald runs and has been asked to come forward (and to open
+         * This launch's claim, or null when another Luna runs and has been asked to come forward (and to open
          * [link], when given). A holder that doesn't answer may be on its way out, so this one runs then too, only
          * without the claim. A background claim leaves any holder alone.
          */
@@ -70,7 +70,7 @@ class SingleInstance private constructor(private val lock: FileLock?, private va
             }
             if (lock == null) {
                 channel.close()
-                // A login launch beside one on its way out would be a second Kyllene that no launch can reach.
+                // A login launch beside one on its way out would be a second Luna that no launch can reach.
                 if (!foreground) return null
                 val port = portFile.takeIf { it.exists() }?.readText()?.trim()?.toIntOrNull()
                 val reached = port != null && runCatching {

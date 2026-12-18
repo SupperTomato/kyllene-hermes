@@ -11,7 +11,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.RemoteInput
 import androidx.core.content.ContextCompat
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.bots.BotsApi
 import dev.hermeskotlin.core.chat.ChatHost
@@ -36,7 +36,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * `phone_notify`: a notification of the agent's own, apart from its replies, with a title and how urgent it is. Low
- * makes no sound; high pops up and gets through Do Not Disturb where Kyllene may manage it (as the phone tools'
+ * makes no sound; high pops up and gets through Do Not Disturb where Luna may manage it (as the phone tools'
  * questions do). Reply answers into the chat the agent sent it from. At most five an hour from one chat and thirty in
  * all ([PhoneNotifyLimiter]); the gateway's plugin keeps its own limits too.
  */
@@ -93,7 +93,7 @@ internal class NotifyTool(
 
     @SuppressLint("MissingPermission") // Checked above; without it Android drops it.
     private fun post(id: Int, request: NotifyRequest, channel: String, target: ChatTarget?) {
-        val launch = Intent(context, HeraldActivity::class.java)
+        val launch = Intent(context, LunaActivity::class.java)
             .setAction(Intent.ACTION_MAIN)
             .addCategory(Intent.CATEGORY_LAUNCHER)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
@@ -156,7 +156,7 @@ internal class NotifyTool(
     }
 }
 
-/** Reply on an agent's notification: the words go to the chat it came from, open in Kyllene or not. */
+/** Reply on an agent's notification: the words go to the chat it came from, open in Luna or not. */
 class PhoneNotifyReplyReceiver : BroadcastReceiver(), KoinComponent {
     private val host: ChatHost by inject()
     private val connection: GatewayConnection by inject()

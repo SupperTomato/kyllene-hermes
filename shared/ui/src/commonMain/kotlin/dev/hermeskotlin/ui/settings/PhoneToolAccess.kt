@@ -17,7 +17,7 @@ interface PhoneToolAccess {
 
     /**
      * A grant [tool] works without but does more with, as the label of the row that asks for it (location all the
-     * time, so it also works while Herald is closed); null when there's none or it's granted. Never asked unprompted.
+     * time, so it also works while Luna is closed); null when there's none or it's granted. Never asked unprompted.
      */
     fun optional(tool: PhoneTool): StringResource? = null
 

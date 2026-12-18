@@ -213,7 +213,7 @@ private class MultipartUpload(
     var failure: AttachmentUploadException? = null
         private set
 
-    private val boundary = "kyllene-" + Random.nextLong().toULong().toString(16) + Random.nextLong().toULong().toString(16)
+    private val boundary = "luna-" + Random.nextLong().toULong().toString(16) + Random.nextLong().toULong().toString(16)
 
     override val contentType: ContentType = ContentType.MultiPart.FormData.withParameter("boundary", boundary)
 

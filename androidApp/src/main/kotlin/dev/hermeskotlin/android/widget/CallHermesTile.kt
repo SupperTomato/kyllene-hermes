@@ -7,7 +7,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.core.net.toUri
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 
 /**
@@ -43,7 +43,7 @@ class CallHermesTile : TileService() {
         }
     }
 
-    private fun callHermesIntent() = Intent(Intent.ACTION_VIEW, CALL_LINK.toUri(), this, HeraldActivity::class.java)
+    private fun callHermesIntent() = Intent(Intent.ACTION_VIEW, CALL_LINK.toUri(), this, LunaActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 
     private companion object {

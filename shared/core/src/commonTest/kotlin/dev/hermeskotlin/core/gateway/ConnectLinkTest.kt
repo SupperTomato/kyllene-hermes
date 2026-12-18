@@ -27,7 +27,10 @@ class ConnectLinkTest {
 
     @Test
     fun theDesktopSchemeAndABareAddressCountToo() {
+        assertEquals("http://100.64.0.1:9119", ConnectLink.parse("luna://connect?url=http%3A%2F%2F100.64.0.1%3A9119")?.url)
+        // Setup links of the app's names before Luna, as old QR codes carry them.
         assertEquals("http://100.64.0.1:9119", ConnectLink.parse("herald://connect?url=http%3A%2F%2F100.64.0.1%3A9119")?.url)
+        assertEquals("http://100.64.0.1:9119", ConnectLink.parse("kyllene://connect?url=http%3A%2F%2F100.64.0.1%3A9119")?.url)
         assertEquals(ConnectLink("http://192.168.1.5:9119"), ConnectLink.parse(" http://192.168.1.5:9119 "))
     }
 

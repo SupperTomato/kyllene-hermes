@@ -1,4 +1,4 @@
-// Kyllene on a Pebble: talk to Hermes through Kyllene on the phone, which holds the gateway connection and the
+// Luna on a Pebble: talk to Hermes through Luna on the phone, which holds the gateway connection and the
 // sign-in. See docs/pebble.md.
 
 #include <pebble.h>

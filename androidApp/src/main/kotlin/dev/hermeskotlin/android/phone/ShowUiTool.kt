@@ -26,7 +26,7 @@ import kotlin.uuid.Uuid
 
 /**
  * A screen the agent draws in the chat (experiment). The chat draws it from the call's own arguments; this checks
- * Kyllene can draw it and, when the agent waits, hands back what the user tapped there, in the chat that called.
+ * Luna can draw it and, when the agent waits, hands back what the user tapped there, in the chat that called.
  */
 internal class ShowUiTool(
     private val context: Context,

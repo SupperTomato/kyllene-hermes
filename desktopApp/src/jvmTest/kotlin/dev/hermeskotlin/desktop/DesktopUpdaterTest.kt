@@ -12,7 +12,7 @@ class DesktopUpdaterTest {
     @Test fun retryReplacesTheEntirePartialDownload() = runBlocking {
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
         val name = "${UUID.randomUUID()}.txt"
-        val target = File(System.getProperty("java.io.tmpdir"), "herald-update/$name")
+        val target = File(System.getProperty("java.io.tmpdir"), "luna-update/$name")
         val part = File(target.path + ".part")
         try {
             server.createContext("/") { exchange ->

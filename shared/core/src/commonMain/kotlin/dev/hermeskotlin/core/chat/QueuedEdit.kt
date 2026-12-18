@@ -8,7 +8,7 @@ import kotlinx.serialization.json.contentOrNull
 import dev.hermeskotlin.core.rpc.GatewayEvent
 
 /*
- * Editing a prompt still queued behind a running turn. The queue is the gateway's: Kyllene sends a queued prompt at
+ * Editing a prompt still queued behind a running turn. The queue is the gateway's: Luna sends a queued prompt at
  * once (`prompt.submit` with `queued`), so there is no copy held here to change. Only the session authority can edit
  * one, by `prompt.replace_queued` (Hermes v0.22.3 on): it cancels the queued admission and admits the edited text as a
  * new one at the back of the queue, in one write. It says which rows it serves that for in the `controls` of each

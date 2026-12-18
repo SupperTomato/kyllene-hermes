@@ -3,7 +3,7 @@ package dev.hermeskotlin.designsystem
 import androidx.compose.ui.graphics.Color
 
 /**
- * The Herald "modern" palette: graphite surfaces in dark, cool off-white in light. Surfaces step up in
+ * The Luna "modern" palette: graphite surfaces in dark, cool off-white in light. Surfaces step up in
  * lightness (surface → surface 2 → surface 3) instead of casting shadows, and hairlines are translucent.
  * Kept apart from HermesTheme.kt, which loads the fonts, so tests can read the colors without Android resources.
  */

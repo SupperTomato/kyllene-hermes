@@ -78,7 +78,7 @@
         android:name="android.hardware.camera.any"
         android:required="false" />
     <!-- The Bluetooth voice pendant (wear3), asked for only when it's turned on: finding it (never for location) and
-         keeping its link up with Kyllene out of sight. Before Android 12, scanning took location instead. -->
+         keeping its link up with Luna out of sight. Before Android 12, scanning took location instead. -->
     <uses-permission
         android:name="android.permission.BLUETOOTH_SCAN"
         android:usesPermissionFlags="neverForLocation"
@@ -100,10 +100,10 @@
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
-    <!-- The Location phone tool, while Herald is open; the user picks precise or approximate. -->
+    <!-- The Location phone tool, while Luna is open; the user picks precise or approximate. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <!-- Only if the user also allows location while Herald is closed, from its own row under the Location switch. -->
+    <!-- Only if the user also allows location while Luna is closed, from its own row under the Location switch. -->
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <!-- The Calendar phone tool: reads, adds and moves events according to the tool settings. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
@@ -111,7 +111,7 @@
     <!-- The Contacts phone tool looks people up by name, number or email; it never writes. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <!--
-        The Health phone tool reads these three from Health Connect, each as the user allows there; while Herald is
+        The Health phone tool reads these three from Health Connect, each as the user allows there; while Luna is
         closed too only if the user also allows that, from its own row under the Health switch.
     -->
     <uses-permission android:name="android.permission.health.READ_STEPS" />
@@ -147,14 +147,14 @@
     <!--
         Calls for an answer (Settings → Phone tools → Calls, off until turned on): an approval or a question rings over
         the lock screen. Android 14 and later grant it to calling apps only, so the user allows it from that row.
-        Herald never places a phone call: it has no CALL_PHONE.
+        Luna never places a phone call: it has no CALL_PHONE.
     -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <!-- Android's call controls run live calls as internet calls: no cellular radio needed. -->
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />
-    <!-- Location is one optional tool: a phone or tablet without GPS still installs Herald. -->
+    <!-- Location is one optional tool: a phone or tablet without GPS still installs Luna. -->
     <uses-feature
         android:name="android.hardware.location"
         android:required="false" />
@@ -165,7 +165,7 @@
         android:name="android.hardware.location.network"
         android:required="false" />
 
-    <!-- The assistant names the app it was called up over; apps are hidden from Herald unless it says which it looks up. -->
+    <!-- The assistant names the app it was called up over; apps are hidden from Luna unless it says which it looks up. -->
     <queries>
         <!-- The Tailscale app, to see it's installed, open it and ask it to connect (reach/Tailscale.android.kt). -->
         <package android:name="com.tailscale.ipn" />
@@ -177,7 +177,7 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
-        <!-- Dictation on the phone picks a speech recognizer other than Herald's own. -->
+        <!-- Dictation on the phone picks a speech recognizer other than Luna's own. -->
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
@@ -278,12 +278,13 @@
 
         <!-- The app; the launcher opens it through the icon aliases below. -->
         <activity
-            android:name=".HeraldActivity"
+            android:name=".LunaActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <!--
-                hermes://new-chat and new-chat-voice start a chat; voice-chat starts a voice conversation;
+                hermes:// and luna:// links: hermes:// is the assistant's (the gateway's setup QR codes and Hermes
+                Desktop make those), luna:// is Luna's own. new-chat and new-chat-voice start a chat; voice-chat starts a voice conversation;
                 session/<id> opens a stored chat;
                 bot/<profile> opens that bot's chat, the link Hermes Desktop uses for a bot.
             -->
@@ -292,6 +293,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="hermes" />
+                <data android:scheme="luna" />
                 <data android:host="new-chat" />
                 <data android:host="new-chat-voice" />
                 <data android:host="voice-chat" />
@@ -304,7 +306,7 @@
             </intent-filter>
             <!--
                 The browser sign-in ends at <applicationId>:/signed-in (LoopbackHttpReceiver): it closes the browser
-                tab and brings Herald back. Named after the app ID, so Herald Dev doesn't catch Herald's.
+                tab and brings Luna back. Named after the app ID, so Luna Dev doesn't catch Luna's.
             -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -333,7 +335,7 @@
         <activity-alias
             android:name=".MainActivity"
             android:exported="true"
-            android:targetActivity=".HeraldActivity">
+            android:targetActivity=".LunaActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -347,7 +349,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_violet"
-            android:targetActivity=".HeraldActivity">
+            android:targetActivity=".LunaActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -361,7 +363,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_green"
-            android:targetActivity=".HeraldActivity">
+            android:targetActivity=".LunaActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -375,7 +377,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_orange"
-            android:targetActivity=".HeraldActivity">
+            android:targetActivity=".LunaActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -389,7 +391,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_pink"
-            android:targetActivity=".HeraldActivity">
+            android:targetActivity=".LunaActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -403,7 +405,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_teal"
-            android:targetActivity=".HeraldActivity">
+            android:targetActivity=".LunaActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -417,7 +419,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_hearts"
-            android:targetActivity=".HeraldActivity">
+            android:targetActivity=".LunaActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -431,7 +433,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_marks"
-            android:targetActivity=".HeraldActivity">
+            android:targetActivity=".LunaActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -445,7 +447,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_bubbles"
-            android:targetActivity=".HeraldActivity">
+            android:targetActivity=".LunaActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -456,7 +458,7 @@
         </activity-alias>
 
         <!--
-            Health Connect's "privacy policy" link for Herald: the README's Privacy section, in the browser. Invisible.
+            Health Connect's "privacy policy" link for Luna: the README's Privacy section, in the browser. Invisible.
             The alias is for Android 14 and later, the activity's own filter for Health Connect as an app before that.
         -->
         <activity
@@ -486,7 +488,7 @@
             android:name=".notify.CronAlarmReceiver"
             android:exported="false" />
 
-        <!-- Alarms the agent set that Kyllene keeps and rings (Settings › Phone tools › Alarms; off until chosen). -->
+        <!-- Alarms the agent set that Luna keeps and rings (Settings › Phone tools › Alarms; off until chosen). -->
         <receiver
             android:name=".phone.Tools3AlarmReceiver"
             android:exported="false">
@@ -519,7 +521,7 @@
             android:name=".phone.Tools3AlarmActivity"
             android:exported="false"
             android:excludeFromRecents="true"
-            android:taskAffinity="dev.herald.alarm"
+            android:taskAffinity="${applicationId}.alarm"
             android:theme="@style/Theme.HermesKotlin" />
 
         <!-- Wakes the app after a reboot or an update, so Notifications anywhere listens again. -->
@@ -582,7 +584,7 @@
         <activity-alias
             android:name=".WidgetGatewaySwitch"
             android:exported="false"
-            android:targetActivity=".HeraldActivity" />
+            android:targetActivity=".LunaActivity" />
 
         <!-- The home-screen widget: New chat, Dictate, Call Hermes and the gateways to switch to (HomeWidget). -->
         <receiver
@@ -674,8 +676,8 @@
             android:exported="false" />
 
         <!--
-            Messages from Kyllene's Pebble watchapp, handed over by the Pebble phone app while the watchapp is open.
-            Exported for the Pebble app to bind; PebbleKit's base class answers only the Pebble app Kyllene picked
+            Messages from Luna's Pebble watchapp, handed over by the Pebble phone app while the watchapp is open.
+            Exported for the Pebble app to bind; PebbleKit's base class answers only the Pebble app Luna picked
             (PebbleApps), checked by the caller's uid.
         -->
         <service
@@ -743,9 +745,9 @@
             android:exported="false"
             android:foregroundServiceType="microphone" />
 
-        <!-- Herald as the phone's digital assistant: the assist gesture opens a panel over the current app. -->
+        <!-- Luna as the phone's digital assistant: the assist gesture opens a panel over the current app. -->
         <service
-            android:name=".assist.HeraldAssistService"
+            android:name=".assist.LunaAssistService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION">
             <meta-data
@@ -757,11 +759,11 @@
         </service>
 
         <service
-            android:name=".assist.HeraldAssistSessionService"
+            android:name=".assist.LunaAssistSessionService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION" />
 
-        <!-- Shows the microphone prompt for the assistant panel, which can't; invisible and kept out of Herald's task. -->
+        <!-- Shows the microphone prompt for the assistant panel, which can't; invisible and kept out of Luna's task. -->
         <activity
             android:name=".assist.MicrophonePermissionActivity"
             android:excludeFromRecents="true"
@@ -803,7 +805,7 @@
                 android:value="true" />
         </service>
 
-        <!-- A call for an answer, full screen over the lock screen; out of Herald's task, so Back leaves it. -->
+        <!-- A call for an answer, full screen over the lock screen; out of Luna's task, so Back leaves it. -->
         <activity
             android:name=".notify.IncomingCallActivity"
             android:excludeFromRecents="true"
@@ -818,10 +820,10 @@
             android:name=".notify.PhoneCallActivity"
             android:exported="false"
             android:launchMode="singleTask"
-            android:taskAffinity="dev.herald.call"
+            android:taskAffinity="${applicationId}.call"
             android:theme="@style/Theme.HermesKotlin" />
 
-        <!-- Allow on a phone tool's question: does the change from the tap, invisible and out of Herald's task. -->
+        <!-- Allow on a phone tool's question: does the change from the tap, invisible and out of Luna's task. -->
         <activity
             android:name=".phone.PhoneActionActivity"
             android:excludeFromRecents="true"
@@ -856,7 +858,7 @@
             android:exported="false" />
 
         <service
-            android:name=".assist.HeraldRecognitionService"
+            android:name=".assist.LunaRecognitionService"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.speech.RecognitionService" />

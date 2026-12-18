@@ -16,10 +16,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * The ways other apps get into Herald for automations, each off until its switch in Settings › Phone turns it on: the
+ * The ways other apps get into Luna for automations, each off until its switch in Settings › Phone turns it on: the
  * headset's voice-command button ([VoiceCommandActivity]), the ask bar's intent ([AskBarActivity]), "Ask Hermes" in the
  * text-selection menu ([SelectionAskActivity]) and the Tasker action ([TaskerConfigActivity], [TaskerFireReceiver]).
- * Off, their components are disabled, so no other app can even find them (and the selection menu doesn't list Herald);
+ * Off, their components are disabled, so no other app can even find them (and the selection menu doesn't list Luna);
  * each also checks its switch again when started. Turning Tasker off forgets every app approved for it.
  */
 class AutomationEntryPoints(private val context: Context, private val settings: SettingsStore, private val scope: CoroutineScope) {

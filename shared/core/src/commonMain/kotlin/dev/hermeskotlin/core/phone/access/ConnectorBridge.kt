@@ -59,7 +59,7 @@ class ConnectorUnavailable(message: String) : Exception(message)
 enum class PhoneToolPath { None, HeraldPush, Connector }
 
 /**
- * Picks the one way: Kyllene's own herald-push plugin when the gateway has it (its `phone_*` tools), else the official
+ * Picks the one way: Luna's own herald-push plugin when the gateway has it (its `phone_*` tools), else the official
  * connector when it speaks [ConnectorApi.PROTOCOL], else none. Never both, so the agent never sees the same phone twice.
  */
 fun choosePhoneToolPath(heraldPush: Boolean, connectorProtocol: Int?): PhoneToolPath = when {
@@ -96,7 +96,7 @@ data class ConnectorStatus(
  */
 class ConnectorBridge(
     private val api: ConnectorApi,
-    /** Whether the connected gateway has Kyllene's herald-push plugin loaded. */
+    /** Whether the connected gateway has Luna's herald-push plugin loaded. */
     private val heraldPush: suspend (JsonRpcClient) -> Boolean,
     private val store: KeyValueStore,
     private val access: PhoneAccessStore,
@@ -175,16 +175,16 @@ class ConnectorBridge(
             return
         }
         _status.value = ConnectorStatus(ConnectorStatus.State.Checking)
-        val herald = try {
+        val hasHeraldPush = try {
             heraldPush(client)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             false
         }
-        // Kyllene's own plugin wins: the connector isn't asked at all.
-        val setup = if (herald) null else (connectorSetup(gateway) ?: return)
-        when (choosePhoneToolPath(herald, setup?.protocolVersion)) {
+        // Luna's own plugin wins: the connector isn't asked at all.
+        val setup = if (hasHeraldPush) null else (connectorSetup(gateway) ?: return)
+        when (choosePhoneToolPath(hasHeraldPush, setup?.protocolVersion)) {
             PhoneToolPath.HeraldPush -> {
                 withdrawAll(gateway)
                 _status.value = ConnectorStatus(ConnectorStatus.State.HeraldPush)

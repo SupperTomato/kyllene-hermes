@@ -5,8 +5,8 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
-// Herald's Wear OS companion: talk to Hermes from the wrist. It holds no gateway code; everything goes through
-// Herald on the phone over the Data Layer (shared:wearlink), which pairs the two only when they share the
+// Luna's Wear OS companion: talk to Hermes from the wrist. It holds no gateway code; everything goes through
+// Luna on the phone over the Data Layer (shared:wearlink), which pairs the two only when they share the
 // application ID and signing key. So its IDs, versions and signing follow androidApp's exactly.
 val appVersion = (findProperty("appVersion") as String?)?.removePrefix("v") ?: "0.1.0"
 val releasesRepo = (findProperty("releasesRepo") as String?).orEmpty()
@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.herald.android"
+        applicationId = "io.github.suppertomato.luna"
         minSdk = libs.versions.android.wear.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         val (major, minor, patch) = appVersion.substringBefore('-').split('.').map { it.toInt() }.plus(listOf(0, 0)).take(3)
@@ -75,7 +75,7 @@ android {
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
-        // Pairs with "Herald Dev" on the phone (androidApp's dev build): same suffix, same debug key.
+        // Pairs with "Luna Dev" on the phone (androidApp's dev build): same suffix, same debug key.
         create("dev") {
             initWith(getByName("release"))
             applicationIdSuffix = ".dev"

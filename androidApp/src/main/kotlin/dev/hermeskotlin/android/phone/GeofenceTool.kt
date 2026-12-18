@@ -36,7 +36,7 @@ class ChatTargets(
     private val profiles: ProfileStore,
     private val profilesApi: ProfilesApi,
 ) {
-    /** The gateway Kyllene is signed in to now. */
+    /** The gateway Luna is signed in to now. */
     suspend fun gateway(): String? = gateways.current()?.gatewayUrl?.value
 
     /** [id] is what the gateway calls the chat: its stored id (`HERMES_UI_SESSION_ID`), or the live one on this socket. */
@@ -81,7 +81,7 @@ class ChatTargets(
 /**
  * `phone_geofence`: places the phone watches. Adding one shows exactly what will be sent and where when confirmation is on.
  * Watching needs precise location all the time,
- * since the place matters most while Kyllene is closed.
+ * since the place matters most while Luna is closed.
  */
 internal class GeofenceTool(
     private val context: Context,
@@ -98,7 +98,7 @@ internal class GeofenceTool(
     }
 
     /**
-     * The places the calling agent may see and remove: those added on the gateway Kyllene is signed in to, in the
+     * The places the calling agent may see and remove: those added on the gateway Luna is signed in to, in the
      * calling chat's profile. A call from no chat on this phone (a scheduled job, Desktop) sees the default profile's
      * only. Another gateway's or profile's places are none of its business.
      */

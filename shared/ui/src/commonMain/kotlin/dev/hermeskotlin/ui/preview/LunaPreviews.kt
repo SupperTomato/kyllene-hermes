@@ -284,7 +284,7 @@ enum class PreviewScene(val label: String) {
  * [accent] is an [AccentPalette] name; [glow] is the Glow setting.
  */
 @Composable
-fun HeraldPreview(
+fun LunaPreview(
     scene: PreviewScene,
     dark: Boolean = true,
     accent: String = DEFAULT_ACCENT,
@@ -444,7 +444,7 @@ fun HeraldPreview(
                         ProjectActionsSheet(site, onDismiss = {}, onRename = {}, onDelete = {}, onSave = {})
                     } else {
                         NewProjectDialog(
-                            ProjectDraft(name = "Kyllene", folder = "/home/you/projects/kyllene"),
+                            ProjectDraft(name = "Luna", folder = "/home/you/projects/luna"),
                             busy = false,
                             error = null,
                             onDismiss = {},
@@ -452,7 +452,7 @@ fun HeraldPreview(
                             // Browse folders opens on sample folders, for the picker's screenshots.
                             listFolders = { dir, _ ->
                                 FolderListing(
-                                    if (dir.endsWith("/projects/")) listOf("herald", "notes-app", "site") else listOf("androidApp", "docs", "shared"),
+                                    if (dir.endsWith("/projects/")) listOf("luna", "notes-app", "site") else listOf("androidApp", "docs", "shared"),
                                 )
                             },
                             makeFolder = { _, _ -> null },
@@ -630,7 +630,7 @@ fun HeraldPreview(
                         state = if (scene == PreviewScene.Assistant) AssistantSamples.offer else AssistantSamples.answered,
                         actions = PreviewAssistantActions,
                         microphoneAllowed = true,
-                        onOpenHerald = {},
+                        onOpenLuna = {},
                         onSignIn = {},
                         onAllowMicrophone = {},
                         onOpenScreenSettings = {},
@@ -990,115 +990,115 @@ private val samplePlaces = GreetingPlaces(
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ReplyPreview() = HeraldPreview(PreviewScene.Reply)
+private fun ReplyPreview() = LunaPreview(PreviewScene.Reply)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ReplyLightPreview() = HeraldPreview(PreviewScene.Reply, dark = false)
+private fun ReplyLightPreview() = LunaPreview(PreviewScene.Reply, dark = false)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun WorkingPreview() = HeraldPreview(PreviewScene.Working)
+private fun WorkingPreview() = LunaPreview(PreviewScene.Working)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ApprovalPreview() = HeraldPreview(PreviewScene.Approval)
+private fun ApprovalPreview() = LunaPreview(PreviewScene.Approval)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SubagentsPreview() = HeraldPreview(PreviewScene.Subagents)
+private fun SubagentsPreview() = LunaPreview(PreviewScene.Subagents)
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
-private fun AgentScreenPreview() = HeraldPreview(PreviewScene.AgentScreen)
+private fun AgentScreenPreview() = LunaPreview(PreviewScene.AgentScreen)
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
-private fun AgentScreenLightPreview() = HeraldPreview(PreviewScene.AgentScreen, dark = false)
+private fun AgentScreenLightPreview() = LunaPreview(PreviewScene.AgentScreen, dark = false)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun VoicePreview() = HeraldPreview(PreviewScene.Voice)
+private fun VoicePreview() = LunaPreview(PreviewScene.Voice)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun NewChatPreview() = HeraldPreview(PreviewScene.NewChat)
+private fun NewChatPreview() = LunaPreview(PreviewScene.NewChat)
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
-private fun NewChatNarrowLightPreview() = HeraldPreview(PreviewScene.NewChat, dark = false)
+private fun NewChatNarrowLightPreview() = LunaPreview(PreviewScene.NewChat, dark = false)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SidebarPreview() = HeraldPreview(PreviewScene.Sidebar)
+private fun SidebarPreview() = LunaPreview(PreviewScene.Sidebar)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SidebarLightPreview() = HeraldPreview(PreviewScene.Sidebar, dark = false)
+private fun SidebarLightPreview() = LunaPreview(PreviewScene.Sidebar, dark = false)
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
-private fun SidebarHubPreview() = HeraldPreview(PreviewScene.SidebarHub)
+private fun SidebarHubPreview() = LunaPreview(PreviewScene.SidebarHub)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SidebarBotsPreview() = HeraldPreview(PreviewScene.Bots)
+private fun SidebarBotsPreview() = LunaPreview(PreviewScene.Bots)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SidebarBotsLightPreview() = HeraldPreview(PreviewScene.Bots, dark = false)
+private fun SidebarBotsLightPreview() = LunaPreview(PreviewScene.Bots, dark = false)
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
-private fun SidebarMultiSelectPreview() = HeraldPreview(PreviewScene.SidebarMultiSelect)
+private fun SidebarMultiSelectPreview() = LunaPreview(PreviewScene.SidebarMultiSelect)
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
-private fun SidebarMultiSelectLightPreview() = HeraldPreview(PreviewScene.SidebarMultiSelect, dark = false)
+private fun SidebarMultiSelectLightPreview() = LunaPreview(PreviewScene.SidebarMultiSelect, dark = false)
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
-private fun SupportCardNarrowLightPreview() = HeraldPreview(PreviewScene.SupportCard, dark = false)
+private fun SupportCardNarrowLightPreview() = LunaPreview(PreviewScene.SupportCard, dark = false)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SidebarProfilesPreview() = HeraldPreview(PreviewScene.SidebarProfiles)
+private fun SidebarProfilesPreview() = LunaPreview(PreviewScene.SidebarProfiles)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SidebarProfilesLightPreview() = HeraldPreview(PreviewScene.SidebarProfiles, dark = false)
+private fun SidebarProfilesLightPreview() = LunaPreview(PreviewScene.SidebarProfiles, dark = false)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ThreadsPreview() = HeraldPreview(PreviewScene.Threads)
+private fun ThreadsPreview() = LunaPreview(PreviewScene.Threads)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SettingsPreview() = HeraldPreview(PreviewScene.Settings)
+private fun SettingsPreview() = LunaPreview(PreviewScene.Settings)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun StartInstructionPreview() = HeraldPreview(PreviewScene.StartInstruction)
+private fun StartInstructionPreview() = LunaPreview(PreviewScene.StartInstruction)
 
 @Preview(widthDp = 360, heightDp = 780)
 @Composable
-private fun BackupExportPreview() = HeraldPreview(PreviewScene.BackupExport)
+private fun BackupExportPreview() = LunaPreview(PreviewScene.BackupExport)
 
 @Preview(widthDp = 360, heightDp = 780)
 @Composable
-private fun BackupPreviewPreview() = HeraldPreview(PreviewScene.BackupPreview)
+private fun BackupPreviewPreview() = LunaPreview(PreviewScene.BackupPreview)
 
 @Preview(widthDp = 360, heightDp = 780)
 @Composable
-private fun BackupSummaryPreview() = HeraldPreview(PreviewScene.BackupSummary, dark = false)
+private fun BackupSummaryPreview() = LunaPreview(PreviewScene.BackupSummary, dark = false)
 
 @Preview(widthDp = 360, heightDp = 780)
 @Composable
-private fun BackupGatewayListPreview() = HeraldPreview(PreviewScene.BackupGatewayList)
+private fun BackupGatewayListPreview() = LunaPreview(PreviewScene.BackupGatewayList)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ConnectedDevicesPreview() = HeraldPreview(PreviewScene.ConnectedDevices)
+private fun ConnectedDevicesPreview() = LunaPreview(PreviewScene.ConnectedDevices)
 
 /** Made-up backups for the previews: a phone's, restored onto this device. */
 private object BackupSamples {
@@ -1128,107 +1128,107 @@ private object BackupSamples {
     )
 
     val entries = listOf(
-        GatewayBackupEntry("kyllene-backup-pixel-8-2026-12-03-1015.json", "/home/agent/.kyllene-backups/kyllene-backup-pixel-8-2026-12-03-1015.json", size = 18_432, mtime = 1_796_292_900.0),
-        GatewayBackupEntry("kyllene-backup-studio-laptop-2026-11-28-2140.json", "/home/agent/.kyllene-backups/kyllene-backup-studio-laptop-2026-11-28-2140.json", size = 1_482_752, mtime = 1_795_902_000.0),
-        GatewayBackupEntry("kyllene-backup-pixel-8-2026-11-02-0805.json", "/home/agent/.kyllene-backups/kyllene-backup-pixel-8-2026-11-02-0805.json", size = 17_920, mtime = 1_793_606_700.0),
+        GatewayBackupEntry("luna-backup-pixel-8-2026-12-03-1015.json", "/home/agent/.kyllene-backups/luna-backup-pixel-8-2026-12-03-1015.json", size = 18_432, mtime = 1_796_292_900.0),
+        GatewayBackupEntry("luna-backup-studio-laptop-2026-11-28-2140.json", "/home/agent/.kyllene-backups/luna-backup-studio-laptop-2026-11-28-2140.json", size = 1_482_752, mtime = 1_795_902_000.0),
+        GatewayBackupEntry("luna-backup-pixel-8-2026-11-02-0805.json", "/home/agent/.kyllene-backups/luna-backup-pixel-8-2026-11-02-0805.json", size = 17_920, mtime = 1_793_606_700.0),
     )
 }
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun VaultPreview() = HeraldPreview(PreviewScene.Vault)
+private fun VaultPreview() = LunaPreview(PreviewScene.Vault)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun VaultAddPreview() = HeraldPreview(PreviewScene.VaultAdd)
+private fun VaultAddPreview() = LunaPreview(PreviewScene.VaultAdd)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SidebarPagesPreview() = HeraldPreview(PreviewScene.SidebarPages)
+private fun SidebarPagesPreview() = LunaPreview(PreviewScene.SidebarPages)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun CreditsPreview() = HeraldPreview(PreviewScene.Credits)
+private fun CreditsPreview() = LunaPreview(PreviewScene.Credits)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun InsightsPreview() = HeraldPreview(PreviewScene.Insights)
+private fun InsightsPreview() = LunaPreview(PreviewScene.Insights)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun CapabilitiesPreview() = HeraldPreview(PreviewScene.Capabilities)
+private fun CapabilitiesPreview() = LunaPreview(PreviewScene.Capabilities)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SkillsHubPreview() = HeraldPreview(PreviewScene.SkillsHub)
+private fun SkillsHubPreview() = LunaPreview(PreviewScene.SkillsHub)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SkillsHubDetailPreview() = HeraldPreview(PreviewScene.SkillsHubDetail)
+private fun SkillsHubDetailPreview() = LunaPreview(PreviewScene.SkillsHubDetail)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SkillsHubCautionPreview() = HeraldPreview(PreviewScene.SkillsHubCaution)
+private fun SkillsHubCautionPreview() = LunaPreview(PreviewScene.SkillsHubCaution)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SkillsHubBlockedPreview() = HeraldPreview(PreviewScene.SkillsHubBlocked)
+private fun SkillsHubBlockedPreview() = LunaPreview(PreviewScene.SkillsHubBlocked)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun JobEditorPreview() = HeraldPreview(PreviewScene.JobEditor)
+private fun JobEditorPreview() = LunaPreview(PreviewScene.JobEditor)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun UsagePreview() = HeraldPreview(PreviewScene.Usage)
+private fun UsagePreview() = LunaPreview(PreviewScene.Usage)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ProcessesPreview() = HeraldPreview(PreviewScene.Processes)
+private fun ProcessesPreview() = LunaPreview(PreviewScene.Processes)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun GoalPreview() = HeraldPreview(PreviewScene.Goal)
+private fun GoalPreview() = LunaPreview(PreviewScene.Goal)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun CheckpointsPreview() = HeraldPreview(PreviewScene.Checkpoints)
+private fun CheckpointsPreview() = LunaPreview(PreviewScene.Checkpoints)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ProjectOptionsPreview() = HeraldPreview(PreviewScene.ProjectOptions)
+private fun ProjectOptionsPreview() = LunaPreview(PreviewScene.ProjectOptions)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun NewProjectPreview() = HeraldPreview(PreviewScene.NewProject)
+private fun NewProjectPreview() = LunaPreview(PreviewScene.NewProject)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ModelsPreview() = HeraldPreview(PreviewScene.Models)
+private fun ModelsPreview() = LunaPreview(PreviewScene.Models)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ModelSearchPreview() = HeraldPreview(PreviewScene.ModelSearch)
+private fun ModelSearchPreview() = LunaPreview(PreviewScene.ModelSearch)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ModelsAllPreview() = HeraldPreview(PreviewScene.ModelsAll)
+private fun ModelsAllPreview() = LunaPreview(PreviewScene.ModelsAll)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ConnectPreview() = HeraldPreview(PreviewScene.Connect)
+private fun ConnectPreview() = LunaPreview(PreviewScene.Connect)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun ConnectFailedPreview() = HeraldPreview(PreviewScene.ConnectFailed)
+private fun ConnectFailedPreview() = LunaPreview(PreviewScene.ConnectFailed)
 
 @Preview(widthDp = 412, heightDp = 892)
 @Composable
-private fun SignInPreview() = HeraldPreview(PreviewScene.SignIn)
+private fun SignInPreview() = LunaPreview(PreviewScene.SignIn)
 
 @Preview(widthDp = 360, heightDp = 780)
 @Composable
-private fun SignInRestrictedPreview() = HeraldPreview(PreviewScene.SignInRestricted)
+private fun SignInRestrictedPreview() = LunaPreview(PreviewScene.SignInRestricted)
 
 /** The welcome screen after a test of [address] came back with [result]. */
 @Composable

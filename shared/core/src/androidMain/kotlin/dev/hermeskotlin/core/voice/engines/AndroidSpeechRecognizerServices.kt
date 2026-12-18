@@ -30,7 +30,7 @@ class AndroidSpeechRecognizerServices(private val context: Context) : SpeechReco
         val packages = context.packageManager
         runCatching { packages.queryIntentServices(Intent(RecognitionService.SERVICE_INTERFACE), 0) }.getOrDefault(emptyList())
             .mapNotNull { it.serviceInfo }
-            // Never Herald's own: as the digital assistant it is a recognizer that only turns requests away.
+            // Never Luna's own: as the digital assistant it is a recognizer that only turns requests away.
             .filter { it.packageName != context.packageName }
             .forEach { info ->
                 val app = runCatching { packages.getApplicationLabel(packages.getApplicationInfo(info.packageName, 0)).toString() }.getOrNull()

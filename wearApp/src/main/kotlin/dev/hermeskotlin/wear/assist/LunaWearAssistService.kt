@@ -9,12 +9,12 @@ import android.speech.RecognitionService
 import android.speech.SpeechRecognizer
 
 /**
- * Makes Herald selectable as the watch's digital assistant (Settings → Digital assistant app). Once picked, the
- * watch's assist gesture opens [HeraldWearAssistSession] over the watch face: Herald's own listening screen.
- * Nothing runs here — Android keeps this service bound while Herald is the assistant, and it has nothing to
+ * Makes Luna selectable as the watch's digital assistant (Settings → Digital assistant app). Once picked, the
+ * watch's assist gesture opens [LunaWearAssistSession] over the watch face: Luna's own listening screen.
+ * Nothing runs here — Android keeps this service bound while Luna is the assistant, and it has nothing to
  * listen for (hotwords need a preinstalled assistant; `MANAGE_HOTWORD_DETECTION` is internal on Wear OS).
  */
-class HeraldWearAssistService : VoiceInteractionService() {
+class LunaWearAssistService : VoiceInteractionService() {
 
     override fun onReady() {
         super.onReady()
@@ -27,7 +27,7 @@ class HeraldWearAssistService : VoiceInteractionService() {
     }
 
     companion object {
-        private var running: HeraldWearAssistService? = null
+        private var running: LunaWearAssistService? = null
 
         /** Shows the session again, listening, e.g. once the microphone was allowed. */
         fun reopen() {
@@ -36,15 +36,15 @@ class HeraldWearAssistService : VoiceInteractionService() {
     }
 }
 
-class HeraldWearAssistSessionService : VoiceInteractionSessionService() {
-    override fun onNewSession(args: Bundle?): VoiceInteractionSession = HeraldWearAssistSession(this)
+class LunaWearAssistSessionService : VoiceInteractionSessionService() {
+    override fun onNewSession(args: Bundle?): VoiceInteractionSession = LunaWearAssistSession(this)
 }
 
 /**
- * Android only accepts an assistant that names a speech recognizer of its own. Herald records on the watch and
- * the gateway transcribes, or the watch's own recognizer does it inside Herald, so this one turns other apps away.
+ * Android only accepts an assistant that names a speech recognizer of its own. Luna records on the watch and
+ * the gateway transcribes, or the watch's own recognizer does it inside Luna, so this one turns other apps away.
  */
-class HeraldWearRecognitionService : RecognitionService() {
+class LunaWearRecognitionService : RecognitionService() {
     override fun onStartListening(recognizerIntent: Intent?, listener: Callback) {
         listener.error(SpeechRecognizer.ERROR_RECOGNIZER_BUSY)
     }

@@ -62,7 +62,7 @@ internal object ScreenReader {
         return jpeg(Bitmap.createBitmap(soft, left, top, right - left, bottom - top))
     }
 
-    /** The app in front by its launcher name, or its package when Herald may not look it up. */
+    /** The app in front by its launcher name, or its package when Luna may not look it up. */
     fun appName(structure: AssistStructure, packageManager: PackageManager): String? {
         val pkg = structure.activityComponent?.packageName ?: return null
         return try {

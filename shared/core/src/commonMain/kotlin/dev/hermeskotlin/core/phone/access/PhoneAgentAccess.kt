@@ -186,7 +186,7 @@ data class PhoneAgentAccess(
         arguments.strings("fields")?.takeIf { it.isNotEmpty() }?.filterTo(LinkedHashSet()) { it in contactFields } ?: contactFields
 
     /** Whether this entry lets the agent use the herald-push [tool]; tools no grant covers aren't limited here. */
-    fun allowsHeraldTool(tool: PhoneTool): Boolean {
+    fun allowsHeraldPushTool(tool: PhoneTool): Boolean {
         val needed = PhoneAccessOps.grantsFor(tool)
         return needed.isEmpty() || needed.any { it in grants }
     }

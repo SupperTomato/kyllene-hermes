@@ -139,6 +139,6 @@ internal class LinuxNotifications(
             digest.update(ByteBuffer.allocate(4).putInt(bytes?.size ?: -1).array())
             bytes?.let(digest::update)
         }
-        return "kyllene-" + digest.digest().joinToString("") { "%02x".format(it) }
+        return "luna-" + digest.digest().joinToString("") { "%02x".format(it) }
     }
 }

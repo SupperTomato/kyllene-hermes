@@ -12,7 +12,7 @@ import dev.hermeskotlin.ui.preview.AgentScreenExamples
 /**
  * Dev builds only: A2UI's own sample screens (assets/a2ui-examples, from the A2UI specification), drawn as the
  * chat draws an agent's, to try the renderer without an agent.
- * `adb shell am start -n dev.herald.android.dev/dev.hermeskotlin.android.AgentScreenExamplesActivity --ez dark true`
+ * `adb shell am start -n io.github.suppertomato.luna.dev/dev.hermeskotlin.android.AgentScreenExamplesActivity --ez dark true`
  * (and `--es only 13_coffee-order` for one sample).
  */
 class AgentScreenExamplesActivity : ComponentActivity() {

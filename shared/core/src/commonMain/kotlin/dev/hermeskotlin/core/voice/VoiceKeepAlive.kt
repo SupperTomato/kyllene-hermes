@@ -3,7 +3,7 @@ package dev.hermeskotlin.core.voice
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Keeps a voice chat going while Herald is out of sight (the screen off, another app in front), the way a
+ * Keeps a voice chat going while Luna is out of sight (the screen off, another app in front), the way a
  * phone call does. On Android, a microphone foreground service with an ongoing notification.
  */
 interface VoiceKeepAlive {

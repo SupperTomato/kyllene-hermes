@@ -34,7 +34,7 @@ import kotlinx.coroutines.withContext
 import org.koin.core.context.GlobalContext
 
 /**
- * Runs the prompts Tasker sends ([TaskerFireReceiver]) with Herald in the foreground meanwhile, so Android doesn't cut
+ * Runs the prompts Tasker sends ([TaskerFireReceiver]) with Luna in the foreground meanwhile, so Android doesn't cut
  * the gateway socket or freeze the process while Hermes answers: one quiet notification while any runs. Each reply goes
  * back to the host as `%hermes_result` (with `%hermes_exit_code` and `%hermes_chat_id`), and is read aloud when the
  * action asks, in the gateway's voice as Read aloud reads.
@@ -77,7 +77,7 @@ class AutomationPromptService : Service() {
         private var readings = 0L
         private var hold: ForegroundHold? = null
 
-        /** Herald's own voice for replies read aloud, made once, as Read background results aloud has its own. */
+        /** Luna's own voice for replies read aloud, made once, as Read background results aloud has its own. */
         private val voice: VoiceController by lazy {
             val koin = GlobalContext.get()
             VoiceController(

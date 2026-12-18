@@ -6,7 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.view.View
 import android.widget.RemoteViews
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.ui.entry3.Entry3WidgetAttach
@@ -35,13 +35,13 @@ internal object Entry3WidgetButtons {
 
     private fun attach(context: Context, kind: Entry3WidgetAttach.Kind, code: Int): PendingIntent = PendingIntent.getActivity(
         context, code,
-        Intent(Intent.ACTION_VIEW, Uri.parse("hermes://new-chat"), context, HeraldActivity::class.java)
+        Intent(Intent.ACTION_VIEW, Uri.parse("hermes://new-chat"), context, LunaActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra(EXTRA_ATTACH, kind.name),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
-    /** HeraldActivity, before it opens what the intent names: the widget's attach request, or the car's voice chat. */
+    /** LunaActivity, before it opens what the intent names: the widget's attach request, or the car's voice chat. */
     fun opened(context: Context, intent: Intent) {
         intent.getStringExtra(EXTRA_ATTACH)?.let { raw ->
             intent.removeExtra(EXTRA_ATTACH)

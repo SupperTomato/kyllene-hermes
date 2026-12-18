@@ -40,7 +40,7 @@ import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.chat.ChatHost
 import dev.hermeskotlin.designsystem.background
 import dev.hermeskotlin.designsystem.colors
-import dev.hermeskotlin.ui.HeraldTheme
+import dev.hermeskotlin.ui.LunaTheme
 import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.ui.LocalAppSettings
 import dev.hermeskotlin.ui.zoomAfter
@@ -163,7 +163,7 @@ fun ChatWindow(
                     else -> false
                 }
             }
-            HeraldTheme {
+            LunaTheme {
                 val chat: ChatViewModel = koinViewModel(qualifier = named(CHAT_WINDOW)) { parametersOf(host) }
                 // The app's own host leaves this chat to this window: the sidebar's watcher doesn't count it as
                 // another. A chat begun here is held too, once the gateway has stored it.

@@ -13,7 +13,7 @@ import java.net.SocketTimeoutException
 /**
  * A one-request HTTP listener on 127.0.0.1 for the browser sign-in. The gateway only accepts a loopback IP
  * literal as the redirect (RFC 8252 §7.3). On Android the browser is answered with a redirect to [returnUri], a
- * link only this app opens, so it closes the browser tab and brings Kyllene back. The desktop has no such link
+ * link only this app opens, so it closes the browser tab and brings Luna back. The desktop has no such link
  * (null): the tab just says it's done.
  */
 class LoopbackHttpReceiver(private val returnUri: String?) : LoopbackReceiver {

@@ -115,7 +115,7 @@ class OfflineCache(
             val timing = row.toolCallId?.takeIf { row.role == "tool" }?.let(allTimings::get)
             suspend fun sealRow(message: SessionMessage): ByteArray {
                 if (timing == null) return seal(message, SessionMessage.serializer())
-                // Extra fields in the sealed row are ignored by older Kyllene versions.
+                // Extra fields in the sealed row are ignored by older Luna versions.
                 val fields = json.encodeToJsonElement(SessionMessage.serializer(), message) as JsonObject
                 val withTiming = JsonObject(fields + (TOOL_TIMING to json.encodeToJsonElement(ToolTiming.serializer(), timing)))
                 return seal<JsonElement>(withTiming, JsonElement.serializer())
@@ -258,7 +258,7 @@ class OfflineCache(
 
         // A separate sealed entry outside the gateway row positions, even before the first row arrives.
         private const val STEERS = -1
-        private const val TOOL_TIMING = "_kyllene_tool_timing"
+        private const val TOOL_TIMING = "_luna_tool_timing"
 
         private val json = Json { ignoreUnknownKeys = true }
     }

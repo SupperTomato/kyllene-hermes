@@ -345,8 +345,8 @@ class AndroidVoiceRecorder(
     private companion object {
         const val SAMPLE_RATE = LIVE_SAMPLE_RATE
         const val NANOS_PER_MS = 1_000_000L
-        /** logcat tag for what the phone gave the microphone: `adb shell setprop log.tag.HeraldVoice DEBUG`. */
-        const val EFFECTS_TAG = "HeraldVoice"
+        /** logcat tag for what the phone gave the microphone: `adb shell setprop log.tag.LunaVoice DEBUG`. */
+        const val EFFECTS_TAG = "LunaVoice"
         const val NO_AUDIO_MS = 5_000L
 
         /** 20 ms frames: fine-grained enough for the silence timer. */

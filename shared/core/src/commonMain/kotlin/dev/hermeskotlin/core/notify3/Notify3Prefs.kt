@@ -6,7 +6,7 @@ import dev.hermeskotlin.core.settings.mutedChatKey
 import kotlinx.serialization.Serializable
 
 /**
- * What a finished reply to a prompt sent from another device (Hermes Desktop, the Webapp, Kyllene on a computer)
+ * What a finished reply to a prompt sent from another device (Hermes Desktop, the Webapp, Luna on a computer)
  * does on this phone: notify [Always] (as before), only [WhenAway] from that device, or [Never]. Approvals and
  * questions notify whatever this says: the turn can't go on without them.
  */

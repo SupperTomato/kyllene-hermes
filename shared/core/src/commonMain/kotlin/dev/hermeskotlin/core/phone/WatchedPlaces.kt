@@ -27,7 +27,7 @@ data class WatchedPlace(
     val addedAtMillis: Long = 0,
     /**
      * Whether the phone was last inside, null when unknown. Android forgets this whenever an alert is armed again
-     * (each start of Herald) and then reports "entered" for a phone already there: kept here, so that isn't sent
+     * (each start of Luna) and then reports "entered" for a phone already there: kept here, so that isn't sent
      * as a new arrival.
      */
     val inside: Boolean? = null,

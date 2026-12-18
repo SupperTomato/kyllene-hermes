@@ -6,7 +6,7 @@ import dev.hermeskotlin.wearlink.Wear3PttPhase
 internal enum class Wear3PttAction {
     /** Start the voice chat on screen (as its voice button does). */
     StartVoice,
-    /** Open a voice chat: none is on screen, but Kyllene is in front, so one may start. */
+    /** Open a voice chat: none is on screen, but Luna is in front, so one may start. */
     OpenVoiceChat,
     /** Talk's one button: record now, or send what was recorded. */
     Talk,
@@ -21,7 +21,7 @@ internal enum class Wear3PttAction {
 /**
  * The watch's push-to-talk remote (R3-12-2, after TheSethRose/Hermes-Walkie-Talkie's wear PTT; reimplemented, it has
  * no licence): what a press ([down]) or a release does to [chat], the voice chat bound on the phone (null: none is), and
- * what the watch is told. [canStart]: Kyllene is in front, so the microphone may open for a voice chat started now;
+ * what the watch is told. [canStart]: Luna is in front, so the microphone may open for a voice chat started now;
  * from behind, Android refuses it, so the person is asked to open one on the phone first.
  */
 internal fun wear3PttDecision(chat: VoiceChatState?, down: Boolean, canStart: Boolean): Pair<Wear3PttAction, Wear3PttPhase> {
@@ -57,7 +57,7 @@ internal fun wear3PttDecision(chat: VoiceChatState?, down: Boolean, canStart: Bo
  */
 object Wear3PttRemote {
     /**
-     * A press ([down]) or a release from the watch. [canStart]: Kyllene is in front. [openVoiceChat] opens a voice chat
+     * A press ([down]) or a release from the watch. [canStart]: Luna is in front. [openVoiceChat] opens a voice chat
      * where none is on screen.
      */
     fun press(down: Boolean, canStart: Boolean, openVoiceChat: () -> Unit): Wear3PttPhase {

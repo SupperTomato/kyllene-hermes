@@ -23,7 +23,7 @@ data class PushDistributorChoice(val packageName: String, val label: String)
 internal expect fun rememberPushDistributors(): List<PushDistributorChoice>
 
 /**
- * Which app holds the Notifications anywhere connection: Kyllene's own ntfy stream, or a UnifiedPush distributor
+ * Which app holds the Notifications anywhere connection: Luna's own ntfy stream, or a UnifiedPush distributor
  * installed on the phone (the ntfy app, say), which keeps one connection for every app. Shown only where one is
  * installed, or one was picked before.
  */

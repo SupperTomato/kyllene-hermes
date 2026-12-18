@@ -6,7 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.lifecycleScope
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.notify.OutOfSight
 import dev.hermeskotlin.core.chat.ChatLinks
 import dev.hermeskotlin.core.chat.ComposeDraft
@@ -21,9 +21,9 @@ import java.util.Locale
 /**
  * "Ask Hermes" in any app's text-selection menu (`android.intent.action.PROCESS_TEXT`, after storm546's
  * hermes-companion-app AskActivity): a small picker over that app offers Explain, Summarise, Translate, Reply, Fix
- * grammar, Rewrite, or a question of the user's own; the pick opens a new chat in Herald and sends it (the question
+ * grammar, Rewrite, or a question of the user's own; the pick opens a new chat in Luna and sends it (the question
  * waits in the composer). Only while Settings › Phone › Ask Hermes in the selection menu is on (AutomationEntryPoints):
- * off, Herald isn't in the menu at all.
+ * off, Luna isn't in the menu at all.
  */
 class SelectionAskActivity : ComponentActivity(), OutOfSight {
     private val settings: SettingsStore by inject()
@@ -47,10 +47,10 @@ class SelectionAskActivity : ComponentActivity(), OutOfSight {
         }
     }
 
-    /** A new chat in Herald with [prompt]: sent at once when [send], else waiting in the composer with the keyboard up. */
+    /** A new chat in Luna with [prompt]: sent at once when [send], else waiting in the composer with the keyboard up. */
     private fun ask(prompt: String, send: Boolean) {
         links.newChat(ComposeDraft(text = prompt, start = if (send) DraftStart.Send else DraftStart.Typing))
-        startActivity(Intent(this, HeraldActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        startActivity(Intent(this, LunaActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
         finish()
     }
 }

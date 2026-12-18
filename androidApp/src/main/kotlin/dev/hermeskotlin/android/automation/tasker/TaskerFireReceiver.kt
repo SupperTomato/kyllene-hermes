@@ -6,7 +6,7 @@ import android.content.Intent
 import android.util.Log
 
 /**
- * Tasker fires Herald's action here (after l3ad3r1's Hermes-Agent-Android TaskerPluginReceiver). Exported for Tasker to
+ * Tasker fires Luna's action here (after l3ad3r1's Hermes-Agent-Android TaskerPluginReceiver). Exported for Tasker to
  * reach, and useless to any other app: a fire counts only with the token of a host the user approved ([TaskerHosts]),
  * and only while Settings › Phone › Tasker and automation apps is on (the component is disabled otherwise, and the
  * prompt service checks again). The prompt runs in [AutomationPromptService]; a host that waits for the reply is told

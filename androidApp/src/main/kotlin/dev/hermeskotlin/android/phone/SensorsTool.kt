@@ -27,7 +27,7 @@ import kotlin.math.sqrt
  * `phone_sensors`: one reading of each sensor asked for (all of them by default): motion, the compass, light, air
  * pressure, whether something covers the screen, the step counter, and the way the phone is held. Each waits at most
  * [WAIT_MS] for its first value; one the phone lacks is listed as missing. Steps since the last restart need the
- * activity permission, which Kyllene doesn't ask for: missing then too.
+ * activity permission, which Luna doesn't ask for: missing then too.
  */
 internal class SensorsTool(context: Context) {
 

@@ -33,7 +33,7 @@ class PhoneAccessGate(private val access: PhoneAccessStore) : PhoneToolGate {
     override fun allows(tool: PhoneTool, profile: String?, gateway: String?): Boolean {
         if (gateway == null) return true
         val agent = access.agent(gateway, profile?.takeIf { it.isNotBlank() } ?: DEFAULT_PROFILE) ?: return true
-        return agent.allowsHeraldTool(tool)
+        return agent.allowsHeraldPushTool(tool)
     }
 
     companion object {

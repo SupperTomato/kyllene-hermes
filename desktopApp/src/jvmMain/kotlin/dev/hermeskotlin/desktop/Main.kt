@@ -117,7 +117,7 @@ private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
 /**
  * macOS's own dialogs (+ attach, Export's Save) stay light Aqua unless told otherwise, whatever the screens show:
  * they follow the system's appearance instead. AWT reads this once as it starts, so it's set before anything else.
- * Kyllene's own theme can't be read that early: it's in storage that may first ask to be unlocked, with a dialog.
+ * Luna's own theme can't be read that early: it's in storage that may first ask to be unlocked, with a dialog.
  */
 internal fun followSystemAppearance(osName: String?) {
     if (osName.orEmpty().startsWith("Mac")) System.setProperty("apple.awt.application.appearance", "system")
@@ -130,7 +130,7 @@ fun main(args: Array<String>) {
     followSystemAppearance(System.getProperty("os.name"))
     useTrayTemplateImages(System.getProperty("os.name"))
     // An error that ends the app ends the process too: Compose exits only when the app closes normally, and the
-    // gateway's socket would otherwise keep Herald running with no window, its tray icon and the one-Herald lock
+    // gateway's socket would otherwise keep Luna running with no window, its tray icon and the one-Luna lock
     // still held, so the next launch could only ask it to come forward. What went wrong goes to crash.log.
     Thread.currentThread().setUncaughtExceptionHandler { _, error ->
         runCatching { File(appDataDir, "crash.log").appendText("${Instant.now()} ${error.stackTraceToString()}\n") }
@@ -140,9 +140,9 @@ fun main(args: Array<String>) {
         exitProcess(1)
     }
     if (ClassArchive.recording) ClassArchive.record()
-    // A `herald://` link Windows started this launch with: a notification's, or one from a browser.
+    // A `luna://` link Windows started this launch with: a notification's, or one from a browser.
     val launchLink = args.firstOrNull { it.startsWith("${AppLink.DESKTOP_SCHEME}:", ignoreCase = true) }
-    // A second launch brings the running Herald forward, with its link, instead of opening another.
+    // A second launch brings the running Luna forward, with its link, instead of opening another.
     val flatpak = inFlatpak
     val restartWait = if (flatpak && args.contentEquals(arrayOf("--restart"))) 30_000L else 0L
     val quietLaunch = backgroundInvocation(args, flatpak)
@@ -182,7 +182,7 @@ fun main(args: Array<String>) {
     val startHidden = startup != null && backgroundLaunch(args, startup.state.value.choice, startupCapable)
     val saved = WindowMemory.read(koin.get())
     // The same mark as docs/logo.svg, for the title bar, the taskbar and the tray.
-    val icon = Thread.currentThread().contextClassLoader.getResourceAsStream("herald.svg")!!.use { loadSvgPainter(it, Density(1f)) }
+    val icon = Thread.currentThread().contextClassLoader.getResourceAsStream("luna.svg")!!.use { loadSvgPainter(it, Density(1f)) }
     WindowsToasts.register(icon.toAwtImage(Density(1f), LayoutDirection.Ltr, Size(256f, 256f)), appDataDir)
     // Pages met for the first time open as quickly as they do the second time.
     Warmup.start()
@@ -345,7 +345,7 @@ fun main(args: Array<String>) {
         }
 
         /**
-         * Follows a `herald://` link. A notification's Approve or Deny answers its approval where it waits, without
+         * Follows a `luna://` link. A notification's Approve or Deny answers its approval where it waits, without
          * the window; one that can't be answered there any more (answered, or another chat open) opens its chat.
          */
         fun follow(link: String) {
@@ -364,8 +364,8 @@ fun main(args: Array<String>) {
             }
             if (handleQuickEntryLink(link) { quickOpen = true; quickRaise++ }) return
             show()
-            // herald://connect?url=…: a gateway's setup link, for the connect screen (ConnectLink.kt).
-            if (link.startsWith("herald://connect", ignoreCase = true)) {
+            // luna://connect?url=…: a gateway's setup link, for the connect screen (ConnectLink.kt).
+            if (link.startsWith("luna://connect", ignoreCase = true)) {
                 dev.hermeskotlin.core.gateway.ConnectLink.parse(link)?.let(dev.hermeskotlin.core.gateway.ConnectLinkInbox::offer)
                 return
             }
@@ -381,7 +381,7 @@ fun main(args: Array<String>) {
             if (!mac || !Desktop.isDesktopSupported()) return@LaunchedEffect
             val desktop = Desktop.getDesktop()
             runCatching { desktop.addAppEventListener(AppReopenedListener { SwingUtilities.invokeLater(::show) }) }
-            // A herald:// link, which the app's Info.plist claims.
+            // A luna:// link, which the app's Info.plist claims.
             runCatching { desktop.setOpenURIHandler { event -> SwingUtilities.invokeLater { follow(event.uri.toString()) } } }
             runCatching {
                 desktop.setPreferencesHandler {
@@ -499,7 +499,7 @@ fun main(args: Array<String>) {
         val windowState = rememberWindowState(placement = placement, position = position, size = size)
         WindowMemory.Remember(windowState, koin.get(), saved)
         Window(
-            // Closed, it stays in the tray when the setting says so; otherwise Herald quits.
+            // Closed, it stays in the tray when the setting says so; otherwise Luna quits.
             onCloseRequest = { if (toTray) windowShown = false else exitApplication() },
             visible = windowShown,
             title = TITLE,
@@ -569,8 +569,8 @@ fun main(args: Array<String>) {
                 Box(Modifier.fillMaxSize().keepFocusHeld(focusHeld)) {
                     CompositionLocalProvider(LocalUpdateInstaller provides DesktopUpdater, LocalManagedUpdateOffer provides managedUpdate) {
                         App(
-                            appVersion = System.getProperty("herald.version"),
-                            releasesRepo = System.getProperty("herald.releasesRepo"),
+                            appVersion = System.getProperty("luna.version"),
+                            releasesRepo = System.getProperty("luna.releasesRepo"),
                             onDarkTheme = { titleBar?.dark(it) },
                             onBackground = { paintWindowBackground(window, it) },
                             titleBar = titleBar?.forScreens(),
@@ -621,7 +621,7 @@ fun main(args: Array<String>) {
             }
         }
 
-        LunaAboutWindow(visible = aboutOpen, version = System.getProperty("herald.version"), onClose = { aboutOpen = false })
+        LunaAboutWindow(visible = aboutOpen, version = System.getProperty("luna.version"), onClose = { aboutOpen = false })
 
         QuickEntryWindow(
             visible = quickOpen,

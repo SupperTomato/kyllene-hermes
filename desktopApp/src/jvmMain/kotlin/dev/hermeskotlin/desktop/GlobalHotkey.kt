@@ -53,7 +53,7 @@ class GlobalHotkey private constructor(private val release: () -> Unit) {
         internal fun registerWindows(onPress: () -> Unit, bind: () -> Int?): GlobalHotkey? {
             var threadId: Int? = null
             val ready = CountDownLatch(1)
-            val waiter = thread(name = "herald-hotkey", isDaemon = true) {
+            val waiter = thread(name = "luna-hotkey", isDaemon = true) {
                 try {
                     threadId = bind() ?: return@thread
                 } catch (_: LinkageError) {

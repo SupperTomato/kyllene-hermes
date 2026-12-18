@@ -404,7 +404,7 @@ internal class CalendarTool(private val context: Context, private val confirmati
         const val DATE_LENGTH = 10
         val RFC_DURATION = Regex("""^\+?P(?:(\d+)W)?(?:(\d+)D)?(?:T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$""")
         val LOCAL: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm", Locale.ROOT)
-        // In the user's language, read each time: it can change while Kyllene runs.
+        // In the user's language, read each time: it can change while Luna runs.
         val HOUR: DateTimeFormatter get() = DateTimeFormatter.ofPattern("H:mm", Locale.getDefault())
     }
 }

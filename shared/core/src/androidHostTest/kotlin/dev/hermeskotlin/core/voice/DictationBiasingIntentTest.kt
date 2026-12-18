@@ -21,12 +21,12 @@ class DictationBiasingIntentTest {
     @Test
     fun theWordsToExpectGoToTheRecognizer() {
         DictationBiasing.terms = listOf("Kubeflow", "Grafana")
-        val intent = recognizerIntent("dev.herald.android", "en-US")
+        val intent = recognizerIntent("io.github.suppertomato.luna", "en-US")
         assertEquals(arrayListOf("Kubeflow", "Grafana"), intent.getStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS))
     }
 
     @Test
     fun withNoneNothingIsPassed() {
-        assertFalse(recognizerIntent("dev.herald.android", null).hasExtra(RecognizerIntent.EXTRA_BIASING_STRINGS))
+        assertFalse(recognizerIntent("io.github.suppertomato.luna", null).hasExtra(RecognizerIntent.EXTRA_BIASING_STRINGS))
     }
 }

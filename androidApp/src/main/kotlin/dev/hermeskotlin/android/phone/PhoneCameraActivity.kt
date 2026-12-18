@@ -224,7 +224,7 @@ class PhoneCameraActivity : Activity() {
         }
         val targets = listOf(shown) + extra + listOfNotNull(reader?.surface?.takeIf { !video })
         session?.close()
-        @Suppress("DEPRECATION") // The list form works on every Android Kyllene runs on.
+        @Suppress("DEPRECATION") // The list form works on every Android Luna runs on.
         device.createCaptureSession(targets, object : CameraCaptureSession.StateCallback() {
             override fun onConfigured(configured: CameraCaptureSession) {
                 if (finished) return configured.close()

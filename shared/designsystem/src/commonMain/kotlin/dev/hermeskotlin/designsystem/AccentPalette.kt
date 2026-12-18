@@ -30,7 +30,7 @@ class AccentColors(
 )
 
 /**
- * An accent the user can pick in Settings. [Blue] is Herald blue #2F6BF5: one fill with white on it in both
+ * An accent the user can pick in Settings. [Blue] is Luna blue #2F6BF5: one fill with white on it in both
  * schemes, and a lighter blue for text on dark. The others use their accent as fill and text alike, so a preset
  * only needs a light and a dark accent. Light accents carry white text and dark accents near-black text, each
  * at 4.5:1 or more, and every accent's text reads at 4.5:1 on its background (AccentPaletteTest).
@@ -82,13 +82,13 @@ class AccentPalette private constructor(
         val Aurora = mixed("Aurora", light = Color(0xFF0B6E59), dark = Color(0xFF7FE0C9))
         val Periwinkle = mixed("Periwinkle", light = Color(0xFF4058C8), dark = Color(0xFF9DB4FF))
 
-        private val HeraldBlue = Color(0xFF2F6BF5)
+        private val LunaBlue = Color(0xFF2F6BF5)
 
         val Blue = AccentPalette(
             "Blue",
-            light = AccentColors(HeraldBlue, Color.White, text = Color(0xFF1F56D6), soft = HeraldBlue.copy(alpha = 0.10f)),
-            dark = AccentColors(HeraldBlue, Color.White, text = Color(0xFF7AA5FF), soft = Color(0xFF4A84FE).copy(alpha = 0.14f)),
-            black = AccentColors(HeraldBlue, Color.White, text = Color(0xFF7AA5FF), soft = Color(0xFF4A84FE).copy(alpha = 0.14f)),
+            light = AccentColors(LunaBlue, Color.White, text = Color(0xFF1F56D6), soft = LunaBlue.copy(alpha = 0.10f)),
+            dark = AccentColors(LunaBlue, Color.White, text = Color(0xFF7AA5FF), soft = Color(0xFF4A84FE).copy(alpha = 0.14f)),
+            black = AccentColors(LunaBlue, Color.White, text = Color(0xFF7AA5FF), soft = Color(0xFF4A84FE).copy(alpha = 0.14f)),
         )
         val Violet = mixed("Violet", light = Color(0xFF7C3AED), dark = Color(0xFFA78BFA))
         val Green = mixed("Green", light = Color(0xFF137538), dark = Color(0xFF3FB950))

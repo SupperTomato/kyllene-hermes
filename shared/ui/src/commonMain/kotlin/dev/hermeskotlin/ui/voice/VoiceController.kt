@@ -188,7 +188,7 @@ class VoiceController(
     private val speechStreams: SpeechStreams? = null,
     /** An approval is only taken by voice while the phone is unlocked. */
     private val deviceLock: DeviceLock = DeviceLock.None,
-    /** Holds Read aloud up while Herald is out of sight; without it, leaving the app stops the reading. */
+    /** Holds Read aloud up while Luna is out of sight; without it, leaving the app stops the reading. */
     private val readAloudKeepAlive: ReadAloudKeepAlive? = null,
     /** How this device listens: the gateway's live words and the listening settings ([VoiceListening]). */
     private val listening: VoiceListening = VoiceListening.fromApp(),
@@ -228,7 +228,7 @@ class VoiceController(
     private var micNoticeShown = false
     /** Stops telling Read aloud that its earphones went away. */
     private var readingWatch: (() -> Unit)? = null
-    /** Herald is out of sight now (unlike [away], which stays set until the next chat). */
+    /** Luna is out of sight now (unlike [away], which stays set until the next chat). */
     private var outOfSight = false
     /** Talk lets the chained chat's audio go while it waits at Ready, and takes it again on the press. */
     private var talkRoute: Pair<() -> Unit, () -> Unit>? = null
@@ -344,7 +344,7 @@ class VoiceController(
     private var held = false
     /** The room's quiet floor as the chat's last listen over the voice left it, for the next one. */
     private var roomFloor = 0f
-    /** Herald went out of sight since the chat started. */
+    /** Luna went out of sight since the chat started. */
     private var away = false
     /** The voice is sounding right now; someone talking over it has to be louder than its bleed. */
     private val playing = MutableStateFlow(false)
@@ -615,7 +615,7 @@ class VoiceController(
     }
 
     /**
-     * Herald went out of sight. Dictation stops; a voice chat carries on when it's held up, like a call, and stops
+     * Luna went out of sight. Dictation stops; a voice chat carries on when it's held up, like a call, and stops
      * otherwise, since Android doesn't let the app listen from the background. Read aloud carries on when it's held
      * up, like music (Android blocks listening in the background, not playing), and stops otherwise.
      */
@@ -625,12 +625,12 @@ class VoiceController(
         cancelDictation()
         if (!readingHeld) stopReading()
         if (!held) stopChat()
-        // Push to talk or Talk waiting for a press goes with Herald, so the buttons go back to music, unless it's to keep
+        // Push to talk or Talk waiting for a press goes with Luna, so the buttons go back to music, unless it's to keep
         // them out of sight (Settings › Voice › Earphone button in the background).
         else if (_chat.value.waitingToTalk && !options.backgroundButton) stopChat()
     }
 
-    /** Herald is in sight again. */
+    /** Luna is in sight again. */
     fun onForeground() {
         outOfSight = false
     }
@@ -1955,7 +1955,7 @@ class VoiceController(
         // Another screen's or window's reading stops: the player and its Pause are one for all, and so is the hold.
         Readings.current?.takeIf { it !== this }?.stopReading()
         Readings.current = this
-        // Started from the screen, so Herald is in sight.
+        // Started from the screen, so Luna is in sight.
         away = false
         _reading.value = ReadAloudState(key)
         // Held now, on the tap: Android only lets a service start from the foreground.

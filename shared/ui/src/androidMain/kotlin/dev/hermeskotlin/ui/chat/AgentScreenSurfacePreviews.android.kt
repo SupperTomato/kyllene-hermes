@@ -78,7 +78,7 @@ private fun previewAgentScreenCatalog(): A2uiCatalog {
     }
 }
 
-/** Representative A2UI payloads covering Kyllene's catalog overrides and basic catalog examples. */
+/** Representative A2UI payloads covering Luna's catalog overrides and basic catalog examples. */
 internal class AgentScreenPreviewSamples : A2uiPreviewParameterProvider(
     catalogProvider = { previewAgentScreenCatalog() },
     namedJsonMessages = linkedMapOf(

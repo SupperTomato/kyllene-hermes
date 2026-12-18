@@ -166,7 +166,7 @@ class PushSetup(
                 return@withLock
             }
             if (previous != gateway) api.registrationChanged()
-            // A UnifiedPush endpoint the plugin doesn't say it takes: Herald's own stream keeps listening.
+            // A UnifiedPush endpoint the plugin doesn't say it takes: Luna's own stream keeps listening.
             val endpointTaken = registration.pushEndpoint != null && reply.pushEndpoint
             keys.endpointAccepted(endpointTaken)
             _status.value = PushStatus(State.On, listOfNotNull(ready.detail,

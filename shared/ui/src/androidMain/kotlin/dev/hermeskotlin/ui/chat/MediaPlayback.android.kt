@@ -131,7 +131,7 @@ internal actual fun VideoSurface(player: ChatMediaPlayer, modifier: Modifier, co
  * Everything here runs on the main thread, the player's own.
  *
  * Its audio is media: it takes audio focus, so a phone call or another app's sound pauses it, and it pauses
- * when headphones come out. It plays only while Kyllene is in sight (the chat screen pauses it when it goes),
+ * when headphones come out. It plays only while Luna is in sight (the chat screen pauses it when it goes),
  * with no notification or media session.
  */
 @OptIn(UnstableApi::class)

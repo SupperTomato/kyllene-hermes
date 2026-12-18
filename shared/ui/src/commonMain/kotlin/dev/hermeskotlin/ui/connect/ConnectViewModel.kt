@@ -206,7 +206,7 @@ class ConnectViewModel(
         val typed = url.text.toString()
         // A setup link pasted into the address field fills it as a scanned one does.
         val scheme = typed.trim().substringBefore("://").lowercase()
-        if (scheme == dev.hermeskotlin.core.gateway.CONNECT_LINK_SCHEME || scheme == dev.hermeskotlin.core.gateway.CONNECT_LINK_DESKTOP_SCHEME) {
+        if (dev.hermeskotlin.core.gateway.isConnectLinkScheme(scheme)) {
             ConnectLink.parse(typed)?.let { return applyLink(it) }
         }
         if (_fromLink.value != null && _fromLink.value?.url != typed) _fromLink.value = null

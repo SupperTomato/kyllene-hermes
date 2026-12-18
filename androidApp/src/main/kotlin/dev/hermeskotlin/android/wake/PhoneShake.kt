@@ -14,7 +14,7 @@ import dev.hermeskotlin.wearlink.ShakeDetector
 import kotlinx.coroutines.awaitCancellation
 
 /**
- * Shake to talk on the phone (R3-24-1, R3-23-5): the accelerometer, read only while [watch] runs (Kyllene in sight
+ * Shake to talk on the phone (R3-24-1, R3-23-5): the accelerometer, read only while [watch] runs (Luna in sight
  * with it on), and [onShake] on the main thread for a deliberate shake ([ShakeDetector]) with the screen on, so a
  * phone in a pocket or a bag never starts anything. Each accepted or turned-away shake is logged (`HandsFreeShake`)
  * to tune the thresholds.

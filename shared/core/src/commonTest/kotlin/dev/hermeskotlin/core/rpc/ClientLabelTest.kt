@@ -9,7 +9,7 @@ class ClientLabelTest {
     @Test
     fun namesItselfWithThePlatformKind() {
         val label = ClientLabel().toJson()
-        assertEquals("kyllene", label["name"]!!.jsonPrimitive.content)
+        assertEquals("luna", label["name"]!!.jsonPrimitive.content)
         assertEquals(platformClientKind, label["kind"]!!.jsonPrimitive.content)
         // No version is invented on a platform that does not hand one over.
         assertNull(label["version"])

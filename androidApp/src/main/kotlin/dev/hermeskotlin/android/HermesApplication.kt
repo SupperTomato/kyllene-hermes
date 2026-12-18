@@ -72,7 +72,7 @@ class HermesApplication : Application() {
     var heldIntent: Intent? = null
 
     /**
-     * In-process handoff flag for direct assistant voice launches: ensures [HeraldActivity] still starts
+     * In-process handoff flag for direct assistant voice launches: ensures [LunaActivity] still starts
      * a fresh voice conversation if Android brings the existing `singleTask` activity forward without
      * delivering `onNewIntent` extras (e.g. via `startAssistantActivity` on an alias-launched task).
      */
@@ -109,9 +109,9 @@ class HermesApplication : Application() {
         koin.get<PhoneToolsBridge>().start()
         // Phone tools through the official connector, the people list, daily Health summaries (all off until turned on).
         dev.hermeskotlin.android.phone.startPhoneAccess(this, koin)
-        // Round-3 phone tools: alarms Kyllene keeps are set again after a restart (PhoneTools3Android.kt).
+        // Round-3 phone tools: alarms Luna keeps are set again after a restart (PhoneTools3Android.kt).
         dev.hermeskotlin.android.phone.startPhoneTools3(this, koin)
-        // Android forgets proximity alerts on a restart; a restart or an update wakes Herald to arm them again.
+        // Android forgets proximity alerts on a restart; a restart or an update wakes Luna to arm them again.
         koin.get<Geofences>().start()
         HomeWidgets(this, koin.get(), koin.get()).start()
         // The wake phrase: off unless turned on in Settings › Voice.
@@ -138,7 +138,7 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.appearance3.Appearance3PetOverlay(this, koin.get(), koin.get()).start()
     }
 
-    /** Mirrors the assistant launch preference for synchronous cold-start reads in HeraldAssistSession. */
+    /** Mirrors the assistant launch preference for synchronous cold-start reads in LunaAssistSession. */
     private fun followAssistantLaunchSetting(settings: SettingsStore, scope: CoroutineScope) {
         scope.launch {
             settings.settings.filterNotNull().map { it.assistantLaunch }.distinctUntilChanged().collect { mode ->
@@ -148,13 +148,13 @@ class HermesApplication : Application() {
     }
 
     /**
-     * With no screen of Herald in sight (the call screen counts, and the assistant panel over another app) and no
+     * With no screen of Luna in sight (the call screen counts, and the assistant panel over another app) and no
      * voice chat, call or watch turn on, nobody waits on the socket: its heartbeat slows down
      * ([GatewayConnection.setIdle]), so Notifications anywhere doesn't wake the phone every few seconds all night. Idle
      * from the start, so a process woken after a reboot or by a push keeps its socket quiet.
      *
      * While Battery Saver has paused Notifications anywhere ([BatterySaver.paused]) the socket is closed too, once no
-     * turn is running either, and opened again when Herald is used or Battery Saver ends.
+     * turn is running either, and opened again when Luna is used or Battery Saver ends.
      */
     private fun slowHeartbeatWhenUnused(
         connection: GatewayConnection,

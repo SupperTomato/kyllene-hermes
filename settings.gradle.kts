@@ -1,4 +1,4 @@
-rootProject.name = "herald"
+rootProject.name = "luna"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 

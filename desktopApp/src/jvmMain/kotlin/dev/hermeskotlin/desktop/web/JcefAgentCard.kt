@@ -66,7 +66,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.zip.GZIPInputStream
 import javax.swing.SwingUtilities
 
-private const val CARD_URL = "https://herald-agent-screen.invalid/"
+private const val CARD_URL = "https://luna-agent-screen.invalid/"
 private const val MAX_QUERY_CHARS = 64 * 1024
 private const val MAX_DRAFTS = 32
 

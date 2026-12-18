@@ -24,7 +24,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Debug builds only: stands in for Herald on the phone when the watch has no phone at all, an emulator that
+ * Debug builds only: stands in for Luna on the phone when the watch has no phone at all, an emulator that
  * isn't paired, so every screen can be tried. It answers with made-up sample turns, never anything real.
  */
 class FakePhone(private val scope: CoroutineScope, private val deliver: (String, ByteArray) -> Unit) {

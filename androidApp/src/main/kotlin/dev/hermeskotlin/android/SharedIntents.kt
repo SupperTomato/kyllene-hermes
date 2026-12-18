@@ -8,9 +8,9 @@ import androidx.core.content.IntentCompat
 import dev.hermeskotlin.core.chat.SharedContent
 
 /**
- * What another app shared with Herald through the share sheet, or null when [intent] isn't a share.
- * Files come as `content://` URIs from other apps only: a `file://` path, or a URI into Herald's own
- * storage, could make Herald attach (and send) one of its own private files.
+ * What another app shared with Luna through the share sheet, or null when [intent] isn't a share.
+ * Files come as `content://` URIs from other apps only: a `file://` path, or a URI into Luna's own
+ * storage, could make Luna attach (and send) one of its own private files.
  */
 fun sharedContent(context: Context, intent: Intent): SharedContent? {
     val action = intent.action

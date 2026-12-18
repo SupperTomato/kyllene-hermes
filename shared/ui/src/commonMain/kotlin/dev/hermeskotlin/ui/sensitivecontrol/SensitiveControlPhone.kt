@@ -18,7 +18,7 @@ interface SensitiveControlPhone {
 
     val termuxInstalled: Boolean
 
-    /** Kyllene holds Termux's "Run commands in Termux environment" permission. */
+    /** Luna holds Termux's "Run commands in Termux environment" permission. */
     val termuxAllowed: Boolean
 
     /** Android's keyboard list, where the Hermes keyboard is turned on. */

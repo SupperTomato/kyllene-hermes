@@ -117,7 +117,7 @@ class WatchRings(private val context: Context) {
     }
 
     /**
-     * [ring] from its notification's screen, ringing still: Herald may have been restarted since it began, and only
+     * [ring] from its notification's screen, ringing still: Luna may have been restarted since it began, and only
      * the notification is left of it. False once it's over.
      */
     fun restore(ring: WatchRing): Boolean {
@@ -158,6 +158,6 @@ class WatchRings(private val context: Context) {
 class RingDeclineReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val requestId = intent.getStringExtra(RingActivity.EXTRA_REQUEST_ID) ?: return
-        HeraldWatch.of(context).link.declineRing(requestId)
+        LunaWatch.of(context).link.declineRing(requestId)
     }
 }

@@ -38,7 +38,7 @@ class VerifiedDownloadPortTest {
 
     @Test
     fun theChecksumFileBesideItIsReadWhenThereIsNoDigest() = runTest {
-        val sums = Files.createTempFile("release", ".sha256").toFile().apply { writeText("$hex  kyllene-2.0.0.apk\n"); deleteOnExit() }
+        val sums = Files.createTempFile("release", ".sha256").toFile().apply { writeText("$hex  luna-2.0.0.apk\n"); deleteOnExit() }
         val result = downloadVerified(AppUpdate("2.0.0", "page", source().toURI().toString(), checksumUrl = sums.toURI().toString()), dir())
         assertIs<VerifiedFile.Ready>(result)
     }

@@ -98,7 +98,7 @@ class AssistantFixedChatTest {
     }
 
     @Test
-    fun nothingPickedAnswersAsTheProfileKylleneIsOn() = runTest {
+    fun nothingPickedAnswersAsTheProfileLunaIsOn() = runTest {
         val model = model(null)
         model.phase.first { it == AssistantPhase.Ready }
         assertEquals("work", model.session.filterNotNull().first().profile)

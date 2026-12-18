@@ -13,7 +13,7 @@ import kotlin.time.Duration.Companion.seconds
 internal actual fun keepSlowOpen(page: String, took: Duration, sinceLast: Duration?) {
     val up = ManagementFactory.getRuntimeMXBean().uptime.milliseconds.inWholeSeconds.seconds
     val idle = sinceLast?.let { "; the last page opened ${it.inWholeSeconds.seconds} before" } ?: "; the first page opened"
-    val line = "${Instant.now()} $page took ${took.inWholeMilliseconds} ms; Herald up $up$idle\n"
+    val line = "${Instant.now()} $page took ${took.inWholeMilliseconds} ms; Luna up $up$idle\n"
     writer.execute {
         runCatching {
             val file = File(appDataDir, "slow-pages.log")

@@ -35,9 +35,9 @@ import kotlin.test.assertTrue
 class UpdateBannerTest {
     private val compose = createAndroidComposeRule<ComponentActivity>()
     private val opened = mutableListOf<String>()
-    private val history = "https://github.com/fork-owner/kyllene-fork/releases"
+    private val history = "https://github.com/fork-owner/luna-fork/releases"
     private val release = "$history/tag/v2.0.0"
-    private val asset = "$history/download/v2.0.0/kyllene.apk"
+    private val asset = "$history/download/v2.0.0/luna.apk"
     private val width = mutableStateOf(336.dp)
 
     // The library has no manifest registering the Compose host activity.

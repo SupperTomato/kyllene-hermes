@@ -68,7 +68,7 @@ class RoomDictation(
         }
     }
 
-    /** Herald went out of sight, or another room opened: nothing should still be listening. */
+    /** Luna went out of sight, or another room opened: nothing should still be listening. */
     fun cancel() = voice.cancelDictation()
 
     fun dismissError() = voice.dismissDictationError()

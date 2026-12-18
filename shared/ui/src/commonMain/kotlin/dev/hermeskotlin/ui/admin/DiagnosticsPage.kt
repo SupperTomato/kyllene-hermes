@@ -72,4 +72,4 @@ internal fun DiagnosticsPage(onBack: () -> Unit, log: DiagnosticsLog = koinInjec
     AdminConfirmDialog(confirm)
 }
 
-private const val FILE_NAME = "kyllene-diagnostics.txt"
+private const val FILE_NAME = "luna-diagnostics.txt"

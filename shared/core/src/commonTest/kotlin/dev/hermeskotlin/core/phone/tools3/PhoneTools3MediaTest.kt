@@ -42,8 +42,8 @@ class PhoneTools3MediaTest {
         val grant = PhoneTools3.grantFor(PhoneTool.Media)!!
         assertEquals("kyllene.media", grant)
         assertEquals(setOf(grant), PhoneAccessOps.grantsFor(PhoneTool.Media))
-        assertFalse(PhoneAgentAccess("work").allowsHeraldTool(PhoneTool.Media))
-        assertTrue(PhoneAgentAccess("work", grants = setOf(grant)).allowsHeraldTool(PhoneTool.Media))
+        assertFalse(PhoneAgentAccess("work").allowsHeraldPushTool(PhoneTool.Media))
+        assertTrue(PhoneAgentAccess("work", grants = setOf(grant)).allowsHeraldPushTool(PhoneTool.Media))
         assertEquals(PhoneTool.Media, PhoneTools3.toolForGrant(grant))
     }
 

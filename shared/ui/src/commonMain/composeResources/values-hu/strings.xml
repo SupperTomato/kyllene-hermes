@@ -184,13 +184,13 @@
     <string name="settings_hermes_version">Hermes %1$s</string>
     <string name="settings_join_discord">Csatlakozz a Discordhoz</string>
     <string name="settings_join_discord_detail">Annak az alkalmazásnak a közössége, amelyre a Luna épül: kérj segítséget, jelents hibát, javasolj funkciót, és értesülj az új kiadásokról.</string>
-    <string name="settings_section_support">Az eredeti alkalmazás támogatása</string>
+    <string name="settings_section_support">Támogatás</string>
     <string name="settings_support_star">Csillag a GitHubon</string>
-    <string name="settings_support_star_detail">Egy csillag segít másoknak megtalálni azt az alkalmazást, amelyre a Luna épül.</string>
+    <string name="settings_support_star_detail">Egy csillag segít másoknak megtalálni a Lunát.</string>
     <string name="settings_support_kofi">Adomány a Ko-fin</string>
-    <string name="settings_support_kofi_detail">Egyszeri, kártyával vagy PayPallal.</string>
+    <string name="settings_support_kofi_detail">A Kyllene eredeti szerzőjének, akinek az alkalmazására a Luna épül. Egyszeri, kártyával vagy PayPallal.</string>
     <string name="settings_support_sponsors">Szponzorálás a GitHubon</string>
-    <string name="settings_support_sponsors_detail">Havonta vagy egyszer, a GitHubon keresztül.</string>
+    <string name="settings_support_sponsors_detail">A Kyllene eredeti szerzőjének, akinek az alkalmazására a Luna épül. Havonta vagy egyszer, a GitHubon keresztül.</string>
     <string name="settings_credits">Közreműködők és támogatók</string>
     <string name="settings_credits_detail">Akik azt az alkalmazást építik, amelyre a Luna épül, és segítenek fizetni a költségeit.</string>
     <string name="settings_credits_intro">A Luna egy ingyenes, nyílt forráskódú alkalmazásra épül. Önkéntesek készítik, az adományok pedig a szükséges eszközöket és fejlesztői díjakat fizetik. Köszönjük mindenkinek, aki itt szerepel.</string>
@@ -202,7 +202,7 @@
     <string name="settings_credits_all">Minden közreműködő</string>
     <string name="settings_credits_all_detail">Mindenki commitjai, a GitHubon.</string>
     <string name="support_card_title">Tetszik a Luna?</string>
-    <string name="support_card_detail">Egy önkéntesek által készített ingyenes alkalmazásra épül. Egy csillag vagy egy kis adomány nekik segít, hogy folytatódjon.</string>
+    <string name="support_card_detail">Egy csillag segít másoknak megtalálni a Lunát. Egy kis adomány a Kyllene szerzőjét támogatja, akinek az ingyenes alkalmazására a Luna épül.</string>
     <string name="support_card_star">Csillag</string>
     <string name="update_available">Megjelent az új verzió: %1$s</string>
     <string name="update_install_hint">Telepítsd erre rá; a bejelentkezésed és a beállításaid megmaradnak.</string>

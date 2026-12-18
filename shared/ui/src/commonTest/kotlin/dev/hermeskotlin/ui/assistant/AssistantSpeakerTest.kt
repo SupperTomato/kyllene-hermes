@@ -168,7 +168,7 @@ class AssistantSpeakerTest {
         val model = model(socket)
         model.speaker.first { it != null }
 
-        // Herald moves to a gateway it isn't signed in to.
+        // Luna moves to a gateway it isn't signed in to.
         gateways.select(away.url)
         model.begin(expectText = false, expectScreenshot = false)
         model.phase.first { it == AssistantPhase.SignedOut }

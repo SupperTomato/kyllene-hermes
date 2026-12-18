@@ -20,7 +20,7 @@ import kotlinx.serialization.json.put
 data class EnvKey(
     val name: String = "",
     @SerialName("is_set") val isSet: Boolean = false,
-    /** The gateway's masked preview (`sk-…abcd`); shown as is, never a value Herald sends back. */
+    /** The gateway's masked preview (`sk-…abcd`); shown as is, never a value Luna sends back. */
     @SerialName("redacted_value") val redactedValue: String? = null,
     val description: String = "",
     val category: String = "",

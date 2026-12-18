@@ -54,7 +54,7 @@ data class EntryAutomation3Settings(
     val sideKeyScreen: Boolean = false,
     /** Password fields are left out of the screen the assistant reads, one-time codes are masked, and it's capped. */
     val screenPrivacy: Boolean = true,
-    /** When Android hands the assistant no screen, it's read once through Kyllene's own accessibility service. */
+    /** When Android hands the assistant no screen, it's read once through Luna's own accessibility service. */
     val screenReadFallback: Boolean = false,
     /** The panel offers Summarize and Explain this for the screen. */
     val panelChips: Boolean = true,

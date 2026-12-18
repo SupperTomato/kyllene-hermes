@@ -125,7 +125,7 @@ class AndroidDeviceSpeech(
     private suspend fun say(tts: TextToSpeech, text: String): Boolean {
         if (text.isBlank()) return true
         val pieces = text.chunked(TextToSpeech.getMaxSpeechInputLength().coerceAtMost(MAX_PIECE))
-        val batch = "herald-${ids.incrementAndGet()}"
+        val batch = "luna-${ids.incrementAndGet()}"
         val last = "$batch-${pieces.lastIndex}"
         return suspendCancellableCoroutine { continuation ->
             tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {

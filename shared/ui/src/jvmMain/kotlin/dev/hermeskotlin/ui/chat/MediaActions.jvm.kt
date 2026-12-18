@@ -117,8 +117,8 @@ internal suspend fun openStagedFile(
     stagingDirectory: Path?,
     open: suspend (File) -> FileOpenResult,
 ): FileOpenResult {
-    val directory = (if (stagingDirectory == null) Files.createTempDirectory("herald")
-        else Files.createTempDirectory(stagingDirectory, "herald-open-")).toFile()
+    val directory = (if (stagingDirectory == null) Files.createTempDirectory("luna")
+        else Files.createTempDirectory(stagingDirectory, "luna-open-")).toFile()
     val file = File(directory, stagedFileName(name))
     var keep = false
     try {

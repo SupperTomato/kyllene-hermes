@@ -40,13 +40,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /**
- * Tells the user when a bot writes in its chat while Herald is out of sight, as a conversation
+ * Tells the user when a bot writes in its chat while Luna is out of sight, as a conversation
  * notification from that bot. Every bot is watched, not only the open chat ([ChatNotifier] covers that
  * one): the gateway reports chat changes (`sessions.changed`) for the bots it was asked to watch, and the
  * roster then shows which chat moved. A notification is only posted when the newest message really is the
  * bot's, never for something the user wrote on another device. Hidden bots stay quiet, as on Desktop.
  * Also keeps the launcher's bot shortcuts current. Only hears anything while the socket is up, which in
- * the background means while a turn runs or Notifications anywhere keeps Herald up (which also brings bot
+ * the background means while a turn runs or Notifications anywhere keeps Luna up (which also brings bot
  * messages through ntfy when the socket can't).
  */
 @OptIn(FlowPreview::class)
@@ -199,7 +199,7 @@ class BotNotifier(
     private fun launcherEntry(): String? =
         context.packageManager.getLaunchIntentForPackage(context.packageName)?.component?.className
 
-    /** After an app icon change (Herald restarts from the new icon), puts the bot shortcuts back under it. */
+    /** After an app icon change (Luna restarts from the new icon), puts the bot shortcuts back under it. */
     fun republishIfIconChanged() {
         if (publishedUnder == null || launcherEntry() == publishedUnder) return
         scope.launch {

@@ -37,6 +37,6 @@ object PhoneDataGuard {
     /** Addresses that never leave the app and so need no confirm: in-app links and the page's own anchors. */
     fun needsConfirm(uri: String): Boolean {
         val scheme = uri.substringBefore(':', "").lowercase()
-        return scheme !in setOf("", "kyllene", "herald", "hermes")
+        return scheme !in setOf("", "luna", "kyllene", "herald", "hermes")
     }
 }

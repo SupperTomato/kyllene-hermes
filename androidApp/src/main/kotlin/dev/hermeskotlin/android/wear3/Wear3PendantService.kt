@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
 /**
- * Holds the Bluetooth link to the voice pendant while it's on (R3-36-1), so it stays up with Kyllene out of sight: a
+ * Holds the Bluetooth link to the voice pendant while it's on (R3-36-1), so it stays up with Luna out of sight: a
  * connected-device foreground service with a quiet notification saying so, its battery, and Talk.
  */
 class Wear3PendantService : Service() {

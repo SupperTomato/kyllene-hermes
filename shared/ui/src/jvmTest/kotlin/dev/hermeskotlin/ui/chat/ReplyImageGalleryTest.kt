@@ -47,7 +47,7 @@ import com.composeunstyled.Text
 import dev.hermeskotlin.core.chat.ReplyMedia
 import dev.hermeskotlin.designsystem.HermesTheme
 import dev.hermeskotlin.designsystem.LocalDesktopLayout
-import dev.hermeskotlin.ui.preview.HeraldPreview
+import dev.hermeskotlin.ui.preview.LunaPreview
 import dev.hermeskotlin.ui.preview.PreviewScene
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
@@ -68,7 +68,7 @@ class ReplyImageGalleryTest {
         setContent {
             Box(Modifier.size(width.value, height.value)) {
                 CompositionLocalProvider(LocalDesktopLayout provides true) {
-                    HeraldPreview(PreviewScene.ImageGallery, galleryMediaLoader = { portrait })
+                    LunaPreview(PreviewScene.ImageGallery, galleryMediaLoader = { portrait })
                 }
             }
         }

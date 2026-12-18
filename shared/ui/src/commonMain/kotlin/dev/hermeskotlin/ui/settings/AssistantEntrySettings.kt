@@ -181,7 +181,7 @@ private fun assistantLaunchLabel(mode: AssistantLaunch): String = stringResource
 )
 
 /**
- * The Digital assistant chat row and its picker: a new chat each time (as the profile Kyllene is on), a chat that
+ * The Digital assistant chat row and its picker: a new chat each time (as the profile Luna is on), a chat that
  * opens every time (found by its title or words in it), a bot, or a voice assistant bot set up here. Kept per gateway
  * ([AppSettings.assistantTargets]).
  */
@@ -333,7 +333,7 @@ private fun AssistantTargetPicker(
     }
 }
 
-/** Herald's bot-card look, as the Call Hermes picker draws it; the whole row is selectable. */
+/** Luna's bot-card look, as the Call Hermes picker draws it; the whole row is selectable. */
 @Composable
 private fun AssistantTargetCard(heading: String, detail: String?, selected: Boolean, onClick: () -> Unit, leading: @Composable () -> Unit) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])

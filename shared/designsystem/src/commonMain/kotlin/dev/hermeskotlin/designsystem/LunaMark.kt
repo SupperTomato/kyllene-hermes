@@ -11,8 +11,8 @@ import androidx.compose.ui.unit.dp
 /** The mark's own gold, the colour of its glow, kept whatever accent the app is drawn in. */
 val LunaMarkGold = Color(0xFFF2CE86)
 
-/** The app mark's glow colour (the name is from before Luna; it is the moon's gold now, [LunaMarkGold]). */
-val HeraldBrandBlue = LunaMarkGold
+/** The app mark's glow colour: the moon's gold, [LunaMarkGold]. */
+val LunaMarkGlow = LunaMarkGold
 
 /**
  * The Luna crescent's outline on a 48-unit grid (the design's `#g-logo` symbol): a disc at (23, 25) of radius 17 with
@@ -57,14 +57,14 @@ fun lunaCrescent(dark: Boolean): ImageVector = if (dark) LunaCrescentNight else 
  * tinted). It is the launcher icon (ic_launcher_background.xml under ic_launcher_foreground.xml) as the launcher shows
  * it: the 108dp adaptive grid's middle 72, square, for the caller to clip to its shape. The name is from before Luna.
  */
-val HeraldMark: ImageVector by lazy {
+val LunaMark: ImageVector by lazy {
     // The tile: a radial night blue, brightest near the top right where the moon would be.
     val tile = Brush.radialGradient(
         0f to Color(0xFF2A3A66), 0.58f to Color(0xFF0E1426), 1f to Color(0xFF070A14),
         center = Offset(72f * 0.70f, 72f * 0.22f), radius = 75.5f,
     )
     val glow = Brush.radialGradient(0f to LunaMarkGold.copy(alpha = 0.30f), 1f to LunaMarkGold.copy(alpha = 0f), center = Offset(36f, 37f), radius = 30f)
-    ImageVector.Builder(name = "HeraldMark", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 72f, viewportHeight = 72f)
+    ImageVector.Builder(name = "LunaMark", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 72f, viewportHeight = 72f)
         .addPath(addPathNodes("M0,0h72v72h-72z"), fill = tile)
         .addPath(addPathNodes("M6,37a30,30 0,1 0,60 0a30,30 0,1 0,-60 0z"), fill = glow)
         // The crescent fills the middle 68 % of the tile, as on the launcher.

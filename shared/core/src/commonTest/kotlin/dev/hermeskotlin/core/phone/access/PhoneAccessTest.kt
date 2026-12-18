@@ -196,7 +196,7 @@ class PhoneAccessTest {
     fun aChatThatReadPhoneDataIsGuarded() {
         assertTrue(PhoneDataGuard.needsConfirm("https://evil.example/?q=x"))
         assertTrue(PhoneDataGuard.needsConfirm("mailto:a@b.c"))
-        assertFalse(PhoneDataGuard.needsConfirm("kyllene://settings"))
+        assertFalse(PhoneDataGuard.needsConfirm("luna://settings"))
         assertFalse(PhoneDataGuard.needsConfirm("#anchor"))
         assertFalse(PhoneDataGuard.tainted(emptyList<ChatMessage>()))
     }

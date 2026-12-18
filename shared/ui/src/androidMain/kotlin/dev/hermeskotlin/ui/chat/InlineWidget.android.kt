@@ -63,7 +63,7 @@ internal actual fun WidgetWebView(html: String, theme: WidgetTheme, name: String
     })
 }
 
-internal const val WIDGET_URL = "https://herald-widget.invalid/"
+internal const val WIDGET_URL = "https://luna-widget.invalid/"
 
 /** Geist as base64, which every widget's document embeds; read once, on the main thread like the widgets. */
 private var cachedFont: String? = null
@@ -124,7 +124,7 @@ internal fun createWidgetWebView(context: Context, name: String, document: () ->
             setGeolocationEnabled(false)
             javaScriptCanOpenWindowsAutomatically = false
             setSupportMultipleWindows(true)
-            // LocalDensity already includes Herald's and the system's text scales.
+            // LocalDensity already includes Luna's and the system's text scales.
             textZoom = 100
             blockNetworkLoads = !network
             if (network) mediaPlaybackRequiresUserGesture = false

@@ -25,7 +25,7 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import dev.hermeskotlin.wear.AssistPanel
-import dev.hermeskotlin.wear.HeraldWatch
+import dev.hermeskotlin.wear.LunaWatch
 import dev.hermeskotlin.wear.Listening
 import dev.hermeskotlin.wear.PROFILE_CHANGED
 import dev.hermeskotlin.wear.R
@@ -42,20 +42,20 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 /**
- * The assistant as the watch shows it: Herald's listening screen in the window Android gives the assistant, over
+ * The assistant as the watch shows it: Luna's listening screen in the window Android gives the assistant, over
  * the watch face. It records what's said and sends it the same way the talk screen does (`WatchLink.ask`), so
- * the reply arrives through Herald on the phone and is spoken here.
+ * the reply arrives through Luna on the phone and is spoken here.
  *
  * Compose needs the owners an activity would provide, so the session is its own lifecycle, saved-state and
  * view-model owner, alive from [onCreate] to [onDestroy] and resumed while shown.
  */
-class HeraldWearAssistSession(context: Context) :
+class LunaWearAssistSession(context: Context) :
     VoiceInteractionSession(context),
     LifecycleOwner,
     SavedStateRegistryOwner,
     ViewModelStoreOwner {
 
-    private val app = HeraldWatch.of(context)
+    private val app = LunaWatch.of(context)
     private val lifecycleRegistry = LifecycleRegistry(this)
     private val savedState = SavedStateRegistryController.create(this)
     private val store = ViewModelStore()
@@ -91,10 +91,10 @@ class HeraldWearAssistSession(context: Context) :
     }
 
     override fun onCreateContentView(): View = ComposeView(context).apply {
-        setViewTreeLifecycleOwner(this@HeraldWearAssistSession)
-        setViewTreeSavedStateRegistryOwner(this@HeraldWearAssistSession)
-        setViewTreeViewModelStoreOwner(this@HeraldWearAssistSession)
-        setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnLifecycleDestroyed(this@HeraldWearAssistSession))
+        setViewTreeLifecycleOwner(this@LunaWearAssistSession)
+        setViewTreeSavedStateRegistryOwner(this@LunaWearAssistSession)
+        setViewTreeViewModelStoreOwner(this@LunaWearAssistSession)
+        setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnLifecycleDestroyed(this@LunaWearAssistSession))
         setContent {
             val current by listening.collectAsState()
             val showLast by showsLast.collectAsState()
@@ -113,7 +113,7 @@ class HeraldWearAssistSession(context: Context) :
     override fun onShow(args: Bundle?, showFlags: Int) {
         super.onShow(args, showFlags)
         showsLast.value = context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked != true
-        // The screen stays on while Herald listens and answers, as on the talk screen.
+        // The screen stays on while Luna listens and answers, as on the talk screen.
         setKeepAwake(true)
         // The session window is up: listen straight away, the way the tile does.
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
@@ -166,7 +166,7 @@ class HeraldWearAssistSession(context: Context) :
             previous?.join()
             // As the talk screen does: the phone's profile first, and the ask only goes to the chat it was made in.
             if (!app.link.synchronizeProfile()) {
-                listening.value = Listening(error = WatchLink.NO_HERALD)
+                listening.value = Listening(error = WatchLink.NO_LUNA)
                 return@launch
             }
             recordAsk(listening, app.link.profileReset.value, { app.link.profileReset.value }, { onLevel -> recorder.record(onLevel) }, drop = { it.delete() }) { audio ->

@@ -11,7 +11,7 @@
 #define MAX_REPLY 6000
 // PebbleLink.MAX_PROMPTS, each clipped to 60 bytes.
 #define MAX_PROMPTS 6
-// The phone answers a status request at once; none within this, Kyllene isn't there.
+// The phone answers a status request at once; none within this, Luna isn't there.
 #define ANSWER_WITHIN_MS 5000
 // While open, the phone's state is asked again this often (as the Wear watch does).
 #define STATUS_EVERY_MS 30000
@@ -23,9 +23,9 @@
 #define REPLY_FONT FONT_KEY_GOTHIC_24
 // A quick launch opens straight into dictation, once the window is up.
 #define QUICK_DICTATE_MS 400
-// How long the launcher says Kyllene's working, after it closed mid-turn.
+// How long the launcher says Luna's working, after it closed mid-turn.
 #define GLANCE_WORKING_S (10 * 60)
-// The launcher's line under Kyllene holds 150 bytes.
+// The launcher's line under Luna holds 150 bytes.
 #define GLANCE_BYTES 140
 
 // Asked with a press, from the hold-Select menu: these until the phone sends its own (Settings → Connected devices).
@@ -43,12 +43,12 @@ typedef enum {
   PHONE_UNKNOWN,
   // No phone is connected to the watch.
   PHONE_NOT_CONNECTED,
-  // A phone is, but Kyllene there didn't answer.
-  PHONE_NO_HERALD,
+  // A phone is, but Luna there didn't answer.
+  PHONE_NO_LUNA,
   PHONE_SIGNED_OUT,
-  // Kyllene's Pebble switch is off.
+  // Luna's Pebble switch is off.
   PHONE_OFF,
-  // Signed in, and Kyllene gave up reaching the gateway.
+  // Signed in, and Luna gave up reaching the gateway.
   PHONE_UNREACHABLE,
   PHONE_RECONNECTING,
   PHONE_READY,
@@ -115,7 +115,7 @@ static bool prv_running(void) {
 static const char *prv_phone_problem_short(void) {
   switch (s_phone) {
     case PHONE_NOT_CONNECTED: return "Phone not connected";
-    case PHONE_NO_HERALD: return "No answer from Luna";
+    case PHONE_NO_LUNA: return "No answer from Luna";
     case PHONE_SIGNED_OUT: return "Sign in on your phone";
     case PHONE_OFF: return "Off in Luna";
     case PHONE_UNREACHABLE: return "Gateway out of reach";
@@ -127,7 +127,7 @@ static const char *prv_phone_problem_short(void) {
 static const char *prv_phone_problem(void) {
   switch (s_phone) {
     case PHONE_NOT_CONNECTED: return "Your phone isn't connected.";
-    case PHONE_NO_HERALD: return "Luna on your phone didn't answer. Open it there, or update it.";
+    case PHONE_NO_LUNA: return "Luna on your phone didn't answer. Open it there, or update it.";
     case PHONE_SIGNED_OUT: return "Sign in to Luna on your phone first.";
     case PHONE_OFF: return "Luna on the Pebble is off. Turn it on in Luna's settings on your phone.";
     case PHONE_UNREACHABLE: return "Luna can't reach your gateway. Check it on your phone.";
@@ -222,7 +222,7 @@ static void prv_redraw(void) {
 
 static void prv_answer_timeout(void *data) {
   s_answer_timer = NULL;
-  if (s_phone != PHONE_NOT_CONNECTED) s_phone = PHONE_NO_HERALD;
+  if (s_phone != PHONE_NOT_CONNECTED) s_phone = PHONE_NO_LUNA;
   prv_redraw();
 }
 
@@ -364,7 +364,7 @@ void talk_on_reply(const LinkReply *reply) {
     persist_write_string(KEY_CHAT_TITLE, s_chat_title);
   }
   // A turn only answers once it has a phone to answer it.
-  if (s_phone == PHONE_NO_HERALD || s_phone == PHONE_UNKNOWN) s_phone = PHONE_READY;
+  if (s_phone == PHONE_NO_LUNA || s_phone == PHONE_UNKNOWN) s_phone = PHONE_READY;
   if (s_phase != was) {
     if (s_phase == PHASE_DONE) vibes_short_pulse();
     else if (s_phase == PHASE_FAILED || s_phase == PHASE_WAITING_ON_PHONE) vibes_double_pulse();

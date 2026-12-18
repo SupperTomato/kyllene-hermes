@@ -22,7 +22,7 @@ import java.util.UUID
 
 /** What rings and stops alarms on the phone: AlarmManager and the alarm notification on Android, a fake in tests. */
 interface Tools3AlarmRinger {
-    /** Whether Android lets Kyllene ring at an exact time ("Alarms & reminders"). */
+    /** Whether Android lets Luna ring at an exact time ("Alarms & reminders"). */
     fun canSchedule(): Boolean
 
     fun schedule(alarm: Tools3KeptAlarm, atMillis: Long)
@@ -35,7 +35,7 @@ interface Tools3AlarmRinger {
 }
 
 /**
- * The alarms and timers the agent set that Kyllene rings, kept in the app's encrypted store, so the agent can list and
+ * The alarms and timers the agent set that Luna rings, kept in the app's encrypted store, so the agent can list and
  * cancel them (the clock app can set alarms for others but never lists or cancels them). Like an alarm clock's: each
  * rings at its exact time through Do Not Disturb with Stop and Snooze; a repeating one sets itself again when stopped,
  * a one-off goes once it rang. Android forgets them on a restart, so [rescheduleAll] sets them all again.

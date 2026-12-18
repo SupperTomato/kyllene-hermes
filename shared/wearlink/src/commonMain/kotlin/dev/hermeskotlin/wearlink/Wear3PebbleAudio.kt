@@ -121,7 +121,7 @@ object Wear3PebbleAudio {
     fun withFlags(status: PebbleDict, flags: Int): PebbleDict {
         if (flags == 0) return status
         val now = (status[PebbleKeys.FLAGS] as? PebbleValue.Num)?.value ?: 0
-        // Kyllene's Pebble switch off says nothing more.
+        // Luna's Pebble switch off says nothing more.
         if (now and PebbleLink.FLAG_OFF != 0) return status
         return status + (PebbleKeys.FLAGS to PebbleValue.Num(now or flags))
     }

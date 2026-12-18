@@ -22,7 +22,7 @@ class NewChatLinksTest {
             AppLink.parse("hermes://new-chat?text=Wie%20sp%C3%A4t%20ist%20es%3F%2050%25%20%26%20mehr&profile=work&title=Daily%20plan&send=1"),
         )
         // The desktop's own scheme reads the same; `+` stays as written, as Conduit's link reads it.
-        assertEquals(AppLink.NewChatWith("2+2", null, null, send = false), AppLink.parse("herald://new-chat?text=2+2"))
+        assertEquals(AppLink.NewChatWith("2+2", null, null, send = false), AppLink.parse("luna://new-chat?text=2+2"))
     }
 
     @Test

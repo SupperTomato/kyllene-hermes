@@ -11,7 +11,7 @@ import android.media.AudioManager
  * app: a voice chat holds it from its first listen to its end, so the music doesn't come back between turns, and each
  * recording or recognizer holds it too while it listens.
  *
- * Herald's own voice plays as media without asking for focus, so holding it never silences the replies.
+ * Luna's own voice plays as media without asking for focus, so holding it never silences the replies.
  */
 internal object MicAudioFocus {
     private val lock = Any()

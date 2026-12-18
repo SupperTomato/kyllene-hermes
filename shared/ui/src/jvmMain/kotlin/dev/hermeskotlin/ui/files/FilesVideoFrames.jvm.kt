@@ -16,7 +16,7 @@ import kotlin.random.Random
 internal actual suspend fun filesVideoFrames(video: OutgoingAttachment, maxEdge: Int): List<OutgoingAttachment> {
     val ffmpeg = desktopFfmpegFile ?: return emptyList()
     return withContext(Dispatchers.IO) {
-        val dir = kotlin.io.path.createTempDirectory("kyllene-frames").toFile()
+        val dir = kotlin.io.path.createTempDirectory("luna-frames").toFile()
         try {
             val clip = File(dir, "clip")
             val source = video.source

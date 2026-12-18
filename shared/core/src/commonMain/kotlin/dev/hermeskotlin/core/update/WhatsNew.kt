@@ -63,7 +63,7 @@ class WhatsNew(private val client: HttpClient, private val store: KeyValueStore)
     private suspend fun fetch(repo: String): JsonArray? = try {
         val response = client.get("$GITHUB_API/repos/$repo/releases?per_page=$PAGE") {
             header(HttpHeaders.Accept, "application/vnd.github+json")
-            header(HttpHeaders.UserAgent, "herald-android")
+            header(HttpHeaders.UserAgent, "luna-android")
         }
         if (!response.status.isSuccess()) null else HermesJson.parseToJsonElement(response.bodyAsText()) as? JsonArray
     } catch (e: CancellationException) {

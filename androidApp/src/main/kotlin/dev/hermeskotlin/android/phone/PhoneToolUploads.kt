@@ -16,7 +16,7 @@ import java.io.InputStream
 
 /**
  * Puts a file the camera or the recorder made on the gateway the phone is connected to, where the agent can read it
- * (`POST /api/files/upload-stream`, the way large attachments go). It lands in Kyllene's uploads folder in the gateway
+ * (`POST /api/files/upload-stream`, the way large attachments go). It lands in Luna's uploads folder in the gateway
  * user's home, which is cleared after a week, as attachments' are. Returns the path on the gateway.
  */
 class PhoneToolUploads(

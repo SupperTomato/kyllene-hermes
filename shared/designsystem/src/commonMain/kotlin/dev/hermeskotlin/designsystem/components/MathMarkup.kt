@@ -17,7 +17,7 @@ data class MathFormula(val latex: String, val display: Boolean)
  */
 object MathMarkup {
 
-    private const val SCHEME = "herald-math:"
+    private const val SCHEME = "luna-math:"
 
     /** The Markdown with its formulas as links; text with no `$` or `\` comes back as it was. */
     fun prepare(markdown: String): String {

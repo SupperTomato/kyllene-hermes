@@ -18,7 +18,7 @@ import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.android.automation.tasker.AutomationPromptService
 import dev.hermeskotlin.android.notify.VoiceCallKeeper
@@ -186,7 +186,7 @@ internal object Entry3Triggers {
     }
 
     /**
-     * A hands-free voice chat for the car: started at once when Kyllene may draw over other apps (which lets it open its
+     * A hands-free voice chat for the car: started at once when Luna may draw over other apps (which lets it open its
      * screen from the background); otherwise a notification asks for the one tap Android requires before the microphone.
      */
     @SuppressLint("MissingPermission") // Checked: areNotificationsEnabled.
@@ -216,11 +216,11 @@ internal object Entry3Triggers {
     }
 
     private fun carVoiceIntent(context: Context): Intent =
-        Intent(Intent.ACTION_VIEW, Uri.parse("hermes://voice-chat"), context, HeraldActivity::class.java)
+        Intent(Intent.ACTION_VIEW, Uri.parse("hermes://voice-chat"), context, LunaActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra(EXTRA_CAR_VOICE, true)
 
-    /** HeraldActivity opened the car's voice chat: the car's disconnecting may end it. */
+    /** LunaActivity opened the car's voice chat: the car's disconnecting may end it. */
     fun carVoiceOpened(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(CAR_STARTED, true).apply()
         NotificationManagerCompat.from(context).cancel(NOTE_CAR)

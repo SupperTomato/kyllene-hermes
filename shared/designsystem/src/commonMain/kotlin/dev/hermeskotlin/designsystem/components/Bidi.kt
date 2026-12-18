@@ -164,7 +164,7 @@ internal object Bidi {
                 }
                 // A code span: isolateInlineCode has already wrapped its content; copy it as it is.
                 c == '`' -> i = copyCodeSpan(line, i, out)
-                // An image or a link: `![math](herald-math:…)`, `[text](url)`. The alt text is matched
+                // An image or a link: `![math](luna-math:…)`, `[text](url)`. The alt text is matched
                 // against patterns downstream, so neither side may be touched. A bracket that opens no
                 // link — a task box, a note — is prose.
                 c == '!' && linkEnd(line, i + 1) > 0 -> {

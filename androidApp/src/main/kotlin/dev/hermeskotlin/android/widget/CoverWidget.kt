@@ -10,7 +10,7 @@ import android.hardware.display.DisplayManager
 import android.view.Display
 import android.widget.RemoteViews
 import androidx.core.net.toUri
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 
 /**
@@ -48,7 +48,7 @@ class CoverWidget : AppWidgetProvider() {
             }
 
         private fun link(context: Context, uri: String, code: Int, display: Int?): PendingIntent {
-            val intent = Intent(Intent.ACTION_VIEW, uri.toUri(), context, HeraldActivity::class.java)
+            val intent = Intent(Intent.ACTION_VIEW, uri.toUri(), context, LunaActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             val options = display?.let { ActivityOptions.makeBasic().setLaunchDisplayId(it).toBundle() }
             return PendingIntent.getActivity(context, code, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE, options)

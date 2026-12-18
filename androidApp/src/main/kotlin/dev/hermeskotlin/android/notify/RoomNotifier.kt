@@ -19,11 +19,11 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 /**
- * Tells the user when bots write in a hosted room while Herald is out of sight, one group conversation
+ * Tells the user when bots write in a hosted room while Luna is out of sight, one group conversation
  * per room. The gateway sends no room events on the socket, so this reads the room list every
  * [POLL_MS] and, for a room that moved on, the new part of its log. On going out of sight it first takes
  * stock without telling, so only what comes after notifies. Like [BotNotifier] it only hears anything
- * while the socket is up: in the background, while a turn runs or Notifications anywhere keeps Herald up.
+ * while the socket is up: in the background, while a turn runs or Notifications anywhere keeps Luna up.
  * Push doesn't carry room lines, so off the gateway's network rooms stay quiet.
  */
 class RoomNotifier(
@@ -119,7 +119,7 @@ class RoomNotifier(
     }
 
     private companion object {
-        /** How often the rooms are read while Herald is out of sight; rooms send no event to wait on. */
+        /** How often the rooms are read while Luna is out of sight; rooms send no event to wait on. */
         const val POLL_MS = 30_000L
 
         /** Events read per room per check; a busier stretch notifies about its first part, stacked. */

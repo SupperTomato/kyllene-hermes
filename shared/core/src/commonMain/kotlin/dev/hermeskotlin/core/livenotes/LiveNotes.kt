@@ -87,7 +87,7 @@ class GatewayLiveNotesBackend(
 }
 
 /**
- * Keeps Live notes listening while Kyllene is out of sight or the screen is off: on Android a microphone foreground
+ * Keeps Live notes listening while Luna is out of sight or the screen is off: on Android a microphone foreground
  * service, whose notification says it's listening and has Stop.
  */
 interface LiveNotesKeepAlive {

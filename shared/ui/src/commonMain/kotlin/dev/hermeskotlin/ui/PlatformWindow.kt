@@ -111,7 +111,7 @@ internal val shareLabel: String get() = if (isDesktop) "Open in app" else "Share
 /** [shareLabel]'s icon. */
 internal val shareIcon: ImageVector get() = if (isDesktop) Lucide.ExternalLink else Lucide.Share2
 
-/** What Herald runs on, for text that says where something is kept: "phone", or "computer" on the desktop. */
+/** What Luna runs on, for text that says where something is kept: "phone", or "computer" on the desktop. */
 internal val deviceNoun: String get() = if (isDesktop) "computer" else "phone"
 
 /**

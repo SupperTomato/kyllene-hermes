@@ -15,7 +15,7 @@ import java.io.File
 var dialogOwner: Frame? = null
 
 // The system's own dialogs (Explorer's on Windows), centred on the app's window; AWT's are the old-style ones.
-private val fileKit by lazy { FileKit.init("Herald") }
+private val fileKit by lazy { FileKit.init("Luna") }
 
 private fun settings(title: String): FileKitDialogSettings {
     fileKit

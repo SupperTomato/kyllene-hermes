@@ -14,16 +14,16 @@ import kotlin.test.assertTrue
 class DesktopActionsTest {
     @Test fun canonicalAssistantActionOpensTheExistingWindowOncePerRequest() {
         var opens = 0
-        assertTrue(handleQuickEntryLink("herald://quick-entry") { opens++ })
+        assertTrue(handleQuickEntryLink("luna://quick-entry") { opens++ })
         assertEquals(1, opens)
-        assertTrue(handleQuickEntryLink("HERALD://QUICK-ENTRY") { opens++ })
+        assertTrue(handleQuickEntryLink("LUNA://QUICK-ENTRY") { opens++ })
         assertEquals(2, opens)
     }
 
     @Test fun otherLinksAndUnexpectedPayloadsDoNotOpenTheAssistant() {
-        for (link in listOf("hermes://quick-entry", "https://quick-entry", "herald://new-chat",
-            "herald://quick-entry/child", "herald://quick-entry?prompt=send", "herald://quick-entry#fragment",
-            "herald://quick-entry\n", "herald://quick-entry\r", "herald://user@quick-entry", "herald://quıck-entry", "herald://quİck-entry", "herald://quicK-entry", "")) {
+        for (link in listOf("hermes://quick-entry", "https://quick-entry", "luna://new-chat",
+            "luna://quick-entry/child", "luna://quick-entry?prompt=send", "luna://quick-entry#fragment",
+            "luna://quick-entry\n", "luna://quick-entry\r", "luna://user@quick-entry", "luna://quıck-entry", "luna://quİck-entry", "luna://quicK-entry", "")) {
             var opened = false
             assertFalse(handleQuickEntryLink(link) { opened = true }, link)
             assertFalse(opened, link)
@@ -31,7 +31,7 @@ class DesktopActionsTest {
     }
 
     @Test fun assistantRequestsForwardToTheExistingRouteWithoutAnotherOwner() {
-        val directory = Files.createTempDirectory("kyllene launcher café ").toFile()
+        val directory = Files.createTempDirectory("luna launcher café ").toFile()
         val java = File(System.getProperty("java.home"), if (System.getProperty("os.name").startsWith("Windows")) "bin/java.exe" else "bin/java").path
         val classpath = listOf(SingleInstance::class.java, LauncherInstanceProbe::class.java, Unit::class.java)
             .map { File(it.protectionDomain.codeSource.location.toURI()).path }.distinct().joinToString(File.pathSeparator)
@@ -43,14 +43,14 @@ class DesktopActionsTest {
             val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
             while (!File(directory, "ready").exists() && first.isAlive && System.nanoTime() < deadline) Thread.sleep(10)
             assertTrue(File(directory, "ready").exists(), "The owned instance must be listening")
-            for (link in listOf("herald://quick-entry", "HERALD://QUICK-ENTRY")) {
+            for (link in listOf("luna://quick-entry", "LUNA://QUICK-ENTRY")) {
                 val sender = launch(link)
                 assertTrue(sender.waitFor(5, TimeUnit.SECONDS), "The forwarding launch must exit")
                 assertEquals(0, sender.exitValue(), sender.inputStream.bufferedReader().readText())
             }
             assertTrue(first.waitFor(5, TimeUnit.SECONDS), "Both messages must reach the original instance")
             assertEquals(0, first.exitValue(), first.inputStream.bufferedReader().readText())
-            assertEquals(listOf("true:herald://quick-entry", "true:HERALD://QUICK-ENTRY"), File(directory, "received").readLines())
+            assertEquals(listOf("true:luna://quick-entry", "true:LUNA://QUICK-ENTRY"), File(directory, "received").readLines())
         } finally {
             processes.forEach { if (it.isAlive) it.destroyForcibly(); it.waitFor(5, TimeUnit.SECONDS) }
             directory.deleteRecursively()

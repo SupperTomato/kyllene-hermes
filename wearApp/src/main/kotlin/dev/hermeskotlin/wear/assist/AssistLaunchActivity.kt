@@ -7,7 +7,7 @@ import dev.hermeskotlin.wear.MainActivity
 
 /**
  * What the watch's assist button points at on watches whose long press can only name an activity (OnePlus):
- * it hands the talk screen a listen and steps out of the way, so the button opens Herald listening. The
+ * it hands the talk screen a listen and steps out of the way, so the button opens Luna listening. The
  * assistant role is the other way in, and the one that shows the session over the watch face.
  */
 @SuppressLint("CustomSplashScreen") // Invisible by design: Theme.NoDisplay, gone before anything is drawn.

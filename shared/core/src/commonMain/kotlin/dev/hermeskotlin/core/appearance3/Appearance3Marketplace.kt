@@ -145,7 +145,7 @@ class Appearance3Marketplace(private val http: HttpClient) {
     companion object {
         const val GALLERY = "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery"
         private const val VSIX_ASSET = "Microsoft.VisualStudio.Services.VSIXPackage"
-        private const val USER_AGENT = "Kyllene"
+        private const val USER_AGENT = "Luna"
         private const val MAX_QUERY = 4 * 1024 * 1024
         private const val TIMEOUT_MS = 30_000L
         private val ID = Regex("""^[\w-]+\.[\w-]+$""")

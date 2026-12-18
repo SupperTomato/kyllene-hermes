@@ -11,7 +11,7 @@ class FolderPathTest {
     @Test
     fun browsingStartsAtHomeOrWhatTheFieldHolds() {
         assertEquals("~/", FolderPath.dirOf("  "))
-        assertEquals("/srv/herald/", FolderPath.dirOf("/srv/herald"))
+        assertEquals("/srv/luna/", FolderPath.dirOf("/srv/luna"))
         assertEquals("C:/Users/you/", FolderPath.dirOf("C:\\Users\\you\\"))
     }
 
@@ -40,8 +40,8 @@ class FolderPathTest {
 
     @Test
     fun aPickedFolderFillsTheFieldAndNamesTheProject() {
-        assertEquals("~/src/herald", FolderPath.picked(FolderPath.child("~/src/", "herald")))
-        assertEquals("herald", FolderPath.name("~/src/herald/"))
+        assertEquals("~/src/luna", FolderPath.picked(FolderPath.child("~/src/", "luna")))
+        assertEquals("luna", FolderPath.name("~/src/luna/"))
         assertEquals("/", FolderPath.picked("/"))
         assertEquals("C:/", FolderPath.picked("C:/"))
         assertEquals("projects", FolderPath.picked("projects/"))

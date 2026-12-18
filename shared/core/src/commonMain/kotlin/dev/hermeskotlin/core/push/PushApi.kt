@@ -54,8 +54,8 @@ data class PushPluginReply(
 }
 
 /**
- * A newer herald-push plugin than the gateway or a bot runs: [installed] there, [available] as this Herald was reviewed
- * with. [needed] when this Herald can't work with the installed one. Shown to the user, installed only when asked.
+ * A newer herald-push plugin than the gateway or a bot runs: [installed] there, [available] as this Luna was reviewed
+ * with. [needed] when this Luna can't work with the installed one. Shown to the user, installed only when asked.
  */
 data class PluginUpdate(val installed: String, val available: String, val needed: Boolean)
 
@@ -65,7 +65,7 @@ sealed interface PluginState {
     data class Ready(val info: PushPluginReply, val update: PluginUpdate? = null, val detail: String? = null) : PluginState
     data object Missing : PluginState
 
-    /** Too old for this Herald, and not updated because the user hasn't asked to. */
+    /** Too old for this Luna, and not updated because the user hasn't asked to. */
     data class Outdated(val update: PluginUpdate) : PluginState
     data class Failed(val reason: String?) : PluginState
 }
@@ -512,16 +512,16 @@ class PushApi(private val connection: GatewayConnection) {
         const val PLUGIN_COMMAND = "herald-push"
         const val PLUGIN_REPO = "https://github.com/Giton22/hermes-herald-push"
 
-        /** The plugin commit this Herald was built and reviewed against. */
+        /** The plugin commit this Luna was built and reviewed against. */
         const val PLUGIN_REF = "20d2ff9eb327798e6c0176b0c9db127f844294d1"
 
         /** The version at [PLUGIN_REF]: an older copy on the gateway is offered this as an update. */
         const val PLUGIN_VERSION = "0.7.2"
 
-        /** The oldest plugin this Herald works with; an older copy waits for the user to update it. */
+        /** The oldest plugin this Luna works with; an older copy waits for the user to update it. */
         const val MIN_PLUGIN_VERSION = "0.1.1"
 
-        /** The oldest plugin with phone tools as this Herald speaks them (calls go to the phone the chat is on). */
+        /** The oldest plugin with phone tools as this Luna speaks them (calls go to the phone the chat is on). */
         const val MIN_PHONE_PLUGIN_VERSION = "0.3.0"
 
         /** The oldest plugin that lists, orders and removes phones; older ones work without the list. */

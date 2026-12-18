@@ -91,7 +91,7 @@ actual val platformModule: Module = module {
     single {
         BackupDevice(
             platform = desktopPlatform(),
-            appVersion = System.getProperty("herald.version") ?: "unknown",
+            appVersion = System.getProperty("luna.version") ?: "unknown",
             name = ::desktopHostName,
             fileStamp = ::backupFileStamp,
         )

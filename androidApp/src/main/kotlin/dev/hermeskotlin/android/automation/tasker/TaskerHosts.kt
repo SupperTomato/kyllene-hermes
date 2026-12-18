@@ -8,12 +8,12 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 
 /**
- * Which automation apps (Tasker, or another Locale-plugin host) may run prompts through Herald's Tasker action (after
+ * Which automation apps (Tasker, or another Locale-plugin host) may run prompts through Luna's Tasker action (after
  * l3ad3r1's Hermes-Agent-Android TaskerHostAuthority).
  *
  * A broadcast carries no sender, so the fire receiver can't check who fired it. Who's asking is known only when the
  * host opens the action's settings ([TaskerConfigActivity], started for a result, so its caller is known): there the user
- * approves the host, and Herald keeps its package and the SHA-256 of its signing certificate and makes a random token
+ * approves the host, and Luna keeps its package and the SHA-256 of its signing certificate and makes a random token
  * that goes into the action's settings the host stores. A fire counts only with a live token, from a host still signed
  * as approved: another app can't fire it blind, and one reinstalled under the same name by another signer has to be
  * approved again. Approving again makes a new token, so actions set up under the old one stop working.

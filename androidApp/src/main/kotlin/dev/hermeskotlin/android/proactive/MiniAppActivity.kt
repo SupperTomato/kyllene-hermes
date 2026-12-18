@@ -124,7 +124,7 @@ class MiniAppActivity : ComponentActivity() {
     /** Hands [id]'s answer (or failure) back to the page's promise. */
     internal fun reply(id: Int, text: String?) = runOnUiThread {
         val value = text?.let { JsonPrimitive(it).toString() } ?: "null"
-        web?.evaluateJavascript("window.__kylleneReply && window.__kylleneReply($id, $value)", null)
+        web?.evaluateJavascript("window.__lunaReply && window.__lunaReply($id, $value)", null)
     }
 
     /** The app asking the bot [prompt]: allowed once per app, then each question is one hidden, paid turn. */
@@ -181,7 +181,7 @@ class MiniAppActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_ID = "dev.hermeskotlin.miniapp.ID"
-        private const val BRIDGE = "KylleneBridge"
+        private const val BRIDGE = "LunaBridge"
         private const val ORIGIN_SUFFIX = "miniapp.invalid"
 
         @Suppress("FunctionName")
@@ -190,22 +190,23 @@ class MiniAppActivity : ComponentActivity() {
         fun intent(context: Context, id: String): Intent = Intent(context, MiniAppActivity::class.java)
             .setAction(Intent.ACTION_VIEW)
             // One recents entry per app: documents are told apart by their data, not their extras.
-            .setData(android.net.Uri.parse("kyllene-miniapp:$id"))
+            .setData(android.net.Uri.parse("luna-miniapp:$id"))
             .putExtra(EXTRA_ID, id)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT)
 
         private fun hostOf(url: String): String? = runCatching { android.net.Uri.parse(url).host?.lowercase() }.getOrNull()
 
         /**
-         * The page's side of the bridge, first in the document: `Kyllene.ask(prompt)` (a promise of the answer, or
-         * null), `Kyllene.speak(text)`, `Kyllene.toast(text)` and `Kyllene.vibrate(ms)`; nothing else is reachable.
+         * The page's side of the bridge, first in the document: `Luna.ask(prompt)` (a promise of the answer, or
+         * null), `Luna.speak(text)`, `Luna.toast(text)` and `Luna.vibrate(ms)`; nothing else is reachable. The
+         * same object is also `window.Kyllene`, the name pages written for the app before Luna use.
          */
         internal val SHIM = """
 <script>(function(){var b=window.$BRIDGE;if(!b)return;var n=0,w={};
-window.__kylleneReply=function(i,v){var r=w[i];delete w[i];if(r)r(v);};
+window.__lunaReply=function(i,v){var r=w[i];delete w[i];if(r)r(v);};
 var api={ask:function(p){return new Promise(function(r){var i=++n;w[i]=r;b.ask(i,String(p));});},
 speak:function(t){b.speak(String(t));},toast:function(t){b.toast(String(t));},vibrate:function(ms){b.vibrate(Number(ms)||0);}};
-Object.freeze(api);Object.defineProperty(window,'Kyllene',{value:api,writable:false});})();</script>
+Object.freeze(api);Object.defineProperty(window,'Luna',{value:api,writable:false});Object.defineProperty(window,'Kyllene',{value:api,writable:false});})();</script>
 """.trim()
 
         /** [html] with the bridge's page side placed before anything else runs in it. */

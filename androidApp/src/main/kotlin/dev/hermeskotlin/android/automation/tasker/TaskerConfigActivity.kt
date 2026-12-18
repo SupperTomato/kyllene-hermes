@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
 /**
- * The settings of Herald's Tasker action (Locale's EDIT_SETTING, after l3ad3r1's Hermes-Agent-Android
+ * The settings of Luna's Tasker action (Locale's EDIT_SETTING, after l3ad3r1's Hermes-Agent-Android
  * TaskerPluginActivity): the prompt, where it goes, how long to wait and whether to read the reply aloud. Tasker starts it
  * for a result, so the app asking is known: saving approves it ([TaskerHosts]) and puts its token in the settings the
  * host keeps. Only while Settings › Phone › Tasker and automation apps is on (AutomationEntryPoints).

@@ -25,12 +25,12 @@ class WatchMotionPrefs private constructor(context: Context) {
 
     private val _shake = MutableStateFlow(prefs.getBoolean(SHAKE, false))
 
-    /** A wrist shake while Kyllene is on the watch's screen starts a spoken request. */
+    /** A wrist shake while Luna is on the watch's screen starts a spoken request. */
     val shake: StateFlow<Boolean> = _shake.asStateFlow()
 
     private val _raise = MutableStateFlow(prefs.getBoolean(RAISE, false))
 
-    /** The screen coming back on over Kyllene starts a spoken request ("raise and speak"). */
+    /** The screen coming back on over Luna starts a spoken request ("raise and speak"). */
     val raise: StateFlow<Boolean> = _raise.asStateFlow()
 
     fun setShake(on: Boolean) {

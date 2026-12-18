@@ -41,7 +41,7 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.android.notify.AppVisibility
 import dev.hermeskotlin.android.notify.ChatNotifications
@@ -75,7 +75,7 @@ internal class Entry3AndroidOverApps(private val context: Context) : Entry3OverA
         runCatching { context.startActivity(Intent(context, Entry3PipActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 
-    /** From HeraldActivity's onUserLeaveHint: a running reply follows the user out, while that's on. */
+    /** From LunaActivity's onUserLeaveHint: a running reply follows the user out, while that's on. */
     fun leaving() {
         val running = GlobalContext.getOrNull()?.getOrNull<ChatHost>()?.session?.value?.state?.value?.running == true
         if (running && allowed(onLeave = true)) openPictureInPicture()
@@ -93,7 +93,7 @@ internal class Entry3AndroidOverApps(private val context: Context) : Entry3OverA
 
 /**
  * The open chat in picture-in-picture (after Talaria's PipChatActivity, Apache-2.0): a bounded snapshot of its title,
- * last messages and the streaming reply. Read only; tapping it out of picture-in-picture opens the chat in Kyllene.
+ * last messages and the streaming reply. Read only; tapping it out of picture-in-picture opens the chat in Luna.
  * Its own task, so the app's stays where it was.
  */
 class Entry3PipActivity : ComponentActivity() {
@@ -140,7 +140,7 @@ class Entry3PipActivity : ComponentActivity() {
 
     private fun openInApp() {
         val id = host.session.value?.state?.value?.storedSessionId
-        val intent = Intent(this, HeraldActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val intent = Intent(this, LunaActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         id?.let { intent.putExtra(ChatNotifications.EXTRA_OPEN_SESSION, it) }
         startActivity(intent)
         finish()
@@ -149,7 +149,7 @@ class Entry3PipActivity : ComponentActivity() {
 
 /**
  * The floating chat over other apps (R3-28-3, after agent-overlay's OverlayService, MIT, on the voice bubble's overlay):
- * a small Kyllene head while the app is out of sight, which opens a little panel with the open chat and a field to type
+ * a small Luna head while the app is out of sight, which opens a little panel with the open chat and a field to type
  * in. Only while Settings › Floating chat is on and Android allows drawing over other apps; never with the screen
  * locked or App lock on; apps that ask Android to hide overlays (password and payment screens, Android 12+) hide it.
  */
@@ -272,7 +272,7 @@ internal class Entry3FloatingChat(
 
     private fun openInApp() {
         val id = host.session.value?.state?.value?.storedSessionId
-        val intent = Intent(context, HeraldActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val intent = Intent(context, LunaActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         id?.let { intent.putExtra(ChatNotifications.EXTRA_OPEN_SESSION, it) }
         runCatching { context.startActivity(intent) }
         hidePanel()

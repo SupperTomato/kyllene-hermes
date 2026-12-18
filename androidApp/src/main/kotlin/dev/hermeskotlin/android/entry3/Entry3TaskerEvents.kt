@@ -37,7 +37,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Tasker events (R3-17-20, after HermesAndroid's event plugin, MIT; the protocol from joaomgcd's TaskerPlugin): when a
- * reply finishes or fails, a chat starts waiting on the user, or a scheduled job reports, Kyllene asks each approved
+ * reply finishes or fails, a chat starts waiting on the user, or a scheduled job reports, Luna asks each approved
  * Tasker to query (REQUEST_QUERY, with only a message id); Tasker asks back for each profile using the event
  * (QUERY_CONDITION), and only a profile set up by an approved host gets an answer, with the variables. What happened is
  * kept in memory for a few minutes, never on disk. Off until Settings › Triggers and shortcuts › Tasker events.

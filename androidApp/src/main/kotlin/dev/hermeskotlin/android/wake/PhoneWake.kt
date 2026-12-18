@@ -16,9 +16,9 @@ import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.android.R
-import dev.hermeskotlin.android.assist.HeraldAssistService
+import dev.hermeskotlin.android.assist.LunaAssistService
 import dev.hermeskotlin.android.notify.AppVisibility
 import dev.hermeskotlin.android.notify.PhoneCallActivity
 import dev.hermeskotlin.core.chat.AppLink
@@ -92,7 +92,7 @@ internal fun wakeMode(wanted: WakeWanted, scene: WakeScene): WakeMode = when {
 /**
  * The phone's wake phrase. Heard with the app on screen, it starts Call Hermes there; heard in the background, it calls
  * the digital assistant up as its gesture does (the panel, or a voice chat with Settings › Voice › Digital assistant on
- * Voice chat), or, with Kyllene not the phone's assistant, posts a notification that starts Call Hermes when tapped.
+ * Voice chat), or, with Luna not the phone's assistant, posts a notification that starts Call Hermes when tapped.
  * Its own recognizer (not dictation's), in the dictation language; it lets go of the microphone for a call, dictation,
  * the assistant panel, a phone call or anything playing.
  */
@@ -171,7 +171,7 @@ class PhoneWake(
             audio?.let { it.mode != AudioManager.MODE_NORMAL || it.isMusicActive } == true
 
     private fun heardInBackground() {
-        if (HeraldAssistService.wake()) return
+        if (LunaAssistService.wake()) return
         notifyHeard()
     }
 
@@ -181,7 +181,7 @@ class PhoneWake(
         notifyHeard(resume = true)
     }
 
-    /** Kyllene isn't the phone's assistant: a tap away from Call Hermes, popping up over the lock screen when it can. */
+    /** Luna isn't the phone's assistant: a tap away from Call Hermes, popping up over the lock screen when it can. */
     private fun notifyHeard(resume: Boolean = false) {
         val manager = app.getSystemService(NotificationManager::class.java) ?: return
         manager.createNotificationChannel(
@@ -190,7 +190,7 @@ class PhoneWake(
         val call = PendingIntent.getActivity(
             app, HEARD_REQUEST,
             // The resume phrase's chat is already asked for: the app only has to come up.
-            (if (resume) Intent(app, HeraldActivity::class.java) else Intent(Intent.ACTION_VIEW, "hermes://voice-chat".toUri(), app, HeraldActivity::class.java))
+            (if (resume) Intent(app, LunaActivity::class.java) else Intent(Intent.ACTION_VIEW, "hermes://voice-chat".toUri(), app, LunaActivity::class.java))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

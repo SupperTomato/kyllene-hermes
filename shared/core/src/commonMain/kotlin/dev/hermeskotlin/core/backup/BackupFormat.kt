@@ -78,7 +78,7 @@ class BackupContents(val header: BackupHeader, val sections: JsonObject)
 
 /** Why a backup couldn't be made, read or reached. The app words each one. */
 sealed interface BackupError {
-    /** Not a Kyllene backup, or not JSON at all. */
+    /** Not a Luna backup, or not JSON at all. */
     data object NotABackup : BackupError
 
     /** Over [BACKUP_MAX_BYTES]; it wasn't parsed. */

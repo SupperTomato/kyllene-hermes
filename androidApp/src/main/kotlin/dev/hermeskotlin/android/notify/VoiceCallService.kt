@@ -18,7 +18,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import dev.hermeskotlin.android.HeraldActivity
+import dev.hermeskotlin.android.LunaActivity
 import dev.hermeskotlin.core.voice.VoiceCallNotice
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -100,7 +100,7 @@ class VoiceCallService : Service() {
         const val ACTION_END = "dev.hermeskotlin.voice.END"
         const val ACTION_MUTE = "dev.hermeskotlin.voice.MUTE"
         const val ACTION_UNMUTE = "dev.hermeskotlin.voice.UNMUTE"
-        /** Set on the intent a tap on the call opens Herald with: the voice screen comes back. */
+        /** Set on the intent a tap on the call opens Luna with: the voice screen comes back. */
         const val EXTRA_OPEN_VOICE = "open_voice_call"
 
         fun endIntent(context: Context): PendingIntent = PendingIntent.getService(
@@ -114,7 +114,7 @@ class VoiceCallService : Service() {
 
         fun openIntent(context: Context): PendingIntent = PendingIntent.getActivity(
             context, 2,
-            Intent(context, HeraldActivity::class.java)
+            Intent(context, LunaActivity::class.java)
                 .setAction(Intent.ACTION_MAIN)
                 .addCategory(Intent.CATEGORY_LAUNCHER)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
@@ -222,7 +222,7 @@ class VoiceCallKeeper(
         onMute?.invoke(on)
     }
 
-    /** The notification itself was tapped, opening Herald. */
+    /** The notification itself was tapped, opening Luna. */
     fun opened() {
         onOpen?.invoke()
     }

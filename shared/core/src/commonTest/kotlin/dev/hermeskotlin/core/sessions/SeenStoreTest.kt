@@ -167,7 +167,7 @@ class SeenStoreTest {
         // A plugin's bridge with a source id of its own is outside too.
         assertFalse(seen.isUnread(from("my-discord-bridge", "bridge", at = 1_100.0)))
         assertNull(seen.readUpTo(from("telegram", "tg", at = 1_100.0)))
-        // Herald's and Desktop's own chats, and rows without a source, still get their replies marked.
+        // Luna's and Desktop's own chats, and rows without a source, still get their replies marked.
         assertTrue(seen.isUnread(from("desktop", "app", at = 1_100.0)))
         assertTrue(seen.isUnread(from("cli", "cli", at = 1_100.0)))
         assertTrue(seen.isUnread(from(null, "legacy", at = 1_100.0)))

@@ -63,7 +63,7 @@ internal fun trailIntensity(t: Float, heads: List<Float>, tail: Float): Float {
 }
 
 /**
- * Herald's answer to the assistant glow: light in the accent color running round the screen's edge. It strolls
+ * Luna's answer to the assistant glow: light in the accent color running round the screen's edge. It strolls
  * while the panel waits, swells with your voice while listening, races while Hermes works, and settles
  * to a still rim once the answer is in. Drawn over the app behind; it takes no touches.
  */
@@ -179,7 +179,7 @@ private fun edgeColor(edge: EdgeColors, lit: Float): Color =
 
 /**
  * The edge in the chosen accent: [deep] on the unlit rim, the trail in [bright] and its near-white [head].
- * The circling stroke is drawn in the same light. In Blue these are Herald blue #2F6BF5, #7AA5FF and about #E4EDFF.
+ * The circling stroke is drawn in the same light. In Blue these are Luna blue #2F6BF5, #7AA5FF and about #E4EDFF.
  */
 internal class EdgeColors(val deep: Color, val bright: Color, val head: Color)
 

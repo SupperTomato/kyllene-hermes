@@ -12,7 +12,7 @@ enum class AppIconGroup(val titleRes: StringResource) {
 }
 
 /**
- * The launcher icons Herald comes with. [Blue] is the brand icon every install starts with (Luna's moon since the redesign); the colors are the
+ * The launcher icons Luna comes with. [Blue] is the brand icon every install starts with (Luna's moon since the redesign); the colors are the
  * accents', and the patterns put the outlined mark over a print.
  */
 enum class AppIcon(val labelRes: StringResource, val group: AppIconGroup) {
@@ -28,14 +28,14 @@ enum class AppIcon(val labelRes: StringResource, val group: AppIconGroup) {
     Bubbles(Res.string.app_icon_bubbles, AppIconGroup.Patterns),
 }
 
-/** Which launcher icon Herald shows, and switching it. */
+/** Which launcher icon Luna shows, and switching it. */
 interface AppIcons {
     val current: AppIcon
 
     /** [icon] as the launcher draws it, [sizePx] square, in the phone's own icon shape; null if it can't be drawn. */
     suspend fun picture(icon: AppIcon, sizePx: Int): ImageBitmap?
 
-    /** Shows [icon] in the launcher instead of [current], and opens Herald again from it. */
+    /** Shows [icon] in the launcher instead of [current], and opens Luna again from it. */
     fun apply(icon: AppIcon)
 }
 

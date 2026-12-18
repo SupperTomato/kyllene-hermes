@@ -42,10 +42,10 @@ import dev.hermeskotlin.designsystem.radiusLarge
 import dev.hermeskotlin.designsystem.textSecondary
 import dev.hermeskotlin.designsystem.textTertiary
 import dev.hermeskotlin.designsystem.typography
-import dev.hermeskotlin.designsystem.HeraldMark
+import dev.hermeskotlin.designsystem.LunaMark
 import dev.hermeskotlin.designsystem.wordmark
 import dev.hermeskotlin.desktop.resources.*
-import dev.hermeskotlin.ui.HeraldTheme
+import dev.hermeskotlin.ui.LunaTheme
 import org.jetbrains.compose.resources.stringResource
 
 internal val LUNA_ABOUT_SIZE = DpSize(380.dp, 420.dp)
@@ -60,10 +60,10 @@ fun LunaAboutWindow(visible: Boolean, version: String?, onClose: () -> Unit) {
         state = state,
         title = stringResource(Res.string.tray_about),
         resizable = false,
-        icon = rememberVectorPainter(HeraldMark),
+        icon = rememberVectorPainter(LunaMark),
         onKeyEvent = { event -> (event.type == KeyEventType.KeyDown && event.key == Key.Escape).also { if (it) onClose() } },
     ) {
-        HeraldTheme {
+        LunaTheme {
             val ground = Theme[colors][background]
             LaunchedEffect(ground) { paintWindowBackground(window, ground) }
             LunaAboutContent(version, onClose)

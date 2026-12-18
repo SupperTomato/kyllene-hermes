@@ -228,7 +228,7 @@ class Notify3Actions(
 /**
  * A prompt queued behind a running turn, out of sight (Settings › Notifications › Queued prompts, off by default): one
  * notification per chat with the first one waiting, and Send now (into the running turn) and Cancel. It goes when the
- * queue empties, the chat changes, or Kyllene comes into sight.
+ * queue empties, the chat changes, or Luna comes into sight.
  */
 class Notify3QueuedNotifier(
     private val context: Context,

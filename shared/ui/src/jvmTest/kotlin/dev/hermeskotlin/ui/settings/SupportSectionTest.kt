@@ -16,7 +16,7 @@ import dev.hermeskotlin.ui.update.SupportOffer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** Settings › Support Kyllene: giving from Settings stops the sidebar card asking too. */
+/** Settings › Support Luna: giving from Settings stops the sidebar card asking too. */
 @OptIn(ExperimentalTestApi::class)
 class SupportSectionTest {
     @Test

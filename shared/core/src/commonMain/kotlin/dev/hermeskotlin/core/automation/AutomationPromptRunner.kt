@@ -25,7 +25,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * What an automation (a Tasker action, after l3ad3r1's Hermes-Agent-Android plugin) asks Hermes: [text] as a prompt,
- * in a new chat on [profile] (null: the profile Kyllene is on), or in the stored chat [chatId] to go on with one.
+ * in a new chat on [profile] (null: the profile Luna is on), or in the stored chat [chatId] to go on with one.
  * [timeoutMs] is how long the reply is waited for; the turn itself goes on past it, and its reply lands in the chat.
  */
 data class AutomationPrompt(

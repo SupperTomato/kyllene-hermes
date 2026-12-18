@@ -10,7 +10,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class PhoneTools3Settings(
     /**
-     * Alarms and timers the agent sets are kept and rung by Kyllene itself (an exact alarm, a full-screen alarm over the
+     * Alarms and timers the agent sets are kept and rung by Luna itself (an exact alarm, a full-screen alarm over the
      * lock screen with Stop and Snooze), so the agent can list and cancel them; off, they go to the clock app as before.
      */
     val alarmsInApp: Boolean = false,

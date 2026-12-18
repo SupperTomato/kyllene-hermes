@@ -160,7 +160,7 @@ class OtherChatsWatch {
     private val waitingSince = mutableMapOf<String, Long>()
 
     /**
-     * The chats whose reply is news: it came while the chat screen was watched, or while Herald was away. Only
+     * The chats whose reply is news: it came while the chat screen was watched, or while Luna was away. Only
      * these count on the badge and for Next. A chat merely unread since this phone last opened it (one used on
      * Telegram or Desktop, a reply long known) isn't news, or the dot would never go.
      */

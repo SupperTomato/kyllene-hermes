@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
  * The places the phone watches for the agent, through Android's own proximity alerts (no Google services). Kept on
  * the phone; armed while the Geofences tool is on and disarmed the moment it's switched off, so a place the user
  * still sees listed never fires behind a switch that's off. Android forgets alerts on a restart: every start of
- * Herald arms them again (a restart or an update wakes Herald for that).
+ * Luna arms them again (a restart or an update wakes Luna for that).
  */
 class Geofences(private val context: Context, private val settings: SettingsStore, private val scope: CoroutineScope) : WatchedPlaces {
 
@@ -118,17 +118,17 @@ class Geofences(private val context: Context, private val settings: SettingsStor
         armed -= id
     }
 
-    /** Precise location all the time: proximity alerts need precise access, and fire while Herald is closed. */
+    /** Precise location all the time: proximity alerts need precise access, and fire while Luna is closed. */
     fun allowed(): Boolean = granted(Manifest.permission.ACCESS_FINE_LOCATION) &&
         (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION))
 
     private fun granted(permission: String) = ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
 
-    /** Mutable: Android adds whether the phone entered or left. Explicit, so only Herald's receiver gets it. */
+    /** Mutable: Android adds whether the phone entered or left. Explicit, so only Luna's receiver gets it. */
     private fun intent(id: String): PendingIntent = PendingIntent.getBroadcast(
         context,
         id.hashCode(),
-        Intent(context, GeofenceReceiver::class.java).setAction(ACTION).setData(android.net.Uri.fromParts("herald-place", id, null))
+        Intent(context, GeofenceReceiver::class.java).setAction(ACTION).setData(android.net.Uri.fromParts("luna-place", id, null))
             .putExtra(EXTRA_ID, id),
         PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0),
     )

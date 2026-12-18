@@ -79,7 +79,7 @@ class BackupViewModelTest {
         type("long enough")
         vm.export()
         assertEquals<List<Pair<Set<String>, String?>>>(listOf(setOf(SettingsSection.ID) to "long enough"), ops.exports)
-        assertEquals("kyllene-backup-test-2026-12-04-1015.json", vm.saveName.value)
+        assertEquals("luna-backup-test-2026-12-04-1015.json", vm.saveName.value)
         assertTrue(vm.beginSave())
         assertFalse(vm.beginSave(), "a rotation mustn't open a second Save dialog")
         assertEquals(3, vm.pendingBytes()?.size)
@@ -122,7 +122,7 @@ class BackupViewModelTest {
         vm.openExport(BackupTarget.Gateway)
         type("long enough")
         vm.export()
-        assertEquals(listOf(Triple(HOME, 3, "kyllene-backup-test-2026-12-04-1015.json")), ops.uploads)
+        assertEquals(listOf(Triple(HOME, 3, "luna-backup-test-2026-12-04-1015.json")), ops.uploads)
         assertEquals(BackupStep.Exported(BackupTarget.Gateway), vm.step.value)
         assertNull(vm.saveName.value)
     }
@@ -281,7 +281,7 @@ class BackupViewModelTest {
 
     @Test
     fun deletingABackupTakesItOffTheListAndOnlyOneGoesAtATime() {
-        val older = entry("kyllene-backup-pixel-8-2026-11-30-0900.json")
+        val older = entry("luna-backup-pixel-8-2026-11-30-0900.json")
         ops.listResult = BackupResult.Success(listOf(entry(), older))
         val gate = CompletableDeferred<Unit>().also { ops.deleteGate = it }
         vm.openGatewayList()

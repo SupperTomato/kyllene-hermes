@@ -67,7 +67,7 @@ class NtfyClient(private val client: HttpClient) {
         private const val STREAM_IDLE_MS = 120_000L
         private val TOPIC = Regex("^hp-[0-9a-f]{32}$")
 
-        /** A server Herald will use: https only, since topics and timing pass through it. */
+        /** A server Luna will use: https only, since topics and timing pass through it. */
         fun validServer(url: String): Boolean = Regex("^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?/?$").matches(url.trim())
     }
 }

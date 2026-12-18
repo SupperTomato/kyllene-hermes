@@ -51,7 +51,7 @@ android-wear-minSdk = "30"
 # Rendered Compose layout tests on the Android host. Test-only: no production code or SDK changes.
 robolectric = "4.18.1"
 junit4 = "4.13.2"
-# Pebble companion: the Pebble phone app's messaging to Kyllene's watchapp (pebbleApp)
+# Pebble companion: the Pebble phone app's messaging to Luna's watchapp (pebbleApp)
 pebblekit2 = "1.3.2"
 
 android-compileSdk = "37"

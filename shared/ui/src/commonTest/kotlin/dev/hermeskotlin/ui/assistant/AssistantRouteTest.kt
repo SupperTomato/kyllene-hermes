@@ -9,7 +9,7 @@ class AssistantRouteTest {
     private val gateway = "https://hermes.example"
 
     @Test
-    fun nothingPickedAnswersInANewChatAsTheProfileKylleneIsOn() {
+    fun nothingPickedAnswersInANewChatAsTheProfileLunaIsOn() {
         assertEquals(AssistantRoute("work", null), assistantRoute(AppSettings(), gateway, "work"))
         assertEquals(AssistantRoute(null, null), assistantRoute(null, gateway, null))
         // A new chat picked is the same.
@@ -18,7 +18,7 @@ class AssistantRouteTest {
     }
 
     @Test
-    fun aPickedChatOpensEveryTimeWhateverProfileKylleneIsOn() {
+    fun aPickedChatOpensEveryTimeWhateverProfileLunaIsOn() {
         val settings = AppSettings(assistantTargets = mapOf(gateway to CallTarget(sessionId = "s1", label = "Errands")))
         assertEquals(AssistantRoute(null, "s1"), assistantRoute(settings, gateway, "work"))
     }

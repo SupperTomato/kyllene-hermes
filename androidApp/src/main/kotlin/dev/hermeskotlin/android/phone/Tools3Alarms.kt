@@ -19,7 +19,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 /**
- * The Alarms tool's side for alarms Kyllene keeps ([Tools3AlarmBook]): setting one after the same question as the
+ * The Alarms tool's side for alarms Luna keeps ([Tools3AlarmBook]): setting one after the same question as the
  * clock app's, listing them, and cancelling one, which asks every time (it changes something that's there). Used by
  * `phone_alarm` and by the connector's `alarms.*` and `timers.start`. [profile] is the agent's on the connector path:
  * each agent sees and cancels only its own there; on herald-push the gateway doesn't say, so every one is listed.
@@ -28,7 +28,7 @@ internal class Tools3Alarms(private val context: Context, private val confirmati
 
     private val book: Tools3AlarmBook? get() = GlobalContext.getOrNull()?.getOrNull()
 
-    /** Whether alarms go to Kyllene's own book (the user's choice under Alarms) rather than the clock app. */
+    /** Whether alarms go to Luna's own book (the user's choice under Alarms) rather than the clock app. */
     fun inApp(): Boolean =
         GlobalContext.getOrNull()?.getOrNull<SettingsStore>()?.settings?.value?.phoneTools3?.alarmsInApp == true && book != null
 
@@ -52,7 +52,7 @@ internal class Tools3Alarms(private val context: Context, private val confirmati
         return answer(book.addTimer(seconds, label, profile))
     }
 
-    /** The alarms and timers Kyllene keeps (for [profile] when given), soonest first. */
+    /** The alarms and timers Luna keeps (for [profile] when given), soonest first. */
     suspend fun list(profile: String?): JsonObject {
         val alarms = book?.list(profile).orEmpty()
         val now = System.currentTimeMillis()
@@ -77,7 +77,7 @@ internal class Tools3Alarms(private val context: Context, private val confirmati
         }
     }
 
-    // The connector's operations (ConnectorOperations): unavailable as before while Kyllene doesn't keep alarms.
+    // The connector's operations (ConnectorOperations): unavailable as before while Luna doesn't keep alarms.
 
     suspend fun connectorList(profile: String): JsonObject {
         if (!inApp() && book?.list(profile).isNullOrEmpty()) throw ConnectorUnavailable(CLOCK_APP)

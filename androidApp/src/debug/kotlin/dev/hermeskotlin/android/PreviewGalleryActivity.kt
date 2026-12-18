@@ -6,14 +6,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import dev.hermeskotlin.ui.preview.HeraldPreview
+import dev.hermeskotlin.ui.preview.LunaPreview
 import dev.hermeskotlin.ui.preview.PreviewScene
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
  * Debug builds only: shows one sample screen full-screen, for the README screenshots.
- * `adb shell am start -n dev.herald.android/dev.hermeskotlin.android.PreviewGalleryActivity --es scene Reply --ez dark true`
+ * `adb shell am start -n io.github.suppertomato.luna/dev.hermeskotlin.android.PreviewGalleryActivity --es scene Reply --ez dark true`
  * (and `--es accent Violet` for another accent preset, `--ez glow false` with the Glow setting off).
  */
 class PreviewGalleryActivity : ComponentActivity() {
@@ -26,8 +26,8 @@ class PreviewGalleryActivity : ComponentActivity() {
         val accent = intent.getStringExtra("accent")
         val glow = intent.getBooleanExtra("glow", true)
         setContent {
-            if (accent != null) HeraldPreview(scene, dark, accent, glow, galleryMediaLoader = ::loadGalleryPicture)
-            else HeraldPreview(scene, dark, glow = glow, galleryMediaLoader = ::loadGalleryPicture)
+            if (accent != null) LunaPreview(scene, dark, accent, glow, galleryMediaLoader = ::loadGalleryPicture)
+            else LunaPreview(scene, dark, glow = glow, galleryMediaLoader = ::loadGalleryPicture)
         }
     }
 

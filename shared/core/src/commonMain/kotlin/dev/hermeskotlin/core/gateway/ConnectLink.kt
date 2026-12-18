@@ -29,7 +29,7 @@ data class ConnectLink(
 
     companion object {
         /**
-         * The link [text] holds: a `hermes://connect` (or `herald://connect`) link with a usable `url`, or a bare
+         * The link [text] holds: a `hermes://connect` (or `luna://connect`, or an older app name's) link with a usable `url`, or a bare
          * gateway address (`http://…`, as a QR code of the address alone has it). Null for anything else.
          */
         fun parse(text: String?): ConnectLink? {
@@ -38,7 +38,7 @@ data class ConnectLink(
             if (scheme == "http" || scheme == "https") {
                 return GatewayUrl.parseOrNull(raw)?.let { ConnectLink(it.value) }
             }
-            if (scheme != CONNECT_LINK_SCHEME && scheme != CONNECT_LINK_DESKTOP_SCHEME) return null
+            if (!isConnectLinkScheme(scheme)) return null
             val uri = runCatching { Url(raw) }.getOrNull() ?: return null
             if (!uri.host.equals(CONNECT_LINK_HOST, ignoreCase = true)) return null
             val url = uri.parameters["url"]?.let(GatewayUrl::parseOrNull)?.value ?: return null
@@ -51,8 +51,16 @@ data class ConnectLink(
 }
 
 const val CONNECT_LINK_SCHEME = "hermes"
-const val CONNECT_LINK_DESKTOP_SCHEME = "herald"
+const val CONNECT_LINK_DESKTOP_SCHEME = "luna"
 const val CONNECT_LINK_HOST = "connect"
+
+/** Schemes of the app's names before Luna, whose setup links old QR codes may still carry. */
+val CONNECT_LINK_LEGACY_SCHEMES = setOf("herald", "kyllene")
+
+/** Whether [scheme] (any case) is one a setup link may have. */
+fun isConnectLinkScheme(scheme: String): Boolean = scheme.lowercase().let {
+    it == CONNECT_LINK_SCHEME || it == CONNECT_LINK_DESKTOP_SCHEME || it in CONNECT_LINK_LEGACY_SCHEMES
+}
 private const val CONNECT_LINK_NAME_MAX = 60
 
 /**
