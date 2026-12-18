@@ -189,7 +189,11 @@ internal fun ConnectScreen(
         onCancel = onCancel,
         // A fresh install can't open Settings yet, so its Import is here; adding a gateway, Settings has it.
         onImportBackup = importBackup.takeIf { onCancel == null },
-        setup = { ConnectSetupHelpers(fromLink, lan, viewModel::scanned, viewModel::searchLan, viewModel::pickLan) },
+        setup = {
+            ConnectSetupHelpers(fromLink, lan, viewModel::scanned, viewModel::searchLan, viewModel::pickLan)
+            // The desktop: signed in from the phone by a QR code (signin4/Signin4PairFromPhone.kt).
+            dev.hermeskotlin.ui.signin4.Signin4PairFromPhone(onContinue)
+        },
     )
     BackupPages(backup, pushAvailable = koinInject<PushSetup>().available, onRestored = onBackupRestored)
     }
@@ -360,6 +364,8 @@ internal fun ConnectView(
             }
             LunaOnboardingRow(Lucide.KeyRound, LunaOnbTint.key, stringResource(Res.string.connect_behind_access), onClick = { accessOpen = !accessOpen }, expanded = accessOpen)
             if (accessOpen) LunaOnboardingOpened { AccessTokenFields(access, state.accessError, test) }
+            // A reverse proxy's own user name and password (signin4/Signin4ProxyLogin.kt).
+            dev.hermeskotlin.ui.signin4.Signin4ProxyLoginRow(url.text.toString(), result, test)
 
             if (picker.available) {
                 LunaOnboardingDivider()

@@ -118,12 +118,14 @@ val coreModule = module {
     single { AccessTokens(get()) }
     single { NativeTokens(get()) }
     single { dev.hermeskotlin.core.auth.SessionTokens(get()) }
+    // Sign-in extras: a reverse proxy's basic auth, the tailnet identity sign-in, pairing a computer (core/signin4).
+    includes(dev.hermeskotlin.core.signin4.signin4CoreModule)
     single { dev.hermeskotlin.core.sessions.ChatFolders(get()) }
     single { dev.hermeskotlin.core.sessions.SessionActivityApi(get()) }
     single { dev.hermeskotlin.core.gateway.LanGatewaySearch(get(), localNetwork = get()) }
     single { ClientCertAliases() }
     // One engine for the REST calls and the /api/ws upgrade, presenting each gateway's client certificate.
-    single { createHttpClient(engine = mtlsEngine(get(), get(), get()), cookies = get<PersistentCookiesStorage>(), access = get(), bearer = get(), sessionTokens = get(), gatewayHeaders = true) }
+    single { createHttpClient(engine = mtlsEngine(get(), get(), get()), cookies = get<PersistentCookiesStorage>(), access = get(), bearer = get(), sessionTokens = get(), gatewayHeaders = true, proxyLogins = get()) }
     single { GatewayProbe(get(), get()) }
     single {
         val client = get<HttpClient>()

@@ -105,6 +105,12 @@ sealed interface GatewayFailure {
 
     /** None of these: the error's own message is all there is. */
     data object Other : GatewayFailure
+
+    /**
+     * The reverse proxy in front of the gateway asked for its basic-auth login (a 401 offering `Basic`); [loginSent]
+     * says whether one went with the request, so whether it was turned down (signin4/ProxyBasicAuth.kt).
+     */
+    data class ProxyLogin(val loginSent: Boolean) : GatewayFailure
 }
 
 /** Why [error], thrown by a call or the socket, failed. */

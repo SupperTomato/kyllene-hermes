@@ -313,6 +313,9 @@ internal fun checkNoteText(note: CheckNote): String {
         CheckNote.Kind.CertUntrusted -> Res.string.reach_check_cert_untrusted
         CheckNote.Kind.CertChanged -> Res.string.reach_check_cert_changed
         CheckNote.Kind.FixReviewCertificate -> Res.string.reach_check_fix_cert
+        CheckNote.Kind.ProxyLoginNeeded -> Res.string.port4_signin4_proxy_needed
+        CheckNote.Kind.ProxyLoginRefused -> Res.string.port4_signin4_proxy_refused
+        CheckNote.Kind.FixProxyLogin -> Res.string.port4_signin4_proxy_fix
     }
     return stringResource(res, *note.args.toTypedArray())
 }
