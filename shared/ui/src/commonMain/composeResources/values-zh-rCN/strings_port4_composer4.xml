@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="composer4_expand">展开草稿</string>
+    <string name="composer4_done">完成</string>
+    <string name="composer4_send">发送</string>
+    <string name="composer4_editor_title">草稿</string>
+    <string name="composer4_editor_placeholder">写下你的消息。回车键换行。</string>
+    <string name="composer4_text_size">文字大小</string>
+    <string name="composer4_text_size_detail">此聊天的消息，在“设置 › 文字大小”之上。</string>
+    <string name="composer4_text_smaller">缩小文字</string>
+    <string name="composer4_text_larger">放大文字</string>
+    <string name="composer4_text_reset">重置</string>
+    <string name="composer4_scan">扫描文档</string>
+    <string name="composer4_scan_pages_title">已扫描的页面</string>
+    <string name="composer4_scan_discard">丢弃</string>
+    <string name="composer4_scan_add_page">添加页面</string>
+    <string name="composer4_scan_attach">附加 PDF</string>
+    <string name="composer4_scan_page_number">第 %1$d 页</string>
+    <string name="composer4_scan_pages_note">只有在你发送消息时，PDF 才会发给 Hermes。</string>
+    <string name="composer4_scan_no_camera_permission">Luna 需要相机才能扫描页面。</string>
+    <string name="composer4_scan_failed">无法附加扫描件。</string>
+    <string name="composer4_desk_no_unread">没有未读邮件</string>
+    <string name="composer4_desk_glance">Hermes 速览</string>
+    <string name="composer4_desk_glance_detail">床头模式显示时，最多每 15 分钟向 Hermes 询问一次你的下一个日程和未读邮件。每次询问都是网关上的一轮对话；Hermes 只被要求查看，绝不更改任何内容。</string>
+    <string name="composer4_desk_prompt_label">Luna 向 Hermes 询问的内容</string>
+    <string name="composer4_desk_on_charge">充电时打开</string>
+    <string name="composer4_desk_on_charge_detail">在 Luna 打开时为手机接上电源，会显示床头模式。</string>
+    <plurals name="composer4_words">
+        <item quantity="other">%1$d 个词</item>
+    </plurals>
+    <plurals name="composer4_scan_pages">
+        <item quantity="other">%1$d 页。添加下一页，或将它们合并为一个 PDF 附加。</item>
+    </plurals>
+    <plurals name="composer4_desk_unread">
+        <item quantity="other">%1$d 封未读邮件</item>
+    </plurals>
+</resources>

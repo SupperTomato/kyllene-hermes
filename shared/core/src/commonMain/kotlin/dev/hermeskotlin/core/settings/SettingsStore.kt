@@ -814,6 +814,10 @@ data class AppSettings(
     /** The agent's browser docked beside the chat (browser4, core/browser4/BrowserDockSettings.kt). This device's only. */
     @DeviceLocal
     val browserDock: dev.hermeskotlin.core.browser4.BrowserDockSettings = dev.hermeskotlin.core.browser4.BrowserDockSettings(),
+    // --- composer4 (round 4) ---
+    /** The desk screen's glance from Hermes and opening it on charge; both off (core/composer4/DeskGlance.kt). */
+    @DeviceLocal
+    val composer4: dev.hermeskotlin.core.composer4.Composer4Settings = dev.hermeskotlin.core.composer4.Composer4Settings(),
 )
 
 /** Where [AppSettings.lastProjects] keeps [gateway]'s project for [profile] (null: the launch profile). */

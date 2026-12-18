@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="composer4_expand">Expandir o rascunho</string>
+    <string name="composer4_done">Concluído</string>
+    <string name="composer4_send">Enviar</string>
+    <string name="composer4_editor_title">Rascunho</string>
+    <string name="composer4_editor_placeholder">Escreva sua mensagem. Enter começa uma nova linha.</string>
+    <string name="composer4_text_size">Tamanho do texto</string>
+    <string name="composer4_text_size_detail">As mensagens desta conversa, além de Configurações › Tamanho do texto.</string>
+    <string name="composer4_text_smaller">Texto menor</string>
+    <string name="composer4_text_larger">Texto maior</string>
+    <string name="composer4_text_reset">Redefinir</string>
+    <string name="composer4_scan">Digitalizar documento</string>
+    <string name="composer4_scan_pages_title">Páginas digitalizadas</string>
+    <string name="composer4_scan_discard">Descartar</string>
+    <string name="composer4_scan_add_page">Adicionar página</string>
+    <string name="composer4_scan_attach">Anexar PDF</string>
+    <string name="composer4_scan_page_number">Página %1$d</string>
+    <string name="composer4_scan_pages_note">O PDF só vai para o Hermes quando você envia a mensagem.</string>
+    <string name="composer4_scan_no_camera_permission">O Luna precisa da câmera para digitalizar páginas.</string>
+    <string name="composer4_scan_failed">Não foi possível anexar a digitalização.</string>
+    <string name="composer4_desk_no_unread">Nenhum e-mail não lido</string>
+    <string name="composer4_desk_glance">Resumo do Hermes</string>
+    <string name="composer4_desk_glance_detail">Enquanto o modo de cabeceira aparece, pergunta ao Hermes pelo seu próximo evento e e-mails não lidos, no máximo a cada 15 minutos. Cada pergunta é um turno no seu gateway; o Hermes só deve olhar, nunca mudar nada.</string>
+    <string name="composer4_desk_prompt_label">O que o Luna pergunta ao Hermes</string>
+    <string name="composer4_desk_on_charge">Abrir ao carregar</string>
+    <string name="composer4_desk_on_charge_detail">Ligar o telefone na tomada com o Luna aberto mostra o modo de cabeceira.</string>
+    <plurals name="composer4_words">
+        <item quantity="one">%1$d palavra</item>
+        <item quantity="other">%1$d palavras</item>
+    </plurals>
+    <plurals name="composer4_scan_pages">
+        <item quantity="one">%1$d página. Adicione a próxima ou anexe-as como um único PDF.</item>
+        <item quantity="other">%1$d páginas. Adicione a próxima ou anexe-as como um único PDF.</item>
+    </plurals>
+    <plurals name="composer4_desk_unread">
+        <item quantity="one">%1$d e-mail não lido</item>
+        <item quantity="other">%1$d e-mails não lidos</item>
+    </plurals>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="composer4_expand">Entwurf vergrößern</string>
+    <string name="composer4_done">Fertig</string>
+    <string name="composer4_send">Senden</string>
+    <string name="composer4_editor_title">Entwurf</string>
+    <string name="composer4_editor_placeholder">Schreib deine Nachricht. Die Eingabetaste beginnt eine neue Zeile.</string>
+    <string name="composer4_text_size">Textgröße</string>
+    <string name="composer4_text_size_detail">Die Nachrichten dieses Chats, zusätzlich zu Einstellungen › Textgröße.</string>
+    <string name="composer4_text_smaller">Kleinerer Text</string>
+    <string name="composer4_text_larger">Größerer Text</string>
+    <string name="composer4_text_reset">Zurücksetzen</string>
+    <string name="composer4_scan">Dokument scannen</string>
+    <string name="composer4_scan_pages_title">Gescannte Seiten</string>
+    <string name="composer4_scan_discard">Verwerfen</string>
+    <string name="composer4_scan_add_page">Seite hinzufügen</string>
+    <string name="composer4_scan_attach">PDF anhängen</string>
+    <string name="composer4_scan_page_number">Seite %1$d</string>
+    <string name="composer4_scan_pages_note">Das PDF geht erst an Hermes, wenn du die Nachricht sendest.</string>
+    <string name="composer4_scan_no_camera_permission">Luna braucht die Kamera, um Seiten zu scannen.</string>
+    <string name="composer4_scan_failed">Der Scan konnte nicht angehängt werden.</string>
+    <string name="composer4_desk_no_unread">Keine ungelesenen Mails</string>
+    <string name="composer4_desk_glance">Blick von Hermes</string>
+    <string name="composer4_desk_glance_detail">Solange der Nachttischmodus läuft, fragt Luna Hermes höchstens alle 15 Minuten nach deinem nächsten Termin und ungelesenen Mails. Jede Frage ist ein Zug auf deinem Gateway; Hermes soll nur nachsehen, nie etwas ändern.</string>
+    <string name="composer4_desk_prompt_label">Was Luna Hermes fragt</string>
+    <string name="composer4_desk_on_charge">Beim Laden öffnen</string>
+    <string name="composer4_desk_on_charge_detail">Wenn du das Telefon einsteckst, während Luna offen ist, erscheint der Nachttischmodus.</string>
+    <plurals name="composer4_words">
+        <item quantity="one">%1$d Wort</item>
+        <item quantity="other">%1$d Wörter</item>
+    </plurals>
+    <plurals name="composer4_scan_pages">
+        <item quantity="one">%1$d Seite. Füge die nächste hinzu oder hänge sie als ein PDF an.</item>
+        <item quantity="other">%1$d Seiten. Füge die nächste hinzu oder hänge sie als ein PDF an.</item>
+    </plurals>
+    <plurals name="composer4_desk_unread">
+        <item quantity="one">%1$d ungelesene E-Mail</item>
+        <item quantity="other">%1$d ungelesene E-Mails</item>
+    </plurals>
+</resources>

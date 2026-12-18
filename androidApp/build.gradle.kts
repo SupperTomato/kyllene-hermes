@@ -203,6 +203,7 @@ dependencies {
     "fullImplementation"(libs.kotlinx.coroutines.play.services)
     // Scans a gateway's setup QR code on the connect screen (Google's code scanner: no camera permission).
     "fullImplementation"(libs.play.services.code.scanner)
+    "fullImplementation"(libs.play.services.mlkit.document.scanner)
     // Android Auto lists the app as a calling app, so its live calls show in the car (AutoCallService).
     "fullImplementation"(libs.androidx.car.app)
     // On-phone speech-to-text with downloaded models (SherpaSpeechDecoder): a prebuilt native library, so `full` only.

@@ -128,10 +128,13 @@ fun BedsideOverlay(settings: AppSettings) {
             }
         }
         val time = remember(now / BEDSIDE_TICK_MILLIS) { bedsideTime(now) }
-        val night = settings.bedsideDimAtNight && bedsideNight(time.hour)
+        // The desk screen (composer4/DeskScreen.kt): night follows the theme schedule; a tap at night lifts the dimming.
+        val night = settings.bedsideDimAtNight && dev.hermeskotlin.ui.composer4.deskScreenNightNow(settings, now)
+        val wake = dev.hermeskotlin.ui.composer4.rememberDeskWake()
+        val dimNow = night && !wake.awake()
         val working = chatState?.running == true
         KeepScreenOn(settings.bedsideKeepScreenOn)
-        BedsideBrightness(night)
+        BedsideBrightness(dimNow)
         PlatformBackHandler(enabled = true) { BedsideMode.close() }
         // Always the night sky, as calls are: a bright Dawn page has no place by a bed in the dark.
         val palette = dev.hermeskotlin.ui.rememberAppAccent(settings.accent)
@@ -144,7 +147,7 @@ fun BedsideOverlay(settings: AppSettings) {
                         night -> BedsideMood.Night
                         else -> BedsideMood.Idle
                     },
-                    dim = night,
+                    dim = dimNow,
                     onTalk = sources?.second?.let { links ->
                         {
                             BedsideMode.close()
@@ -152,6 +155,8 @@ fun BedsideOverlay(settings: AppSettings) {
                         }
                     },
                     onClose = BedsideMode::close,
+                    glance = dev.hermeskotlin.ui.composer4.deskGlanceShown(settings),
+                    onWake = { wake.poke() },
                 )
             }
         }
@@ -167,17 +172,30 @@ private const val BEDSIDE_TICK_MILLIS = 60_000L
  * starts a voice chat. At night ([dim]) the stars go, everything is drawn fainter and the clock turns a warm gold.
  */
 @Composable
-internal fun BedsideView(time: BedsideTime, mood: BedsideMood, dim: Boolean, onTalk: (() -> Unit)?, onClose: () -> Unit) {
+internal fun BedsideView(
+    time: BedsideTime,
+    mood: BedsideMood,
+    dim: Boolean,
+    onTalk: (() -> Unit)?,
+    onClose: () -> Unit,
+    /** Hermes's glance under the clock (composer4/DeskScreen.kt); null: none. */
+    glance: dev.hermeskotlin.core.composer4.DeskGlance? = null,
+    /** A tap anywhere: at night it lifts the dimming for a while. */
+    onWake: () -> Unit = {},
+) {
     Box(
         Modifier
             .fillMaxSize()
             .skyBackground(stars = !dim)
             // Every press stops here, never reaching the app beneath.
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onWake() }
             .windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
+        // A short window (the Flip's cover screen) gets a smaller moon and clock, so the glance and the hint still fit.
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val compact = maxHeight < BEDSIDE_COMPACT_HEIGHT
         Column(
-            Modifier.fillMaxSize().alpha(if (dim) BEDSIDE_DIM_ALPHA else 1f).padding(24.dp),
+            Modifier.fillMaxSize().alpha(if (dim) BEDSIDE_DIM_ALPHA else 1f).padding(if (compact) 16.dp else 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -185,7 +203,7 @@ internal fun BedsideView(time: BedsideTime, mood: BedsideMood, dim: Boolean, onT
             Box(
                 Modifier
                     // Room round the moon for its glow, inside the touch target.
-                    .size(132.dp)
+                    .size(if (compact) 76.dp else 132.dp)
                     .then(
                         if (onTalk == null) Modifier
                         else Modifier.clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClickLabel = talk, onClick = onTalk),
@@ -194,27 +212,33 @@ internal fun BedsideView(time: BedsideTime, mood: BedsideMood, dim: Boolean, onT
                 contentAlignment = Alignment.Center,
             ) {
                 // Dim: a quiet moon by the clock, never a lamp.
-                MoonOrb(88.dp, if (mood == BedsideMood.Working) MoonOrbState.Thinking else MoonOrbState.Idle)
+                MoonOrb(if (compact) 52.dp else 88.dp, if (mood == BedsideMood.Working) MoonOrbState.Thinking else MoonOrbState.Idle)
             }
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(if (compact) 8.dp else 28.dp))
             Text(
                 time.clock,
-                style = Theme[typography][display].copy(fontSize = 76.sp, lineHeight = 82.sp, fontWeight = FontWeight.Normal),
+                style = Theme[typography][display].copy(
+                    fontSize = if (compact) 54.sp else 76.sp,
+                    lineHeight = if (compact) 58.sp else 82.sp,
+                    fontWeight = FontWeight.Normal,
+                ),
                 color = if (dim) Theme[colors][accentText] else Theme[colors][text],
                 maxLines = 1,
             )
             Text(
                 time.date,
-                style = Theme[typography][body].copy(fontSize = 17.sp, lineHeight = 24.sp),
+                style = Theme[typography][body].copy(fontSize = if (compact) 15.sp else 17.sp, lineHeight = if (compact) 20.sp else 24.sp),
                 color = Theme[colors][textSecondary],
-                modifier = Modifier.padding(top = 4.dp),
+                modifier = Modifier.padding(top = if (compact) 2.dp else 4.dp),
             )
-            Spacer(Modifier.height(36.dp))
+            dev.hermeskotlin.ui.composer4.DeskGlanceLines(glance, Modifier.padding(top = if (compact) 10.dp else 20.dp))
+            Spacer(Modifier.height(if (compact) 14.dp else 36.dp))
             Text(
                 stringResource(if (mood == BedsideMood.Working) Res.string.port2_bedside_working else Res.string.port2_bedside_tap),
-                style = Theme[typography][body],
+                style = Theme[typography][if (compact) bodySmall else body],
                 color = Theme[colors][textSecondary],
             )
+        }
         }
         IconButton(
             Lucide.X,
@@ -228,3 +252,6 @@ internal fun BedsideView(time: BedsideTime, mood: BedsideMood, dim: Boolean, onT
 
 /** At night everything is drawn this faint, on top of the window's own brightness going down. */
 private const val BEDSIDE_DIM_ALPHA = 0.8f
+
+/** Below this height bedside mode draws its compact face. */
+private val BEDSIDE_COMPACT_HEIGHT = 480.dp

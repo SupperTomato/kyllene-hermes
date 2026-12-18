@@ -91,9 +91,16 @@ actual fun rememberAttachmentPicker(
     // Record video, with a review before it's attached (chatextras4/VideoCapture.android.kt).
     val video = dev.hermeskotlin.ui.chatextras4.rememberChatExtras4VideoCapture(context, { picked(listOf(it)) }, { failed(it) })
 
+    // Scan document: Google's scanner in the full build, else page by page with the camera (composer4/Composer4Scan.android.kt).
+    val scan = dev.hermeskotlin.ui.composer4.rememberComposer4DocumentScan(context, { picked(listOf(it)) }, { failed(it) })
+
     return remember {
         object : AttachmentPicker {
             override val canRecordVideo = true
+
+            override val canScanDocument = true
+
+            override fun scanDocument() = scan.start()
 
             override fun recordVideo() = video.record()
 
