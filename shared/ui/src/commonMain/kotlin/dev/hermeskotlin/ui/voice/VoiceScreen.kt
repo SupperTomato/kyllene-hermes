@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
@@ -118,11 +119,12 @@ internal fun VoiceScreen(
     onInputMode: ((VoiceInputMode) -> Unit)? = null,
     /** What you said last, shown over Hermes's words while it answers; kept from [state]'s captions as they come. */
     heard: String? = null,
+    mobileControls: Boolean = !isDesktop,
 ) {
     PlatformBackHandler(enabled = active, onBack = onMinimize)
     // This phone's cutting in and noise line, tuned while the chat runs (ListeningTuning).
     var tuning by rememberSaveable { mutableStateOf(false) }
-    val tunable = listeningTunable(state) && !isDesktop
+    val tunable = listeningTunable(state) && mobileControls
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
@@ -131,9 +133,11 @@ internal fun VoiceScreen(
             .pointerInput(Unit) { detectTapGestures {} }
             .semantics { isTraversalGroup = true },
     ) {
-        // The moon gives way on a short screen (landscape, a large font) so the captions and buttons always fit.
-        val stage = (maxHeight * 0.38f).coerceIn(112.dp, 336.dp)
         val roomy = maxHeight >= 600.dp
+        // Leave room for both speakers' captions and the mode picker as text grows or the window gets shorter.
+        val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val stageFraction = if (roomy) 0.34f else 0.26f
+        val stage = (maxHeight * (stageFraction / fontScale)).coerceIn(72.dp, 336.dp)
         Column(
             Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Vertical)),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -202,9 +206,9 @@ internal fun VoiceScreen(
                 SpokenVolumeNotice()
                 // Standby, a phone call's pause, the call's tasks and what's better seen than heard (round 3).
                 LiveCallScreenExtras(state, visuals.takeIf { captions }, onWake)
-                if (onInputMode != null && !state.live && !isDesktop) VoiceModeChoice(state.inputMode, onInputMode)
+                if (onInputMode != null && !state.live && mobileControls) VoiceModeChoice(state.inputMode, onInputMode)
             }
-            VoiceControls(state, captions, onToggleCaptions, onSkip, onMute, onEnd, onType, onSendNow, onRepeat, onCamera, photos)
+            VoiceControls(state, captions, onToggleCaptions, onSkip, onMute, onEnd, onType, onSendNow, onRepeat, onCamera, photos, roomy)
         }
     }
 }
@@ -260,7 +264,7 @@ private fun VoiceCaptions(state: VoiceChatState, lastReply: String?, captions: B
     var yours by remember { mutableStateOf(heard) }
     LaunchedEffect(said, mine) { if (mine) yours = said }
     // Clipped outside its padding, so the card's soft shadow (Dawn) isn't cut to a hard band.
-    Box(modifier.clipToBounds().padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 28.dp), contentAlignment = Alignment.TopCenter) {
+    Box(modifier.clipToBounds().padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 12.dp), contentAlignment = Alignment.TopCenter) {
         if (!captions) return@Box
         val you = stringResource(Res.string.voice_you)
         val bot = LocalReplySpeaker.current?.name ?: "Hermes"
@@ -328,6 +332,7 @@ private fun VoiceControls(
     onRepeat: () -> Unit,
     onCamera: (() -> Unit)?,
     photos: Int,
+    roomy: Boolean,
 ) {
     val talk = talkButton(state)
     val first: VoiceControl? = when {
@@ -379,8 +384,10 @@ private fun VoiceControls(
         val side = if (count <= 3) 32.dp else if (count == 4) 16.dp else 8.dp
         val share = (maxWidth - side * 2) / count
         val size: Dp = (share - 8.dp).coerceIn(52.dp, 68.dp)
+        val top = if (roomy) 14.dp else 8.dp
+        val bottom = if (roomy) 40.dp else 12.dp
         Row(
-            Modifier.fillMaxWidth().padding(start = side, end = side, top = 14.dp, bottom = 40.dp),
+            Modifier.fillMaxWidth().padding(start = side, end = side, top = top, bottom = bottom),
             verticalAlignment = Alignment.Top,
         ) {
             controls.forEach { control ->

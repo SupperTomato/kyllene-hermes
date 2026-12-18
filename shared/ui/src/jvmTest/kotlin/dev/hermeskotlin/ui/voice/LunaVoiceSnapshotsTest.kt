@@ -60,13 +60,23 @@ import kotlin.test.assertTrue
  */
 class LunaVoiceSnapshotsTest {
 
-    private fun snapshot(name: String, scheme: ColorScheme, widthDp: Int = 360, heightDp: Int = 880, content: @Composable () -> Unit): File {
+    private fun snapshot(
+        name: String,
+        scheme: ColorScheme,
+        widthDp: Int = 360,
+        heightDp: Int = 880,
+        fontScale: Float = 1f,
+        content: @Composable () -> Unit,
+    ): File {
         val scale = 2f
         val out = File("build/magpie-snapshots/$name.png").absoluteFile
         out.parentFile.mkdirs()
         val errors = mutableListOf<Throwable>()
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
-        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
+        ImageComposeScene(
+            (widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale, fontScale),
+            coroutineContext = Dispatchers.Unconfined + handler,
+        ) {
             hermesTheme(AccentPalette.Gold, HermesLook.Default)(scheme) {
                 // Still: one frame of each animation, the same every run.
                 CompositionLocalProvider(LocalLunaMotion provides false, LocalAccentPalette provides AccentPalette.Gold) {
@@ -89,7 +99,7 @@ class LunaVoiceSnapshotsTest {
     private val modes = listOf("night" to MoonlightNight, "dawn" to MoonlightDawn)
 
     @Composable
-    private fun Talk(state: VoiceChatState, lastReply: String? = null, heard: String? = null, onInputMode: ((VoiceInputMode) -> Unit)? = null) {
+    private fun Talk(state: VoiceChatState, lastReply: String? = null, heard: String? = null) {
         VoiceScreen(
             active = true,
             chatTitle = "Trip to Kyoto",
@@ -102,8 +112,9 @@ class LunaVoiceSnapshotsTest {
             onMute = {},
             onEnd = {},
             onType = {},
-            onInputMode = onInputMode,
+            onInputMode = {},
             heard = heard,
+            mobileControls = true,
         )
     }
 
@@ -135,7 +146,6 @@ class LunaVoiceSnapshotsTest {
                 Talk(
                     VoiceChatState(VoicePhase.Listening, inputMode = VoiceInputMode.PushToTalk, waitingToTalk = true),
                     lastReply = SHORT_REPLY,
-                    onInputMode = {},
                 )
             }
         }
@@ -156,12 +166,16 @@ class LunaVoiceSnapshotsTest {
                 )
             }
             snapshot("luna-voice-call-ended-$mode", scheme) {
-                Box(Modifier.fillMaxSize()) {
-                    InCallView(PhoneCallState(caller = "Hermes", voice = VoiceChatState(VoicePhase.Off, live = true), ended = true), seconds = 252, onMute = {}, onEnd = {})
-                    // Where the chat shows it after the call, here over the empty captions' space.
-                    Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 200.dp)) {
-                        LiveCallSummaryCard(LiveCallSummary(252_000, "gpt-realtime", LiveCallEndReason.You, usdPerMinute = 0.06), onDismiss = {})
-                    }
+                InCallView(
+                    PhoneCallState(caller = "Hermes", voice = VoiceChatState(VoicePhase.Off, live = true), ended = true),
+                    seconds = 252,
+                    onMute = {},
+                    onEnd = {},
+                )
+            }
+            snapshot("luna-voice-call-summary-$mode", scheme, heightDp = 200) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    LiveCallSummaryCard(LiveCallSummary(252_000, "gpt-realtime", LiveCallEndReason.You, usdPerMinute = 0.06), onDismiss = {})
                 }
             }
             snapshot("luna-voice-incoming-$mode", scheme) {
@@ -280,9 +294,18 @@ class LunaVoiceSnapshotsTest {
         snapshot("luna-voice-cover-night", MoonlightNight, widthDp = 340, heightDp = 350) {
             Talk(VoiceChatState(VoicePhase.Listening, level = 0.2f, caption = NARA))
         }
-        snapshot("luna-voice-large-text-dawn", MoonlightDawn) {
-            CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides Density(2f, 1.3f)) {
-                Talk(VoiceChatState(VoicePhase.Speaking, caption = SHORT_REPLY, captionIsVoice = true), heard = NARA)
+        for ((mode, scheme) in modes) {
+            snapshot("luna-voice-large-text-$mode", scheme, fontScale = 1.3f) {
+                Talk(VoiceChatState(VoicePhase.Speaking, caption = LONG_REPLY, captionIsVoice = true), heard = NARA)
+            }
+            for ((name, inputMode) in listOf("push-to-talk" to VoiceInputMode.PushToTalk, "talk" to VoiceInputMode.Talk)) {
+                val ready = VoiceChatState(VoicePhase.Listening, inputMode = inputMode, waitingToTalk = true)
+                snapshot("luna-voice-$name-muted-large-text-$mode", scheme, fontScale = 1.3f) {
+                    Talk(ready.copy(muted = true, waitingToTalk = false), lastReply = SHORT_REPLY)
+                }
+                snapshot("luna-voice-$name-ready-large-text-$mode", scheme, fontScale = 1.3f) {
+                    Talk(ready, lastReply = SHORT_REPLY)
+                }
             }
         }
     }

@@ -26,47 +26,59 @@ internal fun talkActivity(activity: VoiceActivity): VoiceActivity = activity.cop
 internal const val TALK_MAX_MS = 10 * 60_000L
 
 /**
- * The presses push to talk and Talk wait for. [awaitPress] waits for the next one; a press from before the wait began
- * isn't for it ([drop]). The press that started the chat records at once ([arm]).
+ * The presses push to talk and Talk wait for. A press from before a wait began isn't for it. The press that started
+ * a pressed-mode chat records at once, and a switch to Hands-free wakes the wait without counting as a press.
  */
 internal class VoiceTalkGate {
-    private val presses = Channel<Unit>(Channel.CONFLATED)
+    private enum class Signal { Press, HandsFree }
+    private val signals = Channel<Signal>(Channel.CONFLATED)
     private var armed = false
     /** Send came before the recorder listened: it's passed on as soon as it does. */
     val sendPending = MutableStateFlow(false)
 
-    fun arm() {
+    fun reset(arm: Boolean) {
         drop()
-        armed = true
+        armed = arm
         sendPending.value = false
+    }
+
+    fun resumeHandsFree() {
+        armed = false
+        signals.trySend(Signal.HandsFree)
     }
 
     fun press() {
-        presses.trySend(Unit)
+        signals.trySend(Signal.Press)
     }
 
-    fun drop() {
-        while (presses.tryReceive().isSuccess) Unit
+    private fun drop() {
+        while (signals.tryReceive().isSuccess) Unit
     }
 
-    /** True at once for the chat's first listen; otherwise waits for a press. [waiting] runs only when it does wait. */
-    suspend fun awaitPress(waiting: () -> Unit = {}) {
+    /** True for the press that starts a pressed-mode chat or a new press, false if it switches to Hands-free. */
+    suspend fun awaitPress(handsFree: () -> Boolean, waiting: () -> Unit): Boolean {
         if (armed) {
             armed = false
             sendPending.value = false
-            return
+            return !handsFree()
         }
         drop()
+        if (handsFree()) return false
         waiting()
-        presses.receive()
-        // A Send from the last recording isn't for this one.
-        sendPending.value = false
+        while (!handsFree()) {
+            if (signals.receive() == Signal.Press) {
+                // A Send from the last recording isn't for this one.
+                sendPending.value = false
+                return true
+            }
+        }
+        return false
     }
 
     /** Waits for the next press, whatever came before, armed or not: a press over the voice. */
     suspend fun nextPress() {
         drop()
-        presses.receive()
+        while (signals.receive() != Signal.Press) Unit
         sendPending.value = false
     }
 
@@ -84,7 +96,7 @@ internal enum class TalkButton(val label: StringResource, val icon: ImageVector)
 }
 
 internal fun talkButton(state: VoiceChatState): TalkButton? = when {
-    !state.pressToTalk -> null
+    !state.pressToTalk || state.muted -> null
     state.waitingToTalk -> TalkButton.Talk
     state.talking && state.phase == VoicePhase.Listening -> TalkButton.Send
     // Push to talk cuts in with a press; Talk lets the reply play (a press skips it).
@@ -92,12 +104,12 @@ internal fun talkButton(state: VoiceChatState): TalkButton? = when {
     else -> null
 }
 
-/** Mute in a call from the start, and in the hands-free chat once it listens; press to talk has no open microphone to mute. */
-internal fun canMuteVoice(state: VoiceChatState): Boolean = state.phase != VoicePhase.Connecting && !state.pressToTalk
+/** Pressed modes still offer Unmute when the microphone was already muted. */
+internal fun canMuteVoice(state: VoiceChatState): Boolean = state.phase != VoicePhase.Connecting && (!state.pressToTalk || state.muted)
 
 /** What the label says instead, between presses or while one is recorded; null to say what it always does. */
 internal fun talkLabel(state: VoiceChatState): StringResource? = when {
-    !state.pressToTalk -> null
+    !state.pressToTalk || state.muted -> null
     state.waitingToTalk -> Res.string.port_voice_ready
     else -> null
 }
