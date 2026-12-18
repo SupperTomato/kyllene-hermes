@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.sessions
 
+import dev.hermeskotlin.designsystem.components.glass
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -89,7 +91,7 @@ internal fun InsightsUiState.withAllProfiles(extras: InsightsExtrasState): Insig
 @Composable
 internal fun InsightsAllProfilesChip(modifier: Modifier = Modifier) {
     val host = LocalInsightsExtras.current ?: return
-    Row(modifier.padding(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(modifier.padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Chip(stringResource(Res.string.models_usage_this_profile), selected = !host.state.allProfiles, onClick = { host.setAllProfiles(false) })
         Chip(stringResource(Res.string.models_usage_all_profiles), selected = host.state.allProfiles, onClick = { host.setAllProfiles(true) })
     }
@@ -118,14 +120,15 @@ internal fun InsightsExtras(report: UsageReport, days: List<UsageDay>) {
 
 @Composable
 private fun SectionTitle(text: String) {
-    Text(text, style = Theme[typography][label], color = Theme[colors][textSecondary], modifier = Modifier.semantics { heading() })
+    // A card's title, as the report's own cards have it.
+    Text(text, style = Theme[typography][dev.hermeskotlin.designsystem.heading], color = Theme[colors][dev.hermeskotlin.designsystem.text], modifier = Modifier.semantics { heading() })
 }
 
 @Composable
 private fun Card(content: @Composable () -> Unit) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     Column(
-        Modifier.fillMaxWidth().background(Theme[colors][surface], shape).border(1.dp, Theme[colors][stroke], shape).padding(14.dp),
+        Modifier.fillMaxWidth().glass(shape).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) { content() }
 }
@@ -293,7 +296,7 @@ private fun TodayByHour(state: InsightsExtrasState) {
         }
         Row(Modifier.fillMaxWidth()) {
             for (label in listOf("0", "6", "12", "18", "23")) {
-                Text(label, style = Theme[typography][caption].copy(fontSize = 10.sp), color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
+                Text(label, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
             }
         }
         Text(stringResource(Res.string.models_usage_today_by_hour_note), style = Theme[typography][caption], color = Theme[colors][textTertiary])
@@ -326,7 +329,7 @@ private fun UsageCalendar(report: UsageReport) {
                                     .semantics { contentDescription = "${cell.day}: ${compactCount(cell.tokens)}" },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text(dayNumber, style = Theme[typography][caption].copy(fontSize = 10.sp), color = Theme[colors][text], textAlign = TextAlign.Center)
+                                Text(dayNumber, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][text], textAlign = TextAlign.Center)
                             }
                         }
                     }

@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.sessions
 
+import com.composables.icons.lucide.Gauge
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -108,7 +110,7 @@ internal fun SubscriptionUsageView(
     error: String? = null, clock: Clock = Clock.System, visible: Boolean = true,
 ) {
     Column(Modifier.fillMaxSize()) {
-        SubpageHeader(stringResource(Res.string.chat_usage_subscription_cached), onBack, subtitle = place)
+        dev.hermeskotlin.ui.admin.LunaHermesBar(stringResource(Res.string.chat_usage_subscription_cached), onBack, subtitle = place)
         if (subscriptions == null && error != null) {
             EmptyState(Lucide.CloudOff, stringResource(Res.string.sessions_couldnt_load), error, error = true) {
                 Button(stringResource(Res.string.sessions_try_again), onClick = onRetry, variant = ButtonVariant.Secondary, leadingIcon = Lucide.RefreshCw)
@@ -118,7 +120,7 @@ internal fun SubscriptionUsageView(
         } else if (subscriptions.isEmpty()) {
             EmptyState(Lucide.ChartPie, stringResource(Res.string.sessions_subscription_empty), stringResource(Res.string.sessions_subscription_empty_detail))
         } else {
-            Column(Modifier.weight(1f).fillMaxWidth().verticalScrollWithBar().padding(20.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScrollWithBar().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 val now = subscriptionNow(subscriptions, clock, visible)
                 val use24Hour = uses24HourClock()
                 val locale = Locale.current.toLanguageTag()
@@ -130,9 +132,20 @@ internal fun SubscriptionUsageView(
 
 @Composable
 private fun Subscription(usage: SubscriptionUsage, now: Long, use24Hour: Boolean, locale: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(usage.name, style = Theme[typography][label],
-            color = Theme[colors][text], modifier = Modifier.semantics { heading() })
+    // A provider per glass card: its tinted mark and name, then its windows.
+    dev.hermeskotlin.ui.admin.LunaHermesCard(padding = 16.dp, spacing = 10.dp) {
+        androidx.compose.foundation.layout.Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        ) {
+            dev.hermeskotlin.designsystem.components.TintedIcon(
+                com.composables.icons.lucide.Lucide.Gauge,
+                dev.hermeskotlin.ui.admin.lunaHermesTint(dev.hermeskotlin.ui.settings.LunaTone.Periwinkle),
+                size = dev.hermeskotlin.designsystem.components.TintedIconSize.Medium,
+            )
+            Text(usage.name, style = Theme[typography][dev.hermeskotlin.designsystem.heading],
+                color = Theme[colors][text], modifier = Modifier.semantics { heading() })
+        }
         val accounts = usage.accounts
         if (accounts == null) SubscriptionWindows(usage.windows, now, use24Hour, locale)
         else accounts.forEachIndexed { index, account ->
@@ -150,11 +163,11 @@ private fun Subscription(usage: SubscriptionUsage, now: Long, use24Hour: Boolean
 
 @Composable
 private fun SubscriptionWindows(windows: List<SubscriptionWindow>, now: Long, use24Hour: Boolean, locale: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (windows.isEmpty()) SubscriptionUnavailable()
         windows.forEach { window ->
             Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.semantics(mergeDescendants = true) { }) row@{
-                Text(window.label, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+                Text(window.label, style = Theme[typography][label], color = Theme[colors][textSecondary])
                 val reset = window.resetsAtMillis
                 if (reset != null && reset <= now) {
                     SubscriptionUnavailable()
@@ -163,9 +176,9 @@ private fun SubscriptionWindows(windows: List<SubscriptionWindow>, now: Long, us
                 val usedTenths = (window.usedPercent * 10).roundToInt()
                 Text(stringResource(Res.string.chat_usage_subscription_percent,
                     quotaPercent(1000 - usedTenths, locale), quotaPercent(usedTenths, locale)),
-                    style = Theme[typography][code], color = Theme[colors][text])
+                    style = Theme[typography][body], color = Theme[colors][text])
                 Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Theme[colors][surface3])) {
-                    Box(Modifier.fillMaxWidth((window.usedPercent / 100).toFloat()).fillMaxHeight().background(Theme[colors][accent]))
+                    Box(Modifier.fillMaxWidth((window.usedPercent / 100).toFloat().coerceIn(0f, 1f)).fillMaxHeight().clip(CircleShape).background(Theme[colors][accent]))
                 }
                 if (reset != null) SubscriptionReset(reset, now, use24Hour)
             }

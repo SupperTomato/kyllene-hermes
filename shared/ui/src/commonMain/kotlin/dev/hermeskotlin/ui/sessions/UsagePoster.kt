@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.sessions
 
+import dev.hermeskotlin.designsystem.components.glass
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -59,9 +61,9 @@ fun UsageReport.posterData(who: String, range: String) = UsagePosterData(
 /** A card of a period's usage to keep or share as a picture. */
 @Composable
 internal fun UsagePosterCard(data: UsagePosterData, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(Theme[radii][dev.hermeskotlin.designsystem.radiusLarge])
     Column(
-        modifier.width(320.dp).background(Theme[colors][surface], shape).border(1.dp, Theme[colors][stroke], shape).padding(20.dp),
+        modifier.width(320.dp).glass(shape).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -71,7 +73,7 @@ internal fun UsagePosterCard(data: UsagePosterData, modifier: Modifier = Modifie
                 Text(data.range, style = Theme[typography][caption], color = Theme[colors][textTertiary])
             }
         }
-        Text(usd(data.cost), style = Theme[typography][display].copy(fontSize = 34.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
+        Text(usd(data.cost), style = Theme[typography][display], color = Theme[colors][text])
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             PosterFigure(compactCount(data.tokens), stringResource(Res.string.models_usage_poster_tokens))
             PosterFigure(compactCount(data.chats.toLong()), pluralStringResource(Res.plurals.sessions_insights_chats, data.chats))
@@ -86,7 +88,7 @@ internal fun UsagePosterCard(data: UsagePosterData, modifier: Modifier = Modifie
 private fun PosterFigure(value: String, label: String) {
     Column(horizontalAlignment = Alignment.Start) {
         Text(value, style = Theme[typography][title].copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
-        Text(label, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary])
+        Text(label, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary])
     }
 }
 
