@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The browser pane's restyle (round 4, polish7). -->
+<resources>
+    <string name="browser4_hide">Masquer pour ce tour. %1$s continue de naviguer.</string>
+    <string name="browser4_view_only">Lecture seule</string>
+</resources>

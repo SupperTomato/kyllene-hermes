@@ -10,10 +10,12 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -28,6 +30,8 @@ import dev.hermeskotlin.core.botscreen.DisplayStatus
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.components.halo
+import dev.hermeskotlin.designsystem.LocalDesktopLayout
 import dev.hermeskotlin.ui.botscreen.BotScreenTarget
 import dev.hermeskotlin.ui.botscreen.BotScreenUiState
 import dev.hermeskotlin.ui.magpie.magpieLunaSnapshot
@@ -58,9 +62,12 @@ class Browser4SnapshotTest {
     fun docksBesideTheChatOnADesktop() {
         for ((name, state) in listOf("watching" to watching, "control" to inControl, "stopped" to stopped)) for ((mode, dark) in modes) {
             val file = magpieLunaSnapshot("browser4-side-$name-$mode", widthDp = 1200, heightDp = 760, dark = dark) {
-                Row(Modifier.fillMaxSize()) {
-                    SampleChat(Modifier.weight(1f).fillMaxHeight())
-                    Box(Modifier.width(528.dp).fillMaxHeight().background(Theme[colors][background]).border(1.dp, Theme[colors][stroke])) { Pane(state) }
+                // As on a desktop: the pane docked with its grip, its buttons a mouse's size and named on hover.
+                CompositionLocalProvider(LocalDesktopLayout provides true) {
+                    Row(Modifier.fillMaxSize()) {
+                        SampleChat(Modifier.weight(1f).fillMaxHeight())
+                        Browser4SideFrame(Modifier.width(528.dp).fillMaxHeight().background(Theme[colors][background])) { Pane(state) }
+                    }
                 }
             }
             assertTrue(file.length() > 1000, "nothing drawn to $file")
@@ -73,12 +80,17 @@ class Browser4SnapshotTest {
         for ((name, pair) in listOf("open" to (watching to true), "control" to (inControl to true), "folded" to (watching to false), "failed" to (failed to true))) for ((mode, dark) in modes) {
             val (state, expanded) = pair
             val file = magpieLunaSnapshot("browser4-sheet-$name-$mode", widthDp = 412, heightDp = 860, dark = dark) {
-                Column(Modifier.fillMaxSize()) {
-                    Column(Modifier.fillMaxWidth().height(if (expanded) 387.dp else BROWSER4_BAR_HEIGHT).background(Theme[colors][background])) {
-                        Pane(state, expanded = expanded, actions = sheet, modifier = Modifier.weight(1f))
-                        if (expanded) Browser4SheetHandle()
+                val top = if (expanded) 387.dp else BROWSER4_BAR_HEIGHT
+                // Drawn as the dock draws it: the chat first in its room, the sheet over the top after it.
+                Box(Modifier.fillMaxSize()) {
+                    SampleChat(Modifier.fillMaxSize().padding(top = top))
+                    Box(Modifier.fillMaxWidth().height(top)) {
+                        Browser4SheetBackdrop(860.dp - top, Modifier.matchParentSize())
+                        Column(Modifier.fillMaxSize()) {
+                            Pane(state, expanded = expanded, actions = sheet, modifier = Modifier.weight(1f))
+                            if (expanded) Browser4SheetHandle()
+                        }
                     }
-                    SampleChat(Modifier.weight(1f).fillMaxWidth())
                 }
             }
             assertTrue(file.length() > 1000, "nothing drawn to $file")
@@ -89,9 +101,12 @@ class Browser4SnapshotTest {
     fun splitsAtTheHingeInTableTop() {
         for ((mode, dark) in modes) {
             val file = magpieLunaSnapshot("browser4-tabletop-$mode", widthDp = 412, heightDp = 860, dark = dark) {
-                Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.fillMaxWidth().height(430.dp).background(Theme[colors][background])) { Pane(watching, actions = Browser4Actions()) }
-                    SampleChat(Modifier.weight(1f).fillMaxWidth())
+                Box(Modifier.fillMaxSize()) {
+                    SampleChat(Modifier.fillMaxSize().padding(top = 430.dp))
+                    Box(Modifier.fillMaxWidth().height(430.dp)) {
+                        Browser4SheetBackdrop(430.dp, Modifier.matchParentSize())
+                        Pane(watching, actions = Browser4Actions())
+                    }
                 }
             }
             assertTrue(file.length() > 1000, "nothing drawn to $file")
@@ -102,9 +117,12 @@ class Browser4SnapshotTest {
     fun fitsTheCoverScreenAsABar() {
         for ((mode, dark) in modes) {
             val file = magpieLunaSnapshot("browser4-cover-$mode", widthDp = 340, heightDp = 350, dark = dark) {
-                Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.fillMaxWidth().height(BROWSER4_BAR_HEIGHT)) { Pane(watching, expanded = false, actions = Browser4Actions(onOpenFull = {})) }
-                    SampleChat(Modifier.weight(1f).fillMaxWidth())
+                Box(Modifier.fillMaxSize()) {
+                    SampleChat(Modifier.fillMaxSize().padding(top = BROWSER4_BAR_HEIGHT))
+                    Box(Modifier.fillMaxWidth().height(BROWSER4_BAR_HEIGHT)) {
+                        Browser4SheetBackdrop(350.dp - BROWSER4_BAR_HEIGHT, Modifier.matchParentSize())
+                        Pane(watching, expanded = false, actions = Browser4Actions(onOpenFull = {}))
+                    }
                 }
             }
             assertTrue(file.length() > 1000, "nothing drawn to $file")
@@ -115,7 +133,7 @@ class Browser4SnapshotTest {
     fun drawsThePoppedOutNoteAndSettings() {
         for ((mode, dark) in modes) {
             val popped = magpieLunaSnapshot("browser4-popped-$mode", widthDp = 528, heightDp = 420, dark = dark) {
-                Browser4PoppedOutNote("Scribe", onDock = {}, onClose = {})
+                CompositionLocalProvider(LocalDesktopLayout provides true) { Browser4PoppedOutNote("Scribe", onDock = {}, onClose = {}) }
             }
             assertTrue(popped.length() > 1000, "nothing drawn to $popped")
             val settings = magpieLunaSnapshot("browser4-settings-$mode", widthDp = 360, heightDp = 420, dark = dark) {
@@ -126,10 +144,10 @@ class Browser4SnapshotTest {
     }
 }
 
-/** A stand-in chat: a few bubbles and a composer, so the pane is seen beside something. */
+/** A stand-in chat: a few bubbles and a composer on its own ground, painted as the chat screen paints it, so the pane is seen beside something. */
 @Composable
 private fun SampleChat(modifier: Modifier) {
-    Column(modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(modifier.background(Theme[colors][background]).halo().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Bubble("Find the cheapest flight to Lisbon in May.", mine = true)
         Bubble("Looking at the airline’s fares now.", mine = false)
         Box(Modifier.weight(1f))
@@ -154,16 +172,16 @@ private fun Bubble(words: String, mine: Boolean) {
     }
 }
 
-/** A made-up fares page in a browser, as the viewer would show it: a tab strip, an address bar and a few results. */
+/** A made-up fares page in a browser, as the viewer would show it: a tab strip, an address bar and a page of results. */
 @Composable
 private fun SamplePage(modifier: Modifier) {
     Column(modifier.background(Color(0xFFF4F5F7)).clipToBounds()) {
         Box(Modifier.fillMaxWidth().height(14.dp).background(Color(0xFFDDE1E7)))
         Box(Modifier.fillMaxWidth().padding(6.dp).height(14.dp).background(Color.White))
-        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.weight(1f).padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.width(120.dp).height(12.dp).background(Color(0xFF1F3A5F)))
-            repeat(4) {
-                Row(Modifier.fillMaxWidth().height(28.dp).background(Color.White), verticalAlignment = Alignment.CenterVertically) {
+            repeat(6) {
+                Row(Modifier.fillMaxWidth().weight(1f).heightIn(max = 30.dp).background(Color.White), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.padding(start = 8.dp).width(60.dp).height(8.dp).background(Color(0xFF8A94A6)))
                     Box(Modifier.weight(1f))
                     Box(Modifier.padding(end = 8.dp).width(36.dp).height(14.dp).background(Color(0xFF2E7D5B)))
