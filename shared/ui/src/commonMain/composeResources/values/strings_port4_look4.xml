@@ -9,4 +9,11 @@
     <string name="look4_schedule_morning">Morning</string>
     <string name="look4_schedule_evening">Evening</string>
     <string name="look4_schedule_night">Night</string>
+    <string name="look4_preview">Color preview</string>
+    <string name="look4_palette_label">Theme from Hermes</string>
+    <string name="look4_applied">Applied</string>
+    <string name="look4_undo">Undo</string>
+    <string name="look4_request_title">Request a theme</string>
+    <string name="look4_request_detail">Paste the request into chat.</string>
+    <string name="look4_request">Create a theme for Luna. Reply with a luna-theme code fence containing these keys as JSON: name, background, accent, and optionally foreground and secondary. Use six-digit hex colors. The look I want:</string>
 </resources>

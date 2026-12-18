@@ -361,6 +361,8 @@ private fun AppearancePage(d: LunaSettingsDeps) {
             // Typeface, the gateway's skin, palette editor and saved themes, high contrast, blob faces, pet, wallpaper.
             dev.hermeskotlin.ui.appearance3.Appearance3SettingsRows(settings, onUpdate)
             Divider()
+            dev.hermeskotlin.ui.look4.Look4ThemeRequestRow()
+            Divider()
             Field(stringResource(Res.string.settings_chat_background), detail = stringResource(Res.string.settings_chat_background_detail)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (d.wallpaper != null) {

@@ -9,4 +9,11 @@
     <string name="look4_schedule_morning">Morgen</string>
     <string name="look4_schedule_evening">Abend</string>
     <string name="look4_schedule_night">Nacht</string>
+    <string name="look4_preview">Farbvorschau</string>
+    <string name="look4_palette_label">Design von Hermes</string>
+    <string name="look4_applied">Angewendet</string>
+    <string name="look4_undo">Rückgängig</string>
+    <string name="look4_request_title">Hermes um ein Design bitten</string>
+    <string name="look4_request_detail">Kopiere die Anfrage in den Chat und beschreibe das gewünschte Design.</string>
+    <string name="look4_request">Erstelle ein Design für Luna. Antworte mit einem luna-theme-Codeblock mit den JSON-Schlüsseln name, background, accent und optional foreground und secondary. Verwende sechsstellige Hexfarben. Gewünschter Stil:</string>
 </resources>
