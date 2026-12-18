@@ -804,6 +804,9 @@ data class AppSettings(
     val watchWakePhrase: Boolean = false,
     /** Generative cards in replies (uicards4) (UiCards4Settings.kt). */
     val uiCards4: UiCards4Settings = UiCards4Settings(),
+    /** Screen control for the agent, all off: Settings › Phone › Screen control (core/phonecontrol4). This device's only. */
+    @DeviceLocal
+    val phoneControl4: dev.hermeskotlin.core.phonecontrol4.PhoneControl4Settings = dev.hermeskotlin.core.phonecontrol4.PhoneControl4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

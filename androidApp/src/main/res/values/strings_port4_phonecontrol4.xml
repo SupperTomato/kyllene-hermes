@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen control for the agent (round 4, phonecontrol4): the service, its notification and its questions. -->
+<resources>
+    <string name="pc4_service_label">Luna screen control</string>
+    <string name="pc4_service_summary">Lets Hermes read and use the screen, only in a session you allow.</string>
+    <string name="pc4_service_description">Hermes can read the screen and tap, type, swipe and scroll for you, only in a control session you allow on the phone each time. Banking, payment and password apps, password fields and secure windows are never touched; sending, paying, deleting and installing ask again. Turn it off here or in Luna’s Settings › Phone › Screen control.</string>
+    <string name="pc4_channel_name">Screen control</string>
+    <string name="pc4_channel_description">Shown while Hermes controls the screen, with Stop.</string>
+    <string name="pc4_running_title">Hermes is controlling the screen</string>
+    <string name="pc4_running_text">Through %1$s. Stop, or lock the phone, to end it.</string>
+    <string name="pc4_way_accessibility">Luna’s control service</string>
+    <string name="pc4_way_shizuku">Shizuku</string>
+    <string name="pc4_stop">Stop</string>
+    <string name="pc4_q_session_title">Let Hermes control the screen?</string>
+    <string name="pc4_q_session">Hermes asks to read the screen and tap, type, swipe and scroll for up to %1$d minutes, through %2$s. Sending, paying, deleting and installing ask again. Stop in the notification, or lock the phone, to end it.</string>
+    <string name="pc4_q_send_title">Let Hermes send?</string>
+    <string name="pc4_q_pay_title">Let Hermes pay or buy?</string>
+    <string name="pc4_q_delete_title">Let Hermes delete?</string>
+    <string name="pc4_q_install_title">Let Hermes install?</string>
+    <string name="pc4_q_settings_title">Let Hermes change a setting?</string>
+    <string name="pc4_q_risk">Hermes wants to %1$s in %2$s.</string>
+</resources>

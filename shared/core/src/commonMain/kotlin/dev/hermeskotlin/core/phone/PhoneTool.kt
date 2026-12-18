@@ -48,6 +48,8 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     Notifications("phone_notifications", "Notifications", "Reads recent notifications from the apps you picked, after the privacy filter (codes, banking and passwords never); asks first."),
     Watch("phone_watch", "Watch rules", "Standing rules the phone checks itself: a notification, a text, or the battery running low. A match alerts you on the phone."),
     OtpReveal("phone_otp_reveal", "Reveal a code", "Shows the agent the newest one-time code, for the purpose it gives, only once you allow it on the phone; asks every time."),
+    // Round 4, phonecontrol4 (core/phonecontrol4): the agent drives the screen in sessions the user allows each time.
+    Control("phone_control", "Screen control", "Reads the screen, taps, types, swipes and scrolls, through Luna's control service or Shizuku, in a session you allow each time; sending, paying, deleting and installing ask again."),
 
     /** Shown under Calls, not with the tools: it rings, as an approval does with [AppSettings.phoneRings]. */
     CallMe(

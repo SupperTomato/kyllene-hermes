@@ -39,6 +39,8 @@ internal class Tools3Runner(
         // Round 4: texts, notifications, watch rules and a code's reveal (messages4/Messages4Tools.kt).
         PhoneTool.Messages, PhoneTool.Notifications, PhoneTool.Watch, PhoneTool.OtpReveal ->
             dev.hermeskotlin.android.messages4.Messages4Tools(context, confirmations).run(tool, args, session)
+        // Round 4: screen control, each session asked (phonecontrol4/PhoneControl4Android.kt).
+        PhoneTool.Control -> dev.hermeskotlin.android.phonecontrol4.PhoneControl4Tool(context, confirmations, uploads).run(args, session)
         else -> throw PhoneToolException(PhoneToolsBridge.UNKNOWN_TOOL)
     }
 }
