@@ -155,6 +155,7 @@ private fun SpeechOutputRows(settings: AppSettings, onUpdate: ((AppSettings) -> 
             when (settings.speechOutputSource) {
                 SpeechOutputSource.Hermes -> Res.string.speng_output_hermes_detail
                 SpeechOutputSource.Wyoming -> Res.string.speng_output_wyoming_detail
+                SpeechOutputSource.SpeechServer -> Res.string.port4_voice4_output_server_detail
             },
         ),
     ) {
@@ -181,11 +182,14 @@ private fun SpeechOutputRows(settings: AppSettings, onUpdate: ((AppSettings) -> 
             placeholder = "en_US-lessac-medium",
         ) { typed -> onUpdate { it.copy(wyomingTtsVoice = typed.trim()) } }
     }
+    // An OpenAI-compatible speech server (voice4): its address, key, model and voice (Voice4SettingsRows.kt).
+    if (settings.speechOutputSource == SpeechOutputSource.SpeechServer) SpeechServerRows(settings, onUpdate)
 }
 
 private fun sourceLabel(name: String): StringResource = when (name) {
     "Wyoming" -> Res.string.speng_source_wyoming
     "OnDevice" -> Res.string.speng_source_device
+    "SpeechServer" -> Res.string.port4_voice4_source_server
     else -> Res.string.speng_source_hermes
 }
 

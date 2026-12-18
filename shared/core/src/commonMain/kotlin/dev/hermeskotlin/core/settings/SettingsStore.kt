@@ -782,6 +782,8 @@ data class AppSettings(
      * tool). Off, such a request shows as a card with an Add button and nothing is added until you tap it.
      */
     val forMeFromHermes: Boolean = false,
+    /** Speech in and out, round 4: Whisper's phantom phrases, priming, the silent headset microphone, the speech server's model and voice, spoken digests, adaptive volume (Voice4Settings.kt). */
+    val voice4: Voice4Settings = Voice4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

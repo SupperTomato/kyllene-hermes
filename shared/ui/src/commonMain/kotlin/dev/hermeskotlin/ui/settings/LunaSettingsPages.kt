@@ -187,7 +187,11 @@ internal fun LunaSettingsPageBody(page: LunaSettingsPage, d: LunaSettingsDeps, o
         LunaSettingsPage.VoiceDictation -> VoiceDictationPage(d)
         LunaSettingsPage.VoiceWake -> VoiceWakePage(d)
         LunaSettingsPage.VoiceReadAloud -> VoiceReadAloudPage(d)
-        LunaSettingsPage.VoiceEngines -> LunaGroup(null) { SpeechEnginesSettings(d.settings, d.onUpdate, d.gatewayUrl) }
+        LunaSettingsPage.VoiceEngines -> LunaGroup(null) {
+            SpeechEnginesSettings(d.settings, d.onUpdate, d.gatewayUrl)
+            // Whisper's phantom phrases dropped (voice4, Voice4SettingsRows.kt).
+            Voice4PhantomRow(d.settings, d.onUpdate)
+        }
         LunaSettingsPage.Notifications -> NotificationsPage(d)
         LunaSettingsPage.Phone -> PhonePage(d)
         LunaSettingsPage.Shortcuts -> ShortcutsPage(d)
@@ -781,6 +785,8 @@ private fun VoiceChatPage(d: LunaSettingsDeps) {
         LunaGroup(stringResource(Res.string.luna_settings_group_voice_chat)) {
             VoiceAudioSettings(settings, onUpdate)
             TalkPhoneSettingsRows(settings, onUpdate)
+            // Round 4's speech in and out: priming, the silent earphone microphone, digests, volume (Voice4SettingsRows.kt).
+            Voice4ChatRows(settings, onUpdate)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_listening)) {
             // From Short to Very patient, as a menu (Listening2Settings.kt).

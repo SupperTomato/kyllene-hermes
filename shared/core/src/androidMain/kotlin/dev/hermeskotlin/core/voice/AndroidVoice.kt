@@ -59,7 +59,14 @@ class AndroidVoiceRecorder(
     private val neuralTurns: dev.hermeskotlin.core.voice.handsfree.NeuralTurnSource? = null,
     /** Voice Match: only the enrolled voice cuts in over a reply, when Settings › Voice has it on. */
     private val voiceMatch: dev.hermeskotlin.core.voice.handsfree.VoiceMatchGate? = null,
-) : VoiceRecorder {
+    /** voice4: a headset microphone that sends only digital silence is left for the phone's (SilentHeadsetMic.kt). */
+    private val silentMicFallback: () -> Boolean = { false },
+) : VoiceRecorder, MicFallbackReport {
+
+    /** Which headset microphone was found silent, and the phone's own was used instead ([SilentHeadsetMic]). */
+    private val silentHeadset = SilentHeadsetMic(context)
+
+    override fun takeSwitchedToPhoneMic(): Boolean = silentHeadset.takeSwitched()
 
     @Volatile private var finishRequested = false
 
@@ -80,12 +87,22 @@ class AndroidVoiceRecorder(
     override suspend fun record(activity: VoiceActivity, onLevel: (Float) -> Unit, onSpeech: () -> Unit): Recording =
         recordLive(activity, onLevel, onSpeech) {}
 
-    @SuppressLint("MissingPermission") // The UI asks for RECORD_AUDIO before starting.
     override suspend fun recordLive(
         activity: VoiceActivity,
         onLevel: (Float) -> Unit,
         onSpeech: () -> Unit,
         onAudio: (ByteArray) -> Unit,
+    ): Recording = silentHeadset.record(silentMicFallback()) { phoneMic, watch -> recordOnce(activity, onLevel, onSpeech, onAudio, phoneMic, watch) }
+
+    /** One recording; [phoneMic] asks for the phone's own microphone, [watch] watches a headset's for silence. */
+    @SuppressLint("MissingPermission") // The UI asks for RECORD_AUDIO before starting.
+    private suspend fun recordOnce(
+        activity: VoiceActivity,
+        onLevel: (Float) -> Unit,
+        onSpeech: () -> Unit,
+        onAudio: (ByteArray) -> Unit,
+        phoneMic: Boolean,
+        watch: Boolean,
     ): Recording = withContext(Dispatchers.IO) {
         finishRequested = false
         // Under a chained chat's call routing, a speech-recognition stream can be given another microphone (the back
@@ -94,7 +111,8 @@ class AndroidVoiceRecorder(
         val callAudio = route?.callAudio() == true
         val minBuffer = AudioRecord.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val record = AudioRecord(
-            if (callAudio) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.VOICE_RECOGNITION,
+            // The phone's own microphone, past a silent headset's: the call source would follow the headset (voice4).
+            if (callAudio && !phoneMic) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.VOICE_RECOGNITION,
             SAMPLE_RATE,
             AudioFormat.CHANNEL_IN_MONO,
             AudioFormat.ENCODING_PCM_16BIT,
@@ -123,11 +141,15 @@ class AndroidVoiceRecorder(
             if (callAudio && AcousticEchoCanceler.isAvailable()) runCatching { AcousticEchoCanceler.create(record.audioSessionId) }.getOrNull()?.let(effects::add)
             if (NoiseSuppressor.isAvailable()) runCatching { NoiseSuppressor.create(record.audioSessionId) }.getOrNull()?.let(effects::add)
             effects.forEach { runCatching { it.enabled = true } }
+            if (phoneMic) silentHeadset.preferPhoneMic(record)
             record.startRecording()
             if (record.recordingState != AudioRecord.RECORDSTATE_RECORDING) error("The microphone isn't available.")
+            // A headset microphone's first seconds, watched for digital silence (voice4); null for any other.
+            val silence = if (watch) silentHeadset.watchFor(record, callAudio) else null
             while (!finishRequested) {
                 ensureActive()
-                if (!record.readFrame(frame) { finishRequested }) break
+                if (!silentHeadset.readWatched(silence) { record.readFrame(frame) { finishRequested } }) break
+                silentHeadset.check(silence, frame, elapsed + FRAME_MS)
                 bytes.clear()
                 var sum = 0.0
                 for (sample in frame) {
@@ -365,7 +387,14 @@ class AndroidSpeechPlayer(
     route: ChatAudioRoute = ChatAudioRoute(),
     /** How the phone's own voice speaks (Settings › Voice): its engine, rate and pitch. */
     tuning: () -> DeviceSpeechTuning = { DeviceSpeechTuning() },
-) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume, PhrasedDeviceSpeech, DeviceVoiceList, CushionedSpeechPlayer, ClipTransport {
+) : SpeechPlayer, DeviceSpeech, VoiceHeadsetAudio, PlaybackVolume, PhrasedDeviceSpeech, DeviceVoiceList, CushionedSpeechPlayer, ClipTransport, OutputPriming {
+    /** voice4: silence on the reply's stream until its first audio, where a locked voice chat asks (ReplyOutputPrimer). */
+    private val outputPrimer = ReplyOutputPrimer({ AndroidOutputPrimer(speechAttributes()) })
+
+    override fun primeReply(): Boolean = outputPrimer.begin()
+
+    override fun stopPriming() = outputPrimer.end()
+
     /** The phone's own voice, for when the gateway can't voice a reply; it plays where the gateway's would. */
     private val deviceSpeech = AndroidDeviceSpeech(context, tuning) { speechAttributes() }
 
@@ -688,6 +717,8 @@ class AndroidSpeechPlayer(
     }
 
     override suspend fun playPcm(sampleRate: Int, channels: Int, chunks: ReceiveChannel<ByteArray>, onSound: (Boolean) -> Unit) {
+        // Real audio is ready: the priming silence stops before its track starts (voice4).
+        outputPrimer.firstAudio()
         // Only the stream it was asked for: cues and tones after it play as they always did.
         val cushionText = nextStreamText.also { nextStreamText = null }
         // Counted while it runs, so the silence outlasts it; silenced already, it plays nothing.
@@ -911,6 +942,7 @@ class AndroidSpeechPlayer(
     }
 
     override suspend fun play(audio: SpokenAudio) {
+        outputPrimer.firstAudio()
         // Counted while it runs, so the silence outlasts it; silenced already, it plays nothing.
         if (!synchronized(lock) { playing++; !muted }) return synchronized(lock) { playing--; releaseMute() }
         try {

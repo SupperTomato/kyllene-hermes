@@ -8,8 +8,11 @@ package dev.hermeskotlin.core.settings
  */
 enum class SpeechInputSource { Hermes, Wyoming, OnDevice }
 
-/** Who voices replies: [Hermes], the gateway's text-to-speech, or [Wyoming], a self-hosted Piper server. */
-enum class SpeechOutputSource { Hermes, Wyoming }
+/**
+ * Who voices replies: [Hermes], the gateway's text-to-speech, [Wyoming], a self-hosted Piper server, or [SpeechServer],
+ * any server speaking OpenAI's `/v1/audio/speech` (voice4, SpeechServer.kt), with the phone's own voice when it fails.
+ */
+enum class SpeechOutputSource { Hermes, Wyoming, SpeechServer }
 
 /** The Wyoming speech-to-text (Whisper) port, used when an address gives none or is left blank. */
 const val WYOMING_STT_PORT = 10300

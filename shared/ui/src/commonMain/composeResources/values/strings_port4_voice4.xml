@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_voice4_heard_only_noise">Only noise was heard, so nothing was sent. Say it again.</string>
+    <string name="port4_voice4_phone_mic">Your earphones’ microphone sent only silence, so Luna switched to the phone’s microphone.</string>
+    <string name="port4_voice4_phantoms">Drop Whisper’s phantom phrases</string>
+    <string name="port4_voice4_phantoms_detail">When the Whisper on this phone or on your Wyoming server writes down only one of its known phrases for noise (“Thanks for watching”, a subtitle credit) or the same word over and over, it isn’t sent, and the voice chat says it heard only noise. A sentence that merely contains such words is always sent.</string>
+    <string name="port4_voice4_prime">Start replies faster while locked</string>
+    <string name="port4_voice4_prime_detail">While the phone is locked, a voice chat plays silence on the reply’s audio from its first words until it speaks, so Samsung phones make the reply’s voice on their fast processor cores. Uses a little more battery during each reply. Off until it has been tried on your phone.</string>
+    <string name="port4_voice4_silent_mic">Switch away from a silent earphone microphone</string>
+    <string name="port4_voice4_silent_mic_detail">If your Bluetooth earphones’ microphone opens but sends nothing but digital silence for 5 seconds, Luna listens with the phone’s own microphone instead and says so on screen. Quiet speech never sets it off.</string>
+    <string name="port4_voice4_digest">Spoken answer summaries</string>
+    <string name="port4_voice4_digest_detail">A long reply in a voice chat is spoken as a short summary with its outcome, numbers and next step, written by your gateway’s auxiliary model: one extra model call per long answer. The written reply in the chat stays as it is. With this on, the voice waits for the whole reply before it speaks.</string>
+    <string name="port4_voice4_progress_model">Progress in Hermes’s own words</string>
+    <string name="port4_voice4_progress_model_detail">During long voice turns, the progress lines say what Hermes is actually doing and has found, and a pause for an approval names the decision. Each line is one call to your gateway’s auxiliary model, at most 4 a turn; without an answer, the usual line is said.</string>
+    <string name="port4_voice4_adaptive">Adaptive reply volume</string>
+    <string name="port4_voice4_adaptive_detail">Spoken replies play softer late at night (10:30 pm to 6:30 am) and louder over a noisy room. The noise is measured only from the listening a voice chat already does between turns; nothing more is recorded. Replies voiced as MP3 keep their volume.</string>
+    <string name="port4_voice4_source_server">Server</string>
+    <string name="port4_voice4_engine_server">the speech server</string>
+    <string name="port4_voice4_output_server_detail">Replies are voiced by a speech server that speaks OpenAI’s /v1/audio/speech (Kokoro-FastAPI, Speaches, LocalAI, or a proxy on your gateway). Read aloud, voice chats and the watch use it. When it can’t be reached, the phone’s own voice reads the reply instead, and the server is tried again a minute later.</string>
+    <string name="port4_voice4_server_address">Speech server address</string>
+    <string name="port4_voice4_server_address_detail">Its base address; /v1/audio/speech is added. Kept with Luna’s other credentials, encrypted on this device, never in settings or backups. Empty forgets it and its key.</string>
+    <string name="port4_voice4_server_key">API key</string>
+    <string name="port4_voice4_server_key_detail">Sent as a bearer token. Leave it empty for a server that needs none. Kept encrypted on this device.</string>
+    <string name="port4_voice4_server_key_saved">A key is saved</string>
+    <string name="port4_voice4_server_model">Model</string>
+    <string name="port4_voice4_server_model_detail">The model name the server expects (tts-1, kokoro, …). Empty asks for tts-1.</string>
+    <string name="port4_voice4_server_voice">Voice</string>
+    <string name="port4_voice4_server_voice_detail">The voice name (alloy, af_heart, …). Empty asks for alloy.</string>
+</resources>

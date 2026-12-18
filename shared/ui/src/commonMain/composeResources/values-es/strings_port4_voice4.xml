@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_voice4_heard_only_noise">Solo se oyó ruido, así que no se envió nada. Dilo otra vez.</string>
+    <string name="port4_voice4_phone_mic">El micrófono de tus auriculares solo enviaba silencio, así que Luna cambió al micrófono del teléfono.</string>
+    <string name="port4_voice4_phantoms">Descartar las frases fantasma de Whisper</string>
+    <string name="port4_voice4_phantoms_detail">Cuando el Whisper de este teléfono o de tu servidor Wyoming escribe solo una de sus frases conocidas para el ruido («Gracias por ver», un crédito de subtítulos) o la misma palabra una y otra vez, no se envía, y el chat de voz dice que solo oyó ruido. Una frase que simplemente contiene esas palabras siempre se envía.</string>
+    <string name="port4_voice4_prime">Empezar las respuestas antes con el teléfono bloqueado</string>
+    <string name="port4_voice4_prime_detail">Con el teléfono bloqueado, el chat de voz reproduce silencio en el audio de la respuesta desde sus primeras palabras hasta que habla, para que los teléfonos Samsung generen la voz en sus núcleos rápidos. Gasta algo más de batería en cada respuesta. Desactivado hasta que se pruebe en tu teléfono.</string>
+    <string name="port4_voice4_silent_mic">Cambiar si el micrófono de los auriculares está mudo</string>
+    <string name="port4_voice4_silent_mic_detail">Si el micrófono de tus auriculares Bluetooth se abre pero solo envía silencio digital durante 5 segundos, Luna escucha con el micrófono del teléfono y lo indica en pantalla. Hablar bajo nunca lo activa.</string>
+    <string name="port4_voice4_digest">Resúmenes hablados de las respuestas</string>
+    <string name="port4_voice4_digest_detail">Una respuesta larga en el chat de voz se dice como un resumen breve con el resultado, las cifras y el siguiente paso, escrito por el modelo auxiliar de tu gateway: una llamada al modelo más por cada respuesta larga. La respuesta escrita en el chat no cambia. Las respuestas ya no se leen mientras se escriben.</string>
+    <string name="port4_voice4_progress_model">El progreso con las palabras de Hermes</string>
+    <string name="port4_voice4_progress_model_detail">En turnos de voz largos, las líneas de progreso dicen lo que Hermes está haciendo y lo que ha encontrado, y una pausa para una aprobación nombra la decisión. Cada línea es una llamada al modelo auxiliar de tu gateway, como mucho 4 por turno; sin respuesta, se dice la línea habitual.</string>
+    <string name="port4_voice4_adaptive">Volumen adaptable de las respuestas</string>
+    <string name="port4_voice4_adaptive_detail">Las respuestas habladas suenan más bajo de noche (de 22:30 a 6:30) y más alto en una sala ruidosa. El ruido se mide solo con la escucha que el chat de voz ya hace entre turnos; no se graba nada más. Las respuestas en MP3 mantienen su volumen.</string>
+    <string name="port4_voice4_source_server">Servidor</string>
+    <string name="port4_voice4_engine_server">el servidor de voz</string>
+    <string name="port4_voice4_output_server_detail">Las respuestas las pone en voz un servidor que habla /v1/audio/speech de OpenAI (Kokoro-FastAPI, Speaches, LocalAI o un proxy en tu gateway). Leer en voz alta, los chats de voz y el reloj lo usan. Si no se puede alcanzar, la voz del propio teléfono lee la respuesta y el servidor se vuelve a probar un minuto después.</string>
+    <string name="port4_voice4_server_address">Dirección del servidor de voz</string>
+    <string name="port4_voice4_server_address_detail">Su dirección base; se añade /v1/audio/speech. Se guarda cifrada en este dispositivo con las demás credenciales de Luna, nunca en los ajustes ni en las copias de seguridad. Vacía, se olvidan la dirección y su clave.</string>
+    <string name="port4_voice4_server_key">Clave de API</string>
+    <string name="port4_voice4_server_key_detail">Se envía como token bearer. Déjala vacía si el servidor no la necesita. Se guarda cifrada en este dispositivo.</string>
+    <string name="port4_voice4_server_key_saved">Hay una clave guardada</string>
+    <string name="port4_voice4_server_model">Modelo</string>
+    <string name="port4_voice4_server_model_detail">El nombre de modelo que espera el servidor (tts-1, kokoro, …). Vacío pide tts-1.</string>
+    <string name="port4_voice4_server_voice">Voz</string>
+    <string name="port4_voice4_server_voice_detail">El nombre de la voz (alloy, af_heart, …). Vacío pide alloy.</string>
+</resources>
