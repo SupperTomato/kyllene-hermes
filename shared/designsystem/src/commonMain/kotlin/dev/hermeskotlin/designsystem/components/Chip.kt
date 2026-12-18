@@ -1,5 +1,8 @@
 package dev.hermeskotlin.designsystem.components
 
+import dev.hermeskotlin.designsystem.surface3
+import dev.hermeskotlin.designsystem.strokeStrong
+import dev.hermeskotlin.designsystem.text as textColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -63,9 +66,16 @@ fun Chip(
     /** A long press, such as for the chip's options; [onLongClickLabel] says what it does. Null: none. */
     onLongClick: (() -> Unit)? = null,
     onLongClickLabel: String? = null,
+    /** Selected in the text's own ink on grey rather than gold, for a chip whose state isn't news (a changed sort). */
+    neutral: Boolean = false,
 ) {
     val shape = CircleShape
-    val content = if (selected) Theme[colors][accentText] else Theme[colors][textSecondary]
+    val gold = selected && !neutral
+    val content = when {
+        gold -> Theme[colors][accentText]
+        selected -> Theme[colors][textColor]
+        else -> Theme[colors][textSecondary]
+    }
     val interaction = remember { MutableInteractionSource() }
     val desktop = LocalDesktopLayout.current
     // A 34dp pill drawn inside a full-height touch target; on the desktop a 28dp one, rows of them packed closer.
@@ -110,8 +120,8 @@ fun Chip(
             Modifier
                 .heightIn(min = if (desktop) 28.dp else 34.dp)
                 .clip(shape)
-                .border(1.dp, if (selected) Theme[colors][accentStroke] else Theme[colors][stroke], shape)
-                .background(Theme[colors][if (selected) accentSoft else surface], shape)
+                .border(1.dp, if (gold) Theme[colors][accentStroke] else if (selected) Theme[colors][strokeStrong] else Theme[colors][stroke], shape)
+                .background(Theme[colors][if (gold) accentSoft else if (selected) surface3 else surface], shape)
                 .indication(interaction, rememberHoverIndication(content, shape))
                 .padding(horizontal = if (desktop) 11.dp else 14.dp, vertical = if (desktop) 3.dp else 4.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),

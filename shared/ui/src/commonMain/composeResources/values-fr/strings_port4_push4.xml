@@ -66,8 +66,8 @@
     <string name="port4_push4_proposal_deny">Refuser n° %1$d</string>
     <string name="port4_push4_proposal_sent">Envoyé au chat.</string>
     <string name="port4_push4_proposal_not_sent">Non envoyé : Luna n’est pas connectée à la passerelle.</string>
-    <string name="port4_push4_outside_from_cli">Une session en terminal demande</string>
-    <string name="port4_push4_outside_from_script">Un script de la passerelle demande</string>
+    <string name="port4_push4_outside_from_cli">Session de terminal</string>
+    <string name="port4_push4_outside_from_script">Script sur la passerelle</string>
     <string name="port4_push4_outside_allow">Autoriser une fois</string>
     <string name="port4_push4_outside_deny">Refuser</string>
     <string name="port4_push4_outside_too_late">Cette demande n’attendait plus (répondue, ou expirée et refusée).</string>

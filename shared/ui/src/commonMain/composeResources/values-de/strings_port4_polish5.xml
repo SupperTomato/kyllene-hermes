@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_polish5_si_phone_guard">Vergleiche ihn mit dem Code auf dem Computer und mach nur weiter, wenn du das dort selbst gestartet hast.</string>
+    <string name="port4_polish5_ahead_voice">Oder antworte laut: „ja“ oder „nein“.</string>
+    <string name="port4_polish5_ahead_listening">Hört zu: sag „ja“ oder „nein“.</string>
+    <string name="port4_polish5_ahead_timeout">Ohne Antwort in %1$d Sekunden wird nichts gesendet.</string>
+    <string name="port4_polish5_l4_fact_ask">Android fragt dich bei jedem Start.</string>
+    <string name="port4_polish5_l4_fact_apps">Nur Apps, die Aufnahmen erlauben, sind zu hören, Anrufe nie.</string>
+    <string name="port4_polish5_l4_fact_local">Die Mitschrift bleibt auf diesem Handy, bis du sie sendest.</string>
+    <string name="port4_polish5_l4_fact_stop">Beende es über die Benachrichtigung oder die Taste „Stoppen“; nach einer Stunde endet es von selbst.</string>
+    <string name="port4_polish5_l4_switch">Dieser Schalter erlaubt es nur. Aufgenommen wird erst, wenn du „Starten“ drückst.</string>
+</resources>

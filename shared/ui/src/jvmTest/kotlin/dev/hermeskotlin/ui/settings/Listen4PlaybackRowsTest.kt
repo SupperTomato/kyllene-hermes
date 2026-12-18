@@ -113,19 +113,19 @@ class Listen4PlaybackRowsTest {
     fun snapshots() {
         for (dark in listOf(false, true)) {
             val mode = if (dark) "night" else "dawn"
-            magpieSnapshot("listen4-playback-off-$mode", heightDp = 420, dark = dark) {
+            magpieSnapshot("listen4-playback-off-$mode", heightDp = 560, dark = dark) {
                 Page(AppSettings(), Capture(Listen4Capture()))
             }
-            magpieSnapshot("listen4-playback-idle-$mode", heightDp = 620, dark = dark) {
+            magpieSnapshot("listen4-playback-idle-$mode", heightDp = 780, dark = dark) {
                 Page(on, Capture(Listen4Capture()))
             }
-            magpieSnapshot("listen4-playback-capturing-$mode", heightDp = 760, dark = dark) {
+            magpieSnapshot("listen4-playback-capturing-$mode", heightDp = 960, dark = dark) {
                 Page(on, Capture(Listen4Capture(Listen4CaptureState.Capturing(0L, heardSound = true), transcript = TRANSCRIPT, pending = 1)))
             }
-            magpieSnapshot("listen4-playback-done-$mode", heightDp = 760, dark = dark) {
+            magpieSnapshot("listen4-playback-done-$mode", heightDp = 960, dark = dark) {
                 Page(on, Capture(Listen4Capture(Listen4CaptureState.Done, transcript = TRANSCRIPT)))
             }
-            magpieSnapshot("listen4-playback-failed-$mode", heightDp = 620, dark = dark) {
+            magpieSnapshot("listen4-playback-failed-$mode", heightDp = 780, dark = dark) {
                 Page(on, Capture(Listen4Capture(Listen4CaptureState.Failed(Listen4CaptureProblem.NoModel))))
             }
             magpieSnapshot("listen4-playback-cover-$mode", widthDp = 340, heightDp = 350, dark = dark) {

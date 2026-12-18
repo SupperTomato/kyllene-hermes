@@ -1,5 +1,23 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package dev.hermeskotlin.ui.settings
 
+import dev.hermeskotlin.designsystem.fade
+import com.composables.icons.lucide.ToggleRight
+import androidx.compose.foundation.layout.FlowRow
+import com.composables.icons.lucide.CircleStop
+import com.composables.icons.lucide.Smartphone
+import com.composables.icons.lucide.AppWindow
+import com.composables.icons.lucide.ShieldCheck
+import com.composables.icons.lucide.MessageSquarePlus
+import com.composables.icons.lucide.AudioLines
+import com.composables.icons.lucide.Square
+import com.composables.icons.lucide.CircleCheck
+import com.composables.icons.lucide.TriangleAlert
+import com.composables.icons.lucide.Lucide
+import com.composeunstyled.UnstyledIcon
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -66,6 +84,10 @@ internal fun Listen4PlaybackRows(
         checked = settings.listen4.playbackCapture,
         onCheckedChange = { on -> listen4Update(onUpdate) { it.copy(playbackCapture = on) } },
     )
+    val live = capture?.takeIf { settings.listen4.playbackCapture && it.supported() }?.capture?.collectAsState()?.value
+    if (live == null || (live.transcript.isBlank() && live.state !is Listen4CaptureState.Capturing && live.state != Listen4CaptureState.Finishing)) {
+        Listen4PlaybackFacts()
+    }
     if (!settings.listen4.playbackCapture) return
     Divider()
     if (capture == null || !capture.supported()) {
@@ -84,13 +106,25 @@ private fun Listen4CaptureCard(now: Listen4Capture, capture: Listen4PlaybackCapt
     val failed = now.state is Listen4CaptureState.Failed
     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(stringResource(Res.string.listen4_capture_heading), style = Theme[typography][body], color = Theme[colors][text])
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
-                if (busy) Spinner(Modifier.padding(top = 2.dp).size(14.dp))
+            Text(stringResource(Res.string.listen4_capture_heading), style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
+            Row(
+                Modifier.padding(top = 2.dp).then(
+                    if (failed) Modifier.fillMaxWidth().background(Theme[colors][warning].fade(0.18f), RoundedCornerShape(Theme[radii][radiusMedium]))
+                        .border(1.dp, Theme[colors][warning].fade(0.5f), RoundedCornerShape(Theme[radii][radiusMedium]))
+                        .padding(horizontal = 12.dp, vertical = 10.dp) else Modifier,
+                ),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                when {
+                    busy -> Spinner(Modifier.padding(top = 2.dp).size(14.dp))
+                    failed -> UnstyledIcon(Lucide.TriangleAlert, contentDescription = null, tint = Theme[colors][warning], modifier = Modifier.padding(top = 1.dp).size(18.dp))
+                    now.state == Listen4CaptureState.Done -> UnstyledIcon(Lucide.CircleCheck, contentDescription = null, tint = Theme[colors][success], modifier = Modifier.padding(top = 2.dp).size(15.dp))
+                }
                 Text(
                     listen4StatusText(now),
                     style = Theme[typography][bodySmall],
-                    color = if (failed) Theme[colors][warning] else Theme[colors][textSecondary],
+                    color = Theme[colors][text],
                 )
             }
             if (micRefused) Text(stringResource(Res.string.listen4_capture_mic_needed), style = Theme[typography][bodySmall], color = Theme[colors][warning])
@@ -117,9 +151,10 @@ private fun Listen4CaptureCard(now: Listen4Capture, capture: Listen4PlaybackCapt
                 }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        FlowRow(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (busy) {
-                Button(stringResource(Res.string.listen4_capture_stop), onClick = capture::stop, size = ButtonSize.Small, variant = ButtonVariant.Secondary)
+                Button(stringResource(Res.string.listen4_capture_stop), onClick = capture::stop, variant = ButtonVariant.Tonal,
+                    leadingIcon = Lucide.Square, modifier = Modifier.heightIn(min = 48.dp))
             } else {
                 Button(
                     stringResource(Res.string.listen4_capture_start),
@@ -127,13 +162,37 @@ private fun Listen4CaptureCard(now: Listen4Capture, capture: Listen4PlaybackCapt
                         micRefused = false
                         microphone.withMicrophone(onDenied = { micRefused = true }) { capture.start() }
                     },
-                    size = ButtonSize.Small,
-                    variant = if (now.transcript.isBlank()) ButtonVariant.Primary else ButtonVariant.Secondary,
+                    // The page's one gold action until there's a transcript; then sending it on is.
+                    variant = if (now.transcript.isBlank()) ButtonVariant.Primary else ButtonVariant.Tonal,
+                    leadingIcon = Lucide.AudioLines,
+                    modifier = Modifier.heightIn(min = 48.dp),
                 )
                 if (now.transcript.isNotBlank()) {
-                    Button(stringResource(Res.string.listen4_capture_to_chat), onClick = { capture.toNewChat() }, size = ButtonSize.Small)
-                    Button(stringResource(Res.string.listen4_capture_clear), onClick = capture::clear, size = ButtonSize.Small, variant = ButtonVariant.Ghost)
+                    Button(stringResource(Res.string.listen4_capture_to_chat), onClick = { capture.toNewChat() }, leadingIcon = Lucide.MessageSquarePlus, modifier = Modifier.heightIn(min = 48.dp))
+                    Button(stringResource(Res.string.listen4_capture_clear), onClick = capture::clear, variant = ButtonVariant.Ghost, modifier = Modifier.heightIn(min = 48.dp))
                 }
+            }
+        }
+    }
+}
+
+/** The four things to know before using it, one short line each with its icon. */
+@Composable
+private fun Listen4PlaybackFacts() {
+    Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((icon, words) in listOf(
+            Lucide.ToggleRight to Res.string.port4_polish5_l4_switch,
+            Lucide.ShieldCheck to Res.string.port4_polish5_l4_fact_ask,
+            Lucide.AppWindow to Res.string.port4_polish5_l4_fact_apps,
+            Lucide.Smartphone to Res.string.port4_polish5_l4_fact_local,
+            Lucide.CircleStop to Res.string.port4_polish5_l4_fact_stop,
+        )) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+                UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.padding(top = 1.dp).size(16.dp))
+                // The switch's own line leads, a step firmer: it is the one people misread.
+                val lead = words == Res.string.port4_polish5_l4_switch
+                Text(stringResource(words), style = Theme[typography][bodySmall].copy(fontWeight = if (lead) FontWeight.SemiBold else FontWeight.Normal),
+                    color = Theme[colors][text], modifier = Modifier.weight(1f))
             }
         }
     }

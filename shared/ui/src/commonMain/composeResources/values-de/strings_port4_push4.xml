@@ -66,8 +66,8 @@
     <string name="port4_push4_proposal_deny">#%1$d ablehnen</string>
     <string name="port4_push4_proposal_sent">An den Chat gesendet.</string>
     <string name="port4_push4_proposal_not_sent">Nicht gesendet: Luna ist nicht mit dem Gateway verbunden.</string>
-    <string name="port4_push4_outside_from_cli">Eine Terminal-Sitzung fragt</string>
-    <string name="port4_push4_outside_from_script">Ein Skript auf dem Gateway fragt</string>
+    <string name="port4_push4_outside_from_cli">Terminalsitzung</string>
+    <string name="port4_push4_outside_from_script">Skript auf dem Gateway</string>
     <string name="port4_push4_outside_allow">Einmal erlauben</string>
     <string name="port4_push4_outside_deny">Ablehnen</string>
     <string name="port4_push4_outside_too_late">Diese Anfrage wartete nicht mehr (beantwortet oder abgelaufen und abgelehnt).</string>

@@ -23,8 +23,8 @@
     <string name="spoken4_stop_detail">Queued speech waits ten seconds and gives you time to finish what you start saying.</string>
     <string name="spoken4_ahead_title">Confirm spoken actions</string>
     <string name="spoken4_ahead_detail">Ask before handing over a spoken request that could send, buy, book, post, delete or change something.</string>
-    <string name="spoken4_ahead_card">Send this request?</string>
+    <string name="spoken4_ahead_card">Send this request to Hermes?</string>
     <string name="spoken4_ahead_prompt">Send this request? Say yes to send it or no to cancel.</string>
-    <string name="spoken4_ahead_send">Send request</string>
-    <string name="spoken4_ahead_cancel">Cancel</string>
+    <string name="spoken4_ahead_send">Send to Hermes</string>
+    <string name="spoken4_ahead_cancel">Don’t send</string>
 </resources>

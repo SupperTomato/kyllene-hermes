@@ -55,7 +55,7 @@ class OpenUiCardsTest {
     @Test fun screenshots() {
         val host = ReplyCardsHost({}, {}, questionOpen = false, running = false, sessionId = "fixture", messages = emptyList())
         for ((mode, dark) in listOf("night" to true, "dawn" to false)) {
-            for ((width, height) in listOf(340 to 350, 360 to 490)) {
+            for ((width, height) in listOf(340 to 350, 360 to 580)) {
                 val shot = magpieLunaSnapshot("uicards4-openui-$mode-$width", widthDp = width, heightDp = height, dark = dark) {
                     CompositionLocalProvider(LocalReplyFenceRenderers provides listOf(OpenUiFenceRenderer), LocalReplyCardsHost provides host) {
                         Box(Modifier.padding(12.dp)) {

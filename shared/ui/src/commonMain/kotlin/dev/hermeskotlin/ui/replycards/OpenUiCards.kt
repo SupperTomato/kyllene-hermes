@@ -55,7 +55,7 @@ internal class OpenUiActions(
 internal fun OpenUiView(block: Block, actions: OpenUiActions, form: OpenUiFormState? = null) {
     val words = block.string(0)
     when (block.name) {
-        "Stack" -> OpenUiColumn(block.children(0), actions, form, when (block.string(1)) { "s" -> 4; "l" -> 14; else -> 8 })
+        "Stack" -> OpenUiColumn(block.children(0), actions, form, when (block.string(1)) { "s" -> 6; "l" -> 16; else -> ReplyCardGap.value.toInt() })
         "Row" -> FlowRow(
             Modifier.fillMaxWidth(),
             horizontalArrangement = when (block.string(1)) {
@@ -134,7 +134,7 @@ internal fun OpenUiView(block: Block, actions: OpenUiActions, form: OpenUiFormSt
 }
 
 @Composable
-private fun OpenUiColumn(blocks: List<Block>, actions: OpenUiActions, form: OpenUiFormState?, gap: Int = 8) {
+private fun OpenUiColumn(blocks: List<Block>, actions: OpenUiActions, form: OpenUiFormState?, gap: Int = ReplyCardInnerGap.value.toInt()) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap.dp)) {
         blocks.forEach { OpenUiView(it, actions, form) }
     }
@@ -148,7 +148,7 @@ private fun OpenUiPanel(tone: String, content: @Composable ColumnScope.() -> Uni
         Column(
             Modifier.fillMaxWidth().drawBehind {
                 if (marked) drawRect(ink, topLeft = Offset(3.dp.toPx(), 9.dp.toPx()), size = Size(3.dp.toPx(), (size.height - 18.dp.toPx()).coerceAtLeast(0f)))
-            }.padding(10.dp),
+            }.padding(ReplyCardPadding),
             verticalArrangement = Arrangement.spacedBy(6.dp),
             content = content,
         )

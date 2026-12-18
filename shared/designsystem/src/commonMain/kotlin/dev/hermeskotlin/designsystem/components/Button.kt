@@ -1,5 +1,7 @@
 package dev.hermeskotlin.designsystem.components
 
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.accentSoft
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -53,6 +55,7 @@ import dev.hermeskotlin.designsystem.inverse
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import dev.hermeskotlin.designsystem.label
+import dev.hermeskotlin.designsystem.fade
 import dev.hermeskotlin.designsystem.onAccent
 import dev.hermeskotlin.designsystem.onInverse
 import dev.hermeskotlin.designsystem.LocalDesktopLayout
@@ -69,9 +72,11 @@ fun Modifier.handCursor(enabled: Boolean = true): Modifier = if (enabled) pointe
  * [Primary] is the screen's main action in a gold sphere's fill; [Secondary] glass with a hairline; [Outline] a hairline
  * only; [Ghost] the accent's text, for quiet actions (Cancel, Learn more); [Danger] the danger colour filled in, so a
  * destructive action or a Stop is the clearest thing near it;
- * [Inverse] is the text color filled in, for a strong action that isn't the screen's one primary, like Run now.
+ * [Inverse] is the text color filled in, for a strong action that isn't the screen's one primary, like Run now;
+ * [Tonal] the accent's soft tint inside its hairline with the words in ink, for answers that must weigh the same (both
+ * sides of a [DecisionButtons]).
  */
-enum class ButtonVariant { Primary, Secondary, Outline, Ghost, Danger, Inverse }
+enum class ButtonVariant { Primary, Secondary, Outline, Ghost, Danger, Inverse, Tonal }
 
 /** [desktopHeight] is the height under a mouse, where a button needn't be a thumb's size. */
 enum class ButtonSize(val height: Dp, val horizontalPadding: Dp, val iconSize: Dp, val fontSize: TextUnit, val desktopHeight: Dp) {
@@ -105,12 +110,13 @@ fun Button(
     val filledOff = !enabled && (variant == ButtonVariant.Primary || variant == ButtonVariant.Danger || variant == ButtonVariant.Inverse)
     val (container, content) = when {
         filledOff -> Theme[colors][surface3] to Theme[colors][textTertiary]
-        !enabled -> (if (variant == ButtonVariant.Secondary) Theme[colors][surface2] else Color.Transparent) to Theme[colors][textTertiary]
+        !enabled -> (if (variant == ButtonVariant.Secondary || variant == ButtonVariant.Tonal) Theme[colors][surface2] else Color.Transparent) to Theme[colors][textTertiary]
         else -> buttonColors(variant)
     }
     val outline = when (variant) {
         ButtonVariant.Outline -> Modifier.border(1.dp, Theme[colors][strokeStrong], shape)
         ButtonVariant.Secondary -> Modifier.border(1.dp, Theme[colors][stroke], shape)
+        ButtonVariant.Tonal -> Modifier.border(1.dp, Theme[colors][accentStroke], shape)
         else -> Modifier
     }
     val glow = if (variant == ButtonVariant.Primary && enabled) {
@@ -193,6 +199,8 @@ private fun buttonColors(variant: ButtonVariant): Pair<Color, Color> = when (var
     ButtonVariant.Ghost -> Color.Transparent to Theme[colors][accentText]
     ButtonVariant.Danger -> Theme[colors][danger].let { it to readableOn(it) }
     ButtonVariant.Inverse -> Theme[colors][inverse] to Theme[colors][onInverse]
+    // The accent's tint shows on any card in every scheme (glass's surface tokens sit within 1.1:1 of it).
+    ButtonVariant.Tonal -> Theme[colors][accentSoft] to Theme[colors][textColor]
 }
 
 /** Width for one line of [text] in a ghost button with a leading icon. */

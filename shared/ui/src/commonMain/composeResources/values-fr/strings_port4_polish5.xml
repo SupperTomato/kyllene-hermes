@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_polish5_si_phone_guard">Comparez-le au code affiché sur l’ordinateur, et ne continuez que si vous l’avez lancé vous-même là-bas.</string>
+    <string name="port4_polish5_ahead_voice">Ou répondez à voix haute : « oui » ou « non ».</string>
+    <string name="port4_polish5_ahead_listening">À l’écoute : dites « oui » ou « non ».</string>
+    <string name="port4_polish5_ahead_timeout">Sans réponse en %1$d secondes, rien n’est envoyé.</string>
+    <string name="port4_polish5_l4_fact_ask">Android vous le demande à chaque démarrage.</string>
+    <string name="port4_polish5_l4_fact_apps">Seules les apps qui autorisent la capture sont entendues, jamais les appels.</string>
+    <string name="port4_polish5_l4_fact_local">La transcription reste sur ce téléphone jusqu’à ce que vous l’envoyiez.</string>
+    <string name="port4_polish5_l4_fact_stop">Arrêtez-le depuis la notification ou le bouton Arrêter ; il s’arrête seul au bout d’une heure.</string>
+    <string name="port4_polish5_l4_switch">Cet interrupteur l’autorise seulement. Rien n’est enregistré avant d’appuyer sur Démarrer.</string>
+</resources>

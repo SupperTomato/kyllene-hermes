@@ -42,7 +42,7 @@ class UiFenceCardTest {
     @Test fun screenshots() {
         val host = ReplyCardsHost({}, {}, questionOpen = false, running = false, sessionId = "fixture", messages = emptyList())
         for ((mode, dark) in listOf("night" to true, "dawn" to false)) {
-            for ((width, height) in listOf(340 to 350, 360 to 400)) {
+            for ((width, height) in listOf(340 to 350, 360 to 460)) {
                 val shot = magpieLunaSnapshot("uicards4-fence-$mode-$width", widthDp = width, heightDp = height, dark = dark) {
                     CompositionLocalProvider(LocalReplyFenceRenderers provides listOf(UiFenceCardRenderer), LocalReplyCardsHost provides host) {
                         Box(Modifier.padding(12.dp)) { MarkdownText("```ui\n$CARD\n```") }

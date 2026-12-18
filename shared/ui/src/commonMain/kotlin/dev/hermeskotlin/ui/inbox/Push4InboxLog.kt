@@ -1,5 +1,9 @@
 package dev.hermeskotlin.ui.inbox
 
+import com.composeunstyled.UnstyledIcon
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.text.font.FontWeight
+import dev.hermeskotlin.designsystem.components.DecisionButtons
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
@@ -168,29 +172,53 @@ internal fun Push4OutsideApprovals(requests: List<Push4OutsideApproval>, onAnswe
                 Modifier.fillMaxWidth().glass(RoundedCornerShape(Theme[radii][radiusLarge])).padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    dev.hermeskotlin.designsystem.components.TintedIcon(
-                        if (request.fromTerminal) Lucide.SquareTerminal else Lucide.ShieldAlert,
-                        tint = Theme[colors][warning],
-                    )
-                    Text(
-                        stringResource(if (request.fromTerminal) Res.string.port4_push4_outside_from_cli else Res.string.port4_push4_outside_from_script),
-                        style = Theme[typography][label],
-                        color = Theme[colors][warning],
-                    )
-                }
+                // Who asks and when heads the card in plain ink; the warning amber stays the banner's (Push4InboxProfileErrors).
                 val time = request.createdAt.takeIf { it.isFinite() && it > 0 }?.let { messageTime(it, uses24HourClock()) }
-                if (request.profile != null || !time.isNullOrBlank()) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        request.profile?.let { bot ->
-                            Push4BotFace(bot, 22.dp)
-                            Text(push4BotLabel(bot), style = Theme[typography][caption], color = Theme[colors][text], modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                val kind = stringResource(if (request.fromTerminal) Res.string.port4_push4_outside_from_cli else Res.string.port4_push4_outside_from_script)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    request.profile?.let { bot -> Push4BotFace(bot, 30.dp) }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                request.profile?.let { push4BotLabel(it) } ?: kind,
+                                style = Theme[typography][label].copy(fontWeight = FontWeight.SemiBold),
+                                color = Theme[colors][text],
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                            if (!time.isNullOrBlank()) Text(time, style = Theme[typography][label], color = Theme[colors][textSecondary])
                         }
-                        if (!time.isNullOrBlank()) Text(time, style = Theme[typography][caption], color = Theme[colors][textSecondary])
+                        // The kind under a named bot; without one it is the heading already.
+                        if (request.profile != null) Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+                            UnstyledIcon(
+                                if (request.fromTerminal) Lucide.SquareTerminal else Lucide.ShieldAlert,
+                                contentDescription = null,
+                                tint = Theme[colors][textSecondary],
+                                modifier = Modifier.size(14.dp),
+                            )
+                            Text(
+                                kind,
+                                style = Theme[typography][caption],
+                                color = Theme[colors][textSecondary],
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
-                Text(request.title, style = Theme[typography][bodySmall].copy(fontFamily = Theme[typography][code].fontFamily), color = Theme[colors][text])
-                if (request.detail.isNotBlank()) Text(request.detail, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+                if (request.detail.isNotBlank()) {
+                    Text(request.detail, style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
+                }
+                // The command in full, wrapped on a well: never cut short.
+                Text(
+                    request.title,
+                    style = Theme[typography][bodySmall].copy(fontFamily = Theme[typography][code].fontFamily),
+                    color = Theme[colors][text],
+                    modifier = Modifier.fillMaxWidth()
+                        .background(Theme[colors][well], RoundedCornerShape(Theme[radii][radiusMedium]))
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                )
                 Push4ApprovalButtons(
                     allow = stringResource(Res.string.port4_push4_outside_allow),
                     deny = stringResource(Res.string.port4_push4_outside_deny),
@@ -202,13 +230,16 @@ internal fun Push4OutsideApprovals(requests: List<Push4OutsideApproval>, onAnswe
     }
 }
 
-/** An approval gives both choices the same prominence and a separate touch target. */
+/** An approval gives both choices the same prominence and a separate touch target: the design system's decision pair. */
 @Composable
 private fun Push4ApprovalButtons(allow: String, deny: String, onAllow: () -> Unit, onDeny: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Button(deny, onClick = onDeny, variant = ButtonVariant.Secondary, size = ButtonSize.Small,
-            leadingIcon = Lucide.X, modifier = Modifier.weight(1f).heightIn(min = 48.dp))
-        Button(allow, onClick = onAllow, variant = ButtonVariant.Secondary, size = ButtonSize.Small,
-            leadingIcon = Lucide.Check, modifier = Modifier.weight(1f).heightIn(min = 48.dp))
-    }
+    DecisionButtons(
+        safe = deny,
+        onSafe = onDeny,
+        confirm = allow,
+        onConfirm = onAllow,
+        modifier = Modifier.padding(top = 4.dp),
+        safeIcon = Lucide.X,
+        confirmIcon = Lucide.Check,
+    )
 }

@@ -44,7 +44,7 @@
     <string name="port4_endpoints4_api_approval_title">Hermes ezt futtatná</string>
     <string name="port4_endpoints4_api_choice_once">Egyszer engedem</string>
     <string name="port4_endpoints4_api_choice_session">Ebben a csevegésben engedem</string>
-    <string name="port4_endpoints4_api_choice_always">Mindig engedem</string>
+    <string name="port4_endpoints4_api_choice_always">Ezt a parancsot mindig engedélyezd</string>
     <string name="port4_endpoints4_api_choice_deny">Elutasítás</string>
     <string name="port4_endpoints4_api_chats_empty">Ezen a szerveren még nincs csevegés.</string>
     <string name="port4_endpoints4_api_chats_failed">Nem sikerült beolvasni a csevegéseket: %1$s</string>

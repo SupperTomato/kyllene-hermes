@@ -66,8 +66,8 @@
     <string name="port4_push4_proposal_deny">#%1$d elutasítása</string>
     <string name="port4_push4_proposal_sent">Elküldve a csevegésbe.</string>
     <string name="port4_push4_proposal_not_sent">Nem ment el: a Luna nem kapcsolódik az átjáróhoz.</string>
-    <string name="port4_push4_outside_from_cli">Egy terminálos munkamenet kérdez</string>
-    <string name="port4_push4_outside_from_script">Egy szkript kérdez az átjárón</string>
+    <string name="port4_push4_outside_from_cli">Terminálmunkamenet</string>
+    <string name="port4_push4_outside_from_script">Szkript az átjárón</string>
     <string name="port4_push4_outside_allow">Egyszer engedélyez</string>
     <string name="port4_push4_outside_deny">Elutasítás</string>
     <string name="port4_push4_outside_too_late">Ez a kérés már nem várt (megválaszolták, vagy lejárt és elutasítva).</string>

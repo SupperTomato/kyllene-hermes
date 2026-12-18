@@ -44,7 +44,7 @@
     <string name="port4_endpoints4_api_approval_title">Hermes 想运行以下内容</string>
     <string name="port4_endpoints4_api_choice_once">允许一次</string>
     <string name="port4_endpoints4_api_choice_session">在此对话中允许</string>
-    <string name="port4_endpoints4_api_choice_always">始终允许</string>
+    <string name="port4_endpoints4_api_choice_always">始终允许此命令</string>
     <string name="port4_endpoints4_api_choice_deny">拒绝</string>
     <string name="port4_endpoints4_api_chats_empty">此服务器上还没有对话。</string>
     <string name="port4_endpoints4_api_chats_failed">无法读取对话：%1$s</string>

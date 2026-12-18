@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_polish5_si_phone_guard">Compáralo con el código del ordenador y sigue solo si lo iniciaste tú allí.</string>
+    <string name="port4_polish5_ahead_voice">O responde en voz alta: «sí» o «no».</string>
+    <string name="port4_polish5_ahead_listening">Escuchando: di «sí» o «no».</string>
+    <string name="port4_polish5_ahead_timeout">Sin respuesta en %1$d segundos no se envía nada.</string>
+    <string name="port4_polish5_l4_fact_ask">Android te pregunta cada vez que empieza.</string>
+    <string name="port4_polish5_l4_fact_apps">Solo se oyen las apps que permiten capturar, nunca las llamadas.</string>
+    <string name="port4_polish5_l4_fact_local">La transcripción se queda en este teléfono hasta que la envíes.</string>
+    <string name="port4_polish5_l4_fact_stop">Detenlo desde la notificación o el botón Detener; se detiene solo tras una hora.</string>
+    <string name="port4_polish5_l4_switch">Este interruptor solo lo permite. No se graba nada hasta que pulses Iniciar.</string>
+</resources>

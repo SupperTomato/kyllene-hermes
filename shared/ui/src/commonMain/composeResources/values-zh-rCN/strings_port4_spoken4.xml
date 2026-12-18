@@ -23,8 +23,8 @@
     <string name="spoken4_stop_detail">待播放内容会等待十秒，并等你说完。</string>
     <string name="spoken4_ahead_title">确认语音操作</string>
     <string name="spoken4_ahead_detail">转交可能发送、购买、预订、发布、删除或修改内容的语音请求前先询问。</string>
-    <string name="spoken4_ahead_card">发送此请求吗？</string>
+    <string name="spoken4_ahead_card">把这个请求发给 Hermes 吗？</string>
     <string name="spoken4_ahead_prompt">发送此请求吗？请说 yes 发送，或说 no 取消。</string>
-    <string name="spoken4_ahead_send">发送请求</string>
-    <string name="spoken4_ahead_cancel">取消</string>
+    <string name="spoken4_ahead_send">发给 Hermes</string>
+    <string name="spoken4_ahead_cancel">不发送</string>
 </resources>

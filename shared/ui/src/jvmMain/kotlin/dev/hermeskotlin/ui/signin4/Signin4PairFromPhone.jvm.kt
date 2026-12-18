@@ -1,5 +1,10 @@
 package dev.hermeskotlin.ui.signin4
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import com.composables.icons.lucide.X
+import com.composables.icons.lucide.Check
+import dev.hermeskotlin.designsystem.components.DecisionButtons
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -111,7 +116,8 @@ private fun signin4ComputerName(): String? = (
 /** The desktop's pairing page for [state], pure for snapshots: the QR code to scan, then the code to compare. */
 @Composable
 internal fun Signin4PairDesktopContent(state: Signin4PairState, offerUri: String?, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val scroll = rememberScrollState()
+    Column(modifier.fillMaxWidth().signin4ScrollFade(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         when (state) {
             Signin4PairState.Waiting -> {
                 Signin4Text(stringResource(Res.string.port4_signin4_desk_scan))
@@ -125,7 +131,7 @@ internal fun Signin4PairDesktopContent(state: Signin4PairState, offerUri: String
                 Signin4Text(stringResource(Res.string.port4_signin4_desk_network), tertiary = true)
             }
             is Signin4PairState.Compare -> {
-                Signin4Text(stringResource(Res.string.port4_signin4_desk_compare))
+                Signin4Question(stringResource(Res.string.port4_signin4_desk_compare))
                 Signin4Code(state.code)
                 if (state.confirmed) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -133,7 +139,7 @@ internal fun Signin4PairDesktopContent(state: Signin4PairState, offerUri: String
                         Signin4Text(stringResource(Res.string.port4_signin4_desk_waiting_phone))
                     }
                 } else {
-                    Signin4Text(stringResource(Res.string.port4_signin4_desk_compare_detail), tertiary = true)
+                    Signin4Text(stringResource(Res.string.port4_signin4_desk_compare_detail))
                 }
             }
             is Signin4PairState.Done -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -155,10 +161,17 @@ internal fun RowScope.Signin4PairDesktopActions(
     onClose: () -> Unit,
 ) {
     when (state) {
-        is Signin4PairState.Compare -> {
-            Button(text = stringResource(Res.string.port4_signin4_pair_mismatch), onClick = onMismatch, variant = ButtonVariant.Ghost)
-            Button(text = stringResource(Res.string.port4_signin4_desk_match), onClick = onMatch, enabled = !state.confirmed)
-        }
+        // The phone's two answers, the same way round and the same weight.
+        is Signin4PairState.Compare -> DecisionButtons(
+            safe = stringResource(Res.string.port4_signin4_pair_mismatch),
+            onSafe = onMismatch,
+            confirm = stringResource(Res.string.port4_signin4_desk_match),
+            onConfirm = onMatch,
+            modifier = Modifier.weight(1f),
+            safeIcon = Lucide.X,
+            confirmIcon = Lucide.Check,
+            confirmEnabled = !state.confirmed,
+        )
         Signin4PairState.Cancelled, Signin4PairState.Failed -> {
             Button(text = stringResource(Res.string.port2_common_close), onClick = onClose, variant = ButtonVariant.Ghost)
             Button(text = stringResource(Res.string.port4_signin4_pair_again), onClick = onAgain)

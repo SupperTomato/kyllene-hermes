@@ -138,6 +138,8 @@ internal fun ChatListSortChip(
             text = stringResource(Res.string.port4_chatlist4_sort_chip, stringResource(sort.label)),
             selected = changed,
             onClick = onClick,
+            // Gold is the unread dots'; a changed sort is said in ink.
+            neutral = true,
         )
         if (catchUp > 0 && onCatchUp != null) {
             Chip(stringResource(Res.string.port4_chatnav4_catchup_chip), selected = false, onClick = onCatchUp, count = catchUp, countColor = Theme[colors][warning])

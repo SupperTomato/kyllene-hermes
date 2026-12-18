@@ -23,8 +23,8 @@
     <string name="spoken4_stop_detail">A várakozó felolvasás tíz másodpercig és a beszéded végéig vár.</string>
     <string name="spoken4_ahead_title">Hangparancsok megerősítése</string>
     <string name="spoken4_ahead_detail">Megerősítést kér a küldést, vásárlást, foglalást, közzétételt, törlést vagy módosítást kérő hangüzeneteknél.</string>
-    <string name="spoken4_ahead_card">Elküldöd a kérést?</string>
+    <string name="spoken4_ahead_card">Elküldöd ezt a kérést Hermesnek?</string>
     <string name="spoken4_ahead_prompt">Elküldöd a kérést? A küldéshez mondd, hogy yes, a megszakításhoz, hogy no.</string>
-    <string name="spoken4_ahead_send">Kérés küldése</string>
-    <string name="spoken4_ahead_cancel">Mégse</string>
+    <string name="spoken4_ahead_send">Küldés Hermesnek</string>
+    <string name="spoken4_ahead_cancel">Ne küldd</string>
 </resources>

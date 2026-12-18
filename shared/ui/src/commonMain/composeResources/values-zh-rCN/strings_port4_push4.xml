@@ -66,8 +66,8 @@
     <string name="port4_push4_proposal_deny">拒绝 #%1$d</string>
     <string name="port4_push4_proposal_sent">已发送到对话。</string>
     <string name="port4_push4_proposal_not_sent">未发送：Luna 未连接到网关。</string>
-    <string name="port4_push4_outside_from_cli">一个终端会话在询问</string>
-    <string name="port4_push4_outside_from_script">网关上的一个脚本在询问</string>
+    <string name="port4_push4_outside_from_cli">终端会话</string>
+    <string name="port4_push4_outside_from_script">网关上的脚本</string>
     <string name="port4_push4_outside_allow">允许一次</string>
     <string name="port4_push4_outside_deny">拒绝</string>
     <string name="port4_push4_outside_too_late">该请求已不再等待（已回答，或超时被拒绝）。</string>

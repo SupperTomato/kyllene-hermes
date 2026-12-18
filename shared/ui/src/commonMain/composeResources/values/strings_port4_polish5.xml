@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_polish5_si_phone_guard">Compare it with the code on the computer, and go on only if you started this there yourself.</string>
+    <string name="port4_polish5_ahead_voice">Or answer out loud: “yes” or “no”.</string>
+    <string name="port4_polish5_ahead_listening">Listening: say “yes” or “no”.</string>
+    <string name="port4_polish5_ahead_timeout">No answer in %1$d seconds sends nothing.</string>
+    <string name="port4_polish5_l4_fact_ask">Android asks you every time it starts.</string>
+    <string name="port4_polish5_l4_fact_apps">Only apps that allow capture can be heard, never calls.</string>
+    <string name="port4_polish5_l4_fact_local">The transcript stays on this phone until you send it.</string>
+    <string name="port4_polish5_l4_fact_stop">Stop it from the notification or the Stop button; it stops itself after an hour.</string>
+    <string name="port4_polish5_l4_switch">This switch only allows it. Nothing records until you press Start.</string>
+</resources>

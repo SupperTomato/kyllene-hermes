@@ -18,7 +18,7 @@
     <string name="listen4_commands_needs_model">正在等待关键词模型下载。</string>
     <string name="listen4_group_playback">其他应用的声音</string>
     <string name="listen4_playback_title">转写其他应用的声音</string>
-    <string name="listen4_playback_detail">用本机的语音模型写下其他应用播放的内容（如视频或播客），方便你交给 Hermes。Android 每次都会询问，并在聆听时显示通知。只能听到允许录制的应用（部分音乐和视频应用不允许；通话永远不会）。在你亲自发送之前，什么都不会发送。</string>
+    <string name="listen4_playback_detail">用这部手机上的语音模型记下其他应用播放的内容，比如视频或播客。</string>
     <string name="listen4_playback_unsupported">需要 Android 10 或更高版本，以及此版本的语音模型（语音引擎）。</string>
     <string name="listen4_capture_heading">正在播放</string>
     <string name="listen4_capture_idle">点按“开始”，然后在其他应用中播放内容。</string>

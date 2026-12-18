@@ -18,7 +18,7 @@
     <string name="listen4_commands_needs_model">Várakozás a kulcsszómodell letöltésére.</string>
     <string name="listen4_group_playback">Más appok hangja</string>
     <string name="listen4_playback_title">Más appok hangjának leírása</string>
-    <string name="listen4_playback_detail">Leírja, amit egy másik app lejátszik – videót vagy podcastot – a telefon beszédmodelljével, hogy átadhasd Hermesnek. Az Android minden alkalommal rákérdez, és értesítést mutat, amíg hallgat. Csak a rögzítést engedő appok hallhatók (egyes zene- és videóappok nem, hívások soha). Semmi sem megy el, amíg el nem küldöd.</string>
+    <string name="listen4_playback_detail">Leírja, amit egy másik app lejátszik, videót vagy podcastot, a telefon beszédmodelljével.</string>
     <string name="listen4_playback_unsupported">Android 10 vagy újabb és ennek a változatnak a beszédmodelljei kellenek hozzá (Beszédmotorok).</string>
     <string name="listen4_capture_heading">Ami szól</string>
     <string name="listen4_capture_idle">Nyomd meg az Indítást, majd játssz le valamit egy másik appban.</string>

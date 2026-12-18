@@ -75,7 +75,7 @@ internal fun FenceCardFrame(
     ) {
         DisableSelection {
             Row(
-                Modifier.fillMaxWidth().background(Theme[colors][surface2].fade(0.5f)).padding(start = 10.dp, end = 2.dp),
+                Modifier.fillMaxWidth().background(Theme[colors][surface2].fade(0.5f)).padding(start = ReplyCardPadding, end = 0.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -90,13 +90,14 @@ internal fun FenceCardFrame(
                 )
                 if (fullScreen != null && !showSource) {
                     IconButton(Lucide.Maximize2, contentDescription = stringResource(Res.string.rcards_full_screen), onClick = { big = true },
-                        modifier = Modifier.size(32.dp), tint = Theme[colors][textTertiary], iconSize = 14.dp)
+                        tint = Theme[colors][textSecondary], iconSize = 18.dp)
                 }
                 IconButton(
                     if (showSource) Lucide.Eye else Lucide.Code,
                     contentDescription = stringResource(if (showSource) Res.string.rcards_show_drawing else Res.string.rcards_show_source),
                     onClick = { showSource = !showSource },
-                    modifier = Modifier.size(32.dp), tint = Theme[colors][textTertiary], iconSize = 14.dp,
+                    // Full 48dp targets with an 18dp glyph, as every header action has (IconButton's own size).
+                    tint = Theme[colors][textSecondary], iconSize = 18.dp,
                 )
                 CopyButton(source)
             }
@@ -104,7 +105,7 @@ internal fun FenceCardFrame(
         if (showSource) {
             Box(Modifier.padding(horizontal = 6.dp)) { ReplyCardsCodeBlock(source, language, style) }
         } else {
-            Box(Modifier.fillMaxWidth().padding(10.dp)) { content() }
+            Box(Modifier.fillMaxWidth().padding(ReplyCardPadding)) { content() }
         }
     }
     if (fullScreen != null && big) {
