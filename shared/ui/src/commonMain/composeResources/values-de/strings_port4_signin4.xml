@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_signin4_proxy_row">Hinter einem Proxy mit Passwort?</string>
+    <string name="port4_signin4_proxy_hint">Wenn ein Reverse-Proxy vor dem Gateway nach eigenem Benutzernamen und Passwort fragt (HTTP-Basic-Auth), gib sie hier ein. Sie werden verschlüsselt nur für diese Adresse gespeichert und nur an sie gesendet.</string>
+    <string name="port4_signin4_proxy_asks">Der Proxy vor dem Gateway fragt nach Benutzername und Passwort.</string>
+    <string name="port4_signin4_proxy_asks_realm">Der Proxy vor dem Gateway fragt nach Benutzername und Passwort für „%1$s“.</string>
+    <string name="port4_signin4_proxy_saved">Gespeichert für %1$s</string>
+    <string name="port4_signin4_proxy_saved_refused">Der Proxy hat %1$s abgelehnt</string>
+    <string name="port4_signin4_proxy_https_only">Luna sendet ein Proxy-Passwort nur über https oder über http an eine Adresse in diesem Netz oder deinem Tailnet. Nutze die https-Adresse des Gateways.</string>
+    <string name="port4_signin4_proxy_user">Proxy-Benutzername</string>
+    <string name="port4_signin4_proxy_password">Proxy-Passwort</string>
+    <string name="port4_signin4_proxy_kept">Verschlüsselt auf diesem Gerät gespeichert, nie in Einstellungen oder Sicherungen.</string>
+    <string name="port4_signin4_proxy_save">Speichern und prüfen</string>
+    <string name="port4_signin4_proxy_needed">Der Reverse-Proxy unter %1$s fragt nach eigenem Benutzernamen und Passwort.</string>
+    <string name="port4_signin4_proxy_refused">Der Reverse-Proxy unter %1$s hat den gespeicherten Benutzernamen und das Passwort abgelehnt.</string>
+    <string name="port4_signin4_proxy_fix">Gib Benutzername und Passwort des Proxys unter „Hinter einem Proxy mit Passwort?“ auf dem Verbindungsbildschirm ein.</string>
+    <string name="port4_signin4_proxy_settings">Proxy-Passwort</string>
+</resources>

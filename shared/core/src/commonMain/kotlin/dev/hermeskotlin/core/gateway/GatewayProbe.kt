@@ -39,6 +39,12 @@ sealed interface ProbeResult {
      */
     data class AccessBlocked(val url: GatewayUrl, val httpStatus: Int, val tokenSent: Boolean) : ProbeResult
 
+    /**
+     * A reverse proxy in front of the gateway asks for its own basic-auth login (a 401 offering `Basic`, with its
+     * [realm] when it names one); [loginSent] says whether a saved one went with the request, so was turned down.
+     */
+    data class ProxyLoginRequired(val url: GatewayUrl, val realm: String, val loginSent: Boolean) : ProbeResult
+
     /** Nothing answered (DNS, refused, timeout, TLS...). */
     data class Unreachable(val url: GatewayUrl, val reason: String) : ProbeResult
 
@@ -77,7 +83,10 @@ class GatewayProbe(
         val code = response.status.value
         val tokenSent = response.request.headers[CF_ACCESS_CLIENT_ID] != null
         val cloudflareRefused = isCloudflareRefusal(code, response.headers[HttpHeaders.Server], isJson)
-        if (isAccessLoginRedirect(code, response.headers[HttpHeaders.Location]) || cloudflareRefused && tokenSent) {
+        val proxyRealm = dev.hermeskotlin.core.signin4.signin4BasicChallengeRealm(code, response.headers.getAll(HttpHeaders.WWWAuthenticate))
+        if (proxyRealm != null) {
+            ProbeResult.ProxyLoginRequired(url, proxyRealm, dev.hermeskotlin.core.signin4.signin4SentBasic(response.request.headers[HttpHeaders.Authorization]))
+        } else if (isAccessLoginRedirect(code, response.headers[HttpHeaders.Location]) || cloudflareRefused && tokenSent) {
             ProbeResult.AccessBlocked(url, code, tokenSent)
         } else if (!isJson && code in CERT_REPLY_CODES && isClientCertReply(code, response.bodyAsText().take(CERT_REPLY_SCAN))) {
             ProbeResult.ClientCertRequired(url, "HTTP $code")

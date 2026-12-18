@@ -292,6 +292,8 @@ private fun AccountPage(d: LunaSettingsDeps) {
             ActionRow(stringResource(Res.string.settings_switch_gateway), Lucide.ArrowLeftRight, d.onOpenGateways)
             // A setup QR code for another device (ConnectPairSettings.kt).
             ConnectPairRow(d.gateway)
+            // The reverse proxy's saved login, to change or forget (signin4/Signin4ProxyLogin.kt).
+            dev.hermeskotlin.ui.signin4.Signin4ProxyLoginSettingsRow(d.gateway)
             // Nous Portal's account, billing, connectors and Hermes Cloud, behind this one row (agents4/PortalPage.kt).
             dev.hermeskotlin.ui.agents4.PortalSettingsRow()
             Divider()

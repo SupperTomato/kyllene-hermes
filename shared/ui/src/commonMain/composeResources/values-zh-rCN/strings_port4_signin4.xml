@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_signin4_proxy_row">在需要密码的代理之后？</string>
+    <string name="port4_signin4_proxy_hint">如果网关前的反向代理要求它自己的用户名和密码（HTTP 基本认证），请在此输入。它们只为此地址加密保存，也只发送给它。</string>
+    <string name="port4_signin4_proxy_asks">网关前的代理要求输入用户名和密码。</string>
+    <string name="port4_signin4_proxy_asks_realm">网关前的代理要求输入“%1$s”的用户名和密码。</string>
+    <string name="port4_signin4_proxy_saved">已为 %1$s 保存</string>
+    <string name="port4_signin4_proxy_saved_refused">代理拒绝了 %1$s</string>
+    <string name="port4_signin4_proxy_https_only">Luna 只通过 https 发送代理密码，或通过 http 发送到本网络或你的 tailnet 中的地址。请使用网关的 https 地址。</string>
+    <string name="port4_signin4_proxy_user">代理用户名</string>
+    <string name="port4_signin4_proxy_password">代理密码</string>
+    <string name="port4_signin4_proxy_kept">加密保存在此设备上，绝不进入设置或备份。</string>
+    <string name="port4_signin4_proxy_save">保存并检查</string>
+    <string name="port4_signin4_proxy_needed">%1$s 的反向代理要求它自己的用户名和密码。</string>
+    <string name="port4_signin4_proxy_refused">%1$s 的反向代理拒绝了已保存的用户名和密码。</string>
+    <string name="port4_signin4_proxy_fix">在连接屏幕的“在需要密码的代理之后？”中输入代理的用户名和密码。</string>
+    <string name="port4_signin4_proxy_settings">代理密码</string>
+</resources>

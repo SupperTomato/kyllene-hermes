@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_signin4_proxy_row">¿Detrás de un proxy con contraseña?</string>
+    <string name="port4_signin4_proxy_hint">Si un proxy inverso delante del gateway pide su propio usuario y contraseña (autenticación básica HTTP), escríbelos aquí. Se guardan cifrados solo para esta dirección y solo se envían a ella.</string>
+    <string name="port4_signin4_proxy_asks">El proxy delante del gateway pide usuario y contraseña.</string>
+    <string name="port4_signin4_proxy_asks_realm">El proxy delante del gateway pide usuario y contraseña para «%1$s».</string>
+    <string name="port4_signin4_proxy_saved">Guardado para %1$s</string>
+    <string name="port4_signin4_proxy_saved_refused">El proxy rechazó a %1$s</string>
+    <string name="port4_signin4_proxy_https_only">Luna solo envía una contraseña de proxy por https, o por http a una dirección de esta red o de tu tailnet. Usa la dirección https del gateway.</string>
+    <string name="port4_signin4_proxy_user">Usuario del proxy</string>
+    <string name="port4_signin4_proxy_password">Contraseña del proxy</string>
+    <string name="port4_signin4_proxy_kept">Se guarda cifrada en este dispositivo, nunca en ajustes ni copias de seguridad.</string>
+    <string name="port4_signin4_proxy_save">Guardar y comprobar</string>
+    <string name="port4_signin4_proxy_needed">El proxy inverso en %1$s pide su propio usuario y contraseña.</string>
+    <string name="port4_signin4_proxy_refused">El proxy inverso en %1$s rechazó el usuario y la contraseña guardados.</string>
+    <string name="port4_signin4_proxy_fix">Escribe el usuario y la contraseña del proxy en «¿Detrás de un proxy con contraseña?» en la pantalla de conexión.</string>
+    <string name="port4_signin4_proxy_settings">Contraseña del proxy</string>
+</resources>

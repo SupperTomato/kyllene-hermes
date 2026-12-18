@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_signin4_proxy_row">Proxy mögött jelszóval?</string>
+    <string name="port4_signin4_proxy_hint">Ha az átjáró előtti fordított proxy saját felhasználónevet és jelszót kér (HTTP basic auth), itt add meg. Titkosítva, csak ehhez a címhez tároljuk, és csak ide küldjük.</string>
+    <string name="port4_signin4_proxy_asks">Az átjáró előtti proxy felhasználónevet és jelszót kér.</string>
+    <string name="port4_signin4_proxy_asks_realm">Az átjáró előtti proxy felhasználónevet és jelszót kér ehhez: „%1$s”.</string>
+    <string name="port4_signin4_proxy_saved">Mentve: %1$s</string>
+    <string name="port4_signin4_proxy_saved_refused">A proxy elutasította: %1$s</string>
+    <string name="port4_signin4_proxy_https_only">A Luna proxyjelszót csak https-en küld, vagy http-n e hálózat vagy a tailneted címére. Használd az átjáró https-címét.</string>
+    <string name="port4_signin4_proxy_user">Proxy felhasználónév</string>
+    <string name="port4_signin4_proxy_password">Proxy jelszó</string>
+    <string name="port4_signin4_proxy_kept">Titkosítva ezen az eszközön tároljuk, soha nem a beállításokban vagy mentésekben.</string>
+    <string name="port4_signin4_proxy_save">Mentés és ellenőrzés</string>
+    <string name="port4_signin4_proxy_needed">A(z) %1$s fordított proxy saját felhasználónevet és jelszót kér.</string>
+    <string name="port4_signin4_proxy_refused">A(z) %1$s fordított proxy elutasította a mentett felhasználónevet és jelszót.</string>
+    <string name="port4_signin4_proxy_fix">Add meg a proxy felhasználónevét és jelszavát a csatlakozási képernyő „Proxy mögött jelszóval?” részében.</string>
+    <string name="port4_signin4_proxy_settings">Proxy jelszó</string>
+</resources>

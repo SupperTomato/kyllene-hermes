@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_signin4_proxy_row">Atrás de um proxy com senha?</string>
+    <string name="port4_signin4_proxy_hint">Se um proxy reverso na frente do gateway pede o próprio usuário e senha (autenticação básica HTTP), digite-os aqui. Ficam criptografados só para este endereço e só são enviados a ele.</string>
+    <string name="port4_signin4_proxy_asks">O proxy na frente do gateway pede usuário e senha.</string>
+    <string name="port4_signin4_proxy_asks_realm">O proxy na frente do gateway pede usuário e senha para “%1$s”.</string>
+    <string name="port4_signin4_proxy_saved">Salvo para %1$s</string>
+    <string name="port4_signin4_proxy_saved_refused">O proxy recusou %1$s</string>
+    <string name="port4_signin4_proxy_https_only">O Luna só envia senha de proxy por https, ou por http para um endereço desta rede ou da sua tailnet. Use o endereço https do gateway.</string>
+    <string name="port4_signin4_proxy_user">Usuário do proxy</string>
+    <string name="port4_signin4_proxy_password">Senha do proxy</string>
+    <string name="port4_signin4_proxy_kept">Guardada criptografada neste aparelho, nunca nas configurações nem em backups.</string>
+    <string name="port4_signin4_proxy_save">Salvar e verificar</string>
+    <string name="port4_signin4_proxy_needed">O proxy reverso em %1$s pede o próprio usuário e senha.</string>
+    <string name="port4_signin4_proxy_refused">O proxy reverso em %1$s recusou o usuário e a senha salvos.</string>
+    <string name="port4_signin4_proxy_fix">Digite o usuário e a senha do proxy em “Atrás de um proxy com senha?” na tela de conexão.</string>
+    <string name="port4_signin4_proxy_settings">Senha do proxy</string>
+</resources>

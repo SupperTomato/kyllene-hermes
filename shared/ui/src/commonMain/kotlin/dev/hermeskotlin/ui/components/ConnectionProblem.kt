@@ -46,6 +46,7 @@ internal fun failureWords(failure: GatewayFailure, host: String): Words? = when 
     GatewayFailure.LocalNetworkBlocked -> words(Res.string.reach_failure_lnp, host)
     GatewayFailure.CertificateChanged -> words(Res.string.reach_failure_cert_changed, host)
     GatewayFailure.Other -> null
+    is GatewayFailure.ProxyLogin -> words(if (failure.loginSent) Res.string.port4_signin4_proxy_refused else Res.string.port4_signin4_proxy_needed, host)
 }
 
 /**
@@ -64,6 +65,7 @@ internal fun fixHint(failure: GatewayFailure, gateway: GatewayUrl): CheckNote? =
     GatewayFailure.LoginRedirect -> CheckNote(CheckNote.Kind.FixAccessTokenOrProxy)
     GatewayFailure.TicketRejected -> CheckNote(CheckNote.Kind.FixSignInAgain)
     GatewayFailure.LocalNetworkBlocked -> CheckNote(CheckNote.Kind.FixAllowLocalNetwork)
+    is GatewayFailure.ProxyLogin -> CheckNote(CheckNote.Kind.FixProxyLogin)
     GatewayFailure.CertificateChanged, Tls(Tls.Kind.Untrusted) -> CheckNote(CheckNote.Kind.FixReviewCertificate)
     else -> null
 }

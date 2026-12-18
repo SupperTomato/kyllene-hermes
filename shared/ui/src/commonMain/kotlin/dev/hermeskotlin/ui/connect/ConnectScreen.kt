@@ -360,6 +360,8 @@ internal fun ConnectView(
             }
             LunaOnboardingRow(Lucide.KeyRound, LunaOnbTint.key, stringResource(Res.string.connect_behind_access), onClick = { accessOpen = !accessOpen }, expanded = accessOpen)
             if (accessOpen) LunaOnboardingOpened { AccessTokenFields(access, state.accessError, test) }
+            // A reverse proxy's own user name and password (signin4/Signin4ProxyLogin.kt).
+            dev.hermeskotlin.ui.signin4.Signin4ProxyLoginRow(url.text.toString(), result, test)
 
             if (picker.available) {
                 LunaOnboardingDivider()

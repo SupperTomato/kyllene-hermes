@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_signin4_proxy_row">Behind a proxy with a password?</string>
+    <string name="port4_signin4_proxy_hint">If a reverse proxy in front of the gateway asks for its own user name and password (HTTP basic auth), enter them here. They’re kept encrypted for this address only and sent only to it.</string>
+    <string name="port4_signin4_proxy_asks">The proxy in front of the gateway asks for a user name and password.</string>
+    <string name="port4_signin4_proxy_asks_realm">The proxy in front of the gateway asks for a user name and password for “%1$s”.</string>
+    <string name="port4_signin4_proxy_saved">Saved for %1$s</string>
+    <string name="port4_signin4_proxy_saved_refused">The proxy turned down %1$s</string>
+    <string name="port4_signin4_proxy_https_only">Luna sends a proxy password only over https, or over http to an address on this network or your tailnet. Use the gateway’s https address.</string>
+    <string name="port4_signin4_proxy_user">Proxy user name</string>
+    <string name="port4_signin4_proxy_password">Proxy password</string>
+    <string name="port4_signin4_proxy_kept">Kept encrypted on this device, never in settings or backups.</string>
+    <string name="port4_signin4_proxy_save">Save and check</string>
+    <string name="port4_signin4_proxy_needed">The reverse proxy at %1$s asks for its own user name and password.</string>
+    <string name="port4_signin4_proxy_refused">The reverse proxy at %1$s turned down the saved user name and password.</string>
+    <string name="port4_signin4_proxy_fix">Enter the proxy’s user name and password under “Behind a proxy with a password?” on the connect screen.</string>
+    <string name="port4_signin4_proxy_settings">Proxy password</string>
+</resources>
