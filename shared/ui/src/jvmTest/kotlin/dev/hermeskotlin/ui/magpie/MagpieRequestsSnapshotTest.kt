@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.magpie.RequestsCandidate
@@ -105,6 +106,27 @@ internal object RequestsSamples {
 }
 
 class MagpieRequestsSnapshotTest {
+
+    private val longRows = RequestsSamples.reply.copy(rows = RequestsSamples.rows.map {
+        it.copy(modelName = "Aurora Multilingual Reasoning Preview 2026-12", servedBy = "Northern Research Cloud Services")
+    })
+
+    @Test
+    fun phoneViewport() {
+        magpieLunaPhoneSnapshots(MagpieTab.Requests) {
+            MagpieTabScroll { MagpieRequestsView(longRows) }
+        }
+    }
+
+    @Test
+    fun phoneViewportAtRequestList() {
+        magpieLunaPhoneSnapshots(MagpieTab.Requests, name = "requests-list") {
+            val listOffset = with(LocalDensity.current) { 1000.dp.roundToPx() }
+            MagpieTabScroll(scroll = rememberScrollState(listOffset)) {
+                MagpieRequestsView(longRows)
+            }
+        }
+    }
 
     @Test
     fun drawsTheTabOnAPhoneLight() {
