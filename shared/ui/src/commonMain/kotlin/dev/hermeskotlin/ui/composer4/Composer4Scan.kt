@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -21,9 +23,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.FileText
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.ScanText
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
@@ -84,48 +90,103 @@ fun Composer4ScanPagesDialog(
         onDismissRequest = onDiscard,
         title = stringResource(Res.string.composer4_scan_pages_title),
         message = pluralStringResource(Res.plurals.composer4_scan_pages, shown.size, shown.size),
-        actions = {
-            Button(stringResource(Res.string.composer4_scan_discard), onClick = onDiscard, variant = ButtonVariant.Ghost, enabled = !busy)
-            Button(
-                stringResource(Res.string.composer4_scan_add_page),
-                onClick = onAddPage,
-                variant = ButtonVariant.Secondary,
-                enabled = !busy && shown.size < COMPOSER4_SCAN_MAX_PAGES,
-            )
-            Button(stringResource(Res.string.composer4_scan_attach), onClick = onAttach, enabled = shown.isNotEmpty(), loading = busy)
-        },
+        actions = { Composer4ScanPagesActions(shown.size, busy, onAddPage, onAttach, onDiscard) },
     ) { Composer4ScanPagesBody(shown) }
 }
 
-/** The pages in a row, in order, each numbered. */
+/** The dialog's answers: Discard (quiet), Add page, and Attach PDF, the main one. A narrow window (the cover screen)
+ * shows Add page as a + button, so all three stay whole on one line. */
+@Composable
+internal fun RowScope.Composer4ScanPagesActions(pages: Int, busy: Boolean, onAddPage: () -> Unit, onAttach: () -> Unit, onDiscard: () -> Unit) {
+    val narrow = composer4ScanNarrow()
+    val size = if (narrow) ButtonSize.Small else ButtonSize.Medium
+    val canAdd = !busy && pages < COMPOSER4_SCAN_MAX_PAGES
+    Button(
+        stringResource(Res.string.composer4_scan_discard),
+        onClick = onDiscard,
+        variant = ButtonVariant.Ghost,
+        size = size,
+        enabled = !busy,
+        modifier = Modifier.align(Alignment.CenterVertically),
+    )
+    if (narrow) {
+        IconButton(
+            Lucide.Plus,
+            stringResource(Res.string.composer4_scan_add_page),
+            onClick = onAddPage,
+            enabled = canAdd,
+            tint = Theme[colors][text],
+            containerColor = Theme[colors][surface2],
+            modifier = Modifier.align(Alignment.CenterVertically),
+        )
+    } else {
+        Button(stringResource(Res.string.composer4_scan_add_page), onClick = onAddPage, variant = ButtonVariant.Secondary, enabled = canAdd)
+    }
+    Button(
+        stringResource(Res.string.composer4_scan_attach),
+        onClick = onAttach,
+        size = size,
+        enabled = pages > 0,
+        loading = busy,
+        modifier = Modifier.align(Alignment.CenterVertically).heightIn(min = if (narrow) MinTouchTarget else 0.dp),
+    )
+}
+
+/** The window is too narrow for the three answers as labelled pills (the cover screen). */
+@Composable
+private fun composer4ScanNarrow(): Boolean {
+    val width = with(androidx.compose.ui.platform.LocalDensity.current) {
+        androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width.toDp()
+    }
+    return width > 0.dp && width < 380.dp
+}
+
+/** The pages in a row, in order, each numbered on its corner; smaller on a short window (the cover screen). */
 @Composable
 internal fun Composer4ScanPagesBody(pages: List<ImageBitmap?>) {
     val shape = RoundedCornerShape(Theme[radii][radiusSmall])
+    val windowHeight = with(androidx.compose.ui.platform.LocalDensity.current) {
+        androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height.toDp()
+    }
+    // The dialog doesn't scroll: on a short window the pages shrink so its answers stay on screen.
+    val compact = windowHeight > 0.dp && windowHeight < 480.dp
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         pages.forEachIndexed { index, page ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Box(
-                    Modifier
-                        .width(88.dp)
-                        .height(118.dp)
-                        .clip(shape)
-                        .background(Theme[colors][well], shape)
-                        .border(1.dp, Theme[colors][stroke], shape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (page != null) {
-                        Image(page, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize())
-                    } else {
-                        UnstyledIcon(Lucide.FileText, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(28.dp))
-                    }
+            Box(
+                Modifier
+                    .width(if (compact) 54.dp else 84.dp)
+                    .height(if (compact) 72.dp else 112.dp)
+                    .clip(shape)
+                    .background(Theme[colors][well], shape)
+                    .border(1.dp, Theme[colors][strokeStrong], shape),
+            ) {
+                if (page != null) {
+                    Image(page, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize())
+                } else {
+                    UnstyledIcon(
+                        Lucide.FileText,
+                        contentDescription = null,
+                        tint = Theme[colors][textSecondary],
+                        modifier = Modifier.align(Alignment.Center).size(if (compact) 20.dp else 26.dp),
+                    )
                 }
+                // The page's number on its corner, readable over a photo of a page too.
+                // The page's number alone on its corner; its full name for screen readers.
+                val name = stringResource(Res.string.composer4_scan_page_number, index + 1)
                 Text(
-                    stringResource(Res.string.composer4_scan_page_number, index + 1),
-                    style = Theme[typography][caption],
-                    color = Theme[colors][textSecondary],
+                    (index + 1).toString(),
+                    style = Theme[typography][caption].copy(fontWeight = FontWeight.SemiBold),
+                    color = Theme[colors][onInverse],
+                    maxLines = 1,
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(5.dp)
+                        .background(Theme[colors][inverse], RoundedCornerShape(Theme[radii][radiusSmall]))
+                        .padding(horizontal = 6.dp, vertical = 1.dp)
+                        .semantics { contentDescription = name },
                 )
             }
         }
@@ -133,7 +194,6 @@ internal fun Composer4ScanPagesBody(pages: List<ImageBitmap?>) {
     Text(
         stringResource(Res.string.composer4_scan_pages_note),
         style = Theme[typography][caption],
-        color = Theme[colors][textTertiary],
-        modifier = Modifier.padding(top = 2.dp),
+        color = Theme[colors][textSecondary],
     )
 }
