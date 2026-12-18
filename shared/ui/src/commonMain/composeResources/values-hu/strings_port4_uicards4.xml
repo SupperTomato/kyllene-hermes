@@ -1,0 +1,9 @@
+<resources>
+    <string name="uicards4_title">Interaktív válaszkártyák</string>
+    <string name="uicards4_detail">A Hermes által írt interaktív kártyák megjelenítése a válaszokban.</string>
+    <string name="uicards4_skill_install">Kártyakészség telepítése az átjáróra</string>
+    <string name="uicards4_skill_disable">Készség kikapcsolása az átjárón</string>
+    <string name="uicards4_skill_enable">Készség bekapcsolása az átjárón</string>
+    <string name="uicards4_skill_working">Az átjáró ellenőrzése…</string>
+    <string name="uicards4_skill_failed">A kártyakészség módosítása sikertelen.</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="uicards4_title">互动回复卡片</string>
+    <string name="uicards4_detail">显示 Hermes 在回复中编写的互动卡片。</string>
+    <string name="uicards4_skill_install">在网关上安装卡片技能</string>
+    <string name="uicards4_skill_disable">停用网关上的技能</string>
+    <string name="uicards4_skill_enable">启用网关上的技能</string>
+    <string name="uicards4_skill_working">正在检查网关…</string>
+    <string name="uicards4_skill_failed">无法更改卡片技能。</string>
+</resources>

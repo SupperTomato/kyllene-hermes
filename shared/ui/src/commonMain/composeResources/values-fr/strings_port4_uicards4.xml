@@ -1,0 +1,9 @@
+<resources>
+    <string name="uicards4_title">Cartes interactives</string>
+    <string name="uicards4_detail">Afficher les cartes interactives écrites par Hermes dans ses réponses.</string>
+    <string name="uicards4_skill_install">Installer la compétence des cartes sur la passerelle</string>
+    <string name="uicards4_skill_disable">Désactiver la compétence sur la passerelle</string>
+    <string name="uicards4_skill_enable">Activer la compétence sur la passerelle</string>
+    <string name="uicards4_skill_working">Vérification de la passerelle…</string>
+    <string name="uicards4_skill_failed">Impossible de modifier la compétence des cartes.</string>
+</resources>

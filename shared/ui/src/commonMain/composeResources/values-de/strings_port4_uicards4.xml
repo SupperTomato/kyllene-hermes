@@ -1,0 +1,9 @@
+<resources>
+    <string name="uicards4_title">Interaktive Antwortkarten</string>
+    <string name="uicards4_detail">Interaktive Karten von Hermes in Antworten anzeigen.</string>
+    <string name="uicards4_skill_install">Karten-Skill auf dem Gateway installieren</string>
+    <string name="uicards4_skill_disable">Skill auf dem Gateway deaktivieren</string>
+    <string name="uicards4_skill_enable">Skill auf dem Gateway aktivieren</string>
+    <string name="uicards4_skill_working">Gateway wird geprüft…</string>
+    <string name="uicards4_skill_failed">Der Karten-Skill konnte nicht geändert werden.</string>
+</resources>

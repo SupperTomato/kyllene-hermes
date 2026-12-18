@@ -1,0 +1,9 @@
+<resources>
+    <string name="uicards4_title">Cartões interativos</string>
+    <string name="uicards4_detail">Mostrar cartões interativos escritos pelo Hermes nas respostas.</string>
+    <string name="uicards4_skill_install">Instalar a habilidade de cartões no gateway</string>
+    <string name="uicards4_skill_disable">Desativar a habilidade no gateway</string>
+    <string name="uicards4_skill_enable">Ativar a habilidade no gateway</string>
+    <string name="uicards4_skill_working">Verificando o gateway…</string>
+    <string name="uicards4_skill_failed">Não foi possível alterar a habilidade de cartões.</string>
+</resources>

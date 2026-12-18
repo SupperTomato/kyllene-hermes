@@ -1,0 +1,9 @@
+<resources>
+    <string name="uicards4_title">Tarjetas interactivas</string>
+    <string name="uicards4_detail">Mostrar las tarjetas interactivas que Hermes escribe en las respuestas.</string>
+    <string name="uicards4_skill_install">Instalar la habilidad de tarjetas en la puerta de enlace</string>
+    <string name="uicards4_skill_disable">Desactivar la habilidad en la puerta de enlace</string>
+    <string name="uicards4_skill_enable">Activar la habilidad en la puerta de enlace</string>
+    <string name="uicards4_skill_working">Comprobando la puerta de enlace…</string>
+    <string name="uicards4_skill_failed">No se pudo cambiar la habilidad de tarjetas.</string>
+</resources>

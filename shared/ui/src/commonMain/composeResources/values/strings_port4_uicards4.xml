@@ -1,0 +1,9 @@
+<resources>
+    <string name="uicards4_title">Reply UI cards</string>
+    <string name="uicards4_detail">Draw interactive cards written by Hermes in replies.</string>
+    <string name="uicards4_skill_install">Install the reply cards skill on the gateway</string>
+    <string name="uicards4_skill_disable">Disable the skill on the gateway</string>
+    <string name="uicards4_skill_enable">Enable the skill on the gateway</string>
+    <string name="uicards4_skill_working">Checking the gateway…</string>
+    <string name="uicards4_skill_failed">Couldn’t change the reply cards skill.</string>
+</resources>
