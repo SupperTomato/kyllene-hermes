@@ -15,7 +15,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.Activity
 import com.composables.icons.lucide.BellRing
+import com.composables.icons.lucide.CalendarClock
 import com.composables.icons.lucide.Cpu
 import com.composables.icons.lucide.HardDrive
 import com.composables.icons.lucide.Lucide
@@ -46,6 +48,27 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.mp.KoinPlatform
+
+/** Settings › Chats › Models and usage: the iteration meter and the scheduled-jobs chip (round 4, ops4). */
+@Composable
+internal fun Ops4ChatSettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.ops4_settings_meter),
+        detail = stringResource(Res.string.ops4_settings_meter_detail),
+        checked = settings.ops4.iterationMeter,
+        onCheckedChange = { on -> onUpdate { it.copy(ops4 = it.ops4.copy(iterationMeter = on)) } },
+        icon = Lucide.Activity,
+    )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.ops4_settings_jobs_chip),
+        detail = stringResource(Res.string.ops4_settings_jobs_chip_detail),
+        checked = settings.ops4.chatJobsChip,
+        onCheckedChange = { on -> onUpdate { it.copy(ops4 = it.ops4.copy(chatJobsChip = on)) } },
+        icon = Lucide.CalendarClock,
+    )
+}
 
 /**
  * Settings › Notifications: host health alerts (phone only; off by default). On, it asks for notifications if the

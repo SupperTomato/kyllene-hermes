@@ -10,5 +10,6 @@ import dev.hermeskotlin.core.chat.ChatState
  */
 @Composable
 internal fun Ops4ChatStatus(state: ChatState) {
+    Ops4IterationMeter(state)
     Ops4ChatJobsChip(state)
 }

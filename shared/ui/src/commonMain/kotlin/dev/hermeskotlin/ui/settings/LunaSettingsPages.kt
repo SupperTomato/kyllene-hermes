@@ -664,6 +664,8 @@ private fun ChatsModelsPage(d: LunaSettingsDeps) {
                 onCheckedChange = { on -> onUpdate { it.copy(showUsage = on) } },
                 icon = Lucide.Gauge,
             )
+            // The running reply's step meter and the chat's scheduled-jobs chip (Ops4SettingsRows.kt).
+            Ops4ChatSettingsRows(settings, onUpdate)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_recaps)) {
             // Recaps, the summary across bots, ticking tasks back into notes (ui/proactive).
