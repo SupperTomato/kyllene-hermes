@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_gl_assistant_chat_unavailable">无法打开为助手选定的对话：此网关上已没有该对话。请在“设置 › 快捷方式与自动化 › 数字助手对话”中另选一个。</string>
+    <string name="port4_gl_call_search">按标题、ID 或消息搜索</string>
+    <string name="port4_gl_call_no_matches">没有匹配的对话。</string>
+</resources>

@@ -1012,7 +1012,8 @@ internal fun Divider() {
 internal fun CallTargetRow(target: CallTarget, faces: BotFaces, onClick: () -> Unit) {
     val bot = target.profile?.let { name -> faces.bots.firstOrNull { it.name == name } ?: Bot(name = name, displayName = target.label) }
     val title = stringResource(Res.string.settings_call_target)
-    val label = bot?.label ?: target.label
+    // A new session's stored label is English: it's said in the app's language (upstream #418).
+    val label = if (target.profile == null && target.sessionId == null) stringResource(Res.string.call_target_new_session) else bot?.label ?: target.label
     val detail = stringResource(Res.string.settings_call_target_detail)
     if (!settingRowShown(title, label, detail)) return
     if (LocalLunaSettingsLook.current) {

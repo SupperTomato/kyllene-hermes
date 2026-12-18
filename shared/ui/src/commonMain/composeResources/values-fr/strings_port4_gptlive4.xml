@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_gl_assistant_chat_unavailable">Impossible d’ouvrir la conversation choisie pour l’assistant : elle n’existe plus sur cette passerelle. Choisissez-en une autre dans Paramètres › Raccourcis et automatisation › Conversation de l’assistant numérique.</string>
+    <string name="port4_gl_call_search">Rechercher par titre, ID ou message</string>
+    <string name="port4_gl_call_no_matches">Aucune conversation ne correspond.</string>
+</resources>

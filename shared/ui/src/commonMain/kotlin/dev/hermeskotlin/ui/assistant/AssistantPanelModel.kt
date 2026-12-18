@@ -45,6 +45,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -175,6 +176,24 @@ class AssistantPanelModel(
     private val _shows = MutableStateFlow(0)
     val shows: StateFlow<Int> = _shows.asStateFlow()
 
+    /** The panel is on screen: hidden, a listening start still waiting for the panel to be ready doesn't happen (#418). */
+    private val _shown = MutableStateFlow(false)
+    internal val shown: StateFlow<Boolean> = _shown.asStateFlow()
+
+    /**
+     * The chat picked for the assistant is gone on the gateway (deleted, or not this sign-in's): the panel says so and
+     * points at Settings, and nothing is said or sent into a replacement ([assistantPickedChatGone], upstream #418).
+     */
+    private val _targetUnavailable = MutableStateFlow(false)
+    val targetUnavailable: StateFlow<Boolean> = _targetUnavailable.asStateFlow()
+
+    /**
+     * The screen is offered with the first question of each call-up, also in a chat picked for the assistant, which
+     * always has a conversation already: each call-up brings its own screen (#418).
+     */
+    private val _screenOffered = MutableStateFlow(true)
+    val screenOffered: StateFlow<Boolean> = _screenOffered.asStateFlow()
+
     private val _speaker = MutableStateFlow<ReplySpeaker?>(null)
 
     /** The bot answering in the panel's chat (its profile's), named above its replies; null keeps "Hermes". */
@@ -273,9 +292,25 @@ class AssistantPanelModel(
         profile = route.profile
         // Already running when Luna is open; otherwise the panel brings the socket up while the user speaks.
         connection.start(saved)
-        newChat(route.sessionId)
+        if (pickedChatGone(saved)) clearChat() else newChat(route.sessionId)
         _phase.value = AssistantPhase.Ready
         readSpeaker(saved, profile)
+    }
+
+    /** Whether the chat picked for the assistant is gone on [saved] ([targetUnavailable]); false with none picked. */
+    private suspend fun pickedChatGone(saved: SavedGateway): Boolean {
+        val id = route.sessionId
+        val gone = id != null && assistantPickedChatGone(sessions, saved.gatewayUrl, id)
+        _targetUnavailable.value = gone
+        return gone
+    }
+
+    /** No chat in the panel: the picked one is gone, and none is made in its place. */
+    private fun clearChat() {
+        _session.value?.stop()
+        sessionScope?.cancel()
+        sessionScope = null
+        _session.value = null
     }
 
     /** The app's settings once read from storage (a moment at most), for where the assistant answers. */
@@ -351,6 +386,8 @@ class AssistantPanelModel(
      */
     fun begin(expectText: Boolean, expectScreenshot: Boolean) {
         callUps.update { it + 1 }
+        _shown.value = true
+        _screenOffered.value = true
         voice.cancelDictation()
         stopSpeaking()
         composer.clearText()
@@ -395,6 +432,11 @@ class AssistantPanelModel(
                     val same = bound != null && bound.url == gateways.list.value.current?.url && !profileMoved.value &&
                         assistantRoute(loadedSettings(), bound.url, picked) == route
                     if (same) {
+                        // The picked chat is checked again on each call-up: it may have been deleted since, or be back.
+                        val saved = gateway
+                        if (saved != null && route.sessionId != null) {
+                            if (pickedChatGone(saved)) clearChat() else if (_session.value == null) newChat(route.sessionId)
+                        }
                         keepChat()
                         _phase.value = AssistantPhase.Ready
                     } else {
@@ -416,7 +458,33 @@ class AssistantPanelModel(
     }
 
     /** Back after stepping aside (for Android's microphone prompt): the same chat and screen, listening again. */
-    fun resume() = _shows.update { it + 1 }
+    fun resume() {
+        _shown.value = true
+        _shows.update { it + 1 }
+    }
+
+    /** The panel went off screen: the microphone is given up, and a listening start still waiting won't happen (#418). */
+    fun hide() {
+        _shown.value = false
+        voice.cancelDictation()
+    }
+
+    /**
+     * Suspends until a call-up's listening can start: the panel is Ready on a chat that's there, and the last call-up's
+     * recognizer has let go of the microphone (its teardown can end after the new call-up is drawn; #418).
+     */
+    suspend fun awaitListenReady() {
+        combine(_phase, _targetUnavailable, voice.dictation) { phase, unavailable, dictation ->
+            phase == AssistantPhase.Ready && !unavailable && !dictation.active
+        }.first { it }
+    }
+
+    /**
+     * Whether call-up [show]'s listening, once [awaitListenReady] let it, still goes ahead: not when the panel was hidden
+     * meanwhile, a newer call-up overtook it, or the chat isn't there.
+     */
+    fun listenStillWanted(show: Int): Boolean =
+        _shown.value && show == _shows.value && _phase.value == AssistantPhase.Ready && !_targetUnavailable.value
 
     private var listenedOn = -1
 
@@ -465,10 +533,10 @@ class AssistantPanelModel(
     private fun send(spoken: Boolean) {
         val gen = speakGeneration
         val text = withoutEmptyListItem(composer.text).trim()
-        val session = _session.value ?: return run { if (spoken) settle(gen) }
-        val first = !session.state.value.hasConversation
+        val session = _session.value?.takeIf { !_targetUnavailable.value } ?: return run { if (spoken) settle(gen) }
         val circled = _circledPart.value
-        val wholeScreen = circled == null && first && _includeScreen.value
+        // The screen goes with the call-up's first question only, as it went with a new chat's (#418).
+        val wholeScreen = circled == null && _screenOffered.value && _includeScreen.value
         if (text.isEmpty() && circled == null && !wholeScreen) return run { if (spoken) settle(gen) }
         composer.clearText()
         // Asking moved on from whatever the microphone last missed.
@@ -521,9 +589,11 @@ class AssistantPanelModel(
                         handedOn = true
                     }
                 }
-                // Not sent: the words go back where they were typed, and what was shown stays for the retry.
-                if (!sent && composer.text.isEmpty()) composer.setTextAndPlaceCursorAtEnd(text)
+                // Not sent: the words go back where they were typed, before anything typed meanwhile, and what was
+                // shown stays for the retry.
+                if (!sent) restoreDraft(text)
                 if (sent) {
+                    _screenOffered.value = false
                     _includeScreen.value = false
                     if (_circledPart.value.let { it === circled || it === part }) _circledPart.value = null
                 }
@@ -532,6 +602,13 @@ class AssistantPanelModel(
                 if (spoken && !handedOn) withContext(NonCancellable + ui) { settle(gen) }
             }
         }.invokeOnCompletion { _sending.update { it - 1 } }
+    }
+
+    /** Puts [text] back in the composer, above what was typed since (#418). */
+    private fun restoreDraft(text: String) {
+        if (text.isEmpty()) return
+        val current = composer.text.toString()
+        composer.setTextAndPlaceCursorAtEnd(listOf(text, current).filter { it.isNotEmpty() }.joinToString("\n"))
     }
 
     /**
@@ -573,6 +650,7 @@ class AssistantPanelModel(
         val saved = gateway ?: return null
         profile = asProfile
         route = AssistantRoute(asProfile, storedId)
+        _targetUnavailable.value = false
         newChat(storedId)
         readSpeaker(saved, asProfile)
         return _session.value
@@ -655,6 +733,8 @@ class AssistantPanelModel(
     fun toggleDictation() {
         val saved = gateway ?: return
         if (voice.dictation.value.recording) return voice.finishDictation()
+        // The picked chat is gone: nothing said would have a chat to go to.
+        if (_targetUnavailable.value) return
         // Asking again: the answer still being read, or still awaited, gives way.
         stopSpeaking()
         val gen = speakGeneration
@@ -735,7 +815,7 @@ class AssistantPanelModel(
     fun storedSessionId(): String? = _session.value?.state?.value?.storedSessionId?.takeIf { _session.value?.state?.value?.hasConversation == true }
 
     fun close() {
-        voice.cancelDictation()
+        hide()
         stopSpeaking()
         _session.value?.stop()
         scope.cancel()

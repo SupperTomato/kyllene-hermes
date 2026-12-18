@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_gl_assistant_chat_unavailable">Couldn’t open the chat picked for the assistant: it’s gone on this gateway. Pick another in Settings › Shortcuts &amp; automation › Digital assistant chat.</string>
+    <string name="port4_gl_call_search">Search by title, ID or message</string>
+    <string name="port4_gl_call_no_matches">No matching chats.</string>
+</resources>

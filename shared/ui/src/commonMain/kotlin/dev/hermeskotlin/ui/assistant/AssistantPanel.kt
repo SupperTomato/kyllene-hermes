@@ -256,6 +256,10 @@ internal data class AssistantCardState(
     val instantNote: String? = null,
     /** The answer is being read aloud: the moon glows with it. */
     val speaking: Boolean = false,
+    /** The chat picked for the assistant is gone: said, and nothing is sent ([AssistantPanelModel.targetUnavailable]). */
+    val targetUnavailable: Boolean = false,
+    /** The screen is offered with this question: the call-up's first ([AssistantPanelModel.screenOffered]). */
+    val screenOffered: Boolean = true,
 )
 
 /**
@@ -303,6 +307,8 @@ private fun Card(
     val reading by model.voice.reading.collectAsState()
     val answerPending by model.answerPending.collectAsState()
     val instantNote by model.instantNote.collectAsState()
+    val targetUnavailable by model.targetUnavailable.collectAsState()
+    val screenOffered by model.screenOffered.collectAsState()
     // Also while a spoken question's answer is on its way or read aloud. An approval or a question asked on the way
     // ends the wait for the answer, so it lets the screen time out here too. Paused for a minute, the reading may wait
     // for good, so the screen goes dark as usual, as in the chat; a moment of other audio pausing it doesn't.
@@ -315,11 +321,13 @@ private fun Card(
     }
     KeepScreenOn(holdsScreen(dictation.active, sending > 0, chat, connection) || answerPending || reading.key != null && !pausedForGood)
 
-    // Calling the assistant up is asking to talk: listen straight away, on every call-up, when the app may.
-    if (phase == AssistantPhase.Ready) {
-        LaunchedEffect(model, shows, microphoneAllowed) {
-            if (microphoneAllowed && !chat.hasConversation && !dictation.active && model.claimListening(shows)) model.toggleDictation()
-        }
+    // Calling the assistant up is asking to talk: listen straight away, on every call-up, when the app may; in a chat
+    // picked for the assistant too. Once the panel is ready on a chat that's there and the last call-up's recognizer
+    // has let go, which can come after this call-up is drawn (upstream #418).
+    LaunchedEffect(model, shows, microphoneAllowed) {
+        if (!microphoneAllowed) return@LaunchedEffect
+        model.awaitListenReady()
+        if (model.listenStillWanted(shows) && model.claimListening(shows)) model.toggleDictation()
     }
     val actions = remember(model) {
         object : AssistantActions {
@@ -340,6 +348,8 @@ private fun Card(
                 phase, chat, connection is ConnectionState.Connected, connectionLabel(connection), screen, includeScreen, circled, dictation,
                 instantNote = instantNote,
                 speaking = reading.key != null && !reading.paused,
+                targetUnavailable = targetUnavailable,
+                screenOffered = screenOffered,
             ),
             actions = actions,
             microphoneAllowed = microphoneAllowed,
@@ -509,7 +519,8 @@ private fun ColumnScope.Ready(
 ) {
     val chat = state.chat
     val messages = chat.messages.filter { (it is ChatMessage.User && !it.hidden) || it is ChatMessage.Assistant }
-    if (messages.isEmpty() && chat.inputRequests.isEmpty() && !chat.running) AssistantHero(state)
+    // A picked chat that's gone: its message takes the moon's place, so it shows on the cover screen too.
+    if (messages.isEmpty() && chat.inputRequests.isEmpty() && !chat.running && !state.targetUnavailable) AssistantHero(state)
     if (messages.isNotEmpty()) {
         val scroll = rememberScrollState()
         LaunchedEffect(messages.lastOrNull()?.let { (it as? ChatMessage.Assistant)?.text?.length ?: it.key }) {
@@ -540,7 +551,8 @@ private fun ColumnScope.Ready(
         }
     }
     dev.hermeskotlin.ui.voice.InstantCommandNote(state.instantNote)
-    (chat.error ?: state.dictation.error?.let(::briefError))?.let {
+    val unavailable = if (state.targetUnavailable) stringResource(Res.string.port4_gl_assistant_chat_unavailable) else null
+    (unavailable ?: chat.error ?: state.dictation.error?.let(::briefError))?.let {
         Text(it, style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 10.dp))
     }
 
@@ -602,17 +614,21 @@ private fun Composer(
     val screen = state.screen
     val circled = state.circled
     val dictation = state.dictation
-    // The whole screen goes with the first question only.
-    val includeScreen = state.includeScreen && !chat.hasConversation
+    // The whole screen goes with the call-up's first question only (in a picked chat too).
+    val includeScreen = state.includeScreen && state.screenOffered
+    // The picked chat is gone: nothing can be asked until another is picked in Settings.
+    val askable = !state.targetUnavailable
     val hasText = actions.composer.text.isNotBlank()
     val shape = RoundedCornerShape(28.dp)
     var focused by remember { mutableStateOf(false) }
     // As in the chat: a focused field also lights the edge.
     ReleaseFocusWhenKeyboardPutAway(focused)
     val tray: (@Composable () -> Unit)? = when {
+        // Nothing to ask in: the screen isn't offered either.
+        !askable -> null
         circled != null -> { { CircledChip(circled, onCircleAgain = actions::startCircling, onRemove = actions::dropCircled) } }
-        !chat.hasConversation && screen.missed -> { { ScreenUnavailable(onOpenScreenSettings) } }
-        !chat.hasConversation && !(screen.context.isEmpty && screen.pending == 0) -> {
+        state.screenOffered && screen.missed -> { { ScreenUnavailable(onOpenScreenSettings) } }
+        state.screenOffered && !(screen.context.isEmpty && screen.pending == 0) -> {
             { ScreenChip(screen, included = state.includeScreen, onIncluded = actions::setIncludeScreen) }
         }
         else -> null
@@ -648,8 +664,8 @@ private fun Composer(
                                 dictation.transcribing -> Res.string.assistant_transcribing
                                 !connected -> Res.string.assistant_connecting
                                 circled != null -> Res.string.assistant_ask_circled
-                                chat.hasConversation -> Res.string.assistant_ask_follow_up
                                 includeScreen -> Res.string.assistant_ask_screen
+                                chat.hasConversation -> Res.string.assistant_ask_follow_up
                                 else -> Res.string.assistant_ask_hermes
                             },
                         ),
@@ -666,15 +682,15 @@ private fun Composer(
             }
             Spacer(Modifier.weight(1f))
             if (canDictate) {
-                DictationButton(dictation, onClick = actions::toggleDictation, enabled = !chat.running || dictation.active)
+                DictationButton(dictation, onClick = actions::toggleDictation, enabled = askable && (!chat.running || dictation.active))
             } else {
-                DictationButton(dictation, onClick = onAllowMicrophone, enabled = true)
+                DictationButton(dictation, onClick = onAllowMicrophone, enabled = askable)
             }
             if (chat.running && !hasText) {
                 SendButton(SendIcon.Stop, onClick = actions::stop, enabled = connected)
             } else {
                 // Something shown is sendable alone: it asks "What's this?" or about the screen.
-                SendButton(SendIcon.Send, onClick = actions::send, enabled = connected && (hasText || circled != null || includeScreen))
+                SendButton(SendIcon.Send, onClick = actions::send, enabled = askable && connected && (hasText || circled != null || includeScreen))
             }
         }
     }
