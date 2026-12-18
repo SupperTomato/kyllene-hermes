@@ -61,6 +61,12 @@ class MainActivity : ComponentActivity() {
     private var callPermissionPending = false
     private var inputGeneration: Long? = null
     private var callGeneration: Long? = null
+    private val wakeWindow by lazy {
+        WatchWakeForeground(this, app.link, busy = {
+            listening.value.recording || listening.value.waiting || recordingJob?.isActive == true || app.link.call.value?.active == true ||
+                app.link.turn.value?.running == true || app.speech.speaking.value
+        }, talk = ::talk)
+    }
 
     private val microphone = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) completeInput(inputGeneration, action = ::record) else listening.value = Listening(error = NEEDS_MICROPHONE)
@@ -103,6 +109,10 @@ class MainActivity : ComponentActivity() {
         }
         // Shake to talk and raise to talk, each off until turned on in Settings (WatchMotionTalk.kt).
         lifecycle.addObserver(WatchMotionTalk(this, WatchMotionPrefs.of(this), ::talk))
+        // The wake phrase, off unless the phone turned it on: a short window as Luna comes to the front (WatchWake.kt).
+        lifecycle.addObserver(wakeWindow)
+        // The watch's own microphone in use: no reply from the phone is taken meanwhile (talkwatch4).
+        lifecycleScope.launch { listening.collect { app.link.micInUse = it.recording || it.waiting } }
         // How the phone stands, for the dot at the top edge: asked again now and then while the app is in sight.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -158,6 +168,8 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         app.callDisplay.refresh()
+        // Wake phrase standby out of view, a second opt-in on the watch: started (or stopped) only from here.
+        WatchWakeService.inView(this)
     }
 
     private val notificationsAllowed = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -203,6 +215,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
+        if (!isChangingConfigurations) WatchWakeService.outOfView()
         // Out of sight, a recording would go on hearing the room, and so would a call, unless it's held in front
         // (CallService): then it's on the watch face, and goes on with the screen off until it's ended.
         recordingJob?.cancel()
@@ -251,6 +264,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun talk() {
+        // The wake window lets the microphone go first, whatever started this.
+        wakeWindow.cancel()
         // A second call-up while Luna already hears (the assistant button pressed twice) changes nothing: its own
         // recording, or a live call.
         if (recordingJob?.isActive == true || app.link.call.value?.active == true) return

@@ -153,4 +153,7 @@ interface VoiceHeadsetAudio {
      * the returned action stops telling it.
      */
     fun watchOutput(onLost: () -> Unit): () -> Unit = {}
+
+    /** Earphones or a headset are connected now (talkwatch4: which device reads a reply); false where it can't tell. */
+    fun earphonesConnected(): Boolean = false
 }

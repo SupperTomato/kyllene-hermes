@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talkwatch4_by_earphones">Antworten dort vorlesen, wo deine Kopfhörer sind</string>
+    <string name="port4_talkwatch4_by_earphones_detail">Mit gekoppelter Uhr liest das Gerät, an dem allein Kopfhörer hängen, die Antwort vor: die einer Uhr-Anfrage am Telefon, eine Talk-Antwort des Telefons an der Uhr. Bei beiden oder keinem dort, wo du gefragt hast. Nie über Lautsprecher und nur einmal.</string>
+    <string name="port4_talkwatch4_watch_wake">Aktivierungswort auf der Uhr</string>
+    <string name="port4_talkwatch4_watch_wake_detail">Wenn Luna auf der Uhr in den Vordergrund kommt oder ihr Bildschirm über Luna angeht, hört die Uhr einige Sekunden auf deine Aktivierungswörter, nur auf der Uhr, und startet dann eine Anfrage wie ihre Mikrofontaste. Vorher wird nichts aufgenommen oder gesendet. Zuhören im Hintergrund ist ein Schalter auf der Uhr (eine Stunde, mehr Akku).</string>
+</resources>

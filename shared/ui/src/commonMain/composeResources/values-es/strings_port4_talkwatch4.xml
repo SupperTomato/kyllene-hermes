@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talkwatch4_by_earphones">Leer las respuestas donde estén tus auriculares</string>
+    <string name="port4_talkwatch4_by_earphones_detail">Con el reloj vinculado, el teléfono o el reloj que sea el único con auriculares lee la respuesta: la de una petición del reloj en el teléfono, una respuesta de Talk del teléfono en el reloj. Con ambos o ninguno, se lee donde preguntaste. Nunca por un altavoz, y solo una vez.</string>
+    <string name="port4_talkwatch4_watch_wake">Frase de activación en el reloj</string>
+    <string name="port4_talkwatch4_watch_wake_detail">Cuando Luna pasa al frente en tu reloj o su pantalla se enciende sobre Luna, el reloj escucha unos segundos tus frases de activación, solo en el reloj, y empieza una petición como su botón de micrófono. Antes no se graba ni envía nada. Escuchar en segundo plano es un interruptor en el reloj (una hora, más batería).</string>
+</resources>

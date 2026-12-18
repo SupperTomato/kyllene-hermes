@@ -657,12 +657,45 @@ class ChatSession(
      * [submit] of a spoken Talk request with its [receipt] ([TalkReceipt]): its own final can then be read back with
      * [takeTalkFinal], whatever else the chat does meanwhile.
      */
-    suspend fun submitForTalk(text: String, attachments: List<OutgoingAttachment>, receipt: TalkReceipt): SendOutcome =
-        submitPrompt(text, attachments, null, false, null, resent = emptyList(), voiceTurn = true, talkReceipt = receipt)
+    suspend fun submitForTalk(text: String, attachments: List<OutgoingAttachment>, receipt: TalkReceipt, voiceTurn: Boolean = true): SendOutcome =
+        submitPrompt(text, attachments, null, false, null, resent = emptyList(), voiceTurn = voiceTurn, talkReceipt = receipt)
 
     /** [receipt]'s own final, once, and the receipt retired; null when which reply is its own can't be told. */
     suspend fun takeTalkFinal(receipt: TalkReceipt): TalkFinal? = streamMutex.withLock {
         talkReceipts.take(receipt, ::sameTalkAttachment)
+    }
+
+    /**
+     * Stop for [receipt]'s request (the watch's Stop, talkwatch4): the receipt is retired now, so nothing of it is read
+     * after, and the returned action stops only that request on the gateway: `prompt.cancel` with its own admission on
+     * the session authority, or, on the legacy gateway, `session.interrupt` while its own turn is the one running. Null
+     * when there's nothing of its own to stop (not sent, already ended, or on another socket now).
+     */
+    suspend fun prepareTalkStop(receipt: TalkReceipt): (suspend () -> Unit)? {
+        val target = streamMutex.withLock { talkReceipts.stop(receipt) } ?: return null
+        val client = target.client as? JsonRpcClient ?: return null
+        return stop@{
+            if (!streamMutex.withLock { sameTalkAttachment(client, target.runtimeId) }) return@stop
+            val admission = target.admissionId
+            if (admission == null) {
+                // Legacy: its own turn is the one running (the receipt saw it start and not end).
+                if (_state.value.running) interrupt()
+                return@stop
+            }
+            try {
+                client.request(
+                    "prompt.cancel",
+                    buildJsonObject {
+                        put("session_id", target.runtimeId)
+                        put("admission_id", admission)
+                    },
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Its reply is already let go here: a refused stop can't widen into stopping someone else's turn.
+            }
+        }
     }
 
     /** [receipt]'s prompt runs here, on the socket and runtime session it went out on. */

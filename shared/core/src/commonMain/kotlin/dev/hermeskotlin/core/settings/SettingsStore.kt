@@ -787,6 +787,21 @@ data class AppSettings(
     /** Push and approvals (push4): the connector's push, which profiles may notify, the push log, script and terminal approvals, answering off-network. This device's only. */
     @DeviceLocal
     val push4: dev.hermeskotlin.core.push4.Push4Settings = dev.hermeskotlin.core.push4.Push4Settings(),
+    // --- Talk on the watch, round 4 (core/wear/WatchReplyRoute.kt, ui voice/TalkWatch4Replies.kt) ---
+    /**
+     * With a watch paired, a reply is read on whichever of the phone or the watch alone has earphones connected: a
+     * watch request's on the phone, a phone Talk request's on the watch; with both or neither, where it was asked. Off
+     * by default until it has run on the watch: replies stay where they're read today.
+     */
+    @PhoneOnly
+    val readRepliesByEarphones: Boolean = false,
+    /**
+     * The paired watch listens for the wake phrases (wakePhrases) in a short window when Luna comes to the front on it
+     * or its screen turns on over Luna, with its own on-device recognizer (talkwatch4, wearApp WatchWake.kt). Off by
+     * default; listening with Luna out of view is a second switch on the watch.
+     */
+    @PhoneOnly
+    val watchWakePhrase: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

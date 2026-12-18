@@ -220,6 +220,8 @@ class VoiceController(
     private val talkGate = VoiceTalkGate()
     /** Talk's request under way, from its press to its reply read; End drops it ([end]). */
     private var talkRequest: Job? = null
+    /** This Talk request's reply is read on the watch (TalkWatchReply, talkwatch4). */
+    private var talkOnWatch = false
     /** The spoken acknowledgement and progress lines of the turn running, until its reply speaks ([narrateTurn]). */
     private var narration: Job? = null
     /** Those lines as the gateway voiced them, by gateway, profile and words: each is made once. */
@@ -1082,9 +1084,11 @@ class VoiceController(
         voiced = ""
         // Talk that reads only its own reply sends with a receipt, and isn't voiced as it's written (TalkOwnReply).
         val ownReply = TalkOwnReply.receiptFor(_chat.value, options, cutIn)
+        // A Talk reply the watch reads (TalkWatchReply) isn't voiced here as it's written.
+        talkOnWatch = TalkWatchReply.picked(_chat.value, player)
         val cut = coroutineScope {
             // The speech socket opens while the prompt goes out, so the first words don't wait for it.
-            val opening = async { if (ownReply == null && !voice4.digests(options)) openSpeech(gateway, profile) else null }
+            val opening = async { if (ownReply == null && !voice4.digests(options) && !talkOnWatch) openSpeech(gateway, profile) else null }
             val sent = try {
                 // How the last spoken line played goes with this turn (VoiceOutputLine).
                 session.voiceTurnNote = output.noteForNextTurn(audio, gateway, profile, session.state.value.storedSessionId)
@@ -1408,7 +1412,9 @@ class VoiceController(
         // An error left from asking (an unclear last try, answered elsewhere after) isn't this reading's.
         val mood = output.mood(replyText(messages, from))
         _chat.update { it.copy(phase = VoicePhase.Speaking, caption = text, captionIsVoice = true, error = null, mood = mood ?: it.mood) }
-        val cut = overVoice(session, gateway, profile, activity) { speak(text, gateway, profile) }
+        val cut = overVoice(session, gateway, profile, activity) {
+            TalkWatchReply.read(talkOnWatch, _chat.value, player, session, text) { speak(text, gateway, profile) }
+        }
         if (cut is Cut.Over) return cut.turn
         // The voice couldn't be made or played (a provider's 429, say).
         return if (_chat.value.error == null) Turn.Done else Turn.Failed
