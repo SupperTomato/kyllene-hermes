@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.admin
 
+import androidx.compose.foundation.border
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -115,7 +117,7 @@ internal fun ConsolePage(gateway: GatewayUrl, profile: String?, onBack: () -> Un
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(Modifier.widthIn(max = 900.dp).fillMaxSize()) {
-            SubpageHeader(stringResource(Res.string.gwadmin_console), onBack = onBack, subtitle = profile) {
+            dev.hermeskotlin.ui.admin.LunaHermesBar(stringResource(Res.string.gwadmin_console), onBack = onBack, subtitle = profile) {
                 if (state.running) IconButton(Lucide.CircleStop, contentDescription = stringResource(Res.string.gwadmin_console_stop), onClick = model::cancel)
                 if (state.phase == ConsoleState.Phase.Closed) IconButton(Lucide.Plug, contentDescription = stringResource(Res.string.gwadmin_console_reconnect), onClick = model::refresh)
             }
@@ -126,8 +128,10 @@ internal fun ConsolePage(gateway: GatewayUrl, profile: String?, onBack: () -> Un
                 return@Column
             }
             Box(
-                Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp)
-                    .background(Theme[colors][surface], RoundedCornerShape(12.dp)),
+                // The console's output in the well, as code is.
+                Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp)
+                    .background(Theme[colors][dev.hermeskotlin.designsystem.well], RoundedCornerShape(Theme[dev.hermeskotlin.designsystem.radii][dev.hermeskotlin.designsystem.radiusMedium]))
+                    .border(1.dp, Theme[colors][dev.hermeskotlin.designsystem.stroke], RoundedCornerShape(Theme[dev.hermeskotlin.designsystem.radii][dev.hermeskotlin.designsystem.radiusMedium])),
             ) {
                 CopyableOnDesktop {
                     LazyColumn(Modifier.fillMaxSize().padding(12.dp), state = list) {

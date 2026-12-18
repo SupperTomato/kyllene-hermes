@@ -91,18 +91,21 @@ internal fun AdminScaffold(
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxSize()) {
-            SubpageHeader(title, onBack = onBack, subtitle = subtitle?.takeIf { it.isNotBlank() }) {
+            LunaHermesBar(title, onBack = onBack, subtitle = subtitle?.takeIf { it.isNotBlank() }) {
                 when {
                     loading -> Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) { Spinner(Modifier.size(18.dp)) }
                     onRefresh != null -> IconButton(Lucide.RefreshCw, contentDescription = stringResource(Res.string.gwadmin_refresh), onClick = onRefresh)
                 }
             }
             val body = Modifier.fillMaxWidth().weight(1f)
-            Column(
-                (if (scroll) body.verticalScrollWithBar() else body).padding(start = 14.dp, end = 14.dp, bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp),
-                content = content,
-            )
+            // The shared rows take their Luna look here: sentence-case labels over glass cards, tinted icons.
+            LunaHermesLook {
+                Column(
+                    (if (scroll) body.verticalScrollWithBar() else body).padding(start = LunaHermesEdge, end = LunaHermesEdge, top = 4.dp, bottom = 32.dp),
+                    verticalArrangement = Arrangement.spacedBy(22.dp),
+                    content = content,
+                )
+            }
         }
     }
 }
@@ -117,7 +120,8 @@ internal fun AdminLoadError(notice: AdminNotice, onRetry: () -> Unit) {
 
 @Composable
 internal fun AdminLoading() {
-    Box(Modifier.fillMaxWidth().heightIn(min = 160.dp), contentAlignment = Alignment.Center) { Spinner() }
+    // Rows of glass placeholders while the page is read, as the other lists load.
+    Box(Modifier.fillMaxWidth().heightIn(min = 160.dp)) { dev.hermeskotlin.ui.components.ListSkeleton() }
 }
 
 @Composable
@@ -133,7 +137,7 @@ internal fun AdminNoticeLine(notice: AdminNotice?) {
             noticeText(notice),
             style = Theme[typography][bodySmall],
             color = if (notice.error) Theme[colors][danger] else Theme[colors][success],
-            modifier = Modifier.padding(horizontal = 6.dp),
+            modifier = Modifier.padding(horizontal = LunaHermesEdge),
         )
     }
 }
@@ -141,7 +145,7 @@ internal fun AdminNoticeLine(notice: AdminNotice?) {
 /** Grey words under a section, saying what it does. */
 @Composable
 internal fun AdminHint(words: String) {
-    Text(words, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(horizontal = 6.dp))
+    Text(words, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(horizontal = LunaHermesEdge))
 }
 
 /** A row of [title] with [value] beside or under it; the value selectable on the desktop. */
@@ -195,7 +199,7 @@ internal fun AdminItemRow(
 @Composable
 internal fun AdminButtons(content: @Composable () -> Unit) {
     FlowRow(
-        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) { content() }

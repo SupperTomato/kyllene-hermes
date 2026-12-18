@@ -63,6 +63,27 @@ enum class AdminSection(val title: StringResource, val detail: StringResource, v
     Files(Res.string.files3_title, Res.string.files3_detail, Lucide.FolderOpen),
 }
 
+/** The hub's groups, in order; every part is in one. */
+internal val AdminHubGroups: List<Pair<StringResource, List<AdminSection>>> = listOf(
+    Res.string.luna_hermes_admin_running to listOf(AdminSection.Maintenance, AdminSection.Logs, AdminSection.Console, AdminSection.Cli, AdminSection.Operations, AdminSection.Terminal, AdminSection.Files),
+    Res.string.luna_hermes_admin_models to listOf(AdminSection.Providers, AdminSection.Keys, AdminSection.Presets),
+    Res.string.luna_hermes_admin_connections to listOf(AdminSection.Mcp, AdminSection.Messaging, AdminSection.Webhooks, AdminSection.Hooks, AdminSection.Browser),
+    Res.string.luna_hermes_admin_agent to listOf(AdminSection.Memory, AdminSection.Plugins, AdminSection.Kanban),
+    Res.string.luna_hermes_admin_chats to listOf(AdminSection.Sessions, AdminSection.Import),
+)
+
+/** The tint of a part's icon: one per kind of work, so the hub reads at a glance. */
+internal val AdminSection.tone: dev.hermeskotlin.ui.settings.LunaTone
+    get() = when (this) {
+        AdminSection.Maintenance, AdminSection.Operations -> dev.hermeskotlin.ui.settings.LunaTone.Mint
+        AdminSection.Logs, AdminSection.Console, AdminSection.Cli, AdminSection.Terminal -> dev.hermeskotlin.ui.settings.LunaTone.Silver
+        AdminSection.Files, AdminSection.Import, AdminSection.Sessions -> dev.hermeskotlin.ui.settings.LunaTone.Sky
+        AdminSection.Providers, AdminSection.Presets -> dev.hermeskotlin.ui.settings.LunaTone.Periwinkle
+        AdminSection.Keys -> dev.hermeskotlin.ui.settings.LunaTone.Amber
+        AdminSection.Mcp, AdminSection.Webhooks, AdminSection.Hooks, AdminSection.Browser, AdminSection.Messaging -> dev.hermeskotlin.ui.settings.LunaTone.Rose
+        AdminSection.Memory, AdminSection.Plugins, AdminSection.Kanban -> dev.hermeskotlin.ui.settings.LunaTone.Lilac
+    }
+
 /**
  * Settings › Gateway admin: keeping [gateway] and its Hermes running from the app, for the profile the chats use
  * ([profile], null for the launch profile). Back goes from a page to this list, then out.
@@ -77,15 +98,7 @@ fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Un
     // The sign-in ending closes admin: the app asks for it again on its own.
     val expired = onBack
     when (section) {
-        null -> AdminScaffold(stringResource(Res.string.gwadmin_title), onBack, subtitle = listOfNotNull(gateway.savedLabel(), profile).joinToString(" · ")) {
-            AdminHint(stringResource(Res.string.gwadmin_hub_intro))
-            Section(stringResource(Res.string.gwadmin_section_gateway)) {
-                AdminSection.entries.forEachIndexed { i, s ->
-                    if (i > 0) Divider()
-                    NavRow(stringResource(s.title), stringResource(s.detail), s.icon, onClick = { open = s.name })
-                }
-            }
-        }
+        null -> AdminHubView(subtitle = listOfNotNull(gateway.savedLabel(), profile).joinToString(" · "), onBack = onBack, onOpen = { open = it.name })
         AdminSection.Maintenance -> MaintenancePage(url, profile, back, expired, onOpen = { open = it.name })
         AdminSection.Logs -> LogsPage(url, profile, back, expired)
         AdminSection.Console -> ConsolePage(url, profile, back)
@@ -106,6 +119,22 @@ fun GatewayAdminScreen(gateway: SavedGateway, profile: String?, onBack: () -> Un
         AdminSection.Import -> ForeignImportPage(url, profile, back, expired, onOpenSession?.let { open -> { id, title -> onBack(); open(id, title) } })
         AdminSection.Terminal -> dev.hermeskotlin.ui.terminal.TerminalPage(url, profile, back)
         AdminSection.Files -> dev.hermeskotlin.ui.files.FilesManagerPage(url, profile, back)
+    }
+}
+
+/** The hub: what admin is for, then its parts in groups, a tinted icon each. */
+@Composable
+internal fun AdminHubView(subtitle: String, onBack: () -> Unit, onOpen: (AdminSection) -> Unit) {
+    AdminScaffold(stringResource(Res.string.gwadmin_title), onBack, subtitle = subtitle) {
+        AdminHint(stringResource(Res.string.gwadmin_hub_intro))
+        for ((group, sections) in AdminHubGroups) {
+            Section(stringResource(group)) {
+                sections.forEachIndexed { i, s ->
+                    if (i > 0) Divider()
+                    LunaHermesLinkRow(stringResource(s.title), stringResource(s.detail), s.icon, s.tone, onClick = { onOpen(s) })
+                }
+            }
+        }
     }
 }
 

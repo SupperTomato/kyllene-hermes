@@ -164,8 +164,8 @@ private fun GpuCardRows(card: GpuCard) {
                     fraction > 0.75f -> Theme[colors][warning]
                     else -> Theme[colors][success]
                 }
-                Box(Modifier.weight(1f).height(8.dp).background(Theme[colors][surface], RoundedCornerShape(4.dp))) {
-                    Box(Modifier.fillMaxHeight().fillMaxWidth(fraction).background(barColor, RoundedCornerShape(4.dp)))
+                Box(Modifier.weight(1f).height(6.dp).background(Theme[colors][dev.hermeskotlin.designsystem.surface3], RoundedCornerShape(3.dp))) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(fraction).background(barColor, RoundedCornerShape(3.dp)))
                 }
                 Text(
                     sensor.celsius?.let { "${it.toInt()} °C" + (sensor.slowdownCelsius?.let { s -> " / ${s.toInt()}" } ?: "") } ?: "—",
