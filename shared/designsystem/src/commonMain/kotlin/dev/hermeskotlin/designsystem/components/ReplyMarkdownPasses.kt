@@ -48,6 +48,8 @@ object ReplyMarkdown {
         text = linkSessionRefs(text)
         if (options.obsidianLinks) text = linkObsidian(text, options.obsidianVault)
         if (options.autoLinkRules.isNotEmpty()) text = applyLinkRules(text, options.autoLinkRules)
+        // Bold and italics next to Chinese punctuation (ReplyCjkEmphasis.kt), last so the links made above are kept.
+        text = ReplyCjkEmphasis.fix(text)
         return text
     }
 
