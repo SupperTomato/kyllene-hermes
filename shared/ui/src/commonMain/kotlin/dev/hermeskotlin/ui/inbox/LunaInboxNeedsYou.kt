@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +25,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
+import com.composables.icons.lucide.ChevronDown
+import com.composables.icons.lucide.ChevronUp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircleQuestion
 import com.composables.icons.lucide.ShieldAlert
@@ -173,18 +177,29 @@ internal fun LunaNeedsYouCard(
             )
             item.command?.let { command ->
                 val shape = RoundedCornerShape(Theme[radii][radiusMedium])
-                Text(
+                var expanded by rememberSaveable(item.id, command) { mutableStateOf(false) }
+                var overflows by remember(command) { mutableStateOf(false) }
+                BasicText(
                     command,
-                    style = Theme[typography][code],
-                    color = Theme[colors][text],
-                    maxLines = 4,
+                    style = Theme[typography][code].copy(color = Theme[colors][text]),
+                    maxLines = if (expanded) Int.MAX_VALUE else 4,
                     overflow = TextOverflow.Ellipsis,
+                    onTextLayout = { if (!expanded) overflows = it.hasVisualOverflow },
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(Theme[colors][well], shape)
                         .border(1.dp, Theme[colors][stroke], shape)
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                 )
+                if (expanded || overflows) {
+                    Button(
+                        stringResource(if (expanded) Res.string.chat_show_less else Res.string.chat_approval_full_command),
+                        onClick = { expanded = !expanded },
+                        variant = ButtonVariant.Ghost,
+                        size = ButtonSize.Small,
+                        leadingIcon = if (expanded) Lucide.ChevronUp else Lucide.ChevronDown,
+                    )
+                }
             }
             item.detail?.let { Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], maxLines = 4, overflow = TextOverflow.Ellipsis) }
             if (item.chatTitle.isNotBlank()) {

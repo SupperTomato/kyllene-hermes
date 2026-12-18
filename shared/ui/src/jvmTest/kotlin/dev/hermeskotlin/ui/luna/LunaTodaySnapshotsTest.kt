@@ -1,14 +1,17 @@
 package dev.hermeskotlin.ui.luna
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.use
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Density
@@ -39,7 +42,7 @@ import dev.hermeskotlin.ui.proactive.BriefStateView
 import dev.hermeskotlin.ui.proactive.BriefTabState
 import dev.hermeskotlin.ui.proactive.TodayComingUp
 import dev.hermeskotlin.ui.proactive.TodayOverviewView
-import dev.hermeskotlin.ui.proactive.rememberTodayDate
+import dev.hermeskotlin.ui.proactive.TodayHeader
 import dev.hermeskotlin.ui.rooms.RoomActions
 import dev.hermeskotlin.ui.rooms.RoomView
 import dev.hermeskotlin.ui.sessions.CronAdvancedForm
@@ -47,7 +50,10 @@ import dev.hermeskotlin.ui.sessions.JobEditorPage
 import dev.hermeskotlin.ui.sessions.PreviewBotActions
 import dev.hermeskotlin.ui.sessions.ScheduledActions
 import dev.hermeskotlin.ui.sessions.ScheduledView
-import dev.hermeskotlin.ui.sessions.SubpageHeader
+import dev.hermeskotlin.ui.sessions.SidebarFrame
+import dev.hermeskotlin.ui.shell.LunaDockPlace
+import dev.hermeskotlin.ui.shell.LunaDockReserve
+import dev.hermeskotlin.ui.shell.LunaHomeDock
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import org.jetbrains.skia.EncodedImageFormat
@@ -77,7 +83,11 @@ class LunaTodaySnapshotsTest {
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
         ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale, fontScale), coroutineContext = Dispatchers.Unconfined + handler) {
             hermesTheme(AccentPalette.Gold, HermesLook.Default)(scheme) {
-                CompositionLocalProvider(LocalLunaMotion provides false, LocalAccentPalette provides AccentPalette.Gold) {
+                CompositionLocalProvider(
+                    LocalLunaMotion provides false,
+                    LocalAccentPalette provides AccentPalette.Gold,
+                    LocalDesktopLayout provides false,
+                ) {
                     SkyBackground(Modifier.fillMaxSize()) {
                         Column(Modifier.fillMaxSize()) {
                             // The phone's status bar.
@@ -102,6 +112,16 @@ class LunaTodaySnapshotsTest {
 
     private val modes = listOf("night" to MoonlightNight, "dawn" to MoonlightDawn)
 
+    @Composable
+    private fun DockedFeed(place: LunaDockPlace, unread: Boolean = false, content: @Composable () -> Unit) {
+        SidebarFrame { footer ->
+            Box(Modifier.fillMaxSize().padding(bottom = LunaDockReserve)) {
+                Column(Modifier.fillMaxSize()) { content() }
+            }
+            LunaHomeDock(place, unread, {}, {}, {}, footer.align(Alignment.BottomCenter))
+        }
+    }
+
     private val needs = listOf(
         LunaNeedsYouItem("r1", "Fix the pendant link", "s1", null, approval = true, command = "git push origin main"),
     )
@@ -111,16 +131,24 @@ class LunaTodaySnapshotsTest {
         val list = InboxSamples.folders().let { it.copy(groups = it.groups.copy(layout = InboxLayout.List)) }
         for ((mode, scheme) in modes) {
             snapshot("luna-i-inbox-$mode", scheme) {
-                InboxView(list, PreviewInboxActions, onBack = {}, onOpenSettings = {}, needs = needs)
+                DockedFeed(LunaDockPlace.Inbox, unread = true) {
+                    InboxView(list, PreviewInboxActions, onBack = {}, onOpenSettings = {}, needs = needs)
+                }
             }
             snapshot("luna-i-inbox-folders-$mode", scheme) {
-                InboxView(InboxSamples.folders(), PreviewInboxActions, onBack = {}, onOpenSettings = {}, needs = emptyList())
+                DockedFeed(LunaDockPlace.Inbox, unread = true) {
+                    InboxView(InboxSamples.folders(), PreviewInboxActions, onBack = {}, onOpenSettings = {}, needs = emptyList())
+                }
             }
             snapshot("luna-i-inbox-empty-$mode", scheme) {
-                InboxView(InboxUiState(loading = false), PreviewInboxActions, onBack = {}, onOpenSettings = {}, needs = emptyList())
+                DockedFeed(LunaDockPlace.Inbox) {
+                    InboxView(InboxUiState(loading = false), PreviewInboxActions, onBack = {}, onOpenSettings = {}, needs = emptyList())
+                }
             }
             snapshot("luna-i-inbox-loading-$mode", scheme) {
-                InboxView(InboxUiState(loading = true), PreviewInboxActions, onBack = {}, onOpenSettings = {}, needs = emptyList())
+                DockedFeed(LunaDockPlace.Inbox) {
+                    InboxView(InboxUiState(loading = true), PreviewInboxActions, onBack = {}, onOpenSettings = {}, needs = emptyList())
+                }
             }
         }
     }
@@ -152,18 +180,20 @@ class LunaTodaySnapshotsTest {
 
     @Composable
     private fun Today(state: BriefTabState, comingUp: List<TodayComingUp>) {
-        SubpageHeader("Today", onBack = {}, subtitle = rememberTodayDate())
-        TodayOverviewView(
-            moon = MoonPhase.ofAge(10.5),
-            comingUp = comingUp,
-            onOpen = {},
-            brief = {
-                BriefStateView(
-                    state, ProactiveBriefPlan(), problem = null, onPlan = {}, onCreate = {}, onRetry = {}, onRefresh = {},
-                    onDoIt = { _, _ -> }, onDiscuss = { _, _ -> },
-                )
-            },
-        )
+        DockedFeed(LunaDockPlace.Today) {
+            TodayHeader(onBack = {})
+            TodayOverviewView(
+                moon = MoonPhase.ofAge(10.5),
+                comingUp = comingUp,
+                onOpen = {},
+                brief = {
+                    BriefStateView(
+                        state, ProactiveBriefPlan(), problem = null, onPlan = {}, onCreate = {}, onRetry = {}, onRefresh = {},
+                        onDoIt = { _, _ -> }, onDiscuss = { _, _ -> }, onReadAll = {},
+                    )
+                },
+            )
+        }
     }
 
     @Test
@@ -194,6 +224,9 @@ class LunaTodaySnapshotsTest {
     fun scheduledAndItsEditor() {
         for ((mode, scheme) in modes) {
             snapshot("luna-i-scheduled-$mode", scheme) {
+                ScheduledView(PageSamples.scheduled(open = false), Actions, selectedId = null, onBack = {}, onOpenRun = {})
+            }
+            snapshot("luna-i-scheduled-text130-$mode", scheme, fontScale = 1.3f) {
                 ScheduledView(PageSamples.scheduled(open = false), Actions, selectedId = null, onBack = {}, onOpenRun = {})
             }
             snapshot("luna-i-scheduled-job-$mode", scheme) {

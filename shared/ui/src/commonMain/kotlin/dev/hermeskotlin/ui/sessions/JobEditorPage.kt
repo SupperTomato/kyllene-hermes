@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.sessions
 
+import dev.hermeskotlin.ui.components.LunaTopBar
+
 import dev.hermeskotlin.ui.PageFoot
 
 import dev.hermeskotlin.designsystem.components.handCursor
@@ -137,7 +139,7 @@ internal fun JobEditorPage(
     }
     ShortcutHandler(enabled = !editor.saving) { (it == Shortcut.Save).also { save -> if (save) onSave() } }
     Column(Modifier.fillMaxSize()) {
-        SubpageHeader(
+        LunaTopBar(
             stringResource(
                 when {
                     editor.isNew && routine -> Res.string.sessions_new_routine

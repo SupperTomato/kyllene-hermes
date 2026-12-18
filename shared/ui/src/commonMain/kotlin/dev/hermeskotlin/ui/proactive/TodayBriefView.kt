@@ -225,7 +225,12 @@ internal fun BriefStateView(
             is BriefTabState.Ready -> {
                 BriefHeaderCard(state, onRefresh = { onRefresh(state) }, play = play)
                 state.brief?.let { brief ->
-                    BriefCards(brief, onDoIt = { onDoIt(state.job, it) }, onDiscuss = { onDiscuss(state.job, it) })
+                    BriefCards(
+                        brief,
+                        onDoIt = { onDoIt(state.job, it) },
+                        onDiscuss = { onDiscuss(state.job, it) },
+                        itemLimit = if (onReadAll != null) 3 else Int.MAX_VALUE,
+                    )
                 }
                 if (onReadAll != null && state.brief != null) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
@@ -323,7 +328,12 @@ private fun BriefSetup(plan: ProactiveBriefPlan, onPlan: (ProactiveBriefPlan) ->
  * it; a suggestion with an action also has Do it.
  */
 @Composable
-internal fun BriefCards(brief: ProactiveBrief, onDoIt: (ProactiveBriefItem) -> Unit, onDiscuss: (ProactiveBriefItem) -> Unit) {
+internal fun BriefCards(
+    brief: ProactiveBrief,
+    onDoIt: (ProactiveBriefItem) -> Unit,
+    onDiscuss: (ProactiveBriefItem) -> Unit,
+    itemLimit: Int = Int.MAX_VALUE,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val decisions = brief.decisions
         if (decisions.isNotEmpty()) {
@@ -335,9 +345,13 @@ internal fun BriefCards(brief: ProactiveBrief, onDoIt: (ProactiveBriefItem) -> U
                 }
             }
         }
+        // The overview keeps decisions visible and leaves room for the schedule and the rest of Today.
+        var remaining = itemLimit
         for (section in brief.sections) {
-            val items = section.items.filterNot { it.decision }
+            if (remaining == 0) break
+            val items = section.items.filterNot { it.decision }.take(remaining)
             if (items.isEmpty()) continue
+            remaining -= items.size
             LunaFeedLabel(section.title)
             LunaFeedCard {
                 items.forEachIndexed { i, item ->

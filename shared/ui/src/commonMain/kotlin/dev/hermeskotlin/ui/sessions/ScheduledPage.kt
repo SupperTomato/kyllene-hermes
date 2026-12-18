@@ -687,15 +687,15 @@ private fun JobRow(
     ) {
         TintedIcon(if (job.tone == JobTone.Failed) Lucide.TriangleAlert else Lucide.CalendarClock, tint, size = TintedIconSize.Large)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(job.displayName, style = Theme[typography][body].copy(fontWeight = FontWeight.Medium), color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(job.displayName, style = Theme[typography][body].copy(fontWeight = FontWeight.Medium), color = Theme[colors][text], maxLines = 2, overflow = TextOverflow.Ellipsis)
             job.scheduleDisplay.takeIf { it.isNotBlank() && it != "?" }?.let {
-                Text(readableScheduleText(it), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(readableScheduleText(it), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
             }
-        }
-        if (next != null) {
-            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(next, style = Theme[typography][label], color = nextColor, maxLines = 1)
-                nextLabel?.let { Text(it, style = Theme[typography][caption], color = Theme[colors][textTertiary], maxLines = 1) }
+            if (next != null) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(next, style = Theme[typography][label], color = nextColor, modifier = Modifier.alignByBaseline())
+                    nextLabel?.let { Text(it, style = Theme[typography][caption], color = Theme[colors][textTertiary], modifier = Modifier.alignByBaseline()) }
+                }
             }
         }
         if (onPausedChange != null && job.state != "completed") {

@@ -21,7 +21,8 @@ import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.resources.*
-import dev.hermeskotlin.ui.sessions.SubpageHeader
+import dev.hermeskotlin.ui.components.LunaTopBar
+import dev.hermeskotlin.ui.inbox.LunaFeedHeader
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -50,12 +51,12 @@ fun ProactiveTodayPage(gateway: GatewayUrl, profile: String?, visible: Boolean, 
     PlatformBackHandler(enabled = visible && open != null) { tab = null }
     Column(Modifier.fillMaxSize()) {
         if (open == null) {
-            SubpageHeader(stringResource(Res.string.proactive_today_title), onBack = onBack, subtitle = rememberTodayDate())
+            TodayHeader(onBack)
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (visible) TodayOverview(gateway, profile, opener, onOpen = { tab = it.name })
             }
         } else {
-            SubpageHeader(stringResource(open.label), onBack = { tab = null })
+            LunaTopBar(stringResource(open.label), onBack = { tab = null })
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (visible) when (open) {
                     TodayTab.Brief -> TodayBriefView(gateway, profile, opener)
@@ -69,6 +70,11 @@ fun ProactiveTodayPage(gateway: GatewayUrl, profile: String?, visible: Boolean, 
             }
         }
     }
+}
+
+@Composable
+internal fun TodayHeader(onBack: () -> Unit) {
+    LunaFeedHeader(stringResource(Res.string.proactive_today_title), onBack = onBack, subtitle = rememberTodayDate())
 }
 
 /** A tab's empty or setup state: what it is, and what to do. */
@@ -97,5 +103,5 @@ internal fun ProactiveCard(title: String? = null, modifier: Modifier = Modifier,
     }
 }
 
-/** The page's scrolling column of cards: at the feed's 12dp edge, with room at the foot for the dock. */
-internal val TodayListPadding = Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 120.dp)
+/** The page's scrolling column of cards. The shell reserves space for its own dock. */
+internal val TodayListPadding = Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 16.dp)

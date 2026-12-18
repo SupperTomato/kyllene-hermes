@@ -18,10 +18,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -47,6 +55,7 @@ import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.isDesktop
+import dev.hermeskotlin.ui.components.LunaTopBar
 import dev.hermeskotlin.ui.resources.Res
 import dev.hermeskotlin.ui.resources.app_loading
 import dev.hermeskotlin.ui.sessions.onSecondaryPress
@@ -61,6 +70,24 @@ import org.jetbrains.compose.resources.stringResource
 
 /** How far a feed list is padded from the screen's sides: cards at 12dp, so their content sits at 24dp. */
 internal val LunaFeedEdge: Dp = 12.dp
+
+@Composable
+internal fun LunaFeedHeader(
+    title: String,
+    onBack: () -> Unit,
+    subtitle: String? = null,
+    actions: @Composable RowScope.() -> Unit = {},
+) {
+    LunaTopBar(title, onBack = onBack, actions = actions)
+    if (subtitle != null) {
+        Text(
+            subtitle,
+            style = Theme[typography][bodySmall],
+            color = Theme[colors][textSecondary],
+            modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 10.dp),
+        )
+    }
+}
 
 /**
  * A section's label over its card, in sentence case: level with the page title (24dp from the screen inside a list
@@ -89,6 +116,47 @@ internal fun LunaFeedLabel(words: String, modifier: Modifier = Modifier, trailin
 @Composable
 internal fun LunaFeedCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Surface(modifier.fillMaxWidth()) { Column(Modifier.fillMaxWidth(), content = content) }
+}
+
+/** One lazy row of a glass card. The outline extends past joined edges, leaving only the inset divider. */
+@Composable
+internal fun LunaFeedGroupRow(first: Boolean, last: Boolean, content: @Composable () -> Unit) {
+    if (first && last) {
+        LunaFeedCard { content() }
+        return
+    }
+    val radius = Theme[radii][radiusLarge]
+    val top = if (first) radius else 0.dp
+    val bottom = if (last) radius else 0.dp
+    val shape = RoundedCornerShape(top, top, bottom, bottom)
+    val edge = Theme[colors][stroke]
+    val light = Theme[colors][highlight]
+    Column(
+        Modifier.fillMaxWidth().clip(shape).background(Theme[colors][surface]).drawWithCache {
+            val line = 1.dp.toPx()
+            val half = line / 2
+            val above = if (first) 0f else line
+            val below = if (last) 0f else line
+            val outline = shape.createOutline(
+                Size((size.width - line).coerceAtLeast(0f), (size.height - line + above + below).coerceAtLeast(0f)),
+                layoutDirection,
+                this,
+            )
+            val path = Path().apply {
+                addOutline(outline)
+                translate(Offset(half, half - above))
+            }
+            val inset = radius.toPx().coerceAtMost(size.width / 2)
+            onDrawWithContent {
+                drawContent()
+                drawPath(path, edge, style = Stroke(line))
+                if (first) drawLine(light, Offset(inset, line + half), Offset(size.width - inset, line + half), line)
+            }
+        },
+    ) {
+        if (!first) LunaFeedDivider()
+        content()
+    }
 }
 
 /** The hairline between two rows of a card, inset to the rows' text (past a 44dp icon). */
