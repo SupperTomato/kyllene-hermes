@@ -811,6 +811,8 @@ private fun VoiceChatPage(d: LunaSettingsDeps) {
             LiveCallSettings(settings, onUpdate, callControls = liveCallControlsAvailable(), watch = !isDesktop)
             LiveCalls3SettingsRows(settings, onUpdate)
         }
+        // Round 4's hands-free calls: own voice, room asides, quiet notifications, 'mm-hm', memory review (Handsfree4SettingsRows.kt).
+        Handsfree4SettingsGroup(settings, onUpdate)
         LunaGroup(stringResource(Res.string.luna_settings_group_commands)) {
             InstantCommandsSettings(settings, onUpdate)
         }

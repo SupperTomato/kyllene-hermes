@@ -57,6 +57,8 @@ data class VoiceOptions(
     /** Speech in and out, round 4: phantoms, priming, the silent headset microphone, digests, adaptive volume (Voice4Voice.kt). */
     val voice4: dev.hermeskotlin.core.settings.Voice4Settings = dev.hermeskotlin.core.settings.Voice4Settings(),
     val spoken4: dev.hermeskotlin.core.settings.Spoken4Settings = dev.hermeskotlin.core.settings.Spoken4Settings(),
+    /** Hands-free calls, round 4: the own-voice gate, room asides, the 'mm-hm', the memory review (Handsfree4Voice.kt). */
+    val handsfree4: dev.hermeskotlin.core.settings.Handsfree4Settings = dev.hermeskotlin.core.settings.Handsfree4Settings(),
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
@@ -78,6 +80,7 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     talkOwnReply = phone && settings.talkOwnReplyOnly,
     voice4 = settings.voice4,
     spoken4 = settings.spoken4,
+    handsfree4 = settings.handsfree4,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */

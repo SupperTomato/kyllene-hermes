@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_handsfree4_group">Llamadas manos libres</string>
+    <string name="port4_handsfree4_own_voice">Solo se envía mi voz</string>
+    <string name="port4_handsfree4_own_voice_detail">En un chat de voz manos libres, cada frase se compara en este teléfono con tu huella de voz de Voice Match antes de transcribirse. Otra voz (una tele, un acompañante) se queda en el teléfono y no inicia nada. Las frases se graban enteras, así que las palabras aparecen cuando terminas.</string>
+    <string name="port4_handsfree4_own_voice_needs_print">Configura primero Voice Match: Ajustes › Voz › Frase de activación › Manos libres. Hasta entonces, pasa cualquier voz.</string>
+    <string name="port4_handsfree4_asides">Retener comentarios a otros</string>
+    <string name="port4_handsfree4_asides_detail">Tras un rato de silencio en un chat de voz manos libres, una frase solo va a Hermes si lo llamas por su nombre («Hermes, …»). Una retenida se envía si dices «Hermes» en 10 segundos. Lo retenido no inicia ningún turno y no entra en el chat. Se decide en el teléfono.</string>
+    <string name="port4_handsfree4_aside_quiet">Silencio antes de necesitar el nombre</string>
+    <string name="port4_handsfree4_aside_quiet_detail">Cuánto puede durar la llamada sin decirle nada a Hermes ni recibir respuesta antes de que una frase necesite su nombre.</string>
+    <string name="port4_handsfree4_seconds">%1$d s</string>
+    <string name="port4_handsfree4_minutes">%1$d min</string>
+    <string name="port4_handsfree4_aside_judge">Comprobación rápida de comentarios</string>
+    <string name="port4_handsfree4_aside_judge_detail">Cada frase sin el nombre se envía al modelo pequeño de tareas de tu gateway, con el final de la última respuesta, para preguntar si era para Hermes o para alguien de la sala. Una llamada corta al modelo por frase (unos cientos de tokens); si tarda o falla, deciden las reglas del teléfono.</string>
+    <string name="port4_handsfree4_quiet">Silenciar notificaciones durante llamadas</string>
+    <string name="port4_handsfree4_quiet_detail">Mientras haya un chat de voz o una llamada con Hermes, No molestar (solo prioritarias) retiene el sonido de otras notificaciones para que ningún aviso corte la voz ni el micrófono. Tus excepciones siguen pasando. Tu ajuste vuelve cuando termina la llamada o se desactiva esto, y Luna no toca un No molestar que hayas activado tú.</string>
+    <string name="port4_handsfree4_quiet_needs_access">Luna necesita acceso a No molestar para esto. Permítelo en la pantalla que se abre y vuelve.</string>
+    <string name="port4_handsfree4_quiet_allow">Permitir acceso</string>
+    <string name="port4_handsfree4_mmhm">«Mm-hm» mientras hablo</string>
+    <string name="port4_handsfree4_mmhm_detail">Cuando hablas un buen rato en un chat de voz manos libres, de vez en cuando, en una pausa corta, un «mm-hm» suave tarareado, para que sepas que sigue escuchando. El tarareo lo crea Luna, sin palabras ni motor de voz. El micrófono puede oírlo; Luna lo quita de la transcripción.</string>
+    <string name="port4_handsfree4_review">Revisar recuerdos tras una llamada</string>
+    <string name="port4_handsfree4_review_detail">Cuando termina un chat de voz o una llamada en vivo, lo dicho (ambos lados, las frases de Hermes recortadas) se envía a Hermes como un turno oculto en el perfil de la llamada, que solo puede guardar lo que valga la pena recordar con su herramienta de memoria. Cuesta un turno extra del agente por llamada y se detiene si intenta otra herramienta.</string>
+    <string name="port4_handsfree4_held_room">Parecía dirigido a otra persona, así que no se envió. Di «Hermes» en 10 segundos para enviarlo.</string>
+    <string name="port4_handsfree4_held_quiet">Tras un silencio, empieza con «Hermes». Di «Hermes» en 10 segundos para enviar eso.</string>
+    <string name="port4_handsfree4_other_voice">No sonó como tu voz, así que se quedó en el teléfono.</string>
+</resources>

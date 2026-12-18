@@ -811,6 +811,9 @@ data class AppSettings(
     val spoken4: Spoken4Settings = Spoken4Settings(),
     @DeviceLocal
     val look4: dev.hermeskotlin.core.look4.Look4Settings = dev.hermeskotlin.core.look4.Look4Settings(),
+    // --- handsfree4 (round 4) ---
+    /** Hands-free calls: the own-voice gate, room asides, quiet notifications, the 'mm-hm', the memory review (Handsfree4Settings.kt). All off. */
+    val handsfree4: Handsfree4Settings = Handsfree4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

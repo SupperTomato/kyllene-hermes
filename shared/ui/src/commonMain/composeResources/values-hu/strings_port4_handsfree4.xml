@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_handsfree4_group">Kihangosított hívások</string>
+    <string name="port4_handsfree4_own_voice">Csak a saját hangom megy el</string>
+    <string name="port4_handsfree4_own_voice_detail">Kihangosított hangcsevegésben minden mondatot ezen a telefonon összevet a Voice Match hanglenyomatoddal, mielőtt leírná. Más hang (tévé, utas) a telefonon marad, és nem indít semmit. A mondatokat ilyenkor egészben veszi fel, így a szavak akkor jelennek meg, amikor befejezted.</string>
+    <string name="port4_handsfree4_own_voice_needs_print">Előbb állítsd be a Voice Matchet: Beállítások › Hang › Ébresztő kifejezés › Kihangosítás. Addig minden hangot átenged.</string>
+    <string name="port4_handsfree4_asides">Félrebeszélés visszatartása</string>
+    <string name="port4_handsfree4_asides_detail">Kihangosított hangcsevegésben egy csendesebb szakasz után csak az a mondat megy Hermesnek, amelyben megszólítod („Hermes, …”). Egy visszatartott mondatot elküld, ha 10 másodpercen belül azt mondod: „Hermes”. A visszatartott mondat nem indít kört, és nem kerül a csevegésbe. A telefon dönt.</string>
+    <string name="port4_handsfree4_aside_quiet">Csend, amely után kell a név</string>
+    <string name="port4_handsfree4_aside_quiet_detail">Mennyi ideig mehet a hívás úgy, hogy semmit sem mondasz Hermesnek és nem válaszol, mielőtt a mondatokhoz kell a neve.</string>
+    <string name="port4_handsfree4_seconds">%1$d mp</string>
+    <string name="port4_handsfree4_minutes">%1$d perc</string>
+    <string name="port4_handsfree4_aside_judge">Gyors ellenőrzés félrebeszédre</string>
+    <string name="port4_handsfree4_aside_judge_detail">Minden név nélküli mondatot a legutóbbi válasz végével együtt elküld az átjáród kis feladatmodelljének, hogy megkérdezze: Hermesnek szólt, vagy valakinek a szobában. Mondatonként egy rövid modellhívás (néhány száz token); ha lassú vagy hibázik, a telefon szabályai döntenek.</string>
+    <string name="port4_handsfree4_quiet">Értesítések némítása hívás közben</string>
+    <string name="port4_handsfree4_quiet_detail">Amíg hangcsevegés vagy hívás megy Hermesszel, a Ne zavarjanak (csak prioritás) visszatartja a többi értesítés hangját, hogy egy csengés se vágjon a hangba vagy a mikrofonba. A saját kivételeid továbbra is átjönnek. A beállításod visszaáll, amikor a hívás véget ér vagy ezt kikapcsolod, és a Luna nem nyúl a saját magad bekapcsolta Ne zavarjanakhoz.</string>
+    <string name="port4_handsfree4_quiet_needs_access">Ehhez a Lunának hozzáférés kell a Ne zavarjanak módhoz. Engedélyezd a megnyíló képernyőn, majd gyere vissza.</string>
+    <string name="port4_handsfree4_quiet_allow">Hozzáférés engedélyezése</string>
+    <string name="port4_handsfree4_mmhm">„Aha” beszéd közben</string>
+    <string name="port4_handsfree4_mmhm_detail">Ha egy kihangosított hangcsevegésben hosszabban beszélsz, időnként egy rövid szünetben halk, zümmögő „aha” jelzi, hogy még figyel. A zümmögést a Luna maga állítja elő, szavak és hangmotor nélkül. A mikrofon hallhatja; a Luna kiveszi a leírt szövegből.</string>
+    <string name="port4_handsfree4_review">Emlékek átnézése hívás után</string>
+    <string name="port4_handsfree4_review_detail">Amikor egy hangcsevegés vagy élő hívás véget ér, az elhangzottakat (mindkét oldalt, Hermes mondatait lerövidítve) egy rejtett körként elküldi Hermesnek a hívás profiljában, amely csak a memóriaeszközével menthet el megjegyzésre méltót. Hívásonként egy plusz ügynökkör, és leáll, ha más eszközzel próbálkozik.</string>
+    <string name="port4_handsfree4_held_room">Úgy hangzott, mintha másnak szólt volna, ezért nem ment el. Mondd 10 másodpercen belül: „Hermes”, és elküldi.</string>
+    <string name="port4_handsfree4_held_quiet">Csend után kezdd azzal, hogy „Hermes”. Mondd 10 másodpercen belül: „Hermes”, és elküldi.</string>
+    <string name="port4_handsfree4_other_voice">Nem a te hangodnak hangzott, ezért a telefonon maradt.</string>
+</resources>
