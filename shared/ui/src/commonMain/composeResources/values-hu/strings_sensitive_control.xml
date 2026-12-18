@@ -27,4 +27,21 @@
     <string name="sc_talk_key_twice">Dupla nyomás</string>
     <string name="sc_talk_key_hold_detail">Tartsd lenyomva a beszédhez, engedd el a küldéshez. Ha nincs nyitott hangos csevegés, az első nyomás megnyit egyet.</string>
     <string name="sc_talk_key_twice_detail">Nyomd meg kétszer gyorsan a beszédhez, még egyszer a küldéshez.</string>
+    <string name="sc_section_termux">Termux</string>
+    <string name="sc_termux_note">A válaszok kódblokkjaihoz hozzáadja a „Futtatás Termuxban ezen a telefonon” műveletet. Ezen a telefonon fut, a Termuxban, nem az átjáródon (az a Terminál oldal). Minden futtatás megmutatja a pontos kódot és előbb rákérdez; semmi sem fut magától egy válaszból, és a kimenet a Termuxban marad.</string>
+    <string name="sc_termux">Futtatás Termuxban</string>
+    <string name="sc_termux_detail">A shell- és Python-kódblokkok futhatnak a Termuxban ezen a telefonon</string>
+    <string name="sc_termux_missing">A Termux nincs telepítve ezen a telefonon.</string>
+    <string name="sc_termux_allow">Parancsok futtatásának engedélyezése a Termuxban</string>
+    <string name="sc_termux_ready">A Termux kész.</string>
+    <string name="sc_termux_setup">A Termuxnak engedélyeznie kell más alkalmazásokat is: add hozzá a(z) %1$s sort a ~/.termux/termux.properties fájlhoz, majd futtasd a termux-reload-settings parancsot a Termuxban.</string>
+    <string name="sc_termux_run">Futtatás Termuxban ezen a telefonon</string>
+    <string name="sc_termux_title">Futtatod a Termuxban ezen a telefonon?</string>
+    <string name="sc_termux_confirm">Ez a kód ezen a telefonon fut, egy új Termux-munkamenetben, nem az átjáródon. Előbb nézd át.</string>
+    <string name="sc_termux_not_allowed">A Kyllene még nem futtathat parancsokat a Termuxban.</string>
+    <string name="sc_termux_refused">A Termux nem fogadta el. Ellenőrizd, hogy engedi-e más alkalmazásokat (allow-external-apps).</string>
+    <string name="sc_termux_where">A kimenet a Termuxban marad.</string>
+    <string name="sc_termux_run_button">Futtatás</string>
+    <string name="sc_cancel">Mégse</string>
+    <string name="sc_copy">Másolás</string>
 </resources>

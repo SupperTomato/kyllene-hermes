@@ -27,4 +27,21 @@
     <string name="sc_talk_key_twice">Pulsar dos veces</string>
     <string name="sc_talk_key_hold_detail">Mantén la tecla para hablar; suéltala para enviar. Sin chat de voz abierto, la primera pulsación abre uno.</string>
     <string name="sc_talk_key_twice_detail">Pulsa dos veces rápido para hablar; pulsa una vez más para enviar.</string>
+    <string name="sc_section_termux">Termux</string>
+    <string name="sc_termux_note">Añade “Ejecutar en Termux en este teléfono” a los bloques de código de las respuestas. Se ejecuta en este teléfono, en Termux, no en tu gateway (eso es la página Terminal). Cada ejecución muestra el código exacto y pregunta antes; nada se ejecuta solo desde una respuesta, y la salida se queda en Termux.</string>
+    <string name="sc_termux">Ejecutar en Termux</string>
+    <string name="sc_termux_detail">Los bloques de shell y Python pueden ejecutarse en Termux en este teléfono</string>
+    <string name="sc_termux_missing">Termux no está instalado en este teléfono.</string>
+    <string name="sc_termux_allow">Permitir ejecutar comandos en Termux</string>
+    <string name="sc_termux_ready">Termux está listo.</string>
+    <string name="sc_termux_setup">Termux también debe permitir otras apps: añade %1$s a ~/.termux/termux.properties y luego ejecuta termux-reload-settings en Termux.</string>
+    <string name="sc_termux_run">Ejecutar en Termux en este teléfono</string>
+    <string name="sc_termux_title">¿Ejecutar en Termux en este teléfono?</string>
+    <string name="sc_termux_confirm">Este código se ejecuta en este teléfono, en una sesión nueva de Termux, no en tu gateway. Revísalo antes.</string>
+    <string name="sc_termux_not_allowed">Kyllene aún no tiene permiso para ejecutar comandos en Termux.</string>
+    <string name="sc_termux_refused">Termux no lo aceptó. Comprueba que permite otras apps (allow-external-apps).</string>
+    <string name="sc_termux_where">La salida se queda en Termux.</string>
+    <string name="sc_termux_run_button">Ejecutar</string>
+    <string name="sc_cancel">Cancelar</string>
+    <string name="sc_copy">Copiar</string>
 </resources>

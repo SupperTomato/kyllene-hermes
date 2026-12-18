@@ -35,4 +35,6 @@ data class SensitiveControlSettings(
     val talkKeyButton: SensitiveTalkKeyButton = SensitiveTalkKeyButton.VolumeDown,
     /** Hold to talk, or press twice. */
     val talkKeyGesture: SensitiveTalkKeyGestureKind = SensitiveTalkKeyGestureKind.Hold,
+    /** "Run in Termux on this phone" under a reply's code blocks (R3-33-6). Off. */
+    val termux: Boolean = false,
 )

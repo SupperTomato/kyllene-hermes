@@ -28,6 +28,7 @@ import com.composables.icons.lucide.Keyboard
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.ShieldAlert
 import com.composables.icons.lucide.SlidersHorizontal
+import com.composables.icons.lucide.SquareTerminal
 import com.composables.icons.lucide.Volume2
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
@@ -41,6 +42,7 @@ import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
 import dev.hermeskotlin.ui.sensitivecontrol.SensitiveControlPhone
+import dev.hermeskotlin.ui.sensitivecontrol.SensitiveTermuxContract
 import dev.hermeskotlin.ui.sensitivecontrol.rememberSensitiveControlPhone
 import dev.hermeskotlin.ui.sessions.SubpageHeader
 import kotlinx.coroutines.FlowPreview
@@ -58,7 +60,7 @@ internal object SensitiveControlNav {
 internal fun SensitiveControlSettingsEntry(settings: AppSettings) {
     if (isDesktop) return
     val own = settings.sensitiveControl
-    val on = listOf(own.keyboard, own.talkKey).count { it }
+    val on = listOf(own.keyboard, own.talkKey, own.termux).count { it }
     Divider()
     NavRow(
         title = stringResource(Res.string.sc_title),
@@ -177,6 +179,27 @@ internal fun SensitiveControlSettingsView(
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
+                    }
+                }
+
+                Section(stringResource(Res.string.sc_section_termux)) {
+                    ScNote(stringResource(Res.string.sc_termux_note))
+                    SwitchRow(
+                        title = stringResource(Res.string.sc_termux),
+                        detail = stringResource(Res.string.sc_termux_detail),
+                        checked = own.termux,
+                        onCheckedChange = { on -> onUpdate.sc { it.copy(termux = on) } },
+                        icon = Lucide.SquareTerminal,
+                    )
+                    if (own.termux && phone != null) {
+                        Divider()
+                        when {
+                            !phone.termuxInstalled -> ScNote(stringResource(Res.string.sc_termux_missing))
+                            !phone.termuxAllowed -> ActionRow(stringResource(Res.string.sc_termux_allow), Lucide.SquareTerminal, phone::askTermux)
+                            else -> ScNote(stringResource(Res.string.sc_termux_ready))
+                        }
+                        Divider()
+                        ScNote(stringResource(Res.string.sc_termux_setup, SensitiveTermuxContract.ALLOW_EXTERNAL_APPS))
                     }
                 }
             }

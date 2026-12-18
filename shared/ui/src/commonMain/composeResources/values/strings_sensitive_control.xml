@@ -27,4 +27,21 @@
     <string name="sc_talk_key_twice">Press twice</string>
     <string name="sc_talk_key_hold_detail">Hold the key to talk; let go to send. With no voice chat open, the first hold opens one.</string>
     <string name="sc_talk_key_twice_detail">Press twice quickly to talk; press once more to send.</string>
+    <string name="sc_section_termux">Termux</string>
+    <string name="sc_termux_note">Adds “Run in Termux on this phone” to code blocks in replies. It runs on this phone, in Termux, not on your gateway (that’s the Terminal page). Every run shows the exact code and asks first; nothing runs from a reply on its own, and its output stays in Termux.</string>
+    <string name="sc_termux">Run in Termux</string>
+    <string name="sc_termux_detail">Shell and Python code blocks can run in Termux on this phone</string>
+    <string name="sc_termux_missing">Termux isn’t installed on this phone.</string>
+    <string name="sc_termux_allow">Allow running commands in Termux</string>
+    <string name="sc_termux_ready">Termux is ready.</string>
+    <string name="sc_termux_setup">Termux also has to allow other apps: add %1$s to ~/.termux/termux.properties, then run termux-reload-settings in Termux.</string>
+    <string name="sc_termux_run">Run in Termux on this phone</string>
+    <string name="sc_termux_title">Run in Termux on this phone?</string>
+    <string name="sc_termux_confirm">This code runs on this phone, in a new Termux session, not on your gateway. Check it first.</string>
+    <string name="sc_termux_not_allowed">Kyllene isn’t allowed to run commands in Termux yet.</string>
+    <string name="sc_termux_refused">Termux didn’t take it. Check that it allows other apps (allow-external-apps).</string>
+    <string name="sc_termux_where">Its output stays in Termux.</string>
+    <string name="sc_termux_run_button">Run</string>
+    <string name="sc_cancel">Cancel</string>
+    <string name="sc_copy">Copy</string>
 </resources>

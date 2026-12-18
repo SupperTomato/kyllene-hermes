@@ -27,4 +27,21 @@
     <string name="sc_talk_key_twice">Appuyer deux fois</string>
     <string name="sc_talk_key_hold_detail">Maintenez la touche pour parler ; relâchez pour envoyer. Sans chat vocal ouvert, le premier appui en ouvre un.</string>
     <string name="sc_talk_key_twice_detail">Appuyez deux fois rapidement pour parler ; appuyez encore une fois pour envoyer.</string>
+    <string name="sc_section_termux">Termux</string>
+    <string name="sc_termux_note">Ajoute « Exécuter dans Termux sur ce téléphone » aux blocs de code des réponses. Cela s’exécute sur ce téléphone, dans Termux, pas sur votre passerelle (c’est la page Terminal). Chaque exécution montre le code exact et demande d’abord ; rien ne s’exécute seul depuis une réponse, et la sortie reste dans Termux.</string>
+    <string name="sc_termux">Exécuter dans Termux</string>
+    <string name="sc_termux_detail">Les blocs shell et Python peuvent s’exécuter dans Termux sur ce téléphone</string>
+    <string name="sc_termux_missing">Termux n’est pas installé sur ce téléphone.</string>
+    <string name="sc_termux_allow">Autoriser l’exécution de commandes dans Termux</string>
+    <string name="sc_termux_ready">Termux est prêt.</string>
+    <string name="sc_termux_setup">Termux doit aussi autoriser les autres apps : ajoutez %1$s à ~/.termux/termux.properties, puis lancez termux-reload-settings dans Termux.</string>
+    <string name="sc_termux_run">Exécuter dans Termux sur ce téléphone</string>
+    <string name="sc_termux_title">Exécuter dans Termux sur ce téléphone ?</string>
+    <string name="sc_termux_confirm">Ce code s’exécute sur ce téléphone, dans une nouvelle session Termux, pas sur votre passerelle. Vérifiez-le d’abord.</string>
+    <string name="sc_termux_not_allowed">Kyllene n’a pas encore le droit d’exécuter des commandes dans Termux.</string>
+    <string name="sc_termux_refused">Termux ne l’a pas accepté. Vérifiez qu’il autorise les autres apps (allow-external-apps).</string>
+    <string name="sc_termux_where">La sortie reste dans Termux.</string>
+    <string name="sc_termux_run_button">Exécuter</string>
+    <string name="sc_cancel">Annuler</string>
+    <string name="sc_copy">Copier</string>
 </resources>

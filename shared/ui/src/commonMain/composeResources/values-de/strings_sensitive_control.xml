@@ -27,4 +27,21 @@
     <string name="sc_talk_key_twice">Zweimal drücken</string>
     <string name="sc_talk_key_hold_detail">Taste halten zum Sprechen, loslassen zum Senden. Ist kein Sprachchat offen, öffnet das erste Halten einen.</string>
     <string name="sc_talk_key_twice_detail">Zweimal schnell drücken zum Sprechen, noch einmal drücken zum Senden.</string>
+    <string name="sc_section_termux">Termux</string>
+    <string name="sc_termux_note">Fügt Codeblöcken in Antworten „In Termux auf diesem Telefon ausführen“ hinzu. Das läuft auf diesem Telefon in Termux, nicht auf deinem Gateway (das ist die Terminal-Seite). Jede Ausführung zeigt den genauen Code und fragt vorher; nichts läuft von selbst aus einer Antwort, und die Ausgabe bleibt in Termux.</string>
+    <string name="sc_termux">In Termux ausführen</string>
+    <string name="sc_termux_detail">Shell- und Python-Codeblöcke können in Termux auf diesem Telefon laufen</string>
+    <string name="sc_termux_missing">Termux ist auf diesem Telefon nicht installiert.</string>
+    <string name="sc_termux_allow">Ausführen von Befehlen in Termux erlauben</string>
+    <string name="sc_termux_ready">Termux ist bereit.</string>
+    <string name="sc_termux_setup">Termux muss außerdem andere Apps zulassen: %1$s zu ~/.termux/termux.properties hinzufügen und dann termux-reload-settings in Termux ausführen.</string>
+    <string name="sc_termux_run">In Termux auf diesem Telefon ausführen</string>
+    <string name="sc_termux_title">In Termux auf diesem Telefon ausführen?</string>
+    <string name="sc_termux_confirm">Dieser Code läuft auf diesem Telefon in einer neuen Termux-Sitzung, nicht auf deinem Gateway. Prüfe ihn vorher.</string>
+    <string name="sc_termux_not_allowed">Kyllene darf noch keine Befehle in Termux ausführen.</string>
+    <string name="sc_termux_refused">Termux hat es nicht angenommen. Prüfe, ob es andere Apps zulässt (allow-external-apps).</string>
+    <string name="sc_termux_where">Die Ausgabe bleibt in Termux.</string>
+    <string name="sc_termux_run_button">Ausführen</string>
+    <string name="sc_cancel">Abbrechen</string>
+    <string name="sc_copy">Kopieren</string>
 </resources>

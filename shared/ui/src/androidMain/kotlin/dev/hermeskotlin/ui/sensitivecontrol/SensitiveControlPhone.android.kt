@@ -43,10 +43,59 @@ private fun rememberResumes(): Pair<Int, () -> Unit> {
 actual fun rememberSensitiveControlPhone(): SensitiveControlPhone? {
     val context = LocalContext.current
     val (generation, again) = rememberResumes()
-    return remember(generation) { AndroidSensitiveControlPhone(context) }
+    val termux = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { again() }
+    return remember(generation) { AndroidSensitiveControlPhone(context) { termux.launch(SensitiveTermuxContract.PERMISSION) } }
 }
 
-private class AndroidSensitiveControlPhone(private val context: Context) : SensitiveControlPhone {
+@Composable
+actual fun rememberSensitiveTermuxRunner(): SensitiveTermuxRunner? {
+    val context = LocalContext.current
+    val (generation, again) = rememberResumes()
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { again() }
+    return remember(generation) { AndroidSensitiveTermuxRunner(context) { ask.launch(SensitiveTermuxContract.PERMISSION) } }
+}
+
+/** Whether Termux is installed (visible through the manifest's `<queries>`). */
+internal fun sensitiveTermuxInstalled(context: Context): Boolean = runCatching {
+    context.packageManager.getPackageInfo(SensitiveTermuxContract.PACKAGE, 0)
+    true
+}.getOrDefault(false)
+
+internal fun sensitiveTermuxAllowed(context: Context): Boolean =
+    ContextCompat.checkSelfPermission(context, SensitiveTermuxContract.PERMISSION) == PackageManager.PERMISSION_GRANTED
+
+/** The RUN_COMMAND intent for [command]: a new, visible session in Termux's home ([SensitiveTermuxContract]). */
+fun sensitiveTermuxIntent(command: SensitiveTermuxCommand): Intent = Intent(SensitiveTermuxContract.ACTION)
+    .setClassName(SensitiveTermuxContract.PACKAGE, SensitiveTermuxContract.SERVICE)
+    .putExtra(SensitiveTermuxContract.EXTRA_COMMAND_PATH, command.path)
+    .putExtra(SensitiveTermuxContract.EXTRA_ARGUMENTS, command.arguments.toTypedArray())
+    .putExtra(SensitiveTermuxContract.EXTRA_WORKDIR, SensitiveTermuxContract.HOME)
+    .putExtra(SensitiveTermuxContract.EXTRA_BACKGROUND, false)
+    .putExtra(SensitiveTermuxContract.EXTRA_SESSION_ACTION, SensitiveTermuxContract.SESSION_ACTION_SWITCH_AND_OPEN)
+    .putExtra(SensitiveTermuxContract.EXTRA_COMMAND_LABEL, "Kyllene")
+
+private class AndroidSensitiveTermuxRunner(private val context: Context, private val askPermission: () -> Unit) : SensitiveTermuxRunner {
+    override val installed: Boolean = sensitiveTermuxInstalled(context)
+    override val allowed: Boolean = sensitiveTermuxAllowed(context)
+
+    override fun ask() = askPermission()
+
+    override fun run(command: SensitiveTermuxCommand): SensitiveTermuxFailure? {
+        if (!sensitiveTermuxInstalled(context)) return SensitiveTermuxFailure.Missing
+        if (!sensitiveTermuxAllowed(context)) return SensitiveTermuxFailure.NotAllowed
+        return try {
+            // Termux's RunCommandService goes into the foreground itself; from an app on screen a plain start would do,
+            // but Termux's own sample starts it as a foreground service on Android 8 and later.
+            if (Build.VERSION.SDK_INT >= 26) context.startForegroundService(sensitiveTermuxIntent(command)) else context.startService(sensitiveTermuxIntent(command))
+            null
+        } catch (_: Exception) {
+            // A SecurityException (the permission taken back) or Android refusing the start.
+            SensitiveTermuxFailure.Refused
+        }
+    }
+}
+
+private class AndroidSensitiveControlPhone(private val context: Context, private val askTermuxPermission: () -> Unit) : SensitiveControlPhone {
     private val imm = context.getSystemService(InputMethodManager::class.java)
     private val keyboardId = ComponentName(context.packageName, SENSITIVE_KEYBOARD_SERVICE)
 
@@ -64,6 +113,9 @@ private class AndroidSensitiveControlPhone(private val context: Context) : Sensi
             .split(':').any { it.equals("${context.packageName}/$SENSITIVE_TALK_KEY_SERVICE", ignoreCase = true) }
     }.getOrDefault(false)
 
+    override val termuxInstalled: Boolean = sensitiveTermuxInstalled(context)
+    override val termuxAllowed: Boolean = sensitiveTermuxAllowed(context)
+
     override fun openKeyboardSettings() = open(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
 
     override fun pickKeyboard() {
@@ -71,6 +123,8 @@ private class AndroidSensitiveControlPhone(private val context: Context) : Sensi
     }
 
     override fun openAccessibilitySettings() = open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+
+    override fun askTermux() = askTermuxPermission()
 
     private fun open(intent: Intent) {
         try {

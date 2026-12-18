@@ -27,4 +27,21 @@
     <string name="sc_talk_key_twice">连按两下</string>
     <string name="sc_talk_key_hold_detail">按住按键说话，松开发送。若没有打开的语音对话，第一次按住会打开一个。</string>
     <string name="sc_talk_key_twice_detail">快速连按两下开始说话，再按一下发送。</string>
+    <string name="sc_section_termux">Termux</string>
+    <string name="sc_termux_note">在回复的代码块中加入“在此手机的 Termux 中运行”。它在这部手机的 Termux 中运行，而不是在你的网关上（那是“终端”页面）。每次运行都会显示确切的代码并先询问；回复中的任何内容都不会自行运行，输出留在 Termux 中。</string>
+    <string name="sc_termux">在 Termux 中运行</string>
+    <string name="sc_termux_detail">Shell 和 Python 代码块可在此手机的 Termux 中运行</string>
+    <string name="sc_termux_missing">此手机未安装 Termux。</string>
+    <string name="sc_termux_allow">允许在 Termux 中运行命令</string>
+    <string name="sc_termux_ready">Termux 已就绪。</string>
+    <string name="sc_termux_setup">Termux 还需允许其他应用：把 %1$s 加到 ~/.termux/termux.properties，然后在 Termux 中运行 termux-reload-settings。</string>
+    <string name="sc_termux_run">在此手机的 Termux 中运行</string>
+    <string name="sc_termux_title">要在此手机的 Termux 中运行吗？</string>
+    <string name="sc_termux_confirm">这段代码会在此手机的新 Termux 会话中运行，而不是在你的网关上。请先检查。</string>
+    <string name="sc_termux_not_allowed">Kyllene 尚未获准在 Termux 中运行命令。</string>
+    <string name="sc_termux_refused">Termux 未接受。请检查它是否允许其他应用（allow-external-apps）。</string>
+    <string name="sc_termux_where">输出留在 Termux 中。</string>
+    <string name="sc_termux_run_button">运行</string>
+    <string name="sc_cancel">取消</string>
+    <string name="sc_copy">复制</string>
 </resources>
