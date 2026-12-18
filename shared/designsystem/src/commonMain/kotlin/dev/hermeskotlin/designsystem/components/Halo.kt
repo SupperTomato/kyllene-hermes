@@ -10,13 +10,16 @@ import androidx.compose.ui.unit.dp
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.accentSoft
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.skyGlow
 
 /**
- * The one soft blue glow behind the top of a screen, brightest near its top-left corner and gone by
- * [HALO_REACH] down, however wide the screen. Every screen's ground carries one; nothing else on it is a gradient.
+ * The light behind the top of a screen. In Luna's Moonlight ([lunaSky], when the scheme has a sky) it is the whole
+ * sky ([skyBackground]: the gradient, the moonglow and the washes). Elsewhere it is the one soft accent glow, brightest
+ * near the top-left corner and gone by [HALO_REACH] down, however wide the screen. Every screen's ground carries one.
  */
 @Composable
-fun Modifier.halo(): Modifier {
+fun Modifier.halo(lunaSky: Boolean = true): Modifier {
+    if (lunaSky && Theme[colors][skyGlow].alpha > 0f) return skyBackground()
     // Off, every screen's ground is one flat color.
     if (!LocalGlow.current) return this
     val glow = Theme[colors][accentSoft]
