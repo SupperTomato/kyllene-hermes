@@ -78,7 +78,7 @@ class Signin4SnapshotsTest {
             DialogCard(
                 title = "Sign in a computer",
                 actions = { Signin4PairPhoneActions(step, canScan = true, onScan = {}, onSend = {}, onRestart = {}, onClose = {}) },
-            ) { Signin4PairPhoneContent(step, "Home", canScan = true) }
+            ) { Signin4PairPhoneContent(step, "Home", canScan = true, Modifier.weight(1f, fill = false)) }
         }
     }
 
@@ -103,7 +103,7 @@ class Signin4SnapshotsTest {
                         DialogCard(
                             title = "Sign in from your phone",
                             actions = { Signin4PairDesktopActions(state, {}, {}, {}, {}) },
-                        ) { Signin4PairDesktopContent(state, uri) }
+                        ) { Signin4PairDesktopContent(state, uri, Modifier.weight(1f, fill = false)) }
                     }
                 }.exists(),
             )
