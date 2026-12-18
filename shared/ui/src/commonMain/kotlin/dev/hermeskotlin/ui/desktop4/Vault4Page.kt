@@ -1,5 +1,19 @@
 package dev.hermeskotlin.ui.desktop4
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.semantics
+import dev.hermeskotlin.designsystem.components.MinTouchTarget
+import dev.hermeskotlin.designsystem.stroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -254,7 +268,7 @@ private fun Vault4Status(model: Vault4Model) {
             stringResource(Res.string.d4_vault_stats, index.notes.size, index.linkedPairs) +
                 if (scan.capped) " · " + stringResource(Res.string.d4_vault_capped, index.notes.size) else "",
             style = Theme[typography][caption],
-            color = Theme[colors][textTertiary],
+            color = Theme[colors][textSecondary],
             modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -438,31 +452,65 @@ internal fun Vault4NoteList(index: Vault4Index, search: TextFieldState, selected
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TextField(search, placeholder = stringResource(Res.string.d4_vault_search), leadingIcon = Lucide.Search, clearable = true)
         Surface(Modifier.fillMaxWidth().weight(1f, fill = false)) {
-            LazyColumn(Modifier.fillMaxWidth()) {
-                items(shown, key = { index.notes[it].path }) { i ->
+            val list = rememberLazyListState()
+            val line = Theme[colors][stroke]
+            val backlinksLabel = stringResource(Res.string.d4_vault_backlinks)
+            LazyColumn(
+                Modifier.fillMaxWidth().vault4ListFade(list),
+                state = list,
+                contentPadding = PaddingValues(vertical = 4.dp),
+            ) {
+                itemsIndexed(shown, key = { _, i -> index.notes[i].path }) { row, i ->
                     val note = index.notes[i]
                     val backlinks = index.backlinks(i).size
                     Row(
-                        Modifier.fillMaxWidth().clickable { onSelect(i) }
+                        Modifier.fillMaxWidth().heightIn(min = MinTouchTarget).clickable { onSelect(i) }
                             .background(if (i == selected) Theme[colors][accent].fade(0.14f) else Color.Transparent)
-                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                            // A hairline between rows, inset to the text, so each note reads as its own row.
+                            .drawBehind { if (row > 0) drawLine(line, Offset(14.dp.toPx(), 0f), Offset(size.width - 14.dp.toPx(), 0f), 1.dp.toPx()) }
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Column(Modifier.weight(1f)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                             Text(note.name, style = Theme[typography][label], color = Theme[colors][textColor], maxLines = 1, overflow = TextOverflow.Ellipsis)
                             if (note.folder.isNotEmpty()) {
-                                Text(note.folder, style = Theme[typography][caption], color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(note.folder, style = Theme[typography][caption], color = Theme[colors][textSecondary], maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
-                        // How many notes link here, beside a link icon.
-                        if (backlinks > 0) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            UnstyledIcon(Lucide.Link2, contentDescription = stringResource(Res.string.d4_vault_backlinks), tint = Theme[colors][textTertiary], modifier = Modifier.size(14.dp))
-                            Text(backlinks.toString(), style = Theme[typography][caption], color = Theme[colors][textSecondary])
+                        // How many notes link here, beside a link icon, in a column of its own so the counts line up.
+                        Row(
+                            Modifier.widthIn(min = 36.dp).semantics(mergeDescendants = true) {},
+                            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (backlinks > 0) {
+                                UnstyledIcon(Lucide.Link2, contentDescription = backlinksLabel, tint = Theme[colors][textSecondary], modifier = Modifier.size(14.dp))
+                                Text(backlinks.toString(), style = Theme[typography][caption].copy(fontFeatureSettings = "tnum"), color = Theme[colors][textSecondary])
+                            }
                         }
                     }
                 }
             }
+        }
+    }
+}
+
+/** Fades the list's last row to a faint peek, with a hairline, while there are more rows below. */
+@Composable
+private fun Modifier.vault4ListFade(list: LazyListState): Modifier {
+    val line = Theme[colors][stroke]
+    return graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+        drawContent()
+        if (list.canScrollForward) {
+            val reach = 32.dp.toPx().coerceAtMost(size.height / 3)
+            drawRect(
+                Brush.verticalGradient(0f to Color.Black, 1f to Color.Black.copy(alpha = 0.2f), startY = size.height - reach, endY = size.height),
+                topLeft = Offset(0f, size.height - reach),
+                size = androidx.compose.ui.geometry.Size(size.width, reach),
+                blendMode = BlendMode.DstIn,
+            )
+            drawRect(line, topLeft = Offset(0f, size.height - 1.dp.toPx()), size = androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx()))
         }
     }
 }
