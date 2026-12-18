@@ -239,6 +239,7 @@ class VoiceController(
     /** What each spoken line does on its way out: levelled, kept for Repeat, measured for the agent (VoiceOutputLine). */
     private val output = VoiceOutputLine(
         prefs = { listening.prefs },
+        adaptiveGain = { voice4.replyGain(listening.prefs) },
         volume = { player as? dev.hermeskotlin.core.voice.PlaybackVolume },
         onKept = { _chat.update { if (it.phase != VoicePhase.Off && !it.live) it.copy(canRepeat = true) else it } },
     )
@@ -1478,6 +1479,7 @@ class VoiceController(
                     onLevel = { level ->
                         if (held && talkGate.takeSend()) recorder.finish()
                         _chat.update { it.copy(level = level) }
+                        voice4.observeLevel(options, level, speech = _chat.value.hearing, appSound = playing.value)
                     },
                     onSpeech = {
                         _chat.update { it.copy(hearing = true) }

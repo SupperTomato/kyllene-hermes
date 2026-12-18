@@ -5,17 +5,20 @@ import dev.hermeskotlin.core.chat.ChatState
 import dev.hermeskotlin.core.chat.InputRequest
 import dev.hermeskotlin.core.connection.GatewayConnection
 import dev.hermeskotlin.core.settings.AppSettings
+import dev.hermeskotlin.core.voice.AdaptiveReplyVolume
 import dev.hermeskotlin.core.voice.AudioApi
 import dev.hermeskotlin.core.voice.DeviceLock
 import dev.hermeskotlin.core.voice.MicFallbackReport
 import dev.hermeskotlin.core.voice.NarrationInput
 import dev.hermeskotlin.core.voice.NarrationKind
 import dev.hermeskotlin.core.voice.OutputPriming
+import dev.hermeskotlin.core.voice.RoomNoiseTracker
 import dev.hermeskotlin.core.voice.SpeechPlayer
 import dev.hermeskotlin.core.voice.SpokenNarrator
 import dev.hermeskotlin.core.voice.VoiceNarrationLine
 import dev.hermeskotlin.core.voice.VoiceRecorder
 import dev.hermeskotlin.core.voice.digestWorthy
+import dev.hermeskotlin.core.voice.voice4MinuteOfDay
 import dev.hermeskotlin.ui.resources.Res
 import dev.hermeskotlin.ui.resources.port4_voice4_heard_only_noise
 import dev.hermeskotlin.ui.resources.port4_voice4_phone_mic
@@ -38,7 +41,12 @@ internal class Voice4Hooks(
     private val player: SpeechPlayer,
     private val deviceLock: DeviceLock,
     private val narrator: () -> SpokenNarrator? = ::appNarrator,
+    now: () -> Long = monotonicMillis(),
+    private val minuteOfDay: () -> Int = ::voice4MinuteOfDay,
 ) {
+    /** The room's noise, from the levels the chat's listening already measures (only with adaptive volume on). */
+    val roomNoise = RoomNoiseTracker(now)
+
     private var primeWatch: Job? = null
 
     // --- Whisper's phantoms (item 1) and the silent headset microphone (item 3) ---
@@ -53,6 +61,17 @@ internal class Voice4Hooks(
     /** The note for a recorder that just left a silent headset microphone for the phone's own; null otherwise. */
     suspend fun phoneMicNote(recorder: VoiceRecorder): String? =
         if ((recorder as? MicFallbackReport)?.takeSwitchedToPhoneMic() == true) phoneMicLine() else null
+
+    // --- Adaptive reply volume (item 6) ---
+
+    /** One listening frame's level, for the room's noise; nothing while adaptive volume is off. */
+    fun observeLevel(options: VoiceOptions, level: Float, speech: Boolean, appSound: Boolean) {
+        if (options.voice4.adaptiveReplyVolume) roomNoise.observe(level, speech, appSound)
+    }
+
+    /** The gain the next spoken line plays at: 1 while adaptive volume is off. */
+    fun replyGain(prefs: AppSettings): Float =
+        if (!prefs.voice4.adaptiveReplyVolume) 1f else AdaptiveReplyVolume.linear(AdaptiveReplyVolume.gainDb(minuteOfDay(), roomNoise.floor))
 
     // --- Priming the output while locked (item 2) ---
 

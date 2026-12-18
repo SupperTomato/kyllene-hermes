@@ -21,6 +21,8 @@ import dev.hermeskotlin.core.voice.engines.SpeechServerCredentials
 import dev.hermeskotlin.designsystem.components.TextField
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.Res
+import dev.hermeskotlin.ui.resources.port4_voice4_adaptive
+import dev.hermeskotlin.ui.resources.port4_voice4_adaptive_detail
 import dev.hermeskotlin.ui.resources.port4_voice4_digest
 import dev.hermeskotlin.ui.resources.port4_voice4_digest_detail
 import dev.hermeskotlin.ui.resources.port4_voice4_phantoms
@@ -106,6 +108,13 @@ internal fun Voice4ChatRowsBody(settings: AppSettings, onUpdate: ((AppSettings) 
         detail = stringResource(Res.string.port4_voice4_progress_model_detail),
         checked = v.spokenProgressFromModel,
         onCheckedChange = { on -> onUpdate { it.withVoice4 { copy(spokenProgressFromModel = on) } } },
+    )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port4_voice4_adaptive),
+        detail = stringResource(Res.string.port4_voice4_adaptive_detail),
+        checked = v.adaptiveReplyVolume,
+        onCheckedChange = { on -> onUpdate { it.withVoice4 { copy(adaptiveReplyVolume = on) } } },
     )
 }
 

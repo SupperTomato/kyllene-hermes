@@ -52,8 +52,12 @@ internal class VoiceOutputLine(
     /** A line was kept that Repeat can play. */
     private val onKept: () -> Unit = {},
     private val now: () -> Long = monotonicMillis(),
+    /** voice4: the gain a line plays at, read as it begins (adaptive volume; 1 while it's off). */
+    private val adaptiveGain: () -> Float = { 1f },
 ) {
     private var leveler: SpokenLineLeveler? = null
+    /** The adaptive gain of the line now ([adaptiveGain]); null at 1, which leaves its bytes as they came. */
+    private var gainer: dev.hermeskotlin.core.voice.AdaptiveGain? = null
     private var rate = 0
     private var channels = 1
     private val pcm = ArrayList<ByteArray>()
@@ -98,6 +102,7 @@ internal class VoiceOutputLine(
 
     private fun begin() {
         leveler = null
+        gainer = runCatching { adaptiveGain() }.getOrDefault(1f).takeIf { it != 1f && it > 0f }?.let { dev.hermeskotlin.core.voice.AdaptiveGain(it) }
         rate = 0
         channels = 1
         pcm.clear()
@@ -120,7 +125,8 @@ internal class VoiceOutputLine(
 
     /** [chunk] of the streamed line as it goes to the player: levelled, and kept. */
     fun pcm(chunk: ByteArray): ByteArray {
-        val out = leveler?.process(chunk) ?: chunk
+        val levelled = leveler?.process(chunk) ?: chunk
+        val out = gainer?.process(levelled) ?: levelled
         if (pcmBytes + out.size <= MAX_KEPT_BYTES) pcm += out
         pcmBytes += out.size
         return out
@@ -131,7 +137,8 @@ internal class VoiceOutputLine(
 
     /** [audio], a clip of the line, as it goes to the player: levelled where it can be, and kept. */
     fun clip(audio: SpokenAudio): SpokenAudio {
-        val out = if (prefs().voiceLevelQuiet) runCatching { levelSpokenClip(audio) }.getOrDefault(audio) else audio
+        val levelled = if (prefs().voiceLevelQuiet) runCatching { levelSpokenClip(audio) }.getOrDefault(audio) else audio
+        val out = gainer?.let { g -> runCatching { dev.hermeskotlin.core.voice.adaptiveGainClip(levelled, g.gain) }.getOrDefault(levelled) } ?: levelled
         if (clips.sumOf { it.bytes.size.toLong() } + out.bytes.size <= MAX_KEPT_BYTES) clips += out
         audioMs = audioMs?.let { known -> wavMs(out)?.let { known + it } }
         return out

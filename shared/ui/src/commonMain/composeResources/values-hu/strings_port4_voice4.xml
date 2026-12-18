@@ -12,6 +12,8 @@
     <string name="port4_voice4_digest_detail">A hangos csevegésben a hosszú válasz rövid összefoglalóként hangzik el az eredménnyel, a számokkal és a következő lépéssel, amelyet az átjáród segédmodellje ír: hosszú válaszonként egy további modellhívás. A csevegésben az írott válasz változatlan marad. A válaszok ekkor nem hangzanak el írás közben.</string>
     <string name="port4_voice4_progress_model">Haladás Hermes saját szavaival</string>
     <string name="port4_voice4_progress_model_detail">Hosszú hangos köröknél a haladásjelző mondatok elmondják, mit csinál és mit talált Hermes, egy jóváhagyásra váró szünet pedig megnevezi a döntést. Minden mondat egy hívás az átjáród segédmodelljéhez, körönként legfeljebb 4; válasz nélkül a szokásos mondat hangzik el.</string>
+    <string name="port4_voice4_adaptive">Alkalmazkodó válaszhangerő</string>
+    <string name="port4_voice4_adaptive_detail">A kimondott válaszok késő este (22:30 és 6:30 között) halkabban, zajos szobában hangosabban szólnak. A zajt csak abból méri, amit a hangos csevegés a körök között amúgy is hallgat; semmi mást nem rögzít. Az MP3-ként érkező válaszok hangereje nem változik.</string>
     <string name="port4_voice4_source_server">Szerver</string>
     <string name="port4_voice4_engine_server">a beszédszerver</string>
     <string name="port4_voice4_output_server_detail">A válaszokat egy beszédszerver mondja ki, amely ismeri az OpenAI /v1/audio/speech felületét (Kokoro-FastAPI, Speaches, LocalAI vagy egy proxy az átjáródon). A felolvasás, a hangos csevegés és az óra is ezt használja. Ha nem érhető el, a telefon saját hangja olvassa fel a választ, és a szervert egy perc múlva újra megpróbálja.</string>

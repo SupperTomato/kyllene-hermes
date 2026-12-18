@@ -40,6 +40,11 @@ data class Voice4Settings(
      * (one `llm.oneshot` per line, a few per turn at most), and a pause for an approval names the decision. Opt-in.
      */
     val spokenProgressFromModel: Boolean = false,
+    /**
+     * Spoken replies get softer at night and louder over a noisy room (AdaptiveReplyVolume.kt). The noise is measured
+     * only from the listening a voice chat already does; nothing more is recorded. Off.
+     */
+    val adaptiveReplyVolume: Boolean = false,
 )
 
 /** The model asked for when none is typed: OpenAI's own name, which Kokoro-FastAPI, Speaches and LocalAI also take. */

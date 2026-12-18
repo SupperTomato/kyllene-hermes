@@ -12,6 +12,8 @@
     <string name="port4_voice4_digest_detail">Eine lange Antwort im Sprachchat wird als kurze Zusammenfassung mit Ergebnis, Zahlen und nächstem Schritt gesprochen, geschrieben vom Hilfsmodell deines Gateways: ein zusätzlicher Modellaufruf je langer Antwort. Die geschriebene Antwort im Chat bleibt, wie sie ist. Antworten werden dann nicht schon beim Schreiben vorgelesen.</string>
     <string name="port4_voice4_progress_model">Fortschritt in Hermes’ eigenen Worten</string>
     <string name="port4_voice4_progress_model_detail">Bei langen Sprachrunden sagen die Fortschrittszeilen, was Hermes gerade tut und herausgefunden hat, und eine Pause für eine Freigabe nennt die Entscheidung. Jede Zeile ist ein Aufruf des Hilfsmodells deines Gateways, höchstens 4 pro Runde; ohne Antwort kommt die übliche Zeile.</string>
+    <string name="port4_voice4_adaptive">Anpassende Antwortlautstärke</string>
+    <string name="port4_voice4_adaptive_detail">Gesprochene Antworten klingen spätabends leiser (22:30 bis 6:30 Uhr) und in einem lauten Raum lauter. Das Geräusch wird nur aus dem Zuhören gemessen, das der Sprachchat zwischen den Runden ohnehin macht; es wird nichts zusätzlich aufgenommen. Als MP3 gesprochene Antworten behalten ihre Lautstärke.</string>
     <string name="port4_voice4_source_server">Server</string>
     <string name="port4_voice4_engine_server">der Sprachserver</string>
     <string name="port4_voice4_output_server_detail">Antworten spricht ein Sprachserver, der OpenAIs /v1/audio/speech versteht (Kokoro-FastAPI, Speaches, LocalAI oder ein Proxy auf deinem Gateway). Vorlesen, Sprachchats und die Uhr nutzen ihn. Ist er nicht erreichbar, liest die Stimme des Telefons die Antwort vor, und der Server wird eine Minute später wieder versucht.</string>

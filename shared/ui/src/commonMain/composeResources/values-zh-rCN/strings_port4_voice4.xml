@@ -12,6 +12,8 @@
     <string name="port4_voice4_digest_detail">语音聊天中的长回复会以简短摘要读出，包括结果、数字和下一步，由你的网关辅助模型撰写：每个长回复多调用一次模型。聊天中的书面回复保持不变。此时回复不会边写边读。</string>
     <string name="port4_voice4_progress_model">用 Hermes 自己的话汇报进度</string>
     <string name="port4_voice4_progress_model_detail">在较长的语音回合中，进度提示会说出 Hermes 正在做什么、发现了什么；等待批准时会说明需要做的决定。每条提示调用一次网关辅助模型，每回合最多 4 次；没有回应时说常用的提示。</string>
+    <string name="port4_voice4_adaptive">自适应回复音量</string>
+    <string name="port4_voice4_adaptive_detail">深夜（22:30 至 6:30）口述回复会更轻，在嘈杂的环境中会更响。噪音只根据语音聊天在回合之间本来就在进行的聆听来测量，不会额外录音。以 MP3 播放的回复音量不变。</string>
     <string name="port4_voice4_source_server">服务器</string>
     <string name="port4_voice4_engine_server">语音服务器</string>
     <string name="port4_voice4_output_server_detail">回复由支持 OpenAI /v1/audio/speech 的语音服务器朗读（Kokoro-FastAPI、Speaches、LocalAI 或你网关上的代理）。朗读、语音聊天和手表都会使用它。无法连接时，改由手机自带的语音朗读回复，一分钟后再次尝试该服务器。</string>

@@ -12,6 +12,8 @@
     <string name="port4_voice4_digest_detail">Uma resposta longa no chat de voz é falada como um resumo curto com o resultado, os números e o próximo passo, escrito pelo modelo auxiliar do seu gateway: uma chamada a mais ao modelo por resposta longa. A resposta escrita no chat continua igual. As respostas deixam de ser lidas enquanto são escritas.</string>
     <string name="port4_voice4_progress_model">O progresso nas palavras do Hermes</string>
     <string name="port4_voice4_progress_model_detail">Em turnos de voz longos, as linhas de progresso dizem o que o Hermes está fazendo e encontrou, e uma pausa para aprovação diz qual é a decisão. Cada linha é uma chamada ao modelo auxiliar do seu gateway, no máximo 4 por turno; sem resposta, diz-se a linha de sempre.</string>
+    <string name="port4_voice4_adaptive">Volume adaptável das respostas</string>
+    <string name="port4_voice4_adaptive_detail">As respostas faladas ficam mais baixas tarde da noite (das 22h30 às 6h30) e mais altas num ambiente barulhento. O ruído é medido só pela escuta que o chat de voz já faz entre os turnos; nada mais é gravado. Respostas em MP3 mantêm o volume.</string>
     <string name="port4_voice4_source_server">Servidor</string>
     <string name="port4_voice4_engine_server">o servidor de voz</string>
     <string name="port4_voice4_output_server_detail">As respostas são faladas por um servidor de voz compatível com o /v1/audio/speech da OpenAI (Kokoro-FastAPI, Speaches, LocalAI ou um proxy no seu gateway). Ler em voz alta, os chats de voz e o relógio o usam. Se ele não responder, a voz do próprio telefone lê a resposta, e o servidor é testado de novo um minuto depois.</string>
