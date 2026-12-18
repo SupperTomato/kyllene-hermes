@@ -54,4 +54,6 @@
     <string name="port4_chatnav4_folders_delete">Törlés</string>
     <string name="port4_chatnav4_folders_row">„%1$s” kezdetű címek</string>
     <string name="port4_chatnav4_folders_row_both">„%1$s” kezdetű címek, a listában is</string>
+    <string name="port4_chatnav4_emoji_setting">Emoji minden csevegéshez</string>
+    <string name="port4_chatnav4_emoji_setting_detail">Egy csevegés első valódi váltása után a gateway modelljét egyszer, egy rövid hívással megkérdezi a témát jelképező emojiról; a csevegéslista a csevegés helyén mutatja. A köszönéseket és a perjeles parancsokat kihagyja. Minden csevegésről csak egyszer kérdez; az emoji ezen az eszközön marad. Kikapcsolva: nincs hívás.</string>
 </resources>

@@ -54,4 +54,6 @@
     <string name="port4_chatnav4_folders_delete">Delete</string>
     <string name="port4_chatnav4_folders_row">Titles starting with “%1$s”</string>
     <string name="port4_chatnav4_folders_row_both">Titles starting with “%1$s”, also kept in the list</string>
+    <string name="port4_chatnav4_emoji_setting">An emoji for each chat</string>
+    <string name="port4_chatnav4_emoji_setting_detail">After a chat’s first real exchange, your gateway’s model is asked once, in one short call, for an emoji that stands for the topic; the chat list shows it in the chat’s place. Greetings and slash commands are skipped. Each chat is asked about once, ever; the emoji is kept on this device. Off: no call is made.</string>
 </resources>

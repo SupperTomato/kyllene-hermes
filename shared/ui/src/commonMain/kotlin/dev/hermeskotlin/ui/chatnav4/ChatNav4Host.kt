@@ -38,6 +38,8 @@ class ChatNav4Host internal constructor(
     val setUnread: (SessionSummary, Boolean) -> Unit,
     /** Ticks whenever the list or its marks change; collected only while a view of them is on screen. */
     internal val changes: Flow<Any?> = emptyFlow(),
+    /** The profile the chats are of; null for the gateway's launch profile. */
+    val profile: String? = null,
 ) {
     /** The recents switcher's cards are on screen. */
     var recentsShown by mutableStateOf(false)
@@ -71,11 +73,12 @@ fun rememberChatNav4Host(
     sessions: SessionsViewModel,
     openSessionId: String?,
     settings: ChatNav4Settings,
+    profile: String? = null,
     open: (SessionSummary) -> Unit,
 ): ChatNav4Host {
     val opener by rememberUpdatedState(open)
     val attention = remember { attentionOrNull() }
-    val host = remember(sessions, openSessionId, settings) {
+    val host = remember(sessions, openSessionId, settings, profile) {
         ChatNav4Host(
             settings = settings,
             openId = openSessionId,
@@ -87,6 +90,7 @@ fun rememberChatNav4Host(
             refresh = sessions::refresh,
             setUnread = sessions::setUnread,
             changes = merge(sessions.state, sessions.seen, attention?.waiting ?: emptyFlow(), attention?.running ?: emptyFlow()),
+            profile = profile,
         )
     }
     return host

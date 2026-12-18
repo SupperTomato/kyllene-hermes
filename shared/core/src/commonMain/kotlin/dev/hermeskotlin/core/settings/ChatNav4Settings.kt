@@ -27,6 +27,11 @@ data class ChatNav4Settings(
     val smartFolders: List<ChatNav4SmartFolder> = emptyList(),
     /** The smart folders shown folded, by name. */
     val smartFoldersClosed: List<String> = emptyList(),
+    /**
+     * After a chat's first real exchange, one model call (the gateway's `llm.oneshot`) picks an emoji for it, shown in
+     * the chat list. Off: no call is made. Each chat is asked once; the emoji stays on this device.
+     */
+    val chatEmoji: Boolean = false,
 )
 
 /**

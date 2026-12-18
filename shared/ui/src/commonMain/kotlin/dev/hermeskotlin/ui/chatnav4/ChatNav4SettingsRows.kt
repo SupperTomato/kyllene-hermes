@@ -50,6 +50,14 @@ internal fun ChatNav4SettingsRows(settings: AppSettings, onUpdate: ((AppSettings
         icon = Lucide.GalleryVerticalEnd,
     )
     SmartFolderRows(nav.smartFolders) { folders -> onUpdate { it.copy(chatNav4 = it.chatNav4.copy(smartFolders = folders)) } }
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port4_chatnav4_emoji_setting),
+        detail = stringResource(Res.string.port4_chatnav4_emoji_setting_detail),
+        checked = nav.chatEmoji,
+        onCheckedChange = { on -> onUpdate { it.copy(chatNav4 = it.chatNav4.copy(chatEmoji = on)) } },
+        icon = Lucide.Smile,
+    )
 }
 
 /** The smart folders made so far, each opening its editor, and a row to add one. */
