@@ -137,7 +137,11 @@ internal fun VoiceScreen(
         val compact = maxHeight <= 400.dp && maxWidth <= 480.dp
         // Leave room for both speakers' captions and the mode picker as text grows or the window gets shorter.
         val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
-        val stageFraction = if (roomy) 0.34f else 0.21f
+        val stageFraction = when {
+            roomy -> 0.34f
+            compact && !state.voice4Note.isNullOrBlank() -> 0.18f
+            else -> 0.21f
+        }
         val stage = (maxHeight * (stageFraction / fontScale)).coerceIn(64.dp, 336.dp)
         Column(
             Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Vertical)),
@@ -198,7 +202,7 @@ internal fun VoiceScreen(
                 // A reply about to play with the volume all but off says so (VoiceOutputLine).
                 SpokenVolumeNotice()
                 // Only noise heard, or the phone's microphone took over (voice4, Voice4VoiceNote.kt).
-                Voice4VoiceNote(state.voice4Note)
+                Voice4VoiceNote(state.voice4Note, compact = compact)
                 Spoken4DecisionCard(state.spoken4Decision)
                 // Standby, a phone call's pause, the call's tasks and what's better seen than heard (round 3).
                 LiveCallScreenExtras(state, visuals.takeIf { captions }, onWake)

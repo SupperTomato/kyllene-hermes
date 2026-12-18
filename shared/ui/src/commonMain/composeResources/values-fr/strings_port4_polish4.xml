@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pl4_asst_chat_gone">La conversation choisie pour l’assistant n’existe plus sur cette passerelle.</string>
+    <string name="pl4_asst_choose_chat">Choisir une autre conversation</string>
+    <string name="pl4_kanban_priority">Priorité %1$d</string>
+    <string name="pl4_kanban_progress">%1$d sur %2$d faites</string>
+    <string name="pl4_receipt_waiting_task">Attend une autre tâche</string>
+    <string name="pl4_portal_you_get">Vous recevez</string>
+    <string name="pl4_portal_credits">%1$s de crédits</string>
+    <string name="pl4_portal_charged_to">Débité sur</string>
+    <string name="pl4_portal_charged_now">Débité une fois, maintenant, sur le compte Nous qu’utilise votre passerelle.</string>
+    <string name="pl4_portal_refill_below">Quand le solde passe sous</string>
+    <string name="pl4_portal_refill_to">Il est remonté à</string>
+    <string name="pl4_portal_refill_note">Débité automatiquement à chaque fois, sans autre question.</string>
+</resources>

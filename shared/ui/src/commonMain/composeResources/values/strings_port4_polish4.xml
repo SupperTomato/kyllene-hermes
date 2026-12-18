@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pl4_asst_chat_gone">The chat picked for the assistant is gone on this gateway.</string>
+    <string name="pl4_asst_choose_chat">Choose another chat</string>
+    <string name="pl4_kanban_priority">Priority %1$d</string>
+    <string name="pl4_kanban_progress">%1$d of %2$d done</string>
+    <string name="pl4_receipt_waiting_task">Waits for another task</string>
+    <string name="pl4_portal_you_get">You get</string>
+    <string name="pl4_portal_credits">%1$s of credits</string>
+    <string name="pl4_portal_charged_to">Charged to</string>
+    <string name="pl4_portal_charged_now">Charged once, now, on the Nous account your gateway uses.</string>
+    <string name="pl4_portal_refill_below">When the balance is below</string>
+    <string name="pl4_portal_refill_to">It’s brought back to</string>
+    <string name="pl4_portal_refill_note">Charged on its own each time, with no further question.</string>
+</resources>

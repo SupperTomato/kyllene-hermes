@@ -1,5 +1,10 @@
 package dev.hermeskotlin.ui.settings
 
+import com.composables.icons.lucide.TriangleAlert
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -319,7 +324,7 @@ internal fun Messages4SettingsView(
                     )
                     if (own.relay) {
                         Divider()
-                        M4Note(stringResource(Res.string.m4ui_relay_spoof))
+                        M4Warning(stringResource(Res.string.m4ui_relay_spoof))
                         Divider()
                         M4NumberField(own.relayNumber) { number -> onUpdate.m4 { it.copy(relayNumber = number) } }
                         if (own.relayNumber.isNotBlank() && !Messages4Numbers.valid(own.relayNumber)) M4Note(stringResource(Res.string.m4ui_relay_number_bad))
@@ -361,6 +366,25 @@ private fun M4Note(said: String) {
         color = Theme[colors][textSecondary],
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
     )
+}
+
+/** A caution the user should read before going on: the design system's warning colours, an icon, the words in full. */
+@Composable
+private fun M4Warning(said: String) {
+    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+            .clip(shape)
+            .background(Theme[colors][warningSoft], shape)
+            .border(1.dp, Theme[colors][warning].fade(0.35f), shape)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        UnstyledIcon(Lucide.TriangleAlert, contentDescription = null, tint = Theme[colors][warning], modifier = Modifier.padding(top = 1.dp).size(18.dp))
+        Text(said, style = Theme[typography][bodySmall], color = Theme[colors][text], modifier = Modifier.weight(1f))
+    }
 }
 
 /** One watch rule, with Remove. */

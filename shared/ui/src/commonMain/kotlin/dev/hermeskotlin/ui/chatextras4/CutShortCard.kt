@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.chatextras4
 
+import dev.hermeskotlin.designsystem.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,31 +49,33 @@ fun ChatExtras4CutShortCard(message: ChatMessage.Assistant, last: Boolean, onCon
 
 @Composable
 internal fun CutShortCardView(kind: CutShort, onContinue: (() -> Unit)?) {
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        Modifier.fillMaxWidth().padding(top = 6.dp).glass(shape).padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+    val shape = RoundedCornerShape(CX4_CARD_RADIUS)
+    // As the receipt cards: the icon by the first line, the words (and Continue under them) on one inset.
+    Row(
+        Modifier.fillMaxWidth().padding(top = 6.dp).glass(shape).padding(start = CX4_CARD_START, end = 12.dp, top = 10.dp, bottom = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(CX4_ICON_GAP),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            UnstyledIcon(
-                if (kind == CutShort.Truncated) Lucide.Scissors else Lucide.Timer,
-                contentDescription = null, tint = Theme[colors][warning], modifier = Modifier.size(16.dp),
-            )
+        Cx4CardIcon(if (kind == CutShort.Truncated) Lucide.Scissors else Lucide.Timer, Theme[colors][warning])
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 stringResource(if (kind == CutShort.Truncated) Res.string.cx4_cut_truncated_title else Res.string.cx4_cut_steps_title),
                 style = Theme[typography][bodySmall],
                 color = Theme[colors][dev.hermeskotlin.designsystem.text],
-                modifier = Modifier.weight(1f),
+            )
+            Text(
+                stringResource(if (kind == CutShort.Truncated) Res.string.cx4_cut_truncated_hint else Res.string.cx4_cut_steps_hint),
+                style = Theme[typography][caption],
+                color = Theme[colors][textSecondary],
             )
             if (onContinue != null) {
-                Button(stringResource(Res.string.cx4_cut_continue), onClick = onContinue, size = ButtonSize.Small, leadingIcon = Lucide.StepForward)
+                // Tonal, not the glowing primary: a way on, beside the reply rather than over it.
+                Button(
+                    stringResource(Res.string.cx4_cut_continue), onClick = onContinue,
+                    variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.StepForward,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
             }
         }
-        Text(
-            stringResource(if (kind == CutShort.Truncated) Res.string.cx4_cut_truncated_hint else Res.string.cx4_cut_steps_hint),
-            style = Theme[typography][caption],
-            color = Theme[colors][textSecondary],
-        )
     }
 }
 

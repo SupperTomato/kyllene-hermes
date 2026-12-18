@@ -1,5 +1,8 @@
 package dev.hermeskotlin.ui.inbox
 
+import dev.hermeskotlin.designsystem.components.*
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -72,13 +75,13 @@ internal fun Push4InboxBotRow(state: InboxUiState, onSelect: (String?) -> Unit) 
 
 @Composable
 private fun Push4BotPill(name: String, bot: String?, selected: Boolean, unread: Int, onClick: () -> Unit) {
-    val ink = if (selected) Theme[colors][accentText] else Theme[colors][textSecondary]
+    val ink = if (selected) Theme[colors][onAccent] else Theme[colors][text]
     val unreadWords = if (unread > 0) stringResource(Res.string.port4_push4_bot_unread, name, unread) else name
     Row(
         Modifier
             .heightIn(min = 40.dp)
-            .background(if (selected) Theme[colors][accentSoft] else Theme[colors][surface2], CircleShape)
-            .border(1.dp, if (selected) Theme[colors][accent].fade(0.5f) else Theme[colors][stroke], CircleShape)
+            .background(if (selected) Theme[colors][accent] else Theme[colors][surface2], CircleShape)
+            .border(1.dp, if (selected) Theme[colors][accentStroke] else Theme[colors][stroke], CircleShape)
             .clickable(role = Role.Tab, onClick = onClick)
             .semantics(mergeDescendants = true) {
                 this.selected = selected
@@ -91,7 +94,14 @@ private fun Push4BotPill(name: String, bot: String?, selected: Boolean, unread: 
         if (bot != null) Push4BotFace(bot, 24.dp)
         Text(name, style = Theme[typography][label], color = ink)
         if (unread > 0) {
-            Text(unread.toString(), style = Theme[typography][caption].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][accentText])
+            Box(
+                Modifier.defaultMinSize(minWidth = 22.dp, minHeight = 22.dp)
+                    .background(if (selected) Theme[colors][onAccent] else Theme[colors][accentSoft], CircleShape)
+                    .padding(horizontal = 5.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(unread.toString(), style = Theme[typography][caption].copy(fontWeight = FontWeight.SemiBold), color = if (selected) Theme[colors][accent] else Theme[colors][accentText])
+            }
         }
     }
 }
@@ -106,11 +116,13 @@ internal fun Push4BotFace(bot: String, size: Dp, modifier: Modifier = Modifier) 
 
 /** A warning callout per bot whose Inbox couldn't be read on the last look; the other bots' reports still list. */
 @Composable
-internal fun Push4InboxProfileErrors(errors: Map<String, String>) {
+internal fun Push4InboxProfileErrors(errors: Map<String, String>, onRetry: () -> Unit) {
     if (errors.isEmpty()) return
     Column(Modifier.fillMaxWidth().padding(horizontal = LunaFeedEdge, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         errors.entries.sortedBy { it.key }.forEach { (bot, why) ->
-            LunaHermesNotice(Lucide.TriangleAlert, stringResource(Res.string.port4_push4_bot_inbox_failed, push4BotLabel(bot), why), LunaHermesTone.Warn)
+            LunaHermesNotice(Lucide.TriangleAlert, stringResource(Res.string.port4_push4_bot_inbox_failed, push4BotLabel(bot), why), LunaHermesTone.Warn) {
+                Button(stringResource(Res.string.chat_retry), onClick = onRetry, variant = ButtonVariant.Secondary, size = ButtonSize.Small, modifier = Modifier.heightIn(min = 48.dp))
+            }
         }
     }
 }

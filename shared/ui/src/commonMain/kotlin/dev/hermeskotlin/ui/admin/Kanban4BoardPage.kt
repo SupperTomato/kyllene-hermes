@@ -1,5 +1,21 @@
 package dev.hermeskotlin.ui.admin
 
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.size
+import com.composeunstyled.UnstyledIcon
+import com.composables.icons.lucide.ChevronRight
+import com.composables.icons.lucide.TriangleAlert
+import com.composables.icons.lucide.Clock
+import com.composables.icons.lucide.ListChecks
+import com.composables.icons.lucide.Flag
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -100,6 +116,7 @@ internal fun Kanban4BoardPage(gateway: GatewayUrl, profile: String?, onBack: () 
     val confirm = rememberAdminConfirm()
     val forms = rememberAdminForm()
     val words = rememberKanban4Words()
+    val moveWords = rememberKanban4MoveWords()
     Dialog(onDismissRequest = onBack, properties = fullScreenDialogProperties()) {
         AdminScaffold(stringResource(Res.string.files4_kanban_board), onBack, subtitle = profile, loading = state.loading, onRefresh = model::refresh) {
             val boards = state.boards
@@ -120,6 +137,7 @@ internal fun Kanban4BoardPage(gateway: GatewayUrl, profile: String?, onBack: () 
                 onNewBoard = { forms.open(kanban4NameForm(words, null, model)) },
                 onRename = { slug, name -> forms.open(kanban4NameForm(words, slug to name, model)) },
                 onArchive = { slug, name -> confirm.ask(kanban4ArchiveAsk(words, slug, name, model)) },
+                onMove = { task -> kanban4MoveForm(task, moveWords, model)?.let(forms::open) },
             )
         }
         AdminConfirmDialog(confirm)
@@ -146,14 +164,17 @@ internal fun Kanban4BoardView(
     onNewBoard: () -> Unit,
     onRename: (slug: String, name: String) -> Unit,
     onArchive: (slug: String, name: String) -> Unit,
+    /** Move on each card that can move: the same Move as in the task's sheet. Null: no button. */
+    onMove: ((Kanban4Task) -> Unit)? = null,
 ) {
     val boards = state.boards
     val shown = state.shownBoard
     Section(stringResource(Res.string.files4_kanban_boards)) {
-        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             boards?.boards.orEmpty().filterNot { it.archived }.forEach { b -> Chip(b.label, selected = b.slug == shown, onClick = { onPickBoard(b.slug) }, count = b.total) }
         }
-        AdminButtons {
+        // Right under the chips they act on: no band of padding between the two.
+        LunaHermesActions(Modifier.padding(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 12.dp)) {
             Button(stringResource(Res.string.files4_kanban_new_board), onClick = onNewBoard, size = ButtonSize.Small, variant = ButtonVariant.Ghost, leadingIcon = Lucide.Plus, enabled = !busy)
             boards?.boards?.firstOrNull { it.slug == shown }?.let { b ->
                 Button(stringResource(Res.string.files4_kanban_rename_board), onClick = { onRename(b.slug, b.label) }, size = ButtonSize.Small, variant = ButtonVariant.Ghost, leadingIcon = Lucide.Pencil, enabled = !busy)
@@ -170,8 +191,14 @@ internal fun Kanban4BoardView(
     }
     val lanes = remember(view) { Kanban4Workflow.lanes(view) }
     Section(stringResource(Res.string.files4_kanban_lanes)) {
-        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            lanes.forEach { lane -> Chip(kanban4LaneName(lane.name), selected = lane.name == state.lane, onClick = { onPickLane(lane.name) }, count = lane.tasks.size) }
+        // The lanes on a grid of equal cells, three across: their edges line up row under row.
+        Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 2.dp)) {
+            lanes.chunked(KANBAN4_LANE_COLUMNS).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { lane -> Kanban4LaneCell(kanban4LaneName(lane.name), lane.tasks.size, lane.name == state.lane, { onPickLane(lane.name) }, Modifier.weight(1f)) }
+                    repeat(KANBAN4_LANE_COLUMNS - row.size) { Box(Modifier.weight(1f)) }
+                }
+            }
         }
         AdminHint(stringResource(if (state.live) Res.string.files4_kanban_live else Res.string.files4_kanban_not_live))
         AdminButtons {
@@ -183,35 +210,87 @@ internal fun Kanban4BoardView(
         if (cards.isEmpty()) AdminHint(stringResource(Res.string.files4_kanban_lane_empty))
         cards.forEachIndexed { i, task ->
             if (i > 0) Divider()
-            Kanban4Card(task, view, onClick = { onOpen(task.id) })
+            val move = onMove?.takeIf { !busy && Kanban4Workflow.movesFrom(task.status).isNotEmpty() }
+            Kanban4Card(task, view, onClick = { onOpen(task.id) }, onMove = move?.let { { it(task) } })
         }
     }
 }
 
-/** One card: title, then its id, assignee, priority, comments, progress, warnings and age. */
+private const val KANBAN4_LANE_COLUMNS = 3
+
+/** A lane on the grid: the chips' pill, filling its cell, with the lane's count; selected in the accent. */
 @Composable
-private fun Kanban4Card(task: Kanban4Task, view: Kanban4BoardView, onClick: () -> Unit) {
-    val now = view.now ?: 0L
-    val comments = stringResource(Res.string.files4_kanban_card_comments, "%1\$d")
-    val facts = listOfNotNull(
-        task.id,
-        task.assignee?.let { "@$it" },
-        task.priority.takeIf { it != 0 }?.let { "P$it" },
-        task.commentCount.takeIf { it > 0 }?.let { comments.replace("%1\$d", it.toString()) },
-        task.progress?.takeIf { it.total > 0 }?.let { "${it.done}/${it.total}" },
-        kanban4Age(task.startedAt ?: task.createdAt, now).takeIf { now > 0 },
-    ).joinToString(" · ")
-    val warnings = kanban4Warnings(task)
-    Column(
-        Modifier.fillMaxWidth().handCursor().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+private fun Kanban4LaneCell(name: String, count: Int, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    val shape = CircleShape
+    val ink = if (selected) Theme[colors][accentText] else Theme[colors][textSecondary]
+    Box(
+        modifier.heightIn(min = 48.dp).handCursor().clickable(role = Role.Tab, onClick = onClick).semantics { this.selected = selected },
+        contentAlignment = Alignment.Center,
     ) {
-        Text(task.title.ifBlank { task.id }, style = Theme[typography][body], color = Theme[colors][textColor], maxLines = 2, overflow = TextOverflow.Ellipsis)
-        Text(facts, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
-        if (warnings > 0) Text(stringResource(Res.string.files4_kanban_warnings, warnings), style = Theme[typography][caption], color = Theme[colors][warning])
-        task.latestSummary?.takeIf { it.isNotBlank() }?.let {
-            Text(it, style = Theme[typography][caption], color = Theme[colors][textSecondary], maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 34.dp).clip(shape)
+                .border(1.dp, if (selected) Theme[colors][accentStroke] else Theme[colors][stroke], shape)
+                .background(if (selected) Theme[colors][accentSoft] else Theme[colors][surface], shape)
+                .padding(horizontal = 5.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                name,
+                style = Theme[typography][bodySmall].copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium),
+                color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            Text(count.toString(), style = Theme[typography][caption].copy(fontWeight = FontWeight.SemiBold), color = if (selected) ink else Theme[colors][accentText], maxLines = 1)
         }
+    }
+}
+
+/**
+ * One card: the title, then its facts each with its own icon (who, priority, comments, progress, age), warnings and
+ * the latest summary; Move on the right when the task can move, and a chevron for the rest of it.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Kanban4Card(task: Kanban4Task, view: Kanban4BoardView, onClick: () -> Unit, onMove: (() -> Unit)?) {
+    val now = view.now ?: 0L
+    val facts = listOfNotNull(
+        task.assignee?.let { Lucide.UserRound to it },
+        task.priority.takeIf { it != 0 }?.let { Lucide.Flag to stringResource(Res.string.pl4_kanban_priority, it) },
+        task.commentCount.takeIf { it > 0 }?.let { Lucide.MessageSquare to it.toString() },
+        task.progress?.takeIf { it.total > 0 }?.let { Lucide.ListChecks to stringResource(Res.string.pl4_kanban_progress, it.done, it.total) },
+        kanban4Age(task.startedAt ?: task.createdAt, now)?.takeIf { now > 0 }?.let { Lucide.Clock to it },
+    )
+    val warnings = kanban4Warnings(task)
+    Row(
+        Modifier.fillMaxWidth().handCursor().clickable(role = Role.Button, onClick = onClick).padding(start = 14.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(task.title.ifBlank { task.id }, style = Theme[typography][body], color = Theme[colors][textColor], maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (facts.isNotEmpty()) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    facts.forEach { (icon, words) -> Kanban4Fact(icon, words) }
+                }
+            }
+            if (warnings > 0) Kanban4Fact(Lucide.TriangleAlert, stringResource(Res.string.files4_kanban_warnings, warnings), Theme[colors][warning])
+            task.latestSummary?.takeIf { it.isNotBlank() }?.let {
+                Text(it, style = Theme[typography][caption], color = Theme[colors][textSecondary], maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+            if (onMove != null) {
+                Button(stringResource(Res.string.files4_kanban_move), onClick = onMove, size = ButtonSize.Small, variant = ButtonVariant.Secondary, leadingIcon = Lucide.ArrowRightLeft)
+            }
+        }
+        UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.align(Alignment.CenterVertically).size(18.dp))
+    }
+}
+
+/** One fact on a card: a small icon and its words. */
+@Composable
+private fun Kanban4Fact(icon: androidx.compose.ui.graphics.vector.ImageVector, words: String, tint: androidx.compose.ui.graphics.Color = Theme[colors][textSecondary]) {
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        UnstyledIcon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(13.dp))
+        Text(words, style = Theme[typography][caption], color = tint, maxLines = 1)
     }
 }
 
@@ -222,9 +301,7 @@ private fun Kanban4TaskSheet(gateway: GatewayUrl, profile: String?, state: Kanba
     var viewing by remember { mutableStateOf<GatewayFile?>(null) }
     val media = remember { KoinPlatform.getKoinOrNull()?.getOrNull<MediaApi>() }
     val task = state.detail?.task ?: state.open?.let { state.view?.task(it) } ?: return
-    val moveTitle = stringResource(Res.string.files4_kanban_move)
-    val moveConfirm = stringResource(Res.string.files4_kanban_move_confirm)
-    val laneNames = Kanban4Workflow.LANES.associateWith { kanban4LaneName(it) }
+    val moveWords = rememberKanban4MoveWords()
     val assignTitle = stringResource(Res.string.files4_kanban_assign)
     val assignHint = stringResource(Res.string.files4_kanban_assign_hint, state.view?.assignees.orEmpty().joinToString(", ").ifEmpty { "—" })
     val commentTitle = stringResource(Res.string.files4_kanban_comment)
@@ -236,18 +313,7 @@ private fun Kanban4TaskSheet(gateway: GatewayUrl, profile: String?, state: Kanba
                 detail = state.detail,
                 now = state.view?.now ?: 0L,
                 busy = busy,
-                onMove = {
-                    val moves = Kanban4Workflow.movesFrom(task.status)
-                    if (moves.isNotEmpty()) {
-                        forms.open(
-                            AdminForm(
-                                moveTitle, null,
-                                listOf(AdminField("lane", moveTitle, options = moves.map { laneNames.getValue(it) })),
-                                moveConfirm,
-                            ) { v -> moves.firstOrNull { laneNames[it] == v["lane"] }?.let { model.move(task.id, it) } },
-                        )
-                    }
-                },
+                onMove = { kanban4MoveForm(task, moveWords, model)?.let(forms::open) },
                 canMove = Kanban4Workflow.movesFrom(task.status).isNotEmpty(),
                 onAssign = {
                     forms.open(AdminForm(assignTitle, assignHint, listOf(AdminField("who", assignTitle, initial = task.assignee.orEmpty(), required = false)), save) { v -> model.assign(task.id, v["who"].orEmpty()) })
@@ -361,6 +427,27 @@ internal fun Kanban4TaskDetailView(
 }
 
 private const val KANBAN4_EVENTS_SHOWN = 20
+
+/** Move's words, read in composition: the form is built in a callback. */
+internal class Kanban4MoveWords(val title: String, val confirm: String, val lanes: Map<String, String>)
+
+@Composable
+internal fun rememberKanban4MoveWords(): Kanban4MoveWords = Kanban4MoveWords(
+    stringResource(Res.string.files4_kanban_move),
+    stringResource(Res.string.files4_kanban_move_confirm),
+    Kanban4Workflow.LANES.associateWith { kanban4LaneName(it) },
+)
+
+/** Move: the lanes [task] may go to next; null when it can't move. The card and the task's sheet open the same one. */
+private fun kanban4MoveForm(task: Kanban4Task, words: Kanban4MoveWords, model: Kanban4BoardViewModel): AdminForm? {
+    val moves = Kanban4Workflow.movesFrom(task.status)
+    if (moves.isEmpty()) return null
+    return AdminForm(
+        words.title, null,
+        listOf(AdminField("lane", words.title, options = moves.map { words.lanes.getValue(it) })),
+        words.confirm,
+    ) { v -> moves.firstOrNull { words.lanes[it] == v["lane"] }?.let { model.move(task.id, it) } }
+}
 
 private fun kanban4NewTaskForm(words: Kanban4Words, view: Kanban4BoardView?, model: Kanban4BoardViewModel): AdminForm = AdminForm(
     title = words.newTask,

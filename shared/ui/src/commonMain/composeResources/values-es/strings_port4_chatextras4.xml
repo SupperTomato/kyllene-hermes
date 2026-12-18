@@ -18,7 +18,7 @@
     <string name="cx4_pull_raced">El otro dispositivo acaba de empezar una tarea. Espera un momento y vuelve a intentarlo.</string>
     <string name="cx4_pull_capacity">El gateway ya ejecuta todos los chats que permite. Inténtalo cuando termine uno.</string>
     <string name="cx4_pull_elsewhere">Está abierto en %1$s, que no puede cederlo. Ciérralo allí para usarlo aquí.</string>
-    <string name="cx4_pull_unsupported">Traer un chat a este dispositivo necesita una actualización de Hermes (session.takeover) que este gateway aún no tiene.</string>
+    <string name="cx4_pull_unsupported">Traer un chat a este dispositivo necesita una versión más reciente de Hermes en el gateway.</string>
     <string name="cx4_pull_failed">No se pudo traer el chat aquí.</string>
     <string name="cx4_pull_confirm_title">¿Traer este chat aquí?</string>
     <string name="cx4_pull_confirm_body">Se está usando en %1$s. Si lo traes aquí, este dispositivo habla con Hermes en este chat; el otro recibe un aviso y puede recuperarlo.</string>
@@ -61,9 +61,9 @@
     <string name="cx4_receipt_unchanged">Ya estaba; no cambió nada.</string>
     <string name="cx4_receipt_pending">Pendiente de tu revisión</string>
     <string name="cx4_cut_truncated_title">Respuesta cortada</string>
-    <string name="cx4_cut_truncated_hint">Alcanzó el límite de longitud del modelo. Continuar la retoma aquí; subir max_tokens para este modelo le da más espacio.</string>
+    <string name="cx4_cut_truncated_hint">Alcanzó el límite de longitud del modelo. Continuar la retoma aquí; un límite de respuesta más alto para este modelo le da más espacio.</string>
     <string name="cx4_cut_steps_title">Sin pasos para este turno</string>
-    <string name="cx4_cut_steps_hint">Hermes agotó su presupuesto del turno. Continuar sigue aquí; subir max_iterations en la configuración de Hermes da más pasos por turno.</string>
+    <string name="cx4_cut_steps_hint">Hermes agotó los pasos de este turno. Continuar sigue aquí; un límite de pasos más alto en los ajustes de Hermes da más pasos por turno.</string>
     <string name="cx4_cut_continue">Continuar</string>
     <string name="cx4_cmd_replace_title">¿Reemplazar tu borrador?</string>
     <string name="cx4_cmd_replace_body">%1$s va al cuadro de mensaje en lugar de lo que escribías. No se envía nada hasta que lo envíes.</string>

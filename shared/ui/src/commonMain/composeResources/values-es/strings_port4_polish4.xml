@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pl4_asst_chat_gone">El chat elegido para el asistente ya no existe en este gateway.</string>
+    <string name="pl4_asst_choose_chat">Elegir otro chat</string>
+    <string name="pl4_kanban_priority">Prioridad %1$d</string>
+    <string name="pl4_kanban_progress">%1$d de %2$d hechas</string>
+    <string name="pl4_receipt_waiting_task">Espera a otra tarea</string>
+    <string name="pl4_portal_you_get">Recibes</string>
+    <string name="pl4_portal_credits">%1$s en créditos</string>
+    <string name="pl4_portal_charged_to">Se cobra a</string>
+    <string name="pl4_portal_charged_now">Se cobra una vez, ahora, en la cuenta de Nous que usa tu gateway.</string>
+    <string name="pl4_portal_refill_below">Cuando el saldo baje de</string>
+    <string name="pl4_portal_refill_to">Se recarga hasta</string>
+    <string name="pl4_portal_refill_note">Se cobra solo cada vez, sin volver a preguntar.</string>
+</resources>

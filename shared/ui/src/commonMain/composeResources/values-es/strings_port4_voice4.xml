@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="port4_voice4_heard_only_noise">Solo se oyó ruido, así que no se envió nada. Dilo otra vez.</string>
-    <string name="port4_voice4_phone_mic">El micrófono de tus auriculares solo enviaba silencio, así que Luna cambió al micrófono del teléfono.</string>
+    <string name="port4_voice4_heard_only_noise">Solo se oyó ruido. Inténtalo de nuevo.</string>
+    <string name="port4_voice4_phone_mic">Se cambió al micrófono del teléfono.</string>
     <string name="port4_voice4_phantoms">Descartar las frases fantasma de Whisper</string>
     <string name="port4_voice4_phantoms_detail">Cuando el Whisper de este teléfono o de tu servidor Wyoming escribe solo una de sus frases conocidas para el ruido («Gracias por ver», un crédito de subtítulos) o la misma palabra una y otra vez, no se envía, y el chat de voz dice que solo oyó ruido. Una frase que simplemente contiene esas palabras siempre se envía.</string>
     <string name="port4_voice4_prime">Empezar las respuestas antes con el teléfono bloqueado</string>

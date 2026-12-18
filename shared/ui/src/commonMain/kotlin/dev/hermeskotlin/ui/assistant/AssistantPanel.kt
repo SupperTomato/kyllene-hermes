@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.assistant
 
+import com.composables.icons.lucide.MessagesSquare
+import com.composables.icons.lucide.MessageCircleOff
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.semantics.semantics
@@ -355,6 +357,11 @@ private fun Card(
             microphoneAllowed = microphoneAllowed,
             onOpenLuna = { onOpenLuna(model.storedSessionId()) },
             onSignIn = { onOpenLuna(null) },
+            // Luna opens on the settings page where the assistant's chat is picked (Shortcuts › Digital assistant chat).
+            onChooseChat = {
+                dev.hermeskotlin.ui.settings.LunaSettingsLinks.open(dev.hermeskotlin.ui.settings.LunaSettingsPage.Shortcuts)
+                onOpenLuna(null)
+            },
             onAllowMicrophone = onAllowMicrophone,
             onOpenScreenSettings = onOpenScreenSettings,
             onClose = onClose,
@@ -377,11 +384,14 @@ internal fun AssistantCard(
     onAllowMicrophone: () -> Unit,
     onOpenScreenSettings: () -> Unit,
     onClose: () -> Unit,
+    /** The picked chat is gone: opens Luna where another is picked. */
+    onChooseChat: () -> Unit = onSignIn,
 ) {
     // A sheet floating 8dp in from the edges, at the sheets' radius, as Luna's bottom sheets are.
     val shape = RoundedCornerShape(Theme[radii][radiusSheet])
     BoxWithConstraints(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).imePadding(), contentAlignment = Alignment.BottomCenter) {
-        val maxCard = maxHeight * 0.75f
+        // On the cover screen, the recovery button needs room above the composer.
+        val maxCard = maxHeight * if (state.targetUnavailable && maxHeight < 420.dp) 0.88f else 0.75f
         Column(
             Modifier
                 .padding(start = 8.dp, end = 8.dp, bottom = 8.dp)
@@ -424,7 +434,7 @@ internal fun AssistantCard(
                     Box(Modifier.alpha(if (shown) 1f else 0f)) { Spinner() }
                 }
                 AssistantPhase.SignedOut -> SignedOut(onSignIn)
-                AssistantPhase.Ready -> Ready(state, actions, connected, microphoneAllowed, onAllowMicrophone, onOpenScreenSettings)
+                AssistantPhase.Ready -> Ready(state, actions, connected, microphoneAllowed, onAllowMicrophone, onOpenScreenSettings, onChooseChat)
             }
         }
     }
@@ -434,7 +444,8 @@ internal fun AssistantCard(
 @Composable
 private fun Header(moon: MoonOrbState, status: BarStatus?, onCircle: (() -> Unit)?, onOpenLuna: () -> Unit, onClose: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().padding(start = 12.dp, top = 2.dp, bottom = 8.dp),
+        // The moon on the card's one left edge, with the replies and the composer's frame under it.
+        Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -516,6 +527,7 @@ private fun ColumnScope.Ready(
     microphoneAllowed: Boolean,
     onAllowMicrophone: () -> Unit,
     onOpenScreenSettings: () -> Unit,
+    onChooseChat: () -> Unit,
 ) {
     val chat = state.chat
     val messages = chat.messages.filter { (it is ChatMessage.User && !it.hidden) || it is ChatMessage.Assistant }
@@ -527,7 +539,7 @@ private fun ColumnScope.Ready(
             scroll.animateScrollTo(scroll.maxValue)
         }
         Column(
-            Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(scroll).padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 14.dp),
+            Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(scroll).padding(top = 4.dp, bottom = 14.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
             messages.forEach { message ->
@@ -541,7 +553,7 @@ private fun ColumnScope.Ready(
     }
     if (chat.running) {
         Row(
-            Modifier.padding(start = 6.dp, bottom = 10.dp),
+            Modifier.padding(bottom = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -551,9 +563,13 @@ private fun ColumnScope.Ready(
         }
     }
     dev.hermeskotlin.ui.voice.InstantCommandNote(state.instantNote)
-    val unavailable = if (state.targetUnavailable) stringResource(Res.string.port4_gl_assistant_chat_unavailable) else null
-    (unavailable ?: chat.error ?: state.dictation.error?.let(::briefError))?.let {
-        Text(it, style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 10.dp))
+    if (state.targetUnavailable) {
+        // Not an error to read and dismiss: a notice with the one way on, which takes the moon's place.
+        ChatGoneNotice(onChooseChat)
+    } else {
+        (chat.error ?: state.dictation.error?.let(::briefError))?.let {
+            Text(it, style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.padding(bottom = 10.dp))
+        }
     }
 
     if (chat.inputRequests.isNotEmpty()) {
@@ -564,6 +580,35 @@ private fun ColumnScope.Ready(
         dev.hermeskotlin.ui.entry3.entry3AskAboutScreen(actions.composer, actions::setIncludeScreen, actions::send, prompt)
     }
     Composer(state, actions, connected, microphoneAllowed, onAllowMicrophone, onOpenScreenSettings)
+}
+
+/** The picked chat is gone on the gateway: says so in plain words, with Choose another chat. */
+@Composable
+private fun ChatGoneNotice(onChooseChat: () -> Unit) {
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp, bottom = 12.dp)
+            .clip(shape)
+            .background(Theme[colors][warningSoft], shape)
+            .border(1.dp, Theme[colors][warning].fade(0.35f), shape)
+            .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            UnstyledIcon(Lucide.MessageCircleOff, contentDescription = null, tint = Theme[colors][warning], modifier = Modifier.padding(top = 2.dp).size(18.dp))
+            Text(stringResource(Res.string.pl4_asst_chat_gone), style = Theme[typography][bodySmall], color = Theme[colors][textColor], modifier = Modifier.weight(1f))
+        }
+        Button(
+            stringResource(Res.string.pl4_asst_choose_chat),
+            onClick = onChooseChat,
+            variant = ButtonVariant.Secondary,
+            size = ButtonSize.Small,
+            leadingIcon = Lucide.MessagesSquare,
+            modifier = Modifier.padding(start = 28.dp),
+        )
+    }
 }
 
 /** The user's prompt in the chat's bubble: the accent fill with its glow, the screen it took along above it. */

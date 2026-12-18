@@ -124,7 +124,24 @@ internal fun Ops4ChatJobsChip(state: ChatState) {
 @Composable
 internal fun Ops4JobsChipView(chip: Ops4JobsChip, onClick: () -> Unit) {
     val failed = chip.kind == Ops4JobsChipKind.Failed
+    val running = chip.kind == Ops4JobsChipKind.Running
     val tint = if (failed) Theme[colors][danger] else Theme[colors][accentText]
+    // Running wears the accent and a failed run the danger colour, fill and words alike; idle stays plain glass.
+    val fill = when {
+        failed -> Theme[colors][dangerSoft]
+        running -> Theme[colors][accentSoft]
+        else -> Theme[colors][surface]
+    }
+    val edge = when {
+        failed -> Theme[colors][danger].fade(0.5f)
+        running -> Theme[colors][accentText].fade(0.65f)
+        else -> Theme[colors][strokeStrong]
+    }
+    val ink = when {
+        failed -> Theme[colors][danger]
+        running -> Theme[colors][accentText]
+        else -> Theme[colors][text]
+    }
     val words = when (chip.kind) {
         Ops4JobsChipKind.Running -> stringResource(Res.string.ops4_jobs_running)
         Ops4JobsChipKind.Failed -> stringResource(Res.string.ops4_jobs_failed)
@@ -136,8 +153,8 @@ internal fun Ops4JobsChipView(chip: Ops4JobsChip, onClick: () -> Unit) {
     Row(
         Modifier
             .heightIn(min = 32.dp)
-            .background(Theme[colors][surface], CircleShape)
-            .border(1.dp, if (failed) Theme[colors][danger].fade(0.5f) else Theme[colors][stroke], CircleShape)
+            .background(fill, CircleShape)
+            .border(1.dp, edge, CircleShape)
             .clickable(role = Role.Button, onClickLabel = stringResource(Res.string.ops4_jobs_open), onClick = onClick)
             .handCursor()
             .padding(horizontal = 12.dp, vertical = 6.dp),
@@ -153,7 +170,7 @@ internal fun Ops4JobsChipView(chip: Ops4JobsChip, onClick: () -> Unit) {
             },
             contentDescription = null, tint = tint, modifier = Modifier.size(14.dp),
         )
-        Text("$count · $words", style = Theme[typography][caption], color = Theme[colors][textSecondary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text("$count · $words", style = Theme[typography][caption].copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

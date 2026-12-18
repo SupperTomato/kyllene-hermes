@@ -79,7 +79,7 @@ internal fun Ops4IterationPill(steps: Long, budget: Ops4Budget, onClick: () -> U
         Modifier
             .heightIn(min = 32.dp)
             .background(Theme[colors][surface], CircleShape)
-            .border(1.dp, if (near) Theme[colors][warning].fade(0.6f) else Theme[colors][stroke], CircleShape)
+            .border(1.dp, if (near) Theme[colors][warning].fade(0.6f) else Theme[colors][strokeStrong], CircleShape)
             .clickable(role = Role.Button, onClickLabel = stringResource(Res.string.ops4_steps_open), onClick = onClick)
             .handCursor()
             .padding(horizontal = 12.dp, vertical = 6.dp),
@@ -87,10 +87,12 @@ internal fun Ops4IterationPill(steps: Long, budget: Ops4Budget, onClick: () -> U
         verticalAlignment = Alignment.CenterVertically,
     ) {
         UnstyledIcon(Lucide.Activity, contentDescription = null, tint = if (near) Theme[colors][warning] else Theme[colors][accentText], modifier = Modifier.size(14.dp))
-        Text(words, style = Theme[typography][caption], color = Theme[colors][textSecondary], maxLines = 1)
+        Text(words, style = Theme[typography][caption], color = Theme[colors][text], maxLines = 1)
         if (fraction != null) {
-            Box(Modifier.width(36.dp).height(4.dp).clip(CircleShape).background(Theme[colors][surface3])) {
-                Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().clip(CircleShape).background(if (near) Theme[colors][warning] else Theme[colors][accent]))
+            // A strong neutral track stays visible beside the filled portion in either theme.
+            val fill = if (near) Theme[colors][warning] else Theme[colors][accent]
+            Box(Modifier.width(40.dp).height(5.dp).clip(CircleShape).background(Theme[colors][strokeStrong])) {
+                Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().clip(CircleShape).background(fill))
             }
         }
     }

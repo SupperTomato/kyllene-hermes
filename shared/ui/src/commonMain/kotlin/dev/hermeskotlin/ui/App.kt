@@ -604,6 +604,10 @@ private fun Home(
             onSettingsOpened()
         }
     }
+    // A settings page asked for from outside the app's screens (the assistant panel's Choose another chat): Settings
+    // opens, and takes the page from there (SettingsScreen).
+    val askedSettingsPage = dev.hermeskotlin.ui.settings.LunaSettingsLinks.pending
+    LaunchedEffect(askedSettingsPage) { if (askedSettingsPage != null) settingsOpen = true }
     // A plugin's page open over everything, served by the gateway itself; null when none is open.
     var pluginUrl by rememberSaveable { mutableStateOf<String?>(null) }
     var pluginLabel by rememberSaveable { mutableStateOf<String?>(null) }

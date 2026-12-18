@@ -18,7 +18,7 @@
     <string name="cx4_pull_raced">A másik eszköz épp új feladatot kezdett. Várj egy kicsit, aztán próbáld újra.</string>
     <string name="cx4_pull_capacity">Az átjáró már annyi csevegést futtat, amennyit enged. Próbáld újra, ha valamelyik véget ér.</string>
     <string name="cx4_pull_elsewhere">Meg van nyitva itt: %1$s, ami nem tudja átadni. Zárd be ott, hogy itt használhasd.</string>
-    <string name="cx4_pull_unsupported">A csevegés áthozásához Hermes-frissítés kell (session.takeover), ami ezen az átjárón még nincs meg.</string>
+    <string name="cx4_pull_unsupported">A csevegés áthozásához újabb Hermes kell az átjárón.</string>
     <string name="cx4_pull_failed">Nem sikerült áthozni a csevegést.</string>
     <string name="cx4_pull_confirm_title">Áthozod ide ezt a csevegést?</string>
     <string name="cx4_pull_confirm_body">Használatban van itt: %1$s. Ha áthozod, ebben a csevegésben ez az eszköz beszél Hermesszel; a másik értesítést kap, és visszahozhatja.</string>
@@ -61,9 +61,9 @@
     <string name="cx4_receipt_unchanged">Már megvolt; nem változott semmi.</string>
     <string name="cx4_receipt_pending">A jóváhagyásodra vár</string>
     <string name="cx4_cut_truncated_title">A válasz megszakadt</string>
-    <string name="cx4_cut_truncated_hint">Elérte a modell hosszkorlátját. A Folytatás itt veszi fel a fonalat; a max_tokens növelése ennél a modellnél több helyet ad.</string>
+    <string name="cx4_cut_truncated_hint">Elérte a modell hosszkorlátját. A Folytatás itt veszi fel a fonalat; magasabb válaszhossz-korlát ennél a modellnél több helyet ad.</string>
     <string name="cx4_cut_steps_title">Elfogytak a lépések ebben a körben</string>
-    <string name="cx4_cut_steps_hint">Hermes elhasználta a kör keretét. A Folytatás itt folytatja; a max_iterations növelése a Hermes beállításaiban több lépést ad körönként.</string>
+    <string name="cx4_cut_steps_hint">Hermes elhasználta a kör lépéseit. A Folytatás itt folytatja; magasabb lépéskorlát a Hermes beállításaiban több lépést ad körönként.</string>
     <string name="cx4_cut_continue">Folytatás</string>
     <string name="cx4_cmd_replace_title">Lecseréled a piszkozatot?</string>
     <string name="cx4_cmd_replace_body">%1$s kerül az üzenetmezőbe annak helyére, amit írtál. Semmi sem megy el, amíg el nem küldöd.</string>

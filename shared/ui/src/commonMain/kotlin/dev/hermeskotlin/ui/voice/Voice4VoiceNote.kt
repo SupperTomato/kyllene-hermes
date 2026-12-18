@@ -1,12 +1,15 @@
 package dev.hermeskotlin.ui.voice
 
-import androidx.compose.foundation.background
+import androidx.compose.ui.text.font.FontWeight
+import org.jetbrains.compose.resources.stringResource
+import dev.hermeskotlin.ui.resources.*
+import com.composables.icons.lucide.Mic
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,20 +30,27 @@ import dev.hermeskotlin.designsystem.*
  * says the same when the voice chat is folded. Nothing while there's none.
  */
 @Composable
-internal fun Voice4VoiceNote(note: String?, modifier: Modifier = Modifier) {
+internal fun Voice4VoiceNote(note: String?, modifier: Modifier = Modifier, compact: Boolean = false) {
     if (note.isNullOrBlank()) return
-    val tint = Theme[colors][accent]
+    val tint = Theme[colors][textSecondary]
+    val ink = Theme[colors][text]
+    val micSwitch = note == stringResource(Res.string.port4_voice4_phone_mic) || note == VOICE4_PHONE_MIC_FALLBACK
     Row(
         modifier
-            .fillMaxWidth()
-            .padding(vertical = 2.dp)
-            .background(tint.fade(0.14f), RoundedCornerShape(12.dp))
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .widthIn(max = 320.dp)
+            .padding(vertical = if (compact) 4.dp else 8.dp)
+            .padding(horizontal = 12.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        UnstyledIcon(Lucide.AudioLines, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-        Text(note, style = Theme[typography][bodySmall], color = Theme[colors][text], modifier = Modifier.weight(1f))
+        UnstyledIcon(if (micSwitch) Lucide.Mic else Lucide.AudioLines, contentDescription = null, tint = tint, modifier = Modifier.padding(top = 1.dp).size(14.dp))
+        Text(
+            note,
+            style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.Medium),
+            color = ink,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
