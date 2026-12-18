@@ -16,4 +16,11 @@
     <string name="look4_request_title">请 Hermes 设计主题</string>
     <string name="look4_request_detail">复制请求并粘贴到聊天中，然后描述想要的外观。</string>
     <string name="look4_request">请为 Luna 设计一个主题。用 luna-theme 代码块回复，JSON 中包含 name、background 和 accent，可选 foreground 和 secondary。请使用六位十六进制颜色。我想要的风格：</string>
+    <string name="look4_avatar">说话头像</string>
+    <string name="look4_avatar_detail">在语音聊天中用角色替换月亮。点按角色可改变表情。</string>
+    <string name="look4_avatar_model">头像模型</string>
+    <string name="look4_avatar_round">圆形</string>
+    <string name="look4_avatar_cloud">云朵</string>
+    <string name="look4_avatar_drop">水滴</string>
+    <string name="look4_avatar_expression">改变表情</string>
 </resources>

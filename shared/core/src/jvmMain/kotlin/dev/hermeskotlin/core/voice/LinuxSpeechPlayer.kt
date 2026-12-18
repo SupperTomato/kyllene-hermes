@@ -1,5 +1,6 @@
 package dev.hermeskotlin.core.voice
 
+import dev.hermeskotlin.core.look4.Look4LipSync
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
@@ -121,6 +122,9 @@ internal class LinuxSpeechPlayer(private val decoder: SpeechDecoder, private val
         private val stopped = AtomicBoolean()
         private val frames = Channel<ByteArray>(32, onUndeliveredElement = { it.fill(0) })
         private var submitted = 0
+        private var mouth: Look4LipSync.Stream? = null
+        private val mouthHead = AtomicLong()
+        private var mouthFed = 0L
         // Device-thread state: the decoded frame being played and where in it (in 48 kHz samples), how long the
         // device has been fed only silence, and how long since the input ended.
         private var playing: ByteArray? = null
@@ -152,7 +156,7 @@ internal class LinuxSpeechPlayer(private val decoder: SpeechDecoder, private val
             bytes.fill(0)
             if (stopped.get()) return
             lastPull.set(System.nanoTime())
-            if (holding.get()) { sound.trySend(false); return }
+            if (holding.get()) { mouthHead.set(-192_000); sound.trySend(false); return }
             if (sampleRate !in 8_000..192_000 || channels !in 1..2 || bytes.size % (2 * channels) != 0) {
                 fail(IllegalStateException("Unsupported speaker format.")); return
             }
@@ -171,6 +175,13 @@ internal class LinuxSpeechPlayer(private val decoder: SpeechDecoder, private val
                     bytes[at + 1] = (sample.toInt() shr 8).toByte()
                 }
                 written++
+            }
+            if (Look4LipSync.observed) {
+                val stream = mouth ?: Look4LipSync.stream(sampleRate, channels, mouthHead::get).also { mouth = it }
+                stream?.feed(bytes)
+                mouthFed += count
+                // Approximate the audio currently heard by the last complete output window.
+                mouthHead.set((mouthFed - sampleRate * Look4LipSync.BIN_MS / 1000).coerceAtLeast(0))
             }
             val ms = count * 1000L / sampleRate
             // A gap between sentences, or a late network chunk, isn't the end of speaking: as Android, report
@@ -231,6 +242,7 @@ internal class LinuxSpeechPlayer(private val decoder: SpeechDecoder, private val
         }
         fun stop() { stopped.set(true); frames.cancel(); sound.cancel() }
         fun wipe() {
+            mouth?.end()
             playing?.fill(0); next?.fill(0)
             playing = null; next = null
         }

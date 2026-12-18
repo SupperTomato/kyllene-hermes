@@ -21,7 +21,14 @@ data class Look4Settings(
     val appliedPart: String = "",
     /** The colours before the latest reply palette, for Undo. */
     val undo: Appearance3SavedTheme? = null,
+    /** Use a talking avatar during voice chat. */
+    val avatar: Boolean = false,
+    /** Model selected on this device. */
+    val avatarModel: Look4AvatarModel = Look4AvatarModel.Round,
 )
+
+@Serializable
+enum class Look4AvatarModel { Round, Cloud, Droplet }
 
 /** One part of the day: [id] (morning, evening, night), from [startMinute] (0..1439), showing saved theme [themeId]. */
 @Serializable

@@ -17,6 +17,7 @@ internal fun DrawScope.drawBlobatar(
     resolved: ResolvedBlobatar,
     expression: BlobatarExpression = BlobatarExpression.Idle,
     frame: BlobatarMotionFrame = BlobatarMotionFrame(),
+    mouthOpen: Float? = null,
 ) {
     val pose = expression.pose()
     val palette = blobatarExpressionPalette(resolved.palette, expression)
@@ -80,6 +81,16 @@ internal fun DrawScope.drawBlobatar(
             origin,
             unit,
             bodyTransform,
+        )
+    }
+    if (mouthOpen != null) {
+        val face = resolved.layout.face
+        val center = bodyTransform(BlobatarPoint(face.cx, face.cy + face.ry * 0.43))
+        val mouth = (mouthOpen.coerceIn(0f, 1f) * 5f + 0.85f) * unit
+        drawOval(
+            color = eye,
+            topLeft = origin + Offset(center.x.toFloat() * unit - 5.5f * unit, center.y.toFloat() * unit - mouth / 2f),
+            size = androidx.compose.ui.geometry.Size(11f * unit, mouth),
         )
     }
 }

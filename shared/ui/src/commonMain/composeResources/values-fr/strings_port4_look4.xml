@@ -16,4 +16,11 @@
     <string name="look4_request_title">Demander un thème à Hermes</string>
     <string name="look4_request_detail">Collez la demande dans le chat et décrivez le style souhaité.</string>
     <string name="look4_request">Crée un thème pour Luna. Réponds avec un bloc de code luna-theme contenant les clés JSON name, background, accent et éventuellement foreground et secondary. Utilise des couleurs hexadécimales à six chiffres. Style souhaité :</string>
+    <string name="look4_avatar">Avatar parlant</string>
+    <string name="look4_avatar_detail">Affiche un personnage à la place de la lune en mode vocal. Touchez-le pour changer son expression.</string>
+    <string name="look4_avatar_model">Modèle d’avatar</string>
+    <string name="look4_avatar_round">Rond</string>
+    <string name="look4_avatar_cloud">Nuage</string>
+    <string name="look4_avatar_drop">Goutte</string>
+    <string name="look4_avatar_expression">Changer l’expression</string>
 </resources>
