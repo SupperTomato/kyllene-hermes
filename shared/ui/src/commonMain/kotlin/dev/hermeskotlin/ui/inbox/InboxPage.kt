@@ -89,6 +89,7 @@ import com.composables.icons.lucide.CheckCheck
 import com.composables.icons.lucide.Inbox
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Settings2
+import com.composables.icons.lucide.ScrollText
 import com.composables.icons.lucide.TriangleAlert
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
@@ -227,6 +228,7 @@ internal fun InboxPage(
     }
     PlatformBackHandler(enabled = visible && state.open != null) { viewModel.closeRun() }
     PlatformBackHandler(enabled = visible && state.open == null && state.choosing) { viewModel.closeJobs() }
+    PlatformBackHandler(enabled = visible && state.open == null && !state.choosing && state.showingLog) { viewModel.closePushLog() }
     PlatformBackHandler(enabled = visible && state.open == null && !state.choosing && state.grouping) { viewModel.closeGroups() }
     // In a folder, back goes to the folders before it leaves the Inbox.
     val inFolder = state.groups.layout == InboxLayout.Folders && state.shownFilter != InboxFilter.All
@@ -247,6 +249,15 @@ internal fun InboxPage(
                     onAsk = { viewModel.ask(state.open) },
                     onContinue = state.open.session?.let { { viewModel.continueChat(state.open) } },
                     onCopy = { viewModel.copy(state.open) },
+                )
+                // push4: every push this phone kept ([158], Push4InboxLog.kt).
+                state.showingLog -> Push4PushLogView(
+                    entries = viewModel.pushLogEntries.collectAsStateWithLifecycle().value,
+                    proposals = dev.hermeskotlin.ui.LocalAppSettings.current.push4.proposalButtons,
+                    onBack = viewModel::closePushLog,
+                    onClear = viewModel::clearPushLog,
+                    onOpenChat = viewModel::openLogChat,
+                    onProposal = viewModel::sendProposal,
                 )
                 state.choosing -> FollowView(state, viewModel)
                 state.grouping -> GroupsView(state, viewModel)
@@ -308,6 +319,10 @@ internal fun InboxView(
     val actions: @Composable RowScope.() -> Unit = {
         if (unread > 0) IconButton(Lucide.CheckCheck, contentDescription = stringResource(Res.string.inbox_mark_all_read), onClick = viewModel::markAllRead)
         IconButton(Lucide.FolderTree, contentDescription = stringResource(Res.string.inbox_folders_and_groups), onClick = viewModel::openGroups)
+        // push4: the push log, while it is kept (Push4InboxLog.kt).
+        if (dev.hermeskotlin.ui.LocalAppSettings.current.push4.pushLog && !isDesktop) {
+            IconButton(Lucide.ScrollText, contentDescription = stringResource(Res.string.port4_push4_log_title), onClick = viewModel::openPushLog)
+        }
         IconButton(Lucide.Settings2, contentDescription = stringResource(Res.string.inbox_choose_jobs), onClick = viewModel::chooseJobs)
     }
     if (inFolder) {
@@ -320,6 +335,7 @@ internal fun InboxView(
     // Every bot's reports, a pill per bot, and the bots whose Inbox couldn't be read (push4, Push4InboxBots.kt).
     if (!inFolder) Push4InboxBotRow(state, viewModel::setBotFilter)
     Push4InboxProfileErrors(state.profileErrors)
+    Push4OutsideApprovals(state.outside, viewModel::answerOutside)
     var renaming by remember { mutableStateOf<JobChip?>(null) }
     var folderMenu by remember { mutableStateOf<InboxFolder?>(null) }
     var runMenu by remember { mutableStateOf<InboxRun?>(null) }

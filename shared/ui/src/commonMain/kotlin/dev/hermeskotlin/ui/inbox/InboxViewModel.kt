@@ -16,6 +16,11 @@ import dev.hermeskotlin.core.inbox.Following
 import dev.hermeskotlin.core.inbox.InboxApi
 import dev.hermeskotlin.core.notify3.Notify3GatewayInbox
 import dev.hermeskotlin.core.push4.Push4InboxRoster
+import dev.hermeskotlin.core.push4.Push4ApprovalsApi
+import dev.hermeskotlin.core.push4.Push4LogEntry
+import dev.hermeskotlin.core.push4.Push4OutsideApproval
+import dev.hermeskotlin.core.push4.Push4PushLog
+import dev.hermeskotlin.core.push4.push4ProposalCommand
 import dev.hermeskotlin.core.inbox.InboxGroups
 import dev.hermeskotlin.core.inbox.InboxLayout
 import dev.hermeskotlin.core.inbox.InboxNotices
@@ -268,6 +273,13 @@ interface InboxActions {
 
     /** Narrows the list to one bot's reports, or every bot's when null (push4, Push4InboxBots.kt). */
     fun setBotFilter(bot: String?) {}
+
+    /** The push log ([158], Push4InboxLog.kt): shown over the list, or closed. */
+    fun openPushLog() {}
+    fun closePushLog() {}
+
+    /** Allows or denies an approval a script or a terminal session asks (luna-approvals). */
+    fun answerOutside(request: Push4OutsideApproval, allow: Boolean) {}
 }
 
 /** Why a run opened shows only the start of its text. */
@@ -331,6 +343,10 @@ data class InboxUiState(
     val botFilter: String? = null,
     /** The bots whose gateway Inbox couldn't be read on the last look, with why; the others still list (push4). */
     val profileErrors: Map<String, String> = emptyMap(),
+    /** The push log is open over the list (push4). */
+    val showingLog: Boolean = false,
+    /** Approvals a script or a terminal session waits on (push4, luna-approvals). */
+    val outside: List<Push4OutsideApproval> = emptyList(),
 ) {
     /** The bot narrowed to, while it still has reports here. */
     val shownBot: String? get() = botFilter?.takeIf { b -> runs.any { it.bot == b } }
@@ -529,6 +545,72 @@ class InboxViewModel(
     /** One bot's reports only, or every bot's: the folders and chips follow it. */
     override fun setBotFilter(bot: String?) = _state.update { it.copy(botFilter = bot, filter = InboxFilter.All) }
 
+    // ---- push4: the push log and approvals from outside chats (Push4InboxLog.kt) ----
+
+    private val push4Koin get() = org.koin.mp.KoinPlatform.getKoinOrNull()
+    private val pushLog: Push4PushLog? by lazy { runCatching { push4Koin?.getOrNull<Push4PushLog>() }.getOrNull() }
+    private val outsideApi: Push4ApprovalsApi? by lazy { runCatching { push4Koin?.getOrNull<Push4ApprovalsApi>() }.getOrNull() }
+
+    /** Every push this phone kept, newest first; empty where there is no log. */
+    val pushLogEntries: StateFlow<List<Push4LogEntry>> by lazy { pushLog?.entries ?: MutableStateFlow(emptyList()) }
+
+    override fun openPushLog() {
+        _state.update { it.copy(showingLog = true) }
+        viewModelScope.launch { runCatching { pushLog?.load() } }
+    }
+
+    override fun closePushLog() = _state.update { it.copy(showingLog = false) }
+
+    fun clearPushLog() {
+        viewModelScope.launch { runCatching { pushLog?.clear() } }
+    }
+
+    /** A logged push's chat, in its bot's profile. */
+    fun openLogChat(entry: Push4LogEntry) {
+        val url = gateway?.gatewayUrl?.value ?: return
+        val session = entry.session ?: return
+        if (entry.gateway != null && entry.gateway != url) {
+            _state.update { it.copy(message = words(Res.string.port4_push4_log_other_gateway)) }
+            return
+        }
+        viewModelScope.launch { _events.send(InboxEvent.OpenChat(ReportChat(url, entry.bot ?: "default", entry.title, storedSessionId = session))) }
+    }
+
+    /** `/proposal yes|no N` into the logged push's chat, over the connection. */
+    fun sendProposal(entry: Push4LogEntry, number: Int, approve: Boolean) {
+        val session = entry.session ?: return
+        viewModelScope.launch {
+            val sent = connection.state.value is ConnectionState.Connected && runCatching {
+                dev.hermeskotlin.core.bots.BotsApi(connection).sendToChat(entry.bot, session, push4ProposalCommand(number, approve))
+            }.isSuccess
+            _state.update { it.copy(message = words(if (sent) Res.string.port4_push4_proposal_sent else Res.string.port4_push4_proposal_not_sent)) }
+        }
+    }
+
+    /** Reads what scripts and terminal sessions wait on, when this phone takes them. Only with the Inbox in sight. */
+    private suspend fun refreshOutside() {
+        val prefs = settings.settings.value ?: return
+        val api = outsideApi ?: return
+        val url = gateway?.gatewayUrl ?: return
+        if (!(prefs.push4.scriptApprovals || prefs.push4.cliApprovals) || connection.state.value !is ConnectionState.Connected) {
+            _state.update { it.copy(outside = emptyList()) }
+            return
+        }
+        val pending = runCatching { api.pending(url) }.getOrNull() ?: return
+        val kinds = setOfNotNull(Push4OutsideApproval.SCRIPT.takeIf { prefs.push4.scriptApprovals }, Push4OutsideApproval.CLI.takeIf { prefs.push4.cliApprovals })
+        _state.update { it.copy(outside = pending.filter { r -> r.kind in kinds }) }
+    }
+
+    override fun answerOutside(request: Push4OutsideApproval, allow: Boolean) {
+        val url = gateway?.gatewayUrl ?: return
+        val api = outsideApi ?: return
+        _state.update { it.copy(outside = it.outside.filter { r -> r.id != request.id }) }
+        viewModelScope.launch {
+            val taken = runCatching { api.answer(url, request.id, allow) }.getOrDefault(false)
+            if (!taken) _state.update { it.copy(message = words(Res.string.port4_push4_outside_too_late)) }
+        }
+    }
+
     /** Opens the Inbox on folders, or on every report in one list. */
     override fun setLayout(layout: InboxLayout) {
         _state.update { it.copy(filter = InboxFilter.All) }
@@ -587,6 +669,7 @@ class InboxViewModel(
         val url = gateway?.gatewayUrl?.value ?: return
         if (gen != generation) return
         if (!quiet) _state.update { it.copy(loading = it.runs.isEmpty(), error = null) }
+        refreshOutside()
         if (connection.state.value is ConnectionState.Connected && gatewayInbox.load(store, url, pluginOn = settings.settings.value?.pushAnywhere == true)) {
             if (gen != generation) return
             _state.update {
