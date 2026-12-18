@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files4_files_as_grid">Megjelenítés rácsként</string>
+    <string name="files4_files_as_list">Megjelenítés listaként</string>
+    <string name="files4_older_more">Korábbiak keresése</string>
+    <string name="files4_older_all">Ez a csevegés összes fájlja.</string>
+    <string name="files4_older_failed">Nem sikerült beolvasni a korábbi üzeneteket a gatewayről.</string>
+</resources>

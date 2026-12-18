@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files4_files_as_grid">Afficher en grille</string>
+    <string name="files4_files_as_list">Afficher en liste</string>
+    <string name="files4_older_more">Chercher plus loin</string>
+    <string name="files4_older_all">Ce sont tous les fichiers de ce chat.</string>
+    <string name="files4_older_failed">Impossible de lire les anciens messages depuis la passerelle.</string>
+</resources>

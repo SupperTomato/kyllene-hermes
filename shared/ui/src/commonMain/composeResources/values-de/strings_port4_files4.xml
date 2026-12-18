@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files4_files_as_grid">Als Raster zeigen</string>
+    <string name="files4_files_as_list">Als Liste zeigen</string>
+    <string name="files4_older_more">Weiter zurück suchen</string>
+    <string name="files4_older_all">Das sind alle Dateien dieses Chats.</string>
+    <string name="files4_older_failed">Ältere Nachrichten konnten nicht vom Gateway gelesen werden.</string>
+</resources>

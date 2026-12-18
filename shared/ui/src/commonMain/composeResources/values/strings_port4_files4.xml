@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files4_files_as_grid">Show as a grid</string>
+    <string name="files4_files_as_list">Show as a list</string>
+    <string name="files4_older_more">Look further back</string>
+    <string name="files4_older_all">That’s every file in this chat.</string>
+    <string name="files4_older_failed">Couldn’t read older messages from the gateway.</string>
+</resources>

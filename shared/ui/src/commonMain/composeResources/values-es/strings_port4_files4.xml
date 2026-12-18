@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files4_files_as_grid">Ver como cuadrícula</string>
+    <string name="files4_files_as_list">Ver como lista</string>
+    <string name="files4_older_more">Buscar más atrás</string>
+    <string name="files4_older_all">Esos son todos los archivos de este chat.</string>
+    <string name="files4_older_failed">No se pudieron leer mensajes anteriores del gateway.</string>
+</resources>
