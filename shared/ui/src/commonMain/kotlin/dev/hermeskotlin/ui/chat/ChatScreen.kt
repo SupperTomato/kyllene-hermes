@@ -3106,15 +3106,17 @@ private fun Messages(
                 Tooltip(if (isDesktop && !newBelow) jumpLabel else "") { UnstyledButton(
                     onClick = {
                         readerNavigated = true
-                        scope.launch {
-                            if (reduceMotion) {
-                                val last = listState.layoutInfo.totalItemsCount - 1
-                                if (last < 0) return@launch
-                                listState.scrollToItem(last, LIST_END)
-                            } else {
-                                listState.animateToEnd()
+                        if (reduceMotion) {
+                            val last = messages.lastIndex
+                            if (last >= 0) {
+                                listState.requestScrollToItem(last, LIST_END)
+                                pinned = true
                             }
-                            pinned = true
+                        } else {
+                            scope.launch {
+                                listState.animateToEnd()
+                                pinned = true
+                            }
                         }
                     },
                     modifier = Modifier
