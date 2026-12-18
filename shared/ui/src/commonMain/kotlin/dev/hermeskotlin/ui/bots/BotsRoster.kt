@@ -487,6 +487,8 @@ private fun BotCard(
     val delete = stringResource(Res.string.bots_delete)
     // "Bot's screen", where the gateway offers one (botscreen/BotScreenEntry.kt).
     val botScreen = dev.hermeskotlin.ui.botscreen.rememberBotScreenMenuItem(bot)
+    // "Pause bot" / "Resume bot": its running work and routines, asked about first (agents4/BotPauseUi.kt).
+    val pauseItem = dev.hermeskotlin.ui.agents4.rememberBotPauseMenuItem(bot)
     val menuItems = {
         listOfNotNull(
             RowMenuItem(checkAgain, Lucide.RefreshCw) { actions.checkAgain(bot) }.takeIf { trouble != null },
@@ -496,6 +498,7 @@ private fun BotCard(
             RowMenuItem(newChat, Lucide.MessageSquarePlus) { actions.newChat(bot) },
             RowMenuItem(chatsLabel, Lucide.MessagesSquare) { actions.chats(bot) },
             RowMenuItem(routines, Lucide.CalendarClock) { actions.routines(bot) },
+            pauseItem,
             botScreen,
             RowMenuItem(startFresh, Lucide.RotateCcw, run = onStartOver).takeIf { bot.canonicalSession != null },
             RowMenuItem(edit, Lucide.Pencil) { actions.edit(bot) },

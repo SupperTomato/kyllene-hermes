@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bots and memory (round 4, agents4): pause one bot, forget a topic, the Luna skill, a session's changes, learned this week. -->
+<resources>
+    <string name="ag4_done">Kész</string>
+    <string name="ag4_pause_bot">Bot szüneteltetése</string>
+    <string name="ag4_resume_bot">Bot folytatása</string>
+    <string name="ag4_pause">Szüneteltetés</string>
+    <string name="ag4_resume">Folytatás</string>
+    <string name="ag4_pause_title">Szünetelteted: %1$s?</string>
+    <string name="ag4_pause_detail">A futó munkája most leáll, a rutinjai pedig kikapcsolnak, amíg nem folytatod. A csevegései megmaradnak.</string>
+    <string name="ag4_pause_stops">Most leáll</string>
+    <string name="ag4_pause_switches_off">Kikapcsol</string>
+    <string name="ag4_pause_nothing">Semmi sem fut, és egyik rutinja sincs bekapcsolva: a Luna megjegyzi, hogy szünetel.</string>
+    <string name="ag4_pause_unreachable">A Luna nem tudta beolvasni a bot rutinjait. Csatlakozik az átjáró?</string>
+    <string name="ag4_paused_title">%1$s szünetel</string>
+    <string name="ag4_paused_turns">Leállított futó körök: %1$d</string>
+    <string name="ag4_paused_routines">Kikapcsolt rutinok: %1$d</string>
+    <string name="ag4_paused_how_back">Ugyanebből a menüből folytathatod: pontosan ezek a rutinok kapcsolnak vissza.</string>
+    <string name="ag4_pause_failed">Nem sikerült: %1$s</string>
+    <string name="ag4_resume_title">Folytatod: %1$s?</string>
+    <string name="ag4_resume_detail">A vele együtt szüneteltetett rutinok újra bekapcsolnak.</string>
+    <string name="ag4_resume_switches_on">Visszakapcsol</string>
+    <string name="ag4_resume_nothing">Egyik rutinja sem volt bekapcsolva, amikor szüneteltetted.</string>
+    <string name="ag4_resume_left_alone">Az azóta általad visszakapcsolt rutinokhoz nem nyúl.</string>
+    <string name="ag4_resumed_title">%1$s újra aktív</string>
+    <string name="ag4_resumed_routines">Visszakapcsolt rutinok: %1$d</string>
+</resources>

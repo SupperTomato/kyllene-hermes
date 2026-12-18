@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bots and memory (round 4, agents4): pause one bot, forget a topic, the Luna skill, a session's changes, learned this week. -->
+<resources>
+    <string name="ag4_done">完成</string>
+    <string name="ag4_pause_bot">暂停机器人</string>
+    <string name="ag4_resume_bot">恢复机器人</string>
+    <string name="ag4_pause">暂停</string>
+    <string name="ag4_resume">恢复</string>
+    <string name="ag4_pause_title">暂停 %1$s？</string>
+    <string name="ag4_pause_detail">它正在进行的工作会立即停止，它的例行任务会关闭，直到你恢复它。它的聊天保持不变。</string>
+    <string name="ag4_pause_stops">立即停止</string>
+    <string name="ag4_pause_switches_off">将关闭</string>
+    <string name="ag4_pause_nothing">没有正在运行的工作，也没有开启的例行任务：Luna 会记住它已暂停。</string>
+    <string name="ag4_pause_unreachable">Luna 无法读取此机器人的例行任务。网关已连接吗？</string>
+    <string name="ag4_paused_title">%1$s 已暂停</string>
+    <string name="ag4_paused_turns">已停止的运行中回合：%1$d</string>
+    <string name="ag4_paused_routines">已关闭的例行任务：%1$d</string>
+    <string name="ag4_paused_how_back">可在同一菜单中恢复：正是这些例行任务会重新开启。</string>
+    <string name="ag4_pause_failed">未能完成：%1$s</string>
+    <string name="ag4_resume_title">恢复 %1$s？</string>
+    <string name="ag4_resume_detail">随它一起暂停的例行任务会重新开启。</string>
+    <string name="ag4_resume_switches_on">将重新开启</string>
+    <string name="ag4_resume_nothing">你暂停它时，它没有开启的例行任务。</string>
+    <string name="ag4_resume_left_alone">期间你自己重新开启的例行任务保持不变。</string>
+    <string name="ag4_resumed_title">%1$s 已恢复</string>
+    <string name="ag4_resumed_routines">已重新开启的例行任务：%1$d</string>
+</resources>

@@ -239,6 +239,8 @@ fun App(
                         dev.hermeskotlin.ui.markdown3.Markdown3Notices()
                         // A bot's screen, watched and taken over, while one is open (botscreen/BotScreenEntry.kt).
                         dev.hermeskotlin.ui.botscreen.BotScreenOverlay()
+                        // Pause a bot, forget a topic, what Hermes learned this week, Nous Portal (agents4/Agents4Pages.kt).
+                        dev.hermeskotlin.ui.agents4.Agents4Overlay()
                     }
                 }
             }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bots and memory (round 4, agents4): pause one bot, forget a topic, the Luna skill, a session's changes, learned this week. -->
+<resources>
+    <string name="ag4_done">Done</string>
+    <string name="ag4_pause_bot">Pause bot</string>
+    <string name="ag4_resume_bot">Resume bot</string>
+    <string name="ag4_pause">Pause</string>
+    <string name="ag4_resume">Resume</string>
+    <string name="ag4_pause_title">Pause %1$s?</string>
+    <string name="ag4_pause_detail">Its running work stops now and its routines are switched off until you resume it. Its chats stay as they are.</string>
+    <string name="ag4_pause_stops">Stops now</string>
+    <string name="ag4_pause_switches_off">Switches off</string>
+    <string name="ag4_pause_nothing">Nothing is running and none of its routines is on: Luna will remember it as paused.</string>
+    <string name="ag4_pause_unreachable">Luna couldn’t read this bot’s routines. Is the gateway connected?</string>
+    <string name="ag4_paused_title">%1$s is paused</string>
+    <string name="ag4_paused_turns">Running turns stopped: %1$d</string>
+    <string name="ag4_paused_routines">Routines switched off: %1$d</string>
+    <string name="ag4_paused_how_back">Resume it from the same menu: exactly these routines come back on.</string>
+    <string name="ag4_pause_failed">Couldn’t: %1$s</string>
+    <string name="ag4_resume_title">Resume %1$s?</string>
+    <string name="ag4_resume_detail">The routines you paused with it are switched back on.</string>
+    <string name="ag4_resume_switches_on">Switches back on</string>
+    <string name="ag4_resume_nothing">None of its routines was on when you paused it.</string>
+    <string name="ag4_resume_left_alone">Routines you switched back on yourself in the meantime are left as they are.</string>
+    <string name="ag4_resumed_title">%1$s is back</string>
+    <string name="ag4_resumed_routines">Routines switched back on: %1$d</string>
+</resources>

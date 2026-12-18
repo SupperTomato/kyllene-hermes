@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bots and memory (round 4, agents4): pause one bot, forget a topic, the Luna skill, a session's changes, learned this week. -->
+<resources>
+    <string name="ag4_done">Terminé</string>
+    <string name="ag4_pause_bot">Mettre le bot en pause</string>
+    <string name="ag4_resume_bot">Reprendre le bot</string>
+    <string name="ag4_pause">Mettre en pause</string>
+    <string name="ag4_resume">Reprendre</string>
+    <string name="ag4_pause_title">Mettre %1$s en pause ?</string>
+    <string name="ag4_pause_detail">Ce qu’il fait s’arrête maintenant et ses routines sont désactivées jusqu’à ce que tu le reprennes. Ses discussions restent telles quelles.</string>
+    <string name="ag4_pause_stops">S’arrête maintenant</string>
+    <string name="ag4_pause_switches_off">Se désactivent</string>
+    <string name="ag4_pause_nothing">Rien n’est en cours et aucune de ses routines n’est active : Luna le notera comme en pause.</string>
+    <string name="ag4_pause_unreachable">Luna n’a pas pu lire les routines de ce bot. La passerelle est-elle connectée ?</string>
+    <string name="ag4_paused_title">%1$s est en pause</string>
+    <string name="ag4_paused_turns">Tours en cours arrêtés : %1$d</string>
+    <string name="ag4_paused_routines">Routines désactivées : %1$d</string>
+    <string name="ag4_paused_how_back">Reprends-le depuis le même menu : exactement ces routines se réactivent.</string>
+    <string name="ag4_pause_failed">Impossible : %1$s</string>
+    <string name="ag4_resume_title">Reprendre %1$s ?</string>
+    <string name="ag4_resume_detail">Les routines mises en pause avec lui sont réactivées.</string>
+    <string name="ag4_resume_switches_on">Se réactivent</string>
+    <string name="ag4_resume_nothing">Aucune de ses routines n’était active quand tu l’as mis en pause.</string>
+    <string name="ag4_resume_left_alone">Les routines que tu as réactivées toi-même entre-temps restent telles quelles.</string>
+    <string name="ag4_resumed_title">%1$s est de retour</string>
+    <string name="ag4_resumed_routines">Routines réactivées : %1$d</string>
+</resources>

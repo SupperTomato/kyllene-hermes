@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bots and memory (round 4, agents4): pause one bot, forget a topic, the Luna skill, a session's changes, learned this week. -->
+<resources>
+    <string name="ag4_done">Concluído</string>
+    <string name="ag4_pause_bot">Pausar bot</string>
+    <string name="ag4_resume_bot">Retomar bot</string>
+    <string name="ag4_pause">Pausar</string>
+    <string name="ag4_resume">Retomar</string>
+    <string name="ag4_pause_title">Pausar %1$s?</string>
+    <string name="ag4_pause_detail">O que está rodando para agora e as rotinas dele ficam desligadas até você retomá-lo. As conversas dele ficam como estão.</string>
+    <string name="ag4_pause_stops">Para agora</string>
+    <string name="ag4_pause_switches_off">São desligadas</string>
+    <string name="ag4_pause_nothing">Nada está rodando e nenhuma rotina dele está ligada: o Luna vai lembrar que ele está pausado.</string>
+    <string name="ag4_pause_unreachable">O Luna não conseguiu ler as rotinas deste bot. O gateway está conectado?</string>
+    <string name="ag4_paused_title">%1$s está pausado</string>
+    <string name="ag4_paused_turns">Turnos em andamento parados: %1$d</string>
+    <string name="ag4_paused_routines">Rotinas desligadas: %1$d</string>
+    <string name="ag4_paused_how_back">Retome pelo mesmo menu: exatamente estas rotinas voltam a ser ligadas.</string>
+    <string name="ag4_pause_failed">Não foi possível: %1$s</string>
+    <string name="ag4_resume_title">Retomar %1$s?</string>
+    <string name="ag4_resume_detail">As rotinas pausadas junto com ele são ligadas de novo.</string>
+    <string name="ag4_resume_switches_on">Voltam a ser ligadas</string>
+    <string name="ag4_resume_nothing">Nenhuma rotina dele estava ligada quando você o pausou.</string>
+    <string name="ag4_resume_left_alone">Rotinas que você mesmo religou nesse meio-tempo ficam como estão.</string>
+    <string name="ag4_resumed_title">%1$s voltou</string>
+    <string name="ag4_resumed_routines">Rotinas religadas: %1$d</string>
+</resources>
