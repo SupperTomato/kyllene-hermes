@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_voice_captions">Untertitel</string>
+    <string name="luna_voice_type">Tippen</string>
+    <string name="luna_voice_skip">Überspringen</string>
+    <string name="luna_voice_camera">Kamera</string>
+    <string name="luna_voice_assistant_listening">Hört zu …</string>
+    <string name="luna_voice_assistant_hint">Frag nach allem oder nach diesem Bildschirm</string>
+</resources>

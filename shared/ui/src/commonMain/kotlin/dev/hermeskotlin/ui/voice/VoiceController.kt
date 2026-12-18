@@ -887,6 +887,26 @@ class VoiceController(
      * it sends what was said, heard or not; in push to talk, over Hermes, it holds the voice and records what cuts in;
      * in Talk, over the reply, it skips it.
      */
+    /**
+     * The voice screen's Hands-free / Push to talk / Talk choice, mid-chat: the chained chat takes what's said the new
+     * way from its next turn. A press it was waiting for is given, and a press-held recording sends, so switching to
+     * hands-free never leaves the microphone waiting for a press that no longer comes. Live calls have no such modes.
+     */
+    fun switchInputMode(mode: VoiceInputMode) {
+        val now = _chat.value
+        if (chatJob?.isActive != true || now.live || now.inputMode == mode) return
+        _chat.update { it.copy(inputMode = mode) }
+        if (mode == VoiceInputMode.Automatic) {
+            when {
+                now.waitingToTalk -> talkGate.press()
+                now.talking -> {
+                    talkGate.sendPending.value = true
+                    recorder.finish()
+                }
+            }
+        }
+    }
+
     fun talk() {
         val now = _chat.value
         if (chatJob?.isActive != true || !now.pressToTalk) return
@@ -1386,13 +1406,15 @@ class VoiceController(
     private suspend fun hear(gateway: GatewayUrl, profile: String?, activity: VoiceActivity): Heard {
         while (true) {
             // Push to talk and Talk record only on a press, then until the next.
-            val held = _chat.value.pressToTalk
-            if (held) awaitTalk()
+            val pressed = _chat.value.pressToTalk
+            if (pressed) awaitTalk()
+            // Switched to hands-free while it waited (the voice screen's choice): it listens hands-free from here.
+            val held = pressed && _chat.value.pressToTalk
             _chat.update { it.copy(phase = VoicePhase.Listening, level = 0f, hearing = false, talking = held) }
             // Muted: the microphone stays shut until it's unmuted, between turns and for a question asked aloud alike.
             _chat.first { !it.muted }
             // Your turn, once: not again on each listen after one that heard nobody, unless it was pressed for.
-            if (options.cues && (held || !lastListenQuiet)) playVoiceCue(player, VoiceCue.YourTurn)
+            if (options.cues && (pressed || !lastListenQuiet)) playVoiceCue(player, VoiceCue.YourTurn)
             // Cut off by Mute: the sentence is dropped, and it listens afresh once unmuted.
             return listenOnce(gateway, profile, activity, held) ?: continue
         }

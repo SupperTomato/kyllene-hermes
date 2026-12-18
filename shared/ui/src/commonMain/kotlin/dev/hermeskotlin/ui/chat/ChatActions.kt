@@ -222,6 +222,9 @@ interface ChatActions {
     /** Turns the microphone off or on in a GPT-Live call. */
     fun toggleVoiceMute() {}
 
+    /** The voice screen's Hands-free / Push to talk / Talk choice: this chat from its next turn, and the next ones. */
+    fun switchVoiceInputMode(mode: dev.hermeskotlin.core.settings.VoiceInputMode) {}
+
     fun dismissVoiceChatError()
 
     fun dismissDictationError()

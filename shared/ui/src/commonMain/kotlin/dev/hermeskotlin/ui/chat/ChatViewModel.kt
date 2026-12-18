@@ -2195,6 +2195,11 @@ class ChatViewModel(
 
     override fun toggleVoiceMute() = voice.toggleMute()
 
+    override fun switchVoiceInputMode(mode: dev.hermeskotlin.core.settings.VoiceInputMode) {
+        voice.switchInputMode(mode)
+        settings.update { it.copy(voiceInputMode = mode) }
+    }
+
     override fun dismissVoiceChatError() = voice.dismissChatError()
 
     override fun dismissDictationError() = voice.dismissDictationError()

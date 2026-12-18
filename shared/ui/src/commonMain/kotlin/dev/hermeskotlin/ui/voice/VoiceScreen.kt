@@ -1,85 +1,57 @@
 package dev.hermeskotlin.ui.voice
 
 import androidx.compose.animation.AnimatedVisibility
-import dev.hermeskotlin.ui.isDesktop
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.semantics.isTraversalGroup
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.indication
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.ArrowUp
 import com.composables.icons.lucide.Camera
@@ -95,44 +67,25 @@ import com.composables.icons.lucide.SkipForward
 import com.composables.icons.lucide.SlidersHorizontal
 import com.composables.icons.lucide.X
 import com.composeunstyled.Text
-import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
-import dev.hermeskotlin.designsystem.rememberHoverIndication
-import dev.hermeskotlin.designsystem.accent
-import dev.hermeskotlin.designsystem.accentSoft
-import dev.hermeskotlin.designsystem.accentText
-import dev.hermeskotlin.designsystem.background
-import dev.hermeskotlin.designsystem.body
-import dev.hermeskotlin.designsystem.bodySmall
-import dev.hermeskotlin.designsystem.caption
-import dev.hermeskotlin.designsystem.colors
-import dev.hermeskotlin.designsystem.components.LocalGlow
-import dev.hermeskotlin.designsystem.components.MinTouchTarget
-import dev.hermeskotlin.designsystem.components.Spinner
-import dev.hermeskotlin.designsystem.danger
-import dev.hermeskotlin.designsystem.eyebrow
-import dev.hermeskotlin.designsystem.stroke
-import dev.hermeskotlin.designsystem.surface
-import dev.hermeskotlin.designsystem.surface3
-import dev.hermeskotlin.designsystem.text as textColor
-import dev.hermeskotlin.designsystem.textMuted
-import dev.hermeskotlin.designsystem.textSecondary
-import dev.hermeskotlin.designsystem.textTertiary
-import dev.hermeskotlin.designsystem.typography
+import dev.hermeskotlin.core.settings.VoiceInputMode
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.chat.LocalReplySpeaker
 import dev.hermeskotlin.ui.chat.LocalReplySpeakerPicture
+import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-import kotlin.math.PI
-import kotlin.math.sin
-import kotlin.math.sqrt
 
 /**
- * A voice chat over the whole screen: the chat's name on top, what was said last as large captions, an orb
- * that moves with your voice or the reply, what's happening, and Mute (or Skip), End and Type round the
- * bottom. The chevron (or Back) folds it to the panel above the chat; Type ends the call for the keyboard.
+ * A voice chat over the whole screen, after the mockup's Talk phone: the sky with a large full moon that ripples with
+ * your voice and glows with Hermes's, a state line and what to do, gold level bars, the captions in a glass card (your
+ * words, then Hermes's), and round glass controls at the bottom: Mute (or push to talk's Talk and Send), Captions, Type
+ * (or Skip, Send now and Repeat while they apply), the camera where there is one, and End in danger. Where the chat
+ * listens hands-free, by push to talk or by Talk, the three show as a segmented control over them ([onInputMode]).
+ * The chevron (or Back) folds it to the panel above the chat; Type ends the call for the keyboard.
  */
 @Composable
 internal fun VoiceScreen(
@@ -140,7 +93,7 @@ internal fun VoiceScreen(
     active: Boolean,
     chatTitle: String,
     state: VoiceChatState,
-    /** Hermes's last reply, shown dimmed above what you're saying. */
+    /** Hermes's last reply, shown dimmed until something new is said. */
     lastReply: String?,
     captions: Boolean,
     onToggleCaptions: () -> Unit,
@@ -161,321 +114,292 @@ internal fun VoiceScreen(
     visuals: LiveCallVisuals? = null,
     /** A tap brings a call on standby back (VoiceController.wakeLive). */
     onWake: () -> Unit = {},
+    /** Switches how the chained chat takes what's said, from the next turn on; null hides the choice. */
+    onInputMode: ((VoiceInputMode) -> Unit)? = null,
+    /** What you said last, shown over Hermes's words while it answers; kept from [state]'s captions as they come. */
+    heard: String? = null,
 ) {
     PlatformBackHandler(enabled = active, onBack = onMinimize)
     // This phone's cutting in and noise line, tuned while the chat runs (ListeningTuning).
     var tuning by rememberSaveable { mutableStateOf(false) }
     val tunable = listeningTunable(state) && !isDesktop
-    val glow = Theme[colors][accent].copy(alpha = 0.22f)
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .background(Theme[colors][background])
+            .skyBackground(stars = true)
             // Swallows taps so nothing reaches the chat beneath, without becoming a button itself.
             .pointerInput(Unit) { detectTapGestures {} }
             .semantics { isTraversalGroup = true },
     ) {
-        // The orb gives way on a short screen (landscape, a large font) so the buttons always fit.
-        val orb = (maxHeight * 0.24f).coerceAtMost(168.dp)
-        if (LocalGlow.current) Canvas(Modifier.fillMaxSize()) {
-            val radius = size.width * 0.9f
-            drawCircle(
-                Brush.radialGradient(listOf(glow, Color.Transparent), center = Offset(size.width / 2, size.height * 0.82f), radius = radius),
-                radius = radius,
-                center = Offset(size.width / 2, size.height * 0.82f),
-            )
-        }
+        // The moon gives way on a short screen (landscape, a large font) so the captions and buttons always fit.
+        val stage = (maxHeight * 0.38f).coerceIn(112.dp, 336.dp)
+        val roomy = maxHeight >= 600.dp
         Column(
             Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Vertical)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Row(
-                Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                val output = state.audioOutput.takeIf { active }
-                val routes = output?.state?.collectAsState()?.value
-                RingButton(Lucide.ChevronDown, stringResource(Res.string.voice_show_chat), onMinimize)
-                if ((routes?.routes?.size ?: 0) >= 2) Spacer(Modifier.size(MinTouchTarget))
-                // Keeps the title centred over the sliders on the other side.
-                if (tunable) Spacer(Modifier.size(MinTouchTarget))
-                Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }, horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(stringResource(Res.string.voice_chat), style = Theme[typography][body].copy(fontSize = 14.sp, lineHeight = 18.sp), fontWeight = FontWeight.SemiBold, color = Theme[colors][textColor], maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(chatTitle, style = Theme[typography][caption].copy(fontSize = 12.sp, lineHeight = 16.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                CallAudioOutputButton(output) { description, icon, open ->
-                    RingButton(icon, description, open)
-                }
-                if (tunable) RingButton(Lucide.SlidersHorizontal, stringResource(if (tuning) Res.string.listen_tuning_hide else Res.string.listen_tuning_show)) { tuning = !tuning }
-                RingButton(if (captions) Lucide.Captions else Lucide.CaptionsOff, stringResource(if (captions) Res.string.voice_hide_captions else Res.string.voice_show_captions), onToggleCaptions)
-            }
+            val output = state.audioOutput.takeIf { active }
+            LunaVoiceTopBar(
+                name = stringResource(Res.string.voice_chat),
+                subtitle = chatTitle,
+                leading = { IconButton(Lucide.ChevronDown, stringResource(Res.string.voice_show_chat), onClick = onMinimize) },
+                trailing = {
+                    CallAudioOutputButton(output) { description, icon, open -> IconButton(icon, description, onClick = open) }
+                    if (tunable) {
+                        IconButton(
+                            Lucide.SlidersHorizontal,
+                            stringResource(if (tuning) Res.string.listen_tuning_hide else Res.string.listen_tuning_show),
+                            onClick = { tuning = !tuning },
+                        )
+                    }
+                },
+                modifier = Modifier.widthIn(max = 640.dp),
+            )
             AnimatedVisibility(tuning && tunable, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                 ListeningTuning(state, Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp))
             }
-            Transcript(
+            VoiceStage(state, onSkip, onSendNow, Modifier.padding(top = if (roomy) 16.dp else 4.dp).height(stage))
+            // No live region: the label flips with every breath you take, and the mic could hear TalkBack say so.
+            Column(
+                Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 24.dp).semantics(mergeDescendants = true) {},
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    label(state),
+                    style = Theme[typography][heading].copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.015).em),
+                    color = Theme[colors][text],
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    hintText(state),
+                    style = Theme[typography][bodySmall].copy(fontSize = 13.sp, lineHeight = 18.sp),
+                    color = Theme[colors][textTertiary],
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+            }
+            AnimatedVisibility(state.working != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+                LunaWorkingPill(state.working.orEmpty(), Modifier.padding(top = 10.dp).widthIn(max = 300.dp))
+            }
+            if (roomy) LunaVoiceLevels(state, Modifier.padding(top = 14.dp))
+            VoiceCaptions(
                 state,
                 lastReply,
                 captions,
-                Modifier.weight(1f).widthIn(max = 640.dp).fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 16.dp),
+                heard,
+                Modifier.weight(1f).widthIn(max = 640.dp).fillMaxWidth(),
             )
             Column(
-                Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 18.dp),
+                Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(if (orb < 120.dp) 12.dp else 22.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 // A reply about to play with the volume all but off says so (VoiceOutputLine).
                 SpokenVolumeNotice()
-                if (orb >= 88.dp) BigOrb(state, Modifier.size(orb), LocalReplySpeakerPicture.current)
-                // No live region: the label flips with every breath you take, and the mic could hear TalkBack say so.
-                Column(
-                    Modifier.semantics(mergeDescendants = true) {},
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                ) {
-                    Text(label(state), style = Theme[typography][body].copy(fontSize = 17.sp, lineHeight = 22.sp), fontWeight = FontWeight.SemiBold, color = Theme[colors][textColor], textAlign = TextAlign.Center, maxLines = 1)
-                    Text(hintText(state), style = Theme[typography][bodySmall].copy(fontSize = 13.sp), color = Theme[colors][textTertiary], textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    AnimatedVisibility(state.working != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-                        WorkingChip(state.working.orEmpty())
-                    }
-                }
                 // Standby, a phone call's pause, the call's tasks and what's better seen than heard (round 3).
                 LiveCallScreenExtras(state, visuals.takeIf { captions }, onWake)
-                Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    // Mute on the left in a call and a chained chat alike, or push to talk's button; an empty slot keeps End in the middle.
-                    val talk = talkButton(state)
-                    when {
-                        talk != null -> SideButton(talk.icon, stringResource(talk.label), onSendNow, on = talk == TalkButton.Send)
-                        canMuteVoice(state) ->
-                            SideButton(Lucide.Mic.takeUnless { state.muted } ?: Lucide.MicOff, muteControlLabel(state), onMute, on = state.muted, toggle = true)
-                        else -> Spacer(Modifier.size(52.dp))
-                    }
-                    EndButton(onEnd)
-                    // Skip and Send now are only there for a moment, so they stand in for Type instead meanwhile.
-                    when {
-                        !state.live && state.phase == VoicePhase.Speaking -> SideButton(Lucide.SkipForward, stringResource(Res.string.voice_skip_reply), onSkip)
-                        canSendNow(state) -> SideButton(Lucide.ArrowUp, stringResource(Res.string.voice_send_now), onSendNow)
-                        canRepeatNow(state) -> SideButton(Lucide.Repeat1, stringResource(Res.string.port2_vo_repeat), onRepeat)
-                        else -> SideButton(Lucide.Keyboard, stringResource(Res.string.voice_type_instead), onType)
-                    }
-                    // The camera: a photo goes with the next thing said (a question, or a request a live call hands over).
-                    if (onCamera != null && state.phase != VoicePhase.Connecting) {
-                        SideButton(
-                            Lucide.Camera,
-                            if (photos > 0) pluralStringResource(Res.plurals.live_calls_voice_photos_waiting, photos, photos)
-                            else stringResource(Res.string.live_calls_voice_camera),
-                            onCamera,
-                            on = photos > 0,
-                        )
-                    }
-                }
+                if (onInputMode != null && !state.live && !isDesktop) VoiceModeChoice(state.inputMode, onInputMode)
             }
+            VoiceControls(state, captions, onToggleCaptions, onSkip, onMute, onEnd, onType, onSendNow, onRepeat, onCamera, photos)
         }
-    }
-}
-
-/** The last reply, dimmed, over what was just said, large; the newest words sit nearest the orb. */
-@Composable
-private fun Transcript(state: VoiceChatState, lastReply: String?, captions: Boolean, modifier: Modifier) {
-    // Bottom-up and clipped: squeezed, it loses the oldest words off the top rather than the newest.
-    Column(modifier.clipToBounds(), verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.Bottom)) {
-        if (!captions) return@Column
-        val said = state.caption
-        val bot = LocalReplySpeaker.current?.name ?: "Hermes"
-        val mine = said != null && !state.captionIsVoice
-        // While you talk, the reply you're answering stays above; while Hermes talks, its words are the caption.
-        if (lastReply != null && (said == null || mine)) {
-            Line(bot, lastReply, Modifier.alpha(0.55f), big = false, you = false, lines = if (said == null) 8 else 4)
-        }
-        // A live call's voice shows as it's heard, what a barge-in cut off dimmed (TimedCaptionLine).
-        val timed = state.calls3.voiceCaption.takeIf { !mine && state.live }
-        if (said != null && timed != null && timed.text.isNotBlank()) TimedCaptionLine(bot, timed, big = false)
-        else if (said != null) Line(if (mine) stringResource(Res.string.voice_you) else bot, said, Modifier, big = mine, you = mine, lines = 8)
-    }
-}
-
-@Composable
-private fun Line(who: String, words: String, modifier: Modifier, big: Boolean, you: Boolean, lines: Int) {
-    Column(modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(who.uppercase(), style = Theme[typography][eyebrow], color = if (you) Theme[colors][accentText] else Theme[colors][textTertiary])
-        Text(
-            // The newest words matter most: a long line shows its end, its start trimmed.
-            remember(words) { tail(words, if (big) 160 else 280) },
-            style = if (big) {
-                Theme[typography][body].copy(fontSize = 24.sp, lineHeight = 31.sp, letterSpacing = (-0.02).em, fontWeight = FontWeight.Medium)
-            } else {
-                Theme[typography][body].copy(fontSize = 16.sp, lineHeight = 24.sp)
-            },
-            color = if (big) Theme[colors][textColor] else Theme[colors][textSecondary],
-            maxLines = lines,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-}
-
-/** A 40dp round surface button with a hairline ring, in a full-size touch target. */
-@Composable
-private fun RingButton(icon: ImageVector, description: String, onClick: () -> Unit) {
-    val interaction = remember { MutableInteractionSource() }
-    Box(
-        Modifier
-            .size(MinTouchTarget)
-            .clickable(interaction, indication = null, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(Theme[colors][surface])
-                .border(1.dp, Theme[colors][stroke], CircleShape)
-                .indication(interaction, rememberHoverIndication(Theme[colors][textColor])),
-            contentAlignment = Alignment.Center,
-        ) {
-            UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(19.dp))
-        }
-    }
-}
-
-/** A 52dp round button beside End; [on] fills it in, as Mute does while muted. A [toggle] says it's on or off. */
-@Composable
-private fun SideButton(icon: ImageVector, description: String, onClick: () -> Unit, on: Boolean = false, toggle: Boolean = false) {
-    val fill by animateColorAsState(if (on) Theme[colors][textColor] else Theme[colors][surface3])
-    val tint = if (on) Theme[colors][background] else Theme[colors][textSecondary]
-    Box(
-        Modifier
-            .size(52.dp)
-            .clip(CircleShape)
-            .background(fill)
-            .then(
-                if (toggle) Modifier.toggleable(value = on, role = Role.Switch, onValueChange = { onClick() })
-                else Modifier.clickable(role = Role.Button, onClick = onClick),
-            )
-            .semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
-    ) {
-        UnstyledIcon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
-    }
-}
-
-/** The red End pill. */
-@Composable
-private fun EndButton(onClick: () -> Unit) {
-    Row(
-        Modifier
-            .heightIn(min = 52.dp)
-            .clip(CircleShape)
-            .background(Theme[colors][danger])
-            .clickable(role = Role.Button, onClickLabel = stringResource(Res.string.voice_end_chat), onClick = onClick)
-            .padding(horizontal = 22.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        UnstyledIcon(Lucide.X, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
-        Text(stringResource(Res.string.voice_end), style = Theme[typography][body].copy(fontSize = 15.sp), fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1)
-    }
-}
-
-/** The tool Hermes is running for the request. */
-@Composable
-private fun WorkingChip(tool: String) {
-    Row(
-        Modifier
-            .padding(top = 8.dp)
-            .clip(RoundedCornerShape(50))
-            .background(Theme[colors][accentSoft])
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Spinner(Modifier.size(12.dp), color = Theme[colors][accentText])
-        Text(tool, style = Theme[typography][caption], color = Theme[colors][textSecondary], maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
 /**
- * Two soft accent rings round a lit accent ball with five white bars: the outer ring breathes and swells
- * with your voice, the bars rise with it while you talk and wave while the voice speaks; an arc circles it
- * while Hermes works or the call connects. Muted, it all goes grey and still.
+ * The moon on its stage, large and full. A tap on it does what the moment offers: sends or talks in push to talk and
+ * Talk, or skips the reply being read. The mood of the last reply (Settings › Voice › Mood tags) rings it in its tint.
  */
 @Composable
-private fun BigOrb(state: VoiceChatState, modifier: Modifier = Modifier, picture: ImageBitmap? = null) {
-    val muted = state.muted
-    // The last reply's mood tints it, where Settings › Voice has mood tags on (VoiceOutputViews).
-    val tint by animateColorAsState(if (muted) Theme[colors][textMuted] else moodTint(state.mood) ?: Theme[colors][accent])
-    val soft by animateColorAsState(if (muted) Theme[colors][surface3] else Theme[colors][accentSoft])
-    val arc = Theme[colors][accentText]
-    val glow = LocalGlow.current
-    val time by rememberInfiniteTransition().animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(2_200, easing = LinearEasing)),
-    )
-    // Square root, so a phone mic's quiet range still visibly moves it.
-    val listening = state.phase == VoicePhase.Listening && !muted
-    val level by animateFloatAsState(
-        if (listening) sqrt((state.level * 4f).coerceIn(0f, 1f)) else 0f,
-        spring(stiffness = Spring.StiffnessMediumLow),
-    )
-    val speaking = state.phase == VoicePhase.Speaking
-    val working = state.phase == VoicePhase.Thinking || state.phase == VoicePhase.Transcribing || state.phase == VoicePhase.Connecting
-    Box(modifier.clearAndSetSemantics {}.drawBehind {
-        val outer = size.minDimension / 2f
-        val wave = sin(time * 2f * PI.toFloat())
-        drawCircle(soft, radius = outer * (0.9f + 0.05f * wave + 0.1f * level))
-        drawCircle(soft, radius = outer * 0.76f)
-        val core = outer * 0.62f
-        // The glow under the ball, a little low, as if it were lit from above.
-        if (glow) {
-            drawCircle(
-                Brush.radialGradient(listOf(tint.copy(alpha = 0.45f), Color.Transparent), center = Offset(center.x, center.y + 10.dp.toPx()), radius = core * 1.35f),
-                radius = core * 1.35f,
-                center = Offset(center.x, center.y + 10.dp.toPx()),
-            )
+private fun VoiceStage(state: VoiceChatState, onSkip: () -> Unit, onSendNow: () -> Unit, modifier: Modifier) {
+    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        // The rings ripple out to 1.7 times the moon: it takes a little over half the stage.
+        val moon = min(maxHeight, maxWidth) * 0.55f
+        val picture = LocalReplySpeakerPicture.current
+        val mood = moodTint(state.mood).takeUnless { state.muted }
+        val talk = talkButton(state)
+        val tap: Pair<String, () -> Unit>? = when {
+            talk != null -> stringResource(talk.label) to onSendNow
+            !state.live && state.phase == VoicePhase.Speaking -> stringResource(Res.string.voice_skip_reply) to onSkip
+            else -> null
         }
-        drawCircle(
-            Brush.radialGradient(
-                listOf(lerp(tint, Color.White, 0.45f), tint),
-                center = Offset(center.x - core * 0.3f, center.y - core * 0.4f),
-                radius = core * 1.3f,
-            ),
-            radius = core,
-        )
-        val bar = 4.dp.toPx()
-        val gap = 4.dp.toPx()
-        if (picture == null) BAR_HEIGHTS.forEachIndexed { i, full ->
-            val scale = when {
-                muted -> 0.2f
-                speaking -> 0.45f + 0.55f * ((sin((time * 2f + i * 0.21f) * 2f * PI.toFloat()) + 1f) / 2f)
-                listening -> 0.3f + 0.7f * level
-                else -> 0.3f
-            }
-            val h = full.dp.toPx() * scale
-            val x = center.x + (i - 2) * (bar + gap) - bar / 2
-            drawRoundRect(
-                Color.White.copy(alpha = BAR_ALPHAS[i]),
-                topLeft = Offset(x, center.y - h / 2),
-                size = Size(bar, h),
-                cornerRadius = CornerRadius(bar / 2),
-            )
-        }
-        if (working) {
-            val ring = outer * 0.84f
-            rotate(time * 360f) {
-                drawArc(
-                    arc,
-                    startAngle = 0f,
-                    sweepAngle = 100f,
-                    useCenter = false,
-                    topLeft = Offset(center.x - ring, center.y - ring),
-                    size = Size(ring * 2, ring * 2),
-                    style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
+        Box(
+            Modifier
+                .size(moon)
+                .then(
+                    if (tap == null) Modifier
+                    else Modifier.clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClickLabel = tap.first, onClick = tap.second),
                 )
+                .then(
+                    if (mood == null) Modifier
+                    else Modifier.drawBehind {
+                        drawCircle(mood.copy(alpha = 0.7f), radius = size.minDimension / 2 + 8.dp.toPx(), style = Stroke(1.5.dp.toPx()))
+                    },
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            LunaVoiceMoon(state, moon)
+            if (picture != null) {
+                Image(picture, contentDescription = null, modifier = Modifier.size(moon * 0.92f).clip(CircleShape), contentScale = ContentScale.Crop)
             }
         }
-    }, contentAlignment = Alignment.Center) {
-        if (picture != null) {
-            Image(picture, contentDescription = null, modifier = Modifier.fillMaxSize(0.62f).clip(CircleShape), contentScale = ContentScale.Crop)
+    }
+}
+
+/**
+ * The captions' card: while you talk, your words; while Hermes answers, what you said over its words. Before anything
+ * is said, Hermes's last reply, dimmed. Squeezed, it loses the oldest words rather than the newest.
+ */
+@Composable
+private fun VoiceCaptions(state: VoiceChatState, lastReply: String?, captions: Boolean, heard: String?, modifier: Modifier) {
+    val said = state.caption
+    val mine = said != null && !state.captionIsVoice
+    var yours by remember { mutableStateOf(heard) }
+    LaunchedEffect(said, mine) { if (mine) yours = said }
+    // Clipped outside its padding, so the card's soft shadow (Dawn) isn't cut to a hard band.
+    Box(modifier.clipToBounds().padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 28.dp), contentAlignment = Alignment.TopCenter) {
+        if (!captions) return@Box
+        val you = stringResource(Res.string.voice_you)
+        val bot = LocalReplySpeaker.current?.name ?: "Hermes"
+        // A live call's voice shows as it's heard, what a barge-in cut off dimmed (TimedCaptionLine).
+        val timed = state.calls3.voiceCaption?.takeIf { said != null && !mine && state.live && it.text.isNotBlank() }
+        val lines = when {
+            mine -> listOf(LunaCaption(you, said.orEmpty()))
+            said != null -> listOfNotNull(
+                yours?.takeIf { it.isNotBlank() }?.let { LunaCaption(you, it, current = false, lines = 2) },
+                LunaCaption(bot, said).takeIf { timed == null },
+            )
+            yours != null && state.phase == VoicePhase.Thinking -> listOf(LunaCaption(you, yours.orEmpty()))
+            lastReply != null -> listOf(LunaCaption(bot, lastReply, current = false, lines = 4))
+            else -> emptyList()
+        }
+        LunaCaptionCard(
+            lines,
+            Modifier.fillMaxWidth(),
+            timed = timed?.let { { TimedCaptionLine(bot, it, big = false) } },
+        )
+    }
+}
+
+/** Hands-free, push to talk or Talk, for the chained chat; the change applies from the next turn. */
+@Composable
+private fun VoiceModeChoice(mode: VoiceInputMode, onInputMode: (VoiceInputMode) -> Unit) {
+    val names = mapOf(
+        VoiceInputMode.Automatic to stringResource(Res.string.port_voice_input_automatic),
+        VoiceInputMode.PushToTalk to stringResource(Res.string.port_voice_input_push_to_talk),
+        VoiceInputMode.Talk to stringResource(Res.string.port_voice_input_talk),
+    )
+    SegmentedControl(
+        options = VoiceInputMode.entries,
+        selected = mode,
+        onSelect = onInputMode,
+        optionLabel = { names.getValue(it) },
+        modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth(),
+    )
+}
+
+/** One control of the bottom row: its icon, short name, what screen readers say, and what it does. */
+private class VoiceControl(
+    val icon: ImageVector,
+    val name: String,
+    val description: String,
+    val onClick: () -> Unit,
+    val tone: LunaVoiceTone = LunaVoiceTone.Plain,
+    val toggled: Boolean? = null,
+)
+
+/**
+ * The round controls along the bottom, each in an equal share of the row, End always last: Mute (or push to talk's
+ * Talk and Send), Captions, Type (or Skip, Send now and Repeat while they apply), the camera, End.
+ */
+@Composable
+private fun VoiceControls(
+    state: VoiceChatState,
+    captions: Boolean,
+    onToggleCaptions: () -> Unit,
+    onSkip: () -> Unit,
+    onMute: () -> Unit,
+    onEnd: () -> Unit,
+    onType: () -> Unit,
+    onSendNow: () -> Unit,
+    onRepeat: () -> Unit,
+    onCamera: (() -> Unit)?,
+    photos: Int,
+) {
+    val talk = talkButton(state)
+    val first: VoiceControl? = when {
+        talk != null -> stringResource(talk.label).let {
+            VoiceControl(talk.icon, it, it, onSendNow, if (talk == TalkButton.Send) LunaVoiceTone.On else LunaVoiceTone.Plain)
+        }
+        canMuteVoice(state) -> VoiceControl(
+            if (state.muted) Lucide.MicOff else Lucide.Mic,
+            stringResource(if (state.muted) Res.string.voice_unmute else Res.string.voice_mute),
+            muteControlLabel(state),
+            onMute,
+            if (state.muted) LunaVoiceTone.On else LunaVoiceTone.Plain,
+            toggled = state.muted,
+        )
+        else -> null
+    }
+    val captionsControl = VoiceControl(
+        if (captions) Lucide.Captions else Lucide.CaptionsOff,
+        stringResource(Res.string.luna_voice_captions),
+        stringResource(if (captions) Res.string.voice_hide_captions else Res.string.voice_show_captions),
+        onToggleCaptions,
+        toggled = captions,
+    )
+    // Skip and Send now are only there for a moment, so they stand in for Type meanwhile.
+    val third = when {
+        !state.live && state.phase == VoicePhase.Speaking ->
+            VoiceControl(Lucide.SkipForward, stringResource(Res.string.luna_voice_skip), stringResource(Res.string.voice_skip_reply), onSkip)
+        canSendNow(state) -> stringResource(Res.string.voice_send_now).let { VoiceControl(Lucide.ArrowUp, it, it, onSendNow) }
+        canRepeatNow(state) -> stringResource(Res.string.port2_vo_repeat).let { VoiceControl(Lucide.Repeat1, it, it, onRepeat) }
+        else -> VoiceControl(Lucide.Keyboard, stringResource(Res.string.luna_voice_type), stringResource(Res.string.voice_type_instead), onType)
+    }
+    // The camera: a photo goes with the next thing said (a question, or a request a live call hands over).
+    val camera = onCamera?.takeIf { state.phase != VoicePhase.Connecting }?.let {
+        VoiceControl(
+            Lucide.Camera,
+            stringResource(Res.string.luna_voice_camera),
+            if (photos > 0) pluralStringResource(Res.plurals.live_calls_voice_photos_waiting, photos, photos)
+            else stringResource(Res.string.live_calls_voice_camera),
+            it,
+            if (photos > 0) LunaVoiceTone.On else LunaVoiceTone.Plain,
+        )
+    }
+    val endName = stringResource(Res.string.voice_end)
+    val end = VoiceControl(Lucide.X, endName, stringResource(Res.string.voice_end_chat), onEnd, LunaVoiceTone.End)
+    // An empty slot keeps the others where they were while Mute isn't offered yet (connecting).
+    val controls: List<VoiceControl?> = listOf(first, captionsControl, third, camera, end).filterIndexed { i, c -> i == 0 || c != null }
+    BoxWithConstraints(Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
+        val count = controls.size
+        val side = if (count <= 3) 32.dp else if (count == 4) 16.dp else 8.dp
+        val share = (maxWidth - side * 2) / count
+        val size: Dp = (share - 8.dp).coerceIn(52.dp, 68.dp)
+        Row(
+            Modifier.fillMaxWidth().padding(start = side, end = side, top = 14.dp, bottom = 40.dp),
+            verticalAlignment = Alignment.Top,
+        ) {
+            controls.forEach { control ->
+                Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
+                    if (control == null) {
+                        Spacer(Modifier.size(size))
+                    } else {
+                        LunaVoiceButton(
+                            control.icon,
+                            control.name,
+                            control.onClick,
+                            tone = control.tone,
+                            size = size,
+                            description = control.description,
+                            toggled = control.toggled,
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -488,6 +412,3 @@ internal fun tail(text: String, max: Int): String {
     val start = cut.indexOf(' ').takeIf { it in 0 until max / 3 }?.plus(1) ?: 0
     return "…" + cut.substring(start)
 }
-
-private val BAR_HEIGHTS = listOf(18, 34, 24, 40, 20)
-private val BAR_ALPHAS = listOf(0.8f, 1f, 0.9f, 1f, 0.8f)

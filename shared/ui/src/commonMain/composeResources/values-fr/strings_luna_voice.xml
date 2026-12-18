@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_voice_captions">Sous-titres</string>
+    <string name="luna_voice_type">Écrire</string>
+    <string name="luna_voice_skip">Passer</string>
+    <string name="luna_voice_camera">Photo</string>
+    <string name="luna_voice_assistant_listening">À l’écoute…</string>
+    <string name="luna_voice_assistant_hint">Posez une question, ou demandez à propos de cet écran</string>
+</resources>
