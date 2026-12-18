@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- push4 (round 4): push and approvals. Generated from one table; keep every language in step. -->
+<resources>
+    <string name="port4_push4_all_bots">All bots</string>
+    <string name="port4_push4_bot_unread">%1$s, %2$d unread</string>
+    <string name="port4_push4_bot_inbox_failed">Couldn’t read %1$s’s reports: %2$s</string>
+</resources>

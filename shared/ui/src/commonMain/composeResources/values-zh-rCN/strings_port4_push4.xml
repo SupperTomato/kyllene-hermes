@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- push4 (round 4): push and approvals. Generated from one table; keep every language in step. -->
+<resources>
+    <string name="port4_push4_all_bots">所有机器人</string>
+    <string name="port4_push4_bot_unread">%1$s，%2$d 条未读</string>
+    <string name="port4_push4_bot_inbox_failed">无法读取 %1$s 的报告：%2$s</string>
+</resources>

@@ -15,6 +15,7 @@ import dev.hermeskotlin.core.inbox.Follow
 import dev.hermeskotlin.core.inbox.Following
 import dev.hermeskotlin.core.inbox.InboxApi
 import dev.hermeskotlin.core.notify3.Notify3GatewayInbox
+import dev.hermeskotlin.core.push4.Push4InboxRoster
 import dev.hermeskotlin.core.inbox.InboxGroups
 import dev.hermeskotlin.core.inbox.InboxLayout
 import dev.hermeskotlin.core.inbox.InboxNotices
@@ -264,6 +265,9 @@ interface InboxActions {
 
     /** The runs before the oldest one shown, from the gateway. */
     fun loadMore()
+
+    /** Narrows the list to one bot's reports, or every bot's when null (push4, Push4InboxBots.kt). */
+    fun setBotFilter(bot: String?) {}
 }
 
 /** Why a run opened shows only the start of its text. */
@@ -323,7 +327,19 @@ data class InboxUiState(
     val moreError: Words? = null,
     /** The run whose whole report is being fetched, to ask about or copy. */
     val fetching: ReportFetch? = null,
+    /** The bot (profile) the list is narrowed to; null shows every bot's reports (push4). */
+    val botFilter: String? = null,
+    /** The bots whose gateway Inbox couldn't be read on the last look, with why; the others still list (push4). */
+    val profileErrors: Map<String, String> = emptyMap(),
 ) {
+    /** The bot narrowed to, while it still has reports here. */
+    val shownBot: String? get() = botFilter?.takeIf { b -> runs.any { it.bot == b } }
+
+    /** The runs of the bot narrowed to, or every run. */
+    val botRuns: List<InboxRun> get() = shownBot?.let { b -> runs.filter { it.bot == b } } ?: runs
+
+    /** Whether reports of more than one bot are here: each then shows its bot. */
+    val manyBots: Boolean get() = runs.distinctBy { it.bot }.size > 1
     /** Whether the follow page's controls take a change now. */
     val canEditFollowing: Boolean get() = followingLoaded && !saving
 
@@ -331,17 +347,17 @@ data class InboxUiState(
 
     /** Whether [run] can show as unread again: one from before the Inbox started counts as read whatever is done. */
     fun canMarkUnread(run: InboxRun): Boolean = run.at > since
-    val unread: Int get() = runs.count(::isUnread)
-    val chips: List<JobChip> get() = jobChips(runs, groups, ::isUnread)
-    val folders: List<InboxFolder> get() = inboxFolders(runs, groups, ::isUnread)
+    val unread: Int get() = botRuns.count(::isUnread)
+    val chips: List<JobChip> get() = jobChips(botRuns, groups, ::isUnread)
+    val folders: List<InboxFolder> get() = inboxFolders(botRuns, groups, ::isUnread)
 
     /** The front page shows folders, rather than a folder or a filter opened from it. */
     val atFolders: Boolean get() = groups.layout == InboxLayout.Folders && shownFilter == InboxFilter.All
 
     /** The name [run]'s job shows by: the user's, else its own. */
     fun nameOf(run: InboxRun): String = groups.nameOf(run)
-    val groupChips: List<GroupChip> get() = groupChips(runs, groups, ::isUnread)
-    val failed: Int get() = runs.count { it.failed }
+    val groupChips: List<GroupChip> get() = groupChips(botRuns, groups, ::isUnread)
+    val failed: Int get() = botRuns.count { it.failed }
 
     /**
      * The filter in force: one that no longer fits (its job left the Inbox, its group was removed, or the chips
@@ -351,13 +367,13 @@ data class InboxUiState(
         when (f) {
             InboxFilter.All -> true
             // Once the failed runs are gone (read, or dropped), the filter would show nothing to leave from.
-            InboxFilter.Failed -> runs.any { it.failed }
+            InboxFilter.Failed -> botRuns.any { it.failed }
             is InboxFilter.Job -> (groups.mode == ChipMode.Jobs || groupChips.isEmpty()) &&
-                runs.any { it.bot == f.bot && it.job == f.job }
+                botRuns.any { it.bot == f.bot && it.job == f.job }
             is InboxFilter.Group -> groups.mode == ChipMode.Groups && groupChips.any { it.filter == f }
         }
     } ?: InboxFilter.All
-    val shown: List<InboxRun> get() = runs.filtered(shownFilter, groups)
+    val shown: List<InboxRun> get() = botRuns.filtered(shownFilter, groups)
 
     /** Every job with runs in the Inbox, for the groups page: its chip and the group it's in. */
     val groupableJobs: List<Pair<JobChip, String?>> get() = chips.map { it to groups.of(it.filter.bot, it.filter.job) }
@@ -387,7 +403,7 @@ class InboxViewModel(
     val state: StateFlow<InboxUiState> = _state.asStateFlow()
 
     /** The gateway's own Inbox, read first where the gateway has one (Notify3InboxBridge.kt). */
-    private val gatewayInbox = Notify3InboxBridge(Notify3GatewayInbox(connection))
+    private val gatewayInbox = Notify3InboxBridge(Notify3GatewayInbox(connection), Push4InboxRoster(connection)::names)
 
     private val _events = Channel<InboxEvent>(Channel.BUFFERED)
 
@@ -510,6 +526,9 @@ class InboxViewModel(
 
     override fun setFilter(filter: InboxFilter) = _state.update { it.copy(filter = filter) }
 
+    /** One bot's reports only, or every bot's: the folders and chips follow it. */
+    override fun setBotFilter(bot: String?) = _state.update { it.copy(botFilter = bot, filter = InboxFilter.All) }
+
     /** Opens the Inbox on folders, or on every report in one list. */
     override fun setLayout(layout: InboxLayout) {
         _state.update { it.copy(filter = InboxFilter.All) }
@@ -574,6 +593,7 @@ class InboxViewModel(
                 it.copy(
                     runs = if (store.bound == url) withOlder(store.state.value.runs) else it.runs,
                     loading = false, error = null, block = null, more = false, moreError = null,
+                    profileErrors = gatewayInbox.profileErrors,
                 )
             }
             return
@@ -710,6 +730,15 @@ class InboxViewModel(
         val url = gateway?.gatewayUrl?.value ?: return
         val also = older
         val gen = generation
+        // Narrowed to one bot: only its reports, as the count beside the button says.
+        _state.value.shownBot?.let { bot ->
+            val runs = _state.value.botRuns
+            viewModelScope.launch {
+                bindJob?.join()
+                if (gen == generation) markRead(url, runs.filter { it.bot == bot })
+            }
+            return
+        }
         viewModelScope.launch {
             bindJob?.join()
             if (gen != generation) return@launch

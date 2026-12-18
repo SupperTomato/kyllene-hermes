@@ -32,8 +32,8 @@ data class Notify3InboxItem(
      * As one of the app's Inbox runs: its job, the run named by when it was delivered (as herald-push names a run by
      * its output file's time, so the same run read both ways is one), the report's start and the chat to continue.
      */
-    fun asRun(): InboxRun = InboxRun(
-        bot = GATEWAY_INBOX_BOT,
+    fun asRun(bot: String = GATEWAY_INBOX_BOT): InboxRun = InboxRun(
+        bot = bot,
         job = jobId.filter { it.isLetterOrDigit() || it in "_-." }.take(64).ifBlank { "inbox" },
         run = notify3RunName(deliveredAt.toLong()),
         label = jobName,
@@ -43,7 +43,11 @@ data class Notify3InboxItem(
     )
 
     companion object {
-        /** The profile gateway-Inbox runs are filed under: the Inbox is the profile's, and the app reads the launch one. */
+        /**
+         * The profile gateway-Inbox runs are filed under when the gateway's profiles couldn't be read: the Inbox is the
+         * profile's, and then the app reads the launch one. With the roster read, each run keeps its own profile
+         * (push4/Push4ProfileInbox.kt).
+         */
         const val GATEWAY_INBOX_BOT = "default"
     }
 }
@@ -80,12 +84,18 @@ class Notify3GatewayInbox(private val connection: GatewayConnection) {
     /** Whether this connection's gateway may have the Inbox: not yet turned down by it. */
     val supported: Boolean get() = (connection.state.value as? ConnectionState.Connected)?.client.let { it != null && it !== unsupportedOn }
 
-    /** The newest [limit] items; null when not connected or the gateway has no Inbox. Throws on other failures. */
-    suspend fun list(limit: Int = 50): Notify3InboxPage? {
+    /**
+     * The newest [limit] items of [profile]'s Inbox (the launch profile's when null); null when not connected or the
+     * gateway has no Inbox. Throws on other failures.
+     */
+    suspend fun list(limit: Int = 50, profile: String? = null): Notify3InboxPage? {
         val client = (connection.state.value as? ConnectionState.Connected)?.client ?: return null
         if (client === unsupportedOn) return null
         val reply = try {
-            client.request("inbox.list", buildJsonObject { put("limit", limit.coerceIn(1, 200)) }) as? JsonObject
+            client.request("inbox.list", buildJsonObject {
+                put("limit", limit.coerceIn(1, 200))
+                if (profile != null) put("profile", profile)
+            }) as? JsonObject
         } catch (e: CancellationException) {
             throw e
         } catch (e: RpcException) {
@@ -103,14 +113,15 @@ class Notify3GatewayInbox(private val connection: GatewayConnection) {
         return parse(reply)
     }
 
-    /** Marks [sessionId] read or unread on the gateway; false when it couldn't. */
-    suspend fun markRead(sessionId: String, read: Boolean = true): Boolean {
+    /** Marks [sessionId] of [profile]'s Inbox (the launch profile's when null) read or unread; false when it couldn't. */
+    suspend fun markRead(sessionId: String, read: Boolean = true, profile: String? = null): Boolean {
         val client = (connection.state.value as? ConnectionState.Connected)?.client ?: return false
         if (client === unsupportedOn) return false
         return try {
             client.request("inbox.read", buildJsonObject {
                 put("session_id", sessionId)
                 put("read", read)
+                if (profile != null) put("profile", profile)
             })
             true
         } catch (e: CancellationException) {

@@ -317,6 +317,9 @@ internal fun InboxView(
         LunaFeedHeader(inbox, onBack = onBack, subtitle = subtitle, actions = actions)
     }
     state.block?.let { BlockNotice(it, onOpenSettings) }
+    // Every bot's reports, a pill per bot, and the bots whose Inbox couldn't be read (push4, Push4InboxBots.kt).
+    if (!inFolder) Push4InboxBotRow(state, viewModel::setBotFilter)
+    Push4InboxProfileErrors(state.profileErrors)
     var renaming by remember { mutableStateOf<JobChip?>(null) }
     var folderMenu by remember { mutableStateOf<InboxFolder?>(null) }
     var runMenu by remember { mutableStateOf<InboxRun?>(null) }
@@ -398,6 +401,7 @@ internal fun InboxView(
                                 RunCard(
                                     run,
                                     state.nameOf(run),
+                                    bot = run.bot.takeIf { state.manyBots },
                                     unread = unread,
                                     onClick = { viewModel.open(run) },
                                     onLongClick = { runMenu = run },
@@ -640,6 +644,8 @@ private fun DayLabel(day: String) {
 private fun RunCard(
     run: InboxRun,
     name: String,
+    /** The run's bot, shown (face and @profile) when reports of more than one bot are here; null hides it. */
+    bot: String? = null,
     unread: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
@@ -656,7 +662,8 @@ private fun RunCard(
         // The row's own surface, so a swipe slides it over the action behind it.
         modifier = modifier.background(Theme[colors][surface]),
         // Under its day's label: the clock alone.
-        time = runWhen(run.failed, clockTime(localMoment(run.at * 1000), uses24HourClock(), TimeWords.current)),
+        time = runWhen(run.failed, clockTime(localMoment(run.at * 1000), uses24HourClock(), TimeWords.current))
+            .let { clock -> if (bot != null) push4BotLabel(bot) + " · " + clock else clock },
         timeColor = if (run.failed) Theme[colors][danger] else Theme[colors][textTertiary],
         unread = unread,
         unreadLabel = stringResource(Res.string.inbox_unread),
@@ -667,6 +674,8 @@ private fun RunCard(
         detailLines = 2,
         lead = if (fetching) {
             { Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { Spinner(Modifier.size(18.dp), color = tint) } }
+        } else if (bot != null) {
+            { Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { Push4BotFace(bot, 32.dp) } }
         } else {
             null
         },
