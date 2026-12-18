@@ -180,6 +180,51 @@ fun localComputer4Risky(step: LocalComputer4Step, home: String, cwd: String): Bo
         LC4_REDIRECT.findAll(script).any { m -> m.groupValues[1] != "/dev/null" && outside(m.groupValues[1]) }
 }
 
+/** Which of [localComputer4Risky]'s rules a step hit, for the question to name it. */
+enum class LocalComputer4Risk { Admin, Deletes, Disks, System, PipesToShell, Download, Pushes, Secrets, OutsideHome }
+
+/**
+ * [LC4_DANGER] cut into its rules, in its order: joined with `|` they are its pattern exactly (LocalComputer4Test
+ * checks that), so naming a rule never changes what counts as risky.
+ */
+private val LC4_DANGER_PARTS: List<Pair<LocalComputer4Risk, String>> = listOf(
+    LocalComputer4Risk.Admin to """\bsudo\b|\bdoas\b|\bsu\s""",
+    LocalComputer4Risk.Deletes to """\brm\s+(-\w*[rRf]|--recursive|--force)""",
+    LocalComputer4Risk.Disks to """\bmkfs|\bdd\s|\bdiskutil\b|\bfdisk\b|\bparted\b""",
+    LocalComputer4Risk.System to """\bchmod\s+-R|\bchown\b|\bkillall\b|\bpkill\b|\bshutdown\b|\breboot\b|\bpoweroff\b|\bcrontab\b|\bsystemctl\b""",
+    LocalComputer4Risk.PipesToShell to """\|\s*(ba|z|da)?sh\b""",
+    LocalComputer4Risk.Download to """\bcurl\b[^|;&]*\|\s*\w|\bwget\b[^|;&]*\|\s*\w""",
+    LocalComputer4Risk.Pushes to """\bgit\s+push\b""",
+)
+private val LC4_DANGER_RULES = LC4_DANGER_PARTS.map { (risk, pattern) -> risk to Regex(pattern) }
+
+/** For LocalComputer4Test: the risk check's pattern and its rules joined back together. */
+internal fun localComputer4DangerPatterns(): Pair<String, String> = LC4_DANGER.pattern to LC4_DANGER_PARTS.joinToString("|") { it.second }
+
+/**
+ * The rules [step] hit, by the same patterns as [localComputer4Risky] (empty exactly when it isn't risky). Only for
+ * the words of the question: whether a step is risky is still [localComputer4Risky]'s answer.
+ */
+fun localComputer4RiskReasons(step: LocalComputer4Step, home: String, cwd: String): List<LocalComputer4Risk> {
+    fun outside(p: String): Boolean {
+        val abs = localComputer4Path(p, home, cwd)
+        return listOf(home.trimEnd('/'), "/tmp", "/private/tmp").none { abs == it || abs.startsWith("$it/") }
+    }
+    val path = step.path
+    if (path != null) {
+        return buildList {
+            if (LC4_SECRETS.containsMatchIn(path)) add(LocalComputer4Risk.Secrets)
+            if (outside(path)) add(LocalComputer4Risk.OutsideHome)
+        }
+    }
+    val script = step.script
+    return buildList {
+        LC4_DANGER_RULES.forEach { (risk, rule) -> if (rule.containsMatchIn(script)) add(risk) }
+        if (LC4_SECRETS.containsMatchIn(script)) add(LocalComputer4Risk.Secrets)
+        if (LC4_REDIRECT.findAll(script).any { m -> m.groupValues[1] != "/dev/null" && outside(m.groupValues[1]) }) add(LocalComputer4Risk.OutsideHome)
+    }
+}
+
 /** Whether [step] must be asked for: every write, every risky step, and any command not on the always-allow list. */
 fun localComputer4Asks(step: LocalComputer4Step, settings: Desktop4Settings, home: String, cwd: String): Boolean =
     step.isWrite || localComputer4Risky(step, home, cwd) || step.script.trim() !in settings.alwaysAllow

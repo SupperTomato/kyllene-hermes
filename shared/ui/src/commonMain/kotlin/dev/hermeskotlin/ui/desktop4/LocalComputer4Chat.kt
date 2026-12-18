@@ -13,6 +13,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
+import dev.hermeskotlin.core.desktop4.LocalComputer4Risk
+import dev.hermeskotlin.core.desktop4.localComputer4RiskReasons
+import dev.hermeskotlin.designsystem.components.scrollbar
+import dev.hermeskotlin.designsystem.LocalDesktopLayout
 import com.composables.icons.lucide.TriangleAlert
 import com.composeunstyled.UnstyledIcon
 import androidx.compose.runtime.Composable
@@ -194,6 +198,9 @@ fun LocalComputer4ChatOverlay(gateway: String, profile: String?, sessionId: Stri
         steps = steps,
         host = shells.machine.host,
         risky = { localComputer4Risky(it, home, cwd) },
+        reasons = { localComputer4RiskReasons(it, home, cwd) },
+        // Where the chat's shell is now (it follows each `cd`), as the user would write it.
+        folder = localComputer4Shown(shells.forChat(chat).cwd, home),
         allowed = allow,
         running = running,
         onRun = ::runAll,
@@ -209,7 +216,11 @@ fun LocalComputer4ChatOverlay(gateway: String, profile: String?, sessionId: Stri
     )
 }
 
-/** The question before blocks run: each block as written, risky ones marked, and Run, Refuse or Unlink. */
+/**
+ * The question before blocks run: where they run (the computer, as you, the shell's folder), each block as written
+ * with a risky one's rule on it, and Refuse or Run, side by side and the same size. Run waits until the list has been
+ * scrolled to its end once.
+ */
 @Composable
 internal fun LocalComputer4Ask(
     steps: List<LocalComputer4Step>,
@@ -223,89 +234,99 @@ internal fun LocalComputer4Ask(
     onUnlink: () -> Unit,
     visible: Boolean = true,
     inPlace: Boolean = false,
+    /** The rules a risky step hit, for its badge (whether it is risky is [risky]'s answer alone). */
+    reasons: (LocalComputer4Step) -> List<LocalComputer4Risk> = { emptyList() },
+    /** The chat's shell's folder as shown (`~/Projects`), when known. */
+    folder: String? = null,
 ) {
     val title = stringResource(Res.string.d4_lc_ask_title)
-    val message = if (running != null) stringResource(Res.string.d4_lc_running, running + 1, steps.size)
-    else stringResource(Res.string.d4_lc_ask_message, host)
+    val intro = if (running != null) stringResource(Res.string.d4_lc_running, running + 1, steps.size)
+    else stringResource(Res.string.d4_lc_ask_message)
     // A short window (the cover screen): the words scroll with the steps, so more of the steps shows above the buttons.
     val window = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
     val compact = window < 480.dp
-    val listMax = (window - if (compact) 190.dp else 240.dp).coerceIn(72.dp, 360.dp)
+    // What the title, where it runs, the risk line, the hint and two stacked answers take, so Refuse always shows.
+    val listMax = (window - if (compact) 180.dp else 430.dp).coerceIn(72.dp, 440.dp)
     val scroll = rememberScrollState()
     // Run waits until the list has been scrolled to its end once (at once when it all fits), so nothing runs unseen.
     var reachedEnd by remember(steps) { mutableStateOf(false) }
     val atEnd = scroll.maxValue == 0 || scroll.value >= scroll.maxValue
     if (atEnd && !reachedEnd) reachedEnd = true
     val seenAll = reachedEnd || atEnd
+    val shortHost = localComputer4ShortHost(host)
+    val runLabel = if (steps.size > 1) stringResource(Res.string.d4_lc_run_all_on, steps.size, shortHost) else stringResource(Res.string.d4_lc_run_on, shortHost)
+    val runShort = if (steps.size > 1) stringResource(Res.string.d4_lc_run_all, steps.size) else stringResource(Res.string.d4_lc_run)
     val actions: @Composable RowScope.() -> Unit = {
         if (running != null) {
-            Button(stringResource(Res.string.d4_lc_stop), onClick = onStop, variant = ButtonVariant.Danger, size = ButtonSize.Small)
+            Button(stringResource(Res.string.d4_lc_stop), onClick = onStop, modifier = Modifier.weight(1f), variant = ButtonVariant.Danger)
         } else {
-            Button(stringResource(Res.string.d4_lc_refuse), onClick = onRefuse, variant = ButtonVariant.Secondary, size = ButtonSize.Small)
-            // With several steps, the button says it runs them all; it waits until every step has been on screen.
-            Button(
-                if (steps.size > 1) stringResource(Res.string.d4_lc_run_all, steps.size) else stringResource(Res.string.d4_lc_run),
-                onClick = onRun,
-                size = ButtonSize.Small,
-                enabled = seenAll,
+            // Refuse and Run the same size: side by side when Run's words fit half the width, else one above the other
+            // (the cover screen drops the computer's name, shown just above, instead).
+            LocalComputer4Answers(
+                refuse = stringResource(Res.string.d4_lc_refuse),
+                run = runLabel,
+                runShort = runShort,
+                compact = compact,
+                seenAll = seenAll,
+                onRefuse = onRefuse,
+                onRun = onRun,
             )
+        }
+    }
+    val header: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // On the cover screen the title says enough: where it runs comes first.
+            if (!compact || running != null) Text(intro, style = Theme[typography][bodySmall], color = Theme[colors][textColor])
+            LocalComputer4Where(host, folder, compact)
         }
     }
     // The steps scroll in what the window leaves after the title, the words and the buttons, so Run and Refuse stay on
     // screen even on the cover screen.
     val content: @Composable ColumnScope.() -> Unit = {
-        Column(Modifier.heightIn(max = listMax).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            if (compact) Text(message, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+        if (!compact) header()
+        Column(
+            Modifier.padding(top = if (compact) 0.dp else 4.dp).heightIn(max = listMax)
+                .localComputer4ScrollFade(scroll).scrollbar(scroll).verticalScroll(scroll)
+                // Clear of the desktop's scrollbar, so no block runs under it.
+                .padding(end = if (LocalDesktopLayout.current) 12.dp else 0.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
+        ) {
+            if (compact) header()
             steps.forEachIndexed { i, step ->
                 val harm = risky(step)
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    // Each step says what it is: a command for the shell, or a file written as it is.
-                    Text(
-                        if (step.isWrite) stringResource(Res.string.d4_lc_write, i + 1, steps.size, step.path.orEmpty()) else stringResource(Res.string.d4_lc_command, i + 1, steps.size),
-                        style = Theme[typography][label],
-                        color = Theme[colors][textColor],
-                    )
-                    Text(
-                        (if (step.isWrite) step.content.trimEnd() else step.script.trimEnd()).take(4000),
-                        style = Theme[typography][code],
-                        color = Theme[colors][textColor],
-                        modifier = Modifier.fillMaxWidth()
-                            .background(Theme[colors][well], RoundedCornerShape(Theme[radii][radiusMedium]))
-                            .padding(10.dp),
-                    )
-                    if (harm) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            UnstyledIcon(Lucide.TriangleAlert, contentDescription = null, tint = Theme[colors][danger], modifier = Modifier.padding(top = 2.dp).size(16.dp))
-                            Text(stringResource(Res.string.d4_lc_risky), style = Theme[typography][bodySmall], color = Theme[colors][danger])
-                        }
-                    } else if (!step.isWrite && running == null) {
-                        Chip(
-                            stringResource(Res.string.d4_lc_always),
-                            selected = i in allowed,
-                            onClick = { if (i in allowed) allowed -= i else allowed += i },
-                        )
-                    }
-                }
+                LocalComputer4StepView(
+                    index = i,
+                    total = steps.size,
+                    step = step,
+                    harm = harm,
+                    reasons = if (harm) reasons(step) else emptyList(),
+                    // Offered exactly where Run would save it: a command that isn't risky, before anything runs.
+                    allowOffered = !harm && !step.isWrite && running == null,
+                    allowed = i in allowed,
+                    onAllow = { if (i in allowed) allowed -= i else allowed += i },
+                )
             }
             // Unlinking is a choice of its own, kept out of the row of Refuse and Run.
             if (running == null) {
                 Button(stringResource(Res.string.d4_lc_unlink), onClick = onUnlink, variant = ButtonVariant.Ghost, size = ButtonSize.Small, leadingIcon = Lucide.Unlink)
             }
         }
-        // Why Run is greyed: it waits until every step has been scrolled into view.
-        if (running == null && !seenAll) {
-            Text(stringResource(Res.string.d4_lc_scroll_hint), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+        if (running == null) {
+            val riskyCount = steps.count(risky)
+            if (riskyCount > 0) LocalComputer4RiskySummary(riskyCount, steps.size)
         }
+        // Why Run is greyed: it waits until every step has been scrolled into view.
+        if (running == null && !seenAll) LocalComputer4ScrollHint()
     }
     // In place: the dialog's card alone, for the snapshots.
     if (inPlace) {
-        DialogCard(title, message.takeIf { !compact }, actions = actions, content = content)
+        DialogCard(title, null, actions = actions, content = content)
     } else {
         Dialog(
             visible = visible,
             onDismissRequest = { if (running == null) onRefuse() },
             title = title,
-            message = message.takeIf { !compact },
+            message = null,
             actions = actions,
             content = content,
         )
