@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_voice_captions">字幕</string>
+    <string name="luna_voice_type">打字</string>
+    <string name="luna_voice_skip">跳过</string>
+    <string name="luna_voice_camera">相机</string>
+    <string name="luna_voice_assistant_listening">正在聆听…</string>
+    <string name="luna_voice_assistant_hint">随便问，或者问问这个屏幕</string>
+</resources>

@@ -1,5 +1,11 @@
 package dev.hermeskotlin.ui.entry3
 
+import com.composables.icons.lucide.ScrollText
+import com.composables.icons.lucide.Lightbulb
+import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Reply
+import dev.hermeskotlin.designsystem.components.SectionLabel
+import dev.hermeskotlin.designsystem.components.SuggestionChip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -72,21 +78,18 @@ private val SHARE_LABELS: Map<Entry3ShareAction, StringResource> = mapOf(
 fun Entry3ShareActionsRow(onAction: (Entry3ShareAction) -> Unit) {
     val settings = rememberEntry3Settings() ?: return
     if (!settings.entryAutomation3.shareQuickActions) return
-    Text(
+    SectionLabel(
         stringResource(Res.string.ea3_share_actions_label),
-        style = Theme[typography][caption],
-        color = Theme[colors][textTertiary],
-        modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 2.dp, bottom = 6.dp),
+        Modifier.padding(start = 24.dp, end = 24.dp, top = 2.dp, bottom = 6.dp),
     )
     // Wrapped, not scrolled: in a scrolling row a design-system button's label shrinks to one letter.
     FlowRow(
-        Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 10.dp),
+        Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Entry3ShareAction.entries.forEach { action ->
-            val label = stringResource(SHARE_LABELS.getValue(action))
-            Button(label, onClick = { onAction(action) }, size = ButtonSize.Small, variant = ButtonVariant.Secondary)
+            SuggestionChip(stringResource(SHARE_LABELS.getValue(action)), onClick = { onAction(action) })
         }
     }
 }
@@ -103,24 +106,34 @@ enum class Entry3PanelChip(val prompt: String) {
  * its prompt in the composer, takes the screen along and sends. Hidden while Settings › Panel chips is off, once the
  * chat has a question, and when no screen came.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun Entry3PanelChipsRow(chat: ChatState, screen: ScreenCapture, connected: Boolean, onAsk: (String) -> Unit) {
     val settings = rememberEntry3Settings() ?: return
     if (!settings.entryAutomation3.panelChips || chat.hasConversation || !connected) return
     if (screen.items.isEmpty() && screen.screenshot == null) return
-    Row(
-        Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 8.dp),
+    // Luna's suggestion chips (a gold outline), wrapped so a long language never pushes one off the panel.
+    FlowRow(
+        Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Entry3PanelChip.entries.forEach { chip ->
-            val label = stringResource(
+            val name = stringResource(
                 when (chip) {
                     Entry3PanelChip.Summarize -> Res.string.ea3_chip_summarize
                     Entry3PanelChip.Explain -> Res.string.ea3_chip_explain
                     Entry3PanelChip.Reply -> Res.string.ea3_chip_reply
                 },
             )
-            Button(label, onClick = { onAsk(chip.prompt) }, size = ButtonSize.Small, variant = ButtonVariant.Secondary)
+            SuggestionChip(
+                name,
+                onClick = { onAsk(chip.prompt) },
+                icon = when (chip) {
+                    Entry3PanelChip.Summarize -> Lucide.ScrollText
+                    Entry3PanelChip.Explain -> Lucide.Lightbulb
+                    Entry3PanelChip.Reply -> Lucide.Reply
+                },
+            )
         }
     }
 }

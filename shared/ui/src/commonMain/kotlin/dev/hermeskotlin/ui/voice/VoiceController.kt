@@ -395,7 +395,7 @@ class VoiceController(
         val inputMode = options.inputMode
         _chat.value = VoiceChatState(VoicePhase.Connecting, inputMode = inputMode)
         // The press that started a press-to-talk chat records at once.
-        talkGate.arm()
+        talkGate.reset(arm = inputMode != VoiceInputMode.Automatic)
         stoppedByUser = false
         endedElsewhere = false
         endNotice = null
@@ -883,13 +883,27 @@ class VoiceController(
     fun dismissChatError() = _chat.update { it.copy(error = null, calls3 = it.calls3.copy(summary = null, preflightFailed = null)) }
 
     /**
-     * Push to talk's and Talk's one button (the panel's mic, the earphones', the car's): at Ready it records; recording,
-     * it sends what was said, heard or not; in push to talk, over Hermes, it holds the voice and records what cuts in;
-     * in Talk, over the reply, it skips it.
+     * The voice screen's Hands-free / Push to talk / Talk choice, mid-chat: the chained chat takes what's said the new
+     * way from its next recording. Switching to Hands-free wakes the wait for a press and sends a press-held
+     * recording already under way. Live calls have no such modes.
      */
+    fun switchInputMode(mode: VoiceInputMode) {
+        val now = _chat.value
+        if (chatJob?.isActive != true || now.live || now.inputMode == mode) return
+        _chat.update { it.copy(inputMode = mode) }
+        if (mode == VoiceInputMode.Automatic) {
+            talkGate.resumeHandsFree()
+            if (now.talking) {
+                talkGate.sendPending.value = true
+                recorder.finish()
+            }
+        }
+    }
+
+    /** At Ready, press to record. While recording, press to send. Over a reply, Push to talk cuts in and Talk skips. */
     fun talk() {
         val now = _chat.value
-        if (chatJob?.isActive != true || !now.pressToTalk) return
+        if (chatJob?.isActive != true || !now.pressToTalk || now.muted) return
         when {
             now.waitingToTalk -> talkGate.press()
             now.talking -> {
@@ -955,9 +969,9 @@ class VoiceController(
     }
 
     /** Push to talk and Talk wait here for a press, the microphone shut; Talk lets its audio go meanwhile. */
-    private suspend fun awaitTalk() {
+    private suspend fun awaitTalk(): Boolean {
         val letGo = _chat.value.inputMode == VoiceInputMode.Talk
-        talkGate.awaitPress {
+        val pressed = talkGate.awaitPress(handsFree = { !_chat.value.pressToTalk }) {
             // Out of sight, waiting stays only to keep the earphones' button (Settings › Voice).
             if (outOfSight && !options.backgroundButton) stopChat()
             if (letGo) talkRoute?.first?.invoke()
@@ -966,6 +980,7 @@ class VoiceController(
         _chat.update { it.copy(waitingToTalk = false) }
         talkRoute?.second?.invoke()
         (player as? VoiceHeadsetAudio)?.awaitRoute()
+        return pressed
     }
 
     /**
@@ -985,16 +1000,20 @@ class VoiceController(
 
     /** Push to talk over the voice: a press holds it, and what's said up to the press on Send is what cut in. */
     private suspend fun talkOver(activity: VoiceActivity, tripped: CompletableDeferred<Unit>): Recording? {
-        // Talk never listens over the reply.
         if (_chat.value.inputMode != VoiceInputMode.PushToTalk) return null
         talkGate.nextPress()
-        tripped.complete(Unit)
+        val now = _chat.value
+        if (now.inputMode != VoiceInputMode.PushToTalk || now.muted) return null
         _chat.update { it.copy(talking = true) }
         try {
-            return recorder.record(talkActivity(activity), onLevel = { level ->
-                if (talkGate.takeSend()) recorder.finish()
-                _chat.update { it.copy(level = level) }
-            })
+            return unlessMuted({ null }) {
+                if (_chat.value.inputMode != VoiceInputMode.PushToTalk) return@unlessMuted null
+                tripped.complete(Unit)
+                recorder.record(talkActivity(activity), onLevel = { level ->
+                    if (talkGate.takeSend()) recorder.finish()
+                    _chat.update { it.copy(level = level) }
+                })
+            }
         } finally {
             _chat.update { it.copy(talking = false) }
         }
@@ -1177,12 +1196,17 @@ class VoiceController(
         while (true) {
             // Muted: the microphone stays shut over the reply too, and listens again once unmuted.
             _chat.first { !it.muted }
+            if (_chat.value.pressToTalk) return talkOver(activity, tripped)
             // What the user's own speech sounds like on this phone, so the bar stops where they can still clear it; and
             // this phone's noise line, which talking has to reach.
             val detector = BargeIn(settings.copy(gate = listening.prefs.listenNoiseLine), activity.silenceMs, roomFloor, recorder.speechLevel)
             var cut = false
             val heard = try {
                 unlessMuted({ cut = true; null }) {
+                    if (_chat.value.pressToTalk) {
+                        cut = true
+                        return@unlessMuted null
+                    }
                     recorder.listenOver(
                         detector,
                         playing = { playing.value },
@@ -1209,7 +1233,7 @@ class VoiceController(
                 // Not offered once the microphone is closed again, as while a question is asked aloud.
                 _chat.update { it.copy(bargeIn = false) }
             }
-            // Cut off by Mute: nobody cut in. A voice that held already goes on; otherwise it listens once unmuted.
+            // Mute or a mode change stopped this listen. Retry unless someone had already cut in.
             if (cut) {
                 if (tripped.isCompleted) return null
                 continue
@@ -1385,16 +1409,20 @@ class VoiceController(
     /** What's said next, as [Heard] tells. An error on show stays through silence, and goes once words come. */
     private suspend fun hear(gateway: GatewayUrl, profile: String?, activity: VoiceActivity): Heard {
         while (true) {
-            // Push to talk and Talk record only on a press, then until the next.
-            val held = _chat.value.pressToTalk
-            if (held) awaitTalk()
-            _chat.update { it.copy(phase = VoicePhase.Listening, level = 0f, hearing = false, talking = held) }
             // Muted: the microphone stays shut until it's unmuted, between turns and for a question asked aloud alike.
+            _chat.update { it.copy(phase = VoicePhase.Listening, level = 0f, hearing = false, talking = false) }
             _chat.first { !it.muted }
+            val pressed = _chat.value.pressToTalk && awaitTalk()
+            val beforeCue = _chat.value
+            if (beforeCue.muted || (beforeCue.pressToTalk && !pressed)) continue
+            _chat.update { it.copy(talking = beforeCue.pressToTalk) }
             // Your turn, once: not again on each listen after one that heard nobody, unless it was pressed for.
-            if (options.cues && (held || !lastListenQuiet)) playVoiceCue(player, VoiceCue.YourTurn)
-            // Cut off by Mute: the sentence is dropped, and it listens afresh once unmuted.
-            return listenOnce(gateway, profile, activity, held) ?: continue
+            if (options.cues && (pressed || !lastListenQuiet)) playVoiceCue(player, VoiceCue.YourTurn)
+            // The audio route and the cue can suspend. Check the controls again before opening the microphone.
+            val ready = _chat.value
+            if (ready.muted || (ready.pressToTalk && !pressed)) continue
+            _chat.update { it.copy(talking = ready.pressToTalk) }
+            return listenOnce(gateway, profile, activity, ready.pressToTalk) ?: continue
         }
     }
 
@@ -1420,6 +1448,7 @@ class VoiceController(
         val open = OpenFlag()
         val recording = try {
             unlessMuted({ null }) {
+                if (_chat.value.pressToTalk != held) return@unlessMuted null
                 recorder.recordLive(
                     if (held) talkActivity(activity) else activity.copy(endpoint = endpoint, neuralEnd = true),
                     onLevel = { level ->
@@ -1524,6 +1553,7 @@ class VoiceController(
         chatRecognizer = device
         val text = try {
             unlessMuted({ null }) {
+                if (_chat.value.pressToTalk) return@unlessMuted null
                 device.listen(
                     language = dictationLanguageFor(prefs.dictationLanguage)?.tag,
                     onPartial = { words ->
@@ -1556,7 +1586,7 @@ class VoiceController(
      */
     private suspend fun <T> unlessMuted(onMuted: () -> T, record: suspend () -> T): T = coroutineScope {
         var muted = false
-        val rec = async { record() }
+        val rec = async { if (_chat.value.muted) onMuted() else record() }
         val watcher = launch {
             _chat.first { it.muted }
             muted = true

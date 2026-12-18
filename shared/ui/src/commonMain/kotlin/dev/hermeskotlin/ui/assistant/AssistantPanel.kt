@@ -1,5 +1,12 @@
 package dev.hermeskotlin.ui.assistant
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.designsystem.heading
 import dev.hermeskotlin.ui.ReleaseFocusWhenKeyboardPutAway
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -220,13 +227,15 @@ private fun Panel(
     }
 }
 
-/** The dimmed screen behind the card, which closes the panel when tapped; [dim] fades it in. */
+/** The veiled screen behind the card, which closes the panel when tapped; [dim] fades it in. */
 @Composable
 internal fun AssistantBackdrop(onClose: () -> Unit, dim: Float = 1f, content: @Composable () -> Unit) {
+    // Luna's scrim: Night's dark veil, Dawn's light frosted one, never a brown dim.
+    val veil = Theme[colors][scrim]
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.18f * dim.coerceIn(0f, 1f)))
+            .background(veil.copy(alpha = veil.alpha * dim.coerceIn(0f, 1f)))
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose),
         contentAlignment = Alignment.BottomCenter,
     ) { content() }
@@ -245,6 +254,8 @@ internal data class AssistantCardState(
     val dictation: DictationState = DictationState(),
     /** What an instant phone command just did, instead of a question to Hermes. */
     val instantNote: String? = null,
+    /** The answer is being read aloud: the moon glows with it. */
+    val speaking: Boolean = false,
 )
 
 /**
@@ -328,6 +339,7 @@ private fun Card(
             state = AssistantCardState(
                 phase, chat, connection is ConnectionState.Connected, connectionLabel(connection), screen, includeScreen, circled, dictation,
                 instantNote = instantNote,
+                speaking = reading.key != null && !reading.paused,
             ),
             actions = actions,
             microphoneAllowed = microphoneAllowed,
@@ -341,8 +353,9 @@ private fun Card(
 }
 
 /**
- * The card itself, a small chat page: the app's halo on its background, the chat's top bar with its status
- * line, replies under the Hermes header, and the chat's composer floating at the bottom.
+ * The card itself, a small chat page on Luna's floating sheet glass: a grabber, the moon with "Luna" and its status
+ * line, replies under the Hermes header, and the chat's composer as a glass capsule at the bottom. Before the first
+ * question, the moon sits large in the middle, listening or waiting.
  */
 @Composable
 internal fun AssistantCard(
@@ -355,26 +368,30 @@ internal fun AssistantCard(
     onOpenScreenSettings: () -> Unit,
     onClose: () -> Unit,
 ) {
-    // Rounded as the composer is, the app's largest radius.
-    val shape = RoundedCornerShape(topStart = Theme[radii][radiusXLarge], topEnd = Theme[radii][radiusXLarge])
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
+    // A sheet floating 8dp in from the edges, at the sheets' radius, as Luna's bottom sheets are.
+    val shape = RoundedCornerShape(Theme[radii][radiusSheet])
+    BoxWithConstraints(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).imePadding(), contentAlignment = Alignment.BottomCenter) {
         val maxCard = maxHeight * 0.75f
         Column(
             Modifier
+                .padding(start = 8.dp, end = 8.dp, bottom = 8.dp)
+                .widthIn(max = 640.dp)
                 .fillMaxWidth()
                 .heightIn(max = maxCard)
-                .clip(shape)
-                .background(Theme[colors][background], shape)
-                .halo()
-                .border(1.dp, Theme[colors][stroke], shape)
+                .glass(shape, Theme[colors][surfaceElevated], floating = true)
                 // The card itself doesn't close the panel.
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
-                .windowInsetsPadding(WindowInsets.navigationBars)
-                .imePadding()
-                .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 10.dp),
+                .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp),
         ) {
+            // The sheet's grabber: drawn only, the panel closes with a tap above it or Back.
+            Box(
+                Modifier.align(Alignment.CenterHorizontally).padding(bottom = 6.dp).size(width = 40.dp, height = 4.dp)
+                    .clip(CircleShape).background(Theme[colors][strokeStrong]),
+            )
             val connected = state.connected
             Header(
+                // The rings belong to the big moon; at 34dp they'd crowd the sheet's edge.
+                moon = assistantMoonState(state).let { if (it is MoonOrbState.Listening) MoonOrbState.Full else it },
                 status = when (state.phase) {
                     AssistantPhase.Loading -> null
                     AssistantPhase.SignedOut -> BarStatus(stringResource(Res.string.assistant_not_signed_in), StatusTone.Neutral)
@@ -403,35 +420,69 @@ internal fun AssistantCard(
     }
 }
 
-/** The chat's top bar in small: the mark, "Kyllene" over its status line, and Open and Close in a ringed pill. */
+/** The chat's top bar in small: the moon, "Luna" in Sora over its status line, and Circle, Open and Close. */
 @Composable
-private fun Header(status: BarStatus?, onCircle: (() -> Unit)?, onOpenHerald: () -> Unit, onClose: () -> Unit) {
+private fun Header(moon: MoonOrbState, status: BarStatus?, onCircle: (() -> Unit)?, onOpenHerald: () -> Unit, onClose: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().padding(start = 4.dp, top = 2.dp, bottom = 10.dp),
+        Modifier.fillMaxWidth().padding(start = 12.dp, top = 2.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        AppMark(28.dp, glow = false)
+        MoonOrb(34.dp, moon)
         Column(Modifier.weight(1f)) {
             Text(
                 "Luna",
-                style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold, lineHeight = 19.sp),
+                style = Theme[typography][heading],
                 color = Theme[colors][textColor],
                 maxLines = 1,
             )
             if (status != null && status.text.isNotBlank()) StatusLine(status)
         }
-        val shape = RoundedCornerShape(Theme[radii][radiusMedium])
-        Row(
-            Modifier
-                .clip(shape)
-                .background(Theme[colors][surface], shape)
-                .border(1.dp, Theme[colors][stroke], shape),
-        ) {
-            onCircle?.let { BarButton(Lucide.LassoSelect, stringResource(Res.string.assistant_circle_part), onClick = it) }
-            BarButton(Lucide.Maximize2, stringResource(Res.string.assistant_open_in_app), onClick = onOpenHerald)
-            BarButton(Lucide.X, stringResource(Res.string.assistant_close), onClick = onClose)
+        onCircle?.let { IconButton(Lucide.LassoSelect, stringResource(Res.string.assistant_circle_part), onClick = it) }
+        IconButton(Lucide.Maximize2, stringResource(Res.string.assistant_open_in_app), onClick = onOpenHerald)
+        IconButton(Lucide.X, stringResource(Res.string.assistant_close), onClick = onClose)
+    }
+}
+
+/** The header's moon: listening with the microphone, glowing while the answer is read, the arc while Hermes works. */
+internal fun assistantMoonState(state: AssistantCardState): MoonOrbState = when {
+    state.dictation.recording -> MoonOrbState.Listening(dev.hermeskotlin.ui.voice.lunaVoiceLevel(state.dictation.level))
+    state.speaking -> MoonOrbState.Speaking(0.6f)
+    state.dictation.transcribing || state.chat.running || state.phase == AssistantPhase.Loading -> MoonOrbState.Thinking
+    else -> MoonOrbState.Idle
+}
+
+/**
+ * Before the first question: the moon large in the middle and what it's doing, "Listening…" while the microphone
+ * is open, else what can be asked.
+ */
+@Composable
+private fun AssistantHero(state: AssistantCardState) {
+    val listening = state.dictation.recording
+    Column(
+        Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 18.dp).semantics(mergeDescendants = true) {},
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // Room round the moon for its rings.
+        Box(Modifier.padding(26.dp), contentAlignment = Alignment.Center) {
+            MoonOrb(
+                76.dp,
+                if (listening) MoonOrbState.Listening(dev.hermeskotlin.ui.voice.lunaVoiceLevel(state.dictation.level)) else assistantMoonState(state),
+                phase = if (listening) MoonPhase.Full else null,
+            )
         }
+        Text(
+            stringResource(
+                when {
+                    listening -> Res.string.luna_voice_assistant_listening
+                    state.dictation.transcribing -> Res.string.assistant_transcribing
+                    else -> Res.string.luna_voice_assistant_hint
+                },
+            ),
+            style = if (listening) Theme[typography][heading] else Theme[typography][bodySmall],
+            color = if (listening) Theme[colors][textColor] else Theme[colors][textSecondary],
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
@@ -458,6 +509,7 @@ private fun ColumnScope.Ready(
 ) {
     val chat = state.chat
     val messages = chat.messages.filter { (it is ChatMessage.User && !it.hidden) || it is ChatMessage.Assistant }
+    if (messages.isEmpty() && chat.inputRequests.isEmpty() && !chat.running) AssistantHero(state)
     if (messages.isNotEmpty()) {
         val scroll = rememberScrollState()
         LaunchedEffect(messages.lastOrNull()?.let { (it as? ChatMessage.Assistant)?.text?.length ?: it.key }) {
@@ -553,7 +605,7 @@ private fun Composer(
     // The whole screen goes with the first question only.
     val includeScreen = state.includeScreen && !chat.hasConversation
     val hasText = actions.composer.text.isNotBlank()
-    val shape = RoundedCornerShape(Theme[radii][radiusXLarge])
+    val shape = RoundedCornerShape(28.dp)
     var focused by remember { mutableStateOf(false) }
     // As in the chat: a focused field also lights the edge.
     ReleaseFocusWhenKeyboardPutAway(focused)
@@ -568,10 +620,9 @@ private fun Composer(
     Column(
         Modifier
             .fillMaxWidth()
-            .dropShadow(shape, DockShadow)
-            .clip(shape)
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, if (focused) Theme[colors][textTertiary] else Theme[colors][stroke], shape)
+            .glass(shape, Theme[colors][surface2])
+            // As in the chat: a focused field lights the edge in gold.
+            .then(if (focused) Modifier.border(1.dp, Theme[colors][accentStroke], shape) else Modifier)
             .onFocusChanged { focused = it.hasFocus }
             .padding(start = 4.dp, end = 6.dp, top = if (tray == null) 14.dp else 8.dp, bottom = 6.dp),
     ) {

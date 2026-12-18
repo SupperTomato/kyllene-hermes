@@ -16,8 +16,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * How the panel comes in on each call-up ([callUp] counts them): the card rises from below the navigation bar and
- * settles with a small bounce, the backdrop dims in behind it, and the phone gives one tick as the card lands (Android's
+ * How the panel comes in on each call-up ([callUp] counts them): the card rises from below the navigation bar, fading
+ * in, and settles with a small bounce, the backdrop's veil comes in behind it, and the phone gives one tick as the card lands (Android's
  * own touch-feedback setting still decides whether it's felt). Android's animation scale applies to all of it, off
  * included.
  */
@@ -45,11 +45,18 @@ internal fun rememberAssistantEntrance(callUp: Int): AssistantEntrance {
     return entrance
 }
 
-/** The card where the [entrance] has it now. */
+/**
+ * The card where the [entrance] has it now: it rises into place and fades in as it comes, so the glass lands softly
+ * over the app rather than sliding in as a slab.
+ */
 internal fun Modifier.assistantCardEntrance(entrance: AssistantEntrance): Modifier =
-    graphicsLayer { translationY = size.height * entrance.rise.value }
+    graphicsLayer {
+        val rise = entrance.rise.value
+        translationY = size.height * rise
+        alpha = (1f - rise * 0.8f).coerceIn(0f, 1f)
+    }
 
-/** A little overshoot, so the card lands rather than stops. */
-internal const val BOUNCE = 0.72f
+/** A little overshoot, so the card lands rather than stops; calm, as Luna's motion is. */
+internal const val BOUNCE = 0.8f
 private const val DIM_MS = 260
 private const val LANDS_AFTER_MS = 220L

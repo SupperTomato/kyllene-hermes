@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -131,35 +133,45 @@ fun BedsideOverlay(settings: AppSettings) {
         KeepScreenOn(settings.bedsideKeepScreenOn)
         BedsideBrightness(night)
         PlatformBackHandler(enabled = true) { BedsideMode.close() }
-        BedsideView(
-            time = time,
-            mood = when {
-                working -> BedsideMood.Working
-                night -> BedsideMood.Night
-                else -> BedsideMood.Idle
-            },
-            dim = night,
-            onTalk = sources?.second?.let { links ->
-                {
-                    BedsideMode.close()
-                    links.follow(AppLink.VoiceChat)
-                }
-            },
-            onClose = BedsideMode::close,
-        )
+        // Always the night sky, as calls are: a bright Dawn page has no place by a bed in the dark.
+        val palette = dev.hermeskotlin.ui.rememberAppAccent(settings.accent)
+        hermesTheme(palette)(dev.hermeskotlin.ui.darkStyleScheme(settings)) {
+            CompositionLocalProvider(LocalAccentPalette provides palette) {
+                BedsideView(
+                    time = time,
+                    mood = when {
+                        working -> BedsideMood.Working
+                        night -> BedsideMood.Night
+                        else -> BedsideMood.Idle
+                    },
+                    dim = night,
+                    onTalk = sources?.second?.let { links ->
+                        {
+                            BedsideMode.close()
+                            links.follow(AppLink.VoiceChat)
+                        }
+                    },
+                    onClose = BedsideMode::close,
+                )
+            }
+        }
     }
 }
 
 private val BEDSIDE_NO_CHAT = MutableStateFlow(null)
 private const val BEDSIDE_TICK_MILLIS = 60_000L
 
-/** Bedside mode's face, drawn from what it shows: for the app and for snapshots. */
+/**
+ * Bedside mode's face, drawn from what it shows (for the app and for snapshots): a calm night clock on the sky, with
+ * tonight's moon small and dim above it. The moon turns its gold arc while a reply is being worked on, and a tap on it
+ * starts a voice chat. At night ([dim]) the stars go, everything is drawn fainter and the clock turns a warm gold.
+ */
 @Composable
 internal fun BedsideView(time: BedsideTime, mood: BedsideMood, dim: Boolean, onTalk: (() -> Unit)?, onClose: () -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .skyBackground(stars = !dim)
             // Every press stops here, never reaching the app beneath.
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
             .windowInsetsPadding(WindowInsets.safeDrawing),
@@ -169,102 +181,50 @@ internal fun BedsideView(time: BedsideTime, mood: BedsideMood, dim: Boolean, onT
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text(
-                time.clock,
-                style = Theme[typography][body].copy(fontSize = 76.sp, fontWeight = FontWeight.Light, lineHeight = 84.sp),
-                color = if (dim) BEDSIDE_NIGHT_TEXT else Color.White,
-            )
-            Text(time.date, style = Theme[typography][body].copy(fontSize = 18.sp), color = Color.White.copy(alpha = 0.6f))
-            Spacer(Modifier.height(40.dp))
             val talk = stringResource(Res.string.port2_bedside_talk)
-            BedsideOrb(
-                mood,
+            Box(
                 Modifier
-                    .size(148.dp)
+                    // Room round the moon for its glow, inside the touch target.
+                    .size(132.dp)
                     .then(
                         if (onTalk == null) Modifier
-                        else Modifier.clickable(role = Role.Button, onClickLabel = talk, onClick = onTalk),
+                        else Modifier.clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClickLabel = talk, onClick = onTalk),
                     )
                     .semantics { contentDescription = talk },
+                contentAlignment = Alignment.Center,
+            ) {
+                // Dim: a quiet moon by the clock, never a lamp.
+                MoonOrb(88.dp, if (mood == BedsideMood.Working) MoonOrbState.Thinking else MoonOrbState.Idle)
+            }
+            Spacer(Modifier.height(28.dp))
+            Text(
+                time.clock,
+                style = Theme[typography][display].copy(fontSize = 76.sp, lineHeight = 82.sp, fontWeight = FontWeight.Normal),
+                color = if (dim) Theme[colors][accentText] else Theme[colors][text],
+                maxLines = 1,
             )
-            Spacer(Modifier.height(20.dp))
+            Text(
+                time.date,
+                style = Theme[typography][body].copy(fontSize = 17.sp, lineHeight = 24.sp),
+                color = Theme[colors][textSecondary],
+                modifier = Modifier.padding(top = 4.dp),
+            )
+            Spacer(Modifier.height(36.dp))
             Text(
                 stringResource(if (mood == BedsideMood.Working) Res.string.port2_bedside_working else Res.string.port2_bedside_tap),
-                style = Theme[typography][bodySmall],
-                color = Color.White.copy(alpha = 0.55f),
+                style = Theme[typography][body],
+                color = Theme[colors][textSecondary],
             )
         }
-        val close = stringResource(Res.string.port2_bedside_close)
-        Box(
-            Modifier
-                .align(Alignment.TopEnd)
-                .padding(8.dp)
-                .size(48.dp)
-                .clickable(role = Role.Button, onClickLabel = close, onClick = onClose)
-                .semantics { contentDescription = close },
-            contentAlignment = Alignment.Center,
-        ) {
-            UnstyledIcon(Lucide.X, contentDescription = null, tint = Color.White.copy(alpha = 0.35f), modifier = Modifier.size(20.dp))
-        }
+        IconButton(
+            Lucide.X,
+            stringResource(Res.string.port2_bedside_close),
+            onClick = onClose,
+            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
+            tint = Theme[colors][textTertiary],
+        )
     }
 }
 
 /** At night everything is drawn this faint, on top of the window's own brightness going down. */
-private const val BEDSIDE_DIM_ALPHA = 0.45f
-
-/** The night clock's warm tint, easier on eyes that have adjusted to the dark. */
-private val BEDSIDE_NIGHT_TEXT = Color(0xFFFFB4A0)
-
-/**
- * Hermes as a glowing orb in the accent colour: it breathes slowly while idle (slower still at night), and a ring runs
- * round it while a reply is being worked on.
- */
-@Composable
-internal fun BedsideOrb(mood: BedsideMood, modifier: Modifier = Modifier) {
-    val accentColor = Theme[colors][accent]
-    val transition = rememberInfiniteTransition()
-    val period = when (mood) {
-        BedsideMood.Working -> 900
-        BedsideMood.Idle -> 3_200
-        BedsideMood.Night -> 5_200
-    }
-    val breath by transition.animateFloat(
-        initialValue = 0.86f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(period, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-    )
-    val turn by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(1_400, easing = LinearEasing)),
-    )
-    Canvas(modifier) {
-        val radius = size.minDimension / 2f
-        val core = radius * 0.62f * breath
-        drawCircle(
-            Brush.radialGradient(
-                listOf(accentColor.copy(alpha = 0.55f), accentColor.copy(alpha = 0.12f), Color.Transparent),
-                center = center,
-                radius = radius,
-            ),
-            radius = radius,
-        )
-        drawCircle(
-            Brush.radialGradient(listOf(Color.White.copy(alpha = 0.9f), accentColor), center = center - Offset(core * 0.25f, core * 0.3f), radius = core * 1.4f),
-            radius = core,
-        )
-        if (mood == BedsideMood.Working) {
-            val ring = radius * 0.82f
-            drawArc(
-                color = Color.White.copy(alpha = 0.7f),
-                startAngle = turn,
-                sweepAngle = 90f,
-                useCenter = false,
-                topLeft = center - Offset(ring, ring),
-                size = androidx.compose.ui.geometry.Size(ring * 2, ring * 2),
-                style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
-            )
-        }
-    }
-}
-
+private const val BEDSIDE_DIM_ALPHA = 0.8f

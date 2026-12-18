@@ -1820,6 +1820,7 @@ internal fun ChatView(
                 photos = voicePhotos,
                 visuals = dev.hermeskotlin.ui.voice.rememberLiveCallVisuals(state.messages, voiceChat.calls3.startedAt),
                 onWake = dev.hermeskotlin.ui.voice.LiveCallWakes::tap,
+                onInputMode = actions::switchVoiceInputMode,
             )
         }
         // Files dragged over the chat: it says where they go before they're let go, as a desktop app does.

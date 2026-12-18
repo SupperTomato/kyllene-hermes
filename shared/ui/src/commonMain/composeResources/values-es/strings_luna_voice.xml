@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_voice_captions">Subtítulos</string>
+    <string name="luna_voice_type">Escribir</string>
+    <string name="luna_voice_skip">Saltar</string>
+    <string name="luna_voice_camera">Cámara</string>
+    <string name="luna_voice_assistant_listening">Escuchando…</string>
+    <string name="luna_voice_assistant_hint">Pregunta lo que quieras, o sobre esta pantalla</string>
+</resources>

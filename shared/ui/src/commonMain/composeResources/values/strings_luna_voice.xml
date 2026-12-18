@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_voice_captions">Captions</string>
+    <string name="luna_voice_type">Type</string>
+    <string name="luna_voice_skip">Skip</string>
+    <string name="luna_voice_camera">Camera</string>
+    <string name="luna_voice_assistant_listening">Listening…</string>
+    <string name="luna_voice_assistant_hint">Ask about anything, or about this screen</string>
+</resources>

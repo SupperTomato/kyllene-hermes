@@ -124,7 +124,7 @@ internal fun VoicePanel(
             .clip(shape)
             .hazeBlur(input = HazeInput.Sources(hazeState), style = frosted)
             .background(Theme[colors][surface].fade(0.6f))
-            .border(1.dp, Theme[colors][strokeStrong], shape)
+            .border(1.dp, Theme[colors][dev.hermeskotlin.designsystem.stroke], shape)
             .padding(horizontal = 20.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -132,18 +132,20 @@ internal fun VoicePanel(
         SpokenVolumeNotice()
         // The orb opens the voice chat over the whole screen again.
         val voiceChat = stringResource(Res.string.voice_chat)
-        Orb(
-            state,
+        // The voice screen's full moon, small: it ripples with your voice, glows with Hermes's and turns its arc.
+        Box(
             Modifier
                 .size(112.dp)
                 .clip(CircleShape)
                 .clickable(role = Role.Button, onClickLabel = stringResource(Res.string.voice_expand), onClick = onExpand)
                 .semantics { contentDescription = voiceChat },
-        )
+            contentAlignment = Alignment.Center,
+        ) {
+            LunaVoiceMoon(state, 64.dp)
+        }
         Text(
             label(state),
-            style = Theme[typography][body],
-            fontWeight = FontWeight.SemiBold,
+            style = Theme[typography][dev.hermeskotlin.designsystem.heading],
             color = Theme[colors][textColor],
             textAlign = TextAlign.Center,
         )
@@ -171,22 +173,22 @@ internal fun VoicePanel(
                 RoundButton(
                     talk.icon,
                     contentDescription = stringResource(talk.label),
-                    fill = if (talk == TalkButton.Send) Theme[colors][textColor] else Theme[colors][textColor].copy(alpha = 0.08f),
-                    tint = if (talk == TalkButton.Send) Theme[colors][background] else Theme[colors][textColor],
+                    fill = if (talk == TalkButton.Send) Theme[colors][dev.hermeskotlin.designsystem.accentSoft] else Theme[colors][textColor].copy(alpha = 0.08f),
+                    tint = if (talk == TalkButton.Send) Theme[colors][accentText] else Theme[colors][textColor],
                     onClick = onSendNow,
                 )
             } else if (canMuteVoice(state)) {
                 RoundButton(
                     if (state.muted) Lucide.MicOff else Lucide.Mic,
                     contentDescription = muteControlLabel(state),
-                    fill = if (state.muted) Theme[colors][textColor] else Theme[colors][textColor].copy(alpha = 0.08f),
-                    tint = if (state.muted) Theme[colors][background] else Theme[colors][textColor],
+                    fill = if (state.muted) Theme[colors][dev.hermeskotlin.designsystem.accentSoft] else Theme[colors][textColor].copy(alpha = 0.08f),
+                    tint = if (state.muted) Theme[colors][accentText] else Theme[colors][textColor],
                     onClick = onMute,
                 )
             } else {
                 Spacer(Modifier.size(60.dp))
             }
-            RoundButton(Lucide.PhoneOff, contentDescription = stringResource(Res.string.voice_end_chat), fill = Theme[colors][danger], tint = Color.White, onClick = onEnd)
+            RoundButton(Lucide.PhoneOff, contentDescription = stringResource(Res.string.voice_end_chat), fill = Theme[colors][dev.hermeskotlin.designsystem.dangerSoft], tint = Theme[colors][danger], onClick = onEnd)
             when {
                 !state.live && state.phase == VoicePhase.Speaking -> RoundButton(
                     Lucide.SkipForward,
@@ -264,7 +266,7 @@ private fun WorkingChip(tool: String) {
         Modifier
             .padding(top = 6.dp)
             .clip(RoundedCornerShape(50))
-            .background(Theme[colors][accent].copy(alpha = 0.12f))
+            .background(Theme[colors][dev.hermeskotlin.designsystem.accentSoft])
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -291,67 +293,5 @@ private fun RoundButton(icon: ImageVector, contentDescription: String, fill: Col
         Box(Modifier.size(60.dp).background(background, CircleShape), contentAlignment = Alignment.Center) {
             UnstyledIcon(icon, contentDescription = contentDescription, tint = tint, modifier = Modifier.size(24.dp))
         }
-    }
-}
-
-/**
- * The voice's orb in the accent colour: it swells with your voice while listening, sends ripples out while
- * the voice talks, breathes with an arc circling it while Hermes works or the call connects, and greys out
- * when muted.
- */
-@Composable
-private fun Orb(state: VoiceChatState, modifier: Modifier = Modifier) {
-    // The last reply's mood tints it, where Settings › Voice has mood tags on (VoiceOutputViews).
-    val tint by animateColorAsState(if (state.muted) Theme[colors][textTertiary] else moodTint(state.mood) ?: Theme[colors][accentText])
-    val time by rememberInfiniteTransition().animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(2_400, easing = LinearEasing)),
-    )
-    // Square root, so a phone mic's quiet range still visibly moves it.
-    val listening = state.phase == VoicePhase.Listening && !state.muted
-    val level by animateFloatAsState(
-        if (listening) sqrt((state.level * 4f).coerceIn(0f, 1f)) else 0f,
-        spring(stiffness = Spring.StiffnessMediumLow),
-    )
-    val speaking = state.phase == VoicePhase.Speaking
-    val working = state.phase == VoicePhase.Thinking || state.phase == VoicePhase.Transcribing || state.phase == VoicePhase.Connecting
-    Canvas(modifier) {
-        val core = size.minDimension / 2f * 0.5f
-        val breath = sin(time * 2f * PI.toFloat()) * 0.04f
-        if (speaking) {
-            // Ripples leaving the orb, three at a time.
-            for (i in 0 until 3) {
-                val wave = (time * 1.5f + i / 3f) % 1f
-                drawCircle(tint.copy(alpha = 0.3f * (1f - wave)), radius = core * (1f + 0.95f * wave))
-            }
-        } else {
-            for (i in 0 until 2) {
-                drawCircle(tint.copy(alpha = 0.16f - i * 0.06f), radius = core * (1.15f + i * 0.25f + level * (0.6f - i * 0.15f)))
-            }
-        }
-        if (working) {
-            val ring = core * 1.55f
-            rotate(time * 360f) {
-                drawArc(
-                    tint.copy(alpha = 0.8f),
-                    startAngle = 0f,
-                    sweepAngle = 100f,
-                    useCenter = false,
-                    topLeft = Offset(center.x - ring, center.y - ring),
-                    size = Size(ring * 2, ring * 2),
-                    style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
-                )
-            }
-        }
-        val radius = core * (1f + breath + level * 0.25f)
-        drawCircle(
-            Brush.radialGradient(
-                listOf(lerp(tint, Color.White, 0.45f), tint, lerp(tint, Color.Black, 0.2f)),
-                center = Offset(center.x - radius * 0.35f, center.y - radius * 0.4f),
-                radius = radius * 1.6f,
-            ),
-            radius = radius,
-        )
     }
 }

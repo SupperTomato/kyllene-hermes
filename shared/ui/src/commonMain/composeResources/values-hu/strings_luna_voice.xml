@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_voice_captions">Feliratok</string>
+    <string name="luna_voice_type">Gépelés</string>
+    <string name="luna_voice_skip">Kihagyás</string>
+    <string name="luna_voice_camera">Kamera</string>
+    <string name="luna_voice_assistant_listening">Figyelek…</string>
+    <string name="luna_voice_assistant_hint">Kérdezz bármit, vagy erről a képernyőről</string>
+</resources>

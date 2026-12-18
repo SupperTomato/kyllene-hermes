@@ -1,5 +1,9 @@
 package dev.hermeskotlin.ui.voice
 
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.tintMint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -74,15 +78,15 @@ import org.jetbrains.compose.resources.stringResource
 internal fun LiveCallSummaryCard(summary: LiveCallSummary, onDismiss: () -> Unit) {
     val detail = stringResource(Res.string.lc3_summary_detail, liveCallClock(summary.durationMs), liveEngineName(summary.engine), usd(summary.costUsd))
     Row(
-        Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp)).background(Theme[colors][surface]).border(1.dp, Theme[colors][stroke], RoundedCornerShape(12.dp))
-            .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)
+        Modifier.padding(horizontal = 12.dp, vertical = 4.dp).fillMaxWidth()
+            .glass(RoundedCornerShape(22.dp))
+            .padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp)
             .semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        UnstyledIcon(Lucide.Phone, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(16.dp))
-        Column(Modifier.weight(1f).padding(horizontal = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(stringResource(Res.string.lc3_summary_title), style = Theme[typography][bodySmall], fontWeight = FontWeight.SemiBold, color = Theme[colors][textColor])
+        TintedIcon(Lucide.Phone, Theme[colors][tintMint], size = TintedIconSize.Medium)
+        Column(Modifier.weight(1f).padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(Res.string.lc3_summary_title), style = Theme[typography][body], fontWeight = FontWeight.SemiBold, color = Theme[colors][textColor])
             Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
             Text(stringResource(liveEndReasonText(summary.reason)), style = Theme[typography][caption], color = Theme[colors][textTertiary])
         }
@@ -153,7 +157,7 @@ internal fun LiveCallMarker(messages: List<ChatMessage>, index: Int, above: Bool
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Box(Modifier.weight(1f).height(1.dp).background(Theme[colors][stroke]))
-        Text(words, style = Theme[typography][caption].copy(fontSize = 11.sp, letterSpacing = 0.02.em), color = Theme[colors][textTertiary])
+        Text(words, style = Theme[typography][caption].copy(fontSize = 12.sp, letterSpacing = 0.02.em), color = Theme[colors][textTertiary])
         Box(Modifier.weight(1f).height(1.dp).background(Theme[colors][stroke]))
     }
 }
@@ -176,16 +180,16 @@ internal fun TimedCaptionLine(who: String, caption: TimedCaption, big: Boolean) 
             contentDescription = "$who. ${caption.finishedSentences}"
             liveRegion = LiveRegionMode.Polite
         },
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(who.uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+        LunaCaptionWho(who)
         Text(
             buildAnnotatedString {
                 append(shown.first)
                 append(shown.second)
                 if (shown.third.isNotEmpty()) withStyle(SpanStyle(color = dim)) { append(shown.third) }
             },
-            style = if (big) Theme[typography][body].copy(fontSize = 24.sp, lineHeight = 31.sp, fontWeight = FontWeight.Medium) else Theme[typography][body].copy(fontSize = 16.sp, lineHeight = 24.sp),
+            style = if (big) Theme[typography][body].copy(fontSize = 24.sp, lineHeight = 31.sp, fontWeight = FontWeight.Medium) else Theme[typography][body].copy(fontSize = 15.sp, lineHeight = 22.sp),
             color = Theme[colors][textColor],
             maxLines = 8,
             overflow = TextOverflow.Ellipsis,
@@ -205,7 +209,7 @@ internal fun LiveCallScreenExtras(state: VoiceChatState, visuals: LiveCallVisual
         if (view.standby) Chip(stringResource(Res.string.lc3_standby), onClick = onWake, action = stringResource(Res.string.lc3_standby_wake))
         if (view.tasks.isNotEmpty()) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(Res.string.lc3_tasks_title).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+                LunaCaptionWho(stringResource(Res.string.lc3_tasks_title))
                 for (task in view.tasks) {
                     val status = stringResource(
                         when {
@@ -256,7 +260,7 @@ private fun LiveCallVisualStrip(visuals: LiveCallVisuals) {
             Card {
                 Text(
                     block.lines().take(8).joinToString("\n"),
-                    style = Theme[typography][caption].copy(fontFamily = FontFamily.Monospace, fontSize = 11.sp),
+                    style = Theme[typography][caption].copy(fontFamily = FontFamily.Monospace, fontSize = 12.sp),
                     color = Theme[colors][textSecondary], maxLines = 8, overflow = TextOverflow.Ellipsis,
                 )
             }

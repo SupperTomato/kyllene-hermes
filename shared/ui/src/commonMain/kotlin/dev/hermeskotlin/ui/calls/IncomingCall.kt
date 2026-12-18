@@ -1,5 +1,17 @@
 package dev.hermeskotlin.ui.calls
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clipToBounds
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.designsystem.title
+import dev.hermeskotlin.ui.voice.LunaCaption
+import dev.hermeskotlin.ui.voice.LunaCaptionCard
+import dev.hermeskotlin.ui.voice.LunaStatusPill
+import dev.hermeskotlin.ui.voice.LunaVoiceButton
+import dev.hermeskotlin.ui.voice.LunaVoiceMoon
+import dev.hermeskotlin.ui.voice.LunaVoiceTone
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -97,7 +109,7 @@ fun IncomingCallScreen(
     }
 }
 
-/** The screen itself, stateless so previews can draw it. */
+/** The screen itself, stateless so previews can draw it: the sky, a ringing moon, who's calling and why, Decline and Answer. */
 @Composable
 internal fun IncomingCallView(
     caller: String,
@@ -107,47 +119,50 @@ internal fun IncomingCallView(
     onDeclineNote: ((String) -> Unit)? = null,
     typedNote: Boolean = false,
 ) {
-    Box(
-        Modifier.fillMaxSize().background(Theme[colors][background]).windowInsetsPadding(WindowInsets.safeDrawing),
+    BoxWithConstraints(
+        Modifier.fillMaxSize().skyBackground(stars = true).windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
+        val moon = (maxHeight * 0.2f).coerceIn(72.dp, 150.dp)
+        LunaStatusPill(
+            stringResource(Res.string.call_title),
+            Modifier.align(Alignment.TopCenter).padding(top = (maxHeight * 0.07f).coerceIn(16.dp, 64.dp)),
+        )
+        // Who and why in the middle of the space above the buttons, not stranded at the top.
         Column(
-            Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 96.dp),
+            Modifier.fillMaxSize().padding(start = 24.dp, end = 24.dp, top = 56.dp, bottom = 176.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.Center,
         ) {
-            Text(stringResource(Res.string.call_title), style = Theme[typography][label], color = Theme[colors][textSecondary])
+            // Rings ripple out round the moon while it rings: room for them around it.
+            Box(Modifier.padding(vertical = moon * 0.36f), contentAlignment = Alignment.Center) {
+                MoonOrb(moon, MoonOrbState.Listening(0.7f), phase = MoonPhase.Full)
+            }
             Text(
                 caller,
-                style = Theme[typography][display],
+                style = Theme[typography][title],
                 color = Theme[colors][text],
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(why, style = Theme[typography][body], color = Theme[colors][textSecondary], textAlign = TextAlign.Center)
-            if (onDeclineNote != null) dev.hermeskotlin.ui.approvals3.Approvals3DeclineNotes(typedNote, onDeclineNote)
+            Text(
+                why,
+                style = Theme[typography][body],
+                color = Theme[colors][textSecondary],
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            if (onDeclineNote != null) {
+                Box(Modifier.padding(top = 16.dp)) { dev.hermeskotlin.ui.approvals3.Approvals3DeclineNotes(typedNote, onDeclineNote) }
+            }
         }
         Row(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = 72.dp),
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 56.dp, end = 56.dp, bottom = 56.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            CallButton(stringResource(Res.string.call_decline), Lucide.PhoneOff, Theme[colors][danger], onDecline)
-            CallButton(stringResource(Res.string.call_answer), Lucide.Phone, Theme[colors][accent], onAnswer)
+            LunaVoiceButton(Lucide.PhoneOff, stringResource(Res.string.call_decline), onDecline, tone = LunaVoiceTone.End, size = 72.dp)
+            LunaVoiceButton(Lucide.Phone, stringResource(Res.string.call_answer), onAnswer, tone = LunaVoiceTone.Answer, size = 72.dp)
         }
-    }
-}
-
-@Composable
-private fun CallButton(name: String, icon: ImageVector, color: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(
-            Modifier.size(72.dp).clip(CircleShape).background(color).clickable(role = Role.Button, onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            UnstyledIcon(icon, contentDescription = name, tint = Theme[colors][onAccent], modifier = Modifier.size(30.dp))
-        }
-        Spacer(Modifier.height(10.dp))
-        Text(name, style = Theme[typography][label], color = Theme[colors][text], textAlign = TextAlign.Center)
     }
 }
 
@@ -175,112 +190,130 @@ fun InCallScreen(model: PhoneCallModel) {
     }
 }
 
-/** The call screen itself, stateless so previews can draw it. */
+/**
+ * The call screen itself, stateless so previews can draw it: the voice screen's look, on the sky. Who's on the line
+ * with the call's state and length under a full moon that ripples and glows with the voices, the captions in a glass
+ * card, and Mute, End and the audio output as round controls.
+ */
 @Composable
 internal fun InCallView(state: PhoneCallState, seconds: Long, onMute: () -> Unit, onEnd: () -> Unit) {
     val voice = state.voice
-    Box(
-        Modifier.fillMaxSize().background(Theme[colors][background]).windowInsetsPadding(WindowInsets.safeDrawing),
+    BoxWithConstraints(
+        Modifier.fillMaxSize().skyBackground(stars = true).windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
+        val moon = (maxHeight * 0.2f).coerceIn(64.dp, 168.dp)
         Column(
-            Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 96.dp),
+            Modifier.fillMaxSize().padding(top = (maxHeight * 0.06f).coerceIn(12.dp, 56.dp)),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            Box(Modifier.padding(vertical = moon * 0.36f), contentAlignment = Alignment.Center) {
+                if (state.ended) {
+                    // At rest once it's over; no alpha layer, which would clip its glow to a square.
+                    MoonOrb(moon, MoonOrbState.Full, phase = MoonPhase.Full)
+                } else {
+                    LunaVoiceMoon(voice, moon)
+                }
                 state.picture?.let { picture ->
-                    Image(picture, contentDescription = null, modifier = Modifier.size(44.dp).clip(CircleShape), contentScale = ContentScale.Crop)
+                    Image(picture, contentDescription = null, modifier = Modifier.size(moon * 0.92f).clip(CircleShape), contentScale = ContentScale.Crop)
                 }
-                Text(
-                    state.caller,
-                    style = Theme[typography][display],
-                    color = Theme[colors][text],
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
             }
-            Text(callStatusText(callStatus(state, seconds)), style = Theme[typography][body], color = Theme[colors][textSecondary], textAlign = TextAlign.Center)
-        }
-        // What was said last, as captions: Hermes's words, or yours.
-        val caption = state.error ?: voice.caption
-        if (caption != null) {
-            Column(
-                Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = 32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                if (state.error == null) {
+            Text(
+                state.caller,
+                style = Theme[typography][title],
+                color = Theme[colors][text],
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 24.dp),
+            )
+            Text(
+                callStatusText(callStatus(state, seconds)),
+                style = Theme[typography][body],
+                color = if (state.ended) Theme[colors][textTertiary] else Theme[colors][textSecondary],
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 6.dp, start = 24.dp, end = 24.dp),
+            )
+            // What was said last, as captions: Hermes's words, or yours; an error in its place says what went wrong.
+            val caption = state.error ?: voice.caption
+            // Clipped outside the padding, so the card's soft shadow (Dawn) isn't cut to a band.
+            Box(Modifier.weight(1f).fillMaxWidth().clipToBounds().padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 28.dp), contentAlignment = Alignment.TopCenter) {
+                if (caption != null && state.error != null) {
                     Text(
-                        if (voice.captionIsVoice) "Hermes" else stringResource(Res.string.voice_you),
-                        style = Theme[typography][label],
-                        color = Theme[colors][textSecondary],
+                        caption,
+                        style = Theme[typography][body],
+                        color = Theme[colors][danger],
+                        textAlign = TextAlign.Center,
+                        maxLines = 6,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                } else if (caption != null) {
+                    LunaCaptionCard(
+                        listOf(LunaCaption(if (voice.captionIsVoice) "Hermes" else stringResource(Res.string.voice_you), caption, lines = 6)),
+                        Modifier.fillMaxWidth(),
                     )
                 }
-                Text(
-                    caption,
-                    style = Theme[typography][body],
-                    color = if (state.error != null) Theme[colors][danger] else Theme[colors][text],
-                    textAlign = TextAlign.Center,
-                    maxLines = 6,
-                    overflow = TextOverflow.Ellipsis,
-                )
             }
+            CallControls(state, voice, onMute, onEnd)
         }
-        val output = voice.audioOutput.takeUnless { state.ended }
-        val routes = output?.state?.collectAsState()?.value
-        val showOutput = (routes?.routes?.size ?: 0) >= 2
-        var audioError by remember(output) { mutableStateOf(0) }
-        LaunchedEffect(audioError) {
-            if (audioError != 0) {
-                delay(4_000)
-                audioError = 0
-            }
+    }
+}
+
+/** Mute, End and the audio output (when there's a choice of two or more), End in the middle when all three show. */
+@Composable
+private fun CallControls(state: PhoneCallState, voice: dev.hermeskotlin.ui.voice.VoiceChatState, onMute: () -> Unit, onEnd: () -> Unit) {
+    val output = voice.audioOutput.takeUnless { state.ended }
+    val routes = output?.state?.collectAsState()?.value
+    val showOutput = (routes?.routes?.size ?: 0) >= 2
+    var audioError by remember(output) { mutableStateOf(0) }
+    LaunchedEffect(audioError) {
+        if (audioError != 0) {
+            delay(4_000)
+            audioError = 0
         }
-        // A live call mutes from the start; the chained chat once it listens.
-        val mutable = voice.live || voice.phase != VoicePhase.Off && voice.phase != VoicePhase.Connecting
-        val threeButtons = mutable && showOutput
-        val sidePadding = if (threeButtons) 16.dp else 48.dp
-        Column(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = 72.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+    }
+    // A live call mutes from the start; the chained chat once it listens.
+    val mutable = !state.ended && (voice.live || voice.phase != VoicePhase.Off && voice.phase != VoicePhase.Connecting)
+    val threeButtons = mutable && showOutput
+    val sidePadding = if (threeButtons) 16.dp else 48.dp
+    Column(
+        Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 48.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (audioError != 0) {
+            Toast(
+                stringResource(Res.string.call_audio_output_error),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            )
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = sidePadding),
+            horizontalArrangement = when {
+                threeButtons -> Arrangement.spacedBy(8.dp)
+                mutable || showOutput -> Arrangement.SpaceBetween
+                else -> Arrangement.Center
+            },
         ) {
-            if (audioError != 0) {
-                Toast(
-                    stringResource(Res.string.call_audio_output_error),
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            val slot = if (threeButtons) Modifier.weight(1f) else Modifier
+            if (mutable) {
+                LunaVoiceButton(
+                    if (voice.muted) Lucide.MicOff else Lucide.Mic,
+                    stringResource(if (voice.muted) Res.string.voice_unmute else Res.string.voice_mute),
+                    onMute,
+                    slot,
+                    tone = if (voice.muted) LunaVoiceTone.On else LunaVoiceTone.Plain,
+                    size = 72.dp,
+                    description = muteControlLabel(voice),
+                    toggled = voice.muted,
                 )
             }
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = sidePadding),
-                horizontalArrangement = when {
-                    threeButtons -> Arrangement.spacedBy(8.dp)
-                    mutable || showOutput -> Arrangement.SpaceBetween
-                    else -> Arrangement.Center
-                },
-            ) {
-                val slot = if (threeButtons) Modifier.weight(1f) else Modifier
-                if (mutable) {
-                    CallButton(
-                        muteControlLabel(voice),
-                        if (voice.muted) Lucide.MicOff else Lucide.Mic,
-                        if (voice.muted) Theme[colors][accent] else Theme[colors][surface3],
-                        onMute,
-                        slot,
-                    )
-                }
-                CallButton(stringResource(Res.string.voice_end), Lucide.PhoneOff, Theme[colors][danger], onEnd, slot)
-                CallAudioOutputButton(
-                    output,
-                    above = true,
-                    modifier = slot,
-                    onError = { failed -> audioError = if (failed) audioError + 1 else 0 },
-                ) { description, icon, open ->
-                    CallButton(description, icon, Theme[colors][surface3], open)
-                }
+            LunaVoiceButton(Lucide.PhoneOff, stringResource(Res.string.voice_end), onEnd, slot, tone = LunaVoiceTone.End, size = 72.dp)
+            CallAudioOutputButton(
+                output,
+                above = true,
+                modifier = slot,
+                onError = { failed -> audioError = if (failed) audioError + 1 else 0 },
+            ) { description, icon, open ->
+                LunaVoiceButton(icon, description, open, size = 72.dp)
             }
         }
     }

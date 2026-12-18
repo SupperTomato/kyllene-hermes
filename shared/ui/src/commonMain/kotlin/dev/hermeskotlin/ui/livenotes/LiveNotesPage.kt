@@ -1,5 +1,19 @@
 package dev.hermeskotlin.ui.livenotes
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Brush
+import com.composables.icons.lucide.BookOpen
+import com.composables.icons.lucide.CircleHelp
+import com.composables.icons.lucide.FlaskConical
+import com.composables.icons.lucide.Lightbulb
+import com.composables.icons.lucide.ListTree
+import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Star
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +33,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
@@ -41,12 +54,8 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog as WindowDialog
-import com.composables.icons.lucide.BookOpen
 import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.Download
-import com.composables.icons.lucide.Lightbulb
-import com.composables.icons.lucide.ListTree
-import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquarePlus
 import com.composables.icons.lucide.Mic
 import com.composables.icons.lucide.NotebookPen
@@ -67,8 +76,6 @@ import dev.hermeskotlin.core.livenotes.LiveNotesCardType
 import dev.hermeskotlin.core.livenotes.LiveNotesProblem
 import dev.hermeskotlin.core.livenotes.LiveNotesState
 import dev.hermeskotlin.core.settings.SettingsStore
-import dev.hermeskotlin.designsystem.*
-import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.designsystem.text as textColor
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.chat.FolderPageFrame
@@ -192,6 +199,7 @@ internal fun LiveNotesPage(
 }
 
 /** The page itself, drawn from [state]: the header and its actions, the context, Start or Stop, and the notes. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun ColumnScope.LiveNotesView(
     state: LiveNotesState,
@@ -222,14 +230,10 @@ internal fun ColumnScope.LiveNotesView(
                 onClick = onExport,
                 enabled = !empty,
             )
-            IconButton(Lucide.Copy, stringResource(Res.string.port2_live_notes_copy), onClick = onCopy, enabled = !empty)
-            if (onNewChat != null) {
-                IconButton(Lucide.MessageSquarePlus, stringResource(Res.string.port2_live_notes_new_chat), onClick = onNewChat, enabled = !empty && !state.busy)
-            }
             IconButton(Lucide.Trash2, stringResource(Res.string.port2_live_notes_clear), onClick = onClear, enabled = !empty && !state.busy)
         },
     )
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TextField(
             context,
             label = stringResource(Res.string.port2_live_notes_context_label),
@@ -237,7 +241,7 @@ internal fun ColumnScope.LiveNotesView(
             modifier = Modifier.fillMaxWidth(),
             leadingIcon = Lucide.BookOpen,
         )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(Res.string.port2_live_notes_cards_every), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
             val labels = LIVE_NOTES_CARD_CHOICES.associateWith { stringResource(Res.string.port2_live_notes_seconds, it) }
             SegmentedControl(
@@ -250,9 +254,24 @@ internal fun ColumnScope.LiveNotesView(
             )
         }
         ListenBar(state = state, onStart = onStart, onStop = onStop)
-        if (problem != null) Text(problem, style = Theme[typography][bodySmall], color = Theme[colors][danger])
+        // Copy and a new chat beside the notes once there are some: the page's bar keeps only Share and Clear, so its
+        // title has room.
+        if (!empty) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SuggestionChip(stringResource(Res.string.port2_live_notes_copy), onClick = onCopy, icon = Lucide.Copy)
+                if (onNewChat != null && !state.busy) {
+                    SuggestionChip(stringResource(Res.string.port2_live_notes_new_chat), onClick = onNewChat, icon = Lucide.MessageSquarePlus)
+                }
+            }
+        }
+        if (problem != null) Text(problem, style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.padding(horizontal = 12.dp))
         if (empty && !state.busy) {
-            Text(stringResource(Res.string.port2_live_notes_privacy), style = Theme[typography][caption], color = Theme[colors][textTertiary])
+            Text(
+                stringResource(Res.string.port2_live_notes_privacy),
+                style = Theme[typography][caption],
+                color = Theme[colors][textTertiary],
+                modifier = Modifier.padding(horizontal = 12.dp),
+            )
         }
         val insights = stringResource(Res.string.port2_live_notes_tab_insights)
         val outline = stringResource(Res.string.port2_live_notes_tab_outline)
@@ -288,10 +307,23 @@ internal fun ColumnScope.LiveNotesView(
     }
 }
 
-/** Start or Stop, with the microphone's level while it listens. */
+/** Start or Stop on a glass card, with the moon listening and the microphone's level while it does. */
 @Composable
 private fun ListenBar(state: LiveNotesState, onStart: () -> Unit, onStop: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(
+        Modifier.fillMaxWidth().glass(RoundedCornerShape(22.dp)).padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        MoonOrb(
+            36.dp,
+            when {
+                state.listening -> MoonOrbState.Listening(dev.hermeskotlin.ui.voice.lunaVoiceLevel(state.level))
+                state.finishing -> MoonOrbState.Thinking
+                else -> MoonOrbState.Idle
+            },
+            Modifier.padding(4.dp),
+        )
         when {
             state.listening -> Button(
                 stringResource(Res.string.port2_live_notes_stop),
@@ -304,18 +336,21 @@ private fun ListenBar(state: LiveNotesState, onStart: () -> Unit, onStop: () -> 
                 stringResource(if (state.doc.empty) Res.string.port2_live_notes_start else Res.string.port2_live_notes_resume),
                 onClick = onStart,
                 leadingIcon = Lucide.Mic,
+                // The page's one gold action, across the card.
+                modifier = Modifier.weight(1f),
             )
         }
-        if (state.listening) LevelMeter(state.level, Modifier.weight(1f))
+        if (state.listening) LevelMeter(state.level, Modifier.weight(1f)) else if (state.finishing) Spacer(Modifier.weight(1f))
     }
 }
 
 @Composable
 private fun LevelMeter(level: Float, modifier: Modifier) {
-    val track = Theme[colors][well]
-    val fill = Theme[colors][accent]
+    val track = Theme[colors][surface3]
+    // The slider's gold: from the deep gold to the gold, as Luna's fills run.
+    val fill = Brush.horizontalGradient(listOf(Theme[colors][accentLow], Theme[colors][accent]))
     Box(modifier.height(6.dp).clip(CircleShape).background(track)) {
-        Box(Modifier.fillMaxHeight().fillMaxWidth(level.coerceIn(0f, 1f)).clip(CircleShape).background(fill))
+        Box(Modifier.fillMaxHeight().fillMaxWidth(dev.hermeskotlin.ui.voice.lunaVoiceLevel(level)).clip(CircleShape).background(fill))
     }
 }
 
@@ -323,27 +358,42 @@ private fun LevelMeter(level: Float, modifier: Modifier) {
 private fun InsightCards(cards: List<LiveNotesCard>) {
     if (cards.isEmpty()) return Empty(stringResource(Res.string.port2_live_notes_insights_empty))
     // The newest first: what was just said is at hand.
-    LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         items(cards.asReversed(), key = { "${it.atMs}:${it.text.hashCode()}" }) { card ->
-            Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        liveNotesTypeLabel(card.type),
-                        style = Theme[typography][eyebrow],
-                        color = if (card.type == LiveNotesCardType.ExamPoint) Theme[colors][warning] else Theme[colors][accentText],
-                    )
-                    Text(card.text, style = Theme[typography][body], color = Theme[colors][textColor])
+            Surface(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+                Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val (icon, tint) = liveNotesCardLook(card.type)
+                    TintedIcon(icon, tint, size = TintedIconSize.Medium)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            liveNotesTypeLabel(card.type),
+                            style = Theme[typography][label],
+                            color = Theme[colors][textSecondary],
+                        )
+                        Text(card.text, style = Theme[typography][body], color = Theme[colors][textColor])
+                    }
                 }
             }
         }
     }
 }
 
+/** Each kind of insight's icon and tint circle: exam points in amber, questions in rose, and so on. */
+@Composable
+private fun liveNotesCardLook(type: LiveNotesCardType): Pair<androidx.compose.ui.graphics.vector.ImageVector, androidx.compose.ui.graphics.Color> = when (type) {
+    LiveNotesCardType.Concept -> Lucide.Lightbulb to Theme[colors][tintPeriwinkle]
+    LiveNotesCardType.Definition -> Lucide.BookOpen to Theme[colors][tintLilac]
+    LiveNotesCardType.ExamPoint -> Lucide.Star to Theme[colors][tintAmber]
+    LiveNotesCardType.Example -> Lucide.FlaskConical to Theme[colors][tintMint]
+    LiveNotesCardType.Question -> Lucide.CircleHelp to Theme[colors][tintRose]
+    LiveNotesCardType.Recap -> Lucide.ListTree to Theme[colors][tintSky]
+}
+
 @Composable
 private fun Outline(outline: String) {
     if (outline.isBlank()) return Empty(stringResource(Res.string.port2_live_notes_outline_empty))
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
-        MarkdownText(outline)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, bottom = 24.dp)) {
+        Box(Modifier.fillMaxWidth().glass(RoundedCornerShape(22.dp)).padding(horizontal = 12.dp, vertical = 12.dp)) { MarkdownText(outline) }
     }
 }
 
@@ -358,7 +408,7 @@ private fun Transcript(sentences: List<String>, pending: Int) {
     }
     LazyColumn(Modifier.fillMaxSize(), state = list, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         items(sentences.size) { i ->
-            Text(sentences[i], style = Theme[typography][body], color = Theme[colors][textColor], modifier = Modifier.padding(horizontal = 16.dp))
+            Text(sentences[i], style = Theme[typography][body], color = Theme[colors][textColor], modifier = Modifier.padding(horizontal = 24.dp))
         }
         item {
             if (pending > 0) {
@@ -366,17 +416,29 @@ private fun Transcript(sentences: List<String>, pending: Int) {
                     stringResource(Res.string.port2_live_notes_pending),
                     style = Theme[typography][caption],
                     color = Theme[colors][textTertiary],
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
                 )
             }
         }
     }
 }
 
+/** Nothing in this part yet: a quiet moon and what will appear here, centred. */
 @Composable
-private fun Empty(text: String) {
-    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.TopCenter) {
-        Text(text, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.widthIn(max = 420.dp))
+private fun Empty(words: String) {
+    Column(
+        Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        MoonOrb(44.dp, MoonOrbState.Idle, Modifier.padding(top = 12.dp))
+        Text(
+            words,
+            style = Theme[typography][bodySmall],
+            color = Theme[colors][textTertiary],
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.widthIn(max = 320.dp),
+        )
     }
 }
 
