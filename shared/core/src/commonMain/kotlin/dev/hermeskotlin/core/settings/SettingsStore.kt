@@ -746,6 +746,9 @@ data class AppSettings(
      */
     @DeviceLocal
     val chatList4Relay: Boolean = false,
+    /** Texts, notifications and codes for the agent, all off: Settings › Phone › Messages and notifications (core/messages4). This device's only. */
+    @DeviceLocal
+    val messages4: dev.hermeskotlin.core.messages4.Messages4Settings = dev.hermeskotlin.core.messages4.Messages4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

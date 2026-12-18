@@ -76,6 +76,7 @@ internal enum class LunaSettingsPage(val parent: LunaSettingsPage?, val overlay:
     PhoneTools(Phone, overlay = true),
     ConnectedDevices(Phone, overlay = true),
     SensitivePowers(Phone, overlay = true),
+    Messages4(Phone, overlay = true),
     Triggers(Shortcuts, overlay = true),
     ;
 
@@ -128,6 +129,7 @@ internal val LunaSettingsPage.titleRes: StringResource
         LunaSettingsPage.PhoneTools -> Res.string.settings_phone_tools
         LunaSettingsPage.ConnectedDevices -> Res.string.settings_connected_devices
         LunaSettingsPage.SensitivePowers -> Res.string.sc_title
+        LunaSettingsPage.Messages4 -> Res.string.m4ui_title
         LunaSettingsPage.Triggers -> Res.string.ea3_title
     }
 
@@ -140,7 +142,7 @@ internal val LunaSettingsPage.icon: ImageVector
         LunaSettingsPage.Chats -> Lucide.MessageCircle
         LunaSettingsPage.Voice -> Lucide.AudioLines
         LunaSettingsPage.Notifications -> Lucide.Bell
-        LunaSettingsPage.Phone, LunaSettingsPage.PhoneTools, LunaSettingsPage.ConnectedDevices, LunaSettingsPage.SensitivePowers -> Lucide.Smartphone
+        LunaSettingsPage.Phone, LunaSettingsPage.PhoneTools, LunaSettingsPage.ConnectedDevices, LunaSettingsPage.SensitivePowers, LunaSettingsPage.Messages4 -> Lucide.Smartphone
         LunaSettingsPage.Shortcuts, LunaSettingsPage.Triggers -> Lucide.Zap
         LunaSettingsPage.Privacy -> Lucide.Shield
         LunaSettingsPage.Backup -> Lucide.CloudUpload

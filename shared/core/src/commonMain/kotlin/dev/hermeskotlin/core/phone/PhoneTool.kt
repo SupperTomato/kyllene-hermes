@@ -43,6 +43,11 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     ScreenRecord("phone_screen_record", "Screen recording", "Records up to 30 seconds of the screen for the agent; asks every time."),
     // Round 3, entry points (core/entry3/Entry3AgentSettings.kt): off like the rest, and every change asks.
     LunaSettings("phone_app_settings", "Luna's settings", "Asks to change the app settings you share under Triggers and shortcuts; asks every time."),
+    // Round 4, messages4 (core/messages4): texts, notifications, watch rules and codes; each off like the rest.
+    Messages("phone_messages", "Texts", "Searches the texts on the phone (codes masked), and fills in a draft in your messages app for you to send; asks first."),
+    Notifications("phone_notifications", "Notifications", "Reads recent notifications from the apps you picked, after the privacy filter (codes, banking and passwords never); asks first."),
+    Watch("phone_watch", "Watch rules", "Standing rules the phone checks itself: a notification, a text, or the battery running low. A match alerts you on the phone."),
+    OtpReveal("phone_otp_reveal", "Reveal a code", "Shows the agent the newest one-time code, for the purpose it gives, only once you allow it on the phone; asks every time."),
 
     /** Shown under Calls, not with the tools: it rings, as an approval does with [AppSettings.phoneRings]. */
     CallMe(

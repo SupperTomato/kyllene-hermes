@@ -36,6 +36,9 @@ internal class Tools3Runner(
         PhoneTool.ScreenRecord -> screen.run(args)
         // Hermes changing the app's own settings, each one asked (entry3/Entry3SettingsTool.kt).
         PhoneTool.LunaSettings -> dev.hermeskotlin.android.entry3.Entry3SettingsTool(context, confirmations).run(args)
+        // Round 4: texts, notifications, watch rules and a code's reveal (messages4/Messages4Tools.kt).
+        PhoneTool.Messages, PhoneTool.Notifications, PhoneTool.Watch, PhoneTool.OtpReveal ->
+            dev.hermeskotlin.android.messages4.Messages4Tools(context, confirmations).run(tool, args, session)
         else -> throw PhoneToolException(PhoneToolsBridge.UNKNOWN_TOOL)
     }
 }

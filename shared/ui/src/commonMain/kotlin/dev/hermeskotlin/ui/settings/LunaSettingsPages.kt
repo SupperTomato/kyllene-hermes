@@ -158,7 +158,7 @@ internal fun lunaSettingsPageShown(page: LunaSettingsPage): Boolean = when (page
     LunaSettingsPage.VoiceEngines -> hasVoice
     LunaSettingsPage.VoiceWake -> hasVoice && !isDesktop
     LunaSettingsPage.Phone, LunaSettingsPage.Shortcuts, LunaSettingsPage.PhoneTools, LunaSettingsPage.ConnectedDevices,
-    LunaSettingsPage.SensitivePowers, LunaSettingsPage.Triggers -> !isDesktop
+    LunaSettingsPage.SensitivePowers, LunaSettingsPage.Triggers, LunaSettingsPage.Messages4 -> !isDesktop
     LunaSettingsPage.Desktop -> isDesktop
     else -> true
 }
@@ -211,6 +211,7 @@ internal fun LunaSettingsPageBody(page: LunaSettingsPage, d: LunaSettingsDeps, o
         LunaSettingsPage.ConnectedDevices -> if (!isDesktop) ConnectedDevicesView(d.settings, d.onUpdate, onBack = {})
         LunaSettingsPage.SensitivePowers -> if (!isDesktop) SensitiveControlSettingsView(d.settings, d.onUpdate, phone = null, onBack = {})
         LunaSettingsPage.Triggers -> if (!isDesktop) EntryAutomation3SettingsView(d.settings, d.onUpdate, phone = null, onBack = {})
+        LunaSettingsPage.Messages4 -> if (!isDesktop) Messages4SettingsView(d.settings, d.onUpdate, phone = null, rules = emptyList(), stats = null, onRemoveRule = {}, onBack = {})
     }
 }
 
@@ -963,6 +964,8 @@ private fun PhonePage(d: LunaSettingsDeps) {
             )
             // The Hermes keyboard, the talk key, Run in Termux: SensitiveControlSettingsScreen.kt.
             SensitiveControlSettingsEntry(d.settings)
+            // Texts and other apps' notifications for Hermes, with privacy filters: Messages4Settings.kt.
+            Messages4SettingsEntry(d.settings)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_wearables)) {
             NavRow(

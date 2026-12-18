@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, messages4: watch alerts, suggested replies, the SMS relay and the phone tools' questions. -->
+<resources>
+    <string name="m4_channel_watch">Figyelési szabályok</string>
+    <string name="m4_channel_watch_detail">Hermes egyik szabálya egyezett a telefonon.</string>
+    <string name="m4_channel_replies">Javasolt válaszok</string>
+    <string name="m4_channel_replies_detail">Hermes által más appok üzeneteire írt válaszvázlatok.</string>
+    <string name="m4_channel_relay">SMS Hermesszel</string>
+    <string name="m4_channel_relay_detail">A megbízható számod SMS-ei és Hermes válaszai.</string>
+    <string name="m4_watch_fired">Figyelési szabály: %1$s</string>
+    <string name="m4_watch_not_told">Hermes nem kapott jelzést: %1$s</string>
+    <string name="m4_relay_title">SMS Hermesszel</string>
+    <string name="m4_relay_expired">A megbízható számodról érkezett SMS több mint 30 percet várt, és nem jutott el Hermeshez.</string>
+    <string name="m4_relay_not_repeated">A megbízható számodról érkezett SMS talán eljutott Hermeshez, de nem jött válasz. Nem küldjük újra: nézd meg a csevegésben.</string>
+    <string name="m4_relay_limit">Hermes válaszolt, de Luna mára már elküldte az SMS-eit. A válasz a csevegésben van.</string>
+    <string name="m4_relay_declined">A választ nem küldtük el. A csevegésben van.</string>
+    <string name="m4_relay_send_failed">Az SMS-válasz küldése nem sikerült. A csevegésben van.</string>
+    <string name="m4_relay_replied">Hermes válasza SMS-ben visszament.</string>
+    <string name="m4_relay_ask_title">Elküldöd Hermes válaszát SMS-ben?</string>
+    <string name="m4_relay_ask">Címzett: %1$s: %2$s</string>
+    <string name="m4_relay_allow">Küldés</string>
+    <string name="m4_relay_deny">Ne küldd</string>
+    <string name="m4_reply_offer">Új üzenet tőle: %1$s. Írjak válaszvázlatot?</string>
+    <string name="m4_reply_draft">Válaszvázlat</string>
+    <string name="m4_reply_title">Válasz neki: %1$s</string>
+    <string name="m4_reply_next">Következő: %1$s</string>
+    <string name="m4_reply_event">Terv: %1$s, %2$s</string>
+    <string name="m4_reply_send">Küldés</string>
+    <string name="m4_reply_edit">Szerkesztés</string>
+    <string name="m4_reply_edit_hint">A válaszod</string>
+    <string name="m4_reply_calendar">Naptárba</string>
+    <string name="m4_q_messages_title">Elolvassa az SMS-eidet?</string>
+    <string name="m4_q_messages_search">Hermes rá szeretne keresni erre az elmúlt %2$d nap SMS-eiben: „%1$s”.</string>
+    <string name="m4_q_messages_from">Hermes el szeretné olvasni az elmúlt %2$d nap SMS-eidet vele: %1$s.</string>
+    <string name="m4_q_messages_recent">Hermes el szeretné olvasni a %1$d legújabb SMS-edet az elmúlt %2$d napból.</string>
+    <string name="m4_q_draft_title">SMS-vázlatot nyit?</string>
+    <string name="m4_q_draft">Hermes vázlatot nyitna neki: %1$s az üzenetküldő appodban: „%2$s”. A Küldést ott nyomod meg.</string>
+    <string name="m4_q_notices_title">Elolvassa az értesítéseidet?</string>
+    <string name="m4_q_notices">Hermes legfeljebb %1$d friss értesítést olvasna a kiválasztott appokból.</string>
+    <string name="m4_q_watch_title">Felvesz egy figyelési szabályt?</string>
+    <string name="m4_q_watch">Hermes azt kéri, hogy a telefon figyelje ezt: %1$s.</string>
+    <string name="m4_q_reveal_title">Megmutatsz egy kódot Hermesnek?</string>
+    <string name="m4_q_reveal">Hermes a legújabb egyszer használatos kódodat kéri, ehhez: %1$s</string>
+    <string name="m4_q_reveal_from">Hermes a legújabb egyszer használatos kódodat kéri tőle: %1$s, ehhez: %2$s</string>
+</resources>

@@ -435,6 +435,7 @@ fun SettingsScreen(
     Notify3SettingsOverlay(settings, viewModel::update)
     EntryAutomation3SettingsOverlay(settings, viewModel::update)
     SensitiveControlSettingsOverlay(settings, viewModel::update)
+    Messages4SettingsOverlay(settings, viewModel::update)
     Approvals3SettingsOverlay(settings, viewModel::update, gateway, profile)
     if (languageOpen) LanguageScreen(onBack = { languageOpen = false })
     if (creditsOpen) CreditsScreen(onBack = { creditsOpen = false })

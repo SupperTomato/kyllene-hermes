@@ -132,6 +132,7 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.entry3.startEntryAutomation3(this, koin)
         // The Hermes keyboard and the talk key: their components stay disabled until turned on (sensitivecontrol/).
         dev.hermeskotlin.android.sensitivecontrol.startSensitiveControl(this, koin)
+        dev.hermeskotlin.android.messages4.startMessages4(this, koin)
         // Wearables (wear3): the Bluetooth voice pendant's link, off unless turned on in Settings › Connected devices.
         koin.get<dev.hermeskotlin.android.wear3.Wear3Pendants>().start()
         // Settings › Appearance › Pet over other apps: starts the floating pet only once it is turned on.

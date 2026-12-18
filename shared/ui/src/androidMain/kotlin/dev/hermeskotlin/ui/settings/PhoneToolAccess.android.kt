@@ -92,6 +92,8 @@ private class AndroidPhoneToolAccess(
         tool == PhoneTool.Notify && !NotificationManagerCompat.from(context).areNotificationsEnabled() -> Res.string.phone_need_notifications
         // A call from the agent rings as an approval does.
         tool == PhoneTool.CallMe -> ringsMissing()
+        // Round 4: notification access for the Notifications tool and Reveal a code (Messages4Access.android.kt).
+        messages4NeedsListener(context, tool) -> messages4ListenerText(tool)
         // Round 3 (Tools3Permissions.android.kt).
         tools3Missing(context, tool).isNotEmpty() -> tools3NeedText(tool)
         tool == PhoneTool.Health -> when {
@@ -112,6 +114,7 @@ private class AndroidPhoneToolAccess(
     override fun request(tool: PhoneTool) {
         when {
             tool == PhoneTool.CallMe -> requestRings()
+            messages4NeedsListener(context, tool) -> messages4OpenListenerSettings(context)
             tools3Missing(context, tool).isNotEmpty() -> prompt(*tools3Missing(context, tool))
             (tool in ASKS || dev.hermeskotlin.core.phone.tools3.PhoneTools3.confirms(tool)) && !notificationsOn() -> requestNotifications()
             // Both, so the prompt offers precise or approximate: the user picks.
