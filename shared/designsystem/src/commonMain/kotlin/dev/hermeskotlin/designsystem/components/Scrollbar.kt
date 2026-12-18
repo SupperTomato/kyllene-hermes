@@ -38,11 +38,14 @@ import dev.hermeskotlin.designsystem.colors
 import dev.hermeskotlin.designsystem.strokeStrong
 import dev.hermeskotlin.designsystem.text
 
-/** A scrollbar to drag on the desktop, for a column scrolled with [state]; a phone scrolls by touch and shows none. */
+/**
+ * A scrollbar to drag on the desktop, for a column scrolled with [state]; a phone shows a thin thumb only while it
+ * scrolls ([FadingScrollbar]).
+ */
 @Composable
 expect fun VerticalScrollbar(state: ScrollState, modifier: Modifier = Modifier)
 
-/** A scrollbar to drag on the desktop, for a lazy list scrolled with [state]; a phone scrolls by touch and shows none. */
+/** A scrollbar to drag on the desktop, for a lazy list scrolled with [state]; a phone's fades in only while it scrolls. */
 @Composable
 expect fun VerticalScrollbar(state: LazyListState, modifier: Modifier = Modifier)
 
@@ -85,7 +88,10 @@ fun ScrollbarBox(state: ScrollState, modifier: Modifier = Modifier, bottomInset:
  * thin thumb, faint until the mouse is on it; dragged, or clicked beside it to jump there. A phone shows none.
  */
 fun Modifier.scrollbar(state: ScrollState): Modifier = composed {
-    if (!LocalDesktopLayout.current) return@composed this
+    // A phone: the fading thumb over the column's end edge, shown while it scrolls.
+    if (!LocalDesktopLayout.current) {
+        return@composed fadingScrollThumb(state.isScrollInProgress) { view -> scrollThumb(view, state.value.toFloat(), state.maxValue.toFloat(), view) }
+    }
     // Thin and quiet in the strong hairline's colour, firmer under the mouse.
     val ink = Theme[colors][strokeStrong]
     var hot by remember { mutableStateOf(false) }

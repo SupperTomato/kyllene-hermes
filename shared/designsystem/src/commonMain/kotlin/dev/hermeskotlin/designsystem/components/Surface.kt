@@ -8,11 +8,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -44,35 +47,47 @@ fun Surface(
 }
 
 /**
- * Luna's glass on any shape: [color] (the surface by default), a hairline, the top highlight, and under it Dawn's card
- * shadow, or the floating lift when [floating]. For cards and panels that aren't a [Surface].
+ * Luna's glass on any shape: [color] (the surface by default), a hairline, the 1dp highlight just inside the top edge
+ * (following the corners, as the design's `inset 0 1px 0`), and under it Dawn's card shadow, or the floating lift when
+ * [floating]. Shadows fall only outside the shape ([outerShadow]), so they never grey the glass. For cards and panels
+ * that aren't a [Surface].
  */
 @Composable
 fun Modifier.glass(shape: Shape, color: Color = Theme[colors][surface], floating: Boolean = false): Modifier {
     val edge = Theme[colors][highlight]
     val under = if (floating) Theme[colors][lift] else Theme[colors][cardShadow]
+    val hairline = Theme[colors][stroke]
+    // Dawn's paper cards (the only scheme with a card shadow) keep their warm hairline a step firmer than the dividers
+    // inside them, which sit on white alone.
+    val line = if (!floating && under.alpha > 0f) hairline.copy(alpha = (hairline.alpha * 1.3f).coerceAtMost(1f)) else hairline
     val shadow = when {
         under.alpha == 0f -> Modifier
-        floating -> Modifier.dropShadow(shape, Shadow(radius = 34.dp, color = under, offset = DpOffset(0.dp, 12.dp)))
+        floating -> Modifier.outerShadow(shape, Shadow(radius = 34.dp, color = under, offset = DpOffset(0.dp, 12.dp)))
         else -> Modifier
-            .dropShadow(shape, Shadow(radius = 30.dp, color = under, offset = DpOffset(0.dp, 12.dp)))
-            .dropShadow(shape, Shadow(radius = 2.dp, color = under.copy(alpha = under.alpha * 0.6f), offset = DpOffset(0.dp, 1.dp)))
+            .outerShadow(shape, Shadow(radius = 30.dp, color = under, offset = DpOffset(0.dp, 12.dp)))
+            .outerShadow(shape, Shadow(radius = 2.dp, color = under.copy(alpha = under.alpha * 0.6f), offset = DpOffset(0.dp, 1.dp)))
     }
     return this
         .then(shadow)
         .clip(shape)
         .background(color)
-        .border(1.dp, Theme[colors][stroke], shape)
-        .then(
-            if (edge.alpha == 0f) {
-                Modifier
-            } else {
-                Modifier.drawWithContent {
-                    drawContent()
-                    // The lit top edge, inside the hairline, kept clear of where the corners turn.
-                    val inset = 16.dp.toPx().coerceAtMost(size.width / 4)
-                    drawLine(edge, Offset(inset, 1.5f), Offset(size.width - inset, 1.5f), strokeWidth = 1.dp.toPx())
-                }
-            },
-        )
+        .border(1.dp, line, shape)
+        .then(if (edge.alpha == 0f) Modifier else Modifier.glassHighlight(shape, edge))
+}
+
+/**
+ * The lit top edge of glass: a 1dp band just inside the hairline, as the shape's inside less itself moved down 1dp,
+ * so it thins out where the corners turn.
+ */
+private fun Modifier.glassHighlight(shape: Shape, edge: Color): Modifier = drawWithCache {
+    val border = 1.dp.toPx()
+    val inner = Size((size.width - 2 * border).coerceAtLeast(0f), (size.height - 2 * border).coerceAtLeast(0f))
+    val outline = shape.createOutline(inner, layoutDirection, this)
+    val top = Path().apply { addOutline(outline); translate(Offset(border, border)) }
+    val lower = Path().apply { addOutline(outline); translate(Offset(border, border + 1.dp.toPx())) }
+    val band = Path().apply { op(top, lower, PathOperation.Difference) }
+    onDrawWithContent {
+        drawContent()
+        drawPath(band, edge)
+    }
 }

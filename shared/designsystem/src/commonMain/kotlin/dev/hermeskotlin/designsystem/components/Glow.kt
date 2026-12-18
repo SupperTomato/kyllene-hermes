@@ -4,9 +4,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.platform.LocalGraphicsContext
 import kotlin.math.ceil
@@ -20,7 +24,8 @@ import kotlin.math.ceil
 val LocalGlow = compositionLocalOf { true }
 
 /**
- * A colored [shadow] under the element in [shape], when [LocalGlow] is on.
+ * A colored [shadow] around the element in [shape], when [LocalGlow] is on. Like [outerShadow] it is light around the
+ * element, never under it: under a translucent element a gold glow turns the element khaki.
  *
  * The shadow is painted from a bitmap as large as the element, so an element too large for one ([glowFits]) sits
  * flat: a prompt many screens tall would otherwise ask for a bitmap Android refuses to draw, and crash the app
@@ -28,11 +33,28 @@ val LocalGlow = compositionLocalOf { true }
  */
 @Composable
 fun Modifier.glow(shape: Shape, shadow: Shadow): Modifier {
-    if (!LocalGlow.current) return this
+    if (!LocalGlow.current || shadow.color.alpha == 0f) return this
+    return outerShadow(shape, shadow)
+}
+
+/**
+ * A [shadow] drawn only outside the element's [shape], as CSS's box-shadow is. Compose's own drop shadow fills the
+ * shape's inside too, and that shows through glass: Dawn's warm card shadow greyed the white cards, the lift darkened
+ * a toast, a gold glow turned the user's bubble khaki. Opaque elements look the same either way.
+ *
+ * Like [glow], an element too large for the shadow's bitmap ([glowFits]) draws none.
+ */
+@Composable
+fun Modifier.outerShadow(shape: Shape, shadow: Shadow): Modifier {
+    if (shadow.color.alpha == 0f) return this
     val shadows = LocalGraphicsContext.current.shadowContext
     val painter = remember(shadows, shape, shadow) { shadows.createDropShadowPainter(shape, shadow) }
-    return drawBehind {
-        if (glowFits(size, shadow.radius.toPx(), shadow.spread.toPx())) with(painter) { draw(size) }
+    return drawWithCache {
+        val inside = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+        val fits = glowFits(size, shadow.radius.toPx(), shadow.spread.toPx())
+        onDrawBehind {
+            if (fits) clipPath(inside, ClipOp.Difference) { with(painter) { draw(size) } }
+        }
     }
 }
 

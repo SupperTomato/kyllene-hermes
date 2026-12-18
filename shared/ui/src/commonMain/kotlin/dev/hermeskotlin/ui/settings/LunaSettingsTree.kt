@@ -173,8 +173,8 @@ internal val LunaSettingsPage.tone: LunaTone
         LunaSettingsPage.Chats, LunaSettingsPage.Backup -> LunaTone.Periwinkle
         LunaSettingsPage.Voice -> LunaTone.Mint
         LunaSettingsPage.Notifications -> LunaTone.Rose
-        LunaSettingsPage.Phone -> LunaTone.Sky
-        LunaSettingsPage.Privacy, LunaSettingsPage.Desktop -> LunaTone.Silver
+        LunaSettingsPage.Phone, LunaSettingsPage.Desktop -> LunaTone.Sky
+        LunaSettingsPage.Privacy -> LunaTone.Silver
         LunaSettingsPage.About -> LunaTone.Accent
         else -> parent?.takeIf { it != LunaSettingsPage.Root }?.tone ?: LunaTone.Accent
     }

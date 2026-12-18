@@ -35,6 +35,7 @@ import dev.hermeskotlin.designsystem.skyWash
 import dev.hermeskotlin.designsystem.skyWash2
 import dev.hermeskotlin.designsystem.text
 import kotlin.math.max
+import dev.hermeskotlin.designsystem.skyBottom
 
 /**
  * Luna's sky settings (Settings › Appearance › Sky): [stars] may twinkle where a screen asks for them, the moonglow
@@ -84,6 +85,7 @@ fun Modifier.skyBackground(stars: Boolean = false): Modifier {
     val ground = Theme[colors][background]
     val top = Theme[colors][skyTop]
     val mid = Theme[colors][skyMid]
+    val bottom = Theme[colors][skyBottom]
     val wash = Theme[colors][skyWash]
     val wash2 = Theme[colors][skyWash2]
     val sky = LocalLunaSky.current
@@ -105,7 +107,8 @@ fun Modifier.skyBackground(stars: Boolean = false): Modifier {
     return drawWithCache {
         val w = size.width
         val h = size.height
-        val gradient = Brush.verticalGradient(0f to top, 0.52f to mid, 1f to ground)
+        // The design's stops: the middle colour at 52 % at Night, 58 % at Dawn.
+        val gradient = Brush.verticalGradient(0f to top, (if (night) 0.52f else 0.58f) to mid, 1f to bottom)
         // The CSS sky's ellipses (luna-moonlight.html `--sky`), each as a circle squashed to the ellipse.
         val moonglow = SkyGlow(glowColor, Offset(w * 0.88f, -h * 0.08f), w * 1.15f, h * 0.55f, 0.58f)
         val leftWash = SkyGlow(wash, Offset(-w * 0.12f, h * 0.06f), w * 0.9f, h * 0.46f, 0.62f)
