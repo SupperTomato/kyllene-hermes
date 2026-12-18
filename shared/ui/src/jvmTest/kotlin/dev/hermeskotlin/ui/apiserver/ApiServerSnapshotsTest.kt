@@ -105,10 +105,11 @@ class ApiServerSnapshotsTest {
 
     @Test
     fun lists() {
+        val now = kotlin.time.Clock.System.now().epochSeconds.toDouble()
         val sessions = listOf(
-            ApiServerSession("s1", "Fixture build cleanup", "The build folder holds 2.1 GB", 1.0, 6),
-            ApiServerSession("s2", null, "Plan the week for the made-up team", 2.0, 12),
-            ApiServerSession("s3", "Morning brief", null, 3.0, 2),
+            ApiServerSession("s1", "Fixture build cleanup", "The build folder holds 2.1 GB", now - 2 * 3600, 6),
+            ApiServerSession("s2", null, "Plan the week for the made-up team", now - 26 * 3600, 12),
+            ApiServerSession("s3", "Morning brief", null, now - 5 * 86400, 2),
         )
         both("chats", 700) { ApiServerPageView(ui(sessions = ApiServerLoad.Ready(sessions)), NoActions, ApiServerTab.Chats, {}) }
         val jobs = listOf(

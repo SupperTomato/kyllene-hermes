@@ -29,7 +29,7 @@
     <string name="port4_endpoints4_api_remove_title">¿Quitar %1$s?</string>
     <string name="port4_endpoints4_api_remove_detail">Luna olvida su dirección y su clave. Los chats y las tareas del servidor se quedan como están.</string>
     <string name="port4_endpoints4_api_tab_chat">Chat</string>
-    <string name="port4_endpoints4_api_tab_chats">Chats</string>
+    <string name="port4_endpoints4_api_tab_chats">Historial</string>
     <string name="port4_endpoints4_api_tab_jobs">Tareas</string>
     <string name="port4_endpoints4_api_tab_about">Info</string>
     <string name="port4_endpoints4_api_new_chat">Chat nuevo</string>
@@ -58,8 +58,8 @@
     <string name="port4_endpoints4_api_refresh">Actualizar</string>
     <string name="port4_endpoints4_api_version">Hermes %1$s</string>
     <string name="port4_endpoints4_api_model">Modelo</string>
-    <string name="port4_endpoints4_api_transport">Los chats van por</string>
-    <string name="port4_endpoints4_api_transport_runs">Runs: aprobaciones y Detener</string>
+    <string name="port4_endpoints4_api_transport">Cómo van los chats</string>
+    <string name="port4_endpoints4_api_transport_runs">Como runs: puedes aprobar herramientas y detener respuestas</string>
     <string name="port4_endpoints4_api_transport_responses">Responses, encadenadas</string>
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">No en esta conexión</string>

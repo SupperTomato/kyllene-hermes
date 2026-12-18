@@ -40,12 +40,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.composables.icons.lucide.CalendarClock
-import com.composables.icons.lucide.Info
+import com.composables.icons.lucide.Cpu
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessagesSquare
-import com.composables.icons.lucide.Pause
-import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.Send
@@ -447,11 +444,14 @@ private fun SessionsTab(sessions: ApiServerLoad<List<ApiServerSession>>, actions
         LunaOnboardingGroup(null) {
             list.forEachIndexed { i, session ->
                 if (i > 0) LunaOnboardingDivider()
-                LunaOnboardingRow(
+                // Every row alike: when, at the title's end; under it the preview, or (when the title is the preview)
+                // how many messages.
+                ApiServerRow(
                     Lucide.MessagesSquare, LunaOnbTint.chat,
                     session.title ?: session.preview ?: session.id,
                     detail = (session.preview.takeIf { session.title != null })?.take(120)
                         ?: session.messageCount?.let { stringResource(Res.string.port4_endpoints4_api_messages, it) },
+                    meta = dev.hermeskotlin.ui.components.messageTime(session.lastActive, use24).takeIf { it.isNotEmpty() },
                     onClick = { actions.openSession(session) },
                 )
             }
@@ -510,14 +510,14 @@ private fun AboutTab(ui: ApiServerPageUi, ok: ApiServerProbe.Ok, actions: ApiSer
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         LunaOnboardingGroup(null) {
-            LunaOnboardingRow(Lucide.Server, LunaOnbTint.connect, ok.version?.let { stringResource(Res.string.port4_endpoints4_api_version, it) } ?: stringResource(Res.string.port4_endpoints4_api_title), detail = ui.address, detailMono = true)
+            ApiServerRow(Lucide.Server, LunaOnbTint.connect, ok.version?.let { stringResource(Res.string.port4_endpoints4_api_version, it) } ?: stringResource(Res.string.port4_endpoints4_api_title), detail = ui.address, detailMono = true)
             ok.model?.let {
                 LunaOnboardingDivider()
-                LunaOnboardingRow(Lucide.Info, LunaOnbTint.plain, stringResource(Res.string.port4_endpoints4_api_model), detail = it, detailMono = true)
+                ApiServerRow(Lucide.Cpu, LunaOnbTint.plain, stringResource(Res.string.port4_endpoints4_api_model), detail = it, detailMono = true)
             }
             ui.transport?.let {
                 LunaOnboardingDivider()
-                LunaOnboardingRow(Lucide.MessagesSquare, LunaOnbTint.chat, stringResource(Res.string.port4_endpoints4_api_transport), detail = transportText(it))
+                ApiServerRow(Lucide.MessagesSquare, LunaOnbTint.chat, stringResource(Res.string.port4_endpoints4_api_transport), detail = transportText(it))
             }
         }
         voice.about()

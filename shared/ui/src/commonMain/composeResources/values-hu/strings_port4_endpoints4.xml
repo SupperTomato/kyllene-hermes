@@ -58,8 +58,8 @@
     <string name="port4_endpoints4_api_refresh">Frissítés</string>
     <string name="port4_endpoints4_api_version">Hermes %1$s</string>
     <string name="port4_endpoints4_api_model">Modell</string>
-    <string name="port4_endpoints4_api_transport">A csevegések útja</string>
-    <string name="port4_endpoints4_api_transport_runs">Runs: jóváhagyás és leállítás</string>
+    <string name="port4_endpoints4_api_transport">A csevegések módja</string>
+    <string name="port4_endpoints4_api_transport_runs">Runokként: jóváhagyhatod az eszközöket és leállíthatod a válaszokat</string>
     <string name="port4_endpoints4_api_transport_responses">Responses, láncolva</string>
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">Ezen a kapcsolaton nincs</string>

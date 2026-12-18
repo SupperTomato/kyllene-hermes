@@ -29,7 +29,7 @@
     <string name="port4_endpoints4_api_remove_title">移除 %1$s？</string>
     <string name="port4_endpoints4_api_remove_detail">Luna 会忘记它的地址和密钥。服务器上的对话和任务保持不变。</string>
     <string name="port4_endpoints4_api_tab_chat">聊天</string>
-    <string name="port4_endpoints4_api_tab_chats">对话</string>
+    <string name="port4_endpoints4_api_tab_chats">历史</string>
     <string name="port4_endpoints4_api_tab_jobs">任务</string>
     <string name="port4_endpoints4_api_tab_about">关于</string>
     <string name="port4_endpoints4_api_new_chat">新对话</string>
@@ -59,7 +59,7 @@
     <string name="port4_endpoints4_api_version">Hermes %1$s</string>
     <string name="port4_endpoints4_api_model">模型</string>
     <string name="port4_endpoints4_api_transport">对话方式</string>
-    <string name="port4_endpoints4_api_transport_runs">Runs：审批与停止</string>
+    <string name="port4_endpoints4_api_transport_runs">以 Runs 运行：可以审批工具并停止回复</string>
     <string name="port4_endpoints4_api_transport_responses">Responses（串联）</string>
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">此连接不支持</string>

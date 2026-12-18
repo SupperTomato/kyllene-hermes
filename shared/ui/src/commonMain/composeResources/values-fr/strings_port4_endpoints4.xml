@@ -58,8 +58,8 @@
     <string name="port4_endpoints4_api_refresh">Actualiser</string>
     <string name="port4_endpoints4_api_version">Hermes %1$s</string>
     <string name="port4_endpoints4_api_model">Modèle</string>
-    <string name="port4_endpoints4_api_transport">Les discussions passent par</string>
-    <string name="port4_endpoints4_api_transport_runs">Runs : autorisations et Arrêter</string>
+    <string name="port4_endpoints4_api_transport">Mode des discussions</string>
+    <string name="port4_endpoints4_api_transport_runs">En runs : vous pouvez autoriser les outils et arrêter les réponses</string>
     <string name="port4_endpoints4_api_transport_responses">Responses, enchaînées</string>
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">Pas avec cette connexion</string>
