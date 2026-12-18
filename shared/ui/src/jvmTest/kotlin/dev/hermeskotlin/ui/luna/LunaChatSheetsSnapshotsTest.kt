@@ -1,16 +1,25 @@
 package dev.hermeskotlin.ui.luna
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.use
 import com.composeunstyled.theme.ColorScheme
+import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.core.chat.ChatMessage
 import dev.hermeskotlin.core.chat.ChatState
+import dev.hermeskotlin.core.files.GatewayFolders
+import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.models.PickerScope
+import dev.hermeskotlin.core.network.createHttpClient
 import dev.hermeskotlin.core.phone.AgentScreens
 import dev.hermeskotlin.core.settings.*
 import dev.hermeskotlin.designsystem.*
@@ -18,13 +27,24 @@ import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.LocalAppSettings
 import dev.hermeskotlin.ui.chat.*
 import dev.hermeskotlin.ui.preview.*
+import dev.hermeskotlin.ui.sessions.SubpageHeader
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.respond
+import io.ktor.http.HttpHeaders
+import io.ktor.http.headersOf
 import dev.hermeskotlin.ui.voice.DictationState
 import dev.hermeskotlin.ui.voice.VoiceChatState
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.jetbrains.skia.EncodedImageFormat
+import org.jetbrains.skia.Image
 import java.io.File
+import kotlin.time.TimeSource
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
@@ -34,13 +54,18 @@ import kotlin.test.assertTrue
  */
 class LunaChatSheetsSnapshotsTest {
 
-    private fun snapshot(name: String, scheme: ColorScheme, heightDp: Int = 880, content: @Composable () -> Unit): File {
+    private fun snapshot(
+        name: String,
+        scheme: ColorScheme,
+        readyToCapture: ((Image) -> Boolean)? = null,
+        content: @Composable () -> Unit,
+    ): File {
         val scale = 2f
         val out = File("build/magpie-snapshots/$name.png").absoluteFile
         out.parentFile.mkdirs()
         val errors = mutableListOf<Throwable>()
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
-        ImageComposeScene((360 * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
+        ImageComposeScene((360 * scale).toInt(), (880 * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
             hermesTheme(AccentPalette.Gold, HermesLook.Default)(scheme) {
                 val settings = AppSettings(showPet = false, starredModels = PageSamples.starredModels, recentModels = PageSamples.recentModels)
                 CompositionLocalProvider(
@@ -51,13 +76,20 @@ class LunaChatSheetsSnapshotsTest {
                 }
             }
         }.use { scene ->
-            var image = scene.render(0)
-            // Long enough for an approval to arm (700ms), so its answers draw as they will be tapped.
-            for (frame in 1..12) {
+            val started = TimeSource.Monotonic.markNow()
+            var frame = 0L
+            while (true) {
+                val captured = scene.render(frame * 100_000_000L).use { image ->
+                    // Let approval buttons arm in the ordinary captures (700 ms).
+                    val ready = readyToCapture?.invoke(image) ?: (frame >= 12)
+                    if (ready) requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).use { out.writeBytes(it.bytes) }
+                    ready
+                }
+                if (captured) break
+                assertTrue(started.elapsedNow().inWholeMilliseconds < 12_000, "$name did not draw its expected content within 12 seconds")
                 Thread.sleep(90)
-                image = scene.render(frame * 100_000_000L)
+                frame++
             }
-            out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
         }
         errors.firstOrNull { "during measure layout" !in it.message.orEmpty() }?.let { throw it }
         assertTrue(out.length() > 1000, "nothing drawn to $out")
@@ -119,6 +151,66 @@ class LunaChatSheetsSnapshotsTest {
     }
 
     @Test
+    fun commandTranscriptAndSubagentInspector() {
+        val reply = ChatSamples.reply.messages.filterIsInstance<ChatMessage.Assistant>().single()
+        each("command-transcript") {
+            OverChat { CommandTranscriptSheet(visible = true, reply = reply, onDismiss = {}) }
+        }
+        val sample = ChatSamples.subagents
+        val delegation = sample.messages.filterIsInstance<ChatMessage.Assistant>().single()
+        val selected = requireNotNull(selectedDelegationRow(sample.messages, sample.subagents, delegation.key, "child:s1"))
+        each("subagent-inspector") {
+            SubagentInspector(
+                selected = selected,
+                runtimeId = "sample-session",
+                load = { id, _ -> ChatSamples.subagentTranscript(id) },
+                onStop = {},
+                onDismiss = {},
+                desktop = false,
+                modifier = Modifier.fillMaxSize().background(Theme[colors][background]),
+            )
+        }
+    }
+
+    @Test
+    fun projectFolderBrowser() = runBlocking {
+        val root = "/opt/data/trip"
+        val gateway = GatewayUrl.parse("https://fixture.example")
+        val engine = MockEngine { request ->
+            check(request.url.encodedPath == "/api/fs/list" && request.url.parameters["path"] == root)
+            respond(
+                """{"entries":[
+                    {"name":"receipts","path":"$root/receipts","isDirectory":true},
+                    {"name":"routes","path":"$root/routes","isDirectory":true},
+                    {"name":"trip-budget.pdf","path":"$root/trip-budget.pdf","isDirectory":false},
+                    {"name":"fuel-log.csv","path":"$root/fuel-log.csv","isDirectory":false}
+                ]}""",
+                headers = headersOf(HttpHeaders.ContentType, "application/json"),
+            )
+        }
+        try {
+            val client = createHttpClient(engine)
+            try {
+                val state = FolderBrowserState(GatewayFolders(client), gateway, null, root, root, this)
+                withTimeout(5_000) {
+                    while (state.contents == null) delay(25)
+                }
+                assertEquals(listOf("receipts", "routes", "fuel-log.csv", "trip-budget.pdf"), state.contents?.entries?.map { it.name })
+                each("folder-browser") {
+                    FolderPageFrame {
+                        SubpageHeader("Trip files", onBack = {}, subtitle = relativeTo(root, state.dir))
+                        FolderList(state, showFiles = true, onFile = {}, modifier = Modifier.weight(1f).fillMaxWidth())
+                    }
+                }
+            } finally {
+                client.close()
+            }
+        } finally {
+            engine.close()
+        }
+    }
+
+    @Test
     fun filesAndDiffs() {
         for (scene in listOf(PreviewScene.FileMarkdown, PreviewScene.FileCode, PreviewScene.FileTable, PreviewScene.FileMissing)) {
             each("file-${scene.name.removePrefix("File").lowercase()}") {
@@ -126,15 +218,40 @@ class LunaChatSheetsSnapshotsTest {
                 FileViewerPage(file, onDismiss = {}, load = { load }, download = { FileDownload.Failed("") }, preset = load)
             }
         }
-        each("file-pdf") {
-            FileViewerPage(
-                FileSamples.pdfFile,
-                onDismiss = {},
-                load = { FileLoad.Failed("") },
-                download = { FileDownload.Ready(FileSamples.pdf) },
-            )
-        }
         each("diff") { Box(Modifier.fillMaxSize()) { DiffView(SAMPLE_DIFF, title = "Changes") } }
+    }
+
+    @Test
+    fun pdfViewerDrawsBothPages() {
+        for ((mode, scheme) in modes) {
+            snapshot("luna-sheets-file-pdf-$mode", scheme, readyToCapture = ::showsTripBudgetPages) {
+                FileViewerPage(
+                    FileSamples.pdfFile,
+                    onDismiss = {},
+                    load = { error("The viewer downloads PDFs whole") },
+                    download = { FileDownload.Ready(FileSamples.pdf) },
+                )
+            }
+        }
+    }
+
+    private fun showsTripBudgetPages(image: Image): Boolean {
+        val bitmap = image.toComposeImageBitmap()
+        // Interior crops around the fixture's "Trip budget" and "Fuel log" headings at 2x.
+        // Both must contain dark ink on white paper, so the header and unloaded sheets can't pass.
+        return listOf(190, 1040).all { top ->
+            val pixels = bitmap.toPixelMap(startX = 70, startY = top, width = 190, height = 70)
+            var paper = 0
+            var ink = 0
+            for (y in 0 until pixels.height) {
+                for (x in 0 until pixels.width) {
+                    val pixel = pixels[x, y]
+                    if (minOf(pixel.red, pixel.green, pixel.blue) > 0.95f) paper++
+                    if (maxOf(pixel.red, pixel.green, pixel.blue) < 0.4f) ink++
+                }
+            }
+            paper > pixels.width * pixels.height / 2 && ink > 100
+        }
     }
 
     @Test

@@ -81,7 +81,7 @@ internal fun CommandRunMarker(reply: ChatMessage.Assistant) {
 private enum class CommandFilter { Commands, All }
 
 @Composable
-private fun CommandTranscriptSheet(visible: Boolean, reply: ChatMessage.Assistant, onDismiss: () -> Unit) {
+internal fun CommandTranscriptSheet(visible: Boolean, reply: ChatMessage.Assistant, onDismiss: () -> Unit) {
     var filter by remember { mutableStateOf(CommandFilter.Commands) }
     val commandsLabel = stringResource(Res.string.port2_commands_filter_commands)
     val allLabel = stringResource(Res.string.port2_commands_filter_all)
