@@ -107,4 +107,5 @@
     <string name="port4_gitreview4_notice_switched">现在位于 %1$s。</string>
     <string name="port4_gitreview4_notice_wt_added">已在 %1$s 创建工作树。</string>
     <string name="port4_gitreview4_notice_wt_removed">已移除工作树。</string>
+    <string name="port4_gitreview4_commit_hint">描述你的更改</string>
 </resources>

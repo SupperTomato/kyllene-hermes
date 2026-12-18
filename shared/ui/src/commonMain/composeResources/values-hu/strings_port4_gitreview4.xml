@@ -107,4 +107,5 @@
     <string name="port4_gitreview4_notice_switched">Most itt: %1$s.</string>
     <string name="port4_gitreview4_notice_wt_added">Worktree létrehozva itt: %1$s.</string>
     <string name="port4_gitreview4_notice_wt_removed">Worktree eltávolítva.</string>
+    <string name="port4_gitreview4_commit_hint">Írd le a változásokat</string>
 </resources>
