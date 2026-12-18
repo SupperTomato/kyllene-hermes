@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.rooms
 
+import dev.hermeskotlin.designsystem.fade
 import dev.hermeskotlin.designsystem.components.ScrollbarBox
 
 import androidx.compose.foundation.background
@@ -732,7 +733,7 @@ private fun RoomComposer(room: OpenRoom, viewModel: RoomActions, mentions: RoomM
             .navigationBarsPadding()
             .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp)
             .clip(shape)
-            .background(Theme[colors][surface].copy(alpha = 0.55f))
+            .background(Theme[colors][surface].fade(0.55f))
             .border(1.dp, if (focused) Theme[colors][textTertiary] else Theme[colors][strokeStrong], shape)
             .onFocusChanged { focused = it.hasFocus }
             .padding(start = 4.dp, end = 6.dp, top = 14.dp, bottom = 6.dp),

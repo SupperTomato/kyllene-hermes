@@ -65,6 +65,9 @@ import dev.hermeskotlin.designsystem.accentText
 import dev.hermeskotlin.designsystem.body
 import dev.hermeskotlin.designsystem.caption
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.input
+import dev.hermeskotlin.designsystem.stroke
 import dev.hermeskotlin.designsystem.danger
 import dev.hermeskotlin.designsystem.dangerSoft
 import dev.hermeskotlin.designsystem.label as labelStyle
@@ -142,8 +145,8 @@ fun TextField(
     val shape = RoundedCornerShape(radius)
     val borderColor = when {
         error != null -> Theme[colors][danger]
-        focused -> Theme[colors][accentText]
-        else -> Theme[colors][strokeStrong]
+        focused -> Theme[colors][accentStroke]
+        else -> Theme[colors][stroke]
     }
     val focusRing = if (error != null) Theme[colors][dangerSoft] else Theme[colors][accentSoft]
 
@@ -188,8 +191,8 @@ fun TextField(
                         )
                     }
                 }
-                .background(Theme[colors][surface], shape)
-                .border(if (focused) 1.5.dp else 1.dp, borderColor, shape)
+                .background(Theme[colors][input], shape)
+                .border(1.dp, borderColor, shape)
                 // A trailing control brings its own 48dp touch target, so the field keeps to 52dp round it.
                 .padding(
                     start = if (desktop) 12.dp else 16.dp,

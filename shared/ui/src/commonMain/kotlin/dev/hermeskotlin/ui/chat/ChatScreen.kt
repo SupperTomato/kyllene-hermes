@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.fade
 import dev.hermeskotlin.ui.gateways.savedLabel
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.ReleaseFocusWhenKeyboardPutAway
@@ -4570,7 +4571,7 @@ internal fun SuggestedReplyChip(text: String, hazeState: HazeState?, onUse: () -
             .fillMaxWidth()
             .frostedPanel(
                 shape,
-                Theme[colors][surfaceElevated].copy(alpha = 0.85f),
+                Theme[colors][surfaceElevated].fade(0.85f),
                 Theme[colors][strokeStrong],
                 if (hazeState != null) Modifier.hazeBlur(input = HazeInput.Sources(hazeState), style = frosted) else Modifier,
             ),
@@ -5233,7 +5234,7 @@ private fun Composer(
             // The dock floats over the chat on a soft shadow.
             .dropShadow(shape, DockShadow)
             // Nearly solid: the conversation beneath only just shows through, blurred.
-            .frostedPanel(shape, Theme[colors][surface].copy(alpha = 0.92f), edge, Modifier.hazeBlur(input = HazeInput.Sources(hazeState), style = frosted))
+            .frostedPanel(shape, Theme[colors][surface].fade(0.92f), edge, Modifier.hazeBlur(input = HazeInput.Sources(hazeState), style = frosted))
             .onFocusChanged { focused = it.hasFocus },
     ) { (openMeasurables, lineMeasurables), constraints ->
         val loose = constraints.copy(minHeight = 0)

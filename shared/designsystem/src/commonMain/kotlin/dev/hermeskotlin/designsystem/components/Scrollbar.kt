@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.LocalDesktopLayout
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.strokeStrong
 import dev.hermeskotlin.designsystem.text
 
 /** A scrollbar to drag on the desktop, for a column scrolled with [state]; a phone scrolls by touch and shows none. */
@@ -85,9 +86,10 @@ fun ScrollbarBox(state: ScrollState, modifier: Modifier = Modifier, bottomInset:
  */
 fun Modifier.scrollbar(state: ScrollState): Modifier = composed {
     if (!LocalDesktopLayout.current) return@composed this
-    val ink = Theme[colors][text]
+    // Thin and quiet in the strong hairline's colour, firmer under the mouse.
+    val ink = Theme[colors][strokeStrong]
     var hot by remember { mutableStateOf(false) }
-    val alpha by animateFloatAsState(if (hot) 0.40f else 0.18f, tween(200))
+    val alpha by animateFloatAsState(((if (hot) 2.6f else 1.3f) * ink.alpha).coerceAtMost(1f), tween(200))
     // At the end edge, as the other bars are: the left one in a right-to-left layout.
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     drawWithContent {

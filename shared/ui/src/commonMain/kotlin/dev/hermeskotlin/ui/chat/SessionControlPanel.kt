@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.fade
 import dev.hermeskotlin.ui.frostedPanel
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -229,7 +230,7 @@ private fun Strip(control: SessionControl, hazeState: HazeState, onOpen: () -> U
         Modifier
             .padding(start = 12.dp, end = 12.dp, top = 6.dp)
             .fillMaxWidth()
-            .frostedPanel(shape, Theme[colors][surfaceElevated].copy(alpha = 0.85f), Theme[colors][strokeStrong], Modifier.hazeBlur(input = HazeInput.Sources(hazeState), style = frosted))
+            .frostedPanel(shape, Theme[colors][surfaceElevated].fade(0.85f), Theme[colors][strokeStrong], Modifier.hazeBlur(input = HazeInput.Sources(hazeState), style = frosted))
             .handCursor()
             .clickable(role = Role.Button, onClickLabel = openLabel, onClick = onOpen)
             .semantics { contentDescription = spoken }

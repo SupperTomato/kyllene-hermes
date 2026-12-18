@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.replycards
 
+import dev.hermeskotlin.designsystem.fade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTransformGestures
@@ -74,7 +75,7 @@ internal fun FenceCardFrame(
     ) {
         DisableSelection {
             Row(
-                Modifier.fillMaxWidth().background(Theme[colors][surface2].copy(alpha = 0.5f)).padding(start = 10.dp, end = 2.dp),
+                Modifier.fillMaxWidth().background(Theme[colors][surface2].fade(0.5f)).padding(start = 10.dp, end = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

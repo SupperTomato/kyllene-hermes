@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.fade
 import dev.hermeskotlin.designsystem.components.ScrollbarBox
 
 import androidx.compose.foundation.background
@@ -484,7 +485,7 @@ private fun DiffStatBar(rawStat: String, parsed: DiffStat?) {
     Row(
         Modifier
             .fillMaxWidth()
-            .background(Theme[colors][surface2].copy(alpha = 0.55f))
+            .background(Theme[colors][surface2].fade(0.55f))
             .drawBehind { drawLine(line, Offset(0f, size.height), Offset(size.width, size.height), 1.dp.toPx()) }
             .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),

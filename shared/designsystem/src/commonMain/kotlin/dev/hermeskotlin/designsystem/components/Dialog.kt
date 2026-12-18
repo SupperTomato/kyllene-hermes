@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -50,6 +51,10 @@ import com.composeunstyled.UnstyledDialog
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.body
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.heading as headingStyle
+import dev.hermeskotlin.designsystem.bodySmall
+import dev.hermeskotlin.designsystem.surfaceElevated
+import dev.hermeskotlin.designsystem.scrim
 import dev.hermeskotlin.designsystem.text as textColor
 import dev.hermeskotlin.designsystem.textSecondary
 import dev.hermeskotlin.designsystem.title as titleStyle
@@ -105,8 +110,11 @@ class OpenModals {
 /** The window's [OpenModals]; the app's theme gives each window its own. */
 val LocalOpenModals = staticCompositionLocalOf { OpenModals() }
 
+/** A dialog's corner radius. */
+private val DIALOG_RADIUS = 26.dp
+
 /**
- * Centered modal panel: [title], optional [message], free [content] (e.g. a text field) and a
+ * Centered modal panel in sheet glass: [title] (Sora 17), optional [message], free [content] (e.g. a text field) and a
  * right-aligned row of [actions]. Tapping the scrim or Back calls [onDismissRequest].
  */
 @Composable
@@ -123,7 +131,7 @@ fun Dialog(
     UnstyledDialog(
         visible = visible,
         onDismissRequest = onDismissRequest,
-        overlay = { Scrim(scrimColor = Color.Black.copy(alpha = 0.45f), enter = fadeIn(), exit = fadeOut()) },
+        overlay = { Scrim(scrimColor = Theme[colors][scrim], enter = fadeIn(), exit = fadeOut()) },
     ) {
         val desktop = LocalDesktopLayout.current
         // A desktop's dialog takes the keyboard as it opens, so Escape closes it as a desktop dialog's does, even
@@ -154,17 +162,16 @@ fun Dialog(
                         },
                 ),
             ) {
-                Surface(Modifier.fillMaxWidth(), elevated = true) {
-                    Column(Modifier.padding(if (desktop) 18.dp else 20.dp), verticalArrangement = Arrangement.spacedBy(if (desktop) 12.dp else 16.dp)) {
-                        // A desktop dialog's title is a heading, not a page's.
-                        val heading = Theme[typography][titleStyle]
+                // Sheet glass at radius 26, lifted on the floating shadow; the title in Sora at 17.
+                Box(Modifier.fillMaxWidth().glass(RoundedCornerShape(DIALOG_RADIUS), Theme[colors][surfaceElevated], floating = true)) {
+                    Column(Modifier.padding(if (desktop) 18.dp else 20.dp), verticalArrangement = Arrangement.spacedBy(if (desktop) 10.dp else 12.dp)) {
                         Text(
                             title,
-                            style = if (desktop) heading.copy(fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold) else heading,
+                            style = Theme[typography][headingStyle].copy(fontSize = 17.sp, lineHeight = 21.sp),
                             color = Theme[colors][textColor],
                         )
                         if (message != null) {
-                            Text(message, style = Theme[typography][body], color = Theme[colors][textSecondary])
+                            Text(message, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
                         }
                         content()
                         Row(

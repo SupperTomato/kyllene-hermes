@@ -8,6 +8,11 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.compositeOver
+import dev.hermeskotlin.designsystem.surface2
+import dev.hermeskotlin.designsystem.accentSoft
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -24,19 +29,23 @@ import dev.hermeskotlin.designsystem.surface3
 import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
- * A grey stand-in for content on its way, with a light sweeping across it. Screen readers skip it; the screen
- * says it's loading some other way.
+ * A glass stand-in for content on its way, with a slow gold-tinted light sweeping across it. Screen readers skip it;
+ * the screen says it's loading some other way. Still with reduced motion or in battery saver.
  */
 @Composable
 fun Skeleton(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(10.dp)) {
-    val base = Theme[colors][surface]
-    val light = Theme[colors][surface3]
-    val sweep by rememberInfiniteTransition(label = "skeleton").animateFloat(
-        initialValue = -1f,
-        targetValue = 2f,
-        animationSpec = infiniteRepeatable(tween(SWEEP_MILLIS, easing = LinearEasing), RepeatMode.Restart),
-        label = "sweep",
-    )
+    val base = Theme[colors][surface2]
+    val light = Theme[colors][accentSoft].compositeOver(Theme[colors][surface3])
+    val sweep by if (lunaMotionAllowed()) {
+        rememberInfiniteTransition(label = "skeleton").animateFloat(
+            initialValue = -1f,
+            targetValue = 2f,
+            animationSpec = infiniteRepeatable(tween(SWEEP_MILLIS, easing = LinearEasing), RepeatMode.Restart),
+            label = "sweep",
+        )
+    } else {
+        remember { mutableFloatStateOf(0.5f) }
+    }
     Box(
         modifier
             .clearAndSetSemantics {}
@@ -54,4 +63,4 @@ fun Skeleton(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(10
     )
 }
 
-private const val SWEEP_MILLIS = 1600
+private const val SWEEP_MILLIS = 2200

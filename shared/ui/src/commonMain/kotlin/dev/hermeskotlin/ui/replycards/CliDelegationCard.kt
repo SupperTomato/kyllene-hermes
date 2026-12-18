@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.replycards
 
+import dev.hermeskotlin.designsystem.fade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -54,7 +55,7 @@ internal fun CliDelegationCard(tool: ToolActivity) {
     val name = stringResource(if (run.cli == CliDelegation.Cli.ClaudeCode) Res.string.rcards_cli_claude else Res.string.rcards_cli_codex)
     Column(
         Modifier.fillMaxWidth().padding(top = 4.dp).clip(shape).border(1.dp, Theme[colors][stroke], shape)
-            .background(Theme[colors][surface2].copy(alpha = 0.4f))
+            .background(Theme[colors][surface2].fade(0.4f))
             .handCursor().clickable(role = Role.Button) { open = !open }
             .padding(10.dp).animateContentSize(),
         verticalArrangement = Arrangement.spacedBy(6.dp),

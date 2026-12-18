@@ -58,6 +58,7 @@ import androidx.compose.foundation.focusGroup
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.LocalDesktopLayout
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.scrim
 import dev.hermeskotlin.designsystem.sidebar as sidebarColor
 import dev.hermeskotlin.designsystem.stroke
 import kotlinx.coroutines.launch
@@ -293,7 +294,7 @@ fun SidebarLayout(
                     Modifier
                         .fillMaxSize()
                         .zIndex(1f)
-                        .background(Color.Black.copy(alpha = 0.4f * p))
+                        .background(Theme[colors][scrim].let { it.copy(alpha = it.alpha * p) })
                         .pointerInput(Unit) { detectTapGestures { scope.launch { state.close() } } },
                 )
             }

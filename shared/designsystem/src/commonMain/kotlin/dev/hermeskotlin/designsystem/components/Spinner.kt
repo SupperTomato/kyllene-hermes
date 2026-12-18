@@ -22,7 +22,7 @@ import dev.hermeskotlin.designsystem.accent
 import dev.hermeskotlin.designsystem.LocalDesignWords
 import dev.hermeskotlin.designsystem.colors
 
-/** The one loader. */
+/** The one loader: a thin gold arc turning, as the moon's working ring does, over a faint track. */
 @Composable
 fun Spinner(
     modifier: Modifier = Modifier.size(20.dp),
@@ -32,14 +32,14 @@ fun Spinner(
     val rotation by transition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing), RepeatMode.Restart),
+        animationSpec = infiniteRepeatable(tween(1100, easing = LinearEasing), RepeatMode.Restart),
         label = "rotation",
     )
     val loading = LocalDesignWords.current.loading
     Canvas(modifier.semantics { contentDescription = loading }) {
-        val strokeWidth = size.minDimension * 0.12f
+        val strokeWidth = (size.minDimension * 0.08f).coerceAtLeast(1.5.dp.toPx())
         drawArc(
-            color = color.copy(alpha = 0.2f),
+            color = color.copy(alpha = color.alpha * 0.16f),
             startAngle = 0f,
             sweepAngle = 360f,
             useCenter = false,
@@ -48,7 +48,7 @@ fun Spinner(
         drawArc(
             color = color,
             startAngle = rotation,
-            sweepAngle = 90f,
+            sweepAngle = 110f,
             useCenter = false,
             style = Stroke(strokeWidth, cap = StrokeCap.Round),
         )

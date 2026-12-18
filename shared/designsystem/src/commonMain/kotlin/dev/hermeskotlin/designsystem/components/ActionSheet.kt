@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.roundToIntRect
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.LocalDesktopLayout
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.lift
 import dev.hermeskotlin.designsystem.radii
 import dev.hermeskotlin.designsystem.radiusMedium
 import dev.hermeskotlin.designsystem.stroke
@@ -122,7 +123,9 @@ expect fun MenuPopup(position: PopupPositionProvider, onDismiss: () -> Unit, act
  */
 @Composable
 fun MenuPanel(modifier: Modifier = Modifier, minWidth: Dp = 220.dp, content: @Composable ColumnScope.() -> Unit) {
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+    // Luna's menus: glass at radius 18, lifted on the floating shadow.
+    val shape = RoundedCornerShape(LUNA_MENU_RADIUS)
+    val lifted = Theme[colors][lift]
     val window = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
     // The panel takes the keyboard as it opens, so the arrow keys walk its rows, as a desktop menu's do, and
     // Enter picks the one they're on.
@@ -170,7 +173,7 @@ fun MenuPanel(modifier: Modifier = Modifier, minWidth: Dp = 220.dp, content: @Co
                 .widthIn(min = minWidth, max = 300.dp)
                 .width(IntrinsicSize.Max)
                 .heightIn(max = (window - MENU_MARGIN * 2).coerceAtLeast(120.dp))
-                .shadow(16.dp, shape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.22f))
+                .shadow(18.dp, shape, ambientColor = lifted, spotColor = lifted)
                 .clip(shape)
                 .background(Theme[colors][surfaceElevated])
                 .border(1.dp, Theme[colors][stroke], shape)

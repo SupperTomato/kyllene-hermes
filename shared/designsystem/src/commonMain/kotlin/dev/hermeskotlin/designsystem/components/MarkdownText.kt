@@ -32,6 +32,12 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.textSecondary
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -203,8 +209,9 @@ fun MarkdownText(
         text = bodyStyle.color,
         codeBackground = Theme[colors][well],
         // Translucent: Compose paints a span's background over a text selection's highlight, so an opaque one
-        // hides the selection on the code. A faint wash of the text color reads as the same chip in either theme.
-        inlineCodeBackground = Theme[colors][textColor].copy(
+        // hides the selection on the code. The raised glass where it is translucent (Night), else a faint wash of
+        // the text color (Dawn's raised glass is opaque white).
+        inlineCodeBackground = Theme[colors][surface2].takeIf { it.alpha < 1f } ?: Theme[colors][textColor].copy(
             alpha = if (Theme[colors][background].luminance() < 0.5f) INLINE_CODE_WASH_DARK else INLINE_CODE_WASH,
         ),
         dividerColor = Theme[colors][stroke],
@@ -222,7 +229,7 @@ fun MarkdownText(
         text = replyStyle,
         code = codeStyle,
         inlineCode = codeStyle,
-        quote = replyStyle.copy(color = Theme[colors][textTertiary]),
+        quote = replyStyle.copy(color = Theme[colors][textSecondary]),
         paragraph = replyStyle,
         ordered = replyStyle,
         bullet = replyStyle,
@@ -240,6 +247,8 @@ fun MarkdownText(
             unorderedList = { DotList(it.content, it.node, it.listDepth) },
             table = { FittedTable(it.content, it.node, it.typography.table) },
             alert = { ReplyAlert(it) },
+            // A quote sits on a soft panel of the accent's tint, with no coloured rail.
+            blockQuote = { ReplyQuote(it.content, it.node, it.typography.quote) },
         )
     }
     val density = LocalDensity.current
@@ -283,7 +292,7 @@ fun MarkdownText(
             typography = markdownTypography,
             modifier = modifier.fillMaxWidth(),
             padding = markdownPadding(block = 4.dp, list = 2.dp, listItemTop = 2.dp, listItemBottom = 2.dp),
-            dimens = markdownDimens(codeBackgroundCornerSize = Theme[radii][radiusMedium], tableCornerSize = Theme[radii][radiusMedium]),
+            dimens = markdownDimens(codeBackgroundCornerSize = Theme[radii][radiusMedium], blockQuoteThickness = 0.dp, tableCornerSize = Theme[radii][radiusMedium]),
             annotator = annotator,
             inlineContent = inlineContent,
             imageTransformer = PictureTransformer,
@@ -676,4 +685,25 @@ fun CopyButton(
         tint = Theme[colors][textTertiary],
         iconSize = 16.dp,
     )
+}
+
+/** A block quote on raised glass with a short gold rail at its start, its text in the secondary colour. */
+@Composable
+private fun ReplyQuote(content: String, node: org.intellij.markdown.ast.ASTNode, style: androidx.compose.ui.text.TextStyle) {
+    val shape = RoundedCornerShape(12.dp)
+    val rail = Theme[colors][accentStroke]
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+            .background(Theme[colors][surface2], shape)
+            .drawBehind {
+                val w = 2.5.dp.toPx()
+                val inset = 10.dp.toPx()
+                drawRoundRect(rail, topLeft = Offset(0f, inset), size = Size(w, (size.height - inset * 2).coerceAtLeast(w)), cornerRadius = CornerRadius(w / 2))
+            }
+            .padding(start = 8.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+    ) {
+        com.mikepenz.markdown.compose.elements.MarkdownBlockQuote(content, node, style)
+    }
 }

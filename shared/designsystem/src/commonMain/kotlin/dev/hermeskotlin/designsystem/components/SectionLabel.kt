@@ -9,16 +9,16 @@ import androidx.compose.ui.semantics.semantics
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.colors
-import dev.hermeskotlin.designsystem.eyebrow
+import dev.hermeskotlin.designsystem.label as labelStyle
 import dev.hermeskotlin.designsystem.textTertiary
 import dev.hermeskotlin.designsystem.typography
 
-/** "SESSIONS": a section heading in quiet spaced capitals, read out as written rather than spelled. */
+/** "Pinned": a section heading in sentence case, small and quiet (never all capitals), marked as a heading. */
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier, color: Color = Theme[colors][textTertiary]) {
     Text(
-        text.uppercase(),
-        style = Theme[typography][eyebrow],
+        text,
+        style = Theme[typography][labelStyle],
         color = color,
         singleLine = true,
         modifier = modifier.semantics {

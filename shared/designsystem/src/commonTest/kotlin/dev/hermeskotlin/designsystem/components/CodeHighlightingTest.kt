@@ -67,7 +67,7 @@ class CodeHighlightingTest {
             listOf(CodeSpan(0, 3, CodeToken.Keyword), CodeSpan(3, 4, CodeToken.Punctuation), CodeSpan(4, 9, CodeToken.Text)),
             colors,
         )
-        assertEquals(listOf(Color(0xFFCF222E)), text.spanStyles.map { it.item.color })
+        assertEquals(listOf(colors.keyword), text.spanStyles.map { it.item.color })
         assertEquals(0 to 3, text.spanStyles.single().let { it.start to it.end })
     }
 }

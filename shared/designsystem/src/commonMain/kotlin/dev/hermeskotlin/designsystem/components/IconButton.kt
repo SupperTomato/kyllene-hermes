@@ -1,7 +1,9 @@
 package dev.hermeskotlin.designsystem.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -22,7 +24,10 @@ import dev.hermeskotlin.designsystem.radii
 import dev.hermeskotlin.designsystem.radiusMedium
 import dev.hermeskotlin.designsystem.textSecondary
 
-/** A 48dp square ([MinTouchTarget]), icon-only button for toolbars and rows. [contentDescription] is required for accessibility. */
+/**
+ * An icon-only button for toolbars and rows: a round 48dp touch target ([MinTouchTarget]) with a 42dp press circle
+ * and the glyph in the secondary text colour. [contentDescription] is required for accessibility.
+ */
 @Composable
 fun IconButton(
     icon: ImageVector,
@@ -37,14 +42,14 @@ fun IconButton(
 ) {
     val size = MinTouchTarget
     val desktop = LocalDesktopLayout.current
-    // A desktop's toolbar button is a tighter square with a smaller glyph, as its 36dp size suits.
-    val shape = RoundedCornerShape(if (desktop) 8.dp else Theme[radii][radiusMedium])
+    // A desktop's toolbar button is a tighter square with a smaller glyph, as its 36dp size suits; a phone's is round.
+    val shape = if (desktop) RoundedCornerShape(8.dp) else CircleShape
     val glyph = if (desktop && iconSize == 20.dp) 18.dp else iconSize
     val button = @Composable { outer: Modifier ->
         UnstyledButton(
             onClick = onClick,
             enabled = enabled,
-            modifier = outer.handCursor(enabled).size(size).clip(shape).background(containerColor).alpha(if (enabled) 1f else 0.45f),
+            modifier = outer.handCursor(enabled).size(size).padding(if (desktop) 0.dp else 3.dp).clip(shape).background(containerColor).alpha(if (enabled) 1f else 0.45f),
             // On a filled button the focus ring is in the icon's color, which shows on the fill.
             indication = rememberHoverIndication(tint, ring = if (containerColor.alpha > 0f) tint else Theme[colors][accent], shape = shape),
         ) {

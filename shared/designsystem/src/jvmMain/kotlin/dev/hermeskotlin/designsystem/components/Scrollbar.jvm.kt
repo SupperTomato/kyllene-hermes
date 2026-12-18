@@ -12,6 +12,7 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.strokeStrong
 import dev.hermeskotlin.designsystem.text
 import androidx.compose.foundation.HorizontalScrollbar as FoundationHorizontalScrollbar
 import androidx.compose.foundation.VerticalScrollbar as FoundationScrollbar
@@ -40,13 +41,14 @@ private fun Modifier.arrowCursor(scrolls: Boolean) = if (scrolls) pointerHoverIc
 /** A thin rounded thumb in the text's colour, faint until the mouse is on it. */
 @Composable
 private fun scrollbarStyle(): ScrollbarStyle {
-    val ink = Theme[colors][text]
+    // Thin and quiet in the strong hairline's colour, firmer under the mouse.
+    val ink = Theme[colors][strokeStrong]
     return ScrollbarStyle(
         minimalHeight = 32.dp,
         thickness = 6.dp,
         shape = RoundedCornerShape(3.dp),
         hoverDurationMillis = 200,
-        unhoverColor = ink.copy(alpha = 0.18f),
-        hoverColor = ink.copy(alpha = 0.40f),
+        unhoverColor = ink.copy(alpha = (ink.alpha * 1.3f).coerceAtMost(1f)),
+        hoverColor = ink.copy(alpha = (ink.alpha * 2.6f).coerceAtMost(1f)),
     )
 }

@@ -1,5 +1,6 @@
 package dev.hermeskotlin.designsystem.components
 
+import dev.hermeskotlin.designsystem.fade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -297,21 +298,23 @@ internal fun ReplyAlert(model: MarkdownComponentModel) {
     val type = remember(model.node, model.content) { model.node.findAlertType(model.content) } ?: MarkdownAlertType.NOTE
     val words = LocalReplyMarkdownWords.current
     val dark = Theme[colors][background].luminance() < 0.5f
-    val (tint, icon, title) = when (type) {
-        MarkdownAlertType.NOTE -> Triple(Theme[colors][accentText], Lucide.Info, words.note)
-        MarkdownAlertType.TIP -> Triple(Theme[colors][success], Lucide.Lightbulb, words.tip)
-        MarkdownAlertType.IMPORTANT -> Triple(if (dark) Color(0xFFB392F0) else Color(0xFF8250DF), Lucide.MessageSquareWarning, words.important)
-        MarkdownAlertType.WARNING -> Triple(Theme[colors][warning], Lucide.TriangleAlert, words.warning)
-        MarkdownAlertType.CAUTION -> Triple(Theme[colors][danger], Lucide.OctagonAlert, words.caution)
+    // Each kind in its category tint: a soft panel of it, and its title and icon in the tint's glyph colour.
+    val (hue, icon, title) = when (type) {
+        MarkdownAlertType.NOTE -> Triple(Theme[colors][tintPeriwinkle], Lucide.Info, words.note)
+        MarkdownAlertType.TIP -> Triple(Theme[colors][tintMint], Lucide.Lightbulb, words.tip)
+        MarkdownAlertType.IMPORTANT -> Triple(Theme[colors][tintLilac], Lucide.MessageSquareWarning, words.important)
+        MarkdownAlertType.WARNING -> Triple(Theme[colors][tintAmber], Lucide.TriangleAlert, words.warning)
+        MarkdownAlertType.CAUTION -> Triple(Theme[colors][tintRose], Lucide.OctagonAlert, words.caution)
     }
+    val tint = tintedIconColors(hue, dark, Theme[colors][text], Theme[colors][surface2]).second
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
     Box(
         Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
             .clip(shape)
-            .background(tint.copy(alpha = if (dark) 0.10f else 0.07f))
-            .border(1.dp, tint.copy(alpha = 0.32f), shape),
+            .background(hue.copy(alpha = if (dark) 0.10f else 0.14f))
+            .border(1.dp, hue.copy(alpha = if (dark) 0.30f else 0.45f), shape),
     ) {
         MarkdownAlert(
             model.content,
@@ -428,7 +431,7 @@ internal fun DetailsSection(summary: String, content: String, startsOpen: Boolea
             }
         }
         if (open) {
-            Box(Modifier.fillMaxWidth().background(Theme[colors][surface2].copy(alpha = 0.4f)).padding(horizontal = 12.dp, vertical = 6.dp)) {
+            Box(Modifier.fillMaxWidth().background(Theme[colors][surface2].fade(0.4f)).padding(horizontal = 12.dp, vertical = 6.dp)) {
                 MarkdownText(content, streaming = streaming)
             }
         }

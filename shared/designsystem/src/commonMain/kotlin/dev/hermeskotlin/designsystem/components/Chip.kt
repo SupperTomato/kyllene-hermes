@@ -34,11 +34,12 @@ import androidx.compose.ui.unit.sp
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.rememberHoverIndication
-import dev.hermeskotlin.designsystem.code
+import dev.hermeskotlin.designsystem.accentSoft
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.accentText
+import dev.hermeskotlin.designsystem.surface
 import dev.hermeskotlin.designsystem.colors
-import dev.hermeskotlin.designsystem.inverse
 import dev.hermeskotlin.designsystem.label
-import dev.hermeskotlin.designsystem.onInverse
 import dev.hermeskotlin.designsystem.stroke
 import dev.hermeskotlin.designsystem.surface2
 import dev.hermeskotlin.designsystem.textSecondary
@@ -46,8 +47,9 @@ import dev.hermeskotlin.designsystem.textTertiary
 import dev.hermeskotlin.designsystem.typography
 
 /**
- * A filter toggle: a ringed pill, filled with the inverse colour when selected. [count] follows the label
- * in mono, in [countColor] (e.g. warning for what needs the user) while unselected.
+ * A filter toggle: a 34dp glass pill with a hairline; selected, it takes the accent's tint, edge and text colour.
+ * [count] follows the label in the accent's text colour, or in [countColor] when one is given (e.g. warning for what
+ * needs the user) while unselected.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -57,16 +59,16 @@ fun Chip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     count: Int? = null,
-    countColor: Color = Theme[colors][textTertiary],
+    countColor: Color = Theme[colors][accentText],
     /** A long press, such as for the chip's options; [onLongClickLabel] says what it does. Null: none. */
     onLongClick: (() -> Unit)? = null,
     onLongClickLabel: String? = null,
 ) {
     val shape = CircleShape
-    val content = if (selected) Theme[colors][onInverse] else Theme[colors][textSecondary]
+    val content = if (selected) Theme[colors][accentText] else Theme[colors][textSecondary]
     val interaction = remember { MutableInteractionSource() }
     val desktop = LocalDesktopLayout.current
-    // A 32dp pill drawn inside a full-height touch target; on the desktop a 28dp one, rows of them packed closer.
+    // A 34dp pill drawn inside a full-height touch target; on the desktop a 28dp one, rows of them packed closer.
     Box(
         modifier
             .heightIn(min = if (desktop) 32.dp else MinTouchTarget)
@@ -106,12 +108,12 @@ fun Chip(
     ) {
         Row(
             Modifier
-                .heightIn(min = if (desktop) 28.dp else 32.dp)
+                .heightIn(min = if (desktop) 28.dp else 34.dp)
                 .clip(shape)
-                .border(1.dp, if (selected) Color.Transparent else Theme[colors][stroke], shape)
-                .background(Theme[colors][if (selected) inverse else surface2], shape)
+                .border(1.dp, if (selected) Theme[colors][accentStroke] else Theme[colors][stroke], shape)
+                .background(Theme[colors][if (selected) accentSoft else surface], shape)
                 .indication(interaction, rememberHoverIndication(content, shape))
-                .padding(horizontal = if (desktop) 11.dp else 12.dp, vertical = if (desktop) 3.dp else 4.dp),
+                .padding(horizontal = if (desktop) 11.dp else 14.dp, vertical = if (desktop) 3.dp else 4.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -124,7 +126,7 @@ fun Chip(
             if (count != null) {
                 Text(
                     count.toString(),
-                    style = Theme[typography][code].copy(fontSize = 12.sp),
+                    style = Theme[typography][label].copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
                     color = if (selected) content else countColor,
                     singleLine = true,
                 )

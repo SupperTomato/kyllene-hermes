@@ -62,6 +62,7 @@ import dev.hermeskotlin.designsystem.body
 import dev.hermeskotlin.designsystem.bodySmall
 import dev.hermeskotlin.designsystem.code
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.lift
 import dev.hermeskotlin.designsystem.radii
 import dev.hermeskotlin.designsystem.radiusMedium
 import dev.hermeskotlin.designsystem.stroke
@@ -70,6 +71,9 @@ import dev.hermeskotlin.designsystem.text as textColor
 import dev.hermeskotlin.designsystem.textSecondary
 import dev.hermeskotlin.designsystem.textTertiary
 import dev.hermeskotlin.designsystem.typography
+
+/** The corner radius of Luna's menus and action panels. */
+internal val LUNA_MENU_RADIUS = 18.dp
 
 /** How far the fade reaches in from an edge that has more rows past it. */
 private val MENU_FADE = 40.dp
@@ -104,7 +108,9 @@ fun DropdownMenu(
     items: @Composable DropdownMenuPanelScope.() -> Unit,
     anchor: @Composable () -> Unit,
 ) {
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+    // Luna's menus: glass at radius 18, lifted on the floating shadow.
+    val shape = RoundedCornerShape(LUNA_MENU_RADIUS)
+    val lifted = Theme[colors][lift]
     UnstyledDropdownMenu(
         expanded,
         onExpandedChange,
@@ -134,7 +140,7 @@ fun DropdownMenu(
                     .widthIn(min = 200.dp, max = 280.dp)
                     // As wide as the widest row, so every row can fill it and take a tap anywhere across.
                     .width(IntrinsicSize.Max)
-                    .shadow(16.dp, shape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.20f))
+                    .shadow(18.dp, shape, ambientColor = lifted, spotColor = lifted)
                     .clip(shape)
                     .background(Theme[colors][surfaceElevated])
                     .border(1.dp, Theme[colors][stroke], shape)
@@ -198,7 +204,7 @@ fun DropdownMenuPanelScope.MenuAction(text: String, icon: ImageVector, onClick: 
 /** A menu row's measures: a finger's on a phone, a pointer's (compact, as desktop menus are) on a desktop. */
 private class MenuRowSize(val height: Dp, val horizontal: Dp, val vertical: Dp, val gap: Dp, val icon: Dp, val style: ThemeToken<TextStyle>) {
     companion object {
-        private val Phone = MenuRowSize(48.dp, 16.dp, 12.dp, 12.dp, 18.dp, body)
+        private val Phone = MenuRowSize(44.dp, 16.dp, 10.dp, 12.dp, 18.dp, body)
         private val Desktop = MenuRowSize(32.dp, 12.dp, 6.dp, 10.dp, 16.dp, bodySmall)
 
         @Composable

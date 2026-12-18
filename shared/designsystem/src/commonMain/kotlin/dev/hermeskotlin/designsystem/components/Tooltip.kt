@@ -10,6 +10,8 @@ import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.caption
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.text as textColor
+import dev.hermeskotlin.designsystem.surfaceElevated
 import dev.hermeskotlin.designsystem.inverse
 import dev.hermeskotlin.designsystem.onInverse
 import dev.hermeskotlin.designsystem.stroke
@@ -26,14 +28,15 @@ expect fun Tooltip(text: String, modifier: Modifier = Modifier, content: @Compos
 /** The label a [Tooltip] shows. */
 @Composable
 internal fun TooltipLabel(text: String) {
-    val shape = RoundedCornerShape(6.dp)
+    // Small sheet glass, as Luna's floating panels are.
+    val shape = RoundedCornerShape(9.dp)
     Text(
         text,
         style = Theme[typography][caption],
-        color = Theme[colors][onInverse],
+        color = Theme[colors][textColor],
         modifier = Modifier
-            .background(Theme[colors][inverse], shape)
+            .background(Theme[colors][surfaceElevated], shape)
             .border(1.dp, Theme[colors][stroke], shape)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .padding(horizontal = 9.dp, vertical = 5.dp),
     )
 }

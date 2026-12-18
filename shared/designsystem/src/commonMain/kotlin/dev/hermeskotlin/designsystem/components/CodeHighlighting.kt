@@ -34,22 +34,25 @@ data class SyntaxColors(
     }
 
     companion object {
-        /** GitHub's light syntax colors, on the light theme's near-white code surface. */
+        /**
+         * Luna's light syntax colours: the category tints deepened to read at 4.5:1 on the light code wells (rose
+         * keywords, mint strings, amber literals, lilac annotations, quiet ink comments).
+         */
         val Light = SyntaxColors(
-            keyword = Color(0xFFCF222E),
-            string = Color(0xFF0A3069),
-            literal = Color(0xFF0550AE),
-            comment = Color(0xFF6E7781),
-            annotation = Color(0xFF8250DF),
+            keyword = Color(0xFFA8335F),
+            string = Color(0xFF0B6E59),
+            literal = Color(0xFF8A5A0B),
+            comment = Color(0xFF656B7A),
+            annotation = Color(0xFF6A4BC4),
         )
 
-        /** GitHub's dark syntax colors; they read on both the dark and the pure black surface. */
+        /** Luna's dark syntax colours: the category tints themselves; they read on the night, dark and pure black wells. */
         val Dark = SyntaxColors(
-            keyword = Color(0xFFFF7B72),
-            string = Color(0xFFA5D6FF),
-            literal = Color(0xFF79C0FF),
-            comment = Color(0xFF8B949E),
-            annotation = Color(0xFFD2A8FF),
+            keyword = Color(0xFFF2A7C3),
+            string = Color(0xFF82DCC6),
+            literal = Color(0xFFF3C27E),
+            comment = Color(0xFF8791AB),
+            annotation = Color(0xFFC6A8FF),
         )
     }
 }

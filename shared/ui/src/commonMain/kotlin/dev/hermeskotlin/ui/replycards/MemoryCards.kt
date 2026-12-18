@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.replycards
 
+import dev.hermeskotlin.designsystem.fade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -82,7 +83,7 @@ internal fun MemoryContextNotice(lift: MemoryRecall.Lifted?, key: String) {
     val memory = lift.memory ?: return
     var open by rememberSaveable(key) { mutableStateOf(false) }
     val shape = RoundedCornerShape(Theme[radii][radiusSmall])
-    Column(Modifier.fillMaxWidth(0.88f).clip(shape).background(Theme[colors][surface2].copy(alpha = 0.6f)).animateContentSize()) {
+    Column(Modifier.fillMaxWidth(0.88f).clip(shape).background(Theme[colors][surface2].fade(0.6f)).animateContentSize()) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 32.dp).handCursor().clickable(role = Role.Button) { open = !open }.padding(horizontal = 10.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,

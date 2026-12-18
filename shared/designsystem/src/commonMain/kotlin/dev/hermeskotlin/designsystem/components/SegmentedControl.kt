@@ -18,7 +18,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.unit.DpOffset
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.accentText
+import dev.hermeskotlin.designsystem.background
+import dev.hermeskotlin.designsystem.lift
+import dev.hermeskotlin.designsystem.surface3
+import dev.hermeskotlin.designsystem.textSecondary
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -62,8 +71,9 @@ import dev.hermeskotlin.designsystem.typography
 import dev.hermeskotlin.designsystem.well
 
 /**
- * Equal-width options in a recessed pill track; the selected one sits on a raised thumb. Each option is a
- * full-height touch target, with an optional [optionIcon] before its label.
+ * Equal-width options in a recessed track (radius 14); the selected one sits on a thumb: the accent's tint with its
+ * hairline at Night, white on a soft shadow at Dawn. Each option is a full-height touch target, with an optional
+ * [optionIcon] before its label.
  */
 @Composable
 fun <T> SegmentedControl(
@@ -78,21 +88,21 @@ fun <T> SegmentedControl(
     /** Off, the options are dimmed and say so to accessibility services, and a tap does nothing. */
     enabled: Boolean = true,
 ) {
-    val track = Theme[colors][well]
-    val ring = Theme[colors][stroke]
+    val track = Theme[colors][surface3]
+    val night = Theme[colors][background].luminanceBelowHalf()
+    val shadowColor = Theme[colors][lift]
     val badges = LocalDensity.current.fontScale <= 1.3f
     Row(
         modifier
             .fillMaxWidth()
             .heightIn(min = MinTouchTarget)
             .height(IntrinsicSize.Min)
-            // The track is drawn 4dp in from the touch area's top and bottom.
+            // The track is drawn 3dp in from the touch area's top and bottom.
             .drawBehind {
-                val inset = 4.dp.toPx()
+                val inset = 3.dp.toPx()
                 val h = size.height - inset * 2
-                val corner = CornerRadius(h / 2)
+                val corner = CornerRadius(minOf(14.dp.toPx(), h / 2))
                 drawRoundRect(track, topLeft = Offset(0f, inset), size = Size(size.width, h), cornerRadius = corner)
-                drawRoundRect(ring, topLeft = Offset(0f, inset), size = Size(size.width, h), cornerRadius = corner, style = Stroke(1.dp.toPx()))
             }
             .padding(horizontal = 3.dp)
             // Left and Right step to the next option on the desktop, as a radio group's arrows do.
@@ -117,8 +127,10 @@ fun <T> SegmentedControl(
             val isSelected = option == selected
             val interaction = remember { MutableInteractionSource() }
             val fill by animateColorAsState(if (isSelected) Theme[colors][thumb] else Color.Transparent)
-            val edge by animateColorAsState(if (isSelected) Theme[colors][strokeStrong] else Color.Transparent)
-            val content = (if (isSelected) Theme[colors][text] else Theme[colors][textTertiary]).let { if (enabled) it else it.copy(alpha = it.alpha * 0.5f) }
+            val edge by animateColorAsState(if (isSelected && night) Theme[colors][accentStroke] else Color.Transparent)
+            val picked = if (night) Theme[colors][accentText] else Theme[colors][text]
+            val content = (if (isSelected) picked else Theme[colors][textSecondary]).let { if (enabled) it else it.copy(alpha = it.alpha * 0.5f) }
+            val thumbShape = RoundedCornerShape(11.dp)
             Box(
                 Modifier
                     .weight(1f)
@@ -130,11 +142,12 @@ fun <T> SegmentedControl(
                 Row(
                     Modifier
                         .fillMaxSize()
-                        .padding(vertical = 7.dp)
-                        .clip(CircleShape)
-                        .background(fill, CircleShape)
-                        .border(1.dp, edge, CircleShape)
-                        .indication(interaction, rememberHoverIndication(Theme[colors][text], CircleShape))
+                        .padding(vertical = 6.dp, horizontal = 1.dp)
+                        .then(if (isSelected && !night) Modifier.dropShadow(thumbShape, Shadow(radius = 3.dp, color = shadowColor, offset = DpOffset(0.dp, 1.dp))) else Modifier)
+                        .clip(thumbShape)
+                        .background(fill, thumbShape)
+                        .border(1.dp, edge, thumbShape)
+                        .indication(interaction, rememberHoverIndication(Theme[colors][text], thumbShape))
                         .padding(horizontal = 6.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically,
@@ -142,7 +155,7 @@ fun <T> SegmentedControl(
                     optionIcon(option)?.let { UnstyledIcon(it, contentDescription = null, tint = content, modifier = Modifier.size(13.dp)) }
                     Text(
                         optionLabel(option),
-                        style = Theme[typography][label].copy(fontSize = 13.sp, fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal),
+                        style = Theme[typography][label].copy(fontSize = 13.sp, fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium),
                         color = content,
                         // Large text wraps to a second line rather than cutting the label off; the track grows.
                         maxLines = 2,

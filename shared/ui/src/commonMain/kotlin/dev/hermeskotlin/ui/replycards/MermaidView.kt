@@ -60,9 +60,10 @@ internal fun rememberDiagramInk(): DiagramInk {
     val boxFill = Theme[colors][surface2]
     val ground = Theme[colors][background]
     val tint = Theme[colors][accent]
-    val series = listOf(tint, Theme[colors][success], Theme[colors][warning], Theme[colors][danger], Theme[colors][accentText], lines)
+    // Luna's chart palette: the accent, then the category tints (periwinkle, mint, rose, lilac, amber, sky).
+    val series = listOf(tint) + dev.hermeskotlin.designsystem.lunaSeriesTints.map { Theme[colors][it] }
     return remember(ink, quiet, lines, boxFill, ground, tint, series) {
-        // Six theme colours, then the same six lighter, so twelve slices or series stay apart.
+        // Seven theme colours, then the same seven lighter, so fourteen slices or series stay apart.
         DiagramInk(ink, quiet, lines, boxFill, ground, tint, series + series.map { it.copy(alpha = 0.55f) })
     }
 }

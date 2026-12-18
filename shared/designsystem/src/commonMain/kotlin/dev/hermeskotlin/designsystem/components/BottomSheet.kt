@@ -80,12 +80,14 @@ import dev.hermeskotlin.designsystem.rememberHoverIndication
 import dev.hermeskotlin.designsystem.body
 import dev.hermeskotlin.designsystem.bodySmall
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.radiusXLarge
+import dev.hermeskotlin.designsystem.radiusSheet
+import dev.hermeskotlin.designsystem.scrim
 import dev.hermeskotlin.designsystem.danger
 import dev.hermeskotlin.designsystem.dangerSoft
 import dev.hermeskotlin.designsystem.surface2
 import dev.hermeskotlin.designsystem.title as titleStyle
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
@@ -142,7 +144,7 @@ private fun DesktopSheet(
     UnstyledDialog(
         visible = visible,
         onDismissRequest = onDismiss,
-        overlay = { Scrim(scrimColor = if (anchor != null) Color.Transparent else Color.Black.copy(alpha = 0.45f), enter = fadeIn(), exit = fadeOut()) },
+        overlay = { Scrim(scrimColor = if (anchor != null) Color.Transparent else Theme[colors][scrim], enter = fadeIn(), exit = fadeOut()) },
     ) {
         // Here, so each opening starts without the last one's focus.
         var focusInside by remember { mutableStateOf(false) }
@@ -223,7 +225,7 @@ private fun DialogScope.SheetPanel(
     dismiss: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+    val shape = RoundedCornerShape(Theme[radii][radiusXLarge])
     DialogPanel(
         enter = fadeIn() + scaleIn(initialScale = 0.96f),
         exit = fadeOut() + scaleOut(targetScale = 0.96f),
@@ -231,9 +233,8 @@ private fun DialogScope.SheetPanel(
             .widthIn(max = DESKTOP_SHEET_WIDTH)
             .fillMaxWidth()
             // A popover floats over an undimmed window, so a shadow lifts it off what's under it, as a menu's does.
-            .then(if (popover) Modifier.shadow(16.dp, shape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.20f)) else Modifier)
-            .background(Theme[colors][surfaceElevated], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
+            // A popover floats over an undimmed window, so its lift shows; a centred panel's scrim does that job.
+            .glass(shape, Theme[colors][surfaceElevated], floating = popover)
             .onFocusChanged { onFocusInside(it.hasFocus) }
             .focusRequester(focus)
             .focusable()
@@ -246,6 +247,9 @@ private fun DialogScope.SheetPanel(
         Column(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp), content = content)
     }
 }
+
+/** How far a phone's sheet floats in from the screen's sides and bottom. */
+private val SHEET_INSET = 8.dp
 
 /** How wide a sheet opens on the desktop. */
 private val DESKTOP_SHEET_WIDTH = 560.dp
@@ -284,7 +288,8 @@ private fun PhoneSheet(visible: Boolean, onDismiss: () -> Unit, content: @Compos
             if (rules.onPosition(idle = idle, hidden = hidden, visible = stillVisible)) dismiss()
         }
     }
-    val shape = RoundedCornerShape(topStart = Theme[radii][radiusLarge], topEnd = Theme[radii][radiusLarge])
+    // On a phone the sheet floats 8dp in from the edges, round on every corner.
+    val shape = RoundedCornerShape(Theme[radii][radiusSheet])
 
     UnstyledModalBottomSheet(
         state = state,
@@ -292,7 +297,7 @@ private fun PhoneSheet(visible: Boolean, onDismiss: () -> Unit, content: @Compos
         // from the sheet's state rebuilt it mid-drag and every drag-down was cancelled. confirmDetentChange above
         // holds back early taps instead.
         properties = ModalBottomSheetProperties(dismissOnClickOutside = true, offsetForIme = false),
-        overlay = { Scrim(scrimColor = Color.Black.copy(alpha = 0.45f), enter = fadeIn(), exit = fadeOut()) },
+        overlay = { Scrim(scrimColor = Theme[colors][scrim], enter = fadeIn(), exit = fadeOut()) },
     ) {
         // Measure the keyboard space with the sheet, so its bottom anchor follows IME animation instead of
         // subtracting a changing inset from an independently animated sheet offset.
@@ -300,15 +305,16 @@ private fun PhoneSheet(visible: Boolean, onDismiss: () -> Unit, content: @Compos
         Box(Modifier.fillMaxWidth().statusBarsPadding().imePadding(), contentAlignment = Alignment.BottomCenter) {
             Sheet(
                 Modifier
+                    .navigationBarsPadding()
+                    .padding(start = SHEET_INSET, end = SHEET_INSET, bottom = SHEET_INSET)
                     .widthIn(max = 640.dp)
                     .fillMaxWidth()
-                    .background(Theme[colors][surfaceElevated], shape)
-                    .border(1.dp, Theme[colors][stroke], shape),
+                    .glass(shape, Theme[colors][surfaceElevated], floating = true),
             ) {
-                Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 12.dp)) {
-                    Box(Modifier.fillMaxWidth().padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
+                Column(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
+                    Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 10.dp), contentAlignment = Alignment.Center) {
                         DragIndication(
-                            Modifier.size(36.dp, 4.dp).background(Theme[colors][strokeStrong], CircleShape),
+                            Modifier.size(40.dp, 4.dp).background(Theme[colors][strokeStrong], CircleShape),
                         )
                     }
                     content()
@@ -377,7 +383,7 @@ fun SheetAction(
             Box(
                 Modifier
                     .size(34.dp)
-                    .background(if (destructive) Theme[colors][dangerSoft] else Theme[colors][surface2], RoundedCornerShape(10.dp)),
+                    .background(if (destructive) Theme[colors][dangerSoft] else Theme[colors][surface2], CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 UnstyledIcon(

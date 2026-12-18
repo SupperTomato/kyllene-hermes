@@ -13,6 +13,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import dev.hermeskotlin.designsystem.accentGlow
+import dev.hermeskotlin.designsystem.accentHigh
+import dev.hermeskotlin.designsystem.accentLow
+import dev.hermeskotlin.designsystem.accentText
+import dev.hermeskotlin.designsystem.dangerSoft
+import dev.hermeskotlin.designsystem.stroke
+import dev.hermeskotlin.designsystem.surface2
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -53,19 +63,24 @@ import dev.hermeskotlin.designsystem.typography
 /** The pointing hand under the mouse while [enabled], as a link has: what it's over can be clicked. */
 fun Modifier.handCursor(enabled: Boolean = true): Modifier = if (enabled) pointerHoverIcon(PointerIcon.Hand) else this
 
-/** [Inverse] is the text color filled in, for a strong action that isn't the screen's one primary, like Run now. */
+/**
+ * [Primary] is the screen's main action in a gold sphere's fill; [Secondary] glass with a hairline; [Outline] a hairline
+ * only; [Ghost] the accent's text, for quiet actions (Cancel, Learn more); [Danger] a soft red fill with red text;
+ * [Inverse] is the text color filled in, for a strong action that isn't the screen's one primary, like Run now.
+ */
 enum class ButtonVariant { Primary, Secondary, Outline, Ghost, Danger, Inverse }
 
 /** [desktopHeight] is the height under a mouse, where a button needn't be a thumb's size. */
 enum class ButtonSize(val height: Dp, val horizontalPadding: Dp, val iconSize: Dp, val fontSize: TextUnit, val desktopHeight: Dp) {
-    Small(36.dp, 14.dp, 15.dp, 13.sp, 30.dp),
-    Medium(44.dp, 18.dp, 16.dp, 14.sp, 36.dp),
-    Large(52.dp, 22.dp, 16.dp, 15.sp, 42.dp),
+    Small(36.dp, 15.dp, 16.dp, 13.5.sp, 30.dp),
+    Medium(44.dp, 18.dp, 18.dp, 14.5.sp, 36.dp),
+    Large(52.dp, 22.dp, 18.dp, 15.sp, 42.dp),
 }
 
 /**
- * The one button: always a pill. Style comes from [variant] and [size]; call sites don't restyle it.
- * A large primary button, the screen's main action, glows in the accent under it.
+ * The one button: always a pill (44 tall, 36 compact). Style comes from [variant] and [size]; call sites don't restyle
+ * it. A primary button is a gold fill lit from the top left (the accent's highlight through the accent to its shadow)
+ * with a soft glow in the accent under it.
  */
 @Composable
 fun Button(
@@ -85,21 +100,37 @@ fun Button(
     val shape = CircleShape
     val (container, content) = when (variant) {
         ButtonVariant.Primary -> Theme[colors][accent] to Theme[colors][onAccent]
-        ButtonVariant.Secondary -> Theme[colors][surface3] to Theme[colors][textColor]
+        ButtonVariant.Secondary -> Theme[colors][surface2] to Theme[colors][textColor]
         ButtonVariant.Outline -> Color.Transparent to Theme[colors][textColor]
-        ButtonVariant.Ghost -> Color.Transparent to Theme[colors][textColor]
-        ButtonVariant.Danger -> Theme[colors][danger] to Color.White
+        ButtonVariant.Ghost -> Color.Transparent to Theme[colors][accentText]
+        ButtonVariant.Danger -> Theme[colors][dangerSoft] to Theme[colors][danger]
         ButtonVariant.Inverse -> Theme[colors][inverse] to Theme[colors][onInverse]
     }
-    val outline = if (variant == ButtonVariant.Outline) {
-        Modifier.border(1.dp, Theme[colors][strokeStrong], shape)
+    val outline = when (variant) {
+        ButtonVariant.Outline -> Modifier.border(1.dp, Theme[colors][strokeStrong], shape)
+        ButtonVariant.Secondary -> Modifier.border(1.dp, Theme[colors][stroke], shape)
+        else -> Modifier
+    }
+    val glow = if (variant == ButtonVariant.Primary && enabled) {
+        val reach = if (size == ButtonSize.Large) 22.dp else 18.dp
+        Modifier.glow(shape, Shadow(radius = reach, color = Theme[colors][accentGlow].copy(alpha = Theme[colors][accentGlow].alpha * 0.7f), offset = DpOffset(0.dp, 6.dp)))
     } else {
         Modifier
     }
-    val glow = if (variant == ButtonVariant.Primary && size == ButtonSize.Large && enabled) {
-        Modifier.glow(shape, Shadow(radius = 18.dp, color = container.copy(alpha = 0.35f), offset = DpOffset(0.dp, 6.dp)))
+    // The primary fill is a gold sphere's: lit at the top left, deeper at the far edge.
+    val fill = if (variant == ButtonVariant.Primary) {
+        val high = Theme[colors][accentHigh]
+        val low = Theme[colors][accentLow]
+        Modifier.drawBehind {
+            drawRect(
+                Brush.radialGradient(
+                    0f to high, 0.45f to container, 1f to low,
+                    center = Offset(this.size.width * 0.3f, 0f), radius = maxOf(this.size.width, this.size.height) * 1.15f,
+                ),
+            )
+        }
     } else {
-        Modifier
+        Modifier.background(container, shape)
     }
     val main = variant == ButtonVariant.Primary || variant == ButtonVariant.Danger || variant == ButtonVariant.Inverse
 
@@ -115,7 +146,7 @@ fun Button(
             .then(outline)
             // Clipped after the glow, so the glow spreads past the pill and the press stays inside it.
             .clip(shape)
-            .background(container, shape),
+            .then(fill),
         // On a filled pill the keyboard's focus ring is in the text color: the accent would vanish on the accent.
         indication = rememberHoverIndication(content, ring = if (main) content else Theme[colors][accent], shape = shape),
         contentPadding = PaddingValues(horizontal = size.horizontalPadding),
@@ -133,7 +164,7 @@ fun Button(
                     text,
                     style = Theme[typography][label].copy(
                         fontSize = size.fontSize,
-                        fontWeight = if (main) FontWeight.SemiBold else FontWeight.Medium,
+                        fontWeight = FontWeight.SemiBold,
                     ),
                     // Large text wraps to a second line inside the pill rather than running out of it.
                     maxLines = 2,
@@ -156,7 +187,7 @@ private val ButtonIconGap = 8.dp
 @Composable
 fun ButtonSize.labelledIconWidth(text: String): Dp {
     val measurer = rememberTextMeasurer()
-    val style = Theme[typography][label].copy(fontSize = fontSize, fontWeight = FontWeight.Medium)
+    val style = Theme[typography][label].copy(fontSize = fontSize, fontWeight = FontWeight.SemiBold)
     return with(LocalDensity.current) {
         (measurer.measure(text, style = style, maxLines = 1, softWrap = false).size.width +
             2 * horizontalPadding.roundToPx() + iconSize.roundToPx() + ButtonIconGap.roundToPx()).toDp()

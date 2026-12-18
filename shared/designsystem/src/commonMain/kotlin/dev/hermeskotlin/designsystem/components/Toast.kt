@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.semantics.Role
@@ -40,6 +42,12 @@ import dev.hermeskotlin.designsystem.accent
 import dev.hermeskotlin.designsystem.LocalDesignWords
 import dev.hermeskotlin.designsystem.bodySmall
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.text as textColor
+import dev.hermeskotlin.designsystem.textTertiary
+import dev.hermeskotlin.designsystem.accentText
+import dev.hermeskotlin.designsystem.lift
+import dev.hermeskotlin.designsystem.stroke
+import dev.hermeskotlin.designsystem.surfaceElevated
 import dev.hermeskotlin.designsystem.inverse
 import dev.hermeskotlin.designsystem.label
 import dev.hermeskotlin.designsystem.onAccent
@@ -47,9 +55,9 @@ import dev.hermeskotlin.designsystem.onInverse
 import dev.hermeskotlin.designsystem.typography
 
 /**
- * A short confirmation that floats over the screen: a dark pill (light in dark mode) with an optional [icon] and
- * one optional action such as "Undo" in the accent. The caller places it, shows one at a time and takes it away
- * after a few seconds. Screen readers announce it.
+ * A short confirmation that floats over the screen: a 44dp pill of sheet glass, lifted, with an optional leading [icon]
+ * in the accent's text colour and one optional action such as "Undo" on the accent. The caller places it, shows one at
+ * a time and takes it away after a few seconds. Screen readers announce it.
  */
 @Composable
 fun Toast(
@@ -63,22 +71,24 @@ fun Toast(
     /** What a screen reader announces instead of [message], e.g. with the chat's name. */
     spokenMessage: String = message,
 ) {
-    val on = Theme[colors][onInverse]
+    val on = Theme[colors][textColor]
     // A pill for one line; a message that wraps keeps the same corners instead of a half-height radius.
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(22.dp)
     Row(
         modifier
             .widthIn(max = 480.dp)
-            .dropShadow(shape, Shadow(radius = 24.dp, color = Color.Black.copy(alpha = 0.22f), offset = DpOffset(0.dp, 8.dp)))
-            .background(Theme[colors][inverse], shape)
+            .heightIn(min = 44.dp)
+            .dropShadow(shape, Shadow(radius = 34.dp, color = Theme[colors][lift], offset = DpOffset(0.dp, 12.dp)))
+            .background(Theme[colors][surfaceElevated], shape)
+            .border(1.dp, Theme[colors][stroke], shape)
             // The action and × are full touch targets, which set the pill's height; the action pill sits 6dp from the end,
             // × at its own edge, and plain text keeps clear of it.
-            .padding(start = 16.dp, end = if (onDismiss != null) 0.dp else if (actionLabel != null) 6.dp else 16.dp)
+            .padding(start = if (icon != null) 12.dp else 16.dp, end = if (onDismiss != null) 0.dp else if (actionLabel != null) 6.dp else 16.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (icon != null) UnstyledIcon(icon, contentDescription = null, tint = on, modifier = Modifier.size(16.dp))
+        if (icon != null) UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(18.dp))
         Text(
             message,
             style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.Medium),
@@ -112,6 +122,6 @@ fun Toast(
                 }
             }
         }
-        if (onDismiss != null) IconButton(Lucide.X, contentDescription = LocalDesignWords.current.dismiss, onClick = onDismiss, tint = on.copy(alpha = 0.7f), iconSize = 16.dp)
+        if (onDismiss != null) IconButton(Lucide.X, contentDescription = LocalDesignWords.current.dismiss, onClick = onDismiss, tint = Theme[colors][textTertiary], iconSize = 16.dp)
     }
 }
