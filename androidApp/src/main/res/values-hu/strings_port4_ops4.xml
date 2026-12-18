@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, ops4: host health alert notifications (ops4/Ops4HostAlertsAndroid.kt). -->
+<resources>
+    <string name="ops4_host_title">Gépriasztás: %1$s</string>
+    <string name="ops4_host_cpu_text">CPU %1$d%% (riasztás %2$d%% fölött)</string>
+    <string name="ops4_host_memory_text">Memória %1$d%% (riasztás %2$d%% fölött)</string>
+    <string name="ops4_host_disk_text">Lemez %1$d%% (riasztás %2$d%% fölött)</string>
+    <string name="ops4_host_unreachable_text">%1$d perce nincs válasz</string>
+    <string name="ops4_host_ack">Tudomásul vettem</string>
+    <string name="ops4_host_snooze">Halasztás 1 órára</string>
+</resources>

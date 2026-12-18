@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, ops4: host health alert notifications (ops4/Ops4HostAlertsAndroid.kt). -->
+<resources>
+    <string name="ops4_host_title">主机提醒：%1$s</string>
+    <string name="ops4_host_cpu_text">CPU 为 %1$d%%（超过 %2$d%% 时提醒）</string>
+    <string name="ops4_host_memory_text">内存为 %1$d%%（超过 %2$d%% 时提醒）</string>
+    <string name="ops4_host_disk_text">磁盘为 %1$d%%（超过 %2$d%% 时提醒）</string>
+    <string name="ops4_host_unreachable_text">已 %1$d 分钟无响应</string>
+    <string name="ops4_host_ack">知道了</string>
+    <string name="ops4_host_snooze">稍后 1 小时</string>
+</resources>

@@ -136,6 +136,8 @@ class HermesApplication : Application() {
         koin.get<dev.hermeskotlin.android.wear3.Wear3Pendants>().start()
         // Settings › Appearance › Pet over other apps: starts the floating pet only once it is turned on.
         dev.hermeskotlin.android.appearance3.Appearance3PetOverlay(this, koin.get(), koin.get()).start()
+        // Host health alerts: a 15-minute inexact alarm only while turned on in Settings › Notifications (ops4/Ops4HostAlertsAndroid.kt).
+        dev.hermeskotlin.android.ops4.Ops4HostAlertsAndroid.start(this, koin)
     }
 
     /** Mirrors the assistant launch preference for synchronous cold-start reads in LunaAssistSession. */

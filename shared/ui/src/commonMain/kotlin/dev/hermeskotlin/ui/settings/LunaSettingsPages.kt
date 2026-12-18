@@ -940,6 +940,8 @@ private fun NotificationsPage(d: LunaSettingsDeps) {
             }
             // Scheduled-job results from local alarms: Port2ConnectLayoutSettings.kt.
             CronAlarmSettingsRow(settings, onUpdate)
+            // Host health alerts, phone only and off by default (Ops4SettingsRows.kt).
+            Ops4HostAlertsRows(settings, onUpdate)
         }
     }
 }

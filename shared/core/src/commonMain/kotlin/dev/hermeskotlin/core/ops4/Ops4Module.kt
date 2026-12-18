@@ -7,4 +7,7 @@ import org.koin.dsl.module
 val ops4CoreModule = module {
     // Which scheduled jobs each chat made, by id only (cron/Ops4ChatJobs.kt).
     single { Ops4ChatJobLinks(get()) }
+    // Host health alerts: the open alerts and one round of looks (Ops4HostAlerts.kt); scheduled on Android only.
+    single { Ops4HostAlertStore(get()) }
+    single { Ops4HostChecker(get(), get(), get(), get()) }
 }
