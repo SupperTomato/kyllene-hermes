@@ -262,6 +262,11 @@
         <package android:name="com.arlosoft.macrodroid" />
         <package android:name="com.llamalab.automate" />
     </queries>
+    <!-- Android's own SystemUI and Bluetooth, checked by signature when they press the earphones' button for Talk. -->
+    <queries>
+        <package android:name="com.android.systemui" />
+        <package android:name="com.android.bluetooth" />
+    </queries>
 
     <!--
         Self-hosted gateways are commonly plain HTTP on a LAN or Tailnet, so cleartext is allowed;
@@ -486,6 +491,12 @@
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
             </intent-filter>
         </activity-alias>
+
+        <!-- The earphones' button for Talk out of view, and its notice's Turn off (Settings › Voice; off by default). Not
+             exported: only Android routes the button to it. -->
+        <receiver
+            android:name=".voice.TalkHeadsetReceiver"
+            android:exported="false" />
 
         <!-- A scheduled job's local alarm (Settings › Notifications › Scheduled jobs without push). -->
         <receiver

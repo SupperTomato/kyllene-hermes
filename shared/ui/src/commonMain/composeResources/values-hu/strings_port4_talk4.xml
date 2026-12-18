@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_own_reply">A Talk csak a saját válaszát olvassa fel</string>
+    <string name="port4_talk4_own_reply_detail">A Talkban minden kérés a saját köréhez kötődik, és csak annak a körnek a végső válaszát olvassa fel, egyszer: sem azt, amit közben valaki más eszközön kért, sem egy későbbit. Ilyenkor a választ nem olvassa fel írás közben. Ha a Luna nem tudja eldönteni, melyik válasz a tiéd (megszakadt a kapcsolat), semmit nem olvas fel, és a válasz a csevegésben marad.</string>
+    <string name="port4_talk4_own_reply_unmatched">A választ nem sikerült a kérésedhez kötni, ezért nem olvasta fel. A csevegésben megtalálod.</string>
+    <string name="port4_talk4_headset_out_of_view">A fülhallgató gombja a háttérben is elindítja a Talkot</string>
+    <string name="port4_talk4_headset_out_of_view_detail">Ha nyitott csevegéssel lépsz ki a Lunából, a fülhallgató lejátszás/szünet gombja a következő 30 percben abban a csevegésben indítja a Talkot, zárolt képernyőn is: nyomd meg a felvételhez, újra a küldéshez, és a választ a fülhallgatóban olvassa fel. Amíg készen áll, értesítés jelzi, Kikapcsolás gombbal. Semmi nem figyel, amíg meg nem nyomod, és a mikrofon csak akkor nyílik meg, ha az Android engedi elindulni a Luna hívásszolgáltatását. A Luna csak akkor kapja meg a gombot, ha utoljára ő játszott le hangot, így zene közben a zenealkalmazásé marad.</string>
+</resources>

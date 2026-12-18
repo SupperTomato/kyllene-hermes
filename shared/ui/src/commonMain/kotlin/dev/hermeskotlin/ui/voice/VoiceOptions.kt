@@ -52,6 +52,8 @@ data class VoiceOptions(
     val pauseForPhoneCalls: Boolean = false,
     /** The call's notification shows the line being spoken now. */
     val captionsInNotification: Boolean = false,
+    /** Talk reads only its own request's final reply, once (TalkOwnReply). */
+    val talkOwnReply: Boolean = false,
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
@@ -69,6 +71,7 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     preflight = phone && settings.liveCalls3.preflight,
     pauseForPhoneCalls = settings.liveCalls3.pauseForPhoneCalls,
     captionsInNotification = settings.liveCalls3.captionsInNotification,
+    talkOwnReply = phone && settings.talkOwnReplyOnly,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */

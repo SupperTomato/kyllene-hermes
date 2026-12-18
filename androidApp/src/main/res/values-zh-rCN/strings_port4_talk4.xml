@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_ready_channel">用于 Talk 的耳机按键</string>
+    <string name="port4_talk4_ready_title">耳机按键已可用于 Talk</string>
+    <string name="port4_talk4_ready_text">按耳机上的播放/暂停键即可与 Hermes 对话。可用至 %1$s。</string>
+    <string name="port4_talk4_ready_text_chat">按耳机上的播放/暂停键，在“%1$s”中与 Hermes 对话。可用至 %2$s。</string>
+    <string name="port4_talk4_ready_turn_off">关闭</string>
+</resources>

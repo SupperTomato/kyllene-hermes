@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_own_reply">Talk 只朗读自己请求的回复</string>
+    <string name="port4_talk4_own_reply_detail">在 Talk 中，每个请求都与它自己的一轮对应，只朗读这一轮的最终回复，且只读一次：不会读别人在此期间从其他设备问到的回答，也不会读之后的回复。此时回复不会边写边读。如果 Luna 无法确定哪条回复是你的（连接中断），就什么也不读，回复留在聊天中。</string>
+    <string name="port4_talk4_own_reply_unmatched">无法确定这条回复对应你的请求，所以没有朗读。回复在聊天中。</string>
+    <string name="port4_talk4_headset_out_of_view">耳机按键在后台启动 Talk</string>
+    <string name="port4_talk4_headset_out_of_view_detail">当你在打开聊天时离开 Luna，接下来 30 分钟内，耳机的播放/暂停键会在该聊天中启动 Talk，锁屏时也可以：按一下开始录音，再按一下发送，回复会在耳机中朗读。准备就绪期间会显示一条通知，可点“关闭”。在你按下之前不会监听，只有在 Android 允许 Luna 的通话服务启动后才会打开麦克风。只有 Luna 最后播放过音频时才能收到按键，所以播放音乐时按键仍归音乐应用。</string>
+</resources>

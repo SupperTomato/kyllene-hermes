@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_ready_channel">Bouton des écouteurs pour Talk</string>
+    <string name="port4_talk4_ready_title">Le bouton des écouteurs est prêt pour Talk</string>
+    <string name="port4_talk4_ready_text">Appuyez sur lecture/pause de vos écouteurs pour parler à Hermes. Prêt jusqu’à %1$s.</string>
+    <string name="port4_talk4_ready_text_chat">Appuyez sur lecture/pause de vos écouteurs pour parler à Hermes dans « %1$s ». Prêt jusqu’à %2$s.</string>
+    <string name="port4_talk4_ready_turn_off">Désactiver</string>
+</resources>

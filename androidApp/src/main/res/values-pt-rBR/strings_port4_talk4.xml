@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_ready_channel">Botão dos fones para o Talk</string>
+    <string name="port4_talk4_ready_title">O botão dos fones está pronto para o Talk</string>
+    <string name="port4_talk4_ready_text">Aperte reproduzir/pausar nos fones para falar com o Hermes. Pronto até %1$s.</string>
+    <string name="port4_talk4_ready_text_chat">Aperte reproduzir/pausar nos fones para falar com o Hermes em “%1$s”. Pronto até %2$s.</string>
+    <string name="port4_talk4_ready_turn_off">Desativar</string>
+</resources>

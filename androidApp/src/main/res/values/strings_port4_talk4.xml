@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_ready_channel">Earphone button for Talk</string>
+    <string name="port4_talk4_ready_title">Earphone button is ready for Talk</string>
+    <string name="port4_talk4_ready_text">Press play/pause on your earphones to talk to Hermes. Ready until %1$s.</string>
+    <string name="port4_talk4_ready_text_chat">Press play/pause on your earphones to talk to Hermes in “%1$s”. Ready until %2$s.</string>
+    <string name="port4_talk4_ready_turn_off">Turn off</string>
+</resources>

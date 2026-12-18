@@ -971,11 +971,18 @@ class VoiceController(
     /** Push to talk and Talk wait here for a press, the microphone shut; Talk lets its audio go meanwhile. */
     private suspend fun awaitTalk(): Boolean {
         val letGo = _chat.value.inputMode == VoiceInputMode.Talk
-        val pressed = talkGate.awaitPress(handsFree = { !_chat.value.pressToTalk }) {
-            // Out of sight, waiting stays only to keep the earphones' button (Settings › Voice).
-            if (outOfSight && !options.backgroundButton) stopChat()
-            if (letGo) talkRoute?.first?.invoke()
-            _chat.update { it.copy(phase = VoicePhase.Listening, waitingToTalk = true, talking = false, level = 0f, hearing = false, working = null, bargeIn = false) }
+        // Talk at Ready has let its audio go, so nothing else hears the earphones go: they ending it here keeps the next
+        // reply off the phone's speaker (TalkEarphones.kt).
+        val earphones = if (letGo) talkEarphonesWatch(player, chatJob, ::outputLost) else null
+        val pressed = try {
+            talkGate.awaitPress(handsFree = { !_chat.value.pressToTalk }) {
+                // Out of sight, waiting stays only to keep the earphones' button (Settings › Voice).
+                if (outOfSight && !options.backgroundButton) stopChat()
+                if (letGo) talkRoute?.first?.invoke()
+                _chat.update { it.copy(phase = VoicePhase.Listening, waitingToTalk = true, talking = false, level = 0f, hearing = false, working = null, bargeIn = false) }
+            }
+        } finally {
+            earphones?.invoke()
         }
         _chat.update { it.copy(waitingToTalk = false) }
         talkRoute?.second?.invoke()
@@ -1068,9 +1075,11 @@ class VoiceController(
         voicedSoFar = ""
         voicedUntilAsked = false
         voiced = ""
+        // Talk that reads only its own reply sends with a receipt, and isn't voiced as it's written (TalkOwnReply).
+        val ownReply = TalkOwnReply.receiptFor(_chat.value, options, cutIn)
         val cut = coroutineScope {
             // The speech socket opens while the prompt goes out, so the first words don't wait for it.
-            val opening = async { openSpeech(gateway, profile) }
+            val opening = async { if (ownReply == null) openSpeech(gateway, profile) else null }
             val sent = try {
                 // How the last spoken line played goes with this turn (VoiceOutputLine).
                 session.voiceTurnNote = output.noteForNextTurn(audio, gateway, profile, session.state.value.storedSessionId)
@@ -1079,6 +1088,8 @@ class VoiceController(
                 // Said aloud, so it runs on the profile's voice chat model (`voice_turn`).
                 val went = if (cutIn != null) {
                     session.stopAndSubmit(transcript, photos, voiceTurn = true).outcome == SendOutcome.Sent
+                } else if (ownReply != null) {
+                    session.submitForTalk(transcript, photos, ownReply) == SendOutcome.Sent
                 } else {
                     session.submit(transcript, photos, voiceTurn = true) == SendOutcome.Sent
                 }
@@ -1105,7 +1116,7 @@ class VoiceController(
         // Skipped while the agent is still at work: listen again now rather than once it's done. Anything it then
         // waits on is asked at the start of the next turn.
         if (voiced == Voiced.Skipped) return Turn.Done
-        return finishTurn(session, sentAt, gateway, profile, activity, streamed = voiced == Voiced.Yes)
+        return finishTurn(session, sentAt, gateway, profile, activity, streamed = voiced == Voiced.Yes, ownReply = ownReply)
     }
 
     /** The reply once the prompt has gone, voiced as it's written where the gateway can. */
@@ -1330,6 +1341,7 @@ class VoiceController(
         profile: String?,
         activity: VoiceActivity,
         streamed: Boolean,
+        ownReply: dev.hermeskotlin.core.chat.TalkReceipt? = null,
     ): Turn {
         val pointedAt = mutableSetOf<String>()
         var stopped = false
@@ -1338,9 +1350,9 @@ class VoiceController(
             // while the turn waits on something said to be answered elsewhere ("unlock the phone"): what's said then
             // is about that, and a cut-in would stop the turn that's waiting.
             val chat = if (session.state.value.inputRequests.isNotEmpty()) {
-                nextStop(session, pointedAt)
+                nextStop(session, pointedAt, ownReply)
             } else {
-                when (val cut = overVoice(session, gateway, profile, activity, voice = false) { nextStop(session, pointedAt) }) {
+                when (val cut = overVoice(session, gateway, profile, activity, voice = false) { nextStop(session, pointedAt, ownReply) }) {
                     is Cut.Over -> return cut.turn
                     is Cut.Done -> cut.value
                 }
@@ -1368,10 +1380,12 @@ class VoiceController(
                 _chat.update { it.copy(phase = VoicePhase.Thinking) }
                 continue
             }
-            if (!chat.running && chat.inputRequests.none(VoiceAnswers::canAsk)) break
+            if (TalkOwnReply.settled(chat, ownReply) && chat.inputRequests.none(VoiceAnswers::canAsk)) break
         }
         val messages = session.state.value.messages
         val text = when {
+            // Talk's own final only, once (TalkOwnReply).
+            ownReply != null -> TalkOwnReply.text(session, ownReply, options.shortReplies) { why -> _chat.update { it.copy(error = why) } }
             // All of it was voiced as it was written.
             streamed && !stopped && !voicedUntilAsked -> ""
             // Voiced up to where it stopped to ask: the rest of it, which the one-shot voice reads as plain text.
@@ -1396,13 +1410,13 @@ class VoiceController(
      * [pointedAt], or ends. Looked at again now and then too: an approval held back while the phone was locked can
      * be asked once it isn't.
      */
-    private suspend fun nextStop(session: ChatSession, pointedAt: Set<String>): ChatState {
+    private suspend fun nextStop(session: ChatSession, pointedAt: Set<String>, ownReply: dev.hermeskotlin.core.chat.TalkReceipt? = null): ChatState {
         while (true) {
             val chat = withTimeoutOrNull(LOCK_CHECK_MS) {
-                session.state.first { !it.running || askable(it) != null || it.inputRequests.any { r -> r.id !in pointedAt } }
+                session.state.first { TalkOwnReply.settled(it, ownReply) || askable(it) != null || it.inputRequests.any { r -> r.id !in pointedAt } }
             } ?: session.state.value
             val waiting = askable(chat) != null || chat.inputRequests.any { it.id !in pointedAt }
-            if (waiting || !chat.running && chat.inputRequests.none(VoiceAnswers::canAsk)) return chat
+            if (waiting || TalkOwnReply.settled(chat, ownReply) && chat.inputRequests.none(VoiceAnswers::canAsk)) return chat
         }
     }
 

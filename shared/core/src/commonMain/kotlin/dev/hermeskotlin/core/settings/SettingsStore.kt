@@ -749,6 +749,19 @@ data class AppSettings(
     /** Texts, notifications and codes for the agent, all off: Settings › Phone › Messages and notifications (core/messages4). This device's only. */
     @DeviceLocal
     val messages4: dev.hermeskotlin.core.messages4.Messages4Settings = dev.hermeskotlin.core.messages4.Messages4Settings(),
+    // --- Talk on the phone, round 4 (ui voice/TalkOwnReply.kt, TalkHeadsetBackground.kt) ---
+    /**
+     * Talk reads only its own request's final reply, matched by its admission or its own turn (TalkReceipt), once; off,
+     * Talk reads the reply as the rest of the voice chat does. Off by default until it has run on the phone.
+     */
+    @PhoneOnly
+    val talkOwnReplyOnly: Boolean = false,
+    /**
+     * The earphones' play/pause starts Talk on the open chat while Luna is out of view: armed for a while after leaving
+     * it, with a notification that turns it off (TalkHeadsetBackground). Off by default.
+     */
+    @PhoneOnly
+    val talkHeadsetOutOfView: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */

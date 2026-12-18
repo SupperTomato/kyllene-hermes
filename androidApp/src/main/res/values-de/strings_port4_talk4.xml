@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_talk4_ready_channel">Kopfhörertaste für Talk</string>
+    <string name="port4_talk4_ready_title">Kopfhörertaste ist bereit für Talk</string>
+    <string name="port4_talk4_ready_text">Drücke Wiedergabe/Pause an deinen Kopfhörern, um mit Hermes zu sprechen. Bereit bis %1$s.</string>
+    <string name="port4_talk4_ready_text_chat">Drücke Wiedergabe/Pause an deinen Kopfhörern, um in „%1$s“ mit Hermes zu sprechen. Bereit bis %2$s.</string>
+    <string name="port4_talk4_ready_turn_off">Ausschalten</string>
+</resources>
