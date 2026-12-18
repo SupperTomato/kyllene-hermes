@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="files4_office_word">Mentés Word-fájlként</string>
+    <string name="files4_office_excel">Táblázatok mentése Excel-fájlként</string>
+    <string name="files4_office_slides">Mentés diákként</string>
+    <string name="files4_office_failed">Nem sikerült megírni a fájlt.</string>
     <string name="files4_files_as_grid">Megjelenítés rácsként</string>
     <string name="files4_files_as_list">Megjelenítés listaként</string>
     <string name="files4_older_more">Korábbiak keresése</string>

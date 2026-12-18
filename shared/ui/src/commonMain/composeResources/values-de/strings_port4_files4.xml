@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="files4_office_word">Als Word speichern</string>
+    <string name="files4_office_excel">Tabellen als Excel speichern</string>
+    <string name="files4_office_slides">Als Folien speichern</string>
+    <string name="files4_office_failed">Die Datei konnte nicht geschrieben werden.</string>
     <string name="files4_files_as_grid">Als Raster zeigen</string>
     <string name="files4_files_as_list">Als Liste zeigen</string>
     <string name="files4_older_more">Weiter zurück suchen</string>

@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="files4_office_word">Guardar como Word</string>
+    <string name="files4_office_excel">Guardar tablas como Excel</string>
+    <string name="files4_office_slides">Guardar como diapositivas</string>
+    <string name="files4_office_failed">No se pudo escribir el archivo.</string>
     <string name="files4_files_as_grid">Ver como cuadrícula</string>
     <string name="files4_files_as_list">Ver como lista</string>
     <string name="files4_older_more">Buscar más atrás</string>

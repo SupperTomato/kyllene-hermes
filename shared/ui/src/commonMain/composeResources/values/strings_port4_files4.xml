@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="files4_office_word">Save as Word</string>
+    <string name="files4_office_excel">Save tables as Excel</string>
+    <string name="files4_office_slides">Save as slides</string>
+    <string name="files4_office_failed">Couldn’t write the file.</string>
     <string name="files4_files_as_grid">Show as a grid</string>
     <string name="files4_files_as_list">Show as a list</string>
     <string name="files4_older_more">Look further back</string>

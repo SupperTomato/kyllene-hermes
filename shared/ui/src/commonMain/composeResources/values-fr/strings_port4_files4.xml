@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="files4_office_word">Enregistrer en Word</string>
+    <string name="files4_office_excel">Enregistrer les tableaux en Excel</string>
+    <string name="files4_office_slides">Enregistrer en diapositives</string>
+    <string name="files4_office_failed">Impossible d’écrire le fichier.</string>
     <string name="files4_files_as_grid">Afficher en grille</string>
     <string name="files4_files_as_list">Afficher en liste</string>
     <string name="files4_older_more">Chercher plus loin</string>

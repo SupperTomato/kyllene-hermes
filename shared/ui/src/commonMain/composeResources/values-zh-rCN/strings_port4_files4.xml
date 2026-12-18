@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="files4_office_word">保存为 Word</string>
+    <string name="files4_office_excel">将表格保存为 Excel</string>
+    <string name="files4_office_slides">保存为幻灯片</string>
+    <string name="files4_office_failed">无法写入文件。</string>
     <string name="files4_files_as_grid">以网格显示</string>
     <string name="files4_files_as_list">以列表显示</string>
     <string name="files4_older_more">查找更早的文件</string>
