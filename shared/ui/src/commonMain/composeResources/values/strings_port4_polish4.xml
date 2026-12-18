@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pl4_asst_chat_gone">The chat picked for the assistant is gone on this gateway.</string>
+    <string name="pl4_asst_choose_chat">Choose another chat</string>
+</resources>

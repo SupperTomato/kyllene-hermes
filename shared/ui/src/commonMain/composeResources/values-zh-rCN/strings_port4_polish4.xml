@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pl4_asst_chat_gone">为助手选定的聊天已不在此网关上。</string>
+    <string name="pl4_asst_choose_chat">选择其他聊天</string>
+</resources>

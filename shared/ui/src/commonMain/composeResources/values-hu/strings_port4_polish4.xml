@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pl4_asst_chat_gone">Az asszisztenshez választott csevegés már nincs meg ezen az átjárón.</string>
+    <string name="pl4_asst_choose_chat">Másik csevegés választása</string>
+</resources>

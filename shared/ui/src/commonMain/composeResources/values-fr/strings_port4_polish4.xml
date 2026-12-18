@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pl4_asst_chat_gone">La conversation choisie pour l’assistant n’existe plus sur cette passerelle.</string>
+    <string name="pl4_asst_choose_chat">Choisir une autre conversation</string>
+</resources>
