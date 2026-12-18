@@ -18,7 +18,7 @@
     <string name="cx4_pull_raced">The other device just started a new task. Wait a moment, then try again.</string>
     <string name="cx4_pull_capacity">The gateway is running as many chats as it allows. Try again when one finishes.</string>
     <string name="cx4_pull_elsewhere">It’s open in %1$s, which can’t hand it over. Close it there to use it here.</string>
-    <string name="cx4_pull_unsupported">Pulling a chat to this device needs a Hermes update (session.takeover), which this gateway doesn’t have yet.</string>
+    <string name="cx4_pull_unsupported">Pulling a chat to this device needs a newer Hermes on the gateway.</string>
     <string name="cx4_pull_failed">Couldn’t pull the chat here.</string>
     <string name="cx4_pull_confirm_title">Pull this chat here?</string>
     <string name="cx4_pull_confirm_body">It’s in use on %1$s. Pulling it here makes this device the one that talks to Hermes in this chat; the other one is told and can pull it back.</string>
@@ -61,9 +61,9 @@
     <string name="cx4_receipt_unchanged">Already there; nothing changed.</string>
     <string name="cx4_receipt_pending">Waiting for your review</string>
     <string name="cx4_cut_truncated_title">Reply cut short</string>
-    <string name="cx4_cut_truncated_hint">It hit the model’s length limit before it finished. Continue picks it up here; raising max_tokens for this model gives it more room.</string>
+    <string name="cx4_cut_truncated_hint">It hit the model’s length limit before it finished. Continue picks it up here; a higher reply length limit for this model gives it more room.</string>
     <string name="cx4_cut_steps_title">Out of steps for this turn</string>
-    <string name="cx4_cut_steps_hint">Hermes used its turn budget before finishing. Continue keeps going here; raising max_iterations in Hermes’s config gives each turn more steps.</string>
+    <string name="cx4_cut_steps_hint">Hermes used up this turn’s steps before finishing. Continue keeps going here; a higher step limit in Hermes’s settings gives each turn more steps.</string>
     <string name="cx4_cut_continue">Continue</string>
     <string name="cx4_cmd_replace_title">Replace your draft?</string>
     <string name="cx4_cmd_replace_body">%1$s goes into the message box in place of what you were writing. Nothing is sent until you send it.</string>

@@ -4,6 +4,7 @@
     <string name="pl4_asst_choose_chat">Másik csevegés választása</string>
     <string name="pl4_kanban_priority">Prioritás: %1$d</string>
     <string name="pl4_kanban_progress">%1$d/%2$d kész</string>
+    <string name="pl4_receipt_waiting_task">Egy másik feladatra vár</string>
     <string name="pl4_portal_you_get">Ezt kapod</string>
     <string name="pl4_portal_credits">%1$s kredit</string>
     <string name="pl4_portal_charged_to">Terhelés</string>

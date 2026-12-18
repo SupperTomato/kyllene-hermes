@@ -4,6 +4,7 @@
     <string name="pl4_asst_choose_chat">选择其他聊天</string>
     <string name="pl4_kanban_priority">优先级 %1$d</string>
     <string name="pl4_kanban_progress">已完成 %1$d/%2$d</string>
+    <string name="pl4_receipt_waiting_task">等待另一项任务</string>
     <string name="pl4_portal_you_get">你将获得</string>
     <string name="pl4_portal_credits">%1$s 额度</string>
     <string name="pl4_portal_charged_to">扣款方式</string>

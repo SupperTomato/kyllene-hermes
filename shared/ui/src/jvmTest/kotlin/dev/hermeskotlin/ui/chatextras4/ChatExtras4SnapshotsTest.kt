@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.chatextras4
 
+import com.composables.icons.lucide.CircleCheck
+import dev.hermeskotlin.core.chat.ToolReceipt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,16 +41,19 @@ class ChatExtras4SnapshotsTest {
 
     @Composable
     private fun Cards() {
-        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            ReceiptCardView(Lucide.AlarmClock, "Scheduled “Morning brief”", listOf("0 7 * * *", "Next run 2026-12-19 07:00", "Delivers to origin"), null, {}, "Open Scheduled")
-            ReceiptCardView(Lucide.SquareKanban, "New task “Book the fixture venue”", listOf("Default board · todo", "For ops", "Waits for t_8"), null, null, null)
-            ReceiptCardView(Lucide.Brain, "Memory updated", listOf("1 added, 2 updated"), "Waiting for your review", null, null)
-            ReceiptCardView(Lucide.ListChecks, "Hermes needs you to do 2 things", listOf("Sign the fixture form", "Call the bank"), null, null, null)
-            CutShortCardView(CutShort.Truncated) {}
-            CutShortCardView(CutShort.OutOfSteps) {}
+        // As in the chat: the reply column 16dp in, the banners above the composer at the same 16dp (their own padding).
+        Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                ReceiptCard(ToolReceipt.Job("create", "j1", "Morning brief", "0 7 * * *", "2026-12-19T07:00:00+00:00", listOf("origin"), paused = false, offline = false))
+                ReceiptCard(ToolReceipt.Task("t_9", null, "Book the fixture venue", "ops", "todo", "t_8"))
+                ReceiptCard(ToolReceipt.Memory(user = false, actions = mapOf("add" to 1, "patch" to 2), pending = true, unchanged = false))
+                ReceiptCardView(Lucide.ListChecks, "Hermes needs you to do 2 things", listOf("Sign the fixture form", "Call the bank"), null, null, null)
+                CutShortCardView(CutShort.Truncated) {}
+                CutShortCardView(CutShort.OutOfSteps) {}
+            }
             PullOfferView(PullState.Offer("desktop"), {}, {})
             PullOfferView(PullState.Unsupported, {}, {})
-            NoteRow("The gateway is back.", Lucide.ListChecks) {}
+            NoteRow("The gateway is back.", Lucide.CircleCheck, Theme[colors][dev.hermeskotlin.designsystem.success]) {}
         }
     }
 
@@ -58,6 +63,14 @@ class ChatExtras4SnapshotsTest {
             val mode = if (dark) "night" else "dawn"
             assertTrue(magpieLunaSnapshot("chatextras4-cards-$mode", 360, 1100, dark) { Cards() }.length() > 0)
             assertTrue(magpieLunaSnapshot("chatextras4-cards-cover-$mode", 340, 350, dark) { Cards() }.length() > 0)
+            // The cover screen's lower half: Continue and the banners.
+            assertTrue(magpieLunaSnapshot("polish4-cx-cover-banners-$mode", 340, 350, dark) {
+                Column(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) { CutShortCardView(CutShort.Truncated) {} }
+                    PullOfferView(PullState.Offer("desktop"), {}, {})
+                    NoteRow("The gateway is back.", Lucide.CircleCheck, Theme[colors][dev.hermeskotlin.designsystem.success]) {}
+                }
+            }.length() > 0)
         }
     }
 

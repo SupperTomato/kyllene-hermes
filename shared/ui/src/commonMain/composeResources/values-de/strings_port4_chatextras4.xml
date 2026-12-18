@@ -18,7 +18,7 @@
     <string name="cx4_pull_raced">Das andere Gerät hat gerade eine neue Aufgabe begonnen. Warte kurz und versuch es noch einmal.</string>
     <string name="cx4_pull_capacity">Das Gateway führt bereits so viele Chats aus, wie es erlaubt. Versuch es erneut, wenn einer fertig ist.</string>
     <string name="cx4_pull_elsewhere">Er ist in %1$s geöffnet, das ihn nicht abgeben kann. Schließe ihn dort, um ihn hier zu nutzen.</string>
-    <string name="cx4_pull_unsupported">Einen Chat hierher zu holen braucht ein Hermes-Update (session.takeover), das dieses Gateway noch nicht hat.</string>
+    <string name="cx4_pull_unsupported">Einen Chat hierher zu holen braucht eine neuere Hermes-Version auf dem Gateway.</string>
     <string name="cx4_pull_failed">Der Chat konnte nicht hierher geholt werden.</string>
     <string name="cx4_pull_confirm_title">Diesen Chat hierher holen?</string>
     <string name="cx4_pull_confirm_body">Er wird gerade auf %1$s genutzt. Holst du ihn hierher, spricht dieses Gerät in diesem Chat mit Hermes; das andere wird benachrichtigt und kann ihn zurückholen.</string>
@@ -61,9 +61,9 @@
     <string name="cx4_receipt_unchanged">War schon da; nichts geändert.</string>
     <string name="cx4_receipt_pending">Wartet auf deine Prüfung</string>
     <string name="cx4_cut_truncated_title">Antwort abgeschnitten</string>
-    <string name="cx4_cut_truncated_hint">Sie hat das Längenlimit des Modells erreicht. „Weiter“ setzt hier fort; ein höheres max_tokens für dieses Modell gibt mehr Platz.</string>
+    <string name="cx4_cut_truncated_hint">Sie hat das Längenlimit des Modells erreicht. „Weiter“ setzt hier fort; ein höheres Antwortlimit für dieses Modell gibt mehr Platz.</string>
     <string name="cx4_cut_steps_title">Schritte für diesen Durchgang aufgebraucht</string>
-    <string name="cx4_cut_steps_hint">Hermes hat sein Budget aufgebraucht. „Weiter“ macht hier weiter; ein höheres max_iterations in der Hermes-Konfiguration gibt jedem Durchgang mehr Schritte.</string>
+    <string name="cx4_cut_steps_hint">Hermes hat die Schritte dieses Durchgangs aufgebraucht. „Weiter“ macht hier weiter; ein höheres Schrittlimit in den Hermes-Einstellungen gibt jedem Durchgang mehr Schritte.</string>
     <string name="cx4_cut_continue">Weiter</string>
     <string name="cx4_cmd_replace_title">Entwurf ersetzen?</string>
     <string name="cx4_cmd_replace_body">%1$s kommt anstelle deines Textes ins Nachrichtenfeld. Gesendet wird erst, wenn du sendest.</string>

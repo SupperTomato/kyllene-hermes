@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.chatextras4
 
+import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.designsystem.*
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -67,7 +69,8 @@ internal fun ReceiptCard(receipt: ToolReceipt) {
             icon = Lucide.AlarmClock,
             title = stringResource(jobTitle(receipt.action), receipt.name),
             lines = listOfNotNull(
-                receipt.schedule,
+                // "0 7 * * *" as "Every day at 07:00"; a schedule it can't put in words stays as it came.
+                receipt.schedule?.let { dev.hermeskotlin.ui.sessions.readableScheduleText(it) },
                 receipt.next?.let { stringResource(Res.string.cx4_receipt_next, receiptTime(it)) },
                 receipt.delivery.takeIf { it.isNotEmpty() }?.let { stringResource(Res.string.cx4_receipt_delivers, it.joinToString(", ")) },
             ),
@@ -86,7 +89,8 @@ internal fun ReceiptCard(receipt: ToolReceipt) {
             lines = listOfNotNull(
                 listOfNotNull(receipt.board ?: stringResource(Res.string.cx4_receipt_default_board), receipt.status).joinToString(" · "),
                 receipt.assignee?.let { stringResource(Res.string.cx4_receipt_assignee, it) },
-                receipt.waitingOn?.let { stringResource(Res.string.cx4_receipt_waiting_on, it) },
+                // A bare task id ("t_8") says nothing to a reader: another task, in words.
+                receipt.waitingOn?.let { if (CX4_TASK_ID.matches(it)) stringResource(Res.string.pl4_receipt_waiting_task) else stringResource(Res.string.cx4_receipt_waiting_on, it) },
             ),
             flag = null,
             onOpen = null,
@@ -126,6 +130,8 @@ private fun jobTitle(action: String) = when (action) {
     else -> Res.string.cx4_receipt_job_updated
 }
 
+private val CX4_TASK_ID = Regex("^t_[A-Za-z0-9]+$")
+
 /** "2026-12-19T07:00:00+00:00" as "2026-12-19 07:00"; anything else as it came. */
 internal fun receiptTime(iso: String): String {
     val match = Regex("^(\\d{4}-\\d{2}-\\d{2})[T ](\\d{2}:\\d{2})").find(iso) ?: return iso.take(40)
@@ -142,15 +148,16 @@ internal fun ReceiptCardView(
     onOpen: (() -> Unit)?,
     openLabel: String?,
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(CX4_CARD_RADIUS)
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp).glass(shape)
             .then(if (onOpen != null) Modifier.clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen) else Modifier)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .padding(start = CX4_CARD_START, end = 12.dp, top = 10.dp, bottom = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(CX4_ICON_GAP),
+        // The icon by the first line, as on every chat-extras card; the chevron in the middle.
+        verticalAlignment = Alignment.Top,
     ) {
-        UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(18.dp))
+        Cx4CardIcon(icon, Theme[colors][accentText])
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = Theme[typography][bodySmall], color = Theme[colors][dev.hermeskotlin.designsystem.text], maxLines = 2, overflow = TextOverflow.Ellipsis)
             lines.forEach { line ->
@@ -158,6 +165,17 @@ internal fun ReceiptCardView(
             }
             if (flag != null) Text(flag, style = Theme[typography][caption], color = Theme[colors][warning])
         }
-        if (onOpen != null) UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
+        if (onOpen != null) UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.align(Alignment.CenterVertically).size(18.dp))
     }
+}
+
+/** The cards' shared measures: the chat column's width, the text 40dp in, the icon level with the first line. */
+internal val CX4_CARD_RADIUS = 16.dp
+internal val CX4_CARD_START = 14.dp
+internal val CX4_ICON_GAP = 10.dp
+
+/** A card's kind icon, 16dp, centred on a bodySmall first line. */
+@Composable
+internal fun Cx4CardIcon(icon: ImageVector, tint: androidx.compose.ui.graphics.Color) {
+    UnstyledIcon(icon, contentDescription = null, tint = tint, modifier = Modifier.padding(top = 2.dp).size(16.dp))
 }

@@ -4,6 +4,7 @@
     <string name="pl4_asst_choose_chat">Escolher outro chat</string>
     <string name="pl4_kanban_priority">Prioridade %1$d</string>
     <string name="pl4_kanban_progress">%1$d de %2$d feitas</string>
+    <string name="pl4_receipt_waiting_task">Espera outra tarefa</string>
     <string name="pl4_portal_you_get">Você recebe</string>
     <string name="pl4_portal_credits">%1$s em créditos</string>
     <string name="pl4_portal_charged_to">Cobrado em</string>

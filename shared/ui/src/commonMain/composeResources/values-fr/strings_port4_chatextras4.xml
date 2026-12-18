@@ -18,7 +18,7 @@
     <string name="cx4_pull_raced">L’autre appareil vient de lancer une tâche. Attendez un instant, puis réessayez.</string>
     <string name="cx4_pull_capacity">La passerelle exécute déjà autant de conversations qu’elle le permet. Réessayez quand l’une se termine.</string>
     <string name="cx4_pull_elsewhere">Elle est ouverte dans %1$s, qui ne peut pas la céder. Fermez-la là-bas pour l’utiliser ici.</string>
-    <string name="cx4_pull_unsupported">Récupérer une conversation ici demande une mise à jour de Hermes (session.takeover) que cette passerelle n’a pas encore.</string>
+    <string name="cx4_pull_unsupported">Récupérer une conversation ici demande une version plus récente de Hermes sur la passerelle.</string>
     <string name="cx4_pull_failed">Impossible de récupérer la conversation ici.</string>
     <string name="cx4_pull_confirm_title">Récupérer cette conversation ici ?</string>
     <string name="cx4_pull_confirm_body">Elle est utilisée sur %1$s. La récupérer ici fait de cet appareil celui qui parle à Hermes dans cette conversation ; l’autre en est averti et peut la reprendre.</string>
@@ -61,9 +61,9 @@
     <string name="cx4_receipt_unchanged">Déjà là ; rien n’a changé.</string>
     <string name="cx4_receipt_pending">En attente de votre validation</string>
     <string name="cx4_cut_truncated_title">Réponse coupée</string>
-    <string name="cx4_cut_truncated_hint">Elle a atteint la limite de longueur du modèle. Continuer reprend ici ; augmenter max_tokens pour ce modèle lui laisse plus de place.</string>
+    <string name="cx4_cut_truncated_hint">Elle a atteint la limite de longueur du modèle. Continuer reprend ici ; une limite de réponse plus haute pour ce modèle lui laisse plus de place.</string>
     <string name="cx4_cut_steps_title">Plus d’étapes pour ce tour</string>
-    <string name="cx4_cut_steps_hint">Hermes a épuisé son budget pour ce tour. Continuer reprend ici ; augmenter max_iterations dans la configuration de Hermes donne plus d’étapes par tour.</string>
+    <string name="cx4_cut_steps_hint">Hermes a épuisé les étapes de ce tour. Continuer reprend ici ; une limite d’étapes plus haute dans les réglages de Hermes donne plus d’étapes par tour.</string>
     <string name="cx4_cut_continue">Continuer</string>
     <string name="cx4_cmd_replace_title">Remplacer votre brouillon ?</string>
     <string name="cx4_cmd_replace_body">%1$s remplace ce que vous écriviez dans la zone de message. Rien n’est envoyé tant que vous ne l’envoyez pas.</string>
