@@ -46,6 +46,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -1045,6 +1046,8 @@ private fun SettingsScreen(link: WatchLink, store: WatchStore) {
                 val raise by motion.raise.collectAsState()
                 VoiceSwitch(stringResource(R.string.wl3_watch_raise), stringResource(R.string.wl3_watch_raise_detail), raise, motion::setRaise)
             }
+            // The wake phrase out of view, once the phone turned it on (talkwatch4, WatchWake.kt).
+            item { WatchWakeBackgroundRow() }
             // Round 3 (wear3): the phone mic remote.
             item {
                 val wear3 = remember(context) { Wear3WatchPrefs.of(context) }
@@ -1092,11 +1095,13 @@ private fun SettingsScreen(link: WatchLink, store: WatchStore) {
 }
 
 @Composable
-private fun VoiceSwitch(label: String, detail: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun VoiceSwitch(label: String, detail: String, checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) {
     SwitchButton(
         checked = checked,
         onCheckedChange = onChange,
-        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        enabled = enabled,
+        // A row that can't be turned on here is dimmed whole, not only its switch.
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp).alpha(if (enabled) 1f else DISABLED_ROW_ALPHA),
         // Glass rows whether on or off: the switch itself turns gold, as the phone's do.
         colors = SwitchButtonDefaults.switchButtonColors(
             checkedContainerColor = Surface2,
@@ -1159,3 +1164,6 @@ private const val CHATS = "chats"
 private const val HISTORY = "history"
 private const val SETTINGS = "settings"
 private const val GATEWAYS = "gateways"
+
+/** How a watch settings row that can't be turned on is shown (talkwatch4). */
+private const val DISABLED_ROW_ALPHA = 0.45f

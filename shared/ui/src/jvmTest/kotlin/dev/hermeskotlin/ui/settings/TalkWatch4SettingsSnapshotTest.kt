@@ -11,7 +11,7 @@ class TalkWatch4SettingsSnapshotTest {
     fun drawsTheWatchRows() {
         for (dark in listOf(true, false)) {
             val mode = if (dark) "night" else "dawn"
-            val phone = magpieLunaSnapshot("talkwatch4-settings-$mode", widthDp = 360, heightDp = 760, dark = dark) {
+            val phone = magpieLunaSnapshot("talkwatch4-settings-$mode", widthDp = 360, heightDp = 1100, dark = dark) {
                 LunaStack {
                     LunaGroup("Talk on the watch, off") { TalkWatch4SettingsRowsBody(AppSettings()) {} }
                     LunaGroup("Talk on the watch, on") { TalkWatch4SettingsRowsBody(on()) {} }
@@ -25,5 +25,5 @@ class TalkWatch4SettingsSnapshotTest {
         }
     }
 
-    private fun on() = AppSettings(readRepliesByEarphones = true)
+    private fun on() = AppSettings(readRepliesByEarphones = true, watchWakePhrase = true)
 }

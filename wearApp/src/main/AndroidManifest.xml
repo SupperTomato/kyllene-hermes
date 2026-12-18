@@ -29,6 +29,13 @@
         </intent>
     </queries>
 
+    <!-- The wake phrase listens with the watch's own on-device recognizer (talkwatch4). -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
     <!-- The watch's own text-to-speech; apps are hidden from Luna unless it says which it looks up. -->
     <queries>
         <intent>
@@ -85,6 +92,13 @@
         <!-- A call held on the watch: its Ongoing Activity, and the microphone while the app is out of sight. -->
         <service
             android:name=".CallService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- Wake phrase standby with Luna out of view (talkwatch4): off unless turned on on the watch, started only
+             while Luna is in front, with its own Ongoing Activity and Stop; ends an hour after Luna leaves the screen. -->
+        <service
+            android:name=".WatchWakeService"
             android:exported="false"
             android:foregroundServiceType="microphone" />
 

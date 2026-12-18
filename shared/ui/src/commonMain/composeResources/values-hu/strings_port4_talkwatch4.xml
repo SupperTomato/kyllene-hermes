@@ -2,4 +2,6 @@
 <resources>
     <string name="port4_talkwatch4_by_earphones">A válaszok ott szóljanak, ahol a fülhallgatód van</string>
     <string name="port4_talkwatch4_by_earphones_detail">Párosított órával az az eszköz olvassa fel a választ, amelyiken egyedül van fülhallgató: az órás kérését a telefon, a telefon Talk-válaszát az óra. Ha mindkettőn vagy egyiken sincs, ott szól, ahol kérdeztél. Sosem hangszórón, és csak egyszer.</string>
+    <string name="port4_talkwatch4_watch_wake">Ébresztő kifejezés az órán</string>
+    <string name="port4_talkwatch4_watch_wake_detail">Amikor a Luna előtérbe kerül az órádon, vagy a kijelző a Luna felett bekapcsol, az óra néhány másodpercig figyel az ébresztő kifejezéseidre, csak az órán, majd a mikrofongombhoz hasonlóan kérést indít. Előtte semmit nem rögzít és nem küld. A háttérben figyelés egy kapcsoló az órán (egy óra, több akku).</string>
 </resources>

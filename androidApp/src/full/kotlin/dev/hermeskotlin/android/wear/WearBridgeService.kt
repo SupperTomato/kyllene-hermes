@@ -52,7 +52,7 @@ class WearBridgeService : WearableListenerService() {
     // The watch as the phone microphone's push-to-talk remote (wear3).
     private val ptt by lazy { Wear3WatchPtt(get<dev.hermeskotlin.core.wear.WatchOutbox>(wearOsOutbox), get(), get(), scope) }
     // Talk on the watch (talkwatch4): which device reads a reply.
-    private val talkWatch4 by lazy { TalkWatch4Bridge(relay) }
+    private val talkWatch4 by lazy { TalkWatch4Bridge(relay, get<dev.hermeskotlin.core.wear.WatchOutbox>(wearOsOutbox), scope) }
 
     override fun onMessageReceived(event: MessageEvent) {
         val node = event.sourceNodeId

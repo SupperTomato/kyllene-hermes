@@ -42,6 +42,7 @@ import dev.hermeskotlin.wearlink.WatchScope
 import dev.hermeskotlin.wearlink.WatchGateway
 import dev.hermeskotlin.wearlink.WatchAccent
 import dev.hermeskotlin.wearlink.WatchAsk
+import dev.hermeskotlin.wearlink.WatchWakeSettings
 import dev.hermeskotlin.wearlink.WatchChat
 import dev.hermeskotlin.wearlink.WatchBot
 import dev.hermeskotlin.wearlink.WearJson
@@ -126,6 +127,10 @@ class WatchRelay(
     /** A request spoken on the watch went into the watch's chat (talkwatch4): Read background results aloud follows it. */
     @kotlin.concurrent.Volatile
     var onSpokenAsk: ((ChatSession) -> Unit)? = null
+
+    /** The watch's wake phrase as the phone's settings say, sent with each status (talkwatch4, TalkWatch4Wake.kt). */
+    @kotlin.concurrent.Volatile
+    var wakeSettings: (() -> WatchWakeSettings?)? = null
 
     /**
      * Reads [text], a reply in [gateway]'s chat, on the watch in the gateway's voice, when the watch said it can play
@@ -392,7 +397,7 @@ class WatchRelay(
         return PhoneStatus(signedIn, signedIn && reachable, failed = signedIn && state is ConnectionState.Failed,
             liveVoice = live, botChats = true, history = true, botProfile = botProfile, defaultCalls = true, profileSync = true,
             activeScope = gateway?.let { WatchScope(it.value, profiles.get(it)) },
-            scope = gateway?.let { WatchScope(it.value, profile) }, gateways = all) to gateway
+            scope = gateway?.let { WatchScope(it.value, profile) }, gateways = all, wake = wakeSettings?.invoke()) to gateway
     }
 
     /** Whether [gateway]'s live voice was asked lately: the watch asks how the phone stands often, the gateway every few minutes. */

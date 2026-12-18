@@ -336,6 +336,11 @@ data class PhoneStatus(
     val accent: WatchAccent? = null,
     /** The phone's saved gateways, to switch between from the watch ([WearPaths.GATEWAY]); null from an older phone. */
     val gateways: List<WatchGateway>? = null,
+    /**
+     * The watch's wake phrase as the phone sets it (talkwatch4, TalkWatch4Wake.kt). Null from an older phone, which
+     * answers no wake claim: the watch then doesn't start on a wake phrase.
+     */
+    val wake: WatchWakeSettings? = null,
 )
 
 /**

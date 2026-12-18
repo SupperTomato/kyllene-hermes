@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Talk on the watch, round 4 (talkwatch4): the wake phrase on the watch. -->
+<resources>
+    <string name="port4_talkwatch4_wake_background">后台聆听</string>
+    <string name="port4_talkwatch4_wake_background_detail">1 小时 · 更耗电</string>
+    <string name="port4_talkwatch4_wake_unavailable">本机无语音识别</string>
+    <string name="port4_talkwatch4_wake_channel">唤醒词待命</string>
+    <string name="port4_talkwatch4_wake_standby">唤醒词待命</string>
+    <string name="port4_talkwatch4_wake_standby_text">亮屏时短暂聆听</string>
+    <string name="port4_talkwatch4_wake_stop">停止</string>
+    <string name="port4_talkwatch4_wake_heard_channel">听到唤醒词</string>
+    <string name="port4_talkwatch4_wake_heard">听到了：轻触说话</string>
+</resources>
