@@ -44,7 +44,6 @@ updates:
           - "patch"
 
   # Desktop agent-screen Node dependencies (desktopApp/agent-screen/package.json).
-  # Note: pebbleApp/package.json is a Pebble SDK 3 watchapp manifest with no npm dependencies.
   # Note: updating these packages requires running `npm ci` and `npm run build` in
   # desktopApp/agent-screen to refresh the committed renderer.js.gz bundle and license notices.
   - package-ecosystem: "npm"

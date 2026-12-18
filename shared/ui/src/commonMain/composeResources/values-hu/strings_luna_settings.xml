@@ -21,7 +21,7 @@
     <string name="luna_settings_notifications">Értesítések és beérkezett</string>
     <string name="luna_settings_notifications_detail">Jelzések, csendes órák, jóváhagyások</string>
     <string name="luna_settings_phone">Telefon és eszközök</string>
-    <string name="luna_settings_phone_detail">Telefoneszközök, óra, Pebble, billentyűzet</string>
+    <string name="luna_settings_phone_detail">Telefoneszközök, óra, billentyűzet</string>
     <string name="luna_settings_shortcuts">Parancsikonok és automatizálás</string>
     <string name="luna_settings_shortcuts_detail">Asszisztens, indítók, widgetek, Tasker</string>
     <string name="luna_settings_privacy">Adatvédelem és biztonság</string>

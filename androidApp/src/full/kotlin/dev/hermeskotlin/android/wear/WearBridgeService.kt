@@ -5,7 +5,6 @@ import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
 import dev.hermeskotlin.android.notify.ChatNotifier
-import dev.hermeskotlin.android.pebble.PebbleRequests
 import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.core.wear.WatchRelay
 import dev.hermeskotlin.ui.voice.WatchCalls
@@ -48,7 +47,6 @@ class WearBridgeService : WearableListenerService() {
     private val scope: CoroutineScope by inject()
     private val notifier: ChatNotifier by inject()
     private val ringer: WatchRinger by inject()
-    private val pebbleRequests: PebbleRequests by inject()
     // The watch as the phone microphone's push-to-talk remote (wear3).
     private val ptt by lazy { Wear3WatchPtt(get<dev.hermeskotlin.core.wear.WatchOutbox>(wearOsOutbox), get(), get(), scope) }
     // Talk on the watch (talkwatch4): which device reads a reply.
@@ -61,7 +59,6 @@ class WearBridgeService : WearableListenerService() {
             dev.hermeskotlin.wearlink.Wear3PttPaths.START, dev.hermeskotlin.wearlink.Wear3PttPaths.STOP -> ptt.onMessage(node, event.path, event.data)
             WearPaths.ASK, WearPaths.BOT_ASK -> WearJson.decode<WatchAsk>(event.data)?.let {
                 if (event.path == WearPaths.BOT_ASK && it.botProfile.isNullOrBlank()) return
-                pebbleRequests.askedFrom(node)
                 relay.ask(node, it)
                 keepUp()
             }
@@ -130,7 +127,6 @@ class WearBridgeService : WearableListenerService() {
                 relay.expectedNothing()
                 return@launch
             }
-            pebbleRequests.askedFrom(channel.nodeId)
             relay.ask(channel.nodeId, recorded.first, recorded.second)
         }
     }

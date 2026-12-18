@@ -9,7 +9,7 @@ class PetGallerySearchTest {
 
     private fun pet(name: String, slug: String) = PetChoice(slug = slug, displayName = name, installed = true, spritesheetUrl = "", generated = false)
 
-    private val gallery = listOf(pet("Shiba", "shiba"), pet("小助手", "assistant"), pet("Pebble", "pebble"))
+    private val gallery = listOf(pet("Shiba", "shiba"), pet("小助手", "assistant"), pet("Mochi", "mochi"))
 
     @Test
     fun anEmptyQueryKeepsEveryPetInTheGatewaysOrder() {

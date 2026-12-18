@@ -68,7 +68,7 @@ class LunaShellSnapshotsTest {
         SessionSummary("brief", title = "Morning brief", preview = "3 meetings, rain after 4 pm, a parcel arrives", lastActive = ago(13 * 60), source = "cron"),
         SessionSummary("grocery", title = "Grocery list", preview = "Added oat milk and limes.", lastActive = ago(14 * 60)),
         SessionSummary("deploy", title = "Approve the deploy", preview = "Restart the staging box?", lastActive = ago(20)),
-        SessionSummary("pebble", title = "Pebble watchface ideas", preview = "Four layouts for the round screen", lastActive = ago(2 * 24 * 60)),
+        SessionSummary("watchface", title = "Watch face ideas", preview = "Four layouts for the round screen", lastActive = ago(2 * 24 * 60)),
         SessionSummary("tax", title = "Tax receipts", preview = "Sort these by month", lastActive = ago(4 * 24 * 60)),
         SessionSummary("router", title = "Router firmware", preview = "2 devices are still on the old version", lastActive = ago(12 * 24 * 60)),
     )

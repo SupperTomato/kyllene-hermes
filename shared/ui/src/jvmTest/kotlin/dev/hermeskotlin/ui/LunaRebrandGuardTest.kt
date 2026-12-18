@@ -11,7 +11,7 @@ import kotlin.test.assertTrue
  * take the old names. The names are built from their bytes, so this file doesn't name them.
  *
  * Words and pictures (`*.md`, `docs/`, `fastlane/`) may also name the original project ([keptInDocs]): in prose by its
- * capitalised name, in links to its repository, in the Pebble port's history and in the README's based-on badge. An
+ * capitalised name, in links to its repository and in the README's based-on badge. An
  * identifier there (a package, a scheme, a class name, a domain) still fails.
  */
 class LunaRebrandGuardTest {

@@ -108,7 +108,7 @@ class NotificationActionReceiver : BroadcastReceiver(), KoinComponent {
                 withContext(Dispatchers.Main) { dev.hermeskotlin.core.notify3.Notify3LocalTurns.sent(storedId, System.currentTimeMillis()) }
                 // Clears the inline reply's spinner; a failure posts in its place.
                 notifications.cancelReply(storedId)
-                // The open chat's, else the watch's chat's (a Pebble's reply notification is for it).
+                // The open chat's, else the watch's chat's.
                 val chat = listOfNotNull(session, relay.session.value).firstOrNull { it.state.value.storedSessionId == storedId }
                 if (chat == null) {
                     // A chat followed without being open takes the reply straight to its live session.

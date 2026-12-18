@@ -21,9 +21,6 @@ import dev.hermeskotlin.android.notify.startNotifications3
 import dev.hermeskotlin.android.notify.Notify3Gate
 import dev.hermeskotlin.android.phone.Geofences
 import dev.hermeskotlin.android.push.PushListener
-import dev.hermeskotlin.android.pebble.PebbleApps
-import dev.hermeskotlin.android.pebble.PebbleRequests
-import dev.hermeskotlin.android.pebble.PebbleRinger
 import dev.hermeskotlin.android.wear.WearCompanion
 import dev.hermeskotlin.android.wear.WearRequests
 import dev.hermeskotlin.android.wear.wearModule
@@ -87,15 +84,12 @@ class HermesApplication : Application() {
         }.koin
         // Crashes kept on the phone for the next launch to show (AndroidCrashCatcher.kt); first, to catch the rest.
         installAndroidCrashCatcher(this, koin, BuildConfig.VERSION_NAME)
-        // Before anything the Pebble app hands over is read: only the picked Pebble app is heard.
-        PebbleApps.choose(this, koin.get())
         slowHeartbeatWhenUnused(koin.get(), koin.get(), koin.get(), koin.get(), koin.get(), koin.get(), koin.get())
         koin.get<WearRequests>().start()
-        koin.get<PebbleRequests>().start()
         val wear = koin.get<WearCompanion>()
         wear.start()
-        // Wear OS watches (in `full`) and Pebbles ring along with the phone.
-        koin.get<ChatNotifications>().alsoRings = ChatNotifications.AllRings(listOfNotNull(wear.ringer, koin.get<PebbleRinger>()))
+        // Wear OS watches (in `full`) ring along with the phone.
+        koin.get<ChatNotifications>().alsoRings = ChatNotifications.AllRings(listOfNotNull(wear.ringer))
         koin.get<ChatNotifier>().start()
         koin.get<BotNotifier>().start()
         koin.get<RoomNotifier>().start()

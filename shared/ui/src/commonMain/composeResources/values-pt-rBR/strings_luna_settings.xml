@@ -21,7 +21,7 @@
     <string name="luna_settings_notifications">Notificações e caixa de entrada</string>
     <string name="luna_settings_notifications_detail">Alertas, horário silencioso, aprovações</string>
     <string name="luna_settings_phone">Telefone e dispositivos</string>
-    <string name="luna_settings_phone_detail">Ferramentas, relógio, Pebble, teclado</string>
+    <string name="luna_settings_phone_detail">Ferramentas, relógio, teclado</string>
     <string name="luna_settings_shortcuts">Atalhos e automação</string>
     <string name="luna_settings_shortcuts_detail">Assistente, gatilhos, widgets, Tasker</string>
     <string name="luna_settings_privacy">Privacidade e segurança</string>

@@ -1,4 +1,4 @@
-Luna is a free, open-source app for Hermes Agent on Android, Wear OS, Pebble and the Linux desktop. Connect straight to the Hermes dashboard running on your own server, homelab, VPS, or Tailnet, so you can chat with your agent, approve what it wants to do, and follow its work from your phone.
+Luna is a free, open-source app for Hermes Agent on Android, Wear OS and the Linux desktop. Connect straight to the Hermes dashboard running on your own server, homelab, VPS, or Tailnet, so you can chat with your agent, approve what it wants to do, and follow its work from your phone.
 
 Luna is a redesigned fork of Kyllene, with the Moonlight look: Night and Dawn themes, glass and gold, a floating dock with a Talk button in the middle, and a moon that stands for Hermes, lit like tonight's real moon.
 
@@ -12,7 +12,7 @@ Luna is a redesigned fork of Kyllene, with the Moonlight look: Night and Dawn th
 - Bots and rooms, scheduled jobs, skills, toolsets, MCP servers, config and insights
 - Magpie pages for usage, accounts and the gateway, when the gateway has the magpie-stats plugin
 - Several saved gateways, an encrypted offline copy of recent chats, and app lock
-- Wear OS and Pebble watches: talk to Hermes, pick a chat, and answer when the agent needs you
+- Wear OS watches: talk to Hermes, pick a chat, and answer when the agent needs you
 
 It works over local Wi-Fi, Tailscale, or HTTPS, including gateways behind Cloudflare Access (with a service token) and browser SSO/OIDC sign-in. There is no Luna server, no account, and no analytics or tracking; saved credentials and offline chats are encrypted with a key in the Android Keystore. Optional off-network push notifications (gateway to phone) run end-to-end encrypted over ntfy without Google services.
 

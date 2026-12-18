@@ -4,7 +4,6 @@ import android.app.Application
 import dev.hermeskotlin.android.notify.BotNotifier
 import dev.hermeskotlin.android.notify.ChatNotifications
 import dev.hermeskotlin.android.notify.notifyModule
-import dev.hermeskotlin.android.pebble.PebbleRinger
 import dev.hermeskotlin.core.wear.WatchOutbox
 import dev.hermeskotlin.ui.di.sharedModules
 import kotlinx.coroutines.runBlocking
@@ -12,6 +11,7 @@ import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.koin.android.ext.koin.androidContext
@@ -44,14 +44,15 @@ class WearWiringTest {
         val wear = koin.get<WearCompanion>()
         val outbox = koin.get<WatchOutbox>()
         val botNotifier = koin.get<BotNotifier>()
-        val pebbleRinger = koin.get<PebbleRinger>()
         val notifications = koin.get<ChatNotifications>()
 
         assertNotNull(wear)
         assertNotNull(outbox)
         assertNotNull(botNotifier)
-        assertNotNull(pebbleRinger)
-        notifications.alsoRings = ChatNotifications.AllRings(listOfNotNull(wear.ringer, pebbleRinger))
+        assertNotNull(koin.get<WearRequests>())
+        // Wear OS and the voice pendant only: no other watch is routed to.
+        assertTrue(outbox is WearRoutingOutbox)
+        notifications.alsoRings = ChatNotifications.AllRings(listOfNotNull(wear.ringer))
 
         val isFoss = runCatching { Class.forName("com.google.android.gms.wearable.Wearable") }.isFailure
         if (isFoss) {

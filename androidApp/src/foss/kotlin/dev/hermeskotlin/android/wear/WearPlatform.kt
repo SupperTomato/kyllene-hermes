@@ -5,7 +5,7 @@ import dev.hermeskotlin.core.settings.CallTarget
 import dev.hermeskotlin.core.wear.WatchOutbox
 import org.koin.dsl.module
 
-/** No-op Wear OS bindings for the `foss` flavor (no Google Play Services). Pebble remains enabled. */
+/** No-op Wear OS bindings for the `foss` flavor (no Google Play Services). */
 val wearPlatformModule = module {
     single<WatchOutbox>(wearOsOutbox) { NoOpWatchOutbox }
     single<WearCompanion> { NoWearOsCompanion }
