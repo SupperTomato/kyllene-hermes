@@ -54,6 +54,8 @@ data class VoiceOptions(
     val captionsInNotification: Boolean = false,
     /** Talk reads only its own request's final reply, once (TalkOwnReply). */
     val talkOwnReply: Boolean = false,
+    /** The live call's voice model: GPT-Live, or Qwen-Audio on the user's own server (Engines4QwenLive.kt). */
+    val liveEngine: dev.hermeskotlin.core.settings.LiveCallEngine = dev.hermeskotlin.core.settings.LiveCallEngine.GptLive,
 )
 
 /** [settings] as the voice chat reads them. [phone]: a chat started from the phone's own chat screen. */
@@ -72,6 +74,7 @@ fun voiceOptionsOf(settings: AppSettings, phone: Boolean = true): VoiceOptions =
     pauseForPhoneCalls = settings.liveCalls3.pauseForPhoneCalls,
     captionsInNotification = settings.liveCalls3.captionsInNotification,
     talkOwnReply = phone && settings.talkOwnReplyOnly,
+    liveEngine = settings.engines4.liveEngine,
 )
 
 /** Keeps [VoiceController.options] in step with [settings] as they change, for as long as [scope] lives. */

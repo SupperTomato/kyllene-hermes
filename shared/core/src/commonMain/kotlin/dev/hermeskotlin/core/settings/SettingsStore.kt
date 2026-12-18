@@ -776,6 +776,9 @@ data class AppSettings(
     /** Host health alerts and the connection timing log, this device's only and off until turned on. */
     @DeviceLocal
     val ops4Device: dev.hermeskotlin.core.ops4.Ops4DeviceSettings = dev.hermeskotlin.core.ops4.Ops4DeviceSettings(),
+    /** Call engines, round 4: the live call's voice model (GPT-Live or Qwen-Audio); this device's only (Engines4Settings.kt). */
+    @DeviceLocal
+    val engines4: Engines4Settings = Engines4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */
