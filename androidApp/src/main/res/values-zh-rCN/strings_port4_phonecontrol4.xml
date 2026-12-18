@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen control for the agent (round 4, phonecontrol4): the service, its notification and its questions. -->
+<resources>
+    <string name="pc4_service_label">Luna 屏幕控制</string>
+    <string name="pc4_service_summary">让 Hermes 读取并操作屏幕，仅限你允许的会话中。</string>
+    <string name="pc4_service_description">Hermes 可以读取屏幕，并替你点按、输入、滑动和滚动，但只在你每次在手机上允许的控制会话中。银行、支付和密码类应用、密码输入框和安全窗口一概不碰；发送、付款、删除和安装会再次询问。可在这里或 Luna 的 设置 › 手机 › 屏幕控制 中关闭。</string>
+    <string name="pc4_channel_name">屏幕控制</string>
+    <string name="pc4_channel_description">Hermes 控制屏幕时显示，带“停止”按钮。</string>
+    <string name="pc4_running_title">Hermes 正在控制屏幕</string>
+    <string name="pc4_running_text">通过 %1$s。点“停止”或锁定手机即可结束。</string>
+    <string name="pc4_way_accessibility">Luna 的控制服务</string>
+    <string name="pc4_way_shizuku">Shizuku</string>
+    <string name="pc4_stop">停止</string>
+    <string name="pc4_q_session_title">允许 Hermes 控制屏幕？</string>
+    <string name="pc4_q_session">Hermes 请求在最多 %1$d 分钟内通过 %2$s 读取屏幕并点按、输入、滑动和滚动。发送、付款、删除和安装会再次询问。点通知里的“停止”或锁定手机即可结束。</string>
+    <string name="pc4_q_send_title">允许 Hermes 发送？</string>
+    <string name="pc4_q_pay_title">允许 Hermes 付款或购买？</string>
+    <string name="pc4_q_delete_title">允许 Hermes 删除？</string>
+    <string name="pc4_q_install_title">允许 Hermes 安装？</string>
+    <string name="pc4_q_settings_title">允许 Hermes 更改设置？</string>
+    <string name="pc4_q_risk">Hermes 想在 %2$s 中执行：%1$s。</string>
+</resources>

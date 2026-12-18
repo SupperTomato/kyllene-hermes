@@ -805,6 +805,9 @@ data class AppSettings(
     /** Listening engines (listen4): the keyword model for the wake phrase, voice-chat commands, other apps' audio; all off (Listen4Settings.kt). */
     @PhoneOnly
     val listen4: Listen4Settings = Listen4Settings(),
+    /** Screen control for the agent, all off: Settings › Phone › Screen control (core/phonecontrol4). This device's only. */
+    @DeviceLocal
+    val phoneControl4: dev.hermeskotlin.core.phonecontrol4.PhoneControl4Settings = dev.hermeskotlin.core.phonecontrol4.PhoneControl4Settings(),
 )
 
 /** Where [AppSettings.lastProjects] keeps [gateway]'s project for [profile] (null: the launch profile). */

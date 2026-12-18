@@ -17,6 +17,8 @@ object PhoneTools3 {
         PhoneTool.Notifications,
         PhoneTool.Watch,
         PhoneTool.OtpReveal,
+        // Round 4, phonecontrol4 (core/phonecontrol4): screen control, each session asked.
+        PhoneTool.Control,
     )
 
     /** Whether [tool] asks before it acts (its approval switch shows under it). */
@@ -31,6 +33,7 @@ object PhoneTools3 {
         PhoneTool.ScreenRecord -> true
         PhoneTool.LunaSettings -> true
         PhoneTool.Messages, PhoneTool.Notifications, PhoneTool.Watch, PhoneTool.OtpReveal -> true
+        PhoneTool.Control -> true
         else -> false
     }
 
@@ -40,7 +43,7 @@ object PhoneTools3 {
      */
     fun alwaysAsks(tool: PhoneTool): Boolean = tool in ALWAYS_ASK
 
-    private val ALWAYS_ASK: Set<PhoneTool> get() = setOf(PhoneTool.Intent, PhoneTool.Compose, PhoneTool.ScreenRecord, PhoneTool.LunaSettings, PhoneTool.OtpReveal)
+    private val ALWAYS_ASK: Set<PhoneTool> get() = setOf(PhoneTool.Intent, PhoneTool.Compose, PhoneTool.ScreenRecord, PhoneTool.LunaSettings, PhoneTool.OtpReveal, PhoneTool.Control)
 
     /** The grant an agent the user set up on the Agents' access page needs for [tool]; herald-push only. */
     fun grantFor(tool: PhoneTool): String? = if (tool in TOOLS) GRANT_PREFIX + tool.id.removePrefix("phone_") else null

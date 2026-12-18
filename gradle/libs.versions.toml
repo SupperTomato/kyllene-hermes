@@ -30,6 +30,8 @@ webrtc = "150.7871.10"
 sherpaOnnx = "2.0.4"
 # LiteRT runs the hands-free end-of-speech models (Silero VAD, Smart Turn) on the phone, `full` flavour only.
 litert = "2.4.1"
+# Shizuku (screen control through the shell's rights, phonecontrol4), `full` flavour only. MIT.
+shizuku = "13.1.5"
 room = "2.8.5"
 sqlite = "2.6.2"
 ksp = "2.3.15"
@@ -62,6 +64,8 @@ android-targetSdk = "36"
 android-minSdk = "26"
 
 [libraries]
+shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
+shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizuku" }
 pdfbox = { module = "org.apache.pdfbox:pdfbox", version = "3.0.8" }
 markdown-parser = { module = "org.jetbrains:markdown", version.ref = "markdown-parser" }
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }

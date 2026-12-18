@@ -158,7 +158,7 @@ internal fun lunaSettingsPageShown(page: LunaSettingsPage): Boolean = when (page
     LunaSettingsPage.VoiceEngines -> hasVoice
     LunaSettingsPage.VoiceWake -> hasVoice && !isDesktop
     LunaSettingsPage.Phone, LunaSettingsPage.Shortcuts, LunaSettingsPage.PhoneTools, LunaSettingsPage.ConnectedDevices,
-    LunaSettingsPage.SensitivePowers, LunaSettingsPage.Triggers, LunaSettingsPage.Messages4 -> !isDesktop
+    LunaSettingsPage.SensitivePowers, LunaSettingsPage.Triggers, LunaSettingsPage.Messages4, LunaSettingsPage.PhoneControl4 -> !isDesktop
     LunaSettingsPage.Desktop -> isDesktop
     else -> true
 }
@@ -216,6 +216,7 @@ internal fun LunaSettingsPageBody(page: LunaSettingsPage, d: LunaSettingsDeps, o
         LunaSettingsPage.SensitivePowers -> if (!isDesktop) SensitiveControlSettingsView(d.settings, d.onUpdate, phone = null, onBack = {})
         LunaSettingsPage.Triggers -> if (!isDesktop) EntryAutomation3SettingsView(d.settings, d.onUpdate, phone = null, onBack = {})
         LunaSettingsPage.Messages4 -> if (!isDesktop) Messages4SettingsView(d.settings, d.onUpdate, phone = null, rules = emptyList(), stats = null, onRemoveRule = {}, onBack = {})
+        LunaSettingsPage.PhoneControl4 -> if (!isDesktop) PhoneControl4SettingsView(d.settings, d.onUpdate, phone = null, session = null, now = 0L, onBack = {})
     }
 }
 
@@ -1012,6 +1013,8 @@ private fun PhonePage(d: LunaSettingsDeps) {
             SensitiveControlSettingsEntry(d.settings)
             // Texts and other apps' notifications for Hermes, with privacy filters: Messages4Settings.kt.
             Messages4SettingsEntry(d.settings)
+            // The agent driving the screen, each session asked: PhoneControl4Settings.kt.
+            PhoneControl4SettingsEntry(d.settings)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_wearables)) {
             NavRow(

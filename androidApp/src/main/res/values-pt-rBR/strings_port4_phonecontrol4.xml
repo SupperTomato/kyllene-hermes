@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen control for the agent (round 4, phonecontrol4): the service, its notification and its questions. -->
+<resources>
+    <string name="pc4_service_label">Controle de tela do Luna</string>
+    <string name="pc4_service_summary">Permite que o Hermes leia e use a tela, só em uma sessão que você permitir.</string>
+    <string name="pc4_service_description">O Hermes pode ler a tela e tocar, digitar, deslizar e rolar por você, só em uma sessão de controle que você permite no telefone a cada vez. Apps de banco, pagamento e senhas, campos de senha e janelas seguras nunca são tocados; enviar, pagar, excluir e instalar perguntam de novo. Desative aqui ou no Luna, em Configurações › Telefone › Controle de tela.</string>
+    <string name="pc4_channel_name">Controle de tela</string>
+    <string name="pc4_channel_description">Aparece enquanto o Hermes controla a tela, com Parar.</string>
+    <string name="pc4_running_title">O Hermes está controlando a tela</string>
+    <string name="pc4_running_text">Por %1$s. Parar ou bloquear o telefone encerra.</string>
+    <string name="pc4_way_accessibility">o serviço de controle do Luna</string>
+    <string name="pc4_way_shizuku">Shizuku</string>
+    <string name="pc4_stop">Parar</string>
+    <string name="pc4_q_session_title">Deixar o Hermes controlar a tela?</string>
+    <string name="pc4_q_session">O Hermes pede para ler a tela e tocar, digitar, deslizar e rolar por até %1$d minutos, por %2$s. Enviar, pagar, excluir e instalar perguntam de novo. Parar na notificação, ou bloquear o telefone, encerra.</string>
+    <string name="pc4_q_send_title">Deixar o Hermes enviar?</string>
+    <string name="pc4_q_pay_title">Deixar o Hermes pagar ou comprar?</string>
+    <string name="pc4_q_delete_title">Deixar o Hermes excluir?</string>
+    <string name="pc4_q_install_title">Deixar o Hermes instalar?</string>
+    <string name="pc4_q_settings_title">Deixar o Hermes mudar uma configuração?</string>
+    <string name="pc4_q_risk">O Hermes quer %1$s em %2$s.</string>
+</resources>

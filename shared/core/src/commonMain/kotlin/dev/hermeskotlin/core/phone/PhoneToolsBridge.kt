@@ -214,7 +214,8 @@ class PhoneToolsBridge(
             }
             while (true) {
                 drain()
-                delay(POLL_MS)
+                // While the agent drives the screen (phonecontrol4), each step's call is looked for sooner.
+                delay(if (dev.hermeskotlin.core.phonecontrol4.PhoneControl4Live.active.value) dev.hermeskotlin.core.phonecontrol4.PhoneControl4Live.POLL_MS else POLL_MS)
             }
         }
     }

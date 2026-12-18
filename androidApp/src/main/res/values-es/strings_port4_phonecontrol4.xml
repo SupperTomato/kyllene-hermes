@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen control for the agent (round 4, phonecontrol4): the service, its notification and its questions. -->
+<resources>
+    <string name="pc4_service_label">Control de pantalla de Luna</string>
+    <string name="pc4_service_summary">Permite que Hermes lea y use la pantalla, solo en una sesión que permitas.</string>
+    <string name="pc4_service_description">Hermes puede leer la pantalla y tocar, escribir, deslizar y desplazarse por ti, solo en una sesión de control que permites en el teléfono cada vez. Nunca toca apps de banca, pagos o contraseñas, campos de contraseña ni ventanas seguras; enviar, pagar, borrar e instalar vuelven a preguntar. Desactívalo aquí o en Luna, en Ajustes › Teléfono › Control de pantalla.</string>
+    <string name="pc4_channel_name">Control de pantalla</string>
+    <string name="pc4_channel_description">Se muestra mientras Hermes controla la pantalla, con Detener.</string>
+    <string name="pc4_running_title">Hermes está controlando la pantalla</string>
+    <string name="pc4_running_text">Mediante %1$s. Detener o bloquear el teléfono lo termina.</string>
+    <string name="pc4_way_accessibility">el servicio de control de Luna</string>
+    <string name="pc4_way_shizuku">Shizuku</string>
+    <string name="pc4_stop">Detener</string>
+    <string name="pc4_q_session_title">¿Dejar que Hermes controle la pantalla?</string>
+    <string name="pc4_q_session">Hermes pide leer la pantalla y tocar, escribir, deslizar y desplazarse durante hasta %1$d minutos, mediante %2$s. Enviar, pagar, borrar e instalar vuelven a preguntar. Detener en la notificación, o bloquear el teléfono, lo termina.</string>
+    <string name="pc4_q_send_title">¿Dejar que Hermes envíe?</string>
+    <string name="pc4_q_pay_title">¿Dejar que Hermes pague o compre?</string>
+    <string name="pc4_q_delete_title">¿Dejar que Hermes borre?</string>
+    <string name="pc4_q_install_title">¿Dejar que Hermes instale?</string>
+    <string name="pc4_q_settings_title">¿Dejar que Hermes cambie un ajuste?</string>
+    <string name="pc4_q_risk">Hermes quiere %1$s en %2$s.</string>
+</resources>

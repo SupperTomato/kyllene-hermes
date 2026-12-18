@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen control for the agent (round 4, phonecontrol4): the service, its notification and its questions. -->
+<resources>
+    <string name="pc4_service_label">Luna képernyővezérlés</string>
+    <string name="pc4_service_summary">Hermes olvashatja és használhatja a képernyőt, csak az általad engedélyezett munkamenetben.</string>
+    <string name="pc4_service_description">Hermes olvashatja a képernyőt, és koppinthat, gépelhet, húzhat és görgethet helyetted, csak olyan vezérlési munkamenetben, amelyet minden alkalommal engedélyezel a telefonon. Banki, fizetési és jelszókezelő appokhoz, jelszómezőkhöz és védett ablakokhoz sosem nyúl; a küldés, fizetés, törlés és telepítés újra rákérdez. Itt vagy a Lunában kapcsold ki: Beállítások › Telefon › Képernyővezérlés.</string>
+    <string name="pc4_channel_name">Képernyővezérlés</string>
+    <string name="pc4_channel_description">Akkor látszik, amikor Hermes vezérli a képernyőt, Leállítás gombbal.</string>
+    <string name="pc4_running_title">Hermes vezérli a képernyőt</string>
+    <string name="pc4_running_text">Ezen keresztül: %1$s. A Leállítás vagy a telefon lezárása véget vet neki.</string>
+    <string name="pc4_way_accessibility">Luna vezérlőszolgáltatása</string>
+    <string name="pc4_way_shizuku">Shizuku</string>
+    <string name="pc4_stop">Leállítás</string>
+    <string name="pc4_q_session_title">Engeded, hogy Hermes vezérelje a képernyőt?</string>
+    <string name="pc4_q_session">Hermes legfeljebb %1$d percig olvasná a képernyőt, és koppintana, gépelne, húzna és görgetne ezen keresztül: %2$s. A küldés, fizetés, törlés és telepítés újra rákérdez. Az értesítés Leállítás gombja vagy a telefon lezárása véget vet neki.</string>
+    <string name="pc4_q_send_title">Engeded, hogy Hermes elküldje?</string>
+    <string name="pc4_q_pay_title">Engeded, hogy Hermes fizessen vagy vásároljon?</string>
+    <string name="pc4_q_delete_title">Engeded, hogy Hermes töröljön?</string>
+    <string name="pc4_q_install_title">Engeded, hogy Hermes telepítsen?</string>
+    <string name="pc4_q_settings_title">Engeded, hogy Hermes módosítson egy beállítást?</string>
+    <string name="pc4_q_risk">Hermes ezt tenné itt: %2$s – %1$s.</string>
+</resources>

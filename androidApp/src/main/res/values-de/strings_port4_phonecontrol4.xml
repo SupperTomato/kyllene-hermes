@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen control for the agent (round 4, phonecontrol4): the service, its notification and its questions. -->
+<resources>
+    <string name="pc4_service_label">Luna-Bildschirmsteuerung</string>
+    <string name="pc4_service_summary">Lässt Hermes den Bildschirm lesen und bedienen, nur in einer Sitzung, die du erlaubst.</string>
+    <string name="pc4_service_description">Hermes kann den Bildschirm lesen und für dich tippen, schreiben, wischen und scrollen, nur in einer Steuerungssitzung, die du jedes Mal auf dem Telefon erlaubst. Banking-, Zahlungs- und Passwort-Apps, Passwortfelder und geschützte Fenster werden nie berührt; Senden, Bezahlen, Löschen und Installieren fragen erneut. Schalte es hier oder in Luna unter Einstellungen › Telefon › Bildschirmsteuerung aus.</string>
+    <string name="pc4_channel_name">Bildschirmsteuerung</string>
+    <string name="pc4_channel_description">Wird angezeigt, solange Hermes den Bildschirm steuert, mit Stopp.</string>
+    <string name="pc4_running_title">Hermes steuert den Bildschirm</string>
+    <string name="pc4_running_text">Über %1$s. Stopp oder das Telefon sperren beendet es.</string>
+    <string name="pc4_way_accessibility">Lunas Steuerungsdienst</string>
+    <string name="pc4_way_shizuku">Shizuku</string>
+    <string name="pc4_stop">Stopp</string>
+    <string name="pc4_q_session_title">Hermes den Bildschirm steuern lassen?</string>
+    <string name="pc4_q_session">Hermes möchte bis zu %1$d Minuten lang über %2$s den Bildschirm lesen und tippen, schreiben, wischen und scrollen. Senden, Bezahlen, Löschen und Installieren fragen erneut. Stopp in der Benachrichtigung oder das Sperren des Telefons beendet es.</string>
+    <string name="pc4_q_send_title">Hermes senden lassen?</string>
+    <string name="pc4_q_pay_title">Hermes bezahlen oder kaufen lassen?</string>
+    <string name="pc4_q_delete_title">Hermes löschen lassen?</string>
+    <string name="pc4_q_install_title">Hermes installieren lassen?</string>
+    <string name="pc4_q_settings_title">Hermes eine Einstellung ändern lassen?</string>
+    <string name="pc4_q_risk">Hermes möchte in %2$s: %1$s.</string>
+</resources>
