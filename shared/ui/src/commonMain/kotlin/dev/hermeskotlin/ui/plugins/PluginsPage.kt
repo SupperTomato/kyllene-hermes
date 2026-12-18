@@ -40,7 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.ChevronRight
@@ -176,27 +175,14 @@ private fun PluginRow(plugin: DashboardPlugin, modifier: Modifier = Modifier.fil
                 plugin.label,
                 style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold),
                 color = Theme[colors][text],
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
             if (plugin.description.isNotBlank()) {
-                // Two lines cut most descriptions short; on the desktop, resting the pointer on them shows the rest.
-                Tooltip(plugin.description) {
-                    Text(
-                        plugin.description,
-                        style = Theme[typography][bodySmall],
-                        color = Theme[colors][textSecondary],
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                Text(plugin.description, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
             }
             Text(
                 listOfNotNull(plugin.version?.takeIf { it.isNotBlank() }?.let { "v$it" }, plugin.source).joinToString(" · "),
                 style = Theme[typography][caption],
                 color = Theme[colors][textTertiary],
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(18.dp))

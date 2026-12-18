@@ -608,7 +608,7 @@ private fun NavRow(icon: ImageVector?, title: String, detail: String, tone: dev.
         if (icon != null) dev.hermeskotlin.designsystem.components.TintedIcon(icon, dev.hermeskotlin.ui.admin.lunaHermesTint(tone))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(title, style = Theme[typography][body], color = Theme[colors][text])
-            Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
         }
         UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(18.dp))
     }
@@ -697,7 +697,7 @@ private fun EntryRow(entry: ConfigEntry, saving: Boolean, showKey: Boolean, onCl
                 Text(entry.key, style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             entry.description?.let {
-                Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 4, overflow = TextOverflow.Ellipsis)
+                Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
             }
             if (!toggle) {
                 val summary = entry.summary()
@@ -854,15 +854,20 @@ private fun ColumnScope.YamlEditor(state: YamlState?, file: TextFieldState, onBa
     val changed = state?.loaded != null && file.text.toString() != state.loaded
     // Ctrl+S asks as the Save button does: the whole file is replaced.
     ShortcutHandler(enabled = changed && state?.saving != true && !confirming) { (it == Shortcut.Save).also { save -> if (save) confirming = true } }
-    dev.hermeskotlin.ui.admin.LunaHermesBar("config.yaml", onBack = onBack, subtitle = state?.path?.ifEmpty { null } ?: stringResource(Res.string.sessions_config_yaml_detail)) {
-        Button(
-            stringResource(Res.string.sessions_save),
-            onClick = { confirming = true },
-            size = ButtonSize.Small,
-            enabled = changed && state?.saving != true,
-            loading = state?.saving == true,
-        )
-    }
+    dev.hermeskotlin.ui.admin.LunaHermesBar(
+        "config.yaml",
+        onBack = onBack,
+        subtitle = state?.path?.ifEmpty { null } ?: stringResource(Res.string.sessions_config_yaml_detail),
+        labelledActions = {
+            Button(
+                stringResource(Res.string.sessions_save),
+                onClick = { confirming = true },
+                size = ButtonSize.Small,
+                enabled = changed && state?.saving != true,
+                loading = state?.saving == true,
+            )
+        },
+    )
     Box(Modifier.weight(1f).fillMaxWidth()) {
         when {
             state == null || state.loading -> ListSkeleton()

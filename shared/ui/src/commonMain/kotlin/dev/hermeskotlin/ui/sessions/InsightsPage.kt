@@ -337,8 +337,6 @@ private fun MetricCell(value: String, note: String, modifier: Modifier) {
             note,
             style = Theme[typography][caption],
             color = Theme[colors][textTertiary],
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -568,8 +566,6 @@ private fun ModelsCard(models: List<ModelUsage>) {
                         row.name,
                         style = Theme[typography][body].copy(fontSize = 14.sp, fontWeight = FontWeight.Medium),
                         color = Theme[colors][text],
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
@@ -579,7 +575,6 @@ private fun ModelsCard(models: List<ModelUsage>) {
                             fontWeight = if (row.cost != null) FontWeight.SemiBold else FontWeight.Normal,
                         ),
                         color = Theme[colors][if (row.cost != null) text else textSecondary],
-                        maxLines = 1,
                     )
                 }
                 if (row.cost != null || row.sharePercent != null) {
@@ -593,8 +588,6 @@ private fun ModelsCard(models: List<ModelUsage>) {
                                 tokensLabel,
                                 style = Theme[typography][caption].copy(fontSize = 12.sp),
                                 color = Theme[colors][textTertiary],
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f),
                             )
                         } else {
@@ -653,7 +646,7 @@ private fun Chips(title: String, rows: List<Pair<String, Long>>, spoken: StringR
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     val mono = Theme[typography][code].copy(fontSize = 12.sp)
-                    Text(name, style = mono, color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                    Text(name, style = mono, color = Theme[colors][text], modifier = Modifier.weight(1f, fill = false))
                     Text(compactCount(value), style = mono, color = Theme[colors][textTertiary], maxLines = 1)
                 }
             }

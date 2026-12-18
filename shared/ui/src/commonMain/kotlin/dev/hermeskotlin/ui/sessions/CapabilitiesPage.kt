@@ -495,7 +495,7 @@ internal fun <T> RowCard(rows: List<T>, key: (T) -> Any, row: @Composable (T) ->
 }
 
 /**
- * The name in mono with a small tag pill, the detail under it, a switch on the right; a row switched off
+ * The name with a small tag pill, the detail under it, a switch on the right; a row switched off
  * has its name in the secondary text. A null [onToggle] locks it, said as [lockedNote].
  * [tagAccent] (a skill the agent wrote itself, "learned") puts the tag in the accent.
  */
@@ -532,28 +532,32 @@ private fun SwitchRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            // The tag always by the name, the name cut short first, so every row's lines sit alike.
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     title,
                     style = Theme[typography][dev.hermeskotlin.designsystem.body],
                     color = if (checked) Theme[colors][text] else Theme[colors][textSecondary],
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
+
                 )
                 tag?.let { Tag(it, accent = tagAccent) }
             }
             detail?.let {
-                Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+            }
+            if (onMore != null || lock != null) {
+                dev.hermeskotlin.ui.admin.LunaHermesActions {
+                    if (onMore != null) {
+                        if (moreBusy) Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) { Spinner(Modifier.size(16.dp)) }
+                        else IconButton(Lucide.Ellipsis, contentDescription = stringResource(Res.string.sessions_more_for, title), onClick = onMore)
+                    }
+                    lock?.invoke()
+                }
             }
         }
-        onMore?.let {
-            if (moreBusy) Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) { Spinner(Modifier.size(16.dp)) }
-            else IconButton(Lucide.Ellipsis, contentDescription = stringResource(Res.string.sessions_more_for, title), onClick = it)
-        }
-        // The lock, then the switch, last on every row, so each stands in one column whatever comes before.
-        lock?.invoke()
         Switch(checked)
     }
 }

@@ -196,17 +196,14 @@ private fun HubBrowse(state: SkillsHubUiState, query: TextFieldState, actions: S
             stringResource(Res.string.sessions_hub_title),
             onBack = onBack,
             subtitle = subtitle,
-            actions = {
-                if (!state.unsupported && headerActions != null) headerActions()
-                else if (!state.unsupported) {
-                    Button(
-                        stringResource(Res.string.sessions_hub_update_all),
-                        onClick = actions::updateAll,
-                        variant = ButtonVariant.Ghost,
-                        size = ButtonSize.Small,
-                        loading = UPDATE_ALL in state.running,
-                    )
-                }
+            labelledActions = if (state.unsupported) null else headerActions ?: {
+                Button(
+                    stringResource(Res.string.sessions_hub_update_all),
+                    onClick = actions::updateAll,
+                    variant = ButtonVariant.Ghost,
+                    size = ButtonSize.Small,
+                    loading = UPDATE_ALL in state.running,
+                )
             },
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -358,8 +355,6 @@ private fun HubRows(skills: List<HubSkill>, state: SkillsHubUiState, actions: Sk
                         skill.name,
                         style = Theme[typography][dev.hermeskotlin.designsystem.body],
                         color = Theme[colors][text],
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                     )
                     skill.trustLevel.takeIf { it.isNotBlank() }?.let { TrustTag(it) }
                     if (installed) InstalledTag()
@@ -369,8 +364,6 @@ private fun HubRows(skills: List<HubSkill>, state: SkillsHubUiState, actions: Sk
                         skill.description,
                         style = Theme[typography][bodySmall],
                         color = Theme[colors][textTertiary],
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -417,7 +410,7 @@ private fun HubDetailPage(d: HubDetail, state: SkillsHubUiState, actions: Skills
             skill.name,
             onBack = actions::closeDetail,
             subtitle = listOfNotNull(skill.trustLevel.takeIf { it.isNotBlank() }, skill.source.takeIf { it.isNotBlank() }).joinToString(" · ").ifBlank { null },
-            actions = {
+            labelledActions = {
                 when {
                     installed -> Button(
                         stringResource(Res.string.sessions_hub_installed_tag),

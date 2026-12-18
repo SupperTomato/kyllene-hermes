@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -86,11 +88,16 @@ internal fun LunaHermesLook(content: @Composable () -> Unit) {
 }
 
 /**
- * A Hermes page's top bar, as Settings' pages have it (LunaPageBar): Back, the title in Sora with an optional
- * one-line [subtitle] under it, and the page's [actions] at the end.
+ * Back and compact [iconActions] flank the title. [labelledActions] share the full width below the subtitle.
  */
 @Composable
-internal fun LunaHermesBar(title: String, onBack: () -> Unit, subtitle: String? = null, actions: @Composable RowScope.() -> Unit = {}) {
+internal fun LunaHermesBar(
+    title: String,
+    onBack: () -> Unit,
+    subtitle: String? = null,
+    labelledActions: (@Composable RowScope.() -> Unit)? = null,
+    iconActions: @Composable RowScope.() -> Unit = {},
+) {
     Column(Modifier.fillMaxWidth().clearOfWindowControls().padding(top = 4.dp, bottom = 12.dp)) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 4.dp),
@@ -102,11 +109,9 @@ internal fun LunaHermesBar(title: String, onBack: () -> Unit, subtitle: String? 
                 title,
                 style = Theme[typography][dev.hermeskotlin.designsystem.title],
                 color = Theme[colors][text],
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).padding(start = 2.dp).semantics { heading() },
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+            Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically, content = iconActions)
         }
         // Under the title, starting where it starts.
         if (!subtitle.isNullOrBlank()) {
@@ -114,12 +119,28 @@ internal fun LunaHermesBar(title: String, onBack: () -> Unit, subtitle: String? 
                 subtitle,
                 style = Theme[typography][bodySmall],
                 color = Theme[colors][textTertiary],
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(start = 8.dp + MinTouchTarget, end = 16.dp),
             )
         }
+        if (labelledActions != null) {
+            LunaHermesActions(Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp), alignment = Alignment.End, content = labelledActions)
+        }
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun LunaHermesActions(
+    modifier: Modifier = Modifier,
+    alignment: Alignment.Horizontal = Alignment.Start,
+    content: @Composable RowScope.() -> Unit,
+) {
+    FlowRow(
+        modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, alignment),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) { content() }
 }
 
 /** A section's label in sentence case, 12dp inside the list's edge, with an optional [count] after it in gold. */
@@ -167,10 +188,7 @@ internal fun LunaHermesStat(value: String, caption: String, modifier: Modifier =
     }
 }
 
-/**
- * A row that opens a page, as Settings' are (LunaLinkRow), but with up to two lines under the title: the admin parts'
- * lines say more than a settings category's.
- */
+/** A link to an admin page with a description of its controls. */
 @Composable
 internal fun LunaHermesLinkRow(title: String, detail: String?, icon: ImageVector, tone: dev.hermeskotlin.ui.settings.LunaTone, onClick: () -> Unit) {
     Row(
@@ -185,9 +203,9 @@ internal fun LunaHermesLinkRow(title: String, detail: String?, icon: ImageVector
     ) {
         dev.hermeskotlin.ui.settings.LunaRoundIcon(icon, tone)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = Theme[typography][dev.hermeskotlin.designsystem.body], color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = Theme[typography][dev.hermeskotlin.designsystem.body], color = Theme[colors][text])
             if (!detail.isNullOrBlank()) {
-                Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
             }
         }
         UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(18.dp))

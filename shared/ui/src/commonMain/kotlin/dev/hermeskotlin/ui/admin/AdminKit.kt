@@ -3,6 +3,7 @@ package dev.hermeskotlin.ui.admin
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -28,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -165,7 +167,7 @@ internal fun AdminValueRow(title: String, value: String, valueColor: androidx.co
     }
 }
 
-/** A row for one thing in a list: [icon], its name and facts, and [trailing] (buttons) at the end. */
+/** An item's name and facts, with its controls below the text when space is tight. */
 @Composable
 internal fun AdminItemRow(
     title: String,
@@ -173,36 +175,35 @@ internal fun AdminItemRow(
     icon: ImageVector? = null,
     extra: String? = null,
     extraColor: androidx.compose.ui.graphics.Color? = null,
-    trailing: @Composable RowScope.() -> Unit = {},
+    trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = PageRowHeight).padding(start = 14.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) dev.hermeskotlin.ui.settings.IconTile(icon)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-            Text(title.lines().joinToString(" "), style = Theme[typography][body], color = Theme[colors][text], maxLines = 2, overflow = TextOverflow.Ellipsis)
-            detail?.takeIf { it.isNotBlank() }?.let {
-                Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], maxLines = 3, overflow = TextOverflow.Ellipsis)
+    BoxWithConstraints(Modifier.fillMaxWidth().heightIn(min = PageRowHeight).padding(start = 14.dp, end = 4.dp, top = 8.dp, bottom = 8.dp)) {
+        val stackActions = maxWidth < 304.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (icon != null) dev.hermeskotlin.ui.settings.IconTile(icon)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                    Text(title.lines().joinToString(" "), style = Theme[typography][body], color = Theme[colors][text])
+                    detail?.takeIf { it.isNotBlank() }?.let {
+                        Text(it, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+                    }
+                    extra?.takeIf { it.isNotBlank() }?.let {
+                        Text(it, style = Theme[typography][bodySmall], color = extraColor ?: Theme[colors][textTertiary])
+                    }
+                }
+                if (!stackActions && trailing != null) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically, content = trailing)
+                }
             }
-            extra?.takeIf { it.isNotBlank() }?.let {
-                Text(it, style = Theme[typography][bodySmall], color = extraColor ?: Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
-            }
+            if (stackActions && trailing != null) LunaHermesActions(alignment = Alignment.End, content = trailing)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically, content = trailing)
     }
 }
 
 /** Buttons that wrap onto the next line on a narrow phone. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun AdminButtons(content: @Composable () -> Unit) {
-    FlowRow(
-        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) { content() }
+    LunaHermesActions(Modifier.padding(14.dp)) { content() }
 }
 
 /** A log's or a command's output: monospace, selectable on the desktop, with its own height limit. */
@@ -254,16 +255,18 @@ internal fun AdminConfirmDialog(state: AdminConfirmState) {
         title = ask.title,
         message = ask.message,
         actions = {
-            Button(stringResource(Res.string.common_cancel), onClick = state::dismiss, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-            Button(
-                ask.confirm,
-                onClick = {
-                    state.dismiss()
-                    ask.run()
-                },
-                variant = if (ask.destructive) ButtonVariant.Danger else ButtonVariant.Primary,
-                size = ButtonSize.Small,
-            )
+            LunaHermesActions(alignment = Alignment.End) {
+                Button(stringResource(Res.string.common_cancel), onClick = state::dismiss, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+                Button(
+                    ask.confirm,
+                    onClick = {
+                        state.dismiss()
+                        ask.run()
+                    },
+                    variant = if (ask.destructive) ButtonVariant.Danger else ButtonVariant.Primary,
+                    size = ButtonSize.Small,
+                )
+            }
         },
     )
 }
@@ -313,17 +316,19 @@ internal fun AdminFormDialog(form: AdminForm?, onDismiss: () -> Unit) {
         title = current.title,
         message = current.message,
         actions = {
-            Button(stringResource(Res.string.common_cancel), onClick = onDismiss, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-            Button(
-                current.confirm,
-                onClick = {
-                    val values = current.fields.associate { it.key to valueOf(it).let { v -> if (it.password) v else v.trim() } }
-                    onDismiss()
-                    current.onConfirm(values)
-                },
-                enabled = complete,
-                size = ButtonSize.Small,
-            )
+            LunaHermesActions(alignment = Alignment.End) {
+                Button(stringResource(Res.string.common_cancel), onClick = onDismiss, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+                Button(
+                    current.confirm,
+                    onClick = {
+                        val values = current.fields.associate { it.key to valueOf(it).let { v -> if (it.password) v else v.trim() } }
+                        onDismiss()
+                        current.onConfirm(values)
+                    },
+                    enabled = complete,
+                    size = ButtonSize.Small,
+                )
+            }
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
