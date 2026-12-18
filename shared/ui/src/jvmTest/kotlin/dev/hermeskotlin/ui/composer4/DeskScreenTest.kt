@@ -48,7 +48,7 @@ class DeskScreenTest {
 
     @Test
     fun theDeskScreenAndItsSettings() {
-        val glance = DeskGlance("Dentist", "09:30", 4)
+        val glance = DeskGlance("Dentist", "tomorrow 09:30", 4)
         for (dark in listOf(true, false)) {
             val mode = if (dark) "night" else "dawn"
             magpieLunaSnapshot("composer4-desk-$mode", 412, 760, dark) {

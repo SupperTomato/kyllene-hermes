@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Mic
 import com.composables.icons.lucide.X
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
@@ -183,6 +185,8 @@ internal fun BedsideView(
     /** A tap anywhere: at night it lifts the dimming for a while. */
     onWake: () -> Unit = {},
 ) {
+    // The sky without its moonglow and washes: a clean night gradient, no warm patch in a corner by the bed.
+    CompositionLocalProvider(LocalLunaSky provides LocalLunaSky.current.copy(glow = false)) {
     Box(
         Modifier
             .fillMaxSize()
@@ -195,15 +199,15 @@ internal fun BedsideView(
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
         val compact = maxHeight < BEDSIDE_COMPACT_HEIGHT
         Column(
-            Modifier.fillMaxSize().alpha(if (dim) BEDSIDE_DIM_ALPHA else 1f).padding(if (compact) 16.dp else 24.dp),
+            Modifier.fillMaxSize().alpha(if (dim) BEDSIDE_DIM_ALPHA else 1f).padding(if (compact) 12.dp else 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
             val talk = stringResource(Res.string.port2_bedside_talk)
             Box(
                 Modifier
-                    // Room round the moon for its glow, inside the touch target.
-                    .size(if (compact) 76.dp else 132.dp)
+                    // The touch target round the small moon.
+                    .size(if (compact) 48.dp else 72.dp)
                     .then(
                         if (onTalk == null) Modifier
                         else Modifier.clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClickLabel = talk, onClick = onTalk),
@@ -211,15 +215,15 @@ internal fun BedsideView(
                     .semantics { contentDescription = talk },
                 contentAlignment = Alignment.Center,
             ) {
-                // Dim: a quiet moon by the clock, never a lamp.
-                MoonOrb(if (compact) 52.dp else 88.dp, if (mood == BedsideMood.Working) MoonOrbState.Thinking else MoonOrbState.Idle)
+                // A quiet moon by the clock, never a lamp: small, no glow, its dark side the sky's.
+                dev.hermeskotlin.ui.composer4.DeskMoon(if (compact) 30.dp else 48.dp, thinking = mood == BedsideMood.Working, strength = if (dim) 0.6f else 0.82f)
             }
-            Spacer(Modifier.height(if (compact) 8.dp else 28.dp))
+            Spacer(Modifier.height(if (compact) 2.dp else 16.dp))
             Text(
                 time.clock,
                 style = Theme[typography][display].copy(
-                    fontSize = if (compact) 54.sp else 76.sp,
-                    lineHeight = if (compact) 58.sp else 82.sp,
+                    fontSize = if (compact) 64.sp else 108.sp,
+                    lineHeight = if (compact) 68.sp else 112.sp,
                     fontWeight = FontWeight.Normal,
                 ),
                 color = if (dim) Theme[colors][accentText] else Theme[colors][text],
@@ -227,26 +231,42 @@ internal fun BedsideView(
             )
             Text(
                 time.date,
-                style = Theme[typography][body].copy(fontSize = if (compact) 15.sp else 17.sp, lineHeight = if (compact) 20.sp else 24.sp),
+                style = Theme[typography][body].copy(fontSize = if (compact) 15.sp else 19.sp, lineHeight = if (compact) 20.sp else 26.sp),
                 color = Theme[colors][textSecondary],
-                modifier = Modifier.padding(top = if (compact) 2.dp else 4.dp),
+                modifier = Modifier.padding(top = if (compact) 0.dp else 4.dp),
             )
-            dev.hermeskotlin.ui.composer4.DeskGlanceLines(glance, Modifier.padding(top = if (compact) 10.dp else 20.dp))
-            Spacer(Modifier.height(if (compact) 14.dp else 36.dp))
-            Text(
-                stringResource(if (mood == BedsideMood.Working) Res.string.port2_bedside_working else Res.string.port2_bedside_tap),
-                style = Theme[typography][if (compact) bodySmall else body],
-                color = Theme[colors][textSecondary],
-            )
+            dev.hermeskotlin.ui.composer4.DeskGlanceLines(glance, compact, dim = dim, modifier = Modifier.padding(top = if (compact) 10.dp else 28.dp))
+            Spacer(Modifier.height(if (compact) 12.dp else 40.dp))
+            if (mood == BedsideMood.Working || onTalk == null) {
+                Text(
+                    stringResource(if (mood == BedsideMood.Working) Res.string.port2_bedside_working else Res.string.port2_bedside_tap),
+                    style = Theme[typography][if (compact) bodySmall else body],
+                    color = Theme[colors][textSecondary],
+                )
+            } else {
+                // The screen's one action: the same voice chat a tap on the moon starts.
+                Button(
+                    stringResource(Res.string.port2_bedside_tap),
+                    onClick = onTalk,
+                    // At night a warm word with no lit fill, nothing to glow in a dark room.
+                    variant = if (dim) ButtonVariant.Ghost else ButtonVariant.Secondary,
+                    size = if (compact) ButtonSize.Medium else ButtonSize.Large,
+                    leadingIcon = Lucide.Mic,
+                    modifier = Modifier.heightIn(min = MinTouchTarget),
+                )
+            }
         }
         }
         IconButton(
             Lucide.X,
             stringResource(Res.string.port2_bedside_close),
             onClick = onClose,
-            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
-            tint = Theme[colors][textTertiary],
+            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).alpha(if (dim) BEDSIDE_DIM_ALPHA else 1f),
+            tint = Theme[colors][if (dim) textTertiary else textSecondary],
+            containerColor = if (dim) Color.Transparent else Theme[colors][surface2],
+            iconSize = 22.dp,
         )
+    }
     }
 }
 
