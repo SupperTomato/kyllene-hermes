@@ -60,6 +60,11 @@
     <string name="cx4_receipt_profile">Your profile updated</string>
     <string name="cx4_receipt_unchanged">Already there; nothing changed.</string>
     <string name="cx4_receipt_pending">Waiting for your review</string>
+    <string name="cx4_cut_truncated_title">Reply cut short</string>
+    <string name="cx4_cut_truncated_hint">It hit the model’s length limit before it finished. Continue picks it up here; raising max_tokens for this model gives it more room.</string>
+    <string name="cx4_cut_steps_title">Out of steps for this turn</string>
+    <string name="cx4_cut_steps_hint">Hermes used its turn budget before finishing. Continue keeps going here; raising max_iterations in Hermes’s config gives each turn more steps.</string>
+    <string name="cx4_cut_continue">Continue</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermes needs you to do %1$d thing</item>
         <item quantity="other">Hermes needs you to do %1$d things</item>

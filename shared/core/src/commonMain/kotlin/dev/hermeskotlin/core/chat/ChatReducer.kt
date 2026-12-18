@@ -373,6 +373,7 @@ private fun ChatState.complete(payload: JsonObject?, now: Double?): ChatState {
         streaming = false,
         outcome = outcome,
         error = error.takeIf { outcome == TurnOutcome.Error },
+        failureCode = (payload?.get("error_surface") as? JsonObject).string("code") ?: payload.string("failure_reason"),
         usage = turnUsage?.takeIf { it.any },
         seconds = timing.seconds ?: base.seconds,
         generationSeconds = timing.generationSeconds ?: base.generationSeconds,

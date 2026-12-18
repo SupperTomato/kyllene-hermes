@@ -60,6 +60,11 @@
     <string name="cx4_receipt_profile">Tu perfil actualizado</string>
     <string name="cx4_receipt_unchanged">Ya estaba; no cambió nada.</string>
     <string name="cx4_receipt_pending">Pendiente de tu revisión</string>
+    <string name="cx4_cut_truncated_title">Respuesta cortada</string>
+    <string name="cx4_cut_truncated_hint">Alcanzó el límite de longitud del modelo. Continuar la retoma aquí; subir max_tokens para este modelo le da más espacio.</string>
+    <string name="cx4_cut_steps_title">Sin pasos para este turno</string>
+    <string name="cx4_cut_steps_hint">Hermes agotó su presupuesto del turno. Continuar sigue aquí; subir max_iterations en la configuración de Hermes da más pasos por turno.</string>
+    <string name="cx4_cut_continue">Continuar</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermes necesita que hagas %1$d cosa</item>
         <item quantity="other">Hermes necesita que hagas %1$d cosas</item>

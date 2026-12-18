@@ -60,6 +60,11 @@
     <string name="cx4_receipt_profile">Votre profil mis à jour</string>
     <string name="cx4_receipt_unchanged">Déjà là ; rien n’a changé.</string>
     <string name="cx4_receipt_pending">En attente de votre validation</string>
+    <string name="cx4_cut_truncated_title">Réponse coupée</string>
+    <string name="cx4_cut_truncated_hint">Elle a atteint la limite de longueur du modèle. Continuer reprend ici ; augmenter max_tokens pour ce modèle lui laisse plus de place.</string>
+    <string name="cx4_cut_steps_title">Plus d’étapes pour ce tour</string>
+    <string name="cx4_cut_steps_hint">Hermes a épuisé son budget pour ce tour. Continuer reprend ici ; augmenter max_iterations dans la configuration de Hermes donne plus d’étapes par tour.</string>
+    <string name="cx4_cut_continue">Continuer</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermes a besoin que vous fassiez %1$d chose</item>
         <item quantity="other">Hermes a besoin que vous fassiez %1$d choses</item>
