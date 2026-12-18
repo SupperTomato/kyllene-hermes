@@ -203,7 +203,7 @@ internal fun AutomationThemed(settings: AppSettings, content: @Composable () -> 
         ThemeMode.Light -> false
         ThemeMode.Dark -> true
     }
-    val scheme = if (!dark) ColorScheme.Light else dev.hermeskotlin.ui.darkStyleScheme(settings)
+    val scheme = if (!dark) dev.hermeskotlin.ui.lunaLightScheme(settings) else dev.hermeskotlin.ui.darkStyleScheme(settings)
     val density = LocalDensity.current
     val palette = dev.hermeskotlin.ui.rememberAppAccent(settings.accent)
     hermesTheme(palette)(scheme) {

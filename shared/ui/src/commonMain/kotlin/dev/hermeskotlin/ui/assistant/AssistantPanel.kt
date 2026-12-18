@@ -174,7 +174,7 @@ fun AssistantPanel(
         ThemeMode.Dark -> true
     }
     val scheme = when {
-        !dark -> ColorScheme.Light
+        !dark -> dev.hermeskotlin.ui.lunaLightScheme(settings)
         else -> dev.hermeskotlin.ui.darkStyleScheme(settings)
     }
     val density = LocalDensity.current

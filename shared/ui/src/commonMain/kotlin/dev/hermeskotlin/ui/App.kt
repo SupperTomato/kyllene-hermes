@@ -204,6 +204,7 @@ fun App(
             LocalAppSettings provides settings,
             LocalCodeWrap provides settings.wrapCode,
             LocalGlow provides settings.glow,
+            dev.hermeskotlin.designsystem.components.LocalLunaSky provides lunaSkyOf(settings),
             LocalAppVersion provides appVersion,
             LocalUpdateOffer provides rememberUpdateOffer(releasesRepo, appVersion, settings.checkForUpdates, settings.updateChannel),
             LocalSupportOffer provides rememberSupportOffer(),
@@ -225,7 +226,10 @@ fun App(
                     if (locked) {
                         AppLockCover(onUnlock)
                     } else {
-                        AdaptiveWindow(compactCover = settings.compactCoverScreen) { Routes() }
+                        // Luna's sky behind every screen; a screen that wants stars asks for them (designsystem LunaSky.kt).
+                        dev.hermeskotlin.designsystem.components.SkyBackground(Modifier.fillMaxSize()) {
+                            AdaptiveWindow(compactCover = settings.compactCoverScreen) { Routes() }
+                        }
                         PhoneQuestionDialog(phoneQuestion)
                         // The last crash, then what's new after an update; also wakes settings sync (AppStartNotices.kt).
                         dev.hermeskotlin.ui.update.AppStartNotices(appVersion, releasesRepo)
@@ -305,7 +309,7 @@ private fun isDark(settings: AppSettings, systemDark: Boolean): Boolean = when (
 private fun isDark(settings: AppSettings): Boolean = isDark(settings, SystemColorScheme.dark ?: isSystemInDarkTheme())
 
 private fun schemeFor(settings: AppSettings, dark: Boolean): ColorScheme = when {
-    !dark -> ColorScheme.Light
+    !dark -> lunaLightScheme(settings)
     else -> darkStyleScheme(settings)
 }
 
@@ -331,6 +335,7 @@ fun HeraldTheme(content: @Composable () -> Unit) {
             LocalAppSettings provides settings,
             LocalCodeWrap provides settings.wrapCode,
             LocalGlow provides settings.glow,
+            dev.hermeskotlin.designsystem.components.LocalLunaSky provides lunaSkyOf(settings),
             LocalDesktopLayout provides isDesktop,
             LocalDensity provides Density(density.density, density.fontScale * settings.textSize.scale),
             LocalOpenModals provides modals,
