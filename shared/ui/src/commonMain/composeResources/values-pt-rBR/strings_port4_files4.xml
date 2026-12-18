@@ -53,4 +53,9 @@
     <string name="files4_kanban_lane_blocked">Bloqueadas</string>
     <string name="files4_kanban_lane_review">Revisão</string>
     <string name="files4_kanban_lane_done">Concluídas</string>
+    <string name="eink4_group">E Ink</string>
+    <string name="eink4_look">Visual E Ink</string>
+    <string name="eink4_look_detail">Preto no branco para uma tela E Ink: sem movimento, vidro ou cor, contornos em vez de preenchimentos, espaçamento mais compacto. Só neste aparelho; desative aqui.</string>
+    <string name="eink4_paging">Teclas de volume passam a página</string>
+    <string name="eink4_paging_detail">Com o visual E Ink, diminuir o volume mostra a próxima página da lista e aumentar a anterior, em vez de mudar o volume enquanto o Luna está aberto.</string>
 </resources>

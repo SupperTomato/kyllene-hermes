@@ -53,4 +53,9 @@
     <string name="files4_kanban_lane_blocked">Blockiert</string>
     <string name="files4_kanban_lane_review">Prüfung</string>
     <string name="files4_kanban_lane_done">Erledigt</string>
+    <string name="eink4_group">E Ink</string>
+    <string name="eink4_look">E-Ink-Darstellung</string>
+    <string name="eink4_look_detail">Schwarz auf Weiß für einen E-Ink-Bildschirm: keine Bewegung, kein Glas, keine Farbe, Umrisse statt Flächen, engere Abstände. Nur dieses Gerät; hier wieder ausschalten.</string>
+    <string name="eink4_paging">Lautstärketasten blättern</string>
+    <string name="eink4_paging_detail">Mit E-Ink-Darstellung zeigt Leiser die nächste Seite der Liste und Lauter die vorige, statt die Lautstärke zu ändern, solange Luna offen ist.</string>
 </resources>

@@ -735,6 +735,9 @@ data class AppSettings(
     val lunaMenuOrder: List<String> = emptyList(),
     /** The menu's pages Edit this menu hid, by name. Settings can't be hidden; a hidden page stays in search. */
     val lunaMenuHidden: List<String> = emptyList(),
+    /** The E Ink look and volume-key paging, off unless picked; this device's only (EInk4Settings.kt). */
+    @DeviceLocal
+    val eInk4: EInk4Settings = EInk4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

@@ -53,4 +53,9 @@
     <string name="files4_kanban_lane_blocked">Elakadt</string>
     <string name="files4_kanban_lane_review">Ellenőrzés</string>
     <string name="files4_kanban_lane_done">Kész</string>
+    <string name="eink4_group">E Ink</string>
+    <string name="eink4_look">E Ink megjelenés</string>
+    <string name="eink4_look_detail">Fekete a fehéren E Ink kijelzőhöz: mozgás, üveg és szín nélkül, kitöltés helyett körvonalak, szorosabb térközök. Csak ezen az eszközön; itt kapcsolható ki.</string>
+    <string name="eink4_paging">Hangerőgombokkal lapozás</string>
+    <string name="eink4_paging_detail">E Ink megjelenéssel a halkítás a lista következő oldalát, a hangosítás az előzőt mutatja, hangerő-állítás helyett, amíg a Luna nyitva van.</string>
 </resources>
