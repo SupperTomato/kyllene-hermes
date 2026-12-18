@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4 polish6: visual fixes' wording. -->
+<resources>
+    <string name="p6_pc4_lead">Permet à Hermes d’agir sur ce téléphone à votre place.</string>
+    <string name="p6_pc4_off">Pour tout couper, désactivez les deux voies sous Accès à l’écran, ou Contrôle de l’écran dans Outils du téléphone.</string>
+    <string name="p6_pc4_risk_shell">Droits du shell</string>
+    <string name="p6_pc4_risk_pictures">Envoie des images</string>
+    <string name="p6_pc4_now_service">Une session utiliserait maintenant le service de contrôle de Luna.</string>
+    <string name="p6_pc4_now_shizuku">Une session utiliserait maintenant Shizuku.</string>
+    <string name="p6_pc4_now_none">Aucune voie n’est encore prête : Hermes ne peut pas lancer de session.</string>
+    <string name="p6_pc4_kept_title">Toujours exclus</string>
+    <string name="p6_pc4_kept_luna">Luna elle-même</string>
+    <string name="p6_pc4_kept_shade">Le volet des notifications</string>
+    <string name="p6_pc4_kept_prompts">Les demandes d’autorisation</string>
+    <string name="p6_pc4_kept_money">Les applis de banque et de paiement</string>
+    <string name="p6_pc4_kept_passwords">Les applis de mots de passe et d’authentification</string>
+    <string name="p6_pc4_kept_fields">Les champs de mot de passe</string>
+    <string name="p6_pc4_kept_secure">Les fenêtres marquées sécurisées</string>
+    <string name="p6_pc4_apps_none">Aucune pour l’instant</string>
+    <string name="p6_pc4_rule_ask">Chaque session demande d’abord, sur le téléphone.</string>
+    <string name="p6_pc4_rule_again">Envoyer, payer, supprimer, installer et les réglages système redemandent à chaque fois.</string>
+    <string name="p6_pc4_rule_lock">Verrouiller le téléphone met fin à la session.</string>
+    <string name="p6_hf4_who">Qui est entendu</string>
+    <string name="p6_hf4_during">Pendant l’appel</string>
+    <string name="p6_hf4_after">Après l’appel</string>
+    <string name="p6_hf4_own_voice_short">Seules les phrases dites avec votre voix vont à Hermes ; les autres voix restent sur le téléphone.</string>
+    <string name="p6_hf4_asides_short">Après un silence, Hermes n’entend que les phrases qui commencent par son nom.</string>
+    <string name="p6_hf4_judge_short">Le petit modèle de votre passerelle décide si une phrase sans le nom s’adressait à Hermes.</string>
+    <string name="p6_hf4_judge_cost">Un court appel au modèle par phrase</string>
+    <string name="p6_hf4_quiet_short">Retient le son des autres notifications pendant que vous êtes en appel avec Hermes.</string>
+    <string name="p6_hf4_dnd_needed">Nécessite l’accès à Ne pas déranger : Luna le demande quand vous l’activez.</string>
+    <string name="p6_hf4_mmhm_short">Un léger « mm-hm » fredonné dans les pauses pendant que vous parlez, pour savoir qu’il écoute toujours.</string>
+    <string name="p6_hf4_review_short">Après un appel, Hermes garde ce qui mérite d’être retenu.</string>
+    <string name="p6_hf4_review_cost">Un tour Hermes de plus par appel</string>
+    <string name="p6_look_reply">Voici le programme du jour.</string>
+    <string name="p6_look_muted">Hermes · 9:41</string>
+    <string name="p6_look_mine">Parfait, merci !</string>
+    <string name="p6_look_button">Bouton</string>
+    <string name="p6_look_link">Un lien</string>
+    <string name="p6_look_role_background">Fond</string>
+    <string name="p6_look_role_surface">Cartes</string>
+    <string name="p6_look_role_text">Texte</string>
+    <string name="p6_look_role_accent">Accent</string>
+    <string name="p6_look_role_bubble">Votre bulle</string>
+    <string name="p6_at_armed">Armé</string>
+    <string name="p6_at_not_armed">Non armé</string>
+    <string name="p6_at_tools_on">%1$d outils sur %2$d activés</string>
+    <string name="p6_at_disarm">Pour désarmer, désactivez ceci : aucun outil n’agit avant que vous ne réarmiez. Le code antivol reste défini.</string>
+    <string name="p6_at_risk_audio">Enregistre le son</string>
+    <string name="p6_at_risk_trail">Suit dans le temps</string>
+    <string name="p6_at_risk_response">Plusieurs à la fois</string>
+    <string name="p6_at_ask_title">« Demander d’abord » peut le bloquer</string>
+    <string name="p6_at_ask_open">Ouvrir Outils du téléphone</string>
+    <string name="p6_at_trail_always">Nécessite la localisation en permanence</string>
+</resources>

@@ -38,7 +38,7 @@
     <string name="t4_key_copy">Nyilvános kulcs másolása</string>
     <string name="t4_key_make">Kulcs készítése</string>
     <string name="t4_key_import">Saját kulcs használata</string>
-    <string name="t4_key_remove">Kulcs törlése</string>
+    <string name="t4_key_remove">A telefon SSH-kulcsának törlése</string>
     <string name="t4_key_paste">Privát kulcs (OpenSSH vagy PEM)</string>
     <string name="t4_key_passphrase">Jelmondat, ha van</string>
     <string name="t4_key_import_go">Ennek a kulcsnak a használata</string>

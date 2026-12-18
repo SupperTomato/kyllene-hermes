@@ -1,6 +1,23 @@
 package dev.hermeskotlin.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.composables.icons.lucide.ChevronRight
+import com.composables.icons.lucide.Power
+import com.composables.icons.lucide.TriangleAlert
+import com.composeunstyled.UnstyledIcon
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,7 +47,6 @@ import com.composables.icons.lucide.ShieldAlert
 import com.composables.icons.lucide.ShieldCheck
 import com.composables.icons.lucide.Share2
 import com.composables.icons.lucide.Siren
-import com.composables.icons.lucide.SmartphoneNfc
 import com.composables.icons.lucide.Trash2
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
@@ -41,8 +57,6 @@ import dev.hermeskotlin.core.phonetools4.PhoneTools4Settings
 import dev.hermeskotlin.core.phonetools4.THEFT_TOOLS
 import dev.hermeskotlin.core.phonetools4.TheftEvent
 import dev.hermeskotlin.core.settings.*
-import dev.hermeskotlin.designsystem.*
-import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.components.ScreenScaffold
 import dev.hermeskotlin.ui.isDesktop
@@ -74,7 +88,7 @@ internal fun AntiTheftSettingsEntry(settings: AppSettings) {
 
 /** The page, over the settings page while [AntiTheftNav.open]. */
 @Composable
-internal fun AntiTheftSettingsOverlay(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit) {
+internal fun AntiTheftSettingsOverlay(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit, onOpenPhoneTools: (() -> Unit)? = null) {
     if (!AntiTheftNav.open || isDesktop) return
     PlatformBackHandler(enabled = true) { AntiTheftNav.open = false }
     val store = remember { runCatching { org.koin.mp.KoinPlatform.getKoinOrNull()?.getOrNull<AntiTheftStore>() }.getOrNull() }
@@ -91,6 +105,7 @@ internal fun AntiTheftSettingsOverlay(settings: AppSettings, onUpdate: ((AppSett
             kept++
         },
         onBack = { AntiTheftNav.open = false },
+        onOpenPhoneTools = onOpenPhoneTools,
     )
 }
 
@@ -110,6 +125,8 @@ internal fun AntiTheftSettingsView(
     onSetCode: (String) -> Boolean,
     onClearKept: () -> Unit,
     onBack: () -> Unit,
+    /** Opens Settings › Phone tools, where each tool's Ask first is; null draws no link. */
+    onOpenPhoneTools: (() -> Unit)? = null,
 ) {
     val own = settings.phoneTools4
     val on = settings.phoneToolsOn.toSet()
@@ -131,51 +148,47 @@ internal fun AntiTheftSettingsView(
     ScreenScaffold(title = stringResource(Res.string.ptl4_at_title), onBack = onBack, titleMaxLines = 2) {
         LunaSettingsLook(target = null) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                // ---- Where it stands, and arming: the page's first and strongest control ----
+                val armed = own.theftArmed && state.hasCode
+                val toolsOn = THEFT_TOOLS.count { it.id in on }
+                AtArmCard(armed, toolsOn, state.hasCode, enabled = state.hasCode || own.theftArmed) { arm -> onUpdate.pt4 { it.copy(theftArmed = arm) } }
+
                 Surface(Modifier.fillMaxWidth()) { AtNote(stringResource(Res.string.ptl4_at_note)) }
 
-                // ---- The theft code and arming ----
-                LunaGroup(stringResource(Res.string.ptl4_at_section_arm)) {
+                // ---- The theft code ----
+                LunaGroup(null) {
                     CodeField(state.hasCode, onSetCode)
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.ptl4_at_arm),
-                        detail = stringResource(if (state.hasCode) Res.string.ptl4_at_arm_detail else Res.string.ptl4_at_arm_needs_code),
-                        checked = own.theftArmed && state.hasCode,
-                        enabled = state.hasCode || own.theftArmed,
-                        onCheckedChange = { armed -> onUpdate.pt4 { it.copy(theftArmed = armed) } },
-                        icon = Lucide.ShieldCheck,
-                    )
                 }
 
-                // ---- The tools, each on its own switch ----
-                LunaGroup(stringResource(Res.string.ptl4_at_section_tools)) {
+                // ---- The tools, each on its own switch, said in full ----
+                PolishGroup(stringResource(Res.string.ptl4_at_section_tools)) {
                     if (!settings.phoneTools) {
                         AtNote(stringResource(Res.string.ptl4_at_tools_master_off))
                         Divider()
                     }
                     THEFT_TOOLS.forEachIndexed { i, tool ->
                         if (i > 0) Divider()
-                        SwitchRow(
+                        PolishSwitch(
                             title = stringResource(theftTitle(tool)),
                             detail = stringResource(theftDetail(tool)),
+                            risk = theftRisk(tool)?.let { stringResource(it) },
                             checked = tool.id in on,
                             onCheckedChange = { turnOn ->
                                 onUpdate { s -> s.copy(phoneToolsOn = if (turnOn) (s.phoneToolsOn + tool.id).distinct() else s.phoneToolsOn - tool.id) }
                                 if (turnOn && phone != null) theftNeeds(tool).firstOrNull(phone::missing)?.let(phone::request)
                             },
-                            icon = theftIcon(tool),
                         )
                     }
-                    Divider()
-                    AtNote(stringResource(Res.string.ptl4_at_ask_note))
                 }
+                // Ask first is a safeguard this asks the owner to switch off: framed as the warning it is.
+                AtAskFirstCard(onOpenPhoneTools)
 
                 // ---- What Android must allow, for the tools that are on ----
                 val needs = THEFT_TOOLS.filter { it.id in on }.flatMap(::theftNeeds).distinct() +
                     if (own.theftSimWatch) listOf(AntiTheftNeed.PhoneState) else emptyList()
                 val missing = phone?.let { p -> needs.distinct().filter(p::missing) }.orEmpty()
                 if (missing.isNotEmpty() && phone != null) {
-                    LunaGroup(stringResource(Res.string.ptl4_at_section_allow)) {
+                    PolishGroup(stringResource(Res.string.ptl4_at_section_allow)) {
                         missing.forEachIndexed { i, need ->
                             if (i > 0) Divider()
                             ActionRow(stringResource(needLabel(need)), Lucide.ShieldCheck) { phone.request(need) }
@@ -184,8 +197,8 @@ internal fun AntiTheftSettingsView(
                 }
 
                 // ---- SIM watch and choices ----
-                LunaGroup(stringResource(Res.string.ptl4_at_section_more)) {
-                    SwitchRow(
+                PolishGroup(stringResource(Res.string.ptl4_at_section_more)) {
+                    PolishSwitch(
                         title = stringResource(Res.string.ptl4_at_sim),
                         detail = stringResource(Res.string.ptl4_at_sim_detail),
                         checked = own.theftSimWatch,
@@ -193,10 +206,9 @@ internal fun AntiTheftSettingsView(
                             onUpdate.pt4 { it.copy(theftSimWatch = watch) }
                             if (watch && phone?.missing(AntiTheftNeed.PhoneState) == true) phone.request(AntiTheftNeed.PhoneState)
                         },
-                        icon = Lucide.SmartphoneNfc,
                     )
                     Divider()
-                    Field(stringResource(Res.string.ptl4_at_audio_len), stringResource(Res.string.ptl4_at_audio_len_detail)) {
+                    AtChoice(stringResource(Res.string.ptl4_at_audio_len), stringResource(Res.string.ptl4_at_audio_len_detail)) {
                         val labels = PhoneTools4Settings.AUDIO_CHOICES.associateWith { stringResource(Res.string.ptl4_at_seconds, it) }
                         SegmentedControl(
                             options = PhoneTools4Settings.AUDIO_CHOICES,
@@ -207,7 +219,8 @@ internal fun AntiTheftSettingsView(
                         )
                     }
                     Divider()
-                    Field(stringResource(Res.string.ptl4_at_trail_every), stringResource(Res.string.ptl4_at_trail_every_detail)) {
+                    AtChoice(stringResource(Res.string.ptl4_at_trail_every), stringResource(Res.string.ptl4_at_trail_every_detail)) {
+                        PolishLine(Lucide.MapPin, stringResource(Res.string.p6_at_trail_always), Theme[colors][text])
                         val labels = PhoneTools4Settings.TRAIL_CHOICES.associateWith { stringResource(Res.string.ptl4_at_minutes, it) }
                         SegmentedControl(
                             options = PhoneTools4Settings.TRAIL_CHOICES,
@@ -220,7 +233,7 @@ internal fun AntiTheftSettingsView(
                 }
 
                 // ---- Kept on this phone ----
-                LunaGroup(stringResource(Res.string.ptl4_at_section_kept)) {
+                PolishGroup(stringResource(Res.string.ptl4_at_section_kept)) {
                     val photos = files.count { it.photo }
                     val clips = files.size - photos
                     val sims = state.events.count { it.kind == TheftEvent.Kind.SimChanged }
@@ -231,14 +244,16 @@ internal fun AntiTheftSettingsView(
                     }
                     if (files.isNotEmpty() || state.trail.isNotEmpty() || state.events.isNotEmpty()) {
                         Divider()
-                        ActionRow(stringResource(Res.string.ptl4_at_delete_kept), Lucide.Trash2) { deleting = true }
+                        Box(Modifier.fillMaxWidth().padding(horizontal = PolishEdge, vertical = 14.dp)) {
+                            Button(stringResource(Res.string.ptl4_at_delete_kept), onClick = { deleting = true }, variant = ButtonVariant.Danger, leadingIcon = Lucide.Trash2)
+                        }
                     }
                 }
                 Text(
                     stringResource(Res.string.ptl4_at_footer),
                     style = Theme[typography][bodySmall],
-                    color = Theme[colors][textTertiary],
-                    modifier = Modifier.padding(horizontal = 6.dp),
+                    color = Theme[colors][textSecondary],
+                    modifier = Modifier.padding(horizontal = PolishEdge),
                 )
             }
         }
@@ -261,7 +276,7 @@ private fun CodeField(hasCode: Boolean, onSetCode: (String) -> Boolean) {
         Text(
             stringResource(if (hasCode) Res.string.ptl4_at_code_set else Res.string.ptl4_at_code_detail, AntiTheftStore.MIN_CODE),
             style = Theme[typography][bodySmall],
-            color = Theme[colors][textTertiary],
+            color = Theme[colors][textSecondary],
         )
         TextField(
             field, Modifier.fillMaxWidth(), password = true,
@@ -300,7 +315,7 @@ private fun FileRow(file: TheftFile, onShare: (() -> Unit)?) {
             Text(
                 stringResource(Res.string.ptl4_at_file_size, file.label, ((file.sizeBytes + 1023) / 1024).toInt()),
                 style = Theme[typography][bodySmall],
-                color = Theme[colors][textTertiary],
+                color = Theme[colors][textSecondary],
             )
         }
         if (onShare != null) {
@@ -315,8 +330,98 @@ private fun AtNote(said: String) {
         said,
         style = Theme[typography][bodySmall],
         color = Theme[colors][textSecondary],
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = PolishEdge, vertical = 12.dp),
     )
+}
+
+/**
+ * Whether anti-theft is armed and how many tools are on, over its Arm switch, and how to disarm beside it. Framed in
+ * the accent while armed, so the page's state and its one deciding control are the first thing read.
+ */
+@Composable
+private fun AtArmCard(armed: Boolean, toolsOn: Int, hasCode: Boolean, enabled: Boolean, onArm: (Boolean) -> Unit) {
+    val title = stringResource(Res.string.ptl4_at_arm)
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+    Surface(
+        Modifier.fillMaxWidth()
+            .then(if (armed) Modifier.background(Theme[colors][accentSoft], shape).border(1.5.dp, Theme[colors][accent], shape) else Modifier.border(1.dp, Theme[colors][strokeStrong], shape)),
+    ) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = PolishEdge, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                TintedIcon(if (armed) Lucide.ShieldCheck else Lucide.ShieldAlert, if (armed) Theme[colors][accentText] else Theme[colors][textSecondary], size = TintedIconSize.Row)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        stringResource(if (armed) Res.string.p6_at_armed else Res.string.p6_at_not_armed),
+                        style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold, fontSize = 24.sp, lineHeight = 30.sp),
+                        color = Theme[colors][text],
+                    )
+                    Text(stringResource(Res.string.p6_at_tools_on, toolsOn, THEFT_TOOLS.size), style = Theme[typography][body], color = Theme[colors][textSecondary])
+                }
+            }
+            // The page's deciding control: its own row, the switch a size up, how to disarm right under its name.
+            Row(
+                Modifier.fillMaxWidth()
+                    .lunaSettingTarget(title)
+                    .handCursor(enabled)
+                    .alpha(if (enabled) 1f else 0.5f)
+                    .toggleable(value = armed, enabled = enabled, role = Role.Switch, onValueChange = onArm),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(title, style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
+                    if (hasCode) PolishLine(Lucide.Power, stringResource(Res.string.p6_at_disarm), Theme[colors][text])
+                    Text(
+                        stringResource(if (hasCode) Res.string.ptl4_at_arm_detail else Res.string.ptl4_at_arm_needs_code),
+                        style = Theme[typography][bodySmall],
+                        color = Theme[colors][textSecondary],
+                    )
+                }
+                Box(Modifier.padding(top = 2.dp, end = 4.dp).scale(1.2f)) { Switch(armed) }
+            }
+        }
+    }
+}
+
+/** A choice's title and what it sets, in full, over its control. */
+@Composable
+private fun AtChoice(title: String, detail: String, content: @Composable () -> Unit) {
+    if (!settingRowShown(title, detail)) return
+    Column(Modifier.fillMaxWidth().lunaSettingTarget(title).padding(horizontal = PolishEdge, vertical = 13.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = Theme[typography][body], color = Theme[colors][text])
+            Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+        }
+        content()
+    }
+}
+
+/** The note that asks the owner to turn a safeguard off, as a framed warning with the way to that setting. */
+@Composable
+private fun AtAskFirstCard(onOpenPhoneTools: (() -> Unit)?) {
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+    Column(
+        Modifier.fillMaxWidth().background(Theme[colors][warningSoft], shape).border(1.dp, Theme[colors][warning].fade(0.55f), shape)
+            .padding(horizontal = PolishEdge, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            UnstyledIcon(Lucide.TriangleAlert, contentDescription = null, tint = Theme[colors][warning], modifier = Modifier.size(16.dp))
+            Text(stringResource(Res.string.p6_at_ask_title), style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
+        }
+        Text(stringResource(Res.string.ptl4_at_ask_note), style = Theme[typography][bodySmall], color = Theme[colors][text])
+        if (onOpenPhoneTools != null) {
+            Button(stringResource(Res.string.p6_at_ask_open), onClick = onOpenPhoneTools, variant = ButtonVariant.Outline, trailingIcon = Lucide.ChevronRight)
+        }
+    }
+}
+
+/** The mark a riskier tool carries: it records, follows, or does several things at once. */
+private fun theftRisk(tool: PhoneTool): StringResource? = when (tool) {
+    PhoneTool.TheftAudio -> Res.string.p6_at_risk_audio
+    PhoneTool.TheftLocation -> Res.string.p6_at_risk_trail
+    PhoneTool.TheftResponse -> Res.string.p6_at_risk_response
+    else -> null
 }
 
 /** What Android must allow for [tool]. */

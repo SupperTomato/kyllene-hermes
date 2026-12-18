@@ -38,7 +38,7 @@
     <string name="t4_key_copy">Copiar chave pública</string>
     <string name="t4_key_make">Criar uma chave</string>
     <string name="t4_key_import">Usar minha própria chave</string>
-    <string name="t4_key_remove">Remover a chave</string>
+    <string name="t4_key_remove">Remover a chave SSH deste celular</string>
     <string name="t4_key_paste">Chave privada (OpenSSH ou PEM)</string>
     <string name="t4_key_passphrase">Senha da chave, se houver</string>
     <string name="t4_key_import_go">Usar esta chave</string>

@@ -3,9 +3,9 @@
     <string name="port4_genui4_board">Tableau GenUI</string>
     <string name="port4_genui4_board_unavailable">Ce tableau GenUI est indisponible.</string>
     <string name="port4_genui4_title">Hermes GenUI</string>
-    <string name="port4_genui4_dashboards_detail">Aujourd’hui et les tableaux de bord enregistrés pour ce profil.</string>
+    <string name="port4_genui4_dashboards_detail">Aujourd’hui et les tableaux de ce profil.</string>
     <string name="port4_genui4_dashboards">Tableaux de bord</string>
-    <string name="port4_genui4_today_detail">Tenu à jour par l’assistant de GenUI</string>
+    <string name="port4_genui4_today_detail">Mis à jour par GenUI</string>
     <string name="port4_genui4_saved_detail">Un tableau de bord enregistré</string>
     <string name="port4_genui4_dashboards_empty">Pas encore de tableau de bord</string>
     <string name="port4_genui4_dashboards_empty_detail">Demandez à Hermes d’en créer un avec GenUI, il apparaîtra ici.</string>

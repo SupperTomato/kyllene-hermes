@@ -3,9 +3,9 @@
     <string name="port4_genui4_board">GenUI-Board</string>
     <string name="port4_genui4_board_unavailable">Dieses GenUI-Board ist nicht verfügbar.</string>
     <string name="port4_genui4_title">Hermes GenUI</string>
-    <string name="port4_genui4_dashboards_detail">Heute und die für dieses Profil gespeicherten Dashboards.</string>
+    <string name="port4_genui4_dashboards_detail">Heute und die Dashboards dieses Profils.</string>
     <string name="port4_genui4_dashboards">Dashboards</string>
-    <string name="port4_genui4_today_detail">Vom Assistenten von GenUI aktuell gehalten</string>
+    <string name="port4_genui4_today_detail">Von GenUI aktualisiert</string>
     <string name="port4_genui4_saved_detail">Ein gespeichertes Dashboard</string>
     <string name="port4_genui4_dashboards_empty">Noch keine Dashboards</string>
     <string name="port4_genui4_dashboards_empty_detail">Bitte Hermes, mit GenUI eins zu bauen, dann erscheint es hier.</string>

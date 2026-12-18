@@ -24,6 +24,8 @@ import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.DpOffset
 import dev.hermeskotlin.designsystem.accentStroke
 import dev.hermeskotlin.designsystem.accentText
+import dev.hermeskotlin.designsystem.accent
+import dev.hermeskotlin.designsystem.fade
 import dev.hermeskotlin.designsystem.background
 import dev.hermeskotlin.designsystem.lift
 import dev.hermeskotlin.designsystem.surface3
@@ -71,9 +73,10 @@ import dev.hermeskotlin.designsystem.typography
 import dev.hermeskotlin.designsystem.well
 
 /**
- * Equal-width options in a recessed track (radius 14); the selected one sits on a thumb: the accent's tint with its
- * hairline at Night, white on a soft shadow at Dawn. Each option is a full-height touch target, with an optional
- * [optionIcon] before its label.
+ * Equal-width options in a recessed track (radius 14); the selected one sits on a thumb that is plainly the brightest
+ * thing in the track: a firm accent tint with an accent hairline at Night, white with an accent hairline on a soft
+ * shadow at Dawn, its label in the text colour and semibold, the others in the quieter secondary text. Each option is a
+ * full-height touch target, with an optional [optionIcon] before its label.
  */
 @Composable
 fun <T> SegmentedControl(
@@ -126,9 +129,10 @@ fun <T> SegmentedControl(
         options.forEach { option ->
             val isSelected = option == selected
             val interaction = remember { MutableInteractionSource() }
-            val fill by animateColorAsState(if (isSelected) Theme[colors][thumb] else Color.Transparent)
-            val edge by animateColorAsState(if (isSelected && night) Theme[colors][accentStroke] else Color.Transparent)
-            val picked = if (night) Theme[colors][accentText] else Theme[colors][text]
+            // At Night the theme's own thumb (a faint accent tint) read dimmer than the options beside it.
+            val fill by animateColorAsState(if (!isSelected) Color.Transparent else if (night) Theme[colors][accent].fade(SELECTED_NIGHT_FILL) else Theme[colors][thumb])
+            val edge by animateColorAsState(if (!isSelected) Color.Transparent else Theme[colors][accent].fade(if (night) SELECTED_NIGHT_EDGE else SELECTED_DAWN_EDGE))
+            val picked = Theme[colors][text]
             val content = (if (isSelected) picked else Theme[colors][textSecondary]).let { if (enabled) it else it.copy(alpha = it.alpha * 0.5f) }
             val thumbShape = RoundedCornerShape(11.dp)
             Box(
@@ -177,3 +181,8 @@ fun <T> SegmentedControl(
         }
     }
 }
+
+/** How much of the accent the selected option's thumb is filled with at Night, and its hairline. */
+private const val SELECTED_NIGHT_FILL = 0.28f
+private const val SELECTED_NIGHT_EDGE = 0.75f
+private const val SELECTED_DAWN_EDGE = 0.85f

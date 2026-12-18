@@ -7,7 +7,7 @@
     <string name="pc4ui_way_service">Servicio de control de Luna</string>
     <string name="pc4ui_way_shizuku">Shizuku</string>
     <string name="pc4ui_way_both">Servicio de control de Luna y Shizuku</string>
-    <string name="pc4ui_note">Hermes puede leer la pantalla y tocar, escribir, deslizar y desplazarse por ti, pero solo en una sesión que permites en el teléfono cada vez. Mientras dura, una notificación muestra Detener; bloquear el teléfono o el límite de tiempo también la terminan. Lo que Hermes lee de la pantalla va a tu puerta de enlace de Hermes y a su modelo.</string>
+    <string name="pc4ui_note">Puede leer la pantalla y tocar, escribir, deslizar y desplazarse, solo en una sesión que permites en el teléfono cada vez, con Detener en una notificación mientras dura. Lo que lee de la pantalla va a tu pasarela de Hermes y a su modelo.</string>
     <string name="pc4ui_running">Hermes tiene el control</string>
     <string name="pc4ui_running_detail">Quedan %1$d min · %2$d pasos hasta ahora</string>
     <string name="pc4ui_stop">Detener</string>
@@ -18,7 +18,7 @@
     <string name="pc4ui_service_open">Abrir ajustes de Accesibilidad</string>
     <string name="pc4ui_service_ready">En marcha: Hermes puede pedir una sesión.</string>
     <string name="pc4ui_shizuku">Mediante Shizuku</string>
-    <string name="pc4ui_shizuku_detail">Se usa cuando el servicio de control de Luna no está activado. Funciona con los permisos del shell.</string>
+    <string name="pc4ui_shizuku_detail">Se usa cuando el servicio de control de Luna no está activado.</string>
     <string name="pc4ui_shizuku_note">Shizuku tiene los permisos del shell, igual que un ordenador conectado por depuración USB. Luna solo le pide toques, escritura, teclas, la estructura de la pantalla y capturas, nunca nada más.</string>
     <string name="pc4ui_shizuku_missing">Shizuku no está instalado.</string>
     <string name="pc4ui_shizuku_get">Obtener Shizuku</string>
@@ -35,13 +35,10 @@
     <string name="pc4ui_minutes_value">%1$d min</string>
     <string name="pc4ui_screenshots">Capturas de pantalla</string>
     <string name="pc4ui_screenshots_detail">Cada una va a tu puerta de enlace como imagen pequeña; las ventanas seguras salen en negro.</string>
-    <string name="pc4ui_asks_note">Cada sesión pregunta primero, en el teléfono. Enviar, pagar, borrar, instalar y los cambios en los ajustes del sistema vuelven a preguntar cada vez. Bloquear el teléfono termina la sesión.</string>
     <string name="pc4ui_section_apps">Apps que Hermes nunca toca</string>
-    <string name="pc4ui_apps_note">Siempre excluidos: la propia Luna, el panel de notificaciones, las solicitudes de permisos, las apps de banca, pagos, contraseñas y autenticación, los campos de contraseña y las ventanas marcadas como seguras.</string>
     <string name="pc4ui_apps_pick">Más apps que excluir</string>
-    <string name="pc4ui_apps_count">%1$d elegidas</string>
     <string name="pc4ui_tool_off">Activa también Control de pantalla en Herramientas del teléfono: hasta entonces Hermes no puede pedir una sesión.</string>
-    <string name="pc4ui_footer">Desactívalo todo aquí o en Herramientas del teléfono. Fuera de una sesión no se lee ni se guarda nada de la pantalla.</string>
+    <string name="pc4ui_footer">Fuera de una sesión no se lee ni se guarda nada de la pantalla.</string>
     <string name="pc4ui_tool_title">Control de pantalla</string>
     <string name="pc4ui_tool_detail">Lee la pantalla, toca, escribe, desliza y se desplaza, en una sesión que permites cada vez; enviar, pagar, borrar e instalar vuelven a preguntar.</string>
     <string name="pc4ui_tool_choose">Elegir cómo llega a la pantalla</string>

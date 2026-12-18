@@ -20,7 +20,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import com.composables.icons.lucide.Ban
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import com.composables.icons.lucide.CircleCheck
+import com.composables.icons.lucide.CircleStop
+import com.composables.icons.lucide.Power
+import com.composables.icons.lucide.ShieldAlert
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import com.composables.icons.lucide.Camera
 import com.composables.icons.lucide.ChevronDown
 import com.composables.icons.lucide.ChevronUp
@@ -41,8 +60,6 @@ import dev.hermeskotlin.core.phonecontrol4.PhoneControl4Device
 import dev.hermeskotlin.core.phonecontrol4.PhoneControl4Settings
 import dev.hermeskotlin.core.phonecontrol4.ShizukuState
 import dev.hermeskotlin.core.settings.*
-import dev.hermeskotlin.designsystem.*
-import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.components.ScreenScaffold
 import dev.hermeskotlin.ui.isDesktop
@@ -133,8 +150,9 @@ internal data class PhoneControl4PhoneState(
 
 /**
  * Settings › Phone › Screen control: whether and how Hermes may drive the phone's screen. Every part is off until turned
- * on, says what it does and with whom, and shows how to turn it off. Stateless, so previews can draw it ([phone] null
- * draws no phone rows).
+ * on, says what it does and with whom, and shows how to turn it off. The safeguards (the apps it never touches, what
+ * each session asks) come before the switches that open a way to the screen; the riskier switches carry a mark.
+ * Stateless, so previews can draw it ([phone] null draws no phone rows).
  */
 @Composable
 internal fun PhoneControl4SettingsView(
@@ -150,104 +168,68 @@ internal fun PhoneControl4SettingsView(
     ScreenScaffold(title = stringResource(Res.string.pc4ui_title), onBack = onBack, titleMaxLines = 2) {
         LunaSettingsLook(target = null) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                // ---- A session running now, with Stop ----
+                // ---- A session running now, with Stop: the clearest control on the page ----
                 if (session != null) {
                     LunaGroup(null) {
                         Row(
-                            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+                            Modifier.fillMaxWidth().padding(horizontal = PolishEdge, vertical = 14.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            IconTile(Lucide.SquareMousePointer)
-                            Column(Modifier.weight(1f)) {
-                                Text(stringResource(Res.string.pc4ui_running), style = Theme[typography][body], color = Theme[colors][text])
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(stringResource(Res.string.pc4ui_running), style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
                                 val minutes = (((session.endsAt - now).coerceAtLeast(0) + 59_999) / 60_000).toInt()
                                 Text(
                                     stringResource(Res.string.pc4ui_running_detail, minutes, session.steps),
                                     style = Theme[typography][bodySmall],
-                                    color = Theme[colors][textTertiary],
+                                    color = Theme[colors][textSecondary],
                                 )
                             }
-                            Button(stringResource(Res.string.pc4ui_stop), onClick = { phone?.stop?.invoke() }, variant = ButtonVariant.Danger, size = ButtonSize.Medium)
+                            Button(
+                                stringResource(Res.string.pc4ui_stop),
+                                onClick = { phone?.stop?.invoke() },
+                                variant = ButtonVariant.Danger,
+                                size = ButtonSize.Large,
+                                leadingIcon = Lucide.CircleStop,
+                            )
                         }
                     }
                 }
 
-                // Stop first while a session runs (the cover screen shows little more), then what this page is.
-                Surface(Modifier.fillMaxWidth()) { Pc4Note(stringResource(Res.string.pc4ui_note)) }
+                // ---- What this page is, in one line, and how to turn it all off ----
+                LunaGroup(null) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = PolishEdge, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(Res.string.p6_pc4_lead), style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
+                        PolishLine(Lucide.Power, stringResource(Res.string.p6_pc4_off), Theme[colors][text])
+                        Text(stringResource(Res.string.pc4ui_note), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+                    }
+                }
 
                 if (!toolOn && own.anyWay) LunaGroup(null) { Pc4Note(stringResource(Res.string.pc4ui_tool_off), needed = true) }
 
-                // ---- [52] Luna's control service, [92] Shizuku ----
-                LunaGroup(stringResource(Res.string.pc4ui_section_ways)) {
-                    SwitchRow(
-                        title = stringResource(Res.string.pc4ui_service),
-                        detail = stringResource(Res.string.pc4ui_service_detail),
-                        checked = own.accessibility,
-                        onCheckedChange = { on -> onUpdate.pc4 { it.copy(accessibility = on) } },
-                        icon = Lucide.MousePointerClick,
-                    )
-                    if (own.accessibility && phone != null) {
-                        Divider()
-                        if (phone.serviceOn) {
-                            Pc4Note(stringResource(Res.string.pc4ui_service_ready))
-                        } else {
-                            Pc4Note(stringResource(Res.string.pc4ui_service_off), needed = true)
-                            ActionRow(stringResource(Res.string.pc4ui_service_open), Lucide.SlidersHorizontal, phone.openAccessibility)
-                        }
+                // ---- The safeguards: apps it never touches ----
+                PolishGroup(stringResource(Res.string.pc4ui_section_apps)) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = PolishEdge, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(stringResource(Res.string.p6_pc4_kept_title), style = Theme[typography][label], color = Theme[colors][textSecondary])
+                        for (kept in Pc4AlwaysKeptOut) Pc4Bullet(stringResource(kept))
                     }
                     Divider()
-                    if (phone?.shizuku == ShizukuState.NotInBuild) {
-                        Pc4Note(stringResource(Res.string.pc4ui_shizuku_none))
-                    } else {
-                        SwitchRow(
-                            title = stringResource(Res.string.pc4ui_shizuku),
-                            detail = stringResource(Res.string.pc4ui_shizuku_detail),
-                            checked = own.shizuku,
-                            onCheckedChange = { on ->
-                                onUpdate.pc4 { it.copy(shizuku = on) }
-                                // Shizuku's own prompt, only now that the user chose it.
-                                if (on && phone?.shizuku == ShizukuState.NeedsPermission) phone.requestShizuku()
-                            },
-                            icon = Lucide.SquareTerminal,
-                        )
-                        // What Shizuku's rights mean, in full, never folded away.
-                        Pc4Note(stringResource(Res.string.pc4ui_shizuku_note))
-                        if (own.shizuku && phone != null) {
-                            Divider()
-                            when (phone.shizuku) {
-                                ShizukuState.NotInstalled -> {
-                                    Pc4Note(stringResource(Res.string.pc4ui_shizuku_missing), needed = true)
-                                    ActionRow(stringResource(Res.string.pc4ui_shizuku_get), Lucide.SquareTerminal, phone.openShizuku)
-                                }
-                                ShizukuState.NotRunning -> {
-                                    Pc4Note(stringResource(Res.string.pc4ui_shizuku_stopped), needed = true)
-                                    ActionRow(stringResource(Res.string.pc4ui_shizuku_open), Lucide.SquareTerminal, phone.openShizuku)
-                                }
-                                ShizukuState.TooOld -> Pc4Note(stringResource(Res.string.pc4ui_shizuku_old), needed = true)
-                                ShizukuState.NeedsPermission -> {
-                                    Pc4Note(stringResource(Res.string.pc4ui_shizuku_ask), needed = true)
-                                    ActionRow(stringResource(Res.string.pc4ui_shizuku_allow), Lucide.ShieldCheck, phone.requestShizuku)
-                                }
-                                ShizukuState.Ready -> Pc4Note(stringResource(Res.string.pc4ui_shizuku_ready))
-                                ShizukuState.NotInBuild -> Unit
-                            }
-                        }
+                    Pc4AppPicker(own.blockedApps.toSet(), phone) { app, on ->
+                        onUpdate.pc4 { it.copy(blockedApps = if (on) (it.blockedApps + app).distinct() else it.blockedApps - app) }
                     }
                 }
 
-                // ---- Each session ----
-                LunaGroup(stringResource(Res.string.pc4ui_section_session)) {
-                    Pc4Note(stringResource(Res.string.pc4ui_asks_note))
+                // ---- The safeguards: each session ----
+                PolishGroup(stringResource(Res.string.pc4ui_section_session)) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = PolishEdge, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        for (rule in listOf(Res.string.p6_pc4_rule_ask, Res.string.p6_pc4_rule_again, Res.string.p6_pc4_rule_lock)) Pc4Bullet(stringResource(rule))
+                    }
                     Divider()
                     val labels = PhoneControl4Settings.SESSION_CHOICES.associateWith { stringResource(Res.string.pc4ui_minutes_value, it) }
-                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            IconTile(Lucide.Timer)
-                            Column(Modifier.weight(1f)) {
-                                Text(stringResource(Res.string.pc4ui_minutes), style = Theme[typography][body], color = Theme[colors][text])
-                                Text(stringResource(Res.string.pc4ui_minutes_detail), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
-                            }
+                    Column(Modifier.fillMaxWidth().padding(horizontal = PolishEdge, vertical = 13.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(stringResource(Res.string.pc4ui_minutes), style = Theme[typography][body], color = Theme[colors][text])
+                            Text(stringResource(Res.string.pc4ui_minutes_detail), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
                         }
                         SegmentedControl(
                             options = PhoneControl4Settings.SESSION_CHOICES,
@@ -258,73 +240,191 @@ internal fun PhoneControl4SettingsView(
                         )
                     }
                     Divider()
-                    SwitchRow(
+                    Pc4Switch(
                         title = stringResource(Res.string.pc4ui_screenshots),
                         detail = stringResource(Res.string.pc4ui_screenshots_detail),
+                        risk = stringResource(Res.string.p6_pc4_risk_pictures),
                         checked = own.screenshots,
                         onCheckedChange = { on -> onUpdate.pc4 { it.copy(screenshots = on) } },
-                        icon = Lucide.Camera,
                     )
                 }
 
-                // ---- Apps it never touches ----
-                LunaGroup(stringResource(Res.string.pc4ui_section_apps)) {
-                    Pc4Note(stringResource(Res.string.pc4ui_apps_note))
+                // ---- [52] Luna's control service, [92] Shizuku ----
+                PolishGroup(stringResource(Res.string.pc4ui_section_ways)) {
+                    // Which way a session would take now, once a switch is on: the service first, else Shizuku.
+                    if (own.anyWay && phone != null) {
+                        val serviceReady = own.accessibility && phone.serviceOn
+                        val shizukuReady = own.shizuku && phone.shizuku == ShizukuState.Ready
+                        when {
+                            serviceReady -> Pc4Ready(stringResource(Res.string.p6_pc4_now_service), top = 14.dp)
+                            shizukuReady -> Pc4Ready(stringResource(Res.string.p6_pc4_now_shizuku), top = 14.dp)
+                            else -> Pc4Note(stringResource(Res.string.p6_pc4_now_none), needed = true, top = 14.dp)
+                        }
+                        Divider()
+                    }
+                    Pc4Switch(
+                        title = stringResource(Res.string.pc4ui_service),
+                        detail = stringResource(Res.string.pc4ui_service_detail),
+                        checked = own.accessibility,
+                        onCheckedChange = { on -> onUpdate.pc4 { it.copy(accessibility = on) } },
+                    )
+                    if (own.accessibility && phone != null) {
+                        if (phone.serviceOn) {
+                            Pc4Ready(stringResource(Res.string.pc4ui_service_ready))
+                        } else {
+                            Pc4Note(stringResource(Res.string.pc4ui_service_off), needed = true)
+                            Pc4Action(stringResource(Res.string.pc4ui_service_open), Lucide.SlidersHorizontal, phone.openAccessibility)
+                        }
+                    }
                     Divider()
-                    Pc4AppPicker(own.blockedApps.toSet(), phone) { app, on ->
-                        onUpdate.pc4 { it.copy(blockedApps = if (on) (it.blockedApps + app).distinct() else it.blockedApps - app) }
+                    if (phone?.shizuku == ShizukuState.NotInBuild) {
+                        Pc4Note(stringResource(Res.string.pc4ui_shizuku_none))
+                    } else {
+                        Pc4Switch(
+                            title = stringResource(Res.string.pc4ui_shizuku),
+                            detail = stringResource(Res.string.pc4ui_shizuku_detail),
+                            risk = stringResource(Res.string.p6_pc4_risk_shell),
+                            checked = own.shizuku,
+                            onCheckedChange = { on ->
+                                onUpdate.pc4 { it.copy(shizuku = on) }
+                                // Shizuku's own prompt, only now that the user chose it.
+                                if (on && phone?.shizuku == ShizukuState.NeedsPermission) phone.requestShizuku()
+                            },
+                        )
+                        // What Shizuku's rights mean, in full, never folded away.
+                        Pc4Note(stringResource(Res.string.pc4ui_shizuku_note), top = 0.dp)
+                        if (own.shizuku && phone != null) {
+                            when (phone.shizuku) {
+                                ShizukuState.NotInstalled -> {
+                                    Pc4Note(stringResource(Res.string.pc4ui_shizuku_missing), needed = true)
+                                    Pc4Action(stringResource(Res.string.pc4ui_shizuku_get), Lucide.SquareTerminal, phone.openShizuku)
+                                }
+                                ShizukuState.NotRunning -> {
+                                    Pc4Note(stringResource(Res.string.pc4ui_shizuku_stopped), needed = true)
+                                    Pc4Action(stringResource(Res.string.pc4ui_shizuku_open), Lucide.SquareTerminal, phone.openShizuku)
+                                }
+                                ShizukuState.TooOld -> Pc4Note(stringResource(Res.string.pc4ui_shizuku_old), needed = true)
+                                ShizukuState.NeedsPermission -> {
+                                    Pc4Note(stringResource(Res.string.pc4ui_shizuku_ask), needed = true)
+                                    Pc4Action(stringResource(Res.string.pc4ui_shizuku_allow), Lucide.ShieldCheck, phone.requestShizuku)
+                                }
+                                ShizukuState.Ready -> Pc4Ready(stringResource(Res.string.pc4ui_shizuku_ready))
+                                ShizukuState.NotInBuild -> Unit
+                            }
+                        }
                     }
                 }
                 Text(
                     stringResource(Res.string.pc4ui_footer),
                     style = Theme[typography][bodySmall],
-                    color = Theme[colors][textTertiary],
-                    modifier = Modifier.padding(horizontal = 6.dp),
+                    color = Theme[colors][textSecondary],
+                    modifier = Modifier.padding(horizontal = PolishEdge),
                 )
             }
         }
     }
 }
 
+/** What is always kept out, one per line so it can be scanned. */
+private val Pc4AlwaysKeptOut = listOf(
+    Res.string.p6_pc4_kept_luna, Res.string.p6_pc4_kept_shade, Res.string.p6_pc4_kept_prompts, Res.string.p6_pc4_kept_money,
+    Res.string.p6_pc4_kept_passwords, Res.string.p6_pc4_kept_fields, Res.string.p6_pc4_kept_secure,
+)
+
+/** One item of a list: a small dot and the words, in the text colour. */
+@Composable
+private fun Pc4Bullet(said: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+        Box(Modifier.padding(top = 7.dp).size(5.dp).background(Theme[colors][textSecondary], CircleShape))
+        Text(said, style = Theme[typography][bodySmall], color = Theme[colors][text], modifier = Modifier.weight(1f))
+    }
+}
+
+/**
+ * A switch with its title, a [risk] mark under it when it reaches further (in the danger colour, apart from the setup
+ * warnings' amber), and what it does. The switch sits level with the title, and the whole row toggles it.
+ */
+@Composable
+private fun Pc4Switch(title: String, detail: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, risk: String? = null) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .handCursor()
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+            .padding(horizontal = PolishEdge, vertical = 13.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, style = Theme[typography][body], color = Theme[colors][text])
+            if (risk != null) PolishRiskMark(risk)
+            Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+        }
+        Switch(checked)
+    }
+}
+
 /** A line of explanation; [needed] when it says what's still missing (a switch on whose way isn't ready yet). */
 @Composable
-private fun Pc4Note(said: String, needed: Boolean = false) {
+private fun Pc4Note(said: String, needed: Boolean = false, top: androidx.compose.ui.unit.Dp = 12.dp) {
     if (!needed) {
         Text(
             said,
             style = Theme[typography][bodySmall],
             color = Theme[colors][textSecondary],
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = PolishEdge, end = PolishEdge, top = top, bottom = 12.dp),
         )
         return
     }
     // Not only a colour: a warning sign beside it, so it reads as what's missing (and in the E Ink theme too).
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        UnstyledIcon(Lucide.TriangleAlert, contentDescription = null, tint = Theme[colors][warning], modifier = Modifier.padding(top = 2.dp).size(14.dp))
-        Text(said, style = Theme[typography][bodySmall], color = Theme[colors][warning], modifier = Modifier.weight(1f))
+    Box(Modifier.fillMaxWidth().padding(start = PolishEdge, end = PolishEdge, top = top, bottom = 12.dp)) {
+        PolishLine(Lucide.TriangleAlert, said, Theme[colors][warning])
     }
 }
 
-/** The apps the user keeps out, folded under a row that says how many. */
+/** A way that is ready: a tick and the words, in the success colour. */
+@Composable
+private fun Pc4Ready(said: String, top: androidx.compose.ui.unit.Dp = 0.dp) {
+    Box(Modifier.fillMaxWidth().padding(start = PolishEdge, end = PolishEdge, top = top, bottom = 12.dp)) {
+        PolishLine(Lucide.CircleCheck, said, Theme[colors][success])
+    }
+}
+
+/** What fixes a missing step, as a button under its note, on the text's edge. */
+@Composable
+private fun Pc4Action(title: String, icon: ImageVector, onClick: () -> Unit) {
+    Box(Modifier.fillMaxWidth().padding(start = PolishEdge, end = PolishEdge, bottom = 14.dp)) {
+        Button(title, onClick = onClick, variant = ButtonVariant.Outline, size = ButtonSize.Medium, leadingIcon = icon)
+    }
+}
+
+/** The apps the user keeps out, folded under a row that names them. */
 @Composable
 private fun Pc4AppPicker(chosen: Set<String>, phone: PhoneControl4PhoneState?, onToggle: (String, Boolean) -> Unit) {
     val title = stringResource(Res.string.pc4ui_apps_pick)
     if (!settingShown(title)) return
     var open by remember { mutableStateOf(false) }
+    // The picked apps' names, read once for the row (package names until then).
+    val names by produceState(emptyMap<String, String>(), chosen) {
+        if (chosen.isNotEmpty()) value = runCatching { phone?.apps?.invoke()?.toMap() }.getOrNull().orEmpty()
+    }
+    val picked = chosen.map { names[it] ?: it }.sortedBy { it.lowercase() }
     Row(
-        Modifier.fillMaxWidth().clickable { open = !open }.padding(horizontal = 14.dp, vertical = 13.dp),
+        Modifier.fillMaxWidth().handCursor().clickable(role = Role.Button) { open = !open }.padding(horizontal = PolishEdge, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        IconTile(Lucide.Ban)
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = Theme[typography][body], color = Theme[colors][text])
-            Text(stringResource(Res.string.pc4ui_apps_count, chosen.size), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+            Text(
+                if (picked.isEmpty()) stringResource(Res.string.p6_pc4_apps_none) else picked.joinToString(", "),
+                style = Theme[typography][bodySmall],
+                color = if (picked.isEmpty()) Theme[colors][textSecondary] else Theme[colors][text],
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
-        UnstyledIcon(if (open) Lucide.ChevronUp else Lucide.ChevronDown, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
+        UnstyledIcon(if (open) Lucide.ChevronUp else Lucide.ChevronDown, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(18.dp))
     }
     if (!open) return
     val apps by produceState(chosen.map { it to it }, phone) { value = phone?.apps?.invoke()?.takeIf { it.isNotEmpty() } ?: chosen.map { it to it } }

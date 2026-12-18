@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4 polish6: visual fixes' wording. -->
+<resources>
+    <string name="p6_pc4_lead">Lässt Hermes auf diesem Handy für dich handeln.</string>
+    <string name="p6_pc4_off">Ganz ausschalten: beide Wege unter „Wege zum Bildschirm“ ausschalten oder Bildschirmsteuerung unter Telefon-Tools.</string>
+    <string name="p6_pc4_risk_shell">Shell-Rechte</string>
+    <string name="p6_pc4_risk_pictures">Sendet Bilder</string>
+    <string name="p6_pc4_now_service">Eine Sitzung würde jetzt Lunas Steuerdienst nutzen.</string>
+    <string name="p6_pc4_now_shizuku">Eine Sitzung würde jetzt Shizuku nutzen.</string>
+    <string name="p6_pc4_now_none">Noch ist kein Weg bereit, also kann Hermes keine Sitzung starten.</string>
+    <string name="p6_pc4_kept_title">Immer ausgeschlossen</string>
+    <string name="p6_pc4_kept_luna">Luna selbst</string>
+    <string name="p6_pc4_kept_shade">Die Benachrichtigungsleiste</string>
+    <string name="p6_pc4_kept_prompts">Berechtigungsabfragen</string>
+    <string name="p6_pc4_kept_money">Banking- und Bezahl-Apps</string>
+    <string name="p6_pc4_kept_passwords">Passwort- und Authenticator-Apps</string>
+    <string name="p6_pc4_kept_fields">Passwortfelder</string>
+    <string name="p6_pc4_kept_secure">Als sicher markierte Fenster</string>
+    <string name="p6_pc4_apps_none">Noch keine</string>
+    <string name="p6_pc4_rule_ask">Jede Sitzung fragt zuerst, auf dem Handy.</string>
+    <string name="p6_pc4_rule_again">Senden, Bezahlen, Löschen, Installieren und Systemeinstellungen fragen jedes Mal erneut.</string>
+    <string name="p6_pc4_rule_lock">Das Sperren des Handys beendet die Sitzung.</string>
+    <string name="p6_hf4_who">Wer gehört wird</string>
+    <string name="p6_hf4_during">Während des Gesprächs</string>
+    <string name="p6_hf4_after">Nach dem Gespräch</string>
+    <string name="p6_hf4_own_voice_short">Nur Sätze in deiner eigenen Stimme gehen an Hermes; andere Stimmen bleiben auf dem Telefon.</string>
+    <string name="p6_hf4_asides_short">Nach einer stillen Phase hört Hermes nur Sätze, die mit seinem Namen beginnen.</string>
+    <string name="p6_hf4_judge_short">Das kleine Modell deines Gateways entscheidet, ob ein Satz ohne Namen für Hermes gedacht war.</string>
+    <string name="p6_hf4_judge_cost">Ein kurzer Modellaufruf pro Satz</string>
+    <string name="p6_hf4_quiet_short">Hält die Töne anderer Benachrichtigungen zurück, während du mit Hermes sprichst.</string>
+    <string name="p6_hf4_dnd_needed">Braucht Zugriff auf „Bitte nicht stören“: Luna fragt danach, wenn du das einschaltest.</string>
+    <string name="p6_hf4_mmhm_short">Ein leises gesummtes „Mhm“ in Pausen, während du sprichst, damit du weißt, dass es noch zuhört.</string>
+    <string name="p6_hf4_review_short">Nach einem Gespräch speichert Hermes, was sich zu merken lohnt.</string>
+    <string name="p6_hf4_review_cost">Eine zusätzliche Hermes-Runde pro Gespräch</string>
+    <string name="p6_look_reply">Hier ist der Plan für heute.</string>
+    <string name="p6_look_muted">Hermes · 9:41</string>
+    <string name="p6_look_mine">Sieht gut aus, danke!</string>
+    <string name="p6_look_button">Schaltfläche</string>
+    <string name="p6_look_link">Ein Link</string>
+    <string name="p6_look_role_background">Hintergrund</string>
+    <string name="p6_look_role_surface">Karten</string>
+    <string name="p6_look_role_text">Text</string>
+    <string name="p6_look_role_accent">Akzent</string>
+    <string name="p6_look_role_bubble">Deine Blase</string>
+    <string name="p6_at_armed">Scharf geschaltet</string>
+    <string name="p6_at_not_armed">Nicht scharf geschaltet</string>
+    <string name="p6_at_tools_on">%1$d von %2$d Werkzeugen an</string>
+    <string name="p6_at_disarm">Zum Entschärfen hier ausschalten: Kein Werkzeug handelt, bis du wieder scharf schaltest. Der Diebstahlcode bleibt gesetzt.</string>
+    <string name="p6_at_risk_audio">Nimmt Ton auf</string>
+    <string name="p6_at_risk_trail">Verfolgt über Zeit</string>
+    <string name="p6_at_risk_response">Mehreres auf einmal</string>
+    <string name="p6_at_ask_title">„Zuerst fragen“ kann es blockieren</string>
+    <string name="p6_at_ask_open">Telefon-Tools öffnen</string>
+    <string name="p6_at_trail_always">Braucht Standort immer</string>
+</resources>

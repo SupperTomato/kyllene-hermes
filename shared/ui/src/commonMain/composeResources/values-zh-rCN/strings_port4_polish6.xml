@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4 polish6: visual fixes' wording. -->
+<resources>
+    <string name="p6_pc4_lead">让 Hermes 替你操作这台手机。</string>
+    <string name="p6_pc4_off">要全部关闭：关掉“通往屏幕的方式”下的两种方式，或关掉“手机工具”下的“屏幕控制”。</string>
+    <string name="p6_pc4_risk_shell">Shell 权限</string>
+    <string name="p6_pc4_risk_pictures">会发送图片</string>
+    <string name="p6_pc4_now_service">现在开始的会话会使用 Luna 的控制服务。</string>
+    <string name="p6_pc4_now_shizuku">现在开始的会话会使用 Shizuku。</string>
+    <string name="p6_pc4_now_none">两种方式都还没就绪，所以 Hermes 还不能开始会话。</string>
+    <string name="p6_pc4_kept_title">始终排除</string>
+    <string name="p6_pc4_kept_luna">Luna 自身</string>
+    <string name="p6_pc4_kept_shade">通知栏</string>
+    <string name="p6_pc4_kept_prompts">权限请求</string>
+    <string name="p6_pc4_kept_money">银行和支付应用</string>
+    <string name="p6_pc4_kept_passwords">密码和身份验证应用</string>
+    <string name="p6_pc4_kept_fields">密码输入框</string>
+    <string name="p6_pc4_kept_secure">标记为安全的窗口</string>
+    <string name="p6_pc4_apps_none">暂无</string>
+    <string name="p6_pc4_rule_ask">每次会话都会先在手机上询问。</string>
+    <string name="p6_pc4_rule_again">发送、付款、删除、安装和更改系统设置每次都会再问一次。</string>
+    <string name="p6_pc4_rule_lock">锁定手机会结束会话。</string>
+    <string name="p6_hf4_who">谁的话会被听到</string>
+    <string name="p6_hf4_during">通话中</string>
+    <string name="p6_hf4_after">通话后</string>
+    <string name="p6_hf4_own_voice_short">只有你本人声音说的话会发给 Hermes，其他声音留在手机上。</string>
+    <string name="p6_hf4_asides_short">安静一段时间后，Hermes 只听以它名字开头的话。</string>
+    <string name="p6_hf4_judge_short">由你网关上的小模型判断没叫名字的话是不是对 Hermes 说的。</string>
+    <string name="p6_hf4_judge_cost">每句话一次简短的模型调用</string>
+    <string name="p6_hf4_quiet_short">与 Hermes 通话时，暂停其他通知的提示音。</string>
+    <string name="p6_hf4_dnd_needed">需要“勿扰”权限：开启时 Luna 会请求。</string>
+    <string name="p6_hf4_mmhm_short">你说话停顿时轻声“嗯嗯”，让你知道它还在听。</string>
+    <string name="p6_hf4_review_short">通话结束后，Hermes 会记下值得记住的内容。</string>
+    <string name="p6_hf4_review_cost">每次通话多一轮 Hermes 回合</string>
+    <string name="p6_look_reply">这是今天的安排。</string>
+    <string name="p6_look_muted">Hermes · 9:41</string>
+    <string name="p6_look_mine">看起来不错，谢谢！</string>
+    <string name="p6_look_button">按钮</string>
+    <string name="p6_look_link">链接</string>
+    <string name="p6_look_role_background">背景</string>
+    <string name="p6_look_role_surface">卡片</string>
+    <string name="p6_look_role_text">文字</string>
+    <string name="p6_look_role_accent">强调色</string>
+    <string name="p6_look_role_bubble">你的气泡</string>
+    <string name="p6_at_armed">已启用</string>
+    <string name="p6_at_not_armed">未启用</string>
+    <string name="p6_at_tools_on">已开启 %1$d / %2$d 个工具</string>
+    <string name="p6_at_disarm">要解除，关闭此开关：在你重新启用前，任何工具都不会动作。防盗码保持不变。</string>
+    <string name="p6_at_risk_audio">会录音</string>
+    <string name="p6_at_risk_trail">持续追踪</string>
+    <string name="p6_at_risk_response">一次多项</string>
+    <string name="p6_at_ask_title">“先询问”可能会挡住它</string>
+    <string name="p6_at_ask_open">打开“手机工具”</string>
+    <string name="p6_at_trail_always">需要始终允许定位</string>
+</resources>

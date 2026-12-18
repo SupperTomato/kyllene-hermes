@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4 polish6: visual fixes' wording. -->
+<resources>
+    <string name="p6_pc4_lead">Hermes ezen a telefonon cselekedhet helyetted.</string>
+    <string name="p6_pc4_off">Teljes kikapcsoláshoz kapcsold ki mindkét utat az Út a képernyőhöz alatt, vagy a Képernyővezérlést a Telefoneszközök között.</string>
+    <string name="p6_pc4_risk_shell">Shell-jogok</string>
+    <string name="p6_pc4_risk_pictures">Képeket küld</string>
+    <string name="p6_pc4_now_service">Most egy munkamenet Luna vezérlőszolgáltatását használná.</string>
+    <string name="p6_pc4_now_shizuku">Most egy munkamenet a Shizukut használná.</string>
+    <string name="p6_pc4_now_none">Még egyik út sem kész, így Hermes nem indíthat munkamenetet.</string>
+    <string name="p6_pc4_kept_title">Mindig kizárva</string>
+    <string name="p6_pc4_kept_luna">Maga a Luna</string>
+    <string name="p6_pc4_kept_shade">Az értesítési sáv</string>
+    <string name="p6_pc4_kept_prompts">Engedélykérések</string>
+    <string name="p6_pc4_kept_money">Banki és fizetési appok</string>
+    <string name="p6_pc4_kept_passwords">Jelszókezelő és hitelesítő appok</string>
+    <string name="p6_pc4_kept_fields">Jelszómezők</string>
+    <string name="p6_pc4_kept_secure">Biztonságosnak jelölt ablakok</string>
+    <string name="p6_pc4_apps_none">Még nincs</string>
+    <string name="p6_pc4_rule_ask">Minden munkamenet előbb rákérdez, a telefonon.</string>
+    <string name="p6_pc4_rule_again">Küldés, fizetés, törlés, telepítés és a rendszerbeállítások minden alkalommal újra rákérdeznek.</string>
+    <string name="p6_pc4_rule_lock">A telefon lezárása véget vet a munkamenetnek.</string>
+    <string name="p6_hf4_who">Kit hall meg</string>
+    <string name="p6_hf4_during">Hívás közben</string>
+    <string name="p6_hf4_after">Hívás után</string>
+    <string name="p6_hf4_own_voice_short">Csak a saját hangodon mondott mondatok jutnak el Hermeshez; más hangok a telefonon maradnak.</string>
+    <string name="p6_hf4_asides_short">Csend után Hermes csak azokat a mondatokat hallja, amelyek a nevével kezdődnek.</string>
+    <string name="p6_hf4_judge_short">Az átjáród kis modellje dönti el, hogy egy név nélküli mondat Hermesnek szólt-e.</string>
+    <string name="p6_hf4_judge_cost">Mondatonként egy rövid modellhívás</string>
+    <string name="p6_hf4_quiet_short">Visszatartja más értesítések hangját, amíg Hermesszel beszélsz.</string>
+    <string name="p6_hf4_dnd_needed">Ne zavarjanak-hozzáférés kell hozzá: Luna akkor kéri, amikor bekapcsolod.</string>
+    <string name="p6_hf4_mmhm_short">Halk, dúdolt „aha” a szünetekben, amíg beszélsz, hogy tudd: még figyel.</string>
+    <string name="p6_hf4_review_short">Hívás után Hermes elmenti, amit érdemes megjegyezni.</string>
+    <string name="p6_hf4_review_cost">Hívásonként egy extra Hermes-kör</string>
+    <string name="p6_look_reply">Íme a mai terv.</string>
+    <string name="p6_look_muted">Hermes · 9:41</string>
+    <string name="p6_look_mine">Jól néz ki, köszi!</string>
+    <string name="p6_look_button">Gomb</string>
+    <string name="p6_look_link">Egy hivatkozás</string>
+    <string name="p6_look_role_background">Háttér</string>
+    <string name="p6_look_role_surface">Kártyák</string>
+    <string name="p6_look_role_text">Szöveg</string>
+    <string name="p6_look_role_accent">Kiemelés</string>
+    <string name="p6_look_role_bubble">A te buborékod</string>
+    <string name="p6_at_armed">Élesítve</string>
+    <string name="p6_at_not_armed">Nincs élesítve</string>
+    <string name="p6_at_tools_on">%2$d eszközből %1$d bekapcsolva</string>
+    <string name="p6_at_disarm">A hatástalanításhoz kapcsold ki: egyik eszköz sem cselekszik, amíg újra nem élesíted. A lopásgátló kód megmarad.</string>
+    <string name="p6_at_risk_audio">Hangot rögzít</string>
+    <string name="p6_at_risk_trail">Időben követ</string>
+    <string name="p6_at_risk_response">Egyszerre több</string>
+    <string name="p6_at_ask_title">Az „Előbb kérdezzen” megakaszthatja</string>
+    <string name="p6_at_ask_open">Telefoneszközök megnyitása</string>
+    <string name="p6_at_trail_always">Mindig szükséges a helymeghatározás</string>
+</resources>

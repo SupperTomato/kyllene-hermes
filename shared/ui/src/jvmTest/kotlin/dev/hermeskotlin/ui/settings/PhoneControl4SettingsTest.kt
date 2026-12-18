@@ -86,11 +86,14 @@ class PhoneControl4SettingsTest {
     fun snapshots() {
         for (dark in listOf(false, true)) {
             val mode = if (dark) "night" else "dawn"
-            magpieSnapshot("phonecontrol4-settings-off-$mode", heightDp = 1150, dark = dark) {
+            magpieSnapshot("phonecontrol4-settings-off-$mode", heightDp = 1500, dark = dark) {
                 PhoneControl4SettingsView(AppSettings(), {}, phone = null, session = null, now = 0L, onBack = {})
             }
-            magpieSnapshot("phonecontrol4-settings-on-$mode", heightDp = 1350, dark = dark) {
-                PhoneControl4SettingsView(ON, {}, phone = PhoneControl4PhoneState(serviceOn = false, shizuku = ShizukuState.NotRunning), session = SESSION, now = 0L, onBack = {})
+            magpieSnapshot("phonecontrol4-settings-on-$mode", heightDp = 2050, dark = dark) {
+                PhoneControl4SettingsView(ON, {}, phone = PhoneControl4PhoneState(serviceOn = true, shizuku = ShizukuState.NotRunning, apps = APPS), session = SESSION, now = 0L, onBack = {})
+            }
+            magpieSnapshot("phonecontrol4-settings-waiting-$mode", heightDp = 2050, dark = dark) {
+                PhoneControl4SettingsView(ON, {}, phone = PhoneControl4PhoneState(serviceOn = false, shizuku = ShizukuState.NotRunning, apps = APPS), session = null, now = 0L, onBack = {})
             }
             magpieSnapshot("phonecontrol4-settings-$mode-cover", 340, 350, dark) {
                 PhoneControl4SettingsView(ON, {}, phone = PhoneControl4PhoneState(serviceOn = true, shizuku = ShizukuState.Ready), session = SESSION, now = 0L, onBack = {})
@@ -103,6 +106,7 @@ class PhoneControl4SettingsTest {
             phoneToolsOn = listOf("phone_control"),
             phoneControl4 = PhoneControl4Settings(accessibility = true, shizuku = true, screenshots = true, blockedApps = listOf("org.fixture.chat")),
         )
+        val APPS: suspend () -> List<Pair<String, String>> = { listOf("org.fixture.chat" to "Fixture Chat", "org.fixture.notes" to "Fixture Notes") }
         val SESSION = ControlSession(1, "chat", ControlWay.Accessibility, startedAt = -180_000, endsAt = 7 * 60_000L - 30_000, steps = 4)
     }
 }

@@ -38,7 +38,7 @@
     <string name="t4_key_copy">Öffentlichen Schlüssel kopieren</string>
     <string name="t4_key_make">Schlüssel erstellen</string>
     <string name="t4_key_import">Eigenen Schlüssel nutzen</string>
-    <string name="t4_key_remove">Schlüssel entfernen</string>
+    <string name="t4_key_remove">SSH-Schlüssel dieses Telefons entfernen</string>
     <string name="t4_key_paste">Privater Schlüssel (OpenSSH oder PEM)</string>
     <string name="t4_key_passphrase">Passphrase, falls vorhanden</string>
     <string name="t4_key_import_go">Diesen Schlüssel nutzen</string>
