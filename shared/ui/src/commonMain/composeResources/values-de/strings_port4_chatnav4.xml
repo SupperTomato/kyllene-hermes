@@ -61,4 +61,8 @@
     <string name="port4_chatnav4_side_back">Zurück zu %1$s</string>
     <string name="port4_chatnav4_side_parent">dem Ursprungschat</string>
     <string name="port4_chatnav4_side_untitled">Nebenchat</string>
+    <string name="port4_chatnav4_run_user">Arbeitet für dich</string>
+    <string name="port4_chatnav4_run_bot">Arbeitet für einen anderen Bot</string>
+    <string name="port4_chatnav4_run_routine">Führt eine Routine aus</string>
+    <string name="port4_chatnav4_run_routine_named">Routine: %1$s</string>
 </resources>

@@ -83,4 +83,25 @@ class ChatNav4ListSnapshotsTest {
             }
         }
     }
+
+    @Test
+    fun whomARunIsFor() {
+        val runs = listOf(BotRun(BotRunFor.User, "Deploy"), BotRun(BotRunFor.Bot, null), BotRun(BotRunFor.Routine, "Morning digest"))
+        for ((mode, scheme) in chatNav4Modes) {
+            chatNav4Snapshot("chatnav4-run-for-$mode", scheme, widthDp = 360, heightDp = 200) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    for (run in runs) {
+                        val ink = botRunInk(run)
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text("Ops", style = Theme[typography][body], color = Theme[colors][text], modifier = Modifier.padding(end = 6.dp))
+                            Text(botRunLine(run), style = Theme[typography][bodySmall], color = ink, modifier = Modifier.weight(1f))
+                            androidx.compose.foundation.layout.Box(Modifier.size(14.dp).background(ink.fade(0.22f), CircleShape), contentAlignment = Alignment.Center) {
+                                androidx.compose.foundation.layout.Box(Modifier.size(8.dp).background(ink, CircleShape))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

@@ -61,4 +61,8 @@
     <string name="port4_chatnav4_side_back">返回 %1$s</string>
     <string name="port4_chatnav4_side_parent">原聊天</string>
     <string name="port4_chatnav4_side_untitled">旁聊</string>
+    <string name="port4_chatnav4_run_user">正在为你工作</string>
+    <string name="port4_chatnav4_run_bot">正在为另一个机器人工作</string>
+    <string name="port4_chatnav4_run_routine">正在运行例行任务</string>
+    <string name="port4_chatnav4_run_routine_named">例行任务：%1$s</string>
 </resources>
