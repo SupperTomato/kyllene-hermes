@@ -27,6 +27,8 @@
     <string name="replies4_table_sort_by">Ordenar por %1$s</string>
     <string name="replies4_table_ascending">Orden ascendente</string>
     <string name="replies4_table_descending">Orden descendente</string>
+    <string name="replies4_table_sorted_by">Ordenado por %1$s</string>
+    <string name="replies4_table_clear_sort">Mostrar el orden de la respuesta</string>
     <string name="replies4_settings_tables">Tablas ordenables</string>
     <string name="replies4_settings_tables_detail">Toca el encabezado de una columna en una tabla para ordenarla; otra vez para invertir y una tercera para el orden original. Solo cambia la vista, nunca la respuesta.</string>
     <string name="replies4_settings_pin">Fijar la primera columna</string>

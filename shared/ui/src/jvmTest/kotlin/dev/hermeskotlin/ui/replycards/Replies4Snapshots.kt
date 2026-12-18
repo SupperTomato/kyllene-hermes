@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asSkiaBitmap
 import androidx.compose.ui.platform.testTag
@@ -17,9 +18,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.runComposeUiTest
-import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Density
 import dev.hermeskotlin.core.replycards.JsonTree
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
@@ -80,28 +84,59 @@ class Replies4Snapshots {
         }
     }
 
+    /** The table as drawn (Night and Dawn, phone and cover screen): as written, sorted by Price, and scrolled past it. */
     @Test
-    fun sortedTableWithItsFirstColumnPinned() {
-        for ((mode, dark) in modes) runComposeUiTest {
+    fun tables() {
+        for ((mode, dark) in modes) for ((size, w, h) in listOf(Triple("phone", 360, 330), Triple("cover", 340, 350))) {
+            for (state in listOf("unsorted", "sorted", "scrolled")) tableShot("replies4-table-$state-$size-$mode", dark, w, h) {
+                if (state != "unsorted") {
+                    onNodeWithText("Price", substring = true, useUnmergedTree = true).performClick()
+                    waitForIdle()
+                }
+                if (state == "scrolled") {
+                    // From well right of the pinned column back to its edge, slowly: no fling.
+                    onNodeWithText("Lisbon", substring = true, useUnmergedTree = true).performTouchInput {
+                        swipe(start = Offset(right + 440f, centerY), end = Offset(right - 20f, centerY), durationMillis = 600)
+                    }
+                    waitForIdle()
+                }
+            }
+        }
+    }
+
+    @Test
+    fun formatsOnTheCoverScreen() {
+        for ((mode, dark) in modes) {
+            val file = magpieLunaSnapshot("replies4-formats-cover-$mode", widthDp = 340, heightDp = 350, dark = dark) {
+                val chat = dev.hermeskotlin.ui.proactive.ProactiveChatRef(dev.hermeskotlin.core.gateway.GatewayUrl.parse("https://gateway.fixture.example"), null, null, null)
+                // As in a chat, which scrolls: a column held to the screen's height would squeeze the last card it reaches.
+                androidx.compose.foundation.layout.Box(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                    CompositionLocalProvider(dev.hermeskotlin.ui.proactive.LocalProactiveChat provides chat) { Reply(FORMATS) }
+                }
+            }
+            assertTrue(file.length() > 1000)
+        }
+    }
+
+    private fun tableShot(name: String, dark: Boolean, widthDp: Int, heightDp: Int, act: androidx.compose.ui.test.ComposeUiTest.() -> Unit) =
+        runDesktopComposeUiTest(width = widthDp * 2, height = heightDp * 2) {
             setContent {
-                hermesTheme(AccentPalette.Gold)(if (dark) MoonlightNight else MoonlightDawn) {
-                    CompositionLocalProvider(LocalLunaMotion provides false, LocalAccentPalette provides AccentPalette.Gold) {
-                        SkyBackground(Modifier.size(360.dp, 330.dp).testTag("reply")) { Reply(TABLE) }
+                CompositionLocalProvider(LocalDensity provides Density(2f)) {
+                    hermesTheme(AccentPalette.Gold)(if (dark) MoonlightNight else MoonlightDawn) {
+                        CompositionLocalProvider(LocalLunaMotion provides false, LocalAccentPalette provides AccentPalette.Gold) {
+                            SkyBackground(Modifier.size(widthDp.dp, heightDp.dp).testTag("reply")) { Reply(TABLE) }
+                        }
                     }
                 }
             }
             waitForIdle()
-            onNodeWithText("Price", substring = true, useUnmergedTree = true).performClick()
-            waitForIdle()
-            onNodeWithText("Lisbon", substring = true, useUnmergedTree = true).performTouchInput { swipeLeft() }
-            waitForIdle()
+            act()
             val image = onNodeWithTag("reply").captureToImage()
-            val out = File("build/magpie-snapshots/replies4-table-$mode.png").absoluteFile
+            val out = File("build/magpie-snapshots/$name.png").absoluteFile
             out.parentFile.mkdirs()
             out.writeBytes(requireNotNull(Image.makeFromBitmap(image.asSkiaBitmap()).encodeToData(EncodedImageFormat.PNG)).bytes)
             assertTrue(out.length() > 1000)
         }
-    }
 
     private companion object {
         val EVIDENCE = """

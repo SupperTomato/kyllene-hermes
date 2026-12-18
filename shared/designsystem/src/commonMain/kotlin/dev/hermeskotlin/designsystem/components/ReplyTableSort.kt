@@ -22,6 +22,10 @@ data class ReplyTableWords(
     val sortBy: String = "Sort by %1\$s",
     val ascending: String = "Sorted ascending",
     val descending: String = "Sorted descending",
+    /** The chip beside Copy table while the sorted column is out of sight; `%1$s` is its header. */
+    val sortedBy: String = "Sorted by %1\$s",
+    /** What a tap on that chip does, for TalkBack. */
+    val clearSort: String = "Clear sort",
 )
 
 val LocalReplyTableOptions = staticCompositionLocalOf { ReplyTableOptions() }

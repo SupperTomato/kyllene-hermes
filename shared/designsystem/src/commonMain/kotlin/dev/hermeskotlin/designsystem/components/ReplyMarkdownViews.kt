@@ -523,9 +523,12 @@ internal object ReplyTableText {
     }
 }
 
-/** A table's Copy pills, over its end: Markdown, and on a desktop tab-separated text for a spreadsheet too. */
+/**
+ * A table's Copy pills, over its end: Markdown, and on a desktop tab-separated text for a spreadsheet too. [leading]
+ * goes just before them (a sorted table's "Sorted by" chip).
+ */
 @Composable
-internal fun TableCopyRow(markdown: String, tsv: String) {
+internal fun TableCopyRow(markdown: String, tsv: String, leading: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {}) {
     val words = LocalReplyMarkdownWords.current
     DisableSelection {
         Row(
@@ -533,6 +536,7 @@ internal fun TableCopyRow(markdown: String, tsv: String) {
             horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            leading()
             LabelledCopyPill(markdown, words.copyTable)
             if (LocalDesktopLayout.current) LabelledCopyPill(tsv, words.copyTableTsv)
         }

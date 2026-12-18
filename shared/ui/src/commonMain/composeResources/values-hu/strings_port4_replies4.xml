@@ -27,6 +27,8 @@
     <string name="replies4_table_sort_by">Rendezés: %1$s</string>
     <string name="replies4_table_ascending">Növekvő sorrend</string>
     <string name="replies4_table_descending">Csökkenő sorrend</string>
+    <string name="replies4_table_sorted_by">Rendezés: %1$s</string>
+    <string name="replies4_table_clear_sort">A válasz sorrendje</string>
     <string name="replies4_settings_tables">Rendezhető táblázatok</string>
     <string name="replies4_settings_tables_detail">Koppints egy táblázat oszlopfejlécére a rendezéshez; újra a megfordításhoz, harmadszor az eredeti sorrendhez. Csak a nézet változik, a válasz nem.</string>
     <string name="replies4_settings_pin">Első oszlop rögzítése</string>

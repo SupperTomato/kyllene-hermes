@@ -27,6 +27,8 @@
     <string name="replies4_table_sort_by">Sort by %1$s</string>
     <string name="replies4_table_ascending">Sorted ascending</string>
     <string name="replies4_table_descending">Sorted descending</string>
+    <string name="replies4_table_sorted_by">Sorted by %1$s</string>
+    <string name="replies4_table_clear_sort">Show the reply’s order</string>
     <string name="replies4_settings_tables">Sortable tables</string>
     <string name="replies4_settings_tables_detail">Tap a column’s header in a reply’s table to sort it; again to reverse, a third time for the reply’s order. Only the view changes, never the reply.</string>
     <string name="replies4_settings_pin">Pin the first column</string>
