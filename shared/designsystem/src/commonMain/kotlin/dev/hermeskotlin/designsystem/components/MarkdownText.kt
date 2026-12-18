@@ -32,11 +32,6 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.draw.drawBehind
-import dev.hermeskotlin.designsystem.accentStroke
 import dev.hermeskotlin.designsystem.textSecondary
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -292,7 +287,7 @@ fun MarkdownText(
             typography = markdownTypography,
             modifier = modifier.fillMaxWidth(),
             padding = markdownPadding(block = 4.dp, list = 2.dp, listItemTop = 2.dp, listItemBottom = 2.dp),
-            dimens = markdownDimens(codeBackgroundCornerSize = Theme[radii][radiusMedium], blockQuoteThickness = 0.dp, tableCornerSize = Theme[radii][radiusMedium]),
+            dimens = markdownDimens(codeBackgroundCornerSize = Theme[radii][radiusMedium], blockQuoteThickness = 2.dp, tableCornerSize = Theme[radii][radiusMedium]),
             annotator = annotator,
             inlineContent = inlineContent,
             imageTransformer = PictureTransformer,
@@ -687,22 +682,19 @@ fun CopyButton(
     )
 }
 
-/** A block quote on raised glass with a short gold rail at its start, its text in the secondary colour. */
+/**
+ * A block quote on raised glass, its text in the secondary colour; the renderer draws its 2dp rail (markdownDimens'
+ * blockQuoteThickness) in that colour too.
+ */
 @Composable
 private fun ReplyQuote(content: String, node: org.intellij.markdown.ast.ASTNode, style: androidx.compose.ui.text.TextStyle) {
     val shape = RoundedCornerShape(12.dp)
-    val rail = Theme[colors][accentStroke]
     Box(
         Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
             .background(Theme[colors][surface2], shape)
-            .drawBehind {
-                val w = 2.5.dp.toPx()
-                val inset = 10.dp.toPx()
-                drawRoundRect(rail, topLeft = Offset(0f, inset), size = Size(w, (size.height - inset * 2).coerceAtLeast(w)), cornerRadius = CornerRadius(w / 2))
-            }
-            .padding(start = 8.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+            .padding(start = 10.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
     ) {
         com.mikepenz.markdown.compose.elements.MarkdownBlockQuote(content, node, style)
     }
