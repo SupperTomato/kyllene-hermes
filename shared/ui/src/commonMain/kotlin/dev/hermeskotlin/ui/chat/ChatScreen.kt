@@ -3116,7 +3116,9 @@ internal fun Messages(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().nestedScroll(readBack).lunaChatTopFade(topInset)
-                .then(if (controlHaze != null) Modifier.hazeSource(controlHaze) else Modifier),
+                .then(if (controlHaze != null) Modifier.hazeSource(controlHaze) else Modifier)
+                // Two fingers to the next recent chat, or a pinch for all of them, when turned on (chatnav4).
+                .then(with(dev.hermeskotlin.ui.chatnav4.ChatNav4Gestures) { Modifier.recents() }),
             contentPadding = PaddingValues(start = side, end = side, top = 12.dp + topInset, bottom = 12.dp + bottomInset),
             verticalArrangement = Arrangement.spacedBy(if (reveals.isEmpty()) gap else 0.dp, if (LocalAppSettings.current.readingMode) Alignment.Top else Alignment.Bottom),
         ) {
@@ -3284,6 +3286,12 @@ internal fun Messages(
         )
         // After a jump to a quote or a heading: back to where the reader was (composer3).
         dev.hermeskotlin.ui.composer3.Composer3ReturnPill(Modifier.align(Alignment.BottomCenter).padding(bottom = bottomInset + 16.dp))
+        // Getting around the chat (chatnav4): the recents switcher's cards, the sticky prompt, the timeline rail.
+        dev.hermeskotlin.ui.chatnav4.ChatNav4TranscriptLayer(
+            messages, listState, top = windowControlsHeight() + topInset, bottom = bottomInset,
+            wideRail = LocalAppSettings.current.promptNavigatorRail && maxWidth >= READING_WIDTH + 64.dp,
+            onJump = { pinned = false; readerNavigated = true; collapse.navigated() },
+        )
         // Where there's room beside the reading column: a tick per prompt to jump to (PromptNavigatorRail.kt).
         if (LocalAppSettings.current.promptNavigatorRail && maxWidth >= READING_WIDTH + 64.dp) {
             PromptNavigatorRail(
@@ -4432,7 +4440,7 @@ internal fun AssistantReply(
         ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) + dev.hermeskotlin.ui.proactive.miniAppReplyItems(text) +
             dev.hermeskotlin.ui.files.filesReplyItems(message, text) + dev.hermeskotlin.ui.chatextras4.chatextras4ReplyItems(message, text) +
             dev.hermeskotlin.ui.replycards.replyFormatItems(message, text) +
-            dev.hermeskotlin.ui.composer3.composer3MessageItems(message) else emptyList()
+            dev.hermeskotlin.ui.composer3.composer3MessageItems(message) + dev.hermeskotlin.ui.chatnav4.sideChatReplyItems(text) else emptyList()
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }
         val hasMore = actions.isNotEmpty() || react != null

@@ -1,6 +1,18 @@
 package dev.hermeskotlin.ui.chatlist4
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import com.composables.icons.lucide.Check
+import com.composables.icons.lucide.Server
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -202,15 +214,25 @@ private fun CrossRoomRow(room: CrossRoom, onClick: () -> Unit, onDelete: () -> U
     )
 }
 
-/** Name a room and pick its bots, from any of the signed-in gateways; two at least. */
+/**
+ * Name a room and pick its bots, from any of the signed-in gateways; two at least. Each gateway is a header with the
+ * gateway icon, its bots chips that show a tick once picked, and the action counts them ("Make room · 2").
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun CreateCrossRoomDialog(visible: Boolean, candidates: List<CrossRoomMember>, onDismiss: () -> Unit, onCreate: (String, List<CrossRoomMember>) -> Unit) {
+internal fun CreateCrossRoomDialog(
+    visible: Boolean,
+    candidates: List<CrossRoomMember>,
+    onDismiss: () -> Unit,
+    onCreate: (String, List<CrossRoomMember>) -> Unit,
+    /** The bots ticked when it opens (snapshots); none in the app. */
+    initialPicked: Set<String> = emptySet(),
+) {
     val name = rememberTextFieldState()
-    var picked by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var picked by remember { mutableStateOf(initialPicked) }
     LaunchedEffect(visible) {
         if (visible) {
-            picked = emptySet()
+            picked = initialPicked
             name.clearText()
         }
     }
@@ -218,27 +240,83 @@ internal fun CreateCrossRoomDialog(visible: Boolean, candidates: List<CrossRoomM
         visible = visible,
         onDismissRequest = onDismiss,
         title = stringResource(Res.string.port4_chatlist4_rooms_new),
-        message = stringResource(Res.string.port4_chatlist4_rooms_new_detail),
+        message = stringResource(Res.string.port4_chatnav4_room_detail),
         actions = {
             Button(stringResource(Res.string.common_cancel), onClick = onDismiss, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
             Button(
-                stringResource(Res.string.port4_chatlist4_rooms_create),
+                if (picked.isEmpty()) stringResource(Res.string.port4_chatlist4_rooms_create)
+                else stringResource(Res.string.port4_chatnav4_room_make_count, picked.size),
                 enabled = picked.size >= 2,
                 size = ButtonSize.Small,
                 onClick = { onCreate(name.text.toString(), candidates.filter { it.key in picked }) },
             )
         },
     ) {
-        TextField(state = name, label = stringResource(Res.string.port4_chatlist4_rooms_name), placeholder = stringResource(Res.string.port4_chatlist4_rooms_name_hint))
-        for ((gatewayLabel, bots) in candidates.groupBy { it.gatewayLabel }) {
-            Text(gatewayLabel, style = Theme[typography][caption], color = Theme[colors][textSecondary], modifier = Modifier.padding(top = 10.dp, bottom = 4.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                bots.forEach { member ->
-                    Chip(member.label, selected = member.key in picked, onClick = {
-                        picked = if (member.key in picked) picked - member.key else picked + member.key
-                    })
+        // Scrolls on a short screen (the Flip's cover), so the actions below always show.
+        Column(Modifier.weight(1f, fill = false).verticalScrollWithBar(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            TextField(state = name, label = stringResource(Res.string.port4_chatlist4_rooms_name), placeholder = stringResource(Res.string.port4_chatlist4_rooms_name_hint))
+            // What to do, right over the chips: in the accent until two are picked.
+            Text(
+                stringResource(Res.string.port4_chatnav4_room_pick),
+                style = Theme[typography][label].copy(fontWeight = FontWeight.SemiBold),
+                color = Theme[colors][if (picked.size >= 2) textTertiary else accentText],
+                maxLines = 1,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+            for ((gatewayLabel, bots) in candidates.groupBy { it.gatewayLabel }) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Row(
+                        Modifier.padding(top = 2.dp).semantics(mergeDescendants = true) { heading() },
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        UnstyledIcon(Lucide.Server, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(16.dp))
+                        Text(gatewayLabel, style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        bots.forEach { member ->
+                            CrossRoomPickChip(member.label, selected = member.key in picked, onClick = {
+                                picked = if (member.key in picked) picked - member.key else picked + member.key
+                            })
+                        }
+                    }
                 }
             }
+        }
+    }
+}
+
+/**
+ * A bot to pick for a room: the filter chips' pill and their selected look (the accent's tint, edge and text), with a
+ * tick before the name once picked, so the choice shows without comparing colours.
+ */
+@Composable
+private fun CrossRoomPickChip(name: String, selected: Boolean, onClick: () -> Unit) {
+    val shape = CircleShape
+    val ink = if (selected) Theme[colors][accentText] else Theme[colors][text]
+    val interaction = remember { MutableInteractionSource() }
+    val pickedWords = stringResource(Res.string.port4_chatnav4_room_picked)
+    Box(
+        Modifier
+            .heightIn(min = MinTouchTarget)
+            .handCursor()
+            .toggleable(selected, interaction, indication = null, role = Role.Checkbox, onValueChange = { onClick() })
+            .semantics { if (selected) stateDescription = pickedWords },
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            Modifier
+                .heightIn(min = 34.dp)
+                .clip(shape)
+                .border(1.dp, if (selected) Theme[colors][accentStroke] else Theme[colors][strokeStrong], shape)
+                .background(Theme[colors][if (selected) accentSoft else surface2], shape)
+                .indication(interaction, rememberHoverIndication(ink, shape))
+                .padding(start = if (selected) 10.dp else 14.dp, end = 14.dp, top = 4.dp, bottom = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (selected) UnstyledIcon(Lucide.Check, contentDescription = null, tint = ink, modifier = Modifier.size(15.dp))
+            Text(name, style = Theme[typography][label].copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium), color = ink, singleLine = true)
         }
     }
 }
