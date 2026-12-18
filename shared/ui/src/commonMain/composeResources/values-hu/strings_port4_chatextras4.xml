@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_reply_in_thread">Válasz a szálban</string>
+    <string name="chat_view_thread_button">Megnyitás (%1$d)</string>
+    <string name="chat_view_reply_thread">Szál megnyitása (%1$d)</string>
+    <string name="chat_reply_thread">Válaszszál</string>
+    <string name="chat_reply_thread_sync_failed">Az üzenet elküldve. Szinkronizáld újra a szálat.</string>
+    <string name="chat_reply_thread_link_unconfirmed">A szálhoz kapcsolás nem volt megerősíthető. A választ a bot csevegésében keresd.</string>
+    <string name="chat_threads_empty">Még nincsenek válaszszálak. Egy üzenetnél a Válasz a szálban indít egyet.</string>
+    <string name="chat_threads_older">Régebbi válaszszálak betöltése</string>
+    <string name="chat_reply_threads">Válaszszálak</string>
+</resources>

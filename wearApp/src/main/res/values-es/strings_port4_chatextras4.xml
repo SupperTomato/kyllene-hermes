@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_reply_thread">Hilo de respuestas</string>
+    <string name="wear_reply_in_thread">Responder en el hilo</string>
+    <string name="wear_view_reply_thread">Ver hilo (%1$d)</string>
+    <string name="wear_reply_send">Enviar</string>
+    <string name="wear_thread_back">Volver al chat</string>
+</resources>

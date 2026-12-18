@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_reply_in_thread">Reply in thread</string>
+    <string name="chat_view_thread_button">View (%1$d)</string>
+    <string name="chat_view_reply_thread">View thread (%1$d)</string>
+    <string name="chat_reply_thread">Reply thread</string>
+    <string name="chat_reply_thread_sync_failed">The message was sent. Sync the thread again.</string>
+    <string name="chat_reply_thread_link_unconfirmed">The thread link couldn’t be confirmed. Check Bot Chat for the reply.</string>
+    <string name="chat_threads_empty">No reply threads yet. Use Reply in thread on a message to start one.</string>
+    <string name="chat_threads_older">Load older reply threads</string>
+    <string name="chat_reply_threads">Reply threads</string>
+</resources>

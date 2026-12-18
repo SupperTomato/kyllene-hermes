@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_reply_thread">Válaszszál</string>
+    <string name="wear_reply_in_thread">Válasz a szálban</string>
+    <string name="wear_view_reply_thread">Szál megnyitása (%1$d)</string>
+    <string name="wear_reply_send">Küldés</string>
+    <string name="wear_thread_back">Vissza a csevegéshez</string>
+</resources>

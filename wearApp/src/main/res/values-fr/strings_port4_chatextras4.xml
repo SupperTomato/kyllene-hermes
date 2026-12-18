@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_reply_thread">Fil de réponses</string>
+    <string name="wear_reply_in_thread">Répondre dans le fil</string>
+    <string name="wear_view_reply_thread">Voir le fil (%1$d)</string>
+    <string name="wear_reply_send">Envoyer</string>
+    <string name="wear_thread_back">Retour à la conversation</string>
+</resources>
