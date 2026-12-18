@@ -216,7 +216,7 @@ internal fun GitReviewSheetView(
     }
     // A dialog left open goes with the sheet.
     LaunchedEffect(visible, state.phase) { if (!visible || state.phase != GitReviewPhase.Ready) ask = null }
-    if (visible && state.phase == GitReviewPhase.Ready) GitReviewDialogs(state, ask, onClose = { ask = null }, onAction = onAction, onDismissMessages = onDismissMessages)
+    if (visible && state.phase == GitReviewPhase.Ready) GitReviewDialogs(state, ask, compact, onClose = { ask = null }, onAction = onAction, onDismissMessages = onDismissMessages)
 }
 
 @Composable
@@ -595,6 +595,7 @@ private fun ButtonRow(content: @Composable androidx.compose.foundation.layout.Ro
 private fun GitReviewDialogs(
     state: GitReviewState,
     ask: GitAsk?,
+    compact: Boolean,
     onClose: () -> Unit,
     onAction: (GitAction) -> Unit,
     onDismissMessages: () -> Unit,
@@ -620,7 +621,7 @@ private fun GitReviewDialogs(
             cancel = cancel, onClose = onClose, onConfirm = { go(GitAction.Unstage(ask.file)) },
         )
         is GitAsk.Discard -> DiscardDialog(files, ask.file, cancel, onClose) { go(GitAction.Discard(ask.file)) }
-        GitAsk.Commit -> if (status != null) CommitDialog(status, cancel, onClose) { message -> go(GitAction.Commit(message)) }
+        GitAsk.Commit -> if (status != null) CommitDialog(status, compact, cancel, onClose) { message -> go(GitAction.Commit(message)) }
         is GitAsk.Push -> Confirm(
             title = stringResource(Res.string.port4_gitreview4_push_title, ask.target.branch, ask.target.remote),
             message = if (ask.target.upstream != null) {
@@ -741,7 +742,7 @@ private fun DiscardDialog(files: List<GitReviewFile>, file: String?, cancel: Str
 
 /** Commit: the message, and exactly which files go in; with nothing staged, every changed file does. */
 @Composable
-private fun CommitDialog(status: GitStatus, cancel: String, onClose: () -> Unit, onConfirm: (String) -> Unit) {
+private fun CommitDialog(status: GitStatus, compact: Boolean, cancel: String, onClose: () -> Unit, onConfirm: (String) -> Unit) {
     val plan = status.commitPlan()
     val field = rememberTextFieldState()
     val message = field.text.toString()
@@ -761,11 +762,12 @@ private fun CommitDialog(status: GitStatus, cancel: String, onClose: () -> Unit,
         TextField(
             field,
             label = stringResource(Res.string.port4_gitreview4_commit_message),
+            placeholder = stringResource(Res.string.port4_gitreview4_commit_hint),
             singleLine = false,
             maxLines = 4,
             modifier = Modifier.fillMaxWidth(),
         )
-        FileList(plan.files.sorted(), total = plan.count)
+        if (!compact) FileList(plan.files.sorted(), total = plan.count)
     }
 }
 

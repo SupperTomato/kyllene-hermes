@@ -107,4 +107,5 @@
     <string name="port4_gitreview4_notice_switched">Jetzt auf %1$s.</string>
     <string name="port4_gitreview4_notice_wt_added">Worktree angelegt unter %1$s.</string>
     <string name="port4_gitreview4_notice_wt_removed">Worktree entfernt.</string>
+    <string name="port4_gitreview4_commit_hint">Beschreibe deine Änderungen</string>
 </resources>
