@@ -9,6 +9,8 @@ import dev.hermeskotlin.core.chat.ChatHost
 import dev.hermeskotlin.core.chat.ChatMessage
 import dev.hermeskotlin.core.chat.ChatSession
 import dev.hermeskotlin.core.chat.ChatState
+import dev.hermeskotlin.core.chat.SendOutcome
+import dev.hermeskotlin.core.chat.TalkReceipt
 import dev.hermeskotlin.core.chat.TurnOutcome
 import dev.hermeskotlin.core.chat.toolInProgress
 import dev.hermeskotlin.core.connection.ConnectionState
@@ -164,6 +166,10 @@ class WatchRelay(
     private var sessionScope: CoroutineScope? = null
     private var turn: Job? = null
     private var turnAskId: String? = null
+    /** The recorded ask under way with its own receipt (WatchOwnReply.kt). Atomic: its turn's end clears it unlocked. */
+    private val ownTurn = AtomicReference<WatchOwnTurn?>(null)
+    /** Asks the watch stopped before they got here (WatchOwnReply.kt); used under [turnLock]. */
+    private val stoppedEarly = WatchStoppedEarly()
     private val turnLock = Mutex()
     private var heldChat: String? = null
     private var releaseLater: Job? = null
@@ -189,6 +195,15 @@ class WatchRelay(
         asking = true
         scope.launch {
             turnLock.withLock {
+                // Stopped on the watch before it got here: nothing is sent. An ask being answered meanwhile is another
+                // one's: it keeps its turn, its Stop and the busy hold.
+                if (stoppedEarly.take(ask.id)) {
+                    if (turn?.isActive != true) {
+                        asking = false
+                        releaseHeldChatLater()
+                    }
+                    return@withLock
+                }
                 // Joined, so the old turn's last update can't land after the new one's first.
                 turn?.cancelAndJoin()
                 releaseLater?.cancel()
@@ -243,16 +258,29 @@ class WatchRelay(
         }
     }
 
-    /** The watch asked to stop: the running turn ends and the voice goes quiet. */
+    /**
+     * The watch asked to stop: the running turn ends and the voice goes quiet. A recorded ask with its own receipt
+     * (WatchOwnReply.kt) lets its reply go first and stops only its own request on the gateway, never another's turn.
+     * A Stop for an ask that hasn't got here yet is kept, so that ask is never sent.
+     */
     fun stop(askId: String) {
         scope.launch {
+            var own: WatchOwnTurn? = null
+            var ownStop: (suspend () -> Unit)? = null
             val stopped = turnLock.withLock {
-                if (askId != turnAskId) return@withLock false
+                if (askId != turnAskId) {
+                    stoppedEarly.remember(askId)
+                    return@withLock false
+                }
+                own = ownTurn.exchange(null)
+                // Before the turn is cancelled: its own end retires the receipt too.
+                ownStop = own?.let { it.session.prepareTalkStop(it.receipt) }
                 turn?.cancel()
                 asking = false
                 true
             }
-            if (stopped) _session.value?.takeIf { it.state.value.running }?.interrupt()
+            if (!stopped) return@launch
+            if (own != null) ownStop?.invoke() else _session.value?.takeIf { it.state.value.running }?.interrupt()
         }
     }
 
@@ -700,7 +728,15 @@ class WatchRelay(
         // A chat picked on the watch loads its history first; sent before it, the reply would be found among the old.
         withTimeoutOrNull(CONNECT_MS) { session.state.first { it.historyLoaded } }
         storedId?.let(::holdChat)
-        if (!session.send(text)) return fail(session.state.value.error ?: "Couldn't send that.")
+        // A recorded ask with Talk reads only its own reply on goes with a one-use receipt (WatchOwnReply.kt).
+        val receipt = if (WatchOwnReply.wanted(settings.settings.value, recording != null)) TalkReceipt() else null
+        val own = receipt?.let { WatchOwnTurn(session, it) }
+        if (own != null) ownTurn.store(own)
+        val sent = if (receipt == null) session.send(text) else session.submitForTalk(text, emptyList(), receipt, voiceTurn = false) == SendOutcome.Sent
+        if (!sent) {
+            receipt?.let { withContext(NonCancellable) { session.takeTalkFinal(it) } }
+            return fail(session.state.value.error ?: "Couldn't send that.")
+        }
         session.state.value.storedSessionId?.let(::holdChat)
 
         // The reply as it streams, a few times a second at most: each update is a whole message to the watch.
@@ -721,16 +757,29 @@ class WatchRelay(
                 delay(UPDATE_EVERY_MS)
             }
         }
-        try {
-            withTimeoutOrNull(TURN_START_MS) { session.state.first { it.running } }
-            session.state.first { !it.running }
+        val ownFinal = try {
+            if (receipt == null) {
+                withTimeoutOrNull(TURN_START_MS) { session.state.first { it.running } }
+                session.state.first { !it.running }
+            } else {
+                // A queued request can outlive another device's turn leaving the chat idle: its own end is waited for.
+                combine(session.state, receipt.settlement) { chat, _ -> WatchOwnReply.settled(chat, receipt) }.first { it }
+            }
+            receipt?.let { session.takeTalkFinal(it) }
         } finally {
-            withContext(NonCancellable) { streaming.cancelAndJoin() }
+            withContext(NonCancellable) {
+                streaming.cancelAndJoin()
+                // Stopped or replaced meanwhile: its receipt goes, and nothing of it is read later. Not under the turn
+                // lock: a new ask holds it while it waits for this turn to end.
+                receipt?.let { session.takeTalkFinal(it) }
+                if (own != null) ownTurn.compareAndSet(own, null)
+            }
         }
 
         val state = session.state.value
         state.storedSessionId?.let(::holdChat)
-        val reply = replyAfter(state)
+        // With a receipt, its own final only: never the row the chat shows, which may be another request's reply.
+        val reply = if (receipt == null) replyAfter(state) else null
         val done = last.copy(
             chatId = state.storedSessionId ?: last.chatId,
             title = state.title,
@@ -741,7 +790,12 @@ class WatchRelay(
         if (reply?.outcome == TurnOutcome.Error) {
             return tell(done.copy(phase = ReplyPhase.Failed, text = clipForWatch(reply.text), error = reply.error ?: "The turn failed."))
         }
-        val replyText = reply?.text.orEmpty()
+        if (receipt != null && ownFinal?.failed == true) {
+            return tell(done.copy(phase = ReplyPhase.Failed, error = "The turn failed."))
+        }
+        // Its own final can't be told (a reconnect, another turn in between): what the watch shows stays, unread.
+        if (receipt != null && ownFinal == null) return tell(done.copy(phase = ReplyPhase.Done, speech = ReplySpeech.Off))
+        val replyText = if (receipt == null) reply?.text.orEmpty() else ownFinal?.body.orEmpty()
         // Only punctuation left ("?!", say) has no words to voice and makes no pieces: nothing to read, not "coming".
         val spoken = if (ask.speak && reply?.outcome != TurnOutcome.Interrupted) speakableText(replyText).takeIf(::hasWordsToSay).orEmpty() else ""
         tell(done.copy(phase = ReplyPhase.Done, text = clipForWatch(replyText), speech = if (spoken.isEmpty()) ReplySpeech.Off else ReplySpeech.Coming))

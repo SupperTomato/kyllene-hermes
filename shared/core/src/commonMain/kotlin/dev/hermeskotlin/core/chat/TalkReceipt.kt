@@ -43,6 +43,12 @@ class TalkReceipt {
 data class TalkFinal(val body: String?, val failed: Boolean)
 
 /**
+ * What a Stop for one Talk request may stop (talkwatch4): on [client]'s [runtimeId], its own [admissionId] (session
+ * authority), or with none its own running turn (legacy).
+ */
+internal class TalkStopTarget(val client: Any, val runtimeId: String, val admissionId: String?)
+
+/**
  * The one receipt a [ChatSession] holds at a time, and what its events say about it. Every call is made under the
  * session's stream lock, with the events in the order they're applied.
  */
@@ -183,6 +189,22 @@ internal class TalkReceiptTracker {
         capture = null
         if (!held.acknowledged || !sameAttachment(held.client, held.runtimeId)) return null
         return held.final
+    }
+
+    /**
+     * Stop for [receipt] (talkwatch4): it's retired, as [retire] does, and what Stop may stop of its own is returned: its
+     * admission while that hasn't ended (session authority), or its turn once seen to start and not yet ended (legacy).
+     * Null when it has nothing of its own running or waiting.
+     */
+    fun stop(receipt: TalkReceipt): TalkStopTarget? {
+        val held = capture?.takeIf { it.receipt === receipt } ?: return null
+        retire(receipt)
+        if (!held.acknowledged || held.final != null) return null
+        return when {
+            held.canonical -> held.admissionId?.takeIf { it.isNotBlank() }?.let { TalkStopTarget(held.client, held.runtimeId, it) }
+            held.started -> TalkStopTarget(held.client, held.runtimeId, null)
+            else -> null
+        }
     }
 
     /** End, a failed send, or an unclear answer: [receipt] is let go; nothing of it is read. */
