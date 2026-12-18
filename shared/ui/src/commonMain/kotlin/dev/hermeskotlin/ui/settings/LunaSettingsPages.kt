@@ -177,7 +177,11 @@ internal fun LunaSettingsPageBody(page: LunaSettingsPage, d: LunaSettingsDeps, o
         LunaSettingsPage.ChatsModels -> ChatsModelsPage(d)
         LunaSettingsPage.ChatsList -> ChatsListPage(d)
         LunaSettingsPage.ChatsEvents -> LunaGroup(null) { GatewayEventsSettingsRows(d.settings, d.onUpdate) }
-        LunaSettingsPage.ChatsScreenUse -> LunaGroup(null) { ScreenUseSettingsRows(d.settings, d.onUpdate) }
+        LunaSettingsPage.ChatsScreenUse -> LunaStack {
+            LunaGroup(null) { ScreenUseSettingsRows(d.settings, d.onUpdate) }
+            // Watching a bot's screen: what the gateway offers, and Copy and Paste with it (botscreen/).
+            dev.hermeskotlin.ui.botscreen.BotScreenSettingsSection(d.settings, d.onUpdate)
+        }
         LunaSettingsPage.Voice -> VoicePage(d, onOpen)
         LunaSettingsPage.VoiceChat -> VoiceChatPage(d)
         LunaSettingsPage.VoiceDictation -> VoiceDictationPage(d)

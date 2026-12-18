@@ -38,6 +38,8 @@ val desktopModule = module {
     single { PhoneToolsBridge(get(), get(), get(), get(), get(), get(), get(), get(), deviceName = ::computerName, desktopScreensOnly = true) }
     // Widgets and plugin pages in the app, where the runtime carries Chromium (the installer's does).
     if (Jcef.available) single<DesktopWeb> { JcefWeb(get(), get()) }
+    // A bot's screen, in the same Chromium (JcefBotScreenWeb.kt).
+    if (Jcef.available) single<dev.hermeskotlin.ui.botscreen.DesktopBotScreenWeb> { dev.hermeskotlin.desktop.web.JcefBotScreenWeb(get()) }
 }
 
 private fun computerName(): String = runCatching { InetAddress.getLocalHost().hostName }.getOrNull() ?: "Desktop"

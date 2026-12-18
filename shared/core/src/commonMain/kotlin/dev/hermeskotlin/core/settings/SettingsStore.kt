@@ -735,6 +735,9 @@ data class AppSettings(
     val lunaMenuOrder: List<String> = emptyList(),
     /** The menu's pages Edit this menu hid, by name. Settings can't be hidden; a hidden page stays in search. */
     val lunaMenuHidden: List<String> = emptyList(),
+    /** A bot's screen (core/botscreen): Copy and Paste with it while in control, off. This device's only. */
+    @DeviceLocal
+    val botScreen: dev.hermeskotlin.core.botscreen.BotScreenSettings = dev.hermeskotlin.core.botscreen.BotScreenSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

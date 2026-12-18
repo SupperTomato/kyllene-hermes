@@ -237,6 +237,8 @@ fun App(
                         dev.hermeskotlin.ui.reach.ReachOverlay()
                         // A reply's Obsidian link with no Obsidian to open it (markdown3/Markdown3Host.kt).
                         dev.hermeskotlin.ui.markdown3.Markdown3Notices()
+                        // A bot's screen, watched and taken over, while one is open (botscreen/BotScreenEntry.kt).
+                        dev.hermeskotlin.ui.botscreen.BotScreenOverlay()
                     }
                 }
             }

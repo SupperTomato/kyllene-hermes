@@ -347,6 +347,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] Rooms: notifications for bots' lines while Luna is out of sight (one conversation per room, a tap opens it), and an unread dot on room rows
 - [x] Rooms: @mention a member (`@` lists Everyone and the members with their faces; the composer says who answers first, by the gateway's own rule)
 - [x] Rooms: who's replying and who's next, read off the room's log; a member that passes says so
+- [x] A bot's screen: a bot's own desktop on the gateway (Hermes's Bot Desktop, `display.*` and the RFB stream at `/api/display/ws`), watched live from a bot's menu or the "is using its screen" notice and taken over with a second tap ("You're in control" until Hand back; leaving hands it back), drawn by a bundled noVNC page with pinch zoom, the keys a phone lacks, and Copy and Paste behind a switch (off; Copy needs the `luna-screen` plugin); shown only where the gateway offers it, and nothing is recorded
 
 ### Automation & configuration
 - [x] Scheduled jobs in the sidebar (`GET /api/cron/jobs`): schedule in plain words, next run, state; a job page with its prompt, last error, Run now, Pause / Resume, and its runs (`/api/cron/jobs/{id}/runs`), each opening as a chat

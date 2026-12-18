@@ -99,6 +99,8 @@ internal fun ScreenUseCapsule(state: ChatState, bot: String?, onStop: () -> Unit
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
+                // Watch the bot's screen, where the gateway offers one (botscreen/BotScreenEntry.kt).
+                dev.hermeskotlin.ui.botscreen.BotScreenWatchButton(current.bot, name) { notice = null }
                 Button(stringResource(Res.string.screenuse_stop), onClick = { notice = null; onStop() }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
                 Button(stringResource(Res.string.screenuse_mute_bot), onClick = {
                     notice = null

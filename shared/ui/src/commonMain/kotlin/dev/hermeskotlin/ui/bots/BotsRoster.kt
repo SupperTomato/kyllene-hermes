@@ -485,6 +485,8 @@ private fun BotCard(
     val edit = stringResource(Res.string.bots_edit)
     val duplicate = stringResource(Res.string.bots_duplicate)
     val delete = stringResource(Res.string.bots_delete)
+    // "Bot's screen", where the gateway offers one (botscreen/BotScreenEntry.kt).
+    val botScreen = dev.hermeskotlin.ui.botscreen.rememberBotScreenMenuItem(bot)
     val menuItems = {
         listOfNotNull(
             RowMenuItem(checkAgain, Lucide.RefreshCw) { actions.checkAgain(bot) }.takeIf { trouble != null },
@@ -494,6 +496,7 @@ private fun BotCard(
             RowMenuItem(newChat, Lucide.MessageSquarePlus) { actions.newChat(bot) },
             RowMenuItem(chatsLabel, Lucide.MessagesSquare) { actions.chats(bot) },
             RowMenuItem(routines, Lucide.CalendarClock) { actions.routines(bot) },
+            botScreen,
             RowMenuItem(startFresh, Lucide.RotateCcw, run = onStartOver).takeIf { bot.canonicalSession != null },
             RowMenuItem(edit, Lucide.Pencil) { actions.edit(bot) },
             RowMenuItem(duplicate, Lucide.Copy) { actions.duplicate(bot) },
