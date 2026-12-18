@@ -112,6 +112,8 @@ val coreModule = module {
     includes(dev.hermeskotlin.core.proactive.proactiveCoreModule)
     // Reaching the gateway: Android 17's local network, certificates, proxies, Tailscale, waking it (reach/ReachModule.kt).
     includes(dev.hermeskotlin.core.reach.reachModule(named(OUTSIDE_CLIENT)))
+    // endpoints4: Hermes's OpenAI-compatible API server (:8642) as a second kind of connection (core/apiserver).
+    includes(dev.hermeskotlin.core.apiserver.apiServerCoreModule)
     single { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
     single { PersistentCookiesStorage(get()) }
     single { WebCookieJar(get(), get(), get(), get()) }

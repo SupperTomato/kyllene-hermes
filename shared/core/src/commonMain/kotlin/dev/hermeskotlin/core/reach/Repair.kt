@@ -25,7 +25,8 @@ fun reachRepairStep(report: ConnectionReport): ReachRepairStep {
     return when (failed.problem.kind) {
         CheckNote.Kind.CertUntrusted, CheckNote.Kind.CertChanged, CheckNote.Kind.ServerCertRequired, CheckNote.Kind.ChatCertRequired ->
             ReachRepairStep.Certificate
-        CheckNote.Kind.AccessBlocked, CheckNote.Kind.AccessTokenRefused, CheckNote.Kind.ChatLoginRedirect, CheckNote.Kind.ChatGuarded ->
+        CheckNote.Kind.AccessBlocked, CheckNote.Kind.AccessTokenRefused, CheckNote.Kind.PangolinTokenRefused,
+        CheckNote.Kind.ChatLoginRedirect, CheckNote.Kind.ChatGuarded ->
             ReachRepairStep.Access
         // A redirect where Hermes should answer is a proxy's login page in the way (Authelia, Authentik…).
         CheckNote.Kind.NotHermesStatus -> if (failed.problem.args.getOrNull(1)?.toIntOrNull() in 300..399) ReachRepairStep.Access else ReachRepairStep.Address

@@ -45,6 +45,12 @@ sealed interface ProbeResult {
      */
     data class ProxyLoginRequired(val url: GatewayUrl, val realm: String, val loginSent: Boolean) : ProbeResult
 
+    /**
+     * Pangolin stopped the request before it reached Hermes (401 or 302) after a resource access token was sent,
+     * so the token was invalid or doesn't cover this resource.
+     */
+    data class PangolinAccessBlocked(val url: GatewayUrl, val httpStatus: Int) : ProbeResult
+
     /** Nothing answered (DNS, refused, timeout, TLS...). */
     data class Unreachable(val url: GatewayUrl, val reason: String) : ProbeResult
 
@@ -88,6 +94,8 @@ class GatewayProbe(
             ProbeResult.ProxyLoginRequired(url, proxyRealm, dev.hermeskotlin.core.signin4.signin4SentBasic(response.request.headers[HttpHeaders.Authorization]))
         } else if (isAccessLoginRedirect(code, response.headers[HttpHeaders.Location]) || cloudflareRefused && tokenSent) {
             ProbeResult.AccessBlocked(url, code, tokenSent)
+        } else if (isPangolinRefusal(code, response.request.headers[PANGOLIN_ACCESS_TOKEN_ID] != null)) {
+            ProbeResult.PangolinAccessBlocked(url, code)
         } else if (!isJson && code in CERT_REPLY_CODES && isClientCertReply(code, response.bodyAsText().take(CERT_REPLY_SCAN))) {
             ProbeResult.ClientCertRequired(url, "HTTP $code")
         } else if (!response.status.isSuccess() || !isJson) {
