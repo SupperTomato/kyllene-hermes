@@ -48,7 +48,7 @@
     <string name="port4_endpoints4_api_chats_empty">Aún no hay chats en este servidor.</string>
     <string name="port4_endpoints4_api_chats_failed">No se pudieron leer los chats: %1$s</string>
     <string name="port4_endpoints4_api_messages">%1$d mensajes</string>
-    <string name="port4_endpoints4_api_jobs_empty">No hay tareas programadas.</string>
+    <string name="port4_endpoints4_api_jobs_empty">Aún no hay nada programado en este servidor.</string>
     <string name="port4_endpoints4_api_jobs_failed">No se pudieron leer las tareas: %1$s</string>
     <string name="port4_endpoints4_api_job_paused">En pausa</string>
     <string name="port4_endpoints4_api_job_next">Próxima %1$s</string>

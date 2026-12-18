@@ -4,6 +4,12 @@
     <string name="port4_polish9_api_where">Serveur API · %1$s</string>
     <string name="port4_polish9_api_new_chat_spoken">Commencer une nouvelle discussion</string>
     <string name="port4_polish9_api_tool_waiting">%1$s attend votre accord</string>
+    <string name="port4_polish9_api_jobs_heading">Tâches planifiées</string>
+    <string name="port4_polish9_api_job_active">Active</string>
+    <string name="port4_polish9_api_next_today">Prochaine exécution aujourd’hui à %1$s</string>
+    <string name="port4_polish9_api_next_tomorrow">Prochaine exécution demain à %1$s</string>
+    <string name="port4_polish9_api_next_on">Prochaine exécution : %1$s à %2$s</string>
+    <string name="port4_polish9_api_chats_heading">Discussions gardées sur ce serveur</string>
     <string name="port4_polish9_api_empty_title">Demandez ce que vous voulez à Hermes</string>
     <string name="port4_polish9_api_empty_detail">Cette discussion passe par le serveur API, pas par votre passerelle habituelle.</string>
 </resources>

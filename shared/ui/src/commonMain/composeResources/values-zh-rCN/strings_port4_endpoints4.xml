@@ -48,7 +48,7 @@
     <string name="port4_endpoints4_api_chats_empty">此服务器上还没有对话。</string>
     <string name="port4_endpoints4_api_chats_failed">无法读取对话：%1$s</string>
     <string name="port4_endpoints4_api_messages">%1$d 条消息</string>
-    <string name="port4_endpoints4_api_jobs_empty">没有定时任务。</string>
+    <string name="port4_endpoints4_api_jobs_empty">此服务器上还没有定时任务。</string>
     <string name="port4_endpoints4_api_jobs_failed">无法读取任务：%1$s</string>
     <string name="port4_endpoints4_api_job_paused">已暂停</string>
     <string name="port4_endpoints4_api_job_next">下次 %1$s</string>

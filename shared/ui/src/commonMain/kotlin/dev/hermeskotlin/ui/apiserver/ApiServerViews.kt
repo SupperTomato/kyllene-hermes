@@ -52,11 +52,7 @@ import com.composables.icons.lucide.Send
 import com.composables.icons.lucide.Server
 import com.composables.icons.lucide.ShieldAlert
 import com.composables.icons.lucide.Square
-import com.composables.icons.lucide.SquarePen
-import com.composables.icons.lucide.Wrench
-import com.composables.icons.lucide.Zap
 import com.composeunstyled.Text
-import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.apiserver.ApiServerApproval
 import dev.hermeskotlin.core.apiserver.ApiServerChatState
@@ -446,7 +442,8 @@ private fun Composer(ui: ApiServerPageUi, actions: ApiServerPageActions, voice: 
 @Composable
 private fun SessionsTab(sessions: ApiServerLoad<List<ApiServerSession>>, actions: ApiServerPageActions) {
     LaunchedEffect(Unit) { if (sessions !is ApiServerLoad.Ready) actions.loadSessions() }
-    ListTab(sessions, Res.string.port4_endpoints4_api_chats_empty, Res.string.port4_endpoints4_api_chats_failed, actions::loadSessions) { list ->
+    ListTab(sessions, Res.string.port4_polish9_api_chats_heading, Res.string.port4_endpoints4_api_chats_empty, Res.string.port4_endpoints4_api_chats_failed, actions::loadSessions) { list ->
+        val use24 = dev.hermeskotlin.ui.components.uses24HourClock()
         LunaOnboardingGroup(null) {
             list.forEachIndexed { i, session ->
                 if (i > 0) LunaOnboardingDivider()
@@ -465,27 +462,11 @@ private fun SessionsTab(sessions: ApiServerLoad<List<ApiServerSession>>, actions
 @Composable
 private fun JobsTab(jobs: ApiServerLoad<List<ApiServerJob>>, busy: String?, actions: ApiServerPageActions) {
     LaunchedEffect(Unit) { if (jobs !is ApiServerLoad.Ready) actions.loadJobs() }
-    ListTab(jobs, Res.string.port4_endpoints4_api_jobs_empty, Res.string.port4_endpoints4_api_jobs_failed, actions::loadJobs) { list ->
+    ListTab(jobs, Res.string.port4_polish9_api_jobs_heading, Res.string.port4_endpoints4_api_jobs_empty, Res.string.port4_endpoints4_api_jobs_failed, actions::loadJobs) { list ->
         LunaOnboardingGroup(null) {
             list.forEachIndexed { i, job ->
-                if (i > 0) LunaOnboardingDivider()
-                val when_ = if (!job.enabled) stringResource(Res.string.port4_endpoints4_api_job_paused)
-                else job.nextRunAt?.let { stringResource(Res.string.port4_endpoints4_api_job_next, apiServerTime(it)) }
-                LunaOnboardingRow(
-                    Lucide.CalendarClock, if (job.enabled) LunaOnbTint.key else LunaOnbTint.plain,
-                    job.name,
-                    detail = listOfNotNull(job.schedule.takeIf { it.isNotBlank() }, when_).joinToString("\n"),
-                    trailing = {
-                        if (busy == job.id) Spinner() else Row {
-                            IconButton(Lucide.Zap, contentDescription = stringResource(Res.string.port4_endpoints4_api_job_run), onClick = { actions.jobAction(job, ApiServerJobAction.Run) }, enabled = busy == null)
-                            if (job.enabled) {
-                                IconButton(Lucide.Pause, contentDescription = stringResource(Res.string.port4_endpoints4_api_job_pause), onClick = { actions.jobAction(job, ApiServerJobAction.Pause) }, enabled = busy == null)
-                            } else {
-                                IconButton(Lucide.Play, contentDescription = stringResource(Res.string.port4_endpoints4_api_job_resume), onClick = { actions.jobAction(job, ApiServerJobAction.Resume) }, enabled = busy == null)
-                            }
-                        }
-                    },
-                )
+                if (i > 0) LunaOnboardingDivider(inset = false)
+                ApiServerJobRow(job, busy) { action -> actions.jobAction(job, action) }
             }
         }
     }
@@ -498,21 +479,27 @@ internal fun apiServerTime(iso: String): String =
 @Composable
 private fun <T> ListTab(
     load: ApiServerLoad<List<T>>,
+    heading: org.jetbrains.compose.resources.StringResource,
     empty: org.jetbrains.compose.resources.StringResource,
     failed: org.jetbrains.compose.resources.StringResource,
     onRefresh: () -> Unit,
     content: @Composable ColumnScope.(List<T>) -> Unit,
 ) {
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        // Refresh on the list's own line, over it, where it reads as the list's.
+        ApiServerListHeader(stringResource(heading), onRefresh)
         when (load) {
             ApiServerLoad.Loading -> Box(Modifier.fillMaxWidth().padding(top = 32.dp), contentAlignment = Alignment.Center) { Spinner() }
-            is ApiServerLoad.Failed -> Hint(stringResource(failed, load.message))
-            is ApiServerLoad.Ready -> if (load.value.isEmpty()) Hint(stringResource(empty)) else content(load.value)
+            is ApiServerLoad.Failed -> Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) { Hint(stringResource(failed, load.message)) }
+            is ApiServerLoad.Ready -> if (load.value.isEmpty()) {
+                Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) { Hint(stringResource(empty)) }
+            } else {
+                content(load.value)
+            }
         }
-        Button(stringResource(Res.string.port4_endpoints4_api_refresh), onClick = onRefresh, variant = ButtonVariant.Ghost, leadingIcon = Lucide.RefreshCw, modifier = Modifier.fillMaxWidth())
     }
 }
 

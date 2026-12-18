@@ -48,7 +48,7 @@
     <string name="port4_endpoints4_api_chats_empty">Ezen a szerveren még nincs csevegés.</string>
     <string name="port4_endpoints4_api_chats_failed">Nem sikerült beolvasni a csevegéseket: %1$s</string>
     <string name="port4_endpoints4_api_messages">%1$d üzenet</string>
-    <string name="port4_endpoints4_api_jobs_empty">Nincs ütemezett feladat.</string>
+    <string name="port4_endpoints4_api_jobs_empty">Ezen a szerveren még nincs semmi ütemezve.</string>
     <string name="port4_endpoints4_api_jobs_failed">Nem sikerült beolvasni a feladatokat: %1$s</string>
     <string name="port4_endpoints4_api_job_paused">Szüneteltetve</string>
     <string name="port4_endpoints4_api_job_next">Következő: %1$s</string>

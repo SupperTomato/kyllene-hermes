@@ -4,6 +4,12 @@
     <string name="port4_polish9_api_where">API-szerver · %1$s</string>
     <string name="port4_polish9_api_new_chat_spoken">Új csevegés indítása</string>
     <string name="port4_polish9_api_tool_waiting">%1$s a jóváhagyásodra vár</string>
+    <string name="port4_polish9_api_jobs_heading">Ütemezett feladatok</string>
+    <string name="port4_polish9_api_job_active">Aktív</string>
+    <string name="port4_polish9_api_next_today">Következő futás: ma %1$s</string>
+    <string name="port4_polish9_api_next_tomorrow">Következő futás: holnap %1$s</string>
+    <string name="port4_polish9_api_next_on">Következő futás: %1$s %2$s</string>
+    <string name="port4_polish9_api_chats_heading">A szerveren tárolt csevegések</string>
     <string name="port4_polish9_api_empty_title">Kérdezz bármit Hermestől</string>
     <string name="port4_polish9_api_empty_detail">Ez a csevegés az API-szerveren fut, nem a szokásos gatewayen.</string>
 </resources>
