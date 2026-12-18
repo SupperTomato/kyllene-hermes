@@ -16,14 +16,18 @@ import dev.hermeskotlin.designsystem.strokeStrong
 import dev.hermeskotlin.designsystem.text
 import androidx.compose.foundation.HorizontalScrollbar as FoundationHorizontalScrollbar
 import androidx.compose.foundation.VerticalScrollbar as FoundationScrollbar
+import dev.hermeskotlin.designsystem.LocalDesktopLayout
 
 @Composable
 actual fun VerticalScrollbar(state: ScrollState, modifier: Modifier) {
+    // A phone's layout (the desktop's previews and tests) gets the phone's fading thumb.
+    if (!LocalDesktopLayout.current) return FadingScrollbar(state, modifier)
     FoundationScrollbar(rememberScrollbarAdapter(state), modifier.arrowCursor(state.maxValue > 0), style = scrollbarStyle())
 }
 
 @Composable
 actual fun VerticalScrollbar(state: LazyListState, modifier: Modifier) {
+    if (!LocalDesktopLayout.current) return FadingScrollbar(state, modifier)
     FoundationScrollbar(rememberScrollbarAdapter(state), modifier.arrowCursor(state.canScrollBackward || state.canScrollForward), style = scrollbarStyle())
 }
 

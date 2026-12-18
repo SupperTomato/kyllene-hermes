@@ -27,6 +27,7 @@ import dev.hermeskotlin.designsystem.colors
 import dev.hermeskotlin.designsystem.surface
 import dev.hermeskotlin.designsystem.surface3
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.hermeskotlin.designsystem.fade
 
 /**
  * A glass stand-in for content on its way, with a slow gold-tinted light sweeping across it. Screen readers skip it;
@@ -35,7 +36,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 @Composable
 fun Skeleton(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(10.dp)) {
     val base = Theme[colors][surface2]
-    val light = Theme[colors][accentSoft].compositeOver(Theme[colors][surface3])
+    // The sweep: a step of glass with only a breath of gold in it, so it reads as light passing, never khaki.
+    val light = Theme[colors][accentSoft].fade(0.45f).compositeOver(Theme[colors][surface3])
     val sweep by if (lunaMotionAllowed()) {
         rememberInfiniteTransition(label = "skeleton").animateFloat(
             initialValue = -1f,
