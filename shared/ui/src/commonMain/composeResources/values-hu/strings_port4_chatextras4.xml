@@ -60,6 +60,11 @@
     <string name="cx4_receipt_profile">A profilod frissítve</string>
     <string name="cx4_receipt_unchanged">Már megvolt; nem változott semmi.</string>
     <string name="cx4_receipt_pending">A jóváhagyásodra vár</string>
+    <string name="cx4_cut_truncated_title">A válasz megszakadt</string>
+    <string name="cx4_cut_truncated_hint">Elérte a modell hosszkorlátját. A Folytatás itt veszi fel a fonalat; a max_tokens növelése ennél a modellnél több helyet ad.</string>
+    <string name="cx4_cut_steps_title">Elfogytak a lépések ebben a körben</string>
+    <string name="cx4_cut_steps_hint">Hermes elhasználta a kör keretét. A Folytatás itt folytatja; a max_iterations növelése a Hermes beállításaiban több lépést ad körönként.</string>
+    <string name="cx4_cut_continue">Folytatás</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermesnek %1$d dologra van szüksége tőled</item>
         <item quantity="other">Hermesnek %1$d dologra van szüksége tőled</item>

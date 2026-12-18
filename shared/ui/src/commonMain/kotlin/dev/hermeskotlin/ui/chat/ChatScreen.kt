@@ -831,7 +831,7 @@ fun ChatScreen(
         state.title ?: target.title, state.messages, connected, onOpenChat, onNewChat,
     )
     // For me, the reply's Add to For me (chatextras4/ChatExtras4Chat.kt).
-    val chatextras4 = dev.hermeskotlin.ui.chatextras4.rememberChatExtras4Chat(target.gateway.gatewayUrl.value, target.profile, state.storedSessionId)
+    val chatextras4 = dev.hermeskotlin.ui.chatextras4.rememberChatExtras4Chat(target.gateway.gatewayUrl.value, target.profile, state.storedSessionId, viewModel, connected)
     // Settings › Swipe left in a chat: on a phone, a left swipe opens the next chat with something new, or a new one.
     ChatSwipeLeftHost(
         enabled = swipeEnabled && !dialogOpen,
@@ -4414,6 +4414,8 @@ internal fun AssistantReply(
         }
         // Which model wrote it, when the gateway said so; marked when a fallback did.
         ReplyModelLabel(message)
+        // A turn cut short (length limit, out of steps): Continue (chatextras4/CutShortCard.kt).
+        dev.hermeskotlin.ui.chatextras4.ChatExtras4CutShort(message, last)
         // What the turn took: its steps, the wait for its first token, its speed and how long it worked.
         ReplyTimingLine(message)
         val usage = message.usage?.takeIf { settings.showUsage && !message.streaming }

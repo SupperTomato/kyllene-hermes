@@ -14,6 +14,7 @@ import dev.hermeskotlin.core.chat.ChatMessage
 import dev.hermeskotlin.core.chatextras4.ForMeTasks
 import dev.hermeskotlin.core.chatextras4.forMeCandidates
 import dev.hermeskotlin.core.chatextras4.forMeChatKey
+import dev.hermeskotlin.ui.chat.ChatActions
 import dev.hermeskotlin.ui.resources.*
 import dev.hermeskotlin.ui.sessions.RowMenuItem
 import kotlinx.coroutines.CoroutineScope
@@ -30,7 +31,17 @@ class ChatExtras4Chat internal constructor(
     val storedSessionId: String?,
     internal val forMe: ForMeTasks?,
     internal val scope: CoroutineScope,
+    private val actions: ChatActions?,
 ) {
+    /** Connected to the gateway: Continue can go. */
+    var connected by mutableStateOf(false)
+        internal set
+
+    /** Continue a cut-short turn: `continue` as a prompt of its own (sent only on the tap). */
+    fun continueTurn() {
+        if (connected) actions?.sendPrompt(CHATEXTRAS4_CONTINUE)
+    }
+
     /** The chat's key in the For me store; null for a chat not stored yet. */
     val forMeKey: String? get() = storedSessionId?.let { forMeChatKey(gateway, profile, it) }
 
@@ -45,11 +56,20 @@ val LocalChatExtras4Chat = staticCompositionLocalOf<ChatExtras4Chat?> { null }
 
 /** The open chat's [ChatExtras4Chat], for the chat screen to provide. */
 @Composable
-fun rememberChatExtras4Chat(gateway: String, profile: String?, storedSessionId: String?): ChatExtras4Chat {
+fun rememberChatExtras4Chat(gateway: String, profile: String?, storedSessionId: String?, actions: ChatActions?, connected: Boolean): ChatExtras4Chat {
     val scope = rememberCoroutineScope()
     val forMe = remember { forMeStore() }
     LaunchedEffect(forMe) { forMe?.load() }
-    return remember(gateway, profile, storedSessionId, forMe) { ChatExtras4Chat(gateway, profile, storedSessionId, forMe, scope) }
+    val chat = remember(gateway, profile, storedSessionId, forMe, actions) { ChatExtras4Chat(gateway, profile, storedSessionId, forMe, scope, actions) }
+    chat.connected = connected
+    return chat
+}
+
+/** The newest reply's Continue card, when its turn was cut short (CutShortCard.kt). */
+@Composable
+fun ChatExtras4CutShort(message: ChatMessage.Assistant, last: Boolean) {
+    val chat = LocalChatExtras4Chat.current ?: return
+    ChatExtras4CutShortCard(message, last, onContinue = chat::continueTurn.takeIf { chat.connected })
 }
 
 /** The app's For me store, where the app has one (host tests and previews don't). */
