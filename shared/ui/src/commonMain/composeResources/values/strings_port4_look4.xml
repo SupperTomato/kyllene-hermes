@@ -16,4 +16,11 @@
     <string name="look4_request_title">Request a theme</string>
     <string name="look4_request_detail">Paste the request into chat.</string>
     <string name="look4_request">Create a theme for Luna. Reply with a luna-theme code fence containing these keys as JSON: name, background, accent, and optionally foreground and secondary. Use six-digit hex colors. The look I want:</string>
+    <string name="look4_avatar">Talking avatar</string>
+    <string name="look4_avatar_detail">Tap your voice avatar to change its expression.</string>
+    <string name="look4_avatar_model">Avatar model</string>
+    <string name="look4_avatar_round">Round</string>
+    <string name="look4_avatar_cloud">Cloud</string>
+    <string name="look4_avatar_drop">Drop</string>
+    <string name="look4_avatar_expression">Change expression</string>
 </resources>

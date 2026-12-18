@@ -363,6 +363,8 @@ private fun AppearancePage(d: LunaSettingsDeps) {
             Divider()
             dev.hermeskotlin.ui.look4.Look4ThemeRequestRow()
             Divider()
+            dev.hermeskotlin.ui.look4.Look4AvatarRows(settings, onUpdate)
+            Divider()
             Field(stringResource(Res.string.settings_chat_background), detail = stringResource(Res.string.settings_chat_background_detail)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (d.wallpaper != null) {

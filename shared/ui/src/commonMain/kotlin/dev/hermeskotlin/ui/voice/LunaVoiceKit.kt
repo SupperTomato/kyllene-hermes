@@ -109,6 +109,11 @@ internal fun rememberLunaSpeakingLevel(speaking: Boolean): Float {
 /** The full moon of a voice screen, [size] across, for [state]; a bot's [picture] sits on it instead of the craters. */
 @Composable
 internal fun LunaVoiceMoon(state: VoiceChatState, size: Dp, modifier: Modifier = Modifier) {
+    val settings = dev.hermeskotlin.ui.LocalAppSettings.current
+    if (settings.look4.avatar && !settings.eInk4.enabled) {
+        dev.hermeskotlin.ui.look4.Look4SpeakingAvatar(settings.look4.avatarModel, state.phase == VoicePhase.Speaking && !state.muted, size, modifier)
+        return
+    }
     val speaking = rememberLunaSpeakingLevel(state.phase == VoicePhase.Speaking && !state.muted)
     MoonOrb(size, lunaVoiceOrbState(state, speaking), modifier, phase = MoonPhase.Full)
 }
