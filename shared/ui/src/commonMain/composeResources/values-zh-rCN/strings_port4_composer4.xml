@@ -10,7 +10,19 @@
     <string name="composer4_text_smaller">缩小文字</string>
     <string name="composer4_text_larger">放大文字</string>
     <string name="composer4_text_reset">重置</string>
+    <string name="composer4_scan">扫描文档</string>
+    <string name="composer4_scan_pages_title">已扫描的页面</string>
+    <string name="composer4_scan_discard">丢弃</string>
+    <string name="composer4_scan_add_page">添加页面</string>
+    <string name="composer4_scan_attach">附加 PDF</string>
+    <string name="composer4_scan_page_number">第 %1$d 页</string>
+    <string name="composer4_scan_pages_note">只有在你发送消息时，PDF 才会发给 Hermes。</string>
+    <string name="composer4_scan_no_camera_permission">Luna 需要相机才能扫描页面。</string>
+    <string name="composer4_scan_failed">无法附加扫描件。</string>
     <plurals name="composer4_words">
         <item quantity="other">%1$d 个词</item>
+    </plurals>
+    <plurals name="composer4_scan_pages">
+        <item quantity="other">%1$d 页。添加下一页，或将它们合并为一个 PDF 附加。</item>
     </plurals>
 </resources>

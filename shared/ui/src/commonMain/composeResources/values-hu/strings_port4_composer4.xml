@@ -10,8 +10,21 @@
     <string name="composer4_text_smaller">Kisebb szöveg</string>
     <string name="composer4_text_larger">Nagyobb szöveg</string>
     <string name="composer4_text_reset">Visszaállítás</string>
+    <string name="composer4_scan">Dokumentum beolvasása</string>
+    <string name="composer4_scan_pages_title">Beolvasott oldalak</string>
+    <string name="composer4_scan_discard">Elvetés</string>
+    <string name="composer4_scan_add_page">Oldal hozzáadása</string>
+    <string name="composer4_scan_attach">PDF csatolása</string>
+    <string name="composer4_scan_page_number">%1$d. oldal</string>
+    <string name="composer4_scan_pages_note">A PDF csak az üzenet elküldésekor jut el Hermeshez.</string>
+    <string name="composer4_scan_no_camera_permission">A Lunának szüksége van a kamerára az oldalak beolvasásához.</string>
+    <string name="composer4_scan_failed">A beolvasást nem sikerült csatolni.</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d szó</item>
         <item quantity="other">%1$d szó</item>
+    </plurals>
+    <plurals name="composer4_scan_pages">
+        <item quantity="one">%1$d oldal. Add hozzá a következőt, vagy csatold őket egy PDF-ként.</item>
+        <item quantity="other">%1$d oldal. Add hozzá a következőt, vagy csatold őket egy PDF-ként.</item>
     </plurals>
 </resources>

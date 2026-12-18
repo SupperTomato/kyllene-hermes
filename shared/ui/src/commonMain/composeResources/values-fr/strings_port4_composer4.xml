@@ -10,8 +10,21 @@
     <string name="composer4_text_smaller">Texte plus petit</string>
     <string name="composer4_text_larger">Texte plus grand</string>
     <string name="composer4_text_reset">Réinitialiser</string>
+    <string name="composer4_scan">Numériser un document</string>
+    <string name="composer4_scan_pages_title">Pages numérisées</string>
+    <string name="composer4_scan_discard">Abandonner</string>
+    <string name="composer4_scan_add_page">Ajouter une page</string>
+    <string name="composer4_scan_attach">Joindre le PDF</string>
+    <string name="composer4_scan_page_number">Page %1$d</string>
+    <string name="composer4_scan_pages_note">Le PDF ne part vers Hermes qu’à l’envoi du message.</string>
+    <string name="composer4_scan_no_camera_permission">Luna a besoin de l’appareil photo pour numériser des pages.</string>
+    <string name="composer4_scan_failed">Impossible de joindre la numérisation.</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d mot</item>
         <item quantity="other">%1$d mots</item>
+    </plurals>
+    <plurals name="composer4_scan_pages">
+        <item quantity="one">%1$d page. Ajoute la suivante, ou joins-les en un seul PDF.</item>
+        <item quantity="other">%1$d pages. Ajoute la suivante, ou joins-les en un seul PDF.</item>
     </plurals>
 </resources>

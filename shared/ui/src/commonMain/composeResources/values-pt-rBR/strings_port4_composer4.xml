@@ -10,8 +10,21 @@
     <string name="composer4_text_smaller">Texto menor</string>
     <string name="composer4_text_larger">Texto maior</string>
     <string name="composer4_text_reset">Redefinir</string>
+    <string name="composer4_scan">Digitalizar documento</string>
+    <string name="composer4_scan_pages_title">Páginas digitalizadas</string>
+    <string name="composer4_scan_discard">Descartar</string>
+    <string name="composer4_scan_add_page">Adicionar página</string>
+    <string name="composer4_scan_attach">Anexar PDF</string>
+    <string name="composer4_scan_page_number">Página %1$d</string>
+    <string name="composer4_scan_pages_note">O PDF só vai para o Hermes quando você envia a mensagem.</string>
+    <string name="composer4_scan_no_camera_permission">O Luna precisa da câmera para digitalizar páginas.</string>
+    <string name="composer4_scan_failed">Não foi possível anexar a digitalização.</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d palavra</item>
         <item quantity="other">%1$d palavras</item>
+    </plurals>
+    <plurals name="composer4_scan_pages">
+        <item quantity="one">%1$d página. Adicione a próxima ou anexe-as como um único PDF.</item>
+        <item quantity="other">%1$d páginas. Adicione a próxima ou anexe-as como um único PDF.</item>
     </plurals>
 </resources>

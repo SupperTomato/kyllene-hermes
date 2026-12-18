@@ -18,6 +18,11 @@ interface AttachmentPicker {
 
     val canRecordVideo: Boolean get() = false
 
+    /** Scans a document into one PDF attachment (composer4/Composer4Scan.kt); only where [canScanDocument]. */
+    fun scanDocument() {}
+
+    val canScanDocument: Boolean get() = false
+
     /** Files dropped on the chat, by path or `file:` URI (the desktop's). */
     fun attachFiles(paths: List<String>) {}
 

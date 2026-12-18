@@ -10,8 +10,21 @@
     <string name="composer4_text_smaller">Texto más pequeño</string>
     <string name="composer4_text_larger">Texto más grande</string>
     <string name="composer4_text_reset">Restablecer</string>
+    <string name="composer4_scan">Escanear documento</string>
+    <string name="composer4_scan_pages_title">Páginas escaneadas</string>
+    <string name="composer4_scan_discard">Descartar</string>
+    <string name="composer4_scan_add_page">Añadir página</string>
+    <string name="composer4_scan_attach">Adjuntar PDF</string>
+    <string name="composer4_scan_page_number">Página %1$d</string>
+    <string name="composer4_scan_pages_note">El PDF solo llega a Hermes cuando envías el mensaje.</string>
+    <string name="composer4_scan_no_camera_permission">Luna necesita la cámara para escanear páginas.</string>
+    <string name="composer4_scan_failed">No se pudo adjuntar el escaneo.</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d palabra</item>
         <item quantity="other">%1$d palabras</item>
+    </plurals>
+    <plurals name="composer4_scan_pages">
+        <item quantity="one">%1$d página. Añade la siguiente o adjúntalas como un solo PDF.</item>
+        <item quantity="other">%1$d páginas. Añade la siguiente o adjúntalas como un solo PDF.</item>
     </plurals>
 </resources>
