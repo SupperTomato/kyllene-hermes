@@ -65,6 +65,15 @@
     <string name="cx4_cut_steps_title">Schritte für diesen Durchgang aufgebraucht</string>
     <string name="cx4_cut_steps_hint">Hermes hat sein Budget aufgebraucht. „Weiter“ macht hier weiter; ein höheres max_iterations in der Hermes-Konfiguration gibt jedem Durchgang mehr Schritte.</string>
     <string name="cx4_cut_continue">Weiter</string>
+    <string name="cx4_cmd_replace_title">Entwurf ersetzen?</string>
+    <string name="cx4_cmd_replace_body">%1$s kommt anstelle deines Textes ins Nachrichtenfeld. Gesendet wird erst, wenn du sendest.</string>
+    <string name="cx4_cmd_replace_yes">Ersetzen</string>
+    <string name="cx4_cmd_restart_title">Gateway neu starten?</string>
+    <string name="cx4_cmd_restart_body">Hermes beendet laufende Aufgaben und startet dann neu. Alle verbundenen Apps verbinden sich neu; diese zeigt, wenn es wieder da ist.</string>
+    <string name="cx4_cmd_restart_yes">Neu starten</string>
+    <string name="cx4_cmd_ok">OK</string>
+    <string name="cx4_cmd_restarting">Das Gateway startet neu …</string>
+    <string name="cx4_cmd_back">Das Gateway ist wieder da.</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermes braucht dich für %1$d Sache</item>
         <item quantity="other">Hermes braucht dich für %1$d Sachen</item>

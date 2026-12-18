@@ -190,7 +190,8 @@ internal class ReplyLinks {
             confirming = ReplyMarkdown.percentDecode(uri.removePrefix(ReplyMarkdown.CONFIRM))
             null
         }
-        uri.startsWith(ReplyMarkdown.SESSION) || uri.startsWith(ReplyMarkdown.OBSIDIAN, ignoreCase = true) -> {
+        uri.startsWith(ReplyMarkdown.SESSION) || uri.startsWith(ReplyMarkdown.OBSIDIAN, ignoreCase = true) ||
+            uri.startsWith(ReplyCommandLinks.SCHEME) -> {
             router?.invoke(uri)
             null
         }
