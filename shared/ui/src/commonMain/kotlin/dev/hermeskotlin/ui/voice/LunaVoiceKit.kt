@@ -51,9 +51,12 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -251,20 +254,38 @@ internal data class LunaCaption(val who: String, val words: String, val current:
  * words as they're heard.
  */
 @Composable
-internal fun LunaCaptionCard(lines: List<LunaCaption>, modifier: Modifier = Modifier, timed: (@Composable () -> Unit)? = null) {
+internal fun LunaCaptionCard(
+    lines: List<LunaCaption>,
+    modifier: Modifier = Modifier,
+    timed: (@Composable () -> Unit)? = null,
+    compact: Boolean = false,
+) {
     if (lines.isEmpty() && timed == null) return
+    val verticalPadding = if (compact) 4.dp else 14.dp
     Column(
-        modifier.glass(RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 14.dp),
+        modifier.glass(RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = verticalPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         lines.forEach { line ->
             Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                LunaCaptionWho(line.who)
+                if (!compact) LunaCaptionWho(line.who)
+                val words = remember(line.words, line.current) {
+                    tail(line.words, if (line.current) CAPTION_CURRENT_CHARS else CAPTION_EARLIER_CHARS)
+                }
+                val speakerInk = Theme[colors][textTertiary]
                 Text(
-                    remember(line.words, line.current) { tail(line.words, if (line.current) CAPTION_CURRENT_CHARS else CAPTION_EARLIER_CHARS) },
+                    buildAnnotatedString {
+                        if (compact) {
+                            withStyle(SpanStyle(color = speakerInk, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)) {
+                                append(line.who)
+                                append("  ")
+                            }
+                        }
+                        append(words)
+                    },
                     style = Theme[typography][body].copy(fontSize = 15.sp, lineHeight = 22.sp),
                     color = if (line.current) Theme[colors][text] else Theme[colors][textSecondary],
-                    maxLines = line.lines,
+                    maxLines = if (compact) line.lines.coerceAtMost(2) else line.lines,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
