@@ -352,11 +352,14 @@ fun SettingsScreen(
     val focus = LocalFocusManager.current
     val pageOver = phoneToolsOpen || appIconOpen || startInstructionOpen || callTargetOpen || languageOpen || connectedDevicesOpen || sidebarPagesOpen || creditsOpen || vaultOpen || backupOpen || admin.open
     LaunchedEffect(pageOver) { if (pageOver) focus.clearFocus() }
-    // The desktop lists the sections beside the page; they say here where they start.
-    val anchors = remember { mutableStateMapOf<String, Int>() }
     // Signing out and removing a gateway ask for the fingerprint or screen lock first while Confirm Allow is on (approvals3).
     val danger = rememberApprovals3Danger()
-    CompositionLocalProvider(LocalSectionAnchors provides anchors.takeIf { isDesktop }) { SettingsView(
+    // Which page shows; a page asked for from outside (the Inbox, a backup restore) opens straight away.
+    val nav = rememberLunaSettingsNav(LunaSettingsLinks.pending ?: LunaSettingsPage.Root)
+    val asked = LunaSettingsLinks.pending
+    LaunchedEffect(asked) { LunaSettingsLinks.take()?.let { page -> nav.goTo(page) } }
+    LunaSettingsLook(nav.target) {
+    SettingsView(
         settings, info, gateway.url, viewModel::update, onBack, { danger(onSignOut) }, onOpenGateways,
         gatewayName = gateway.savedLabel(),
         gateway = gateway,
@@ -411,7 +414,8 @@ fun SettingsScreen(
             onRestoreFromGateway = backup::openGatewayList,
             onUndo = backup::undoLast,
         ),
-    ) }
+        nav = nav,
+    )
     if (callTargetOpen) CallTargetPicker(gateway, viewModel, botFaces, onDismiss = { callTargetOpen = false }) { target ->
         viewModel.update { it.copy(callTargets = it.callTargets + (gateway.url to target)) }
         callTargetOpen = false
@@ -469,6 +473,7 @@ fun SettingsScreen(
         onCheckAgain = viewModel::runConnectionCheck,
         addresses = check.addresses,
     )
+    }
 }
 
 /** "Check connection": each stage on a line down the sheet, then Check again. */
@@ -557,7 +562,7 @@ private fun DesktopAgentCardsSetting(settings: AppSettings, onUpdate: ((AppSetti
     Divider()
 }
 
-/** The settings page itself, stateless so previews can draw it. */
+/** Settings' pages (LunaSettingsHost.kt), stateless so previews can draw them. */
 @Composable
 internal fun SettingsView(
     settings: AppSettings,
@@ -614,761 +619,60 @@ internal fun SettingsView(
     onInstallSuggestions: () -> Unit = {},
     onCheckSuggestions: () -> Unit = {},
     backup: BackupRows = BackupRows(),
+    /** The page it opens on (tests and previews open one straight away). */
+    startPage: LunaSettingsPage = LunaSettingsPage.Root,
+    /** Which page shows; [SettingsScreen] keeps it, so the pages it draws over Settings can reach it. */
+    nav: LunaSettingsNav = rememberLunaSettingsNav(startPage),
 ) {
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(Theme[colors][background])
-            .halo()
-            .windowInsetsPadding(WindowInsets.safeDrawing),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        val scroll = rememberScrollState()
-        // The settings are many; a search over their names finds one quicker than scrolling, on the phone too.
-        val search = rememberTextFieldState()
-        val query = search.text.toString()
-        // New words show their matches from the top, not part way down where the page was scrolled to.
-        LaunchedEffect(search, scroll) { snapshotFlow { search.text.toString() }.drop(1).collect { scroll.scrollTo(0) } }
-        val focus = LocalFocusManager.current
-        Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
-            SubpageHeader(stringResource(Res.string.common_settings), onBack = onBack)
-            TextField(
-                state = search,
-                placeholder = stringResource(Res.string.settings_search_placeholder),
-                leadingIcon = Lucide.Search,
-                clearable = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                // The list already shows the matches; the keyboard's Search key puts the keyboard away to see them.
-                onKeyboardAction = { focus.clearFocus() },
-                modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp),
-            )
-            Column(
-                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 14.dp, end = 14.dp, bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(if (query.isBlank()) 22.dp else 0.dp),
-            ) { SearchableSettings(query) {
-                if (query.isBlank()) {
-                    AccountCard(
-                        gatewayName = gatewayName,
-                        gatewayUrl = gatewayUrl,
-                        userLabel = info.userLabel,
-                        onCheck = onCheckConnection,
-                        gateway = gateway,
-                        primary = primary,
-                        onSetPrimary = onSetPrimary,
-                        onRename = onRenameGateway,
-                        onSetClientCert = onSetClientCert,
-                        onRemove = onRemoveGateway,
-                    )
-                }
-                // The gateway's connection options, troubleshooting, the phone's setup, what works (reach/ReachHooks.kt).
-                dev.hermeskotlin.ui.reach.ReachSettingsSection(gateway)
-
-                Section(stringResource(Res.string.settings_section_appearance)) {
-                    Field(stringResource(Res.string.settings_theme)) {
-                        // The control takes its labels as a plain lambda, so the words are resolved first.
-                        val themeLabels = ThemeMode.entries.associateWith { themeModeLabel(it) }
-                        SegmentedControl(
-                            options = ThemeMode.entries,
-                            selected = settings.theme,
-                            onSelect = { mode -> onUpdate { it.copy(theme = mode) } },
-                            optionLabel = { themeLabels.getValue(it) },
-                            optionIcon = {
-                                when (it) {
-                                    ThemeMode.System -> if (isDesktop) Lucide.Monitor else Lucide.Smartphone
-                                    ThemeMode.Light -> Lucide.Sun
-                                    ThemeMode.Dark -> Lucide.Moon
-                                }
-                            },
-                        )
-                    }
-                    Divider()
-                    Field(stringResource(Res.string.settings_accent), detail = stringResource(Res.string.settings_accent_detail)) {
-                        AccentPicker(
-                            selected = AccentPalette.named(settings.accent),
-                            onSelect = { palette -> onUpdate { it.copy(accent = palette.name) } },
-                        )
-                    }
-                    PortAppearanceRows(settings, onUpdate)
-                    LunaSkySettingsRows(settings, onUpdate)
-                    // Typeface, the gateway's skin, palette editor and saved themes, high contrast, blob faces, pet, wallpaper.
-                    dev.hermeskotlin.ui.appearance3.Appearance3SettingsRows(settings, onUpdate)
-                    Divider()
-                    // The launcher's icon is the phone's; the desktop keeps Herald's own.
-                    if (!isDesktop) NavRow(title = stringResource(Res.string.settings_app_icon), detail = stringResource(appIcon.labelRes), icon = Lucide.LayoutGrid, onClick = onOpenAppIcon)
-                    if (!isDesktop) Divider()
-                    NavRow(
-                        title = stringResource(Res.string.settings_language),
-                        detail = language?.endonym ?: stringResource(Res.string.settings_language_system),
-                        icon = Lucide.Languages,
-                        onClick = onOpenLanguage,
-                    )
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_pure_black),
-                        detail = stringResource(Res.string.settings_pure_black_detail),
-                        checked = settings.pureBlack,
-                        onCheckedChange = { on -> onUpdate { it.copy(pureBlack = on) } },
-                    )
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_glow),
-                        detail = stringResource(Res.string.settings_glow_detail),
-                        checked = settings.glow,
-                        onCheckedChange = { on -> onUpdate { it.copy(glow = on) } },
-                    )
-                    Divider()
-                    Field(stringResource(Res.string.settings_text_size), detail = if (isDesktop) stringResource(Res.string.settings_text_size_desktop_detail) else stringResource(Res.string.settings_text_size_detail)) {
-                        TextSizeSlider(settings.textSize, onSelect = { size -> onUpdate { it.copy(textSize = size) } })
-                    }
-                    Divider()
-                    Field(stringResource(Res.string.settings_chat_background), detail = stringResource(Res.string.settings_chat_background_detail)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            if (wallpaper != null) {
-                                val shape = RoundedCornerShape(Theme[radii][radiusMedium])
-                                Image(
-                                    wallpaper,
-                                    contentDescription = stringResource(Res.string.settings_chat_background_current),
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.size(width = 40.dp, height = 64.dp).clip(shape).border(1.dp, Theme[colors][stroke], shape),
-                                )
-                            }
-                            Button(
-                                if (hasWallpaper) stringResource(Res.string.common_change) else stringResource(Res.string.common_choose_photo),
-                                onClick = onChooseWallpaper,
-                                variant = ButtonVariant.Secondary,
-                                size = ButtonSize.Small,
-                                leadingIcon = Lucide.Image,
-                            )
-                            if (hasWallpaper) {
-                                Button(stringResource(Res.string.common_remove), onClick = onRemoveWallpaper, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-                            }
-                        }
-                        if (wallpaperError != null) {
-                            CopyableOnDesktop { Text(wallpaperError, style = Theme[typography][bodySmall], color = Theme[colors][danger]) }
-                        }
-                    }
-                    if (hasWallpaper) {
-                        Divider()
-                        Field(stringResource(Res.string.settings_background_strength), detail = stringResource(Res.string.settings_background_strength_detail)) {
-                            // The control takes its labels as a plain lambda, so the words are resolved first.
-                            val wallpaperLabels = WallpaperStrength.entries.associateWith { wallpaperStrengthLabel(it) }
-                            SegmentedControl(
-                                options = WallpaperStrength.entries,
-                                selected = settings.wallpaperStrength,
-                                onSelect = { strength -> onUpdate { it.copy(wallpaperStrength = strength) } },
-                                optionLabel = { wallpaperLabels.getValue(it) },
-                            )
-                        }
-                    }
-                    if (isDesktop) {
-                        Divider()
-                        SwitchRow(
-                            title = stringResource(Res.string.settings_projects_as_list),
-                            detail = stringResource(Res.string.settings_projects_as_list_detail),
-                            checked = settings.projectsAsDropdown,
-                            onCheckedChange = { on -> onUpdate { it.copy(projectsAsDropdown = on) } },
-                        )
-                    }
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_sidebar_switch),
-                        detail = stringResource(Res.string.settings_sidebar_switch_detail),
-                        checked = settings.sidebarModeSwitch,
-                        onCheckedChange = { on -> onUpdate { it.copy(sidebarModeSwitch = on) } },
-                    )
-                    // Without the switch, which side the sidebar shows is picked here.
-                    if (!settings.sidebarModeSwitch) {
-                        Divider()
-                        Field(stringResource(Res.string.settings_sidebar_view), detail = stringResource(Res.string.settings_sidebar_view_detail)) {
-                            // The control takes its labels as a plain lambda, so the words are resolved first.
-                            val viewLabels = SidebarMode.entries.associateWith { stringResource(navLabel(it.page)) }
-                            SegmentedControl(
-                                options = SidebarMode.entries,
-                                selected = settings.sidebarView,
-                                onSelect = { view -> onUpdate { it.copy(sidebarView = view) } },
-                                optionLabel = { viewLabels.getValue(it) },
-                                optionIcon = { navIcon(it.page) },
-                            )
-                        }
-                    }
-                    Divider()
-                    NavRow(
-                        title = stringResource(Res.string.settings_sidebar_pages),
-                        detail = sidebarPagesSummary(settings, pushAvailable),
-                        icon = Lucide.LayoutList,
-                        onClick = onOpenSidebarPages,
-                    )
-                }
-
-                Section(stringResource(Res.string.settings_section_accessibility)) {
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_opaque_composer),
-                        detail = stringResource(Res.string.settings_opaque_composer_detail),
-                        checked = settings.opaqueComposer,
-                        onCheckedChange = { on -> onUpdate { it.copy(opaqueComposer = on) } },
-                    )
-                }
-
-                Section(stringResource(Res.string.settings_section_chat)) {
-                    PortReadingModeRow(settings, onUpdate)
-                    Field(
-                        stringResource(Res.string.settings_running_send),
-                        detail = stringResource(
-                            Res.string.settings_running_send_detail,
-                            runningSendSummary(settings.runningSend),
-                        ),
-                    ) {
-                        // The control takes its labels as a plain lambda, so the words are resolved first.
-                        val sendLabels = RunningSend.entries.associateWith { runningSendLabel(it) }
-                        SegmentedControl(
-                            options = RunningSend.entries,
-                            selected = settings.runningSend,
-                            onSelect = { mode -> onUpdate { it.copy(runningSend = mode) } },
-                            optionLabel = { sendLabels.getValue(it) },
-                        )
-                    }
-                    Divider()
-                    NavRow(
-                        title = stringResource(Res.string.settings_start_instruction),
-                        // ifEmpty's lambda isn't composable, so the fallback is picked before the words are.
-                        detail = settings.startInstruction.trim().takeIf { it.isNotEmpty() }
-                            ?: stringResource(Res.string.settings_start_instruction_none),
-                        icon = Lucide.MessageSquarePlus,
-                        onClick = onOpenStartInstruction,
-                        detailLines = 2,
-                    )
-                    ModelsUsageChatRows(settings, onUpdate)
-                    // Recaps, the summary across bots, ticking tasks back into notes (ui/proactive).
-                    dev.hermeskotlin.ui.proactive.ProactiveSettingsRows(settings, onUpdate)
-                    // Saved prompts, trigger phrases, scheduling offers, `/` ranking, swipe to quote (Composer3SettingsRows.kt).
-                    Composer3SettingsRows(settings, onUpdate)
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_use_last_project),
-                        detail = stringResource(Res.string.settings_use_last_project_detail),
-                        checked = settings.useLastProject,
-                        onCheckedChange = { on -> onUpdate { it.copy(useLastProject = on) } },
-                        icon = Lucide.Folder,
-                    )
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_show_reasoning),
-                        detail = stringResource(Res.string.settings_show_reasoning_detail),
-                        checked = settings.showReasoning,
-                        onCheckedChange = { on -> onUpdate { it.copy(showReasoning = on) } },
-                        icon = Lucide.Brain,
-                    )
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_show_tool_activity),
-                        detail = stringResource(Res.string.settings_show_tool_activity_detail),
-                        checked = settings.showToolActivity,
-                        onCheckedChange = { on -> onUpdate { it.copy(showToolActivity = on) } },
-                        icon = Lucide.Wrench,
-                    )
-                    TranscriptPortSettingsRows(settings, onUpdate)
-                    Transcript2SettingsRows(settings, onUpdate)
-                    Chats3SettingsRows(settings, onUpdate)
-                    // Stalled-turn notice, asking again after a limit, host warning, process cards (GatewayEventsSettingsRows.kt).
-                    GatewayEventsSettingsRows(settings, onUpdate)
-                    // How replies are drawn: smooth streaming, chips, Obsidian, auto-links, Markdown in my messages (Markdown3SettingsRows.kt).
-                    Markdown3SettingsRows(settings, onUpdate)
-                    // A bot starting to use its browser or screen (ScreenUseSettingsRows.kt).
-                    ScreenUseSettingsRows(settings, onUpdate)
-                    // Reply choices, drawn diagrams and charts, video cards, files changed, memory notice, PR card (ReplyCardsSettingsRows.kt).
-                    ReplyCardsSettingsRows(settings, onUpdate)
-                    Approvals3SettingsEntry()
-                    // Pasted links, long pastes, video frames (files/FilesSettingsRows.kt).
-                    dev.hermeskotlin.ui.files.FilesAttachmentsSettingsRows(settings, onUpdate)
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_show_usage),
-                        detail = stringResource(Res.string.settings_show_usage_detail),
-                        checked = settings.showUsage,
-                        onCheckedChange = { on -> onUpdate { it.copy(showUsage = on) } },
-                        icon = Lucide.Gauge,
-                    )
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_message_timestamps),
-                        detail = stringResource(Res.string.settings_message_timestamps_detail),
-                        checked = settings.showTimestamps,
-                        onCheckedChange = { on -> onUpdate { it.copy(showTimestamps = on) } },
-                        icon = Lucide.Clock,
-                    )
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_wrap_code),
-                        detail = stringResource(Res.string.settings_wrap_code_detail),
-                        checked = settings.wrapCode,
-                        onCheckedChange = { on -> onUpdate { it.copy(wrapCode = on) } },
-                        icon = Lucide.WrapText,
-                    )
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_show_pet),
-                        detail = stringResource(Res.string.settings_show_pet_detail),
-                        checked = settings.showPet,
-                        onCheckedChange = { on -> onUpdate { it.copy(showPet = on) } },
-                        icon = Lucide.Cat,
-                    )
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_link_previews),
-                        detail = stringResource(Res.string.settings_link_previews_detail),
-                        checked = settings.showLinkPreviews,
-                        onCheckedChange = { on -> onUpdate { it.copy(showLinkPreviews = on) } },
-                        icon = Lucide.Globe,
-                    )
-                    if (!isDesktop) {
-                        Divider()
-                        SwitchRow(
-                            title = stringResource(Res.string.settings_open_web_links_in_browser),
-                            detail = stringResource(Res.string.settings_open_web_links_in_browser_detail),
-                            checked = settings.openWebLinksInBrowser,
-                            onCheckedChange = { on -> onUpdate { it.copy(openWebLinksInBrowser = on) } },
-                            icon = Lucide.ExternalLink,
-                        )
-                    }
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_suggested_replies),
-                        detail = suggestionsDetail(settings.suggestedReplies, suggestions),
-                        checked = settings.suggestedReplies,
-                        onCheckedChange = { on -> onUpdate { it.copy(suggestedReplies = on) } },
-                        icon = Lucide.Lightbulb,
-                    )
-                    if (
-                        settings.suggestedReplies &&
-                        (suggestions == SuggestionsPlugin.Missing || suggestions is SuggestionsPlugin.Failed || suggestions == SuggestionsPlugin.NotListed)
-                    ) {
-                        var asked by remember { mutableStateOf(false) }
-                        Divider()
-                        ActionRow(stringResource(Res.string.settings_suggestions_install_row), Lucide.Download) { asked = true }
-                        SuggestionsInstallDialog(asked, onDismiss = { asked = false }) {
-                            asked = false
-                            onInstallSuggestions()
-                        }
-                    }
-                    if (settings.suggestedReplies && (suggestions == SuggestionsPlugin.NeedsRestart || suggestions == SuggestionsPlugin.Unknown)) {
-                        Divider()
-                        ActionRow(stringResource(Res.string.common_check_again), Lucide.RefreshCw, onClick = onCheckSuggestions)
-                    }
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.gwadmin_prompt_history),
-                        detail = stringResource(Res.string.gwadmin_prompt_history_detail),
-                        checked = settings.promptHistory,
-                        onCheckedChange = { on -> onUpdate { it.copy(promptHistory = on) } },
-                        icon = Lucide.History,
-                    )
-                    // The outbox and background work: ConnectNotifySettings.kt.
-                    ConnectNotifyChatRows(settings, onUpdate)
-                }
-
-                if (hasVoice) Section(stringResource(Res.string.settings_section_voice)) {
-                    CallTargetRow(settings.callTargets[gatewayUrl] ?: CallTarget(), botFaces, onChooseCallTarget)
-                    Divider()
-                    AssistantEntrySettingsRows(settings, gatewayUrl, onUpdate, assistantEntryChat)
-                    AssistantModelRow(settings, onUpdate)
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_dictation),
-                        detail = stringResource(Res.string.settings_dictation_detail),
-                        checked = settings.dictation,
-                        onCheckedChange = { on -> onUpdate { it.copy(dictation = on) } },
-                    )
-                    Divider()
-                    if (settings.dictation) {
-                        Field(
-                            stringResource(Res.string.settings_dictate_with),
-                            detail = when (settings.dictationEngine) {
-                                DictationEngine.Device -> stringResource(Res.string.settings_dictate_device)
-                                DictationEngine.Gateway -> stringResource(Res.string.settings_dictate_gateway)
-                            },
-                        ) {
-                            // The control takes its labels as a plain lambda, so the words are resolved first.
-                            val dictationLabels = DictationEngine.entries.associateWith { dictationEngineLabel(it) }
-                            SegmentedControl(
-                                options = DictationEngine.entries,
-                                selected = settings.dictationEngine,
-                                onSelect = { engine -> onUpdate { it.copy(dictationEngine = engine) } },
-                                optionLabel = { dictationLabels.getValue(it) },
-                            )
-                        }
-                        Divider()
-                        // Only the phone's recognizer takes it: the gateway listens for the profile's stt.language.
-                        if (settings.dictationEngine == DictationEngine.Device) {
-                            DictationLanguageRow(
-                                selected = dictationLanguageFor(settings.dictationLanguage),
-                                onSelect = { language -> onUpdate { it.copy(dictationLanguage = language?.tag) } },
-                            )
-                            Divider()
-                        }
-                    }
-                    // From Short to Very patient, as a menu (Listening2Settings.kt).
-                    Listening2PauseRow(settings, onUpdate)
-                    Divider()
-                    LiveCallSettings(settings, onUpdate, callControls = liveCallControlsAvailable(), watch = !isDesktop)
-                    LiveCalls3SettingsRows(settings, onUpdate)
-                    VoiceListeningSettings(settings, onUpdate)
-                    Listening2Settings(settings, onUpdate)
-                    // Hands-free listening, round 3: WakeListening3Settings.kt.
-                    WakeListening3SettingsRows(settings, onUpdate)
-                    Dictation3SettingsRows(settings, onUpdate, gatewayUrl)
-                    VoiceAudioSettings(settings, onUpdate)
-                    // Bedside mode: Port2ConnectLayoutSettings.kt.
-                    BedsideSettingsRows(settings, onUpdate)
-                    InstantCommandsSettings(settings, onUpdate)
-                    SpeechEnginesSettings(settings, onUpdate, gatewayUrl)
-                    VoiceOutputSettings(settings, onUpdate)
-                    VoiceOutput3SettingsRows(settings, onUpdate, gatewayUrl)
-                }
-
-                if (isDesktop) Section(stringResource(Res.string.settings_section_desktop)) {
-                    desktopAgentCards()
-                    if (trayAvailable) {
-                        SwitchRow(
-                            title = stringResource(Res.string.settings_keep_running),
-                            detail = stringResource(Res.string.settings_keep_running_detail),
-                            checked = settings.closeToTray,
-                            onCheckedChange = { on -> onUpdate { it.copy(closeToTray = on) } },
-                            icon = Lucide.AppWindow,
-                        )
-                        Divider()
-                    }
-                    if (quickEntryAvailable) {
-                        SwitchRow(
-                            title = stringResource(Res.string.settings_quick_entry),
-                            detail = quickEntryDetail() +
-                                // Windows gives a hotkey to one app at a time: say so rather than leave it on and silent.
-                                if (settings.quickEntry && QuickEntryHotkey.taken) {
-                                    " " + stringResource(Res.string.settings_quick_entry_taken)
-                                } else {
-                                    ""
-                                },
-                            checked = settings.quickEntry,
-                            onCheckedChange = { on -> onUpdate { it.copy(quickEntry = on) } },
-                            icon = Lucide.Keyboard,
-                        )
-                        Divider()
-                    }
-                    // The count on the app's icon and middle-click paste (AppDesktopSettings.kt), each with a Divider after.
-                    AppDesktopDesktopRows(settings, onUpdate)
-                    Field(
-                        stringResource(Res.string.settings_zoom),
-                        detail = stringResource(
-                            Res.string.settings_zoom_detail,
-                            settings.zoom,
-                            keysLabel("Ctrl+="),
-                            keysLabel("Ctrl+-"),
-                            keysLabel("Ctrl+0"),
-                        ),
-                    ) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            // The same steps as the keys take.
-                            // Each greys out at its end of the range, and 100% at 100%, rather than doing nothing.
-                            Button(stringResource(Res.string.settings_zoom_smaller), onClick = { onUpdate { it.copy(zoom = zoomAfter(Shortcut.ZoomOut, it.zoom) ?: it.zoom) } }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, enabled = zoomAfter(Shortcut.ZoomOut, settings.zoom) != null)
-                            Button(stringResource(Res.string.settings_zoom_reset), onClick = { onUpdate { it.copy(zoom = 100) } }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, enabled = settings.zoom != 100)
-                            Button(stringResource(Res.string.settings_zoom_bigger), onClick = { onUpdate { it.copy(zoom = zoomAfter(Shortcut.ZoomIn, it.zoom) ?: it.zoom) } }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, enabled = zoomAfter(Shortcut.ZoomIn, settings.zoom) != null)
-                        }
-                    }
-                }
-
-                Section(stringResource(Res.string.settings_section_notifications)) {
-                    var installAsked by remember { mutableStateOf(false) }
-                    PluginInstallDialog(
-                        visible = installAsked,
-                        feature = stringResource(Res.string.settings_notifications_anywhere),
-                        what = stringResource(if (isDesktop) Res.string.plugin_notifications_what_desktop else Res.string.plugin_notifications_what),
-                        onDismiss = { installAsked = false },
-                    ) {
-                        installAsked = false
-                        onPushAnywhere(true)
-                    }
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_notify_requests),
-                        detail = if (isDesktop) stringResource(Res.string.settings_notify_requests_desktop_detail) else stringResource(Res.string.settings_notify_requests_detail),
-                        checked = settings.notifyRequests,
-                        onCheckedChange = { on -> onUpdate { it.copy(notifyRequests = on) } },
-                        icon = Lucide.ShieldAlert,
-                    )
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_notify_replies),
-                        detail = if (isDesktop) stringResource(Res.string.settings_notify_replies_desktop_detail) else stringResource(Res.string.settings_notify_replies_detail),
-                        checked = settings.notifyReplies,
-                        onCheckedChange = { on -> onUpdate { it.copy(notifyReplies = on) } },
-                        icon = Lucide.MessageCircle,
-                    )
-                    Divider()
-                    if (!isDesktop) {
-                        SwitchRow(
-                            title = stringResource(Res.string.settings_live_updates),
-                            detail = stringResource(Res.string.settings_live_updates_detail),
-                            checked = settings.liveUpdates,
-                            onCheckedChange = { on -> onUpdate { it.copy(liveUpdates = on) } },
-                            icon = Lucide.BellRing,
-                        )
-                        Divider()
-                    }
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_notify_other_in_app),
-                        detail = stringResource(Res.string.settings_notify_other_in_app_detail),
-                        checked = settings.notifyOtherChatsInApp,
-                        onCheckedChange = { on -> onUpdate { it.copy(notifyOtherChatsInApp = on) } },
-                        icon = Lucide.BellRing,
-                    )
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_alerts_other_chats),
-                        detail = stringResource(Res.string.settings_alerts_other_chats_detail) + " " +
-                            if (isDesktop) {
-                                stringResource(Res.string.settings_alerts_desktop_next, keysLabel("Ctrl+Tab"))
-                            } else {
-                                stringResource(Res.string.settings_alerts_phone_next)
-                            },
-                        checked = settings.otherChatsAlerts,
-                        onCheckedChange = { on -> onUpdate { it.copy(otherChatsAlerts = on) } },
-                        icon = Lucide.PanelLeft,
-                    )
-                    // What the alerts do, only while they're on.
-                    if (settings.otherChatsAlerts) {
-                        Divider()
-                        SwitchRow(
-                            title = stringResource(Res.string.settings_banner_other_chats),
-                            detail = stringResource(Res.string.settings_banner_other_chats_detail),
-                            checked = settings.otherChatsBanner,
-                            onCheckedChange = { on -> onUpdate { it.copy(otherChatsBanner = on) } },
-                            icon = Lucide.PanelTop,
-                        )
-                        // A computer doesn't buzz.
-                        if (!isDesktop) Divider()
-                        if (!isDesktop) SwitchRow(
-                            title = stringResource(Res.string.settings_vibrate_other_chats),
-                            detail = stringResource(Res.string.settings_vibrate_other_chats_detail),
-                            checked = settings.otherChatsVibrate,
-                            onCheckedChange = { on -> onUpdate { it.copy(otherChatsVibrate = on) } },
-                            icon = Lucide.Vibrate,
-                        )
-                    }
-                    // Categories, quiet hours, Desktop messages, sounds, hooks: Notify3SettingsScreen.kt.
-                    Notify3SettingsEntry()
-                    if (pushAvailable) Divider()
-                    if (pushAvailable) SwitchRow(
-                        title = stringResource(Res.string.settings_notifications_anywhere),
-                        detail = pushDetail(settings.pushAnywhere, push),
-                        checked = settings.pushAnywhere,
-                        // On installs code on the gateway: said first, done only once the user agrees.
-                        onCheckedChange = { on -> if (on) installAsked = true else onPushAnywhere(false) },
-                        icon = Lucide.Globe,
-                    )
-                    // Battery Saver, the ntfy server, a UnifiedPush distributor, quick replies: ConnectNotifySettings.kt.
-                    ConnectNotifyPushRows(settings, pushAvailable, onUpdate)
-                    // Whether Android may put the app to sleep in the background (reach/ReachDevice.kt).
-                    dev.hermeskotlin.ui.reach.ReachBatteryRow()
-                    val pushUpdate = push.update
-                    if (pushAvailable && settings.pushAnywhere && pushUpdate != null) {
-                        Divider()
-                        PluginUpdateRow(pushUpdate, onPushUpdate)
-                    }
-                    if (pushAvailable && settings.pushAnywhere && push.state == PushStatus.State.On) {
-                        Divider()
-                        ActionRow(
-                            when (pushTest) {
-                                true -> stringResource(Res.string.settings_push_test_sent)
-                                false -> stringResource(Res.string.settings_push_test_failed)
-                                null -> stringResource(Res.string.settings_push_test)
-                            },
-                            Lucide.Send,
-                            onPushTest,
-                        )
-                    }
-                    // Scheduled-job results from local alarms: Port2ConnectLayoutSettings.kt.
-                    CronAlarmSettingsRow(settings, onUpdate)
-                }
-
-                // Both are the phone's own: its tools and its lock.
-                if (!isDesktop) Section(stringResource(Res.string.settings_section_phone)) {
-                    NavRow(
-                        title = stringResource(Res.string.settings_phone_tools),
-                        detail = phoneToolsSummary(settings),
-                        icon = Lucide.Smartphone,
-                        onClick = onOpenPhoneTools,
-                    )
-                    Divider()
-                    NavRow(
-                        title = stringResource(Res.string.settings_connected_devices),
-                        detail = connectedDevicesSummary(settings),
-                        icon = Lucide.Watch,
-                        onClick = onOpenConnectedDevices,
-                    )
-                    // The ways in for automations: AutomationEntrySettings.kt.
-                    AutomationEntrySettingsRows(settings, onUpdate)
-                    // Triggers, share actions, shortcuts, the assistant's gestures, Tasker events: EntryAutomation3SettingsScreen.kt.
-                    EntryAutomation3SettingsEntry(settings)
-                    // The Hermes keyboard, the talk key, Run in Termux: SensitiveControlSettingsScreen.kt.
-                    SensitiveControlSettingsEntry(settings)
-                }
-
-                if (!isDesktop) Section(stringResource(Res.string.settings_section_privacy)) {
-                    val canLock = deviceHasScreenLock()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_app_lock),
-                        detail = if (canLock || settings.appLock) {
-                            stringResource(Res.string.settings_app_lock_detail)
-                        } else {
-                            stringResource(Res.string.settings_app_lock_needs_screen_lock)
-                        },
-                        checked = settings.appLock,
-                        onCheckedChange = { on -> if (canLock || !on) onUpdate { it.copy(appLock = on) } },
-                        icon = Lucide.Lock,
-                    )
-                }
-
-                Section(stringResource(Res.string.settings_section_backup)) {
-                    NavRow(
-                        title = stringResource(Res.string.backup_export_file),
-                        detail = stringResource(Res.string.backup_export_file_detail),
-                        icon = Lucide.Upload,
-                        onClick = backup.onExport,
-                    )
-                    Divider()
-                    NavRow(
-                        title = stringResource(Res.string.backup_import_file),
-                        detail = stringResource(Res.string.backup_import_file_detail),
-                        icon = Lucide.Download,
-                        onClick = backup.onImport,
-                    )
-                    Divider()
-                    NavRow(
-                        title = stringResource(Res.string.backup_to_gateway),
-                        detail = stringResource(Res.string.backup_to_gateway_detail, gatewayName),
-                        icon = Lucide.CloudUpload,
-                        onClick = backup.onBackUpToGateway,
-                    )
-                    Divider()
-                    NavRow(
-                        title = stringResource(Res.string.backup_from_gateway),
-                        detail = stringResource(Res.string.backup_from_gateway_detail, gatewayName),
-                        icon = Lucide.CloudDownload,
-                        onClick = backup.onRestoreFromGateway,
-                    )
-                    // Settings sync through the gateway (AppDesktopSettings.kt).
-                    SettingsSyncRows(settings, onUpdate)
-                    // Only while there's a restore to take back: until the next one.
-                    if (backup.canUndo) {
-                        var undoAsked by remember { mutableStateOf(false) }
-                        Divider()
-                        ActionRow(stringResource(Res.string.backup_undo_last), Lucide.Undo2) { undoAsked = true }
-                        Dialog(
-                            visible = undoAsked,
-                            onDismissRequest = { undoAsked = false },
-                            title = stringResource(Res.string.backup_undo_title),
-                            message = stringResource(Res.string.backup_undo_detail),
-                            actions = {
-                                Button(stringResource(Res.string.common_cancel), onClick = { undoAsked = false }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-                                Button(
-                                    stringResource(Res.string.sessions_undo),
-                                    onClick = {
-                                        undoAsked = false
-                                        backup.onUndo()
-                                    },
-                                    size = ButtonSize.Small,
-                                )
-                            },
-                        )
-                    }
-                }
-
-                Section(stringResource(Res.string.settings_section_account)) {
-                    // The gateway's vault for the profile the chats use: what the agent signs in to sites with.
-                    NavRow(
-                        title = stringResource(Res.string.settings_vault),
-                        detail = stringResource(Res.string.settings_vault_detail),
-                        icon = Lucide.KeyRound,
-                        onClick = onOpenVault,
-                    )
-                    Divider()
-                    gatewayAdminRows()
-                    Divider()
-                    ActionRow(stringResource(Res.string.common_check_connection), Lucide.Activity, onCheckConnection)
-                    Divider()
-                    ActionRow(stringResource(Res.string.settings_switch_gateway), Lucide.ArrowLeftRight, onOpenGateways)
-                    // A setup QR code for another device (ConnectPairSettings.kt).
-                    ConnectPairRow(gateway)
-                    Divider()
-                    ActionRow(stringResource(Res.string.settings_sign_out), Lucide.LogOut, onSignOut)
-                }
-
-                Section(stringResource(Res.string.settings_section_about)) {
-                    if (isDesktop) {
-                        val description = stringResource(Res.string.desktop_product_description)
-                        if (settingShown(description)) {
-                            Text(
-                                description,
-                                modifier = Modifier.padding(14.dp),
-                                style = Theme[typography][body],
-                                color = Theme[colors][textSecondary],
-                            )
-                            Divider()
-                        }
-                    }
-                    InfoRow(stringResource(Res.string.settings_app_version), LocalAppVersion.current ?: stringResource(Res.string.common_unknown))
-                    Divider()
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_check_updates),
-                        detail = stringResource(Res.string.settings_check_updates_detail),
-                        checked = settings.checkForUpdates,
-                        onCheckedChange = { on -> onUpdate { it.copy(checkForUpdates = on) } },
-                        icon = Lucide.RefreshCw,
-                    )
-                    if (settingShown(stringResource(Res.string.settings_check_updates))) UpdateBanner(Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
-                    // Release channel, Wi-Fi only, what's new, the crash collector (AppDesktopSettings.kt).
-                    AppDesktopUpdateRows(settings, onUpdate)
-                    Divider()
-                    InfoRow(
-                        stringResource(Res.string.settings_gateway),
-                        info.version?.let { stringResource(Res.string.settings_hermes_version, it) }
-                            ?: stringResource(Res.string.common_checking),
-                        alert = if (HermesVersion.isUnsupported(info.version)) stringResource(Res.string.hermes_unsupported_version) else null,
-                    )
-                    Divider()
-                    val uriHandler = LocalUriHandler.current
-                    NavRow(
-                        title = stringResource(Res.string.settings_join_discord),
-                        detail = stringResource(Res.string.settings_join_discord_detail),
-                        icon = Lucide.MessagesSquare,
-                        onClick = { uriHandler.openUri(DISCORD_INVITE) },
-                    )
-                    Divider()
-                    // The app Luna is built from, and its MIT notice (LunaUpstreamCredit.kt).
-                    LunaUpstreamCredit()
-                }
-
-                SupportSection(onOpenCredits)
-            } }
-        }
-        // On the desktop, the sections listed to the left of the page, where the window has room for them. After the
-        // page, so the sections it lists are known as this frame composes, not on the next one. Not while searching:
-        // the search's matches are the list then.
-        val anchors = LocalSectionAnchors.current
-        val roomy = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() } >= 640.dp + SECTION_NAV_WIDTH * 2
-        if (anchors != null && roomy && query.isBlank()) {
-            SectionNav(
-                anchors,
-                scroll,
-                Modifier
-                    .offset(x = -(320.dp + SECTION_NAV_WIDTH / 2))
-                    .width(SECTION_NAV_WIDTH)
-                    .padding(top = SECTION_NAV_TOP, end = 12.dp),
-            )
-        }
-        // Below the window's buttons, which sit over this corner.
-        VerticalScrollbar(
-            scroll,
-            Modifier.align(Alignment.TopEnd).fillMaxHeight().padding(top = windowControlsHeight() + 4.dp, bottom = 4.dp, end = 2.dp),
-        )
-    }
+    val deps = LunaSettingsDeps(
+        settings = settings,
+        info = info,
+        gatewayUrl = gatewayUrl,
+        onUpdate = onUpdate,
+        onSignOut = onSignOut,
+        onOpenGateways = onOpenGateways,
+        gatewayName = gatewayName,
+        onCheckConnection = onCheckConnection,
+        gateway = gateway,
+        primary = primary,
+        onSetPrimary = onSetPrimary,
+        onRenameGateway = onRenameGateway,
+        onSetClientCert = onSetClientCert,
+        onRemoveGateway = onRemoveGateway,
+        push = push,
+        pushAvailable = pushAvailable,
+        pushTest = pushTest,
+        onPushAnywhere = onPushAnywhere,
+        onPushTest = onPushTest,
+        onPushUpdate = onPushUpdate,
+        wallpaper = wallpaper,
+        hasWallpaper = hasWallpaper,
+        wallpaperError = wallpaperError,
+        onChooseWallpaper = onChooseWallpaper,
+        onRemoveWallpaper = onRemoveWallpaper,
+        onOpenPhoneTools = onOpenPhoneTools,
+        desktopAgentCards = desktopAgentCards,
+        assistantEntryChat = assistantEntryChat,
+        quickEntryAvailable = quickEntryAvailable,
+        trayAvailable = trayAvailable,
+        botFaces = botFaces,
+        onChooseCallTarget = onChooseCallTarget,
+        appIcon = appIcon,
+        onOpenAppIcon = onOpenAppIcon,
+        language = language,
+        onOpenLanguage = onOpenLanguage,
+        onOpenStartInstruction = onOpenStartInstruction,
+        onOpenConnectedDevices = onOpenConnectedDevices,
+        onOpenSidebarPages = onOpenSidebarPages,
+        onOpenCredits = onOpenCredits,
+        onOpenVault = onOpenVault,
+        gatewayAdminRows = gatewayAdminRows,
+        suggestions = suggestions,
+        onInstallSuggestions = onInstallSuggestions,
+        onCheckSuggestions = onCheckSuggestions,
+        backup = backup,
+    )
+    LunaSettingsHost(deps, nav, onBack)
 }
 
 /** What Settings › Backup's rows do, and whether there's a restore to take back. */
@@ -1382,10 +686,10 @@ internal class BackupRows(
 )
 
 /** The Kyllene community server; the invite never expires. */
-private const val DISCORD_INVITE = "https://discord.gg/wCtyvQ3KcM"
+internal const val DISCORD_INVITE = "https://discord.gg/wCtyvQ3KcM"
 
 /** The sidebar page each side of the Chats / Bots switch is, for its name and icon. */
-private val SidebarMode.page: SidebarPage
+internal val SidebarMode.page: SidebarPage
     get() = when (this) {
         SidebarMode.Chats -> SidebarPage.Chats
         SidebarMode.Bots -> SidebarPage.Bots
@@ -1393,7 +697,7 @@ private val SidebarMode.page: SidebarPage
 
 /** The Phone tools row's line: off, or how many tools the agent may use. */
 @Composable
-private fun phoneToolsSummary(settings: AppSettings): String {
+internal fun phoneToolsSummary(settings: AppSettings): String {
     val count = settings.enabledPhoneTools().size
     return when {
         !settings.phoneTools -> stringResource(Res.string.settings_phone_tools_off)
@@ -1443,7 +747,7 @@ internal fun suggestionsLine(on: Boolean, plugin: SuggestionsPlugin): Suggestion
 
 /** [line] in the app's language. */
 @Composable
-private fun suggestionsDetail(on: Boolean, plugin: SuggestionsPlugin): String =
+internal fun suggestionsDetail(on: Boolean, plugin: SuggestionsPlugin): String =
     when (val line = suggestionsLine(on, plugin)) {
         // A click on the desktop, a tap on the phone.
         SuggestionsLine.What ->
@@ -1460,7 +764,7 @@ private fun suggestionsDetail(on: Boolean, plugin: SuggestionsPlugin): String =
 
 /** What Notifications anywhere does, or where its setup on the gateway stands. */
 @Composable
-private fun pushDetail(on: Boolean, push: PushStatus): String {
+internal fun pushDetail(on: Boolean, push: PushStatus): String {
     if (!on) return stringResource(if (isDesktop) Res.string.settings_notifications_anywhere_desktop_detail else Res.string.settings_notifications_anywhere_detail)
     return when (push.state) {
         PushStatus.State.On -> push.detail ?: stringResource(Res.string.settings_push_on)
@@ -1479,7 +783,7 @@ private fun pushDetail(on: Boolean, push: PushStatus): String {
 
 /** The gateway in use and who is signed in, with Check, on top of the page. */
 @Composable
-private fun AccountCard(
+internal fun AccountCard(
     gatewayName: String,
     gatewayUrl: String,
     userLabel: String?,
@@ -1619,9 +923,25 @@ internal val LocalSettingsQuery = compositionLocalOf { "" }
 /** Whether each [Section] has anything showing for the search, so the page can say when nothing matched. */
 private val LocalSectionsShown = staticCompositionLocalOf<SnapshotStateMap<String, Boolean>?> { null }
 
-/** True when a row saying [texts] is one the settings search keeps. */
+/**
+ * True when a row saying [texts] (its title first) is one to draw. Drawn unseen for the search, it only tells the
+ * search's index (LunaSettingsSearch.kt) and draws nothing. A row a search result asked for gets a mark that scrolls
+ * to it and lights it.
+ */
 @Composable
-internal fun settingShown(vararg texts: String?): Boolean = settingMatches(LocalSettingsQuery.current, *texts)
+internal fun settingShown(vararg texts: String?): Boolean {
+    if (lunaSettingRecorded(texts)) return false
+    val shown = settingMatches(LocalSettingsQuery.current, *texts)
+    if (shown) LunaSettingTargetMark(texts.firstOrNull())
+    return shown
+}
+
+/** The same for the shared rows, which light themselves up ([lunaSettingTarget]) rather than take a mark. */
+@Composable
+internal fun settingRowShown(vararg texts: String?): Boolean {
+    if (lunaSettingRecorded(texts)) return false
+    return settingMatches(LocalSettingsQuery.current, *texts)
+}
 
 /** True when [query] is empty, or one of [texts] has it in, whatever the case and the apostrophe. */
 internal fun settingMatches(query: String, vararg texts: String?): Boolean {
@@ -1632,6 +952,14 @@ internal fun settingMatches(query: String, vararg texts: String?): Boolean {
 
 @Composable
 internal fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
+    if (LocalLunaSettingsRecorder.current != null) {
+        Column(content = content)
+        return
+    }
+    if (LocalLunaSettingsLook.current) {
+        LunaGroup(title, content = content)
+        return
+    }
     val anchors = LocalSectionAnchors.current
     val query = LocalSettingsQuery.current.trim()
     val searching = query.isNotEmpty()
@@ -1672,94 +1000,25 @@ internal fun Section(title: String, content: @Composable ColumnScope.() -> Unit)
     }
 }
 
-/** The page's list of settings with the search over it, and a word when the search finds none. */
-@Composable
-private fun SearchableSettings(query: String, content: @Composable () -> Unit) {
-    val shown = remember { mutableStateMapOf<String, Boolean>() }
-    CompositionLocalProvider(LocalSettingsQuery provides query, LocalSectionsShown provides shown) { content() }
-    if (query.isNotBlank() && shown.values.none { it }) {
-        Text(
-            stringResource(Res.string.settings_no_match, query.trim()),
-            style = Theme[typography][bodySmall],
-            color = Theme[colors][textTertiary],
-            modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),
-            textAlign = TextAlign.Center,
-        )
-    }
-}
-
-/**
- * The desktop's list of a page's sections, beside it as a desktop app's settings have it: the one in view marked,
- * a click scrolls to one.
- */
-@Composable
-private fun SectionNav(anchors: Map<String, Int>, scroll: ScrollState, modifier: Modifier = Modifier) {
-    val sections = anchors.entries.sortedBy { it.value }
-    val slack = with(LocalDensity.current) { SECTION_SLACK.roundToPx() }
-    // Worked out as the page scrolls, but the list is redrawn only when the section in view changes.
-    val current by remember(sections, slack) {
-        derivedStateOf {
-            // The last section can't reach the top; at the end of the page, it's the one in view.
-            if (scroll.maxValue > 0 && scroll.value >= scroll.maxValue) sections.lastOrNull()?.key
-            else sections.lastOrNull { it.value > UNPLACED_SECTION && it.value <= scroll.value + slack }?.key ?: sections.firstOrNull()?.key
-        }
-    }
-    val scope = rememberCoroutineScope()
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        for ((title, y) in sections) {
-            val selected = title == current
-            val shape = RoundedCornerShape(Theme[radii][radiusSmall])
-            val mark = Theme[colors][accent]
-            Text(
-                title,
-                style = Theme[typography][body].let { if (selected) it.copy(fontWeight = FontWeight.SemiBold) else it },
-                color = if (selected) Theme[colors][text] else Theme[colors][textSecondary],
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(shape)
-                    .background(if (selected) Theme[colors][surface2] else Color.Transparent, shape)
-                    // A bar in the accent marks the section in view, so the pointer's tint over another never looks the same.
-                    .drawBehind {
-                        if (selected) {
-                            val bar = 3.dp.toPx()
-                            // At the start of the row, the side its text begins on.
-                            val x = if (layoutDirection == LayoutDirection.Rtl) size.width - bar else 0f
-                            drawRoundRect(mark, topLeft = Offset(x, size.height * 0.25f), size = Size(bar, size.height * 0.5f), cornerRadius = CornerRadius(bar / 2))
-                        }
-                    }
-                    .semantics { this.selected = selected }
-                    .handCursor()
-                    .clickable { scope.launch { scroll.animateScrollTo(y) } }
-                    .padding(horizontal = 12.dp, vertical = 7.dp),
-            )
-        }
-    }
-}
-
-/** How far past a section's top the page may sit and still count it as the one in view. */
-private val SECTION_SLACK = 24.dp
-
-/** How wide the desktop's list of sections is. */
-private val SECTION_NAV_WIDTH = 190.dp
-
-/** Where the list of sections starts: level with the first section, under the page's header. */
-private val SECTION_NAV_TOP = 72.dp
-
 @Composable
 internal fun Divider() {
     // Searching, the rows that are left stand alone; a rule would mark where hidden ones were.
-    if (LocalSettingsQuery.current.isNotBlank()) return
-    Box(Modifier.padding(horizontal = 14.dp).fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
+    if (LocalSettingsQuery.current.isNotBlank() || LocalLunaSettingsRecorder.current != null) return
+    Box(Modifier.lunaDivider().padding(horizontal = 14.dp).fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
 }
 
 /** The whole row opens the picker; a bot keeps its face, either session choice uses the phone. */
 @Composable
-private fun CallTargetRow(target: CallTarget, faces: BotFaces, onClick: () -> Unit) {
+internal fun CallTargetRow(target: CallTarget, faces: BotFaces, onClick: () -> Unit) {
     val bot = target.profile?.let { name -> faces.bots.firstOrNull { it.name == name } ?: Bot(name = name, displayName = target.label) }
     val title = stringResource(Res.string.settings_call_target)
     val label = bot?.label ?: target.label
     val detail = stringResource(Res.string.settings_call_target_detail)
-    if (!settingShown(title, label, detail)) return
+    if (!settingRowShown(title, label, detail)) return
+    if (LocalLunaSettingsLook.current) {
+        LunaValueRow(title, detail, label, onClick, Modifier.lunaSettingTarget(title))
+        return
+    }
     Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         if (bot != null) BotAvatar(bot, faces.picture(bot), size = 32.dp)
         else Box(Modifier.size(32.dp).background(Theme[colors][accent], RoundedCornerShape(Theme[radii][radiusSmall])), contentAlignment = Alignment.Center) {
@@ -1776,12 +1035,22 @@ private fun CallTargetRow(target: CallTarget, faces: BotFaces, onClick: () -> Un
 
 /** A label with its control underneath, for controls too wide to sit at the end of a row. */
 @Composable
-internal fun Field(title: String, detail: String? = null, control: @Composable () -> Unit) {
-    if (!settingShown(title, detail)) return
-    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+internal fun Field(title: String, detail: String? = null, value: String? = null, control: @Composable () -> Unit) {
+    if (!settingRowShown(title, detail, value)) return
+    val luna = LocalLunaSettingsLook.current
+    Column(Modifier.fillMaxWidth().lunaSettingTarget(title).padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = Theme[typography][body], color = Theme[colors][text])
-            if (detail != null) Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+            if (luna) {
+                // A slider's value sits at the end of its title.
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    LunaRowTitle(title, Theme[colors][text], Modifier.weight(1f))
+                    if (value != null) Text(value, style = Theme[typography][body], color = Theme[colors][textSecondary])
+                }
+                if (detail != null) LunaCaption(detail)
+            } else {
+                Text(title, style = Theme[typography][body], color = Theme[colors][text])
+                if (detail != null) Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+            }
         }
         control()
     }
@@ -1790,10 +1059,12 @@ internal fun Field(title: String, detail: String? = null, control: @Composable (
 /** A setting that's on or off: the whole row toggles. An [icon] sits on a small tile before the title. */
 @Composable
 internal fun SwitchRow(title: String, detail: String?, checked: Boolean, onCheckedChange: (Boolean) -> Unit, icon: ImageVector? = null, enabled: Boolean = true, titleColor: Color? = null) {
-    if (!settingShown(title, detail)) return
+    if (!settingRowShown(title, detail)) return
+    val luna = LocalLunaSettingsLook.current
     Row(
         Modifier
             .fillMaxWidth()
+            .lunaSettingTarget(title)
             .handCursor()
             .alpha(if (enabled) 1f else 0.45f)
             .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
@@ -1801,10 +1072,16 @@ internal fun SwitchRow(title: String, detail: String?, checked: Boolean, onCheck
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (icon != null) IconTile(icon)
+        // A switch has no icon in Settings, so every row's words start at one edge.
+        if (icon != null && !luna) IconTile(icon)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-            Text(title, style = Theme[typography][body], color = titleColor ?: Theme[colors][text])
-            if (detail != null) Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+            if (luna) {
+                LunaRowTitle(title, titleColor ?: Theme[colors][text])
+                if (detail != null) LunaCaption(detail)
+            } else {
+                Text(title, style = Theme[typography][body], color = titleColor ?: Theme[colors][text])
+                if (detail != null) Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+            }
         }
         Switch(checked)
     }
@@ -1812,6 +1089,10 @@ internal fun SwitchRow(title: String, detail: String?, checked: Boolean, onCheck
 
 @Composable
 internal fun IconTile(icon: ImageVector) {
+    if (LocalLunaSettingsLook.current) {
+        LunaRoundIcon(icon, size = 34.dp)
+        return
+    }
     Box(
         Modifier.size(32.dp).background(Theme[colors][surface2], RoundedCornerShape(Theme[radii][radiusSmall])),
         contentAlignment = Alignment.Center,
@@ -1826,7 +1107,7 @@ internal fun IconTile(icon: ImageVector) {
  * size the row wraps.
  */
 @Composable
-private fun AccentPicker(selected: AccentPalette, onSelect: (AccentPalette) -> Unit) {
+internal fun AccentPicker(selected: AccentPalette, onSelect: (AccentPalette) -> Unit) {
     val dark = Theme[colors][background].luminance() < 0.5f
     FlowRow(Modifier.selectableGroup()) {
         AccentPalette.all.forEach { palette ->
@@ -1863,7 +1144,7 @@ private fun AccentPicker(selected: AccentPalette, onSelect: (AccentPalette) -> U
  * to a stop; screen readers adjust it like any slider.
  */
 @Composable
-private fun TextSizeSlider(selected: TextSize, onSelect: (TextSize) -> Unit) {
+internal fun TextSizeSlider(selected: TextSize, onSelect: (TextSize) -> Unit) {
     val sizes = TextSize.entries
     val index = sizes.indexOf(selected)
     val last = sizes.lastIndex
@@ -1955,7 +1236,7 @@ private fun TextSizeSlider(selected: TextSize, onSelect: (TextSize) -> Unit) {
                 Text("A", style = Theme[typography][label].copy(fontSize = (18 / fontScale).sp), color = Theme[colors][textTertiary])
             }
         }
-        Text(
+        if (!LocalLunaSettingsLook.current) Text(
             sizeName,
             style = Theme[typography][label].copy(fontSize = 12.sp),
             color = Theme[colors][accentText],
@@ -1969,7 +1250,7 @@ private val SLIDER_THUMB = 22.dp
 
 /** The theme modes as the Theme control names them. */
 @Composable
-private fun themeModeLabel(mode: ThemeMode): String = stringResource(
+internal fun themeModeLabel(mode: ThemeMode): String = stringResource(
     when (mode) {
         ThemeMode.System -> Res.string.settings_theme_system
         ThemeMode.Light -> Res.string.settings_theme_light
@@ -1979,7 +1260,7 @@ private fun themeModeLabel(mode: ThemeMode): String = stringResource(
 
 /** How faintly the chat background shows, as the Background strength control names it. */
 @Composable
-private fun wallpaperStrengthLabel(strength: WallpaperStrength): String = stringResource(
+internal fun wallpaperStrengthLabel(strength: WallpaperStrength): String = stringResource(
     when (strength) {
         WallpaperStrength.Faint -> Res.string.wallpaper_faint
         WallpaperStrength.Medium -> Res.string.wallpaper_medium
@@ -1989,7 +1270,7 @@ private fun wallpaperStrengthLabel(strength: WallpaperStrength): String = string
 
 /** The text sizes as the slider names them. */
 @Composable
-private fun textSizeLabel(size: TextSize): String = stringResource(
+internal fun textSizeLabel(size: TextSize): String = stringResource(
     when (size) {
         TextSize.Small -> Res.string.text_size_small
         TextSize.Default -> Res.string.text_size_default
@@ -2003,12 +1284,13 @@ private fun textSizeLabel(size: TextSize): String = stringResource(
  * own language) first, then [DictationLanguages] by their own names, so anyone finds theirs whatever the app is in.
  */
 @Composable
-private fun DictationLanguageRow(selected: DictationLanguage?, onSelect: (DictationLanguage?) -> Unit) {
+internal fun DictationLanguageRow(selected: DictationLanguage?, onSelect: (DictationLanguage?) -> Unit) {
     val title = stringResource(Res.string.settings_dictation_language)
     val system = stringResource(Res.string.settings_language_system)
     val detail = selected?.endonym ?: system
-    if (!settingShown(title, detail)) return
+    if (!settingRowShown(title, detail)) return
     var open by remember { mutableStateOf(false) }
+    val luna = LocalLunaSettingsLook.current
     DropdownMenu(
         expanded = open,
         onExpandedChange = { open = it },
@@ -2020,6 +1302,10 @@ private fun DictationLanguageRow(selected: DictationLanguage?, onSelect: (Dictat
             }
         },
     ) {
+        if (luna) {
+            LunaValueRow(title, null, detail, onClick = { open = true }, Modifier.lunaSettingTarget(title))
+            return@DropdownMenu
+        }
         Row(
             Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable { open = true }.padding(horizontal = 14.dp, vertical = 13.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -2037,7 +1323,7 @@ private fun DictationLanguageRow(selected: DictationLanguage?, onSelect: (Dictat
 
 /** Who writes down dictation, as the Dictate with control names it. */
 @Composable
-private fun dictationEngineLabel(engine: DictationEngine): String = stringResource(
+internal fun dictationEngineLabel(engine: DictationEngine): String = stringResource(
     when (engine) {
         DictationEngine.Device -> Res.string.dictation_device
         DictationEngine.Gateway -> Res.string.dictation_gateway
@@ -2046,7 +1332,7 @@ private fun dictationEngineLabel(engine: DictationEngine): String = stringResour
 
 /** What a message sent mid-reply does, as the Send control names it. */
 @Composable
-private fun runningSendLabel(mode: RunningSend): String = stringResource(
+internal fun runningSendLabel(mode: RunningSend): String = stringResource(
     when (mode) {
         RunningSend.Steer -> Res.string.running_send_steer_label
         RunningSend.Queue -> Res.string.running_send_queue_label
@@ -2057,7 +1343,7 @@ private fun runningSendLabel(mode: RunningSend): String = stringResource(
 
 /** The same, as the sentence under the control quotes it. */
 @Composable
-private fun runningSendSummary(mode: RunningSend): String = stringResource(
+internal fun runningSendSummary(mode: RunningSend): String = stringResource(
     when (mode) {
         RunningSend.Steer -> Res.string.running_send_steer
         RunningSend.Queue -> Res.string.running_send_queue
@@ -2086,9 +1372,9 @@ private fun accentName(palette: AccentPalette): String {
 /** A setting that only shows a [value]; [alert], when set, says under it what needs doing. */
 @Composable
 internal fun InfoRow(title: String, value: String, alert: String? = null) {
-    if (!settingShown(title, value)) return
-    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(title, style = Theme[typography][body], color = Theme[colors][text])
+    if (!settingRowShown(title, value)) return
+    Column(Modifier.fillMaxWidth().lunaSettingTarget(title).padding(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        LunaRowTitle(title, Theme[colors][text])
         // A desktop's mouse can select and copy it (a version, an address), as a desktop's About panel allows.
         CopyableOnDesktop { Text(value, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis) }
         if (alert != null) CopyableOnDesktop { Text(alert, style = Theme[typography][bodySmall], color = Theme[colors][warning]) }
@@ -2097,20 +1383,20 @@ internal fun InfoRow(title: String, value: String, alert: String? = null) {
 
 @Composable
 internal fun ActionRow(title: String, icon: ImageVector, onClick: () -> Unit) {
-    if (!settingShown(title)) return
+    if (!settingRowShown(title)) return
     Row(
-        Modifier.fillMaxWidth().heightIn(min = PageRowHeight).handCursor().clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = if (isDesktop) 6.dp else 8.dp),
+        Modifier.fillMaxWidth().heightIn(min = PageRowHeight).lunaSettingTarget(title).handCursor().clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = if (isDesktop) 6.dp else 8.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconTile(icon)
-        Text(title, style = Theme[typography][body], color = Theme[colors][text])
+        LunaRowTitle(title, Theme[colors][text])
     }
 }
 
 // What the feature does, then (where the desktop grants the shortcut) where that stands.
 @Composable
-private fun quickEntryDetail(): String {
+internal fun quickEntryDetail(): String {
     val status = QuickEntryHotkey.status ?: return stringResource(Res.string.settings_quick_entry_detail, keysLabel("Ctrl+Shift+Space"))
     return stringResource(Res.string.settings_quick_entry_detail_portal) + " " + when (status.state) {
         QuickEntryHotkey.State.Off -> stringResource(Res.string.settings_quick_entry_off)

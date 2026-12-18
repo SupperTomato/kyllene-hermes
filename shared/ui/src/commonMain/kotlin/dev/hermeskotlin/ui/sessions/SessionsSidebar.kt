@@ -870,7 +870,11 @@ fun SessionsSidebar(
                 gateway = gateway,
                 visible = pageVisible,
                 onBack = ::backFromPage,
-                onOpenSettings = onOpenSettings,
+                // What the Inbox needs (Notifications anywhere, a newer plugin) is on Settings › Notifications & inbox.
+                onOpenSettings = {
+                    dev.hermeskotlin.ui.settings.LunaSettingsLinks.open(dev.hermeskotlin.ui.settings.LunaSettingsPage.Notifications)
+                    onOpenSettings()
+                },
                 openKey = inboxOpenKey,
                 onOpenedKey = { inboxOpenKey = null },
                 onOpenChat = onOpenReportChat,

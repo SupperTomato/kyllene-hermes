@@ -58,6 +58,8 @@ import dev.hermeskotlin.ui.components.PaletteItem
 import dev.hermeskotlin.ui.resources.*
 import dev.hermeskotlin.ui.sessions.navPages
 import org.jetbrains.compose.resources.stringResource
+import dev.hermeskotlin.ui.settings.icon
+import dev.hermeskotlin.ui.settings.titleRes
 import org.koin.compose.koinInject
 
 /** What the command palette can reach from the signed-in home. A null action leaves its row out. */
@@ -100,6 +102,10 @@ internal fun paletteItems(
     val searchChats = stringResource(Res.string.app_search_chats)
     val pages = PAGE_ICONS.map { (page, icon) -> Triple(page, icon, stringResource(page.label)) }
     val settings = stringResource(Res.string.common_settings)
+    // Each page of Settings, straight from the palette (settings/LunaSettingsTree.kt).
+    val settingsPages = dev.hermeskotlin.ui.settings.LunaSettingsPage.categories
+        .filter { dev.hermeskotlin.ui.settings.lunaSettingsPageShown(it) }
+        .map { it to stringResource(it.titleRes) }
     val gateways = stringResource(Res.string.gateways_title)
     val pickModel = stringResource(Res.string.app_pick_model)
     val findInChat = stringResource(Res.string.app_find_in_chat)
@@ -123,6 +129,12 @@ internal fun paletteItems(
             add(PaletteItem(go, label, icon, keywords = "sidebar page") { commands.fire(Shortcut.Go(page)) })
         }
         add(PaletteItem(go, settings, Lucide.Settings, keysLabel("Ctrl+,"), "preferences options", commands.settings))
+        for ((page, label) in settingsPages) {
+            add(PaletteItem(go, "$settings › $label", page.icon, keywords = "settings preferences") {
+                dev.hermeskotlin.ui.settings.LunaSettingsLinks.open(page)
+                commands.settings()
+            })
+        }
         add(PaletteItem(go, gateways, Lucide.Globe, keywords = "connection server switch", run = commands.gateways))
 
         add(PaletteItem(chat, pickModel, Lucide.Sparkles, keysLabel("Ctrl+Shift+M"), "model reasoning effort") { commands.fire(Shortcut.ModelPicker) })

@@ -664,16 +664,18 @@ private fun UseRow(use: PhoneToolUse, nowMillis: Long) {
 /** A row that opens a page: [detail] under the title, a chevron at the end. */
 @Composable
 internal fun NavRow(title: String, detail: String, icon: ImageVector, onClick: () -> Unit, detailLines: Int = Int.MAX_VALUE) {
-    if (!settingShown(title, detail)) return
+    if (!settingRowShown(title, detail)) return
+    val luna = LocalLunaSettingsLook.current
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 13.dp),
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).lunaSettingTarget(title).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 13.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconTile(icon)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-            Text(title, style = Theme[typography][body], color = Theme[colors][text])
-            Text(
+            LunaRowTitle(title, Theme[colors][text])
+            // In Settings a link's line is at most two lines, the rest behind More.
+            if (luna) LunaCaption(detail, modifier = Modifier) else Text(
                 detail,
                 style = Theme[typography][bodySmall],
                 color = Theme[colors][textTertiary],
