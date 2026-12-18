@@ -3086,6 +3086,7 @@ private fun Messages(
         // Getting around the chat (chatnav4): the recents switcher's cards, the sticky prompt, the timeline rail.
         dev.hermeskotlin.ui.chatnav4.ChatNav4TranscriptLayer(
             messages, listState, top = windowControlsHeight() + topInset, bottom = bottomInset,
+            wideRail = LocalAppSettings.current.promptNavigatorRail && maxWidth >= READING_WIDTH + 64.dp,
             onJump = { pinned = false; readerNavigated = true; collapse.navigated() },
         )
         // Where there's room beside the reading column: a tick per prompt to jump to (PromptNavigatorRail.kt).

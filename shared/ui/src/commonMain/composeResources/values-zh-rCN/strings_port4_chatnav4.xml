@@ -23,4 +23,7 @@
     <string name="port4_chatnav4_sticky_setting">保持提问可见</string>
     <string name="port4_chatnav4_sticky_setting_detail">阅读长回复时，引发它的提问会停留在聊天顶部；点按即可跳回该提问。显示时会遮住聊天的第一行。默认关闭。</string>
     <string name="port4_chatnav4_sticky_jump">跳回此提问</string>
+    <string name="port4_chatnav4_rail_setting">时间轴</string>
+    <string name="port4_chatnav4_rail_setting_detail">在手机上，聊天滚动时右侧边缘会出现一条细轨，每个提问一个刻度；沿着它拖动即可在聊天中移动，手指下的提问会显示在旁边。静止时它会淡出，不接收触摸。</string>
+    <string name="port4_chatnav4_rail">提问时间轴</string>
 </resources>

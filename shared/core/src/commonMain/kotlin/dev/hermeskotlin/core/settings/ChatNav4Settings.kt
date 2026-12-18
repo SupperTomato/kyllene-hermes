@@ -18,4 +18,9 @@ data class ChatNav4Settings(
      * transcript's top line, where a link or button of the reply could sit, until the reader scrolls.
      */
     val stickyPrompt: Boolean = false,
+    /**
+     * A phone's timeline rail: a tick per prompt on the transcript's right edge while it scrolls, to drag through the
+     * chat. At rest it is gone and takes no touches.
+     */
+    val timelineRail: Boolean = true,
 )

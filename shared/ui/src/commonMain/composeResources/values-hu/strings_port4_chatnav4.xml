@@ -23,4 +23,7 @@
     <string name="port4_chatnav4_sticky_setting">A kérdés látható marad</string>
     <string name="port4_chatnav4_sticky_setting_detail">Hosszú válasz olvasása közben az azt elindító kérdés a csevegés tetején marad; koppints rá, hogy visszaugorj hozzá. Amíg látszik, eltakarja a csevegés felső sorát. Alapból ki van kapcsolva.</string>
     <string name="port4_chatnav4_sticky_jump">Vissza ehhez a kérdéshez</string>
+    <string name="port4_chatnav4_rail_setting">Idővonal-sáv</string>
+    <string name="port4_chatnav4_rail_setting_detail">Telefonon görgetés közben a csevegés jobb szélén megjelenik egy vékony sáv, kérdésenként egy jellel; húzd végig rajta az ujjad a csevegésben való mozgáshoz, az ujjad alatti kérdés mellette látszik. Nyugalmi helyzetben eltűnik, és nem fogad érintést.</string>
+    <string name="port4_chatnav4_rail">Kérdések idővonala</string>
 </resources>

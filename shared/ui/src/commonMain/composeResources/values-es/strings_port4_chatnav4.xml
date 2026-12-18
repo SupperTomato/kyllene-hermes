@@ -23,4 +23,7 @@
     <string name="port4_chatnav4_sticky_setting">Mantener el mensaje a la vista</string>
     <string name="port4_chatnav4_sticky_setting_detail">Mientras lees una respuesta larga, el mensaje que la inició se queda arriba del chat; tócalo para volver a él. Mientras se muestra, tapa la primera línea del chat. Desactivado por defecto.</string>
     <string name="port4_chatnav4_sticky_jump">Volver a este mensaje</string>
+    <string name="port4_chatnav4_rail_setting">Barra de línea de tiempo</string>
+    <string name="port4_chatnav4_rail_setting_detail">En el teléfono, mientras el chat se desplaza aparece en su borde derecho una barra fina con una marca por mensaje; arrástrala para recorrer el chat, con el mensaje bajo tu dedo mostrado al lado. En reposo se desvanece y no recibe toques.</string>
+    <string name="port4_chatnav4_rail">Línea de tiempo de mensajes</string>
 </resources>
