@@ -39,8 +39,9 @@ internal class Tools3Runner(
         // Round 4: texts, notifications, watch rules and a code's reveal (messages4/Messages4Tools.kt).
         PhoneTool.Messages, PhoneTool.Notifications, PhoneTool.Watch, PhoneTool.OtpReveal ->
             dev.hermeskotlin.android.messages4.Messages4Tools(context, confirmations).run(tool, args, session)
-        // Round 4, phonetools4: the agent's board (phonetools4/PhoneTools4Tools.kt).
-        PhoneTool.Board -> dev.hermeskotlin.android.phonetools4.PhoneTools4Tools(context, confirmations).run(tool, args)
+        // Round 4, phonetools4: the agent's board and the anti-theft tools (phonetools4/PhoneTools4Tools.kt).
+        PhoneTool.Board, PhoneTool.TheftPhotos, PhoneTool.TheftLocation, PhoneTool.TheftAudio, PhoneTool.TheftLock, PhoneTool.TheftResponse ->
+            dev.hermeskotlin.android.phonetools4.PhoneTools4Tools(context, confirmations).run(tool, args)
         else -> throw PhoneToolException(PhoneToolsBridge.UNKNOWN_TOOL)
     }
 }

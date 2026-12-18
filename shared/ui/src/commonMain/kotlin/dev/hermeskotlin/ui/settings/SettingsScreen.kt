@@ -436,6 +436,7 @@ fun SettingsScreen(
     EntryAutomation3SettingsOverlay(settings, viewModel::update)
     SensitiveControlSettingsOverlay(settings, viewModel::update)
     Messages4SettingsOverlay(settings, viewModel::update)
+    AntiTheftSettingsOverlay(settings, viewModel::update)
     Push4SettingsOverlay(settings, viewModel::update, gateway.gatewayUrl)
     Approvals3SettingsOverlay(settings, viewModel::update, gateway, profile)
     if (languageOpen) LanguageScreen(onBack = { languageOpen = false })

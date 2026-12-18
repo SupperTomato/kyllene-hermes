@@ -809,6 +809,9 @@ data class AppSettings(
     // --- spoken4 (round 4) ---
     /** Spoken prefixes, the pause after you stop playback, the go-ahead before effects, the Listening list's speeds (Spoken4Settings.kt). */
     val spoken4: Spoken4Settings = Spoken4Settings(),
+    /** The anti-theft tools (phonetools4, core/phonetools4/AntiTheft.kt): not armed, SIM watch off. This device's only. */
+    @DeviceLocal
+    val phoneTools4: dev.hermeskotlin.core.phonetools4.PhoneTools4Settings = dev.hermeskotlin.core.phonetools4.PhoneTools4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

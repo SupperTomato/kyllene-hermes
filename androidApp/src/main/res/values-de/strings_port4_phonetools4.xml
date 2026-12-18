@@ -7,5 +7,23 @@
     <string name="ptl4_board_empty">Noch nichts auf der Tafel. Hermes schreibt hier, wenn du darum bittest.</string>
     <string name="ptl4_board_off">Die Agenten-Tafel ist aus. Schalte sie in Luna › Einstellungen › Telefon-Werkzeuge ein.</string>
     <string name="ptl4_board_locked">App-Sperre ist an: Öffne Luna, um die Tafel zu lesen.</string>
+    <string name="ptl4_theft_channel">Diebstahlschutz</string>
+    <string name="ptl4_theft_channel_description">Meldet jedes Mal, wenn ein Agent ein Diebstahlschutz-Werkzeug auf diesem Telefon genutzt hat.</string>
+    <string name="ptl4_theft_notice_title">Luna-Diebstahlschutz</string>
+    <string name="ptl4_theft_told_photos">%1$d Fotos für den Agenten gemacht. Sie bleiben auf diesem Telefon.</string>
+    <string name="ptl4_theft_told_location">Dem Agenten gesagt, wo das Telefon ist.</string>
+    <string name="ptl4_theft_told_trail">Eine Spur von Orten für den Agenten gestartet.</string>
+    <string name="ptl4_theft_told_lock">Telefon für den Agenten gesperrt.</string>
+    <string name="ptl4_theft_told_audio">%1$d Sekunden Ton aufgenommen. Die Aufnahme bleibt auf diesem Telefon.</string>
+    <string name="ptl4_theft_audio_recording">Nimmt die Geräusche um das Telefon für den Diebstahlschutz auf.</string>
+    <string name="ptl4_theft_audio_stop">Stopp</string>
+    <string name="ptl4_theft_audio_not_allowed">Android hat Luna das Mikrofon im Hintergrund nicht erlaubt.</string>
+    <string name="ptl4_theft_audio_busy">Das Mikrofon konnte nicht aufnehmen.</string>
+    <string name="ptl4_theft_sim_changed">Die SIM in diesem Telefon wurde gewechselt.</string>
+    <string name="ptl4_theft_ask_photos">Der Agent möchte für den Diebstahlschutz stille Fotos mit den Kameras machen.</string>
+    <string name="ptl4_theft_ask_location">Der Agent fragt für den Diebstahlschutz, wo das Telefon ist.</string>
+    <string name="ptl4_theft_ask_audio">Der Agent möchte für den Diebstahlschutz die Geräusche um das Telefon aufnehmen.</string>
+    <string name="ptl4_theft_ask_lock">Der Agent möchte das Telefon für den Diebstahlschutz sperren.</string>
+    <string name="ptl4_theft_ask_response">Der Agent möchte die Diebstahl-Reaktion: Fotos, Standort, dann die Sperre.</string>
     <string name="ptl4_board_updated">Aktualisiert %1$s</string>
 </resources>

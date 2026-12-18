@@ -7,5 +7,23 @@
     <string name="ptl4_board_empty">Rien sur le tableau pour l’instant. Hermes écrit ici quand tu le lui demandes.</string>
     <string name="ptl4_board_off">Le tableau de l’agent est désactivé. Active-le dans Luna › Réglages › Outils du téléphone.</string>
     <string name="ptl4_board_locked">Le verrouillage de l’app est activé : ouvre Luna pour lire le tableau.</string>
+    <string name="ptl4_theft_channel">Antivol</string>
+    <string name="ptl4_theft_channel_description">Signale chaque fois qu’un agent a utilisé un outil antivol sur ce téléphone.</string>
+    <string name="ptl4_theft_notice_title">Antivol de Luna</string>
+    <string name="ptl4_theft_told_photos">%1$d photos prises pour l’agent. Elles restent sur ce téléphone.</string>
+    <string name="ptl4_theft_told_location">L’agent a appris où est le téléphone.</string>
+    <string name="ptl4_theft_told_trail">Trace des lieux lancée pour l’agent.</string>
+    <string name="ptl4_theft_told_lock">Téléphone verrouillé pour l’agent.</string>
+    <string name="ptl4_theft_told_audio">%1$d secondes de son enregistrées. L’enregistrement reste sur ce téléphone.</string>
+    <string name="ptl4_theft_audio_recording">Enregistre le son autour du téléphone pour l’antivol.</string>
+    <string name="ptl4_theft_audio_stop">Arrêter</string>
+    <string name="ptl4_theft_audio_not_allowed">Android n’a pas laissé Luna utiliser le micro en arrière-plan.</string>
+    <string name="ptl4_theft_audio_busy">Le micro n’a pas pu enregistrer.</string>
+    <string name="ptl4_theft_sim_changed">La SIM de ce téléphone a changé.</string>
+    <string name="ptl4_theft_ask_photos">L’agent demande à prendre des photos silencieuses avec les caméras pour l’antivol.</string>
+    <string name="ptl4_theft_ask_location">L’agent demande où est le téléphone, pour l’antivol.</string>
+    <string name="ptl4_theft_ask_audio">L’agent demande à enregistrer le son autour du téléphone pour l’antivol.</string>
+    <string name="ptl4_theft_ask_lock">L’agent demande à verrouiller le téléphone pour l’antivol.</string>
+    <string name="ptl4_theft_ask_response">L’agent demande la réponse au vol : photos, position, puis le verrouillage.</string>
     <string name="ptl4_board_updated">Mis à jour %1$s</string>
 </resources>

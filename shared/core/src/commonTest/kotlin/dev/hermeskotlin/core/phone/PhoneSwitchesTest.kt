@@ -42,6 +42,8 @@ class PhoneSwitchesTest {
             PhoneTool.LunaSettings,
             // Round 4's (messages4): texts, notifications and watch rules ask first; a code's reveal asks every time.
             PhoneTool.Messages, PhoneTool.Notifications, PhoneTool.Watch, PhoneTool.OtpReveal,
+            // Round 4's anti-theft tools (phonetools4) ask first until the user turns that off.
+            PhoneTool.TheftPhotos, PhoneTool.TheftLocation, PhoneTool.TheftAudio, PhoneTool.TheftLock, PhoneTool.TheftResponse,
         )
         for (tool in PhoneTool.entries) {
             assertEquals(tool in changes, defaults.requiresPhoneToolPermission(tool), tool.id)
@@ -58,6 +60,7 @@ class PhoneSwitchesTest {
                 PhoneTool.Intent, PhoneTool.Photos, PhoneTool.CallLog, PhoneTool.Compose, PhoneTool.ScreenRecord,
                 PhoneTool.LunaSettings,
                 PhoneTool.Messages, PhoneTool.Notifications, PhoneTool.Watch, PhoneTool.OtpReveal,
+                PhoneTool.TheftPhotos, PhoneTool.TheftLocation, PhoneTool.TheftAudio, PhoneTool.TheftLock, PhoneTool.TheftResponse,
             )
             assertEquals(tool in asks, ask.requiresPhoneToolPermission(tool), tool.id)
             assertTrue(ask.enabledPhoneTools().isEmpty())
