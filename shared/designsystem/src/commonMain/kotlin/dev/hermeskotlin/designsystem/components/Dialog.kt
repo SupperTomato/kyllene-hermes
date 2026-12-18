@@ -162,26 +162,41 @@ fun Dialog(
                         },
                 ),
             ) {
-                // Sheet glass at radius 26, lifted on the floating shadow; the title in Sora at 17.
-                Box(Modifier.fillMaxWidth().glass(RoundedCornerShape(DIALOG_RADIUS), Theme[colors][surfaceElevated], floating = true)) {
-                    Column(Modifier.padding(if (desktop) 18.dp else 20.dp), verticalArrangement = Arrangement.spacedBy(if (desktop) 10.dp else 12.dp)) {
-                        Text(
-                            title,
-                            style = Theme[typography][headingStyle].copy(fontSize = 17.sp, lineHeight = 21.sp),
-                            color = Theme[colors][textColor],
-                        )
-                        if (message != null) {
-                            Text(message, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
-                        }
-                        content()
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-                            content = actions,
-                        )
-                    }
-                }
+                DialogCard(title, message, actions = actions, content = content)
             }
+        }
+    }
+}
+
+/**
+ * A [Dialog]'s panel on its own: sheet glass at radius 26 lifted on the floating shadow, [title] in Sora at 17, an
+ * optional [message], free [content] and a right-aligned row of [actions]. For showing a dialog in place (a gallery).
+ */
+@Composable
+fun DialogCard(
+    title: String,
+    message: String? = null,
+    modifier: Modifier = Modifier,
+    actions: @Composable RowScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit = {},
+) {
+    val desktop = LocalDesktopLayout.current
+    Box(modifier.fillMaxWidth().glass(RoundedCornerShape(DIALOG_RADIUS), Theme[colors][surfaceElevated], floating = true)) {
+        Column(Modifier.padding(if (desktop) 18.dp else 20.dp), verticalArrangement = Arrangement.spacedBy(if (desktop) 10.dp else 12.dp)) {
+            Text(
+                title,
+                style = Theme[typography][headingStyle].copy(fontSize = 17.sp, lineHeight = 21.sp),
+                color = Theme[colors][textColor],
+            )
+            if (message != null) {
+                Text(message, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+            }
+            content()
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                content = actions,
+            )
         }
     }
 }

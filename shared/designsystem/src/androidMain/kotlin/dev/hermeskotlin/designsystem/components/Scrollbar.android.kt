@@ -6,10 +6,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-actual fun VerticalScrollbar(state: ScrollState, modifier: Modifier) = Unit
+actual fun VerticalScrollbar(state: ScrollState, modifier: Modifier) = FadingScrollbar(state, modifier)
 
 @Composable
-actual fun VerticalScrollbar(state: LazyListState, modifier: Modifier) = Unit
+actual fun VerticalScrollbar(state: LazyListState, modifier: Modifier) = FadingScrollbar(state, modifier)
 
 @Composable
 actual fun HorizontalScrollbar(state: ScrollState, modifier: Modifier) = Unit

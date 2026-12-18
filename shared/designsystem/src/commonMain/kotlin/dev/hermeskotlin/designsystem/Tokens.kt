@@ -114,12 +114,15 @@ val cardShadow = ThemeToken<Color>("card_shadow")
 val lift = ThemeToken<Color>("lift")
 
 /**
- * The sky behind every screen (SkyBackground): a vertical gradient from [skyTop] through [skyMid] to [background], a
+ * The sky behind every screen (SkyBackground): a vertical gradient from [skyTop] through [skyMid] to [skyBottom], a
  * moonglow ([skyGlow]) at the top right and colour washes ([skyWash], [skyWash2]) at the top left. A scheme without a
- * sky sets the three tops to its background and the glow to transparent.
+ * sky sets the three to its background and the glow to transparent.
  */
 val skyTop = ThemeToken<Color>("sky_top")
 val skyMid = ThemeToken<Color>("sky_mid")
+
+/** Where the sky's gradient ends at the bottom of the screen: the ground at Night, a deeper warm paper at Dawn. */
+val skyBottom = ThemeToken<Color>("sky_bottom")
 val skyGlow = ThemeToken<Color>("sky_glow")
 val skyWash = ThemeToken<Color>("sky_wash")
 val skyWash2 = ThemeToken<Color>("sky_wash_2")
