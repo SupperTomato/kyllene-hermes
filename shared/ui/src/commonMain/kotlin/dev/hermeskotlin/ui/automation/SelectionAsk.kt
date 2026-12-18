@@ -1,5 +1,12 @@
 package dev.hermeskotlin.ui.automation
 
+import androidx.compose.foundation.layout.heightIn
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.tintLilac
+import dev.hermeskotlin.designsystem.surfaceElevated
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -137,8 +144,8 @@ internal fun SelectionAskCard(selected: String, language: String, onPick: (promp
                     .padding(12.dp)
                     .widthIn(max = 560.dp)
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(22.dp))
-                    .background(Theme[colors][surface])
+                    .glass(RoundedCornerShape(28.dp), Theme[colors][surfaceElevated], floating = true)
+                    .clip(RoundedCornerShape(28.dp))
                     // Taps on the card stay on it.
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
                     .padding(vertical = 14.dp),
@@ -148,7 +155,7 @@ internal fun SelectionAskCard(selected: String, language: String, onPick: (promp
                     stringResource(Res.string.port2_automation_sel_title),
                     style = Theme[typography][title],
                     color = Theme[colors][text],
-                    modifier = Modifier.padding(horizontal = 18.dp),
+                    modifier = Modifier.padding(horizontal = 24.dp),
                 )
                 Text(
                     selected.trim(),
@@ -156,7 +163,7 @@ internal fun SelectionAskCard(selected: String, language: String, onPick: (promp
                     color = Theme[colors][textSecondary],
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 8.dp),
+                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 6.dp, bottom = 8.dp),
                 )
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     for (action in SelectionAction.entries) {
@@ -175,12 +182,13 @@ private fun SelectionActionRow(icon: ImageVector, label: String, onClick: () -> 
     Row(
         Modifier
             .fillMaxWidth()
+            .heightIn(min = 52.dp)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 18.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(20.dp))
+        TintedIcon(icon, Theme[colors][tintLilac], size = TintedIconSize.Medium)
         Text(label, style = Theme[typography][body], color = Theme[colors][text])
     }
 }

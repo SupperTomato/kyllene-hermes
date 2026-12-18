@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.reach
 
+import dev.hermeskotlin.designsystem.components.skyBackground
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -85,14 +87,14 @@ fun ReachOverlay() {
 @Composable
 internal fun ReachPageScaffold(title: String, subtitle: String? = null, content: @Composable ColumnScope.() -> Unit) {
     Box(
-        Modifier.fillMaxSize().background(Theme[colors][background]).windowInsetsPadding(WindowInsets.safeDrawing),
+        Modifier.fillMaxSize().skyBackground().windowInsetsPadding(WindowInsets.safeDrawing),
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
             SubpageHeader(title, onBack = ReachPages::close, subtitle = subtitle)
             Column(
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 14.dp, end = 14.dp, bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(20.dp),
                 content = content,
             )
         }
@@ -103,7 +105,12 @@ internal fun ReachPageScaffold(title: String, subtitle: String? = null, content:
 @Composable
 internal fun ReachGroup(title: String, detail: String? = null, content: @Composable ColumnScope.() -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(title, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+        Text(
+            title,
+            style = Theme[typography][dev.hermeskotlin.designsystem.label],
+            color = Theme[colors][dev.hermeskotlin.designsystem.textTertiary],
+            modifier = Modifier.padding(start = 12.dp),
+        )
         dev.hermeskotlin.designsystem.components.Surface(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (detail != null) Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])

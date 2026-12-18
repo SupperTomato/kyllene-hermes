@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.automation
 
+import dev.hermeskotlin.designsystem.components.skyBackground
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -75,14 +77,14 @@ internal fun TaskerActionContent(
         Column(
             Modifier
                 .fillMaxSize()
-                .background(Theme[colors][background])
+                .skyBackground()
                 .systemBarsPadding()
                 .imePadding()
                 .verticalScroll(rememberScrollState())
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+                .padding(horizontal = 12.dp, vertical = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text(stringResource(Res.string.port2_automation_tasker_title), style = Theme[typography][title], color = Theme[colors][text])
+            Text(stringResource(Res.string.port2_automation_tasker_title), style = Theme[typography][title], color = Theme[colors][text], modifier = Modifier.padding(horizontal = 12.dp))
             if (host == null) {
                 Text(stringResource(Res.string.port2_automation_tasker_no_host), style = Theme[typography][body], color = Theme[colors][textSecondary])
                 Button(stringResource(Res.string.common_cancel), onClick = onCancel, variant = ButtonVariant.Ghost)
@@ -91,8 +93,9 @@ internal fun TaskerActionContent(
             Text(
                 if (approved) stringResource(Res.string.port2_automation_tasker_approved, host)
                 else stringResource(Res.string.port2_automation_tasker_approve, host),
-                style = Theme[typography][bodySmall],
+                style = Theme[typography][body],
                 color = Theme[colors][textSecondary],
+                modifier = Modifier.padding(horizontal = 12.dp),
             )
             TextField(
                 prompt,
@@ -125,7 +128,7 @@ internal fun TaskerActionContent(
                 checked = speak,
                 onCheckedChange = { speak = it },
             )
-            Text(stringResource(Res.string.port2_automation_tasker_variables), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+            Text(stringResource(Res.string.port2_automation_tasker_variables), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(horizontal = 12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, androidx.compose.ui.Alignment.End)) {
                 Button(stringResource(Res.string.common_cancel), onClick = onCancel, variant = ButtonVariant.Ghost)
                 Button(
