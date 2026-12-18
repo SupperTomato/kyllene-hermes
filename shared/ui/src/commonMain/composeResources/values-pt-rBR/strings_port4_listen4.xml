@@ -18,7 +18,7 @@
     <string name="listen4_commands_needs_model">Aguardando o download do modelo de palavra-chave.</string>
     <string name="listen4_group_playback">Áudio de outros apps</string>
     <string name="listen4_playback_title">Transcrever o áudio de outros apps</string>
-    <string name="listen4_playback_detail">Transcreve o que outro app toca, um vídeo ou um podcast, com o modelo de voz deste telefone, para você passar ao Hermes. O Android pergunta toda vez e mostra uma notificação enquanto escuta. Só apps que permitem captura podem ser ouvidos (alguns de música e vídeo não; chamadas nunca). Nada é enviado até você enviar.</string>
+    <string name="listen4_playback_detail">Transcreve o que outro app toca, um vídeo ou um podcast, com o modelo de voz deste celular.</string>
     <string name="listen4_playback_unsupported">Precisa do Android 10 ou mais novo e dos modelos de fala desta versão (Mecanismos de fala).</string>
     <string name="listen4_capture_heading">O que está tocando</string>
     <string name="listen4_capture_idle">Toque em Iniciar e toque algo em outro app.</string>

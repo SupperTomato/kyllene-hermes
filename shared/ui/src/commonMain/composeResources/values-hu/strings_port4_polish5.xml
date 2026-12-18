@@ -4,4 +4,9 @@
     <string name="port4_polish5_ahead_voice">Vagy válaszolj hangosan: „igen” vagy „nem”.</string>
     <string name="port4_polish5_ahead_listening">Figyel: mondd, hogy „igen” vagy „nem”.</string>
     <string name="port4_polish5_ahead_timeout">Ha %1$d másodpercig nincs válasz, semmi sem megy el.</string>
+    <string name="port4_polish5_l4_fact_ask">Az Android minden indításkor rákérdez.</string>
+    <string name="port4_polish5_l4_fact_apps">Csak a rögzítést engedő appok hallhatók, hívások soha.</string>
+    <string name="port4_polish5_l4_fact_local">Az átirat a telefonon marad, amíg el nem küldöd.</string>
+    <string name="port4_polish5_l4_fact_stop">Az értesítésből vagy a Leállítás gombbal állíthatod le; egy óra után magától leáll.</string>
+    <string name="port4_polish5_l4_switch">Ez a kapcsoló csak engedélyezi. Semmi sem rögzül, amíg nem nyomod meg az Indítást.</string>
 </resources>

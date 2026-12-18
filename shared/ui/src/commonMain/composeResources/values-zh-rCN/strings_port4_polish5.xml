@@ -4,4 +4,9 @@
     <string name="port4_polish5_ahead_voice">也可以直接说“是”或“不”。</string>
     <string name="port4_polish5_ahead_listening">正在听：说“是”或“不”。</string>
     <string name="port4_polish5_ahead_timeout">%1$d 秒内不回答则不发送任何内容。</string>
+    <string name="port4_polish5_l4_fact_ask">每次开始时 Android 都会询问你。</string>
+    <string name="port4_polish5_l4_fact_apps">只能听到允许捕获的应用，通话永远不会被录。</string>
+    <string name="port4_polish5_l4_fact_local">在你发送之前，文字记录只保存在这部手机上。</string>
+    <string name="port4_polish5_l4_fact_stop">可在通知中或用“停止”按钮停止；一小时后会自动停止。</string>
+    <string name="port4_polish5_l4_switch">这个开关只是允许使用。在你点“开始”之前不会录任何内容。</string>
 </resources>

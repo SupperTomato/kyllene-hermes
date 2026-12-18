@@ -18,7 +18,7 @@
     <string name="listen4_commands_needs_model">Waiting for the keyword model to download.</string>
     <string name="listen4_group_playback">Other apps’ audio</string>
     <string name="listen4_playback_title">Transcribe other apps’ audio</string>
-    <string name="listen4_playback_detail">Writes down what another app plays, a video or a podcast, with the speech model on this phone, so you can hand it to Hermes. Android asks every time and shows a notification while it listens. Only apps that allow capture can be heard (some music and video apps don’t; calls never). Nothing is sent until you send it.</string>
+    <string name="listen4_playback_detail">Writes down what another app plays, a video or a podcast, with the speech model on this phone.</string>
     <string name="listen4_playback_unsupported">Needs Android 10 or later and this build’s speech models (Speech engines).</string>
     <string name="listen4_capture_heading">What’s playing</string>
     <string name="listen4_capture_idle">Press Start, then play something in another app.</string>
