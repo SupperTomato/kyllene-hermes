@@ -83,7 +83,7 @@ class HermesApplication : Application() {
         super.onCreate()
         val koin = startKoin {
             androidContext(this@HermesApplication)
-            modules(sharedModules + notifyModule + notify3Module + dev.hermeskotlin.android.approvals3.approvals3AndroidModule + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule + dev.hermeskotlin.android.entry3.entry3AndroidModule + dev.hermeskotlin.android.push4.push4AndroidModule)
+            modules(sharedModules + notifyModule + notify3Module + dev.hermeskotlin.android.approvals3.approvals3AndroidModule + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule + dev.hermeskotlin.android.entry3.entry3AndroidModule + dev.hermeskotlin.android.push4.push4AndroidModule + dev.hermeskotlin.android.listen4.listen4AndroidModule + dev.hermeskotlin.android.listen4.listen4PlatformModule)
         }.koin
         // Crashes kept on the phone for the next launch to show (AndroidCrashCatcher.kt); first, to catch the rest.
         installAndroidCrashCatcher(this, koin, BuildConfig.VERSION_NAME)
@@ -136,6 +136,8 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.entry3.startEntryAutomation3(this, koin)
         // The Hermes keyboard and the talk key: their components stay disabled until turned on (sensitivecontrol/).
         dev.hermeskotlin.android.sensitivecontrol.startSensitiveControl(this, koin)
+        // Other apps' audio (listen4): its consent screen and capture service stay disabled until turned on.
+        dev.hermeskotlin.android.listen4.startListen4(this, koin)
         dev.hermeskotlin.android.messages4.startMessages4(this, koin)
         // Wearables (wear3): the Bluetooth voice pendant's link, off unless turned on in Settings › Connected devices.
         koin.get<dev.hermeskotlin.android.wear3.Wear3Pendants>().start()
