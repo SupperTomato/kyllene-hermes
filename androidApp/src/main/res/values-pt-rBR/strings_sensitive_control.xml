@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sc_keyboard_label">Teclado Hermes (Kyllene)</string>
-    <string name="sc_talk_key_label">Tecla de falar do Kyllene</string>
-    <string name="sc_talk_key_service_description">Deixa uma tecla de volume, segurada ou apertada duas vezes, falar com o Hermes de qualquer app pelo chat de voz do Kyllene. Ela só vê os toques da tecla de volume escolhida nas configurações do Kyllene; não pode ler a tela, e um toque curto continua mudando o volume.</string>
+    <string name="sc_keyboard_label">Teclado Hermes (Luna)</string>
+    <string name="sc_talk_key_label">Tecla de falar do Luna</string>
+    <string name="sc_talk_key_service_description">Deixa uma tecla de volume, segurada ou apertada duas vezes, falar com o Hermes de qualquer app pelo chat de voz do Luna. Ela só vê os toques da tecla de volume escolhida nas configurações do Luna; não pode ler a tela, e um toque curto continua mudando o volume.</string>
     <string name="sc_ime_paid">Hermes, um turno pago:</string>
     <string name="sc_ime_rephrase">Reformular</string>
     <string name="sc_ime_grammar">Corrigir</string>
@@ -22,7 +22,7 @@
     <string name="sc_ime_space">Espaço</string>
     <string name="sc_ime_delete">Apagar</string>
     <string name="sc_ime_enter">Enter</string>
-    <string name="sc_ime_turned_off">O teclado Hermes está desligado nas configurações do Kyllene.</string>
+    <string name="sc_ime_turned_off">O teclado Hermes está desligado nas configurações do Luna.</string>
     <string name="sc_ime_password">O Hermes fica desligado em campos de senha.</string>
     <string name="sc_ime_private">Campo privado: só o reconhecedor do telefone. Nada vai para o Hermes.</string>
     <string name="sc_ime_private_off">Campo privado: nada vai para o Hermes, e este telefone não tem reconhecedor próprio.</string>
@@ -30,8 +30,8 @@
     <string name="sc_ime_where_phone">Ditado: neste telefone.</string>
     <string name="sc_ime_where_gateway_address">Ditado: o áudio vai para o seu gateway. O texto deste campo não é enviado.</string>
     <string name="sc_ime_where_phone_address">Ditado: neste telefone. O texto deste campo não é enviado.</string>
-    <string name="sc_ime_no_mic">Permita o microfone para o Kyllene primeiro.</string>
-    <string name="sc_ime_signed_out">Entre no Kyllene primeiro.</string>
+    <string name="sc_ime_no_mic">Permita o microfone para o Luna primeiro.</string>
+    <string name="sc_ime_signed_out">Entre no Luna primeiro.</string>
     <string name="sc_ime_no_recognizer">O reconhecedor do telefone não conseguiu iniciar.</string>
     <string name="sc_ime_confirm">Isso envia o texto do campo (ou a parte selecionada) ao Hermes como um chat novo. Cada transformação é um turno pago. Enviar?</string>
     <string name="sc_ime_send">Enviar ao Hermes</string>

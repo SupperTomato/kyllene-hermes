@@ -9,7 +9,7 @@
     <string name="wear3_ptt_sending">Vom Handy gesendet</string>
     <string name="wear3_ptt_no_voice_chat">Öffne zuerst einen Sprachchat auf dem Handy</string>
     <string name="wear3_ptt_busy">Die Sprache des Handys ist belegt</string>
-    <string name="wear3_ptt_no_answer">Keine Antwort. Aktualisiere Kyllene auf dem Handy.</string>
+    <string name="wear3_ptt_no_answer">Keine Antwort. Aktualisiere Luna auf dem Handy.</string>
     <string name="wear3_haptics">Vibration</string>
     <string name="wear3_haptics_detail">Ein Summen pro Ereignis</string>
     <string name="wear3_strong_haptics">Starke Vibration</string>

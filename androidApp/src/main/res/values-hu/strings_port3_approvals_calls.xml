@@ -24,5 +24,5 @@
     <string name="approvals3_n_confirm_detail">A Hermes lefuttatja ezt a parancsot a gépeden</string>
     <string name="approvals3_tile_label">Vészleállítás</string>
     <string name="approvals3_tile_off">Koppints az ügynök minden munkájának leállításához</string>
-    <string name="approvals3_tile_on">Be: folytatás a Kyllene beállításaiban</string>
+    <string name="approvals3_tile_on">Be: folytatás a Luna beállításaiban</string>
 </resources>

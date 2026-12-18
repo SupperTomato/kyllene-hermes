@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Kyllene</string>
+    <string name="app_name" translatable="false">Luna</string>
     <string name="shortcut_new_chat">New chat</string>
     <string name="shortcut_voice_short">Dictate</string>
     <string name="shortcut_voice">New chat with voice</string>
@@ -8,12 +8,12 @@
     <string name="shortcut_voice_chat_moved">Call Hermes moved. Hold the app icon and pin it again.</string>
 
     <!-- App lock and links -->
-    <string name="app_lock_prompt_title">Unlock Kyllene</string>
+    <string name="app_lock_prompt_title">Unlock Luna</string>
     <string name="link_no_app">No app on this phone can open that link.</string>
 
     <!-- Notification channels, as Settings › Notifications lists them -->
     <string name="channel_connection_name">Background connection</string>
-    <string name="channel_connection_description">Shown while Kyllene stays connected in the background, or works on a turn.</string>
+    <string name="channel_connection_description">Shown while Luna stays connected in the background, or works on a turn.</string>
     <string name="channel_requests_name">Approvals and questions</string>
     <string name="channel_requests_description">The agent is waiting on you.</string>
     <string name="channel_replies_name">Finished replies</string>
@@ -90,14 +90,14 @@
 
     <!-- An answer from the shade that couldn't be delivered -->
     <string name="notification_send_failed">Couldn’t send</string>
-    <string name="notification_bot_send_failed">Couldn’t send it. Open Kyllene to try again.</string>
-    <string name="notification_chat_closed">That chat isn’t open anymore. Open Kyllene to reply.</string>
-    <string name="notification_reply_send_failed">Couldn’t send it. Open Kyllene to send it again.</string>
-    <string name="notification_reply_open_app">Open Kyllene to send it again.</string>
-    <string name="notification_answer_not_connected">Not connected to the gateway. Open Kyllene to answer.</string>
+    <string name="notification_bot_send_failed">Couldn’t send it. Open Luna to try again.</string>
+    <string name="notification_chat_closed">That chat isn’t open anymore. Open Luna to reply.</string>
+    <string name="notification_reply_send_failed">Couldn’t send it. Open Luna to send it again.</string>
+    <string name="notification_reply_open_app">Open Luna to send it again.</string>
+    <string name="notification_answer_not_connected">Not connected to the gateway. Open Luna to answer.</string>
 
     <!-- Calls -->
-    <string name="call_needs_microphone">Kyllene needs the microphone for calls. The question is in the chat.</string>
+    <string name="call_needs_microphone">Luna needs the microphone for calls. The question is in the chat.</string>
 
     <!-- Phone tools: what the agent asks to do, before it happens -->
     <string name="phone_allow">Allow</string>
@@ -194,19 +194,19 @@
     <string name="phone_place_chat">\"%1$s\"</string>
     <string name="phone_place_this_chat">this chat</string>
     <!-- %1$s: the place; %2$s: where; %3$d: radius in metres; %4$s: the chat; %5$s: the message -->
-    <string name="phone_place_add_arrive">When you arrive at %1$s (%2$s, %3$d m), Kyllene sends this to %4$s as you: %5$s</string>
-    <string name="phone_place_add_leave">When you leave %1$s (%2$s, %3$d m), Kyllene sends this to %4$s as you: %5$s</string>
+    <string name="phone_place_add_arrive">When you arrive at %1$s (%2$s, %3$d m), Luna sends this to %4$s as you: %5$s</string>
+    <string name="phone_place_add_leave">When you leave %1$s (%2$s, %3$d m), Luna sends this to %4$s as you: %5$s</string>
     <string name="phone_place_arrived">Arrived at %1$s</string>
     <string name="phone_place_left">Left %1$s</string>
     <string name="phone_place_the_chat">the chat</string>
     <!-- %1$s: the chat; %2$s: the message -->
     <string name="phone_place_sent">Sent to %1$s: %2$s</string>
     <!-- %2$s: why, such as phone_place_no_reach -->
-    <string name="phone_place_not_sent">Couldn’t send it to %1$s: %2$s. Open Kyllene to send it yourself.</string>
+    <string name="phone_place_not_sent">Couldn’t send it to %1$s: %2$s. Open Luna to send it yourself.</string>
     <string name="phone_place_no_answer">the gateway didn’t answer in time</string>
-    <string name="phone_place_other_gateway">Kyllene is signed in to another gateway now</string>
+    <string name="phone_place_other_gateway">Luna is signed in to another gateway now</string>
     <string name="phone_place_not_accepted">it wasn’t accepted</string>
-    <string name="phone_place_no_reach">Kyllene couldn’t reach the gateway</string>
+    <string name="phone_place_no_reach">Luna couldn’t reach the gateway</string>
     <string name="phone_place_refused">the gateway refused it</string>
     <string name="channel_live_update_name">Live updates</string>
     <string name="notification_live_idle">Idle</string>

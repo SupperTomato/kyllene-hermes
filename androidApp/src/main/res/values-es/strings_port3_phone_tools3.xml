@@ -6,7 +6,7 @@
     <string name="pt3_alarm_stop">Detener</string>
     <string name="pt3_alarm_snooze">Posponer 10 min</string>
     <string name="pt3_alarm_cancel">Cancelar</string>
-    <string name="pt3_alarm_none">Kyllene no guarda alarmas ni temporizadores ahora.</string>
+    <string name="pt3_alarm_none">Luna no guarda alarmas ni temporizadores ahora.</string>
     <string name="pt3_alarm_channel">Alarmas de Hermes</string>
     <string name="pt3_alarm_channel_detail">Alarmas y temporizadores que puso el agente; suenan hasta que los detengas.</string>
     <string name="pt3_alarm_cancel_question">¿Cancelar esto que puso el agente: %1$s?</string>

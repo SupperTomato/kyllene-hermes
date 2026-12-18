@@ -9,7 +9,7 @@
     <string name="wear3_ptt_sending">Elküldve a telefonról</string>
     <string name="wear3_ptt_no_voice_chat">Előbb nyiss hangos csevegést a telefonon</string>
     <string name="wear3_ptt_busy">A telefon hangja foglalt</string>
-    <string name="wear3_ptt_no_answer">Nincs válasz. Frissítsd a Kyllene-t a telefonon.</string>
+    <string name="wear3_ptt_no_answer">Nincs válasz. Frissítsd a Lunát a telefonon.</string>
     <string name="wear3_haptics">Rezgés</string>
     <string name="wear3_haptics_detail">Rezgés minden eseménynél</string>
     <string name="wear3_strong_haptics">Erős rezgés</string>

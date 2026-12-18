@@ -18,14 +18,14 @@
     <string name="ea3_bot_working">工作中</string>
     <string name="ea3_bot_idle">空闲</string>
     <string name="ea3_bot_as_of">截至 %1$s</string>
-    <string name="ea3_bot_empty">打开一次 Kyllene 以列出你的机器人。</string>
+    <string name="ea3_bot_empty">打开一次 Luna 以列出你的机器人。</string>
     <string name="ea3_bot_widget_label">机器人状态</string>
     <string name="ea3_bot_widget_description">你的机器人：谁在等你，谁在工作。</string>
     <string name="ea3_widget_camera_label">相机</string>
     <string name="ea3_widget_photos_label">照片</string>
-    <string name="ea3_floating_head">Kyllene 聊天</string>
-    <string name="ea3_reader_label">Kyllene 助理屏幕读取</string>
-    <string name="ea3_reader_description">仅在你把 Kyllene 作为助理唤起且 Android 未提供屏幕时读取一次屏幕。不响应任何事件，跳过密码字段，不保存任何内容。</string>
-    <string name="ea3_tasker_event_label">Kyllene 事件</string>
+    <string name="ea3_floating_head">Luna 聊天</string>
+    <string name="ea3_reader_label">Luna 助理屏幕读取</string>
+    <string name="ea3_reader_description">仅在你把 Luna 作为助理唤起且 Android 未提供屏幕时读取一次屏幕。不响应任何事件，跳过密码字段，不保存任何内容。</string>
+    <string name="ea3_tasker_event_label">Luna 事件</string>
     <string name="ea3_pip_label">画中画聊天</string>
 </resources>
