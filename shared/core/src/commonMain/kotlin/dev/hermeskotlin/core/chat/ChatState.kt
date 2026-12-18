@@ -414,6 +414,8 @@ data class ChatState(
     val openReasoning: OpenReasoning? = null,
     /** Gateway and turn status beyond the reply: stalls, restarts, reclaims, warnings, MoA, process output (GatewayEvents3.kt). */
     val gev: GevState = GevState(),
+    /** The next prompt Hermes suggests after a finished turn (`prompt.suggestion`, PromptSuggestions.kt). */
+    val promptSuggestion: PromptSuggestionTrack = PromptSuggestionTrack(),
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 

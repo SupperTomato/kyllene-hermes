@@ -3656,6 +3656,9 @@ class ChatSession(
 
     fun dismissError() = _state.update { it.copy(error = null, refused = null) }
 
+    /** The user closed Hermes's suggested next prompt; the next turn's shows again (PromptSuggestions.kt). */
+    fun dismissPromptSuggestion() = _state.update { it.copy(promptSuggestion = it.promptSuggestion.dismiss()) }
+
     /** Hides a gateway notice on this phone (its ×). The gateway isn't told. */
     fun dismissNotice(key: String) = _state.update { it.withoutNotice(key) }
 

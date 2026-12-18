@@ -1426,13 +1426,17 @@ class ChatViewModel(
     }
 
     override fun useSuggestedReply(reply: SuggestedReply) {
+        // Hermes's own suggestion (prompt.suggestion) first, then the Next Prompt plugin's (chatextras4).
+        if (dev.hermeskotlin.ui.chatextras4.PromptSuggestion4.use(session.value, composer, reply)) return
         // Only into an empty composer, where the chip shows: what the user typed is never replaced.
         if (reply != nextPrompt.suggestion.value || composer.text.isNotEmpty()) return
         composer.setTextAndPlaceCursorAtEnd(reply.text)
         nextPrompt.used()
     }
 
-    override fun dismissSuggestedReply() = nextPrompt.dismiss()
+    override fun dismissSuggestedReply() {
+        if (!dev.hermeskotlin.ui.chatextras4.PromptSuggestion4.dismiss(session.value)) nextPrompt.dismiss()
+    }
 
     /** Prompt history is suggested for a one-line prompt of a few characters, when Settings turns it on. */
     private fun isHistoryQuery(text: String): Boolean =
