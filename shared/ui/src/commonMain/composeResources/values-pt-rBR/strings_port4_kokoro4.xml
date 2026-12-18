@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="kokoro4_label_phone">Este telefone</string>
+    <string name="kokoro4_label_phone">Este telefone (Kokoro)</string>
     <string name="kokoro4_label_hermes">Voz do Hermes</string>
     <string name="kokoro4_label_wyoming">Servidor Wyoming</string>
     <string name="kokoro4_label_server">Servidor de voz</string>
-    <string name="kokoro4_choice_phone">Kokoro, offline; a voz do telefone para outros idiomas</string>
+    <string name="kokoro4_choice_phone">Kokoro, offline. Outros idiomas: a voz do Android, a conversão de texto em voz embutida no telefone</string>
     <string name="kokoro4_choice_hermes">A conversão de texto em voz do seu gateway</string>
     <string name="kokoro4_choice_wyoming">Seu próprio servidor Piper</string>
     <string name="kokoro4_choice_server">Seu próprio servidor de voz compatível com OpenAI</string>
     <string name="kokoro4_ready_title">O Kokoro está neste telefone</string>
-    <string name="kokoro4_ready_detail">Ele lê inglês e mandarim offline; a voz do telefone lê os outros idiomas. Nada vai para o gateway.</string>
+    <string name="kokoro4_ready_detail">Ele lê inglês e mandarim offline; a voz do Android lê os outros idiomas. Nada vai para o gateway.</string>
     <string name="kokoro4_missing_title">O Kokoro ainda não está neste telefone</string>
-    <string name="kokoro4_missing_detail">Enquanto isso, a voz do telefone lê as respostas. Um download de %1$s do Hugging Face, com cada arquivo verificado.</string>
+    <string name="kokoro4_missing_detail">Enquanto isso, a voz do Android lê as respostas. Um download de %1$s do Hugging Face, com cada arquivo verificado.</string>
     <string name="kokoro4_downloading_title">Baixando o Kokoro…</string>
-    <string name="kokoro4_downloading_detail">%1$s de %2$s. Enquanto isso, a voz do telefone lê as respostas.</string>
+    <string name="kokoro4_downloading_detail">%1$s de %2$s. Enquanto isso, a voz do Android lê as respostas.</string>
     <string name="kokoro4_failed_title">O download do Kokoro parou</string>
-    <string name="kokoro4_meanwhile">Enquanto isso, a voz do telefone lê as respostas.</string>
+    <string name="kokoro4_meanwhile">Enquanto isso, a voz do Android lê as respostas.</string>
     <string name="kokoro4_unsupported_title">O Kokoro não roda neste telefone</string>
-    <string name="kokoro4_unsupported_detail">Ele precisa de um processador ARM de 64 bits. A voz do telefone lê as respostas.</string>
+    <string name="kokoro4_unsupported_detail">Ele precisa de um processador ARM de 64 bits. A voz do Android lê as respostas.</string>
     <string name="kokoro4_download">Baixar · %1$s</string>
     <string name="kokoro4_download_again">Baixar de novo · %1$s</string>
-    <string name="kokoro4_hint">A voz do telefone lê até o Kokoro (%1$s) chegar.</string>
+    <string name="kokoro4_hint">A voz do Android lê até o Kokoro (%1$s) chegar.</string>
     <string name="kokoro4_hint_downloading">Kokoro: %1$s de %2$s</string>
     <string name="kokoro4_hint_failed">O download do Kokoro parou</string>
     <string name="kokoro4_nothing_speaks">Nada neste telefone conseguiu ler esta resposta em voz alta, então ela fica como texto. Baixe o Kokoro em Configurações › Voz ou adicione uma voz para o idioma dela nas configurações de texto para voz do Android.</string>

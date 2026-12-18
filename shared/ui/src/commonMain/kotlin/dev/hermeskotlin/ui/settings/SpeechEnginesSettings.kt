@@ -164,8 +164,9 @@ private fun SpeechOutputRows(settings: AppSettings, onUpdate: ((AppSettings) -> 
         options = kokoro4VoiceOptions(outputs),
         selected = picked,
         onSelect = { choice -> onUpdate { it.copy(speechOutputSource = choice) } },
+        // Kokoro's card right under This phone.
+        under = { if (it == SpeechOutputSource.OnPhone) Engines4PhoneVoiceRow() },
     )
-    if (picked == SpeechOutputSource.OnPhone) Engines4PhoneVoiceRow()
     if (settings.speechOutputSource == SpeechOutputSource.Wyoming) {
         Divider()
         SpeechTextField(

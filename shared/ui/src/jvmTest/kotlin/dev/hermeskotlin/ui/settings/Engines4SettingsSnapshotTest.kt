@@ -25,13 +25,15 @@ class Engines4SettingsSnapshotTest {
     private val page = Modifier.padding(horizontal = 16.dp, vertical = 16.dp)
 
     @Composable
-    private fun Choice(selected: SpeechOutputSource, detail: String? = null) = Kokoro4VoiceChoice(
+    private fun Choice(selected: SpeechOutputSource, detail: String? = null, under: @Composable (SpeechOutputSource) -> Unit = {}) = Kokoro4VoiceChoice(
         "Voice replies with",
         detail,
         "Used by Read aloud, voice chats, Talk and the watch.",
         kokoro4VoiceOptions(SpeechOutputSource.entries),
         selected,
-    ) {}
+        onSelect = {},
+        under = under,
+    )
 
     @Test
     fun drawsTheVoiceChoiceAndThePhoneVoiceCard() {
@@ -40,8 +42,8 @@ class Engines4SettingsSnapshotTest {
             val phone = magpieLunaSnapshot("engines4-phone-voice-$mode", widthDp = 360, heightDp = 1180, dark = dark) {
                 LunaStack(page) {
                     LunaGroup("Speech engines") {
-                        Choice(SpeechOutputSource.OnPhone)
-                        Engines4PhoneVoiceView(Kokoro4Pack.Missing)
+                        // Kokoro's card under This phone, as the page draws it.
+                        Choice(SpeechOutputSource.OnPhone) { if (it == SpeechOutputSource.OnPhone) Engines4PhoneVoiceView(Kokoro4Pack.Missing) }
                     }
                     // The card's other states, one at a time as the page shows them.
                     LunaGroup("While it downloads") { Engines4PhoneVoiceView(Kokoro4Pack.Downloading(86 * mb, 215 * mb)) }
