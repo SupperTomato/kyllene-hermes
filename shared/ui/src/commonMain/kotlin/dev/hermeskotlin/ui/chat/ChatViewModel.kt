@@ -1784,8 +1784,10 @@ class ChatViewModel(
         listening2Learn(dictated, text, settings.settings.value)
         dictated = null
         val outgoing = (if (comments.isEmpty()) shaped.text else formatReview(comments, shaped.text)).let { if (oneWay) dictation3OneWayText(it) else it }
+            // A chat linked to this computer tells Hermes once how to ask for commands (desktop4/LocalComputer4Send.kt).
+            .let { dev.hermeskotlin.ui.desktop4.localComputer4Outgoing(settings.settings.value, target?.gateway?.gatewayUrl?.value, target?.profile, state.value.storedSessionId ?: target?.storedSessionId, it) }
         // The bubble shows what was typed, not the mode's instruction around it.
-        val shown = shaped.display?.takeIf { comments.isEmpty() && !oneWay }
+        val shown = shaped.display?.takeIf { comments.isEmpty() && !oneWay } ?: dev.hermeskotlin.ui.desktop4.localComputer4Shown(outgoing)
         // Dictated, its reply may be read aloud; typed, it quiets the voice (SpokenReplies).
         spokenReplies.sending(chat, text, chat.gateway, chat.profile)
         tidy.dismiss()

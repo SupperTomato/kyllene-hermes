@@ -822,6 +822,12 @@ data class AppSettings(
      */
     @DeviceLocal
     val kokoro4PhoneVoiceSet: Boolean = false,
+    /**
+     * desktop4: the notes vault's folder on the gateway, and Hermes running commands on this computer (desktop app; off,
+     * and then only in chats linked to it, each command asked first). This device's only (core/desktop4).
+     */
+    @DeviceLocal
+    val desktop4: dev.hermeskotlin.core.desktop4.Desktop4Settings = dev.hermeskotlin.core.desktop4.Desktop4Settings(),
 )
 
 /** Where [AppSettings.lastProjects] keeps [gateway]'s project for [profile] (null: the launch profile). */

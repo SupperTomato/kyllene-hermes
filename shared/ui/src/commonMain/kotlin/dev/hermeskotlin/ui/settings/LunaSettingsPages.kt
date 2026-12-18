@@ -291,6 +291,8 @@ private fun AccountPage(d: LunaSettingsDeps) {
         dev.hermeskotlin.ui.reach.ReachSettingsSection(d.gateway)
         // Ways in: SSH, the encrypted relay, the built-in tailnet node, the SSH terminal (transport/Transports4Pages.kt).
         dev.hermeskotlin.ui.transport.Transports4SettingsSection(d.gateway)
+        // The gateway PC's clipboard and the notes vault on it (desktop4/Desktop4Pages.kt).
+        dev.hermeskotlin.ui.desktop4.Desktop4GatewaySection(d.gateway)
         LunaGroup(stringResource(Res.string.luna_settings_group_gateway)) {
             d.gatewayAdminRows()
             Divider()
@@ -1242,6 +1244,8 @@ private fun DesktopPage(d: LunaSettingsDeps) {
         }
         // The count on the app's icon and middle-click paste (AppDesktopSettings.kt), each with a Divider after.
         AppDesktopDesktopRows(settings, onUpdate)
+        // Hermes running commands on this computer, off by default (desktop4/LocalComputer4Chat.kt).
+        dev.hermeskotlin.ui.desktop4.LocalComputer4SettingsRows(settings, onUpdate)
         Field(
             stringResource(Res.string.settings_zoom),
             detail = stringResource(

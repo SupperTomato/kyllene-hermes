@@ -3715,7 +3715,9 @@ internal fun UserBubble(
     // Recalled memory a provider put in the prompt shows folded under it, not in it (replycards/MemoryCards.kt).
     val memoryLift = dev.hermeskotlin.ui.replycards.rememberMemoryLift(message)
     @Suppress("NAME_SHADOWING")
-    val message = if (memoryLift != null) message.copy(text = memoryLift.text) else message
+    val message = (if (memoryLift != null) message.copy(text = memoryLift.text) else message)
+        // A linked chat's note to Hermes about this computer isn't shown in the prompt read back (desktop4).
+        .let { m -> dev.hermeskotlin.ui.desktop4.localComputer4Shown(m.text)?.let { m.copy(text = it) } ?: m }
     val shape = userBubbleShape()
     // A long prompt (a reading pasted in, say) shows its first lines, with Show all to open it.
     var unfolded by rememberSaveable(message.key) { mutableStateOf(false) }

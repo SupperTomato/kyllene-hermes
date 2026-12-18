@@ -249,6 +249,8 @@ fun App(
                         dev.hermeskotlin.ui.botscreen.BotScreenOverlay()
                         // Pause a bot, forget a topic, what Hermes learned this week, Nous Portal (agents4/Agents4Pages.kt).
                         dev.hermeskotlin.ui.agents4.Agents4Overlay()
+                        // The gateway PC's clipboard and the notes vault (desktop4/Desktop4Pages.kt).
+                        dev.hermeskotlin.ui.desktop4.Desktop4Overlay()
                     }
                 }
             }
@@ -1300,6 +1302,8 @@ private fun Home(
             dev.hermeskotlin.ui.skilltools.ToolsQuickMenuAction(toolsQuick, dismiss)
             dev.hermeskotlin.ui.memorybots.ChatPersonalityMenuAction(chatPersonality, dismiss)
             dev.hermeskotlin.ui.entry3.Entry3PipMenuAction(dismiss)
+            // Link this computer to the chat for Hermes's commands, or unlink it (desktop4/LocalComputer4Chat.kt).
+            dev.hermeskotlin.ui.desktop4.LocalComputer4MenuAction(route.target.gateway.gatewayUrl.value, route.target.profile, openSessionId, dismiss)
             // For me and Share replay (chatextras4).
             dev.hermeskotlin.ui.chatextras4.ChatExtras4MenuActions(chatextras4Panels, dismiss)
         },
@@ -1308,6 +1312,8 @@ private fun Home(
     ChatFilesOverlays(chatFiles, route.target.gateway.gatewayUrl, route.target.profile, chatState, onOpenChat = app::openSession)
     dev.hermeskotlin.ui.chatextras4.ChatExtras4Overlays(chatextras4Panels, route.target.gateway.gatewayUrl, route.target.profile, openSessionId, chatState, route.target.bot?.label ?: chatState.title?.takeIf { it.isNotBlank() } ?: route.target.title ?: untitled)
     dev.hermeskotlin.ui.livenotes.LiveNotesOverlay(liveNotes, route.target.gateway.gatewayUrl, route.target.profile)
+    // A linked chat's blocks for this computer, shown and run only on Run (desktop4/LocalComputer4Chat.kt).
+    dev.hermeskotlin.ui.desktop4.LocalComputer4ChatOverlay(route.target.gateway.gatewayUrl.value, route.target.profile, openSessionId, chatState, chat::sendPrompt)
     dev.hermeskotlin.ui.voice.RecentAudioOverlay(recentAudio, route.target.gateway.gatewayUrl, route.target.profile) { id, title -> app.openSession(id, title) }
     dev.hermeskotlin.ui.skilltools.ToolsQuickOverlay(toolsQuick, route.target.gateway.gatewayUrl, route.target.profile)
     dev.hermeskotlin.ui.memorybots.ChatPersonalityOverlay(chatPersonality, route.target.gateway.gatewayUrl, route.target.profile, chat::runGatewayCommand)
