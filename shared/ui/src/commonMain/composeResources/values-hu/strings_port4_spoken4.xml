@@ -1,0 +1,11 @@
+<resources>
+    <string name="spoken4_queue_switch">Válaszok sorba állítása későbbre</string>
+    <string name="spoken4_queue_detail">A Felolvasás a hallgatási listára teszi a választ. A lejátszás a listából indítható.</string>
+    <string name="spoken4_queue_title">Hallgatási lista</string>
+    <string name="spoken4_queue_empty">Válaszd a válasz menüjében a Hozzáadás a hallgatási listához lehetőséget.</string>
+    <string name="spoken4_queue_play">Lista lejátszása</string>
+    <string name="spoken4_queue_paragraph">Bekezdés %1$d / %2$d</string>
+    <string name="spoken4_queue_speed">Felolvasás sebessége · %1$s×</string>
+    <string name="spoken4_queue_remove">Eltávolítás</string>
+    <string name="spoken4_queue_add">Hozzáadás a hallgatási listához</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="spoken4_queue_switch">Guardar respuestas para escuchar después</string>
+    <string name="spoken4_queue_detail">Leer en voz alta añade la respuesta a la lista. Inicia la reproducción allí.</string>
+    <string name="spoken4_queue_title">Lista de escucha</string>
+    <string name="spoken4_queue_empty">Usa Añadir a la lista de escucha en el menú de la respuesta.</string>
+    <string name="spoken4_queue_play">Reproducir lista</string>
+    <string name="spoken4_queue_paragraph">Párrafo %1$d / %2$d</string>
+    <string name="spoken4_queue_speed">Velocidad de lectura · %1$s×</string>
+    <string name="spoken4_queue_remove">Quitar</string>
+    <string name="spoken4_queue_add">Añadir a la lista de escucha</string>
+</resources>

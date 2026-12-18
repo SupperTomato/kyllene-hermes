@@ -1,0 +1,11 @@
+<resources>
+    <string name="spoken4_queue_switch">Queue replies for later</string>
+    <string name="spoken4_queue_detail">Read aloud adds the reply to Listening. Start playback from this list.</string>
+    <string name="spoken4_queue_title">Listening</string>
+    <string name="spoken4_queue_empty">Use Add to Listening in a reply’s menu to save it here.</string>
+    <string name="spoken4_queue_play">Play queue</string>
+    <string name="spoken4_queue_paragraph">Paragraph %1$d / %2$d</string>
+    <string name="spoken4_queue_speed">Reading speed · %1$s×</string>
+    <string name="spoken4_queue_remove">Remove</string>
+    <string name="spoken4_queue_add">Add to Listening</string>
+</resources>

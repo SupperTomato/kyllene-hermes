@@ -1,0 +1,11 @@
+<resources>
+    <string name="spoken4_queue_switch">Mettre les réponses en file d’écoute</string>
+    <string name="spoken4_queue_detail">Lire à voix haute ajoute la réponse à la liste d’écoute. Lancez la lecture depuis cette liste.</string>
+    <string name="spoken4_queue_title">Liste d’écoute</string>
+    <string name="spoken4_queue_empty">Dans le menu d’une réponse, choisissez Ajouter à la liste d’écoute.</string>
+    <string name="spoken4_queue_play">Lire la liste</string>
+    <string name="spoken4_queue_paragraph">Paragraphe %1$d / %2$d</string>
+    <string name="spoken4_queue_speed">Vitesse de lecture · %1$s×</string>
+    <string name="spoken4_queue_remove">Retirer</string>
+    <string name="spoken4_queue_add">Ajouter à la liste d’écoute</string>
+</resources>

@@ -834,6 +834,7 @@ private fun VoiceReadAloudPage(d: LunaSettingsDeps) {
     LunaStack {
         LunaGroup(stringResource(Res.string.luna_settings_voice_read)) {
             VoiceOutputSettings(d.settings, d.onUpdate)
+            Spoken4ListeningSettings(d.settings, d.onUpdate, d.gatewayUrl)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_voices)) {
             VoiceOutput3SettingsRows(d.settings, d.onUpdate, d.gatewayUrl)

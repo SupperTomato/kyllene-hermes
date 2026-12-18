@@ -2266,7 +2266,15 @@ class ChatViewModel(
 
     override fun readAloud(key: String, text: String) {
         val target = target ?: return
+        if (settings.settings.value?.spoken4?.queueInsteadOfReading == true && enqueueListening(key, text)) return
         voice.readAloud(key, text, target.gateway.gatewayUrl, target.profile)
+    }
+
+    internal fun enqueueListening(key: String, text: String): Boolean {
+        val target = target ?: return false
+        val listening = dev.hermeskotlin.ui.voice.spoken4Listening() ?: return false
+        viewModelScope.launch { listening.add(key, text, target.gateway.gatewayUrl, target.profile) }
+        return true
     }
 
     override fun stopReading() = voice.stopReading()

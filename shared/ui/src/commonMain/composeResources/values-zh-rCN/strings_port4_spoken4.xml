@@ -1,0 +1,11 @@
+<resources>
+    <string name="spoken4_queue_switch">将回复加入稍后收听</string>
+    <string name="spoken4_queue_detail">点按朗读会将回复加入收听列表。请从列表开始播放。</string>
+    <string name="spoken4_queue_title">收听列表</string>
+    <string name="spoken4_queue_empty">在回复菜单中选择「加入收听列表」。</string>
+    <string name="spoken4_queue_play">播放列表</string>
+    <string name="spoken4_queue_paragraph">第 %1$d 段 / 共 %2$d 段</string>
+    <string name="spoken4_queue_speed">朗读语速 · %1$s×</string>
+    <string name="spoken4_queue_remove">移除</string>
+    <string name="spoken4_queue_add">加入收听列表</string>
+</resources>

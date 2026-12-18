@@ -1,0 +1,11 @@
+<resources>
+    <string name="spoken4_queue_switch">Antworten für später einreihen</string>
+    <string name="spoken4_queue_detail">Vorlesen legt die Antwort in der Hörliste ab. Starte die Wiedergabe dort.</string>
+    <string name="spoken4_queue_title">Hörliste</string>
+    <string name="spoken4_queue_empty">Wähle im Antwortmenü Zur Hörliste hinzufügen.</string>
+    <string name="spoken4_queue_play">Liste abspielen</string>
+    <string name="spoken4_queue_paragraph">Absatz %1$d / %2$d</string>
+    <string name="spoken4_queue_speed">Lesetempo · %1$s×</string>
+    <string name="spoken4_queue_remove">Entfernen</string>
+    <string name="spoken4_queue_add">Zur Hörliste hinzufügen</string>
+</resources>

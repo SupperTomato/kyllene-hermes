@@ -263,7 +263,7 @@ class VoiceController(
             cancelDictation()
             // Cut off by a voice chat: kept for a Replay.
             readingTicket?.interrupted = true
-            stopReading()
+            stopReading(user = false)
         }
         scope.coroutineContext[Job]?.invokeOnCompletion { quiet() }
         // A typed message quiets automatic speech, and ends a voice chat where Settings says so.
@@ -281,7 +281,7 @@ class VoiceController(
      * to fall quiet.
      */
     private fun onTyped(gateway: GatewayUrl?) {
-        if (automaticReading && (gateway == null || gateway == readingGateway)) stopReading()
+        if (automaticReading && (gateway == null || gateway == readingGateway)) stopReading(user = false)
         if (chatJob?.isActive != true || gateway != null && chatGateway != null && gateway != chatGateway) return
         // A live call can't be quieted a turn at a time: typing hangs it up, and its panel says why.
         if (listening.prefs.listenTypingEndsCall || _chat.value.live) {
@@ -395,7 +395,7 @@ class VoiceController(
         LaterRepliesInput.spoken(session)
         cancelDictation()
         // The voice chat has the speaker now.
-        stopReading()
+        stopReading(user = false)
         // Connecting while it checks for a live call: nothing listens yet, so Mute isn't offered until it does.
         val inputMode = options.inputMode
         _chat.value = VoiceChatState(VoicePhase.Connecting, inputMode = inputMode)
@@ -628,7 +628,7 @@ class VoiceController(
         away = true
         outOfSight = true
         cancelDictation()
-        if (!readingHeld) stopReading()
+        if (!readingHeld) stopReading(user = false)
         if (!held) stopChat()
         // Push to talk or Talk waiting for a press goes with Luna, so the buttons go back to music, unless it's to keep
         // them out of sight (Settings › Voice › Earphone button in the background).
@@ -1970,13 +1970,30 @@ class VoiceController(
      * without its code, links, pictures and files. A reply already being read stops first. Not while a voice chat
      * or dictation runs: they have the speaker and the microphone.
      */
-    fun readAloud(key: String, reply: String, gateway: GatewayUrl, profile: String?, automatic: Boolean = false) {
+    fun readAloud(key: String, reply: String, gateway: GatewayUrl, profile: String?, automatic: Boolean = false) =
+        startReading(key, reply, gateway, profile, automatic, respectHold = automatic)
+
+    internal fun readLaterReply(key: String, reply: String, gateway: GatewayUrl, profile: String?) =
+        startReading(key, reply, gateway, profile, automatic = false, respectHold = true)
+
+    internal fun readQueued(entry: dev.hermeskotlin.core.voice.Spoken4QueueEntry, gateway: GatewayUrl, queue: Spoken4Listening) =
+        startReading(entry.key, entry.paragraphs[entry.next], gateway, entry.profile, false, queue, respectHold = true)
+
+    private fun startReading(
+        key: String,
+        reply: String,
+        gateway: GatewayUrl,
+        profile: String?,
+        automatic: Boolean,
+        queued: Spoken4Listening? = null,
+        respectHold: Boolean = false,
+    ) {
         // A chat on another screen listens too: its open microphone would take the reading for the person talking.
         if (chatJob?.isActive == true || dictationJob?.isActive == true || VoiceChats.on) return
         // The reading this one takes over from didn't play to its end: it stays kept for a Replay.
         readingTicket?.interrupted = true
-        stopReading()
-        val text = readAloudText(reply)
+        stopReading(user = false)
+        val text = if (queued == null) readAloudText(reply) else reply
         if (text.isEmpty()) return
         // Its volume is looked at afresh (VoiceOutputLine).
         output.reset()
@@ -1984,7 +2001,7 @@ class VoiceController(
         automaticReading = automatic
         readingGateway = gateway
         // Another screen's or window's reading stops: the player and its Pause are one for all, and so is the hold.
-        Readings.current?.takeIf { it !== this }?.stopReading()
+        Readings.current?.takeIf { it !== this }?.stopReading(user = false)
         Readings.current = this
         // Started from the screen, so Luna is in sight.
         away = false
@@ -1995,44 +2012,46 @@ class VoiceController(
             onLost = {
                 readingHeld = false
                 // Refused after the app already went away: it can't go on from there.
-                if (away) stopReading()
+                if (away) stopReading(user = false)
             },
         ) == true
         // Earphones gone mid-reading: it pauses there rather than going on from the phone's speaker.
         readingWatch?.invoke()
         readingWatch = (player as? VoiceHeadsetAudio)?.watchOutput { scope.launch { if (Readings.current === this@VoiceController) pauseReading() } }
-        val keptAs = "$gateway\n${profile.orEmpty()}\n$text"
         val ticket = VoiceOutput3ReadingTicket(key).also { readingTicket = it }
-        voiceOutput3KeepUnplayed(appScope, listening.prefs, key, reply, gateway, profile, readingSession())
+        if (queued == null) voiceOutput3KeepUnplayed(appScope, listening.prefs, key, reply, gateway, profile, readingSession())
         // Started once it's [readingJob], so its end can tell whether a newer one took over.
         val job = scope.launch(start = CoroutineStart.LAZY) {
             var error: String? = null
             var whole = false
             try {
-                // The first thing that went wrong says why; what follows from it says less. Read through the player, so
-                // it can be moved in and sped up; what the gateway can't voice, the phone's own voice says.
-                val device = (player as? DeviceSpeech)?.takeIf { options.deviceSpeech }
-                val speed = listening.prefs.voiceOutput3.readAloudSpeed
-                // Parts in a language the gateway's voice can't speak go to the phone's voice (VoiceOutput3Speech.kt).
-                val route = voiceOutput3ReadAloudRoute(listening.prefs, device, gateway, profile)
-                whole = readAloudPlayer.read(
-                    key, text, gateway, profile, keptAs, speed,
-                    onError = { if (error == null) error = it },
-                    onDevice = device?.let { phone ->
-                        { rest, _ ->
-                            playing.value = true
-                            try {
-                                voiceOutput3SayOnDevice(phone, rest, listening.prefs, gateway, profile, speed)
-                            } finally {
-                                playing.value = false
+                suspend fun play(key: String, text: String, profile: String?, speed: Float): Boolean {
+                    // The first thing that went wrong says why; what follows from it says less. Read through the player, so
+                    // it can be moved in and sped up; what the gateway can't voice, the phone's own voice says.
+                    val device = (player as? DeviceSpeech)?.takeIf { options.deviceSpeech }
+                    // Parts in a language the gateway's voice can't speak go to the phone's voice (VoiceOutput3Speech.kt).
+                    val route = voiceOutput3ReadAloudRoute(listening.prefs, device, gateway, profile)
+                    return readAloudPlayer.read(
+                        key, text, gateway, profile, "$gateway\n${profile.orEmpty()}\n$text", speed,
+                        onError = { if (error == null) error = it },
+                        onDevice = device?.let { phone ->
+                            { rest, _ ->
+                                playing.value = true
+                                try {
+                                    voiceOutput3SayOnDevice(phone, rest, listening.prefs, gateway, profile, speed)
+                                } finally {
+                                    playing.value = false
+                                }
                             }
-                        }
-                    },
-                    route = route,
-                )
+                        },
+                        route = route,
+                    ).let { it && (queued == null || error == null) }
+                }
+                whole = if (queued == null) play(key, text, profile, listening.prefs.voiceOutput3.readAloudSpeed)
+                else queued.read(gateway) { entry, speed -> play(entry.key, entry.paragraphs[entry.next], entry.profile, speed) }
             } finally {
                 // Heard, or stopped on purpose: no Replay. Broken off (an error, another reading, the app closed): kept.
-                voiceOutput3ReadingEnded(appScope, ticket, whole, coroutineContext.job.isCancelled)
+                if (queued == null) voiceOutput3ReadingEnded(appScope, ticket, whole, coroutineContext.job.isCancelled)
                 // Stopped, or another reply started: that one keeps its own state.
                 if (readingJob === coroutineContext.job) {
                     readingJob = null
@@ -2048,7 +2067,7 @@ class VoiceController(
     }
 
     /** Stops the reply being read aloud, and clears why the last one couldn't be. */
-    fun stopReading() {
+    fun stopReading(user: Boolean = true) {
         automaticReading = false
         readingJob?.cancel()
         readingJob = null
@@ -2119,8 +2138,8 @@ class VoiceController(
             return
         }
         // The microphone would hear it, and another screen's or window's reading too (the assistant called up over it).
-        stopReading()
-        Readings.current?.takeIf { it !== this }?.stopReading()
+        stopReading(user = false)
+        Readings.current?.takeIf { it !== this }?.stopReading(user = false)
         // A wake phrase listen under way lets go of the microphone.
         WakePhraseMic.claim()
         _dictation.value = DictationState(recording = true)
@@ -2249,7 +2268,7 @@ class VoiceController(
     fun stopAll() {
         stopChat()
         cancelDictation()
-        stopReading()
+        stopReading(user = false)
     }
 
     private companion object {

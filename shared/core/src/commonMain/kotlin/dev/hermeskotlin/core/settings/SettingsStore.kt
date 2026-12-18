@@ -784,6 +784,9 @@ data class AppSettings(
     val forMeFromHermes: Boolean = false,
     /** Speech in and out, round 4: Whisper's phantom phrases, priming, the silent headset microphone, the speech server's model and voice, spoken digests, adaptive volume (Voice4Settings.kt). */
     val voice4: Voice4Settings = Voice4Settings(),
+    // --- spoken4 (round 4) ---
+    /** Spoken prefixes, the pause after you stop playback, the go-ahead before effects, the Listening list's speeds (Spoken4Settings.kt). */
+    val spoken4: Spoken4Settings = Spoken4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */
