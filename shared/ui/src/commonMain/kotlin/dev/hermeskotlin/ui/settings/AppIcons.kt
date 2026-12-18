@@ -12,11 +12,12 @@ enum class AppIconGroup(val titleRes: StringResource) {
 }
 
 /**
- * The launcher icons Herald comes with. [Blue] is the brand icon every install starts with; the colors are the
+ * The launcher icons Herald comes with. [Blue] is the brand icon every install starts with (Luna's moon since the redesign); the colors are the
  * accents', and the patterns put the outlined mark over a print.
  */
 enum class AppIcon(val labelRes: StringResource, val group: AppIconGroup) {
-    Blue(Res.string.app_icon_blue, AppIconGroup.Colors),
+    // Luna's moon now; the name stays, as the stored choice and the launcher alias are called by it.
+    Blue(Res.string.luna_app_icon_moon, AppIconGroup.Colors),
     Violet(Res.string.app_icon_violet, AppIconGroup.Colors),
     Green(Res.string.app_icon_green, AppIconGroup.Colors),
     Orange(Res.string.app_icon_orange, AppIconGroup.Colors),

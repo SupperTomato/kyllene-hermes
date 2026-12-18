@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna's look: Settings › Appearance › Sky, the moon's phases, the new accents (LunaSkySettingsRows.kt). -->
+<resources>
+    <string name="luna_sky">Égbolt</string>
+    <string name="luna_sky_stars">Csillagok a kezdőképernyőn</string>
+    <string name="luna_sky_stars_detail">Lassan pislákolnak; energiatakarékos módban nem</string>
+    <string name="luna_sky_glow">Holdfény</string>
+    <string name="luna_sky_glow_detail">Lágy fény minden képernyő teteje mögött</string>
+    <string name="luna_real_moon">Kövesse a valódi Holdat</string>
+    <string name="luna_real_moon_detail">Hermes holdja a ma esti fázist mutatja (%1$s)</string>
+    <string name="luna_moon_new">Újhold</string>
+    <string name="luna_moon_waxing_crescent">Növekvő sarló</string>
+    <string name="luna_moon_first_quarter">Első negyed</string>
+    <string name="luna_moon_waxing_gibbous">Növekvő hold</string>
+    <string name="luna_moon_full">Telihold</string>
+    <string name="luna_moon_waning_gibbous">Fogyó hold</string>
+    <string name="luna_moon_last_quarter">Utolsó negyed</string>
+    <string name="luna_moon_waning_crescent">Fogyó sarló</string>
+    <string name="luna_accent_gold">Arany</string>
+    <string name="luna_accent_silver">Ezüst</string>
+    <string name="luna_accent_rose">Rózsa</string>
+    <string name="luna_accent_aurora">Sarki fény</string>
+    <string name="luna_accent_periwinkle">Meténg</string>
+    <string name="luna_style_moonlight">Holdfény</string>
+    <string name="luna_app_icon_moon">Hold</string>
+</resources>

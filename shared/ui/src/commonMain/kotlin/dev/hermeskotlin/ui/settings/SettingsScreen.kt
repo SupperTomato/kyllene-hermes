@@ -689,6 +689,7 @@ internal fun SettingsView(
                         )
                     }
                     PortAppearanceRows(settings, onUpdate)
+                    LunaSkySettingsRows(settings, onUpdate)
                     // Typeface, the gateway's skin, palette editor and saved themes, high contrast, blob faces, pet, wallpaper.
                     dev.hermeskotlin.ui.appearance3.Appearance3SettingsRows(settings, onUpdate)
                     Divider()

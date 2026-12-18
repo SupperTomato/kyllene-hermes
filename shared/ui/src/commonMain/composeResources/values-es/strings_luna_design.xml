@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna's look: Settings › Appearance › Sky, the moon's phases, the new accents (LunaSkySettingsRows.kt). -->
+<resources>
+    <string name="luna_sky">Cielo</string>
+    <string name="luna_sky_stars">Estrellas en la pantalla de inicio</string>
+    <string name="luna_sky_stars_detail">Titilan despacio; se apagan con el ahorro de batería</string>
+    <string name="luna_sky_glow">Brillo de luna</string>
+    <string name="luna_sky_glow_detail">Luz suave detrás de la parte superior de cada pantalla</string>
+    <string name="luna_real_moon">Seguir la luna real</string>
+    <string name="luna_real_moon_detail">La luna de Hermes muestra la fase de esta noche (%1$s)</string>
+    <string name="luna_moon_new">Luna nueva</string>
+    <string name="luna_moon_waxing_crescent">Luna creciente</string>
+    <string name="luna_moon_first_quarter">Cuarto creciente</string>
+    <string name="luna_moon_waxing_gibbous">Gibosa creciente</string>
+    <string name="luna_moon_full">Luna llena</string>
+    <string name="luna_moon_waning_gibbous">Gibosa menguante</string>
+    <string name="luna_moon_last_quarter">Cuarto menguante</string>
+    <string name="luna_moon_waning_crescent">Luna menguante</string>
+    <string name="luna_accent_gold">Oro</string>
+    <string name="luna_accent_silver">Plata</string>
+    <string name="luna_accent_rose">Rosa</string>
+    <string name="luna_accent_aurora">Aurora</string>
+    <string name="luna_accent_periwinkle">Pervinca</string>
+    <string name="luna_style_moonlight">Luz de luna</string>
+    <string name="luna_app_icon_moon">Luna</string>
+</resources>

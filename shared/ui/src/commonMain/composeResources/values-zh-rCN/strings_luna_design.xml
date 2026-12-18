@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna's look: Settings › Appearance › Sky, the moon's phases, the new accents (LunaSkySettingsRows.kt). -->
+<resources>
+    <string name="luna_sky">夜空</string>
+    <string name="luna_sky_stars">主屏幕上的星星</string>
+    <string name="luna_sky_stars_detail">缓缓闪烁；省电模式下关闭</string>
+    <string name="luna_sky_glow">月光</string>
+    <string name="luna_sky_glow_detail">每个页面顶部后方的柔和光晕</string>
+    <string name="luna_real_moon">跟随真实月相</string>
+    <string name="luna_real_moon_detail">Hermes 的月亮显示今晚的月相（%1$s）</string>
+    <string name="luna_moon_new">新月</string>
+    <string name="luna_moon_waxing_crescent">蛾眉月</string>
+    <string name="luna_moon_first_quarter">上弦月</string>
+    <string name="luna_moon_waxing_gibbous">盈凸月</string>
+    <string name="luna_moon_full">满月</string>
+    <string name="luna_moon_waning_gibbous">亏凸月</string>
+    <string name="luna_moon_last_quarter">下弦月</string>
+    <string name="luna_moon_waning_crescent">残月</string>
+    <string name="luna_accent_gold">金色</string>
+    <string name="luna_accent_silver">银色</string>
+    <string name="luna_accent_rose">玫瑰</string>
+    <string name="luna_accent_aurora">极光</string>
+    <string name="luna_accent_periwinkle">长春花蓝</string>
+    <string name="luna_style_moonlight">月光</string>
+    <string name="luna_app_icon_moon">月亮</string>
+</resources>

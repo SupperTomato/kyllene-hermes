@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna's look: Settings › Appearance › Sky, the moon's phases, the new accents (LunaSkySettingsRows.kt). -->
+<resources>
+    <string name="luna_sky">Sky</string>
+    <string name="luna_sky_stars">Stars on the home screen</string>
+    <string name="luna_sky_stars_detail">They twinkle slowly; off in battery saver</string>
+    <string name="luna_sky_glow">Moonlight glow</string>
+    <string name="luna_sky_glow_detail">Soft light behind the top of each screen</string>
+    <string name="luna_real_moon">Follow the real moon</string>
+    <string name="luna_real_moon_detail">Hermes’s moon shows tonight’s phase (%1$s)</string>
+    <string name="luna_moon_new">New moon</string>
+    <string name="luna_moon_waxing_crescent">Waxing crescent</string>
+    <string name="luna_moon_first_quarter">First quarter</string>
+    <string name="luna_moon_waxing_gibbous">Waxing gibbous</string>
+    <string name="luna_moon_full">Full moon</string>
+    <string name="luna_moon_waning_gibbous">Waning gibbous</string>
+    <string name="luna_moon_last_quarter">Last quarter</string>
+    <string name="luna_moon_waning_crescent">Waning crescent</string>
+    <string name="luna_accent_gold">Gold</string>
+    <string name="luna_accent_silver">Silver</string>
+    <string name="luna_accent_rose">Rose</string>
+    <string name="luna_accent_aurora">Aurora</string>
+    <string name="luna_accent_periwinkle">Periwinkle</string>
+    <string name="luna_style_moonlight">Moonlight</string>
+    <string name="luna_app_icon_moon">Moon</string>
+</resources>
