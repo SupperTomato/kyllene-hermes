@@ -356,6 +356,7 @@ private fun AppearancePage(d: LunaSettingsDeps) {
                 onCheckedChange = { on -> onUpdate { it.copy(glow = on) } },
             )
         }
+        LunaGroup(stringResource(Res.string.look4_schedule_title)) { dev.hermeskotlin.ui.look4.Look4ScheduleRows(settings, onUpdate) }
         // Luna's sky: stars, the moonlight glow and the real moon (LunaSkySettingsRows.kt).
         LunaGroup(stringResource(Res.string.luna_sky)) { LunaSkySettingsRows(settings, onUpdate) }
         // The E Ink look and volume-key paging (eink4/EInk4SettingsRows.kt).
@@ -363,6 +364,10 @@ private fun AppearancePage(d: LunaSettingsDeps) {
         LunaGroup(stringResource(Res.string.luna_settings_group_style)) {
             // Typeface, the gateway's skin, palette editor and saved themes, high contrast, blob faces, pet, wallpaper.
             dev.hermeskotlin.ui.appearance3.Appearance3SettingsRows(settings, onUpdate)
+            Divider()
+            dev.hermeskotlin.ui.look4.Look4ThemeRequestRow()
+            Divider()
+            dev.hermeskotlin.ui.look4.Look4AvatarRows(settings, onUpdate)
             Divider()
             Field(stringResource(Res.string.settings_chat_background), detail = stringResource(Res.string.settings_chat_background_detail)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {

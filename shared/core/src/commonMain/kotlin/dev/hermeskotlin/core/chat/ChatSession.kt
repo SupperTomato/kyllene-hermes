@@ -4604,6 +4604,12 @@ class ChatSession(
                 if (sessionId == _state.value.runtimeSessionId) _state.update { it.gevWithTerminalRead(request.id, request.params, nowMillis()) }
                 return@collect
             }
+            if (request.method == dev.hermeskotlin.core.look4.LOOK4_THEME_APPLY) {
+                if (sessionId == _state.value.runtimeSessionId && _state.value.running) scope.launch {
+                    dev.hermeskotlin.core.look4.answerLook4ThemeTool(connectedClient(), request)
+                }
+                return@collect
+            }
             if (request.method in PreviewBridge.METHODS) {
                 if (sessionId == _state.value.runtimeSessionId) scope.launch { answerPreview(request) }
                 else connectedClient()?.let { client -> scope.launch { runCatching { client.decline(request.id, request.method) } } }

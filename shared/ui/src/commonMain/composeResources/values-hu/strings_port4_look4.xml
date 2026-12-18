@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look4_schedule_title">Témaütemezés</string>
+    <string name="look4_schedule_use">Témaváltás napszak szerint</string>
+    <string name="look4_schedule_detail">A válaszok között vált a helyi idő alapján.</string>
+    <string name="look4_schedule_empty">Ments témákat a palettaszerkesztőben, hogy itt használhasd őket.</string>
+    <string name="look4_schedule_eink">Szünetel, amíg az E Ink be van kapcsolva.</string>
+    <string name="look4_schedule_skip">Kihagyás</string>
+    <string name="look4_schedule_morning">Reggel</string>
+    <string name="look4_schedule_evening">Este</string>
+    <string name="look4_schedule_night">Éjszaka</string>
+    <string name="look4_preview">Színelőnézet</string>
+    <string name="look4_palette_label">Hermes témája</string>
+    <string name="look4_applied">Alkalmazva</string>
+    <string name="look4_undo">Visszavonás</string>
+    <string name="look4_request_title">Téma kérése Hermestől</string>
+    <string name="look4_request_detail">Illeszd be a kérést a csevegésbe, és írd le a kívánt stílust.</string>
+    <string name="look4_request">Készíts témát a Lunához. Válaszolj luna-theme kódblokkban a name, background és accent JSON-kulccsal. Opcionális kulcs a foreground és a secondary. Használj hatjegyű hexadecimális színeket. A kívánt stílus:</string>
+    <string name="look4_avatar">Beszélő avatar</string>
+    <string name="look4_avatar_detail">Koppints az avatárra az arckifejezés módosításához.</string>
+    <string name="look4_avatar_model">Avatármodell</string>
+    <string name="look4_avatar_round">Kerek</string>
+    <string name="look4_avatar_cloud">Felhő</string>
+    <string name="look4_avatar_drop">Csepp</string>
+    <string name="look4_avatar_expression">Arckifejezés módosítása</string>
+</resources>

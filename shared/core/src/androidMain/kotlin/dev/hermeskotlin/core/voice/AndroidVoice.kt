@@ -22,8 +22,11 @@ import android.util.Log
 import android.os.Handler
 import android.os.Looper
 import androidx.core.content.ContextCompat
+import dev.hermeskotlin.core.look4.Look4LipSync
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.coroutineScope
@@ -760,6 +763,9 @@ class AndroidSpeechPlayer(
         // Frames handed to the track; the head position counts the ones already heard.
         val written = AtomicLong()
         fun played(): Long = track.playbackHeadPosition.toLong() and 0xFFFF_FFFFL
+        val mouth = if (Look4LipSync.observed) Look4TrackMouth(track.sampleRate, track.channelCount, ::played) {
+            synchronized(lock) { holding || muted }
+        } else null
         val sound = launch(Dispatchers.Default) {
             var on = false
             var quietSince = 0L
@@ -801,6 +807,7 @@ class AndroidSpeechPlayer(
                         ensureActive()
                         val n = track.write(bytes, offset, usable - offset, AudioTrack.WRITE_NON_BLOCKING)
                         if (n < 0) error("Couldn't play the reply ($n).")
+                        mouth?.feed(bytes, offset, n)
                         offset += n
                         written.addAndGet(n.toLong() / frameBytes)
                         if (n == 0) delay(WRITE_WAIT_MS)
@@ -815,17 +822,22 @@ class AndroidSpeechPlayer(
                 sound.cancelAndJoin()
                 // Stopping a streaming track plays out what it holds first. Held meanwhile, it pauses where it is and
                 // goes on when let go, so the wait does too.
+                mouth?.draining(written.get() - left)
                 track.stop()
                 var draining = left * 1000 / sampleRate + DRAIN_SLACK_MS
                 while (draining > 0) {
                     val step = min(draining, DRAIN_STEP_MS)
                     delay(step)
                     if (synchronized(lock) { muted }) break
-                    if (!synchronized(lock) { holding }) draining -= step
+                    if (!synchronized(lock) { holding }) {
+                        draining -= step
+                        mouth?.advance(step)
+                    }
                 }
             }
         } finally {
             withContext(NonCancellable) { sound.cancelAndJoin() }
+            mouth?.end()
             onSound(false)
             synchronized(lock) { if (this@AndroidSpeechPlayer.track === track) this@AndroidSpeechPlayer.track = null }
             runCatching {
@@ -873,6 +885,9 @@ class AndroidSpeechPlayer(
         // Frames handed to the track (stereo: 4 bytes a frame); the head position counts the ones already heard.
         val written = AtomicLong()
         fun played(): Long = track.playbackHeadPosition.toLong() and 0xFFFF_FFFFL
+        val mouth = if (Look4LipSync.observed) Look4TrackMouth(track.sampleRate, track.channelCount, ::played) {
+            synchronized(lock) { holding || muted }
+        } else null
         fun queuedMs(): Long = (written.get() - played()).coerceAtLeast(0) * 1000 / trackRate
         val sound = launch(Dispatchers.Default) {
             var on = false
@@ -901,6 +916,7 @@ class AndroidSpeechPlayer(
                 ensureActive()
                 val n = track.write(bytes, offset, bytes.size - offset, AudioTrack.WRITE_NON_BLOCKING)
                 if (n < 0) error("Couldn't play the reply ($n).")
+                mouth?.feed(bytes, offset, n)
                 offset += n
                 written.addAndGet(n.toLong() / 4)
                 if (n == 0) delay(WRITE_WAIT_MS)
@@ -922,17 +938,22 @@ class AndroidSpeechPlayer(
                 cushion.learn(textChars())
                 val left = (written.get() - played()).coerceAtLeast(0)
                 sound.cancelAndJoin()
+                mouth?.draining(written.get() - left)
                 track.stop()
                 var draining = left * 1000 / trackRate + DRAIN_SLACK_MS
                 while (draining > 0) {
                     val step = min(draining, DRAIN_STEP_MS)
                     delay(step)
                     if (synchronized(lock) { muted }) break
-                    if (!synchronized(lock) { holding }) draining -= step
+                    if (!synchronized(lock) { holding }) {
+                        draining -= step
+                        mouth?.advance(step)
+                    }
                 }
             }
         } finally {
             withContext(NonCancellable) { sound.cancelAndJoin() }
+            mouth?.end()
             onSound(false)
             synchronized(lock) { if (this@AndroidSpeechPlayer.track === track) this@AndroidSpeechPlayer.track = null }
             runCatching {
@@ -954,7 +975,7 @@ class AndroidSpeechPlayer(
         }
     }
 
-    private suspend fun playClip(audio: SpokenAudio) {
+    private suspend fun playClip(audio: SpokenAudio) = coroutineScope {
         val extension = when {
             "ogg" in audio.mimeType || "opus" in audio.mimeType -> "ogg"
             "wav" in audio.mimeType -> "wav"
@@ -965,6 +986,23 @@ class AndroidSpeechPlayer(
             File.createTempFile("hermes-speech-", ".$extension", context.cacheDir).apply { writeBytes(audio.bytes) }
         }
         val player = MediaPlayer()
+        val meter = if (Look4LipSync.observed) launch(Dispatchers.IO) {
+            fun position(): Long = synchronized(lock) {
+                if (clip === player && !holding && !muted) player.currentPosition.toLong() else -1L
+            }
+            var mouth: Look4LipSync.Stream? = null
+            try {
+                mouth = look4WavMouth(audio.bytes, ::position)
+                if (mouth == null) withTimeoutOrNull(4_000L) { look4DecodeClipMouth(file, ::position) { mouth = it } }
+                awaitCancellation()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                // The optional meter cannot interrupt speaking when a codec refuses the clip.
+            } finally {
+                mouth?.end()
+            }
+        } else null
         try {
             suspendCancellableCoroutine { continuation ->
                 player.setAudioAttributes(speechAttributes())
@@ -1007,6 +1045,7 @@ class AndroidSpeechPlayer(
                 if (clip === player) clip = null
                 endClip = null
             }
+            withContext(NonCancellable) { meter?.cancelAndJoin() }
             player.release()
             file.delete()
         }
