@@ -8,6 +8,8 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.headersOf
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -17,6 +19,56 @@ import kotlin.test.assertNull
 class GenUiDashboardsTest {
     private val gateway = GatewayUrl.parse("https://fixture.example/prefix")
     private val json = headersOf(HttpHeaders.ContentType, "application/json")
+
+    @Test
+    fun dashboardLinksPreserveMountAndProfileAndUseTheBrowserForASeparateAddress() {
+        val same = webappConfig("""{"enabled":true,"public_url":"https://fixture.example:443/prefix/"}""")
+        assertEquals(
+            GenUiDashboardLink("https://fixture.example/prefix/?profile=vail#/genui-today", inApp = true),
+            genUiDashboardLink(gateway, same, "vail", "today"),
+        )
+        val separate = webappConfig("""{"enabled":true,"public_url":"https://web.fixture.example:8443/hermes"}""")
+        assertEquals(
+            GenUiDashboardLink("https://web.fixture.example:8443/hermes/?profile=a%2Bb#/genui-board/sales", inApp = false),
+            genUiDashboardLink(gateway, separate, "a+b", "sales"),
+        )
+        val differentPort = webappConfig("""{"enabled":true,"public_url":"https://fixture.example:9120/prefix"}""")
+        assertEquals(
+            GenUiDashboardLink("https://fixture.example:9120/prefix/?profile=default#/genui-today", inApp = false),
+            genUiDashboardLink(gateway, differentPort, "default", "today"),
+        )
+        // The launch profile: the Webapp's own default, so no profile in the link.
+        assertEquals(
+            GenUiDashboardLink("https://fixture.example/prefix/#/genui-board/sales", inApp = true),
+            genUiDashboardLink(gateway, same, null, "sales"),
+        )
+    }
+
+    @Test
+    fun dashboardLinksRequireAnEnabledWebappAndAKnownAddress() {
+        assertNull(genUiDashboardLink(gateway, webappConfig("""{"enabled":true,"port":9120}"""), "default", "today"))
+        assertNull(genUiDashboardLink(gateway, webappConfig("""{"enabled":false,"port":443}"""), "default", "today"))
+        assertNull(genUiDashboardLink(gateway, Json.parseToJsonElement("{}").jsonObject, "default", "today"))
+        val same = webappConfig("""{"enabled":true,"port":443}""")
+        assertEquals(
+            GenUiDashboardLink("https://fixture.example/prefix/?profile=default#/genui-board/sales", inApp = true),
+            genUiDashboardLink(gateway, same, "default", "sales"),
+        )
+        assertNull(genUiDashboardLink(gateway, same, "default", "../unrelated"))
+        assertNull(genUiDashboardLink(gateway, webappConfig(
+            """{"enabled":true,"public_url":"https://""" + "user" + ":" + "pw" + """@web.fixture.example"}""",
+        ), "default", "today"))
+        assertNull(genUiDashboardLink(gateway, webappConfig("""{"enabled":true,"public_url":"javascript:alert(1)"}"""), "default", "today"))
+    }
+
+    @Test
+    fun theInAppRouteIsTheLinkAfterTheGatewayAddress() {
+        assertEquals("?profile=a%2Bb#/genui-board/sales", genUiDashboardRoute("a+b", "sales"))
+        assertEquals("#/genui-today", genUiDashboardRoute(null, "today"))
+        assertEquals("https://fixture.example/prefix/?profile=vail#/genui-today", gateway.resolve(genUiDashboardRoute("vail", "today")))
+    }
+
+    private fun webappConfig(value: String) = Json.parseToJsonElement("""{"webapp":$value}""").jsonObject
 
     @Test
     fun discoversTodayAndSavedDashboardsAndRefreshesOnlyTheSelectedPage() = runTest {

@@ -23,4 +23,8 @@
     <string name="port4_genui4_check_status">Vérifier l’état</string>
     <string name="port4_genui4_status_failed">Impossible de lire l’état de ce tableau de bord.</string>
     <string name="port4_genui4_refresh_unconfirmed">GenUI n’a pas confirmé l’actualisation. Vérifiez son état avant de redemander.</string>
+    <string name="port4_genui4_open_dashboard">Ouvrir le tableau de bord</string>
+    <string name="port4_genui4_open_in_browser">Ouvrir dans le navigateur</string>
+    <string name="port4_genui4_webapp_off">Pour voir le tableau de bord lui-même, activez l’accès web de la Webapp Hermes sur ce Gateway. En attendant, Luna affiche son état ici.</string>
+    <string name="port4_genui4_webapp_unknown">Impossible de lire les réglages d’accès web de ce Gateway : le tableau de bord ne peut pas être ouvert d’ici.</string>
 </resources>

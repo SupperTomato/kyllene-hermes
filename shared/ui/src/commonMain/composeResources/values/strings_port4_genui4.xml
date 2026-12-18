@@ -23,4 +23,8 @@
     <string name="port4_genui4_check_status">Check status</string>
     <string name="port4_genui4_status_failed">Couldn’t read this dashboard’s status.</string>
     <string name="port4_genui4_refresh_unconfirmed">GenUI didn’t confirm the refresh. Check its status before asking again.</string>
+    <string name="port4_genui4_open_dashboard">Open dashboard</string>
+    <string name="port4_genui4_open_in_browser">Open in browser</string>
+    <string name="port4_genui4_webapp_off">To see the dashboard itself, turn on Web Access for the Hermes Webapp on this gateway. Luna shows its status here meanwhile.</string>
+    <string name="port4_genui4_webapp_unknown">Couldn’t read this gateway’s Web Access settings, so the dashboard can’t be opened from here.</string>
 </resources>

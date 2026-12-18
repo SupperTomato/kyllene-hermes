@@ -20,13 +20,18 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.CloudOff
+import com.composables.icons.lucide.ExternalLink
+import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.LayoutDashboard
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
@@ -41,6 +46,10 @@ import dev.hermeskotlin.core.plugins.GENUI_PLUGIN
 import dev.hermeskotlin.core.plugins.GENUI_TODAY
 import dev.hermeskotlin.core.plugins.GenUiApi
 import dev.hermeskotlin.core.plugins.GenUiDashboard
+import dev.hermeskotlin.core.plugins.GenUiDashboardLink
+import dev.hermeskotlin.core.plugins.PluginTab
+import dev.hermeskotlin.core.plugins.genUiDashboardLink
+import dev.hermeskotlin.core.plugins.genUiDashboardRoute
 import dev.hermeskotlin.core.plugins.GenUiDashboardStatus
 import dev.hermeskotlin.core.plugins.dashboardStatus
 import dev.hermeskotlin.core.plugins.dashboards
@@ -52,6 +61,7 @@ import dev.hermeskotlin.designsystem.components.ButtonSize
 import dev.hermeskotlin.designsystem.components.ButtonVariant
 import dev.hermeskotlin.designsystem.components.Spinner
 import dev.hermeskotlin.ui.PlatformBackHandler
+import dev.hermeskotlin.ui.SystemBrowserUriHandler
 import dev.hermeskotlin.ui.admin.LunaHermesBar
 import dev.hermeskotlin.ui.admin.LunaHermesCard
 import dev.hermeskotlin.ui.admin.LunaHermesDivider
@@ -97,14 +107,25 @@ internal fun GenUiPluginsHost(
     val api = rememberGenUiApi()
     var genUiOpen by remember(gateway.gatewayUrl, profile) { mutableStateOf(false) }
     if (genUiOpen && api != null) {
-        GenUiDashboardsPage(api, gateway.gatewayUrl, profile, onBack = { genUiOpen = false })
+        GenUiDashboardsPage(
+            api, gateway.gatewayUrl, profile, onBack = { genUiOpen = false },
+            // The Webapp at the gateway's own address opens in the app's plugin viewer, as a plugin's page does.
+            onOpenInApp = { route, title -> onOpenPlugin(DashboardPlugin(GENUI_PLUGIN, label = title, tab = PluginTab(route))) },
+        )
     } else {
         plugins { plugin -> if (plugin.name == GENUI_PLUGIN && api != null) genUiOpen = true else onOpenPlugin(plugin) }
     }
 }
 
 @Composable
-internal fun GenUiDashboardsPage(api: GenUiApi, gateway: GatewayUrl, profile: String?, onBack: () -> Unit) {
+internal fun GenUiDashboardsPage(
+    api: GenUiApi,
+    gateway: GatewayUrl,
+    profile: String?,
+    onBack: () -> Unit,
+    onOpenInApp: (route: String, title: String) -> Unit,
+) {
+    val browser = LocalUriHandler.current
     key(gateway, profile) {
         var selected by remember { mutableStateOf<GenUiDashboard?>(null) }
         var retry by remember { mutableIntStateOf(0) }
@@ -124,7 +145,35 @@ internal fun GenUiDashboardsPage(api: GenUiApi, gateway: GatewayUrl, profile: St
         if (page == null) {
             GenUiDashboardIndex(index?.entries.orEmpty(), index == null, index?.failed == true, onBack, { retry++ }) { selected = it }
         } else key(page.slug) {
-            GenUiDashboardStatusPage(api, gateway, profile, page) { selected = null }
+            val title = page.title.ifBlank { page.slug }
+            // Web Access is the gateway's, read once per dashboard opened; the link carries the chosen profile.
+            val link by produceState<GenUiWebappLink?>(null) {
+                val config = rememberedConfigApi()?.values(gateway, null)
+                value = when (config) {
+                    is ApiResult.Success -> genUiDashboardLink(gateway, config.value, profile, page.slug)
+                        ?.let { GenUiWebappLink.Ready(it) } ?: GenUiWebappLink.Off
+                    else -> GenUiWebappLink.Unknown
+                }
+            }
+            fun open(found: GenUiDashboardLink) {
+                when {
+                    found.inApp -> onOpenInApp(genUiDashboardRoute(profile, page.slug), title)
+                    browser is SystemBrowserUriHandler -> browser.openInSystemBrowser(found.url)
+                    else -> runCatching { browser.openUri(found.url) }
+                }
+            }
+            // Choosing a dashboard shows it, as the Webapp's sidebar does; its status stays here underneath.
+            var opened by remember { mutableStateOf(false) }
+            LaunchedEffect(link) {
+                val ready = link as? GenUiWebappLink.Ready ?: return@LaunchedEffect
+                if (!opened) {
+                    opened = true
+                    open(ready.link)
+                }
+            }
+            GenUiDashboardStatusPage(api, gateway, profile, page, onBack = { selected = null }) {
+                GenUiWebappRow(link) { (link as? GenUiWebappLink.Ready)?.let { open(it.link) } }
+            }
         }
     }
 }
@@ -189,6 +238,7 @@ private fun GenUiDashboardStatusPage(
     profile: String?,
     page: GenUiDashboard,
     onBack: () -> Unit,
+    extra: @Composable () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -242,8 +292,37 @@ private fun GenUiDashboardStatusPage(
                 }
             }
         },
+        extra = extra,
     )
 }
+
+/** Whether this gateway's Hermes Webapp can show the dashboard: not read yet, unknown, off, or here. */
+internal sealed interface GenUiWebappLink {
+    data object Unknown : GenUiWebappLink
+    data object Off : GenUiWebappLink
+    data class Ready(val link: GenUiDashboardLink) : GenUiWebappLink
+}
+
+/** The way to the dashboard itself: Open in the Webapp, or what's missing for it when Web Access is off. */
+@Composable
+internal fun GenUiWebappRow(link: GenUiWebappLink?, onOpen: () -> Unit) {
+    when (link) {
+        is GenUiWebappLink.Ready -> Button(
+            stringResource(if (link.link.inApp) Res.string.port4_genui4_open_dashboard else Res.string.port4_genui4_open_in_browser),
+            onClick = onOpen,
+            variant = ButtonVariant.Primary,
+            leadingIcon = if (link.link.inApp) Lucide.LayoutDashboard else Lucide.ExternalLink,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        GenUiWebappLink.Off -> LunaHermesNotice(Lucide.Info, stringResource(Res.string.port4_genui4_webapp_off), LunaHermesTone.Info)
+        GenUiWebappLink.Unknown -> LunaHermesNotice(Lucide.Info, stringResource(Res.string.port4_genui4_webapp_unknown), LunaHermesTone.Info)
+        null -> Unit
+    }
+}
+
+/** The app's config client (Web Access lives in the gateway's config); null in a partial graph. */
+private fun rememberedConfigApi(): dev.hermeskotlin.core.config.ConfigApi? =
+    runCatching { KoinPlatform.getKoinOrNull()?.getOrNull<dev.hermeskotlin.core.config.ConfigApi>() }.getOrNull()
 
 /** The status page as drawn, from plain values, so a preview or snapshot can show each state. */
 @Composable
@@ -266,15 +345,31 @@ internal fun GenUiDashboardStatusView(
             contentPadding = PaddingValues(start = LunaHermesEdge, end = LunaHermesEdge, top = 4.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item(key = "extra") { extra() }
             if (status == null && checking) item(key = "spinner") {
-                Box(Modifier.fillMaxWidth().padding(24.dp)) { Spinner(Modifier.align(androidx.compose.ui.Alignment.Center).size(20.dp)) }
+                Box(Modifier.fillMaxWidth().padding(24.dp)) { Spinner(Modifier.align(Alignment.Center).size(20.dp)) }
             }
             if (status != null) item(key = "snapshot") {
                 LunaHermesLabel(stringResource(Res.string.port4_genui4_snapshot))
-                LunaHermesCard(padding = 14.dp, spacing = 8.dp) {
-                    Text(genUiSnapshotWords(status.at), style = Theme[typography][body], color = Theme[colors][text])
-                    if (status.refreshing && !readFailed) Text(stringResource(Res.string.port4_genui4_refreshing), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+                LunaHermesCard(padding = 14.dp) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(genUiSnapshotWords(status.at), style = Theme[typography][body], color = Theme[colors][text])
+                            if (status.refreshing && !readFailed) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Spinner(Modifier.size(14.dp))
+                                Text(stringResource(Res.string.port4_genui4_refreshing), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+                            }
+                        }
+                        // Refresh sits with the snapshot it replaces; while one runs it waits.
+                        if (!readFailed && !refreshFailed) Button(
+                            stringResource(Res.string.port4_genui4_refresh),
+                            onClick = onRefresh,
+                            enabled = !checking && !status.refreshing,
+                            loading = requesting,
+                            variant = ButtonVariant.Secondary,
+                            size = ButtonSize.Small,
+                            leadingIcon = Lucide.RefreshCw,
+                        )
+                    }
                 }
             }
             status?.error?.takeIf { it.isNotBlank() }?.let { error ->
@@ -290,19 +385,12 @@ internal fun GenUiDashboardStatusView(
                     Button(stringResource(Res.string.port4_genui4_check_status), onCheck, enabled = !checking, variant = ButtonVariant.Secondary, leadingIcon = Lucide.RefreshCw)
                 }
             }
-            if (status != null && !readFailed && !refreshFailed) item(key = "refresh") {
-                Button(
-                    stringResource(Res.string.port4_genui4_refresh),
-                    onClick = onRefresh,
-                    enabled = !checking && !status.refreshing,
-                    loading = requesting,
-                    variant = ButtonVariant.Secondary,
-                    leadingIcon = Lucide.RefreshCw,
-                )
-            }
+            // The dashboard itself, last: opening it is what's left once its status reads well.
+            item(key = "extra") { Box(Modifier.padding(top = 6.dp)) { extra() } }
         }
     }
 }
+
 
 /** "Last snapshot: 5m ago", from GenUI's ISO time; the time as written when it isn't one; "none yet" without one. */
 @Composable

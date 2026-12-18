@@ -8,7 +8,15 @@ import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
+import io.ktor.http.URLBuilder
+import io.ktor.http.Url
+import io.ktor.http.encodeURLParameter
+import io.ktor.http.encodedPath
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.intOrNull
 
 /** GenUI's Today page: the dashboard its assistant keeps, listed first. Its slug in the Webapp's routes too. */
 const val GENUI_TODAY = "today"
@@ -39,6 +47,57 @@ private data class GenUiTodaySnapshot(val snapshots: GenUiDashboardStatus? = nul
 private val genUiPageSlug = Regex("[a-z0-9-]{1,40}")
 
 internal fun isGenUiPageSlug(slug: String): Boolean = genUiPageSlug.matches(slug)
+
+/**
+ * Where a dashboard opens in the Hermes Webapp: [url] in full, and whether it is the gateway's own address ([inApp]:
+ * the app's plugin viewer shows it, at [genUiDashboardRoute] under the gateway) or a separate one (the user's browser).
+ */
+data class GenUiDashboardLink(val url: String, val inApp: Boolean)
+
+/**
+ * The link after the Webapp's address, `?profile=…#/genui-…`: GenUI registers its pages in the Webapp's hash router
+ * by slug. No profile means the Webapp's launch profile.
+ */
+fun genUiDashboardRoute(profile: String?, slug: String): String =
+    (profile?.let { "?profile=" + it.encodeURLParameter() } ?: "") +
+        "#" + if (slug == GENUI_TODAY) "/genui-today" else "/genui-board/$slug"
+
+/**
+ * The dashboard's Webapp link from the gateway's config (`GET /api/config`, its `webapp` section): the configured
+ * public address, or this gateway's own when the Webapp is on its port. Null when Web Access is off or its address
+ * is unknown or unsafe (credentials, a query or fragment of its own).
+ */
+fun genUiDashboardLink(
+    gateway: GatewayUrl,
+    config: JsonObject,
+    profile: String?,
+    slug: String,
+): GenUiDashboardLink? {
+    if (!genUiPageSlug.matches(slug)) return null
+    val webapp = config["webapp"] as? JsonObject ?: return null
+    if ((webapp["enabled"] as? JsonPrimitive)?.booleanOrNull != true) return null
+    val publicUrl = (webapp["public_url"] as? JsonPrimitive)?.takeIf { it.isString }?.content.orEmpty()
+    val current = runCatching { Url(gateway.withoutUserInfo().value) }.getOrNull() ?: return null
+    val webappUrl = if (publicUrl.isBlank()) {
+        val port = (webapp["port"] as? JsonPrimitive)?.intOrNull ?: 9120
+        current.takeIf { it.port == port } ?: return null
+    } else {
+        if (!publicUrl.startsWith("https://", ignoreCase = true) && !publicUrl.startsWith("http://", ignoreCase = true)) return null
+        val parsed = runCatching { Url(publicUrl) }.getOrNull() ?: return null
+        if (parsed.host.isBlank() || parsed.encodedUser != null || parsed.encodedPassword != null ||
+            !parsed.parameters.isEmpty() || parsed.fragment.isNotEmpty()
+        ) return null
+        parsed
+    }
+    val inApp = webappUrl.protocol == current.protocol && webappUrl.host.equals(current.host, ignoreCase = true) &&
+        webappUrl.port == current.port && webappUrl.encodedPath.trimEnd('/') == current.encodedPath.trimEnd('/')
+    val link = URLBuilder(if (inApp) current else webappUrl).apply {
+        encodedPath = encodedPath.trimEnd('/') + "/"
+        profile?.let { parameters.append("profile", it) }
+        encodedFragment = if (slug == GENUI_TODAY) "/genui-today" else "/genui-board/$slug"
+    }
+    return GenUiDashboardLink(link.buildString(), inApp)
+}
 
 suspend fun GenUiApi.today(url: GatewayUrl, profile: String?): ApiResult<GenUiToday> =
     dashboardResource(url, profile, "dashboard/head")

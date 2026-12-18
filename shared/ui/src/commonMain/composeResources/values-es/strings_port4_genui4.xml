@@ -23,4 +23,8 @@
     <string name="port4_genui4_check_status">Comprobar estado</string>
     <string name="port4_genui4_status_failed">No se pudo leer el estado de este panel.</string>
     <string name="port4_genui4_refresh_unconfirmed">GenUI no confirmó la actualización. Comprueba su estado antes de volver a pedirla.</string>
+    <string name="port4_genui4_open_dashboard">Abrir panel</string>
+    <string name="port4_genui4_open_in_browser">Abrir en el navegador</string>
+    <string name="port4_genui4_webapp_off">Para ver el panel en sí, activa el acceso web de la Webapp de Hermes en este Gateway. Mientras tanto, Luna muestra aquí su estado.</string>
+    <string name="port4_genui4_webapp_unknown">No se pudo leer la configuración de acceso web de este Gateway, así que el panel no se puede abrir desde aquí.</string>
 </resources>

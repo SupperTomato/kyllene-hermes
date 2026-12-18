@@ -23,4 +23,8 @@
     <string name="port4_genui4_check_status">检查状态</string>
     <string name="port4_genui4_status_failed">无法读取此仪表板的状态。</string>
     <string name="port4_genui4_refresh_unconfirmed">GenUI 未确认刷新。请先检查状态再重试。</string>
+    <string name="port4_genui4_open_dashboard">打开仪表板</string>
+    <string name="port4_genui4_open_in_browser">在浏览器中打开</string>
+    <string name="port4_genui4_webapp_off">要查看仪表板本身，请在此网关上为 Hermes Webapp 开启网页访问。在此之前，Luna 会在这里显示它的状态。</string>
+    <string name="port4_genui4_webapp_unknown">无法读取此网关的网页访问设置，因此无法从这里打开仪表板。</string>
 </resources>

@@ -23,4 +23,8 @@
     <string name="port4_genui4_check_status">Állapot ellenőrzése</string>
     <string name="port4_genui4_status_failed">Nem sikerült beolvasni az irányítópult állapotát.</string>
     <string name="port4_genui4_refresh_unconfirmed">A GenUI nem erősítette meg a frissítést. Ellenőrizd az állapotát, mielőtt újra kéred.</string>
+    <string name="port4_genui4_open_dashboard">Irányítópult megnyitása</string>
+    <string name="port4_genui4_open_in_browser">Megnyitás böngészőben</string>
+    <string name="port4_genui4_webapp_off">Az irányítópult megtekintéséhez kapcsold be a Hermes Webapp webes hozzáférését ezen a Gatewayen. Addig a Luna itt mutatja az állapotát.</string>
+    <string name="port4_genui4_webapp_unknown">Nem sikerült beolvasni a Gateway webes hozzáférési beállításait, ezért az irányítópult innen nem nyitható meg.</string>
 </resources>

@@ -23,4 +23,8 @@
     <string name="port4_genui4_check_status">Status prüfen</string>
     <string name="port4_genui4_status_failed">Der Status dieses Dashboards konnte nicht gelesen werden.</string>
     <string name="port4_genui4_refresh_unconfirmed">GenUI hat die Aktualisierung nicht bestätigt. Prüfe den Status, bevor du es erneut versuchst.</string>
+    <string name="port4_genui4_open_dashboard">Dashboard öffnen</string>
+    <string name="port4_genui4_open_in_browser">Im Browser öffnen</string>
+    <string name="port4_genui4_webapp_off">Um das Dashboard selbst zu sehen, schalte auf diesem Gateway den Webzugriff für die Hermes-Webapp ein. Bis dahin zeigt Luna hier seinen Status.</string>
+    <string name="port4_genui4_webapp_unknown">Die Webzugriff-Einstellungen dieses Gateways konnten nicht gelesen werden, daher lässt sich das Dashboard hier nicht öffnen.</string>
 </resources>
