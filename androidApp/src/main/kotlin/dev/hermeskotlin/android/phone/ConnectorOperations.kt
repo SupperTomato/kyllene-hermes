@@ -126,7 +126,7 @@ class ConnectorOperations(
         val found = contacts.search(query, limit, fields).filter { (it["name"] as? JsonPrimitive)?.content !in names }
         return buildJsonObject {
             put("contacts", JsonArray((picked + found).take(limit)))
-            if (!contacts.allowed()) put("note", "Only the people list on the phone was searched: Kyllene can't read the whole address book.")
+            if (!contacts.allowed()) put("note", "Only the people list on the phone was searched: Luna can't read the whole address book.")
         }
     }
 

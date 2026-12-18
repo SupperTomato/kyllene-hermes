@@ -6,7 +6,7 @@
     <string name="pt3_alarm_stop">停止</string>
     <string name="pt3_alarm_snooze">稍后 10 分钟</string>
     <string name="pt3_alarm_cancel">取消</string>
-    <string name="pt3_alarm_none">Kyllene 目前没有保存任何闹钟或计时器。</string>
+    <string name="pt3_alarm_none">Luna 目前没有保存任何闹钟或计时器。</string>
     <string name="pt3_alarm_channel">Hermes 的闹钟</string>
     <string name="pt3_alarm_channel_detail">智能体设置的闹钟和计时器，会一直响到你停止。</string>
     <string name="pt3_alarm_cancel_question">取消智能体设置的这个：%1$s？</string>

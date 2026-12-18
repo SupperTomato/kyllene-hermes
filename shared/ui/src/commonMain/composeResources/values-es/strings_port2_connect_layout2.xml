@@ -39,7 +39,7 @@
     <string name="port2_connect_found_open">abierto, sin inicio de sesión</string>
     <string name="port2_pair_title">Configurar otro dispositivo</string>
     <string name="port2_pair_detail">Un código QR de esta pasarela para escanear con un teléfono</string>
-    <string name="port2_pair_scan_hint">Escanéalo con la cámara del teléfono o con «Escanear código QR» en la pantalla de conexión de Herald. El teléfono muestra la dirección y pregunta antes de conectar.</string>
+    <string name="port2_pair_scan_hint">Escanéalo con la cámara del teléfono o con «Escanear código QR» en la pantalla de conexión de Luna. El teléfono muestra la dirección y pregunta antes de conectar.</string>
     <string name="port2_pair_qr_description">Código QR de configuración de %1$s</string>
     <string name="port2_pair_with_token">Incluir el token de sesión</string>
     <string name="port2_pair_with_token_detail">Quien lo escanee podrá iniciar sesión en esta pasarela. Muéstralo solo a tus dispositivos.</string>

@@ -514,11 +514,11 @@
     <string name="chat_notice_dictation_mic">O ditado precisa do microfone. Permita nas configurações do Android.</string>
     <string name="chat_notice_no_desktop_voice">A conversa por voz ainda não está disponível no macOS.</string>
     <string name="chat_notice_no_desktop_dictation">O ditado ainda não está disponível no macOS.</string>
-    <string name="chat_notice_voice_needs_ffmpeg">O chat de voz precisa do ffmpeg no PATH para falar as respostas (no Linux, no PATH ou em /usr/bin/ffmpeg). Instale-o e reinicie o Kyllene.</string>
+    <string name="chat_notice_voice_needs_ffmpeg">O chat de voz precisa do ffmpeg no PATH para falar as respostas (no Linux, no PATH ou em /usr/bin/ffmpeg). Instale-o e reinicie o Luna.</string>
     <string name="chat_notice_nothing_waiting">Nada pendente</string>
     <string name="chat_notice_adopted">Você adotou %1$s</string>
-    <string name="chat_notice_prompt_not_sent">O prompt não foi enviado: o Kyllene não conseguiu acessar o Gateway. Ele está na caixa de texto.</string>
-    <string name="chat_notice_call_not_started">A chamada não começou: o Kyllene não conseguiu acessar o Gateway.</string>
+    <string name="chat_notice_prompt_not_sent">O prompt não foi enviado: o Luna não conseguiu acessar o Gateway. Ele está na caixa de texto.</string>
+    <string name="chat_notice_call_not_started">A chamada não começou: o Luna não conseguiu acessar o Gateway.</string>
     <string name="chat_notice_queued_edit_overtaken">A vez dela começou antes da sua edição, então a mensagem foi enviada como estava. Sua edição está na caixa de texto.</string>
     <string name="chat_notice_too_many_files">Até %1$d anexos por mensagem.</string>
     <string name="chat_notice_file_too_large">%1$s tem mais de %2$d MB.</string>

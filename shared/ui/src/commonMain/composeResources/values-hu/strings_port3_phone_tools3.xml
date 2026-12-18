@@ -2,10 +2,10 @@
 <resources>
     <string name="pt3_tool_media">Médiavezérlés</string>
     <string name="pt3_tool_media_detail">Lejátssza, szünetelteti, lépteti vagy visszalépteti, ami most szól, mint egy headset gombjai. Sosem kérdez: hallod.</string>
-    <string name="pt3_agent_section">Kyllene saját telefoneszközei</string>
-    <string name="pt3_agent_note">Ezek csak Kyllene herald-push bővítményén át jutnak el az ágenshez, a hivatalos csatolón soha.</string>
-    <string name="pt3_alarms_in_app_title">A Kyllene tárolja és szólaltatja meg őket</string>
-    <string name="pt3_alarms_in_app_detail">Az óra alkalmazás helyett: a Kyllene a zárolási képernyő fölött és a Ne zavarjanak módon át csörög, Leállítás és Szundi gombbal, az ágens pedig listázhatja és törölheti őket.</string>
+    <string name="pt3_agent_section">Luna saját telefoneszközei</string>
+    <string name="pt3_agent_note">Ezek csak Luna herald-push bővítményén át jutnak el az ágenshez, a hivatalos csatolón soha.</string>
+    <string name="pt3_alarms_in_app_title">A Luna tárolja és szólaltatja meg őket</string>
+    <string name="pt3_alarms_in_app_detail">Az óra alkalmazás helyett: a Luna a zárolási képernyő fölött és a Ne zavarjanak módon át csörög, Leállítás és Szundi gombbal, az ágens pedig listázhatja és törölheti őket.</string>
     <string name="pt3_alarms_allow_exact">Ébresztők és emlékeztetők engedélyezése</string>
     <string name="pt3_alarms_allow_full_screen">Teljes képernyős ébresztők engedélyezése</string>
     <string name="pt3_tool_speak">Hangos beszéd</string>
@@ -39,11 +39,11 @@
     <string name="pt3_tool_photos">Legújabb fotók</string>
     <string name="pt3_tool_photos_detail">Felsorolja a galéria legújabb fotóit és képernyőképeit, és legfeljebb hármat kis előnézetként elküldhet, hogy az ágens megnézze. Előbb kérdez.</string>
     <string name="pt3_approval_photos">Kérdezzen a fotók megmutatása előtt</string>
-    <string name="pt3_need_photos">A Kyllene-nek hozzá kell férnie a fotóidhoz.</string>
+    <string name="pt3_need_photos">A Lunának hozzá kell férnie a fotóidhoz.</string>
     <string name="pt3_tool_calllog">Hívásnapló</string>
     <string name="pt3_tool_calllog_detail">A legutóbbi hívásaid – nem fogadott, bejövő és kimenő – számmal, névvel, időponttal és hosszal, hogy az ágens megmondhassa, ki hívott. Előbb kérdez.</string>
     <string name="pt3_approval_calllog">Kérdezzen a hívásnapló olvasása előtt</string>
-    <string name="pt3_need_calllog">A Kyllene-nek hozzá kell férnie a hívásnaplóhoz.</string>
+    <string name="pt3_need_calllog">A Lunának hozzá kell férnie a hívásnaplóhoz.</string>
     <string name="pt3_tool_compose">Hívások, SMS-ek és e-mailek</string>
     <string name="pt3_tool_compose_detail">Kitölti a telefon-, üzenet- vagy levelezőalkalmazást a számmal vagy címmel és a szöveggel, te nyomod meg a Hívás vagy Küldés gombot. Egy nevet a névjegyeid között keres. Mindig rákérdez, megmutatva a címzettet és a teljes szöveget.</string>
     <string name="pt3_compose_call_direct_title">Saját maga hívhat</string>
@@ -54,7 +54,7 @@
     <string name="pt3_compose_allow_sms">SMS-küldés engedélyezése</string>
     <string name="pt3_tool_wifi">Wi-Fi részletei</string>
     <string name="pt3_tool_wifi_detail">A Wi-Fi-hálózat, amelyen a telefon van (név, jel, sáv, csatorna, sebesség, címe rajta), és a közeli hálózatok. A hálózatnevekhez pontos hely kell.</string>
-    <string name="pt3_need_wifi">A hálózatnevekhez a Kyllene-nek pontos hely kell.</string>
+    <string name="pt3_need_wifi">A hálózatnevekhez a Lunának pontos hely kell.</string>
     <string name="pt3_tool_screenrec">Képernyőfelvétel</string>
     <string name="pt3_tool_screenrec_detail">Legfeljebb 30 másodpercet rögzít a képernyőről hang nélkül, és az átjáróra teszi az ágensnek, hogy egy hibát vagy egy alkalmazás működését mutassa. Mindig rákérdez, aztán az Android is.</string>
 </resources>

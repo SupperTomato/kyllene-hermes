@@ -55,7 +55,7 @@
     <string name="proactive_checkins_nothing">Auf dem Gateway ändert sich nichts.</string>
     <string name="proactive_checkins_paid">Jeder Check-in ist ein kostenpflichtiger Modellaufruf mit dem eigenen Modell des Bots. Es sind normale Cron-Jobs: In „Geplante Jobs“ jederzeit pausieren oder löschen.</string>
     <string name="proactive_checkins_pause">Bis morgen pausieren</string>
-    <string name="proactive_checkins_paused_until">Von hier bis morgen pausiert; sie laufen wieder, sobald Kyllene nach Mitternacht nachsieht.</string>
+    <string name="proactive_checkins_paused_until">Von hier bis morgen pausiert; sie laufen wieder, sobald Luna nach Mitternacht nachsieht.</string>
     <string name="proactive_checkins_prefs">Deine Vorlieben</string>
     <string name="proactive_checkins_prefs_detail">Jeder Check-in liest das zuerst. Es steht in den Check-in-Jobs auf dem Gateway, daher sieht jedes Gerät dasselbe.</string>
     <string name="proactive_checkins_prepare">Nur vorbereiten</string>
@@ -146,7 +146,7 @@
     <string name="proactive_panels_from_plugin">Vom home-dashboard-Plugin</string>
     <string name="proactive_panels_from_url">Von deiner Webadresse</string>
     <string name="proactive_panels_none">Noch keine Panels</string>
-    <string name="proactive_panels_none_detail">Agents, Skills und Cron-Jobs veröffentlichen Panels als je eine JSON-Datei in ~/.hermes/panels (stat, list, table, text oder progress). Kyllene liest sie über das home-dashboard-Plugin, direkt aus dem Ordner oder von einer Webadresse.</string>
+    <string name="proactive_panels_none_detail">Agents, Skills und Cron-Jobs veröffentlichen Panels als je eine JSON-Datei in ~/.hermes/panels (stat, list, table, text oder progress). Luna liest sie über das home-dashboard-Plugin, direkt aus dem Ordner oder von einer Webadresse.</string>
     <string name="proactive_panels_pin">Im Panel-Widget zeigen</string>
     <string name="proactive_panels_plugin">home-dashboard-Plugin</string>
     <string name="proactive_panels_setup">Panels einrichten</string>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- About: the app Luna is built from, as its MIT licence asks; the only place the old name stays -->
+    <string name="luna_credit_based_on">Giton22 Kyllene nevű alkalmazásán alapul (MIT-licenc)</string>
+    <string name="luna_credit_show_licence">Licenc megjelenítése</string>
+    <string name="luna_credit_hide_licence">Licenc elrejtése</string>
+</resources>

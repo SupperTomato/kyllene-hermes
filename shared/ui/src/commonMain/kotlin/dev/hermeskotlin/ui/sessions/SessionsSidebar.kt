@@ -1828,7 +1828,7 @@ internal fun MainHeader(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     Text(
-                        "Kyllene",
+                        "Luna",
                         // The name alone, without the mark beside it, so it carries the header.
                         style = Theme[typography][heading].copy(
                             fontSize = if (isDesktop) 22.sp else 20.sp,

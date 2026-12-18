@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sc_keyboard_label">Teclado Hermes (Kyllene)</string>
-    <string name="sc_talk_key_label">Tecla para hablar de Kyllene</string>
-    <string name="sc_talk_key_service_description">Permite que una tecla de volumen, mantenida o pulsada dos veces, hable con Hermes desde cualquier app por el chat de voz de Kyllene. Solo ve las pulsaciones de la tecla de volumen elegida en los ajustes de Kyllene; no puede leer la pantalla, y una pulsación corta sigue cambiando el volumen.</string>
+    <string name="sc_keyboard_label">Teclado Hermes (Luna)</string>
+    <string name="sc_talk_key_label">Tecla para hablar de Luna</string>
+    <string name="sc_talk_key_service_description">Permite que una tecla de volumen, mantenida o pulsada dos veces, hable con Hermes desde cualquier app por el chat de voz de Luna. Solo ve las pulsaciones de la tecla de volumen elegida en los ajustes de Luna; no puede leer la pantalla, y una pulsación corta sigue cambiando el volumen.</string>
     <string name="sc_ime_paid">Hermes, un turno de pago:</string>
     <string name="sc_ime_rephrase">Reformular</string>
     <string name="sc_ime_grammar">Corregir</string>
@@ -22,7 +22,7 @@
     <string name="sc_ime_space">Espacio</string>
     <string name="sc_ime_delete">Borrar</string>
     <string name="sc_ime_enter">Intro</string>
-    <string name="sc_ime_turned_off">El teclado Hermes está desactivado en los ajustes de Kyllene.</string>
+    <string name="sc_ime_turned_off">El teclado Hermes está desactivado en los ajustes de Luna.</string>
     <string name="sc_ime_password">Hermes está desactivado en campos de contraseña.</string>
     <string name="sc_ime_private">Campo privado: solo el reconocedor del teléfono. Nada va a Hermes.</string>
     <string name="sc_ime_private_off">Campo privado: nada va a Hermes, y este teléfono no tiene reconocedor propio.</string>
@@ -30,8 +30,8 @@
     <string name="sc_ime_where_phone">Dictado: en este teléfono.</string>
     <string name="sc_ime_where_gateway_address">Dictado: el audio va a tu gateway. El texto de este campo no se envía.</string>
     <string name="sc_ime_where_phone_address">Dictado: en este teléfono. El texto de este campo no se envía.</string>
-    <string name="sc_ime_no_mic">Primero permite el micrófono a Kyllene.</string>
-    <string name="sc_ime_signed_out">Inicia sesión en Kyllene primero.</string>
+    <string name="sc_ime_no_mic">Primero permite el micrófono a Luna.</string>
+    <string name="sc_ime_signed_out">Inicia sesión en Luna primero.</string>
     <string name="sc_ime_no_recognizer">El reconocedor del teléfono no pudo iniciarse.</string>
     <string name="sc_ime_confirm">Esto envía el texto del campo (o la parte seleccionada) a Hermes como un chat nuevo. Cada transformación es un turno de pago. ¿Enviar?</string>
     <string name="sc_ime_send">Enviar a Hermes</string>

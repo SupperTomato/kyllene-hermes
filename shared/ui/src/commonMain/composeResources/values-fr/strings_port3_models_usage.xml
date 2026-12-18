@@ -50,7 +50,7 @@
     <string name="models_usage_poster_tokens">jetons</string>
     <string name="models_usage_poster_calls">appels au modèle</string>
     <string name="models_usage_poster_tools">appels d’outils</string>
-    <string name="models_usage_poster_footer">Utilisation de Hermes, depuis Kyllene</string>
+    <string name="models_usage_poster_footer">Utilisation de Hermes, depuis Luna</string>
     <string name="models_usage_retry_on">Réessayer avec un autre modèle…</string>
     <string name="models_usage_compare_with">Comparer avec un autre modèle…</string>
     <string name="models_usage_retry_note">Relance cette réponse avec le modèle choisi ; la discussion revient ensuite à son modèle.</string>

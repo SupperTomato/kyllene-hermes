@@ -15,7 +15,7 @@
     <string name="wl3_prebuffer_detail">Android 13 ou mais recente: o microfone abre assim que o ditado, o assistente ou a frase de ativação começam a escutar, antes de o reconhecedor estar pronto, para suas primeiras palavras não serem cortadas. Um reconhecedor que não aceitar escuta com o próprio microfone.</string>
     <string name="wl3_models_not_in_build_vm">Esta versão não tem modelos no aparelho (a do F-Droid), então não tem Voice Match.</string>
     <string name="wl3_vm_title">Voice Match</string>
-    <string name="wl3_vm_detail">Só a sua voz acorda o Kyllene ou fala por cima de uma resposta; uma TV, passageiros ou a própria voz do telefone não. Só verifica quando a frase de ativação é ouvida ou alguém fala por cima de uma resposta, e faz isso no telefone: um pouco mais de bateria nesses momentos. Desligado por padrão.</string>
+    <string name="wl3_vm_detail">Só a sua voz acorda o Luna ou fala por cima de uma resposta; uma TV, passageiros ou a própria voz do telefone não. Só verifica quando a frase de ativação é ouvida ou alguém fala por cima de uma resposta, e faz isso no telefone: um pouco mais de bateria nesses momentos. Desligado por padrão.</string>
     <string name="wl3_vm_model">Modelo de locutor</string>
     <string name="wl3_vm_model_detail">3D-Speaker CAM++, %1$s, roda só neste telefone.</string>
     <string name="wl3_vm_print">Sua impressão de voz</string>
@@ -45,7 +45,7 @@
     <string name="wl3_vm_record">Gravar</string>
     <string name="wl3_vm_listening">Ouvindo… pare de falar quando terminar.</string>
     <string name="wl3_vm_too_short">Foi curto demais: leia a frase inteira, por favor.</string>
-    <string name="wl3_vm_done">Pronto: a partir de agora só a sua voz acorda o Kyllene ou interrompe.</string>
+    <string name="wl3_vm_done">Pronto: a partir de agora só a sua voz acorda o Luna ou interrompe.</string>
     <string name="wl3_vm_failed">Não foi possível criar a impressão de voz. Tente num lugar mais silencioso.</string>
     <string name="wl3_vm_mic_needed">O Voice Match precisa do microfone para aprender sua voz.</string>
     <string name="wl3_teach_title">Ensinar como você fala</string>
@@ -68,8 +68,8 @@
     <string name="wl3_charging_title">Enquanto carrega</string>
     <string name="wl3_charging_detail">No carregador, a frase de ativação é ouvida o tempo todo, com a tela ligada ou desligada, pela notificação de escuta em segundo plano. Fora do carregador para de ouvir (a não ser que Ouvir em segundo plano esteja ligado): sem gasto de bateria. Desligado por padrão.</string>
     <string name="wl3_look_title">Olhar para falar</string>
-    <string name="wl3_look_detail">Enquanto um chat de voz na tela espera por Falar, olhar para o telefone o aciona. A câmera frontal só fica ligada nessa hora, com o Kyllene à vista; as imagens são vistas no telefone algumas vezes por segundo em busca de um rosto, nunca guardadas nem enviadas, e o ponto da câmera do Android mostra isso. Um pouco de bateria enquanto observa. Desligado por padrão.</string>
+    <string name="wl3_look_detail">Enquanto um chat de voz na tela espera por Falar, olhar para o telefone o aciona. A câmera frontal só fica ligada nessa hora, com o Luna à vista; as imagens são vistas no telefone algumas vezes por segundo em busca de um rosto, nunca guardadas nem enviadas, e o ponto da câmera do Android mostra isso. Um pouco de bateria enquanto observa. Desligado por padrão.</string>
     <string name="wl3_look_camera_needed">Olhar para falar precisa da câmera. Permita para ligar.</string>
     <string name="wl3_shake_title">Agitar para falar</string>
-    <string name="wl3_shake_detail">Uma sacudida firme (três trancos rápidos) com o Kyllene à vista aciona Falar, ou inicia um chat de voz se não houver. O sensor de movimento só é lido com o Kyllene à vista e a tela ligada: quase sem bateria. Desligado por padrão.</string>
+    <string name="wl3_shake_detail">Uma sacudida firme (três trancos rápidos) com o Luna à vista aciona Falar, ou inicia um chat de voz se não houver. O sensor de movimento só é lido com o Luna à vista e a tela ligada: quase sem bateria. Desligado por padrão.</string>
 </resources>

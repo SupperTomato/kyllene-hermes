@@ -55,7 +55,7 @@
     <string name="proactive_checkins_nothing">Rien ne change sur la passerelle.</string>
     <string name="proactive_checkins_paid">Chaque point d’étape est un tour de modèle payant avec le modèle du bot. Ce sont des tâches cron ordinaires : mettez-les en pause ou supprimez-les dans Tâches planifiées.</string>
     <string name="proactive_checkins_pause">Pause jusqu’à demain</string>
-    <string name="proactive_checkins_paused_until">En pause d’ici jusqu’à demain ; ils reprennent dès que Kyllene vérifie après minuit.</string>
+    <string name="proactive_checkins_paused_until">En pause d’ici jusqu’à demain ; ils reprennent dès que Luna vérifie après minuit.</string>
     <string name="proactive_checkins_prefs">Vos préférences</string>
     <string name="proactive_checkins_prefs_detail">Chaque point d’étape lit ceci en premier. C’est conservé dans les tâches sur la passerelle, donc tous les appareils voient la même chose.</string>
     <string name="proactive_checkins_prepare">Préparer seulement</string>
@@ -146,7 +146,7 @@
     <string name="proactive_panels_from_plugin">Depuis le plugin home-dashboard</string>
     <string name="proactive_panels_from_url">Depuis votre adresse web</string>
     <string name="proactive_panels_none">Pas encore de panneaux</string>
-    <string name="proactive_panels_none_detail">Agents, compétences et tâches cron publient des panneaux, un fichier JSON chacun, dans ~/.hermes/panels (stat, list, table, text ou progress). Kyllene les lit via le plugin home-dashboard, directement dans ce dossier ou depuis une adresse web.</string>
+    <string name="proactive_panels_none_detail">Agents, compétences et tâches cron publient des panneaux, un fichier JSON chacun, dans ~/.hermes/panels (stat, list, table, text ou progress). Luna les lit via le plugin home-dashboard, directement dans ce dossier ou depuis une adresse web.</string>
     <string name="proactive_panels_pin">Afficher dans le widget panneau</string>
     <string name="proactive_panels_plugin">Plugin home-dashboard</string>
     <string name="proactive_panels_setup">Configurer les panneaux</string>

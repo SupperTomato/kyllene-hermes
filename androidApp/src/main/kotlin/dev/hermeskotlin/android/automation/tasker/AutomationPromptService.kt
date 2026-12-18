@@ -156,7 +156,7 @@ class AutomationPromptService : Service() {
         private suspend fun answer(action: TaskerAction): AutomationResult {
             val koin = GlobalContext.get()
             if (!automationAllows(koin.get<SettingsStore>()) { it.automationTasker }) {
-                return AutomationResult(AutomationExit.Failed, "Tasker actions are off in Herald's settings.")
+                return AutomationResult(AutomationExit.Failed, "Tasker actions are off in Luna's settings.")
             }
             val runner = AutomationPromptRunner(koin.get(), koin.get(), koin.get(), koin.get(), koin.get(), koin.get(), koin.get())
             return withContext(Dispatchers.Default) { runner.run(action.toPrompt()) }

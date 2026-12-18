@@ -179,9 +179,9 @@ class Tools3AlarmBook(
     companion object {
         const val KIND_ALARM = "alarm"
         const val KIND_TIMER = "timer"
-        const val NOT_ALLOWED = "Android doesn't let Kyllene ring alarms at exact times; the user can allow “Alarms & reminders” in Settings › Phone tools › Alarms."
+        const val NOT_ALLOWED = "Android doesn't let Luna ring alarms at exact times; the user can allow “Alarms & reminders” in Settings › Phone tools › Alarms."
         const val PAST = "That time has already passed."
-        const val TOO_MANY = "Kyllene keeps at most 50 alarms and timers; cancel some first."
+        const val TOO_MANY = "Luna keeps at most 50 alarms and timers; cancel some first."
         const val NOT_FOUND = "There's no alarm or timer with that id on the phone; list them for the ids."
         const val MAX_KEPT = 50
         const val MAX_TIMER_S = 86_400

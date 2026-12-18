@@ -15,7 +15,7 @@
     <string name="wl3_prebuffer_detail">Android 13 et suivants : le micro s’ouvre dès que la dictée, l’assistant ou la phrase d’activation écoutent, avant que la reconnaissance soit prête, pour ne pas couper vos premiers mots. Une reconnaissance qui le refuse écoute avec son propre micro.</string>
     <string name="wl3_models_not_in_build_vm">Cette version n’a pas de modèles sur l’appareil (version F-Droid) : pas de Voice Match.</string>
     <string name="wl3_vm_title">Voice Match</string>
-    <string name="wl3_vm_detail">Seule votre voix réveille Kyllene ou coupe une réponse : une télé, des passagers ou la voix du téléphone, non. Il ne vérifie que lorsque la phrase d’activation est entendue ou que quelqu’un parle par-dessus une réponse, sur le téléphone : un peu plus de batterie à ces moments-là. Désactivé par défaut.</string>
+    <string name="wl3_vm_detail">Seule votre voix réveille Luna ou coupe une réponse : une télé, des passagers ou la voix du téléphone, non. Il ne vérifie que lorsque la phrase d’activation est entendue ou que quelqu’un parle par-dessus une réponse, sur le téléphone : un peu plus de batterie à ces moments-là. Désactivé par défaut.</string>
     <string name="wl3_vm_model">Modèle de locuteur</string>
     <string name="wl3_vm_model_detail">3D-Speaker CAM++, %1$s, tourne uniquement sur ce téléphone.</string>
     <string name="wl3_vm_print">Votre empreinte vocale</string>
@@ -45,7 +45,7 @@
     <string name="wl3_vm_record">Enregistrer</string>
     <string name="wl3_vm_listening">Écoute… arrêtez de parler quand vous avez fini.</string>
     <string name="wl3_vm_too_short">C’était trop court : lisez toute la phrase, s’il vous plaît.</string>
-    <string name="wl3_vm_done">Terminé : désormais seule votre voix réveille Kyllene ou l’interrompt.</string>
+    <string name="wl3_vm_done">Terminé : désormais seule votre voix réveille Luna ou l’interrompt.</string>
     <string name="wl3_vm_failed">L’empreinte n’a pas pu être créée. Réessayez dans un endroit plus calme.</string>
     <string name="wl3_vm_mic_needed">Voice Match a besoin du micro pour apprendre votre voix.</string>
     <string name="wl3_teach_title">Lui apprendre votre prononciation</string>
@@ -68,8 +68,8 @@
     <string name="wl3_charging_title">Pendant la charge</string>
     <string name="wl3_charging_detail">Sur un chargeur, la phrase d’activation est écoutée en permanence, écran allumé ou éteint, via la notification d’écoute en arrière-plan. Débranché, il cesse d’écouter (sauf si Écouter en arrière-plan est activé) : aucun coût en batterie. Désactivé par défaut.</string>
     <string name="wl3_look_title">Regarder pour parler</string>
-    <string name="wl3_look_detail">Quand un chat vocal à l’écran attend Parler, regarder le téléphone appuie dessus. La caméra frontale n’est allumée qu’à ce moment-là, Kyllene à l’écran ; ses images sont examinées sur le téléphone quelques fois par seconde pour trouver un visage, jamais gardées ni envoyées, et le point caméra d’Android le signale. Un peu de batterie pendant qu’elle regarde. Désactivé par défaut.</string>
+    <string name="wl3_look_detail">Quand un chat vocal à l’écran attend Parler, regarder le téléphone appuie dessus. La caméra frontale n’est allumée qu’à ce moment-là, Luna à l’écran ; ses images sont examinées sur le téléphone quelques fois par seconde pour trouver un visage, jamais gardées ni envoyées, et le point caméra d’Android le signale. Un peu de batterie pendant qu’elle regarde. Désactivé par défaut.</string>
     <string name="wl3_look_camera_needed">Regarder pour parler a besoin de la caméra. Autorisez-la pour l’activer.</string>
     <string name="wl3_shake_title">Secouer pour parler</string>
-    <string name="wl3_shake_detail">Une secousse franche (trois à-coups rapides), Kyllene à l’écran, appuie sur Parler, ou lance un chat vocal s’il n’y en a pas. Le capteur de mouvement n’est lu que Kyllene à l’écran, écran allumé : presque pas de batterie. Désactivé par défaut.</string>
+    <string name="wl3_shake_detail">Une secousse franche (trois à-coups rapides), Luna à l’écran, appuie sur Parler, ou lance un chat vocal s’il n’y en a pas. Le capteur de mouvement n’est lu que Luna à l’écran, écran allumé : presque pas de batterie. Désactivé par défaut.</string>
 </resources>

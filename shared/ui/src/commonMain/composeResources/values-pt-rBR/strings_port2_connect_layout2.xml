@@ -39,7 +39,7 @@
     <string name="port2_connect_found_open">aberto, sem login</string>
     <string name="port2_pair_title">Configurar outro aparelho</string>
     <string name="port2_pair_detail">Um QR code deste gateway para um celular ler</string>
-    <string name="port2_pair_scan_hint">Leia com a câmera do celular ou com “Ler QR code” na tela de conexão do Herald. O celular mostra o endereço e pergunta antes de conectar.</string>
+    <string name="port2_pair_scan_hint">Leia com a câmera do celular ou com “Ler QR code” na tela de conexão do Luna. O celular mostra o endereço e pergunta antes de conectar.</string>
     <string name="port2_pair_qr_description">QR code de configuração de %1$s</string>
     <string name="port2_pair_with_token">Incluir o token de sessão</string>
     <string name="port2_pair_with_token_detail">Quem ler poderá entrar neste gateway. Mostre só para os seus aparelhos.</string>

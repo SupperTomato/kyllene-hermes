@@ -8,7 +8,7 @@
     <string name="port2_automation_link_send">Send</string>
     <!-- Settings › Phone: the ways in for automations -->
     <string name="port2_automation_headset">Headset voice button</string>
-    <string name="port2_automation_headset_detail">Long-pressing the voice button on earbuds or in the car starts a voice chat. Pick Herald when Android asks which app answers it.</string>
+    <string name="port2_automation_headset_detail">Long-pressing the voice button on earbuds or in the car starts a voice chat. Pick Luna when Android asks which app answers it.</string>
     <string name="port2_automation_selection">Ask Hermes in the selection menu</string>
     <string name="port2_automation_selection_detail">Select text in any app to explain, summarise, translate or rewrite it in a new chat.</string>
     <string name="port2_automation_ask_bar">Ask bar for other apps</string>
@@ -32,13 +32,13 @@
     <string name="port2_automation_sel_prompt_rewrite">Rewrite this so it reads better. Answer with the new text only:\n\n%1$s</string>
     <!-- The Tasker action's settings -->
     <string name="port2_automation_tasker_title">Hermes prompt</string>
-    <string name="port2_automation_tasker_no_host">Open this from Tasker or another automation app, so Herald can tell which app it’s for.</string>
+    <string name="port2_automation_tasker_no_host">Open this from Tasker or another automation app, so Luna can tell which app it’s for.</string>
     <string name="port2_automation_tasker_approve">Saving lets %1$s send prompts to Hermes in the background and read the replies. Only apps you allow here can.</string>
     <string name="port2_automation_tasker_approved">%1$s may send prompts to Hermes.</string>
     <string name="port2_automation_tasker_prompt">Prompt</string>
     <string name="port2_automation_tasker_prompt_hint">What should Hermes do? Tasker’s variables work here.</string>
     <string name="port2_automation_tasker_profile">Profile</string>
-    <string name="port2_automation_tasker_profile_hint">Optional. Empty: the profile Herald is on.</string>
+    <string name="port2_automation_tasker_profile_hint">Optional. Empty: the profile Luna is on.</string>
     <string name="port2_automation_tasker_chat">Chat to continue</string>
     <string name="port2_automation_tasker_chat_hint">Optional: a chat ID, such as the one an earlier run gave back. Empty: a new chat each time.</string>
     <string name="port2_automation_tasker_timeout">Wait for the reply (seconds)</string>

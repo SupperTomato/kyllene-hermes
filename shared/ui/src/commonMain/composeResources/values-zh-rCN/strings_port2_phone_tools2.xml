@@ -6,7 +6,7 @@
     <string name="pt2_tool_music">音乐</string>
     <string name="pt2_tool_music_detail">在你的音乐应用中播放歌曲、艺人、专辑或歌单，或暂停、切换正在播放的内容。</string>
     <string name="pt2_tool_camera">相机</string>
-    <string name="pt2_tool_camera_detail">在 Kyllene 打开时，经过可取消的倒计时后拍照或拍摄短视频，并保存到相册。</string>
+    <string name="pt2_tool_camera_detail">在 Luna 打开时，经过可取消的倒计时后拍照或拍摄短视频，并保存到相册。</string>
     <string name="pt2_tool_record">录音</string>
     <string name="pt2_tool_record_detail">用麦克风录音，录音期间显示通知，最长 30 分钟，可用于会议或语音笔记。</string>
     <string name="pt2_tool_sensors">传感器</string>
@@ -14,13 +14,13 @@
     <string name="pt2_approval_music">播放音乐前需要批准</string>
     <string name="pt2_approval_camera">使用相机前需要批准</string>
     <string name="pt2_approval_record">录音前需要批准</string>
-    <string name="pt2_need_camera">允许 Kyllene 使用相机。</string>
-    <string name="pt2_need_microphone">允许 Kyllene 使用麦克风。</string>
+    <string name="pt2_need_camera">允许 Luna 使用相机。</string>
+    <string name="pt2_need_microphone">允许 Luna 使用麦克风。</string>
     <string name="pt2_instant_title">手机即时指令</string>
     <string name="pt2_instant_detail">在语音聊天或助手面板中用英语说出的简单指令（“set a timer for 5 minutes”、“flashlight on”、“call Sam”、“play jazz”）会立即在手机上执行，无需询问 Hermes。</string>
     <string name="pt2_context_section">手机上下文</string>
     <string name="pt2_context_title">每条消息附带手机上下文</string>
     <string name="pt2_context_detail">模型会在每条消息中看到手机的本地时间和时区、设备、语言、电量和网络，仅用于该轮；不会保存在聊天中。需要网关上的最新插件。</string>
     <string name="pt2_context_location_title">附带手机的大致位置</string>
-    <string name="pt2_context_location_detail">Android 已知的最后位置，精确到约 100 米，前提是 Kyllene 可以使用位置信息。不会为此重新定位。</string>
+    <string name="pt2_context_location_detail">Android 已知的最后位置，精确到约 100 米，前提是 Luna 可以使用位置信息。不会为此重新定位。</string>
 </resources>

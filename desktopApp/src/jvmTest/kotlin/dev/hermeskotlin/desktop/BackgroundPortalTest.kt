@@ -38,7 +38,7 @@ class BackgroundPortalTest {
         assertEquals(false, service.options["dbus-activatable"]?.value)
         assertEquals(StartupGrant(true, true), portal.request(false))
         assertEquals(false, service.options["autostart"]?.value)
-        assertEquals("Stop starting Kyllene automatically when you sign in.", service.options["reason"]?.value)
+        assertEquals("Stop starting Luna automatically when you sign in.", service.options["reason"]?.value)
     } }
 
     @Test fun `decline returns no grant and missing result fields never imply disable`() = fixture { service, portal ->
@@ -79,9 +79,9 @@ class BackgroundPortalTest {
     @Test fun `permission reasons follow the system language`() = withLocale("es") {
         fixture { service, portal ->
             portal.request(true)
-            assertEquals("Iniciar Kyllene en la bandeja al iniciar sesión.", service.options["reason"]?.value)
+            assertEquals("Iniciar Luna en la bandeja al iniciar sesión.", service.options["reason"]?.value)
             portal.request(false)
-            assertEquals("Dejar de iniciar Kyllene automáticamente al iniciar sesión.", service.options["reason"]?.value)
+            assertEquals("Dejar de iniciar Luna automáticamente al iniciar sesión.", service.options["reason"]?.value)
         }
     }
 

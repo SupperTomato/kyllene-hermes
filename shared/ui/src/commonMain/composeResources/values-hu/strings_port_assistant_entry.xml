@@ -9,7 +9,7 @@
     <string name="port_ae_assistant_chat">A digitális asszisztens csevegése</string>
     <string name="port_ae_assistant_chat_detail">Hol válaszol a telefon asszisztense. Az itt választott csevegés nyílik meg minden alkalommal.</string>
     <string name="port_ae_assistant_chat_new">Minden alkalommal új csevegés</string>
-    <string name="port_ae_assistant_chat_new_detail">Minden előhíváskor új csevegés, abban a profilban, amelyben a Kyllene éppen van.</string>
+    <string name="port_ae_assistant_chat_new_detail">Minden előhíváskor új csevegés, abban a profilban, amelyben a Luna éppen van.</string>
     <string name="port_ae_assistant_chat_existing_detail">Mindig ezt a csevegést nyitja meg, és figyelni kezd. Keress címre vagy benne lévő szavakra.</string>
     <string name="port_ae_assistant_chat_bot_detail">Minden előhíváskor új csevegés ezzel a bottal.</string>
     <string name="port_ae_search_chats">Csevegések keresése</string>
@@ -29,11 +29,11 @@
     <string name="port_ae_tool_vision">Képek és a képernyő</string>
     <string name="port_ae_tool_cronjob">Emlékeztetők és ütemezett feladatok</string>
     <string name="port_ae_wake">Ébresztő kifejezés</string>
-    <string name="port_ae_wake_detail">Mondd ki, és kézmentesen indul a Hermes hívása. Néhány másodpercig figyel, amikor a Kyllene előtérbe kerül, a telefon saját beszédfelismerőjével a diktálás nyelvén; semmi, amit hall, nem hagyja el a telefont.</string>
+    <string name="port_ae_wake_detail">Mondd ki, és kézmentesen indul a Hermes hívása. Néhány másodpercig figyel, amikor a Luna előtérbe kerül, a telefon saját beszédfelismerőjével a diktálás nyelvén; semmi, amit hall, nem hagyja el a telefont.</string>
     <string name="port_ae_wake_phrases">Kifejezések</string>
     <string name="port_ae_wake_phrases_detail">Vesszővel válaszd el őket. Előtte egy köszönés („Hey”) is mehet.</string>
     <string name="port_ae_wake_standby">Figyelés a háttérben</string>
-    <string name="port_ae_wake_standby_detail">Akkor is, ha a Kyllene nem látható és a képernyő be van kapcsolva, értesítéssel; több akkumulátort használ. Ilyenkor a digitális asszisztenst hívja elő, vagy értesítésben ajánlja fel a hívást, ha nem a Kyllene a telefon asszisztense.</string>
+    <string name="port_ae_wake_standby_detail">Akkor is, ha a Luna nem látható és a képernyő be van kapcsolva, értesítéssel; több akkumulátort használ. Ilyenkor a digitális asszisztenst hívja elő, vagy értesítésben ajánlja fel a hívást, ha nem a Luna a telefon asszisztense.</string>
     <string name="port_ae_later_replies">Háttérben érkező eredmények felolvasása</string>
     <string name="port_ae_later_replies_detail">Miután hanggal kérdezel valamit egy csevegésben, ami később magától érkezik oda (befejezett háttérmunka, egy ütemezett feladat jegyzete), egyszer felolvassa, amíg nem gépelsz valamit.</string>
 </resources>

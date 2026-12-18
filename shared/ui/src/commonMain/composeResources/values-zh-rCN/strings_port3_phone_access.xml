@@ -3,9 +3,9 @@
     <!-- Phone access, round 3 (port3/phone-access). -->
     <string name="p3access_section_connector">任意 Hermes</string>
     <string name="p3access_connector_title">使用官方 Hermes 连接器</string>
-    <string name="p3access_connector_detail">在没有 Kyllene 插件的 Hermes 上使用手机工具，通过 hermes update 安装的 hermes-mobile-app-connector。只有你选择的智能体才能使用。</string>
+    <string name="p3access_connector_detail">在没有 Luna 插件的 Hermes 上使用手机工具，通过 hermes update 安装的 hermes-mobile-app-connector。只有你选择的智能体才能使用。</string>
     <string name="p3access_connector_checking">正在检查网关…</string>
-    <string name="p3access_connector_herald">此网关装有 Kyllene 自己的插件：手机工具经由它，而不是连接器。</string>
+    <string name="p3access_connector_herald">此网关装有 Luna 自己的插件：手机工具经由它，而不是连接器。</string>
     <string name="p3access_connector_missing">网关没有 hermes-mobile-app-connector。hermes update 会安装它。</string>
     <string name="p3access_connector_no_agents">还没有智能体获得任何权限：在“智能体的访问”中选择每个可用的内容。</string>
     <string name="p3access_connector_on">已为 %1$s 开启。</string>
@@ -80,7 +80,7 @@
     <string name="p3access_health_sync_intro">手机每天一次把每个已结束日期在你所选类别中的汇总发送到网关，保存为 .kyllene-phone/health/&lt;日期&gt;.json，这样手机不在时计划任务和聊天也能使用。只发送每日汇总，从不发送单个样本。</string>
     <string name="p3access_health_sync_switch">发送每日摘要</string>
     <string name="p3access_health_sync_last">已发送至 %1$s</string>
-    <string name="p3access_health_sync_detail">在你开启前保持关闭。在 Kyllene 关闭时读取 Health Connect 需要其“关闭时也可读取”权限。</string>
+    <string name="p3access_health_sync_detail">在你开启前保持关闭。在 Luna 关闭时读取 Health Connect 需要其“关闭时也可读取”权限。</string>
     <string name="p3access_health_sync_working">正在发送…</string>
     <string name="p3access_health_sync_now">立即同步</string>
     <string name="p3access_health_delete">删除所有已发送的摘要</string>
@@ -93,7 +93,7 @@
     <string name="p3access_grant_contacts">查找联系人</string>
     <string name="p3access_grant_contacts_detail">按姓名、号码或邮箱一次查找少数几人，只返回下方选择的信息。人员列表也会参与回答。</string>
     <string name="p3access_grant_location">位置</string>
-    <string name="p3access_grant_location_detail">手机所在位置，精度取决于 Android 允许 Kyllene 看到的程度。</string>
+    <string name="p3access_grant_location_detail">手机所在位置，精度取决于 Android 允许 Luna 看到的程度。</string>
     <string name="p3access_grant_health_read">读取健康数据</string>
     <string name="p3access_grant_health_read_detail">从 Health Connect 读取下方选择的类别，最多回溯两年。从不更改任何数据。</string>
     <string name="p3access_grant_health_write">记录健康数据</string>

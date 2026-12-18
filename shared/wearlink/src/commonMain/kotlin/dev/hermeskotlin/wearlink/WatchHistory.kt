@@ -22,9 +22,9 @@ data class HistoryMessage(val id: String, val role: String, val text: String)
 
 /** The watch localizes these failures. Older watches can still display the fallback text. */
 enum class HistoryFailure(val fallback: String) {
-    SignIn("Sign in to Kyllene on your phone first."),
+    SignIn("Sign in to Luna on your phone first."),
     SelectionChanged("Conversation changed. Choose it again on your watch."),
-    GatewayUnavailable("Kyllene can’t reach your gateway right now."),
+    GatewayUnavailable("Luna can’t reach your gateway right now."),
     BotUnavailable("This bot is no longer available."),
     NoBotHistory("This bot has no saved conversation yet."),
     ChooseChat("Choose a saved conversation first."),

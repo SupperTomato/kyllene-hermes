@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sc_keyboard_label">Hermes 键盘（Kyllene）</string>
-    <string name="sc_talk_key_label">Kyllene 说话键</string>
-    <string name="sc_talk_key_service_description">让按住或连按两下的音量键在任何应用中通过 Kyllene 的语音对话与 Hermes 交谈。它只能看到在 Kyllene 设置中所选音量键的按压；它无法读取屏幕，短按仍会调节音量。</string>
+    <string name="sc_keyboard_label">Hermes 键盘（Luna）</string>
+    <string name="sc_talk_key_label">Luna 说话键</string>
+    <string name="sc_talk_key_service_description">让按住或连按两下的音量键在任何应用中通过 Luna 的语音对话与 Hermes 交谈。它只能看到在 Luna 设置中所选音量键的按压；它无法读取屏幕，短按仍会调节音量。</string>
     <string name="sc_ime_paid">Hermes（付费回合）：</string>
     <string name="sc_ime_rephrase">改写</string>
     <string name="sc_ime_grammar">修正语法</string>
@@ -22,7 +22,7 @@
     <string name="sc_ime_space">空格</string>
     <string name="sc_ime_delete">删除</string>
     <string name="sc_ime_enter">回车</string>
-    <string name="sc_ime_turned_off">Hermes 键盘已在 Kyllene 设置中关闭。</string>
+    <string name="sc_ime_turned_off">Hermes 键盘已在 Luna 设置中关闭。</string>
     <string name="sc_ime_password">Hermes 在密码框中不可用。</string>
     <string name="sc_ime_private">隐私输入框：仅使用手机自己的识别器，不会发送给 Hermes。</string>
     <string name="sc_ime_private_off">隐私输入框：不会发送给 Hermes，且此手机没有自己的识别器。</string>
@@ -30,8 +30,8 @@
     <string name="sc_ime_where_phone">听写：在此手机上。</string>
     <string name="sc_ime_where_gateway_address">听写：音频发送到你的网关。此输入框的文字不会发送。</string>
     <string name="sc_ime_where_phone_address">听写：在此手机上。此输入框的文字不会发送。</string>
-    <string name="sc_ime_no_mic">请先允许 Kyllene 使用麦克风。</string>
-    <string name="sc_ime_signed_out">请先登录 Kyllene。</string>
+    <string name="sc_ime_no_mic">请先允许 Luna 使用麦克风。</string>
+    <string name="sc_ime_signed_out">请先登录 Luna。</string>
     <string name="sc_ime_no_recognizer">手机的识别器无法启动。</string>
     <string name="sc_ime_confirm">这会把输入框的文字（或选中的部分）作为新对话发送给 Hermes。每次转换都是一次付费回合。要发送吗？</string>
     <string name="sc_ime_send">发送给 Hermes</string>

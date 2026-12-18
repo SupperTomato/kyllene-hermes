@@ -55,7 +55,7 @@
     <string name="proactive_checkins_nothing">网关上没有任何变化。</string>
     <string name="proactive_checkins_paid">每次定时问候都是一次使用机器人自身模型的付费调用。它们是普通的定时任务：可随时在“计划任务”中暂停或删除。</string>
     <string name="proactive_checkins_pause">暂停到明天</string>
-    <string name="proactive_checkins_paused_until">已从这里暂停到明天；午夜后 Kyllene 首次查看时会自动恢复。</string>
+    <string name="proactive_checkins_paused_until">已从这里暂停到明天；午夜后 Luna 首次查看时会自动恢复。</string>
     <string name="proactive_checkins_prefs">你的偏好</string>
     <string name="proactive_checkins_prefs_detail">每次定时问候都会先读这些内容。它们保存在网关上的任务里，所有设备看到的都一样。</string>
     <string name="proactive_checkins_prepare">只做准备</string>
@@ -146,7 +146,7 @@
     <string name="proactive_panels_from_plugin">来自 home-dashboard 插件</string>
     <string name="proactive_panels_from_url">来自你的网址</string>
     <string name="proactive_panels_none">暂无面板</string>
-    <string name="proactive_panels_none_detail">代理、技能和定时任务会把面板以单个 JSON 文件发布到 ~/.hermes/panels（stat、list、table、text 或 progress）。Kyllene 可通过 home-dashboard 插件、直接从该文件夹或从网址读取。</string>
+    <string name="proactive_panels_none_detail">代理、技能和定时任务会把面板以单个 JSON 文件发布到 ~/.hermes/panels（stat、list、table、text 或 progress）。Luna 可通过 home-dashboard 插件、直接从该文件夹或从网址读取。</string>
     <string name="proactive_panels_pin">显示在面板小部件上</string>
     <string name="proactive_panels_plugin">home-dashboard 插件</string>
     <string name="proactive_panels_setup">设置面板</string>

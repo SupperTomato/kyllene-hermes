@@ -23,7 +23,7 @@
     <string name="backup_section_gateways_detail">网关的地址和名称，不含登录信息。</string>
     <string name="backup_nothing_chosen">请至少选择一项要备份的内容。</string>
     <string name="backup_encrypt">用口令加密</string>
-    <string name="backup_encrypt_on_detail">没有口令就无法打开这份备份。Kyllene 无法找回口令。</string>
+    <string name="backup_encrypt_on_detail">没有口令就无法打开这份备份。Luna 无法找回口令。</string>
     <string name="backup_encrypt_off_detail">文件未加密。其中没有登录信息，但包含你的网关地址和开场指令。</string>
     <string name="backup_encrypt_off_gateway">此网关上的智能体可以读取它。</string>
     <string name="backup_passphrase">口令</string>
@@ -74,7 +74,7 @@
     <string name="backup_skip_no_screen_lock">未开启应用锁：此设备没有屏幕锁。</string>
     <string name="backup_skip_section">无法恢复%1$s。</string>
     <string name="backup_skip_unreadable">无法读取“%1$s”。</string>
-    <string name="backup_notifications_off">Kyllene 的通知已关闭。</string>
+    <string name="backup_notifications_off">Luna 的通知已关闭。</string>
     <string name="backup_notification_settings">通知设置</string>
     <string name="backup_turn_back_on">重新开启这些功能</string>
     <string name="backup_turn_back_on_detail">它们在备份中是开启的，需要在此设备上重新设置。</string>
@@ -86,9 +86,9 @@
     <string name="backup_delete_detail">来自 %1$s 的备份（%2$s）将从网关中删除。此操作无法撤销。</string>
     <string name="backup_delete_detail_undated">来自 %1$s 的备份将从网关中删除。此操作无法撤销。</string>
     <string name="backup_actions_of">来自 %1$s 的备份的操作</string>
-    <string name="backup_error_not_a_backup">该文件不是 Kyllene 备份。</string>
+    <string name="backup_error_not_a_backup">该文件不是 Luna 备份。</string>
     <string name="backup_error_too_large">该文件太大，不可能是备份。</string>
-    <string name="backup_error_newer">由更新版本的 Kyllene 创建。请更新后再恢复。</string>
+    <string name="backup_error_newer">由更新版本的 Luna 创建。请更新后再恢复。</string>
     <string name="backup_error_proxy">无法访问网关的文件。请检查代理是否转发 /api/files。</string>
     <string name="backup_error_too_large_gateway">网关拒绝了这份备份：它太大了。</string>
     <string name="backup_error_gateway">无法连接网关。</string>

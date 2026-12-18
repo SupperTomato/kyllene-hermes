@@ -72,7 +72,7 @@ fun sensitiveTermuxIntent(command: SensitiveTermuxCommand): Intent = Intent(Sens
     .putExtra(SensitiveTermuxContract.EXTRA_WORKDIR, SensitiveTermuxContract.HOME)
     .putExtra(SensitiveTermuxContract.EXTRA_BACKGROUND, false)
     .putExtra(SensitiveTermuxContract.EXTRA_SESSION_ACTION, SensitiveTermuxContract.SESSION_ACTION_SWITCH_AND_OPEN)
-    .putExtra(SensitiveTermuxContract.EXTRA_COMMAND_LABEL, "Kyllene")
+    .putExtra(SensitiveTermuxContract.EXTRA_COMMAND_LABEL, "Luna")
 
 private class AndroidSensitiveTermuxRunner(private val context: Context, private val askPermission: () -> Unit) : SensitiveTermuxRunner {
     override val installed: Boolean = sensitiveTermuxInstalled(context)

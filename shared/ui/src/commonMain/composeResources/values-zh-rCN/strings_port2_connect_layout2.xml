@@ -39,7 +39,7 @@
     <string name="port2_connect_found_open">开放，无需登录</string>
     <string name="port2_pair_title">设置另一台设备</string>
     <string name="port2_pair_detail">供手机扫描的此网关二维码</string>
-    <string name="port2_pair_scan_hint">用手机相机扫描，或在 Herald 连接页面点“扫描二维码”。手机会显示地址并在连接前询问。</string>
+    <string name="port2_pair_scan_hint">用手机相机扫描，或在 Luna 连接页面点“扫描二维码”。手机会显示地址并在连接前询问。</string>
     <string name="port2_pair_qr_description">%1$s 的设置二维码</string>
     <string name="port2_pair_with_token">包含会话令牌</string>
     <string name="port2_pair_with_token_detail">任何扫描者都能登录此网关。只向你自己的设备展示。</string>

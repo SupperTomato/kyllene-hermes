@@ -56,13 +56,13 @@ internal class LocationTool(private val context: Context) {
     suspend fun locate(fresh: Boolean, old: Boolean = true): Location {
         val precise = granted(Manifest.permission.ACCESS_FINE_LOCATION)
         if (!precise && !granted(Manifest.permission.ACCESS_COARSE_LOCATION)) {
-            throw PhoneToolException("Kyllene isn't allowed to use the phone's location. The user can allow it in Kyllene: Settings → Phone tools.")
+            throw PhoneToolException("Luna isn't allowed to use the phone's location. The user can allow it in Luna: Settings → Phone tools.")
         }
         // Android only hands an app in the background its location with "all the time" access, and then quietly.
         if (!visible() && !backgroundAllowed()) {
             throw PhoneToolException(
-                "Kyllene is in the background and may only read the location while it's open. Ask the user to open Kyllene, " +
-                    "or to allow location all the time in Kyllene: Settings → Phone tools.",
+                "Luna is in the background and may only read the location while it's open. Ask the user to open Luna, " +
+                    "or to allow location all the time in Luna: Settings → Phone tools.",
             )
         }
         val manager = context.getSystemService(LocationManager::class.java) ?: throw PhoneToolException("The phone has no location service.")

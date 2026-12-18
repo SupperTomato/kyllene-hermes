@@ -23,7 +23,7 @@
     <string name="backup_section_gateways_detail">Os endereços e os nomes deles, sem logins.</string>
     <string name="backup_nothing_chosen">Escolha pelo menos uma coisa para o backup.</string>
     <string name="backup_encrypt">Criptografar com uma frase secreta</string>
-    <string name="backup_encrypt_on_detail">Sem a frase secreta, este backup não pode ser aberto. O Kyllene não consegue recuperá-la.</string>
+    <string name="backup_encrypt_on_detail">Sem a frase secreta, este backup não pode ser aberto. O Luna não consegue recuperá-la.</string>
     <string name="backup_encrypt_off_detail">O arquivo não está criptografado. Ele não tem logins, mas tem os endereços dos seus Gateways e a sua instrução inicial.</string>
     <string name="backup_encrypt_off_gateway">O agente neste Gateway consegue lê-lo.</string>
     <string name="backup_passphrase">Frase secreta</string>
@@ -79,7 +79,7 @@
     <string name="backup_skip_no_screen_lock">O bloqueio do app não foi ativado: este dispositivo não tem bloqueio de tela.</string>
     <string name="backup_skip_section">Não foi possível restaurar: %1$s.</string>
     <string name="backup_skip_unreadable">Não foi possível ler “%1$s”.</string>
-    <string name="backup_notifications_off">As notificações do Kyllene estão desativadas.</string>
+    <string name="backup_notifications_off">As notificações do Luna estão desativadas.</string>
     <string name="backup_notification_settings">Configurações de notificação</string>
     <string name="backup_turn_back_on">Ative de novo</string>
     <string name="backup_turn_back_on_detail">Estavam ativados no backup e precisam ser configurados de novo neste dispositivo.</string>
@@ -91,9 +91,9 @@
     <string name="backup_delete_detail">O backup de %1$s, %2$s é removido do Gateway. Isso não pode ser desfeito.</string>
     <string name="backup_delete_detail_undated">O backup de %1$s é removido do Gateway. Isso não pode ser desfeito.</string>
     <string name="backup_actions_of">Ações para o backup de %1$s</string>
-    <string name="backup_error_not_a_backup">Esse arquivo não é um backup do Kyllene.</string>
+    <string name="backup_error_not_a_backup">Esse arquivo não é um backup do Luna.</string>
     <string name="backup_error_too_large">Esse arquivo é grande demais para ser um backup.</string>
-    <string name="backup_error_newer">Criado com uma versão mais nova do Kyllene. Atualize para restaurá-lo.</string>
+    <string name="backup_error_newer">Criado com uma versão mais nova do Luna. Atualize para restaurá-lo.</string>
     <string name="backup_error_proxy">Não foi possível chegar aos arquivos do Gateway. Verifique se o proxy encaminha /api/files.</string>
     <string name="backup_error_too_large_gateway">O Gateway recusou o backup: ele é grande demais.</string>
     <string name="backup_error_gateway">Não foi possível conectar ao Gateway.</string>

@@ -9,7 +9,7 @@
     <string name="wear3_ptt_sending">Envoyé depuis le téléphone</string>
     <string name="wear3_ptt_no_voice_chat">Ouvrez d’abord un chat vocal sur le téléphone</string>
     <string name="wear3_ptt_busy">La voix du téléphone est occupée</string>
-    <string name="wear3_ptt_no_answer">Pas de réponse. Mettez Kyllene à jour sur le téléphone.</string>
+    <string name="wear3_ptt_no_answer">Pas de réponse. Mettez Luna à jour sur le téléphone.</string>
     <string name="wear3_haptics">Vibrations</string>
     <string name="wear3_haptics_detail">Une vibration par événement</string>
     <string name="wear3_strong_haptics">Vibrations fortes</string>

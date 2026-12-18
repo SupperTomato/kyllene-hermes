@@ -6,7 +6,7 @@
     <string name="pt3_alarm_stop">Stopp</string>
     <string name="pt3_alarm_snooze">10 Min. schlummern</string>
     <string name="pt3_alarm_cancel">Löschen</string>
-    <string name="pt3_alarm_none">Kyllene hat gerade keine Wecker oder Timer.</string>
+    <string name="pt3_alarm_none">Luna hat gerade keine Wecker oder Timer.</string>
     <string name="pt3_alarm_channel">Wecker von Hermes</string>
     <string name="pt3_alarm_channel_detail">Wecker und Timer, die der Agent gestellt hat; sie klingeln, bis du sie stoppst.</string>
     <string name="pt3_alarm_cancel_question">Das hier löschen, das der Agent gestellt hat: %1$s?</string>

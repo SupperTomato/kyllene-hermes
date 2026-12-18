@@ -19,5 +19,5 @@ fun linuxPushInbox(keys: PushKeys): PushInbox? = keys as? LinuxPushKeys
 
 /** Corrupt or unsupported replay data is preserved, never reset to accept old messages again. */
 class PushInboxException : IllegalStateException(
-    "Kyllene couldn't open its push replay state. Existing data has been preserved; restore a known-good backup before retrying.",
+    "Luna couldn't open its push replay state. Existing data has been preserved; restore a known-good backup before retrying.",
 )

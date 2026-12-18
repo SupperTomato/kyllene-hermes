@@ -26,7 +26,7 @@
     <string name="port_voice_live_calls">Live calls</string>
     <string name="port_voice_live_calls_detail">When the profile picks GPT-Live, the voice button opens a live call. Off, it always uses the voice chat above. Calls that ring keep the profile’s voice.</string>
     <string name="port_voice_background_button">Earphone button in the background</string>
-    <string name="port_voice_background_button_detail">Push to talk or Talk keeps waiting for your earphones’ or car’s button when Herald is out of sight or the phone is locked. Off, it ends and the button goes back to music.</string>
+    <string name="port_voice_background_button_detail">Push to talk or Talk keeps waiting for your earphones’ or car’s button when Luna is out of sight or the phone is locked. Off, it ends and the button goes back to music.</string>
     <string name="port_voice_error_headset_lost">Your earphones disconnected, so the voice chat stopped instead of playing on the phone’s speaker.</string>
     <string name="port_voice_error_headset_mic">Your earphones’ microphone can’t be used here, so the phone’s microphone is listening.</string>
     <string name="port_voice_headset_call_audio">Headset call audio</string>

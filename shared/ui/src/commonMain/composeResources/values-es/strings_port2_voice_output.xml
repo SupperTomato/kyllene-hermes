@@ -22,7 +22,7 @@
     <string name="port2_vo_tts_withheld">El motor predeterminado de este teléfono (%1$s) rechaza otras apps, así que aquí no se puede usar. Con «Predeterminado del dispositivo» lee %2$s.</string>
     <string name="port2_vo_tts_withheld_other">El motor predeterminado de este teléfono (%1$s) rechaza otras apps, así que aquí no se puede usar. Con «Predeterminado del dispositivo» lee otro que elige el sistema.</string>
     <string name="port2_vo_bubble">Burbuja de voz flotante</string>
-    <string name="port2_vo_bubble_detail">Mientras un chat de voz sigue con Herald fuera de la vista, una burbuja sobre otras apps muestra cómo va, lo abre y lo detiene.</string>
+    <string name="port2_vo_bubble_detail">Mientras un chat de voz sigue con Luna fuera de la vista, una burbuja sobre otras apps muestra cómo va, lo abre y lo detiene.</string>
     <string name="port2_vo_bubble_permission">Permitir mostrar sobre otras apps</string>
     <string name="port2_vo_notif">Leer notificaciones en voz alta</string>
     <string name="port2_vo_notif_detail">Las notificaciones nuevas de las apps que elijas se leen con la voz del propio teléfono. No se envía nada a la pasarela.</string>

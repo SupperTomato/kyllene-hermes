@@ -131,7 +131,7 @@
     <string name="screenuse_muted_bots">已关闭提示：%1$s</string>
     <string name="screenuse_muted_bots_detail">关闭此开关即可重新提醒。</string>
     <string name="screenuse_notify_setting">同时发送通知</string>
-    <string name="screenuse_notify_setting_detail">当 Kyllene 不在前台时。适用免打扰时段和每日上限。</string>
+    <string name="screenuse_notify_setting_detail">当 Luna 不在前台时。适用免打扰时段和每日上限。</string>
     <string name="screenuse_screen">%1$s 正在使用电脑屏幕</string>
     <string name="screenuse_setting">机器人使用浏览器或屏幕时提醒我</string>
     <string name="screenuse_setting_detail">当聊天的机器人启动浏览器或电脑操作工具时，在聊天上方提示，每个机器人每几分钟最多一次。</string>

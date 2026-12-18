@@ -15,7 +15,7 @@
     <string name="wl3_prebuffer_detail">Android 13 及以上：听写、助手或唤醒词开始收听时立即打开麦克风，不等手机的识别器就绪，开头的话不会被截掉。不接受的识别器会用它自己的麦克风。</string>
     <string name="wl3_models_not_in_build_vm">此版本没有设备端模型（F-Droid 版），因此没有声音匹配。</string>
     <string name="wl3_vm_title">声音匹配</string>
-    <string name="wl3_vm_detail">只有你的声音能唤醒 Kyllene 或打断回复，电视、乘客或手机自己的声音都不行。只在听到唤醒词或有人打断回复时检查，并且在手机上完成：那时稍费电。默认关闭。</string>
+    <string name="wl3_vm_detail">只有你的声音能唤醒 Luna 或打断回复，电视、乘客或手机自己的声音都不行。只在听到唤醒词或有人打断回复时检查，并且在手机上完成：那时稍费电。默认关闭。</string>
     <string name="wl3_vm_model">说话人模型</string>
     <string name="wl3_vm_model_detail">3D-Speaker CAM++（%1$s）只在本机运行。</string>
     <string name="wl3_vm_print">你的声纹</string>
@@ -45,7 +45,7 @@
     <string name="wl3_vm_record">录音</string>
     <string name="wl3_vm_listening">正在听…说完后停下即可。</string>
     <string name="wl3_vm_too_short">太短了：请读完整句话。</string>
-    <string name="wl3_vm_done">完成：从现在起只有你的声音能唤醒或打断 Kyllene。</string>
+    <string name="wl3_vm_done">完成：从现在起只有你的声音能唤醒或打断 Luna。</string>
     <string name="wl3_vm_failed">无法生成声纹。请换个更安静的地方再试。</string>
     <string name="wl3_vm_mic_needed">声音匹配需要麦克风来学习你的声音。</string>
     <string name="wl3_teach_title">教它你的发音</string>
@@ -68,8 +68,8 @@
     <string name="wl3_charging_title">充电时</string>
     <string name="wl3_charging_detail">接上充电器时，无论屏幕亮灭都会通过后台收听通知一直监听唤醒词。拔掉充电器后停止收听（除非开启了后台收听）：不耗电。默认关闭。</string>
     <string name="wl3_look_title">看一眼就说</string>
-    <string name="wl3_look_detail">屏幕上的语音聊天等待“说话”时，看一眼手机就会按下它。前置摄像头只在那时、Kyllene 在前台时打开；画面在手机上每秒检查几次是否有人脸，绝不保存或发送，安卓的摄像头指示点会显示。观察时稍耗电。默认关闭。</string>
+    <string name="wl3_look_detail">屏幕上的语音聊天等待“说话”时，看一眼手机就会按下它。前置摄像头只在那时、Luna 在前台时打开；画面在手机上每秒检查几次是否有人脸，绝不保存或发送，安卓的摄像头指示点会显示。观察时稍耗电。默认关闭。</string>
     <string name="wl3_look_camera_needed">“看一眼就说”需要摄像头。请允许后再开启。</string>
     <string name="wl3_shake_title">摇一摇说话</string>
-    <string name="wl3_shake_detail">在 Kyllene 显示时用力摇三下，会按下“说话”，没有语音聊天时则开始一个。只在 Kyllene 显示且屏幕亮着时读取运动传感器：几乎不耗电。默认关闭。</string>
+    <string name="wl3_shake_detail">在 Luna 显示时用力摇三下，会按下“说话”，没有语音聊天时则开始一个。只在 Luna 显示且屏幕亮着时读取运动传感器：几乎不耗电。默认关闭。</string>
 </resources>

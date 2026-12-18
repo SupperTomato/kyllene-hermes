@@ -45,7 +45,7 @@ class AppDesktopPortUiTest {
                     }
                 } }
             }
-            onNodeWithText("Kyllene closed unexpectedly").assertExists()
+            onNodeWithText("Luna closed unexpectedly").assertExists()
             onNodeWithText("Copy").assertExists()
             // No collector set: no Send, and nothing can leave the device.
             onAllNodesWithText("Send").assertCountEquals(0)

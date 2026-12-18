@@ -93,11 +93,11 @@
     <string name="a3_blob_faces">Blob-Gesichter für Bots</string>
     <string name="a3_blob_faces_detail">Bots ohne Bild tragen ein aus ihrem Namen erzeugtes Gesicht, wie in Hermes Desktop; eine eigene Form bleibt.</string>
     <string name="a3_pet_overlay">Haustier über anderen Apps</string>
-    <string name="a3_pet_overlay_detail">Das Haustier deines Chats schwebt in einem kleinen Fenster über anderen Apps und spielt nach, was der Agent tut; Antippen öffnet Kyllene. Eine Benachrichtigung hat Stopp. Nie auf dem Sperrbildschirm, pausiert bei ausgeschaltetem Bildschirm. Akku: rund 8 Bilder pro Sekunde, solange es sichtbar ist.</string>
+    <string name="a3_pet_overlay_detail">Das Haustier deines Chats schwebt in einem kleinen Fenster über anderen Apps und spielt nach, was der Agent tut; Antippen öffnet Luna. Eine Benachrichtigung hat Stopp. Nie auf dem Sperrbildschirm, pausiert bei ausgeschaltetem Bildschirm. Akku: rund 8 Bilder pro Sekunde, solange es sichtbar ist.</string>
     <string name="a3_overlay_permission">Über anderen Apps einblenden erlauben</string>
     <string name="a3_overlay_permission_detail">Android braucht das, bevor das Haustier schweben kann. Öffnet die Systemseite.</string>
     <string name="a3_wallpaper">Live-Hintergrund</string>
-    <string name="a3_wallpaper_detail">Ein Sternenfeld auf dem Startbildschirm, das bei jeder Aktion deines Agenten Wellen schlägt, aus Kyllenes eigener Verbindung. Ohne Verbindung ruhig; verdeckt wird nichts gezeichnet. Im Hintergrund-Auswahl des Systems wählen.</string>
+    <string name="a3_wallpaper_detail">Ein Sternenfeld auf dem Startbildschirm, das bei jeder Aktion deines Agenten Wellen schlägt, aus Lunas eigener Verbindung. Ohne Verbindung ruhig; verdeckt wird nichts gezeichnet. Im Hintergrund-Auswahl des Systems wählen.</string>
     <string name="a3_vscode_open">Aus VS Code importieren</string>
     <string name="a3_vscode_title">VS-Code-Farbdesigns</string>
     <string name="a3_vscode_detail">Im Visual Studio Code Marketplace suchen und die Farben eines Designs für die App nutzen.</string>

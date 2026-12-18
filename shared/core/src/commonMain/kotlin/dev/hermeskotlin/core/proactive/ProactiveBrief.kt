@@ -105,7 +105,7 @@ object ProactiveBriefJob {
     const val NAME = "Kyllene: daily brief"
 
     val PROMPT = """
-You write the owner's daily brief: their at-a-glance summary of the day, shown as cards in the Kyllene app and its
+You write the owner's daily brief: their at-a-glance summary of the day, shown as cards in the Luna app and its
 home-screen widget. Work out from the current time in their time zone whether this is the morning, afternoon or
 evening brief.
 

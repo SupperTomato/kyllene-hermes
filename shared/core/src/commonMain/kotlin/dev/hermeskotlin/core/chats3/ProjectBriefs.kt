@@ -98,7 +98,7 @@ fun projectBriefInstruction(brief: ProjectBrief?): String? {
 }
 
 /** Tells the model where the framing comes from, so it follows it instead of answering it. */
-const val PROJECT_BRIEF_PREFACE = "[The project's standing instructions, set by the user in Kyllene. Follow them in this chat; don't reply to them.]"
+const val PROJECT_BRIEF_PREFACE = "[The project's standing instructions, set by the user in Luna. Follow them in this chat; don't reply to them.]"
 
 /** [first] and [second] as one instruction, either alone when the other is blank. */
 fun joinInstructions(first: String?, second: String?): String? =

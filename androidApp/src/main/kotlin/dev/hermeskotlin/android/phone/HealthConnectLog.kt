@@ -51,7 +51,7 @@ internal class HealthConnectLog(private val context: Context, private val confir
         val granted = guarded { client.permissionController.getGrantedPermissions() }
         val missing = entries.map { it.metric }.distinct().filter { PhoneHealthRecords.writePermission(it) !in granted }
         if (missing.isNotEmpty()) {
-            throw ConnectorUnavailable("Kyllene isn't allowed to log ${missing.joinToString()} in Health Connect. The user can allow it in Kyllene: Settings → Phone tools → Agents' access.")
+            throw ConnectorUnavailable("Luna isn't allowed to log ${missing.joinToString()} in Health Connect. The user can allow it in Luna: Settings → Phone tools → Agents' access.")
         }
         val records = records(entries, at, food)
         val what = buildString {
@@ -114,7 +114,7 @@ internal class HealthConnectLog(private val context: Context, private val confir
     } catch (e: CancellationException) {
         throw e
     } catch (e: SecurityException) {
-        throw ConnectorUnavailable("Health Connect refused: the user can allow logging in Kyllene: Settings → Phone tools.")
+        throw ConnectorUnavailable("Health Connect refused: the user can allow logging in Luna: Settings → Phone tools.")
     } catch (e: ConnectorUnavailable) {
         throw e
     } catch (e: PhoneToolException) {

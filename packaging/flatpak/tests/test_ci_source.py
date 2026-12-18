@@ -92,11 +92,11 @@ class CiSourceTest(unittest.TestCase):
                 if isinstance(source, dict) and source.get('type') == 'file' and 'Kyllene' in source['path']:
                     self.assertTrue((root / source['path']).is_file(), source['path'])
             desktop = (root / 'app.kyllene.Kyllene.desktop').read_text(encoding='utf-8')
-            self.assertIn('Name=Kyllene\n', desktop)
+            self.assertIn('Name=Luna\n', desktop)
             self.assertIn('Icon=app.kyllene.Kyllene\n', desktop)
             metainfo = (root / 'app.kyllene.Kyllene.metainfo.xml').read_text(encoding='utf-8')
             self.assertIn('<id>app.kyllene.Kyllene</id>', metainfo)
-            self.assertIn('<name>Kyllene</name>', metainfo)
+            self.assertIn('<name>Luna</name>', metainfo)
             self.assertIn('app.kyllene.Kyllene.desktop</launchable>', metainfo)
             self.assertRegex(metainfo, r'<release version="1\.2\.3" date="\d{4}-\d\d-\d\d" type="stable"\s*/>')
             self.assertNotIn('Devel', desktop + metainfo)
@@ -126,11 +126,11 @@ class CiSourceTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             entry = configparser.ConfigParser(interpolation=None)
             entry.read(root / 'app.kyllene.Kyllene.desktop', encoding='utf-8')
-            self.assertEqual(entry['Desktop Entry']['Name[ja]'], 'Kyllene')
+            self.assertEqual(entry['Desktop Entry']['Name[ja]'], 'Luna')
             self.assertEqual(entry['Desktop Action NewChat']['Name[de]'], 'Neuer Chat')
             component = ET.parse(root / 'app.kyllene.Kyllene.metainfo.xml').getroot()
             self.assertEqual(component.findtext('name[@xml:lang="ja"]', namespaces={
-                'xml': 'http://www.w3.org/XML/1998/namespace'}), 'Kyllene')
+                'xml': 'http://www.w3.org/XML/1998/namespace'}), 'Luna')
 
     def test_release_keeps_translated_packaging_copy(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -147,7 +147,7 @@ class CiSourceTest(unittest.TestCase):
             for locale in ('de', 'fr', 'es', 'pt-BR', 'zh-CN', 'hu'):
                 with self.subTest(locale=locale):
                     suffix = '[' + locale.replace('-', '_') + ']'
-                    self.assertEqual(stable['Desktop Entry']['Name' + suffix], 'Kyllene')
+                    self.assertEqual(stable['Desktop Entry']['Name' + suffix], 'Luna')
                     for group in devel.sections():
                         key = 'Comment' if group == 'Desktop Entry' else 'Name'
                         self.assertEqual(stable[group][key + suffix], devel[group][key + suffix])
@@ -155,7 +155,7 @@ class CiSourceTest(unittest.TestCase):
                                                 for tag in ('name', 'summary', 'description/p'))
                     self.assertEqual(components[0].findtext(name, namespaces=ns),
                                      devel['Desktop Entry']['Name' + suffix])
-                    self.assertEqual(components[1].findtext(name, namespaces=ns), 'Kyllene')
+                    self.assertEqual(components[1].findtext(name, namespaces=ns), 'Luna')
                     for field in (summary, paragraph):
                         localized = components[0].findtext(field, namespaces=ns)
                         self.assertTrue(localized)

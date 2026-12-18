@@ -55,7 +55,7 @@
     <string name="proactive_checkins_nothing">Nothing changes on the gateway.</string>
     <string name="proactive_checkins_paid">Each check-in is a paid model turn on the bot’s own model. They are ordinary cron jobs: pause or delete them any time in Scheduled jobs.</string>
     <string name="proactive_checkins_pause">Pause until tomorrow</string>
-    <string name="proactive_checkins_paused_until">Paused from here until tomorrow; they resume the first time Kyllene looks after midnight.</string>
+    <string name="proactive_checkins_paused_until">Paused from here until tomorrow; they resume the first time Luna looks after midnight.</string>
     <string name="proactive_checkins_prefs">Your preferences</string>
     <string name="proactive_checkins_prefs_detail">Every check-in reads these first. They’re kept in the check-in jobs on the gateway, so every device sees the same.</string>
     <string name="proactive_checkins_prepare">Prepare only</string>
@@ -146,7 +146,7 @@
     <string name="proactive_panels_from_plugin">From the home-dashboard plugin</string>
     <string name="proactive_panels_from_url">From your web address</string>
     <string name="proactive_panels_none">No panels yet</string>
-    <string name="proactive_panels_none_detail">Agents, skills and cron jobs publish panels as one JSON file each in ~/.hermes/panels (stat, list, table, text or progress). Kyllene reads them through the home-dashboard plugin, straight from that folder, or from a web address.</string>
+    <string name="proactive_panels_none_detail">Agents, skills and cron jobs publish panels as one JSON file each in ~/.hermes/panels (stat, list, table, text or progress). Luna reads them through the home-dashboard plugin, straight from that folder, or from a web address.</string>
     <string name="proactive_panels_pin">Show on the panel widget</string>
     <string name="proactive_panels_plugin">home-dashboard plugin</string>
     <string name="proactive_panels_setup">Set up panels</string>
