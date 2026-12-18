@@ -59,6 +59,7 @@ import dev.hermeskotlin.designsystem.strokeStrong
 import dev.hermeskotlin.designsystem.surface3
 import dev.hermeskotlin.designsystem.text as textColor
 import dev.hermeskotlin.designsystem.typography
+import dev.hermeskotlin.designsystem.textTertiary
 
 /** The pointing hand under the mouse while [enabled], as a link has: what it's over can be clicked. */
 fun Modifier.handCursor(enabled: Boolean = true): Modifier = if (enabled) pointerHoverIcon(PointerIcon.Hand) else this
@@ -98,13 +99,12 @@ fun Button(
     accessibleLabel: String? = null,
 ) {
     val shape = CircleShape
-    val (container, content) = when (variant) {
-        ButtonVariant.Primary -> Theme[colors][accent] to Theme[colors][onAccent]
-        ButtonVariant.Secondary -> Theme[colors][surface2] to Theme[colors][textColor]
-        ButtonVariant.Outline -> Color.Transparent to Theme[colors][textColor]
-        ButtonVariant.Ghost -> Color.Transparent to Theme[colors][accentText]
-        ButtonVariant.Danger -> Theme[colors][dangerSoft] to Theme[colors][danger]
-        ButtonVariant.Inverse -> Theme[colors][inverse] to Theme[colors][onInverse]
+    // Off, a filled button turns neutral glass with quiet text, never a dimmed gold (which reads khaki on the sky).
+    val filledOff = !enabled && (variant == ButtonVariant.Primary || variant == ButtonVariant.Danger || variant == ButtonVariant.Inverse)
+    val (container, content) = when {
+        filledOff -> Theme[colors][surface3] to Theme[colors][textTertiary]
+        !enabled -> (if (variant == ButtonVariant.Secondary) Theme[colors][surface2] else Color.Transparent) to Theme[colors][textTertiary]
+        else -> buttonColors(variant)
     }
     val outline = when (variant) {
         ButtonVariant.Outline -> Modifier.border(1.dp, Theme[colors][strokeStrong], shape)
@@ -118,7 +118,7 @@ fun Button(
         Modifier
     }
     // The primary fill is a gold sphere's: lit at the top left, deeper at the far edge.
-    val fill = if (variant == ButtonVariant.Primary) {
+    val fill = if (variant == ButtonVariant.Primary && enabled) {
         val high = Theme[colors][accentHigh]
         val low = Theme[colors][accentLow]
         Modifier.drawBehind {
@@ -141,7 +141,6 @@ fun Button(
             .then(if (accessibleLabel == null) Modifier else Modifier.semantics { contentDescription = accessibleLabel })
             .handCursor(enabled && !loading)
             .defaultMinSize(minHeight = if (LocalDesktopLayout.current) size.desktopHeight else size.height)
-            .alpha(if (enabled) 1f else 0.45f)
             .then(glow)
             .then(outline)
             // Clipped after the glow, so the glow spreads past the pill and the press stays inside it.
@@ -182,6 +181,17 @@ fun Button(
 }
 
 private val ButtonIconGap = 8.dp
+
+/** An enabled [variant]'s fill and the colour on it. */
+@Composable
+private fun buttonColors(variant: ButtonVariant): Pair<Color, Color> = when (variant) {
+    ButtonVariant.Primary -> Theme[colors][accent] to Theme[colors][onAccent]
+    ButtonVariant.Secondary -> Theme[colors][surface2] to Theme[colors][textColor]
+    ButtonVariant.Outline -> Color.Transparent to Theme[colors][textColor]
+    ButtonVariant.Ghost -> Color.Transparent to Theme[colors][accentText]
+    ButtonVariant.Danger -> Theme[colors][dangerSoft] to Theme[colors][danger]
+    ButtonVariant.Inverse -> Theme[colors][inverse] to Theme[colors][onInverse]
+}
 
 /** Width for one line of [text] in a ghost button with a leading icon. */
 @Composable

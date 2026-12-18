@@ -116,7 +116,7 @@ class LunaContrastTest {
         accent, onAccent, accentText, accentSoft, inverse, onInverse, stroke, strokeStrong,
         danger, success, warning, dangerSoft, successSoft, warningSoft,
         accentHigh, accentLow, accentStroke, accentGlow, navGlass, scrim, moonShade, highlight, cardShadow, lift,
-        skyTop, skyMid, skyGlow, skyWash, skyWash2, switchTrackOff, switchThumbOff, switchThumbOn,
+        skyTop, skyMid, skyBottom, skyGlow, skyWash, skyWash2, switchTrackOff, switchThumbOff, switchThumbOn,
         tintPeriwinkle, tintLilac, tintMint, tintRose, tintAmber, tintSky, tintSilver,
     )
 
