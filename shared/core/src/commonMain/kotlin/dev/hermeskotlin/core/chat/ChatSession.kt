@@ -1599,7 +1599,7 @@ class ChatSession(
     }
 
     /** The runtime id the `rollback.*` calls take: attaching a stored chat, but never creating one for an empty chat. */
-    private suspend fun liveIdForCheckpoints(client: JsonRpcClient): String? =
+    internal suspend fun liveIdForCheckpoints(client: JsonRpcClient): String? =
         liveRuntimeId(client) ?: if (rowExists) ensureAttached(client) else null
 
     /**
@@ -5062,7 +5062,7 @@ class ChatSession(
     /** This chat's gateway client while connected, for the chat's own calls kept in other files (ApprovalModeControl.kt). */
     internal fun transcript2Client(): JsonRpcClient? = connectedClient()
 
-    private fun connectedClient(): JsonRpcClient? =
+    internal fun connectedClient(): JsonRpcClient? =
         (connection.state.value as? ConnectionState.Connected)?.takeIf { it.gateway == gateway }?.client
 
     private companion object {

@@ -292,6 +292,8 @@ private fun AccountPage(d: LunaSettingsDeps) {
             ActionRow(stringResource(Res.string.settings_switch_gateway), Lucide.ArrowLeftRight, d.onOpenGateways)
             // A setup QR code for another device (ConnectPairSettings.kt).
             ConnectPairRow(d.gateway)
+            // Nous Portal's account, billing, connectors and Hermes Cloud, behind this one row (agents4/PortalPage.kt).
+            dev.hermeskotlin.ui.agents4.PortalSettingsRow()
             Divider()
             ActionRow(stringResource(Res.string.settings_sign_out), Lucide.LogOut, d.onSignOut)
         }
@@ -1144,6 +1146,8 @@ private fun AboutPage(d: LunaSettingsDeps) {
                     ?: stringResource(Res.string.common_checking),
                 alert = if (HermesVersion.isUnsupported(d.info.version)) stringResource(Res.string.hermes_unsupported_version) else null,
             )
+            // Whether this Hermes has the skill about Luna, and Add it (agents4/LunaSkillOffer.kt).
+            dev.hermeskotlin.ui.agents4.LunaSkillSettingsRows()
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_community)) {
             val uriHandler = LocalUriHandler.current

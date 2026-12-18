@@ -160,6 +160,8 @@ internal fun MemoryPage(gateway: GatewayUrl, profile: String?, onBack: () -> Uni
         }
         // The waiting-for-you row, fill gauges, learning switches and a scoped reset (memorybots/MemoryLearningSections.kt).
         dev.hermeskotlin.ui.memorybots.MemoryBotsMemorySections(gateway, profile, status, resetting = busy == "reset", onReset = model::eraseBuiltin, onOpenWaiting = { waitingOpen = true })
+        // Search what the bots remember about one topic and forget the ticked entries (agents4/ForgetTopicPage.kt).
+        dev.hermeskotlin.ui.agents4.ForgetTopicEntry(gateway, profile)
     }
     AdminFormDialog(forms.form) {
         forms.dismiss()
