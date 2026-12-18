@@ -815,6 +815,8 @@ private fun VoiceDictationPage(d: LunaSettingsDeps) {
         LunaGroup(stringResource(Res.string.luna_settings_group_memos)) {
             Dictation3SettingsRows(d.settings, d.onUpdate, d.gatewayUrl)
         }
+        // Other apps' audio, written down on the phone (listen4, Listen4PlaybackRows.kt).
+        if (!isDesktop) LunaGroup(stringResource(Res.string.listen4_group_playback)) { Listen4PlaybackRows(d.settings, d.onUpdate) }
     }
 }
 

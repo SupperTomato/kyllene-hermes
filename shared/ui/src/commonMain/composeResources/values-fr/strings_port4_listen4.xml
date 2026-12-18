@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Listening engines, round 4 (listen4): the keyword wake model and voice-chat commands. -->
+<!-- Listening engines, round 4 (listen4): the keyword wake model, voice-chat commands, other apps' audio. -->
 <resources>
     <string name="listen4_engine_title">Écouter avec</string>
     <string name="listen4_engine_recognizer">Reconnaissance vocale</string>
@@ -16,4 +16,25 @@
     <string name="listen4_commands_title">« Send now » et « hold on »</string>
     <string name="listen4_commands_detail">Pendant que vous parlez dans un chat vocal, dites « send now » pour envoyer tout de suite, ou « hold on » pour garder votre tour ouvert après la prochaine pause. Entendu par le modèle de mot-clé de ce téléphone, en anglais ; pas avec le push-to-talk ni la reconnaissance du téléphone.</string>
     <string name="listen4_commands_needs_model">En attente du téléchargement du modèle de mot-clé.</string>
+    <string name="listen4_group_playback">Son des autres apps</string>
+    <string name="listen4_playback_title">Transcrire le son des autres apps</string>
+    <string name="listen4_playback_detail">Transcrit ce qu’une autre app joue, une vidéo ou un podcast, avec le modèle vocal de ce téléphone, pour le confier à Hermes. Android demande à chaque fois et affiche une notification pendant l’écoute. Seules les apps qui autorisent la capture sont audibles (certaines apps de musique et de vidéo non ; les appels jamais). Rien n’est envoyé avant que vous l’envoyiez.</string>
+    <string name="listen4_playback_unsupported">Nécessite Android 10 ou plus et les modèles vocaux de cette version (Moteurs vocaux).</string>
+    <string name="listen4_capture_heading">Ce qui joue</string>
+    <string name="listen4_capture_idle">Appuyez sur Démarrer, puis lancez quelque chose dans une autre app.</string>
+    <string name="listen4_capture_asking">En attente de l’autorisation d’Android…</string>
+    <string name="listen4_capture_listening">Écoute ce qui joue et le transcrit.</string>
+    <string name="listen4_capture_silent">À l’écoute… rien d’entendu pour l’instant. L’app qui joue n’autorise peut-être pas la capture.</string>
+    <string name="listen4_capture_finishing">Transcription de la dernière partie…</string>
+    <string name="listen4_capture_done">Terminé. Mettez-le dans un nouveau chat pour l’envoyer à Hermes.</string>
+    <string name="listen4_capture_nothing">Rien n’a été entendu à transcrire.</string>
+    <string name="listen4_capture_refused">L’autorisation d’Android a été refusée.</string>
+    <string name="listen4_capture_no_model">Téléchargez d’abord un modèle vocal, dans Moteurs vocaux.</string>
+    <string name="listen4_capture_failed">La capture de lecture d’Android n’a pas pu démarrer.</string>
+    <string name="listen4_capture_transcribe_failed">Le modèle vocal n’a pas pu le transcrire.</string>
+    <string name="listen4_capture_mic_needed">Capturer le son des autres apps nécessite l’autorisation du micro.</string>
+    <string name="listen4_capture_start">Démarrer</string>
+    <string name="listen4_capture_stop">Arrêter</string>
+    <string name="listen4_capture_to_chat">Mettre dans un nouveau chat</string>
+    <string name="listen4_capture_clear">Effacer</string>
 </resources>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Listening engines, round 4 (listen4): the keyword wake model and voice-chat commands. -->
+<!-- Listening engines, round 4 (listen4): the keyword wake model, voice-chat commands, other apps' audio. -->
 <resources>
     <string name="listen4_engine_title">Hören mit</string>
     <string name="listen4_engine_recognizer">Spracherkennung</string>
@@ -16,4 +16,25 @@
     <string name="listen4_commands_title">„Send now“ und „hold on“</string>
     <string name="listen4_commands_detail">Sag im Sprachchat „send now“, um sofort zu senden, oder „hold on“, damit dein Zug über die nächste Pause hinaus offen bleibt. Erkannt vom Schlüsselwortmodell auf diesem Telefon, auf Englisch; nicht mit Push-to-Talk oder der telefoneigenen Spracherkennung.</string>
     <string name="listen4_commands_needs_model">Wartet auf den Download des Schlüsselwortmodells.</string>
+    <string name="listen4_group_playback">Ton anderer Apps</string>
+    <string name="listen4_playback_title">Ton anderer Apps mitschreiben</string>
+    <string name="listen4_playback_detail">Schreibt mit, was eine andere App abspielt, etwa ein Video oder einen Podcast, mit dem Sprachmodell auf diesem Telefon, damit du es Hermes geben kannst. Android fragt jedes Mal und zeigt eine Benachrichtigung, solange es zuhört. Nur Apps, die Aufnahmen erlauben, sind hörbar (manche Musik- und Video-Apps nicht, Anrufe nie). Nichts wird gesendet, bis du es sendest.</string>
+    <string name="listen4_playback_unsupported">Braucht Android 10 oder neuer und die Sprachmodelle dieser Version (Sprach-Engines).</string>
+    <string name="listen4_capture_heading">Was gerade läuft</string>
+    <string name="listen4_capture_idle">Tippe auf Starten und spiel dann etwas in einer anderen App ab.</string>
+    <string name="listen4_capture_asking">Wartet auf die Erlaubnis von Android …</string>
+    <string name="listen4_capture_listening">Hört zu und schreibt mit.</string>
+    <string name="listen4_capture_silent">Hört zu … noch nichts gehört. Die abspielende App erlaubt vielleicht keine Aufnahme.</string>
+    <string name="listen4_capture_finishing">Schreibt den letzten Teil mit …</string>
+    <string name="listen4_capture_done">Fertig. Leg es in einen neuen Chat, um es Hermes zu schicken.</string>
+    <string name="listen4_capture_nothing">Es war nichts zum Mitschreiben zu hören.</string>
+    <string name="listen4_capture_refused">Die Erlaubnis von Android wurde verweigert.</string>
+    <string name="listen4_capture_no_model">Lade zuerst ein Sprachmodell herunter, unter Sprach-Engines.</string>
+    <string name="listen4_capture_failed">Die Wiedergabeaufnahme von Android konnte nicht starten.</string>
+    <string name="listen4_capture_transcribe_failed">Das Sprachmodell konnte es nicht mitschreiben.</string>
+    <string name="listen4_capture_mic_needed">Für den Ton anderer Apps braucht es die Mikrofonberechtigung.</string>
+    <string name="listen4_capture_start">Starten</string>
+    <string name="listen4_capture_stop">Stoppen</string>
+    <string name="listen4_capture_to_chat">In neuen Chat legen</string>
+    <string name="listen4_capture_clear">Leeren</string>
 </resources>

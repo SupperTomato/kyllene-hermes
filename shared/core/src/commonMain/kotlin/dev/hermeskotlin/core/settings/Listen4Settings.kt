@@ -28,4 +28,10 @@ data class Listen4Settings(
      * the turn open past the next pause). Off; needs the keyword model.
      */
     val callCommands: Boolean = false,
+    /**
+     * Transcribe what other apps play (Android's playback capture): Settings › Voice shows its Start button. Android
+     * asks every time; it's written down on this phone with the downloaded speech model and nothing is sent until you
+     * send it yourself. Off.
+     */
+    val playbackCapture: Boolean = false,
 )

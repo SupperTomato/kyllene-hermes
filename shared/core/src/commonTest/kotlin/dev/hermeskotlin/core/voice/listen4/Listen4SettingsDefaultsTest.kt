@@ -16,9 +16,10 @@ class Listen4SettingsDefaultsTest {
         val defaults = AppSettings().listen4
         assertEquals(Listen4WakeEngineChoice.Recognizer, defaults.wakeEngine)
         assertFalse(defaults.callCommands)
+        assertFalse(defaults.playbackCapture)
         assertEquals(Listen4KeywordSensitivity.Normal, defaults.keywordSensitivity)
         assertEquals(Listen4Settings(), HermesJson.decodeFromString(AppSettings.serializer(), "{}").listen4)
-        val changed = AppSettings(listen4 = Listen4Settings(Listen4WakeEngineChoice.KeywordModel, Listen4KeywordSensitivity.Strict, callCommands = true))
+        val changed = AppSettings(listen4 = Listen4Settings(Listen4WakeEngineChoice.KeywordModel, Listen4KeywordSensitivity.Strict, callCommands = true, playbackCapture = true))
         assertEquals(changed.listen4, HermesJson.decodeFromString(AppSettings.serializer(), HermesJson.encodeToString(AppSettings.serializer(), changed)).listen4)
     }
 

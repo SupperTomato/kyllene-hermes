@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): transcribing other apps' audio. -->
+<resources>
+    <string name="listen4_capture_channel">转写其他应用</string>
+    <string name="listen4_capture_title">正在转写播放内容</string>
+    <string name="listen4_capture_text">在本机转写。在你亲自发送之前，什么都不会发送。</string>
+    <string name="listen4_capture_stop">停止</string>
+    <string name="listen4_ready_title">转写完成</string>
+    <string name="listen4_ready_text">点按放入新对话。在你亲自发送之前，什么都不会发送。</string>
+</resources>
