@@ -134,6 +134,7 @@ internal fun VoiceScreen(
             .semantics { isTraversalGroup = true },
     ) {
         val roomy = maxHeight >= 600.dp
+        val compact = maxHeight <= 400.dp && maxWidth <= 480.dp
         // Leave room for both speakers' captions and the mode picker as text grows or the window gets shorter.
         val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
         val stageFraction = if (roomy) 0.34f else 0.21f
@@ -162,29 +163,19 @@ internal fun VoiceScreen(
             AnimatedVisibility(tuning && tunable, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                 ListeningTuning(state, Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp))
             }
-            VoiceStage(state, onSkip, onSendNow, Modifier.padding(top = if (roomy) 16.dp else 4.dp).height(stage))
-            // No live region: the label flips with every breath you take, and the mic could hear TalkBack say so.
-            Column(
-                Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 24.dp).semantics(mergeDescendants = true) {},
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    label(state),
-                    style = Theme[typography][heading].copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.015).em),
-                    color = Theme[colors][text],
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    hintText(state),
-                    style = Theme[typography][bodySmall].copy(fontSize = 13.sp, lineHeight = 18.sp),
-                    color = Theme[colors][textTertiary],
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 6.dp),
-                )
+            if (compact) {
+                // Share a row so the caption still has space above the mode picker and call controls.
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    VoiceStage(state, onSkip, onSendNow, Modifier.size(72.dp))
+                    VoiceStatus(state, Modifier.weight(1f))
+                }
+            } else {
+                VoiceStage(state, onSkip, onSendNow, Modifier.padding(top = if (roomy) 16.dp else 4.dp).height(stage))
+                VoiceStatus(state, Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 24.dp))
             }
             AnimatedVisibility(state.working != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                 LunaWorkingPill(state.working.orEmpty(), Modifier.padding(top = 10.dp).widthIn(max = 300.dp))
@@ -197,6 +188,7 @@ internal fun VoiceScreen(
                 heard,
                 Modifier.weight(1f).widthIn(max = 640.dp).fillMaxWidth(),
                 roomy,
+                compact,
             )
             Column(
                 Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 20.dp),
@@ -211,6 +203,30 @@ internal fun VoiceScreen(
             }
             VoiceControls(state, captions, onToggleCaptions, onSkip, onMute, onEnd, onType, onSendNow, onRepeat, onCamera, photos, roomy)
         }
+    }
+}
+
+@Composable
+private fun VoiceStatus(state: VoiceChatState, modifier: Modifier) {
+    // No live region: the label flips with every breath you take, and the mic could hear TalkBack say so.
+    Column(modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            label(state),
+            style = Theme[typography][heading].copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.015).em),
+            color = Theme[colors][text],
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            hintText(state),
+            style = Theme[typography][bodySmall].copy(fontSize = 13.sp, lineHeight = 18.sp),
+            color = Theme[colors][textTertiary],
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 6.dp),
+        )
     }
 }
 
@@ -259,7 +275,15 @@ private fun VoiceStage(state: VoiceChatState, onSkip: () -> Unit, onSendNow: () 
  * is said, Hermes's last reply, dimmed. Squeezed, it loses the oldest words rather than the newest.
  */
 @Composable
-private fun VoiceCaptions(state: VoiceChatState, lastReply: String?, captions: Boolean, heard: String?, modifier: Modifier, roomy: Boolean) {
+private fun VoiceCaptions(
+    state: VoiceChatState,
+    lastReply: String?,
+    captions: Boolean,
+    heard: String?,
+    modifier: Modifier,
+    roomy: Boolean,
+    compact: Boolean,
+) {
     val said = state.caption
     val mine = said != null && !state.captionIsVoice
     var yours by remember { mutableStateOf(heard) }
@@ -282,10 +306,17 @@ private fun VoiceCaptions(state: VoiceChatState, lastReply: String?, captions: B
             lastReply != null -> listOf(LunaCaption(bot, lastReply, current = false, lines = 4))
             else -> emptyList()
         }
+        // The current speaker gets the space when the cover can only fit one caption.
+        val displayed = when {
+            !compact -> lines
+            timed != null -> emptyList()
+            else -> lines.takeLast(1)
+        }
         LunaCaptionCard(
-            lines,
+            displayed,
             Modifier.fillMaxWidth(),
             timed = timed?.let { { TimedCaptionLine(bot, it, big = false) } },
+            compact = compact,
         )
     }
 }

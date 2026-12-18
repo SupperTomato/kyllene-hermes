@@ -291,10 +291,10 @@ class LunaVoiceSnapshotsTest {
 
     @Test
     fun theVoiceScreenOnTheCoverScreenAndAtLargeText() {
-        snapshot("luna-voice-cover-night", MoonlightNight, widthDp = 340, heightDp = 350) {
-            Talk(VoiceChatState(VoicePhase.Listening, level = 0.2f, caption = NARA))
-        }
         for ((mode, scheme) in modes) {
+            snapshot("luna-voice-cover-$mode", scheme, widthDp = 340, heightDp = 350) {
+                Talk(VoiceChatState(VoicePhase.Listening, level = 0.2f, caption = NARA))
+            }
             snapshot("luna-voice-large-text-$mode", scheme, fontScale = 1.3f) {
                 Talk(VoiceChatState(VoicePhase.Speaking, caption = LONG_REPLY, captionIsVoice = true), heard = NARA)
             }
