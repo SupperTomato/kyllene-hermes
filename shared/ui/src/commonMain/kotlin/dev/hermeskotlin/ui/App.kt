@@ -215,7 +215,9 @@ fun App(
             dev.hermeskotlin.designsystem.components.LocalReplyMarkdownWords provides dev.hermeskotlin.ui.markdown3.rememberMarkdown3Words(),
             dev.hermeskotlin.designsystem.components.LocalReplyLinkRouter provides dev.hermeskotlin.ui.markdown3.rememberMarkdown3LinkRouter(),
             // Diagrams, charts, cards and artifacts drawn from a reply's fenced blocks (replycards/ReplyCardsFences.kt).
-            dev.hermeskotlin.designsystem.components.LocalReplyFenceRenderers provides dev.hermeskotlin.ui.replycards.rememberReplyCardsFenceRenderers(settings.replyCards.drawnFences),
+            dev.hermeskotlin.ui.look4.LocalLook4ThemeStore provides settingsStore,
+            dev.hermeskotlin.ui.look4.LocalLook4Dark provides dark,
+            dev.hermeskotlin.designsystem.components.LocalReplyFenceRenderers provides dev.hermeskotlin.ui.look4.rememberLook4FenceRenderers(dev.hermeskotlin.ui.replycards.rememberReplyCardsFenceRenderers(settings.replyCards.drawnFences)),
             // A JSON block's "Open as tree" (replycards/JsonTreeView.kt) ahead of Run in Termux.
             dev.hermeskotlin.designsystem.components.LocalCodeBlockAction provides dev.hermeskotlin.ui.replycards.replies4CodeBlockAction(settings.replies4.jsonTree, dev.hermeskotlin.ui.sensitivecontrol.sensitiveTermuxCodeAction(settings.sensitiveControl.termux)),
             // Sorting reply tables and pinning a wide one's first column (replycards/Replies4Tables.kt).
@@ -330,12 +332,13 @@ fun LunaTheme(content: @Composable () -> Unit) {
     val store = koinInject<SettingsStore>()
     val settings = store.settings.collectAsStateWithLifecycle().value ?: return
     dev.hermeskotlin.ui.look4.Look4Schedule(settings, store)
+    val dark = isDark(settings)
     val appTheme = dev.hermeskotlin.ui.appearance3.rememberAppearance3Theme(settings, rememberAppAccent(settings.accent))
     val palette = appTheme.palette
     val density = LocalDensity.current
     // Each window's own count of its open dialogs.
     val modals = remember { OpenModals() }
-    ProvideAppLanguage(settings.language) { hermesTheme(palette, appTheme.look)(schemeFor(settings, isDark(settings))) {
+    ProvideAppLanguage(settings.language) { hermesTheme(palette, appTheme.look)(schemeFor(settings, dark)) {
         // As the app's own window has them: text size, code wrap, glow and the desktop's layout. The zoom is the
         // caller's to put under its title bar.
         CompositionLocalProvider(
@@ -349,6 +352,9 @@ fun LunaTheme(content: @Composable () -> Unit) {
             LocalDesktopLayout provides isDesktop,
             LocalDensity provides Density(density.density, density.fontScale * settings.textSize.scale),
             LocalOpenModals provides modals,
+            dev.hermeskotlin.ui.look4.LocalLook4ThemeStore provides store,
+            dev.hermeskotlin.ui.look4.LocalLook4Dark provides dark,
+            dev.hermeskotlin.designsystem.components.LocalReplyFenceRenderers provides dev.hermeskotlin.ui.look4.rememberLook4FenceRenderers(dev.hermeskotlin.designsystem.components.DefaultReplyFenceRenderers),
             *dev.hermeskotlin.ui.eink4.eInk4Locals(settings, density),
         ) {
             ProvideAppWords { PlatformTextContextMenu(content) }

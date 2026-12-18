@@ -9,4 +9,11 @@
     <string name="look4_schedule_morning">早晨</string>
     <string name="look4_schedule_evening">傍晚</string>
     <string name="look4_schedule_night">夜间</string>
+    <string name="look4_preview">颜色预览</string>
+    <string name="look4_palette_label">Hermes 提供的主题</string>
+    <string name="look4_applied">已应用</string>
+    <string name="look4_undo">撤销</string>
+    <string name="look4_request_title">请 Hermes 设计主题</string>
+    <string name="look4_request_detail">复制请求并粘贴到聊天中，然后描述想要的外观。</string>
+    <string name="look4_request">请为 Luna 设计一个主题。用 luna-theme 代码块回复，JSON 中包含 name、background 和 accent，可选 foreground 和 secondary。请使用六位十六进制颜色。我想要的风格：</string>
 </resources>

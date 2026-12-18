@@ -19,6 +19,8 @@ data class Look4Settings(
      * starts, so a theme picked by hand meanwhile stays until the next part begins.
      */
     val appliedPart: String = "",
+    /** The colours before the latest reply palette, for Undo. */
+    val undo: Appearance3SavedTheme? = null,
 )
 
 /** One part of the day: [id] (morning, evening, night), from [startMinute] (0..1439), showing saved theme [themeId]. */
