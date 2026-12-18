@@ -12,7 +12,13 @@ import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.TimeText
@@ -42,8 +48,8 @@ import kotlin.test.assertTrue
 /**
  * Luna on the watch, drawn on the JVM with real pixels on a round 454 px screen (227dp at 2x, the size of a
  * Galaxy Watch's): the home at rest and at work, listening, a chat, the chats, a call, a ring and the tile. Each is
- * written to `wearApp/build/magpie-snapshots/luna-wear-*.png` (outside the round screen left clear) to compare with
- * the mockup's watch, and checked for the moon's gold in the middle so a blank picture fails.
+ * written to `wearApp/build/magpie-snapshots/luna-wear-*.png` with the bezel masked. Reply screens also capture
+ * the scroll end and check that the final action is displayed.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w227dp-h227dp-round-watch-xhdpi")
@@ -89,16 +95,27 @@ class LunaWearSnapshotsTest {
     }
 
     @Test
-    fun homeWithAReply() = snap("home-reply") {
-        LunaTalkView(
-            mood = OrbMood.Idle, level = 0f, moving = false, contextPercent = 64,
-            orbLabel = "Talk to Hermes", chatTitle = "Weekend in Kyoto",
-            pill = LunaPill(R.string.wear_tap_to_talk, R.drawable.ic_mic, gold = true) {},
-            caption = null, glance = null, notice = null,
-            said = "Will it rain on Saturday?",
-            reply = "Light rain after 4 pm, so plan the temples for the morning and keep the tea house for later.",
-            big = false, canOpenHistory = true, onOrb = {}, onChats = {}, onHistory = {}, onDismissNotice = {},
-        )
+    fun homeWithAReply() {
+        val scrollToEnd = mutableStateOf(false)
+        snap("home-reply") {
+            val state = rememberTransformingLazyColumnState()
+            LaunchedEffect(scrollToEnd.value) {
+                if (scrollToEnd.value) state.scrollToItem(5)
+            }
+            LunaTalkView(
+                mood = OrbMood.Idle, level = 0f, moving = false, contextPercent = 64,
+                orbLabel = "Talk to Hermes", chatTitle = "Weekend in Kyoto",
+                pill = LunaPill(R.string.wear_tap_to_talk, R.drawable.ic_mic, gold = true) {},
+                caption = null, glance = null, notice = null,
+                said = "Will it rain on Saturday?",
+                reply = "Light rain after 4 pm, so plan the temples for the morning and keep the tea house for later.",
+                big = false, canOpenHistory = true, listState = state,
+                onOrb = {}, onChats = {}, onHistory = {}, onDismissNotice = {},
+            )
+        }
+        composeRule.runOnIdle { scrollToEnd.value = true }
+        composeRule.onNodeWithText(composeRule.activity.getString(R.string.wear_history_view)).assertIsDisplayed()
+        capture("home-reply-end", checkGold = false)
     }
 
     @Test
@@ -113,17 +130,27 @@ class LunaWearSnapshotsTest {
     }
 
     @Test
-    fun aChat() = snap("chat") {
-        LunaHistoryView(
-            title = "Weekend in Kyoto",
-            replier = "Hermes",
-            pieces = listOf(
-                HistoryPiece("1:0", "user", "Will it rain on Saturday?", null),
-                HistoryPiece("2:0", "assistant", "Light rain after 4 pm. Plan the temples for the morning.", "Light rain after 4 pm."),
-            ),
-            loading = false, error = null, empty = "", canLoadOlder = false,
-            onOlder = {}, onRefresh = {}, onRead = { _, _ -> },
-        )
+    fun aChat() {
+        val scrollToEnd = mutableStateOf(false)
+        snap("chat", checkGold = false) {
+            val state = rememberTransformingLazyColumnState()
+            LaunchedEffect(scrollToEnd.value) {
+                if (scrollToEnd.value) state.scrollToItem(3)
+            }
+            LunaHistoryView(
+                title = "Weekend in Kyoto",
+                replier = "Hermes",
+                pieces = listOf(
+                    HistoryPiece("1:0", "user", "Will it rain on Saturday?", null),
+                    HistoryPiece("2:0", "assistant", "Light rain after 4 pm. Plan the temples for the morning.", "Light rain after 4 pm."),
+                ),
+                loading = false, error = null, empty = "", canLoadOlder = false, state = state,
+                onOlder = {}, onRefresh = {}, onRead = { _, _ -> },
+            )
+        }
+        composeRule.runOnIdle { scrollToEnd.value = true }
+        composeRule.onNodeWithContentDescription(composeRule.activity.getString(R.string.wear_history_read)).assertIsDisplayed()
+        capture("chat-end")
     }
 
     @Test
@@ -135,8 +162,8 @@ class LunaWearSnapshotsTest {
     }
 
     @Test
-    fun aCall() = snap("call", time = false) {
-        // On the sky and halo the talk screen puts behind a call.
+    fun aCall() = snap("call") {
+        // On the sky and halo the talk screen puts behind a call, with the clock above it.
         androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().halo(OrbMood.Speaking, MaterialTheme.colorScheme.primaryContainer)) {
             CallScreen(
                 WatchCallState("c1", CallStage.Live, speaking = true),
@@ -174,7 +201,13 @@ class LunaWearSnapshotsTest {
     }
 
     /** Draws [content] full screen in the watch's theme, with the clock along the top as the app has it. */
-    private fun snap(name: String, time: Boolean = true, scaffold: Boolean = true, content: @Composable () -> Unit) {
+    private fun snap(
+        name: String,
+        time: Boolean = true,
+        scaffold: Boolean = true,
+        checkGold: Boolean = true,
+        content: @Composable () -> Unit,
+    ) {
         composeRule.setContent {
             MaterialTheme(colorScheme = watchColors(null)) {
                 if (scaffold) {
@@ -184,14 +217,18 @@ class LunaWearSnapshotsTest {
                 }
             }
         }
+        capture(name, checkGold)
+    }
+
+    private fun capture(name: String, checkGold: Boolean = true) {
         composeRule.waitForIdle()
         val view = composeRule.activity.window.decorView.findComposeView() ?: error("no compose view")
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
-        save(name, bitmap)
+        save(name, bitmap, checkGold)
     }
 
-    private fun save(name: String, bitmap: Bitmap) {
+    private fun save(name: String, bitmap: Bitmap, checkGold: Boolean = true) {
         // The round screen: what's outside it isn't seen on the watch.
         val round = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
         Canvas(round).apply {
@@ -203,7 +240,7 @@ class LunaWearSnapshotsTest {
         }
         val dir = File("build/magpie-snapshots").apply { mkdirs() }
         File(dir, "luna-wear-$name.png").outputStream().use { round.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        assertTrue(goldPixels(bitmap) > 40, "$name: the moon's or the pill's gold should show")
+        if (checkGold) assertTrue(goldPixels(round) > 40, "$name: the moon's or the pill's gold should show")
     }
 
     /** How many pixels are about the moon's gold: a blank or failed drawing has none. */

@@ -92,11 +92,14 @@ class LunaDesktopSnapshotsTest {
     }
 
     @Test
-    fun theQuickEntryEmpty() {
-        snapshot("luna-desktop-quick-entry-empty-night", MoonlightNight, 708, 220) {
-            Box(Modifier.fillMaxSize().skyBackground().padding(24.dp)) {
-                QuickEntryContent(text = TextFieldState(), target = QuickTarget.OpenChat, onTargetChange = {}, onSend = { _, _ -> })
-            }
+    fun theQuickEntryEmpty() = modes.forEach { (mode, scheme) ->
+        snapshot(
+            "luna-desktop-quick-entry-empty-$mode",
+            scheme,
+            QUICK_ENTRY_WIDTH.value.toInt(),
+            QUICK_ENTRY_MIN_HEIGHT.value.toInt(),
+        ) {
+            QuickEntryContent(text = TextFieldState(), target = QuickTarget.NewChat, onTargetChange = {}, onSend = { _, _ -> })
         }
     }
 

@@ -14,7 +14,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -124,10 +123,18 @@ internal fun LunaHistoryView(
     state: TransformingLazyColumnState = rememberTransformingLazyColumnState(),
 ) {
     val glass = ButtonDefaults.buttonColors(containerColor = LunaWatchGlass2, contentColor = Text1)
-    ScreenScaffold(scrollState = state, modifier = Modifier.halo(OrbMood.Idle, MaterialTheme.colorScheme.primaryContainer)) { padding ->
-        TransformingLazyColumn(state = state, contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()), modifier = Modifier.fillMaxSize()) {
+    ScreenScaffold(
+        scrollState = state,
+        modifier = Modifier.halo(OrbMood.Idle, MaterialTheme.colorScheme.primaryContainer),
+        contentPadding = LunaWatchScrollPadding,
+    ) { padding ->
+        TransformingLazyColumn(
+            state = state,
+            contentPadding = padding,
+            modifier = Modifier.fillMaxSize().watchScrollEdges(state),
+        ) {
             item(key = "title") {
-                Text(title, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 8.dp),
+                Text(title, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 4.dp),
                     style = sora(15), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             item(key = "older") {
@@ -139,8 +146,7 @@ internal fun LunaHistoryView(
                     if (loading) Text(stringResource(R.string.wear_history_loading), modifier = Modifier.fillMaxWidth(), style = geist(13, color = Text2), textAlign = TextAlign.Center)
                     if (error != null) Text(error, style = geist(13, color = Danger), textAlign = TextAlign.Center)
                     if (!loading && pieces.isEmpty() && error == null) Text(empty, style = geist(13, color = Text2), textAlign = TextAlign.Center)
-                    if (!loading) Button(onClick = onRefresh, colors = glass,
-                        label = { Text(stringResource(R.string.wear_history_refresh), style = geist(14, FontWeight.Medium)) })
+                    if (!loading) LunaWatchPill(stringResource(R.string.wear_history_refresh), icon = null, gold = false, onClick = onRefresh)
                 }
             }
             pieces.forEach { (id, role, text, readAloud) ->
@@ -159,7 +165,7 @@ internal fun LunaHistoryView(
 /** What you said: a warm gold bubble at the right, as the phone's user bubbles. */
 @Composable
 private fun HistoryYou(label: String, text: String) {
-    Box(Modifier.fillMaxWidth().padding(start = 44.dp, end = 30.dp, top = 6.dp, bottom = 2.dp), contentAlignment = Alignment.CenterEnd) {
+    Box(Modifier.fillMaxWidth().padding(start = 48.dp, end = 34.dp, top = 6.dp, bottom = 2.dp), contentAlignment = Alignment.CenterEnd) {
         Text(
             text,
             modifier = Modifier

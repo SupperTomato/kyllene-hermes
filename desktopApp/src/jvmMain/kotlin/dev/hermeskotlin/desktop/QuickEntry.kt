@@ -95,7 +95,6 @@ import dev.hermeskotlin.designsystem.rememberHoverIndication
 import dev.hermeskotlin.designsystem.stroke
 import dev.hermeskotlin.designsystem.strokeStrong
 import dev.hermeskotlin.designsystem.surface
-import dev.hermeskotlin.designsystem.surface2
 import dev.hermeskotlin.designsystem.surface3
 import dev.hermeskotlin.designsystem.surfaceElevated
 import dev.hermeskotlin.designsystem.text as textColor
@@ -275,13 +274,15 @@ internal fun QuickEntryContent(
                     }
                 },
             ) {
-                TextInput(placeholder = { Text(stringResource(Res.string.quick_entry_placeholder), style = promptStyle, color = Theme[colors][textTertiary]) })
+                TextInput(placeholder = {
+                    Text(stringResource(Res.string.quick_entry_placeholder), style = promptStyle, color = Theme[colors][textSecondary])
+                })
             }
             SendButton(enabled = canSend, contentDescription = sendLabel, onClick = submit)
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
         Row(
-            Modifier.fillMaxWidth().background(Theme[colors][surface]).padding(horizontal = 14.dp, vertical = 5.dp),
+            Modifier.fillMaxWidth().background(Theme[colors][surface]).padding(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -371,22 +372,22 @@ private fun ShortcutHints(raw: String, modifier: Modifier = Modifier) {
     val capShape = RoundedCornerShape(5.dp)
     FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         hints.forEach { hint ->
             Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     hint.key,
                     style = Theme[typography][code].copy(fontSize = 10.5.sp, fontWeight = FontWeight.Medium),
-                    color = Theme[colors][textSecondary],
+                    color = Theme[colors][textColor],
                     singleLine = true,
                     modifier = Modifier
-                        .background(Theme[colors][surface2], capShape)
+                        .background(Theme[colors][surface3], capShape)
                         .border(1.dp, Theme[colors][stroke], capShape)
                         .padding(horizontal = 5.dp, vertical = 2.dp),
                 )
@@ -394,7 +395,7 @@ private fun ShortcutHints(raw: String, modifier: Modifier = Modifier) {
                     Text(
                         hint.label,
                         style = Theme[typography][caption].copy(fontSize = 11.5.sp),
-                        color = Theme[colors][textTertiary],
+                        color = Theme[colors][textSecondary],
                         singleLine = true,
                     )
                 }
