@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,6 +32,8 @@ import com.composables.icons.lucide.ChartColumn
 import com.composables.icons.lucide.Lucide
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.core.magpie.MagpieVoiceBurn
 import dev.hermeskotlin.core.magpie.MagpieVoiceFilter
 import dev.hermeskotlin.core.magpie.MagpieVoiceHermes
@@ -281,7 +284,7 @@ private fun VoiceHead(p: MagpieVoiceProvider, trailing: (@Composable () -> Unit)
 @Composable
 private fun VoiceMini(label: String, value: String, modifier: Modifier = Modifier, sub: String? = null, tone: MagpieTone = MagpieTone.Neutral) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(1.dp)) {
-        Text(label.uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary], maxLines = 1)
+        Text(label, style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary], maxLines = 1)
         Text(
             value,
             style = Theme[typography][bodySmall].copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
@@ -426,7 +429,7 @@ private fun VoiceProviderCard(p: MagpieVoiceProvider, nowMs: Long, open: Boolean
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 shown.forEach { note ->
                     Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                        Text(note.label, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary])
+                        Text(note.label, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary])
                         val numeric = note.value != null && note.text.all { it.isDigit() || it == '.' || it == ',' || it.isWhitespace() }
                         Text(
                             if (numeric) voiceAmount(note.value) else note.text,
@@ -462,7 +465,7 @@ private fun VoiceQuietCard(quiet: List<MagpieVoiceProvider>) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             quiet.forEach { p ->
                 Row(
-                    Modifier.background(Theme[colors][well], RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 4.dp),
+                    Modifier.background(Theme[colors][surface2], CircleShape).padding(horizontal = 10.dp, vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -589,8 +592,8 @@ private fun VoiceSetupCard(h: MagpieVoiceHermes?, requests: MagpieVoiceRequests?
         }
         MagpieDivider()
         Text(
-            stringResource(Res.string.magpie_voice_requests_title).uppercase(),
-            style = Theme[typography][eyebrow],
+            stringResource(Res.string.magpie_voice_requests_title),
+            style = Theme[typography][dev.hermeskotlin.designsystem.label],
             color = Theme[colors][textTertiary],
         )
         when {
@@ -626,7 +629,7 @@ private fun VoiceSetupCard(h: MagpieVoiceHermes?, requests: MagpieVoiceRequests?
 @Composable
 private fun VoiceSetupEntry(label: String, value: String, sub: String, viaMagpie: Boolean) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(label.uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+        Text(label, style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(value, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
             if (viaMagpie) MagpiePill(stringResource(Res.string.magpie_voice_via_magpie), MagpieTone.Accent)
@@ -654,7 +657,7 @@ private fun VoiceModelsCard(reply: MagpieVoiceReply) {
 @Composable
 private fun VoiceModelGroup(name: String, models: List<MagpieVoiceModel>) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(Res.string.magpie_voice_group, name, models.size).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+        Text(stringResource(Res.string.magpie_voice_group, name, models.size), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
         if (models.isEmpty()) {
             Text(stringResource(Res.string.magpie_voice_none), style = Theme[typography][caption], color = Theme[colors][textTertiary])
         }

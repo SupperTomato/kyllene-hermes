@@ -20,6 +20,12 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.Spacer
+import dev.hermeskotlin.designsystem.components.*
+import androidx.compose.foundation.layout.heightIn
+import com.composables.icons.lucide.X
+import com.composables.icons.lucide.Check
+import com.composables.icons.lucide.CircleSlash
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -63,6 +69,7 @@ import com.composables.icons.lucide.Wallet
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.MagpieApi
 import dev.hermeskotlin.core.magpie.RequestsExportReply
 import dev.hermeskotlin.core.magpie.RequestsFacet
@@ -353,15 +360,11 @@ private fun RequestsFilters(reply: RequestsReply, filter: RequestsFilter, onFilt
     val allProviders = stringResource(Res.string.magpie_requests_all_providers)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // Two pairs that wrap as pairs: what answered, and how slow or dear.
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                RequestsFacetPick(reply.facets.models, filter.model, allModels, Lucide.Cpu) { onFilter(filter.copy(model = it)) }
-                RequestsFacetPick(reply.facets.providers, filter.provider, allProviders, Lucide.Server) { onFilter(filter.copy(provider = it)) }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                RequestsPick(MIN_MS, filter.minMs, { onFilter(filter.copy(minMs = it)) }, { requestsMinMsLabel(it) }, Lucide.Timer)
-                RequestsPick(MIN_COST, filter.minCost, { onFilter(filter.copy(minCost = it)) }, { requestsMinCostLabel(it) }, Lucide.Wallet)
-            }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            RequestsFacetPick(reply.facets.models, filter.model, allModels, Lucide.Cpu) { onFilter(filter.copy(model = it)) }
+            RequestsFacetPick(reply.facets.providers, filter.provider, allProviders, Lucide.Server) { onFilter(filter.copy(provider = it)) }
+            RequestsPick(MIN_MS, filter.minMs, { onFilter(filter.copy(minMs = it)) }, { requestsMinMsLabel(it) }, Lucide.Timer)
+            RequestsPick(MIN_COST, filter.minCost, { onFilter(filter.copy(minCost = it)) }, { requestsMinCostLabel(it) }, Lucide.Wallet)
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             MagpieChoices(PERIODS, filter.days, { onFilter(filter.copy(days = it)) }, { requestsPeriodLabel(it) })
@@ -442,7 +445,7 @@ private fun <T> RequestsPick(options: List<T>, selected: T, onSelect: (T) -> Uni
             }
         },
     ) {
-        Button(label(selected), onClick = { open = true }, variant = ButtonVariant.Ghost, size = ButtonSize.Small, trailingIcon = Lucide.ChevronDown)
+        Button(label(selected), onClick = { open = true }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = icon, trailingIcon = Lucide.ChevronDown)
     }
 }
 
@@ -474,7 +477,7 @@ private fun RequestsFacetPick(facets: List<RequestsFacet>, selected: String, all
             }
         },
     ) {
-        Button(name, onClick = { open = true }, variant = ButtonVariant.Ghost, size = ButtonSize.Small, trailingIcon = Lucide.ChevronDown)
+        Button(name, onClick = { open = true }, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = icon, trailingIcon = Lucide.ChevronDown)
     }
 }
 
@@ -568,12 +571,14 @@ private fun RequestsList(
     MagpieCard(
         title = stringResource(Res.string.magpie_requests_list_title),
         subtitle = if (total > 0) stringResource(Res.string.magpie_requests_range, magpieCount(from), magpieCount(to), magpieCount(total)) else null,
-        trailing = {
-            if (loading) Spinner()
-            RequestsPick(RequestsSort.entries, sort, onSort, { requestsSortLabel(it) }, Lucide.ArrowDownUp)
-            RequestsExportMenu(sorted, exporting, onExportPage, onExportAll)
-        },
+        trailing = if (loading) ({ Spinner() }) else null,
     ) {
+        // The list's own controls under its title, so a narrow card keeps the title whole.
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            RequestsPick(RequestsSort.entries, sort, onSort, { requestsSortLabel(it) }, Lucide.ArrowDownUp)
+            Spacer(Modifier.weight(1f))
+            RequestsExportMenu(sorted, exporting, onExportPage, onExportAll)
+        }
         if (sorted.isEmpty()) {
             MagpieEmpty(
                 stringResource(
@@ -647,21 +652,22 @@ private fun RequestsExportMenu(rows: List<RequestsRow>, exporting: Int, onExport
 @Composable
 private fun RequestsRowView(row: RequestsRow, onClick: () -> Unit) {
     val failed = row.failed
-    val bad = Theme[colors][danger]
+    // A round status mark leads each row: fine in mint, a failure in rose, a canceled one in silver.
+    val (mark, tint) = when {
+        row.isCanceled -> Lucide.CircleSlash to Theme[colors][tintSilver]
+        failed -> Lucide.X to Theme[colors][tintRose]
+        else -> Lucide.Check to Theme[colors][tintMint]
+    }
     Row(
         Modifier
             .fillMaxWidth()
-            // A failure's mark sits in the card's margin, so the rows' text lines up with the card's title.
-            .drawBehind {
-                if (failed) {
-                    drawRoundRect(bad, topLeft = Offset(-9.dp.toPx(), 8.dp.toPx()), size = Size(3.dp.toPx(), size.height - 16.dp.toPx()), cornerRadius = CornerRadius(2.dp.toPx()))
-                }
-            }
+            .heightIn(min = 56.dp)
             .clickable(onClick = onClick)
-            .padding(vertical = 9.dp),
+            .padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        TintedIcon(mark, tint, size = TintedIconSize.Small)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(

@@ -53,6 +53,8 @@ import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.Lucide
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.core.magpie.ModelsMixMetric
 import dev.hermeskotlin.core.magpie.ModelsModel
 import dev.hermeskotlin.core.magpie.ModelsReply
@@ -119,8 +121,9 @@ internal fun MagpieModelsView(
     LaunchedEffect(asked) { if (asked > 0) detail.bringIntoView() }
     val choose: (String) -> Unit = { pick = it; asked++ }
     val models = reply.models
-    val colorOf = remember(models) { models.withIndex().associate { (i, m) -> m.model to magpieSeriesColor(i) } }
-    val color: (ModelsModel) -> Color = { colorOf[it.model] ?: magpieSeriesColor(0) }
+    val series = magpieSeries()
+    val colorOf = remember(models, series) { models.withIndex().associate { (i, m) -> m.model to series[i % series.size] } }
+    val color: (ModelsModel) -> Color = { colorOf[it.model] ?: series[0] }
     val selected = models.firstOrNull { it.model == pick } ?: models.firstOrNull()
     MagpieTabScroll {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -192,13 +195,12 @@ private fun Tiles(reply: ModelsReply, onPick: (String) -> Unit) {
         val shape = RoundedCornerShape(Theme[radii][radiusMedium])
         Column(
             modifier
-                .background(Theme[colors][surface], shape)
-                .border(1.dp, Theme[colors][stroke], shape)
+                .glass(shape)
                 .then(if (p.model != null) Modifier.clickable { onPick(p.model.model) } else Modifier)
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text(stringResource(p.name), style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(p.name), style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 p.value,
                 style = Theme[typography][title].copy(fontSize = 19.sp, fontWeight = FontWeight.SemiBold),
@@ -206,9 +208,9 @@ private fun Tiles(reply: ModelsReply, onPick: (String) -> Unit) {
                 maxLines = 1,
             )
             if (p.model != null) {
-                Text(p.model.label, style = Theme[typography][caption].copy(fontSize = 11.sp, fontWeight = FontWeight.Medium), color = Theme[colors][accent], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(p.model.label, style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.Medium), color = Theme[colors][accent], maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Text(p.foot, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(p.foot, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -282,7 +284,7 @@ private fun Donut(values: List<Double>, sliceColors: List<Color>, center: String
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(center, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp), color = Theme[colors][text], maxLines = 1)
-            Text(unit, style = Theme[typography][caption].copy(fontSize = 10.sp), color = Theme[colors][textTertiary], maxLines = 1)
+            Text(unit, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1)
         }
     }
 }
@@ -300,8 +302,8 @@ private fun Speed(models: List<ModelsModel>, color: (ModelsModel) -> Color, sele
             return@MagpieCard
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(Res.string.magpie_models_first_token).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
-            Text(stringResource(Res.string.magpie_models_output_speed).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
+            Text(stringResource(Res.string.magpie_models_first_token), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
+            Text(stringResource(Res.string.magpie_models_output_speed), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
         }
         Column {
             list.forEachIndexed { i, m ->
@@ -310,7 +312,7 @@ private fun Speed(models: List<ModelsModel>, color: (ModelsModel) -> Color, sele
                 Column(
                     Modifier
                         .fillMaxWidth()
-                        .background(if (on) Theme[colors][accentSoft].copy(alpha = 0.4f) else Color.Transparent, RoundedCornerShape(6.dp))
+                        .background(if (on) Theme[colors][accentSoft] else Color.Transparent, RoundedCornerShape(6.dp))
                         .clickable { onPick(m.model) }
                         .padding(horizontal = 4.dp, vertical = 7.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -318,13 +320,13 @@ private fun Speed(models: List<ModelsModel>, color: (ModelsModel) -> Color, sele
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         TrafficSwatch(color(m), size = 8.dp)
                         Text(m.label, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.Medium), color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                        if (m.sample in 1..4) Text("n=${m.sample}", style = Theme[typography][caption].copy(fontSize = 10.sp), color = Theme[colors][textTertiary])
+                        if (m.sample in 1..4) Text("n=${m.sample}", style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary])
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             val t50 = m.firstToken
                             if (t50 != null) TrafficRangeBar(t50 / maxT, m.ttftP90?.let { it / maxT }, Theme[colors][accent])
-                            Text(pair(t50, m.ttftP90, ::magpieDuration), style = Theme[typography][caption].copy(fontSize = 10.sp), color = Theme[colors][textTertiary], maxLines = 1)
+                            Text(pair(t50, m.ttftP90, ::magpieDuration), style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1)
                         }
                         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             val s = m.speed
@@ -374,11 +376,11 @@ private fun Scatter(points: List<ModelsModel>, color: (ModelsModel) -> Color, se
     val yMax = (ys.maxOrNull() ?: 1.0).coerceAtLeast(0.1) * 1.12
     val maxCalls = points.maxOf { it.calls }.coerceAtLeast(1).toDouble()
     val measurer = rememberTextMeasurer()
-    val labelStyle = Theme[typography][caption].copy(fontSize = 10.sp, color = Theme[colors][textSecondary])
+    val labelStyle = Theme[typography][caption].copy(fontSize = 12.sp, color = Theme[colors][textSecondary])
     val gridColor = Theme[colors][stroke]
     val ring = Theme[colors][text]
     val axis = Theme[colors][textTertiary]
-    val small = Theme[typography][caption].copy(fontSize = 10.sp)
+    val small = Theme[typography][caption].copy(fontSize = 12.sp)
     val labelled = (if (points.size <= 8) points else points.sortedByDescending { it.calls }.take(6)).map { it.model }.toSet() + selected
     val description = stringResource(if (byTps) Res.string.magpie_models_cost_speed else Res.string.magpie_models_cost_first)
     val height: Dp = if (points.size > 6) 240.dp else 200.dp
@@ -524,7 +526,7 @@ private fun Detail(m: ModelsModel, reply: ModelsReply, swatch: Color) {
 
 @Composable
 private fun Label(words: String) {
-    Text(words.uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+    Text(words, style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
 }
 
 @Composable
@@ -537,7 +539,7 @@ private fun Trend(m: ModelsModel, labels: List<String>, swatch: Color) {
         MagpieBars(m.trend, height = 56.dp, color = swatch, selected = picked, onSelect = { picked = it }, description = stringResource(Res.string.magpie_models_per_day))
         if (labels.size >= 2) {
             Row(Modifier.fillMaxWidth()) {
-                val small = Theme[typography][caption].copy(fontSize = 10.sp)
+                val small = Theme[typography][caption].copy(fontSize = 12.sp)
                 Text(dayName(0), style = small, color = Theme[colors][textTertiary])
                 Spacer(Modifier.weight(1f))
                 Text(dayName(m.trend.lastIndex), style = small, color = Theme[colors][textTertiary])
@@ -704,15 +706,15 @@ private fun WideTable(
     Column {
         Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                stringResource(ModelsSort.Name.label()).uppercase() + (if (sort == ModelsSort.Name) arrow else ""),
-                style = Theme[typography][eyebrow],
+                stringResource(ModelsSort.Name.label()) + (if (sort == ModelsSort.Name) arrow else ""),
+                style = Theme[typography][dev.hermeskotlin.designsystem.label],
                 color = if (sort == ModelsSort.Name) Theme[colors][text] else Theme[colors][textTertiary],
                 modifier = Modifier.weight(3f).clickable { choose(ModelsSort.Name) },
             )
             WIDE_COLUMNS.forEach { c ->
                 Text(
-                    stringResource(c.label()).uppercase() + (if (sort == c) arrow else ""),
-                    style = Theme[typography][eyebrow],
+                    stringResource(c.label()) + (if (sort == c) arrow else ""),
+                    style = Theme[typography][dev.hermeskotlin.designsystem.label],
                     color = if (sort == c) Theme[colors][text] else Theme[colors][textTertiary],
                     textAlign = TextAlign.End,
                     maxLines = 1,
@@ -727,7 +729,7 @@ private fun WideTable(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .background(if (on) Theme[colors][accentSoft].copy(alpha = 0.4f) else Color.Transparent)
+                    .background(if (on) Theme[colors][accentSoft] else Color.Transparent)
                     .clickable { onPick(m.model) }
                     .padding(horizontal = 6.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -787,7 +789,7 @@ private fun NarrowTable(
                 tone = if (sort == ModelsSort.Errors && m.errors > 0) MagpieTone.Bad else MagpieTone.Neutral,
                 onClick = { onPick(m.model) },
                 leading = { TrafficSwatch(color(m), size = 8.dp) },
-                modifier = Modifier.background(if (on) Theme[colors][accentSoft].copy(alpha = 0.4f) else Color.Transparent, RoundedCornerShape(6.dp)).padding(horizontal = 4.dp),
+                modifier = Modifier.background(if (on) Theme[colors][accentSoft] else Color.Transparent, RoundedCornerShape(12.dp)).padding(horizontal = 8.dp),
             )
         }
     }

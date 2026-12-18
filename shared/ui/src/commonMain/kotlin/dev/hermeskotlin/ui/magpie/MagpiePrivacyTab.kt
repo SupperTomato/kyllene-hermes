@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,6 +50,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.PrivacyApp
 import dev.hermeskotlin.core.magpie.PrivacyMore
 import dev.hermeskotlin.core.magpie.PrivacyRange
@@ -384,7 +386,7 @@ private fun PrivacyKindsCard(reply: PrivacyReply) {
                 PrivacyDonut(slices.map { it.n }, sliceColors, 112.dp, stringResource(Res.string.magpie_privacy_kinds_title))
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(magpieCount(total), style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp), color = Theme[colors][text])
-                    Text(stringResource(Res.string.magpie_privacy_values), style = Theme[typography][caption].copy(fontSize = 10.sp), color = Theme[colors][textTertiary])
+                    Text(stringResource(Res.string.magpie_privacy_values), style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary])
                 }
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -449,7 +451,7 @@ private fun PrivacyHeatmapCard(more: PrivacyMore, hourNow: Int?) {
                 grid.forEachIndexed { i, r ->
                     Box(Modifier.height(rowHeight), contentAlignment = Alignment.CenterStart) {
                         val show = !dense || i % 2 == 0 || i == grid.lastIndex
-                        if (show) Text(privacyDayName(r.day), style = Theme[typography][caption].copy(fontSize = 10.sp), color = Theme[colors][textTertiary], maxLines = 1)
+                        if (show) Text(privacyDayName(r.day), style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1)
                     }
                 }
             }
@@ -494,7 +496,7 @@ private fun PrivacyHeatmapCard(more: PrivacyMore, hourNow: Int?) {
                     repeat(8) { k ->
                         Text(
                             (k * 3).toString(),
-                            style = Theme[typography][caption].copy(fontSize = 10.sp),
+                            style = Theme[typography][caption].copy(fontSize = 12.sp),
                             color = Theme[colors][textTertiary],
                             modifier = Modifier.weight(1f),
                         )
@@ -621,8 +623,8 @@ private fun PrivacyAppsHead(days: Int) {
     Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         heads.forEachIndexed { i, h ->
             Text(
-                h.uppercase(),
-                style = Theme[typography][eyebrow].copy(fontSize = 10.sp),
+                h,
+                style = Theme[typography][dev.hermeskotlin.designsystem.label].copy(fontSize = 12.sp),
                 color = Theme[colors][textTertiary],
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -747,7 +749,7 @@ private fun PrivacyFact(on: Boolean?, name: String, value: String, sub: String, 
                     RoundedCornerShape(50),
                 ),
             )
-            Text(name.uppercase(), style = Theme[typography][eyebrow].copy(fontSize = 10.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(name, style = Theme[typography][dev.hermeskotlin.designsystem.label].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Text(value, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
         Text(sub, style = Theme[typography][caption], color = Theme[colors][textTertiary])
@@ -869,7 +871,9 @@ private fun PrivacySetupCard(s: PrivacySetup, url: String) {
 }
 
 /** Kinds that aren't secrets, in the series' colours less its red, so red stays for secrets. */
-private val PRIVACY_PLAIN_COLORS = listOf(0, 1, 2, 4, 5, 6, 7).map { magpieSeriesColor(it) }
+private val PRIVACY_PLAIN_COLORS: List<Color>
+    @Composable get() = magpieSeries().let { s -> listOf(0, 1, 2, 4, 5, 6, 7).map { s[it] } }
 
 /** Secrets, in a family of reds. */
-private val PRIVACY_SECRET_COLORS = listOf(Color(0xFFE5484D), Color(0xFFF08A6C), Color(0xFF8E1B3A), Color(0xFFD96A2B))
+private val PRIVACY_SECRET_COLORS: List<Color>
+    @Composable get() = listOf(Theme[colors][danger], magpieSeriesColor(3), Theme[colors][warning], magpieSeriesColor(5))

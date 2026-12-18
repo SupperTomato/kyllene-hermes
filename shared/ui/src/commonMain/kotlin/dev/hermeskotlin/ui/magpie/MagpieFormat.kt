@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.magpie
 
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.core.chat.compactCount
 import dev.hermeskotlin.ui.chat.usd
 import dev.hermeskotlin.ui.resources.*

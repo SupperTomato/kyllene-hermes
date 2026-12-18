@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,6 +33,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.ChatsCostSource
 import dev.hermeskotlin.core.magpie.ChatsMatch
 import dev.hermeskotlin.core.magpie.chatsModelName
@@ -142,8 +144,8 @@ internal fun MagpieChatsUsageSection(match: ChatsMatch, modifier: Modifier = Mod
             ) {
                 val title = stringResource(if (chat.matched) Res.string.magpie_chats_detail_models else Res.string.magpie_chats_sheet_model_hermes)
                 Text(
-                    title.uppercase(),
-                    style = Theme[typography][eyebrow],
+                    title,
+                    style = Theme[typography][dev.hermeskotlin.designsystem.label],
                     color = Theme[colors][textTertiary],
                     modifier = Modifier.padding(top = 4.dp, bottom = 6.dp).semantics {
                         heading()
@@ -169,7 +171,7 @@ internal fun MagpieChatsUsageSection(match: ChatsMatch, modifier: Modifier = Mod
                         if (model.requests > 0) {
                             Text(
                                 stringResource(Res.string.magpie_chats_requests_short, magpieCount(model.requests)),
-                                style = Theme[typography][code].copy(fontSize = 11.5.sp),
+                                style = Theme[typography][code].copy(fontSize = 12.sp),
                                 color = Theme[colors][textTertiary],
                                 maxLines = 1,
                                 textAlign = TextAlign.End,
@@ -207,7 +209,7 @@ private fun ChatsUsageBadge(value: String, label: String, failed: String?) {
         verticalArrangement = Arrangement.spacedBy(1.dp),
     ) {
         Text(value, style = Theme[typography][code].copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
-        Text(label, style = Theme[typography][caption].copy(fontSize = 11.5.sp), color = Theme[colors][textTertiary], textAlign = TextAlign.End)
-        if (failed != null) Text(failed, style = Theme[typography][caption].copy(fontSize = 11.5.sp), color = Theme[colors][danger], textAlign = TextAlign.End)
+        Text(label, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], textAlign = TextAlign.End)
+        if (failed != null) Text(failed, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][danger], textAlign = TextAlign.End)
     }
 }
