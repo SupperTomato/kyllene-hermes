@@ -29,9 +29,9 @@
     <string name="proactive_apps_saved_detail">Sie ist unter Hub › Heute › Apps, nur auf diesem Gerät. Sie läuft ohne Netzwerk und ohne deine Anmeldung, sofern du es nicht erlaubst.</string>
     <string name="proactive_apps_saved_title">%1$s gespeichert</string>
     <string name="proactive_apps_versions">Versionen</string>
-    <string name="proactive_brief_confirm_one">Das erstellt auf deinem Gateway den Cron-Job „Kyllene: daily brief“, der täglich um %1$s läuft. Jeder Lauf ist ein kostenpflichtiger Modellaufruf. In „Geplante Jobs“ kannst du ihn pausieren oder löschen.</string>
+    <string name="proactive_brief_confirm_one">Das erstellt auf deinem Gateway den Cron-Job „Luna: daily brief“, der täglich um %1$s läuft. Jeder Lauf ist ein kostenpflichtiger Modellaufruf. In „Geplante Jobs“ kannst du ihn pausieren oder löschen.</string>
     <string name="proactive_brief_confirm_title">Briefing-Job erstellen?</string>
-    <string name="proactive_brief_confirm_two">Das erstellt auf deinem Gateway den Cron-Job „Kyllene: daily brief“, der täglich um %1$s und %2$s läuft. Jeder Lauf ist ein kostenpflichtiger Modellaufruf. In „Geplante Jobs“ kannst du ihn pausieren oder löschen.</string>
+    <string name="proactive_brief_confirm_two">Das erstellt auf deinem Gateway den Cron-Job „Luna: daily brief“, der täglich um %1$s und %2$s läuft. Jeder Lauf ist ein kostenpflichtiger Modellaufruf. In „Geplante Jobs“ kannst du ihn pausieren oder löschen.</string>
     <string name="proactive_brief_evening">Abend-Briefing mit Blick auf morgen</string>
     <string name="proactive_brief_morning">Morgen-Briefing um</string>
     <string name="proactive_brief_needs_you">Braucht dich</string>

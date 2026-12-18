@@ -29,9 +29,9 @@
     <string name="proactive_apps_saved_detail">A Hub › Ma › Appok alatt van, csak ezen az eszközön. Hálózat és bejelentkezésed nélkül fut, hacsak nem engedélyezed.</string>
     <string name="proactive_apps_saved_title">Mentve: %1$s</string>
     <string name="proactive_apps_versions">Verziók</string>
-    <string name="proactive_brief_confirm_one">Ez létrehoz az átjárón egy „Kyllene: daily brief” nevű cron-feladatot, amely minden nap %1$s-kor fut. Minden futás fizetős modellhívás. Az Ütemezett feladatoknál szüneteltethető vagy törölhető.</string>
+    <string name="proactive_brief_confirm_one">Ez létrehoz az átjárón egy „Luna: daily brief” nevű cron-feladatot, amely minden nap %1$s-kor fut. Minden futás fizetős modellhívás. Az Ütemezett feladatoknál szüneteltethető vagy törölhető.</string>
     <string name="proactive_brief_confirm_title">Létrehozod az összefoglaló feladatot?</string>
-    <string name="proactive_brief_confirm_two">Ez létrehoz az átjárón egy „Kyllene: daily brief” nevű cron-feladatot, amely minden nap %1$s-kor és %2$s-kor fut. Minden futás fizetős modellhívás. Az Ütemezett feladatoknál szüneteltethető vagy törölhető.</string>
+    <string name="proactive_brief_confirm_two">Ez létrehoz az átjárón egy „Luna: daily brief” nevű cron-feladatot, amely minden nap %1$s-kor és %2$s-kor fut. Minden futás fizetős modellhívás. Az Ütemezett feladatoknál szüneteltethető vagy törölhető.</string>
     <string name="proactive_brief_evening">Esti összefoglaló a holnapról</string>
     <string name="proactive_brief_morning">Reggeli összefoglaló ekkor</string>
     <string name="proactive_brief_needs_you">Rád vár</string>

@@ -29,9 +29,9 @@
     <string name="proactive_apps_saved_detail">Está em Hub › Hoje › Apps, só neste dispositivo. Roda sem rede e sem seu login, a menos que você permita.</string>
     <string name="proactive_apps_saved_title">%1$s salvo</string>
     <string name="proactive_apps_versions">Versões</string>
-    <string name="proactive_brief_confirm_one">Isso cria no seu gateway uma tarefa cron chamada “Kyllene: daily brief” que roda todo dia às %1$s. Cada execução é um turno de modelo pago. Você pode pausar ou excluir em Tarefas agendadas.</string>
+    <string name="proactive_brief_confirm_one">Isso cria no seu gateway uma tarefa cron chamada “Luna: daily brief” que roda todo dia às %1$s. Cada execução é um turno de modelo pago. Você pode pausar ou excluir em Tarefas agendadas.</string>
     <string name="proactive_brief_confirm_title">Criar a tarefa do resumo?</string>
-    <string name="proactive_brief_confirm_two">Isso cria no seu gateway uma tarefa cron chamada “Kyllene: daily brief” que roda todo dia às %1$s e às %2$s. Cada execução é um turno de modelo pago. Você pode pausar ou excluir em Tarefas agendadas.</string>
+    <string name="proactive_brief_confirm_two">Isso cria no seu gateway uma tarefa cron chamada “Luna: daily brief” que roda todo dia às %1$s e às %2$s. Cada execução é um turno de modelo pago. Você pode pausar ou excluir em Tarefas agendadas.</string>
     <string name="proactive_brief_evening">Resumo da noite, olhando para amanhã</string>
     <string name="proactive_brief_morning">Resumo da manhã às</string>
     <string name="proactive_brief_needs_you">Precisa de você</string>

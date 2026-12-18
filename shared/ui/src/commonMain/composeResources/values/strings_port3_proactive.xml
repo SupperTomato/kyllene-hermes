@@ -29,9 +29,9 @@
     <string name="proactive_apps_saved_detail">It’s in Hub › Today › Apps, on this device only. It runs without network or your sign-in unless you allow it.</string>
     <string name="proactive_apps_saved_title">Saved %1$s</string>
     <string name="proactive_apps_versions">Versions</string>
-    <string name="proactive_brief_confirm_one">This makes a cron job named “Kyllene: daily brief” on your gateway that runs every day at %1$s. Each run is a paid model turn. You can pause or delete it in Scheduled jobs.</string>
+    <string name="proactive_brief_confirm_one">This makes a cron job named “Luna: daily brief” on your gateway that runs every day at %1$s. Each run is a paid model turn. You can pause or delete it in Scheduled jobs.</string>
     <string name="proactive_brief_confirm_title">Create the brief job?</string>
-    <string name="proactive_brief_confirm_two">This makes a cron job named “Kyllene: daily brief” on your gateway that runs every day at %1$s and %2$s. Each run is a paid model turn. You can pause or delete it in Scheduled jobs.</string>
+    <string name="proactive_brief_confirm_two">This makes a cron job named “Luna: daily brief” on your gateway that runs every day at %1$s and %2$s. Each run is a paid model turn. You can pause or delete it in Scheduled jobs.</string>
     <string name="proactive_brief_evening">Evening brief, looking at tomorrow</string>
     <string name="proactive_brief_morning">Morning brief at</string>
     <string name="proactive_brief_needs_you">Needs you</string>

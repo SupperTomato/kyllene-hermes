@@ -11,6 +11,7 @@ import androidx.core.graphics.drawable.IconCompat
 import dev.hermeskotlin.android.R
 import dev.hermeskotlin.core.notify3.Notify3Kind
 import dev.hermeskotlin.core.proactive.ProactiveBriefJob
+import dev.hermeskotlin.core.proactive.ProactiveCheckIns
 import dev.hermeskotlin.ui.proactive.ProactivePlatform
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
@@ -52,7 +53,7 @@ object ProactiveNotify {
     /** The category of the Inbox notification [notification], when it is a check-in's or the brief's; else null. */
     fun kindOf(notification: Notification): Notify3Kind? {
         val title = notification.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString() ?: return null
-        return if (title.startsWith(CHECK_IN_PREFIX) || title == ProactiveBriefJob.NAME) Notify3Kind.CheckIn else null
+        return if (ProactiveCheckIns.isCheckIn(title) || ProactiveBriefJob.isBrief(title)) Notify3Kind.CheckIn else null
     }
 
     /** [notification] moved to the check-ins channel (Android 8 and later read the channel from the notification). */
@@ -70,5 +71,4 @@ object ProactiveNotify {
         )
     }
 
-    private const val CHECK_IN_PREFIX = "Kyllene: check-in"
 }

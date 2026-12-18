@@ -49,7 +49,11 @@ data class ProactiveCheckInPlan(
 )
 
 object ProactiveCheckIns {
-    private const val NAME_PREFIX = "Kyllene: check-in ("
+    /** What a check-in job's name starts with: new jobs get this one. */
+    const val NAME_PREFIX = "Luna: check-in ("
+
+    /** What the names of check-ins made before the app was called Luna start with: still found and edited. */
+    const val LEGACY_NAME_PREFIX = "Kyllene: check-in ("
     const val PREFS_START = "=== Owner's check-in preferences ==="
     const val PREFS_END = "=== End of preferences ==="
     private const val AUTONOMY_PREPARE = "Autonomy: prepare only."
@@ -57,11 +61,31 @@ object ProactiveCheckIns {
 
     fun name(slot: ProactiveSlot): String = "$NAME_PREFIX${slot.key})"
 
-    /** The slot a job is the check-in of, by its name; null for any other job. */
-    fun slotOf(job: CronJob): ProactiveSlot? = ProactiveSlot.entries.firstOrNull { job.name == name(it) }
+    /** The name [slot]'s check-in had before the app was called Luna. */
+    fun legacyName(slot: ProactiveSlot): String = "$LEGACY_NAME_PREFIX${slot.key})"
 
-    /** The check-in jobs among [jobs], by slot. */
-    fun find(jobs: List<CronJob>): Map<ProactiveSlot, CronJob> = jobs.mapNotNull { job -> slotOf(job)?.let { it to job } }.toMap()
+    /** The slot a job is the check-in of, by its name (Luna's or the older one); null for any other job. */
+    fun slotOf(job: CronJob): ProactiveSlot? = slotOfName(job.name)
+
+    /** The slot a job named [name] is the check-in of; null for any other name. */
+    fun slotOfName(name: String?): ProactiveSlot? = ProactiveSlot.entries.firstOrNull { name == name(it) || name == legacyName(it) }
+
+    /** Whether [title] (a job's name, or a notification's title) is a check-in's, by either name. */
+    fun isCheckIn(title: String?): Boolean = title != null && (title.startsWith(NAME_PREFIX) || title.startsWith(LEGACY_NAME_PREFIX))
+
+    /**
+     * The check-in jobs among [jobs], by slot. Should a slot have both an older job and one named as Luna names it,
+     * Luna's is the one: it is the one this app made last.
+     */
+    fun find(jobs: List<CronJob>): Map<ProactiveSlot, CronJob> {
+        val found = LinkedHashMap<ProactiveSlot, CronJob>()
+        for (job in jobs) {
+            val slot = slotOf(job) ?: continue
+            val had = found[slot]
+            if (had == null || (had.name != name(slot) && job.name == name(slot))) found[slot] = job
+        }
+        return found
+    }
 
     /** The cron day-of-week field for [days] (cron counts Sunday as 0). */
     fun dayField(days: Set<Int>): String {

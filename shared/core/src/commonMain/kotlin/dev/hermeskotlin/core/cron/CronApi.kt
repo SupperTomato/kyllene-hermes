@@ -1,5 +1,6 @@
 package dev.hermeskotlin.core.cron
 
+import dev.hermeskotlin.core.proactive.proactiveShownJobName
 import dev.hermeskotlin.core.chat.double
 import dev.hermeskotlin.core.chat.string
 import dev.hermeskotlin.core.gateway.GatewayUrl
@@ -83,8 +84,11 @@ data class CronJob(
     @SerialName("monitor_script") val monitorScript: String? = null,
     @SerialName("monitor_url") val monitorUrl: String? = null,
 ) {
-    /** The job's name without a Bot Mode routine's `[bot:<profile>]` tag, else the start of its prompt. */
-    val displayName: String get() = routineTitle.ifBlank { prompt.lineSequence().firstOrNull()?.take(50).orEmpty() }.ifBlank { id }
+    /**
+     * The job's name without a Bot Mode routine's `[bot:<profile>]` tag (the brief's and check-ins' older names as
+     * Luna names them), else the start of its prompt.
+     */
+    val displayName: String get() = proactiveShownJobName(routineTitle).ifBlank { prompt.lineSequence().firstOrNull()?.take(50).orEmpty() }.ifBlank { id }
 
     val paused: Boolean get() = state == "paused"
 
