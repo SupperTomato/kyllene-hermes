@@ -39,4 +39,34 @@
     <string name="cx4_forme_section">Para mim · %1$d</string>
     <string name="cx4_forme_show_all">Mostrar tudo</string>
     <string name="cx4_forme_show_less">Mostrar menos</string>
+    <string name="cx4_receipt_job_created">Agendado “%1$s”</string>
+    <string name="cx4_receipt_job_updated">Alterado “%1$s”</string>
+    <string name="cx4_receipt_job_paused">Pausado “%1$s”</string>
+    <string name="cx4_receipt_job_resumed">Retomado “%1$s”</string>
+    <string name="cx4_receipt_job_removed">Removido “%1$s”</string>
+    <string name="cx4_receipt_next">Próxima execução %1$s</string>
+    <string name="cx4_receipt_delivers">Entrega em %1$s</string>
+    <string name="cx4_receipt_paused">Pausado</string>
+    <string name="cx4_receipt_offline">O gateway não está rodando, então não vai executar até estar.</string>
+    <string name="cx4_receipt_open_scheduled">Abrir Agendados</string>
+    <string name="cx4_receipt_task_created">Nova tarefa “%1$s”</string>
+    <string name="cx4_receipt_default_board">Quadro padrão</string>
+    <string name="cx4_receipt_assignee">Para %1$s</string>
+    <string name="cx4_receipt_waiting_on">Aguarda %1$s</string>
+    <string name="cx4_receipt_memory">Memória atualizada</string>
+    <string name="cx4_receipt_profile">Seu perfil atualizado</string>
+    <string name="cx4_receipt_unchanged">Já estava lá; nada mudou.</string>
+    <string name="cx4_receipt_pending">Aguardando sua revisão</string>
+    <plurals name="cx4_receipt_memory_added">
+        <item quantity="one">%1$d adicionada</item>
+        <item quantity="other">%1$d adicionadas</item>
+    </plurals>
+    <plurals name="cx4_receipt_memory_updated">
+        <item quantity="one">%1$d alterada</item>
+        <item quantity="other">%1$d alteradas</item>
+    </plurals>
+    <plurals name="cx4_receipt_memory_removed">
+        <item quantity="one">%1$d removida</item>
+        <item quantity="other">%1$d removidas</item>
+    </plurals>
 </resources>

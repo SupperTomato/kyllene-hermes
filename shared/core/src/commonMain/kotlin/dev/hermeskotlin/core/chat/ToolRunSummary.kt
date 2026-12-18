@@ -68,7 +68,8 @@ object ToolRuns {
         val runs = mutableListOf<List<ToolActivity>>()
         var current = mutableListOf<ToolActivity>()
         for (tool in tools) {
-            if (isCardTool(tool.name)) {
+            // A schedule, board or memory receipt is a card of its own too (ToolReceipts.kt).
+            if (isCardTool(tool.name) || tool.receipt != null) {
                 if (current.isNotEmpty()) runs += current
                 current = mutableListOf()
                 runs += listOf(tool)

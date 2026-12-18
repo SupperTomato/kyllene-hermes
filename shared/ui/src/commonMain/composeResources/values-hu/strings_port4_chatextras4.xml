@@ -39,4 +39,34 @@
     <string name="cx4_forme_section">Nekem · %1$d</string>
     <string name="cx4_forme_show_all">Összes</string>
     <string name="cx4_forme_show_less">Kevesebb</string>
+    <string name="cx4_receipt_job_created">Ütemezve: „%1$s”</string>
+    <string name="cx4_receipt_job_updated">Módosítva: „%1$s”</string>
+    <string name="cx4_receipt_job_paused">Szüneteltetve: „%1$s”</string>
+    <string name="cx4_receipt_job_resumed">Folytatva: „%1$s”</string>
+    <string name="cx4_receipt_job_removed">Törölve: „%1$s”</string>
+    <string name="cx4_receipt_next">Következő futás: %1$s</string>
+    <string name="cx4_receipt_delivers">Kézbesítés ide: %1$s</string>
+    <string name="cx4_receipt_paused">Szünetel</string>
+    <string name="cx4_receipt_offline">Az átjáró nem fut, így addig nem indul el.</string>
+    <string name="cx4_receipt_open_scheduled">Ütemezett megnyitása</string>
+    <string name="cx4_receipt_task_created">Új feladat: „%1$s”</string>
+    <string name="cx4_receipt_default_board">Alapértelmezett tábla</string>
+    <string name="cx4_receipt_assignee">Felelős: %1$s</string>
+    <string name="cx4_receipt_waiting_on">Erre vár: %1$s</string>
+    <string name="cx4_receipt_memory">Memória frissítve</string>
+    <string name="cx4_receipt_profile">A profilod frissítve</string>
+    <string name="cx4_receipt_unchanged">Már megvolt; nem változott semmi.</string>
+    <string name="cx4_receipt_pending">A jóváhagyásodra vár</string>
+    <plurals name="cx4_receipt_memory_added">
+        <item quantity="one">%1$d hozzáadva</item>
+        <item quantity="other">%1$d hozzáadva</item>
+    </plurals>
+    <plurals name="cx4_receipt_memory_updated">
+        <item quantity="one">%1$d módosítva</item>
+        <item quantity="other">%1$d módosítva</item>
+    </plurals>
+    <plurals name="cx4_receipt_memory_removed">
+        <item quantity="one">%1$d törölve</item>
+        <item quantity="other">%1$d törölve</item>
+    </plurals>
 </resources>

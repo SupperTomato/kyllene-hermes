@@ -39,4 +39,31 @@
     <string name="cx4_forme_section">我的待办 · %1$d</string>
     <string name="cx4_forme_show_all">显示全部</string>
     <string name="cx4_forme_show_less">收起</string>
+    <string name="cx4_receipt_job_created">已安排“%1$s”</string>
+    <string name="cx4_receipt_job_updated">已修改“%1$s”</string>
+    <string name="cx4_receipt_job_paused">已暂停“%1$s”</string>
+    <string name="cx4_receipt_job_resumed">已恢复“%1$s”</string>
+    <string name="cx4_receipt_job_removed">已删除“%1$s”</string>
+    <string name="cx4_receipt_next">下次运行 %1$s</string>
+    <string name="cx4_receipt_delivers">发送到 %1$s</string>
+    <string name="cx4_receipt_paused">已暂停</string>
+    <string name="cx4_receipt_offline">网关未运行，运行前不会执行。</string>
+    <string name="cx4_receipt_open_scheduled">打开定时任务</string>
+    <string name="cx4_receipt_task_created">新任务“%1$s”</string>
+    <string name="cx4_receipt_default_board">默认看板</string>
+    <string name="cx4_receipt_assignee">负责人 %1$s</string>
+    <string name="cx4_receipt_waiting_on">等待 %1$s</string>
+    <string name="cx4_receipt_memory">记忆已更新</string>
+    <string name="cx4_receipt_profile">你的档案已更新</string>
+    <string name="cx4_receipt_unchanged">已存在，无更改。</string>
+    <string name="cx4_receipt_pending">等待你审核</string>
+    <plurals name="cx4_receipt_memory_added">
+        <item quantity="other">新增 %1$d 条</item>
+    </plurals>
+    <plurals name="cx4_receipt_memory_updated">
+        <item quantity="other">更新 %1$d 条</item>
+    </plurals>
+    <plurals name="cx4_receipt_memory_removed">
+        <item quantity="other">删除 %1$d 条</item>
+    </plurals>
 </resources>
