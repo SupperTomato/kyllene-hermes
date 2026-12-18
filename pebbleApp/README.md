@@ -17,8 +17,8 @@ From the emulator (Pebble Time 2, and Round 2 at the end), with sample chats.
 | <img src="screenshots/talk.png" width="200" alt="A reply on the talk screen, under what was said"> | <img src="screenshots/working.png" width="200" alt="A turn at work, saying what it's doing"> | <img src="screenshots/menu.png" width="200" alt="The menu: Stop, New chat, Chats, Check phone"> | <img src="screenshots/prompts.png" width="200" alt="Prompts to ask with a press"> |
 | **Chats** | **A question** | **Answering it** | **An approval** |
 | <img src="screenshots/chats.png" width="200" alt="Recent chats, the current one marked"> | <img src="screenshots/question.png" width="200" alt="A question from Hermes, with the chat it's in"> | <img src="screenshots/answer.png" width="200" alt="The question's choices, and Dictate"> | <img src="screenshots/approval.png" width="200" alt="A command waiting for approval"> |
-| **Hermes calling** | **Launcher glance** | **Switched off** | **Round 2** |
-| <img src="screenshots/ring.png" width="200" alt="The ring screen with Answer and Decline"> | <img src="screenshots/glance.png" width="200" alt="Luna in the app list, the last reply under it"> | <img src="screenshots/off.png" width="200" alt="The watch saying Luna on the Pebble is off"> | <img src="screenshots/round-talk.png" width="200" alt="A reply on a round screen, following its edge"> |
+| **Hermes calling** | **Round 2** | | |
+| <img src="screenshots/ring.png" width="200" alt="The ring screen with Answer and Decline"> | <img src="screenshots/round-talk.png" width="200" alt="A reply on a round screen, following its edge"> | | |
 
 On the phone, **Settings → Connected devices** (in the Phone section) holds what the watchapp answers to:
 
