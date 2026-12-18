@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- endpoints4 (round 4): Pangolin access tokens, the API server (:8642) and its voice. Generated from one table; keep every language in step. -->
+<resources>
+    <string name="port4_endpoints4_pangolin_behind">Pangolin mögött van?</string>
+    <string name="port4_endpoints4_pangolin_hint">Ha a Pangolin védi ezt a címet, hozz létre egy erőforrás-hozzáférési tokent a Pangolinban, és add meg itt a Token ID-t és a Token Secretet.</string>
+    <string name="port4_endpoints4_pangolin_saved">Ehhez a címhez van mentett Pangolin hozzáférési token</string>
+    <string name="port4_endpoints4_pangolin_token_id">Token ID</string>
+    <string name="port4_endpoints4_pangolin_token_secret">Token Secret</string>
+    <string name="port4_endpoints4_pangolin_half_filled">Add meg a Token ID-t és a Token Secretet is, vagy egyiket se.</string>
+    <string name="port4_endpoints4_pangolin_refused">Érvénytelen Pangolin hozzáférési token (HTTP %1$s).</string>
+    <string name="port4_endpoints4_pangolin_fix">Ellenőrizd a Pangolin Token ID-t és Token Secretet, és hogy a token engedélyezi-e a hozzáférést ehhez az erőforráshoz.</string>
+</resources>

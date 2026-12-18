@@ -135,6 +135,7 @@ internal fun ConnectScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val accessSaved by viewModel.accessSaved.collectAsStateWithLifecycle()
+    val pangolinSaved by viewModel.pangolinSaved.collectAsStateWithLifecycle()
     val certAlias by viewModel.certAlias.collectAsStateWithLifecycle()
     val fromLink by viewModel.fromLink.collectAsStateWithLifecycle()
     val lan by viewModel.lan.collectAsStateWithLifecycle()
@@ -178,6 +179,9 @@ internal fun ConnectScreen(
         },
         cert = remember(viewModel, certAlias) {
             ClientCert(certAlias, viewModel::pickClientCert, viewModel::clearClientCert)
+        },
+        pangolin = remember(viewModel, pangolinSaved) {
+            PangolinToken(viewModel.pangolinAccessTokenId, viewModel.pangolinAccessTokenSecret, pangolinSaved, viewModel::forgetPangolinAccessToken)
         },
         onTest = viewModel::testConnection,
         onContinue = {
@@ -233,6 +237,8 @@ internal fun ConnectView(
     setup: (@Composable () -> Unit)? = null,
     /** Luna's first run, step 1 of 3: the steps over the title, and its words. */
     firstRun: Boolean = false,
+    /** The Pangolin access token fields (ConnectPangolin.kt); null leaves its help row out. */
+    pangolin: PangolinToken? = null,
 ) {
     val result = state.result
     val parsed = GatewayUrl.parseOrNull(url.text.toString())
@@ -366,6 +372,7 @@ internal fun ConnectView(
             if (accessOpen) LunaOnboardingOpened { AccessTokenFields(access, state.accessError, test) }
             // A reverse proxy's own user name and password (signin4/Signin4ProxyLogin.kt).
             dev.hermeskotlin.ui.signin4.Signin4ProxyLoginRow(url.text.toString(), result, test)
+            if (pangolin != null) ConnectPangolinRow(pangolin, result, state.pangolinError, test)
 
             if (picker.available) {
                 LunaOnboardingDivider()

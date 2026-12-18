@@ -57,6 +57,7 @@ fun createHttpClient(
         if (sessionTokens != null) install(hermesSessionToken(sessionTokens))
         if (gatewayHeaders) install(dev.hermeskotlin.core.reach.reachExtraHeaders())
         if (proxyLogins != null) install(dev.hermeskotlin.core.signin4.proxyBasicAuth(proxyLogins))
+        if (access != null) install(dev.hermeskotlin.core.gateway.pangolinAccess(access))
     }
     return if (engine != null) HttpClient(engine, config) else HttpClient(config)
 }

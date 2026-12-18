@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- endpoints4 (round 4): Pangolin access tokens, the API server (:8642) and its voice. Generated from one table; keep every language in step. -->
+<resources>
+    <string name="port4_endpoints4_pangolin_behind">Atrás do Pangolin?</string>
+    <string name="port4_endpoints4_pangolin_hint">Se o Pangolin protege este endereço, crie um token de acesso de recurso no Pangolin e digite aqui o Token ID e o Token Secret.</string>
+    <string name="port4_endpoints4_pangolin_saved">Há um token de acesso do Pangolin salvo para este endereço</string>
+    <string name="port4_endpoints4_pangolin_token_id">Token ID</string>
+    <string name="port4_endpoints4_pangolin_token_secret">Token Secret</string>
+    <string name="port4_endpoints4_pangolin_half_filled">Digite o Token ID e o Token Secret, ou nenhum dos dois.</string>
+    <string name="port4_endpoints4_pangolin_refused">Token de acesso do Pangolin inválido (HTTP %1$s).</string>
+    <string name="port4_endpoints4_pangolin_fix">Verifique o Token ID e o Token Secret do Pangolin, e se o token permite acesso a este recurso.</string>
+</resources>

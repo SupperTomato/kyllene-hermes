@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- endpoints4 (round 4): Pangolin access tokens, the API server (:8642) and its voice. Generated from one table; keep every language in step. -->
+<resources>
+    <string name="port4_endpoints4_pangolin_behind">在 Pangolin 之后？</string>
+    <string name="port4_endpoints4_pangolin_hint">如果 Pangolin 保护着此地址，请在 Pangolin 中创建资源访问令牌，并在此填写其 Token ID 和 Token Secret。</string>
+    <string name="port4_endpoints4_pangolin_saved">已为此地址保存了 Pangolin 访问令牌</string>
+    <string name="port4_endpoints4_pangolin_token_id">Token ID</string>
+    <string name="port4_endpoints4_pangolin_token_secret">Token Secret</string>
+    <string name="port4_endpoints4_pangolin_half_filled">请同时填写 Token ID 和 Token Secret，或都不填。</string>
+    <string name="port4_endpoints4_pangolin_refused">Pangolin 访问令牌无效（HTTP %1$s）。</string>
+    <string name="port4_endpoints4_pangolin_fix">请检查 Pangolin 的 Token ID 和 Token Secret，以及此令牌是否允许访问该资源。</string>
+</resources>
