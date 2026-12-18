@@ -1,5 +1,8 @@
 package dev.hermeskotlin.ui.chat
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -146,15 +149,16 @@ private fun ChatFiles4Tile(
                 TintedIcon(icon, Theme[colors][if (document.isImage) tintLilac else if (icon == Lucide.FileText) tintPeriwinkle else tintSilver])
             }
         }
-        Text(
-            document.name,
-            style = Theme[typography][caption],
-            color = if (file != null) Theme[colors][textColor] else Theme[colors][textTertiary],
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        // Lay out the extension separately so it stays visible even where middle ellipsis falls back to end ellipsis.
+        val dot = document.name.lastIndexOf('.').takeIf { it > 0 && document.name.length - it in 2..9 }
+        val stem = dot?.let(document.name::take) ?: document.name
+        val extension = dot?.let(document.name::substring)
+        val style = Theme[typography][bodySmall]
+        val ink = Theme[colors][textColor]
+        Row(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = document.name }, horizontalArrangement = Arrangement.Center) {
+            Text(stem, style = style, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+            if (extension != null) Text(extension, style = style, color = ink, maxLines = 1)
+        }
     }
 }
 
