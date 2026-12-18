@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.AlarmClock
 import com.composables.icons.lucide.Brain
 import com.composables.icons.lucide.ChevronRight
+import com.composables.icons.lucide.ListChecks
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.SquareKanban
 import com.composables.icons.lucide.UserRound
@@ -51,7 +52,11 @@ import org.jetbrains.compose.resources.stringResource
 fun ChatExtras4ReceiptOr(run: List<ToolActivity>, fallback: @Composable () -> Unit) {
     val tool = run.singleOrNull()
     val receipt = tool?.receipt?.takeIf { !tool.running }
-    if (receipt == null) fallback() else ReceiptCard(receipt)
+    when {
+        receipt == null -> fallback()
+        receipt is ToolReceipt.ForMe -> ForMeReceipt(tool.id, receipt)
+        else -> ReceiptCard(receipt)
+    }
 }
 
 @Composable
@@ -83,6 +88,14 @@ internal fun ReceiptCard(receipt: ToolReceipt) {
                 receipt.assignee?.let { stringResource(Res.string.cx4_receipt_assignee, it) },
                 receipt.waitingOn?.let { stringResource(Res.string.cx4_receipt_waiting_on, it) },
             ),
+            flag = null,
+            onOpen = null,
+            openLabel = null,
+        )
+        is ToolReceipt.ForMe -> ReceiptCardView(
+            icon = Lucide.ListChecks,
+            title = pluralStringResource(Res.plurals.cx4_forme_asked, receipt.items.size, receipt.items.size),
+            lines = receipt.items,
             flag = null,
             onOpen = null,
             openLabel = null,

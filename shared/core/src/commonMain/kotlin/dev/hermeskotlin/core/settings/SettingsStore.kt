@@ -735,6 +735,12 @@ data class AppSettings(
     val lunaMenuOrder: List<String> = emptyList(),
     /** The menu's pages Edit this menu hid, by name. Settings can't be hidden; a hidden page stays in search. */
     val lunaMenuHidden: List<String> = emptyList(),
+    // --- chatextras4 (round 4) ---
+    /**
+     * Hermes may put steps you must do on a chat's For me list by itself (the luna-for-me plugin's `request_human_task`
+     * tool). Off, such a request shows as a card with an Add button and nothing is added until you tap it.
+     */
+    val forMeFromHermes: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */
