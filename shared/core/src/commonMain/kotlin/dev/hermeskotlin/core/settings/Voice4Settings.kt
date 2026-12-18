@@ -21,4 +21,9 @@ data class Voice4Settings(
      * (ReplyOutputPrimer.kt). A new playback path: off until it has run on the phone.
      */
     val primeLockedOutput: Boolean = false,
+    /**
+     * A Bluetooth headset's microphone that opens but sends only digital silence (zero samples, or no audio at all) for
+     * the first seconds is left for the phone's own microphone, and the screen says so (SilentMicWatch.kt). On.
+     */
+    val silentHeadsetMicFallback: Boolean = true,
 )

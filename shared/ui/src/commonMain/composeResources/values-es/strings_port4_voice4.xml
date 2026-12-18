@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="port4_voice4_heard_only_noise">Solo se oyó ruido, así que no se envió nada. Dilo otra vez.</string>
+    <string name="port4_voice4_phone_mic">El micrófono de tus auriculares solo enviaba silencio, así que Luna cambió al micrófono del teléfono.</string>
     <string name="port4_voice4_phantoms">Descartar las frases fantasma de Whisper</string>
     <string name="port4_voice4_phantoms_detail">Cuando el Whisper de este teléfono o de tu servidor Wyoming escribe solo una de sus frases conocidas para el ruido («Gracias por ver», un crédito de subtítulos) o la misma palabra una y otra vez, no se envía, y el chat de voz dice que solo oyó ruido. Una frase que simplemente contiene esas palabras siempre se envía.</string>
     <string name="port4_voice4_prime">Empezar las respuestas antes con el teléfono bloqueado</string>
     <string name="port4_voice4_prime_detail">Con el teléfono bloqueado, el chat de voz reproduce silencio en el audio de la respuesta desde sus primeras palabras hasta que habla, para que los teléfonos Samsung generen la voz en sus núcleos rápidos. Gasta algo más de batería en cada respuesta. Desactivado hasta que se pruebe en tu teléfono.</string>
+    <string name="port4_voice4_silent_mic">Cambiar si el micrófono de los auriculares está mudo</string>
+    <string name="port4_voice4_silent_mic_detail">Si el micrófono de tus auriculares Bluetooth se abre pero solo envía silencio digital durante 5 segundos, Luna escucha con el micrófono del teléfono y lo indica en pantalla. Hablar bajo nunca lo activa.</string>
 </resources>

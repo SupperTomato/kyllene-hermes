@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="port4_voice4_heard_only_noise">Es war nur Rauschen zu hören, deshalb wurde nichts gesendet. Sag es bitte noch einmal.</string>
+    <string name="port4_voice4_phone_mic">Das Mikrofon deiner Kopfhörer hat nur Stille gesendet, deshalb hört Luna jetzt über das Mikrofon des Telefons zu.</string>
     <string name="port4_voice4_phantoms">Whispers Phantomsätze verwerfen</string>
     <string name="port4_voice4_phantoms_detail">Wenn Whisper auf diesem Telefon oder auf deinem Wyoming-Server bei Rauschen nur einen seiner bekannten Sätze („Danke fürs Zuschauen“, ein Untertitel-Hinweis) oder immer wieder dasselbe Wort aufschreibt, wird das nicht gesendet, und der Sprachchat sagt, dass er nur Rauschen gehört hat. Ein Satz, der solche Wörter nur enthält, wird immer gesendet.</string>
     <string name="port4_voice4_prime">Antworten bei gesperrtem Telefon schneller starten</string>
     <string name="port4_voice4_prime_detail">Bei gesperrtem Telefon spielt der Sprachchat ab den ersten Wörtern der Antwort Stille auf ihrem Audiokanal, bis sie spricht. So erzeugen Samsung-Telefone die Stimme auf ihren schnellen Prozessorkernen. Braucht bei jeder Antwort etwas mehr Akku. Aus, bis es auf deinem Telefon ausprobiert wurde.</string>
+    <string name="port4_voice4_silent_mic">Von einem stummen Kopfhörer-Mikrofon wechseln</string>
+    <string name="port4_voice4_silent_mic_detail">Wenn das Mikrofon deiner Bluetooth-Kopfhörer zwar öffnet, aber 5 Sekunden lang nur digitale Stille sendet, hört Luna stattdessen über das Mikrofon des Telefons zu und zeigt das an. Leises Sprechen löst das nie aus.</string>
 </resources>

@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="port4_voice4_heard_only_noise">Seul du bruit a été entendu, rien n’a donc été envoyé. Répétez, s’il vous plaît.</string>
+    <string name="port4_voice4_phone_mic">Le micro de vos écouteurs n’envoyait que du silence : Luna est passée au micro du téléphone.</string>
     <string name="port4_voice4_phantoms">Ignorer les phrases fantômes de Whisper</string>
     <string name="port4_voice4_phantoms_detail">Quand le Whisper de ce téléphone ou de votre serveur Wyoming n’écrit qu’une de ses phrases connues pour le bruit (« Merci d’avoir regardé », un crédit de sous-titres) ou le même mot encore et encore, rien n’est envoyé et le chat vocal indique qu’il n’a entendu que du bruit. Une phrase qui contient simplement ces mots est toujours envoyée.</string>
     <string name="port4_voice4_prime">Démarrer les réponses plus vite téléphone verrouillé</string>
     <string name="port4_voice4_prime_detail">Téléphone verrouillé, le chat vocal joue du silence sur l’audio de la réponse dès ses premiers mots et jusqu’à ce qu’elle parle, pour que les téléphones Samsung produisent la voix sur leurs cœurs rapides. Consomme un peu plus de batterie à chaque réponse. Désactivé tant que ce n’est pas essayé sur votre téléphone.</string>
+    <string name="port4_voice4_silent_mic">Changer de micro si celui des écouteurs est muet</string>
+    <string name="port4_voice4_silent_mic_detail">Si le micro de vos écouteurs Bluetooth s’ouvre mais n’envoie que du silence numérique pendant 5 secondes, Luna écoute avec le micro du téléphone et l’indique à l’écran. Parler doucement ne le déclenche jamais.</string>
 </resources>

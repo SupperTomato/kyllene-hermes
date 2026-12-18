@@ -1514,6 +1514,8 @@ class VoiceController(
             return@coroutineScope null
         }
         lastListenQuiet = !recording.heardSpeech
+        // The earphones' microphone sent only silence, and the phone's own took this listen (voice4).
+        val micNote = voice4.phoneMicNote(recorder)?.also { note -> _chat.update { it.copy(error = note, voice4Note = note) } }
         if (held) _chat.update { it.copy(talking = false) }
         if (!recording.heardSpeech) {
             live?.cancel()
@@ -1534,7 +1536,7 @@ class VoiceController(
         // From here, an error on show is this turn's own.
         _chat.update { it.copy(error = null) }
         // Whisper heard only noise (its phantom was dropped), or the phone's microphone took over: said on screen.
-        val note = voice4.heardOnlyNoise(audio, noiseMark, transcript)
+        val note = voice4.heardOnlyNoise(audio, noiseMark, transcript) ?: micNote
         _chat.update { it.copy(voice4Note = note, error = note ?: it.error) }
         if (transcript.isBlank()) Heard.Silence else Heard.Words(transcript)
     }

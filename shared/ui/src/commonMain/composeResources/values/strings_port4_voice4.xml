@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="port4_voice4_heard_only_noise">Only noise was heard, so nothing was sent. Say it again.</string>
+    <string name="port4_voice4_phone_mic">Your earphones’ microphone sent only silence, so Luna switched to the phone’s microphone.</string>
     <string name="port4_voice4_phantoms">Drop Whisper’s phantom phrases</string>
     <string name="port4_voice4_phantoms_detail">When the Whisper on this phone or on your Wyoming server writes down only one of its known phrases for noise (“Thanks for watching”, a subtitle credit) or the same word over and over, it isn’t sent, and the voice chat says it heard only noise. A sentence that merely contains such words is always sent.</string>
     <string name="port4_voice4_prime">Start replies faster while locked</string>
     <string name="port4_voice4_prime_detail">While the phone is locked, a voice chat plays silence on the reply’s audio from its first words until it speaks, so Samsung phones make the reply’s voice on their fast processor cores. Uses a little more battery during each reply. Off until it has been tried on your phone.</string>
+    <string name="port4_voice4_silent_mic">Switch away from a silent earphone microphone</string>
+    <string name="port4_voice4_silent_mic_detail">If your Bluetooth earphones’ microphone opens but sends nothing but digital silence for 5 seconds, Luna listens with the phone’s own microphone instead and says so on screen. Quiet speech never sets it off.</string>
 </resources>

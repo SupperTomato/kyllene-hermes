@@ -19,6 +19,8 @@ import dev.hermeskotlin.ui.resources.port4_voice4_phantoms
 import dev.hermeskotlin.ui.resources.port4_voice4_phantoms_detail
 import dev.hermeskotlin.ui.resources.port4_voice4_prime
 import dev.hermeskotlin.ui.resources.port4_voice4_prime_detail
+import dev.hermeskotlin.ui.resources.port4_voice4_silent_mic
+import dev.hermeskotlin.ui.resources.port4_voice4_silent_mic_detail
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -63,6 +65,13 @@ internal fun Voice4ChatRowsBody(settings: AppSettings, onUpdate: ((AppSettings) 
             detail = stringResource(Res.string.port4_voice4_prime_detail),
             checked = v.primeLockedOutput,
             onCheckedChange = { on -> onUpdate { it.withVoice4 { copy(primeLockedOutput = on) } } },
+        )
+        Divider()
+        SwitchRow(
+            title = stringResource(Res.string.port4_voice4_silent_mic),
+            detail = stringResource(Res.string.port4_voice4_silent_mic_detail),
+            checked = v.silentHeadsetMicFallback,
+            onCheckedChange = { on -> onUpdate { it.withVoice4 { copy(silentHeadsetMicFallback = on) } } },
         )
     }
 }
