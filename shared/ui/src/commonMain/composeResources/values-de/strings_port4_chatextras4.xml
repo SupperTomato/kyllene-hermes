@@ -9,4 +9,17 @@
     <string name="chat_threads_empty">Noch keine Antwort-Threads. Tippe bei einer Nachricht auf „Im Thread antworten“, um einen zu starten.</string>
     <string name="chat_threads_older">Ältere Antwort-Threads laden</string>
     <string name="chat_reply_threads">Antwort-Threads</string>
+    <string name="cx4_pull_action">Hierher holen</string>
+    <string name="cx4_pull_other_device">einem anderen Gerät</string>
+    <string name="cx4_pull_offer">Du kannst diesen Chat von %1$s hierher holen. Deine Nachricht geht dann los.</string>
+    <string name="cx4_pull_busy">Auf %1$s läuft gerade eine Aufgabe. Stoppe sie dort und hol den Chat dann hierher.</string>
+    <string name="cx4_pull_pulling">Chat wird hierher geholt …</string>
+    <string name="cx4_pull_done">Von %1$s hierher geholt.</string>
+    <string name="cx4_pull_raced">Das andere Gerät hat gerade eine neue Aufgabe begonnen. Warte kurz und versuch es noch einmal.</string>
+    <string name="cx4_pull_capacity">Das Gateway führt bereits so viele Chats aus, wie es erlaubt. Versuch es erneut, wenn einer fertig ist.</string>
+    <string name="cx4_pull_elsewhere">Er ist in %1$s geöffnet, das ihn nicht abgeben kann. Schließe ihn dort, um ihn hier zu nutzen.</string>
+    <string name="cx4_pull_unsupported">Einen Chat hierher zu holen braucht ein Hermes-Update (session.takeover), das dieses Gateway noch nicht hat.</string>
+    <string name="cx4_pull_failed">Der Chat konnte nicht hierher geholt werden.</string>
+    <string name="cx4_pull_confirm_title">Diesen Chat hierher holen?</string>
+    <string name="cx4_pull_confirm_body">Er wird gerade auf %1$s genutzt. Holst du ihn hierher, spricht dieses Gerät in diesem Chat mit Hermes; das andere wird benachrichtigt und kann ihn zurückholen.</string>
 </resources>

@@ -208,6 +208,9 @@ interface ChatActions {
     /** Settings › Voice › Mic gestures: the composer's mic is held to talk, tapped twice for a voice chat. */
     val micGestures: StateFlow<Boolean>? get() = null
 
+    /** The round-4 chat extras: pulling a chat here, Continue, For me, the replay (chatextras4/ChatExtras4.kt). */
+    val chatextras4: dev.hermeskotlin.ui.chatextras4.ChatExtras4? get() = null
+
     /** Round 3's dictation and voice capture (Dictation3Chat.kt); none in tests and previews. */
     val dictation3: Dictation3Chat? get() = null
 

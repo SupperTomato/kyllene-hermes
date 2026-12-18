@@ -9,4 +9,17 @@
     <string name="chat_threads_empty">还没有回复串。在消息上选择“在线程中回复”即可开始。</string>
     <string name="chat_threads_older">加载更早的回复串</string>
     <string name="chat_reply_threads">回复串</string>
+    <string name="cx4_pull_action">移到此设备</string>
+    <string name="cx4_pull_other_device">另一台设备</string>
+    <string name="cx4_pull_offer">可以把此聊天从%1$s移到这里，移过来后会发送你的消息。</string>
+    <string name="cx4_pull_busy">%1$s上正在运行任务。请先在那里停止，再移到这里。</string>
+    <string name="cx4_pull_pulling">正在把聊天移到这里…</string>
+    <string name="cx4_pull_done">已从%1$s移到这里。</string>
+    <string name="cx4_pull_raced">另一台设备刚开始新任务。请稍等后重试。</string>
+    <string name="cx4_pull_capacity">网关正在运行允许的最大聊天数。请在有聊天结束后重试。</string>
+    <string name="cx4_pull_elsewhere">它在%1$s中打开，无法移交。请在那里关闭后再在这里使用。</string>
+    <string name="cx4_pull_unsupported">把聊天移到此设备需要 Hermes 更新（session.takeover），此网关尚未具备。</string>
+    <string name="cx4_pull_failed">无法把聊天移到这里。</string>
+    <string name="cx4_pull_confirm_title">把此聊天移到这里？</string>
+    <string name="cx4_pull_confirm_body">它正在%1$s上使用。移到这里后，由此设备在此聊天中与 Hermes 对话；另一台设备会收到通知，并可移回。</string>
 </resources>
