@@ -32,4 +32,14 @@
     <string name="p6_hf4_mmhm_short">Un suave «mm-hm» en las pausas mientras hablas, para que sepas que sigue escuchando.</string>
     <string name="p6_hf4_review_short">Después de una llamada, Hermes guarda lo que vale la pena recordar.</string>
     <string name="p6_hf4_review_cost">Un turno extra de Hermes por llamada</string>
+    <string name="p6_look_reply">Este es el plan para hoy.</string>
+    <string name="p6_look_muted">Hermes · 9:41</string>
+    <string name="p6_look_mine">¡Se ve bien, gracias!</string>
+    <string name="p6_look_button">Botón</string>
+    <string name="p6_look_link">Un enlace</string>
+    <string name="p6_look_role_background">Fondo</string>
+    <string name="p6_look_role_surface">Tarjetas</string>
+    <string name="p6_look_role_text">Texto</string>
+    <string name="p6_look_role_accent">Acento</string>
+    <string name="p6_look_role_bubble">Tu burbuja</string>
 </resources>

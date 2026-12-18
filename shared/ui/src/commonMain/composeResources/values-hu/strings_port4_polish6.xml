@@ -32,4 +32,14 @@
     <string name="p6_hf4_mmhm_short">Halk, dúdolt „aha” a szünetekben, amíg beszélsz, hogy tudd: még figyel.</string>
     <string name="p6_hf4_review_short">Hívás után Hermes elmenti, amit érdemes megjegyezni.</string>
     <string name="p6_hf4_review_cost">Hívásonként egy extra Hermes-kör</string>
+    <string name="p6_look_reply">Íme a mai terv.</string>
+    <string name="p6_look_muted">Hermes · 9:41</string>
+    <string name="p6_look_mine">Jól néz ki, köszi!</string>
+    <string name="p6_look_button">Gomb</string>
+    <string name="p6_look_link">Egy hivatkozás</string>
+    <string name="p6_look_role_background">Háttér</string>
+    <string name="p6_look_role_surface">Kártyák</string>
+    <string name="p6_look_role_text">Szöveg</string>
+    <string name="p6_look_role_accent">Kiemelés</string>
+    <string name="p6_look_role_bubble">A te buborékod</string>
 </resources>

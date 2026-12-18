@@ -16,8 +16,9 @@ class Look4PaletteSnapshotsTest {
     @Test fun paletteCard() {
         val spec = Look4ThemeSpec("Tidepool", Look4Seeds(16771283, 11487830), Look4Seeds(0x212438, 0xE4896B))
         for (dark in listOf(false, true)) for (cover in listOf(false, true)) {
-            magpieLunaSnapshot("look4-palette-$dark-$cover", if (cover) 340 else 412, if (cover) 350 else 360, dark) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            magpieLunaSnapshot("look4-palette-$dark-$cover", if (cover) 340 else 412, if (cover) 350 else 640, dark) {
+                // The request lives in Settings, apart from the card a reply shows.
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(28.dp)) {
                     Look4PaletteCard(spec, eInk = false, dark = dark, applied = dark, onApply = if (dark) null else ({}), onUndo = if (dark) ({}) else null)
                     CompositionLocalProvider(LocalLunaSettingsLook provides true) {
                         LunaGroup(null) { Look4ThemeRequestRow() }

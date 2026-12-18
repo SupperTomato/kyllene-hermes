@@ -32,4 +32,14 @@
     <string name="p6_hf4_mmhm_short">Um “uhum” suave nas pausas enquanto você fala, para saber que ainda está ouvindo.</string>
     <string name="p6_hf4_review_short">Depois de uma chamada, o Hermes guarda o que vale a pena lembrar.</string>
     <string name="p6_hf4_review_cost">Um turno extra do Hermes por chamada</string>
+    <string name="p6_look_reply">Aqui está o plano de hoje.</string>
+    <string name="p6_look_muted">Hermes · 9:41</string>
+    <string name="p6_look_mine">Ficou ótimo, obrigado!</string>
+    <string name="p6_look_button">Botão</string>
+    <string name="p6_look_link">Um link</string>
+    <string name="p6_look_role_background">Fundo</string>
+    <string name="p6_look_role_surface">Cartões</string>
+    <string name="p6_look_role_text">Texto</string>
+    <string name="p6_look_role_accent">Destaque</string>
+    <string name="p6_look_role_bubble">Seu balão</string>
 </resources>

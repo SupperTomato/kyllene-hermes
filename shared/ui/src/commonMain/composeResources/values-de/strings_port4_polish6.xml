@@ -32,4 +32,14 @@
     <string name="p6_hf4_mmhm_short">Ein leises gesummtes „Mhm“ in Pausen, während du sprichst, damit du weißt, dass es noch zuhört.</string>
     <string name="p6_hf4_review_short">Nach einem Gespräch speichert Hermes, was sich zu merken lohnt.</string>
     <string name="p6_hf4_review_cost">Eine zusätzliche Hermes-Runde pro Gespräch</string>
+    <string name="p6_look_reply">Hier ist der Plan für heute.</string>
+    <string name="p6_look_muted">Hermes · 9:41</string>
+    <string name="p6_look_mine">Sieht gut aus, danke!</string>
+    <string name="p6_look_button">Schaltfläche</string>
+    <string name="p6_look_link">Ein Link</string>
+    <string name="p6_look_role_background">Hintergrund</string>
+    <string name="p6_look_role_surface">Karten</string>
+    <string name="p6_look_role_text">Text</string>
+    <string name="p6_look_role_accent">Akzent</string>
+    <string name="p6_look_role_bubble">Deine Blase</string>
 </resources>

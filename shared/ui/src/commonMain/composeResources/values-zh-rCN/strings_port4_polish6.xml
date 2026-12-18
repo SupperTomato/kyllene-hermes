@@ -32,4 +32,14 @@
     <string name="p6_hf4_mmhm_short">你说话停顿时轻声“嗯嗯”，让你知道它还在听。</string>
     <string name="p6_hf4_review_short">通话结束后，Hermes 会记下值得记住的内容。</string>
     <string name="p6_hf4_review_cost">每次通话多一轮 Hermes 回合</string>
+    <string name="p6_look_reply">这是今天的安排。</string>
+    <string name="p6_look_muted">Hermes · 9:41</string>
+    <string name="p6_look_mine">看起来不错，谢谢！</string>
+    <string name="p6_look_button">按钮</string>
+    <string name="p6_look_link">链接</string>
+    <string name="p6_look_role_background">背景</string>
+    <string name="p6_look_role_surface">卡片</string>
+    <string name="p6_look_role_text">文字</string>
+    <string name="p6_look_role_accent">强调色</string>
+    <string name="p6_look_role_bubble">你的气泡</string>
 </resources>
