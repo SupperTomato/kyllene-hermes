@@ -15,11 +15,13 @@ internal fun rememberReplies4TableOptions(settings: Replies4Settings): ReplyTabl
     val sortBy = stringResource(Res.string.replies4_table_sort_by, "%1\$s")
     val ascending = stringResource(Res.string.replies4_table_ascending)
     val descending = stringResource(Res.string.replies4_table_descending)
-    return remember(settings.sortableTables, settings.pinFirstColumn, sortBy, ascending, descending) {
+    val sortedBy = stringResource(Res.string.replies4_table_sorted_by, "%1\$s")
+    val clearSort = stringResource(Res.string.replies4_table_clear_sort)
+    return remember(settings.sortableTables, settings.pinFirstColumn, sortBy, ascending, descending, sortedBy, clearSort) {
         ReplyTableOptions(
             sortable = settings.sortableTables,
             pinFirstColumn = settings.pinFirstColumn,
-            words = ReplyTableWords(sortBy, ascending, descending),
+            words = ReplyTableWords(sortBy, ascending, descending, sortedBy, clearSort),
         )
     }
 }

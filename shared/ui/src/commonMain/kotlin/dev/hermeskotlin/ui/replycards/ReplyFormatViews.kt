@@ -25,6 +25,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -161,13 +164,15 @@ private fun WalkLeg(leg: ReplyFormatCard.Leg, last: Boolean) {
 private fun TicketLeg(leg: ReplyFormatCard.Leg) {
     val shape = RoundedCornerShape(Theme[radii][radiusSmall])
     Row(
-        Modifier.fillMaxWidth().height(IntrinsicSize.Min)
+        // Sized by its content, never by intrinsics: a wrapped row of stops measured that way came out too short on a
+        // narrow screen and cut the arrival off.
+        Modifier.fillMaxWidth()
             .background(Theme[colors][surface2].fade(0.6f), shape)
             .border(1.dp, Theme[colors][stroke], shape),
     ) {
         // The ticket's stub: the mode and the line.
         Column(
-            Modifier.width(58.dp).fillMaxHeight().padding(vertical = 10.dp),
+            Modifier.width(58.dp).padding(vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
@@ -185,9 +190,14 @@ private fun TicketLeg(leg: ReplyFormatCard.Leg) {
                 )
             }
         }
-        // The perforation between stub and ticket.
-        Box(Modifier.width(1.dp).fillMaxHeight().padding(vertical = 6.dp).background(Theme[colors][stroke]))
-        Column(Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        // The perforation between stub and ticket, drawn along the ticket's start whatever its height.
+        val perforation = Theme[colors][stroke]
+        Column(
+            Modifier.weight(1f)
+                .drawBehind { drawRect(perforation, Offset(0f, 6.dp.toPx()), Size(1.dp.toPx(), (size.height - 12.dp.toPx()).coerceAtLeast(0f))) }
+                .padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
             StopLine(leg.depart, leg.from, strong = true)
             if (leg.stops.isNotEmpty()) {
                 FlowRow(Modifier.padding(start = 2.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -297,11 +307,14 @@ private fun ReplyFormatDraft(spec: ReplyFormatSpec, fence: ReplyFence) {
                 }
                 else -> {
                     val words = rememberReplyFormatSyncWords()
+                    val outsideChat = stringResource(Res.string.replies4_format_outside_chat)
                     Button(
                         stringResource(if (kept != null) Res.string.replies4_format_update else Res.string.replies4_format_approve),
-                        onClick = { keeper?.approve(spec.copy(key = key), scope) { status = words.say(it) } },
-                        // Without the app's objects (a preview) it shows but can't keep anything.
-                        enabled = keeper != null,
+                        onClick = {
+                            // Without the app's store (a preview) nothing can be kept: it says where to approve.
+                            if (keeper != null) keeper.approve(spec.copy(key = key), scope) { status = words.say(it) } else status = outsideChat
+                        },
+                        variant = ButtonVariant.Primary,
                         size = ButtonSize.Small,
                         leadingIcon = Lucide.Check,
                     )

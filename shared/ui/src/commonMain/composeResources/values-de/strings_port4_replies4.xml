@@ -27,6 +27,8 @@
     <string name="replies4_table_sort_by">Nach %1$s sortieren</string>
     <string name="replies4_table_ascending">Aufsteigend sortiert</string>
     <string name="replies4_table_descending">Absteigend sortiert</string>
+    <string name="replies4_table_sorted_by">Sortiert nach %1$s</string>
+    <string name="replies4_table_clear_sort">Reihenfolge der Antwort zeigen</string>
     <string name="replies4_settings_tables">Sortierbare Tabellen</string>
     <string name="replies4_settings_tables_detail">Tippe auf eine Spaltenüberschrift in einer Tabelle, um zu sortieren; nochmal zum Umkehren, ein drittes Mal für die ursprüngliche Reihenfolge. Nur die Ansicht ändert sich, nie die Antwort.</string>
     <string name="replies4_settings_pin">Erste Spalte fixieren</string>
