@@ -23,7 +23,7 @@
     <string name="backup_section_gateways_detail">Leurs adresses et leurs noms, sans les connexions.</string>
     <string name="backup_nothing_chosen">Choisissez au moins un élément à sauvegarder.</string>
     <string name="backup_encrypt">Chiffrer avec une phrase secrète</string>
-    <string name="backup_encrypt_on_detail">Sans la phrase secrète, cette sauvegarde ne peut pas être ouverte. Kyllene ne peut pas la récupérer.</string>
+    <string name="backup_encrypt_on_detail">Sans la phrase secrète, cette sauvegarde ne peut pas être ouverte. Luna ne peut pas la récupérer.</string>
     <string name="backup_encrypt_off_detail">Le fichier n’est pas chiffré. Il ne contient aucune connexion, mais il contient les adresses de vos Gateways et votre instruction de départ.</string>
     <string name="backup_encrypt_off_gateway">L’agent de ce Gateway peut le lire.</string>
     <string name="backup_passphrase">Phrase secrète</string>
@@ -79,7 +79,7 @@
     <string name="backup_skip_no_screen_lock">Le verrouillage de l’app n’a pas été activé : cet appareil n’a pas de verrouillage de l’écran.</string>
     <string name="backup_skip_section">Impossible de restaurer : %1$s.</string>
     <string name="backup_skip_unreadable">Impossible de lire « %1$s ».</string>
-    <string name="backup_notifications_off">Les notifications sont désactivées pour Kyllene.</string>
+    <string name="backup_notifications_off">Les notifications sont désactivées pour Luna.</string>
     <string name="backup_notification_settings">Paramètres de notification</string>
     <string name="backup_turn_back_on">À réactiver</string>
     <string name="backup_turn_back_on_detail">Ils étaient activés dans la sauvegarde et doivent être configurés à nouveau sur cet appareil.</string>
@@ -91,9 +91,9 @@
     <string name="backup_delete_detail">La sauvegarde de %1$s, %2$s est supprimée du Gateway. C’est irréversible.</string>
     <string name="backup_delete_detail_undated">La sauvegarde de %1$s est supprimée du Gateway. C’est irréversible.</string>
     <string name="backup_actions_of">Actions pour la sauvegarde de %1$s</string>
-    <string name="backup_error_not_a_backup">Ce fichier n’est pas une sauvegarde Kyllene.</string>
+    <string name="backup_error_not_a_backup">Ce fichier n’est pas une sauvegarde Luna.</string>
     <string name="backup_error_too_large">Ce fichier est trop volumineux pour être une sauvegarde.</string>
-    <string name="backup_error_newer">Créée avec une version plus récente de Kyllene. Mettez à jour pour la restaurer.</string>
+    <string name="backup_error_newer">Créée avec une version plus récente de Luna. Mettez à jour pour la restaurer.</string>
     <string name="backup_error_proxy">Les fichiers du Gateway sont inaccessibles. Vérifiez que le proxy transmet /api/files.</string>
     <string name="backup_error_too_large_gateway">Le Gateway a refusé la sauvegarde : elle est trop volumineuse.</string>
     <string name="backup_error_gateway">Impossible de joindre le Gateway.</string>

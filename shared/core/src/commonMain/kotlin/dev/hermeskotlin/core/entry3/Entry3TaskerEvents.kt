@@ -63,7 +63,7 @@ val ENTRY3_TASKER_RELEVANT = arrayOf(
     "%hermes_chat_id\nChat or job\nThe chat's id, or the scheduled job's name",
     "%hermes_chat_title\nTitle\nThe chat's title or the job's",
     "%hermes_time\nTime\nWhen it happened (seconds since 1970)",
-    "%hermes_text\nText\nThe reply or report, only when Kyllene's settings allow it",
+    "%hermes_text\nText\nThe reply or report, only when Luna's settings allow it",
 )
 
 /** How long a happening is kept for Tasker to ask about: Tasker asks within moments. */

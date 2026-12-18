@@ -18,14 +18,14 @@
     <string name="ea3_bot_working">au travail</string>
     <string name="ea3_bot_idle">au repos</string>
     <string name="ea3_bot_as_of">À %1$s</string>
-    <string name="ea3_bot_empty">Ouvrez Kyllene une fois pour lister vos bots.</string>
+    <string name="ea3_bot_empty">Ouvrez Luna une fois pour lister vos bots.</string>
     <string name="ea3_bot_widget_label">État des bots</string>
     <string name="ea3_bot_widget_description">Vos bots : qui a besoin de vous, qui travaille.</string>
     <string name="ea3_widget_camera_label">Photo</string>
     <string name="ea3_widget_photos_label">Photos</string>
-    <string name="ea3_floating_head">Chat Kyllene</string>
-    <string name="ea3_reader_label">Lecteur d’écran de l’assistant Kyllene</string>
-    <string name="ea3_reader_description">Lit l’écran une fois, seulement quand vous appelez Kyllene comme assistant et qu’Android ne lui donne pas l’écran. Ne réagit à aucun événement, ignore les mots de passe et ne garde rien.</string>
-    <string name="ea3_tasker_event_label">Événement Kyllene</string>
+    <string name="ea3_floating_head">Chat Luna</string>
+    <string name="ea3_reader_label">Lecteur d’écran de l’assistant Luna</string>
+    <string name="ea3_reader_description">Lit l’écran une fois, seulement quand vous appelez Luna comme assistant et qu’Android ne lui donne pas l’écran. Ne réagit à aucun événement, ignore les mots de passe et ne garde rien.</string>
+    <string name="ea3_tasker_event_label">Événement Luna</string>
     <string name="ea3_pip_label">Chat en image dans l’image</string>
 </resources>

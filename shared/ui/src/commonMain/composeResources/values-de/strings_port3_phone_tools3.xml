@@ -2,10 +2,10 @@
 <resources>
     <string name="pt3_tool_media">Mediensteuerung</string>
     <string name="pt3_tool_media_detail">Spielt ab, pausiert, springt vor oder zurück in dem, was gerade läuft, wie die Tasten eines Headsets. Fragt nie: du hörst es.</string>
-    <string name="pt3_agent_section">Kyllenes eigene Telefon-Tools</string>
-    <string name="pt3_agent_note">Diese erreichen den Agenten nur über Kyllenes herald-push-Plugin, nie über den offiziellen Connector.</string>
-    <string name="pt3_alarms_in_app_title">Kyllene behält und weckt selbst</string>
-    <string name="pt3_alarms_in_app_detail">Statt der Uhr-App: Kyllene klingelt über dem Sperrbildschirm und trotz Nicht stören, mit Stopp und Schlummern, und der Agent kann sie auflisten und löschen.</string>
+    <string name="pt3_agent_section">Lunas eigene Telefon-Tools</string>
+    <string name="pt3_agent_note">Diese erreichen den Agenten nur über Lunas herald-push-Plugin, nie über den offiziellen Connector.</string>
+    <string name="pt3_alarms_in_app_title">Luna behält und weckt selbst</string>
+    <string name="pt3_alarms_in_app_detail">Statt der Uhr-App: Luna klingelt über dem Sperrbildschirm und trotz Nicht stören, mit Stopp und Schlummern, und der Agent kann sie auflisten und löschen.</string>
     <string name="pt3_alarms_allow_exact">Wecker und Erinnerungen erlauben</string>
     <string name="pt3_alarms_allow_full_screen">Vollbild-Wecker erlauben</string>
     <string name="pt3_tool_speak">Laut sprechen</string>
@@ -39,11 +39,11 @@
     <string name="pt3_tool_photos">Neueste Fotos</string>
     <string name="pt3_tool_photos_detail">Listet die neuesten Fotos und Screenshots deiner Galerie und kann bis zu drei als kleine Vorschauen senden, die der Agent ansehen kann. Fragt vorher.</string>
     <string name="pt3_approval_photos">Vor dem Zeigen von Fotos fragen</string>
-    <string name="pt3_need_photos">Kyllene braucht Zugriff auf deine Fotos.</string>
+    <string name="pt3_need_photos">Luna braucht Zugriff auf deine Fotos.</string>
     <string name="pt3_tool_calllog">Anrufliste</string>
     <string name="pt3_tool_calllog_detail">Deine letzten Anrufe, verpasst, eingehend und ausgehend, mit Nummer, Kontaktname, Zeit und Dauer, damit der Agent sagen kann, wer angerufen hat. Fragt vorher.</string>
     <string name="pt3_approval_calllog">Vor dem Lesen der Anrufliste fragen</string>
-    <string name="pt3_need_calllog">Kyllene braucht Zugriff auf die Anrufliste.</string>
+    <string name="pt3_need_calllog">Luna braucht Zugriff auf die Anrufliste.</string>
     <string name="pt3_tool_compose">Anrufe, SMS und E-Mails</string>
     <string name="pt3_tool_compose_detail">Füllt Telefon-, Nachrichten- oder Mail-App mit Nummer oder Adresse und Text aus; du drückst Anrufen oder Senden. Ein Name wird in deinen Kontakten gesucht. Fragt jedes Mal und zeigt Empfänger und ganzen Text.</string>
     <string name="pt3_compose_call_direct_title">Selbst anrufen lassen</string>
@@ -54,7 +54,7 @@
     <string name="pt3_compose_allow_sms">SMS-Versand erlauben</string>
     <string name="pt3_tool_wifi">WLAN-Details</string>
     <string name="pt3_tool_wifi_detail">Das WLAN, in dem das Telefon ist (Name, Signal, Band, Kanal, Geschwindigkeit, seine Adresse dort), und Netze in der Nähe. Netznamen brauchen den genauen Standort.</string>
-    <string name="pt3_need_wifi">Netznamen brauchen den genauen Standort für Kyllene.</string>
+    <string name="pt3_need_wifi">Netznamen brauchen den genauen Standort für Luna.</string>
     <string name="pt3_tool_screenrec">Bildschirmaufnahme</string>
     <string name="pt3_tool_screenrec_detail">Nimmt bis zu 30 Sekunden des Bildschirms ohne Ton auf und legt sie für den Agenten aufs Gateway, um einen Fehler oder eine App zu zeigen. Fragt jedes Mal, dann fragt auch Android.</string>
 </resources>

@@ -15,7 +15,7 @@
     <string name="wl3_prebuffer_detail">Android 13-tól: a mikrofon azonnal megnyílik, amikor a diktálás, az asszisztens vagy az ébresztő kifejezés figyelni kezd, még mielőtt a felismerő kész lenne, így az első szavaid nem vesznek el. Az a felismerő, amely nem fogadja el, a saját mikrofonjával hallgat.</string>
     <string name="wl3_models_not_in_build_vm">Ebben a kiadásban nincsenek eszközön futó modellek (F-Droid-kiadás), így Voice Match sincs.</string>
     <string name="wl3_vm_title">Voice Match</string>
-    <string name="wl3_vm_detail">Csak a te hangod ébreszti fel a Kyllene-t vagy szól bele egy válaszba; a tévé, az utasok vagy a telefon saját hangja nem. Csak akkor ellenőriz, amikor elhangzik az ébresztő kifejezés vagy valaki belebeszél egy válaszba, és a telefonon teszi: ilyenkor kicsit több akku. Alapból ki.</string>
+    <string name="wl3_vm_detail">Csak a te hangod ébreszti fel a Lunát vagy szól bele egy válaszba; a tévé, az utasok vagy a telefon saját hangja nem. Csak akkor ellenőriz, amikor elhangzik az ébresztő kifejezés vagy valaki belebeszél egy válaszba, és a telefonon teszi: ilyenkor kicsit több akku. Alapból ki.</string>
     <string name="wl3_vm_model">Beszélőmodell</string>
     <string name="wl3_vm_model_detail">3D-Speaker CAM++, %1$s, csak ezen a telefonon fut.</string>
     <string name="wl3_vm_print">A hangmintád</string>
@@ -45,7 +45,7 @@
     <string name="wl3_vm_record">Felvétel</string>
     <string name="wl3_vm_listening">Figyel… ha végeztél, egyszerűen hallgass el.</string>
     <string name="wl3_vm_too_short">Ez túl rövid volt: kérlek, olvasd fel az egész mondatot.</string>
-    <string name="wl3_vm_done">Kész: mostantól csak a te hangod ébreszti fel vagy szakítja félbe a Kyllene-t.</string>
+    <string name="wl3_vm_done">Kész: mostantól csak a te hangod ébreszti fel vagy szakítja félbe a Lunát.</string>
     <string name="wl3_vm_failed">Nem sikerült elkészíteni a hangmintát. Próbáld újra egy csendesebb helyen.</string>
     <string name="wl3_vm_mic_needed">A Voice Matchnek mikrofon kell a hangod megtanulásához.</string>
     <string name="wl3_teach_title">Tanítsd meg, hogyan mondod</string>
@@ -68,8 +68,8 @@
     <string name="wl3_charging_title">Töltés közben</string>
     <string name="wl3_charging_detail">Töltőn az ébresztő kifejezést folyamatosan figyeli, akár be van kapcsolva a képernyő, akár nem, a háttérben figyelés értesítésén keresztül. Töltő nélkül nem figyel (hacsak a Figyelés a háttérben nincs bekapcsolva): akkor nincs akkufogyasztás. Alapból ki.</string>
     <string name="wl3_look_title">Nézz rá és beszélj</string>
-    <string name="wl3_look_detail">Amíg egy képernyőn lévő hangcsevegés a Beszéd gombra vár, a telefonra nézés megnyomja. Az előlapi kamera csak ilyenkor van bekapcsolva, a Kyllene előtérben; a képeit a telefon másodpercenként néhányszor arcot keresve nézi át, soha nem tárolja vagy küldi el, és az Android kamerajelzője mutatja. Amíg figyel, némi akku. Alapból ki.</string>
+    <string name="wl3_look_detail">Amíg egy képernyőn lévő hangcsevegés a Beszéd gombra vár, a telefonra nézés megnyomja. Az előlapi kamera csak ilyenkor van bekapcsolva, a Luna előtérben; a képeit a telefon másodpercenként néhányszor arcot keresve nézi át, soha nem tárolja vagy küldi el, és az Android kamerajelzője mutatja. Amíg figyel, némi akku. Alapból ki.</string>
     <string name="wl3_look_camera_needed">A funkcióhoz kamera kell. Engedélyezd a bekapcsoláshoz.</string>
     <string name="wl3_shake_title">Rázd meg és beszélj</string>
-    <string name="wl3_shake_detail">Egy határozott rázás (három gyors rándítás), amíg a Kyllene látszik, megnyomja a Beszéd gombot, vagy hangcsevegést indít, ha nincs. A mozgásérzékelőt csak akkor olvassa, amikor a Kyllene látszik és be van kapcsolva a képernyő: alig fogyaszt. Alapból ki.</string>
+    <string name="wl3_shake_detail">Egy határozott rázás (három gyors rándítás), amíg a Luna látszik, megnyomja a Beszéd gombot, vagy hangcsevegést indít, ha nincs. A mozgásérzékelőt csak akkor olvassa, amikor a Luna látszik és be van kapcsolva a képernyő: alig fogyaszt. Alapból ki.</string>
 </resources>

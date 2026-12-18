@@ -99,4 +99,4 @@ internal class DesktopScreenTool(
 }
 
 private const val RECENT_CLAIMS = 128
-private const val NOT_SHOWN = NOT_DRAWN + "Kyllene did not show the screen in the open desktop chat. Ask in words instead."
+private const val NOT_SHOWN = NOT_DRAWN + "Luna did not show the screen in the open desktop chat. Ask in words instead."

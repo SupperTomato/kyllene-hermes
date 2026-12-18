@@ -22,7 +22,7 @@
     <string name="port2_vo_tts_withheld">A telefon alapértelmezett motorja (%1$s) elutasítja a többi alkalmazást, ezért itt nem használható. Az eszköz alapértelmezésével %2$s olvas helyette.</string>
     <string name="port2_vo_tts_withheld_other">A telefon alapértelmezett motorja (%1$s) elutasítja a többi alkalmazást, ezért itt nem használható. Az eszköz alapértelmezésével a rendszer által választott másik motor olvas.</string>
     <string name="port2_vo_bubble">Lebegő hangbuborék</string>
-    <string name="port2_vo_bubble_detail">Amíg hangos csevegés fut és a Herald nem látszik, egy kis buborék más alkalmazások fölött mutatja az állapotát, megnyitja és leállítja.</string>
+    <string name="port2_vo_bubble_detail">Amíg hangos csevegés fut és a Luna nem látszik, egy kis buborék más alkalmazások fölött mutatja az állapotát, megnyitja és leállítja.</string>
     <string name="port2_vo_bubble_permission">Megjelenítés más alkalmazások fölött engedélyezése</string>
     <string name="port2_vo_notif">Értesítések felolvasása</string>
     <string name="port2_vo_notif_detail">A kiválasztott alkalmazások új értesítéseit a telefon saját hangja olvassa fel. Semmi sem megy az átjáróhoz.</string>

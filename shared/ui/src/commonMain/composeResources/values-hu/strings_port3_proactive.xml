@@ -55,7 +55,7 @@
     <string name="proactive_checkins_nothing">Az átjárón semmi sem változik.</string>
     <string name="proactive_checkins_paid">Minden jelentkezés fizetős modellhívás a bot saját modelljén. Szokásos cron-feladatok: az Ütemezett feladatoknál bármikor szüneteltethetők vagy törölhetők.</string>
     <string name="proactive_checkins_pause">Szünet holnapig</string>
-    <string name="proactive_checkins_paused_until">Innen holnapig szüneteltetve; éjfél után, amikor a Kyllene először ránéz, folytatódnak.</string>
+    <string name="proactive_checkins_paused_until">Innen holnapig szüneteltetve; éjfél után, amikor a Luna először ránéz, folytatódnak.</string>
     <string name="proactive_checkins_prefs">Beállításaid</string>
     <string name="proactive_checkins_prefs_detail">Minden jelentkezés ezt olvassa el először. Az átjárón lévő feladatokban tárolódik, így minden eszköz ugyanazt látja.</string>
     <string name="proactive_checkins_prepare">Csak előkészít</string>
@@ -146,7 +146,7 @@
     <string name="proactive_panels_from_plugin">A home-dashboard bővítményből</string>
     <string name="proactive_panels_from_url">A webcímedről</string>
     <string name="proactive_panels_none">Még nincsenek panelek</string>
-    <string name="proactive_panels_none_detail">Az ágensek, képességek és cron-feladatok paneleket tesznek közzé, mindet egy JSON-fájlban a ~/.hermes/panels mappában (stat, list, table, text vagy progress). A Kyllene a home-dashboard bővítményen, közvetlenül a mappából vagy webcímről olvassa.</string>
+    <string name="proactive_panels_none_detail">Az ágensek, képességek és cron-feladatok paneleket tesznek közzé, mindet egy JSON-fájlban a ~/.hermes/panels mappában (stat, list, table, text vagy progress). A Luna a home-dashboard bővítményen, közvetlenül a mappából vagy webcímről olvassa.</string>
     <string name="proactive_panels_pin">Megjelenítés a panel-widgeten</string>
     <string name="proactive_panels_plugin">home-dashboard bővítmény</string>
     <string name="proactive_panels_setup">Panelek beállítása</string>

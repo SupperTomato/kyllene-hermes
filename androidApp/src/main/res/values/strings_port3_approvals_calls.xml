@@ -25,5 +25,5 @@
     <string name="approvals3_n_confirm_detail">Hermes will run this command on your computer</string>
     <string name="approvals3_tile_label">Emergency stop</string>
     <string name="approvals3_tile_off">Tap to stop all agent work</string>
-    <string name="approvals3_tile_on">On: resume in Kyllene’s settings</string>
+    <string name="approvals3_tile_on">On: resume in Luna’s settings</string>
 </resources>

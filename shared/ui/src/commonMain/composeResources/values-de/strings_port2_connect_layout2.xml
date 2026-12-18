@@ -39,7 +39,7 @@
     <string name="port2_connect_found_open">offen, ohne Anmeldung</string>
     <string name="port2_pair_title">Weiteres Gerät einrichten</string>
     <string name="port2_pair_detail">Ein QR-Code dieses Gateways zum Scannen mit einem Telefon</string>
-    <string name="port2_pair_scan_hint">Scanne ihn mit der Kamera des Telefons oder mit „QR-Code scannen“ auf Heralds Verbindungsseite. Das Telefon zeigt die Adresse und fragt, bevor es sich verbindet.</string>
+    <string name="port2_pair_scan_hint">Scanne ihn mit der Kamera des Telefons oder mit „QR-Code scannen“ auf Lunas Verbindungsseite. Das Telefon zeigt die Adresse und fragt, bevor es sich verbindet.</string>
     <string name="port2_pair_qr_description">Einrichtungs-QR-Code für %1$s</string>
     <string name="port2_pair_with_token">Sitzungstoken einschließen</string>
     <string name="port2_pair_with_token_detail">Wer ihn scannt, kann sich bei diesem Gateway anmelden. Zeige ihn nur deinen eigenen Geräten.</string>

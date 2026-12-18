@@ -39,7 +39,7 @@ internal class RecordTool(
     private suspend fun start(request: RecordRequest): JsonObject {
         if (PhoneRecordings.state.value is PhoneRecordings.State.Recording) throw PhoneToolException("A recording is already running; stop it first.")
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            throw PhoneToolException("Kyllene may not use the microphone; the user can allow it in Settings › Phone tools.")
+            throw PhoneToolException("Luna may not use the microphone; the user can allow it in Settings › Phone tools.")
         }
         // A recording handed over to no one yet goes, as a new one starts.
         PhoneRecordings.take()

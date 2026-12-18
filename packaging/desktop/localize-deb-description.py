@@ -9,6 +9,9 @@ from tempfile import TemporaryDirectory
 from product_descriptions import descriptions
 
 LAUNCHER = Path('opt/kyllene/lib/kyllene-Kyllene.desktop')
+# The menu's name for the app. jpackage writes its --name there, which also names the package's files
+# and stays as it was so installs upgrade in place.
+DISPLAY_NAME = 'Luna'
 
 
 def launcher_comments():
@@ -30,6 +33,9 @@ def localize(package):
                                 re.sub(r'^Comment\[[^\]\n]+\]=[^\n]*(?:\n|$)', '', header, flags=re.M), flags=re.M)
         if count != 1:
             raise ValueError('Expected one default launcher comment')
+        header, count = re.subn(r'^Name=.*$', 'Name=' + DISPLAY_NAME, header, flags=re.M)
+        if count != 1:
+            raise ValueError('Expected one launcher name')
         launcher.write_text(header + separator + actions, encoding='utf-8')
         sums = tree / 'DEBIAN/md5sums'
         if sums.is_file():

@@ -161,7 +161,7 @@ internal class LinuxGlobalShortcut(
             val handle = created["session_handle"]?.value
             check(((handle as? DBusPath)?.path ?: handle) == binding.session)
             val result = request(bus, binding) { options ->
-                val shortcut = ShortcutsPortal.Shortcut(ID, mapOf("description" to Variant("Open Kyllene quick entry"), "preferred_trigger" to Variant("CTRL+SHIFT+space")))
+                val shortcut = ShortcutsPortal.Shortcut(ID, mapOf("description" to Variant("Open Luna quick entry"), "preferred_trigger" to Variant("CTRL+SHIFT+space")))
                 call(bus, portal, "BindShortcuts", DBusPath(binding.session), listOf(shortcut), "", options, binding = binding)
             }
             val shortcuts = result["shortcuts"]?.value

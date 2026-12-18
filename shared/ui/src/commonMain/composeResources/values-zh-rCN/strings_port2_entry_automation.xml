@@ -6,7 +6,7 @@
     <string name="port2_automation_link_edit">编辑</string>
     <string name="port2_automation_link_send">发送</string>
     <string name="port2_automation_headset">耳机语音键</string>
-    <string name="port2_automation_headset_detail">长按耳机或车载的语音键即可开始语音聊天。Android 询问由哪个应用响应时，请选择 Herald。</string>
+    <string name="port2_automation_headset_detail">长按耳机或车载的语音键即可开始语音聊天。Android 询问由哪个应用响应时，请选择 Luna。</string>
     <string name="port2_automation_selection">在选择菜单中问 Hermes</string>
     <string name="port2_automation_selection_detail">在任意应用中选中文字，即可在新聊天中解释、总结、翻译或改写它。</string>
     <string name="port2_automation_ask_bar">供其他应用使用的提问栏</string>
@@ -28,13 +28,13 @@
     <string name="port2_automation_sel_prompt_grammar">修正这段文字的拼写和语法。只回复修正后的文字：\n\n%1$s</string>
     <string name="port2_automation_sel_prompt_rewrite">改写这段文字，让它更通顺。只回复新的文字：\n\n%1$s</string>
     <string name="port2_automation_tasker_title">Hermes 提示</string>
-    <string name="port2_automation_tasker_no_host">请从 Tasker 或其他自动化应用中打开，这样 Herald 才知道它属于哪个应用。</string>
+    <string name="port2_automation_tasker_no_host">请从 Tasker 或其他自动化应用中打开，这样 Luna 才知道它属于哪个应用。</string>
     <string name="port2_automation_tasker_approve">保存后，%1$s 可以在后台向 Hermes 发送提示并读取回复。只有你在这里允许的应用才可以。</string>
     <string name="port2_automation_tasker_approved">%1$s 可以向 Hermes 发送提示。</string>
     <string name="port2_automation_tasker_prompt">提示</string>
     <string name="port2_automation_tasker_prompt_hint">Hermes 要做什么？这里可以使用 Tasker 变量。</string>
     <string name="port2_automation_tasker_profile">配置文件</string>
-    <string name="port2_automation_tasker_profile_hint">可选。留空：Herald 当前所用的配置文件。</string>
+    <string name="port2_automation_tasker_profile_hint">可选。留空：Luna 当前所用的配置文件。</string>
     <string name="port2_automation_tasker_chat">要继续的聊天</string>
     <string name="port2_automation_tasker_chat_hint">可选：一个聊天 ID，例如之前某次运行返回的 ID。留空：每次新建聊天。</string>
     <string name="port2_automation_tasker_timeout">等待回复（秒）</string>

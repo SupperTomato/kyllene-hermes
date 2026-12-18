@@ -59,7 +59,7 @@ interface CrashReports {
 
 /** The crash as text to copy or read: what, when and where, then the redacted trace. */
 fun CrashRecord.reportText(time: String = DiagnosticsLog.formatTime(atMillis)): String = buildString {
-    appendLine("Kyllene ${appVersion.ifBlank { "?" }} on ${platform.ifBlank { "?" }}${if (os.isNotBlank()) " ($os)" else ""}")
+    appendLine("Luna ${appVersion.ifBlank { "?" }} on ${platform.ifBlank { "?" }}${if (os.isNotBlank()) " ($os)" else ""}")
     appendLine("When: $time (UTC)")
     appendLine("What: $kind${if (type.isNotBlank()) ", $type" else ""}${if (count > 1) " (×$count)" else ""}")
     if (thread.isNotBlank()) appendLine("Thread: ${DiagnosticsLog.redact(thread)}")

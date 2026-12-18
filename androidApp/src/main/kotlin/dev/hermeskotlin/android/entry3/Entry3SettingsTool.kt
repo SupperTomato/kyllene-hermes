@@ -24,9 +24,9 @@ internal class Entry3SettingsTool(private val context: Context, private val conf
 
     suspend fun run(args: JsonObject): JsonElement {
         val store = store()
-        val now = store.settings.value ?: throw PhoneToolException("Kyllene's settings aren't read yet. Try again.")
+        val now = store.settings.value ?: throw PhoneToolException("Luna's settings aren't read yet. Try again.")
         if (!now.entryAutomation3.agentSettings) {
-            throw PhoneToolException("The user hasn't let Hermes change Kyllene's settings (Settings › Phone › Triggers and shortcuts).")
+            throw PhoneToolException("The user hasn't let Hermes change Luna's settings (Settings › Phone › Triggers and shortcuts).")
         }
         val request = Entry3AgentSettings.parse(args)
             ?: throw PhoneToolException("Use {\"action\":\"list\"}, or {\"action\":\"set\",\"key\":…,\"value\":…}.")
@@ -37,7 +37,7 @@ internal class Entry3SettingsTool(private val context: Context, private val conf
     }
 
     private suspend fun change(store: SettingsStore, key: String, raw: String): JsonElement {
-        val before = store.settings.value ?: throw PhoneToolException("Kyllene's settings aren't read yet.")
+        val before = store.settings.value ?: throw PhoneToolException("Luna's settings aren't read yet.")
         Entry3AgentSettings.refusal(before, key, raw)?.let {
             return Entry3AgentSettings.resultJson(Entry3AgentSettings.Outcome.Refused, key, null, null, it)
         }

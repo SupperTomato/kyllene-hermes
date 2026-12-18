@@ -109,7 +109,7 @@ import java.awt.desktop.AppReopenedListener
 import javax.swing.SwingUtilities
 import kotlin.system.exitProcess
 
-private const val TITLE = "Kyllene"
+private const val TITLE = "Luna"
 
 /** ⌘ stands where Ctrl does elsewhere. */
 private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")

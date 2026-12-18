@@ -50,7 +50,7 @@
     <string name="models_usage_poster_tokens">tokens</string>
     <string name="models_usage_poster_calls">chamadas ao modelo</string>
     <string name="models_usage_poster_tools">chamadas de ferramentas</string>
-    <string name="models_usage_poster_footer">Uso do Hermes, pelo Kyllene</string>
+    <string name="models_usage_poster_footer">Uso do Hermes, pelo Luna</string>
     <string name="models_usage_retry_on">Tentar de novo com outro modelo…</string>
     <string name="models_usage_compare_with">Comparar com outro modelo…</string>
     <string name="models_usage_retry_note">Executa esta resposta de novo no modelo escolhido; depois a conversa volta ao próprio modelo.</string>

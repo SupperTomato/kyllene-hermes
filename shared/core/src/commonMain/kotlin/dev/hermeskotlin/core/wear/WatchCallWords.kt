@@ -2,11 +2,11 @@ package dev.hermeskotlin.core.wear
 
 /** A line the phone sends to the watch's call screen when a call can't start. [english] is its text in English. */
 enum class WatchCallLine(val english: String) {
-    SignedOut("Sign in to Kyllene on your phone first."),
+    SignedOut("Sign in to Luna on your phone first."),
     OnAnotherCall("You're already on a call with Hermes. Hang up there first."),
     ConversationChanged("Conversation changed. Choose it again on your watch."),
     TargetChanged("Default Call Target changed. Tap Call again."),
-    Unreachable("Kyllene can't reach your gateway right now."),
+    Unreachable("Luna can't reach your gateway right now."),
     BotUnavailable("This bot is no longer available. Choose another conversation."),
     IncomingChatUnavailable("Couldn't open the conversation for this call."),
     BotChatFailed("Couldn't open the bot's conversation."),

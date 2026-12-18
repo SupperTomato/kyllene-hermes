@@ -36,7 +36,7 @@ class DebDescriptionTest(unittest.TestCase):
             run('dpkg-deb', '--raw-extract', package, installed)
             localized = (installed / LAUNCHER).read_text(encoding='utf-8')
             self.assertEqual([line for line in localized.splitlines() if not line.startswith('Comment')],
-                             ['[Desktop Entry]', 'Name=Kyllene', 'Exec=/opt/kyllene/bin/Kyllene'])
+                             ['[Desktop Entry]', 'Name=Luna', 'Exec=/opt/kyllene/bin/Kyllene'])
             self.assertEqual((installed / 'DEBIAN/control').read_text(), control_text)
             self.assertEqual((installed / 'DEBIAN/md5sums').read_text(),
                              hashlib.md5(localized.encode()).hexdigest() + '  ' + LAUNCHER + '\n')

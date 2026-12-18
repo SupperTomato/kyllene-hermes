@@ -17,7 +17,7 @@
     <!-- Attachments: picked, taken or shared from another app -->
     <string name="android_attach_photo_failed">Couldn’t read the photo.</string>
     <string name="android_attach_no_camera">No camera app is available.</string>
-    <string name="android_attach_not_allowed">The app that shared it didn’t let Kyllene read the file.</string>
+    <string name="android_attach_not_allowed">The app that shared it didn’t let Luna read the file.</string>
     <string name="android_attach_read_failed">Couldn’t read a file.</string>
     <!-- %1$s: the file's name -->
     <string name="android_attach_photo_too_large">%1$s is larger than 50 MB.</string>

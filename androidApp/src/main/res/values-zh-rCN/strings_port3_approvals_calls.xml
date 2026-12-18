@@ -24,5 +24,5 @@
     <string name="approvals3_n_confirm_detail">Hermes 将在你的电脑上执行此命令</string>
     <string name="approvals3_tile_label">紧急停止</string>
     <string name="approvals3_tile_off">点按停止所有代理工作</string>
-    <string name="approvals3_tile_on">已开启：在 Kyllene 设置中恢复</string>
+    <string name="approvals3_tile_on">已开启：在 Luna 设置中恢复</string>
 </resources>

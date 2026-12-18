@@ -3,9 +3,9 @@
 <resources>
     <string name="a3_overlay_channel">Haustier über anderen Apps</string>
     <string name="a3_overlay_notice">Dein Haustier ist draußen</string>
-    <string name="a3_overlay_notice_text">Schwebt über anderen Apps. Antippen öffnet Kyllene.</string>
+    <string name="a3_overlay_notice_text">Schwebt über anderen Apps. Antippen öffnet Luna.</string>
     <string name="a3_overlay_stop">Stopp</string>
-    <string name="a3_overlay_pet">Kyllenes Haustier. Antippen öffnet die App.</string>
-    <string name="a3_wallpaper_label">Kyllene-Agentenaktivität</string>
-    <string name="a3_wallpaper_description">Ein Sternenfeld, das bei jeder Aktion deines Agenten Wellen schlägt. Ruhig, solange Kyllene nicht verbunden ist.</string>
+    <string name="a3_overlay_pet">Lunas Haustier. Antippen öffnet die App.</string>
+    <string name="a3_wallpaper_label">Luna-Agentenaktivität</string>
+    <string name="a3_wallpaper_description">Ein Sternenfeld, das bei jeder Aktion deines Agenten Wellen schlägt. Ruhig, solange Luna nicht verbunden ist.</string>
 </resources>

@@ -147,7 +147,7 @@ internal class CalendarTool(private val context: Context, private val confirmati
             values.put(CalendarContract.Events.DTEND, end.atZone(zone).toInstant().toEpochMilli())
         }
         val calendar = writableCalendar(target) ?: throw PhoneToolException(
-            if (target != null) "That calendar can't be added to on the phone." else "The phone has no calendar Kyllene can add to.",
+            if (target != null) "That calendar can't be added to on the phone." else "The phone has no calendar Luna can add to.",
         )
         values.put(CalendarContract.Events.CALENDAR_ID, calendar.id)
         values.put(CalendarContract.Events.TITLE, title)
@@ -337,7 +337,7 @@ internal class CalendarTool(private val context: Context, private val confirmati
 
     private fun need(permission: String) {
         if (ContextCompat.checkSelfPermission(context, permission) != PackageManager.PERMISSION_GRANTED) {
-            throw PhoneToolException("Kyllene isn't allowed to use the calendar. The user can allow it in Kyllene: Settings → Phone tools.")
+            throw PhoneToolException("Luna isn't allowed to use the calendar. The user can allow it in Luna: Settings → Phone tools.")
         }
     }
 

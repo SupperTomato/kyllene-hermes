@@ -25,7 +25,7 @@
     <string name="port_voice_live_calls">Chamadas ao vivo</string>
     <string name="port_voice_live_calls_detail">Quando o perfil escolhe GPT-Live, o botão de voz abre uma chamada ao vivo. Desligado, usa sempre o chat de voz acima. Chamadas que tocam mantêm a voz do perfil.</string>
     <string name="port_voice_background_button">Botão dos fones em segundo plano</string>
-    <string name="port_voice_background_button_detail">Apertar para falar ou Talk continua esperando o botão dos fones ou do carro com o Herald fora da tela ou o celular bloqueado. Desligado, termina e o botão volta para a música.</string>
+    <string name="port_voice_background_button_detail">Apertar para falar ou Talk continua esperando o botão dos fones ou do carro com o Luna fora da tela ou o celular bloqueado. Desligado, termina e o botão volta para a música.</string>
     <string name="port_voice_error_headset_lost">Seus fones se desconectaram, então o chat de voz parou em vez de tocar no alto-falante do celular.</string>
     <string name="port_voice_error_headset_mic">O microfone dos seus fones não pode ser usado aqui, então o microfone do celular está ouvindo.</string>
     <string name="port_voice_headset_call_audio">Áudio de chamada no fone</string>

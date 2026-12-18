@@ -22,7 +22,7 @@
     <string name="port2_vo_tts_withheld">Die Standard-Sprachausgabe dieses Telefons (%1$s) lässt andere Apps nicht zu und ist hier nicht nutzbar. Mit „Gerätestandard“ liest stattdessen %2$s.</string>
     <string name="port2_vo_tts_withheld_other">Die Standard-Sprachausgabe dieses Telefons (%1$s) lässt andere Apps nicht zu und ist hier nicht nutzbar. Mit „Gerätestandard“ liest eine vom System gewählte andere.</string>
     <string name="port2_vo_bubble">Schwebende Sprachblase</string>
-    <string name="port2_vo_bubble_detail">Läuft ein Sprachchat, während Herald nicht zu sehen ist, zeigt eine kleine Blase über anderen Apps seinen Stand, öffnet und beendet ihn.</string>
+    <string name="port2_vo_bubble_detail">Läuft ein Sprachchat, während Luna nicht zu sehen ist, zeigt eine kleine Blase über anderen Apps seinen Stand, öffnet und beendet ihn.</string>
     <string name="port2_vo_bubble_permission">Über anderen Apps einblenden erlauben</string>
     <string name="port2_vo_notif">Benachrichtigungen vorlesen</string>
     <string name="port2_vo_notif_detail">Neue Benachrichtigungen der gewählten Apps werden mit der Stimme des Telefons vorgelesen. Nichts geht an das Gateway.</string>

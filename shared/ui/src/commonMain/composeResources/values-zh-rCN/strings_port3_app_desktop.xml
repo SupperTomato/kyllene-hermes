@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The app itself and the desktop build (port3/app-desktop). -->
 <resources>
-    <string name="appdesk_crash_title">Kyllene 意外关闭</string>
+    <string name="appdesk_crash_title">Luna 意外关闭</string>
     <string name="appdesk_crash_message">上次在 %1$s 因 %2$s 停止运行。除非你发送，报告只保留在本设备上。</string>
     <string name="appdesk_crash_details">详情</string>
     <string name="appdesk_crash_hide_details">隐藏详情</string>
@@ -42,7 +42,7 @@
     <string name="appdesk_update_downloading">正在下载… %1$s</string>
     <string name="appdesk_update_verifying">正在校验下载内容…</string>
     <string name="appdesk_update_mismatch">下载内容与发布的校验和不符，因此未安装。</string>
-    <string name="appdesk_update_permission">请允许 Kyllene 安装应用，然后再次点按“安装”。</string>
+    <string name="appdesk_update_permission">请允许 Luna 安装应用，然后再次点按“安装”。</string>
     <string name="appdesk_update_ready">已校验。接下来由 Android 安装程序完成。</string>
     <string name="appdesk_update_failed">下载失败。点按“安装”重试。</string>
     <string name="appdesk_dock_badge">应用图标上的计数</string>

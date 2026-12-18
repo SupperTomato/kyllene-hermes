@@ -187,7 +187,7 @@ class Entry3TaskerEventActivity : ComponentActivity() {
             putString(Entry3TaskerEvents.KEY_CHAT, form.chat)
             putString(Entry3TaskerEvents.KEY_TOKEN, token)
         }
-        val blurb = "Kyllene: " + form.event.label + (form.chat.takeIf { it.isNotBlank() }?.let { " · $it" } ?: "")
+        val blurb = "Luna: " + form.event.label + (form.chat.takeIf { it.isNotBlank() }?.let { " · $it" } ?: "")
         setResult(
             Activity.RESULT_OK,
             Intent()

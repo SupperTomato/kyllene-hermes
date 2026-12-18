@@ -77,7 +77,7 @@ fun reachDoctor(inputs: ReachDoctorInputs): List<ReachDoctorRow> {
  * [platform]. No address, name or token goes in: only what was checked and how it came out.
  */
 fun reachDoctorReport(rows: List<ReachDoctorRow>, version: String?, platform: String): String = buildString {
-    appendLine("Kyllene setup check")
+    appendLine("Luna setup check")
     appendLine("App: ${version ?: "unknown"} ($platform)")
     for (row in rows) {
         val mark = when (row.mark) {

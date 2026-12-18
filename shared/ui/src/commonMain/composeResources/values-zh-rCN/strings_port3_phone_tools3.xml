@@ -2,10 +2,10 @@
 <resources>
     <string name="pt3_tool_media">媒体控制</string>
     <string name="pt3_tool_media_detail">像耳机按钮一样，播放、暂停、跳过或返回当前播放的内容。从不询问：你能听到。</string>
-    <string name="pt3_agent_section">Kyllene 自己的手机工具</string>
-    <string name="pt3_agent_note">这些工具只通过 Kyllene 的 herald-push 插件提供给智能体，从不通过官方连接器。</string>
-    <string name="pt3_alarms_in_app_title">由 Kyllene 保存并响铃</string>
-    <string name="pt3_alarms_in_app_detail">代替时钟应用：Kyllene 会在锁屏上方响铃并穿透勿扰模式，带有停止和稍后提醒，智能体还可以列出和取消它们。</string>
+    <string name="pt3_agent_section">Luna 自己的手机工具</string>
+    <string name="pt3_agent_note">这些工具只通过 Luna 的 herald-push 插件提供给智能体，从不通过官方连接器。</string>
+    <string name="pt3_alarms_in_app_title">由 Luna 保存并响铃</string>
+    <string name="pt3_alarms_in_app_detail">代替时钟应用：Luna 会在锁屏上方响铃并穿透勿扰模式，带有停止和稍后提醒，智能体还可以列出和取消它们。</string>
     <string name="pt3_alarms_allow_exact">允许闹钟和提醒</string>
     <string name="pt3_alarms_allow_full_screen">允许全屏闹钟</string>
     <string name="pt3_tool_speak">朗读出声</string>
@@ -39,11 +39,11 @@
     <string name="pt3_tool_photos">最新照片</string>
     <string name="pt3_tool_photos_detail">列出图库中最新的照片和截图，并可将最多三张以小预览图发送给智能体查看。会先询问。</string>
     <string name="pt3_approval_photos">显示照片前询问</string>
-    <string name="pt3_need_photos">Kyllene 需要访问你的照片。</string>
+    <string name="pt3_need_photos">Luna 需要访问你的照片。</string>
     <string name="pt3_tool_calllog">通话记录</string>
     <string name="pt3_tool_calllog_detail">你最近的通话（未接、来电和去电），包括号码、联系人姓名、时间和时长，让智能体能回答谁打来过。会先询问。</string>
     <string name="pt3_approval_calllog">读取通话记录前询问</string>
-    <string name="pt3_need_calllog">Kyllene 需要访问通话记录。</string>
+    <string name="pt3_need_calllog">Luna 需要访问通话记录。</string>
     <string name="pt3_tool_compose">电话、短信和邮件</string>
     <string name="pt3_tool_compose_detail">用号码或地址和文字填好电话、短信或邮件应用，由你按下呼叫或发送。姓名会在你的联系人中查找。每次都会询问，并显示收件人和完整内容。</string>
     <string name="pt3_compose_call_direct_title">允许它直接拨打电话</string>
@@ -54,7 +54,7 @@
     <string name="pt3_compose_allow_sms">允许发送短信</string>
     <string name="pt3_tool_wifi">Wi-Fi 详情</string>
     <string name="pt3_tool_wifi_detail">手机所连的 Wi-Fi 网络（名称、信号、频段、信道、速率、在该网络中的地址）以及附近的网络。网络名称需要精确位置权限。</string>
-    <string name="pt3_need_wifi">网络名称需要 Kyllene 拥有精确位置权限。</string>
+    <string name="pt3_need_wifi">网络名称需要 Luna 拥有精确位置权限。</string>
     <string name="pt3_tool_screenrec">屏幕录制</string>
     <string name="pt3_tool_screenrec_detail">录制最多 30 秒屏幕画面（无声音），并放到网关上供智能体查看，用于展示错误或应用的行为。每次都会询问，之后 Android 也会询问。</string>
 </resources>

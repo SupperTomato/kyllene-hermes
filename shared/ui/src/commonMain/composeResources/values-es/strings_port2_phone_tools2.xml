@@ -6,7 +6,7 @@
     <string name="pt2_tool_music">Música</string>
     <string name="pt2_tool_music_detail">Reproduce una canción, artista, álbum o lista en tu app de música, o pausa y salta lo que suena.</string>
     <string name="pt2_tool_camera">Cámara</string>
-    <string name="pt2_tool_camera_detail">Toma una foto o un vídeo corto tras una cuenta atrás que puedes cancelar, con Kyllene abierto, y lo guarda en tu galería.</string>
+    <string name="pt2_tool_camera_detail">Toma una foto o un vídeo corto tras una cuenta atrás que puedes cancelar, con Luna abierto, y lo guarda en tu galería.</string>
     <string name="pt2_tool_record">Grabar audio</string>
     <string name="pt2_tool_record_detail">Graba con el micrófono, con una notificación mientras lo hace, hasta 30 minutos, para una reunión o una nota de voz.</string>
     <string name="pt2_tool_sensors">Sensores</string>
@@ -14,13 +14,13 @@
     <string name="pt2_approval_music">Pedir aprobación para reproducir música</string>
     <string name="pt2_approval_camera">Pedir aprobación para usar la cámara</string>
     <string name="pt2_approval_record">Pedir aprobación para grabar audio</string>
-    <string name="pt2_need_camera">Permite que Kyllene use la cámara.</string>
-    <string name="pt2_need_microphone">Permite que Kyllene use el micrófono.</string>
+    <string name="pt2_need_camera">Permite que Luna use la cámara.</string>
+    <string name="pt2_need_microphone">Permite que Luna use el micrófono.</string>
     <string name="pt2_instant_title">Órdenes instantáneas en el teléfono</string>
     <string name="pt2_instant_detail">Las órdenes sencillas dichas en el chat de voz o en el panel del asistente, en inglés («set a timer for 5 minutes», «flashlight on», «call Sam», «play jazz»), se hacen en el teléfono al momento, sin preguntar a Hermes.</string>
     <string name="pt2_context_section">Contexto del teléfono</string>
     <string name="pt2_context_title">Enviar el contexto del teléfono con cada mensaje</string>
     <string name="pt2_context_detail">El modelo ve con cada mensaje la hora local y la zona horaria, el dispositivo, el idioma, la batería y la red del teléfono, solo para ese turno; no se guarda en el chat. Necesita el plugin más reciente en el gateway.</string>
     <string name="pt2_context_location_title">Incluir dónde está el teléfono, aproximadamente</string>
-    <string name="pt2_context_location_detail">El último lugar que Android conoce, con unos 100 m de precisión, si Kyllene puede usar la ubicación. Nunca se mide de nuevo para esto.</string>
+    <string name="pt2_context_location_detail">El último lugar que Android conoce, con unos 100 m de precisión, si Luna puede usar la ubicación. Nunca se mide de nuevo para esto.</string>
 </resources>

@@ -6,7 +6,7 @@
     <string name="port2_automation_link_edit">Editar</string>
     <string name="port2_automation_link_send">Enviar</string>
     <string name="port2_automation_headset">Botón de voz de los auriculares</string>
-    <string name="port2_automation_headset_detail">Mantener pulsado el botón de voz de los auriculares o del coche inicia un chat de voz. Elige Herald cuando Android pregunte qué app lo atiende.</string>
+    <string name="port2_automation_headset_detail">Mantener pulsado el botón de voz de los auriculares o del coche inicia un chat de voz. Elige Luna cuando Android pregunte qué app lo atiende.</string>
     <string name="port2_automation_selection">Preguntar a Hermes en el menú de selección</string>
     <string name="port2_automation_selection_detail">Selecciona texto en cualquier app para explicarlo, resumirlo, traducirlo o reescribirlo en un chat nuevo.</string>
     <string name="port2_automation_ask_bar">Barra de preguntas para otras apps</string>
@@ -28,13 +28,13 @@
     <string name="port2_automation_sel_prompt_grammar">Corrige la ortografía y la gramática de este texto. Responde solo con el texto corregido:\n\n%1$s</string>
     <string name="port2_automation_sel_prompt_rewrite">Reescribe esto para que se lea mejor. Responde solo con el texto nuevo:\n\n%1$s</string>
     <string name="port2_automation_tasker_title">Prompt de Hermes</string>
-    <string name="port2_automation_tasker_no_host">Ábrelo desde Tasker u otra app de automatización, para que Herald sepa para qué app es.</string>
+    <string name="port2_automation_tasker_no_host">Ábrelo desde Tasker u otra app de automatización, para que Luna sepa para qué app es.</string>
     <string name="port2_automation_tasker_approve">Al guardar, %1$s podrá enviar prompts a Hermes en segundo plano y leer las respuestas. Solo pueden hacerlo las apps que permitas aquí.</string>
     <string name="port2_automation_tasker_approved">%1$s puede enviar prompts a Hermes.</string>
     <string name="port2_automation_tasker_prompt">Prompt</string>
     <string name="port2_automation_tasker_prompt_hint">¿Qué debe hacer Hermes? Aquí funcionan las variables de Tasker.</string>
     <string name="port2_automation_tasker_profile">Perfil</string>
-    <string name="port2_automation_tasker_profile_hint">Opcional. Vacío: el perfil en el que está Herald.</string>
+    <string name="port2_automation_tasker_profile_hint">Opcional. Vacío: el perfil en el que está Luna.</string>
     <string name="port2_automation_tasker_chat">Chat para continuar</string>
     <string name="port2_automation_tasker_chat_hint">Opcional: un ID de chat, como el que devolvió una ejecución anterior. Vacío: un chat nuevo cada vez.</string>
     <string name="port2_automation_tasker_timeout">Esperar la respuesta (segundos)</string>

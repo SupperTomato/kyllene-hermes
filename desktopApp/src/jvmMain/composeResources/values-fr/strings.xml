@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tray_open">Ouvrir Kyllene</string>
+    <string name="tray_open">Ouvrir Luna</string>
     <string name="tray_new_chat">Nouvelle conversation</string>
     <string name="tray_quick_entry">Saisie rapide</string>
-    <string name="tray_quit">Quitter Kyllene</string>
+    <string name="tray_quit">Quitter Luna</string>
 
-    <string name="quick_entry_window_title">Saisie rapide de Kyllene</string>
+    <string name="quick_entry_window_title">Saisie rapide de Luna</string>
     <string name="quick_entry_new_chat">Nouvelle conversation</string>
     <string name="quick_entry_this_chat">Cette conversation</string>
     <string name="quick_entry_field">Demander à Hermes</string>
@@ -22,22 +22,22 @@
     <string name="notice_approve_once">Approuver une fois</string>
     <string name="notice_deny">Refuser</string>
 
-    <string name="storage_title">Stockage de Kyllene</string>
+    <string name="storage_title">Stockage de Luna</string>
     <string name="storage_folder">Dossier des réglages :</string>
     <string name="storage_retry">Réessayer</string>
     <string name="storage_start_fresh">Repartir</string>
     <string name="storage_quit">Quitter</string>
-    <string name="storage_with_start_fresh">%1$s « Repartir » conserve ce fichier sous un autre nom et ouvre Kyllene déconnecté.</string>
-    <string name="storage_unavailable">Kyllene n’a pas pu récupérer sa clé de stockage. Déverrouillez le trousseau de votre bureau et vérifiez que son portail Secret est disponible, puis réessayez.</string>
+    <string name="storage_with_start_fresh">%1$s « Repartir » conserve ce fichier sous un autre nom et ouvre Luna déconnecté.</string>
+    <string name="storage_unavailable">Luna n’a pas pu récupérer sa clé de stockage. Déverrouillez le trousseau de votre bureau et vérifiez que son portail Secret est disponible, puis réessayez.</string>
     <string name="storage_cancelled">Le déverrouillage du stockage a été annulé. Réessayez pour le déverrouiller ; les données existantes ont été conservées.</string>
-    <string name="storage_corrupt">Kyllene n’a pas pu ouvrir ses réglages chiffrés. Restaurez une sauvegarde saine ou utilisez l’identité d’origine de l’application. Les données existantes ont été conservées.</string>
-    <string name="storage_version">Ce format de réglages nécessite une autre version de Kyllene. Les données existantes ont été conservées.</string>
-    <string name="storage_read">Kyllene n’a pas pu lire ses réglages, ou le fichier dépasse 16 Mio. Vérifiez l’accès au fichier avant de réessayer.</string>
-    <string name="storage_write">Kyllene n’a pas pu terminer l’enregistrement ou le nettoyage de ses réglages. Les copies existantes ont été conservées ; vérifiez l’espace disque et l’accès aux fichiers avant de réessayer.</string>
-    <string name="storage_uncertain">Kyllene n’a pas pu confirmer l’enregistrement de ses réglages. Vérifiez l’accès aux fichiers, puis relancez le démarrage, ou quittez et redémarrez avant d’apporter d’autres modifications.</string>
-    <string name="storage_changed">Les réglages ont été modifiés en dehors de cette fenêtre. Quittez et redémarrez Kyllene pour les recharger avant d’enregistrer.</string>
+    <string name="storage_corrupt">Luna n’a pas pu ouvrir ses réglages chiffrés. Restaurez une sauvegarde saine ou utilisez l’identité d’origine de l’application. Les données existantes ont été conservées.</string>
+    <string name="storage_version">Ce format de réglages nécessite une autre version de Luna. Les données existantes ont été conservées.</string>
+    <string name="storage_read">Luna n’a pas pu lire ses réglages, ou le fichier dépasse 16 Mio. Vérifiez l’accès au fichier avant de réessayer.</string>
+    <string name="storage_write">Luna n’a pas pu terminer l’enregistrement ou le nettoyage de ses réglages. Les copies existantes ont été conservées ; vérifiez l’espace disque et l’accès aux fichiers avant de réessayer.</string>
+    <string name="storage_uncertain">Luna n’a pas pu confirmer l’enregistrement de ses réglages. Vérifiez l’accès aux fichiers, puis relancez le démarrage, ou quittez et redémarrez avant d’apporter d’autres modifications.</string>
+    <string name="storage_changed">Les réglages ont été modifiés en dehors de cette fenêtre. Quittez et redémarrez Luna pour les recharger avant d’enregistrer.</string>
     <string name="storage_legacy">Des réglages anciens contradictoires ou inachevés ont été trouvés. Les fichiers existants ont été conservés. Quittez et réglez le cas de l’ancienne copie avant de réessayer.</string>
-    <string name="storage_unsupported">Kyllene n’a pas pu vérifier son identité d’application Flatpak. Vérifiez l’installation avant de réessayer. Aucun repli en clair n’est disponible.</string>
+    <string name="storage_unsupported">Luna n’a pas pu vérifier son identité d’application Flatpak. Vérifiez l’installation avant de réessayer. Aucun repli en clair n’est disponible.</string>
 
     <string name="web_widget_no_browser">Impossible de démarrer le navigateur qui affiche les widgets.</string>
     <string name="web_widget_failed">Impossible d’afficher ce widget.</string>
@@ -50,10 +50,10 @@
     <string name="notice_run_failed">L’exécution a échoué.</string>
     <string name="notice_run_finished">L’exécution est terminée.</string>
     <string name="notice_push_working">Les notifications push fonctionnent.</string>
-    <string name="push_reconnecting">La connexion push a été interrompue. Kyllene réessaie tant qu’il est en cours d’exécution.</string>
-    <string name="push_replay_unavailable">Kyllene n’a pas pu ouvrir son état de relecture push. Les données existantes ont été conservées ; restaurez une sauvegarde fiable avant de réessayer.</string>
-    <string name="push_notice_failed">Kyllene n’a pas pu afficher une notification push.</string>
-    <string name="push_inbox_write_failed">Kyllene n’a pas pu enregistrer une exécution planifiée dans la boîte de réception. Un nouvel essai sera effectué.</string>
+    <string name="push_reconnecting">La connexion push a été interrompue. Luna réessaie tant qu’il est en cours d’exécution.</string>
+    <string name="push_replay_unavailable">Luna n’a pas pu ouvrir son état de relecture push. Les données existantes ont été conservées ; restaurez une sauvegarde fiable avant de réessayer.</string>
+    <string name="push_notice_failed">Luna n’a pas pu afficher une notification push.</string>
+    <string name="push_inbox_write_failed">Luna n’a pas pu enregistrer une exécution planifiée dans la boîte de réception. Un nouvel essai sera effectué.</string>
 
     <!-- Desktop startup. -->
     <string name="startup_at_login">Lancer à la connexion</string>
@@ -63,8 +63,8 @@
     <string name="startup_not_saved">Le bureau a mis à jour le démarrage automatique ; la préférence de l’application n’a pas été enregistrée.</string>
     <string name="startup_incomplete">La demande de démarrage automatique n’a pas abouti.</string>
     <string name="startup_no_answer">Le bureau n’a pas répondu à la demande de démarrage automatique.</string>
-    <string name="startup_enable_reason">Lancer Kyllene dans la zone de notification à la connexion.</string>
-    <string name="startup_disable_reason">Ne plus lancer Kyllene automatiquement à la connexion.</string>
+    <string name="startup_enable_reason">Lancer Luna dans la zone de notification à la connexion.</string>
+    <string name="startup_disable_reason">Ne plus lancer Luna automatiquement à la connexion.</string>
     <string name="agent_card_answer_too_large">La réponse est trop volumineuse. Raccourcissez le formulaire et renvoyez-le.</string>
     <string name="agent_card_draft_too_large">Ce brouillon est trop volumineux pour être conservé en quittant la carte.</string>
     <string name="agent_card_draft_lost">Ce brouillon était trop volumineux pour être restauré. La carte affiche les valeurs d’origine.</string>

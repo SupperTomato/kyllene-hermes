@@ -27,12 +27,12 @@ class CatalogueWatchCallWordsTest {
         Locale.setDefault(Locale.GERMAN)
         assertEquals("Das Standard-Anrufziel hat sich geändert. Tippe erneut auf Anrufen.",
             CatalogueWatchCallWords.say(WatchCallLine.TargetChanged))
-        assertEquals("Melde dich zuerst in Kyllene auf deinem Telefon an.", CatalogueWatchCallWords.say(WatchCallLine.SignedOut))
+        assertEquals("Melde dich zuerst in Luna auf deinem Telefon an.", CatalogueWatchCallWords.say(WatchCallLine.SignedOut))
     }
 
     @Test
     fun aHungarianPhoneTellsTheWatchInHungarian() = runTest {
         Locale.setDefault(Locale.forLanguageTag("hu"))
-        assertEquals("A Kyllene most nem éri el a Gateway-edet.", CatalogueWatchCallWords.say(WatchCallLine.Unreachable))
+        assertEquals("A Luna most nem éri el a Gateway-edet.", CatalogueWatchCallWords.say(WatchCallLine.Unreachable))
     }
 }

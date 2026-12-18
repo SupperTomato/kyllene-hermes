@@ -69,7 +69,7 @@ class HealthDailySync(
                 val body = buildJsonObject {
                     put("date", date)
                     put("kind", "daily_totals")
-                    put("source", "Health Connect on the user's phone, sent by Kyllene")
+                    put("source", "Health Connect on the user's phone, sent by Luna")
                     put("metrics", metrics)
                 }
                 if (!files.put(gateway, "$date.json", HermesJson.encodeToString(JsonObject.serializer(), body), GatewayPhoneFiles.HEALTH_FOLDER, ContentType.Application.Json)) {

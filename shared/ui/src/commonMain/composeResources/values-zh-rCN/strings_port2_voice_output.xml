@@ -22,7 +22,7 @@
     <string name="port2_vo_tts_withheld">本机默认引擎（%1$s）拒绝其他应用使用，因此这里无法使用。选择“设备默认”时由 %2$s 代读。</string>
     <string name="port2_vo_tts_withheld_other">本机默认引擎（%1$s）拒绝其他应用使用，因此这里无法使用。选择“设备默认”时由系统另选的引擎代读。</string>
     <string name="port2_vo_bubble">悬浮语音气泡</string>
-    <string name="port2_vo_bubble_detail">语音聊天进行而 Herald 不在前台时，其他应用上方会浮现一个小气泡，显示状态，可打开或结束聊天。</string>
+    <string name="port2_vo_bubble_detail">语音聊天进行而 Luna 不在前台时，其他应用上方会浮现一个小气泡，显示状态，可打开或结束聊天。</string>
     <string name="port2_vo_bubble_permission">允许显示在其他应用上层</string>
     <string name="port2_vo_notif">朗读通知</string>
     <string name="port2_vo_notif_detail">所选应用的新通知会用手机自带的语音朗读，不会发送到网关。</string>

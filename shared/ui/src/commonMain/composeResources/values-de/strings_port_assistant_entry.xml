@@ -9,7 +9,7 @@
     <string name="port_ae_assistant_chat">Chat des digitalen Assistenten</string>
     <string name="port_ae_assistant_chat_detail">Wo der Assistent des Telefons antwortet. Ein hier gewählter Chat öffnet sich jedes Mal.</string>
     <string name="port_ae_assistant_chat_new">Jedes Mal ein neuer Chat</string>
-    <string name="port_ae_assistant_chat_new_detail">Bei jedem Aufruf ein neuer Chat, im Profil, in dem Kyllene gerade ist.</string>
+    <string name="port_ae_assistant_chat_new_detail">Bei jedem Aufruf ein neuer Chat, im Profil, in dem Luna gerade ist.</string>
     <string name="port_ae_assistant_chat_existing_detail">Öffnet immer diesen Chat und hört sofort zu. Suche nach Titel oder Wörtern darin.</string>
     <string name="port_ae_assistant_chat_bot_detail">Bei jedem Aufruf ein neuer Chat mit diesem Bot.</string>
     <string name="port_ae_search_chats">Chats durchsuchen</string>
@@ -29,11 +29,11 @@
     <string name="port_ae_tool_vision">Bilder und Bildschirm</string>
     <string name="port_ae_tool_cronjob">Erinnerungen und geplante Aufgaben</string>
     <string name="port_ae_wake">Aktivierungsphrase</string>
-    <string name="port_ae_wake_detail">Sag sie, um Hermes anrufen freihändig zu starten. Hört ein paar Sekunden zu, wenn Kyllene in den Vordergrund kommt, mit der Spracherkennung des Telefons in der Diktiersprache; nichts Gehörtes verlässt das Telefon.</string>
+    <string name="port_ae_wake_detail">Sag sie, um Hermes anrufen freihändig zu starten. Hört ein paar Sekunden zu, wenn Luna in den Vordergrund kommt, mit der Spracherkennung des Telefons in der Diktiersprache; nichts Gehörtes verlässt das Telefon.</string>
     <string name="port_ae_wake_phrases">Phrasen</string>
     <string name="port_ae_wake_phrases_detail">Mit Kommas trennen. Eine Begrüßung davor („Hey“) ist in Ordnung.</string>
     <string name="port_ae_wake_standby">Im Hintergrund zuhören</string>
-    <string name="port_ae_wake_standby_detail">Auch wenn Kyllene nicht sichtbar und der Bildschirm an ist, mit einer Benachrichtigung; braucht mehr Akku. Dort gehört, ruft sie den digitalen Assistenten auf oder bietet den Anruf in einer Benachrichtigung an, wenn Kyllene nicht der Assistent des Telefons ist.</string>
+    <string name="port_ae_wake_standby_detail">Auch wenn Luna nicht sichtbar und der Bildschirm an ist, mit einer Benachrichtigung; braucht mehr Akku. Dort gehört, ruft sie den digitalen Assistenten auf oder bietet den Anruf in einer Benachrichtigung an, wenn Luna nicht der Assistent des Telefons ist.</string>
     <string name="port_ae_later_replies">Hintergrundergebnisse vorlesen</string>
     <string name="port_ae_later_replies_detail">Nachdem du in einem Chat etwas per Sprache fragst, wird vorgelesen, was dort später von selbst ankommt (fertige Hintergrundarbeit, die Notiz einer geplanten Aufgabe), bis du etwas tippst.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The app itself and the desktop build (port3/app-desktop). -->
 <resources>
-    <string name="appdesk_crash_title">O Kyllene fechou inesperadamente</string>
+    <string name="appdesk_crash_title">O Luna fechou inesperadamente</string>
     <string name="appdesk_crash_message">Da última vez, às %1$s, ele parou com %2$s. O relatório fica neste aparelho, a menos que você o envie.</string>
     <string name="appdesk_crash_details">Detalhes</string>
     <string name="appdesk_crash_hide_details">Ocultar detalhes</string>
@@ -42,7 +42,7 @@
     <string name="appdesk_update_downloading">Baixando… %1$s</string>
     <string name="appdesk_update_verifying">Verificando o download…</string>
     <string name="appdesk_update_mismatch">O download não correspondeu ao checksum publicado, então não foi instalado.</string>
-    <string name="appdesk_update_permission">Permita que o Kyllene instale apps e toque em Instalar de novo.</string>
+    <string name="appdesk_update_permission">Permita que o Luna instale apps e toque em Instalar de novo.</string>
     <string name="appdesk_update_ready">Verificado. O instalador do Android continua daqui.</string>
     <string name="appdesk_update_failed">O download falhou. Toque em Instalar para tentar de novo.</string>
     <string name="appdesk_dock_badge">Contador no ícone</string>

@@ -156,7 +156,7 @@ internal class HealthConnectSummary(private val context: Context) : HealthDayRea
                 val unsupported = metrics.filter { it in PhoneAccessOps.HEALTH_UNSUPPORTED }
                 if (unsupported.isNotEmpty()) put("not_on_android", JsonArray(unsupported.map(::JsonPrimitive)))
                 if (from < LocalDateTime.now().minusDays(HISTORY_DAYS)) {
-                    put("history_note", "Health Connect may hold back data from more than 30 days before Kyllene was first allowed to read it; missing data there isn't proof of none.")
+                    put("history_note", "Health Connect may hold back data from more than 30 days before Luna was first allowed to read it; missing data there isn't proof of none.")
                 }
             }
         }
@@ -386,10 +386,10 @@ internal class HealthConnectSummary(private val context: Context) : HealthDayRea
         val needed = metrics.mapNotNull { m -> PhoneHealthRecords.readPermission(m)?.let { m to it } }
         val missing = needed.filter { it.second !in granted }.map { it.first }
         if (missing.isNotEmpty() && missing.size == needed.size) {
-            throw ConnectorUnavailable("Kyllene isn't allowed to read ${missing.joinToString()} in Health Connect. The user can allow it in Kyllene: Settings → Phone tools → Agents' access.")
+            throw ConnectorUnavailable("Luna isn't allowed to read ${missing.joinToString()} in Health Connect. The user can allow it in Luna: Settings → Phone tools → Agents' access.")
         }
         if (!visible() && HealthPermission.PERMISSION_READ_HEALTH_DATA_IN_BACKGROUND !in granted) {
-            throw ConnectorUnavailable("Health data is only read while Kyllene is open on the phone; the user can also allow it while closed in Kyllene: Settings → Phone tools.")
+            throw ConnectorUnavailable("Health data is only read while Luna is open on the phone; the user can also allow it while closed in Luna: Settings → Phone tools.")
         }
         return client
     }
@@ -409,7 +409,7 @@ internal class HealthConnectSummary(private val context: Context) : HealthDayRea
     } catch (e: ConnectorUnavailable) {
         throw e
     } catch (e: SecurityException) {
-        throw ConnectorUnavailable("Health Connect refused the read: the user can allow it in Kyllene: Settings → Phone tools.")
+        throw ConnectorUnavailable("Health Connect refused the read: the user can allow it in Luna: Settings → Phone tools.")
     } catch (e: Exception) {
         throw PhoneToolException("Health Connect didn't answer (${e.javaClass.simpleName}); try again later.")
     }

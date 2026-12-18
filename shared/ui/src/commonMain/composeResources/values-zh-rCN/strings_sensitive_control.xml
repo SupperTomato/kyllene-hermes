@@ -3,11 +3,11 @@
     <string name="sc_title">敏感权限</string>
     <string name="sc_entry_detail">Hermes 键盘、说话键、在 Termux 中运行。全部关闭</string>
     <string name="sc_entry_detail_on">已开启 %1$d 项</string>
-    <string name="sc_page_note">每一项都让 Kyllene 在这部手机上做比普通应用更多的事。全部默认关闭；每一项还需要你在 Android 中亲自完成一步，而且没有一项会让 Hermes 看到或操控手机。</string>
+    <string name="sc_page_note">每一项都让 Luna 在这部手机上做比普通应用更多的事。全部默认关闭；每一项还需要你在 Android 中亲自完成一步，而且没有一项会让 Hermes 看到或操控手机。</string>
     <string name="sc_section_keyboard">Hermes 键盘</string>
     <string name="sc_keyboard_note">适用于任何应用的键盘：用“设置 › 语音”中选择的引擎向输入框听写，并通过 Hermes 改写、翻译或回复其中的文字。它从不记录、保存或发送你输入的内容。只有你点按的转换才会把输入框的文字（或选中的部分）作为新对话发送：这是一次付费回合，第一次会先询问。在密码框中它什么也不做；在隐私输入框（无痕）中只使用手机自己的识别器，不会发送任何内容给 Hermes。</string>
     <string name="sc_keyboard">Hermes 键盘</string>
-    <string name="sc_keyboard_detail">在 Android 的键盘列表中提供 Kyllene 键盘</string>
+    <string name="sc_keyboard_detail">在 Android 的键盘列表中提供 Luna 键盘</string>
     <string name="sc_keyboard_list">在 Android 的键盘列表中开启</string>
     <string name="sc_keyboard_pick">切换到 Hermes 键盘</string>
     <string name="sc_keyboard_translate">翻译为</string>
@@ -15,10 +15,10 @@
     <string name="sc_keyboard_agreed">转换无需询问即发送</string>
     <string name="sc_keyboard_agreed_detail">你在第一次时已同意。关闭后会再次询问</string>
     <string name="sc_section_talk_key">说话键</string>
-    <string name="sc_talk_key_note">在任何应用中、屏幕亮着时，按住音量键（或连按两下）即可通过 Kyllene 的语音对话与 Hermes 交谈：它开始聆听，松开即发送你说的话。短按仍然调节音量。需要在 Android 的“无障碍”中开启 Kyllene 的说话键；它只能看到按键，从不读取屏幕。</string>
+    <string name="sc_talk_key_note">在任何应用中、屏幕亮着时，按住音量键（或连按两下）即可通过 Luna 的语音对话与 Hermes 交谈：它开始聆听，松开即发送你说的话。短按仍然调节音量。需要在 Android 的“无障碍”中开启 Luna 的说话键；它只能看到按键，从不读取屏幕。</string>
     <string name="sc_talk_key">说话键</string>
     <string name="sc_talk_key_detail">用音量键在任何应用中与 Hermes 交谈</string>
-    <string name="sc_talk_key_open">在“无障碍”中开启 Kyllene 说话键</string>
+    <string name="sc_talk_key_open">在“无障碍”中开启 Luna 说话键</string>
     <string name="sc_talk_key_which">按键</string>
     <string name="sc_talk_key_volume_down">音量减</string>
     <string name="sc_talk_key_volume_up">音量加</string>
@@ -38,7 +38,7 @@
     <string name="sc_termux_run">在此手机的 Termux 中运行</string>
     <string name="sc_termux_title">要在此手机的 Termux 中运行吗？</string>
     <string name="sc_termux_confirm">这段代码会在此手机的新 Termux 会话中运行，而不是在你的网关上。请先检查。</string>
-    <string name="sc_termux_not_allowed">Kyllene 尚未获准在 Termux 中运行命令。</string>
+    <string name="sc_termux_not_allowed">Luna 尚未获准在 Termux 中运行命令。</string>
     <string name="sc_termux_refused">Termux 未接受。请检查它是否允许其他应用（allow-external-apps）。</string>
     <string name="sc_termux_where">输出留在 Termux 中。</string>
     <string name="sc_termux_run_button">运行</string>

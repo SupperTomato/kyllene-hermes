@@ -22,7 +22,7 @@
     <string name="port2_vo_tts_withheld">O mecanismo padrão deste telefone (%1$s) recusa outros apps, então não pode ser usado aqui. Com “Padrão do dispositivo”, %2$s lê no lugar.</string>
     <string name="port2_vo_tts_withheld_other">O mecanismo padrão deste telefone (%1$s) recusa outros apps, então não pode ser usado aqui. Com “Padrão do dispositivo”, outro mecanismo escolhido pelo sistema lê no lugar.</string>
     <string name="port2_vo_bubble">Bolha de voz flutuante</string>
-    <string name="port2_vo_bubble_detail">Enquanto um chat de voz roda com o Herald fora de vista, uma pequena bolha sobre outros apps mostra o andamento, abre e encerra o chat.</string>
+    <string name="port2_vo_bubble_detail">Enquanto um chat de voz roda com o Luna fora de vista, uma pequena bolha sobre outros apps mostra o andamento, abre e encerra o chat.</string>
     <string name="port2_vo_bubble_permission">Permitir exibir sobre outros apps</string>
     <string name="port2_vo_notif">Ler notificações em voz alta</string>
     <string name="port2_vo_notif_detail">Notificações novas dos apps escolhidos são lidas com a voz do próprio telefone. Nada é enviado ao gateway.</string>

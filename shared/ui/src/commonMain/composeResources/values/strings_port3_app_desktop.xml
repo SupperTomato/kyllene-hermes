@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The app itself and the desktop build (port3/app-desktop). -->
 <resources>
-    <string name="appdesk_crash_title">Kyllene closed unexpectedly</string>
+    <string name="appdesk_crash_title">Luna closed unexpectedly</string>
     <string name="appdesk_crash_message">Last time, at %1$s, it stopped with %2$s. The report stays on this device unless you send it.</string>
     <string name="appdesk_crash_details">Details</string>
     <string name="appdesk_crash_hide_details">Hide details</string>
@@ -42,7 +42,7 @@
     <string name="appdesk_update_downloading">Downloading… %1$s</string>
     <string name="appdesk_update_verifying">Checking the download…</string>
     <string name="appdesk_update_mismatch">The download didn’t match its published checksum, so it wasn’t installed.</string>
-    <string name="appdesk_update_permission">Allow Kyllene to install apps, then tap Install again.</string>
+    <string name="appdesk_update_permission">Allow Luna to install apps, then tap Install again.</string>
     <string name="appdesk_update_ready">Checked. Android’s installer takes it from here.</string>
     <string name="appdesk_update_failed">The download failed. Tap Install to try again.</string>
     <string name="appdesk_dock_badge">Count on the app icon</string>
