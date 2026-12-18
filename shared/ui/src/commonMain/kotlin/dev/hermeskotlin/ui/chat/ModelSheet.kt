@@ -619,8 +619,8 @@ internal fun ModelRow(
                             modifier = Modifier.weight(1f, fill = false),
                         )
                     }
-                    // Both give way at large text, so neither pushes the other out of the row.
-                    if (price != null) PriceTag(price, Modifier.weight(1f, fill = false))
+                    // Reserve space for the full price before measuring the provider and model ID.
+                    if (price != null) PriceTag(price)
                 }
             }
             if (single == null) {
@@ -682,14 +682,12 @@ private fun ProviderPill(text: String, selected: Boolean, onClick: () -> Unit) {
 
 /** A model's price per million tokens, in mono on a small raised tag. */
 @Composable
-private fun PriceTag(price: String, modifier: Modifier = Modifier) {
+private fun PriceTag(price: String) {
     Text(
         price,
         style = Theme[typography][code].copy(fontSize = 12.sp, lineHeight = 16.sp),
         color = Theme[colors][textSecondary],
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = modifier
+        modifier = Modifier
             .background(Theme[colors][surface2], CircleShape)
             .padding(horizontal = 8.dp, vertical = 1.dp),
     )
