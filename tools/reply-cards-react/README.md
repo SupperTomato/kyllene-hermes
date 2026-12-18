@@ -8,8 +8,8 @@ beside it.
 To rebuild it (in an empty folder outside the repo, with npm):
 
 1. `npm install --ignore-scripts sucrase@3.35.1 react@18.3.1 react-dom@18.3.1 esbuild@0.24.0`
-2. `python3 -I cjsbundle.py node_modules sucrase HeraldSucrase sucrase.bundle.js` (Sucrase's CommonJS build as one
-   script that sets `window.HeraldSucrase`; requires inside the code Sucrase generates are left alone)
+2. `python3 -I cjsbundle.py node_modules sucrase LunaSucrase sucrase.bundle.js` (Sucrase's CommonJS build as one
+   script that sets `window.LunaSucrase`; requires inside the code Sucrase generates are left alone)
 3. `node_modules/@esbuild/linux-x64/bin/esbuild --minify --target=es2019 --legal-comments=none < sucrase.bundle.js > sucrase.min.js`
    (from stdin, so esbuild reads no package.json)
 4. Concatenate a one-line licence header, `react/umd/react.production.min.js`, `react-dom/umd/react-dom.production.min.js`
