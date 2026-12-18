@@ -17,6 +17,7 @@ object PhoneDataGuard {
         "phone_messages", "phone_watch", "phone_otp_reveal",
         // Screen control reads whatever the screen shows (phonecontrol4).
         "phone_control",
+        "phone_theft_location", "phone_theft_response",
         "mobile_devices", "mobile_request_result", "mobile_calendar_events", "mobile_reminders_list", "mobile_health_summary",
         "mobile_location", "mobile_contacts_search", "mobile_alarms_list",
     )

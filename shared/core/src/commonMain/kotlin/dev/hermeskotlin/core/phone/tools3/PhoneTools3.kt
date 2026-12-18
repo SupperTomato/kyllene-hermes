@@ -19,6 +19,9 @@ object PhoneTools3 {
         PhoneTool.OtpReveal,
         // Round 4, phonecontrol4 (core/phonecontrol4): screen control, each session asked.
         PhoneTool.Control,
+        // Round 4, phonetools4 (core/phonetools4): the agent's board widget and the anti-theft tools.
+        PhoneTool.Board,
+        PhoneTool.TheftPhotos, PhoneTool.TheftLocation, PhoneTool.TheftAudio, PhoneTool.TheftLock, PhoneTool.TheftResponse,
     )
 
     /** Whether [tool] asks before it acts (its approval switch shows under it). */
@@ -34,6 +37,8 @@ object PhoneTools3 {
         PhoneTool.LunaSettings -> true
         PhoneTool.Messages, PhoneTool.Notifications, PhoneTool.Watch, PhoneTool.OtpReveal -> true
         PhoneTool.Control -> true
+        // Anti-theft asks first by default; a lost phone needs asking turned off, which "always asks" would forbid.
+        PhoneTool.TheftPhotos, PhoneTool.TheftLocation, PhoneTool.TheftAudio, PhoneTool.TheftLock, PhoneTool.TheftResponse -> true
         else -> false
     }
 

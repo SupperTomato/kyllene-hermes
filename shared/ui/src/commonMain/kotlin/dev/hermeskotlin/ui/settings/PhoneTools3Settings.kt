@@ -49,7 +49,7 @@ internal val PhoneTool.tools3TitleRes: StringResource
         PhoneTool.ScreenRecord -> Res.string.pt3_tool_screenrec
         PhoneTool.LunaSettings -> Res.string.ea3_tool_settings
         // Round 4 (Messages4Settings.kt).
-        else -> phoneControl4TitleRes(this) ?: messages4TitleRes(this) ?: Res.string.settings_phone_tools
+        else -> phoneControl4TitleRes(this) ?: messages4TitleRes(this) ?: phoneTools4TitleRes(this) ?: Res.string.settings_phone_tools
     }
 
 internal val PhoneTool.tools3DetailRes: StringResource
@@ -63,7 +63,7 @@ internal val PhoneTool.tools3DetailRes: StringResource
         PhoneTool.Wifi -> Res.string.pt3_tool_wifi_detail
         PhoneTool.ScreenRecord -> Res.string.pt3_tool_screenrec_detail
         PhoneTool.LunaSettings -> Res.string.ea3_tool_settings_detail
-        else -> phoneControl4DetailRes(this) ?: messages4DetailRes(this) ?: Res.string.settings_phone_tools
+        else -> phoneControl4DetailRes(this) ?: messages4DetailRes(this) ?: phoneTools4DetailRes(this) ?: Res.string.settings_phone_tools
     }
 
 internal val PhoneTool.tools3Icon: ImageVector
@@ -77,7 +77,7 @@ internal val PhoneTool.tools3Icon: ImageVector
         PhoneTool.Wifi -> Lucide.Wifi
         PhoneTool.ScreenRecord -> Lucide.Video
         PhoneTool.LunaSettings -> Lucide.SlidersHorizontal
-        else -> phoneControl4Icon(this) ?: messages4Icon(this) ?: Lucide.Wrench
+        else -> phoneControl4Icon(this) ?: messages4Icon(this) ?: phoneTools4Icon(this) ?: Lucide.Wrench
     }
 
 /** What [tool] lets the user choose under its switch, once it's on (an empty call for a tool with nothing more). */
@@ -131,8 +131,11 @@ internal fun PhoneTools3ToolRows(tool: PhoneTool, settings: AppSettings, onSetti
         }
         // Round 4: screen control's page (PhoneControl4Settings.kt).
         PhoneTool.Control -> PhoneControl4ToolRows(tool)
-        // Round 4: the way to Messages and notifications (Messages4Settings.kt).
-        else -> Messages4ToolRows(tool)
+        // Round 4: the way to Messages and notifications (Messages4Settings.kt); phonetools4's (PhoneTools4Settings.kt).
+        else -> {
+            Messages4ToolRows(tool)
+            PhoneTools4ToolRows(tool, settings, onSettings)
+        }
     }
 }
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Hermes board (phonetools4 AgentBoardWidget): no timed updates, the app draws it when the agent writes. On the home
+     screen, the lock screen, and the Flip's cover screen (the Samsung meta-data in the manifest). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/ptl4_board_description"
+    android:initialLayout="@layout/ptl4_board_widget"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="70dp"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen|keyguard" />

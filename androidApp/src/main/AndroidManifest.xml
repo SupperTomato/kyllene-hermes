@@ -78,6 +78,8 @@
     </queries>
     <!-- The Camera phone tool takes a photo or a short video, from its own capture screen with a countdown. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Anti-theft's SIM watch (phonetools4), asked for only when the user turns it on. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-feature
         android:name="android.hardware.camera.any"
         android:required="false" />
@@ -668,6 +670,63 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/proactive_panel_widget_info" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+        </receiver>
+        <!--
+            Round 4, phonetools4: anti-theft (phonetools4/). The capture screen opens for a moment over the lock screen for
+            silent photos and to start the ambient-audio service; the lock's device admin, the trail's alarm and the boot
+            receiver stay disabled or idle until the user arms anti-theft and turns the tool on. None is exported but the
+            admin receiver, which Android binds with BIND_DEVICE_ADMIN.
+        -->
+        <activity
+            android:name=".phonetools4.TheftCaptureActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:turnScreenOn="true" />
+        <service
+            android:name=".phonetools4.TheftAudioService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+        <receiver
+            android:name=".phonetools4.TheftAdminReceiver"
+            android:enabled="false"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/ptl4_device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".phonetools4.TheftTrailReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".phonetools4.TheftBootReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <!-- Round 4, phonetools4: the Hermes board the agent writes on (phone_board), home or cover screen. Not exported. -->
+        <receiver
+            android:name=".phonetools4.AgentBoardWidget"
+            android:exported="false"
+            android:label="@string/ptl4_board_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ptl4_board_widget_info" />
             <meta-data
                 android:name="com.samsung.android.appwidget.provider"
                 android:resource="@xml/cover_widget_samsung" />
