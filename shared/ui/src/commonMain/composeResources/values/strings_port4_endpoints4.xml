@@ -11,8 +11,8 @@
     <string name="port4_endpoints4_pangolin_fix">Check the Pangolin Token ID and Token Secret, and that the token allows access to this resource.</string>
     <string name="port4_endpoints4_api_group">Hermes API server</string>
     <string name="port4_endpoints4_api_title">Hermes API server</string>
-    <string name="port4_endpoints4_api_add">Connect to an API server (:8642)</string>
-    <string name="port4_endpoints4_api_add_hint">Hermes’s OpenAI-compatible API server (api_server, port 8642 by default) answers only to its key, API_SERVER_KEY. Luna can chat with it, open its chats and run its scheduled jobs. Settings, tools, files and live calls need the dashboard.</string>
+    <string name="port4_endpoints4_api_add">Add an API server</string>
+    <string name="port4_endpoints4_api_add_hint">Chat, open past chats and run scheduled jobs on Hermes’s OpenAI-compatible API server (port 8642 by default). It needs the server’s key, API_SERVER_KEY. Settings, tools, files and live calls need the dashboard.</string>
     <string name="port4_endpoints4_api_address">API server address</string>
     <string name="port4_endpoints4_api_key">API key</string>
     <string name="port4_endpoints4_api_name">Name (optional)</string>
@@ -20,7 +20,7 @@
     <string name="port4_endpoints4_api_checking">Checking…</string>
     <string name="port4_endpoints4_api_bad_address">That isn’t an address.</string>
     <string name="port4_endpoints4_api_need_key">Enter the API key too.</string>
-    <string name="port4_endpoints4_api_bad_key">The API server turned this key down. Check API_SERVER_KEY in the gateway’s .env.</string>
+    <string name="port4_endpoints4_api_bad_key">The API server didn’t accept this key. Check API_SERVER_KEY in the gateway’s .env file.</string>
     <string name="port4_endpoints4_api_not_api">Something answered at this address (HTTP %1$s), but not Hermes’s API server. It listens on port 8642 by default.</string>
     <string name="port4_endpoints4_api_not_api_plain">Something answered at this address, but not Hermes’s API server. It listens on port 8642 by default.</string>
     <string name="port4_endpoints4_api_unreachable">Can’t reach the API server: %1$s</string>
@@ -29,7 +29,7 @@
     <string name="port4_endpoints4_api_remove_title">Remove %1$s?</string>
     <string name="port4_endpoints4_api_remove_detail">Luna forgets its address and key. The chats and jobs on the server stay as they are.</string>
     <string name="port4_endpoints4_api_tab_chat">Chat</string>
-    <string name="port4_endpoints4_api_tab_chats">Chats</string>
+    <string name="port4_endpoints4_api_tab_chats">History</string>
     <string name="port4_endpoints4_api_tab_jobs">Jobs</string>
     <string name="port4_endpoints4_api_tab_about">About</string>
     <string name="port4_endpoints4_api_new_chat">New chat</string>
@@ -37,7 +37,6 @@
     <string name="port4_endpoints4_api_send">Send</string>
     <string name="port4_endpoints4_api_stop">Stop</string>
     <string name="port4_endpoints4_api_dismiss">Dismiss</string>
-    <string name="port4_endpoints4_api_empty_chat">Ask Hermes anything. This chat runs on the API server at %1$s.</string>
     <string name="port4_endpoints4_api_thinking">Thinking…</string>
     <string name="port4_endpoints4_api_ran_tools">Ran %1$s</string>
     <string name="port4_endpoints4_api_cut">Stopped before the end.</string>
@@ -49,7 +48,7 @@
     <string name="port4_endpoints4_api_chats_empty">No chats on this server yet.</string>
     <string name="port4_endpoints4_api_chats_failed">Couldn’t read the chats: %1$s</string>
     <string name="port4_endpoints4_api_messages">%1$d messages</string>
-    <string name="port4_endpoints4_api_jobs_empty">No scheduled jobs.</string>
+    <string name="port4_endpoints4_api_jobs_empty">Nothing is scheduled on this server yet.</string>
     <string name="port4_endpoints4_api_jobs_failed">Couldn’t read the jobs: %1$s</string>
     <string name="port4_endpoints4_api_job_paused">Paused</string>
     <string name="port4_endpoints4_api_job_next">Next %1$s</string>
@@ -59,8 +58,8 @@
     <string name="port4_endpoints4_api_refresh">Refresh</string>
     <string name="port4_endpoints4_api_version">Hermes %1$s</string>
     <string name="port4_endpoints4_api_model">Model</string>
-    <string name="port4_endpoints4_api_transport">Chats go through</string>
-    <string name="port4_endpoints4_api_transport_runs">Runs: approvals and Stop</string>
+    <string name="port4_endpoints4_api_transport">How chats run</string>
+    <string name="port4_endpoints4_api_transport_runs">As runs: you can approve tools and stop replies</string>
     <string name="port4_endpoints4_api_transport_responses">Responses, chained</string>
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">Not on this connection</string>

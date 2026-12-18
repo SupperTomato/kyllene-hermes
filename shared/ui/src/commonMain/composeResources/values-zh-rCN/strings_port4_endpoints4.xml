@@ -11,8 +11,8 @@
     <string name="port4_endpoints4_pangolin_fix">请检查 Pangolin 的 Token ID 和 Token Secret，以及此令牌是否允许访问该资源。</string>
     <string name="port4_endpoints4_api_group">Hermes API 服务器</string>
     <string name="port4_endpoints4_api_title">Hermes API 服务器</string>
-    <string name="port4_endpoints4_api_add">连接到 API 服务器（:8642）</string>
-    <string name="port4_endpoints4_api_add_hint">Hermes 的 OpenAI 兼容 API 服务器（api_server，默认端口 8642）只认它的密钥 API_SERVER_KEY。Luna 可以与它聊天、打开它保存的对话并运行它的定时任务。设置、工具、文件和实时通话需要仪表盘。</string>
+    <string name="port4_endpoints4_api_add">添加 API 服务器</string>
+    <string name="port4_endpoints4_api_add_hint">在 Hermes 的 OpenAI 兼容 API 服务器（默认端口 8642）上聊天、打开以前的对话并运行定时任务。需要它的密钥 API_SERVER_KEY。设置、工具、文件和实时通话需要仪表盘。</string>
     <string name="port4_endpoints4_api_address">API 服务器地址</string>
     <string name="port4_endpoints4_api_key">API 密钥</string>
     <string name="port4_endpoints4_api_name">名称（可选）</string>
@@ -29,7 +29,7 @@
     <string name="port4_endpoints4_api_remove_title">移除 %1$s？</string>
     <string name="port4_endpoints4_api_remove_detail">Luna 会忘记它的地址和密钥。服务器上的对话和任务保持不变。</string>
     <string name="port4_endpoints4_api_tab_chat">聊天</string>
-    <string name="port4_endpoints4_api_tab_chats">对话</string>
+    <string name="port4_endpoints4_api_tab_chats">历史</string>
     <string name="port4_endpoints4_api_tab_jobs">任务</string>
     <string name="port4_endpoints4_api_tab_about">关于</string>
     <string name="port4_endpoints4_api_new_chat">新对话</string>
@@ -37,7 +37,6 @@
     <string name="port4_endpoints4_api_send">发送</string>
     <string name="port4_endpoints4_api_stop">停止</string>
     <string name="port4_endpoints4_api_dismiss">关闭</string>
-    <string name="port4_endpoints4_api_empty_chat">向 Hermes 提任何问题。此对话在 %1$s 的 API 服务器上运行。</string>
     <string name="port4_endpoints4_api_thinking">思考中…</string>
     <string name="port4_endpoints4_api_ran_tools">已运行 %1$s</string>
     <string name="port4_endpoints4_api_cut">在结束前停止了。</string>
@@ -49,7 +48,7 @@
     <string name="port4_endpoints4_api_chats_empty">此服务器上还没有对话。</string>
     <string name="port4_endpoints4_api_chats_failed">无法读取对话：%1$s</string>
     <string name="port4_endpoints4_api_messages">%1$d 条消息</string>
-    <string name="port4_endpoints4_api_jobs_empty">没有定时任务。</string>
+    <string name="port4_endpoints4_api_jobs_empty">此服务器上还没有定时任务。</string>
     <string name="port4_endpoints4_api_jobs_failed">无法读取任务：%1$s</string>
     <string name="port4_endpoints4_api_job_paused">已暂停</string>
     <string name="port4_endpoints4_api_job_next">下次 %1$s</string>
@@ -60,7 +59,7 @@
     <string name="port4_endpoints4_api_version">Hermes %1$s</string>
     <string name="port4_endpoints4_api_model">模型</string>
     <string name="port4_endpoints4_api_transport">对话方式</string>
-    <string name="port4_endpoints4_api_transport_runs">Runs：审批与停止</string>
+    <string name="port4_endpoints4_api_transport_runs">以 Runs 运行：可以审批工具并停止回复</string>
     <string name="port4_endpoints4_api_transport_responses">Responses（串联）</string>
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">此连接不支持</string>

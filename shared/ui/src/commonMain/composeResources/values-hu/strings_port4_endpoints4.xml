@@ -11,8 +11,8 @@
     <string name="port4_endpoints4_pangolin_fix">Ellenőrizd a Pangolin Token ID-t és Token Secretet, és hogy a token engedélyezi-e a hozzáférést ehhez az erőforráshoz.</string>
     <string name="port4_endpoints4_api_group">Hermes API-szerver</string>
     <string name="port4_endpoints4_api_title">Hermes API-szerver</string>
-    <string name="port4_endpoints4_api_add">Csatlakozás API-szerverhez (:8642)</string>
-    <string name="port4_endpoints4_api_add_hint">A Hermes OpenAI-kompatibilis API-szervere (api_server, alapból a 8642-es port) csak a kulcsával válaszol (API_SERVER_KEY). A Luna cseveghet vele, megnyithatja a csevegéseit és futtathatja az ütemezett feladatait. A beállításokhoz, eszközökhöz, fájlokhoz és élő hívásokhoz az irányítópult kell.</string>
+    <string name="port4_endpoints4_api_add">API-szerver hozzáadása</string>
+    <string name="port4_endpoints4_api_add_hint">Csevegés, korábbi csevegések megnyitása és ütemezett feladatok futtatása a Hermes OpenAI-kompatibilis API-szerverén (alapból a 8642-es port). Kell hozzá a kulcsa, az API_SERVER_KEY. A beállításokhoz, eszközökhöz, fájlokhoz és élő hívásokhoz az irányítópult kell.</string>
     <string name="port4_endpoints4_api_address">Az API-szerver címe</string>
     <string name="port4_endpoints4_api_key">API-kulcs</string>
     <string name="port4_endpoints4_api_name">Név (nem kötelező)</string>
@@ -37,7 +37,6 @@
     <string name="port4_endpoints4_api_send">Küldés</string>
     <string name="port4_endpoints4_api_stop">Leállítás</string>
     <string name="port4_endpoints4_api_dismiss">Bezárás</string>
-    <string name="port4_endpoints4_api_empty_chat">Kérdezz bármit Hermestől. Ez a csevegés a(z) %1$s API-szerveren fut.</string>
     <string name="port4_endpoints4_api_thinking">Gondolkodik…</string>
     <string name="port4_endpoints4_api_ran_tools">Futtatta: %1$s</string>
     <string name="port4_endpoints4_api_cut">A vége előtt leállt.</string>
@@ -49,7 +48,7 @@
     <string name="port4_endpoints4_api_chats_empty">Ezen a szerveren még nincs csevegés.</string>
     <string name="port4_endpoints4_api_chats_failed">Nem sikerült beolvasni a csevegéseket: %1$s</string>
     <string name="port4_endpoints4_api_messages">%1$d üzenet</string>
-    <string name="port4_endpoints4_api_jobs_empty">Nincs ütemezett feladat.</string>
+    <string name="port4_endpoints4_api_jobs_empty">Ezen a szerveren még nincs semmi ütemezve.</string>
     <string name="port4_endpoints4_api_jobs_failed">Nem sikerült beolvasni a feladatokat: %1$s</string>
     <string name="port4_endpoints4_api_job_paused">Szüneteltetve</string>
     <string name="port4_endpoints4_api_job_next">Következő: %1$s</string>
@@ -59,8 +58,8 @@
     <string name="port4_endpoints4_api_refresh">Frissítés</string>
     <string name="port4_endpoints4_api_version">Hermes %1$s</string>
     <string name="port4_endpoints4_api_model">Modell</string>
-    <string name="port4_endpoints4_api_transport">A csevegések útja</string>
-    <string name="port4_endpoints4_api_transport_runs">Runs: jóváhagyás és leállítás</string>
+    <string name="port4_endpoints4_api_transport">A csevegések módja</string>
+    <string name="port4_endpoints4_api_transport_runs">Runokként: jóváhagyhatod az eszközöket és leállíthatod a válaszokat</string>
     <string name="port4_endpoints4_api_transport_responses">Responses, láncolva</string>
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">Ezen a kapcsolaton nincs</string>

@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -45,23 +46,16 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.composables.icons.lucide.CalendarClock
-import com.composables.icons.lucide.Info
+import com.composables.icons.lucide.Cpu
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessagesSquare
-import com.composables.icons.lucide.Pause
-import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.Send
 import com.composables.icons.lucide.Server
 import com.composables.icons.lucide.ShieldAlert
 import com.composables.icons.lucide.Square
-import com.composables.icons.lucide.SquarePen
-import com.composables.icons.lucide.Wrench
-import com.composables.icons.lucide.Zap
 import com.composeunstyled.Text
-import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.apiserver.ApiServerApproval
 import dev.hermeskotlin.core.apiserver.ApiServerChatState
@@ -82,6 +76,7 @@ import dev.hermeskotlin.designsystem.components.ButtonSize
 import dev.hermeskotlin.designsystem.components.ButtonVariant
 import dev.hermeskotlin.designsystem.components.IconButton
 import dev.hermeskotlin.designsystem.components.MarkdownText
+import dev.hermeskotlin.designsystem.components.MinTouchTarget
 import dev.hermeskotlin.designsystem.components.SegmentedControl
 import dev.hermeskotlin.designsystem.components.Spinner
 import dev.hermeskotlin.designsystem.components.Surface
@@ -110,7 +105,6 @@ import dev.hermeskotlin.ui.connect.LunaOnboardingOpened
 import dev.hermeskotlin.ui.connect.LunaOnboardingRow
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
-import dev.hermeskotlin.ui.settings.LunaPageBar
 import org.jetbrains.compose.resources.stringResource
 
 /*
@@ -174,7 +168,9 @@ private fun ApiServerForm(
             state = key,
             label = stringResource(Res.string.port4_endpoints4_api_key),
             password = true,
-            error = (problem as? ApiServerFormProblem.NoKey)?.let { stringResource(Res.string.port4_endpoints4_api_need_key) },
+            // A key the server turned down is said on the key's own field, not under the form.
+            error = (problem as? ApiServerFormProblem.NoKey)?.let { stringResource(Res.string.port4_endpoints4_api_need_key) }
+                ?: (problem as? ApiServerFormProblem.Probe)?.takeIf { it.result == ApiServerProbe.BadKey }?.let { probeProblemText(it.result) },
             supportingText = stringResource(if (isDesktop) Res.string.connect_client_secret_detail_desktop else Res.string.connect_client_secret_detail),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Next),
         )
@@ -184,13 +180,15 @@ private fun ApiServerForm(
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
             onKeyboardAction = { onAdd() },
         )
-        (problem as? ApiServerFormProblem.Probe)?.let { Text(probeProblemText(it.result), style = Theme[typography][bodySmall], color = Theme[colors][danger]) }
+        (problem as? ApiServerFormProblem.Probe)?.takeIf { it.result != ApiServerProbe.BadKey }?.let {
+            Text(probeProblemText(it.result), style = Theme[typography][bodySmall], color = Theme[colors][danger])
+        }
         Button(
             text = stringResource(if (checking) Res.string.port4_endpoints4_api_checking else Res.string.port4_endpoints4_api_check_add),
             onClick = onAdd,
             loading = checking,
             enabled = !checking,
-            variant = ButtonVariant.Secondary,
+            // The form's own commit, so it reads as one.
             modifier = Modifier.fillMaxWidth(),
         )
     }
@@ -254,7 +252,11 @@ internal fun ApiServerPageView(
         // The cover screen with an approval waiting: the tabs step aside so the approval and its choices fit.
         val tabsAside = maxHeight < 420.dp && tab == ApiServerTab.Chat && ui.chat.approval != null
         Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().fillMaxHeight()) {
-            LunaPageBar(ui.title, onBack = actions::back, onSearch = null)
+            val tabsShown = (ui.probe as? ApiServerLoad.Ready)?.value is ApiServerProbe.Ok
+            ApiServerPageBar(
+                ui.title, ui.address, onBack = actions::back,
+                action = { if (tabsShown && tab == ApiServerTab.Chat) ApiServerNewChatButton(enabled = !ui.chat.busy, onClick = actions::newChat) },
+            )
             when (val probe = ui.probe) {
                 ApiServerLoad.Loading -> Box(Modifier.fillMaxWidth().padding(top = 48.dp), contentAlignment = Alignment.Center) { Spinner() }
                 is ApiServerLoad.Failed -> ProblemCard(probe.message, actions)
@@ -290,10 +292,14 @@ internal fun ApiServerPageView(
 
 @Composable
 private fun ProblemCard(message: String, actions: ApiServerPageActions) {
-    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        LunaOnboardingNotice(Lucide.ShieldAlert, Theme[colors][warning], message)
-        Button(stringResource(Res.string.port4_endpoints4_api_retry), onClick = actions::retry, leadingIcon = Lucide.RefreshCw, modifier = Modifier.fillMaxWidth())
-        Button(stringResource(Res.string.port4_endpoints4_api_remove), onClick = actions::remove, variant = ButtonVariant.Ghost, modifier = Modifier.fillMaxWidth())
+    Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp)) {
+        ApiServerProblemNotice(message)
+        Button(stringResource(Res.string.port4_endpoints4_api_retry), onClick = actions::retry, leadingIcon = Lucide.RefreshCw, modifier = Modifier.fillMaxWidth().padding(top = 20.dp))
+        // Removing is the other way out: a button that says it removes, well apart from Try again (it asks first).
+        Button(
+            stringResource(Res.string.port4_endpoints4_api_remove), onClick = actions::remove, variant = ButtonVariant.Danger, size = ButtonSize.Small,
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 28.dp).heightIn(min = MinTouchTarget),
+        )
     }
 }
 
@@ -316,35 +322,32 @@ private fun ChatTab(ui: ApiServerPageUi, actions: ApiServerPageActions, voice: A
             Modifier.weight(1f).fillMaxWidth(),
             state = list,
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            // Short chats sit down by the message field, as chats do, rather than leaving a gap over the approval.
+            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.Bottom),
         ) {
-            if (chat.lines.isEmpty()) item("empty") {
-                Text(
-                    stringResource(Res.string.port4_endpoints4_api_empty_chat, ui.address),
-                    style = Theme[typography][body],
-                    color = Theme[colors][textSecondary],
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 24.dp),
-                )
-            }
-            items(chat.lines, key = { it.id }) { line -> ChatLine(line, voice) }
+            if (chat.lines.isEmpty()) item("empty") { ApiServerEmptyChat(Modifier.fillParentMaxSize()) }
+            // The reply still being written while an approval waits: its last tool waits for that OK.
+            val waitingId = chat.lines.lastOrNull()?.takeIf { chat.approval != null && it.streaming }?.id
+            items(chat.lines, key = { it.id }) { line -> ChatLine(line, voice, waiting = line.id == waitingId) }
         }
         // Pinned over the message field, so its choices stay in view however short the screen (the cover screen).
         chat.approval?.let { approval ->
             if (approvalOnly) {
                 Box(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) { ApprovalCard(approval, actions, compact) }
             } else {
-                ApprovalCard(approval, actions, compact)
+                // As much room under the card, by the message field, as over it.
+                Box(Modifier.padding(bottom = 6.dp)) { ApprovalCard(approval, actions, compact) }
             }
         }
         val activity = chat.status ?: chat.thinking?.let { stringResource(Res.string.port4_endpoints4_api_thinking) }
         if (chat.busy && activity != null) {
-            Row(Modifier.padding(horizontal = 24.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Spinner()
                 Text(activity, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         chat.error?.let { error ->
-            Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(error, style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.weight(1f))
                 Button(stringResource(Res.string.port4_endpoints4_api_dismiss), onClick = actions::dismissError, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
             }
@@ -354,7 +357,7 @@ private fun ChatTab(ui: ApiServerPageUi, actions: ApiServerPageActions, voice: A
 }
 
 @Composable
-private fun ChatLine(line: ApiServerLine, voice: ApiServerVoiceSlots) {
+private fun ChatLine(line: ApiServerLine, voice: ApiServerVoiceSlots, waiting: Boolean = false) {
     if (line.role == ApiServerLine.Role.User) {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
             val shape = RoundedCornerShape(Theme[radii][radiusLarge])
@@ -371,18 +374,7 @@ private fun ChatLine(line: ApiServerLine, voice: ApiServerVoiceSlots) {
         return
     }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (line.tools.isNotEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                UnstyledIcon(Lucide.Wrench, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(14.dp))
-                Text(
-                    stringResource(Res.string.port4_endpoints4_api_ran_tools, line.tools.distinct().joinToString()),
-                    style = Theme[typography][bodySmall],
-                    color = Theme[colors][textTertiary],
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
+        if (line.tools.isNotEmpty()) ApiServerToolLine(line.tools, waiting)
         if (line.text.isNotEmpty()) MarkdownText(line.text, streaming = line.streaming)
         if (line.cut) Text(stringResource(Res.string.port4_endpoints4_api_cut), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
         if (!line.streaming && line.text.isNotEmpty()) voice.replyActions(line.text)
@@ -466,12 +458,10 @@ private fun Composer(ui: ApiServerPageUi, actions: ApiServerPageActions, voice: 
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(Lucide.SquarePen, contentDescription = stringResource(Res.string.port4_endpoints4_api_new_chat), onClick = actions::newChat, enabled = !ui.chat.busy)
-        TextField(
+        // New chat is in the page's bar, labelled.
+        ApiServerMessageField(
             state = ui.composer,
             placeholder = stringResource(Res.string.port4_endpoints4_api_message),
-            singleLine = false,
-            maxLines = 5,
             keyboardOptions = KeyboardOptions(imeAction = if (isDesktop) ImeAction.Send else ImeAction.Default),
             onKeyboardAction = { if (isDesktop) actions.send() },
             modifier = Modifier.weight(1f),
@@ -488,15 +478,19 @@ private fun Composer(ui: ApiServerPageUi, actions: ApiServerPageActions, voice: 
 @Composable
 private fun SessionsTab(sessions: ApiServerLoad<List<ApiServerSession>>, actions: ApiServerPageActions) {
     LaunchedEffect(Unit) { if (sessions !is ApiServerLoad.Ready) actions.loadSessions() }
-    ListTab(sessions, Res.string.port4_endpoints4_api_chats_empty, Res.string.port4_endpoints4_api_chats_failed, actions::loadSessions) { list ->
+    ListTab(sessions, Res.string.port4_polish9_api_chats_heading, Res.string.port4_endpoints4_api_chats_empty, Res.string.port4_endpoints4_api_chats_failed, actions::loadSessions) { list ->
+        val use24 = dev.hermeskotlin.ui.components.uses24HourClock()
         LunaOnboardingGroup(null) {
             list.forEachIndexed { i, session ->
                 if (i > 0) LunaOnboardingDivider()
-                LunaOnboardingRow(
+                // Every row alike: when, at the title's end; under it the preview, or (when the title is the preview)
+                // how many messages.
+                ApiServerRow(
                     Lucide.MessagesSquare, LunaOnbTint.chat,
                     session.title ?: session.preview ?: session.id,
                     detail = (session.preview.takeIf { session.title != null })?.take(120)
                         ?: session.messageCount?.let { stringResource(Res.string.port4_endpoints4_api_messages, it) },
+                    meta = dev.hermeskotlin.ui.components.messageTime(session.lastActive, use24).takeIf { it.isNotEmpty() },
                     onClick = { actions.openSession(session) },
                 )
             }
@@ -507,27 +501,11 @@ private fun SessionsTab(sessions: ApiServerLoad<List<ApiServerSession>>, actions
 @Composable
 private fun JobsTab(jobs: ApiServerLoad<List<ApiServerJob>>, busy: String?, actions: ApiServerPageActions) {
     LaunchedEffect(Unit) { if (jobs !is ApiServerLoad.Ready) actions.loadJobs() }
-    ListTab(jobs, Res.string.port4_endpoints4_api_jobs_empty, Res.string.port4_endpoints4_api_jobs_failed, actions::loadJobs) { list ->
+    ListTab(jobs, Res.string.port4_polish9_api_jobs_heading, Res.string.port4_endpoints4_api_jobs_empty, Res.string.port4_endpoints4_api_jobs_failed, actions::loadJobs) { list ->
         LunaOnboardingGroup(null) {
             list.forEachIndexed { i, job ->
-                if (i > 0) LunaOnboardingDivider()
-                val when_ = if (!job.enabled) stringResource(Res.string.port4_endpoints4_api_job_paused)
-                else job.nextRunAt?.let { stringResource(Res.string.port4_endpoints4_api_job_next, apiServerTime(it)) }
-                LunaOnboardingRow(
-                    Lucide.CalendarClock, if (job.enabled) LunaOnbTint.key else LunaOnbTint.plain,
-                    job.name,
-                    detail = listOfNotNull(job.schedule.takeIf { it.isNotBlank() }, when_).joinToString("\n"),
-                    trailing = {
-                        if (busy == job.id) Spinner() else Row {
-                            IconButton(Lucide.Zap, contentDescription = stringResource(Res.string.port4_endpoints4_api_job_run), onClick = { actions.jobAction(job, ApiServerJobAction.Run) }, enabled = busy == null)
-                            if (job.enabled) {
-                                IconButton(Lucide.Pause, contentDescription = stringResource(Res.string.port4_endpoints4_api_job_pause), onClick = { actions.jobAction(job, ApiServerJobAction.Pause) }, enabled = busy == null)
-                            } else {
-                                IconButton(Lucide.Play, contentDescription = stringResource(Res.string.port4_endpoints4_api_job_resume), onClick = { actions.jobAction(job, ApiServerJobAction.Resume) }, enabled = busy == null)
-                            }
-                        }
-                    },
-                )
+                if (i > 0) LunaOnboardingDivider(inset = false)
+                ApiServerJobRow(job, busy) { action -> actions.jobAction(job, action) }
             }
         }
     }
@@ -540,21 +518,27 @@ internal fun apiServerTime(iso: String): String =
 @Composable
 private fun <T> ListTab(
     load: ApiServerLoad<List<T>>,
+    heading: org.jetbrains.compose.resources.StringResource,
     empty: org.jetbrains.compose.resources.StringResource,
     failed: org.jetbrains.compose.resources.StringResource,
     onRefresh: () -> Unit,
     content: @Composable ColumnScope.(List<T>) -> Unit,
 ) {
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        // Refresh on the list's own line, over it, where it reads as the list's.
+        ApiServerListHeader(stringResource(heading), onRefresh)
         when (load) {
             ApiServerLoad.Loading -> Box(Modifier.fillMaxWidth().padding(top = 32.dp), contentAlignment = Alignment.Center) { Spinner() }
-            is ApiServerLoad.Failed -> Hint(stringResource(failed, load.message))
-            is ApiServerLoad.Ready -> if (load.value.isEmpty()) Hint(stringResource(empty)) else content(load.value)
+            is ApiServerLoad.Failed -> Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) { Hint(stringResource(failed, load.message)) }
+            is ApiServerLoad.Ready -> if (load.value.isEmpty()) {
+                Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) { Hint(stringResource(empty)) }
+            } else {
+                content(load.value)
+            }
         }
-        Button(stringResource(Res.string.port4_endpoints4_api_refresh), onClick = onRefresh, variant = ButtonVariant.Ghost, leadingIcon = Lucide.RefreshCw, modifier = Modifier.fillMaxWidth())
     }
 }
 
@@ -565,14 +549,14 @@ private fun AboutTab(ui: ApiServerPageUi, ok: ApiServerProbe.Ok, actions: ApiSer
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         LunaOnboardingGroup(null) {
-            LunaOnboardingRow(Lucide.Server, LunaOnbTint.connect, ok.version?.let { stringResource(Res.string.port4_endpoints4_api_version, it) } ?: stringResource(Res.string.port4_endpoints4_api_title), detail = ui.address, detailMono = true)
+            ApiServerRow(Lucide.Server, LunaOnbTint.connect, ok.version?.let { stringResource(Res.string.port4_endpoints4_api_version, it) } ?: stringResource(Res.string.port4_endpoints4_api_title), detail = ui.address, detailMono = true)
             ok.model?.let {
                 LunaOnboardingDivider()
-                LunaOnboardingRow(Lucide.Info, LunaOnbTint.plain, stringResource(Res.string.port4_endpoints4_api_model), detail = it, detailMono = true)
+                ApiServerRow(Lucide.Cpu, LunaOnbTint.plain, stringResource(Res.string.port4_endpoints4_api_model), detail = it, detailMono = true)
             }
             ui.transport?.let {
                 LunaOnboardingDivider()
-                LunaOnboardingRow(Lucide.MessagesSquare, LunaOnbTint.chat, stringResource(Res.string.port4_endpoints4_api_transport), detail = transportText(it))
+                ApiServerRow(Lucide.MessagesSquare, LunaOnbTint.chat, stringResource(Res.string.port4_endpoints4_api_transport), detail = transportText(it))
             }
         }
         voice.about()

@@ -11,8 +11,8 @@
     <string name="port4_endpoints4_pangolin_fix">Verifique o Token ID e o Token Secret do Pangolin, e se o token permite acesso a este recurso.</string>
     <string name="port4_endpoints4_api_group">Servidor de API do Hermes</string>
     <string name="port4_endpoints4_api_title">Servidor de API do Hermes</string>
-    <string name="port4_endpoints4_api_add">Conectar a um servidor de API (:8642)</string>
-    <string name="port4_endpoints4_api_add_hint">O servidor de API compatível com OpenAI do Hermes (api_server, porta 8642 por padrão) só responde com sua chave, API_SERVER_KEY. O Luna pode conversar com ele, abrir as conversas dele e executar as tarefas agendadas. Configurações, ferramentas, arquivos e chamadas ao vivo precisam do painel.</string>
+    <string name="port4_endpoints4_api_add">Adicionar um servidor de API</string>
+    <string name="port4_endpoints4_api_add_hint">Converse, abra conversas anteriores e execute tarefas agendadas no servidor de API compatível com OpenAI do Hermes (porta 8642 por padrão). Ele precisa da chave dele, API_SERVER_KEY. Configurações, ferramentas, arquivos e chamadas ao vivo precisam do painel.</string>
     <string name="port4_endpoints4_api_address">Endereço do servidor de API</string>
     <string name="port4_endpoints4_api_key">Chave de API</string>
     <string name="port4_endpoints4_api_name">Nome (opcional)</string>
@@ -29,7 +29,7 @@
     <string name="port4_endpoints4_api_remove_title">Remover %1$s?</string>
     <string name="port4_endpoints4_api_remove_detail">O Luna esquece o endereço e a chave. As conversas e tarefas no servidor continuam como estão.</string>
     <string name="port4_endpoints4_api_tab_chat">Conversa</string>
-    <string name="port4_endpoints4_api_tab_chats">Conversas</string>
+    <string name="port4_endpoints4_api_tab_chats">Histórico</string>
     <string name="port4_endpoints4_api_tab_jobs">Tarefas</string>
     <string name="port4_endpoints4_api_tab_about">Sobre</string>
     <string name="port4_endpoints4_api_new_chat">Nova conversa</string>
@@ -37,7 +37,6 @@
     <string name="port4_endpoints4_api_send">Enviar</string>
     <string name="port4_endpoints4_api_stop">Parar</string>
     <string name="port4_endpoints4_api_dismiss">Fechar</string>
-    <string name="port4_endpoints4_api_empty_chat">Pergunte qualquer coisa ao Hermes. Esta conversa roda no servidor de API em %1$s.</string>
     <string name="port4_endpoints4_api_thinking">Pensando…</string>
     <string name="port4_endpoints4_api_ran_tools">Executou %1$s</string>
     <string name="port4_endpoints4_api_cut">Parou antes do fim.</string>
@@ -49,7 +48,7 @@
     <string name="port4_endpoints4_api_chats_empty">Ainda não há conversas neste servidor.</string>
     <string name="port4_endpoints4_api_chats_failed">Não foi possível ler as conversas: %1$s</string>
     <string name="port4_endpoints4_api_messages">%1$d mensagens</string>
-    <string name="port4_endpoints4_api_jobs_empty">Nenhuma tarefa agendada.</string>
+    <string name="port4_endpoints4_api_jobs_empty">Ainda não há nada agendado neste servidor.</string>
     <string name="port4_endpoints4_api_jobs_failed">Não foi possível ler as tarefas: %1$s</string>
     <string name="port4_endpoints4_api_job_paused">Pausada</string>
     <string name="port4_endpoints4_api_job_next">Próxima %1$s</string>
@@ -59,8 +58,8 @@
     <string name="port4_endpoints4_api_refresh">Atualizar</string>
     <string name="port4_endpoints4_api_version">Hermes %1$s</string>
     <string name="port4_endpoints4_api_model">Modelo</string>
-    <string name="port4_endpoints4_api_transport">As conversas passam por</string>
-    <string name="port4_endpoints4_api_transport_runs">Runs: aprovações e Parar</string>
+    <string name="port4_endpoints4_api_transport">Como as conversas rodam</string>
+    <string name="port4_endpoints4_api_transport_runs">Como runs: você pode aprovar ferramentas e parar respostas</string>
     <string name="port4_endpoints4_api_transport_responses">Responses, encadeadas</string>
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">Não nesta conexão</string>

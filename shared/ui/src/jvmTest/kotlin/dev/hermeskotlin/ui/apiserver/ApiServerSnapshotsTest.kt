@@ -1,10 +1,14 @@
 package dev.hermeskotlin.ui.apiserver
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import dev.hermeskotlin.core.apiserver.ApiServerApproval
 import dev.hermeskotlin.core.apiserver.ApiServerChatState
@@ -105,10 +109,11 @@ class ApiServerSnapshotsTest {
 
     @Test
     fun lists() {
+        val now = kotlin.time.Clock.System.now().epochSeconds.toDouble()
         val sessions = listOf(
-            ApiServerSession("s1", "Fixture build cleanup", "The build folder holds 2.1 GB", 1.0, 6),
-            ApiServerSession("s2", null, "Plan the week for the made-up team", 2.0, 12),
-            ApiServerSession("s3", "Morning brief", null, 3.0, 2),
+            ApiServerSession("s1", "Fixture build cleanup", "The build folder holds 2.1 GB", now - 2 * 3600, 6),
+            ApiServerSession("s2", null, "Plan the week for the made-up team", now - 26 * 3600, 12),
+            ApiServerSession("s3", "Morning brief", null, now - 5 * 86400, 2),
         )
         both("chats", 700) { ApiServerPageView(ui(sessions = ApiServerLoad.Ready(sessions)), NoActions, ApiServerTab.Chats, {}) }
         val jobs = listOf(
@@ -128,14 +133,23 @@ class ApiServerSnapshotsTest {
     @Test
     fun connectCard() {
         val entries = listOf(ApiServerEntry("e1", "http://api.fixture.example:8642", "Lab server"))
-        both("connect", 900) {
-            Box(Modifier.padding(12.dp)) {
-                ApiServerConnectView(
-                    entries, TextFieldState("api.fixture.example"), TextFieldState("fixture-key"), TextFieldState(),
-                    checking = false, problem = ApiServerFormProblem.Probe(ApiServerProbe.BadKey),
-                    onAdd = {}, onOpen = {}, formOpenAtFirst = true,
-                )
-            }
+        val card = @Composable {
+            ApiServerConnectView(
+                entries, TextFieldState("api.fixture.example"), TextFieldState("fixture-key"), TextFieldState(),
+                checking = false, problem = ApiServerFormProblem.Probe(ApiServerProbe.BadKey),
+                onAdd = {}, onOpen = {}, formOpenAtFirst = true,
+            )
+        }
+        both("connect", 900, cover = false) { Box(Modifier.padding(12.dp)) { card() } }
+        // The cover screen as the connect page has it: the card in the page's scrolling column, scrolled to the form.
+        for (dark in listOf(true, false)) {
+            val mode = if (dark) "night" else "dawn"
+            assertTrue(
+                magpieSnapshot("ep4-connect-$mode-cover", 340, 350, dark) {
+                    val scrolled = with(LocalDensity.current) { 130.dp.roundToPx() }
+                    Column(Modifier.verticalScroll(rememberScrollState(scrolled)).padding(12.dp)) { card() }
+                }.exists(),
+            )
         }
         both("connect-closed", 400, cover = false) {
             Box(Modifier.padding(12.dp)) {

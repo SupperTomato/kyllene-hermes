@@ -11,8 +11,8 @@
     <string name="port4_endpoints4_pangolin_fix">Vérifiez le Token ID et le Token Secret Pangolin, et que le jeton autorise l’accès à cette ressource.</string>
     <string name="port4_endpoints4_api_group">Serveur API de Hermes</string>
     <string name="port4_endpoints4_api_title">Serveur API de Hermes</string>
-    <string name="port4_endpoints4_api_add">Se connecter à un serveur API (:8642)</string>
-    <string name="port4_endpoints4_api_add_hint">Le serveur API compatible OpenAI de Hermes (api_server, port 8642 par défaut) ne répond qu’avec sa clé, API_SERVER_KEY. Luna peut discuter avec lui, ouvrir ses discussions et lancer ses tâches planifiées. Les réglages, les outils, les fichiers et les appels en direct demandent le tableau de bord.</string>
+    <string name="port4_endpoints4_api_add">Ajouter un serveur API</string>
+    <string name="port4_endpoints4_api_add_hint">Discutez, ouvrez les discussions passées et lancez les tâches planifiées sur le serveur API compatible OpenAI de Hermes (port 8642 par défaut). Il lui faut sa clé, API_SERVER_KEY. Les réglages, les outils, les fichiers et les appels en direct demandent le tableau de bord.</string>
     <string name="port4_endpoints4_api_address">Adresse du serveur API</string>
     <string name="port4_endpoints4_api_key">Clé d’API</string>
     <string name="port4_endpoints4_api_name">Nom (facultatif)</string>
@@ -37,7 +37,6 @@
     <string name="port4_endpoints4_api_send">Envoyer</string>
     <string name="port4_endpoints4_api_stop">Arrêter</string>
     <string name="port4_endpoints4_api_dismiss">Fermer</string>
-    <string name="port4_endpoints4_api_empty_chat">Demandez ce que vous voulez à Hermes. Cette discussion passe par le serveur API à %1$s.</string>
     <string name="port4_endpoints4_api_thinking">Réflexion…</string>
     <string name="port4_endpoints4_api_ran_tools">A lancé %1$s</string>
     <string name="port4_endpoints4_api_cut">Arrêté avant la fin.</string>
@@ -49,7 +48,7 @@
     <string name="port4_endpoints4_api_chats_empty">Pas encore de discussion sur ce serveur.</string>
     <string name="port4_endpoints4_api_chats_failed">Impossible de lire les discussions : %1$s</string>
     <string name="port4_endpoints4_api_messages">%1$d messages</string>
-    <string name="port4_endpoints4_api_jobs_empty">Aucune tâche planifiée.</string>
+    <string name="port4_endpoints4_api_jobs_empty">Rien n’est encore planifié sur ce serveur.</string>
     <string name="port4_endpoints4_api_jobs_failed">Impossible de lire les tâches : %1$s</string>
     <string name="port4_endpoints4_api_job_paused">En pause</string>
     <string name="port4_endpoints4_api_job_next">Prochaine %1$s</string>
@@ -59,8 +58,8 @@
     <string name="port4_endpoints4_api_refresh">Actualiser</string>
     <string name="port4_endpoints4_api_version">Hermes %1$s</string>
     <string name="port4_endpoints4_api_model">Modèle</string>
-    <string name="port4_endpoints4_api_transport">Les discussions passent par</string>
-    <string name="port4_endpoints4_api_transport_runs">Runs : autorisations et Arrêter</string>
+    <string name="port4_endpoints4_api_transport">Mode des discussions</string>
+    <string name="port4_endpoints4_api_transport_runs">En runs : vous pouvez autoriser les outils et arrêter les réponses</string>
     <string name="port4_endpoints4_api_transport_responses">Responses, enchaînées</string>
     <string name="port4_endpoints4_api_transport_completions">Chat completions</string>
     <string name="port4_endpoints4_api_missing">Pas avec cette connexion</string>

@@ -1,9 +1,13 @@
 package dev.hermeskotlin.ui.connect
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
@@ -24,9 +28,12 @@ import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.core.gateway.ProbeResult
 import dev.hermeskotlin.designsystem.bodySmall
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.designsystem.radii
+import dev.hermeskotlin.designsystem.radiusMedium
 import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.designsystem.textSecondary
 import dev.hermeskotlin.designsystem.typography
+import dev.hermeskotlin.designsystem.well
 import dev.hermeskotlin.ui.isDesktop
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -65,17 +72,25 @@ internal fun PangolinTokenFields(pangolin: PangolinToken, error: AccessTokenProb
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         PangolinHint(stringResource(Res.string.port4_endpoints4_pangolin_hint))
         if (pangolin.saved) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                // The status wraps rather than squeezing Forget to a letter.
-                StatusDot(Status.Ok, stringResource(Res.string.port4_endpoints4_pangolin_saved), Modifier.weight(1f))
+            // The saved token as one block of its own, set apart from the help over it and the fields under it.
+            // The status on its own line, the way to keep it under it, and Forget token at the block's end.
+            Column(
+                Modifier.fillMaxWidth()
+                    .background(Theme[colors][well], RoundedCornerShape(Theme[radii][radiusMedium]))
+                    .padding(start = 12.dp, end = 4.dp, top = 12.dp, bottom = 2.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                StatusDot(Status.Ok, stringResource(Res.string.port4_endpoints4_pangolin_saved), Modifier.padding(end = 8.dp))
+                PangolinHint(stringResource(Res.string.connect_access_keep), Modifier.padding(start = 16.dp, end = 8.dp))
                 Button(
-                    text = stringResource(Res.string.connect_forget),
+                    text = stringResource(Res.string.port4_polish9_pangolin_forget),
                     onClick = pangolin.onForget,
-                    variant = ButtonVariant.Ghost,
+                    // A button, not a link, but quieter than the field's error under it.
+                    variant = ButtonVariant.Outline,
                     size = ButtonSize.Small,
+                    modifier = Modifier.align(Alignment.End).heightIn(min = MinTouchTarget),
                 )
             }
-            PangolinHint(stringResource(Res.string.connect_access_keep))
         }
         val halfFilled = error?.let { stringResource(Res.string.port4_endpoints4_pangolin_half_filled) }
         // Half filled: the message goes on the field that's still empty.
@@ -99,6 +114,6 @@ internal fun PangolinTokenFields(pangolin: PangolinToken, error: AccessTokenProb
 }
 
 @Composable
-private fun PangolinHint(message: String) {
-    Text(message, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+private fun PangolinHint(message: String, modifier: Modifier = Modifier) {
+    Text(message, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], modifier = modifier)
 }
