@@ -3,6 +3,7 @@ package dev.hermeskotlin.core.gateway
 import android.content.Context
 import android.security.KeyChain
 import dev.hermeskotlin.core.reach.reachExtras
+import dev.hermeskotlin.core.transport.transportRouting
 import dev.hermeskotlin.core.storage.KeyValueStore
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
@@ -153,7 +154,15 @@ internal actual fun mtlsEngine(certs: ClientCertAliases, gateways: GatewayReposi
         .sslSocketFactory(SniCapturingSocketFactory { ssl.get().socketFactory }, trustManager)
         .reachExtras()
         .build()
-    return OkHttp.create { preconfigured = client }
+    // Requests go to this client as before; only a gateway with a way in set up (SSH, the relay, the tailnet node)
+    // goes to a copy of it whose sockets and lookups ask the router (transport/TransportSwitchEngine.kt).
+    val switch = dev.hermeskotlin.core.transport.TransportSwitchEngine(OkHttp.create { preconfigured = client }, buildRouted = {
+        OkHttp.create {
+            preconfigured = client.newBuilder().connectionPool(ConnectionPool()).transportRouting().build()
+        }
+    })
+    certs.onChanged { switch.dropRouted() }
+    return switch
 }
 
 /**

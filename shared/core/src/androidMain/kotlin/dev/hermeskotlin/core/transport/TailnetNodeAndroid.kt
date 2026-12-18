@@ -12,6 +12,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -104,6 +107,10 @@ class TailnetNodeAndroid(
     init {
         if (available) _status.value = TailnetStatus(TailnetPhase.Off)
         TransportRuntime.tailnet = TransportTailnetDoor { if (_status.value.phase == TailnetPhase.Running) door else null }
+        // The node starting or stopping to carry traffic: the gateway client's routed engine is made again.
+        scope.launch {
+            _status.map { it.phase == TailnetPhase.Running }.distinctUntilChanged().drop(1).collect { TransportRuntime.changed() }
+        }
     }
 
     private val door = object : TransportDoor {

@@ -1,12 +1,15 @@
 package dev.hermeskotlin.core.gateway
 
 import dev.hermeskotlin.core.reach.reachExtras
+import dev.hermeskotlin.core.transport.TransportSwitchEngine
+import dev.hermeskotlin.core.transport.transportRouting
 import dev.hermeskotlin.core.storage.KeyValueStore
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import okhttp3.ConnectionPool
+import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import java.net.InetAddress
 import java.net.Socket
@@ -66,19 +69,29 @@ internal fun desktopMtlsEngine(
         if (expires != null && changes.get() == opened) selected[key] = Selected(factory, expires)
         factory
     }
-    return OkHttp.create {
-        config {
-            sslSocketFactory(sockets, trust)
-            // Idle connections are pooled and dropped when a selection changes. As on Android, a connection busy at
-            // that moment finishes its request and may be pooled afterwards; requests from then on handshake with
-            // the new selection only once it's gone. HTTP/1.1 only, so a busy connection is never shared meanwhile.
-            connectionPool(pool)
-            protocols(listOf(Protocol.HTTP_1_1))
-            followRedirects(false)
-            followSslRedirects(false)
-            reachExtras()
-        }
+    val configure: OkHttpClient.Builder.() -> Unit = {
+        sslSocketFactory(sockets, trust)
+        // Idle connections are pooled and dropped when a selection changes. As on Android, a connection busy at
+        // that moment finishes its request and may be pooled afterwards; requests from then on handshake with
+        // the new selection only once it's gone. HTTP/1.1 only, so a busy connection is never shared meanwhile.
+        connectionPool(pool)
+        protocols(listOf(Protocol.HTTP_1_1))
+        followRedirects(false)
+        followSslRedirects(false)
+        reachExtras()
     }
+    // As before for every gateway; a gateway with a way in set up goes to a copy whose sockets ask the router.
+    val switch = TransportSwitchEngine(OkHttp.create { config(configure) }, buildRouted = {
+        OkHttp.create {
+            config {
+                configure()
+                connectionPool(ConnectionPool())
+                transportRouting()
+            }
+        }
+    })
+    certs.onChanged { switch.dropRouted() }
+    return switch
 }
 
 /** The actual TLS destination decides the key; host-less socket paths can never guess a selection. */

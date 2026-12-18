@@ -138,8 +138,6 @@ class ReachProxySelector(
     override fun select(uri: URI): List<Proxy> {
         val host = uri.host
         val port = if (uri.port > 0) uri.port else if (uri.scheme == "https" || uri.scheme == "wss") 443 else 80
-        // A gateway reached through a way in (SSH, the relay, the tailnet node) never goes through a proxy as well.
-        if (host != null && dev.hermeskotlin.core.transport.TransportRuntime.plan(host, port)?.always == true) return listOf(Proxy.NO_PROXY)
         val proxy = host?.let { settings(it, port)?.proxy }
         if (proxy != null) {
             val type = if (proxy.type == ReachProxyType.Socks5) Proxy.Type.SOCKS else Proxy.Type.HTTP
@@ -163,13 +161,8 @@ val ReachProxyAuthenticator = Authenticator { route, response ->
     response.request.newBuilder().header("Proxy-Authorization", Credentials.basic(proxy.user, proxy.password.orEmpty())).build()
 }
 
-/**
- * Adds the per-gateway proxy and the pinned-origin name check to the gateway engine's client, and its ways in
- * (transport/TransportRouting.kt): sockets and lookups that ask the router first.
- */
+/** Adds the per-gateway proxy and the pinned-origin name check to the gateway engine's client. */
 fun OkHttpClient.Builder.reachExtras(): OkHttpClient.Builder = this
-    .socketFactory(dev.hermeskotlin.core.transport.TransportSocketFactory())
-    .dns(dev.hermeskotlin.core.transport.TransportDns())
     .proxySelector(ReachProxySelector())
     .proxyAuthenticator(ReachProxyAuthenticator)
     .hostnameVerifier(ReachHostnameVerifier())
