@@ -18,7 +18,7 @@
     <string name="port4_gitreview4_detached">HEAD détachée</string>
     <string name="port4_gitreview4_ahead_behind">%1$d en avance · %2$d en retard</string>
     <string name="port4_gitreview4_push_to">Pousse vers %1$s · %2$s</string>
-    <string name="port4_gitreview4_push_needs_patch">Le push et les pull requests demandent le correctif de gateway port4-gitreview4 : ce Hermes ne dit pas vers quel dépôt distant ils iraient.</string>
+    <string name="port4_gitreview4_push_needs_patch">Pousser et Ouvrir une pull request restent désactivés tant que la passerelle n’a pas le correctif port4-gitreview4 (gateway-git-push-target.patch). Sans lui, ce Hermes ne dit pas vers quel dépôt distant irait un push.</string>
     <string name="port4_gitreview4_push_detached">Avec une HEAD détachée, il n’y a pas de branche à pousser.</string>
     <string name="port4_gitreview4_push_no_remote">Ce dépôt n’a pas de dépôt distant nommé %1$s : il n’y a nulle part où pousser.</string>
     <string name="port4_gitreview4_push_nothing">Rien à pousser : %1$s a tous les commits.</string>
@@ -69,11 +69,11 @@
     <string name="port4_gitreview4_commit_everything">Rien n’est indexé : tous les fichiers modifiés, nouveaux compris, sont indexés puis validés.</string>
     <string name="port4_gitreview4_commit_message">Message de commit</string>
     <string name="port4_gitreview4_commit_no_push">Rien n’est poussé : le push demande à part.</string>
-    <string name="port4_gitreview4_push_title">Pousser %1$s vers %2$s ?</string>
-    <string name="port4_gitreview4_push_body_upstream">Envoie les nouveaux commits de cette branche vers %1$s à %2$s. Son amont est %3$s.</string>
-    <string name="port4_gitreview4_push_body_new">Envoie cette branche vers %1$s à %2$s et fait de %3$s son amont.</string>
+    <string name="port4_gitreview4_push_title">Pousser cette branche ?</string>
+    <string name="port4_gitreview4_push_body_upstream">Envoie les nouveaux commits de cette branche vers son upstream.</string>
+    <string name="port4_gitreview4_push_body_new">Cette branche n’a pas encore d’upstream : le push l’envoie et en définit un.</string>
     <string name="port4_gitreview4_pr_title">Ouvrir une pull request ?</string>
-    <string name="port4_gitreview4_pr_body">Pousse d’abord %1$s vers %2$s à %3$s, puis gh de GitHub ouvre une pull request titrée d’après ses commits. Quiconque voit le dépôt la voit.</string>
+    <string name="port4_gitreview4_pr_body">Pousse d’abord cette branche, puis gh de GitHub ouvre une pull request titrée d’après ses commits. Toute personne qui voit le dépôt peut la voir.</string>
     <string name="port4_gitreview4_switch_title">Passer à %1$s ?</string>
     <string name="port4_gitreview4_switch_body">Vos modifications non validées suivent. Si elles devaient être écrasées, Git refuse et rien ne change.</string>
     <string name="port4_gitreview4_switch_button">Changer</string>
@@ -117,6 +117,12 @@
     <string name="port4_gitreview4_remove_button">Retirer le worktree</string>
     <string name="port4_gitreview4_force_git_says">Git a refusé de le retirer :</string>
     <string name="port4_gitreview4_force_lost">Le retirer quand même supprime pour de bon ses modifications non validées et ses nouveaux fichiers.</string>
+    <string name="port4_gitreview4_push_button">Pousser vers %1$s</string>
+    <string name="port4_gitreview4_fact_branch">Branche</string>
+    <string name="port4_gitreview4_fact_remote">Dépôt distant</string>
+    <string name="port4_gitreview4_fact_url">URL</string>
+    <string name="port4_gitreview4_fact_upstream">Upstream</string>
+    <string name="port4_gitreview4_fact_new_upstream">Nouvel upstream</string>
     <plurals name="port4_gitreview4_discard_count">
         <item quantity="one">Annuler %1$d fichier</item>
         <item quantity="other">Annuler %1$d fichiers</item>

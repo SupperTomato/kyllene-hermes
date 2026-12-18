@@ -18,7 +18,7 @@
     <string name="port4_gitreview4_detached">Leválasztott HEAD</string>
     <string name="port4_gitreview4_ahead_behind">%1$d előtte · %2$d mögötte</string>
     <string name="port4_gitreview4_push_to">Ide pushol: %1$s · %2$s</string>
-    <string name="port4_gitreview4_push_needs_patch">A pushhoz és a pull requestekhez a port4-gitreview4 gateway-javítás kell: ez a Hermes nem mondja meg, melyik távoli tárolóba mennének.</string>
+    <string name="port4_gitreview4_push_needs_patch">A Push és a Pull request megnyitása addig kikapcsolva marad, amíg a gateway nem kapja meg a port4-gitreview4 javítást (gateway-git-push-target.patch). Nélküle ez a Hermes nem mondja meg, melyik távoli tárolóba menne a push.</string>
     <string name="port4_gitreview4_push_detached">Leválasztott HEAD esetén nincs pusholható ág.</string>
     <string name="port4_gitreview4_push_no_remote">Ennek a tárolónak nincs %1$s nevű távoli tárolója, így nincs hova pusholni.</string>
     <string name="port4_gitreview4_push_nothing">Nincs mit pusholni: %1$s minden commitot tartalmaz.</string>
@@ -69,11 +69,11 @@
     <string name="port4_gitreview4_commit_everything">Semmi sincs előkészítve, ezért minden módosított fájl előkészítésre kerül, az újak is, és mind commitolódik.</string>
     <string name="port4_gitreview4_commit_message">Commitüzenet</string>
     <string name="port4_gitreview4_commit_no_push">Semmi sem kerül pusholásra: a push külön rákérdez.</string>
-    <string name="port4_gitreview4_push_title">Pusholod a(z) %1$s ágat ide: %2$s?</string>
-    <string name="port4_gitreview4_push_body_upstream">Az ág új commitjait elküldi ide: %1$s (%2$s). Az upstreamje: %3$s.</string>
-    <string name="port4_gitreview4_push_body_new">Elküldi ezt az ágat ide: %1$s (%2$s), és a(z) %3$s lesz az upstreamje.</string>
+    <string name="port4_gitreview4_push_title">Pusholod ezt az ágat?</string>
+    <string name="port4_gitreview4_push_body_upstream">Elküldi az ág új commitjait az upstreamjébe.</string>
+    <string name="port4_gitreview4_push_body_new">Ennek az ágnak még nincs upstreamje: a push elküldi és beállít egyet.</string>
     <string name="port4_gitreview4_pr_title">Pull requestet nyitsz?</string>
-    <string name="port4_gitreview4_pr_body">Előbb pusholja a(z) %1$s ágat ide: %2$s (%3$s), majd a GitHub gh eszköze pull requestet nyit a commitokból vett címmel. Bárki láthatja, aki a tárolót látja.</string>
+    <string name="port4_gitreview4_pr_body">Először pusholja ezt az ágat, majd a GitHub gh eszköze megnyit egy pull requestet a commitjaiból vett címmel. Bárki láthatja, aki látja a tárolót.</string>
     <string name="port4_gitreview4_switch_title">Átváltasz erre: %1$s?</string>
     <string name="port4_gitreview4_switch_body">A nem commitolt változásaid veled jönnek. Ha felülíródnának, a Git megtagadja, és semmi sem változik.</string>
     <string name="port4_gitreview4_switch_button">Váltás</string>
@@ -117,6 +117,12 @@
     <string name="port4_gitreview4_remove_button">Worktree eltávolítása</string>
     <string name="port4_gitreview4_force_git_says">A Git megtagadta az eltávolítást:</string>
     <string name="port4_gitreview4_force_lost">A mégis eltávolítás végleg törli a nem commitolt változásait és új fájljait.</string>
+    <string name="port4_gitreview4_push_button">Push ide: %1$s</string>
+    <string name="port4_gitreview4_fact_branch">Ág</string>
+    <string name="port4_gitreview4_fact_remote">Távoli</string>
+    <string name="port4_gitreview4_fact_url">URL</string>
+    <string name="port4_gitreview4_fact_upstream">Upstream</string>
+    <string name="port4_gitreview4_fact_new_upstream">Új upstream</string>
     <plurals name="port4_gitreview4_discard_count">
         <item quantity="one">%1$d fájl elvetése</item>
         <item quantity="other">%1$d fájl elvetése</item>

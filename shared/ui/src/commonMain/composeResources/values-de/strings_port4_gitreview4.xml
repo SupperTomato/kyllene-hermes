@@ -18,7 +18,7 @@
     <string name="port4_gitreview4_detached">Losgelöster HEAD</string>
     <string name="port4_gitreview4_ahead_behind">%1$d voraus · %2$d zurück</string>
     <string name="port4_gitreview4_push_to">Pusht nach %1$s · %2$s</string>
-    <string name="port4_gitreview4_push_needs_patch">Push und Pull-Requests brauchen den Gateway-Patch port4-gitreview4: Dieses Hermes sagt nicht, an welches Remote sie gingen.</string>
+    <string name="port4_gitreview4_push_needs_patch">Pushen und Pull Request öffnen bleiben aus, bis das Gateway den Patch port4-gitreview4 (gateway-git-push-target.patch) hat. Ohne ihn sagt dieser Hermes nicht, an welches Remote ein Push ginge.</string>
     <string name="port4_gitreview4_push_detached">Bei losgelöstem HEAD gibt es keinen Branch zum Pushen.</string>
     <string name="port4_gitreview4_push_no_remote">Dieses Repository hat kein Remote namens %1$s, also gibt es kein Push-Ziel.</string>
     <string name="port4_gitreview4_push_nothing">Nichts zu pushen: %1$s hat jeden Commit.</string>
@@ -69,11 +69,11 @@
     <string name="port4_gitreview4_commit_everything">Nichts ist vorgemerkt: Alle geänderten Dateien, auch neue, werden vorgemerkt und committet.</string>
     <string name="port4_gitreview4_commit_message">Commit-Nachricht</string>
     <string name="port4_gitreview4_commit_no_push">Es wird nichts gepusht: Pushen fragt eigens.</string>
-    <string name="port4_gitreview4_push_title">%1$s nach %2$s pushen?</string>
-    <string name="port4_gitreview4_push_body_upstream">Sendet die neuen Commits dieses Branches an %1$s unter %2$s. Sein Upstream ist %3$s.</string>
-    <string name="port4_gitreview4_push_body_new">Sendet diesen Branch an %1$s unter %2$s und macht %3$s zu seinem Upstream.</string>
+    <string name="port4_gitreview4_push_title">Diesen Branch pushen?</string>
+    <string name="port4_gitreview4_push_body_upstream">Sendet die neuen Commits dieses Branches an seinen Upstream.</string>
+    <string name="port4_gitreview4_push_body_new">Dieser Branch hat noch keinen Upstream: Der Push sendet ihn und legt einen fest.</string>
     <string name="port4_gitreview4_pr_title">Pull-Request öffnen?</string>
-    <string name="port4_gitreview4_pr_body">Pusht zuerst %1$s nach %2$s unter %3$s, dann öffnet GitHubs gh einen Pull-Request mit dem Titel aus den Commits. Alle, die das Repository sehen, sehen ihn.</string>
+    <string name="port4_gitreview4_pr_body">Pusht zuerst diesen Branch, dann öffnet GitHubs gh einen Pull Request mit einem Titel aus seinen Commits. Alle, die das Repository sehen, sehen ihn.</string>
     <string name="port4_gitreview4_switch_title">Zu %1$s wechseln?</string>
     <string name="port4_gitreview4_switch_body">Deine nicht committeten Änderungen kommen mit. Würden sie überschrieben, lehnt Git ab und nichts ändert sich.</string>
     <string name="port4_gitreview4_switch_button">Wechseln</string>
@@ -117,6 +117,12 @@
     <string name="port4_gitreview4_remove_button">Worktree entfernen</string>
     <string name="port4_gitreview4_force_git_says">Git hat das Entfernen abgelehnt:</string>
     <string name="port4_gitreview4_force_lost">Trotzdem entfernen löscht seine nicht committeten Änderungen und neuen Dateien endgültig.</string>
+    <string name="port4_gitreview4_push_button">Nach %1$s pushen</string>
+    <string name="port4_gitreview4_fact_branch">Branch</string>
+    <string name="port4_gitreview4_fact_remote">Remote</string>
+    <string name="port4_gitreview4_fact_url">URL</string>
+    <string name="port4_gitreview4_fact_upstream">Upstream</string>
+    <string name="port4_gitreview4_fact_new_upstream">Neuer Upstream</string>
     <plurals name="port4_gitreview4_discard_count">
         <item quantity="one">%1$d Datei verwerfen</item>
         <item quantity="other">%1$d Dateien verwerfen</item>

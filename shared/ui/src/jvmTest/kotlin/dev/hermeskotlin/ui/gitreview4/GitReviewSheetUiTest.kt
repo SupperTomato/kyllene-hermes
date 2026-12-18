@@ -99,9 +99,11 @@ class GitReviewSheetUiTest {
         val actions = mutableListOf<GitAction>()
         show(ready, actions)
         onNodeWithText("Push").performClick()
-        onNodeWithText("Push fix/blank-lines to origin?").assertExists()
+        onNodeWithText("Push this branch?").assertExists()
+        onNodeWithText("origin").assertExists()
+        onNodeWithText("https://git.fixture.example/team/app.git").assertExists()
         assertTrue(actions.isEmpty())
-        onAllNodes(hasText("Push") and hasClickAction()).onLast().performClick()
+        onNode(hasText("Push to origin") and hasClickAction()).performClick()
         assertEquals(listOf<GitAction>(GitAction.Push(status.pushTarget() as GitPushTarget.Known)), actions)
     }
 
@@ -111,6 +113,6 @@ class GitReviewSheetUiTest {
         show(ready.copy(status = status.copy(remotes = null, upstream = null, pushRemote = null)), actions)
         onNodeWithText("Push").assertIsNotEnabled()
         onNodeWithText("Open pull request").assertIsNotEnabled()
-        onNodeWithText("Push and pull requests need the port4-gitreview4 gateway patch: this Hermes doesn’t say which remote they would go to.").assertExists()
+        onNodeWithText("stay off until the gateway has the patch port4-gitreview4", substring = true).assertExists()
     }
 }

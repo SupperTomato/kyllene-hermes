@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
@@ -301,7 +302,7 @@ private fun ShipBar(state: GitReviewState, status: GitStatus, onAsk: (GitAsk) ->
         )
     }
     when (target) {
-        GitPushTarget.NeedsPatch -> Note(inset = 14.dp, words = stringResource(Res.string.port4_gitreview4_push_needs_patch))
+        GitPushTarget.NeedsPatch -> Callout(Lucide.CloudOff, stringResource(Res.string.port4_gitreview4_push_needs_patch))
         GitPushTarget.Detached -> Note(inset = 14.dp, words = stringResource(Res.string.port4_gitreview4_push_detached))
         is GitPushTarget.NoRemote -> Note(inset = 14.dp, words = stringResource(Res.string.port4_gitreview4_push_no_remote, target.remote))
         is GitPushTarget.Known -> {
@@ -627,21 +628,21 @@ private fun GitReviewDialogs(
         is GitAsk.Discard -> DiscardDialog(files, ask.file, compact, cancel, onClose) { go(GitAction.Discard(ask.file)) }
         GitAsk.Commit -> if (status != null) CommitDialog(status, compact, cancel, onClose) { message -> go(GitAction.Commit(message)) }
         is GitAsk.Push -> Confirm(
-            title = stringResource(Res.string.port4_gitreview4_push_title, ask.target.branch, ask.target.remote),
-            message = if (ask.target.upstream != null) {
-                stringResource(Res.string.port4_gitreview4_push_body_upstream, ask.target.remote, ask.target.url, ask.target.upstream.orEmpty())
-            } else {
-                stringResource(Res.string.port4_gitreview4_push_body_new, ask.target.remote, ask.target.url, "${ask.target.remote}/${ask.target.branch}")
-            },
-            confirm = stringResource(Res.string.port4_gitreview4_push),
+            title = stringResource(Res.string.port4_gitreview4_push_title),
+            message = stringResource(if (ask.target.upstream != null) Res.string.port4_gitreview4_push_body_upstream else Res.string.port4_gitreview4_push_body_new),
+            confirm = stringResource(Res.string.port4_gitreview4_push_button, ask.target.remote),
             cancel = cancel, compact = compact, onClose = onClose, onConfirm = { go(GitAction.Push(ask.target)) },
-        )
+        ) {
+            Destination(ask.target, upstream = ask.target.upstream ?: "${ask.target.remote}/${ask.target.branch}", newUpstream = ask.target.upstream == null)
+        }
         is GitAsk.PullRequest -> Confirm(
             title = stringResource(Res.string.port4_gitreview4_pr_title),
-            message = stringResource(Res.string.port4_gitreview4_pr_body, ask.target.branch, ask.target.remote, ask.target.url),
+            message = stringResource(Res.string.port4_gitreview4_pr_body),
             confirm = stringResource(Res.string.port4_gitreview4_create_pr),
             cancel = cancel, compact = compact, onClose = onClose, onConfirm = { go(GitAction.CreatePullRequest(ask.target)) },
-        )
+        ) {
+            Destination(ask.target)
+        }
         is GitAsk.Switch -> Confirm(
             title = stringResource(Res.string.port4_gitreview4_switch_title, ask.branch),
             message = stringResource(Res.string.port4_gitreview4_switch_body),
@@ -828,6 +829,37 @@ private fun AddWorktreeDialog(compact: Boolean, cancel: String, onClose: () -> U
         onConfirm = { onConfirm(field.text.toString().trim().ifEmpty { null }) },
     ) {
         TextField(field, label = stringResource(Res.string.port4_gitreview4_add_name), modifier = Modifier.fillMaxWidth())
+    }
+}
+
+/** Where a push goes: the branch, the remote, its URL and the upstream, each on its own line in mono. */
+@Composable
+private fun Destination(target: GitPushTarget.Known, upstream: String? = null, newUpstream: Boolean = false) {
+    Column(
+        Modifier.fillMaxWidth().background(Theme[colors][well], RoundedCornerShape(Theme[radii][radiusMedium])).padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        DestinationLine(stringResource(Res.string.port4_gitreview4_fact_branch), target.branch)
+        DestinationLine(stringResource(Res.string.port4_gitreview4_fact_remote), target.remote)
+        DestinationLine(stringResource(Res.string.port4_gitreview4_fact_url), target.url, maxLines = 3)
+        if (upstream != null) {
+            DestinationLine(stringResource(if (newUpstream) Res.string.port4_gitreview4_fact_new_upstream else Res.string.port4_gitreview4_fact_upstream), upstream)
+        }
+    }
+}
+
+@Composable
+private fun DestinationLine(label: String, value: String, maxLines: Int = 1) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(label, style = Theme[typography][caption], color = Theme[colors][textSecondary], maxLines = 2, modifier = Modifier.width(78.dp).padding(top = 1.dp))
+        Text(
+            value,
+            style = Theme[typography][code].copy(fontSize = 12.5.sp, fontWeight = FontWeight.Medium),
+            color = Theme[colors][dev.hermeskotlin.designsystem.text],
+            maxLines = maxLines,
+            overflow = if (maxLines == 1) TextOverflow.MiddleEllipsis else TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 

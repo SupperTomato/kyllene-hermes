@@ -18,7 +18,7 @@
     <string name="port4_gitreview4_detached">Detached HEAD</string>
     <string name="port4_gitreview4_ahead_behind">%1$d ahead · %2$d behind</string>
     <string name="port4_gitreview4_push_to">Pushes to %1$s · %2$s</string>
-    <string name="port4_gitreview4_push_needs_patch">Push and pull requests need the port4-gitreview4 gateway patch: this Hermes doesn’t say which remote they would go to.</string>
+    <string name="port4_gitreview4_push_needs_patch">Push and Open pull request stay off until the gateway has the patch port4-gitreview4 (gateway-git-push-target.patch). Without it, this Hermes doesn’t say which remote a push would go to.</string>
     <string name="port4_gitreview4_push_detached">On a detached HEAD there is no branch to push.</string>
     <string name="port4_gitreview4_push_no_remote">This repository has no remote named %1$s, so there is nowhere to push.</string>
     <string name="port4_gitreview4_push_nothing">Nothing to push: %1$s has every commit.</string>
@@ -69,11 +69,11 @@
     <string name="port4_gitreview4_commit_everything">Nothing is staged, so this stages every changed file, new files included, and commits them all.</string>
     <string name="port4_gitreview4_commit_message">Commit message</string>
     <string name="port4_gitreview4_commit_no_push">Nothing is pushed: pushing asks separately.</string>
-    <string name="port4_gitreview4_push_title">Push %1$s to %2$s?</string>
-    <string name="port4_gitreview4_push_body_upstream">Sends this branch’s new commits to %1$s at %2$s. Its upstream is %3$s.</string>
-    <string name="port4_gitreview4_push_body_new">Sends this branch to %1$s at %2$s and makes %3$s its upstream.</string>
+    <string name="port4_gitreview4_push_title">Push this branch?</string>
+    <string name="port4_gitreview4_push_body_upstream">Sends this branch’s new commits to its upstream.</string>
+    <string name="port4_gitreview4_push_body_new">This branch has no upstream yet: the push sends it and sets one.</string>
     <string name="port4_gitreview4_pr_title">Open a pull request?</string>
-    <string name="port4_gitreview4_pr_body">Pushes %1$s to %2$s at %3$s first, then GitHub’s gh opens a pull request titled from its commits. Anyone who can see the repository can see it.</string>
+    <string name="port4_gitreview4_pr_body">Pushes this branch first, then GitHub’s gh opens a pull request titled from its commits. Anyone who can see the repository can see it.</string>
     <string name="port4_gitreview4_switch_title">Switch to %1$s?</string>
     <string name="port4_gitreview4_switch_body">Your uncommitted changes come along. If they would be overwritten, Git refuses and nothing changes.</string>
     <string name="port4_gitreview4_switch_button">Switch</string>
@@ -117,6 +117,12 @@
     <string name="port4_gitreview4_remove_button">Remove worktree</string>
     <string name="port4_gitreview4_force_git_says">Git refused to remove it:</string>
     <string name="port4_gitreview4_force_lost">Removing anyway deletes its uncommitted changes and new files for good.</string>
+    <string name="port4_gitreview4_push_button">Push to %1$s</string>
+    <string name="port4_gitreview4_fact_branch">Branch</string>
+    <string name="port4_gitreview4_fact_remote">Remote</string>
+    <string name="port4_gitreview4_fact_url">URL</string>
+    <string name="port4_gitreview4_fact_upstream">Upstream</string>
+    <string name="port4_gitreview4_fact_new_upstream">New upstream</string>
     <plurals name="port4_gitreview4_discard_count">
         <item quantity="one">Discard %1$d file</item>
         <item quantity="other">Discard %1$d files</item>
