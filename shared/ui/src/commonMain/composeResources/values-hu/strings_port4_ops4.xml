@@ -75,6 +75,9 @@
     <string name="ops4_host_snoozed">Halasztva: egy óra múlva újra szól, ha még fennáll</string>
     <string name="ops4_host_unreachable_now">Nem válaszol</string>
     <string name="ops4_host_value_now">Utoljára %1$d%</string>
+    <string name="ops4_diag_group">Diagnosztika</string>
+    <string name="ops4_diag_share">Diagnosztika megosztása</string>
+    <string name="ops4_diag_building">Diagnosztikai fájl készül…</string>
     <plurals name="ops4_jobs_count">
         <item quantity="one">%1$d feladat</item>
         <item quantity="other">%1$d feladat</item>

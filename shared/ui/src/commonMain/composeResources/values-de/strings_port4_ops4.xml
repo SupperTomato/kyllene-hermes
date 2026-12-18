@@ -75,6 +75,9 @@
     <string name="ops4_host_snoozed">Verschoben: in einer Stunde erneut, falls noch aktiv</string>
     <string name="ops4_host_unreachable_now">Antwortet nicht</string>
     <string name="ops4_host_value_now">Zuletzt bei %1$d%</string>
+    <string name="ops4_diag_group">Diagnose</string>
+    <string name="ops4_diag_share">Diagnose teilen</string>
+    <string name="ops4_diag_building">Diagnosedatei wird erstellt…</string>
     <plurals name="ops4_jobs_count">
         <item quantity="one">%1$d Aufgabe</item>
         <item quantity="other">%1$d Aufgaben</item>

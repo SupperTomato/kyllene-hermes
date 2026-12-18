@@ -1120,6 +1120,8 @@ private fun AboutPage(d: LunaSettingsDeps) {
             // Release channel, Wi-Fi only, what's new, the crash collector (AppDesktopSettings.kt).
             AppDesktopUpdateRows(settings, onUpdate)
         }
+        // Share diagnostics and the connection timing log (Ops4DiagnosticsRows.kt).
+        LunaGroup(stringResource(Res.string.ops4_diag_group)) { Ops4DiagnosticsRows(settings, onUpdate) }
         LunaGroup(stringResource(Res.string.luna_settings_group_hermes)) {
             InfoRow(
                 stringResource(Res.string.settings_gateway),

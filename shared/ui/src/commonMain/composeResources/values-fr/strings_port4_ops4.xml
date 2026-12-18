@@ -75,6 +75,9 @@
     <string name="ops4_host_snoozed">Reporté : nouvelle alerte dans une heure si elle dure</string>
     <string name="ops4_host_unreachable_now">Ne répond pas</string>
     <string name="ops4_host_value_now">Dernière valeur : %1$d%</string>
+    <string name="ops4_diag_group">Diagnostic</string>
+    <string name="ops4_diag_share">Partager le diagnostic</string>
+    <string name="ops4_diag_building">Création du fichier de diagnostic…</string>
     <plurals name="ops4_jobs_count">
         <item quantity="one">%1$d tâche</item>
         <item quantity="other">%1$d tâches</item>

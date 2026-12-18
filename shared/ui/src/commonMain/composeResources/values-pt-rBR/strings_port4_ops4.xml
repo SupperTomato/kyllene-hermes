@@ -75,6 +75,9 @@
     <string name="ops4_host_snoozed">Adiado: avisa de novo em uma hora se continuar</string>
     <string name="ops4_host_unreachable_now">Não responde</string>
     <string name="ops4_host_value_now">Última leitura: %1$d%</string>
+    <string name="ops4_diag_group">Diagnóstico</string>
+    <string name="ops4_diag_share">Compartilhar diagnóstico</string>
+    <string name="ops4_diag_building">Criando o arquivo de diagnóstico…</string>
     <plurals name="ops4_jobs_count">
         <item quantity="one">%1$d tarefa</item>
         <item quantity="other">%1$d tarefas</item>

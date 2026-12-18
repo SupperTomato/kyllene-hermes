@@ -75,6 +75,9 @@
     <string name="ops4_host_snoozed">已推迟：一小时后若仍存在会再次提醒</string>
     <string name="ops4_host_unreachable_now">无响应</string>
     <string name="ops4_host_value_now">最近为 %1$d%</string>
+    <string name="ops4_diag_group">诊断</string>
+    <string name="ops4_diag_share">分享诊断信息</string>
+    <string name="ops4_diag_building">正在生成诊断文件…</string>
     <plurals name="ops4_jobs_count">
         <item quantity="other">%1$d 个任务</item>
     </plurals>
