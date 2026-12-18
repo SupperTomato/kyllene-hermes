@@ -61,7 +61,7 @@ internal fun Look4AvatarRows(settings: AppSettings, onUpdate: ((AppSettings) -> 
                     Column(
                         Modifier.weight(1f).clip(shape)
                             .background(Theme[colors][if (selected) accentSoft else surface])
-                            .border(1.dp, Theme[colors][if (selected) accentText else stroke], shape)
+                            .border(1.dp, Theme[colors][if (selected) accentText else strokeStrong], shape)
                             .selectable(selected, role = Role.RadioButton, onClick = { onUpdate { it.copy(look4 = it.look4.copy(avatarModel = model)) } })
                             .padding(vertical = 6.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,

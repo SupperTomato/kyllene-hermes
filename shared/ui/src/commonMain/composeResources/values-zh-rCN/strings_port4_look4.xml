@@ -2,7 +2,7 @@
 <resources>
     <string name="look4_schedule_title">主题时段</string>
     <string name="look4_schedule_use">按时间切换主题</string>
-    <string name="look4_schedule_detail">使用本地时间，并等待回复结束。</string>
+    <string name="look4_schedule_detail">按本地时间在回复之间切换。</string>
     <string name="look4_schedule_empty">在调色板编辑器中保存主题后即可在此使用。</string>
     <string name="look4_schedule_eink">电子墨水模式开启时暂停。</string>
     <string name="look4_schedule_skip">跳过</string>
@@ -17,7 +17,7 @@
     <string name="look4_request_detail">复制请求并粘贴到聊天中，然后描述想要的外观。</string>
     <string name="look4_request">请为 Luna 设计一个主题。用 luna-theme 代码块回复，JSON 中包含 name、background 和 accent，可选 foreground 和 secondary。请使用六位十六进制颜色。我想要的风格：</string>
     <string name="look4_avatar">说话头像</string>
-    <string name="look4_avatar_detail">在语音聊天中用角色替换月亮。点按角色可改变表情。</string>
+    <string name="look4_avatar_detail">点按语音头像可改变表情。</string>
     <string name="look4_avatar_model">头像模型</string>
     <string name="look4_avatar_round">圆形</string>
     <string name="look4_avatar_cloud">云朵</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="look4_schedule_title">Design-Zeitplan</string>
     <string name="look4_schedule_use">Design nach Uhrzeit wechseln</string>
-    <string name="look4_schedule_detail">Nutzt deine Ortszeit und wartet auf das Ende von Antworten.</string>
+    <string name="look4_schedule_detail">Wechselt zwischen Antworten nach Ortszeit.</string>
     <string name="look4_schedule_empty">Speichere Designs im Paletteneditor, um sie hier zu verwenden.</string>
     <string name="look4_schedule_eink">Pausiert, solange E Ink aktiv ist.</string>
     <string name="look4_schedule_skip">Überspringen</string>
@@ -17,7 +17,7 @@
     <string name="look4_request_detail">Kopiere die Anfrage in den Chat und beschreibe das gewünschte Design.</string>
     <string name="look4_request">Erstelle ein Design für Luna. Antworte mit einem luna-theme-Codeblock mit den JSON-Schlüsseln name, background, accent und optional foreground und secondary. Verwende sechsstellige Hexfarben. Gewünschter Stil:</string>
     <string name="look4_avatar">Sprechender Avatar</string>
-    <string name="look4_avatar_detail">Zeigt im Sprachchat eine Figur statt des Mondes. Antippen ändert ihren Gesichtsausdruck.</string>
+    <string name="look4_avatar_detail">Tippe auf den Avatar, um seinen Gesichtsausdruck zu ändern.</string>
     <string name="look4_avatar_model">Avatar-Modell</string>
     <string name="look4_avatar_round">Rund</string>
     <string name="look4_avatar_cloud">Wolke</string>

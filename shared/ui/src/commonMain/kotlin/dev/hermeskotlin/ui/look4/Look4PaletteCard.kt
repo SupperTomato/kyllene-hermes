@@ -73,7 +73,7 @@ internal fun Look4PaletteCard(
     DisableSelection {
         Column(
             Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(shape)
-                .background(Theme[colors][surface]).border(1.dp, Theme[colors][stroke], shape).padding(12.dp),
+                .background(Theme[colors][surface]).border(1.dp, Theme[colors][strokeStrong], shape).padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(spec.name, style = Theme[typography][body], color = Theme[colors][text], maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -88,7 +88,7 @@ internal fun Look4PaletteCard(
                     Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
                         for (role in listOf(Appearance3Tokens.SURFACE, Appearance3Tokens.USER_BUBBLE, Appearance3Tokens.ACCENT)) {
                             Box(Modifier.size(width = 28.dp, height = 14.dp).background(swatch(role), inner)
-                                .border(1.dp, lerp(swatch(role), swatch(Appearance3Tokens.TEXT), 0.35f), inner))
+                                .border(1.dp, lerp(swatch(role), swatch(Appearance3Tokens.TEXT), 0.60f), inner))
                         }
                     }
                 }
@@ -104,7 +104,7 @@ internal fun Look4PaletteCard(
                     style = Theme[typography][bodySmall],
                     color = Theme[colors][textSecondary],
                 )
-                if (onUndo != null) Button(stringResource(Res.string.look4_undo), onClick = onUndo, size = ButtonSize.Small, variant = ButtonVariant.Secondary)
+                if (onUndo != null) Button(stringResource(Res.string.look4_undo), onClick = onUndo, size = ButtonSize.Small, variant = ButtonVariant.Outline)
                 if (onApply != null) Button(stringResource(Res.string.common_apply), onClick = onApply, size = ButtonSize.Small)
             }
         }
@@ -119,6 +119,6 @@ internal fun Look4ThemeRequestRow() {
     Field(stringResource(Res.string.look4_request_title), detail = stringResource(Res.string.look4_request_detail)) {
         Button(stringResource(Res.string.app_copy), onClick = {
             scope.launch { clipboard.setClipEntry(plainTextClipEntry(prompt)) }
-        }, variant = ButtonVariant.Secondary, size = ButtonSize.Small)
+        }, variant = ButtonVariant.Outline, size = ButtonSize.Small)
     }
 }

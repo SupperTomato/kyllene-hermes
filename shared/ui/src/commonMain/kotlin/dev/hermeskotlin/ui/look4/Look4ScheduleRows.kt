@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -67,7 +67,7 @@ internal fun Look4ScheduleRows(settings: AppSettings, onUpdate: ((AppSettings) -
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(label, Modifier.weight(1f), style = Theme[typography][body], color = Theme[colors][text], overflow = TextOverflow.Ellipsis, maxLines = 2)
-            Button(clockTime(slot.startMinute), size = ButtonSize.Small, variant = ButtonVariant.Secondary, onClick = { time = true })
+            Button(clockTime(slot.startMinute), size = ButtonSize.Small, variant = ButtonVariant.Outline, onClick = { time = true })
             DropdownMenu(
                 expanded = menu,
                 onExpandedChange = { menu = it },
@@ -88,10 +88,10 @@ internal fun Look4ScheduleRows(settings: AppSettings, onUpdate: ((AppSettings) -
                 Button(
                     if (name.length > 13) name.take(12) + "…" else name,
                     onClick = { menu = true },
-                    modifier = Modifier.widthIn(max = 132.dp),
+                    modifier = Modifier.width(118.dp),
                     accessibleLabel = name,
                     size = ButtonSize.Small,
-                    variant = ButtonVariant.Secondary,
+                    variant = ButtonVariant.Outline,
                     trailingIcon = Lucide.ChevronDown,
                 )
             }
@@ -121,7 +121,7 @@ internal fun Look4ScheduleTime(label: String, initialMinute: Int, onDismiss: () 
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Look4TimeStep(minute / 60, 1, 24, Res.string.phone_later_hour, Res.string.phone_earlier_hour) { minute = it * 60 + minute % 60 }
-            Text(":", style = Theme[typography][display], color = Theme[colors][textTertiary], modifier = Modifier.padding(horizontal = 4.dp))
+            Text(":", style = Theme[typography][display], color = Theme[colors][textSecondary], modifier = Modifier.padding(horizontal = 4.dp))
             Look4TimeStep(minute % 60, 5, 60, Res.string.phone_later_minutes, Res.string.phone_earlier_minutes) { minute = minute / 60 * 60 + it }
         }
     }
@@ -131,8 +131,8 @@ internal fun Look4ScheduleTime(label: String, initialMinute: Int, onDismiss: () 
 private fun Look4TimeStep(value: Int, step: Int, wrap: Int, more: StringResource, less: StringResource, onChange: (Int) -> Unit) {
     val ink = Theme[colors][accentText]
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        IconButton(Lucide.ChevronUp, stringResource(more), tint = ink, onClick = { onChange((value + step).mod(wrap)) })
+        IconButton(Lucide.ChevronUp, stringResource(more), tint = ink, iconSize = 26.dp, onClick = { onChange((value + step).mod(wrap)) })
         Text(value.toString().padStart(2, '0'), style = Theme[typography][display], color = Theme[colors][text])
-        IconButton(Lucide.ChevronDown, stringResource(less), tint = ink, onClick = { onChange((value - step).mod(wrap)) })
+        IconButton(Lucide.ChevronDown, stringResource(less), tint = ink, iconSize = 26.dp, onClick = { onChange((value - step).mod(wrap)) })
     }
 }

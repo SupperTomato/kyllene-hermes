@@ -2,7 +2,7 @@
 <resources>
     <string name="look4_schedule_title">Horario de temas</string>
     <string name="look4_schedule_use">Cambiar tema según la hora</string>
-    <string name="look4_schedule_detail">Usa tu hora local y espera a que terminen las respuestas.</string>
+    <string name="look4_schedule_detail">Cambia entre respuestas según la hora local.</string>
     <string name="look4_schedule_empty">Guarda temas en el editor de paletas para usarlos aquí.</string>
     <string name="look4_schedule_eink">En pausa mientras E Ink está activo.</string>
     <string name="look4_schedule_skip">Omitir</string>
@@ -17,7 +17,7 @@
     <string name="look4_request_detail">Copia la solicitud en el chat y describe el estilo que quieres.</string>
     <string name="look4_request">Crea un tema para Luna. Responde con un bloque de código luna-theme que contenga las claves JSON name, background, accent y, opcionalmente, foreground y secondary. Usa colores hexadecimales de seis dígitos. Estilo deseado:</string>
     <string name="look4_avatar">Avatar parlante</string>
-    <string name="look4_avatar_detail">Muestra un personaje en vez de la luna en el chat de voz. Tócalo para cambiar su expresión.</string>
+    <string name="look4_avatar_detail">Toca el avatar de voz para cambiar su expresión.</string>
     <string name="look4_avatar_model">Modelo de avatar</string>
     <string name="look4_avatar_round">Circular</string>
     <string name="look4_avatar_cloud">Nube</string>
