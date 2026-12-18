@@ -1020,6 +1020,20 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity=".ea3pip"
             android:theme="@style/Theme.HermesKotlin" />
+        <!-- The Hermes keyboard (sensitivecontrol/): disabled until its switch in Settings is on. -->
+        <service
+            android:name=".sensitivecontrol.SensitiveKeyboardService"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/sc_keyboard_label"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/sc_keyboard_method" />
+        </service>
         <service
             android:name=".entry3.Entry3ScreenReaderService"
             android:enabled="false"

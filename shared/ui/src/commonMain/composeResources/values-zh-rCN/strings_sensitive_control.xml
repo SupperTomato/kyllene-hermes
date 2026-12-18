@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_title">敏感权限</string>
+    <string name="sc_entry_detail">Hermes 键盘、说话键、在 Termux 中运行。全部关闭</string>
+    <string name="sc_entry_detail_on">已开启 %1$d 项</string>
+    <string name="sc_page_note">每一项都让 Kyllene 在这部手机上做比普通应用更多的事。全部默认关闭；每一项还需要你在 Android 中亲自完成一步，而且没有一项会让 Hermes 看到或操控手机。</string>
+    <string name="sc_section_keyboard">Hermes 键盘</string>
+    <string name="sc_keyboard_note">适用于任何应用的键盘：用“设置 › 语音”中选择的引擎向输入框听写，并通过 Hermes 改写、翻译或回复其中的文字。它从不记录、保存或发送你输入的内容。只有你点按的转换才会把输入框的文字（或选中的部分）作为新对话发送：这是一次付费回合，第一次会先询问。在密码框中它什么也不做；在隐私输入框（无痕）中只使用手机自己的识别器，不会发送任何内容给 Hermes。</string>
+    <string name="sc_keyboard">Hermes 键盘</string>
+    <string name="sc_keyboard_detail">在 Android 的键盘列表中提供 Kyllene 键盘</string>
+    <string name="sc_keyboard_list">在 Android 的键盘列表中开启</string>
+    <string name="sc_keyboard_pick">切换到 Hermes 键盘</string>
+    <string name="sc_keyboard_translate">翻译为</string>
+    <string name="sc_keyboard_translate_detail">键盘“翻译”所用的目标语言</string>
+    <string name="sc_keyboard_agreed">转换无需询问即发送</string>
+    <string name="sc_keyboard_agreed_detail">你在第一次时已同意。关闭后会再次询问</string>
+</resources>

@@ -714,6 +714,9 @@ data class AppSettings(
     val appearance3Device: Appearance3DeviceSettings = Appearance3DeviceSettings(),
     /** Cards and widgets in replies, round 3: reply choices, diagrams and charts, video cards, files changed, the memory notice, the PR card (ReplyCardsSettings.kt). */
     val replyCards: ReplyCardsSettings = ReplyCardsSettings(),
+    /** Sensitive Android powers, all off: the Hermes keyboard, the talk key, Run in Termux (SensitiveControlSettings.kt). This device's only. */
+    @DeviceLocal
+    val sensitiveControl: SensitiveControlSettings = SensitiveControlSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

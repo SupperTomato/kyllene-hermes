@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_title">Heikle Befugnisse</string>
+    <string name="sc_entry_detail">Hermes-Tastatur, Sprechtaste, In Termux ausführen. Alle aus</string>
+    <string name="sc_entry_detail_on">%1$d an</string>
+    <string name="sc_page_note">Jede davon lässt Kyllene auf diesem Telefon mehr tun, als eine App üblicherweise darf. Alle sind aus; jede braucht außerdem einen Schritt in Android, den nur du machen kannst, und keine lässt Hermes das Telefon sehen oder steuern.</string>
+    <string name="sc_section_keyboard">Hermes-Tastatur</string>
+    <string name="sc_keyboard_note">Eine Tastatur für jede App: in das Feld diktieren, mit der Engine aus Einstellungen › Sprache, und seinen Text über Hermes umschreiben, übersetzen oder beantworten. Sie protokolliert, speichert und sendet nie, was du tippst. Nur eine Umwandlung, die du antippst, sendet den Text des Felds (oder die Auswahl) als neuen Chat: ein kostenpflichtiger Zug, und beim ersten Mal wird gefragt. In Passwortfeldern tut sie nichts; in privaten Feldern (Inkognito) arbeitet nur die Spracherkennung des Telefons, und nichts geht an Hermes.</string>
+    <string name="sc_keyboard">Hermes-Tastatur</string>
+    <string name="sc_keyboard_detail">Bietet Kyllene als Tastatur in der Tastaturliste von Android an</string>
+    <string name="sc_keyboard_list">In der Tastaturliste von Android einschalten</string>
+    <string name="sc_keyboard_pick">Zur Hermes-Tastatur wechseln</string>
+    <string name="sc_keyboard_translate">Übersetzen in</string>
+    <string name="sc_keyboard_translate_detail">Die Sprache, in die „Übersetzen“ der Tastatur schreibt</string>
+    <string name="sc_keyboard_agreed">Umwandlungen senden ohne Nachfrage</string>
+    <string name="sc_keyboard_agreed_detail">Du hast beim ersten Mal zugestimmt. Ausschalten, um wieder gefragt zu werden</string>
+</resources>

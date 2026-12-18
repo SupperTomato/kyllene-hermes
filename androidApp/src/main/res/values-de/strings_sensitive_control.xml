@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_keyboard_label">Hermes-Tastatur (Kyllene)</string>
+    <string name="sc_ime_paid">Hermes, ein bezahlter Zug:</string>
+    <string name="sc_ime_rephrase">Umformulieren</string>
+    <string name="sc_ime_grammar">Grammatik</string>
+    <string name="sc_ime_shorter">Kürzer</string>
+    <string name="sc_ime_formal">Förmlich</string>
+    <string name="sc_ime_friendly">Freundlicher</string>
+    <string name="sc_ime_bullets">Stichpunkte</string>
+    <string name="sc_ime_summarize">Zusammenfassen</string>
+    <string name="sc_ime_translate">Übersetzen</string>
+    <string name="sc_ime_replies">3 Antworten</string>
+    <string name="sc_ime_say">Sagen, was tun</string>
+    <string name="sc_ime_say_hint">Sag, wie der Text sich ändern soll …</string>
+    <string name="sc_ime_next">Nächste Tastatur</string>
+    <string name="sc_ime_mic">Diktieren</string>
+    <string name="sc_ime_stop">Stopp</string>
+    <string name="sc_ime_writing">Schreibe …</string>
+    <string name="sc_ime_space">Leerzeichen</string>
+    <string name="sc_ime_delete">Löschen</string>
+    <string name="sc_ime_enter">Eingabe</string>
+    <string name="sc_ime_turned_off">Die Hermes-Tastatur ist in Kyllenes Einstellungen aus.</string>
+    <string name="sc_ime_password">Hermes ist in Passwortfeldern aus.</string>
+    <string name="sc_ime_private">Privates Feld: nur die Spracherkennung des Telefons. Nichts geht an Hermes.</string>
+    <string name="sc_ime_private_off">Privates Feld: nichts geht an Hermes, und dieses Telefon hat keine eigene Spracherkennung.</string>
+    <string name="sc_ime_where_gateway">Diktat: Audio geht an dein Gateway.</string>
+    <string name="sc_ime_where_phone">Diktat: auf diesem Telefon.</string>
+    <string name="sc_ime_where_gateway_address">Diktat: Audio geht an dein Gateway. Der Text dieses Felds wird nicht gesendet.</string>
+    <string name="sc_ime_where_phone_address">Diktat: auf diesem Telefon. Der Text dieses Felds wird nicht gesendet.</string>
+    <string name="sc_ime_no_mic">Erlaube Kyllene zuerst das Mikrofon.</string>
+    <string name="sc_ime_signed_out">Melde dich zuerst in Kyllene an.</string>
+    <string name="sc_ime_no_recognizer">Die Spracherkennung des Telefons konnte nicht starten.</string>
+    <string name="sc_ime_confirm">Das sendet den Text des Felds (oder die Auswahl) als neuen Chat an Hermes. Jede Umwandlung ist ein bezahlter Zug. Senden?</string>
+    <string name="sc_ime_send">An Hermes senden</string>
+    <string name="sc_ime_cancel">Abbrechen</string>
+    <string name="sc_ime_close">Schließen</string>
+    <string name="sc_ime_asking">Frage Hermes …</string>
+    <string name="sc_ime_failed">Hermes konnte es nicht.</string>
+    <string name="sc_ime_nothing_back">Hermes hat nichts zurückgeschickt.</string>
+    <string name="sc_ime_empty">Das Feld ist leer.</string>
+    <string name="sc_ime_too_long">Zu lang zum Senden: höchstens %1$d Zeichen.</string>
+    <string name="sc_ime_replace">Ersetzen</string>
+    <string name="sc_ime_insert">Einfügen</string>
+    <string name="sc_ime_use">%1$d nehmen</string>
+</resources>

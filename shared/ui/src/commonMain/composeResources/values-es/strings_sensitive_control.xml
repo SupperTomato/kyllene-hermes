@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_title">Permisos delicados</string>
+    <string name="sc_entry_detail">Teclado Hermes, tecla para hablar, Ejecutar en Termux. Todo desactivado</string>
+    <string name="sc_entry_detail_on">%1$d activados</string>
+    <string name="sc_page_note">Cada uno permite a Kyllene hacer en este teléfono más de lo que suele hacer una app. Todos están desactivados; cada uno necesita además un paso en Android que solo tú puedes dar, y ninguno deja que Hermes vea o maneje el teléfono.</string>
+    <string name="sc_section_keyboard">Teclado Hermes</string>
+    <string name="sc_keyboard_note">Un teclado para cualquier app: dicta en el campo con el motor elegido en Ajustes › Voz, y reescribe, traduce o responde su texto con Hermes. Nunca registra, guarda ni envía lo que escribes. Solo una transformación que tocas envía el texto del campo (o la parte seleccionada) como un chat nuevo: un turno de pago, y la primera vez pregunta. En campos de contraseña no hace nada; en campos privados (incógnito) solo funciona el reconocedor del propio teléfono y nada va a Hermes.</string>
+    <string name="sc_keyboard">Teclado Hermes</string>
+    <string name="sc_keyboard_detail">Ofrece Kyllene como teclado en la lista de teclados de Android</string>
+    <string name="sc_keyboard_list">Actívalo en la lista de teclados de Android</string>
+    <string name="sc_keyboard_pick">Cambiar al teclado Hermes</string>
+    <string name="sc_keyboard_translate">Traducir a</string>
+    <string name="sc_keyboard_translate_detail">El idioma en que escribe Traducir del teclado</string>
+    <string name="sc_keyboard_agreed">Las transformaciones se envían sin preguntar</string>
+    <string name="sc_keyboard_agreed_detail">Aceptaste la primera vez. Desactívalo para que vuelva a preguntar</string>
+</resources>

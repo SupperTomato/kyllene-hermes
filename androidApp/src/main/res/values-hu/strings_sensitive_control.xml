@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_keyboard_label">Hermes-billentyűzet (Kyllene)</string>
+    <string name="sc_ime_paid">Hermes, fizetős kör:</string>
+    <string name="sc_ime_rephrase">Átfogalmazás</string>
+    <string name="sc_ime_grammar">Nyelvtan</string>
+    <string name="sc_ime_shorter">Rövidebb</string>
+    <string name="sc_ime_formal">Hivatalos</string>
+    <string name="sc_ime_friendly">Barátságosabb</string>
+    <string name="sc_ime_bullets">Felsorolás</string>
+    <string name="sc_ime_summarize">Összefoglalás</string>
+    <string name="sc_ime_translate">Fordítás</string>
+    <string name="sc_ime_replies">3 válasz</string>
+    <string name="sc_ime_say">Mondd, mit tegyen</string>
+    <string name="sc_ime_say_hint">Mondd el, hogyan változzon a szöveg…</string>
+    <string name="sc_ime_next">Következő billentyűzet</string>
+    <string name="sc_ime_mic">Diktálás</string>
+    <string name="sc_ime_stop">Leállítás</string>
+    <string name="sc_ime_writing">Írás…</string>
+    <string name="sc_ime_space">Szóköz</string>
+    <string name="sc_ime_delete">Törlés</string>
+    <string name="sc_ime_enter">Enter</string>
+    <string name="sc_ime_turned_off">A Hermes-billentyűzet ki van kapcsolva a Kyllene beállításaiban.</string>
+    <string name="sc_ime_password">A Hermes jelszómezőkben ki van kapcsolva.</string>
+    <string name="sc_ime_private">Privát mező: csak a telefon saját felismerője. Semmi sem megy a Hermeshez.</string>
+    <string name="sc_ime_private_off">Privát mező: semmi sem megy a Hermeshez, és ennek a telefonnak nincs saját felismerője.</string>
+    <string name="sc_ime_where_gateway">Diktálás: a hang az átjáródra megy.</string>
+    <string name="sc_ime_where_phone">Diktálás: ezen a telefonon.</string>
+    <string name="sc_ime_where_gateway_address">Diktálás: a hang az átjáródra megy. Ennek a mezőnek a szövege nem megy el.</string>
+    <string name="sc_ime_where_phone_address">Diktálás: ezen a telefonon. Ennek a mezőnek a szövege nem megy el.</string>
+    <string name="sc_ime_no_mic">Előbb engedélyezd a mikrofont a Kyllene számára.</string>
+    <string name="sc_ime_signed_out">Előbb jelentkezz be a Kyllene-be.</string>
+    <string name="sc_ime_no_recognizer">A telefon felismerője nem tudott elindulni.</string>
+    <string name="sc_ime_confirm">Ez elküldi a mező szövegét (vagy a kijelölt részt) a Hermesnek új csevegésként. Minden átalakítás fizetős kör. Elküldöd?</string>
+    <string name="sc_ime_send">Küldés a Hermesnek</string>
+    <string name="sc_ime_cancel">Mégse</string>
+    <string name="sc_ime_close">Bezárás</string>
+    <string name="sc_ime_asking">Kérdezem a Hermest…</string>
+    <string name="sc_ime_failed">A Hermes nem tudta megcsinálni.</string>
+    <string name="sc_ime_nothing_back">A Hermes nem küldött vissza semmit.</string>
+    <string name="sc_ime_empty">A mező üres.</string>
+    <string name="sc_ime_too_long">Túl hosszú a küldéshez: legfeljebb %1$d karakter.</string>
+    <string name="sc_ime_replace">Csere</string>
+    <string name="sc_ime_insert">Beszúrás</string>
+    <string name="sc_ime_use">%1$d. használata</string>
+</resources>

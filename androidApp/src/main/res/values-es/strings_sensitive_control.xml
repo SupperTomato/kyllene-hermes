@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_keyboard_label">Teclado Hermes (Kyllene)</string>
+    <string name="sc_ime_paid">Hermes, un turno de pago:</string>
+    <string name="sc_ime_rephrase">Reformular</string>
+    <string name="sc_ime_grammar">Corregir</string>
+    <string name="sc_ime_shorter">Más corto</string>
+    <string name="sc_ime_formal">Formal</string>
+    <string name="sc_ime_friendly">Más amable</string>
+    <string name="sc_ime_bullets">Viñetas</string>
+    <string name="sc_ime_summarize">Resumir</string>
+    <string name="sc_ime_translate">Traducir</string>
+    <string name="sc_ime_replies">3 respuestas</string>
+    <string name="sc_ime_say">Di qué hacer</string>
+    <string name="sc_ime_say_hint">Di cómo cambiar el texto…</string>
+    <string name="sc_ime_next">Siguiente teclado</string>
+    <string name="sc_ime_mic">Dictar</string>
+    <string name="sc_ime_stop">Detener</string>
+    <string name="sc_ime_writing">Escribiendo…</string>
+    <string name="sc_ime_space">Espacio</string>
+    <string name="sc_ime_delete">Borrar</string>
+    <string name="sc_ime_enter">Intro</string>
+    <string name="sc_ime_turned_off">El teclado Hermes está desactivado en los ajustes de Kyllene.</string>
+    <string name="sc_ime_password">Hermes está desactivado en campos de contraseña.</string>
+    <string name="sc_ime_private">Campo privado: solo el reconocedor del teléfono. Nada va a Hermes.</string>
+    <string name="sc_ime_private_off">Campo privado: nada va a Hermes, y este teléfono no tiene reconocedor propio.</string>
+    <string name="sc_ime_where_gateway">Dictado: el audio va a tu gateway.</string>
+    <string name="sc_ime_where_phone">Dictado: en este teléfono.</string>
+    <string name="sc_ime_where_gateway_address">Dictado: el audio va a tu gateway. El texto de este campo no se envía.</string>
+    <string name="sc_ime_where_phone_address">Dictado: en este teléfono. El texto de este campo no se envía.</string>
+    <string name="sc_ime_no_mic">Primero permite el micrófono a Kyllene.</string>
+    <string name="sc_ime_signed_out">Inicia sesión en Kyllene primero.</string>
+    <string name="sc_ime_no_recognizer">El reconocedor del teléfono no pudo iniciarse.</string>
+    <string name="sc_ime_confirm">Esto envía el texto del campo (o la parte seleccionada) a Hermes como un chat nuevo. Cada transformación es un turno de pago. ¿Enviar?</string>
+    <string name="sc_ime_send">Enviar a Hermes</string>
+    <string name="sc_ime_cancel">Cancelar</string>
+    <string name="sc_ime_close">Cerrar</string>
+    <string name="sc_ime_asking">Preguntando a Hermes…</string>
+    <string name="sc_ime_failed">Hermes no pudo hacerlo.</string>
+    <string name="sc_ime_nothing_back">Hermes no devolvió nada.</string>
+    <string name="sc_ime_empty">El campo está vacío.</string>
+    <string name="sc_ime_too_long">Demasiado largo para enviar: hasta %1$d caracteres.</string>
+    <string name="sc_ime_replace">Reemplazar</string>
+    <string name="sc_ime_insert">Insertar</string>
+    <string name="sc_ime_use">Usar %1$d</string>
+</resources>
