@@ -60,4 +60,8 @@
     <string name="port4_chatnav4_side_back">Retour à %1$s</string>
     <string name="port4_chatnav4_side_parent">la discussion d’origine</string>
     <string name="port4_chatnav4_side_untitled">Discussion annexe</string>
+    <string name="port4_chatnav4_run_user">Travaille pour vous</string>
+    <string name="port4_chatnav4_run_bot">Travaille pour un autre bot</string>
+    <string name="port4_chatnav4_run_routine">Exécute une routine</string>
+    <string name="port4_chatnav4_run_routine_named">Routine : %1$s</string>
 </resources>

@@ -60,4 +60,8 @@
     <string name="port4_chatnav4_side_back">Voltar para %1$s</string>
     <string name="port4_chatnav4_side_parent">a conversa de origem</string>
     <string name="port4_chatnav4_side_untitled">Conversa paralela</string>
+    <string name="port4_chatnav4_run_user">Trabalhando para você</string>
+    <string name="port4_chatnav4_run_bot">Trabalhando para outro bot</string>
+    <string name="port4_chatnav4_run_routine">Executando uma rotina</string>
+    <string name="port4_chatnav4_run_routine_named">Rotina: %1$s</string>
 </resources>

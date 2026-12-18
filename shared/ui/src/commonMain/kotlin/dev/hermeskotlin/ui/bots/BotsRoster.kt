@@ -77,6 +77,7 @@ import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.rememberHoverIndication
+import dev.hermeskotlin.designsystem.fade
 import dev.hermeskotlin.core.bots.Bot
 import dev.hermeskotlin.core.bots.BotTrouble
 import dev.hermeskotlin.core.bots.rosterPreview
@@ -464,12 +465,15 @@ private fun BotCard(
         else -> BotTone.Idle
     }
     val preview = bot.rosterPreview()
+    // Whom its running turn is for: the user, another bot or a routine (chatnav4/ChatNav4RunFor.kt).
+    val run = dev.hermeskotlin.ui.chatnav4.rememberBotRun(bot.name, active = thinking)
+    val runInk = run?.let { dev.hermeskotlin.ui.chatnav4.botRunInk(it) }
     val (line, italic) = when {
         // Held up on the user beats everything: nothing moves until they answer.
         waiting != null -> waiting.label to false
         trouble != null -> trouble.problem.hint to false
         failingRoutine != null -> stringResource(Res.string.bots_routine_failed, failingRoutine.displayName) to false
-        thinking -> stringResource(Res.string.bots_thinking) to false
+        thinking -> (run?.let { dev.hermeskotlin.ui.chatnav4.botRunLine(it) } ?: stringResource(Res.string.bots_thinking)) to false
         working -> stringResource(Res.string.bots_working) to false
         preview?.fromBot != null -> "${preview.fromBot}: ${preview.text}" to true
         preview != null -> preview.text to false
@@ -572,21 +576,21 @@ private fun BotCard(
                     style = Theme[typography][bodySmall].copy(fontStyle = if (italic) FontStyle.Italic else FontStyle.Normal),
                     color = when (tone) {
                         BotTone.Attention -> Theme[colors][textSecondary]
-                        BotTone.Active -> Theme[colors][accentText]
+                        BotTone.Active -> runInk ?: Theme[colors][accentText]
                         BotTone.Idle -> Theme[colors][textTertiary]
                     },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            if (opening) Spinner(Modifier.size(14.dp)) else BotStatus(tone, unread)
+            if (opening) Spinner(Modifier.size(14.dp)) else BotStatus(tone, unread, runInk)
         }
     }
 }
 
 /** A warning when the bot needs help, or a dot for its activity and unread state. */
 @Composable
-private fun BotStatus(tone: BotTone, unread: Boolean) {
+private fun BotStatus(tone: BotTone, unread: Boolean, activeInk: Color? = null) {
     val unreadLabel = stringResource(Res.string.bots_unread)
     if (tone == BotTone.Attention) {
         Box(Modifier.semantics { if (unread) contentDescription = unreadLabel }) {
@@ -600,7 +604,7 @@ private fun BotStatus(tone: BotTone, unread: Boolean) {
         return
     }
     val (dot, ring) = when {
-        tone == BotTone.Active -> Theme[colors][accent] to Theme[colors][accentSoft]
+        tone == BotTone.Active -> (activeInk ?: Theme[colors][accent]) to (activeInk?.fade(0.22f) ?: Theme[colors][accentSoft])
         unread -> Theme[colors][accent] to Color.Transparent
         else -> Theme[colors][textMuted].copy(alpha = 0.5f) to Color.Transparent
     }

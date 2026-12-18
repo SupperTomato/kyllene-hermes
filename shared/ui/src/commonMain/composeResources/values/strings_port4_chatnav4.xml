@@ -60,4 +60,8 @@
     <string name="port4_chatnav4_side_back">Back to %1$s</string>
     <string name="port4_chatnav4_side_parent">the chat it came from</string>
     <string name="port4_chatnav4_side_untitled">Side chat</string>
+    <string name="port4_chatnav4_run_user">Working for you</string>
+    <string name="port4_chatnav4_run_bot">Working for another bot</string>
+    <string name="port4_chatnav4_run_routine">Running a routine</string>
+    <string name="port4_chatnav4_run_routine_named">Routine: %1$s</string>
 </resources>

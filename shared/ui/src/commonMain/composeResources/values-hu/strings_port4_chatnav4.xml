@@ -60,4 +60,8 @@
     <string name="port4_chatnav4_side_back">Vissza ide: %1$s</string>
     <string name="port4_chatnav4_side_parent">az eredeti csevegés</string>
     <string name="port4_chatnav4_side_untitled">Mellékcsevegés</string>
+    <string name="port4_chatnav4_run_user">Neked dolgozik</string>
+    <string name="port4_chatnav4_run_bot">Egy másik botnak dolgozik</string>
+    <string name="port4_chatnav4_run_routine">Rutint futtat</string>
+    <string name="port4_chatnav4_run_routine_named">Rutin: %1$s</string>
 </resources>
