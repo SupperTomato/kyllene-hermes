@@ -91,7 +91,7 @@ internal fun InsightsUiState.withAllProfiles(extras: InsightsExtrasState): Insig
 @Composable
 internal fun InsightsAllProfilesChip(modifier: Modifier = Modifier) {
     val host = LocalInsightsExtras.current ?: return
-    Row(modifier.padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    dev.hermeskotlin.ui.admin.LunaHermesActions(modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
         Chip(stringResource(Res.string.models_usage_this_profile), selected = !host.state.allProfiles, onClick = { host.setAllProfiles(false) })
         Chip(stringResource(Res.string.models_usage_all_profiles), selected = host.state.allProfiles, onClick = { host.setAllProfiles(true) })
     }
@@ -111,7 +111,7 @@ internal fun InsightsExtras(report: UsageReport, days: List<UsageDay>) {
         }
         UsageCalendar(report)
         BotCaps(state, settings, host.updateSettings)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        dev.hermeskotlin.ui.admin.LunaHermesActions {
             Button(stringResource(Res.string.models_usage_export_csv), onClick = { host.exportCsv(days) }, variant = ButtonVariant.Secondary, size = ButtonSize.Small)
             Button(stringResource(Res.string.models_usage_share_card), onClick = { host.shareCard(report) }, variant = ButtonVariant.Secondary, size = ButtonSize.Small)
         }

@@ -666,7 +666,7 @@ internal fun HubConfirmSheet(scan: HubScan?, actions: SkillsHubActions) {
                     }
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
-                Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                dev.hermeskotlin.ui.admin.LunaHermesActions(Modifier.padding(bottom = 4.dp)) {
                     Button(
                         stringResource(Res.string.common_cancel),
                         onClick = actions::cancelConfirm,

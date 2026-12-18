@@ -51,7 +51,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.hermeskotlin.designsystem.accentSoft
@@ -341,7 +340,7 @@ private fun SkillsTab(state: CapabilitiesUiState, skillQuery: TextFieldState, ac
         item(key = "hub") {
             // The hub as a link card: where new skills come from.
             dev.hermeskotlin.designsystem.components.Surface(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-                dev.hermeskotlin.ui.settings.LunaLinkRow(
+                dev.hermeskotlin.ui.admin.LunaHermesLinkRow(
                     stringResource(Res.string.sessions_browse_hub),
                     null,
                     Lucide.Store,
@@ -451,10 +450,9 @@ private fun ServerRow(server: McpServer, test: McpTestResult?, testing: Boolean,
             lockedNote = server.plugin?.let { stringResource(Res.string.sessions_mcp_set_by_plugin, it) }
                 ?: stringResource(Res.string.sessions_locked_note),
         )
-        Row(
+        Column(
             Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Button(stringResource(Res.string.sessions_mcp_test), onClick = onTest, variant = ButtonVariant.Outline, size = ButtonSize.Small, loading = testing)
             when {
@@ -464,15 +462,13 @@ private fun ServerRow(server: McpServer, test: McpTestResult?, testing: Boolean,
                     style = Theme[typography][bodySmall],
                     color = Theme[colors][success],
                 )
-                else -> Box(Modifier.weight(1f)) {
+                else -> {
                     val reason = test.error ?: stringResource(Res.string.sessions_mcp_connect_failed)
                     CopyableOnDesktop {
                         Text(
                             reason,
                             style = Theme[typography][bodySmall],
                             color = Theme[colors][danger],
-                            maxLines = 3,
-                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -541,7 +537,6 @@ private fun SwitchRow(
                     title,
                     style = Theme[typography][dev.hermeskotlin.designsystem.body],
                     color = if (checked) Theme[colors][text] else Theme[colors][textSecondary],
-
                 )
                 tag?.let { Tag(it, accent = tagAccent) }
             }

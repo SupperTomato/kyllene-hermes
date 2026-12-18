@@ -188,7 +188,7 @@ internal fun LunaHermesStat(value: String, caption: String, modifier: Modifier =
     }
 }
 
-/** A link to an admin page with a description of its controls. */
+/** A page link with room for its full title and description. */
 @Composable
 internal fun LunaHermesLinkRow(title: String, detail: String?, icon: ImageVector, tone: dev.hermeskotlin.ui.settings.LunaTone, onClick: () -> Unit) {
     Row(

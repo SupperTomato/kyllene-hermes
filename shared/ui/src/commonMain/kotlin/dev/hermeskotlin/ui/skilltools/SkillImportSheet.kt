@@ -171,11 +171,13 @@ internal fun SkillImportSheet(gateway: SavedGateway, profile: String?, onDismiss
         title = stringResource(Res.string.st3_import_zip_install),
         message = stringResource(Res.string.st3_import_zip_ask, scan?.name.orEmpty(), scan?.verdict.orEmpty(), scan?.findings?.size ?: 0),
         actions = {
-            Button(stringResource(Res.string.common_cancel), onClick = { askInstall = false }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-            Button(stringResource(Res.string.st3_import_zip_install), onClick = {
-                askInstall = false
-                model.installZip()
-            }, size = ButtonSize.Small, variant = if (scan?.findings.isNullOrEmpty()) ButtonVariant.Primary else ButtonVariant.Danger)
+            dev.hermeskotlin.ui.admin.LunaHermesActions(alignment = androidx.compose.ui.Alignment.End) {
+                Button(stringResource(Res.string.common_cancel), onClick = { askInstall = false }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+                Button(stringResource(Res.string.st3_import_zip_install), onClick = {
+                    askInstall = false
+                    model.installZip()
+                }, size = ButtonSize.Small, variant = if (scan?.findings.isNullOrEmpty()) ButtonVariant.Primary else ButtonVariant.Danger)
+            }
         },
     )
 }

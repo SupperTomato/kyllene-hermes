@@ -889,8 +889,10 @@ private fun ColumnScope.YamlEditor(state: YamlState?, file: TextFieldState, onBa
         title = stringResource(Res.string.sessions_config_replace_title),
         message = stringResource(Res.string.sessions_config_replace_detail),
         actions = {
-            Button(stringResource(Res.string.common_cancel), onClick = { confirming = false }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-            Button(stringResource(Res.string.sessions_replace), onClick = { confirming = false; onSave() }, size = ButtonSize.Small)
+            dev.hermeskotlin.ui.admin.LunaHermesActions(alignment = Alignment.End) {
+                Button(stringResource(Res.string.common_cancel), onClick = { confirming = false }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+                Button(stringResource(Res.string.sessions_replace), onClick = { confirming = false; onSave() }, size = ButtonSize.Small)
+            }
         },
     )
 }
