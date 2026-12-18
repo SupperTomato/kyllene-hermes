@@ -1,5 +1,12 @@
 package dev.hermeskotlin.ui.update
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.Alignment
+import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Sparkles
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -56,11 +63,12 @@ internal fun ManagedUpdateBanner(offer: ManagedUpdateOffer, modifier: Modifier =
         })
         else -> stringResource(Res.string.managed_update_working)
     }
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
-    val tint = Theme[colors][accent]
-    Column(modifier.fillMaxWidth().border(1.dp, tint.copy(alpha = 0.4f), shape)
-        .background(tint.copy(alpha = 0.08f), shape).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(message, style = Theme[typography][bodySmall], color = Theme[colors][text])
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+    Column(modifier.fillMaxWidth().glass(shape).padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            TintedIcon(Lucide.Sparkles, Theme[colors][tintAmber])
+            Text(message, style = Theme[typography][body], color = Theme[colors][text], modifier = Modifier.weight(1f))
+        }
         if (state.canRestart && state.phase == ManagedUpdatePhase.Available) {
             Text(stringResource(Res.string.managed_update_ready), style = Theme[typography][bodySmall], color = Theme[colors][text])
         }

@@ -1,5 +1,9 @@
 package dev.hermeskotlin.ui.backup
 
+import com.composables.icons.lucide.Archive
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -374,7 +378,7 @@ private fun PreviewPage(step: BackupStep.Preview, actions: BackupPageActions) {
                     )
                     // Each address a restore would add, in full, before anything is added.
                     if (line.hosts.isNotEmpty()) {
-                        Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             line.hosts.forEach { host ->
                                 CopyableOnDesktop { Text(host, style = Theme[typography][code], color = Theme[colors][textSecondary]) }
                             }
@@ -433,15 +437,15 @@ private fun SummaryPage(
             return@BackupPage
         }
         Surface(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 lists.applied.forEach { (section, count) -> Line(appliedText(section, count)) }
                 if (lists.applied.isEmpty()) Line(stringResource(Res.string.backup_nothing_restored))
             }
         }
         if (lists.skipped.isNotEmpty()) {
-            SectionLabel(stringResource(Res.string.backup_skipped), Modifier.padding(start = 6.dp).semantics { heading() })
+            SectionLabel(stringResource(Res.string.backup_skipped), Modifier.padding(start = 12.dp).semantics { heading() })
             Surface(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     lists.skipped.forEach { Line(skippedText(it)) }
                 }
             }
@@ -450,7 +454,7 @@ private fun SummaryPage(
         if (step.summary.notificationPermissionWanted && !notificationsAllowed) {
             // The button under the line, not beside it: its label is long in some languages.
             Surface(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Line(stringResource(Res.string.backup_notifications_off))
                     Button(
                         stringResource(Res.string.backup_notification_settings),
@@ -462,7 +466,7 @@ private fun SummaryPage(
             }
         }
         if (lists.turnBackOn.isNotEmpty()) {
-            SectionLabel(stringResource(Res.string.backup_turn_back_on), Modifier.padding(start = 6.dp).semantics { heading() })
+            SectionLabel(stringResource(Res.string.backup_turn_back_on), Modifier.padding(start = 12.dp).semantics { heading() })
             val open = actions.onTurnBackOn
             Note(stringResource(if (open != null) Res.string.backup_turn_back_on_detail else Res.string.backup_turn_back_on_later))
             Surface(Modifier.fillMaxWidth()) {
@@ -614,10 +618,11 @@ private fun EntryRow(entry: GatewayBackupEntry, deleting: Boolean, enabled: Bool
                     indication = rememberHoverIndication(Theme[colors][text]),
                 )
                 .then(if (isDesktop && enabled) Modifier.onSecondaryPress { contextMenuOpen = true } else Modifier)
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+                .padding(horizontal = 12.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            TintedIcon(Lucide.Archive, Theme[colors][tintSky])
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(device, style = Theme[typography][body], color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
@@ -703,7 +708,7 @@ internal fun backupFailureText(failure: BackupFailure): String = when (failure) 
 
 @Composable
 private fun Note(message: String, color: Color = Theme[colors][textTertiary]) {
-    Text(message, style = Theme[typography][bodySmall], color = color, modifier = Modifier.padding(horizontal = 4.dp))
+    Text(message, style = Theme[typography][bodySmall], color = color, modifier = Modifier.padding(horizontal = 12.dp))
 }
 
 @Composable
@@ -713,12 +718,12 @@ private fun Line(message: String) {
 
 @Composable
 private fun Problem(message: String) {
-    CopyableOnDesktop { Text(message, style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.padding(horizontal = 4.dp)) }
+    CopyableOnDesktop { Text(message, style = Theme[typography][bodySmall], color = Theme[colors][danger], modifier = Modifier.padding(horizontal = 12.dp)) }
 }
 
 @Composable
 private fun Waiting(message: String) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Spinner()
         Text(message, style = Theme[typography][body], color = Theme[colors][textSecondary])
     }
@@ -731,7 +736,7 @@ private fun Waiting(message: String) {
 @Composable
 private fun ButtonLine(message: String, button: String?, done: String? = null, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -772,12 +777,12 @@ private fun BackupPage(title: String, onBack: () -> Unit, actions: @Composable R
         Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
             SubpageHeader(title, onBack = onBack)
             Column(
-                Modifier.weight(1f).verticalScrollWithBar().padding(start = 14.dp, end = 14.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                Modifier.weight(1f).verticalScrollWithBar().padding(start = 12.dp, end = 12.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(20.dp),
                 content = content,
             )
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                 verticalAlignment = Alignment.CenterVertically,
                 content = actions,

@@ -1,5 +1,12 @@
 package dev.hermeskotlin.ui.files
 
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.ui.draw.clip
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -93,7 +100,7 @@ internal fun FilesManagerPage(gateway: GatewayUrl, profile: String?, onBack: () 
     val state = remember(gateway, profile) { FolderBrowserState(folders, gateway, profile, "~/", root = null, scope = scope) }
     var viewing by remember { mutableStateOf<GatewayFile?>(null) }
     PlatformBackHandler(enabled = viewing == null) { if (!state.up()) onBack() }
-    FolderPageFrame {
+    FilesPageFrame {
         SubpageHeader(stringResource(Res.string.files3_title), onBack = { if (!state.up()) onBack() }, subtitle = state.dir)
         FilesManagedList(state, api, gateway, profile, onFile = { viewing = GatewayFile(it.path) }, modifier = Modifier.weight(1f).fillMaxWidth())
     }
@@ -131,15 +138,8 @@ internal fun FilesManagedList(
     var moving by remember { mutableStateOf<FolderEntry?>(null) }
     val extra = filesEntryExtras(gateway, profile)
     Column(modifier) {
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            val idle = controller.busy == null && state.contents?.problem == null
-            Button(stringResource(Res.string.files3_upload), onClick = picker::pick, enabled = idle, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = Lucide.Upload)
-            Button(stringResource(Res.string.files3_new_folder), onClick = { naming = true }, enabled = idle, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = Lucide.FolderPlus)
-            extra.toolbar()
-        }
+        val idle = controller.busy == null && state.contents?.problem == null
+        FilesToolbar(idle, onUpload = picker::pick, onNewFolder = { naming = true }, extra = extra.toolbar)
         controller.busy?.let { FilesBusyLine(it) }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             val contents = state.contents
@@ -158,20 +158,16 @@ internal fun FilesManagedList(
                     stringResource(Res.string.portmedia_folder_empty),
                     stringResource(Res.string.files3_empty_detail),
                 )
-                else -> LazyColumn(Modifier.fillMaxSize()) {
-                    items(contents.entries, key = { (if (it.dir) "d:" else "f:") + it.name }) { entry ->
-                        FilesEntryRow(
-                            entry,
-                            onOpen = { if (entry.dir) state.open(entry) else onFile(entry) },
-                            enabled = controller.busy == null,
-                            canMove = controller.canMove,
-                            onRename = { renaming = entry },
-                            onMove = { moving = entry },
-                            onDelete = { controller.askDelete(entry) },
-                            extraItems = { extra.items(this, entry) },
-                        )
-                    }
-                }
+                else -> FilesEntryCard(
+                    contents.entries,
+                    enabled = controller.busy == null,
+                    canMove = controller.canMove,
+                    onOpen = { entry -> if (entry.dir) state.open(entry) else onFile(entry) },
+                    onRename = { renaming = it },
+                    onMove = { moving = it },
+                    onDelete = { controller.askDelete(it) },
+                    extraItems = { entry -> extra.items(this, entry) },
+                )
             }
             FilesNoticeToast(controller.notice, onDismiss = { controller.notice = null }, Modifier.align(Alignment.BottomCenter))
         }
@@ -218,6 +214,62 @@ internal fun FilesManagedList(
     extra.dialogs()
 }
 
+/** The file manager's page: the sky behind it, clear of the system bars. */
+@Composable
+internal fun FilesPageFrame(content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxSize().skyBackground().windowInsetsPadding(WindowInsets.safeDrawing), content = content)
+}
+
+/** Upload and New folder, then what [extra] adds, as quiet glass buttons 12dp in from the edge. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+internal fun FilesToolbar(idle: Boolean, onUpload: () -> Unit, onNewFolder: () -> Unit, extra: @Composable () -> Unit = {}) {
+    androidx.compose.foundation.layout.FlowRow(
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(stringResource(Res.string.files3_upload), onClick = onUpload, enabled = idle, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.Upload)
+        Button(stringResource(Res.string.files3_new_folder), onClick = onNewFolder, enabled = idle, variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.FolderPlus)
+        extra()
+    }
+}
+
+/**
+ * A folder's entries on one glass card that hugs them (and scrolls inside when there are more than fit), folders in
+ * amber and files in silver, dividers inset to the names.
+ */
+@Composable
+internal fun FilesEntryCard(
+    entries: List<FolderEntry>,
+    enabled: Boolean,
+    canMove: Boolean,
+    onOpen: (FolderEntry) -> Unit,
+    onRename: (FolderEntry) -> Unit,
+    onMove: (FolderEntry) -> Unit,
+    onDelete: (FolderEntry) -> Unit,
+    extraItems: @Composable DropdownMenuPanelScope.(FolderEntry) -> Unit = {},
+) {
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+    Surface(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 12.dp).fillMaxWidth()) {
+        LazyColumn(Modifier.fillMaxWidth().clip(shape)) {
+            itemsIndexed(entries, key = { _, it -> (if (it.dir) "d:" else "f:") + it.name }) { i, entry ->
+                if (i > 0) Box(Modifier.fillMaxWidth().padding(start = 54.dp).height(1.dp).background(Theme[colors][stroke]))
+                FilesEntryRow(
+                    entry,
+                    onOpen = { onOpen(entry) },
+                    enabled = enabled,
+                    canMove = canMove,
+                    onRename = { onRename(entry) },
+                    onMove = { onMove(entry) },
+                    onDelete = { onDelete(entry) },
+                    extraItems = { extraItems(entry) },
+                )
+            }
+        }
+    }
+}
+
 /** More of the file manager that another part of the area adds: toolbar buttons, entry menu rows, their dialogs. */
 internal class FilesEntryExtras(
     val toolbar: @Composable () -> Unit = {},
@@ -247,7 +299,7 @@ private fun FilesBusyLine(busy: FilesBusy) {
 @Composable
 internal fun FilesProgressBar(fraction: Float, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(2.dp)
-    Box(modifier.fillMaxWidth().height(4.dp).background(Theme[colors][stroke], shape)) {
+    Box(modifier.fillMaxWidth().height(4.dp).background(Theme[colors][surface3], shape)) {
         Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(4.dp).background(Theme[colors][accent], shape))
     }
 }
@@ -267,27 +319,26 @@ private fun FilesEntryRow(
     Row(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = PageRowHeight)
+            .heightIn(min = maxOf(PageRowHeight, 56.dp))
             .clickable(role = Role.Button, onClick = onOpen)
-            .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+            .padding(start = 12.dp, end = 0.dp, top = 4.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        UnstyledIcon(
+        TintedIcon(
             if (entry.dir) Lucide.Folder else Lucide.File,
-            contentDescription = null,
-            tint = if (entry.dir) Theme[colors][accentText] else Theme[colors][textTertiary],
-            modifier = Modifier.size(18.dp),
+            Theme[colors][if (entry.dir) tintPeriwinkle else tintSilver],
+            size = TintedIconSize.Small,
         )
         Text(
             entry.name,
-            style = Theme[typography][bodySmall],
+            style = Theme[typography][body],
             color = Theme[colors][textColor],
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        if (entry.dir) UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(16.dp))
+        if (entry.dir) UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(16.dp))
         DropdownMenu(
             expanded = menu,
             onExpandedChange = { menu = it },

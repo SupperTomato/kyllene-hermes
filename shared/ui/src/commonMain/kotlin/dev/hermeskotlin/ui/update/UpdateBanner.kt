@@ -1,5 +1,9 @@
 package dev.hermeskotlin.ui.update
 
+import com.composables.icons.lucide.Sparkles
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -110,26 +114,26 @@ fun UpdateBanner(modifier: Modifier = Modifier) {
     val installer = LocalUpdateInstaller.current?.takeIf { update.downloadUrl != null }
     val scope = rememberCoroutineScope()
     var installing by remember(update) { mutableStateOf(false) }
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
-    val tint = Theme[colors][accent]
+    // Glass, as every card: a tinted sparkle says what it is, the gold is for its one action.
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     Column(
         modifier
             .fillMaxWidth()
-            .border(1.dp, tint.copy(alpha = 0.4f), shape)
-            .background(tint.copy(alpha = 0.08f), shape)
-            .padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .glass(shape)
+            .padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f).padding(top = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            TintedIcon(Lucide.Sparkles, Theme[colors][tintAmber])
+            Column(Modifier.weight(1f).padding(top = 1.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     stringResource(Res.string.update_available, update.version),
-                    style = Theme[typography][bodySmall],
+                    style = Theme[typography][body],
                     color = Theme[colors][text],
                 )
                 Text(
                     stringResource(Res.string.update_install_hint),
-                    style = Theme[typography][caption],
+                    style = Theme[typography][bodySmall],
                     color = Theme[colors][textSecondary],
                 )
                 // How far a download that's checked before install has got (UpdateDownload.kt).
@@ -143,6 +147,7 @@ fun UpdateBanner(modifier: Modifier = Modifier) {
             }
         }
         FlowRow(
+            Modifier.padding(start = 50.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

@@ -1,5 +1,12 @@
 package dev.hermeskotlin.ui.terminal
 
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.ui.connect.LunaOnboardingDivider
+import dev.hermeskotlin.ui.connect.LunaOnboardingGroup
+import dev.hermeskotlin.ui.connect.LunaOnboardingRow
+import com.composables.icons.lucide.ShieldAlert
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -12,6 +19,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -172,7 +180,7 @@ fun TerminalPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, resu
     )
 
     Box(
-        Modifier.fillMaxSize().background(Theme[colors][background]).windowInsetsPadding(WindowInsets.safeDrawing).imePadding(),
+        Modifier.fillMaxSize().skyBackground().windowInsetsPadding(WindowInsets.safeDrawing).imePadding(),
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(Modifier.fillMaxSize()) {
@@ -180,15 +188,7 @@ fun TerminalPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, resu
                 if (active != null) IconButton(Lucide.Plus, contentDescription = stringResource(Res.string.port3term_new), onClick = { newOpen = true })
             }
             if (active == null) {
-                Column(Modifier.fillMaxWidth().widthIn(max = 720.dp).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
-                    Text(
-                        stringResource(Res.string.port3term_intro),
-                        style = Theme[typography][bodySmall],
-                        color = Theme[colors][textTertiary],
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
-                    )
-                    TerminalStartRows(starts)
-                }
+                TerminalStartPage(starts)
                 return@Column
             }
             TerminalTabStrip(workspace, onClose = workspace::close)
@@ -259,6 +259,23 @@ fun TerminalPage(gateway: GatewayUrl, profile: String?, onBack: () -> Unit, resu
     }
 }
 
+/** No tab open yet: what the terminal is, then the ways to open one on a glass card. */
+@Composable
+internal fun TerminalStartPage(starts: TerminalStarts) {
+    Column(
+        Modifier.fillMaxWidth().widthIn(max = 720.dp).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
+    ) {
+        Text(
+            stringResource(Res.string.port3term_intro),
+            style = Theme[typography][body],
+            color = Theme[colors][textSecondary],
+            modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp),
+        )
+        TerminalStartRows(starts)
+    }
+}
+
 /** What the new-terminal choices do, and the host switch they depend on. */
 internal class TerminalStarts(
     val hostAllowed: Boolean,
@@ -287,7 +304,29 @@ internal fun TerminalStartRows(starts: TerminalStarts, inSheet: Boolean = false)
             onCheckedChange = starts.onHostAllowed,
         )
     }
-    if (inSheet) Column(Modifier.fillMaxWidth().padding(bottom = 12.dp)) { rows() } else Section(stringResource(Res.string.port3term_title)) { rows() }
+    if (inSheet) {
+        Column(Modifier.fillMaxWidth().padding(bottom = 12.dp)) { rows() }
+        return
+    }
+    // On the page: a card of tinted rows, the shell's switch last.
+    LunaOnboardingGroup(stringResource(Res.string.port3term_new)) {
+        LunaOnboardingRow(Lucide.SquareTerminal, Theme[colors][tintLilac], stringResource(Res.string.port3term_new_tui), stringResource(Res.string.port3term_new_tui_detail), onClick = starts.onTui)
+        if (starts.hostAllowed) {
+            LunaOnboardingDivider()
+            LunaOnboardingRow(Lucide.Server, Theme[colors][tintSky], stringResource(Res.string.port3term_new_shell), stringResource(Res.string.port3term_new_shell_detail), onClick = starts.onShell)
+            LunaOnboardingDivider()
+            LunaOnboardingRow(Lucide.Layers, Theme[colors][tintMint], stringResource(Res.string.port3term_new_tmux), stringResource(Res.string.port3term_new_tmux_detail), onClick = starts.onTmux)
+        }
+        LunaOnboardingDivider()
+        LunaOnboardingRow(
+            Lucide.ShieldAlert,
+            Theme[colors][tintAmber],
+            stringResource(Res.string.port3term_host_switch),
+            stringResource(Res.string.port3term_host_switch_detail),
+            toggled = starts.hostAllowed,
+            onToggle = starts.onHostAllowed,
+        )
+    }
 }
 
 /** The open tabs, one chip each, with a close button; the active one stands out. */
@@ -295,7 +334,7 @@ internal fun TerminalStartRows(starts: TerminalStarts, inSheet: Boolean = false)
 private fun TerminalTabStrip(workspace: TerminalWorkspace, onClose: (TerminalTab) -> Unit) {
     val activeId = workspace.active?.id
     Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 4.dp),
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -304,15 +343,16 @@ private fun TerminalTabStrip(workspace: TerminalWorkspace, onClose: (TerminalTab
             val name = tabLabel(tab)
             Row(
                 Modifier
-                    .clip(RoundedCornerShape(10.dp))
+                    .heightIn(min = 34.dp)
+                    .clip(CircleShape)
                     .background(if (selected) Theme[colors][accentSoft] else Theme[colors][surface])
-                    .border(1.dp, if (selected) Theme[colors][accent] else Theme[colors][stroke], RoundedCornerShape(10.dp))
+                    .border(1.dp, if (selected) Theme[colors][accentStroke] else Theme[colors][stroke], CircleShape)
                     .semantics {
                         role = Role.Tab
                         this.selected = selected
                     }
                     .pointerInput(tab.id) { detectTapGestures { workspace.activeId = tab.id } }
-                    .padding(start = 10.dp, end = 2.dp),
+                    .padding(start = 12.dp, end = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 UnstyledIcon(
@@ -322,13 +362,13 @@ private fun TerminalTabStrip(workspace: TerminalWorkspace, onClose: (TerminalTab
                         TerminalTabKind.Tmux -> Lucide.Layers
                     },
                     contentDescription = null,
-                    tint = Theme[colors][textSecondary],
+                    tint = if (selected) Theme[colors][accentText] else Theme[colors][textSecondary],
                     modifier = Modifier.size(14.dp),
                 )
                 Text(
                     name,
                     style = Theme[typography][label],
-                    color = Theme[colors][text],
+                    color = if (selected) Theme[colors][accentText] else Theme[colors][text],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(start = 6.dp).widthIn(max = 160.dp),
