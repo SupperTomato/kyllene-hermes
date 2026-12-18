@@ -7,5 +7,23 @@
     <string name="ptl4_board_empty">留言板上还没有内容。你让 Hermes 写时，它会写在这里。</string>
     <string name="ptl4_board_off">代理留言板已关闭。请在 Luna › 设置 › 手机工具 中开启。</string>
     <string name="ptl4_board_locked">应用锁已开启：请打开 Luna 查看留言板。</string>
+    <string name="ptl4_theft_channel">防盗</string>
+    <string name="ptl4_theft_channel_description">每当代理在本机使用防盗工具时提示。</string>
+    <string name="ptl4_theft_notice_title">Luna 防盗</string>
+    <string name="ptl4_theft_told_photos">已为代理拍摄 %1$d 张照片，照片保存在本机。</string>
+    <string name="ptl4_theft_told_location">已告诉代理手机所在位置。</string>
+    <string name="ptl4_theft_told_trail">已为代理开始记录位置轨迹。</string>
+    <string name="ptl4_theft_told_lock">已应代理要求锁定手机。</string>
+    <string name="ptl4_theft_told_audio">已录制 %1$d 秒声音，录音保存在本机。</string>
+    <string name="ptl4_theft_audio_recording">正在为防盗录制手机周围的声音。</string>
+    <string name="ptl4_theft_audio_stop">停止</string>
+    <string name="ptl4_theft_audio_not_allowed">Android 不允许 Luna 在后台使用麦克风。</string>
+    <string name="ptl4_theft_audio_busy">麦克风无法录音。</string>
+    <string name="ptl4_theft_sim_changed">本机的 SIM 卡已更换。</string>
+    <string name="ptl4_theft_ask_photos">代理请求用摄像头静默拍照以防盗。</string>
+    <string name="ptl4_theft_ask_location">代理为防盗询问手机位置。</string>
+    <string name="ptl4_theft_ask_audio">代理请求录制手机周围的声音以防盗。</string>
+    <string name="ptl4_theft_ask_lock">代理请求锁定手机以防盗。</string>
+    <string name="ptl4_theft_ask_response">代理请求执行被盗应对：拍照、定位，然后锁屏。</string>
     <string name="ptl4_board_updated">更新于 %1$s</string>
 </resources>

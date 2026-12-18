@@ -50,6 +50,13 @@ enum class PhoneTool(val id: String, val title: String, val detail: String) {
     OtpReveal("phone_otp_reveal", "Reveal a code", "Shows the agent the newest one-time code, for the purpose it gives, only once you allow it on the phone; asks every time."),
     // Round 4, phonetools4 (core/phonetools4): the agent's widget board; off like the rest.
     Board("phone_board", "Agent board", "The agent writes a few lines of plain text on a home-screen widget of its own, which stays up to date while Luna is closed."),
+    // Round 4, phonetools4: the anti-theft tools (core/phonetools4/AntiTheft.kt). Each acts only once armed in
+    // Settings › Phone › Anti-theft, with the theft code set there; every use is recorded and shows a notification.
+    TheftPhotos("phone_theft_photos", "Theft photos", "Once armed: silent photos with the front and back cameras, kept on the phone; shows a notification."),
+    TheftLocation("phone_theft_location", "Theft location", "Once armed: where the phone is with its Wi-Fi, battery and SIM changes, and a trail of places over time."),
+    TheftAudio("phone_theft_audio", "Ambient audio", "Once armed: a short recording of the sound around the phone, kept on the phone; shows a notification."),
+    TheftLock("phone_theft_lock", "Lock the phone", "Once armed, and allowed as a device admin: locks the screen at once."),
+    TheftResponse("phone_theft_response", "Theft response", "Once armed: photos, location, Wi-Fi and battery in one go, then the lock, for each part whose tool is on."),
 
     /** Shown under Calls, not with the tools: it rings, as an approval does with [AppSettings.phoneRings]. */
     CallMe(

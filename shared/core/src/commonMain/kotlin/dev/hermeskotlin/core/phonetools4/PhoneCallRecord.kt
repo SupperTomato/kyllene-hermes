@@ -68,7 +68,7 @@ object PhoneCallRecord {
     /** What the tools say when a setting or a missing permission held the call back. */
     private val SETTING_SAID = listOf(
         "isn't allowed", "is not allowed", "may not", "hasn't allowed", "has not allowed", "turned this tool off",
-        "hasn't shared", "has no notification access", "not armed", "emergency stop", "switched off",
+        "hasn't shared", "has no notification access", "not armed", "emergency stop", "switched off", "theft code",
     )
 
     /**

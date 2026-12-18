@@ -998,6 +998,8 @@ private fun PhonePage(d: LunaSettingsDeps) {
             SensitiveControlSettingsEntry(d.settings)
             // Texts and other apps' notifications for Hermes, with privacy filters: Messages4Settings.kt.
             Messages4SettingsEntry(d.settings)
+            // Anti-theft tools, armed with a code: AntiTheftSettings.kt (phonetools4).
+            AntiTheftSettingsEntry(d.settings)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_wearables)) {
             NavRow(
