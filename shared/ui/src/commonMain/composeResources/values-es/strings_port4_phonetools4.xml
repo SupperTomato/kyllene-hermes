@@ -5,4 +5,10 @@
     <string name="ptl4_rec_refused_user">dijiste que no</string>
     <string name="ptl4_rec_refused_setting">bloqueado por un ajuste</string>
     <string name="ptl4_rec_asked">Pedido: %1$s</string>
+    <string name="ptl4_tool_board">Tablero del agente</string>
+    <string name="ptl4_tool_board_detail">El agente escribe unas líneas de texto simple en un widget propio de la pantalla de inicio, que sigue al día aunque Luna esté cerrada.</string>
+    <string name="ptl4_board_lines">En el tablero: %1$d líneas</string>
+    <string name="ptl4_board_empty_row">El tablero está vacío</string>
+    <string name="ptl4_board_widget_note">Añade el widget Tablero de Hermes desde la lista de widgets de la pantalla de inicio (en el Flip, también en Ajustes › Pantalla externa › Widgets). Muestra las líneas como texto simple, sin enlaces; con el bloqueo de la app no muestra ninguna.</string>
+    <string name="ptl4_board_clear">Vaciar el tablero</string>
 </resources>

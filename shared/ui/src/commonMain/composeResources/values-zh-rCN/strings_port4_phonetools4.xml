@@ -5,4 +5,10 @@
     <string name="ptl4_rec_refused_user">你拒绝了</string>
     <string name="ptl4_rec_refused_setting">被设置阻止</string>
     <string name="ptl4_rec_asked">请求：%1$s</string>
+    <string name="ptl4_tool_board">代理留言板</string>
+    <string name="ptl4_tool_board_detail">代理在属于它的主屏幕小组件上写几行纯文本；即使 Luna 已关闭，内容也会保持最新。</string>
+    <string name="ptl4_board_lines">留言板上：%1$d 行</string>
+    <string name="ptl4_board_empty_row">留言板是空的</string>
+    <string name="ptl4_board_widget_note">从主屏幕的小组件列表添加“Hermes 留言板”小组件（在 Flip 上也可在 设置 › 外屏 › 小组件 中添加）。它以纯文本显示内容，不含链接；开启应用锁时不显示任何内容。</string>
+    <string name="ptl4_board_clear">清空留言板</string>
 </resources>

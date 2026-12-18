@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, phonetools4: the agent's widget board and the anti-theft tools on Android. -->
+<resources>
+    <string name="ptl4_board_label">Tableau de Hermes</string>
+    <string name="ptl4_board_description">Quelques lignes que Hermes tient à jour pour toi, avec l’outil du téléphone Tableau de l’agent.</string>
+    <string name="ptl4_board_title_default">Hermes</string>
+    <string name="ptl4_board_empty">Rien sur le tableau pour l’instant. Hermes écrit ici quand tu le lui demandes.</string>
+    <string name="ptl4_board_off">Le tableau de l’agent est désactivé. Active-le dans Luna › Réglages › Outils du téléphone.</string>
+    <string name="ptl4_board_locked">Le verrouillage de l’app est activé : ouvre Luna pour lire le tableau.</string>
+    <string name="ptl4_board_updated">Mis à jour %1$s</string>
+</resources>

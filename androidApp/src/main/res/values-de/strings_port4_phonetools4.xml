@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, phonetools4: the agent's widget board and the anti-theft tools on Android. -->
+<resources>
+    <string name="ptl4_board_label">Hermes-Tafel</string>
+    <string name="ptl4_board_description">Ein paar Zeilen, die Hermes für dich aktuell hält, mit dem Telefon-Werkzeug Agenten-Tafel.</string>
+    <string name="ptl4_board_title_default">Hermes</string>
+    <string name="ptl4_board_empty">Noch nichts auf der Tafel. Hermes schreibt hier, wenn du darum bittest.</string>
+    <string name="ptl4_board_off">Die Agenten-Tafel ist aus. Schalte sie in Luna › Einstellungen › Telefon-Werkzeuge ein.</string>
+    <string name="ptl4_board_locked">App-Sperre ist an: Öffne Luna, um die Tafel zu lesen.</string>
+    <string name="ptl4_board_updated">Aktualisiert %1$s</string>
+</resources>

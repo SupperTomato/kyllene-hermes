@@ -5,4 +5,10 @@
     <string name="ptl4_rec_refused_user">von dir abgelehnt</string>
     <string name="ptl4_rec_refused_setting">von einer Einstellung blockiert</string>
     <string name="ptl4_rec_asked">Angefragt: %1$s</string>
+    <string name="ptl4_tool_board">Agenten-Tafel</string>
+    <string name="ptl4_tool_board_detail">Der Agent schreibt ein paar Zeilen reinen Text auf ein eigenes Startbildschirm-Widget, das auch bei geschlossenem Luna aktuell bleibt.</string>
+    <string name="ptl4_board_lines">Auf der Tafel: %1$d Zeilen</string>
+    <string name="ptl4_board_empty_row">Die Tafel ist leer</string>
+    <string name="ptl4_board_widget_note">Füge das Widget „Hermes-Tafel“ aus der Widget-Liste des Startbildschirms hinzu (beim Flip auch unter Einstellungen › Cover-Bildschirm › Widgets). Es zeigt die Zeilen als reinen Text ohne Links; mit App-Sperre zeigt es keine.</string>
+    <string name="ptl4_board_clear">Tafel leeren</string>
 </resources>

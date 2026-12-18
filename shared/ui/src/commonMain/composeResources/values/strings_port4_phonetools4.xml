@@ -5,4 +5,10 @@
     <string name="ptl4_rec_refused_user">you said no</string>
     <string name="ptl4_rec_refused_setting">blocked by a setting</string>
     <string name="ptl4_rec_asked">Asked: %1$s</string>
+    <string name="ptl4_tool_board">Agent board</string>
+    <string name="ptl4_tool_board_detail">The agent writes a few lines of plain text on a home-screen widget of its own, which stays up to date while Luna is closed.</string>
+    <string name="ptl4_board_lines">On the board: %1$d lines</string>
+    <string name="ptl4_board_empty_row">The board is empty</string>
+    <string name="ptl4_board_widget_note">Add the Hermes board widget from your home screen’s widget list (on the Flip, also from Settings › Cover screen › Widgets). It shows the lines as plain text, without links; with App lock on it shows none.</string>
+    <string name="ptl4_board_clear">Clear the board</string>
 </resources>

@@ -672,6 +672,21 @@
                 android:name="com.samsung.android.appwidget.provider"
                 android:resource="@xml/cover_widget_samsung" />
         </receiver>
+        <!-- Round 4, phonetools4: the Hermes board the agent writes on (phone_board), home or cover screen. Not exported. -->
+        <receiver
+            android:name=".phonetools4.AgentBoardWidget"
+            android:exported="false"
+            android:label="@string/ptl4_board_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ptl4_board_widget_info" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/cover_widget_samsung" />
+        </receiver>
         <activity
             android:name=".proactive.MiniAppActivity"
             android:exported="false"

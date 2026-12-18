@@ -5,4 +5,10 @@
     <string name="ptl4_rec_refused_user">você recusou</string>
     <string name="ptl4_rec_refused_setting">bloqueado por uma configuração</string>
     <string name="ptl4_rec_asked">Pedido: %1$s</string>
+    <string name="ptl4_tool_board">Quadro do agente</string>
+    <string name="ptl4_tool_board_detail">O agente escreve algumas linhas de texto simples em um widget próprio da tela inicial, que continua atualizado com o Luna fechado.</string>
+    <string name="ptl4_board_lines">No quadro: %1$d linhas</string>
+    <string name="ptl4_board_empty_row">O quadro está vazio</string>
+    <string name="ptl4_board_widget_note">Adicione o widget Quadro do Hermes pela lista de widgets da tela inicial (no Flip, também em Configurações › Tela externa › Widgets). Ele mostra as linhas como texto simples, sem links; com o bloqueio do app, não mostra nenhuma.</string>
+    <string name="ptl4_board_clear">Limpar o quadro</string>
 </resources>

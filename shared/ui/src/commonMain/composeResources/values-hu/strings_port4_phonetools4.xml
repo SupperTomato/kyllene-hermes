@@ -5,4 +5,10 @@
     <string name="ptl4_rec_refused_user">elutasítottad</string>
     <string name="ptl4_rec_refused_setting">egy beállítás letiltotta</string>
     <string name="ptl4_rec_asked">Kérés: %1$s</string>
+    <string name="ptl4_tool_board">Ügynök táblája</string>
+    <string name="ptl4_tool_board_detail">Az ügynök néhány sor egyszerű szöveget ír egy saját kezdőképernyő-widgetre, amely akkor is naprakész marad, ha a Luna be van zárva.</string>
+    <string name="ptl4_board_lines">A táblán: %1$d sor</string>
+    <string name="ptl4_board_empty_row">A tábla üres</string>
+    <string name="ptl4_board_widget_note">Add hozzá a Hermes tábla widgetet a kezdőképernyő widgetlistájából (a Flipen a Beállítások › Fedőképernyő › Widgetek alatt is). A sorokat egyszerű szövegként, hivatkozások nélkül mutatja; alkalmazászárral egyet sem.</string>
+    <string name="ptl4_board_clear">Tábla törlése</string>
 </resources>

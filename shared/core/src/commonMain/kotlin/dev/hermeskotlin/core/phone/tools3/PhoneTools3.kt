@@ -17,6 +17,8 @@ object PhoneTools3 {
         PhoneTool.Notifications,
         PhoneTool.Watch,
         PhoneTool.OtpReveal,
+        // Round 4, phonetools4 (core/phonetools4): the agent's board widget.
+        PhoneTool.Board,
     )
 
     /** Whether [tool] asks before it acts (its approval switch shows under it). */

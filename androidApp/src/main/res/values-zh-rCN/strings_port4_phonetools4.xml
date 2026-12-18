@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, phonetools4: the agent's widget board and the anti-theft tools on Android. -->
+<resources>
+    <string name="ptl4_board_label">Hermes 留言板</string>
+    <string name="ptl4_board_description">Hermes 通过“代理留言板”手机工具为你保持更新的几行内容。</string>
+    <string name="ptl4_board_title_default">Hermes</string>
+    <string name="ptl4_board_empty">留言板上还没有内容。你让 Hermes 写时，它会写在这里。</string>
+    <string name="ptl4_board_off">代理留言板已关闭。请在 Luna › 设置 › 手机工具 中开启。</string>
+    <string name="ptl4_board_locked">应用锁已开启：请打开 Luna 查看留言板。</string>
+    <string name="ptl4_board_updated">更新于 %1$s</string>
+</resources>

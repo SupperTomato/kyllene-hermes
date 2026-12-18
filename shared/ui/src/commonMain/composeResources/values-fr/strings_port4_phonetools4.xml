@@ -5,4 +5,10 @@
     <string name="ptl4_rec_refused_user">tu as refusé</string>
     <string name="ptl4_rec_refused_setting">bloqué par un réglage</string>
     <string name="ptl4_rec_asked">Demandé : %1$s</string>
+    <string name="ptl4_tool_board">Tableau de l’agent</string>
+    <string name="ptl4_tool_board_detail">L’agent écrit quelques lignes de texte brut sur un widget d’écran d’accueil à lui, qui reste à jour même quand Luna est fermée.</string>
+    <string name="ptl4_board_lines">Sur le tableau : %1$d lignes</string>
+    <string name="ptl4_board_empty_row">Le tableau est vide</string>
+    <string name="ptl4_board_widget_note">Ajoute le widget Tableau de Hermes depuis la liste des widgets de l’écran d’accueil (sur le Flip, aussi via Paramètres › Écran externe › Widgets). Il affiche les lignes en texte brut, sans liens ; avec le verrouillage de l’app, il n’en affiche aucune.</string>
+    <string name="ptl4_board_clear">Vider le tableau</string>
 </resources>
