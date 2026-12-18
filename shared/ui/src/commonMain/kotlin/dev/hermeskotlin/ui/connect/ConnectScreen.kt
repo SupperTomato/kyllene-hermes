@@ -1,5 +1,14 @@
 package dev.hermeskotlin.ui.connect
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import com.composables.icons.lucide.CircleHelp
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.designsystem.text as textColor
+import dev.hermeskotlin.ui.settings.LunaPageBar
+
 import dev.hermeskotlin.core.push.PushSetup
 import org.koin.compose.koinInject
 import androidx.compose.foundation.layout.fillMaxSize
@@ -68,6 +77,7 @@ import com.composables.icons.lucide.KeyRound
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.PlugZap
 import com.composables.icons.lucide.ShieldCheck
+import com.composables.icons.lucide.ShieldAlert
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
@@ -142,8 +152,21 @@ fun ConnectScreen(
     LaunchedEffect(backup) { backup.bind(null) }
     val importBackup = rememberBackupFilePicker(onPicked = backup::openFile, onError = backup::openFailed)
 
+    // A fresh start (nothing saved, so nothing to go back to) opens on the welcome; a setup link skips it.
+    var welcomed by rememberSaveable { mutableStateOf(onCancel != null || LunaFirstRun.active) }
+    LaunchedEffect(fromLink) { if (fromLink != null) welcomed = true }
+
     Box(Modifier.fillMaxSize()) {
-    ConnectView(
+    if (!welcomed) {
+        LunaWelcomeView(
+            onStart = {
+                LunaFirstRun.active = true
+                welcomed = true
+            },
+            onRestore = importBackup,
+        )
+    } else ConnectView(
+        firstRun = onCancel == null && LunaFirstRun.active,
         url = viewModel.url,
         state = state,
         access = remember(viewModel, accessSaved) {
@@ -199,6 +222,8 @@ internal fun ConnectView(
     onImportBackup: (() -> Unit)? = null,
     /** Under the address: a setup link's card, Scan a QR code and Search this network (ConnectSetup.kt). */
     setup: (@Composable () -> Unit)? = null,
+    /** Luna's first run, step 1 of 3: the steps over the title, and its words. */
+    firstRun: Boolean = false,
 ) {
     val result = state.result
     val parsed = GatewayUrl.parseOrNull(url.text.toString())
@@ -212,12 +237,25 @@ internal fun ConnectView(
             if (alias != null && currentTarget == (host to port)) cert.onPick(alias)
         })
     }
-    ScreenScaffold {
-        ScreenHeader(
-            icon = if (onCancel == null) null else Lucide.PlugZap,
-            title = stringResource(if (onCancel == null) Res.string.connect_welcome else Res.string.connect_add_gateway),
-            subtitle = stringResource(if (onCancel == null) Res.string.connect_welcome_detail else Res.string.connect_add_gateway_detail),
-        )
+    LunaOnboardingPage(
+        scroll = rememberScrollState(),
+        // Adding another gateway: a page with Back to the one in use.
+        topBar = onCancel?.let { cancel -> { LunaPageBar(stringResource(Res.string.connect_add_gateway), onBack = cancel, onSearch = null) } },
+    ) {
+        if (onCancel == null) {
+            if (firstRun) LunaFirstRunSteps(1, stringResource(Res.string.luna_onb_step_connect))
+            LunaOnboardingHeading(
+                stringResource(if (firstRun) Res.string.luna_onb_connect_title else Res.string.connect_welcome),
+                stringResource(if (firstRun) Res.string.luna_onb_connect_detail else Res.string.connect_welcome_detail),
+            )
+        } else {
+            Text(
+                stringResource(Res.string.connect_add_gateway_detail),
+                style = Theme[typography][body],
+                color = Theme[colors][textSecondary],
+                modifier = Modifier.padding(horizontal = 12.dp),
+            )
+        }
 
         // With a keyboard, the page opens ready for the address to be typed.
         val urlFocus = remember { FocusRequester() }
@@ -242,57 +280,30 @@ internal fun ConnectView(
             leadingIcon = Lucide.Globe,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
             onKeyboardAction = { enter() },
-            trailing = { TestButton(state.testing, test) },
         )
-        setup?.invoke()
 
         if (result is ProbeResult.Reachable) ResultCard(result)
 
         // Anything short of a reachable server goes down the stages, with its problem and fix on the first.
         if (result != null && result !is ProbeResult.Reachable) {
-            Surface(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            LunaOnboardingGroup(stringResource(Res.string.luna_onb_problem)) {
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     ConnectionChecklist(results = result.serverOnlyResults(), running = false)
                     // Android 17's local network, or a certificate to look at and trust (reach/ReachHooks.kt).
                     dev.hermeskotlin.ui.reach.ReachProbeHelp(result, onRetest = test)
                     if (result is ProbeResult.Unreachable) {
                         Hint(stringResource(Res.string.connect_start_dashboard))
-                        CodeLine("hermes dashboard --host 0.0.0.0 --port 9119 --no-open")
+                        CodeLine(DASHBOARD_COMMAND)
                     }
                 }
             }
         }
 
         if (result is ProbeResult.Reachable && result.url.isExposed) {
-            Text(
-                stringResource(Res.string.connect_exposed),
-                style = Theme[typography][bodySmall],
-                color = Theme[colors][danger],
-            )
+            LunaOnboardingNotice(Lucide.ShieldAlert, Theme[colors][danger], stringResource(Res.string.connect_exposed))
         }
 
-        Column {
-            var guideOpen by remember { mutableStateOf(false) }
-            HelpRow(Lucide.CircleHelp, stringResource(Res.string.connect_which_address), guideOpen) { guideOpen = !guideOpen }
-            if (guideOpen) AddressGuide(Modifier.padding(start = 4.dp, end = 4.dp, bottom = 12.dp))
-
-            var accessOpen by rememberSaveable { mutableStateOf(false) }
-            LaunchedEffect(result, state.accessError, access.saved) {
-                if (result is ProbeResult.AccessBlocked || state.accessError != null || access.saved) accessOpen = true
-            }
-            HelpRow(Lucide.KeyRound, stringResource(Res.string.connect_behind_access), accessOpen) { accessOpen = !accessOpen }
-            if (accessOpen) AccessTokenFields(access, state.accessError, test)
-
-            if (picker.available) {
-                var certOpen by rememberSaveable { mutableStateOf(false) }
-                LaunchedEffect(result) {
-                    if (result is ProbeResult.ClientCertRequired) certOpen = true
-                }
-                HelpRow(Lucide.ShieldCheck, stringResource(Res.string.connect_need_cert), certOpen) { certOpen = !certOpen }
-                if (certOpen) ClientCertFields(cert, demanded = result is ProbeResult.ClientCertRequired, onPick = picker::pick)
-            }
-        }
-
+        // The page's one gold action: check the address, then, once it answers with a sign-in, go on to it.
         if (signInReady) {
             Button(
                 text = stringResource(Res.string.connect_continue),
@@ -301,29 +312,75 @@ internal fun ConnectView(
                 size = ButtonSize.Large,
                 modifier = Modifier.fillMaxWidth(),
             )
+        } else {
+            Button(
+                text = stringResource(
+                    when {
+                        state.testing -> Res.string.luna_onb_checking
+                        result != null -> Res.string.luna_onb_check_again
+                        else -> Res.string.luna_onb_check
+                    },
+                ),
+                onClick = test,
+                loading = state.testing,
+                enabled = !state.testing,
+                leadingIcon = Lucide.PlugZap,
+                size = ButtonSize.Large,
+                modifier = Modifier.fillMaxWidth(),
+                accessibleLabel = stringResource(if (state.testing) Res.string.connect_testing_connection else Res.string.connect_test_connection),
+            )
+        }
+
+        setup?.invoke()
+
+        LunaOnboardingGroup(stringResource(Res.string.luna_onb_help)) {
+            var whatOpen by rememberSaveable { mutableStateOf(false) }
+            LunaOnboardingRow(Lucide.CircleHelp, LunaOnbTint.chat, stringResource(Res.string.luna_onb_what_gateway), onClick = { whatOpen = !whatOpen }, expanded = whatOpen)
+            if (whatOpen) {
+                LunaOnboardingOpened {
+                    Hint(stringResource(Res.string.luna_onb_what_gateway_detail))
+                    CodeLine(DASHBOARD_COMMAND)
+                }
+            }
+            LunaOnboardingDivider()
+
+            var guideOpen by remember { mutableStateOf(false) }
+            LunaOnboardingRow(Lucide.Globe, LunaOnbTint.network, stringResource(Res.string.connect_which_address), onClick = { guideOpen = !guideOpen }, expanded = guideOpen)
+            if (guideOpen) LunaOnboardingOpened { AddressGuide() }
+            LunaOnboardingDivider()
+
+            var accessOpen by rememberSaveable { mutableStateOf(false) }
+            LaunchedEffect(result, state.accessError, access.saved) {
+                if (result is ProbeResult.AccessBlocked || state.accessError != null || access.saved) accessOpen = true
+            }
+            LunaOnboardingRow(Lucide.KeyRound, LunaOnbTint.key, stringResource(Res.string.connect_behind_access), onClick = { accessOpen = !accessOpen }, expanded = accessOpen)
+            if (accessOpen) LunaOnboardingOpened { AccessTokenFields(access, state.accessError, test) }
+
+            if (picker.available) {
+                LunaOnboardingDivider()
+                var certOpen by rememberSaveable { mutableStateOf(false) }
+                LaunchedEffect(result) {
+                    if (result is ProbeResult.ClientCertRequired) certOpen = true
+                }
+                LunaOnboardingRow(Lucide.ShieldCheck, LunaOnbTint.plain, stringResource(Res.string.connect_need_cert), onClick = { certOpen = !certOpen }, expanded = certOpen)
+                if (certOpen) LunaOnboardingOpened { ClientCertFields(cert, demanded = result is ProbeResult.ClientCertRequired, onPick = picker::pick) }
+            }
         }
 
         if (onImportBackup != null) {
             Button(
                 text = stringResource(Res.string.connect_import_backup),
                 onClick = onImportBackup,
-                variant = ButtonVariant.Secondary,
-                leadingIcon = Lucide.Download,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-
-        if (onCancel != null) {
-            Button(
-                text = stringResource(Res.string.connect_back_to_gateway),
-                onClick = onCancel,
                 variant = ButtonVariant.Ghost,
-                leadingIcon = Lucide.ArrowLeft,
+                leadingIcon = Lucide.Download,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
     }
 }
+
+/** What starts a gateway a phone can reach, as the help and an unreachable address show it. */
+private const val DASHBOARD_COMMAND = "hermes dashboard --host 0.0.0.0 --port 9119 --no-open"
 
 /** Why the address typed isn't one. */
 @Composable
@@ -342,79 +399,10 @@ private fun accessErrorText(problem: AccessTokenProblem): String = when (problem
 /** The bundled username/password provider (`auth_providers` entry). */
 private const val PASSWORD_PROVIDER = "basic"
 
-/** Test, inside the address field's end: a raised 40dp chip in a full-height touch target. */
-@Composable
-private fun TestButton(testing: Boolean, onClick: () -> Unit) {
-    val interaction = remember { MutableInteractionSource() }
-    val tint = Theme[colors][text]
-    val spoken = stringResource(if (testing) Res.string.connect_testing_connection else Res.string.connect_test_connection)
-    Box(
-        Modifier
-            .heightIn(min = 48.dp)
-            .handCursor(!testing)
-            .clickable(interaction, indication = null, enabled = !testing, role = Role.Button, onClick = onClick)
-            // "Test" alone doesn't say what's tested once it's read apart from the field.
-            .clearAndSetSemantics {
-                contentDescription = spoken
-                role = Role.Button
-                if (testing) disabled()
-                onClick { onClick(); true }
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        Row(
-            Modifier
-                .heightIn(min = 40.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(Theme[colors][surface3])
-                .indication(interaction, rememberHoverIndication(tint))
-                .padding(horizontal = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (testing) Spinner(Modifier.size(14.dp), color = tint)
-            else UnstyledIcon(Lucide.PlugZap, contentDescription = null, tint = tint, modifier = Modifier.size(14.dp))
-            Text(
-                stringResource(if (testing) Res.string.connect_testing else Res.string.connect_test),
-                style = Theme[typography][label].copy(fontSize = 13.sp, fontWeight = FontWeight.Medium),
-                color = tint,
-                singleLine = true,
-            )
-        }
-    }
-}
-
-/** A quiet row that opens help underneath it: an icon, what it's about, and a chevron that turns when open. */
-@Composable
-private fun HelpRow(icon: ImageVector, title: String, open: Boolean, onClick: () -> Unit) {
-    val state = stringResource(if (open) Res.string.app_expanded else Res.string.app_collapsed)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(Theme[radii][radiusSmall]))
-            .handCursor()
-            .clickable(role = Role.Button, onClick = onClick)
-            .semantics { stateDescription = state }
-            .padding(horizontal = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(15.dp))
-        Text(title, style = Theme[typography][bodySmall].copy(fontSize = 13.5.sp), color = Theme[colors][textSecondary], modifier = Modifier.weight(1f))
-        UnstyledIcon(
-            if (open) Lucide.ChevronDown else Lucide.ChevronRight,
-            contentDescription = null,
-            tint = Theme[colors][textMuted],
-            modifier = Modifier.size(13.dp),
-        )
-    }
-}
-
 /** A Cloudflare Access service token, sent with every request to this gateway's address. */
 @Composable
 private fun AccessTokenFields(access: AccessToken, error: AccessTokenProblem?, onTest: () -> Unit) {
-    Column(Modifier.padding(start = 4.dp, end = 4.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Hint(stringResource(Res.string.connect_access_hint))
         if (access.saved) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -449,7 +437,7 @@ private fun AccessTokenFields(access: AccessToken, error: AccessTokenProblem?, o
 /** A client certificate selected for the proxy at this address. */
 @Composable
 private fun ClientCertFields(cert: ClientCert, demanded: Boolean, onPick: () -> Unit) {
-    Column(Modifier.padding(start = 4.dp, end = 4.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Hint(stringResource(if (demanded) Res.string.connect_cert_demanded else Res.string.connect_cert_hint))
         if (cert.alias != null) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -480,22 +468,20 @@ private fun ResultCard(result: ProbeResult.Reachable) {
     val signInReady = status.authRequired && result.canSignIn
     Surface(Modifier.fillMaxWidth()) {
         Column(Modifier.semantics(mergeDescendants = true) { }) {
-            Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(32.dp).background(Theme[colors][successSoft], CircleShape), contentAlignment = Alignment.Center) {
-                    UnstyledIcon(Lucide.Check, contentDescription = null, tint = Theme[colors][success], modifier = Modifier.size(15.dp))
-                }
+            Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                TintedIcon(Lucide.Check, LunaOnbTint.voice)
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         status.version?.let { stringResource(Res.string.connect_reachable_version, it) } ?: stringResource(Res.string.connect_reachable),
-                        style = Theme[typography][bodySmall].copy(fontSize = 15.sp, fontWeight = FontWeight.Medium),
-                        color = Theme[colors][text],
+                        style = Theme[typography][body].copy(fontWeight = FontWeight.Medium),
+                        color = Theme[colors][textColor],
                     )
                     // An older Hermes still connects, but parts of the app won't work on it.
                     if (result.unsupportedVersion) {
-                        Text(stringResource(Res.string.hermes_unsupported_version), style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp), color = Theme[colors][warning])
+                        Text(stringResource(Res.string.hermes_unsupported_version), style = Theme[typography][bodySmall], color = Theme[colors][warning])
                     }
                     if (signInReady) {
-                        Text(stringResource(Res.string.connect_tested_next), style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp), color = Theme[colors][textTertiary])
+                        Text(stringResource(Res.string.connect_tested_next), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
                     }
                 }
             }
@@ -504,7 +490,7 @@ private fun ResultCard(result: ProbeResult.Reachable) {
                 Modifier
                     .fillMaxWidth()
                     .drawBehind { drawLine(line, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }
-                    .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 14.dp),
+                    .padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 InfoRow(
@@ -540,11 +526,11 @@ private fun ResultCard(result: ProbeResult.Reachable) {
 @Composable
 private fun InfoRow(name: String, value: String) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(name, style = Theme[typography][bodySmall].copy(fontSize = 13.5.sp), color = Theme[colors][textTertiary])
+        Text(name, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
         Text(
             value,
-            style = Theme[typography][bodySmall].copy(fontSize = 13.5.sp),
-            color = Theme[colors][text],
+            style = Theme[typography][bodySmall],
+            color = Theme[colors][textColor],
             textAlign = TextAlign.End,
             modifier = Modifier.weight(1f),
         )
@@ -558,5 +544,17 @@ private fun Hint(message: String) {
 
 @Composable
 private fun CodeLine(command: String) {
-    CopyableOnDesktop { Text(command, style = Theme[typography][code], color = Theme[colors][text]) }
+    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .background(Theme[colors][well], shape)
+            .border(1.dp, Theme[colors][stroke], shape)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+    ) {
+        // One line that scrolls, so a flag never wraps away from its value.
+        CopyableOnDesktop {
+            Text(command, style = Theme[typography][code], color = Theme[colors][textColor], singleLine = true, modifier = Modifier.horizontalScroll(rememberScrollState()))
+        }
+    }
 }
