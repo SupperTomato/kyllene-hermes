@@ -69,9 +69,10 @@ internal sealed interface BotScreenBarKey {
 }
 
 /**
- * The keys a phone keyboard lacks, as three rows that fill the width (PR #321's phone controls): Esc, Tab and
- * Ctrl+Alt+Del; the sticky Ctrl, Alt, Shift and Super for the next key; the arrows, Backspace and Enter. Every key
- * shows at once, each a full 48dp touch target.
+ * The keys a phone keyboard lacks, as rows that fill the width on one four-column grid (PR #321's phone controls), so
+ * every key edge lines up with the row above: Esc, Tab and Ctrl+Alt+Del (two columns); the sticky Ctrl, Alt, Shift and
+ * Super for the next key; the arrows; Backspace and Enter (two columns each). Every key shows at once, each a full
+ * 48dp touch target.
  */
 internal val BOT_SCREEN_KEY_ROWS: List<List<BotScreenBarKey>> = listOf(
     listOf(BotScreenBarKey.Named(BotScreenKey.Escape), BotScreenBarKey.Named(BotScreenKey.Tab), BotScreenBarKey.CtrlAltDel),
@@ -79,12 +80,18 @@ internal val BOT_SCREEN_KEY_ROWS: List<List<BotScreenBarKey>> = listOf(
     listOf(
         BotScreenBarKey.Named(BotScreenKey.Left), BotScreenBarKey.Named(BotScreenKey.Up),
         BotScreenBarKey.Named(BotScreenKey.Down), BotScreenBarKey.Named(BotScreenKey.Right),
-        BotScreenBarKey.Named(BotScreenKey.Backspace), BotScreenBarKey.Named(BotScreenKey.Enter),
     ),
+    listOf(BotScreenBarKey.Named(BotScreenKey.Backspace), BotScreenBarKey.Named(BotScreenKey.Enter)),
 )
 
+/** How many of the phone grid's four columns [key] takes: Backspace and Enter are wide keys there, as on a keyboard. */
+internal fun botScreenGridUnits(key: BotScreenBarKey): Int = when ((key as? BotScreenBarKey.Named)?.key) {
+    BotScreenKey.Backspace, BotScreenKey.Enter -> 2
+    else -> key.units
+}
+
 /** The cover screen's one row: the modifiers first, as the keys they change come after. */
-internal val BOT_SCREEN_KEY_LINE: List<BotScreenBarKey> = BOT_SCREEN_KEY_ROWS[1] + BOT_SCREEN_KEY_ROWS[0] + BOT_SCREEN_KEY_ROWS[2]
+internal val BOT_SCREEN_KEY_LINE: List<BotScreenBarKey> = BOT_SCREEN_KEY_ROWS[1] + BOT_SCREEN_KEY_ROWS[0] + BOT_SCREEN_KEY_ROWS[2] + BOT_SCREEN_KEY_ROWS[3]
 
 /** The cover screen's key width: a short label or an arrow, inside a 48dp touch target. */
 private val CoverKeyWidth = 52.dp
@@ -118,7 +125,7 @@ internal fun BotScreenKeyBar(
             Column(Modifier.widthIn(max = 520.dp).fillMaxWidth()) {
                 for (row in BOT_SCREEN_KEY_ROWS) {
                     Row(Modifier.fillMaxWidth()) {
-                        for (key in row) BotScreenKeyCap(key, key is BotScreenBarKey.Held && key.modifier in held, press, Modifier.weight(key.units.toFloat()))
+                        for (key in row) BotScreenKeyCap(key, key is BotScreenBarKey.Held && key.modifier in held, press, Modifier.weight(botScreenGridUnits(key).toFloat()))
                     }
                 }
             }
@@ -159,8 +166,8 @@ private fun BotScreenKeyLine(held: List<BotScreenModifier>, press: (BotScreenBar
                     }
                 },
                 enabled = scroll.maxValue > 0,
-                tint = Theme[colors][accentText],
-                containerColor = Theme[colors][accentSoft],
+                tint = Theme[colors][onAccent],
+                containerColor = Theme[colors][accent],
             )
         }
     }
@@ -194,14 +201,16 @@ private fun BotScreenKeyCap(key: BotScreenBarKey, selected: Boolean, press: (Bot
                 .fillMaxSize()
                 .padding(horizontal = 2.dp, vertical = 4.dp)
                 .clip(shape)
-                .background(Theme[colors][if (selected) accentSoft else surface], shape)
-                .border(BorderStroke(1.dp, Theme[colors][if (selected) accentStroke else stroke]), shape)
+                // A key stands off the page: the raised glass fill and the strong edge, the accent while held.
+                .background(Theme[colors][if (selected) accentSoft else surface2], shape)
+                .border(BorderStroke(1.dp, if (selected) Theme[colors][accentStroke] else Theme[colors][textSecondary].fade(0.4f)), shape)
                 .indication(interaction, rememberHoverIndication(content, shape)),
             contentAlignment = Alignment.Center,
         ) {
             val icon = botScreenKeyIcon(key)
             if (icon != null) {
-                UnstyledIcon(icon, contentDescription = null, tint = if (selected) content else Theme[colors][textSecondary], modifier = Modifier.size(18.dp))
+                // As strong as the labels: the key's text colour, and big enough to read in a wide key.
+                UnstyledIcon(icon, contentDescription = null, tint = content, modifier = Modifier.size(22.dp))
             } else {
                 Text(botScreenKeyLabel(key), style = Theme[typography][label], color = content, maxLines = 1, overflow = TextOverflow.Clip)
             }

@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.botscreen
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -228,7 +229,8 @@ internal fun BotScreenView(
             Column(Modifier.weight(1f, fill = aspect == null).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(
                     Modifier
-                        .padding(horizontal = 8.dp, vertical = 6.dp)
+                        // An even 12dp from the banner; the zoom row's own touch room is the gap below.
+                        .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 2.dp)
                         .then(if (aspect != null) Modifier.weight(1f, fill = false).aspectRatio(aspect) else Modifier.weight(1f).fillMaxWidth())
                         .then(frame),
                 ) {
@@ -481,14 +483,16 @@ private fun BotScreenNotInstalled(state: BotScreenUiState, onRefresh: () -> Unit
 /** How close the screen is looked at, and the buttons that change it (a desktop has no pinch). */
 @Composable
 private fun BotScreenZoomRow(zoom: Float, onZoom: (Float) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        IconButton(Lucide.ZoomOut, stringResource(Res.string.botscreen_zoom_out), onClick = { onZoom(botScreenZoomOut(zoom)) }, enabled = zoom > 1f)
-        Text("${(zoom * 100).roundToInt()}%", style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 48.dp))
-        IconButton(Lucide.ZoomIn, stringResource(Res.string.botscreen_zoom_in), onClick = { onZoom(botScreenZoomIn(zoom)) }, enabled = zoom < BOT_SCREEN_ZOOM_STEPS.last())
+    // A small stepper on glass: at 100% its minus is the stepper's end, not a broken button.
+    Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier.glass(CircleShape),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(Lucide.ZoomOut, stringResource(Res.string.botscreen_zoom_out), onClick = { onZoom(botScreenZoomOut(zoom)) }, enabled = zoom > 1f, tint = Theme[colors][dev.hermeskotlin.designsystem.text])
+            Text("${(zoom * 100).roundToInt()}%", style = Theme[typography][label], color = Theme[colors][dev.hermeskotlin.designsystem.text], textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 52.dp))
+            IconButton(Lucide.ZoomIn, stringResource(Res.string.botscreen_zoom_in), onClick = { onZoom(botScreenZoomIn(zoom)) }, enabled = zoom < BOT_SCREEN_ZOOM_STEPS.last(), tint = Theme[colors][dev.hermeskotlin.designsystem.text])
+        }
     }
 }
 
