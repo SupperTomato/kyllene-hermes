@@ -103,7 +103,7 @@ internal fun UiFenceCard(block: UiCardNode, modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
 
     CompositionLocalProvider(LocalUiCardCanSend provides (!sent && send != null)) {
-        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReplyCardGap)) {
             UiCardNodeView(
                 node = block,
                 path = "root",
@@ -177,7 +177,7 @@ private fun UiCardStack(
     onAction: (UiCardNode, UiCardAction) -> Unit,
 ) {
     val title = node.string("title")
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReplyCardGap)) {
         if (title != null) {
             Text(title, style = Theme[typography][heading], color = Theme[colors][textColor])
         }
@@ -247,7 +247,7 @@ private fun UiCardChildren(
 @Composable
 private fun UiCardText(node: UiCardNode) {
     val text = node.string("text") ?: node.string("content") ?: return
-    Text(text, style = Theme[typography][body], color = toneForeground(node.string("tone")))
+    Text(text, style = Theme[typography][bodySmall], color = toneForeground(node.string("tone")))
 }
 
 @Composable
@@ -394,17 +394,18 @@ private fun UiCardProgress(node: UiCardNode) {
     val value = node.double("value") ?: 0.0
     val max = (node.double("max") ?: 100.0).takeIf { it > 0.0 } ?: 100.0
     val fraction = (value / max).coerceIn(0.0, 1.0).toFloat()
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    // Air above and below, so the bar never crowds a table over it or a button under it.
+    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (labelText != null) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text(labelText, style = Theme[typography][label], color = Theme[colors][textSecondary])
-                Text(uiCardNumberText(fraction * 100.0) + "%", style = Theme[typography][caption], color = Theme[colors][textTertiary])
+                Text(uiCardNumberText(fraction * 100.0) + "%", style = Theme[typography][caption], color = Theme[colors][textSecondary])
             }
         }
         Box(
-            Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Theme[colors][surface3]),
+            Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(Theme[colors][dev.hermeskotlin.designsystem.strokeStrong]),
         ) {
-            Box(Modifier.fillMaxWidth(fraction).height(6.dp).clip(CircleShape).background(Theme[colors][accent]))
+            Box(Modifier.fillMaxWidth(fraction).height(8.dp).clip(CircleShape).background(Theme[colors][accent]))
         }
     }
 }
