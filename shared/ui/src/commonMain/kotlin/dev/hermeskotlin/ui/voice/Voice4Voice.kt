@@ -151,8 +151,10 @@ private fun appNarrator(): SpokenNarrator? =
 
 /** The hint a voice chat shows when Whisper heard only noise. English where the catalogue can't be read. */
 internal suspend fun heardOnlyNoiseLine(): String = runCatching { getString(Res.string.port4_voice4_heard_only_noise) }.getOrNull()
-    ?: "Only noise was heard, so nothing was sent. Say it again."
+    ?: "Only heard noise. Try again."
 
 /** The note a voice chat shows when the earphones' microphone sent only silence. English where the catalogue can't be read. */
 internal suspend fun phoneMicLine(): String = runCatching { getString(Res.string.port4_voice4_phone_mic) }.getOrNull()
-    ?: "Your earphones’ microphone sent only silence, so Luna switched to the phone’s microphone."
+    ?: VOICE4_PHONE_MIC_FALLBACK
+
+internal const val VOICE4_PHONE_MIC_FALLBACK = "Switched to the phone’s mic."
