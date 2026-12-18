@@ -219,36 +219,36 @@ private fun BrowserDockFor(target: ChatTarget, chatState: StateFlow<ChatState>, 
             return@BoxWithConstraints
         }
         when (layout) {
-            Browser4Layout.Side -> Box(
+            Browser4Layout.Side -> Browser4SideFrame(
                 Modifier.align(Alignment.TopEnd).width(sideWidth).fillMaxHeight()
                     .background(Theme[colors][background])
-                    .border(1.dp, Theme[colors][stroke])
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End + WindowInsetsSides.Bottom)),
-            ) {
-                pane(Modifier)
                 // A book-style fold keeps the pane to the right page; elsewhere its edge drags, as the detail rail's does.
-                if (hingeRight == null) {
-                    dev.hermeskotlin.ui.chat.DetailRailDivider(
-                        width = sideWidth,
-                        limits = browser4SideLimits(this@BoxWithConstraints.maxWidth),
-                        onDragWidth = { dragged = it },
-                        onSaveWidth = { width -> browser4SaveWidth(width?.value?.roundToInt()) },
-                        modifier = Modifier.align(Alignment.CenterStart),
-                    )
-                }
-            }
-            Browser4Layout.TableTop -> Box(
-                Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topHeight).background(Theme[colors][background])
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
+                resizable = hingeRight == null,
+                edge = { area ->
+                    if (hingeRight == null) {
+                        dev.hermeskotlin.ui.chat.DetailRailDivider(
+                            width = sideWidth,
+                            limits = browser4SideLimits(this@BoxWithConstraints.maxWidth),
+                            onDragWidth = { dragged = it },
+                            onSaveWidth = { width -> browser4SaveWidth(width?.value?.roundToInt()) },
+                            modifier = area,
+                        )
+                    }
+                },
             ) { pane(Modifier) }
-            Browser4Layout.Sheet, Browser4Layout.Bar -> Column(
-                Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topHeight)
-                    .background(Theme[colors][background])
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
-            ) {
-                pane(Modifier.weight(1f))
-                if (layout == Browser4Layout.Sheet && expanded) {
-                    Browser4SheetHandle(Modifier.clickable(onClickLabel = stringResource(Res.string.browser4_fold)) { expanded = false })
+            Browser4Layout.TableTop -> Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topHeight)) {
+                // The chat's own ground mirrored up from its edge: the sky runs on across the join.
+                Browser4SheetBackdrop(this@BoxWithConstraints.maxHeight - topHeight, Modifier.matchParentSize())
+                Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) { pane(Modifier) }
+            }
+            Browser4Layout.Sheet, Browser4Layout.Bar -> Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topHeight)) {
+                Browser4SheetBackdrop(this@BoxWithConstraints.maxHeight - topHeight, Modifier.matchParentSize())
+                Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
+                    pane(Modifier.weight(1f))
+                    if (layout == Browser4Layout.Sheet && expanded) {
+                        Browser4SheetHandle(Modifier.clickable(onClickLabel = stringResource(Res.string.browser4_fold)) { expanded = false })
+                    }
                 }
             }
         }

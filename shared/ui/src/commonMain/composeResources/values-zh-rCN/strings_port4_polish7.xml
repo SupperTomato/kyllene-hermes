@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The browser pane's restyle (round 4, polish7). -->
+<resources>
+    <string name="browser4_hide">本轮先隐藏。%1$s 会继续浏览。</string>
+    <string name="browser4_view_only">仅查看</string>
+</resources>
