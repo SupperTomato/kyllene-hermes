@@ -88,8 +88,15 @@ actual fun rememberAttachmentPicker(
         }
     }
 
+    // Record video, with a review before it's attached (chatextras4/VideoCapture.android.kt).
+    val video = dev.hermeskotlin.ui.chatextras4.rememberChatExtras4VideoCapture(context, { picked(listOf(it)) }, { failed(it) })
+
     return remember {
         object : AttachmentPicker {
+            override val canRecordVideo = true
+
+            override fun recordVideo() = video.record()
+
             override fun pickPhotos() =
                 photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
 

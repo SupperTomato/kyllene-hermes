@@ -74,6 +74,15 @@
     <string name="cx4_cmd_ok">OK</string>
     <string name="cx4_cmd_restarting">Az átjáró újraindul…</string>
     <string name="cx4_cmd_back">Az átjáró újra elérhető.</string>
+    <string name="cx4_video_record">Videó felvétele</string>
+    <string name="cx4_video_review_title">Ezt a videót használod?</string>
+    <string name="cx4_video_use">Használat</string>
+    <string name="cx4_video_retake">Újra</string>
+    <string name="cx4_video_discard">Elvetés</string>
+    <string name="cx4_video_frame">A videó első képkockája</string>
+    <string name="cx4_video_facts">%1$s · %2$s MB</string>
+    <string name="cx4_video_too_large">Túl nagy a küldéshez: a korlát %1$s MB. Vegyél fel rövidebbet.</string>
+    <string name="cx4_video_no_permission">A Lunának kameraengedély kell a videófelvételhez. A rendszerbeállításokban engedélyezheted.</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermesnek %1$d dologra van szüksége tőled</item>
         <item quantity="other">Hermesnek %1$d dologra van szüksége tőled</item>
