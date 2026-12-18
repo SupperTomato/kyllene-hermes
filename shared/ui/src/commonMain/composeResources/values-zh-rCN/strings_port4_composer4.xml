@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="composer4_expand">展开草稿</string>
+    <string name="composer4_done">完成</string>
+    <string name="composer4_send">发送</string>
+    <string name="composer4_editor_title">草稿</string>
+    <string name="composer4_editor_placeholder">写下你的消息。回车键换行。</string>
+    <plurals name="composer4_words">
+        <item quantity="other">%1$d 个词</item>
+    </plurals>
+</resources>

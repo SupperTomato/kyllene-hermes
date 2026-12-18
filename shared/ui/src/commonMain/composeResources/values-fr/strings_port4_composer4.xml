@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="composer4_expand">Agrandir le brouillon</string>
+    <string name="composer4_done">Terminé</string>
+    <string name="composer4_send">Envoyer</string>
+    <string name="composer4_editor_title">Brouillon</string>
+    <string name="composer4_editor_placeholder">Écris ton message. Entrée commence une nouvelle ligne.</string>
+    <plurals name="composer4_words">
+        <item quantity="one">%1$d mot</item>
+        <item quantity="other">%1$d mots</item>
+    </plurals>
+</resources>

@@ -5347,6 +5347,8 @@ private fun Composer(
     var focused by remember { mutableStateOf(false) }
     // Up and Down through this chat's earlier prompts, from the desktop's keyboard.
     val recall = remember(state.storedSessionId) { PromptRecall() }
+    // A long draft offers Expand: the full-screen editor (composer4/Composer4DraftEditor.kt).
+    val draft4 = dev.hermeskotlin.ui.composer4.rememberComposer4Draft()
     ReleaseFocusWhenKeyboardPutAway(focused)
     // How open the composer stands, 1 open to 0 folded to a line. It tracks the scroll as it goes, and springs
     // across when a tap, the keyboard or a draft holds it open or lets go.
@@ -5433,6 +5435,7 @@ private fun Composer(
                                             },
                                         ),
                                     maxHeightInLines = if (isDesktop) 14 else 8,
+                                    onTextLayout = draft4.onTextLayout,
                                     onSend = {
                                         onComposerKey(ComposerKey.Send, actions, state, recall, connected, editing, attachments, comments)
                                     },
@@ -5505,11 +5508,12 @@ private fun Composer(
                         // The model and how it thinks once writing starts (at rest it's named in the top bar), and mid-task
                         // the ways to send.
                         val voiceBesideDraft = hasText && hasSpeechPlayback && !state.running
-                        if (segments || voiceBesideDraft || (modelKnown && (focused || hasText))) {
+                        if (segments || voiceBesideDraft || draft4.long || (modelKnown && (focused || hasText))) {
                             Row(Modifier.fillMaxWidth().padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                                     ModelPill(state, picker, onClick = onOpenModels, compact = segments)
                                 }
+                                dev.hermeskotlin.ui.composer4.Composer4ExpandButton(draft4)
                                 if (voiceBesideDraft) {
                                     BarButton(Lucide.AudioLines, stringResource(Res.string.chat_start_voice), onVoiceChat, enabled = connected && !dictation.active)
                                 }
@@ -5572,6 +5576,9 @@ private fun Composer(
                 // On top, taking the taps, until the composer is half open.
                 if (progress < 0.5f) line.placeWithLayer(0, height - line.height) { alpha = (1f - progress / 0.4f).coerceIn(0f, 1f) }
             }
+        }
+        dev.hermeskotlin.ui.composer4.Composer4DraftEditor(draft4, actions.composer, canSend = connected && hasText && !(state.running && editing)) {
+            onComposerKey(ComposerKey.Send, actions, state, recall, connected, editing, attachments, comments)
         }
     }
 }

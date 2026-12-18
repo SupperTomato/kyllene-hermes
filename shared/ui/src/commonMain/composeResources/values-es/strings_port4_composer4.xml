@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="composer4_expand">Ampliar el borrador</string>
+    <string name="composer4_done">Listo</string>
+    <string name="composer4_send">Enviar</string>
+    <string name="composer4_editor_title">Borrador</string>
+    <string name="composer4_editor_placeholder">Escribe tu mensaje. Intro empieza una línea nueva.</string>
+    <plurals name="composer4_words">
+        <item quantity="one">%1$d palabra</item>
+        <item quantity="other">%1$d palabras</item>
+    </plurals>
+</resources>

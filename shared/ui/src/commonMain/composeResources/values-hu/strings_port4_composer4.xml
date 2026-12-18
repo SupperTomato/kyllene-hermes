@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="composer4_expand">Piszkozat kinyitása</string>
+    <string name="composer4_done">Kész</string>
+    <string name="composer4_send">Küldés</string>
+    <string name="composer4_editor_title">Piszkozat</string>
+    <string name="composer4_editor_placeholder">Írd meg az üzenetet. Az Enter új sort kezd.</string>
+    <plurals name="composer4_words">
+        <item quantity="one">%1$d szó</item>
+        <item quantity="other">%1$d szó</item>
+    </plurals>
+</resources>

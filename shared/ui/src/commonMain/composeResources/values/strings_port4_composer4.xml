@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="composer4_expand">Expand the draft</string>
+    <string name="composer4_done">Done</string>
+    <string name="composer4_send">Send</string>
+    <string name="composer4_editor_title">Draft</string>
+    <string name="composer4_editor_placeholder">Write your message. Return starts a new line.</string>
+    <plurals name="composer4_words">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+</resources>
