@@ -9,4 +9,17 @@
     <string name="chat_threads_empty">Ainda não há tópicos de respostas. Use Responder no tópico em uma mensagem para iniciar um.</string>
     <string name="chat_threads_older">Carregar tópicos de respostas anteriores</string>
     <string name="chat_reply_threads">Tópicos de respostas</string>
+    <string name="cx4_pull_action">Trazer para cá</string>
+    <string name="cx4_pull_other_device">outro dispositivo</string>
+    <string name="cx4_pull_offer">Você pode trazer este chat para cá de %1$s. Sua mensagem vai assim que ele chegar.</string>
+    <string name="cx4_pull_busy">Há uma tarefa rodando em %1$s agora. Pare-a lá e depois traga o chat para cá.</string>
+    <string name="cx4_pull_pulling">Trazendo o chat para cá…</string>
+    <string name="cx4_pull_done">Trazido para cá de %1$s.</string>
+    <string name="cx4_pull_raced">O outro dispositivo acabou de iniciar uma tarefa. Espere um pouco e tente de novo.</string>
+    <string name="cx4_pull_capacity">O gateway já roda todos os chats que permite. Tente de novo quando um terminar.</string>
+    <string name="cx4_pull_elsewhere">Está aberto em %1$s, que não consegue passá-lo. Feche lá para usar aqui.</string>
+    <string name="cx4_pull_unsupported">Trazer um chat para este dispositivo precisa de uma atualização do Hermes (session.takeover) que este gateway ainda não tem.</string>
+    <string name="cx4_pull_failed">Não foi possível trazer o chat para cá.</string>
+    <string name="cx4_pull_confirm_title">Trazer este chat para cá?</string>
+    <string name="cx4_pull_confirm_body">Está em uso em %1$s. Trazendo para cá, este dispositivo passa a falar com o Hermes neste chat; o outro é avisado e pode pegá-lo de volta.</string>
 </resources>

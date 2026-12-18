@@ -9,4 +9,17 @@
     <string name="chat_threads_empty">Még nincsenek válaszszálak. Egy üzenetnél a Válasz a szálban indít egyet.</string>
     <string name="chat_threads_older">Régebbi válaszszálak betöltése</string>
     <string name="chat_reply_threads">Válaszszálak</string>
+    <string name="cx4_pull_action">Áthozás ide</string>
+    <string name="cx4_pull_other_device">egy másik eszköz</string>
+    <string name="cx4_pull_offer">Ezt a csevegést áthozhatod ide innen: %1$s. Az üzeneted utána elmegy.</string>
+    <string name="cx4_pull_busy">Épp fut egy feladat itt: %1$s. Állítsd le ott, aztán hozd át ide.</string>
+    <string name="cx4_pull_pulling">A csevegés áthozása…</string>
+    <string name="cx4_pull_done">Áthozva innen: %1$s.</string>
+    <string name="cx4_pull_raced">A másik eszköz épp új feladatot kezdett. Várj egy kicsit, aztán próbáld újra.</string>
+    <string name="cx4_pull_capacity">Az átjáró már annyi csevegést futtat, amennyit enged. Próbáld újra, ha valamelyik véget ér.</string>
+    <string name="cx4_pull_elsewhere">Meg van nyitva itt: %1$s, ami nem tudja átadni. Zárd be ott, hogy itt használhasd.</string>
+    <string name="cx4_pull_unsupported">A csevegés áthozásához Hermes-frissítés kell (session.takeover), ami ezen az átjárón még nincs meg.</string>
+    <string name="cx4_pull_failed">Nem sikerült áthozni a csevegést.</string>
+    <string name="cx4_pull_confirm_title">Áthozod ide ezt a csevegést?</string>
+    <string name="cx4_pull_confirm_body">Használatban van itt: %1$s. Ha áthozod, ebben a csevegésben ez az eszköz beszél Hermesszel; a másik értesítést kap, és visszahozhatja.</string>
 </resources>
