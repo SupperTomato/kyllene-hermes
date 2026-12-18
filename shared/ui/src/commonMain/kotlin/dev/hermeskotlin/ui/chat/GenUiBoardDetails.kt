@@ -114,7 +114,7 @@ internal fun GenUiBoardDetailsView(
                         else stringResource(Res.string.port4_genui4_copy_revision, revision.version),
                         { onCopy(revision.version) },
                         enabled = !copying, variant = ButtonVariant.Secondary, size = ButtonSize.Small,
-                        leadingIcon = if (revision.current) Lucide.Copy else null,
+                        leadingIcon = Lucide.Copy,
                     )
                 }
             }
@@ -126,7 +126,7 @@ internal fun GenUiBoardDetailsView(
                 linked.forEach { link ->
                     Button(
                         link.note?.takeIf { it.isNotBlank() } ?: link.id, { onOpen(link.id) },
-                        variant = ButtonVariant.Ghost, size = ButtonSize.Small, leadingIcon = Lucide.Link,
+                        variant = ButtonVariant.Secondary, size = ButtonSize.Small, leadingIcon = Lucide.Link,
                     )
                 }
             }

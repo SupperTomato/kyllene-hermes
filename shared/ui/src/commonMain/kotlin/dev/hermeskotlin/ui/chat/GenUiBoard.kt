@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.ArrowLeft
 import com.composables.icons.lucide.History
+import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.LayoutDashboard
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RotateCw
@@ -218,7 +219,7 @@ internal fun GenUiPageBody(
             is GenUiPage.Ready, is GenUiPage.Text, null -> null
         }
         when {
-            problem != null -> GenUiBoardProblem(problem, onRetry)
+            problem != null -> GenUiBoardProblem(problem, onRetry, missing = page == GenUiPage.PluginMissing || page == GenUiPage.NotServed || page == GenUiPage.Missing)
             page is GenUiPage.Text -> GenUiBoardAsText(page)
             page is GenUiPage.Ready -> {
                 val sizing = remember(page, theme, width) { WidgetHeightTracker() }
@@ -242,12 +243,13 @@ internal fun GenUiPageBody(
 
 /** Why a board can't show, as a widget says it, with the whole line a retry. */
 @Composable
-internal fun GenUiBoardProblem(problem: String, onRetry: () -> Unit) {
+internal fun GenUiBoardProblem(problem: String, onRetry: () -> Unit, missing: Boolean = false) {
     Row(
         Modifier.fillMaxWidth().handCursor().clickable(onClick = onRetry).padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        UnstyledIcon(Lucide.RotateCw, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.padding(top = 2.dp).size(16.dp))
+        // Something missing says so with an info mark; a failed read shows the retry it offers.
+        UnstyledIcon(if (missing) Lucide.Info else Lucide.RotateCw, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.padding(top = 2.dp).size(16.dp))
         Text(
             stringResource(if (isDesktop) Res.string.chat_widget_retry_click else Res.string.chat_widget_retry_tap, problem),
             style = Theme[typography][bodySmall],

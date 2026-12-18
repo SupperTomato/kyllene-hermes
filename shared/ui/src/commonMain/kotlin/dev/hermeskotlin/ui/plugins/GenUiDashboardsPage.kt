@@ -354,8 +354,7 @@ internal fun GenUiDashboardStatusView(
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(genUiSnapshotWords(status.at), style = Theme[typography][body], color = Theme[colors][text])
-                            if (status.refreshing && !readFailed) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Spinner(Modifier.size(14.dp))
+                            if (status.refreshing && !readFailed) {
                                 Text(stringResource(Res.string.port4_genui4_refreshing), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
                             }
                         }
@@ -364,7 +363,8 @@ internal fun GenUiDashboardStatusView(
                             stringResource(Res.string.port4_genui4_refresh),
                             onClick = onRefresh,
                             enabled = !checking && !status.refreshing,
-                            loading = requesting,
+                            // The button itself turns while GenUI takes the snapshot, not only while the tap is sent.
+                            loading = requesting || status.refreshing,
                             variant = ButtonVariant.Secondary,
                             size = ButtonSize.Small,
                             leadingIcon = Lucide.RefreshCw,
