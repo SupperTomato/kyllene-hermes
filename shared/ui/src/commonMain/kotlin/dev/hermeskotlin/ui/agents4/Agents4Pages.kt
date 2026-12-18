@@ -26,6 +26,12 @@ sealed interface Agents4Page {
 
     /** What Hermes learned this week, in [profile]. */
     data class Learned(val gateway: GatewayUrl, val profile: String?) : Agents4Page
+
+    /** Nous Portal: the gateway's Nous account and Hermes Cloud ([gateway] null while not connected). */
+    data class Portal(val gateway: GatewayUrl?) : Agents4Page
+
+    /** The gateway's Nous Portal hosted connectors; Back returns to the Portal page. */
+    data class PortalConnectors(val gateway: GatewayUrl) : Agents4Page
 }
 
 /** Which of the area's pages is open, if any. The entries (a bot's menu, Memory, Skills) put one here; leaving clears it. */
@@ -60,11 +66,13 @@ fun Agents4Overlay() {
     val full = page?.takeIf { it !is Agents4Page.PauseBot }
     AnimatedVisibility(full != null, enter = fadeIn(), exit = fadeOut()) {
         val shown = full ?: return@AnimatedVisibility
-        val back: () -> Unit = Agents4Pages::close
+        val back = { if (shown is Agents4Page.PortalConnectors) Agents4Pages.open(Agents4Page.Portal(shown.gateway)) else Agents4Pages.close() }
         PlatformBackHandler(enabled = true) { back() }
         when (shown) {
             is Agents4Page.ForgetTopic -> ForgetTopicPage(shown.gateway, shown.profile, onBack = Agents4Pages::close)
             is Agents4Page.Learned -> LearnedThisWeekPage(shown.gateway, shown.profile, onBack = Agents4Pages::close)
+            is Agents4Page.Portal -> PortalPage(shown.gateway, onBack = back)
+            is Agents4Page.PortalConnectors -> PortalConnectorsPage(shown.gateway, onBack = back)
             is Agents4Page.PauseBot -> Unit
         }
     }

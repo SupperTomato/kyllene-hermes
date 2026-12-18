@@ -101,4 +101,77 @@ class Agents4SnapshotsTest {
         both("skill-offer", 420) { Box(Modifier.padding(16.dp)) { LunaSkillOfferCardView(LunaSkillOfferStep.Asking, onAdd = {}, onNotNow = {}, onClose = {}) } }
         both("skill-added", 300, cover = false) { Box(Modifier.padding(16.dp)) { LunaSkillOfferCardView(LunaSkillOfferStep.Added, onAdd = {}, onNotNow = {}, onClose = {}) } }
     }
+
+    // ---- Nous Portal ----
+
+    private val billing = dev.hermeskotlin.core.portal4.BillingState(
+        ok = true, loggedIn = true, orgName = "Fixture Team", role = "ADMIN", isAdmin = true, canCharge = true,
+        balanceDisplay = "$12.50", chargePresets = listOf("10", "25", "50"), chargePresetsDisplay = listOf("$10", "$25", "$50"),
+        card = dev.hermeskotlin.core.portal4.BillingCard("visa", "4242", "Visa •••• 4242"),
+        autoReload = dev.hermeskotlin.core.portal4.BillingAutoReload(true, "5", "$5", "20", "$20"),
+    )
+    private val subscription = dev.hermeskotlin.core.portal4.SubscriptionState(
+        ok = true, loggedIn = true,
+        current = dev.hermeskotlin.core.portal4.SubscriptionCurrent(tierName = "Plus", monthlyCredits = "20", creditsRemaining = "$8.10"),
+    )
+
+    @Composable
+    private fun Portal(account: GatewayAccountLoad, cloud: CloudLoad) {
+        PortalView(
+            account, cloud, gatewaySignIn = null, busy = false, chargeNote = null, onBack = {}, onRefresh = {}, onGatewaySignIn = {}, onOpen = {},
+            onTopUp = {}, onAutoRefill = {}, onConnectors = {}, onSwitchAccount = {}, onDelete = { _, _ -> }, onCloudSignIn = {}, onCloudSignOut = {},
+            onPickOrg = {}, onConnectAgent = {},
+        )
+    }
+
+    @Test
+    fun portalPage() {
+        val agents = dev.hermeskotlin.core.portal4.CloudAgents.Listed(
+            listOf(
+                dev.hermeskotlin.core.portal4.CloudAgent("a1", "Research helper", "running", "https://a1.fixture.example", "active"),
+                dev.hermeskotlin.core.portal4.CloudAgent("a2", "New agent", "provisioning", null, "unknown"),
+            ),
+            null,
+        )
+        both("portal", 1400) { Portal(GatewayAccountLoad.Ready(billing, subscription), CloudLoad.Ready(agents)) }
+        val code = dev.hermeskotlin.core.portal4.PortalDeviceCode("dc", "WXYZ-1234", "https://portal.fixture.example/device", "https://portal.fixture.example/device", 600, 5)
+        both("portal-signedout", 900, cover = false) {
+            Portal(GatewayAccountLoad.Ready(dev.hermeskotlin.core.portal4.BillingState(ok = true, loggedIn = false), null), CloudLoad.Waiting(code))
+        }
+    }
+
+    @Composable
+    private fun Ask(ask: PortalAsk) {
+        Centered {
+            PortalDialogs(ask, {}, { _, _, _ -> }, {}, { _, _, _ -> }, { _, _, _ -> }, {}, {}, {}, {}, inPlace = true)
+        }
+    }
+
+    @Test
+    fun portalDialogs() {
+        both("portal-topup-confirm", 520) { Ask(PortalAsk.ConfirmTopUp("25", "$25", "Visa •••• 4242")) }
+        both("portal-autorefill-confirm", 520, cover = false) { Ask(PortalAsk.ConfirmAutoRefill(true, "5", "20", "Visa •••• 4242")) }
+        both("portal-delete", 640) { Ask(PortalAsk.DeleteFirst("$12.50", "Plus")) }
+        both("portal-delete-second", 520, cover = false) { Ask(PortalAsk.DeleteSecond("https://portal.fixture.example")) }
+    }
+
+    @Test
+    fun portalConnectors() {
+        val data = ConnectorsData(
+            catalog = listOf(
+                dev.hermeskotlin.core.portal4.ConnectorCatalogRow("gmail", "Gmail", "Read and send mail", "mail"),
+                dev.hermeskotlin.core.portal4.ConnectorCatalogRow("notion", "Notion", "Pages and databases", "docs"),
+            ),
+            accounts = listOf(dev.hermeskotlin.core.portal4.ConnectorAccount("c1", "gmail", "ACTIVE", null, "Work mail", "work", true)),
+            rows = listOf(dev.hermeskotlin.core.portal4.ConnectorRow("gmail", true, true)),
+            policy = dev.hermeskotlin.core.portal4.ConnectorPolicy("R1", "deny", mapOf("gmail" to listOf("send"))),
+        )
+        val tools = listOf(
+            dev.hermeskotlin.core.portal4.ConnectorTool("read", "Read mail", "Search and read messages"),
+            dev.hermeskotlin.core.portal4.ConnectorTool("send", "Send mail", "Send a message as you"),
+        )
+        both("portal-connectors", 1000) {
+            PortalConnectorsView(ConnectorsLoad.Ready(data), null, "gmail", tools, {}, {}, {}, {}, {}, {}, { _, _, _ -> })
+        }
+    }
 }
