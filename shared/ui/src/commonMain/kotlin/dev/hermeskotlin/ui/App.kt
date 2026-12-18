@@ -570,6 +570,8 @@ private fun Home(
     var closeVaultForm by remember { mutableStateOf<(() -> Unit)?>(null) }
     LaunchedEffect(openSettings) {
         if (openSettings) {
+            // The backup card's Restore: Settings opens on Backup & sync, under the restore's pages.
+            dev.hermeskotlin.ui.settings.LunaSettingsLinks.open(dev.hermeskotlin.ui.settings.LunaSettingsPage.Backup)
             settingsOpen = true
             onSettingsOpened()
         }
