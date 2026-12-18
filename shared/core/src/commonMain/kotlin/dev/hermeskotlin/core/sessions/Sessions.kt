@@ -7,6 +7,7 @@ import dev.hermeskotlin.core.chat.userReactionEmoji
 import dev.hermeskotlin.core.network.HermesJson
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -92,6 +93,8 @@ data class SessionTotals(
     @SerialName("_lineage_root_id") val lineageRootId: String? = null,
     /** Every stored id of the chat's compression lineage, when the gateway lists them. */
     @SerialName("_lineage_ids") val lineageIds: List<String>? = null,
+    /** A native conversation with an explicit null watermark can start tracking on its first read. */
+    @Transient val canStartReadTracking: Boolean = false,
 ) {
     /**
      * The ids this chat has had besides [sessionId], the earliest first: its lineage's root and segments, then
