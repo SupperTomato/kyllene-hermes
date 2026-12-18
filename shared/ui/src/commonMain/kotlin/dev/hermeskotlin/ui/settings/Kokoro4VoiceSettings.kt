@@ -85,7 +85,8 @@ internal fun Kokoro4VoiceChoice(
     if (!settingRowShown(title, detail, *options.flatMap { listOf(it.label, it.caption) }.toTypedArray())) return
     Column(Modifier.fillMaxWidth().lunaSettingTarget(title).padding(top = 14.dp, bottom = if (detail == null) 6.dp else 14.dp)) {
         Column(Modifier.padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            LunaRowTitle(title, Theme[colors][text])
+            // The group's heading outweighs its options' names.
+            Text(title, style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
             if (caption != null) LunaCaption(caption)
         }
         Column(Modifier.fillMaxWidth().padding(top = 8.dp).selectableGroup()) {
@@ -220,7 +221,7 @@ internal fun Engines4PhoneVoiceView(pack: Kokoro4Pack, metered: Boolean = false,
                     stringResource(Res.string.kokoro4_download, size),
                     onClick = onDownload,
                     variant = ButtonVariant.Primary,
-                    size = ButtonSize.Small,
+                    size = ButtonSize.Medium,
                     leadingIcon = Lucide.Download,
                     modifier = Modifier.padding(top = 10.dp),
                 )
@@ -228,14 +229,14 @@ internal fun Engines4PhoneVoiceView(pack: Kokoro4Pack, metered: Boolean = false,
                     stringResource(Res.string.speng_model_stop),
                     onClick = onStop,
                     variant = ButtonVariant.Outline,
-                    size = ButtonSize.Small,
+                    size = ButtonSize.Medium,
                     modifier = Modifier.padding(top = 10.dp),
                 )
                 is Kokoro4Pack.Failed -> Button(
                     stringResource(Res.string.kokoro4_download_again, size),
                     onClick = onDownload,
                     variant = ButtonVariant.Primary,
-                    size = ButtonSize.Small,
+                    size = ButtonSize.Medium,
                     leadingIcon = Lucide.Download,
                     modifier = Modifier.padding(top = 10.dp),
                 )
