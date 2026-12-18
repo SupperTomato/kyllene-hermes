@@ -14,7 +14,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-82DCC6?style=flat&labelColor=0D1324)](LICENSE)
 [![Based on Kyllene](https://img.shields.io/badge/based%20on-Kyllene-C6A8FF?style=flat&labelColor=0D1324)](https://github.com/Giton22/kyllene)
 
-<img src="docs/images/hero.png" alt="Luna's home screen in Night, on a deep navy sky, and in Dawn, on warm paper" width="100%">
+<img src="docs/images/hero.png" alt="Luna's home screen in Night and in Dawn, side by side under a dusk sky" width="100%">
 
 </div>
 
