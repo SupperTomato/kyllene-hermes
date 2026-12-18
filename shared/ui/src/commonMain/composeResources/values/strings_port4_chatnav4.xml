@@ -20,4 +20,7 @@
     <string name="port4_chatnav4_recents_running">Running</string>
     <string name="port4_chatnav4_recents_unread">Unread</string>
     <string name="port4_chatnav4_recents_open_now">Open now</string>
+    <string name="port4_chatnav4_sticky_setting">Keep the prompt in view</string>
+    <string name="port4_chatnav4_sticky_setting_detail">While you read a long reply, the prompt that started it stays at the top of the chat; tap it to go back to it. It covers the top line of the chat while it shows. Off by default.</string>
+    <string name="port4_chatnav4_sticky_jump">Go back to this prompt</string>
 </resources>

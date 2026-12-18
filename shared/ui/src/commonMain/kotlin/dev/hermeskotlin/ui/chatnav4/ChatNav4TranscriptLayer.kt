@@ -54,12 +54,20 @@ object ChatNav4Gestures {
 }
 
 /**
- * chatnav4's parts drawn over a chat's transcript, from ChatScreen's list: the recents switcher's cards when opened.
- * [top] and [bottom] are how far the bar and the composer float over the transcript.
+ * chatnav4's parts drawn over a chat's transcript, from ChatScreen's list: the sticky prompt when turned on, and the
+ * recents switcher's cards when opened. [top] and [bottom] are how far the bar and the composer float over the
+ * transcript; [onJump] stops the list following its end before the sticky prompt moves it.
  */
 @Composable
-fun ChatNav4TranscriptLayer(messages: List<ChatMessage>, listState: LazyListState, top: Dp, bottom: Dp) {
+fun ChatNav4TranscriptLayer(
+    messages: List<ChatMessage>,
+    listState: LazyListState,
+    top: Dp,
+    bottom: Dp,
+    onJump: () -> Unit = {},
+) {
     val host = LocalChatNav4Host.current ?: return
+    if (host.settings.stickyPrompt) StickyPrompt(messages, listState, top, onJump)
     ChatNav4RecentsLayer(host, top, bottom)
 }
 

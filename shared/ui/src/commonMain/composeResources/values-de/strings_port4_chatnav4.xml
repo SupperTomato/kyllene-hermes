@@ -20,4 +20,7 @@
     <string name="port4_chatnav4_recents_running">Läuft</string>
     <string name="port4_chatnav4_recents_unread">Ungelesen</string>
     <string name="port4_chatnav4_recents_open_now">Gerade offen</string>
+    <string name="port4_chatnav4_sticky_setting">Prompt sichtbar halten</string>
+    <string name="port4_chatnav4_sticky_setting_detail">Während du eine lange Antwort liest, bleibt der Prompt, der sie ausgelöst hat, oben im Chat; tippe darauf, um zu ihm zurückzuspringen. Solange er zu sehen ist, verdeckt er die oberste Zeile des Chats. Standardmäßig aus.</string>
+    <string name="port4_chatnav4_sticky_jump">Zu diesem Prompt springen</string>
 </resources>

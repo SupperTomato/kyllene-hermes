@@ -20,4 +20,7 @@
     <string name="port4_chatnav4_recents_running">En cours</string>
     <string name="port4_chatnav4_recents_unread">Non lu</string>
     <string name="port4_chatnav4_recents_open_now">Ouverte</string>
+    <string name="port4_chatnav4_sticky_setting">Garder la demande visible</string>
+    <string name="port4_chatnav4_sticky_setting_detail">Pendant la lecture d’une longue réponse, la demande qui l’a lancée reste en haut de la discussion ; touchez-la pour y revenir. Tant qu’elle s’affiche, elle couvre la première ligne de la discussion. Désactivé par défaut.</string>
+    <string name="port4_chatnav4_sticky_jump">Revenir à cette demande</string>
 </resources>

@@ -13,4 +13,9 @@ data class ChatNav4Settings(
      * recent chats as cards. Off: a chat screen's gestures stay as they are.
      */
     val recentsGestures: Boolean = false,
+    /**
+     * While a long reply is read, the prompt that started it stays over the top of the transcript. Off: it covers the
+     * transcript's top line, where a link or button of the reply could sit, until the reader scrolls.
+     */
+    val stickyPrompt: Boolean = false,
 )
