@@ -48,6 +48,8 @@ class ConnectViewModel(
     private val gateways: GatewayRepository,
 ) : ViewModel() {
 
+    internal fun hasSavedGateways(): Boolean = gateways.list.value.gateways.isNotEmpty()
+
     val url = TextFieldState()
 
     /** A Cloudflare Access service token, for a gateway behind Access. Both blank: keep the one saved for the host. */

@@ -123,7 +123,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun ConnectScreen(
+internal fun ConnectScreen(
     onContinue: (SavedGateway) -> Unit,
     /** Back to the gateway in use, when one is saved (adding another). */
     onCancel: (() -> Unit)? = null,
@@ -131,6 +131,7 @@ fun ConnectScreen(
     onBackupRestored: () -> Unit = {},
     viewModel: ConnectViewModel = koinViewModel(),
     backup: BackupViewModel = koinViewModel(),
+    firstRun: LunaFirstRun,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val accessSaved by viewModel.accessSaved.collectAsStateWithLifecycle()
@@ -144,7 +145,10 @@ fun ConnectScreen(
     // A setup link opened from outside while this screen is up, or that brought the app here (ConnectLink.kt).
     LaunchedEffect(viewModel) {
         dev.hermeskotlin.core.gateway.ConnectLinkInbox.pending.collect { link ->
-            if (link != null) dev.hermeskotlin.core.gateway.ConnectLinkInbox.take()?.let(viewModel::applyLink)
+            if (link != null) dev.hermeskotlin.core.gateway.ConnectLinkInbox.take()?.let {
+                firstRun.clear()
+                viewModel.applyLink(it)
+            }
         }
     }
 
@@ -153,20 +157,20 @@ fun ConnectScreen(
     val importBackup = rememberBackupFilePicker(onPicked = backup::openFile, onError = backup::openFailed)
 
     // A fresh start (nothing saved, so nothing to go back to) opens on the welcome; a setup link skips it.
-    var welcomed by rememberSaveable { mutableStateOf(onCancel != null || LunaFirstRun.active) }
+    var welcomed by rememberSaveable { mutableStateOf(onCancel != null || firstRun.started) }
     LaunchedEffect(fromLink) { if (fromLink != null) welcomed = true }
 
     Box(Modifier.fillMaxSize()) {
     if (!welcomed) {
         LunaWelcomeView(
             onStart = {
-                LunaFirstRun.active = true
+                firstRun.start()
                 welcomed = true
             },
             onRestore = importBackup,
         )
     } else ConnectView(
-        firstRun = onCancel == null && LunaFirstRun.active,
+        firstRun = onCancel == null && firstRun.started,
         url = viewModel.url,
         state = state,
         access = remember(viewModel, accessSaved) {
@@ -179,6 +183,7 @@ fun ConnectScreen(
         onContinue = {
             // A setup link's own-network address and name come along with its address.
             val link = fromLink?.takeIf { link -> link.url == it.url.value }
+            firstRun.continueTo(it.url.value, eligible = onCancel == null && !viewModel.hasSavedGateways())
             onContinue(SavedGateway(it.url.value, provider = PASSWORD_PROVIDER, clientCertAlias = certAlias, localUrl = link?.localUrl, name = link?.name))
         },
         onCancel = onCancel,

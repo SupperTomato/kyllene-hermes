@@ -63,18 +63,7 @@ import dev.hermeskotlin.ui.PlatformBackHandler
 import dev.hermeskotlin.ui.resources.*
 import org.jetbrains.compose.resources.stringResource
 
-/**
- * Luna's first run: the welcome, then Connect, sign-in and a first Talk, as three steps. Only a fresh start sets it
- * (Get started on the welcome), and only in memory: a sign-in that ran out, a gateway added later or one switched to
- * goes on as it always has, straight to the chats.
- */
-internal object LunaFirstRun {
-    /** True from Get started until the user leaves the last step. */
-    var active by mutableStateOf(false)
-
-    /** The first run's three steps. */
-    const val STEPS = 3
-}
+private const val FIRST_RUN_STEPS = 3
 
 /**
  * A first-run or connection page: the sky behind it, a column at most 560dp wide that scrolls (with the keyboard
@@ -147,12 +136,12 @@ internal fun LunaFirstRunSteps(step: Int, name: String) {
     val todo = Theme[colors][surface3]
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
-            stringResource(Res.string.luna_onb_step_of, step, LunaFirstRun.STEPS, name),
+            stringResource(Res.string.luna_onb_step_of, step, FIRST_RUN_STEPS, name),
             style = Theme[typography][eyebrow],
             color = Theme[colors][accentText],
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (i in 1..LunaFirstRun.STEPS) {
+            for (i in 1..FIRST_RUN_STEPS) {
                 Box(Modifier.weight(1f).height(4.dp).background(if (i <= step) done else todo, CircleShape))
             }
         }
