@@ -65,6 +65,15 @@
     <string name="cx4_cut_steps_title">Elfogytak a lépések ebben a körben</string>
     <string name="cx4_cut_steps_hint">Hermes elhasználta a kör keretét. A Folytatás itt folytatja; a max_iterations növelése a Hermes beállításaiban több lépést ad körönként.</string>
     <string name="cx4_cut_continue">Folytatás</string>
+    <string name="cx4_cmd_replace_title">Lecseréled a piszkozatot?</string>
+    <string name="cx4_cmd_replace_body">%1$s kerül az üzenetmezőbe annak helyére, amit írtál. Semmi sem megy el, amíg el nem küldöd.</string>
+    <string name="cx4_cmd_replace_yes">Csere</string>
+    <string name="cx4_cmd_restart_title">Újraindítod az átjárót?</string>
+    <string name="cx4_cmd_restart_body">Hermes befejezi a futó feladatokat, majd újraindul. Minden csatlakozó app újracsatlakozik; ez jelzi, amikor visszatért.</string>
+    <string name="cx4_cmd_restart_yes">Újraindítás</string>
+    <string name="cx4_cmd_ok">OK</string>
+    <string name="cx4_cmd_restarting">Az átjáró újraindul…</string>
+    <string name="cx4_cmd_back">Az átjáró újra elérhető.</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermesnek %1$d dologra van szüksége tőled</item>
         <item quantity="other">Hermesnek %1$d dologra van szüksége tőled</item>

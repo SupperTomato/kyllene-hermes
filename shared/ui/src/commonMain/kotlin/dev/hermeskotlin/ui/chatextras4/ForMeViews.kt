@@ -163,6 +163,9 @@ internal fun ForMeListView(
 /** Add to For me from a reply: its lines that could be tasks, each with a round checkbox; Add files the ticked ones. */
 @Composable
 fun ChatExtras4Sheets(chat: ChatExtras4Chat) {
+    // A command tapped in a reply, and /restart's reconnect (CommandViews.kt).
+    ChatExtras4CommandEffects(chat)
+    CommandAskDialog(chat)
     ForMeSheet(chat.forMeOpen, chat.forMe, chat.forMeKey, onDismiss = { chat.forMeOpen = false })
     val from = chat.addingFrom
     BottomSheet(visible = from != null, onDismiss = { chat.addingFrom = null }) {

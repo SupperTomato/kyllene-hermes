@@ -65,6 +65,15 @@
     <string name="cx4_cut_steps_title">本轮步骤已用完</string>
     <string name="cx4_cut_steps_hint">Hermes 用完了本轮预算。点“继续”在此接着做；在 Hermes 配置中调高 max_iterations 可让每轮有更多步骤。</string>
     <string name="cx4_cut_continue">继续</string>
+    <string name="cx4_cmd_replace_title">替换草稿？</string>
+    <string name="cx4_cmd_replace_body">%1$s 将替换输入框中你正在写的内容。在你发送之前不会发送任何内容。</string>
+    <string name="cx4_cmd_replace_yes">替换</string>
+    <string name="cx4_cmd_restart_title">重启网关？</string>
+    <string name="cx4_cmd_restart_body">Hermes 会先完成正在运行的任务再重启。所有已连接的应用都会重新连接；此应用会在它恢复时提示。</string>
+    <string name="cx4_cmd_restart_yes">重启</string>
+    <string name="cx4_cmd_ok">确定</string>
+    <string name="cx4_cmd_restarting">网关正在重启…</string>
+    <string name="cx4_cmd_back">网关已恢复。</string>
     <plurals name="cx4_forme_asked">
         <item quantity="other">Hermes 需要你完成 %1$d 件事</item>
     </plurals>

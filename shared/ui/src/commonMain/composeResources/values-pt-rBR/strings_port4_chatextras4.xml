@@ -65,6 +65,15 @@
     <string name="cx4_cut_steps_title">Sem passos para este turno</string>
     <string name="cx4_cut_steps_hint">O Hermes usou o orçamento do turno. Continuar segue aqui; aumentar max_iterations na configuração do Hermes dá mais passos por turno.</string>
     <string name="cx4_cut_continue">Continuar</string>
+    <string name="cx4_cmd_replace_title">Substituir seu rascunho?</string>
+    <string name="cx4_cmd_replace_body">%1$s vai para a caixa de mensagem no lugar do que você escrevia. Nada é enviado até você enviar.</string>
+    <string name="cx4_cmd_replace_yes">Substituir</string>
+    <string name="cx4_cmd_restart_title">Reiniciar o gateway?</string>
+    <string name="cx4_cmd_restart_body">O Hermes termina as tarefas em andamento e reinicia. Todos os apps conectados se reconectam; este mostra quando ele voltar.</string>
+    <string name="cx4_cmd_restart_yes">Reiniciar</string>
+    <string name="cx4_cmd_ok">OK</string>
+    <string name="cx4_cmd_restarting">O gateway está reiniciando…</string>
+    <string name="cx4_cmd_back">O gateway voltou.</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">O Hermes precisa que você faça %1$d coisa</item>
         <item quantity="other">O Hermes precisa que você faça %1$d coisas</item>

@@ -11,6 +11,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import dev.hermeskotlin.core.slash.SlashCatalog
+import dev.hermeskotlin.core.slash.SlashCommand
+import dev.hermeskotlin.core.slash.SlashRoute
 
 /**
  * The chat's round-4 extras that need the open chat (chatextras4): pulling a chat to this device. One object per
@@ -22,7 +26,99 @@ class ChatExtras4(
     private val composer: TextFieldState,
     /** Sends the composer as Send does. */
     private val send: () -> Unit,
+    /** The open chat's command catalogue (`commands.catalog`), fetched once per chat by the view model. */
+    private val catalog: suspend () -> SlashCatalog? = { null },
 ) {
+    private val _commands = MutableStateFlow<SlashCatalog?>(null)
+
+    /** The chat's commands once read: replies link them, the composer marks them. */
+    val commands: StateFlow<SlashCatalog?> = _commands.asStateFlow()
+
+    /** The catalogue's command and skill names, lower-case without the slash. */
+    val commandNames: Set<String> get() = _commands.value?.let(::commandNamesOf).orEmpty()
+
+    private val _commandAsk = MutableStateFlow<CommandAsk?>(null)
+
+    /** A question a tapped command raised (replace the draft, can't run here, restart the gateway). */
+    val commandAsk: StateFlow<CommandAsk?> = _commandAsk.asStateFlow()
+
+    private val _restart = MutableStateFlow<RestartWatch?>(null)
+
+    /** After `/restart`: the gateway going down and coming back. */
+    val restart: StateFlow<RestartWatch?> = _restart.asStateFlow()
+
+    /** Reads the catalogue for the open chat (once connected); a failure leaves commands unlinked. */
+    fun loadCommands() {
+        scope.launch {
+            val read = try {
+                catalog()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+            if (read != null) _commands.value = read
+        }
+    }
+
+    /**
+     * Whether a typed `/name` runs as a command: always while the catalogue isn't read (as before), else when this
+     * app or the gateway knows it. An unknown word goes to Hermes as plain text.
+     */
+    fun runsAsCommand(name: String): Boolean {
+        val read = _commands.value ?: return true
+        if (read.suggestions.isEmpty()) return true
+        return isKnownCommand(name, read)
+    }
+
+    /** A command tapped in a reply: into an empty draft, or a question first. Never sent by the tap. */
+    fun tapCommand(line: String) {
+        val command = SlashCommand.parse(line) ?: return
+        val route = SlashRoute.of(command.name, _commands.value)
+        _commandAsk.value = when {
+            route is SlashRoute.Unavailable -> CommandAsk.Unavailable(line, route.message)
+            _commands.value?.canonical(command.name) == "restart" || command.name == "restart" -> CommandAsk.Restart
+            composer.text.isBlank() -> {
+                composer.setTextAndPlaceCursorAtEnd(line)
+                null
+            }
+            else -> CommandAsk.ReplaceDraft(line)
+        }
+    }
+
+    /** Answers [commandAsk]: [yes] replaces the draft, or restarts the gateway. */
+    fun answerCommand(yes: Boolean) {
+        val ask = _commandAsk.value ?: return
+        _commandAsk.value = null
+        if (!yes) return
+        when (ask) {
+            is CommandAsk.ReplaceDraft -> composer.setTextAndPlaceCursorAtEnd(ask.line)
+            CommandAsk.Restart -> {
+                // Run as a typed `/restart` would, keeping what the user was writing.
+                val draft = composer.text.toString()
+                composer.setTextAndPlaceCursorAtEnd("/restart")
+                send()
+                if (draft.isNotEmpty()) composer.setTextAndPlaceCursorAtEnd(draft)
+                _restart.value = RestartWatch(sawDown = false, back = false)
+            }
+            is CommandAsk.Unavailable -> Unit
+        }
+    }
+
+    /** Follows the connection after `/restart`: down, then back. */
+    fun onConnection(connected: Boolean) {
+        val watch = _restart.value ?: return
+        _restart.value = when {
+            !connected && !watch.sawDown -> watch.copy(sawDown = true)
+            connected && watch.sawDown && !watch.back -> watch.copy(back = true)
+            else -> return
+        }
+    }
+
+    fun dismissRestart() {
+        _restart.value = null
+    }
+
     private val _pull = MutableStateFlow<PullState>(PullState.Idle)
 
     /** Where pulling the open chat to this device stands, while it's refused as open on another device. */
@@ -122,3 +218,31 @@ internal fun TakeoverOutcome.asState(): PullState = when (this) {
     is TakeoverOutcome.Failed -> PullState.Failed(message.takeIf { it.isNotBlank() })
 }
 
+/** What a tapped command asks before it goes into the composer. */
+sealed interface CommandAsk {
+    data class ReplaceDraft(val line: String) : CommandAsk
+    data class Unavailable(val line: String, val message: String) : CommandAsk
+    data object Restart : CommandAsk
+}
+
+/** `/restart` sent: [sawDown] once the connection dropped, [back] once it returned. */
+data class RestartWatch(val sawDown: Boolean, val back: Boolean)
+
+/** The catalogue's command and skill names, lower-case, without the slash. */
+fun commandNamesOf(catalog: SlashCatalog): Set<String> = buildSet {
+    for (s in catalog.suggestions) {
+        val name = s.text.trim().removePrefix("/").takeWhile { !it.isWhitespace() }.lowercase()
+        if (name.isNotEmpty() && '/' !in name) add(name)
+    }
+    for (key in catalog.canon.keys + catalog.surfaces.keys) {
+        val name = key.removePrefix("/").lowercase()
+        if (name.isNotEmpty() && '/' !in name && ' ' !in name) add(name)
+    }
+}
+
+/** This app answers [name] itself, or the gateway's catalogue has it. */
+fun isKnownCommand(name: String, catalog: SlashCatalog?): Boolean {
+    val lower = name.lowercase()
+    if (SlashRoute.of(lower, null) != SlashRoute.Gateway) return true
+    return catalog != null && lower in commandNamesOf(catalog)
+}

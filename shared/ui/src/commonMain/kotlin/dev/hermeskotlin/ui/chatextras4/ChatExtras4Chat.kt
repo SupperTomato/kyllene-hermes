@@ -33,6 +33,9 @@ class ChatExtras4Chat internal constructor(
     internal val scope: CoroutineScope,
     private val actions: ChatActions?,
 ) {
+    /** The open chat's view-model side (pull here, commands), where there is one. */
+    val extras: ChatExtras4? get() = actions?.chatextras4
+
     /** Connected to the gateway: Continue can go. */
     var connected by mutableStateOf(false)
         internal set
