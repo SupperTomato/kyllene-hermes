@@ -168,6 +168,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] Completion details: duration, error flag, output preview, diffs (`tool.complete`)
 - [x] Output-risk warnings (`tool.output_risk`)
 - [x] Todo list updates (`todo.updated`)
+- [x] Receipt cards for `cronjob_manage`, `kanban_create` and `memory` (job, schedule and next run; task, board and assignee; memory adds, changes and staged proposals, never the text); anything unreadable keeps the plain tool line
 - [x] One live status above the composer while a turn runs: the current action in plain words (waiting on you, the running tool, the plan step, the gateway status, else thinking) with the plan count and an elapsed clock that preserves the real turn start across chat switches and reconnects; the status text, tool and plan fold beneath it, and the reply keeps only folded "Used … tools" and "Reasoning" rows (#596)
 
 ### 6. Interactive requests (server → client)

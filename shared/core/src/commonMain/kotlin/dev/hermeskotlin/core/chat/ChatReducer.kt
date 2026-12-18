@@ -125,6 +125,7 @@ private fun ChatState.fold(event: GatewayEvent, payload: JsonObject?, now: Doubl
                         output = ToolDetails.output(payload?.get("result"), payload.string("result_text")),
                         diff = payload.string("inline_diff")?.takeIf { d -> d.isNotBlank() },
                         failed = ToolDetails.failed(payload?.get("result")),
+                        receipt = toolReceipt(it.name, payload?.get("args") ?: it.input, payload?.get("result") ?: payload?.get("result_text")),
                         tasks = if (it.name != DELEGATE_TOOL) it.tasks else delegatedTasks(
                             args = payload?.get("args"),
                             result = payload?.get("result") ?: payload?.get("result_text") ?: JsonPrimitive(""),
@@ -891,6 +892,7 @@ fun historyToMessages(rows: List<SessionMessage>, liveSessionId: String? = null,
                         // A stored edit keeps its diff beside the row, not in the result text.
                         diff = storedToolDiff(resultRow),
                         failed = ToolDetails.failed(result),
+                        receipt = toolReceipt(call.name, call.arguments, result),
                         tasks = if (call.name == DELEGATE_TOOL) delegatedTasks(call.arguments, result) else emptyList(),
                         delegationIds = if (call.name == DELEGATE_TOOL) delegationIds(result) else emptyList(),
                         generatedImage = if (storedToolName(call.name, call.arguments) == IMAGE_GENERATE_TOOL) GeneratedImage.from(result) else null,

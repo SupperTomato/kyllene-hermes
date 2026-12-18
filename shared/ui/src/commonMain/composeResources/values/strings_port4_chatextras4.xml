@@ -39,4 +39,34 @@
     <string name="cx4_forme_section">For me · %1$d</string>
     <string name="cx4_forme_show_all">Show all</string>
     <string name="cx4_forme_show_less">Show less</string>
+    <string name="cx4_receipt_job_created">Scheduled “%1$s”</string>
+    <string name="cx4_receipt_job_updated">Changed “%1$s”</string>
+    <string name="cx4_receipt_job_paused">Paused “%1$s”</string>
+    <string name="cx4_receipt_job_resumed">Resumed “%1$s”</string>
+    <string name="cx4_receipt_job_removed">Removed “%1$s”</string>
+    <string name="cx4_receipt_next">Next run %1$s</string>
+    <string name="cx4_receipt_delivers">Delivers to %1$s</string>
+    <string name="cx4_receipt_paused">Paused</string>
+    <string name="cx4_receipt_offline">The gateway isn’t running, so it won’t run until it is.</string>
+    <string name="cx4_receipt_open_scheduled">Open Scheduled</string>
+    <string name="cx4_receipt_task_created">New task “%1$s”</string>
+    <string name="cx4_receipt_default_board">Default board</string>
+    <string name="cx4_receipt_assignee">For %1$s</string>
+    <string name="cx4_receipt_waiting_on">Waits for %1$s</string>
+    <string name="cx4_receipt_memory">Memory updated</string>
+    <string name="cx4_receipt_profile">Your profile updated</string>
+    <string name="cx4_receipt_unchanged">Already there; nothing changed.</string>
+    <string name="cx4_receipt_pending">Waiting for your review</string>
+    <plurals name="cx4_receipt_memory_added">
+        <item quantity="one">%1$d added</item>
+        <item quantity="other">%1$d added</item>
+    </plurals>
+    <plurals name="cx4_receipt_memory_updated">
+        <item quantity="one">%1$d updated</item>
+        <item quantity="other">%1$d updated</item>
+    </plurals>
+    <plurals name="cx4_receipt_memory_removed">
+        <item quantity="one">%1$d removed</item>
+        <item quantity="other">%1$d removed</item>
+    </plurals>
 </resources>
