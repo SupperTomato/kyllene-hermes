@@ -237,10 +237,11 @@ private fun BrowserDockFor(target: ChatTarget, chatState: StateFlow<ChatState>, 
                     }
                 },
             ) { pane(Modifier) }
-            Browser4Layout.TableTop -> Box(
-                Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topHeight).background(Theme[colors][background])
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
-            ) { pane(Modifier) }
+            Browser4Layout.TableTop -> Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topHeight)) {
+                // The chat's own ground mirrored up from its edge: the sky runs on across the join.
+                Browser4SheetBackdrop(this@BoxWithConstraints.maxHeight - topHeight, Modifier.matchParentSize())
+                Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) { pane(Modifier) }
+            }
             Browser4Layout.Sheet, Browser4Layout.Bar -> Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topHeight)) {
                 Browser4SheetBackdrop(this@BoxWithConstraints.maxHeight - topHeight, Modifier.matchParentSize())
                 Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
