@@ -538,14 +538,15 @@ internal fun TableCopyRow(markdown: String, tsv: String, leading: @Composable an
             verticalAlignment = Alignment.CenterVertically,
         ) {
             leading()
-            LabelledCopyPill(markdown, words.copyTable)
-            if (LocalDesktopLayout.current) LabelledCopyPill(tsv, words.copyTableTsv)
+            val desktop = LocalDesktopLayout.current
+            LabelledCopyPill(markdown, words.copyTable, atEnd = !desktop)
+            if (desktop) LabelledCopyPill(tsv, words.copyTableTsv, atEnd = true)
         }
     }
 }
 
 @Composable
-private fun LabelledCopyPill(value: String, label: String) {
+private fun LabelledCopyPill(value: String, label: String, atEnd: Boolean) {
     val (copied, copy) = rememberCopy(value)
     val tint = Theme[colors][textTertiary]
     val words = LocalDesignWords.current
@@ -553,7 +554,7 @@ private fun LabelledCopyPill(value: String, label: String) {
         onClick = copy,
         modifier = Modifier.heightIn(min = 32.dp).handCursor().clip(RoundedCornerShape(Theme[radii][radiusSmall])),
         indication = rememberHoverIndication(tint),
-        contentPadding = PaddingValues(horizontal = 4.dp),
+        contentPadding = PaddingValues(start = 4.dp, end = if (atEnd) 0.dp else 4.dp),
     ) {
         Row(
             Modifier.background(Theme[colors][surface3], CircleShape).padding(horizontal = 8.dp, vertical = 3.dp),

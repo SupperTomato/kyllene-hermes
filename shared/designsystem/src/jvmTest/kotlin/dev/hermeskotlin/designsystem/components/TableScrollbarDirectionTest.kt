@@ -1,5 +1,6 @@
 package dev.hermeskotlin.designsystem.components
 
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
@@ -40,7 +41,7 @@ class TableScrollbarDirectionTest {
 
     @Test
     fun hebrewTableInAnLtrAmbientStartsItsScrollbarAtTheRight() = runComposeUiTest {
-        val thumb = thumbInBand(HEBREW_TABLE, ambient = LayoutDirection.Ltr)
+        val thumb = thumbInBand(HEBREW_TABLE, "אביזרים", ambient = LayoutDirection.Ltr)
         assertTrue(
             thumb.fraction > 0.55f,
             "the Hebrew table's scrollbar ink sits at ${thumb.detail()}, expected the thumb at the right end " +
@@ -50,7 +51,7 @@ class TableScrollbarDirectionTest {
 
     @Test
     fun englishTableInAnRtlAmbientStartsItsScrollbarAtTheLeft() = runComposeUiTest {
-        val thumb = thumbInBand(ENGLISH_TABLE, ambient = LayoutDirection.Rtl)
+        val thumb = thumbInBand(ENGLISH_TABLE, "implementations", ambient = LayoutDirection.Rtl)
         assertTrue(
             thumb.fraction < 0.45f,
             "the English table's scrollbar ink sits at ${thumb.detail()}, expected the thumb at the left end " +
@@ -63,7 +64,7 @@ class TableScrollbarDirectionTest {
 
     @Test
     fun hebrewTableInAnRtlAmbientStartsItsScrollbarAtTheRight() = runComposeUiTest {
-        val thumb = thumbInBand(HEBREW_TABLE, ambient = LayoutDirection.Rtl)
+        val thumb = thumbInBand(HEBREW_TABLE, "אביזרים", ambient = LayoutDirection.Rtl)
         assertTrue(
             thumb.fraction > 0.55f,
             "the Hebrew table's scrollbar ink sits at ${thumb.detail()}, expected the thumb at the right end",
@@ -78,7 +79,7 @@ class TableScrollbarDirectionTest {
      * Renders [markdown] and returns where the scrollbar's ink is along the table's bottom edge, as a fraction
      * of the table's width: 0 is the physical left end, 1 the physical right end.
      */
-    private fun ComposeUiTest.thumbInBand(markdown: String, ambient: LayoutDirection): Thumb {
+    private fun ComposeUiTest.thumbInBand(markdown: String, lastRowCell: String, ambient: LayoutDirection): Thumb {
         setContent {
             hermesTheme(AccentPalette.Blue)(ColorScheme.Light) {
                 CompositionLocalProvider(LocalLayoutDirection provides ambient) {
@@ -89,8 +90,13 @@ class TableScrollbarDirectionTest {
             }
         }
         waitForIdle()
-        val image = onNodeWithTag(REPLY).captureToImage().toPixelMap()
+        val reply = onNodeWithTag(REPLY)
+        val image = reply.captureToImage().toPixelMap()
         val band = image.bottomBand(BAND_PX)
+        val replyTop = reply.fetchSemanticsNode().boundsInRoot.top
+        val lastCellBottom = onNodeWithText(lastRowCell, substring = true, useUnmergedTree = true)
+            .fetchSemanticsNode().boundsInRoot.bottom - replyTop
+        assertTrue(lastCellBottom <= band.top, "the final row's text ends at $lastCellBottom, inside the scrollbar band at ${band.top}")
         // The table's own bottom edge and background fill the band; the thumb is darker than both. The band is
         // mostly background, so its median is the background the thumb is measured against.
         val background = band.lumas.sorted()[band.lumas.size / 2]
@@ -131,8 +137,8 @@ class TableScrollbarDirectionTest {
         /** Narrower than the tables below, so each one overflows and the bar has a thumb to draw. */
         val COLUMN = 320.dp
         const val REPLY = "table-reply"
-        /** The bar is 6dp thick and drawn along the bottom edge; a little more than that is still all thumb. */
-        const val BAND_PX = 8
+        /** The 6dp thumb and its 6dp inset from the frame. */
+        const val BAND_PX = 12
         /** A luma step smaller than this is antialiasing between the table's own colours, not the thumb. */
         const val INK_THRESHOLD = 0.01f
 

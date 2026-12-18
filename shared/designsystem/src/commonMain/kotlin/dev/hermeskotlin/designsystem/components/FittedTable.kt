@@ -146,7 +146,7 @@ internal fun FittedTable(content: String, node: ASTNode, style: TextStyle) {
     ) {
         val available = if (constraints.hasBoundedWidth) constraints.maxWidth else Int.MAX_VALUE
         CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
-            Box { Column {
+            Column {
                 Box {
                     // Fades where more columns wait to the side, so a cell cut at the edge reads as scrolling on.
                     // A pinned table settles with a column against the pinned edge, so no sliver of one shows beside it.
@@ -162,18 +162,15 @@ internal fun FittedTable(content: String, node: ASTNode, style: TextStyle) {
                             pinned = if (options.pinFirstColumn && !rtl) sideways else null,
                         )
                     }
+                    // Shade the edge of the pinned column through the rows only.
+                    Box(Modifier.matchParentSize().drawBehind { drawPinnedEdge(grid, sideways.value, edge, night) })
                 }
                 // A table wider than the reply shows the desktop's bar to drag it by, as a wide code block does, in a
                 // band of its own under the last row so it never covers a cell (phones draw no bar: no band). It is in
                 // the table's direction too, so for a right-to-left table it starts at the right and drags the same way.
                 if (sideways.maxValue > 0) {
-                    // Room above it from the last row; its place along the frame's bottom stays where the bar always was.
-                    HorizontalScrollbar(sideways, Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 2.dp))
+                    HorizontalScrollbar(sideways, Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 6.dp))
                 }
-            }
-                // The pinned column's edge, once something has gone under it: a hairline and a soft shade, down through
-                // the scrollbar's band to the frame.
-                Box(Modifier.matchParentSize().drawBehind { drawPinnedEdge(grid, sideways.value, edge, night) })
             }
         }
     }
@@ -216,14 +213,15 @@ private fun Modifier.edgeFades(sideways: ScrollState, grid: GridOffsets): Modifi
             drawRect(Brush.horizontalGradient(colors, startX = from, endX = from + fade), Offset(from, 0f), Size(fade, size.height), blendMode = BlendMode.DstIn)
         }
         if (sideways.value < sideways.maxValue) {
-            val from = if (rtl) 0f else size.width - fade
-            // Not quite to nothing: a trace of the next column stays, so the edge reads as more to come.
-            val colors = if (rtl) listOf(Color.Black.copy(alpha = 0.18f), Color.Black) else listOf(Color.Black, Color.Black.copy(alpha = 0.18f))
-            drawRect(Brush.horizontalGradient(colors, startX = from, endX = from + fade), Offset(from, 0f), Size(fade, size.height), blendMode = BlendMode.DstIn)
+            val endFade = END_FADE.toPx().coerceAtMost(size.width / 4)
+            val from = if (rtl) 0f else size.width - endFade
+            val colors = if (rtl) listOf(Color.Transparent, Color.Black) else listOf(Color.Black, Color.Transparent)
+            drawRect(Brush.horizontalGradient(colors, startX = from, endX = from + endFade), Offset(from, 0f), Size(endFade, size.height), blendMode = BlendMode.DstIn)
         }
     }
 
 private val FADE = 40.dp
+private val END_FADE = 64.dp
 
 /** How much of the column cut at [edge] (content offset) still shows past it; 0 when [edge] falls on a column's start. */
 private fun cutRemainder(grid: GridOffsets, edge: Int): Int {
