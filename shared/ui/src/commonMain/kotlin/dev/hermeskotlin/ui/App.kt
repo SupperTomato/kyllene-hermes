@@ -1104,7 +1104,7 @@ private fun Home(
                         },
                         newChat = { app.newChatBeside(route.target) },
                     ),
-                ) { ProvideReplySpeaker(speaker) { ReadingModeChat {
+                ) { ProvideReplySpeaker(speaker) { ReadingModeChat { dev.hermeskotlin.ui.browser4.BrowserDock(route.target, chat) {
                     // On a desktop the chat can split into up to four panes (Ctrl+\\ or the top bar's button).
                     dev.hermeskotlin.ui.split.SplitChatPanes(isDesktop, route.target, chat, sessions) { paneTarget, paneChat, main, paneKeys, paneNewChat ->
                     if (!main) ChatScreen(
@@ -1159,7 +1159,7 @@ private fun Home(
                         greetingPlaces = greetingPlaces,
                     )
                     }
-                } } }
+                } } } }
             }
         }
     }

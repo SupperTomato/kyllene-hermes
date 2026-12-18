@@ -811,6 +811,9 @@ data class AppSettings(
     /** The anti-theft tools (phonetools4, core/phonetools4/AntiTheft.kt): not armed, SIM watch off. This device's only. */
     @DeviceLocal
     val phoneTools4: dev.hermeskotlin.core.phonetools4.PhoneTools4Settings = dev.hermeskotlin.core.phonetools4.PhoneTools4Settings(),
+    /** The agent's browser docked beside the chat (browser4, core/browser4/BrowserDockSettings.kt). This device's only. */
+    @DeviceLocal
+    val browserDock: dev.hermeskotlin.core.browser4.BrowserDockSettings = dev.hermeskotlin.core.browser4.BrowserDockSettings(),
 )
 
 /** Where [AppSettings.lastProjects] keeps [gateway]'s project for [profile] (null: the launch profile). */

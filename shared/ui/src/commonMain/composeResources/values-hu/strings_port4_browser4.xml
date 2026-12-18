@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hermes's browser docked beside the chat (round 4, browser4). -->
+<resources>
+    <string name="browser4_title">%1$s böngészője</string>
+    <string name="browser4_open">Hermes böngészőjének megjelenítése a csevegés mellett</string>
+    <string name="browser4_close">Böngésző bezárása</string>
+    <string name="browser4_watch">Megnézem</string>
+    <string name="browser4_fold">Böngésző összecsukása</string>
+    <string name="browser4_pop_out">Megnyitás külön ablakban</string>
+    <string name="browser4_dock">Rögzítés a csevegés mellé</string>
+    <string name="browser4_you_in_control">Te irányítasz</string>
+    <string name="browser4_someone_in_control">Valaki más irányít</string>
+    <string name="browser4_status_browsing">%1$s most böngészik</string>
+    <string name="browser4_status_watching">Nézed · %1$s irányít</string>
+    <string name="browser4_status_opening">Megnyitás…</string>
+    <string name="browser4_status_stopped">A képernyője le van állítva</string>
+    <string name="browser4_status_ready">Megnézhető</string>
+    <string name="browser4_failed_title">A böngésző nem nyílt meg</string>
+    <string name="browser4_open_again">Megnyitás újra</string>
+    <string name="browser4_unavailable_title">A Luna nem tudja megmutatni ezt a böngészőt</string>
+    <string name="browser4_unavailable_body">Hermes böngészője akkor látszik itt, ha a bot saját képernyőjén fut az átjárón. A Beállítások › Csevegések › Egy bot képernyője megmondja, mi hiányzik.</string>
+    <string name="browser4_stopped_body">Indítsd el, hogy lásd %1$s böngészőjét. Magától nem indul el.</string>
+    <string name="browser4_start">Indítás</string>
+    <string name="browser4_ready_body">Nézd élőben. Az érintéseid csak az átvétel után jutnak el hozzá.</string>
+    <string name="browser4_take_over">Átveszem</string>
+    <string name="browser4_hand_back">Visszaadom</string>
+    <string name="browser4_watching_detail">Csak nézed. Vedd át, ha te akarod használni.</string>
+    <string name="browser4_in_control_detail">A kattintások és billentyűk a böngészőbe mennek. Hermes vár.</string>
+    <string name="browser4_popped_out">%1$s böngészője külön ablakban van</string>
+    <string name="browser4_popped_out_body">Rögzítsd, hogy visszakerüljön a csevegés mellé.</string>
+    <string name="browser4_window_title">%1$s böngészője · Luna</string>
+    <string name="browser4_settings_group">Hermes böngészője a csevegés mellett</string>
+    <string name="browser4_settings_auto">Megjelenítés, amikor Hermes böngészik</string>
+    <string name="browser4_settings_auto_detail">A csevegés mellett nyílik meg, amíg Hermes ott használja a böngészőjét. Telefonon sávként vár a csevegés fölött, amíg nem koppintasz a Megnézem gombra.</string>
+    <string name="browser4_settings_how">A szövegmező melletti földgömb is megnyitja. Azt a böngészőt mutatja, amelyet Hermes a saját képernyőjén vezérel az átjárón, csak nézésre: a kattintásaid és billentyűid csak az Átveszem után jutnak el hozzá, és Hermes vár, amíg vissza nem adod. A bezárás visszaadja. A Luna semmit nem rögzít belőle.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hermes's browser docked beside the chat (round 4, browser4). -->
+<resources>
+    <string name="browser4_title">%1$s 的浏览器</string>
+    <string name="browser4_open">在聊天旁显示 Hermes 的浏览器</string>
+    <string name="browser4_close">关闭浏览器</string>
+    <string name="browser4_watch">观看</string>
+    <string name="browser4_fold">收起浏览器</string>
+    <string name="browser4_pop_out">在单独窗口中打开</string>
+    <string name="browser4_dock">停靠在聊天旁</string>
+    <string name="browser4_you_in_control">由你控制</string>
+    <string name="browser4_someone_in_control">其他人正在控制</string>
+    <string name="browser4_status_browsing">%1$s 正在浏览</string>
+    <string name="browser4_status_watching">观看中 · 由 %1$s 控制</string>
+    <string name="browser4_status_opening">正在打开…</string>
+    <string name="browser4_status_stopped">它的屏幕已停止</string>
+    <string name="browser4_status_ready">可以观看</string>
+    <string name="browser4_failed_title">浏览器没有打开</string>
+    <string name="browser4_open_again">重新打开</string>
+    <string name="browser4_unavailable_title">Luna 无法显示这个浏览器</string>
+    <string name="browser4_unavailable_body">当 Hermes 的浏览器运行在网关上机器人自己的屏幕上时，会显示在这里。设置 › 聊天 › 机器人的屏幕 会说明缺少什么。</string>
+    <string name="browser4_stopped_body">启动它即可看到 %1$s 的浏览器。它不会自行启动。</string>
+    <string name="browser4_start">启动</string>
+    <string name="browser4_ready_body">实时观看。只有在你接管后，你的操作才会生效。</string>
+    <string name="browser4_take_over">接管</string>
+    <string name="browser4_hand_back">交还</string>
+    <string name="browser4_watching_detail">仅观看。接管后即可自己操作。</string>
+    <string name="browser4_in_control_detail">你的点击和按键会发到浏览器。Hermes 会等待。</string>
+    <string name="browser4_popped_out">%1$s 的浏览器在单独窗口中</string>
+    <string name="browser4_popped_out_body">停靠后它会回到聊天旁边。</string>
+    <string name="browser4_window_title">%1$s 的浏览器 · Luna</string>
+    <string name="browser4_settings_group">聊天旁的 Hermes 浏览器</string>
+    <string name="browser4_settings_auto">Hermes 浏览时显示</string>
+    <string name="browser4_settings_auto_detail">当 Hermes 在该聊天中使用浏览器时，它会在聊天旁打开。在手机上，它会以横栏形式停在聊天上方，直到你点按“观看”。</string>
+    <string name="browser4_settings_how">输入框旁的地球图标也可以打开它。它显示 Hermes 在网关上自己的屏幕里操作的浏览器，仅供观看：只有在“接管”后，你的点击和按键才会生效，Hermes 会一直等到你交还。关闭即交还。Luna 不会记录任何内容。</string>
+</resources>

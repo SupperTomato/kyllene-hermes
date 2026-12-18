@@ -5416,6 +5416,8 @@ private fun Composer(
                             AttachButton(onClick = onAttach, enabled = attachments.size < OutgoingAttachment.MAX_COUNT)
                             // Saved prompts, the mode, Schedule this and Watch (composer3).
                             if (dev.hermeskotlin.ui.composer3.LocalComposer3Chat.current != null) Snug { dev.hermeskotlin.ui.composer3.Composer3ToolsButton() }
+                            // Hermes's browser beside the chat, where the gateway has a bot's screen (browser4/BrowserDock.kt).
+                            if (dev.hermeskotlin.ui.browser4.LocalBrowserDock.current != null) Snug { dev.hermeskotlin.ui.browser4.Browser4Globe() }
                             Box(Modifier.weight(1f).heightIn(min = MinTouchTarget), contentAlignment = Alignment.CenterStart) {
                                 ComposerTextInput(
                                     state = actions.composer,
