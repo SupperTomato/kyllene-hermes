@@ -129,6 +129,8 @@ internal fun JobEditorPage(
     routineOf: String? = null,
     /** The Advanced section's fields; null leaves it out. */
     advanced: CronAdvancedForm? = null,
+    /** The time zone and missed-run section's fields; null leaves it out. */
+    timing: Ops4CronTimingForm? = null,
 ) {
     val routine = routineOf != null
     // A job may deliver somewhere the target list doesn't name (a specific chat, or `origin`); keep it selectable.
@@ -222,6 +224,7 @@ internal fun JobEditorPage(
                 }
             }
             advanced?.let { form -> LunaFeedCard { Column(Modifier.padding(12.dp)) { CronAdvancedSection(form, enabled = !editor.saving) } } }
+            timing?.let { form -> LunaFeedCard { Column(Modifier.padding(12.dp)) { Ops4CronTimingSection(form, enabled = !editor.saving) } } }
             editor.error?.let { error ->
                 val reason = error.text()
                 CopyableOnDesktop { Text(reason, style = Theme[typography][bodySmall], color = Theme[colors][danger]) }

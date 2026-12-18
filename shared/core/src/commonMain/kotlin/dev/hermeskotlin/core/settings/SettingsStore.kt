@@ -735,6 +735,12 @@ data class AppSettings(
     val lunaMenuOrder: List<String> = emptyList(),
     /** The menu's pages Edit this menu hid, by name. Settings can't be hidden; a hidden page stays in search. */
     val lunaMenuHidden: List<String> = emptyList(),
+    // --- Round 4 operations (core/ops4/Ops4Settings.kt) ---
+    /** The iteration meter and the chat's scheduled-jobs chip. */
+    val ops4: dev.hermeskotlin.core.ops4.Ops4Settings = dev.hermeskotlin.core.ops4.Ops4Settings(),
+    /** Host health alerts and the connection timing log, this device's only and off until turned on. */
+    @DeviceLocal
+    val ops4Device: dev.hermeskotlin.core.ops4.Ops4DeviceSettings = dev.hermeskotlin.core.ops4.Ops4DeviceSettings(),
 )
 
 /** The Pebble's prompts until they're edited. */

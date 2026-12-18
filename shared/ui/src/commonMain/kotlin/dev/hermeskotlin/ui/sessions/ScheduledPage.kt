@@ -219,6 +219,7 @@ internal fun ScheduledPage(
                 onClose = { leaveEditor {} },
                 routineOf = owner?.label,
                 advanced = viewModel.advanced,
+                timing = viewModel.timing,
             )
         }
     }
@@ -770,6 +771,7 @@ private fun JobSummary(job: CronJob, deliversTo: String?, busy: Boolean, onRunNo
                 Text(stringResource(Res.string.sessions_delivers_to, it), style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp), color = Theme[colors][textTertiary])
             }
         }
+        Ops4CronTimingLine(job)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(stringResource(Res.string.sessions_run_now), onClick = onRunNow, leadingIcon = Lucide.Zap, loading = busy)
             Button(
