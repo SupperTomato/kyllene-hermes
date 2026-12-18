@@ -1,15 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android Auto (car4). Generated from one table; keep the 7 languages in step. -->
 <resources>
+    <string name="car4_talk">Hablar</string>
+    <string name="car4_talk_detail">Pregunta a Hermes por voz</string>
     <string name="car4_chats">Chats</string>
     <string name="car4_chats_detail">Chats recientes, leídos en voz alta</string>
     <string name="car4_call">Llamar a Hermes</string>
     <string name="car4_call_detail">Un chat de voz en directo por el coche</string>
     <string name="car4_call_started">Iniciando un chat de voz en tu teléfono…</string>
     <string name="car4_call_failed">Inicia el chat de voz en Luna en tu teléfono.</string>
+    <string name="car4_jobs">Tareas programadas</string>
+    <string name="car4_jobs_detail">Qué se ejecuta después y cómo fue</string>
+    <string name="car4_new_chat">Nuevo chat</string>
+    <string name="car4_new_chat_detail">Pregunta por voz en un chat nuevo</string>
     <string name="car4_bot">Bot</string>
     <string name="car4_untitled">Sin título</string>
     <string name="car4_no_messages">Aún no hay mensajes. Responde por voz para preguntar a Hermes.</string>
     <string name="car4_working">Hermes está trabajando…</string>
+    <string name="car4_ask_by_voice">Preguntar por voz</string>
     <string name="car4_read_aloud">Leer en voz alta</string>
+    <string name="car4_no_jobs">No hay tareas programadas</string>
+    <string name="car4_job_off">Desactivada</string>
+    <string name="car4_job_paused">En pausa</string>
+    <string name="car4_job_next_at">próxima %1$s</string>
+    <string name="car4_job_schedule">Horario</string>
+    <string name="car4_job_next">Próxima ejecución</string>
+    <string name="car4_job_last">Última ejecución</string>
+    <string name="car4_job_error">Último error</string>
+    <string name="car4_run_now">Ejecutar ahora</string>
+    <string name="car4_job_started">Iniciada. Su resultado llegará como siempre.</string>
+    <string name="car4_job_run_failed">No se pudo iniciar.</string>
+    <string name="car4_listening">Escuchando… Di lo que quieres preguntar.</string>
+    <string name="car4_no_car_mic">Este coche no puede prestar su micrófono a Luna. Responde en un chat o llama a Hermes.</string>
+    <string name="car4_mic_permission">Luna necesita el micrófono para oírte. Permítelo en tu teléfono.</string>
+    <string name="car4_allow">Permitir</string>
+    <string name="car4_send">Enviar</string>
+    <string name="car4_cancel">Cancelar</string>
+    <string name="car4_nothing_heard">No he oído nada.</string>
+    <string name="car4_try_again">Reintentar</string>
+    <string name="car4_mic_failed">No se pudo usar el micrófono del coche.</string>
+    <string name="car4_heard">Dijiste: %1$s</string>
+    <string name="car4_transcribing">Transcribiendo lo que dijiste…</string>
+    <string name="car4_waiting_on_phone">Hermes espera tu respuesta en el teléfono. Responde cuando te hayas detenido.</string>
+    <string name="car4_stop">Detener</string>
+    <string name="car4_no_reply_text">Listo. La respuesta está en el chat de tu teléfono.</string>
+    <string name="car4_ask_again">Preguntar otra vez</string>
+    <string name="car4_failed">No se pudo enviar.</string>
 </resources>

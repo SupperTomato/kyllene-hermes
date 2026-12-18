@@ -33,6 +33,7 @@ val car4Module = module {
             relay = WatchRelayCar4(get(car4Relay)),
             outbox = get(),
             speaker = PhoneCar4Speaker(get(), PhoneReplyVoice(get()), get<CoroutineScope>()),
+            jobSource = CronCar4Jobs(get(), get()),
             scope = get<CoroutineScope>(),
             moreInChat = { context.getString(R.string.car4_more_in_chat) },
         ).also { it.start() }

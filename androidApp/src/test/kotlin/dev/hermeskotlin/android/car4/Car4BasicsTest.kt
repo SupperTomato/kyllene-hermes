@@ -56,6 +56,57 @@ class Car4BasicsTest {
     }
 
     @Test
+    fun aWavHasItsHeaderAndSamples() {
+        val pcm = ByteArray(3200) { (it % 7).toByte() }
+        val wav = Car4Wav.of(pcm, 16_000)
+        assertEquals(44 + pcm.size, wav.size)
+        assertEquals("RIFF", String(wav, 0, 4, Charsets.US_ASCII))
+        assertEquals("WAVE", String(wav, 8, 4, Charsets.US_ASCII))
+        assertEquals("data", String(wav, 36, 4, Charsets.US_ASCII))
+        fun int(at: Int) = (0 until 4).sumOf { (wav[at + it].toInt() and 0xFF) shl (8 * it) }
+        assertEquals(16_000, int(24))
+        assertEquals(pcm.size, int(40))
+        assertEquals(36 + pcm.size, int(4))
+    }
+
+    @Test
+    fun loudnessOfSilenceAndOfAFullWave() {
+        assertEquals(0.0, Car4Wav.rms(ByteArray(64)))
+        val loud = ByteArray(64).also { b -> for (i in 0 until 32) { b[2 * i] = 0xFF.toByte(); b[2 * i + 1] = 0x7F } }
+        assertEquals(32767.0, Car4Wav.rms(loud), 0.5)
+    }
+
+    @Test
+    fun aRequestEndsAfterSpeechAndAPause() {
+        val ends = Car4Endpointer(speechLevel = 1000.0, silenceMs = 600, waitMs = 5_000, maxMs = 20_000, minSpeechMs = 200)
+        assertEquals(Car4Endpointer.State.Waiting, ends.feed(10.0, 100))
+        // A click alone isn't speech.
+        assertEquals(Car4Endpointer.State.Waiting, ends.feed(5_000.0, 100))
+        assertEquals(Car4Endpointer.State.Waiting, ends.feed(10.0, 100))
+        repeat(5) { ends.feed(5_000.0, 100) }
+        assertEquals(Car4Endpointer.State.Hearing, ends.state)
+        assertEquals(Car4Endpointer.State.Hearing, ends.feed(10.0, 500))
+        assertEquals(Car4Endpointer.State.Ended, ends.feed(10.0, 100))
+        // Ended stays ended.
+        assertEquals(Car4Endpointer.State.Ended, ends.feed(5_000.0, 100))
+    }
+
+    @Test
+    fun withNoSpeechItEndsWithNothingHeard() {
+        val ends = Car4Endpointer(waitMs = 1_000)
+        repeat(9) { assertEquals(Car4Endpointer.State.Waiting, ends.feed(0.0, 100)) }
+        assertEquals(Car4Endpointer.State.NothingHeard, ends.feed(0.0, 100))
+    }
+
+    @Test
+    fun aLongRequestEndsAtTheLimit() {
+        val ends = Car4Endpointer(maxMs = 2_000, minSpeechMs = 100)
+        var state = Car4Endpointer.State.Waiting
+        repeat(25) { state = ends.feed(5_000.0, 100) }
+        assertEquals(Car4Endpointer.State.Ended, state)
+    }
+
+    @Test
     fun theOutboxAnswersOnlyTheCar(): Unit = runBlocking {
         val outbox = Car4Outbox()
         assertFalse(outbox.send("watch-node", WearPaths.CHATS, WearJson.encode(ChatList(requestId = "r"))))

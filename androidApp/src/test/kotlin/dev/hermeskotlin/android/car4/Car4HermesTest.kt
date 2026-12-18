@@ -17,6 +17,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
@@ -49,9 +50,16 @@ class Car4HermesTest {
         override fun stop() { stops++ }
     }
 
+    private class FakeJobs(var result: Result<List<Car4Job>>) : Car4JobSource {
+        val ran = mutableListOf<String>()
+        override suspend fun jobs() = result
+        override suspend fun run(job: Car4Job): Boolean { ran += job.id; return true }
+    }
+
     private val relay = FakeRelay()
     private val speaker = FakeSpeaker()
     private val outbox = Car4Outbox()
+    private val jobs = FakeJobs(Result.success(emptyList()))
     private var ids = 0
 
     @After
@@ -60,7 +68,7 @@ class Car4HermesTest {
     private fun TestScope.hermes(): Car4Hermes {
         val dispatcher = UnconfinedTestDispatcher(testScheduler)
         val child = kotlinx.coroutines.CoroutineScope(dispatcher)
-        return Car4Hermes(relay, outbox, speaker, child, moreInChat = { "More in the chat." }, newId = { "id-${++ids}" })
+        return Car4Hermes(relay, outbox, speaker, jobs, child, moreInChat = { "More in the chat." }, newId = { "id-${++ids}" })
             .also { it.start() }
             .also { created = child }
     }
@@ -194,6 +202,20 @@ class Car4HermesTest {
     }
 
     @Test
+    fun aSpokenRequestGoesAsAWavAndIsWrittenDownByTheGateway() = runTest {
+        val hermes = hermes()
+        val wav = Car4Wav.of(ByteArray(320), 16_000)
+        hermes.askSpoken(wav, Car4Chat("a", "Trip plans"))
+        val (ask, recording) = relay.asks.single()
+        assertEquals("audio/wav", ask.audioType)
+        assertEquals("a", ask.chatId)
+        assertTrue(recording.contentEquals(wav))
+        assertEquals(ReplyPhase.Transcribing, hermes.turn.value!!.phase)
+        tell(WearPaths.REPLY, WearJson.encode(ReplyUpdate(ask.id, ReplyPhase.Working, seq = 1, heard = "Book a table", chatId = "a")))
+        assertEquals("Book a table", hermes.turn.value!!.heard)
+    }
+
+    @Test
     fun stopEndsTheRequestAndItsVoice() = runTest {
         val hermes = hermes()
         hermes.ask("Hello", null)
@@ -213,6 +235,29 @@ class Car4HermesTest {
         val ask = relay.asks.single().first
         tell(WearPaths.REPLY, WearJson.encode(ReplyUpdate(ask.id, ReplyPhase.Done, seq = 1, chatId = "a", text = "Fuel.", scope = scope)))
         assertEquals(2, relay.histories.size)
+    }
+
+    @Test
+    fun jobsAreListedAndOnlyRunWhenAsked() = runTest {
+        val job = Car4Job("j1", "Morning brief", "every day at 07:00", paused = false, enabled = true)
+        jobs.result = Result.success(listOf(job))
+        val hermes = hermes()
+        hermes.refreshJobs()
+        runCurrent()
+        assertEquals(listOf(job), hermes.jobs.value.jobs)
+        assertTrue(jobs.ran.isEmpty())
+        assertTrue(hermes.runJob(job))
+        assertEquals(listOf("j1"), jobs.ran)
+    }
+
+    @Test
+    fun jobsThatCouldntBeReadSayWhy() = runTest {
+        jobs.result = Result.failure(IllegalStateException("Gateway unreachable."))
+        val hermes = hermes()
+        hermes.refreshJobs()
+        runCurrent()
+        assertEquals("Gateway unreachable.", hermes.jobs.value.error)
+        assertFalse(hermes.jobs.value.loading)
     }
 
     @Test

@@ -22,6 +22,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
 import androidx.core.app.RemoteInput
+import dev.hermeskotlin.android.car4.Car4Notices
 import dev.hermeskotlin.core.bots.Bot
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
@@ -874,8 +875,10 @@ class ChatNotifications(
                     action(NotificationActionReceiver.ACTION_REPLY, storedSessionId, mutable = true) {
                         putExtra(NotificationActionReceiver.EXTRA_SESSION_ID, storedSessionId)
                     },
-                ).addRemoteInput(input).setAllowGeneratedReplies(true).setAuthenticationRequired(true).build(),
+                ).addRemoteInput(input).setAllowGeneratedReplies(true).setAuthenticationRequired(true).let(Car4Notices::replyAction).build(),
             )
+            // Android Auto (car4): read aloud and answered by voice in the car, only while it's connected (Car4Notices.kt).
+            .also { Car4Notices.reply(context, it, storedSessionId, REPLY_ID, title, preview, str(R.string.notification_you)) }
             .apply { if (!failed) dev.hermeskotlin.android.phone.Tools3TileActions.add(context, this, text, storedSessionId) }
             .build()
         post(storedSessionId, REPLY_ID, notification)
@@ -957,8 +960,9 @@ class ChatNotifications(
                         putExtra(NotificationActionReceiver.EXTRA_SESSION_ID, storedSessionId)
                     },
                 ).addRemoteInput(input).setAllowGeneratedReplies(true).setAuthenticationRequired(true)
-                    .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_REPLY).build(),
+                    .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_REPLY).let(Car4Notices::replyAction).build(),
             )
+            .also { Car4Notices.markRead(context, it, bot.name, BOT_ID) }
             // push4: Approve and Deny for a [proposal:N] marker in the message (Push4Android.kt).
             .also { push4?.botMessage(it, bot.name, storedSessionId, text, BOT_ID) }
             .build()

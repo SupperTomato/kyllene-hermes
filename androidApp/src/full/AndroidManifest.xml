@@ -19,7 +19,7 @@
         </service>
         <!--
             Android Auto: the app is a calling app there, its Telecom calls shown by the car, and a messaging app (car4):
-            the chats read aloud and answered by voice (AutoCallService, car4/).
+            Talk, the chats read aloud and answered by voice, the scheduled jobs (AutoCallService, car4/).
         -->
         <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
         <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="1" />
@@ -30,5 +30,9 @@
                 <category android:name="androidx.car.app.category.MESSAGING" />
             </intent-filter>
         </service>
+        <!-- The car's Mark as read on a reply notification (car4/Car4Notices.kt). -->
+        <receiver
+            android:name=".car4.Car4ReadReceiver"
+            android:exported="false" />
     </application>
 </manifest>

@@ -1,7 +1,11 @@
 package dev.hermeskotlin.android.car4
 
+import dev.hermeskotlin.core.cron.CronApi
+import dev.hermeskotlin.core.cron.CronJob
+import dev.hermeskotlin.core.gateway.GatewayRepository
 import dev.hermeskotlin.core.gateway.GatewayUrl
 import dev.hermeskotlin.core.network.ApiResult
+import dev.hermeskotlin.core.network.errorMessage
 import dev.hermeskotlin.core.voice.AudioApi
 import dev.hermeskotlin.core.voice.speechChunks
 import dev.hermeskotlin.core.wear.PhoneReplyOutput
@@ -86,3 +90,32 @@ class PhoneCar4Speaker(
         const val CLIP_CHARS = 400
     }
 }
+
+/** The current gateway's scheduled jobs, through the app's own [CronApi]. */
+class CronCar4Jobs(private val cron: CronApi, private val gateways: GatewayRepository) : Car4JobSource {
+    override suspend fun jobs(): Result<List<Car4Job>> {
+        val gateway = gateways.current()?.gatewayUrl ?: return Result.failure(IllegalStateException(Car4Hermes.SIGNED_OUT))
+        return when (val result = cron.jobs(gateway)) {
+            is ApiResult.Success -> Result.success(result.value.map(::car4Job))
+            else -> Result.failure(IllegalStateException(result.errorMessage ?: Car4Hermes.JOBS_FAILED))
+        }
+    }
+
+    override suspend fun run(job: Car4Job): Boolean {
+        val gateway = gateways.current()?.gatewayUrl ?: return false
+        return cron.trigger(gateway, job.id, job.profile) is ApiResult.Success
+    }
+}
+
+internal fun car4Job(job: CronJob) = Car4Job(
+    id = job.id,
+    name = job.displayName,
+    schedule = job.scheduleDisplay,
+    paused = job.paused,
+    enabled = job.enabled,
+    nextRunAt = job.nextRunEpochSeconds,
+    lastRunAt = job.lastRunEpochSeconds,
+    lastStatus = job.lastStatus,
+    lastError = job.lastError,
+    profile = job.profile,
+)

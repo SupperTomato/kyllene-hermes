@@ -2,4 +2,5 @@
 <!-- Android Auto (car4). Generated from one table; keep the 7 languages in step. -->
 <resources>
     <string name="car4_more_in_chat">La réponse complète est dans la discussion sur ton téléphone.</string>
+    <string name="car4_mark_read">Marquer comme lu</string>
 </resources>

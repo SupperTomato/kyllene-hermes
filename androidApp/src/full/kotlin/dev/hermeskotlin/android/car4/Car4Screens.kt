@@ -32,12 +32,13 @@ import kotlinx.coroutines.launch
 import org.koin.core.context.GlobalContext
 
 /*
- * Luna in Android Auto (car4): the car's home (Chats, Call Hermes) and a chat's latest messages as a conversation the
- * car reads aloud and answers by voice. Car App Library templates only: the car draws them, limits them while driving,
- * and nothing here is typed. Live calls still show in the car's own call screen (AutoCallService).
+ * Luna in Android Auto (car4): the car's home (Talk, Chats, Call Hermes, Scheduled jobs), a chat's latest messages as a
+ * conversation the car reads aloud and answers by voice, Talk with the car's microphone (Car4TalkScreen.kt), and the
+ * scheduled jobs, read only unless Run now is tapped. Car App Library templates only: the car draws them, limits them
+ * while driving, and nothing here is typed. Live calls still show in the car's own call screen (AutoCallService).
  *
- * Source: SnotacusNexus/hermes-android-conduit e19f985da (MIT): CarHomeScreen's Chats row and ConversationScreen's
- * ConversationItem with a voice reply; reimplemented on Luna's relay, voice and design.
+ * Source: SnotacusNexus/hermes-android-conduit e19f985da (MIT): CarHomeScreen's Talk / Chats / Jobs rows and
+ * ConversationScreen's ConversationItem with a voice reply; reimplemented on Luna's relay, voice and design.
  */
 
 /** The car's Car App API level; 1 when the host hasn't said. */
@@ -73,15 +74,21 @@ internal fun car4List(title: String, list: ItemList?, back: Boolean = true, stri
         strip?.let(::setActionStrip)
     }.build()
 
-/** The car's home: Chats and Call Hermes. */
+/** The car's home: Talk, Chats, Call Hermes and Scheduled jobs. */
 class Car4HomeScreen(carContext: CarContext, private val hermes: Car4Hermes) : Screen(carContext) {
     override fun onGetTemplate(): Template {
         val c = carContext
         val list = ItemList.Builder()
+            .addItem(car4Row(c.getString(R.string.car4_talk), c.getString(R.string.car4_talk_detail)) {
+                screenManager.push(Car4TalkScreen(c, hermes, hermes.currentChat))
+            })
             .addItem(car4Row(c.getString(R.string.car4_chats), c.getString(R.string.car4_chats_detail)) {
                 screenManager.push(Car4ChatsScreen(c, hermes))
             })
             .addItem(car4Row(c.getString(R.string.car4_call), c.getString(R.string.car4_call_detail)) { car4StartCall(c) })
+            .addItem(car4Row(c.getString(R.string.car4_jobs), c.getString(R.string.car4_jobs_detail)) {
+                screenManager.push(Car4JobsScreen(c, hermes))
+            })
             .build()
         return car4List(c.getString(R.string.app_name), list, back = false)
     }
@@ -113,7 +120,11 @@ class Car4ChatsScreen(carContext: CarContext, private val hermes: Car4Hermes) : 
         val state = hermes.chats.value
         if (state.loading && state.chats.isEmpty()) return car4List(c.getString(R.string.car4_chats), null)
         val list = ItemList.Builder()
-        state.chats.take(c.car4ListLimit()).forEach { chat ->
+        list.addItem(car4Row(c.getString(R.string.car4_new_chat), c.getString(R.string.car4_new_chat_detail)) {
+            hermes.newChat()
+            screenManager.push(Car4TalkScreen(c, hermes, null))
+        })
+        state.chats.take(c.car4ListLimit() - 1).forEach { chat ->
             val detail = if (chat.botProfile != null) c.getString(R.string.car4_bot) else chat.activityAt?.let(::ago)
             list.addItem(car4Row(Car4Text.title(chat.title, c.getString(R.string.car4_untitled)), detail) {
                 hermes.open(chat)
@@ -130,7 +141,7 @@ class Car4ChatsScreen(carContext: CarContext, private val hermes: Car4Hermes) : 
 
 /**
  * One chat's latest messages. On a car that has them (Car App API 7) it's a conversation the car reads aloud and
- * answers by voice; an older car shows the latest messages with Read aloud.
+ * answers by voice; an older car shows the latest messages with Read aloud and Ask by voice.
  */
 class Car4ConversationScreen(carContext: CarContext, private val hermes: Car4Hermes, private val chat: Car4Chat) : Screen(carContext) {
     init {
@@ -145,7 +156,12 @@ class Car4ConversationScreen(carContext: CarContext, private val hermes: Car4Her
         val thread = hermes.thread.value?.takeIf { it.chat.key == chat.key }
         if (thread == null || thread.loading && thread.lines.isEmpty()) return car4List(title, null)
         val turn = hermes.turn.value?.takeIf { !it.finished && (it.chatId == chat.id || chat.botProfile != null && hermes.currentChat?.botProfile == chat.botProfile) }
-        if (c.car4Api() >= 7) return conversation(title, thread, turn, null)
+        val talk = if (c.car4Api() >= 5) ActionStrip.Builder().addAction(
+            Action.Builder().setTitle(c.getString(R.string.car4_ask_by_voice)).setOnClickListener {
+                screenManager.push(Car4TalkScreen(c, hermes, chat))
+            }.build(),
+        ).build() else null
+        if (c.car4Api() >= 7) return conversation(title, thread, turn, talk)
         return pane(title, thread, turn)
     }
 
@@ -198,6 +214,11 @@ class Car4ConversationScreen(carContext: CarContext, private val hermes: Car4Her
         thread.lines.lastOrNull { !it.fromUser }?.let { reply ->
             pane.addAction(Action.Builder().setTitle(c.getString(R.string.car4_read_aloud)).setOnClickListener { hermes.readAloud(reply.text) }.build())
         }
+        if (c.car4Api() >= 5) {
+            pane.addAction(Action.Builder().setTitle(c.getString(R.string.car4_ask_by_voice)).setOnClickListener {
+                screenManager.push(Car4TalkScreen(c, hermes, chat))
+            }.build())
+        }
         return PaneTemplate.Builder(pane.build()).setTitle(title).setHeaderAction(Action.BACK).build()
     }
 
@@ -213,5 +234,74 @@ internal fun car4MarkRead(chat: Car4Chat) {
     val notifications = GlobalContext.getOrNull()?.getOrNull<ChatNotifications>() ?: return
     runCatching {
         if (chat.botProfile != null) notifications.cancelBot(chat.botProfile) else chat.id?.let(notifications::cancelReply)
+    }
+}
+
+/** The scheduled jobs: what runs next and how the last run went. Nothing changes unless Run now is tapped. */
+class Car4JobsScreen(carContext: CarContext, private val hermes: Car4Hermes) : Screen(carContext) {
+    init {
+        car4Follow(this, hermes.jobs)
+        hermes.refreshJobs()
+    }
+
+    override fun onGetTemplate(): Template {
+        val c = carContext
+        val state = hermes.jobs.value
+        if (state.loading && state.jobs.isEmpty()) return car4List(c.getString(R.string.car4_jobs), null)
+        val list = ItemList.Builder()
+        state.jobs.take(c.car4ListLimit()).forEach { job ->
+            list.addItem(car4Row(Car4Text.title(job.name, c.getString(R.string.car4_untitled)), car4JobLine(c, job)) {
+                screenManager.push(Car4JobScreen(c, hermes, job))
+            })
+        }
+        if (state.jobs.isEmpty()) list.setNoItemsMessage(state.error ?: c.getString(R.string.car4_no_jobs))
+        return car4List(c.getString(R.string.car4_jobs), list.build())
+    }
+}
+
+/** A job's one line: its schedule, then whether it's paused or off, else when it runs next. */
+internal fun car4JobLine(c: CarContext, job: Car4Job): String = listOfNotNull(
+    job.schedule.trim().takeIf { it.isNotEmpty() },
+    when {
+        !job.enabled -> c.getString(R.string.car4_job_off)
+        job.paused -> c.getString(R.string.car4_job_paused)
+        else -> job.nextRunAt?.let { c.getString(R.string.car4_job_next_at, car4When(it)) }
+    },
+).joinToString(" · ")
+
+internal fun car4When(seconds: Double): String =
+    DateUtils.getRelativeTimeSpanString((seconds * 1000).toLong(), System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
+
+/** One job: its schedule, next and last run, and Run now, the one thing here that changes anything. */
+class Car4JobScreen(carContext: CarContext, private val hermes: Car4Hermes, private val job: Car4Job) : Screen(carContext) {
+    @Volatile private var running = false
+
+    @Suppress("DEPRECATION") // setTitle / setHeaderAction: the header Car App API level 1 hosts have.
+    override fun onGetTemplate(): Template {
+        val c = carContext
+        val pane = Pane.Builder()
+        pane.addRow(car4Row(c.getString(R.string.car4_job_schedule), job.schedule.ifBlank { "—" }))
+        val next = when {
+            !job.enabled -> c.getString(R.string.car4_job_off)
+            job.paused -> c.getString(R.string.car4_job_paused)
+            else -> job.nextRunAt?.let(::car4When) ?: "—"
+        }
+        pane.addRow(car4Row(c.getString(R.string.car4_job_next), next))
+        val last = listOfNotNull(job.lastStatus?.takeIf { it.isNotBlank() }, job.lastRunAt?.let(::car4When)).joinToString(" · ")
+        pane.addRow(car4Row(c.getString(R.string.car4_job_last), last.ifBlank { "—" }))
+        job.lastError?.takeIf { it.isNotBlank() }?.let { pane.addRow(car4Row(c.getString(R.string.car4_job_error), Car4Text.cut(it, 120))) }
+        pane.addAction(Action.Builder().setTitle(c.getString(R.string.car4_run_now)).setOnClickListener(::runNow).build())
+        return PaneTemplate.Builder(pane.build()).setTitle(Car4Text.title(job.name, c.getString(R.string.car4_untitled)))
+            .setHeaderAction(Action.BACK).build()
+    }
+
+    private fun runNow() {
+        if (running) return
+        running = true
+        lifecycleScope.launch {
+            val ok = hermes.runJob(job)
+            running = false
+            car4Toast(carContext, carContext.getString(if (ok) R.string.car4_job_started else R.string.car4_job_run_failed))
+        }
     }
 }

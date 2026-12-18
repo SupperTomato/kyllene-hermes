@@ -18,7 +18,7 @@ import org.koin.core.context.GlobalContext
 /**
  * Makes the app a calling app in Android Auto, so the car shows its live calls (self-managed Telecom calls, Settings ›
  * Voice › Android call controls) in its own call screen, and a messaging app there (car4): the car's app screen has
- * the chats read aloud and answered by voice, and Call Hermes (car4/Car4Screens.kt).
+ * Talk, the chats read aloud and answered by voice, Call Hermes and the scheduled jobs (car4/Car4Screens.kt).
  *
  * Ported from Giton22/kyllene PR #470 (MIT); the car's screens after SnotacusNexus/hermes-android-conduit e19f985da (MIT).
  */

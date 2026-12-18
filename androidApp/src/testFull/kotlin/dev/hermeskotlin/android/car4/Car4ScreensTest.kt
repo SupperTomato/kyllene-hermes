@@ -5,9 +5,12 @@ import androidx.car.app.HandshakeInfo
 import androidx.car.app.OnDoneCallback
 import androidx.car.app.messaging.model.ConversationItem
 import androidx.car.app.model.ListTemplate
+import androidx.car.app.model.MessageTemplate
 import androidx.car.app.model.PaneTemplate
 import androidx.car.app.model.Row
+import androidx.car.app.testing.ScreenController
 import androidx.car.app.testing.TestCarContext
+import androidx.lifecycle.Lifecycle
 import dev.hermeskotlin.wearlink.ChatList
 import dev.hermeskotlin.wearlink.HistoryMessage
 import dev.hermeskotlin.wearlink.HistoryPage
@@ -57,10 +60,18 @@ class Car4ScreensTest {
         override fun stop() = Unit
     }
 
+    private class Jobs(val list: List<Car4Job>) : Car4JobSource {
+        val ran = mutableListOf<String>()
+        override suspend fun jobs() = Result.success(list)
+        override suspend fun run(job: Car4Job): Boolean { ran += job.id; return true }
+    }
+
     private val relay = Relay()
     private val outbox = Car4Outbox()
     private val work = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
-    private val hermes = Car4Hermes(relay, outbox, Speaker(), work, moreInChat = { "More in the chat." }).also { it.start() }
+    private val job = Car4Job("j1", "Morning brief", "every day at 07:00", paused = false, enabled = true, lastStatus = "ok")
+    private val jobs = Jobs(listOf(job))
+    private val hermes = Car4Hermes(relay, outbox, Speaker(), jobs, work, moreInChat = { "More in the chat." }).also { it.start() }
 
     @After
     fun stop() {
@@ -98,17 +109,17 @@ class Car4ScreensTest {
     }
 
     @Test
-    fun theHomeHasChatsAndCall() {
+    fun theHomeHasTalkChatsCallAndJobs() {
         val template = Car4HomeScreen(car(7), hermes).onGetTemplate() as ListTemplate
-        assertEquals(listOf("Chats", "Call Hermes"), rows(template))
+        assertEquals(listOf("Talk", "Chats", "Call Hermes", "Scheduled jobs"), rows(template))
     }
 
     @Test
-    fun chatsLoadThenList() {
+    fun chatsLoadThenListNewChatFirst() {
         val screen = Car4ChatsScreen(car(7), hermes)
         assertTrue((screen.onGetTemplate() as ListTemplate).isLoading)
         listed()
-        assertEquals(listOf("Trip plans", "Groceries"), rows(screen.onGetTemplate() as ListTemplate))
+        assertEquals(listOf("New chat", "Trip plans", "Groceries"), rows(screen.onGetTemplate() as ListTemplate))
     }
 
     @Test
@@ -132,6 +143,38 @@ class Car4ScreensTest {
         val template = Car4ConversationScreen(car(6), hermes, chat).onGetTemplate() as PaneTemplate
         val shown = template.pane.rows.map { it.texts.single().toString() }
         assertEquals(listOf("Message 2", "Message 3", "Message 4"), shown)
-        assertEquals(listOf("Read aloud"), template.pane.actions.map { it.title.toString() })
+        assertEquals(listOf("Read aloud", "Ask by voice"), template.pane.actions.map { it.title.toString() })
+    }
+
+    @Test
+    fun jobsAreListedAndRunOnlyFromTheirRunNow() {
+        val screen = Car4JobsScreen(car(7), hermes)
+        idle()
+        val template = screen.onGetTemplate() as ListTemplate
+        assertEquals(listOf("Morning brief"), rows(template))
+        assertTrue(jobs.ran.isEmpty())
+
+        val detail = Car4JobScreen(car(7), hermes, job).onGetTemplate() as PaneTemplate
+        assertEquals(listOf("Run now"), detail.pane.actions.map { it.title.toString() })
+        assertEquals(listOf("Schedule", "Next run", "Last run"), detail.pane.rows.map { it.title.toString() })
+        assertTrue(jobs.ran.isEmpty())
+    }
+
+    @Test
+    fun talkWithoutTheCarsMicrophoneSaysWhatToDoInstead() {
+        val screen = Car4TalkScreen(car(4), hermes, null)
+        ScreenController(screen).moveToState(Lifecycle.State.CREATED)
+        val template = screen.onGetTemplate() as MessageTemplate
+        assertTrue(template.message.toString().startsWith("This car can’t lend Luna its microphone"))
+        assertTrue(relay.asks.isEmpty())
+    }
+
+    @Test
+    fun talkAsksForTheMicrophoneFirst() {
+        shadowOf(app).denyPermissions(android.Manifest.permission.RECORD_AUDIO)
+        val screen = Car4TalkScreen(car(7), hermes, null)
+        ScreenController(screen).moveToState(Lifecycle.State.CREATED)
+        val template = screen.onGetTemplate() as MessageTemplate
+        assertEquals(listOf("Allow"), template.actions.map { it.title.toString() })
     }
 }

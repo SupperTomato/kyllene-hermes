@@ -19,10 +19,10 @@ import java.util.UUID
  * fakes. Asking goes through a relay of its own (the watch's WatchRelay, a second one, whose messages land in Car4Outbox):
  * the chat list, a chat's latest messages, a typed, dictated or recorded request and its reply, all over the app's own
  * gateway connection and sign-in. Replies are read aloud on the phone, whose sound Android Auto plays in the car, and kept
- * short (Car4Text.spoken).
+ * short (Car4Text.spoken). Scheduled jobs are only listed, unless the user taps Run now.
  *
- * Source: SnotacusNexus/hermes-android-conduit e19f985da (MIT): the car's chats and a chat as a ConversationItem;
- * reimplemented on Luna's relay, sign-in and voice.
+ * Source: SnotacusNexus/hermes-android-conduit e19f985da (MIT): the Talk / Chats / Jobs car home and a chat as a
+ * ConversationItem; reimplemented on Luna's relay, sign-in and voice.
  */
 
 /** One chat in the car's list: a saved chat ([id]) or a bot's one conversation ([botProfile]). */
@@ -63,6 +63,22 @@ data class Car4Turn(
     val finished: Boolean get() = phase == ReplyPhase.Done || phase == ReplyPhase.Failed
 }
 
+/** A scheduled job, read only. */
+data class Car4Job(
+    val id: String,
+    val name: String,
+    val schedule: String,
+    val paused: Boolean,
+    val enabled: Boolean,
+    val nextRunAt: Double? = null,
+    val lastRunAt: Double? = null,
+    val lastStatus: String? = null,
+    val lastError: String? = null,
+    val profile: String? = null,
+)
+
+data class Car4Jobs(val loading: Boolean = false, val jobs: List<Car4Job> = emptyList(), val error: String? = null)
+
 /** The relay the car asks through (WatchRelay for the car's node, Car4Module.kt); tests give a fake. */
 interface Car4Relay {
     fun chats(requestId: String)
@@ -79,10 +95,20 @@ interface Car4Speaker {
     val speaking: StateFlow<Boolean>
 }
 
+/** The gateway's scheduled jobs. */
+interface Car4JobSource {
+    /** The jobs, or the reason they couldn't be read. */
+    suspend fun jobs(): Result<List<Car4Job>>
+
+    /** Runs [job] now; true when the gateway took it. */
+    suspend fun run(job: Car4Job): Boolean
+}
+
 class Car4Hermes(
     private val relay: Car4Relay,
     private val outbox: Car4Outbox,
     private val speaker: Car4Speaker,
+    private val jobSource: Car4JobSource,
     private val scope: CoroutineScope,
     /** "The full reply is in the chat on your phone.", in the app's language. */
     private val moreInChat: () -> String,
@@ -96,6 +122,9 @@ class Car4Hermes(
 
     private val _turn = MutableStateFlow<Car4Turn?>(null)
     val turn: StateFlow<Car4Turn?> = _turn.asStateFlow()
+
+    private val _jobs = MutableStateFlow(Car4Jobs())
+    val jobs: StateFlow<Car4Jobs> = _jobs.asStateFlow()
 
     /** A request or its reply's voice is under way. */
     val busy: kotlinx.coroutines.flow.Flow<Boolean> = combine(relay.busy, speaker.speaking) { asking, speaking -> asking || speaking }
@@ -187,6 +216,11 @@ class Car4Hermes(
         send(WatchAsk(newId(), text = words, chatId = chat?.id, speak = false, botProfile = chat?.botProfile, scope = chat?.let(::scopeFor)), null, words)
     }
 
+    /** Sends a request recorded in the car ([wav]: 16-bit PCM WAV) to [chat], or the car's chat; written down by the gateway. */
+    fun askSpoken(wav: ByteArray, chat: Car4Chat? = currentChat) {
+        send(WatchAsk(newId(), chatId = chat?.id, speak = false, audioType = "audio/wav", botProfile = chat?.botProfile, scope = chat?.let(::scopeFor)), wav, null)
+    }
+
     private fun send(ask: WatchAsk, recording: ByteArray?, heard: String?) {
         speaker.stop()
         askId = ask.id
@@ -235,6 +269,20 @@ class Car4Hermes(
         }
     }
 
+    fun refreshJobs() {
+        _jobs.value = _jobs.value.copy(loading = true)
+        scope.launch {
+            val result = runCatching { jobSource.jobs() }.getOrElse { Result.failure(it) }
+            _jobs.value = result.fold(
+                onSuccess = { Car4Jobs(loading = false, jobs = it) },
+                onFailure = { Car4Jobs(loading = false, jobs = _jobs.value.jobs, error = it.message ?: JOBS_FAILED) },
+            )
+        }
+    }
+
+    /** Runs [job] now, as its Run now in the app does; true when the gateway took it. */
+    suspend fun runJob(job: Car4Job): Boolean = runCatching { jobSource.run(job) }.getOrDefault(false)
+
     private fun scopeFor(chat: Car4Chat): WatchScope? {
         val base = lastScope ?: _chats.value.scope ?: return null
         // A bot's conversation is read and asked in the bot's own profile (as the watch does).
@@ -245,5 +293,6 @@ class Car4Hermes(
         /** The most messages a car shows of a chat (Android Auto's own advice: up to 5). */
         const val MAX_LINES = 5
         const val SIGNED_OUT = "Sign in to Luna on your phone first."
+        const val JOBS_FAILED = "Couldn't read your scheduled jobs."
     }
 }
