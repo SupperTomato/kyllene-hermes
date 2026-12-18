@@ -82,7 +82,8 @@ class ReplyMoreTest {
         val copy = onNodeWithContentDescription("Copy").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         val more = onNodeWithContentDescription("More").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         val usage = onNodeWithText("640 ↓ · 321 ↑").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-        assertTrue(usage.right <= copy.left && copy.right <= more.left && more.right >= 390f * density.density)
+        // Luna: Copy and More from the reply's edge, the usage at the far end.
+        assertTrue(copy.right <= more.left && more.right <= usage.left && usage.right >= 390f * density.density)
         assertTrue(kotlin.math.abs(copy.center.y - more.center.y) < 1f)
         onNodeWithContentDescription("Regenerate").assertDoesNotExist()
         onNodeWithContentDescription("Branch from here").assertDoesNotExist()

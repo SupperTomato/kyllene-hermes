@@ -110,7 +110,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.draw.dropShadow
@@ -120,6 +119,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Ellipsis
+import com.composables.icons.lucide.EllipsisVertical
 import dev.hermeskotlin.designsystem.HeraldBrandBlue
 import dev.hermeskotlin.designsystem.HeraldMark
 import dev.hermeskotlin.designsystem.components.commitComposingOnEnter
@@ -233,6 +233,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Density
@@ -400,9 +401,7 @@ import dev.hermeskotlin.ui.CopyableOnDesktop
 import dev.hermeskotlin.designsystem.components.VerticalScrollbar
 import dev.hermeskotlin.designsystem.components.ButtonSize
 import dev.hermeskotlin.designsystem.components.ButtonVariant
-import dev.hermeskotlin.designsystem.LocalDesignWords
 import dev.hermeskotlin.designsystem.components.MinTouchTarget
-import dev.hermeskotlin.designsystem.components.labelledIconWidth
 import dev.hermeskotlin.designsystem.components.CopyButton
 import dev.hermeskotlin.designsystem.components.Dialog
 import androidx.compose.ui.window.Dialog as WindowDialog
@@ -1267,17 +1266,31 @@ internal fun ChatView(
                 // Under the voice screen the chat is out of reach, TalkBack included.
                 .then(if (voiceFull) Modifier.clearAndSetSemantics {} else Modifier),
         ) {
-            TopBar(
-                title = title,
-                titleFace = titleFace,
-                status = if (!isDesktop && linkStatus != null) null else chatStatus(state, connected, connectionLabel, place),
-                onOpenSidebar = onOpenSidebar,
-                onNewChat = onNewChat,
-                onOpenMenu = onOpenMenu,
-                sessionsBadge = sessionsBadge,
-                onNextChat = onNextChat,
-            )
-            ChatContextBar(state, onOpenUsage)
+            // Luna's bar floats as glass over the transcript, which fades out under it. Over a wallpaper, or with a page
+            // open above the chat, it keeps its own row as before.
+            val overlayHeader = wallpaper == null && previewPane == null
+            var headerHeight by remember { mutableIntStateOf(0) }
+            val headerInset = if (overlayHeader) with(LocalDensity.current) { headerHeight.toDp() } else 0.dp
+            val barStatus = if (!isDesktop && linkStatus != null) null else chatStatus(state, connected, connectionLabel, place)
+            val barModel = ModelSelection.of(state, picker.catalog).model?.let(::displayModelName)
+            val header: @Composable () -> Unit = {
+                TopBar(
+                    title = title,
+                    titleFace = titleFace,
+                    status = barStatus,
+                    onOpenSidebar = onOpenSidebar,
+                    onNewChat = onNewChat,
+                    onOpenMenu = onOpenMenu,
+                    sessionsBadge = sessionsBadge,
+                    onNextChat = onNextChat,
+                    orb = titleFace == null,
+                    working = state.running,
+                    model = barModel.takeIf { state.messages.isNotEmpty() || isDesktop },
+                    onTitleClick = onOpenModels,
+                )
+                ChatContextBar(state, onOpenUsage)
+            }
+            if (!overlayHeader) header()
             // The composer floats over the conversation, which scrolls on beneath it; its height pads the list.
             var dockHeight by remember { mutableIntStateOf(0) }
             val dockInset = with(LocalDensity.current) { dockHeight.toDp() }
@@ -1389,7 +1402,7 @@ internal fun ChatView(
             // On a phone, Back closes the bar before the chat list behind the chat takes it (#560), as an edit's does;
             // not under the drawer, whose search and pages take Back there.
             PlatformBackHandler(enabled = !isDesktop && findOpen && inFront, onBack = closeFind)
-            if (findOpen) {
+            val findBar: @Composable ColumnScope.() -> Unit = { if (findOpen) {
                 FindBar(
                     query = findQuery,
                     current = match,
@@ -1402,7 +1415,8 @@ internal fun ChatView(
                     modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = READING_WIDTH).padding(horizontal = 16.dp, vertical = 6.dp),
                     focusOnOpen = findFocusOnOpen,
                 )
-            }
+            } }
+            if (!overlayHeader) findBar()
             // The list keeps the open composer's height below the last message, so folding it doesn't move the end
             // and undo the fold; only the jump button and the pet follow the composer's real height.
             var composerShrink by remember { mutableIntStateOf(0) }
@@ -1598,6 +1612,7 @@ internal fun ChatView(
                                     loadingOlder = state.loadingOlder,
                                     savedCopy = state.savedCopyAt != null,
                                     bottomInset = listInset,
+                                    topInset = headerInset,
                                     controlsInset = dockInset,
                                     controlHaze = controlHaze,
                                     fold = composerFold,
@@ -1623,10 +1638,10 @@ internal fun ChatView(
                         }
                     } else Box(
                         Modifier.align(Alignment.TopCenter).widthIn(max = READING_WIDTH).fillMaxSize()
-                            .padding(bottom = if (isDesktop) greetingInset else dockInset),
+                            .padding(top = headerInset, bottom = if (isDesktop) greetingInset else dockInset),
                     ) {
                         when {
-                            !state.historyLoaded -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner() }
+                            !state.historyLoaded -> LunaTranscriptSkeleton()
                             state.historyError != null ->
                                 EmptyState(Lucide.CloudOff, stringResource(Res.string.chat_history_failed), state.historyError.orEmpty(), error = true) {
                                     Button(stringResource(Res.string.chat_try_again), onClick = actions::retry, variant = ButtonVariant.Secondary, leadingIcon = Lucide.RefreshCw)
@@ -1647,6 +1662,13 @@ internal fun ChatView(
                         }
                     }
                 }
+                // The bar over the conversation's top, in front of what scrolls under it.
+                if (overlayHeader) {
+                    Column(Modifier.align(Alignment.TopCenter).fillMaxWidth().onSizeChanged { headerHeight = it.height }) {
+                        header()
+                        findBar()
+                    }
+                }
                 var lastLinkStatus by remember { mutableStateOf("") }
                 if (linkStatus != null) lastLinkStatus = linkStatus
                 val opaqueComposer = LocalAppSettings.current.opaqueComposer && composerShown && !centred && toFoot >= 1f
@@ -1662,7 +1684,7 @@ internal fun ChatView(
                 }
                 // Over the top of the conversation: other chats, the desktop link status and older pages.
                 Column(
-                    Modifier.align(Alignment.TopCenter).padding(top = 8.dp),
+                    Modifier.align(Alignment.TopCenter).padding(top = 8.dp + headerInset),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
@@ -2199,8 +2221,9 @@ internal fun greetingPlace(place: String?, profile: String?): Words = when {
 }
 
 /**
- * The sessions button, the title with a status line under it, and new chat with the chat's options
- * grouped in a pill on the right.
+ * The chat's top bar, as Luna's Chat phone draws it: back to the chats (Sessions, with its dot), Hermes's moon (or the
+ * bot's face), the title over one line saying what's happening and with which model, and the chat's actions. In a chat
+ * it floats as glass over the transcript, which fades out under it.
  */
 @Composable
 internal fun TopBar(
@@ -2216,41 +2239,49 @@ internal fun TopBar(
     sessionsBadge: SessionsBadge = SessionsBadge(),
     /** A long press on Sessions: the next chat needing the user. */
     onNextChat: (() -> Unit)? = null,
+    /** Hermes's moon before the title, where there's no [titleFace]; its gold arc turns while [working]. */
+    orb: Boolean = false,
+    working: Boolean = false,
+    /** The model answering: said after what's happening ("Working · Opus 5.5"), or alone while all is well. */
+    model: String? = null,
+    /** A tap on the title: the model picker, where the chat has one. */
+    onTitleClick: (() -> Unit)? = null,
 ) {
     Row(
-        Modifier.fillMaxWidth().clearOfWindowControls().padding(start = 4.dp, end = 10.dp, top = 4.dp, bottom = 8.dp),
+        Modifier.fillMaxWidth().clearOfWindowControls().heightIn(min = 56.dp).padding(start = 6.dp, end = 6.dp, top = 2.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         SessionsButton(sessionsBadge, onClick = onOpenSidebar, onNext = onNextChat)
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                titleFace?.invoke()
+        val changeModel = stringResource(Res.string.chat_change_model)
+        val titleTap = if (onTitleClick == null) Modifier else Modifier
+            .handCursor()
+            .clickable(onClickLabel = changeModel, role = Role.Button, onClick = onTitleClick)
+        Row(
+            Modifier.weight(1f).heightIn(min = MinTouchTarget).then(titleTap),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            when {
+                titleFace != null -> titleFace()
+                orb -> LunaBarOrb(working)
+            }
+            Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
                     title,
-                    style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold, lineHeight = 19.sp),
+                    style = Theme[typography][heading].copy(fontSize = 16.sp, lineHeight = 20.sp),
                     color = Theme[colors][textColor],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                barSubtitle(status, model)?.let { StatusLine(it) }
             }
-            // A desktop's sidebar already names the gateway, so "Hermes · host" would only say it twice: the line
-            // shows when there's news (working, a question, a lost link).
-            if (status != null && status.text.isNotBlank() && !(isDesktop && status.tone == StatusTone.Ok)) StatusLine(status)
         }
-        // The buttons fill the pill edge to edge, so each keeps its whole 44dp to tap. A desktop's are bare toolbar
-        // buttons, set apart from the window's own buttons by a gap, so they don't read as one group with them.
-        val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+        // Bare icons, as the mockup's; a desktop's sit apart from the window's own buttons by a gap.
         Row(
-            if (isDesktop) {
-                Modifier.padding(end = 12.dp)
-            } else {
-                Modifier
-                    .clip(shape)
-                    .background(Theme[colors][surface], shape)
-                    .border(1.dp, Theme[colors][stroke], shape)
-            },
+            if (isDesktop) Modifier.padding(end = 12.dp) else Modifier,
             horizontalArrangement = Arrangement.spacedBy(if (isDesktop) 2.dp else 0.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             if (trailing != null) {
                 trailing()
@@ -2266,7 +2297,7 @@ internal fun TopBar(
                 // The dot: background processes or subagents going in this chat (BackgroundWorkBadge.kt).
                 Box {
                     BarButton(
-                        Lucide.Ellipsis,
+                        if (isDesktop) Lucide.Ellipsis else Lucide.EllipsisVertical,
                         stringResource(Res.string.chat_options),
                         onClick = { onOpenMenu?.invoke(menuButton[0]) },
                         enabled = onOpenMenu != null,
@@ -2279,23 +2310,41 @@ internal fun TopBar(
     }
 }
 
-/** A dot in [BarStatus.tone] with a soft ring, then the status in small grey type. */
+/**
+ * The top bar's line under the title: what's happening with the model after it while Hermes works ("Working · Opus 5.5"),
+ * where Hermes runs while all is well (the model, on a desktop), and a question or a lost link as they are.
+ */
+internal fun barSubtitle(status: BarStatus?, model: String?): BarStatus? {
+    val shown = status?.takeIf { it.text.isNotBlank() }
+    return when {
+        shown == null -> model?.let { BarStatus(it, StatusTone.Neutral) }
+        shown.tone == StatusTone.Ok -> model?.let { BarStatus(it, StatusTone.Neutral) } ?: shown.takeUnless { isDesktop }
+        shown.tone == StatusTone.Busy && model != null -> BarStatus("${shown.text} · $model", shown.tone)
+        else -> shown
+    }
+}
+
+/** A small dot in [BarStatus.tone] with a soft ring, then the status: gold while Hermes works, red for trouble. */
 @Composable
 internal fun StatusLine(status: BarStatus) {
     val (dot, ring) = when (status.tone) {
         StatusTone.Ok -> Theme[colors][success] to Theme[colors][successSoft]
-        StatusTone.Busy -> Theme[colors][accentText] to Theme[colors][accentSoft]
+        StatusTone.Busy -> Theme[colors][accent] to Theme[colors][accentSoft]
         StatusTone.Waiting -> Theme[colors][warning] to Theme[colors][warningSoft]
         StatusTone.Trouble -> Theme[colors][danger] to Theme[colors][dangerSoft]
         StatusTone.Neutral -> Theme[colors][textMuted] to Theme[colors][surface3]
     }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-        Box(Modifier.size(12.dp).background(ring, CircleShape).padding(3.dp).background(dot, CircleShape))
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (status.tone != StatusTone.Neutral) Box(Modifier.size(10.dp).background(ring, CircleShape).padding(2.dp).background(dot, CircleShape))
         Text(
             status.text,
-            style = Theme[typography][caption],
-            // Trouble is said in its own color, so a lost link reads at a glance.
-            color = if (status.tone == StatusTone.Trouble) Theme[colors][danger] else Theme[colors][textTertiary],
+            style = Theme[typography][caption].copy(fontSize = 12.sp, lineHeight = 16.sp),
+            // Trouble is said in its own color, so a lost link reads at a glance; work in the accent's.
+            color = when (status.tone) {
+                StatusTone.Trouble -> Theme[colors][danger]
+                StatusTone.Busy -> Theme[colors][accentText]
+                else -> Theme[colors][textTertiary]
+            },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -2357,7 +2406,7 @@ private fun Greeting(
     val accentWord = Theme[colors][accentText]
     Box(Modifier.fillMaxSize().padding(horizontal = 24.dp), contentAlignment = if (overComposer) Alignment.BottomStart else Alignment.CenterStart) {
         Column(Modifier.fillMaxWidth().padding(bottom = if (overComposer) 22.dp else 30.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
-            AppMark(52.dp)
+            dev.hermeskotlin.designsystem.components.MoonOrb(64.dp)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 // A chat already set to start in a folder names it even while the projects are still loading (or
                 // couldn't be), so a send never goes somewhere the screen didn't say.
@@ -2428,26 +2477,32 @@ internal fun AppMark(size: Dp, glow: Boolean = true) {
     if (!dev.hermeskotlin.ui.ChosenAppMark(frame)) Image(HeraldMark, contentDescription = null, modifier = frame)
 }
 
-/** A pill on the empty chat: an accent icon and a label on a ringed surface. */
+/** A suggestion chip on the empty chat: the accent's hairline and text, 36dp tall in a full touch target. */
 @Composable
 private fun StartPill(icon: ImageVector, text: String, onClick: () -> Unit, enabled: Boolean) {
     val shape = RoundedCornerShape(percent = 50)
-    UnstyledButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier
+    val ink = Theme[colors][accentText]
+    val interaction = remember { MutableInteractionSource() }
+    Box(
+        Modifier
             .heightIn(min = MinTouchTarget)
             .handCursor(enabled)
             .alpha(if (enabled) 1f else 0.4f)
-            .clip(shape)
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, Theme[colors][stroke], shape),
-        indication = rememberHoverIndication(Theme[colors][textColor]),
-        contentPadding = PaddingValues(horizontal = 16.dp),
+            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(16.dp))
-            Text(text, style = Theme[typography][label], color = Theme[colors][textColor], singleLine = true)
+        Row(
+            Modifier
+                .heightIn(min = 36.dp)
+                .clip(shape)
+                .border(1.dp, Theme[colors][dev.hermeskotlin.designsystem.accentStroke], shape)
+                .indication(interaction, rememberHoverIndication(ink, shape))
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(7.dp),
+        ) {
+            UnstyledIcon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(15.dp))
+            Text(text, style = Theme[typography][label].copy(fontSize = 13.5.sp, fontWeight = FontWeight.Medium), color = ink, singleLine = true)
         }
     }
 }
@@ -2503,6 +2558,8 @@ private fun Messages(
     /** Replaced by current history when the gateway answers; its unread position is provisional. */
     savedCopy: Boolean,
     bottomInset: Dp,
+    /** How tall the bar floating over the list's top stands: the list starts below it and fades out under it. */
+    topInset: Dp = 0.dp,
     /** How high the dock really stands, for what floats just above it. */
     controlsInset: Dp,
     controlHaze: HazeState?,
@@ -2803,8 +2860,8 @@ private fun Messages(
                 val below = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == next?.key }
                 if (below != null) {
                     listState.requestScrollToItem(index + 1, -below.offset)
-                } else if (growth > 0) {
-                    // A visible preview can open above the composer without a following prompt to hold.
+                } else if (growth > 0 && listState.layoutInfo.visibleItemsInfo.any { it.index == index }) {
+                    // A visible reply can gain a preview below the fold without a following prompt to hold.
                     listState.requestScrollToItem(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset + growth)
                 }
             }
@@ -2863,12 +2920,12 @@ private fun Messages(
             }
             openingReplies = reveals.keys
         }
-        val gap = if (isDesktop) 16.dp else 20.dp
+        val gap = 16.dp
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize().nestedScroll(readBack)
+            modifier = Modifier.fillMaxSize().nestedScroll(readBack).lunaChatTopFade(topInset)
                 .then(if (controlHaze != null) Modifier.hazeSource(controlHaze) else Modifier),
-            contentPadding = PaddingValues(start = side, end = side, top = 12.dp, bottom = 12.dp + bottomInset),
+            contentPadding = PaddingValues(start = side, end = side, top = 12.dp + topInset, bottom = 12.dp + bottomInset),
             verticalArrangement = Arrangement.spacedBy(if (reveals.isEmpty()) gap else 0.dp, if (LocalAppSettings.current.readingMode) Alignment.Top else Alignment.Bottom),
         ) {
             // By kind, so a row scrolled off is reused for one of its own sort rather than rebuilt (a reply for a reply).
@@ -2975,6 +3032,9 @@ private fun Messages(
                                     onReply = if (canReply) ({ text -> actions.replyTo(message.key, text) }) else null,
                                     onPauseReading = actions::pauseReading,
                                     onResumeReading = actions::resumeReading,
+                                    // Once per run of replies from the same speaker.
+                                    showHeader = (messages.getOrNull(index - 1) as? ChatMessage.Assistant)
+                                        ?.let { it.silentBackground || partners.getOrNull(index - 1) != partner } ?: true,
                                 )
                             }
                             // An answer to another bot's message folds under it; never while it's still being written.
@@ -3004,7 +3064,7 @@ private fun Messages(
         // Clear of the composer floating over the chat's end. Any press on it moves the list, even a click on its track.
         VerticalScrollbar(
             listState,
-            Modifier.align(Alignment.TopEnd).fillMaxHeight().padding(top = windowControlsHeight() + 4.dp, bottom = bottomInset + 4.dp, end = 2.dp)
+            Modifier.align(Alignment.TopEnd).fillMaxHeight().padding(top = windowControlsHeight() + topInset + 4.dp, bottom = bottomInset + 4.dp, end = 2.dp)
                 .pointerInput(readUpTo) {
                     awaitPointerEventScope {
                         while (true) {
@@ -3015,7 +3075,7 @@ private fun Messages(
         )
         // The chat's pinned messages, over the top of the transcript (chats3/MessageMarks.kt).
         dev.hermeskotlin.ui.chats3.Chats3PinnedStrip(
-            messages, listState, Modifier.align(Alignment.TopCenter).padding(top = windowControlsHeight()),
+            messages, listState, Modifier.align(Alignment.TopCenter).padding(top = windowControlsHeight() + topInset),
             onJump = { pinned = false; readerNavigated = true; collapse.navigated() },
         )
         // After a jump to a quote or a heading: back to where the reader was (composer3).
@@ -3024,7 +3084,7 @@ private fun Messages(
         if (LocalAppSettings.current.promptNavigatorRail && maxWidth >= READING_WIDTH + 64.dp) {
             PromptNavigatorRail(
                 messages, listState,
-                Modifier.align(Alignment.TopEnd).fillMaxHeight().padding(top = windowControlsHeight() + 12.dp, bottom = bottomInset + 12.dp, end = 16.dp),
+                Modifier.align(Alignment.TopEnd).fillMaxHeight().padding(top = windowControlsHeight() + topInset + 12.dp, bottom = bottomInset + 12.dp, end = 16.dp),
                 onJump = { pinned = false; readerNavigated = true; collapse.navigated() },
                 onLoadOlder = actions::loadOlder.takeIf { olderMessages && !loadingOlder },
             )
@@ -3038,7 +3098,7 @@ private fun Messages(
             modifier = Modifier.align(Alignment.BottomCenter)
                 .padding(bottom = 12.dp + controlsInset - if (controlHaze != null) TranscriptControlRim else 0.dp),
         ) {
-            val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+            val shape = RoundedCornerShape(percent = 50)
             // A pointer-sized button on the desktop, named on a rest over it.
             val size = if (isDesktop) 34.dp else 40.dp
             val jumpLabel = stringResource(Res.string.chat_jump_latest)
@@ -3046,15 +3106,17 @@ private fun Messages(
                 Tooltip(if (isDesktop && !newBelow) jumpLabel else "") { UnstyledButton(
                     onClick = {
                         readerNavigated = true
-                        scope.launch {
-                            if (reduceMotion) {
-                                val last = listState.layoutInfo.totalItemsCount - 1
-                                if (last < 0) return@launch
-                                listState.scrollToItem(last, LIST_END)
-                            } else {
-                                listState.animateToEnd()
+                        if (reduceMotion) {
+                            val last = messages.lastIndex
+                            if (last >= 0) {
+                                listState.requestScrollToItem(last, LIST_END)
+                                pinned = true
                             }
-                            pinned = true
+                        } else {
+                            scope.launch {
+                                listState.animateToEnd()
+                                pinned = true
+                            }
                         }
                     },
                     modifier = Modifier
@@ -3498,15 +3560,8 @@ internal fun UserBubble(
             }
             // A right-click's menu opens at the pointer, as a desktop's context menus do.
             RowContextMenu(contextMenuOpen, onDismiss = { contextMenuOpen = false }, items = menuItems)
-            DropdownMenu(
-                expanded = menuOpen,
-                onExpandedChange = { menuOpen = it },
-                items = {
-                    for (item in menuItems()) {
-                        MenuAction(item.label, item.icon, onClick = { menuOpen = false; item.run() })
-                    }
-                },
-            ) {
+            if (menuOpen) LunaPromptActions(onDismiss = { menuOpen = false }, items = menuItems())
+            Box {
                 // A prompt still on its way, or whose delivery is in doubt, is a soft tint with plain text:
                 // fading the accent fill would fade the white text with it.
                 val waiting = message.pending || message.check != null
@@ -3519,10 +3574,10 @@ internal fun UserBubble(
                         Column(
                             Modifier
                                 .weight(1f, fill = false)
-                                // A sent prompt has the design's gold edge; one still on its way doesn't.
-                                .then(if (waiting) Modifier else Modifier.border(1.dp, Theme[colors][dev.hermeskotlin.designsystem.userBubbleStroke], shape))
                                 .clip(shape)
                                 .background(Theme[colors][if (waiting) accentSoft else userBubble], shape)
+                                // A sent prompt has the bubble's gold hairline; one still on its way doesn't.
+                                .then(if (waiting) Modifier else Modifier.border(1.dp, Theme[colors][dev.hermeskotlin.designsystem.userBubbleStroke], shape))
                                 // The prompt being edited is outlined in the text color, which shows on the accent fill.
                                 .then(if (editing) Modifier.border(2.dp, Theme[colors][textColor], shape) else Modifier)
                                 .then(
@@ -3544,7 +3599,7 @@ internal fun UserBubble(
                                         )
                                     } else Modifier,
                                 )
-                                .padding(horizontal = 14.dp, vertical = 9.dp),
+                                .padding(horizontal = 15.dp, vertical = 11.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             if (message.attachments.isNotEmpty()) SentAttachments(message.attachments)
@@ -3842,7 +3897,7 @@ private fun ConfirmChange(
     )
 }
 
-private val ReplyGap = 10.dp
+private val ReplyGap = 12.dp
 
 private class ReplyGrowth(
     val row: Modifier = Modifier,
@@ -3970,6 +4025,8 @@ internal fun AssistantReply(
     following: () -> Boolean = { last },
     onPreviewFrame: (Int) -> Unit = {},
     onRevealFrame: () -> Unit = {},
+    /** Who's speaking, with the moon (or the bot's face), once per run of replies; later ones keep only their time. */
+    showHeader: Boolean = true,
 ) {
     val settings = LocalAppSettings.current
     val showReasoning = settings.showReasoning && message.reasoning.isNotBlank()
@@ -4041,7 +4098,10 @@ internal fun AssistantReply(
             .then(if (canMenu) Modifier.onSecondaryPress(unless = { selection.hasSelection }) { contextMenuOpen = true } else Modifier),
         verticalArrangement = Arrangement.spacedBy(ReplyGap),
     ) {
-        if (!message.silentBackground) ReplyHeader(message.timestamp.takeUnless { message.streaming })
+        if (!message.silentBackground) {
+            if (showHeader) ReplyHeader(message.timestamp.takeUnless { message.streaming }, working = message.streaming)
+            else MessageTimeLabel(message.timestamp.takeUnless { message.streaming })
+        }
         // Named the way the agent will know it: the newest reply, or an older one by its first words.
         val source = remember(message.key, text, last) {
             CommentSource(
@@ -4166,61 +4226,41 @@ internal fun AssistantReply(
             val moreLabel = stringResource(Res.string.chat_reply_more)
             val usageText = usage?.let { replyUsage(it.input, it.output) }
             val usageStyle = Theme[typography][caption].copy(fontFamily = Theme[typography][code].fontFamily)
-            BoxWithConstraints(Modifier.fillMaxWidth().trimEndTop(end = 0.dp, top = 4.dp)) {
-                val copyWidth = if (showCopy) {
-                    val size = ButtonSize.Small
-                    maxOf(size.labelledIconWidth(copyLabel), size.labelledIconWidth(LocalDesignWords.current.copied)) + 2.dp
-                } else 0.dp
-                val moreWidth = if (hasMore) ButtonSize.Small.labelledIconWidth(moreLabel) + 2.dp else 0.dp
-                val usageMeasurer = rememberTextMeasurer()
-                val usageWidth = if (usageText != null) with(LocalDensity.current) {
-                    usageMeasurer.measure(usageText, style = usageStyle, maxLines = 1, softWrap = false).size.width.toDp()
-                } else 0.dp
-                // The chosen reaction's icon; one from another client's set with no icon to match shows as its emoji.
-                val badgeWidth = when {
-                    reaction == null -> 0.dp
-                    reactionIcon(reaction) != null -> ReplyReactionBadgeIcon + ReplyReactionBadgePadding * 2 + 2.dp
-                    else -> with(LocalDensity.current) {
-                        usageMeasurer.measure(reaction, style = Theme[typography][body], maxLines = 1, softWrap = false).size.width.toDp() +
-                            ReplyReactionBadgePadding * 2 + 2.dp
-                    }
+            // The mockup's row: quiet icons from the reply's edge (Copy, then More with the rest), the reaction, and
+            // the usage at the far end. Icons only, at the full touch size, so the row never has to choose.
+            Row(
+                Modifier.fillMaxWidth().trimEndTop(end = 0.dp, top = 4.dp).lunaBleedStart((iconSize - 18.dp) / 2)
+                    .onFocusChanged { keysInside = it.hasFocus }.focusGroup(),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (reading) {
+                    if (readingPaused) ReplyAction(Lucide.Play, resumeReadingLabel, onResumeReading, Modifier.size(iconSize))
+                    else ReplyAction(Lucide.Pause, pauseReadingLabel, onPauseReading, Modifier.size(iconSize))
+                    ReplyAction(Lucide.Square, stopReadingLabel, onStopReading, Modifier.size(iconSize))
                 }
-                val playbackWidth = if (reading) (iconSize + 2.dp) * 2 else 0.dp
-                val labelled = copyWidth + moreWidth + usageWidth + badgeWidth + playbackWidth <= maxWidth
-                Row(
-                    Modifier.fillMaxWidth().onFocusChanged { keysInside = it.hasFocus }.focusGroup(),
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    if (usage != null && usageText != null) {
-                        val spoken = stringResource(Res.string.chat_reply_tokens_spoken, compactCount(usage.input), compactCount(usage.output))
-                        Text(
-                            usageText,
-                            style = usageStyle,
-                            color = Theme[colors][textMuted],
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f).alpha(alpha)
-                                .then(if (shown) Modifier.semantics { contentDescription = spoken } else hidden),
-                        )
-                    } else {
-                        Spacer(Modifier.weight(1f))
-                    }
-                    if (reading) {
-                        if (readingPaused) ReplyAction(Lucide.Play, resumeReadingLabel, onResumeReading, Modifier.size(iconSize))
-                        else ReplyAction(Lucide.Pause, pauseReadingLabel, onPauseReading, Modifier.size(iconSize))
-                        ReplyAction(Lucide.Square, stopReadingLabel, onStopReading, Modifier.size(iconSize))
-                    }
-                    if (showCopy) Box(hidden.alpha(alpha)) {
-                        ReplyCopyButton(copyText, copyImages, imageState, copyLabel, labelled, Modifier.size(iconSize))
-                    }
-                    if (reaction != null) ReplyReactionBadge(reaction)
-                    if (hasMore) Box(hidden.alpha(alpha)) {
-                        ReplyMoreMenu(
-                            actions, moreLabel, labelled, moreOpen, { moreOpen = it },
-                            onReact = react, selectedReaction = reaction,
-                        )
-                    }
+                if (showCopy) Box(hidden.alpha(alpha)) {
+                    ReplyCopyButton(copyText, copyImages, imageState, copyLabel, labelled = false, Modifier.size(iconSize))
+                }
+                if (hasMore) Box(hidden.alpha(alpha)) {
+                    ReplyMoreMenu(
+                        actions, moreLabel, false, moreOpen, { moreOpen = it },
+                        onReact = react, selectedReaction = reaction,
+                    )
+                }
+                if (reaction != null) ReplyReactionBadge(reaction)
+                if (usage != null && usageText != null) {
+                    val spoken = stringResource(Res.string.chat_reply_tokens_spoken, compactCount(usage.input), compactCount(usage.output))
+                    Text(
+                        usageText,
+                        style = usageStyle,
+                        color = Theme[colors][textTertiary],
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.weight(1f).padding(start = 8.dp).alpha(alpha)
+                            .then(if (shown) Modifier.semantics { contentDescription = spoken } else hidden),
+                    )
                 }
             }
         }
@@ -4238,10 +4278,10 @@ private fun Modifier.ignoringPresses(): Modifier = pointerInput(Unit) {
 
 /** Who's speaking above a reply: the chat's bot (or the app's mark and "Hermes"), and when it finished. */
 @Composable
-internal fun ReplyHeader(epochSeconds: Double?) {
+internal fun ReplyHeader(epochSeconds: Double?, working: Boolean = false) {
     val speaker = LocalReplySpeaker.current
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (speaker != null) DecodedBotAvatar(speaker.face, LocalReplySpeakerPicture.current, size = 20.dp) else AppMark(20.dp, glow = false)
+        if (speaker != null) DecodedBotAvatar(speaker.face, LocalReplySpeakerPicture.current, size = 20.dp) else LunaReplyOrb(working)
         Text(speaker?.name ?: "Hermes", style = Theme[typography][label], color = Theme[colors][textSecondary])
         MessageTimeLabel(epochSeconds)
     }
@@ -5071,184 +5111,207 @@ private fun Composer(
     // The open height while folded, so the dock can report how much it gave back.
     val openHeight = remember { IntArray(1) }
     DisposableEffect(Unit) { onDispose { onShrink(0) } }
-    val edge = if (focused) Theme[colors][textTertiary] else Theme[colors][stroke]
-    Layout(
-        contents = listOf(
-            {
-                Column(
-                    Modifier.padding(start = 4.dp, end = 6.dp, top = if (attachments.isEmpty() && comments.isEmpty()) 14.dp else 8.dp, bottom = 6.dp),
-                ) {
-                    if (comments.isNotEmpty()) {
-                        CommentTray(comments, focusComment = focusComment, onFocused = onCommentFocused, onRemove = actions::removeComment)
-                    }
-                    // A tap on a picture draws on it before it goes (files/FilesMarkup.kt).
-                    val markup = dev.hermeskotlin.ui.files.rememberFilesMarkup(actions)
-                    if (attachments.isNotEmpty()) ComposerTray(attachments, onRemove = actions::removeAttachment, onOpen = markup)
-                    VoiceDraftPanel(actions.voiceDraft, onWriteDown = actions::sendVoiceDraft)
-                    DictationClipsStrip(actions.dictationClips)
-                    // A voice memo recording, and memos in the tray to play back (Dictation3MemoViews.kt).
-                    Dictation3MemoPanel(actions)
-                    Dictation3OneWayChip(actions)
-                    TidyChip(actions.tidy, actions.composer, onTidy = actions::tidyDictation)
-                    // A pasted link offered as @url:, a long paste as paste.txt (files/FilesComposerPaste.kt).
-                    dev.hermeskotlin.ui.files.FilesComposerPaste(actions)
-                    // The mode, pinned prompts, the offer to schedule or watch (composer3/Composer3ComposerViews.kt).
-                    dev.hermeskotlin.ui.composer3.Composer3AboveField(actions, emptyChat = state.messages.isEmpty())
-                    // Bold, lists, code and the like, when Markdown in my messages is on (Markdown3Prompts.kt).
-                    Markdown3FormatBar(actions.composer, shown = isDesktop || actions.composer.text.isNotEmpty())
-                    ComposerTextInput(
-                        state = actions.composer,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 12.dp).focusRequester(focus)
-                            .onFocusChanged { fold.typing = it.hasFocus }
-                            .then(imagePaste)
-                            .then(
-                                if (!enterSends) {
-                                    Modifier
-                                } else {
-                                    Modifier.onPreviewKeyEvent { event ->
-                                        onKey(event) ||
-                                            onComposerKey(composerKey(event) ?: return@onPreviewKeyEvent false, actions, state, recall, connected, editing, attachments, comments)
-                                    }
-                                },
-                            ),
-                        maxHeightInLines = if (isDesktop) 14 else 8,
-                        onSend = {
-                            onComposerKey(ComposerKey.Send, actions, state, recall, connected, editing, attachments, comments)
-                        },
-                        placeholder = {
-                            Text(
-                                when {
-                                    !connected && !reconnectingInBanner -> stringResource(Res.string.chat_composer_reconnecting)
-                                    comments.isNotEmpty() -> stringResource(Res.string.chat_composer_anything_else)
-                                    // Mid-task a message joins the running task, by Queue or Steer.
-                                    state.running -> stringResource(Res.string.chat_composer_add_to_task)
-                                    else -> dev.hermeskotlin.ui.composer3.composer3Placeholder() ?: placeholder
-                                },
-                                style = Theme[typography][body],
-                                color = Theme[colors][textTertiary],
-                            )
-                        },
-                    )
-                    // The same test send() makes: with attachments, slash text goes out as a prompt, not a command.
-                    val command = attachments.isEmpty() && SlashCommand.parse(actions.composer.text.toString().trim()) != null
-                    // A steer can't carry files; send() queues those instead, so say that.
-                    val runningMode = sendModeFor(running = true, picked = null, setting = runningSend, withAttachments = attachments.isNotEmpty())!!
-                    // Mid-turn, say what Send will do with the message.
-                    if (state.running && editing) {
-                        Text(
-                            stringResource(Res.string.chat_composer_edit_waits),
-                            style = Theme[typography][caption],
-                            color = Theme[colors][textTertiary],
-                            modifier = Modifier.padding(start = 12.dp, top = 10.dp),
-                        )
-                    } else if (state.running && hasText && command) {
-                        CommandHint()
-                    }
-                    Row(
-                        Modifier.fillMaxWidth().padding(top = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        // The buttons are full 48dp targets, which already space their icons apart.
-                    ) {
-                        AttachButton(onClick = onAttach, enabled = attachments.size < OutgoingAttachment.MAX_COUNT)
-                        // Saved prompts, the mode, Schedule this and Watch (composer3).
-                        if (dev.hermeskotlin.ui.composer3.LocalComposer3Chat.current != null) Snug { dev.hermeskotlin.ui.composer3.Composer3ToolsButton() }
-                        // Queue and Steer need the room mid-task, so the model pill folds to its sparkle meanwhile.
+    val edge = if (focused) Theme[colors][dev.hermeskotlin.designsystem.accentStroke] else Theme[colors][stroke]
+    // Nothing typed yet, the gold orb starts a voice chat (the mockup's wave), where there is one; with something to
+    // send it is Send.
+    val voiceOrb = !hasText && hasSpeechPlayback && !state.running && !editing && !editingQueued
+    val modelKnown = ModelSelection.of(state, picker.catalog).model != null
+    // A tap on a picture draws on it before it goes (files/FilesMarkup.kt).
+    val markup = dev.hermeskotlin.ui.files.rememberFilesMarkup(actions)
+    Column(Modifier.fillMaxWidth()) {
+        // What goes with the message waits above the capsule, as chips.
+        if (attachments.isNotEmpty()) {
+            Box(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp)) {
+                ComposerTray(attachments, onRemove = actions::removeAttachment, onOpen = markup, compact = true)
+            }
+        }
+        Layout(
+            contents = listOf(
+                {
+                    Column(Modifier.padding(4.dp)) {
+                        if (comments.isNotEmpty()) {
+                            CommentTray(comments, focusComment = focusComment, onFocused = onCommentFocused, onRemove = actions::removeComment)
+                        }
+                        VoiceDraftPanel(actions.voiceDraft, onWriteDown = actions::sendVoiceDraft)
+                        DictationClipsStrip(actions.dictationClips)
+                        // A voice memo recording, and memos in the tray to play back (Dictation3MemoViews.kt).
+                        Dictation3MemoPanel(actions)
+                        Dictation3OneWayChip(actions)
+                        TidyChip(actions.tidy, actions.composer, onTidy = actions::tidyDictation)
+                        // A pasted link offered as @url:, a long paste as paste.txt (files/FilesComposerPaste.kt).
+                        dev.hermeskotlin.ui.files.FilesComposerPaste(actions)
+                        // The mode, pinned prompts, the offer to schedule or watch (composer3/Composer3ComposerViews.kt).
+                        dev.hermeskotlin.ui.composer3.Composer3AboveField(actions, emptyChat = state.messages.isEmpty())
+                        // Bold, lists, code and the like, when Markdown in my messages is on (Markdown3Prompts.kt).
+                        Markdown3FormatBar(actions.composer, shown = isDesktop || actions.composer.text.isNotEmpty())
+                        // The same test send() makes: with attachments, slash text goes out as a prompt, not a command.
+                        val command = attachments.isEmpty() && SlashCommand.parse(actions.composer.text.toString().trim()) != null
+                        // A steer can't carry files; send() queues those instead, so say that.
+                        val runningMode = sendModeFor(running = true, picked = null, setting = runningSend, withAttachments = attachments.isNotEmpty())!!
+                        // Queue and Steer need the room mid-task: they go on the line under the field.
                         val segments = state.running && hasText && !editing && !editingQueued && !command
-                        Box(Modifier.weight(1f).padding(start = 2.dp), contentAlignment = Alignment.CenterStart) {
-                            ModelPill(state, picker, onClick = onOpenModels, compact = segments)
-                        }
-                        if (showMic(dictation)) {
-                            Snug {
-                                if (actions.micGestures?.collectAsStateWithLifecycle()?.value == true) {
-                                    // Hold to talk, tap and tap, double-tap for a voice chat (Settings › Voice › Mic gestures).
-                                    MicGestureButton(
-                                        dictation,
-                                        enabled = connected,
-                                        onToggle = onDictate,
-                                        onFinish = actions::finishDictation,
-                                        onVoiceChat = onVoiceChat.takeIf { hasSpeechPlayback && !state.running && connected },
-                                        // Held, it slides back to throw the dictation away or up to lock it (Dictation3Slide.kt).
-                                        onCancel = actions.dictation3?.let { d3 -> d3::cancelDictation },
-                                    )
-                                } else {
-                                    // A long press records a voice message in parts instead (VoiceDraftPanel).
-                                    DictationButton(dictation, onClick = onDictate, enabled = connected, onLongClick = actions.voiceDraft?.let { { actions.openVoiceDraft() } })
-                                }
-                            }
-                        }
-                        // Voice chat waits for the task to end, so while one runs its place goes to the ways to send.
-                        if (hasSpeechPlayback && !state.running) Snug { VoiceChatButton(onClick = onVoiceChat, enabled = connected && !dictation.active) }
-                        // Stop is on the live task card above; a message typed meanwhile is queued or steers the task.
-                        if (state.running && hasText && !editing && !editingQueued) {
-                            if (command) {
-                                // A command runs at once; there's nothing to choose.
-                                Snug { SendButton(SendIcon.Send, onClick = { actions.send() }, enabled = connected) }
-                            } else {
-                                RunningSendSegments(
-                                    mode = runningMode,
-                                    attachments = attachments.isNotEmpty(),
-                                    enabled = connected,
-                                    onSend = actions::send,
+                        // One line, as the mockup's capsule: +, the field, the mic and the gold orb. The buttons keep to
+                        // the bottom as the field grows.
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+                            AttachButton(onClick = onAttach, enabled = attachments.size < OutgoingAttachment.MAX_COUNT)
+                            // Saved prompts, the mode, Schedule this and Watch (composer3).
+                            if (dev.hermeskotlin.ui.composer3.LocalComposer3Chat.current != null) Snug { dev.hermeskotlin.ui.composer3.Composer3ToolsButton() }
+                            Box(Modifier.weight(1f).heightIn(min = MinTouchTarget), contentAlignment = Alignment.CenterStart) {
+                                ComposerTextInput(
+                                    state = actions.composer,
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp).padding(horizontal = 6.dp, vertical = 10.dp).focusRequester(focus)
+                                        .onFocusChanged { fold.typing = it.hasFocus }
+                                        .then(imagePaste)
+                                        .then(
+                                            if (!enterSends) {
+                                                Modifier
+                                            } else {
+                                                Modifier.onPreviewKeyEvent { event ->
+                                                    onKey(event) ||
+                                                        onComposerKey(composerKey(event) ?: return@onPreviewKeyEvent false, actions, state, recall, connected, editing, attachments, comments)
+                                                }
+                                            },
+                                        ),
+                                    maxHeightInLines = if (isDesktop) 14 else 8,
+                                    onSend = {
+                                        onComposerKey(ComposerKey.Send, actions, state, recall, connected, editing, attachments, comments)
+                                    },
+                                    placeholder = {
+                                        Text(
+                                            when {
+                                                !connected && !reconnectingInBanner -> stringResource(Res.string.chat_composer_reconnecting)
+                                                comments.isNotEmpty() -> stringResource(Res.string.chat_composer_anything_else)
+                                                // Mid-task a message joins the running task, by Queue or Steer.
+                                                state.running -> stringResource(Res.string.chat_composer_add_to_task)
+                                                else -> dev.hermeskotlin.ui.composer3.composer3Placeholder() ?: placeholder
+                                            },
+                                            style = Theme[typography][body],
+                                            color = Theme[colors][textTertiary],
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    },
                                 )
                             }
-                        } else {
-                            // While a task runs this only waits: nothing typed yet, or an edit, which goes once it ends.
-                            // A queued prompt's edit goes at once: it changes the prompt where it waits.
-                            Snug {
-                                // Held, it records a voice memo instead (Dictation3MemoViews.kt).
-                                Dictation3SendButton(actions, connected && !state.running && !editing) {
-                                    SendButton(SendIcon.Send, onClick = { actions.send() }, enabled = connected && hasText && (!state.running || editingQueued))
+                            if (showMic(dictation)) {
+                                Snug {
+                                    if (actions.micGestures?.collectAsStateWithLifecycle()?.value == true) {
+                                        // Hold to talk, tap and tap, double-tap for a voice chat (Settings › Voice › Mic gestures).
+                                        MicGestureButton(
+                                            dictation,
+                                            enabled = connected,
+                                            onToggle = onDictate,
+                                            onFinish = actions::finishDictation,
+                                            onVoiceChat = onVoiceChat.takeIf { hasSpeechPlayback && !state.running && connected },
+                                            // Held, it slides back to throw the dictation away or up to lock it (Dictation3Slide.kt).
+                                            onCancel = actions.dictation3?.let { d3 -> d3::cancelDictation },
+                                        )
+                                    } else {
+                                        // A long press records a voice message in parts instead (VoiceDraftPanel).
+                                        DictationButton(dictation, onClick = onDictate, enabled = connected, onLongClick = actions.voiceDraft?.let { { actions.openVoiceDraft() } })
+                                    }
+                                }
+                            }
+                            // Stop is on the live task card above; a message typed meanwhile is queued or steers the task.
+                            when {
+                                segments -> Unit
+                                // A command runs at once, even mid-task; there's nothing to choose.
+                                state.running && hasText && !editing && !editingQueued -> Snug { SendButton(SendIcon.Send, onClick = { actions.send() }, enabled = connected) }
+                                // While a task runs this only waits: nothing typed yet, or an edit, which goes once it ends.
+                                // A queued prompt's edit goes at once: it changes the prompt where it waits.
+                                else -> Snug {
+                                    // Held, it records a voice memo instead (Dictation3MemoViews.kt).
+                                    Dictation3SendButton(actions, connected && !state.running && !editing) {
+                                        if (voiceOrb) {
+                                            LunaVoiceOrb(onClick = onVoiceChat, enabled = connected && !dictation.active)
+                                        } else {
+                                            SendButton(SendIcon.Send, onClick = { actions.send() }, enabled = connected && hasText && (!state.running || editingQueued))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        // Mid-turn, say what Send will do with the message.
+                        if (state.running && editing) {
+                            Text(
+                                stringResource(Res.string.chat_composer_edit_waits),
+                                style = Theme[typography][caption],
+                                color = Theme[colors][textTertiary],
+                                modifier = Modifier.padding(start = 12.dp, bottom = 6.dp),
+                            )
+                        } else if (state.running && hasText && command) {
+                            CommandHint()
+                        }
+                        // The model and how it thinks once writing starts (at rest it's named in the top bar), and mid-task
+                        // the ways to send.
+                        val voiceBesideDraft = hasText && hasSpeechPlayback && !state.running
+                        if (segments || voiceBesideDraft || (modelKnown && (focused || hasText))) {
+                            Row(Modifier.fillMaxWidth().padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                                    ModelPill(state, picker, onClick = onOpenModels, compact = segments)
+                                }
+                                if (voiceBesideDraft) {
+                                    BarButton(Lucide.AudioLines, stringResource(Res.string.chat_start_voice), onVoiceChat, enabled = connected && !dictation.active)
+                                }
+                                if (segments) {
+                                    RunningSendSegments(
+                                        mode = runningMode,
+                                        attachments = attachments.isNotEmpty(),
+                                        enabled = connected,
+                                        onSend = actions::send,
+                                    )
                                 }
                             }
                         }
                     }
-                }
-            },
-            {
-                FoldedComposer(
-                    placeholder = when {
-                        !connected && !reconnectingInBanner -> stringResource(Res.string.chat_composer_reconnecting)
-                        state.running -> stringResource(Res.string.chat_composer_add_to_task)
-                        else -> placeholder
-                    },
-                    state = state,
-                    connected = connected,
-                    dictation = dictation,
-                    canAttach = attachments.size < OutgoingAttachment.MAX_COUNT,
-                    onOpen = {
-                        // Tapping the line means writing: open, and the field (laid out all along) takes focus.
-                        fold.heldOpen = true
-                        focus.requestFocus()
-                    },
-                    onAttach = onAttach,
-                    onDictate = onDictate,
-                    onVoiceChat = onVoiceChat,
-                )
-            },
-        ),
-        modifier = Modifier
-            .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp)
-            .onSizeChanged { onShrink((openHeight[0] - it.height).coerceAtLeast(0)) }
-            // The dock floats over the chat on a soft shadow.
-            .dropShadow(shape, DockShadow)
-            // Nearly solid: the conversation beneath only just shows through, blurred.
-            .frostedPanel(shape, Theme[colors][surface].fade(0.92f), edge, Modifier.hazeBlur(input = HazeInput.Sources(hazeState), style = frosted))
-            .onFocusChanged { focused = it.hasFocus },
-    ) { (openMeasurables, lineMeasurables), constraints ->
-        val loose = constraints.copy(minHeight = 0)
-        val full = openMeasurables.first().measure(loose)
-        val line = lineMeasurables.first().measure(loose)
-        openHeight[0] = full.height
-        val progress = open.value
-        val height = (line.height + (full.height - line.height) * progress).roundToInt()
-        // Both sit on the bottom edge, so + stays put while the field folds away above it. One fades out before
-        // the other fades in, so their buttons never show on top of each other.
-        layout(constraints.maxWidth, height) {
-            full.placeWithLayer(0, height - full.height) { alpha = ((progress - 0.5f) / 0.5f).coerceIn(0f, 1f) }
-            // On top, taking the taps, until the composer is half open.
-            if (progress < 0.5f) line.placeWithLayer(0, height - line.height) { alpha = (1f - progress / 0.4f).coerceIn(0f, 1f) }
+                },
+                {
+                    FoldedComposer(
+                        placeholder = when {
+                            !connected && !reconnectingInBanner -> stringResource(Res.string.chat_composer_reconnecting)
+                            state.running -> stringResource(Res.string.chat_composer_add_to_task)
+                            else -> placeholder
+                        },
+                        state = state,
+                        connected = connected,
+                        dictation = dictation,
+                        canAttach = attachments.size < OutgoingAttachment.MAX_COUNT,
+                        onOpen = {
+                            // Tapping the line means writing: open, and the field (laid out all along) takes focus.
+                            fold.heldOpen = true
+                            focus.requestFocus()
+                        },
+                        onAttach = onAttach,
+                        onDictate = onDictate,
+                        onVoiceChat = onVoiceChat,
+                    )
+                },
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 12.dp)
+                .onSizeChanged { onShrink((openHeight[0] - it.height).coerceAtLeast(0)) }
+                // A glass capsule floating over the chat on the design's lift.
+                .dropShadow(shape, Shadow(radius = 34.dp, color = Theme[colors][dev.hermeskotlin.designsystem.lift], offset = DpOffset(0.dp, 12.dp)))
+                // The floating chrome's glass: the conversation beneath shows through, blurred.
+                .frostedPanel(shape, Theme[colors][dev.hermeskotlin.designsystem.navGlass], edge, Modifier.hazeBlur(input = HazeInput.Sources(hazeState), style = frosted))
+                .lunaTopHighlight(shape)
+                .onFocusChanged { focused = it.hasFocus },
+        ) { (openMeasurables, lineMeasurables), constraints ->
+            val loose = constraints.copy(minHeight = 0)
+            val full = openMeasurables.first().measure(loose)
+            val line = lineMeasurables.first().measure(loose)
+            openHeight[0] = full.height
+            val progress = open.value
+            val height = (line.height + (full.height - line.height) * progress).roundToInt()
+            // Both sit on the bottom edge, so + stays put while the field folds away above it. One fades out before
+            // the other fades in, so their buttons never show on top of each other.
+            layout(constraints.maxWidth, height) {
+                full.placeWithLayer(0, height - full.height) { alpha = ((progress - 0.5f) / 0.5f).coerceIn(0f, 1f) }
+                // On top, taking the taps, until the composer is half open.
+                if (progress < 0.5f) line.placeWithLayer(0, height - line.height) { alpha = (1f - progress / 0.4f).coerceIn(0f, 1f) }
+            }
         }
     }
 }
@@ -5302,7 +5365,7 @@ private fun FoldedComposer(
     onVoiceChat: () -> Unit,
 ) {
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
+        Modifier.fillMaxWidth().padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AttachButton(onClick = onAttach, enabled = canAttach)
@@ -5324,7 +5387,7 @@ private fun FoldedComposer(
         }
         if (showMic(dictation)) Snug { DictationButton(dictation, onClick = onDictate, enabled = connected) }
         // Stop is on the live task card above, so this stays voice chat, which waits for the task to end.
-        if (hasSpeechPlayback) Snug { VoiceChatButton(onClick = onVoiceChat, enabled = connected && !dictation.active && !state.running) }
+        if (hasSpeechPlayback) Snug { LunaVoiceOrb(onClick = onVoiceChat, enabled = connected && !dictation.active && !state.running) }
     }
 }
 
@@ -5462,11 +5525,6 @@ internal val DockShadow =Shadow(radius = 24.dp, color = Color.Black.copy(alpha =
 private fun AttachButton(onClick: () -> Unit, enabled: Boolean) =
     DiscButton(Lucide.Plus, contentDescription = stringResource(Res.string.chat_add_files), onClick = onClick, enabled = enabled, iconSize = 20.dp)
 
-/** Voice chat, on a disc like + and Send so the row reads as three round buttons and the mic. */
-@Composable
-private fun VoiceChatButton(onClick: () -> Unit, enabled: Boolean) =
-    DiscButton(Lucide.AudioLines, contentDescription = stringResource(Res.string.chat_start_voice), onClick = onClick, enabled = enabled, iconSize = 19.dp)
-
 /** A composer button drawn as a 36dp disc, with the full touch target around it. */
 @Composable
 private fun DiscButton(icon: ImageVector, contentDescription: String, onClick: () -> Unit, enabled: Boolean, iconSize: Dp) {
@@ -5515,7 +5573,6 @@ private fun DiscTarget(
         Box(
             Modifier
                 .size(ComposerDisc)
-                .background(Theme[colors][surface3], CircleShape)
                 .then(disc)
                 .clip(CircleShape)
                 .indication(interaction, rememberHoverIndication(tint)),
@@ -5560,7 +5617,7 @@ internal enum class SendIcon { Send, Stop }
  */
 @Composable
 internal fun SendButton(icon: SendIcon, onClick: () -> Unit, enabled: Boolean) {
-    val (fill, tint) = sendColors(enabled)
+    val tint = lunaOrbTint(enabled)
     val interaction = remember { MutableInteractionSource() }
     // With its key on the desktop, where Enter sends and Esc stops.
     Tooltip(
@@ -5578,7 +5635,7 @@ internal fun SendButton(icon: SendIcon, onClick: () -> Unit, enabled: Boolean) {
             .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        SendDisc(fill, tint, glow = enabled, interaction) {
+        LunaSendDisc(enabled, interaction) {
             UnstyledIcon(
                 when (icon) {
                     SendIcon.Send -> Lucide.ArrowUp
@@ -5596,26 +5653,6 @@ internal fun SendButton(icon: SendIcon, onClick: () -> Unit, enabled: Boolean) {
         }
     }
     }
-}
-
-/** Send's disc and icon colors: the accent when it can send, a quiet grey when it can't. */
-@Composable
-private fun sendColors(enabled: Boolean): Pair<Color, Color> =
-    if (enabled) Theme[colors][accent] to Theme[colors][onAccent] else Theme[colors][surface3] to Theme[colors][textMuted]
-
-/** Send's disc, which glows in its own color when it can send; a press on the button around it shows on the disc. */
-@Composable
-private fun SendDisc(fill: Color, tint: Color, glow: Boolean, interaction: MutableInteractionSource, content: @Composable () -> Unit) {
-    Box(
-        Modifier
-            .size(ComposerDisc)
-            // Tighter than the bubble's glow: Send sits near the dock's edge, which would cut a wider one off.
-            .then(if (glow) Modifier.glow(CircleShape, Shadow(radius = 10.dp, color = fill.copy(alpha = 0.45f), offset = DpOffset(0.dp, 3.dp))) else Modifier)
-            .background(fill, CircleShape)
-            .clip(CircleShape)
-            .indication(interaction, rememberHoverIndication(tint)),
-        contentAlignment = Alignment.Center,
-    ) { content() }
 }
 
 /** The composer's microphone: tap to dictate, tap again to finish; the ring follows your voice. */

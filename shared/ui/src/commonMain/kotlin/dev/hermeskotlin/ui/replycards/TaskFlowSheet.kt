@@ -71,7 +71,8 @@ import org.jetbrains.compose.resources.stringResource
 internal fun TaskFlowButton(message: ChatMessage.Assistant, last: Boolean) {
     if (!last || message.tools.size < 2) return
     var open by remember { mutableStateOf(false) }
-    Button(stringResource(Res.string.rcards_flow), onClick = { open = true }, size = ButtonSize.Small, variant = ButtonVariant.Ghost, leadingIcon = Lucide.Workflow)
+    // A suggestion chip from the reply's edge, as the mockup's under a reply.
+    dev.hermeskotlin.designsystem.components.SuggestionChip(stringResource(Res.string.rcards_flow), onClick = { open = true }, icon = Lucide.Workflow)
     if (open) TaskFlowSheet(message, onDismiss = { open = false })
 }
 

@@ -61,6 +61,11 @@ internal fun ChatContextBar(state: ChatState, onOpenUsage: () -> Unit) {
 @Composable
 internal fun ContextBarRow(bar: ContextBar, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val details = contextBarDetails(bar)
+    // Nothing known yet (a chat's first turn, a gateway that doesn't say): nothing to show, rather than an empty track
+    // and a dash under the top bar.
+    val known = bar.percent != null || bar.contextText != null
+    // The model alone is already under the chat's title.
+    if (!known) return
     val window = bar.contextText?.let { stringResource(Res.string.chat_context_bar_spoken, it) }
         ?: stringResource(Res.string.chat_context_bar_unknown)
     val spoken = (listOf(window) + details).joinToString(" ")
