@@ -130,3 +130,5 @@ keeps them in step with `package.json`.
 | `src/c/ring.c` | Ringing for a call from Hermes |
 | `src/c/dictate.c` | Dictation for the whole app: one session, its text going to whoever asked |
 | `src/c/layout.c` | Round and rectangular screens |
+| `src/c/theme.c` | Luna's night sky, moonlight gold and moon in the 64-colour palette; black and white on older models |
+| `resources/images/menu_icon~*.png` | The launcher's crescent: gold on colour models, black on black-and-white ones |

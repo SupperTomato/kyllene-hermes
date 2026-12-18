@@ -1,4 +1,5 @@
 #include "request.h"
+#include "theme.h"
 #include "dictate.h"
 #include "layout.h"
 
@@ -50,8 +51,7 @@ static void prv_redraw(void) {
   if (!s_window) return;
   layer_mark_dirty(s_header_layer);
   bool problem = s_status[0] && !s_sending;
-  text_layer_set_text_color(s_status_layer, problem ? PBL_IF_COLOR_ELSE(GColorDarkCandyAppleRed, GColorBlack)
-                                                    : PBL_IF_COLOR_ELSE(GColorDarkGray, GColorBlack));
+  text_layer_set_text_color(s_status_layer, problem ? THEME_DANGER : THEME_TEXT_2);
   text_layer_set_text(s_status_layer, prv_status_line());
   // The chat it's in, then what it asks; a password's never says (it stays on the phone).
   static char body[sizeof(s_detail) + sizeof(s_title) + 12];
@@ -116,7 +116,7 @@ static void prv_click_config(void *context) {
 static void prv_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   GRect bounds = layer_get_bounds(root);
-  window_set_background_color(window, GColorWhite);
+  window_set_background_color(window, THEME_SKY);
 
   s_header_layer = layer_create(GRect(0, 0, bounds.size.w, HEADER_H));
   layer_set_update_proc(s_header_layer, prv_header_update);
@@ -124,6 +124,7 @@ static void prv_load(Window *window) {
 
   int inset = layout_inset(bounds, HEADER_H, STATUS_H, PAD);
   s_status_layer = text_layer_create(GRect(inset, HEADER_H, bounds.size.w - inset * 2, STATUS_H));
+  theme_text_layer(s_status_layer, THEME_TEXT_2);
   text_layer_set_font(s_status_layer, fonts_get_system_font(FONT_KEY_GOTHIC_18));
   text_layer_set_text_alignment(s_status_layer, LAYOUT_ALIGN);
   text_layer_set_overflow_mode(s_status_layer, GTextOverflowModeTrailingEllipsis);
@@ -136,6 +137,7 @@ static void prv_load(Window *window) {
   scroll_layer_set_callbacks(s_scroll_layer, (ScrollLayerCallbacks) { .click_config_provider = prv_click_config });
   s_detail_layer = text_layer_create(GRect(PAD, 4, bounds.size.w - PAD * 2, 0));
   text_layer_set_font(s_detail_layer, fonts_get_system_font(DETAIL_FONT));
+  theme_text_layer(s_detail_layer, THEME_TEXT);
   scroll_layer_add_child(s_scroll_layer, text_layer_get_layer(s_detail_layer));
   layer_add_child(root, scroll_layer_get_layer(s_scroll_layer));
   prv_redraw();

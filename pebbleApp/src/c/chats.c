@@ -1,4 +1,5 @@
 #include "chats.h"
+#include "theme.h"
 #include "layout.h"
 
 // RelayChats' CHAT_LIST_SIZE: the phone sends no more.
@@ -106,6 +107,8 @@ static void prv_load(Window *window) {
     .get_cell_height = prv_row_height,
     .select_click = prv_select,
   });
+  // The night sky, and the picked row in the accent (Luna's gold).
+  menu_layer_set_normal_colors(s_menu, THEME_SKY, THEME_TEXT);
   menu_layer_set_highlight_colors(s_menu, s_fill, s_on_fill);
   menu_layer_set_click_config_onto_window(s_menu, window);
   layer_add_child(root, menu_layer_get_layer(s_menu));
