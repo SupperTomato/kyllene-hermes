@@ -1,6 +1,7 @@
 package dev.hermeskotlin.ui.composer4
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Calendar
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Mail
@@ -135,34 +137,47 @@ fun deskGlanceShown(settings: AppSettings): DeskGlance? {
     return state.glance.takeIf { on }
 }
 
-/** Under the clock: the next event and the unread mail, each on its line, quiet. */
+/**
+ * Under the clock: the next event and the unread mail, each on its line, as one group on one left edge. The event's
+ * time is shown as Hermes gave it, so a day it names ("tomorrow 08:00") shows too, capitalised.
+ */
 @Composable
-fun DeskGlanceLines(glance: DeskGlance?, modifier: Modifier = Modifier) {
+fun DeskGlanceLines(glance: DeskGlance?, compact: Boolean = false, dim: Boolean = false, modifier: Modifier = Modifier) {
     if (glance == null || glance.isEmpty) return
-    Column(modifier.widthIn(max = 360.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(
+        modifier.widthIn(max = 360.dp),
+        horizontalAlignment = Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 10.dp),
+    ) {
         glance.eventTitle?.let { title ->
-            DeskGlanceLine(Lucide.Calendar, listOfNotNull(glance.eventStart, title).joinToString(" · "))
+            val start = glance.eventStart?.replaceFirstChar { it.uppercaseChar() }
+            DeskGlanceLine(Lucide.Calendar, listOfNotNull(start, title).joinToString(" · "), compact, dim)
         }
         glance.unreadMail?.let { count ->
             DeskGlanceLine(
                 Lucide.Mail,
                 if (count == 0) stringResource(Res.string.composer4_desk_no_unread) else pluralStringResource(Res.plurals.composer4_desk_unread, count, count),
+                compact,
+                dim,
             )
         }
     }
 }
 
 @Composable
-private fun DeskGlanceLine(icon: androidx.compose.ui.graphics.vector.ImageVector, words: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(16.dp))
+private fun DeskGlanceLine(icon: androidx.compose.ui.graphics.vector.ImageVector, words: String, compact: Boolean, dim: Boolean) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)) {
+        UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(if (compact) 16.dp else 20.dp))
         Text(
             words,
-            style = Theme[typography][body],
-            color = Theme[colors][textSecondary],
+            style = Theme[typography][body].copy(
+                fontSize = if (compact) 15.sp else 19.sp,
+                lineHeight = if (compact) 20.sp else 26.sp,
+            ),
+            // At night below the clock's warm gold, never brighter than it.
+            color = Theme[colors][if (dim) textSecondary else text],
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
         )
     }
 }
@@ -191,14 +206,25 @@ fun DeskScreenSettingsRows(settings: AppSettings, onUpdate: ((AppSettings) -> Ap
     }
 }
 
-/** What the glance asks Hermes, word for word. */
+/** What the glance asks Hermes, word for word: a quoted block on the row's own text edge. */
 @Composable
 internal fun DeskGlancePrompt() {
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
-    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(Res.string.composer4_desk_prompt_label), style = Theme[typography][caption], color = Theme[colors][textTertiary])
-        Box(Modifier.fillMaxWidth().background(Theme[colors][well], shape).padding(10.dp)) {
-            Text(DESK_GLANCE_PROMPT, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+    // 14dp: SwitchRow's own side padding, so the label and the block line up with the row's title.
+    Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            stringResource(Res.string.composer4_desk_prompt_label),
+            style = Theme[typography][caption].copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium),
+            color = Theme[colors][textSecondary],
+        )
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .background(Theme[colors][well], shape)
+                .border(1.dp, Theme[colors][stroke], shape)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+        ) {
+            Text(DESK_GLANCE_PROMPT, style = Theme[typography][caption], color = Theme[colors][textSecondary])
         }
     }
 }

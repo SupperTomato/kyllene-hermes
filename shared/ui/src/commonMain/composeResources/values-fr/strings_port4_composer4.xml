@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="composer4_expand">Agrandir le brouillon</string>
-    <string name="composer4_done">Terminé</string>
+    <string name="composer4_done">Retour au chat</string>
     <string name="composer4_send">Envoyer</string>
     <string name="composer4_editor_title">Brouillon</string>
     <string name="composer4_editor_placeholder">Écris ton message. Entrée commence une nouvelle ligne.</string>
+    <string name="composer4_editor_kept">Le brouillon reste dans la zone de saisie.</string>
     <string name="composer4_text_size">Taille du texte</string>
     <string name="composer4_text_size_detail">Les messages de ce chat, en plus de Réglages › Taille du texte.</string>
     <string name="composer4_text_smaller">Texte plus petit</string>

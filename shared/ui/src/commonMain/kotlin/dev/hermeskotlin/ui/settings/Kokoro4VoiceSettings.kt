@@ -1,6 +1,8 @@
 package dev.hermeskotlin.ui.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -81,6 +83,8 @@ internal fun Kokoro4VoiceChoice(
     options: List<Kokoro4VoiceOption>,
     selected: SpeechOutputSource,
     onSelect: (SpeechOutputSource) -> Unit,
+    /** Drawn right under the picked voice's row, on the radios' left edge (This phone: Kokoro's card). */
+    under: @Composable (SpeechOutputSource) -> Unit = {},
 ) {
     if (!settingRowShown(title, detail, *options.flatMap { listOf(it.label, it.caption) }.toTypedArray())) return
     Column(Modifier.fillMaxWidth().lunaSettingTarget(title).padding(top = 14.dp, bottom = if (detail == null) 6.dp else 14.dp)) {
@@ -89,8 +93,23 @@ internal fun Kokoro4VoiceChoice(
             Text(title, style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
             if (caption != null) LunaCaption(caption)
         }
-        Column(Modifier.fillMaxWidth().padding(top = 8.dp).selectableGroup()) {
-            for (option in options) Kokoro4VoiceOptionRow(option, option.source == selected) { onSelect(option.source) }
+        // More room between the voices than between a voice's name and its line.
+        Column(Modifier.fillMaxWidth().padding(top = 8.dp).selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+            for (option in options) {
+                val picked = option.source == selected
+                // The picked voice and what goes with it (Kokoro's card) on one soft accent block, inset so its edge
+                // clears the card's.
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 6.dp)
+                        .then(if (picked) Modifier.background(Theme[colors][accentSoft], shape).border(1.dp, Theme[colors][accentStroke], shape) else Modifier),
+                ) {
+                    Kokoro4VoiceOptionRow(option, picked) { onSelect(option.source) }
+                    if (picked) under(option.source)
+                }
+            }
         }
         if (detail != null) LunaCaption(detail, modifier = Modifier.padding(horizontal = 14.dp).padding(top = 4.dp))
     }
@@ -98,13 +117,15 @@ internal fun Kokoro4VoiceChoice(
 
 @Composable
 private fun Kokoro4VoiceOptionRow(option: Kokoro4VoiceOption, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
     Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
+            .clip(shape)
             .handCursor()
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
+            .padding(horizontal = 8.dp, vertical = 9.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Top,
     ) {
@@ -112,7 +133,7 @@ private fun Kokoro4VoiceOptionRow(option: Kokoro4VoiceOption, selected: Boolean,
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 option.label,
-                style = if (selected) Theme[typography][body].copy(fontWeight = FontWeight.Medium) else Theme[typography][body],
+                style = if (selected) Theme[typography][body].copy(fontWeight = FontWeight.SemiBold) else Theme[typography][body],
                 color = Theme[colors][text],
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -120,8 +141,8 @@ private fun Kokoro4VoiceOptionRow(option: Kokoro4VoiceOption, selected: Boolean,
             Text(
                 option.caption,
                 style = Theme[typography][bodySmall],
-                color = Theme[colors][textTertiary],
-                maxLines = 2,
+                color = Theme[colors][textSecondary],
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -131,7 +152,7 @@ private fun Kokoro4VoiceOptionRow(option: Kokoro4VoiceOption, selected: Boolean,
 /** A radio mark in the theme's own colours: an accent ring with a dot when picked, a quiet ring otherwise. */
 @Composable
 private fun Kokoro4Radio(selected: Boolean) {
-    val ring = if (selected) Theme[colors][accentText] else Theme[colors][textTertiary]
+    val ring = if (selected) Theme[colors][accentText] else Theme[colors][textSecondary]
     Box(Modifier.size(20.dp).border(2.dp, ring, CircleShape), contentAlignment = Alignment.Center) {
         if (selected) Box(Modifier.size(10.dp).background(Theme[colors][accentText], CircleShape))
     }
@@ -174,8 +195,8 @@ internal fun Engines4PhoneVoiceRow() {
 }
 
 /**
- * This phone's card as drawn: a round icon, what Kokoro's state means for replies, and the one button it needs
- * (Download with its size, Stop while it comes, Download again after a failure). Starts with a divider.
+ * This phone's card as drawn, a tonal block under its row: a round icon, what Kokoro's state means for replies, and the
+ * one button it needs at one width in every state (Download with its size, Stop while it comes, Download again).
  */
 @Composable
 internal fun Engines4PhoneVoiceView(pack: Kokoro4Pack, metered: Boolean = false, onDownload: () -> Unit = {}, onStop: () -> Unit = {}) {
@@ -205,16 +226,23 @@ internal fun Engines4PhoneVoiceView(pack: Kokoro4Pack, metered: Boolean = false,
         ) + " " + stringResource(Res.string.kokoro4_meanwhile)
         Kokoro4Pack.Unsupported -> stringResource(Res.string.kokoro4_unsupported_detail)
     }
-    Divider()
+    val cardShape = RoundedCornerShape(Theme[radii][radiusMedium])
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
+        Modifier
+            .fillMaxWidth()
+            // Inside the picked voice's block: its edge on the radios' left edge.
+            .padding(start = 8.dp, end = 8.dp, bottom = 8.dp)
+            .background(Theme[colors][surface2], cardShape)
+            .border(1.dp, Theme[colors][stroke], cardShape)
+            // 8dp in: its icon on the radios' left edge, its words on the voices' names.
+            .padding(start = 8.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Top,
     ) {
         LunaRoundIcon(icon, tone)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = Theme[typography][body].copy(fontWeight = FontWeight.Medium), color = Theme[colors][text])
-            Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+            Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
             if (pack is Kokoro4Pack.Downloading) Kokoro4Progress(pack.done, pack.total, Modifier.padding(top = 8.dp))
             when (pack) {
                 Kokoro4Pack.Missing -> Button(
@@ -223,14 +251,14 @@ internal fun Engines4PhoneVoiceView(pack: Kokoro4Pack, metered: Boolean = false,
                     variant = ButtonVariant.Primary,
                     size = ButtonSize.Medium,
                     leadingIcon = Lucide.Download,
-                    modifier = Modifier.padding(top = 10.dp),
+                    modifier = Modifier.padding(top = 10.dp).fillMaxWidth(),
                 )
                 is Kokoro4Pack.Downloading -> Button(
                     stringResource(Res.string.speng_model_stop),
                     onClick = onStop,
-                    variant = ButtonVariant.Outline,
+                    variant = ButtonVariant.Secondary,
                     size = ButtonSize.Medium,
-                    modifier = Modifier.padding(top = 10.dp),
+                    modifier = Modifier.padding(top = 10.dp).fillMaxWidth(),
                 )
                 is Kokoro4Pack.Failed -> Button(
                     stringResource(Res.string.kokoro4_download_again, size),
@@ -238,7 +266,7 @@ internal fun Engines4PhoneVoiceView(pack: Kokoro4Pack, metered: Boolean = false,
                     variant = ButtonVariant.Primary,
                     size = ButtonSize.Medium,
                     leadingIcon = Lucide.Download,
-                    modifier = Modifier.padding(top = 10.dp),
+                    modifier = Modifier.padding(top = 10.dp).fillMaxWidth(),
                 )
                 else -> Unit
             }
@@ -250,7 +278,7 @@ internal fun Engines4PhoneVoiceView(pack: Kokoro4Pack, metered: Boolean = false,
 @Composable
 internal fun Kokoro4Progress(done: Long, total: Long, modifier: Modifier = Modifier) {
     val fraction = if (total <= 0) 0f else (done.toFloat() / total).coerceIn(0f, 1f)
-    Box(modifier.fillMaxWidth().height(6.dp).background(Theme[colors][textTertiary].fade(0.45f), CircleShape)) {
+    Box(modifier.fillMaxWidth().height(6.dp).background(Theme[colors][textTertiary].fade(0.7f), CircleShape)) {
         if (fraction > 0f) Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(Theme[colors][accentText], CircleShape))
     }
 }

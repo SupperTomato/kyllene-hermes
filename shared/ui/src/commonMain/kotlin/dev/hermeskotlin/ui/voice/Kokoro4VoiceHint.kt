@@ -91,7 +91,7 @@ internal fun Kokoro4VoiceHintView(state: KokoroState, compact: Boolean = false, 
             is KokoroState.Downloading -> Button(
                 stringResource(Res.string.speng_model_stop),
                 onClick = onStop,
-                variant = ButtonVariant.Outline,
+                variant = ButtonVariant.Secondary,
                 size = ButtonSize.Small,
             )
             is KokoroState.Failed -> Button(

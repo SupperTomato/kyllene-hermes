@@ -73,7 +73,7 @@ class Composer4DraftEditorTest {
         }
         onNodeWithText("Send").assertIsNotEnabled()
         onNodeWithText("5 words").assertExists()
-        onNodeWithText("Done").performClick()
+        onNodeWithText("Back to chat").performClick()
         waitForIdle()
         assertEquals(1, done)
         assertEquals(0, sent)

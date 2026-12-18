@@ -65,17 +65,14 @@ class Composer4ScanTest {
         val pages: List<ImageBitmap?> = listOf(null, null, null)
         for (dark in listOf(true, false)) {
             val mode = if (dark) "night" else "dawn"
-            for ((name, w, h) in listOf(Triple("phone", 412, 420), Triple("cover", 340, 350))) {
+            for ((name, w, h) in listOf(Triple("phone", 412, 760), Triple("cover", 340, 350))) {
                 magpieLunaSnapshot("composer4-scan-pages-$name-$mode", w, h, dark) {
-                    Box(Modifier.padding(16.dp)) {
+                    Box(Modifier.padding(24.dp)) {
                         DialogCard(
                             title = "Scanned pages",
                             message = "3 pages. Add the next one, or attach them as one PDF.",
-                            actions = {
-                                Button("Discard", onClick = {}, variant = ButtonVariant.Ghost)
-                                Button("Add page", onClick = {}, variant = ButtonVariant.Secondary)
-                                Button("Attach PDF", onClick = {})
-                            },
+                            // The dialog's own answers.
+                            actions = { Composer4ScanPagesActions(pages.size, busy = false, onAddPage = {}, onAttach = {}, onDiscard = {}) },
                         ) { Composer4ScanPagesBody(pages) }
                     }
                 }

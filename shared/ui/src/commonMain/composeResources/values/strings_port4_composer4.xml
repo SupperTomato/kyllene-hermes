@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="composer4_expand">Expand the draft</string>
-    <string name="composer4_done">Done</string>
+    <string name="composer4_done">Back to chat</string>
     <string name="composer4_send">Send</string>
     <string name="composer4_editor_title">Draft</string>
     <string name="composer4_editor_placeholder">Write your message. Return starts a new line.</string>
+    <string name="composer4_editor_kept">Your draft stays in the composer.</string>
     <string name="composer4_text_size">Text size</string>
     <string name="composer4_text_size_detail">This chat’s messages, on top of Settings › Text size.</string>
     <string name="composer4_text_smaller">Smaller text</string>

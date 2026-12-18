@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="composer4_expand">Ampliar el borrador</string>
-    <string name="composer4_done">Listo</string>
+    <string name="composer4_done">Volver al chat</string>
     <string name="composer4_send">Enviar</string>
     <string name="composer4_editor_title">Borrador</string>
     <string name="composer4_editor_placeholder">Escribe tu mensaje. Intro empieza una línea nueva.</string>
+    <string name="composer4_editor_kept">El borrador se queda en el campo de mensaje.</string>
     <string name="composer4_text_size">Tamaño del texto</string>
     <string name="composer4_text_size_detail">Los mensajes de este chat, además de Ajustes › Tamaño del texto.</string>
     <string name="composer4_text_smaller">Texto más pequeño</string>
