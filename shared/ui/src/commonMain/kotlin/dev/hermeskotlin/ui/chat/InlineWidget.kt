@@ -51,6 +51,8 @@ internal data class WidgetFiles(
     val load: suspend (GatewayFile) -> FileLoad,
     val download: suspend (GatewayFile) -> FileDownload,
     val cache: WidgetPreviewCache = WidgetPreviewCache(),
+    /** Hermes GenUI boards for the same gateway and profile (GenUiBoard.kt); null where they can't load. */
+    val genUi: GenUiBoardSource? = null,
 )
 
 internal data class WidgetPreviewKey(val messageKey: String, val file: GatewayFile)

@@ -347,6 +347,8 @@ private val WHITESPACE = Regex("""\s+""")
 fun speakableText(markdown: String): String = markdown
     // OpenAI's private-use citation markers are junk to a voice (CitationMarkers.kt).
     .let { dev.hermeskotlin.core.chat.withoutCitationMarkers(it) }
+    // A GenUI board tag shows as its board, and an id read out says nothing (GenUiBoardRefs.kt).
+    .let { dev.hermeskotlin.core.chat.withoutGenUiBoardLines(it) }
     .replace(FENCED_CODE, "")
     // Narrated actions, delivery directives and mood tags are shown, not said (SpokenAsides.kt).
     .let { withoutSpokenAsides(it) }

@@ -145,6 +145,7 @@ val coreModule = module {
     single { CapabilitiesApi(get()) }
     single { SkillsHubApi(get()) }
     single { PluginsApi(get()) }
+    single { dev.hermeskotlin.core.plugins.GenUiApi(get()) }
     single { NextPromptApi(get(), get(), get()) }
     single { InsightsApi(get()) }
     single { dev.hermeskotlin.core.insights.UsageExtrasApi(get()) }

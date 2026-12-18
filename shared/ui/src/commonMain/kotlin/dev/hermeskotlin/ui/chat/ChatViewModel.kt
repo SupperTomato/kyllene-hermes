@@ -504,7 +504,7 @@ class ChatViewModel(
                 // The same open session can be rebound under a new title. A different session starts an empty cache.
                 val cache = widgetCache?.takeIf { it.first === chat }?.second
                     ?: WidgetPreviewCache().also { widgetCache = chat to it }
-                val files = WidgetFiles(owner.gateway.gatewayUrl to owner.profile, { previewFile(it, owner) }, { downloadFile(it, owner) }, cache)
+                val files = WidgetFiles(owner.gateway.gatewayUrl to owner.profile, { previewFile(it, owner) }, { downloadFile(it, owner) }, cache, genUiBoardSource(owner.gateway.gatewayUrl, owner.profile))
                 chat.state.map { ChatTranscript(it, files, owner, chat) }
             }
         }

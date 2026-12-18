@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_genui4_board">Panel de GenUI</string>
+    <string name="port4_genui4_board_unavailable">Este panel de GenUI no está disponible.</string>
+</resources>

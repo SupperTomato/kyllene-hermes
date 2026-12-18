@@ -4044,7 +4044,9 @@ internal fun AssistantReply(
     // Phone actions the agent proposed show as tiles under the reply, not as text (PhoneActionTilesRow.kt).
     val tilesOn = settings.phoneTools3.actionTiles
     val visibleText = remember(shownText, tilesOn) { phoneTilesText(shownText, tilesOn) }
-    val (text, media) = remember(visibleText, generated, unservable) { extractReplyMedia(visibleText, generated + unservable) }
+    // GenUI boards show as cards under the reply, not as their ::blocks tags (GenUiBoard.kt).
+    val genUi = rememberGenUiReplyBoards(visibleText)
+    val (text, media) = remember(genUi.text, generated, unservable) { extractReplyMedia(genUi.text, generated + unservable) }
     val generatedMedia = remember(generated) { generated.map { it.asMedia() } }
     val gallery = remember(generatedMedia, media) { replyGalleryImages(generatedMedia + media) }
     val imageState = remember(message.key) { ReplyImageGalleryState() }
@@ -4057,7 +4059,7 @@ internal fun AssistantReply(
     var contextMenuOpen by remember { mutableStateOf(false) }
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
-    val actionable = !message.streaming && text.isNotBlank()
+    val actionable = !message.streaming && (text.isNotBlank() || genUi.boards.isNotEmpty())
     val copyText = remember(message.commentary, text) { message.transcriptText(text) }
     val copyable = !message.streaming && copyText.isNotBlank()
     val canMenu = isDesktop && copyable
@@ -4183,6 +4185,7 @@ internal fun AssistantReply(
             media, gallery, showGallery = generatedMedia.isEmpty(), imageState = imageState,
             messageKey = message.key, reveal = reveal, modifier = growth.followingMedia,
         )
+        GenUiReplyBoardCards(genUi, message.key, message.streaming)
         when (message.outcome) {
             TurnOutcome.Error -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 UnstyledIcon(Lucide.CircleAlert, contentDescription = null, tint = Theme[colors][danger], modifier = Modifier.size(16.dp))
@@ -4215,7 +4218,7 @@ internal fun AssistantReply(
         val react = onReact.takeIf { !message.streaming && message.reactionRowId != null }
         val reaction = message.userReaction.takeUnless { message.streaming }
         val hasMore = actions.isNotEmpty() || react != null
-        if (showCopy || usage != null || react != null || reaction != null) {
+        if (showCopy || usage != null || react != null || reaction != null || (hasMore && genUi.boards.isNotEmpty())) {
             var keysInside by remember { mutableStateOf(false) }
             var moreOpen by remember { mutableStateOf(false) }
             LaunchedEffect(hasMore) { if (!hasMore) moreOpen = false }
