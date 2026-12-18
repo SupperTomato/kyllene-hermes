@@ -8,4 +8,16 @@
     <string name="port4_chatnav4_sort_title_az">Title A–Z</string>
     <string name="port4_chatnav4_filter_options">Options</string>
     <string name="port4_chatnav4_filter_done">Done</string>
+    <string name="port4_chatnav4_settings_group">Getting around chats</string>
+    <string name="port4_chatnav4_recents_setting">Swipe between recent chats</string>
+    <string name="port4_chatnav4_recents_setting_detail">Swipe sideways with two fingers over a chat to open the next or previous recent chat; pinch with two fingers to see them all as cards. One finger, and a wide table or code block slid sideways, are left alone. Nothing is sent anywhere. Off: a chat’s gestures stay as they are.</string>
+    <string name="port4_chatnav4_recents_title">Recent chats</string>
+    <string name="port4_chatnav4_recents_hint">Pull down to read them again</string>
+    <string name="port4_chatnav4_recents_refresh">Read the chats again</string>
+    <string name="port4_chatnav4_recents_close">Close recent chats</string>
+    <string name="port4_chatnav4_recents_none">No recent chats yet.</string>
+    <string name="port4_chatnav4_recents_waiting">Needs you</string>
+    <string name="port4_chatnav4_recents_running">Running</string>
+    <string name="port4_chatnav4_recents_unread">Unread</string>
+    <string name="port4_chatnav4_recents_open_now">Open now</string>
 </resources>

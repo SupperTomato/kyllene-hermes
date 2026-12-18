@@ -8,4 +8,16 @@
     <string name="port4_chatnav4_sort_title_az">Titel A–Z</string>
     <string name="port4_chatnav4_filter_options">Optionen</string>
     <string name="port4_chatnav4_filter_done">Fertig</string>
+    <string name="port4_chatnav4_settings_group">Zwischen Chats wechseln</string>
+    <string name="port4_chatnav4_recents_setting">Zwischen letzten Chats wischen</string>
+    <string name="port4_chatnav4_recents_setting_detail">Mit zwei Fingern seitlich über einen Chat wischen öffnet den nächsten oder vorigen letzten Chat; mit zwei Fingern zusammenziehen zeigt alle als Karten. Ein Finger sowie seitlich verschobene breite Tabellen oder Codeblöcke bleiben unberührt. Es wird nichts gesendet. Aus: Die Gesten eines Chats bleiben, wie sie sind.</string>
+    <string name="port4_chatnav4_recents_title">Letzte Chats</string>
+    <string name="port4_chatnav4_recents_hint">Zum Aktualisieren nach unten ziehen</string>
+    <string name="port4_chatnav4_recents_refresh">Chats neu laden</string>
+    <string name="port4_chatnav4_recents_close">Letzte Chats schließen</string>
+    <string name="port4_chatnav4_recents_none">Noch keine letzten Chats.</string>
+    <string name="port4_chatnav4_recents_waiting">Braucht dich</string>
+    <string name="port4_chatnav4_recents_running">Läuft</string>
+    <string name="port4_chatnav4_recents_unread">Ungelesen</string>
+    <string name="port4_chatnav4_recents_open_now">Gerade offen</string>
 </resources>

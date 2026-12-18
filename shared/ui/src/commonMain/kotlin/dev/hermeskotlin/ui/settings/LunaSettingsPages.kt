@@ -687,6 +687,7 @@ private fun ChatsListPage(d: LunaSettingsDeps) {
             Chats3SettingsRows(d.settings, d.onUpdate)
         }
         LunaGroup(stringResource(Res.string.port4_chatlist4_settings_group)) { dev.hermeskotlin.ui.chatlist4.ChatList4SettingsRows(d.settings, d.onUpdate) }
+        LunaGroup(stringResource(Res.string.port4_chatnav4_settings_group)) { dev.hermeskotlin.ui.chatnav4.ChatNav4SettingsRows(d.settings, d.onUpdate) }
     }
 }
 

@@ -8,4 +8,16 @@
     <string name="port4_chatnav4_sort_title_az">Cím A–Z</string>
     <string name="port4_chatnav4_filter_options">Beállítások</string>
     <string name="port4_chatnav4_filter_done">Kész</string>
+    <string name="port4_chatnav4_settings_group">Mozgás a csevegések között</string>
+    <string name="port4_chatnav4_recents_setting">Lapozás a legutóbbi csevegések között</string>
+    <string name="port4_chatnav4_recents_setting_detail">Két ujjal oldalra húzva egy csevegésen a következő vagy előző legutóbbi csevegés nyílik meg; két ujjal összecsípve mindet kártyaként látod. Az egy ujjas mozdulatok, valamint az oldalra görgetett széles táblázatok és kódblokkok érintetlenek maradnak. Semmit nem küld el. Kikapcsolva: a csevegés mozdulatai változatlanok.</string>
+    <string name="port4_chatnav4_recents_title">Legutóbbi csevegések</string>
+    <string name="port4_chatnav4_recents_hint">Húzd le a frissítéshez</string>
+    <string name="port4_chatnav4_recents_refresh">Csevegések újraolvasása</string>
+    <string name="port4_chatnav4_recents_close">Legutóbbi csevegések bezárása</string>
+    <string name="port4_chatnav4_recents_none">Még nincsenek legutóbbi csevegések.</string>
+    <string name="port4_chatnav4_recents_waiting">Rád vár</string>
+    <string name="port4_chatnav4_recents_running">Fut</string>
+    <string name="port4_chatnav4_recents_unread">Olvasatlan</string>
+    <string name="port4_chatnav4_recents_open_now">Most nyitva</string>
 </resources>
