@@ -5,6 +5,11 @@
     <string name="composer4_send">发送</string>
     <string name="composer4_editor_title">草稿</string>
     <string name="composer4_editor_placeholder">写下你的消息。回车键换行。</string>
+    <string name="composer4_text_size">文字大小</string>
+    <string name="composer4_text_size_detail">此聊天的消息，在“设置 › 文字大小”之上。</string>
+    <string name="composer4_text_smaller">缩小文字</string>
+    <string name="composer4_text_larger">放大文字</string>
+    <string name="composer4_text_reset">重置</string>
     <plurals name="composer4_words">
         <item quantity="other">%1$d 个词</item>
     </plurals>

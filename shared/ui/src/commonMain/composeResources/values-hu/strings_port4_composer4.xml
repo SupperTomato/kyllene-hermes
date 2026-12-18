@@ -5,6 +5,11 @@
     <string name="composer4_send">Küldés</string>
     <string name="composer4_editor_title">Piszkozat</string>
     <string name="composer4_editor_placeholder">Írd meg az üzenetet. Az Enter új sort kezd.</string>
+    <string name="composer4_text_size">Szövegméret</string>
+    <string name="composer4_text_size_detail">Ennek a csevegésnek az üzenetei, a Beállítások › Szövegméret felett.</string>
+    <string name="composer4_text_smaller">Kisebb szöveg</string>
+    <string name="composer4_text_larger">Nagyobb szöveg</string>
+    <string name="composer4_text_reset">Visszaállítás</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d szó</item>
         <item quantity="other">%1$d szó</item>

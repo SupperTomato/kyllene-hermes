@@ -5,6 +5,11 @@
     <string name="composer4_send">Envoyer</string>
     <string name="composer4_editor_title">Brouillon</string>
     <string name="composer4_editor_placeholder">Écris ton message. Entrée commence une nouvelle ligne.</string>
+    <string name="composer4_text_size">Taille du texte</string>
+    <string name="composer4_text_size_detail">Les messages de ce chat, en plus de Réglages › Taille du texte.</string>
+    <string name="composer4_text_smaller">Texte plus petit</string>
+    <string name="composer4_text_larger">Texte plus grand</string>
+    <string name="composer4_text_reset">Réinitialiser</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d mot</item>
         <item quantity="other">%1$d mots</item>

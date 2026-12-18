@@ -5,6 +5,11 @@
     <string name="composer4_send">Send</string>
     <string name="composer4_editor_title">Draft</string>
     <string name="composer4_editor_placeholder">Write your message. Return starts a new line.</string>
+    <string name="composer4_text_size">Text size</string>
+    <string name="composer4_text_size_detail">This chat’s messages, on top of Settings › Text size.</string>
+    <string name="composer4_text_smaller">Smaller text</string>
+    <string name="composer4_text_larger">Larger text</string>
+    <string name="composer4_text_reset">Reset</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d word</item>
         <item quantity="other">%1$d words</item>

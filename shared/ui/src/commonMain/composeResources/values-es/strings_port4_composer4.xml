@@ -5,6 +5,11 @@
     <string name="composer4_send">Enviar</string>
     <string name="composer4_editor_title">Borrador</string>
     <string name="composer4_editor_placeholder">Escribe tu mensaje. Intro empieza una línea nueva.</string>
+    <string name="composer4_text_size">Tamaño del texto</string>
+    <string name="composer4_text_size_detail">Los mensajes de este chat, además de Ajustes › Tamaño del texto.</string>
+    <string name="composer4_text_smaller">Texto más pequeño</string>
+    <string name="composer4_text_larger">Texto más grande</string>
+    <string name="composer4_text_reset">Restablecer</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d palabra</item>
         <item quantity="other">%1$d palabras</item>

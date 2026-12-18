@@ -5,6 +5,11 @@
     <string name="composer4_send">Enviar</string>
     <string name="composer4_editor_title">Rascunho</string>
     <string name="composer4_editor_placeholder">Escreva sua mensagem. Enter começa uma nova linha.</string>
+    <string name="composer4_text_size">Tamanho do texto</string>
+    <string name="composer4_text_size_detail">As mensagens desta conversa, além de Configurações › Tamanho do texto.</string>
+    <string name="composer4_text_smaller">Texto menor</string>
+    <string name="composer4_text_larger">Texto maior</string>
+    <string name="composer4_text_reset">Redefinir</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d palavra</item>
         <item quantity="other">%1$d palavras</item>

@@ -1739,6 +1739,8 @@ internal fun ChatView(
                                 selectedSubagentKey = selected
                             },
                             *screenProviders,
+                            // This chat's own text size over the app's (composer4/Composer4TextSize.kt).
+                            *dev.hermeskotlin.ui.composer4.composer4TextSizeLocals(),
                             dev.hermeskotlin.ui.replycards.LocalReplyCardsHost provides dev.hermeskotlin.ui.replycards.rememberReplyCardsHost(actions, state, connected),
                             LocalCommentHost provides commentHost,
                             LocalOpenToolDetails provides { replyKey, toolId ->

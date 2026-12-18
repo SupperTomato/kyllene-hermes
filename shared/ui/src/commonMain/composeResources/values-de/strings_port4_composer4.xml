@@ -5,6 +5,11 @@
     <string name="composer4_send">Senden</string>
     <string name="composer4_editor_title">Entwurf</string>
     <string name="composer4_editor_placeholder">Schreib deine Nachricht. Die Eingabetaste beginnt eine neue Zeile.</string>
+    <string name="composer4_text_size">Textgröße</string>
+    <string name="composer4_text_size_detail">Die Nachrichten dieses Chats, zusätzlich zu Einstellungen › Textgröße.</string>
+    <string name="composer4_text_smaller">Kleinerer Text</string>
+    <string name="composer4_text_larger">Größerer Text</string>
+    <string name="composer4_text_reset">Zurücksetzen</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d Wort</item>
         <item quantity="other">%1$d Wörter</item>
