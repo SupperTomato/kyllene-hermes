@@ -1,5 +1,6 @@
 package dev.hermeskotlin.ui.voice
 
+import androidx.compose.ui.text.font.FontWeight
 import org.jetbrains.compose.resources.stringResource
 import dev.hermeskotlin.ui.resources.*
 import com.composables.icons.lucide.Mic
@@ -32,6 +33,7 @@ import dev.hermeskotlin.designsystem.*
 internal fun Voice4VoiceNote(note: String?, modifier: Modifier = Modifier, compact: Boolean = false) {
     if (note.isNullOrBlank()) return
     val tint = Theme[colors][textSecondary]
+    val ink = Theme[colors][text]
     val micSwitch = note == stringResource(Res.string.port4_voice4_phone_mic) || note == VOICE4_PHONE_MIC_FALLBACK
     Row(
         modifier
@@ -43,6 +45,12 @@ internal fun Voice4VoiceNote(note: String?, modifier: Modifier = Modifier, compa
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         UnstyledIcon(if (micSwitch) Lucide.Mic else Lucide.AudioLines, contentDescription = null, tint = tint, modifier = Modifier.padding(top = 1.dp).size(14.dp))
-        Text(note, style = Theme[typography][caption], color = tint, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(
+            note,
+            style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.Medium),
+            color = ink,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
