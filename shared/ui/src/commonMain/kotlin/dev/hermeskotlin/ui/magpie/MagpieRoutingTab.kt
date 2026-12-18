@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -59,6 +60,7 @@ import com.composables.icons.lucide.Search
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.RoutingDecisionsReply
 import dev.hermeskotlin.core.magpie.RoutingFilter
 import dev.hermeskotlin.core.magpie.RoutingGroup
@@ -724,7 +726,7 @@ internal fun RoutingMoreButton(label: String, open: Boolean, onClick: () -> Unit
 /** A small capitalised label inside a card. */
 @Composable
 internal fun RoutingLabel(label: String) {
-    Text(label.uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+    Text(label, style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
 }
 
 /** A key alias as a chip: `tier → model`. */
@@ -753,7 +755,7 @@ internal fun RoutingRank(label: String, fill: Color? = null, size: Dp = 22.dp, s
     ) {
         Text(
             label,
-            style = Theme[typography][caption].copy(fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold),
+            style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
             color = if (strong) Theme[colors][accent] else if (fill != null) Theme[colors][text] else Theme[colors][textSecondary],
             maxLines = 1,
         )

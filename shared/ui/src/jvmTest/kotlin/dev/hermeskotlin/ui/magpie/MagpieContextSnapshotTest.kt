@@ -69,17 +69,17 @@ class MagpieContextSnapshotTest {
 
     @Test
     fun drawsTheContextTab() {
-        val phone = magpieSnapshot("context-phone-light", heightDp = 3300) { MagpieContextView(reply) }
-        val dark = magpieSnapshot("context-phone-dark", heightDp = 3300, dark = true) { MagpieContextView(reply) }
-        val wide = magpieSnapshot("context-desktop", widthDp = 1100, heightDp = 1900) { MagpieContextView(reply) }
+        val phone = magpieLunaSnapshot("context-phone-light", heightDp = 3300, page = MagpieTab.Context) { MagpieContextView(reply) }
+        val dark = magpieLunaSnapshot("context-phone-dark", heightDp = 3300, dark = true, page = MagpieTab.Context) { MagpieContextView(reply) }
+        val wide = magpieLunaSnapshot("context-desktop", widthDp = 1100, heightDp = 1900) { MagpieContextView(reply) }
         listOf(phone, dark, wide).forEach { assertTrue(it.length() > 1000, "nothing drawn to $it") }
     }
 
     @Test
     fun drawsWithoutHermesAndEmpty() {
         val others = reply.copy(sessions = reply.sessions.map { it.copy(hermes = null) })
-        val a = magpieSnapshot("context-phone-no-hermes", heightDp = 1400) { MagpieContextView(others) }
-        val b = magpieSnapshot("context-phone-empty", heightDp = 500) { MagpieContextView(ContextReply()) }
+        val a = magpieLunaSnapshot("context-phone-no-hermes", heightDp = 1400) { MagpieContextView(others) }
+        val b = magpieLunaSnapshot("context-phone-empty", heightDp = 500) { MagpieContextView(ContextReply()) }
         listOf(a, b).forEach { assertTrue(it.length() > 1000) }
     }
 }

@@ -92,6 +92,12 @@ sealed interface Shortcut {
     /** One of the sidebar's pages, from the command palette. */
     data class Go(val page: SidebarPage) : Shortcut
 
+    /** Luna's menu sheet, from the palette: the list shows with it open (ui/shell/LunaMenu.kt). */
+    data object LunaMenu : Shortcut
+
+    /** Luna's Edit this menu, from the palette. */
+    data object LunaEditMenu : Shortcut
+
     companion object {
         /**
          * The shortcut a key press stands for, read before anything focused sees it; null for one that isn't.

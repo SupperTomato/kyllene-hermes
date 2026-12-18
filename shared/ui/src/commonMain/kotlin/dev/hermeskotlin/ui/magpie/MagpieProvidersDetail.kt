@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,6 +60,7 @@ import com.composables.icons.lucide.User
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.ProvidersDetail
 import dev.hermeskotlin.core.magpie.ProvidersIcon
 import dev.hermeskotlin.core.magpie.ProvidersItem
@@ -229,7 +231,7 @@ private fun ProvidersPanel(label: String, content: @Composable () -> Unit) {
         Modifier.fillMaxWidth().background(Theme[colors][well].copy(alpha = 0.45f), shape).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(label.uppercase(), style = Theme[typography][caption].copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp), color = Theme[colors][textTertiary])
+        Text(label, style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][textTertiary])
         content()
     }
 }

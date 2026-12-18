@@ -18,13 +18,13 @@ class MagpieLiveSnapshotTest {
 
     @Test
     fun phoneLight() {
-        val file = magpieSnapshot("live-phone-light", heightDp = 4000) { MagpieLiveView(busy, health, now) }
+        val file = magpieLunaSnapshot("live-phone-light", heightDp = 4000, page = MagpieTab.Live) { MagpieLiveView(busy, health, now) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun phoneDark() {
-        val file = magpieSnapshot("live-phone-dark", heightDp = 4000, dark = true) {
+        val file = magpieLunaSnapshot("live-phone-dark", heightDp = 4000, dark = true, page = MagpieTab.Live) {
             MagpieLiveView(busy, health, now, controls = MagpieLiveControls(others = true, wholeGateway = true))
         }
         assertTrue(file.length() > 1000)
@@ -32,7 +32,7 @@ class MagpieLiveSnapshotTest {
 
     @Test
     fun desktop() {
-        val file = magpieSnapshot("live-desktop", widthDp = 1100, heightDp = 2600) { MagpieLiveView(busy, health, now) }
+        val file = magpieLunaSnapshot("live-desktop", widthDp = 1100, heightDp = 2600) { MagpieLiveView(busy, health, now) }
         assertTrue(file.length() > 1000)
     }
 
@@ -46,7 +46,7 @@ class MagpieLiveSnapshotTest {
             """{"days":7,"hermes":{"calls":300,"series":[{"label":"Dec 15","calls":150},{"label":"Dec 16","calls":150}]},
                "gateway":{"calls":900,"errors":2,"error_rate":0.0022},"apps":[]}""",
         ).decodeMagpie<LiveHealthReply>()
-        val file = magpieSnapshot("live-phone-idle", heightDp = 2200) { MagpieLiveView(idle, clean, now) }
+        val file = magpieLunaSnapshot("live-phone-idle", heightDp = 2200) { MagpieLiveView(idle, clean, now) }
         assertTrue(file.length() > 1000)
     }
 

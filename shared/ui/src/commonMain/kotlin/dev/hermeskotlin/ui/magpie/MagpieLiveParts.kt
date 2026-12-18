@@ -14,6 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -30,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.accent
 import dev.hermeskotlin.designsystem.bodySmall
 import dev.hermeskotlin.designsystem.caption
@@ -134,7 +140,8 @@ internal fun livePhaseColor(phase: String): Color = when (phase) {
     else -> Theme[colors][textTertiary]
 }
 
-internal val LIVE_VIOLET = Color(0xFF9C7CF4)
+internal val LIVE_VIOLET: Color
+    @Composable get() = magpieSeriesColor(4)
 
 /** "1 thinking · 2 answering" for the requests in flight. */
 @Composable
@@ -144,13 +151,17 @@ internal fun livePhaseSummary(items: List<dev.hermeskotlin.core.magpie.LiveReque
 /** A quiet link in the accent colour, to another tab or a detail. */
 @Composable
 internal fun MagpieLiveLink(words: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Text(
-        words,
-        style = Theme[typography][caption].copy(fontWeight = FontWeight.Medium),
-        color = Theme[colors][accent],
-        maxLines = 1,
-        modifier = modifier.clickable(onClick = onClick).padding(vertical = 4.dp, horizontal = 2.dp),
-    )
+    Box(
+        modifier.heightIn(min = 36.dp).clip(CircleShape).clickable(onClick = onClick).padding(horizontal = 6.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(
+            words,
+            style = Theme[typography][dev.hermeskotlin.designsystem.label],
+            color = Theme[colors][accentText],
+            maxLines = 1,
+        )
+    }
 }
 
 /** A masked account's start ("som…"), as a small grey tag. */
@@ -159,10 +170,10 @@ internal fun MagpieLiveTag(account: String, modifier: Modifier = Modifier) {
     if (account.isBlank()) return
     Text(
         account.removeSuffix("…") + "…",
-        style = Theme[typography][caption].copy(fontSize = 10.5.sp),
+        style = Theme[typography][caption].copy(fontSize = 12.sp),
         color = Theme[colors][textSecondary],
         maxLines = 1,
-        modifier = modifier.background(Theme[colors][well], RoundedCornerShape(4.dp)).padding(horizontal = 5.dp, vertical = 1.dp),
+        modifier = modifier.background(Theme[colors][surface2], CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
     )
 }
 
@@ -178,11 +189,11 @@ internal fun MagpieLiveProblemRow(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     Row(
-        modifier.fillMaxWidth().background(tone.soft(), RoundedCornerShape(Theme[radii][radiusMedium])).padding(horizontal = 10.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier.fillMaxWidth().background(tone.soft(), RoundedCornerShape(Theme[radii][radiusMedium])).padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Top,
     ) {
-        UnstyledIcon(icon, contentDescription = null, tint = tone.color(), modifier = Modifier.padding(top = 2.dp).size(15.dp))
+        TintedIcon(icon, tone.tint(), size = TintedIconSize.Small)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(headline, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
             if (!detail.isNullOrBlank()) Text(detail, style = Theme[typography][caption], color = Theme[colors][textSecondary])
@@ -203,18 +214,18 @@ internal fun MagpieLiveMini(
     faint: Boolean = false,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(1.dp)) {
-        Text(name, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(name, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
             value,
-            style = Theme[typography][bodySmall].copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold),
+            style = Theme[typography][title].copy(fontSize = 19.sp, lineHeight = 24.sp),
             color = when {
-                tone != MagpieTone.Neutral -> tone.color()
+                tone != MagpieTone.Neutral -> tone.textColor()
                 faint -> Theme[colors][textTertiary]
                 else -> Theme[colors][text]
             },
             maxLines = 1,
         )
-        if (sub != null) Text(sub, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (sub != null) Text(sub, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 

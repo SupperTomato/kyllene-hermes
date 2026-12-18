@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,6 +57,8 @@ import com.composeunstyled.AnchorAlignment
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.core.magpie.Catalogue
 import dev.hermeskotlin.core.magpie.CatalogueCap
 import dev.hermeskotlin.core.magpie.CatalogueExtraReply
@@ -389,7 +392,7 @@ private fun CatalogueToggleChip(label: String, icon: ImageVector?, on: Boolean, 
             color = if (on) Theme[colors][text] else Theme[colors][textSecondary],
             maxLines = 1,
         )
-        if (count != null) Text(magpieCount(count), style = Theme[typography][caption].copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][textTertiary], maxLines = 1)
+        if (count != null) Text(magpieCount(count), style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][textTertiary], maxLines = 1)
     }
 }
 
@@ -483,7 +486,7 @@ private fun CatalogueCard(
     val ring = if (inCompare) Theme[colors][accent] else Theme[colors][stroke]
     Column(
         modifier
-            .background(Theme[colors][surface], shape)
+            .glass(shape)
             .border(if (inCompare) 2.dp else 1.dp, ring, shape)
             .clickable(onClick = onOpen)
             .padding(start = 14.dp, end = 8.dp, top = 10.dp, bottom = 8.dp),
@@ -494,7 +497,7 @@ private fun CatalogueCard(
             Row(verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f).padding(top = 2.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                     Text(m.name, style = Theme[typography][bodySmall].copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
-                    Text(m.id, style = Theme[typography][code].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(m.id, style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 CatalogueIconAction(Lucide.Copy, stringResource(Res.string.magpie_catalogue_copy_id), onCopy)
             }
@@ -544,12 +547,12 @@ private fun CatalogueCard(
 @Composable
 private fun CatalogueCapPill(icon: ImageVector, words: String) {
     Row(
-        Modifier.background(Theme[colors][well], RoundedCornerShape(50)).padding(horizontal = 7.dp, vertical = 2.dp),
+        Modifier.background(Theme[colors][surface2], CircleShape).padding(horizontal = 7.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(11.dp))
-        Text(words, style = Theme[typography][caption].copy(fontSize = 11.sp, fontWeight = FontWeight.Medium), color = Theme[colors][textSecondary], maxLines = 1)
+        Text(words, style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.Medium), color = Theme[colors][textSecondary], maxLines = 1)
     }
 }
 
@@ -652,7 +655,7 @@ private fun CatalogueCompare(models: List<CatalogueModel>, meta: CatalogueMetaRe
                         Row(Modifier.weight(1f), verticalAlignment = Alignment.Top) {
                             Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                                 Text(m.name, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text], maxLines = 3, overflow = TextOverflow.Ellipsis)
-                                if (m.name != m.id) Text(m.id, style = Theme[typography][code].copy(fontSize = 10.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                if (m.name != m.id) Text(m.id, style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             Box(Modifier.size(28.dp).clickable { onRemove(m.id) }, contentAlignment = Alignment.Center) {
                                 UnstyledIcon(Lucide.X, contentDescription = stringResource(Res.string.magpie_catalogue_remove, m.name), tint = Theme[colors][textTertiary], modifier = Modifier.size(13.dp))
@@ -667,7 +670,7 @@ private fun CatalogueCompare(models: List<CatalogueModel>, meta: CatalogueMetaRe
                     val best = row.lowest?.let { Catalogue.best(row.numbers, it) }
                     val top = row.numbers.filterNotNull().maxOrNull()?.coerceAtLeast(1e-9) ?: 1e-9
                     val label = @Composable { modifier: Modifier ->
-                        Text(row.label.uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary], modifier = modifier)
+                        Text(row.label, style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary], modifier = modifier)
                     }
                     Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         if (stacked) label(Modifier)
@@ -784,7 +787,7 @@ private fun CatalogueKindTile(kind: CatalogueKindId, reply: CatalogueExtraReply,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             UnstyledIcon(catalogueKindIcon(kind), contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(12.dp))
-            Text(catalogueKindLabel(kind).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary], maxLines = 2)
+            Text(catalogueKindLabel(kind), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary], maxLines = 2)
         }
         Text(magpieCount(k.distinct), style = Theme[typography][bodySmall].copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
         Text(catalogueKindDetail(k.count, k.providers), style = Theme[typography][caption], color = Theme[colors][textTertiary], maxLines = 2)

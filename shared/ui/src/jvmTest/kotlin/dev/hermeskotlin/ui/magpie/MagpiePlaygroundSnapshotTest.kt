@@ -60,19 +60,19 @@ class MagpiePlaygroundSnapshotTest {
 
     @Test
     fun phoneLight() {
-        val file = magpieSnapshot("playground-phone-light", heightDp = 3000) { MagpiePlaygroundView(reply, state(), inert) }
+        val file = magpieLunaSnapshot("playground-phone-light", heightDp = 3000, page = MagpieTab.Playground) { MagpiePlaygroundView(reply, state(), inert) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun phoneDark() {
-        val file = magpieSnapshot("playground-phone-dark", heightDp = 3000, dark = true) { MagpiePlaygroundView(reply, state()) }
+        val file = magpieLunaSnapshot("playground-phone-dark", heightDp = 3000, dark = true, page = MagpieTab.Playground) { MagpiePlaygroundView(reply, state()) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun desktop() {
-        val file = magpieSnapshot("playground-desktop", widthDp = 1100, heightDp = 1900) { MagpiePlaygroundView(reply, state(), inert) }
+        val file = magpieLunaSnapshot("playground-desktop", widthDp = 1100, heightDp = 1900) { MagpiePlaygroundView(reply, state(), inert) }
         assertTrue(file.length() > 1000)
     }
 
@@ -82,7 +82,7 @@ class MagpiePlaygroundSnapshotTest {
             error = "Pick at least one model and type a prompt."
             runs.add(MagpiePlaygroundRun(1, 1_765_368_000_000, "Hi", 400, listOf(PlaygroundResult(model = "acme/model-a", ok = false, ms = 180000.0, error = "timed out"))))
         }
-        val file = magpieSnapshot("playground-fresh", heightDp = 2000) { MagpiePlaygroundView(reply, fresh) }
+        val file = magpieLunaSnapshot("playground-fresh", heightDp = 2000) { MagpiePlaygroundView(reply, fresh) }
         assertTrue(file.length() > 1000)
     }
 }

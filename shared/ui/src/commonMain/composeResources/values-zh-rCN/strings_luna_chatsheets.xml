@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="luna_sheets_usage_title">用量</string>
+    <string name="luna_sheets_checkpoints_empty_body">Hermes 在修改文件前会保存一个，方便你回退。</string>
+</resources>

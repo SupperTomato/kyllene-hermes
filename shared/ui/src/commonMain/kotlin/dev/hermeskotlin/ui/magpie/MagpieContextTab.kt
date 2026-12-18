@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,6 +47,7 @@ import com.composables.icons.lucide.Search
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.CONTEXT_OTHER
 import dev.hermeskotlin.core.magpie.ContextAgent
 import dev.hermeskotlin.core.magpie.ContextGrade
@@ -112,7 +114,7 @@ internal fun MagpieContextView(
         val mine = reply.mine
         HermesCard(reply, mine)
         MagpieSectionTitle(stringResource(Res.string.magpie_context_by_agent))
-        Text(stringResource(Res.string.magpie_context_by_agent_hint), style = Theme[typography][caption], color = Theme[colors][textTertiary])
+        Text(stringResource(Res.string.magpie_context_by_agent_hint), style = Theme[typography][caption], color = Theme[colors][textTertiary], modifier = Modifier.padding(horizontal = 12.dp))
         TrafficGrid(reply.agents, minWidth = 300.dp, maxPerRow = 3, spacing = 12.dp, rowSpacing = 12.dp) { agent, modifier ->
             AgentCard(agent, hermes = agent.agent == reply.hermes.agent && mine.isNotEmpty(), modifier = modifier)
         }
@@ -174,7 +176,7 @@ private val PART_COLORS: Map<String, Int> = mapOf(
 )
 
 @Composable
-private fun partColor(kind: String): Color = PART_COLORS[kind]?.let(::magpieSeriesColor) ?: Theme[colors][textMuted].copy(alpha = 0.6f)
+private fun partColor(kind: String): Color = PART_COLORS[kind]?.let { magpieSeriesColor(it) } ?: Theme[colors][textMuted].copy(alpha = 0.6f)
 
 /** Plain accent below 75% of the window, a warning from it, a problem from 90%. */
 private fun fillTone(fill: Double?): MagpieTone = when {
@@ -275,7 +277,7 @@ private fun AgentCard(a: ContextAgent, hermes: Boolean, modifier: Modifier) {
                 if (a.scores.isNotEmpty()) {
                     Text(
                         a.scores.map { "${scoreName(it.key)} ${it.points}/${it.most}" }.joinToString(" · "),
-                        style = Theme[typography][caption].copy(fontSize = 10.sp),
+                        style = Theme[typography][caption].copy(fontSize = 12.sp),
                         color = Theme[colors][textTertiary],
                         modifier = Modifier.padding(top = 2.dp),
                     )
@@ -390,7 +392,7 @@ private fun Gauge(score: Int, grade: String, tone: MagpieTone) {
             }
             Text(score.toString(), style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold, fontSize = 17.sp), color = Theme[colors][text])
         }
-        Text(grade, style = Theme[typography][caption].copy(fontSize = 10.sp), color = fill, maxLines = 1)
+        Text(grade, style = Theme[typography][caption].copy(fontSize = 12.sp), color = fill, maxLines = 1)
     }
 }
 
@@ -507,7 +509,7 @@ private fun SessionRow(s: ContextSession, wide: Boolean) {
                     maxLines = 1,
                     textAlign = TextAlign.End,
                 )
-                Text(stringResource(Res.string.magpie_context_growth_per_req, tokens(s.growth)), style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1)
+                Text(stringResource(Res.string.magpie_context_growth_per_req, tokens(s.growth)), style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1)
             }
         }
         if (open) {
@@ -529,7 +531,7 @@ private fun SessionRow(s: ContextSession, wide: Boolean) {
                 if (s.curve.size >= 2) Curve(s.curve, s.window, tone.color(), Modifier.fillMaxWidth(), height = 56.dp)
                 val held = s.partList
                 if (held.isNotEmpty()) {
-                    Text(stringResource(Res.string.magpie_context_latest_held).uppercase(), style = Theme[typography][caption].copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][textTertiary])
+                    Text(stringResource(Res.string.magpie_context_latest_held), style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][textTertiary])
                     Parts(held, percent = false)
                 }
             }

@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.core.magpie.TRAFFIC_OTHER
 import dev.hermeskotlin.core.magpie.TrafficDay
 import dev.hermeskotlin.core.magpie.TrafficHeatReply
@@ -227,15 +229,14 @@ private fun TileView(tile: Tile, compare: Boolean, modifier: Modifier) {
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
     Column(
         modifier
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
+            .glass(shape)
             .padding(horizontal = 12.dp, vertical = 10.dp)
             .semantics(mergeDescendants = true) {},
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
             stringResource(tile.name),
-            style = Theme[typography][caption].copy(fontSize = 11.sp),
+            style = Theme[typography][caption].copy(fontSize = 12.sp),
             color = Theme[colors][textTertiary],
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -253,14 +254,14 @@ private fun TileView(tile: Tile, compare: Boolean, modifier: Modifier) {
                 TrafficDelta(value, tile.before, invert = tile.invert)
                 Text(
                     stringResource(Res.string.magpie_traffic_was, tile.before?.let(tile.format) ?: "—"),
-                    style = Theme[typography][caption].copy(fontSize = 11.sp),
+                    style = Theme[typography][caption].copy(fontSize = 12.sp),
                     color = Theme[colors][textTertiary],
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
         } else if (tile.sub != null) {
-            Text(tile.sub, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(tile.sub, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (tile.trend != null) MagpieSparkline(tile.trend, Modifier.padding(top = 4.dp), height = 20.dp)
     }
@@ -268,6 +269,7 @@ private fun TileView(tile: Tile, compare: Boolean, modifier: Modifier) {
 
 // The daily chart.
 
+@Composable
 private fun TrafficMetric.color(): Color = when (this) {
     TrafficMetric.Requests -> magpieSeriesColor(0)
     TrafficMetric.Tokens -> magpieSeriesColor(1)
@@ -446,7 +448,7 @@ private fun DailyChart(
     val height = if (sparse) 150.dp else 170.dp
     val axis = Theme[colors][textTertiary]
     val gridColor = Theme[colors][stroke]
-    val small = Theme[typography][caption].copy(fontSize = 11.sp)
+    val small = Theme[typography][caption].copy(fontSize = 12.sp)
     // A few days alone: bars of a readable width, not slabs across the card.
     val width = if (sparse) Modifier.widthIn(max = 44.dp + 88.dp * labels.size) else Modifier
     Column(width, verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -577,7 +579,7 @@ private fun ShareRow(row: TrafficShare, swatch: Color, metric: TrafficMetric, to
             val before = metric.before(row)
             when {
                 before > 0 -> TrafficDelta(now, before, invert = metric == TrafficMetric.Cost)
-                hasBefore && now > 0 -> Text(stringResource(Res.string.magpie_traffic_new), style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary])
+                hasBefore && now > 0 -> Text(stringResource(Res.string.magpie_traffic_new), style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary])
             }
         }
     }
@@ -634,7 +636,7 @@ private fun TokensCard(reply: TrafficReply, days: Int) {
             val (big, rest) = savings.split()
             val top = big.maxOfOrNull { it.saved }?.coerceAtLeast(1e-9) ?: 1.0
             MagpieDivider()
-            Text(stringResource(Res.string.magpie_traffic_saved_per_model).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+            Text(stringResource(Res.string.magpie_traffic_saved_per_model), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
             val green = Theme[colors][success]
             big.forEach { m ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -739,7 +741,7 @@ private fun HeatGrid(
     val empty = Theme[colors][well]
     val ring = Theme[colors][text]
     val axis = Theme[colors][textTertiary]
-    val small = Theme[typography][caption].copy(fontSize = 11.sp)
+    val small = Theme[typography][caption].copy(fontSize = 12.sp)
     val labelWidth = 34.dp
     val description = stringResource(Res.string.magpie_traffic_heat_hint)
     BoxWithConstraints(Modifier.fillMaxWidth()) {

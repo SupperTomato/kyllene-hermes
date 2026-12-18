@@ -93,25 +93,25 @@ class MagpieQuotasSnapshotTest {
 
     @Test
     fun phoneLight() {
-        val file = magpieSnapshot("quotas-phone-light", heightDp = 3000) { View() }
+        val file = magpieLunaSnapshot("quotas-phone-light", heightDp = 3000, page = MagpieTab.Quotas) { View() }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun phoneDark() {
-        val file = magpieSnapshot("quotas-phone-dark", heightDp = 3000, dark = true) { View() }
+        val file = magpieLunaSnapshot("quotas-phone-dark", heightDp = 3000, dark = true, page = MagpieTab.Quotas) { View() }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun desktop() {
-        val file = magpieSnapshot("quotas-desktop", widthDp = 1100, heightDp = 2200) { View() }
+        val file = magpieLunaSnapshot("quotas-desktop", widthDp = 1100, heightDp = 2200) { View() }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun stillReading() {
-        val file = magpieSnapshot("quotas-phone-loading", heightDp = 1200) {
+        val file = magpieLunaSnapshot("quotas-phone-loading", heightDp = 1200) {
             MagpieQuotasView(QuotasSamples.summary, null, null, 1, {}, QuotasSamples.now, historyError = "quota history: timed out")
         }
         assertTrue(file.length() > 1000)
@@ -121,7 +121,7 @@ class MagpieQuotasSnapshotTest {
     fun resetDialog() {
         val a = QuotasSamples.summary.accounts.first()
         val resets = QuotasSamples.cards.accounts.first().resets!!
-        val file = magpieSnapshot("quotas-reset-dialog", heightDp = 800) {
+        val file = magpieLunaSnapshot("quotas-reset-dialog", heightDp = 800) {
             QuotasResetDialog(true, a, resets, QuotasSamples.now, onDismiss = {}, onUseReset = { _, _, _ -> QuotasUseResetReply() })
         }
         assertTrue(file.length() > 1000)

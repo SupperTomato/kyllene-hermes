@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -70,6 +71,7 @@ import com.composables.icons.lucide.Zap
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.LibraryBreakdown
 import dev.hermeskotlin.core.magpie.LibraryEntry
 import dev.hermeskotlin.core.magpie.LibraryItemReply
@@ -718,7 +720,7 @@ internal fun MagpieLibraryItemView(
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (entry.item.agents.isNotEmpty()) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(Res.string.magpie_library_given_to).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+                    Text(stringResource(Res.string.magpie_library_given_to), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
                     entry.item.agents.forEach { MagpiePill(it) }
                 }
             }
@@ -810,7 +812,7 @@ private fun LibraryGlyph(icon: ImageVector, on: Boolean = true, big: Boolean = f
 @Composable
 private fun LibraryBlock(label: String, content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label.uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+        Text(label, style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
         content()
     }
 }

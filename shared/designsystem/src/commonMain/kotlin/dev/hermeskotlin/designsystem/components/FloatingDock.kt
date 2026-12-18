@@ -88,7 +88,7 @@ fun FloatingDock(
     val edge = Theme[colors][highlight]
     Row(
         modifier
-            .dropShadow(shape, Shadow(radius = 34.dp, color = Theme[colors][lift], offset = DpOffset(0.dp, 12.dp)))
+            .outerShadow(shape, Shadow(radius = 34.dp, color = Theme[colors][lift], offset = DpOffset(0.dp, 12.dp)))
             .clip(shape)
             .background(Theme[colors][navGlass], shape)
             .border(1.dp, Theme[colors][stroke], shape)

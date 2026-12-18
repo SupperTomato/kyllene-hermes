@@ -1,5 +1,8 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+import com.composables.icons.lucide.Gauge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -196,28 +199,32 @@ fun UsageSheet(
 /** The usage sheet's layout, apart from its controller, so previews can draw it from sample data. */
 @Composable
 internal fun UsageSheetView(visible: Boolean, state: UsageSheetState, live: SessionUsage?, onDismiss: () -> Unit, promptCacheWarmUntil: Double? = null) {
-    BottomSheet(visible = visible, onDismiss = onDismiss) {
+    LunaChatSheet(visible = visible, onDismiss = onDismiss) {
         Column(
             Modifier
                 // Large text or many files can outgrow the screen; the sheet then scrolls rather than cutting them off.
                 .weight(1f, fill = false)
                 .fillMaxWidth()
                 .verticalScrollWithBar()
-                .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
+                .padding(start = LunaSheetCardEdge, end = LunaSheetCardEdge, top = 2.dp, bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             when {
                 state.loading -> {
                     WhoseUsage(model = null)
-                    Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) { Spinner() }
+                    // The cost card and the token tiles, on their way.
+                    Skeleton(Modifier.fillMaxWidth().height(104.dp), RoundedCornerShape(Theme[radii][radiusLarge]))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        repeat(2) { Skeleton(Modifier.weight(1f).height(68.dp), RoundedCornerShape(Theme[radii][radiusMedium])) }
+                    }
                 }
                 else -> {
                     val totals = state.totals
                     if (totals != null) Totals(totals) else WhoseUsage(model = null)
                     UsageAnsweredBy(state.answering)
-                    state.error?.let { Text(it.ifEmpty { stringResource(Res.string.chat_usage_load_failed) }, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary]) }
-                    val hasContext = state.breakdown != null || (live?.contextMax != null && live.contextUsed != null)
-                    if (totals != null && hasContext) HairlineDivider()
+                    state.error?.let {
+                        LunaSheetEmpty(Lucide.Gauge, it.ifEmpty { stringResource(Res.string.chat_usage_load_failed) }, error = true)
+                    }
                     when {
                         state.breakdown != null -> ContextSplit(state.breakdown)
                         else -> live?.takeIf { it.contextMax != null && it.contextUsed != null }?.let { Context(it) }
@@ -226,11 +233,10 @@ internal fun UsageSheetView(visible: Boolean, state: UsageSheetState, live: Sess
                     if (state.limits.isNotEmpty()) Limits(state.limits)
                     // Last, as it arrives after the rest: what's above doesn't move when it does.
                     state.magpie?.let { match ->
-                        HairlineDivider()
                         MagpieChatsUsageSection(match)
                     }
                     if (state.totals == null && state.error == null && live == null && state.limits.isEmpty() && state.magpie == null) {
-                        Text(stringResource(Res.string.chat_usage_nothing), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+                        LunaSheetEmpty(Lucide.Gauge, stringResource(Res.string.chat_usage_nothing), tint = Theme[colors][tintSky])
                     }
                 }
             }
@@ -244,34 +250,44 @@ internal fun UsageSheetView(visible: Boolean, state: UsageSheetState, live: Sess
 private fun WhoseUsage(model: String?) {
     val spoken = if (model != null) stringResource(Res.string.chat_usage_heading_model, model) else stringResource(Res.string.chat_usage_heading)
     val thisChat = stringResource(Res.string.chat_usage_this_chat)
-    FlowRow(
-        Modifier.clearAndSetSemantics {
-            heading()
-            contentDescription = spoken
-        },
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-        itemVerticalAlignment = Alignment.CenterVertically,
+    // The sheet's heading in Sora, and under it whose usage it is: this chat, and its model in a mono pill.
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = LunaSheetEdge - LunaSheetCardEdge, bottom = 4.dp)
+            .clearAndSetSemantics {
+                heading()
+                contentDescription = spoken
+            },
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            thisChat,
-            style = Theme[typography][bodySmall].copy(fontSize = 13.sp),
-            color = Theme[colors][textTertiary],
-        )
-        if (model != null) {
-            val pillShape = RoundedCornerShape(Theme[radii][radiusSmall])
+        TintedIcon(Lucide.Gauge, Theme[colors][tintSky], size = TintedIconSize.Medium)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
-                model,
-                style = Theme[typography][code].copy(fontSize = 11.5.sp),
-                color = Theme[colors][textSecondary],
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .clip(pillShape)
-                    .background(Theme[colors][surface2])
-                    .border(1.dp, Theme[colors][stroke], pillShape)
-                    .padding(horizontal = 7.dp, vertical = 2.dp),
+                stringResource(Res.string.luna_sheets_usage_title),
+                style = Theme[typography][dev.hermeskotlin.designsystem.heading],
+                color = Theme[colors][text],
             )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(thisChat, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+                if (model != null) {
+                    Text(
+                        model,
+                        style = Theme[typography][code].copy(fontSize = 12.sp, lineHeight = 16.sp),
+                        color = Theme[colors][textSecondary],
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .background(Theme[colors][surface2], CircleShape)
+                            .padding(horizontal = 8.dp, vertical = 2.dp),
+                    )
+                }
+            }
         }
     }
 }
@@ -279,12 +295,12 @@ private fun WhoseUsage(model: String?) {
 /** The cost large, how it was worked out, the model calls beside it, then the tokens on tiles. */
 @Composable
 private fun Totals(totals: SessionTotals) {
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val cost = totals.costUsd
+        WhoseUsage(totals.model?.takeIf { it.isNotBlank() })
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            WhoseUsage(totals.model?.takeIf { it.isNotBlank() })
             Row(
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth().glass(RoundedCornerShape(Theme[radii][radiusLarge])).padding(horizontal = LunaSheetRowEdge, vertical = 14.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -298,7 +314,7 @@ private fun Totals(totals: SessionTotals) {
                     val costLabel = stringResource(Res.string.chat_usage_cost, amount)
                     // One line, however large the text: it shrinks to fit rather than breaking inside the number. Words
                     // in place of an amount are smaller and quieter, so they don't read as a figure.
-                    val top = if (unpriced) 28.sp else 38.sp
+                    val top = if (unpriced) 26.sp else 40.sp
                     BasicText(
                         amount,
                         style = Theme[typography][display].copy(
@@ -320,7 +336,7 @@ private fun Totals(totals: SessionTotals) {
                                 else -> Res.string.chat_usage_cost_billed
                             },
                         ),
-                        style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp),
+                        style = Theme[typography][bodySmall],
                         color = Theme[colors][textTertiary],
                     )
                 }
@@ -331,16 +347,19 @@ private fun Totals(totals: SessionTotals) {
                             .widthIn(min = 84.dp, max = 140.dp)
                             .clip(badgeShape)
                             .background(Theme[colors][surface2])
-                            .border(1.dp, Theme[colors][stroke], badgeShape)
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
+                            .padding(horizontal = 14.dp, vertical = 10.dp)
                             .semantics(mergeDescendants = true) { },
                         horizontalAlignment = Alignment.End,
                         verticalArrangement = Arrangement.spacedBy(1.dp),
                     ) {
-                        Text(compactCount(calls), style = Theme[typography][code].copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
+                        Text(
+                            compactCount(calls),
+                            style = Theme[typography][dev.hermeskotlin.designsystem.heading].copy(fontSize = 22.sp, lineHeight = 26.sp),
+                            color = Theme[colors][accentText],
+                        )
                         Text(
                             pluralStringResource(Res.plurals.chat_usage_model_calls, calls.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()),
-                            style = Theme[typography][caption].copy(fontSize = 11.5.sp),
+                            style = Theme[typography][caption].copy(fontSize = 12.sp),
                             color = Theme[colors][textTertiary],
                             textAlign = TextAlign.End,
                         )
@@ -393,23 +412,21 @@ private fun StatTile(name: String, spoken: String, value: Long, modifier: Modifi
     val shape = RoundedCornerShape(Theme[radii][radiusMedium])
     Column(
         modifier
-            .clip(shape)
-            .background(Theme[colors][surface2])
-            .border(1.dp, Theme[colors][stroke], shape)
-            .padding(horizontal = 12.dp, vertical = 10.dp)
+            .glass(shape)
+            .padding(horizontal = 14.dp, vertical = 12.dp)
             .clearAndSetSemantics { contentDescription = said },
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        // Shrinks to fit the tile rather than losing its last letter: "184k" must never read as "184".
+        // Big Sora figures that shrink to fit the tile rather than lose a letter: "184k" must never read as "184".
         BasicText(
             compactCount(value),
-            style = Theme[typography][code].copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Theme[colors][text]),
+            style = Theme[typography][dev.hermeskotlin.designsystem.heading].copy(fontSize = 22.sp, lineHeight = 26.sp, color = Theme[colors][text]),
             maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 15.sp),
+            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 22.sp),
         )
         Text(
             name,
-            style = Theme[typography][caption].copy(fontSize = 11.5.sp),
+            style = Theme[typography][caption].copy(fontSize = 12.sp),
             color = Theme[colors][textTertiary],
         )
     }
@@ -430,7 +447,7 @@ private fun ContextHeader(ratio: String, percent: Int, nearLimit: Boolean, spoke
     ) {
         Text(
             stringResource(Res.string.chat_usage_context_window),
-            style = Theme[typography][headingStyle],
+            style = Theme[typography][headingStyle].copy(fontSize = 16.sp, lineHeight = 21.sp),
             color = Theme[colors][text],
             modifier = Modifier.padding(end = 12.dp).semantics { heading() },
         )
@@ -447,13 +464,12 @@ private fun ContextHeader(ratio: String, percent: Int, nearLimit: Boolean, spoke
             val pillShape = CircleShape
             Text(
                 "$percent%",
-                style = Theme[typography][code].copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
-                color = Theme[colors][if (nearLimit) warning else textSecondary],
+                style = Theme[typography][code].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
+                color = Theme[colors][if (nearLimit) warning else accentText],
                 modifier = Modifier
                     .clip(pillShape)
-                    .background(Theme[colors][if (nearLimit) warningSoft else surface2])
-                    .then(if (nearLimit) Modifier else Modifier.border(1.dp, Theme[colors][stroke], pillShape))
-                    .padding(horizontal = 7.dp, vertical = 2.dp),
+                    .background(Theme[colors][if (nearLimit) warningSoft else accentSoft])
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
     }
@@ -465,7 +481,10 @@ private fun Context(live: SessionUsage) {
     val used = live.contextUsed ?: return
     val max = live.contextMax ?: return
     val fraction = (used.toFloat() / max).coerceIn(0f, 1f)
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(
+        Modifier.fillMaxWidth().glass(RoundedCornerShape(Theme[radii][radiusLarge])).padding(horizontal = LunaSheetRowEdge, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
         val percent = live.contextPercent ?: (fraction * 100).toInt()
         ContextHeader(
             ratio = "${compactCount(used)} / ${compactCount(max)}",
@@ -473,7 +492,7 @@ private fun Context(live: SessionUsage) {
             nearLimit = fraction >= CONTEXT_WARNING,
             spoken = stringResource(Res.string.chat_usage_context_spoken, compactCount(used), compactCount(max), percent),
         )
-        Box(Modifier.fillMaxWidth().height(10.dp).clip(CircleShape).background(Theme[colors][surface3])) {
+        Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(Theme[colors][surface3])) {
             Box(
                 Modifier.fillMaxWidth(fraction).fillMaxHeight().clip(CircleShape)
                     .background(if (fraction >= CONTEXT_WARNING) Theme[colors][warning] else Theme[colors][accent]),
@@ -496,7 +515,10 @@ private fun ContextSplit(breakdown: ContextBreakdown) {
     val total = shown.sumOf { it.tokens }.coerceAtLeast(1)
     // The categories are estimates and the total may be measured; scale them to fill the used share.
     val usedFraction = (breakdown.used.toFloat() / max).coerceIn(0f, 1f)
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+        Modifier.fillMaxWidth().glass(RoundedCornerShape(Theme[radii][radiusLarge])).padding(horizontal = LunaSheetRowEdge, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         val percent = (usedFraction * 100).toInt()
         ContextHeader(
             ratio = "${if (breakdown.estimated) "~" else ""}${compactCount(breakdown.used)} / ${compactCount(max)}",
@@ -509,7 +531,7 @@ private fun ContextSplit(breakdown: ContextBreakdown) {
                 percent,
             ),
         )
-        Row(Modifier.fillMaxWidth().height(10.dp).clip(CircleShape).background(Theme[colors][surface3]), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(Theme[colors][surface3]), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             shown.forEach { category ->
                 val weight = usedFraction * category.tokens / total
                 if (weight > 0f) Box(Modifier.weight(weight).fillMaxHeight().background(contextColor(category.id)))
@@ -521,7 +543,7 @@ private fun ContextSplit(breakdown: ContextBreakdown) {
         val columns = if (LocalDensity.current.fontScale > 1.3f) 1 else 2
         Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
             shown.chunked(columns).forEach { group ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     group.forEach { category -> LegendItem(category.label, category.tokens, contextColor(category.id), Modifier.weight(1f)) }
                     repeat(columns - group.size) { Spacer(Modifier.weight(1f)) }
                 }
@@ -536,52 +558,48 @@ private fun ContextSplit(breakdown: ContextBreakdown) {
 private fun LegendItem(label: String, tokens: Long, color: Color, modifier: Modifier) {
     Row(
         modifier.semantics(mergeDescendants = true) { },
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(8.dp).clip(RoundedCornerShape(3.dp)).background(color))
+        Box(Modifier.size(8.dp).clip(CircleShape).background(color))
         Text(
             label,
             style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp),
             color = Theme[colors][textSecondary],
             modifier = Modifier.weight(1f),
         )
-        Text(compactCount(tokens), style = Theme[typography][code].copy(fontSize = 11.5.sp), color = Theme[colors][textTertiary])
+        Text(compactCount(tokens), style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][textTertiary])
     }
 }
 
 /** The files the agent read in, on a bordered card: each in mono with its tokens, or that it was skipped. */
 @Composable
 private fun FilesReadIn(files: List<ContextFile>) {
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface2])
-            .border(1.dp, Theme[colors][stroke], shape)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(top = 12.dp)
+            .glass(shape)
+            .padding(horizontal = LunaSheetRowEdge, vertical = 8.dp),
     ) {
         val title = stringResource(Res.string.chat_usage_files_read_in)
         Text(
-            title.uppercase(),
-            style = Theme[typography][eyebrow],
-            color = Theme[colors][textTertiary],
+            title,
+            style = Theme[typography][dev.hermeskotlin.designsystem.heading].copy(fontSize = 16.sp, lineHeight = 21.sp),
+            color = Theme[colors][text],
             modifier = Modifier
-                .padding(top = 4.dp, bottom = 6.dp)
-                .semantics {
-                    heading()
-                    contentDescription = title
-                },
+                .padding(top = 6.dp, bottom = 6.dp)
+                .semantics { heading() },
         )
         files.forEachIndexed { index, file ->
             if (index > 0) HairlineDivider()
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 34.dp).semantics(mergeDescendants = true) { },
+                Modifier.fillMaxWidth().heightIn(min = 40.dp).semantics(mergeDescendants = true) { },
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                UnstyledIcon(Lucide.FileText, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(14.dp))
+                UnstyledIcon(Lucide.FileText, contentDescription = null, tint = Theme[colors][tintPeriwinkle], modifier = Modifier.size(16.dp))
                 Text(
                     file.label,
                     style = Theme[typography][code].copy(fontSize = 12.5.sp),
@@ -607,40 +625,37 @@ private fun FilesReadIn(files: List<ContextFile>) {
  */
 @Composable
 private fun contextColor(id: String): Color {
-    val dark = Theme[colors][background].luminance() < 0.5f
     val slot = CONTEXT_ORDER.indexOf(id)
-    return if (slot < 0) Theme[colors][textTertiary] else (if (dark) CONTEXT_DARK else CONTEXT_LIGHT)[slot]
+    // Luna's chart palette, in order: gold, then the tints.
+    val palette = listOf(
+        Theme[colors][accent], Theme[colors][tintPeriwinkle], Theme[colors][tintMint], Theme[colors][tintRose],
+        Theme[colors][tintLilac], Theme[colors][tintAmber], Theme[colors][tintSky], Theme[colors][tintSilver],
+    )
+    return if (slot < 0) Theme[colors][textTertiary] else palette[slot]
 }
 
 private val CONTEXT_ORDER = listOf(
     "system_prompt", "tool_definitions", "rules", "skills", "mcp", "subagent_definitions", "memory", "conversation",
 )
-private val CONTEXT_LIGHT = listOf(0xFF2A78D6, 0xFFEB6834, 0xFF1BAF7A, 0xFFEDA100, 0xFFE87BA4, 0xFF008300, 0xFF4A3AA7, 0xFFE34948).map(::Color)
-private val CONTEXT_DARK = listOf(0xFF3987E5, 0xFFD95926, 0xFF199E70, 0xFFC98500, 0xFFD55181, 0xFF008300, 0xFF9085E9, 0xFFE66767).map(::Color)
 
 @Composable
 private fun Limits(lines: List<String>) {
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     val title = stringResource(Res.string.chat_usage_account)
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface2])
-            .border(1.dp, Theme[colors][stroke], shape)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .glass(shape)
+            .padding(horizontal = LunaSheetRowEdge, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
-            title.uppercase(),
-            style = Theme[typography][eyebrow],
-            color = Theme[colors][textTertiary],
+            title,
+            style = Theme[typography][dev.hermeskotlin.designsystem.heading].copy(fontSize = 16.sp, lineHeight = 21.sp),
+            color = Theme[colors][text],
             modifier = Modifier
                 .padding(top = 2.dp)
-                .semantics {
-                    heading()
-                    contentDescription = title
-                },
+                .semantics { heading() },
         )
         lines.forEachIndexed { index, line ->
             if (index > 0) HairlineDivider()

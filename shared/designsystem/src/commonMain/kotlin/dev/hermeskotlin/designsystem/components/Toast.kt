@@ -78,7 +78,7 @@ fun Toast(
         modifier
             .widthIn(max = 480.dp)
             .heightIn(min = 44.dp)
-            .dropShadow(shape, Shadow(radius = 34.dp, color = Theme[colors][lift], offset = DpOffset(0.dp, 12.dp)))
+            .outerShadow(shape, Shadow(radius = 34.dp, color = Theme[colors][lift], offset = DpOffset(0.dp, 12.dp)))
             .background(Theme[colors][surfaceElevated], shape)
             .border(1.dp, Theme[colors][stroke], shape)
             // The action and × are full touch targets, which set the pill's height; the action pill sits 6dp from the end,

@@ -82,23 +82,23 @@ class MagpieProvidersSnapshotTest {
 
     @Test
     fun phoneLight() {
-        assertTrue(magpieSnapshot("providers-phone-light", heightDp = 3200) { View() }.length() > 1000)
+        assertTrue(magpieLunaSnapshot("providers-phone-light", heightDp = 3200, page = MagpieTab.Providers) { View() }.length() > 1000)
     }
 
     @Test
     fun phoneDark() {
-        assertTrue(magpieSnapshot("providers-phone-dark", heightDp = 3200, dark = true) { View() }.length() > 1000)
+        assertTrue(magpieLunaSnapshot("providers-phone-dark", heightDp = 3200, dark = true, page = MagpieTab.Providers) { View() }.length() > 1000)
     }
 
     @Test
     fun desktop() {
-        assertTrue(magpieSnapshot("providers-desktop", widthDp = 1100, heightDp = 2000) { View() }.length() > 1000)
+        assertTrue(magpieLunaSnapshot("providers-desktop", widthDp = 1100, heightDp = 2000) { View() }.length() > 1000)
     }
 
     @Test
     fun detail() {
         val p = ProvidersSamples.reply.providers.first()
-        val file = magpieSnapshot("providers-detail-phone", heightDp = 1500) {
+        val file = magpieLunaSnapshot("providers-detail-phone", heightDp = 1500) {
             Box(Modifier.padding(16.dp)) {
                 MagpieProvidersDetailView(p.providersItem(), ProvidersSamples.icons.icons["acme"], ProvidersSamples.detail, null, ProvidersSamples.reply.dashboardUrl)
             }
@@ -109,7 +109,7 @@ class MagpieProvidersSnapshotTest {
     @Test
     fun detailDark() {
         val p = ProvidersSamples.reply.providers[1]
-        val file = magpieSnapshot("providers-detail-dark", heightDp = 1100, dark = true) {
+        val file = magpieLunaSnapshot("providers-detail-dark", heightDp = 1100, dark = true) {
             Box(Modifier.padding(16.dp)) {
                 MagpieProvidersDetailView(p.providersItem(), ProvidersSamples.icons.icons["bolt"], null, "provider: timed out", "")
             }

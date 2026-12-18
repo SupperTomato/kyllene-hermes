@@ -25,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,6 +55,7 @@ import com.composables.icons.lucide.Search
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.AgentsApp
 import dev.hermeskotlin.core.magpie.AgentsAppReply
 import dev.hermeskotlin.core.magpie.AgentsCodingAgent
@@ -696,8 +698,8 @@ private fun AgentsBubble(role: String, words: String, fromUser: Boolean, clipped
             verticalArrangement = Arrangement.spacedBy(3.dp),
         ) {
             Text(
-                role.ifBlank { stringResource(Res.string.magpie_agents_role_message) }.uppercase(),
-                style = Theme[typography][eyebrow],
+                role.ifBlank { stringResource(Res.string.magpie_agents_role_message) },
+                style = Theme[typography][dev.hermeskotlin.designsystem.label],
                 color = Theme[colors][textTertiary],
             )
             Text(words.ifBlank { "…" }, style = Theme[typography][bodySmall], color = Theme[colors][text])
@@ -884,7 +886,7 @@ private fun AgentsSkeleton(lines: Int) {
 @Composable
 private fun AgentsBlock(label: String, content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label.uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+        Text(label, style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
         content()
     }
 }
@@ -896,7 +898,7 @@ private fun AgentsMono(name: String, color: Color, size: Dp = 30.dp) {
         Modifier.size(size).background(color.copy(alpha = 0.16f), RoundedCornerShape(8.dp)),
         contentAlignment = Alignment.Center,
     ) {
-        Text(agentsMonogram(name), style = Theme[typography][caption].copy(fontSize = 11.sp, fontWeight = FontWeight.Bold), color = color, maxLines = 1)
+        Text(agentsMonogram(name), style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.Bold), color = color, maxLines = 1)
     }
 }
 

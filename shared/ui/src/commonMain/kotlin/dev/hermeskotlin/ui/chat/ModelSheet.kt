@@ -1,5 +1,11 @@
 package dev.hermeskotlin.ui.chat
 
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import com.composables.icons.lucide.SearchX
+import com.composables.icons.lucide.Sparkles
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -228,7 +234,7 @@ internal fun ModelSheet(
         val lastPage = remember { booleanArrayOf(false) }
         var choosingModel by remember(visible) { mutableStateOf(!visible && lastPage[0]) }
         SideEffect { lastPage[0] = choosingModel }
-        BottomSheet(
+        LunaChatSheet(
             visible = visible, onDismiss = onDismiss, anchor = anchorRect,
             onEscape = if (choosingModel) ({ choosingModel = false }) else null,
             popoverWidth = if (choosingModel) 390.dp else 334.dp,
@@ -258,55 +264,27 @@ internal fun ModelSheet(
         }
         return
     }
-    BottomSheet(visible = visible, onDismiss = onDismiss, anchor = anchorRect) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = if (note != null) 4.dp else 12.dp),
-            verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                stringResource(Res.string.chat_model_title),
-                style = Theme[typography][title],
-                color = Theme[colors][textColor],
-                modifier = Modifier.weight(1f).semantics { heading() },
-            )
-            // A note says what a pick changes (a bot's model is for all its chats), so it doesn't also say this.
-            if (!modelOnly && note == null) {
-                Text(
-                    stringResource(Res.string.chat_model_for_this_chat),
-                    style = Theme[typography][bodySmall].copy(fontSize = 12.5.sp),
-                    color = Theme[colors][textTertiary],
-                    modifier = Modifier.padding(bottom = 3.dp),
-                )
-            }
-        }
-        note?.let {
-            Text(
-                it,
-                style = Theme[typography][bodySmall],
-                color = Theme[colors][textSecondary],
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
-            )
-        }
+    LunaChatSheet(visible = visible, onDismiss = onDismiss, anchor = anchorRect) {
+        // A note says what a pick changes (a bot's model is for all its chats), so it doesn't also say this.
+        LunaSheetTitle(
+            stringResource(Res.string.chat_model_title),
+            subtitle = note ?: if (!modelOnly) stringResource(Res.string.chat_model_for_this_chat) else null,
+            leading = { TintedIcon(Lucide.Sparkles, Theme[colors][accent], size = TintedIconSize.Medium) },
+        )
         val saveLine = if (picker.saving) stringResource(Res.string.chat_model_saving) else picker.saveError
         saveLine?.let {
             Text(
                 it,
                 style = Theme[typography][bodySmall],
                 color = if (picker.saving) Theme[colors][textSecondary] else Theme[colors][danger],
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
+                modifier = Modifier.padding(start = LunaSheetEdge, end = LunaSheetEdge, bottom = 12.dp),
             )
         }
-        if (!modelOnly) ModelPresetChips(state, picker, selection, { picked = it; onSelectModel(it) }, onSelectEffort, onFast, onSettings, Modifier.padding(bottom = 12.dp))
+        if (!modelOnly) ModelPresetChips(state, picker, selection, { picked = it; onSelectModel(it) }, onSelectEffort, onFast, onSettings, Modifier.padding(bottom = 8.dp))
         val option = selection.option
         val efforts = if (modelOnly) emptyList() else ReasoningEffort.choicesFor(option)
         if (efforts.isNotEmpty()) {
-            Text(
-                stringResource(Res.string.chat_model_thinking),
-                style = Theme[typography][label],
-                color = Theme[colors][textSecondary],
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 8.dp).semantics { heading() },
-            )
+            LunaSheetLabel(stringResource(Res.string.chat_model_thinking), start = LunaSheetEdge)
             val current = state.effort(option)
             val chips = rememberLazyListState()
             // Seven or eight levels don't fit across a phone as a segmented control, so they scroll as chips:
@@ -320,25 +298,20 @@ internal fun ModelSheet(
             }
         }
         if (option?.fast == true && !modelOnly) {
-            FastModeCard(state.fastShown(option), onFast, Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp))
+            FastModeCard(state.fastShown(option), onFast, Modifier.padding(start = LunaSheetCardEdge, end = LunaSheetCardEdge, top = 10.dp))
         }
-        if (efforts.isNotEmpty() || (option?.fast == true && !modelOnly)) {
-            // A hairline after the chat's settings, so the model chips below don't read as more thinking levels.
-            Box(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp).fillMaxWidth().height(1.dp).background(Theme[colors][stroke]))
-        }
+        // The chat's settings end here: a little room before the models, so their chips don't read as more levels.
+        if (efforts.isNotEmpty() || (option?.fast == true && !modelOnly)) Box(Modifier.height(10.dp))
 
         val catalog = picker.catalog
         when {
-            catalog == null && picker.loading -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Spinner() }
-            catalog == null -> Column(
-                Modifier.fillMaxWidth().padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                UnstyledIcon(Lucide.CloudOff, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(24.dp))
-                Text(picker.error?.ifEmpty { null } ?: stringResource(Res.string.chat_model_load_failed), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
-                Button(stringResource(Res.string.chat_try_again), onClick = onRefresh, variant = ButtonVariant.Secondary, leadingIcon = Lucide.RefreshCw)
-            }
+            catalog == null && picker.loading -> LunaSheetSkeleton(rows = 4, modifier = Modifier.padding(top = 8.dp))
+            catalog == null -> LunaSheetEmpty(
+                Lucide.CloudOff,
+                picker.error?.ifEmpty { null } ?: stringResource(Res.string.chat_model_load_failed),
+                error = true,
+                action = { Button(stringResource(Res.string.chat_try_again), onClick = onRefresh, variant = ButtonVariant.Secondary, leadingIcon = Lucide.RefreshCw) },
+            )
             else -> ModelList(
                 catalog = catalog,
                 selection = selection,
@@ -406,7 +379,7 @@ private fun ColumnScope.ModelList(
             leadingIcon = Lucide.Search,
             clearable = true,
             focusRequester = focus,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp).onPreviewKeyEvent { event ->
+            modifier = Modifier.padding(start = LunaSheetCardEdge, end = LunaSheetCardEdge, top = 4.dp).onPreviewKeyEvent { event ->
                 if (!isDesktop) return@onPreviewKeyEvent false
                 // Down steps from the search into the list, to pick with the arrows and Enter.
                 if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
@@ -458,7 +431,8 @@ private fun ColumnScope.ModelList(
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 440.dp).arrowFocus(), state = list) {
             sections.forEachIndexed { index, section ->
                 section.title?.let { title -> item(key = "h$index") { ModelPickerSectionLabel(sectionTitle(title)) } }
-                items(section.models, key = { "$index-${it.variants.first().starKey}" }) { row ->
+                if (section.title == null && index > 0) item(key = "g$index") { Box(Modifier.height(12.dp)) }
+                itemsIndexed(section.models, key = { _, it -> "$index-${it.variants.first().starKey}" }) { at, row ->
                     val pick = row.preferred(selection.provider, selection.model, starred, recent)
                     ModelRow(
                         row = row,
@@ -478,23 +452,24 @@ private fun ColumnScope.ModelList(
                             if (chosen == null) onChoose(scope)
                             onSettings { it.copy(starredModels = it.starredModels.toggleStar(row, pick)) }
                         },
+                        first = at == 0,
+                        last = at == section.models.lastIndex,
                     )
                 }
             }
             if (scope == PickerScope.Yours) {
                 item(key = "all") { BrowseAllRow(allCount, onClick = { onChoose(PickerScope.All) }) }
             }
+            if (sections.isNotEmpty()) item(key = "gap-custom") { Box(Modifier.height(8.dp)) }
             modelCustomRows(customCandidate, canType = !searchable && !typingId, providerNames, onType = { typingId = true }) { pick ->
                 onSettings { it.copy(modelsUsage = it.modelsUsage.copy(customModels = it.modelsUsage.customModels.withCustomModel(pick, catalog))) }
                 onPick(pick)
             }
             if (sections.isEmpty()) {
                 item(key = "empty") {
-                    Text(
+                    LunaSheetEmpty(
+                        if (needle.isEmpty()) Lucide.Sparkles else Lucide.SearchX,
                         if (needle.isEmpty()) stringResource(Res.string.chat_model_none) else stringResource(Res.string.chat_model_no_match, needle),
-                        style = Theme[typography][bodySmall],
-                        color = Theme[colors][textTertiary],
-                        modifier = Modifier.padding(20.dp),
                     )
                 }
             }
@@ -516,7 +491,7 @@ private fun <T> ChipRow(
 ) {
     if (isDesktop) {
         FlowRow(
-            modifier.fillMaxWidth().padding(horizontal = 20.dp),
+            modifier.fillMaxWidth().padding(horizontal = LunaSheetCardEdge),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) { items.forEach { chip(it) } }
@@ -524,7 +499,7 @@ private fun <T> ChipRow(
         LazyRow(
             state = state,
             modifier = modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 20.dp),
+            contentPadding = PaddingValues(horizontal = LunaSheetCardEdge),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(items, key = key) { chip(it) }
@@ -539,46 +514,30 @@ private fun settingsUpdater(): ((AppSettings) -> AppSettings) -> Unit {
     return remember(settings) { settings::update }
 }
 
-/** A list's section, in small caps; read as its own words, not spelled out. */
+/** A list's section, in sentence case over its card of models. */
 @Composable
 internal fun ModelPickerSectionLabel(text: String) {
-    Text(
-        text.uppercase(),
-        style = Theme[typography][eyebrow],
-        color = Theme[colors][textTertiary],
-        modifier = Modifier
-            .padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 6.dp)
-            .semantics {
-                heading()
-                contentDescription = text
-            },
-    )
+    LunaSheetLabel(text, Modifier.padding(top = if (isDesktop) 0.dp else 8.dp))
 }
 
 /** Fast mode on a raised card: a bolt on a warm tile, what it does, and its switch. The whole card toggles it. */
 @Composable
 internal fun FastModeCard(on: Boolean, onFast: (Boolean) -> Unit, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     Row(
         modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(Theme[colors][surface2])
+            .glass(shape)
             .handCursor()
             .toggleable(value = on, role = Role.Switch, onValueChange = onFast)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = LunaSheetRowEdge, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier.size(32.dp).background(Theme[colors][warningSoft], RoundedCornerShape(Theme[radii][radiusSmall])),
-            contentAlignment = Alignment.Center,
-        ) {
-            UnstyledIcon(Lucide.Zap, contentDescription = null, tint = Theme[colors][warning], modifier = Modifier.size(15.dp))
-        }
+        TintedIcon(Lucide.Zap, Theme[colors][tintAmber])
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(stringResource(Res.string.chat_model_fast), style = Theme[typography][body].copy(fontSize = 15.sp), color = Theme[colors][textColor])
-            Text(stringResource(Res.string.chat_model_fast_detail), style = Theme[typography][caption].copy(fontSize = 12.5.sp), color = Theme[colors][textTertiary])
+            Text(stringResource(Res.string.chat_model_fast), style = Theme[typography][body].copy(fontWeight = FontWeight.Medium), color = Theme[colors][textColor])
+            Text(stringResource(Res.string.chat_model_fast_detail), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
         }
         Switch(on)
     }
@@ -599,15 +558,18 @@ internal fun ModelRow(
     onPickVariant: (ModelOption) -> Unit,
     onToggleStar: () -> Unit,
     compact: Boolean = false,
+    /** Where the row sits in its section's card: the first rounds its top, the last its bottom. */
+    first: Boolean = true,
+    last: Boolean = true,
 ) {
     val haptics = LocalHapticFeedback.current
     val selected = row.variants.any(selection::isCurrent)
     val single = row.variants.singleOrNull()
+    val providerKey = row.provider ?: single?.provider ?: row.variants.first().provider
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp)
-            .clip(RoundedCornerShape(Theme[radii][radiusMedium]))
+            .lunaSegment(first, last, divider = if (compact) LunaSheetRowEdge else LunaSheetTextStart)
             .background(if (selected) Theme[colors][accentSoft] else Color.Transparent)
             .handCursor()
             .combinedClickable(
@@ -619,27 +581,23 @@ internal fun ModelRow(
                 onLongClickLabel = stringResource(if (starred) Res.string.chat_model_unstar else Res.string.chat_model_star),
             )
             .semantics { this.selected = selected }
-            .padding(start = 12.dp, top = if (compact) 2.dp else 6.dp, bottom = if (compact) 2.dp else 6.dp),
+            .padding(start = LunaSheetRowEdge, top = if (compact) 2.dp else 6.dp, bottom = if (compact) 2.dp else 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // The model's initial on a tile, so the list scans by shape before it's read.
-        if (!compact) Box(
-            Modifier.size(34.dp).background(Theme[colors][surface3], RoundedCornerShape(Theme[radii][radiusSmall])),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                row.name.firstOrNull { it.isLetterOrDigit() }?.uppercase().orEmpty(),
-                style = Theme[typography][label].copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
-                color = Theme[colors][textSecondary],
-                modifier = Modifier.clearAndSetSemantics { },
+        // The model's initial in its provider's tint, so the list scans by shape and colour before it's read.
+        if (!compact) Box(Modifier.clearAndSetSemantics { }) {
+            TintedIcon(
+                null,
+                lunaTintFor(providerKey),
+                letter = row.name.firstOrNull { it.isLetterOrDigit() }?.uppercase().orEmpty(),
             )
         }
         Column(Modifier.weight(1f).padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
                 row.name,
-                style = Theme[typography][body].copy(fontSize = 15.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal),
-                color = Theme[colors][textColor],
+                style = Theme[typography][body].copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium),
+                color = Theme[colors][if (selected) accentText else textColor],
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -654,7 +612,7 @@ internal fun ModelRow(
                     if (details.isNotEmpty()) {
                         Text(
                             details,
-                            style = Theme[typography][caption].copy(fontSize = 12.sp),
+                            style = Theme[typography][bodySmall],
                             color = Theme[colors][textTertiary],
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -684,7 +642,11 @@ internal fun ModelRow(
             }
         }
         // The row says it's selected; the check only shows it.
-        if (selected) UnstyledIcon(Lucide.Check, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(18.dp))
+        if (selected) {
+            Box(Modifier.size(22.dp).background(Theme[colors][accent], CircleShape), contentAlignment = Alignment.Center) {
+                UnstyledIcon(Lucide.Check, contentDescription = null, tint = Theme[colors][onAccent], modifier = Modifier.size(14.dp))
+            }
+        }
         IconButton(
             icon = if (starred) StarFilled else Lucide.Star,
             contentDescription = stringResource(if (starred) Res.string.chat_model_unstar_named else Res.string.chat_model_star_named, row.name),
@@ -698,20 +660,20 @@ internal fun ModelRow(
 /** A provider offering the model of a row: picks the model from that provider. */
 @Composable
 private fun ProviderPill(text: String, selected: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(Theme[radii][radiusSmall])
+    val shape = CircleShape
     Box(
         Modifier
-            .height(26.dp)
-            .background(if (selected) Theme[colors][accentSoft] else Color.Transparent, shape)
-            .border(1.dp, if (selected) Color.Transparent else Theme[colors][stroke], shape)
+            .height(28.dp)
+            .background(if (selected) Theme[colors][accentSoft] else Theme[colors][surface2], shape)
+            .border(1.dp, if (selected) Theme[colors][accentStroke] else Theme[colors][stroke], shape)
             .handCursor()
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text,
-            style = Theme[typography][caption],
+            style = Theme[typography][caption].copy(fontSize = 12.sp),
             color = if (selected) Theme[colors][accentText] else Theme[colors][textSecondary],
             maxLines = 1,
         )
@@ -723,13 +685,13 @@ private fun ProviderPill(text: String, selected: Boolean, onClick: () -> Unit) {
 private fun PriceTag(price: String, modifier: Modifier = Modifier) {
     Text(
         price,
-        style = Theme[typography][code].copy(fontSize = 10.5.sp),
+        style = Theme[typography][code].copy(fontSize = 12.sp, lineHeight = 16.sp),
         color = Theme[colors][textSecondary],
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
-            .background(Theme[colors][surface3], RoundedCornerShape(Theme[radii][radiusXSmall]))
-            .padding(horizontal = 6.dp, vertical = 1.dp),
+            .background(Theme[colors][surface2], CircleShape)
+            .padding(horizontal = 8.dp, vertical = 1.dp),
     )
 }
 
@@ -739,23 +701,24 @@ private fun BrowseAllRow(count: Int, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp)
-            .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(Theme[radii][radiusMedium]))
+            .padding(top = 12.dp)
+            .lunaSegment(first = true, last = true)
+            .heightIn(min = 52.dp)
             .handCursor()
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = LunaSheetRowEdge),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        TintedIcon(Lucide.Sparkles, Theme[colors][accent], size = TintedIconSize.Small)
         Text(
             stringResource(Res.string.chat_model_all_models),
-            style = Theme[typography][body].copy(fontSize = 14.5.sp, fontWeight = FontWeight.Medium),
+            style = Theme[typography][body].copy(fontWeight = FontWeight.Medium),
             color = Theme[colors][accentText],
             modifier = Modifier.weight(1f),
         )
-        Text("$count", style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][textTertiary])
-        UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(15.dp))
+        Text("$count", style = Theme[typography][label], color = Theme[colors][textTertiary])
+        UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textTertiary], modifier = Modifier.size(18.dp))
     }
 }
 

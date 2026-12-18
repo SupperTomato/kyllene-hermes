@@ -45,6 +45,8 @@ import com.composables.icons.lucide.Puzzle
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.core.magpie.RoutingGroup
 import dev.hermeskotlin.core.magpie.RoutingGroupsReply
 import dev.hermeskotlin.core.magpie.RoutingMember
@@ -78,7 +80,8 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val MEMBERS_SHOWN = 4
 
-private val OTHER = Color(0xFF9AA0A6)
+private val OTHER: Color
+    @Composable get() = Theme[colors][textTertiary]
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -119,7 +122,7 @@ internal fun MagpieRoutingGroupCard(
         Modifier
             .fillMaxWidth()
             .bringIntoViewRequester(requester)
-            .background(Theme[colors][surface], shape)
+            .glass(shape)
             .border(if (flash) 2.dp else 1.dp, ring, shape)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -293,7 +296,7 @@ private fun RoutingModePill(label: String, icon: RoutingModeIcon) {
             tint = tint,
             modifier = Modifier.size(11.dp),
         )
-        Text(label, style = Theme[typography][caption].copy(fontSize = 11.sp, fontWeight = FontWeight.Medium), color = tint, maxLines = 1)
+        Text(label, style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.Medium), color = tint, maxLines = 1)
     }
 }
 
@@ -320,7 +323,7 @@ private fun RoutingCopyRef(ref: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        Text(ref, style = Theme[typography][code].copy(fontSize = 11.5.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+        Text(ref, style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
         UnstyledIcon(if (copied) Lucide.Check else Lucide.Copy, contentDescription = null, tint = if (copied) Theme[colors][success] else Theme[colors][textTertiary], modifier = Modifier.size(11.dp))
         if (copied) Text(stringResource(Res.string.magpie_routing_copied), style = Theme[typography][caption], color = Theme[colors][success])
     }
@@ -370,7 +373,7 @@ private fun RoutingMemberRow(m: RoutingMember, index: Int, provider: String, col
 private fun RoutingTag(label: String) {
     Text(
         label,
-        style = Theme[typography][caption].copy(fontSize = 10.5.sp),
+        style = Theme[typography][caption].copy(fontSize = 12.sp),
         color = Theme[colors][textSecondary],
         maxLines = 1,
         modifier = Modifier.border(1.dp, Theme[colors][stroke], RoundedCornerShape(5.dp)).padding(horizontal = 5.dp, vertical = 1.dp),

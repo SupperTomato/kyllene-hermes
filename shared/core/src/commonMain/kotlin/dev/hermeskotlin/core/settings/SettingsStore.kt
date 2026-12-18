@@ -730,6 +730,11 @@ data class AppSettings(
     /** The one-time move from the old default look (graphite and Blue) to Moonlight and Gold has run (LunaLookMigration.kt). */
     @DeviceLocal
     val lunaLookMigrated: Boolean = false,
+    // --- Luna's shell: the menu sheet and the wide sidebar's pages (ui/shell/LunaDestinations.kt) ---
+    /** The menu's pages in the order Edit this menu put them, by name (`LunaDestination.name`); empty, the usual order. */
+    val lunaMenuOrder: List<String> = emptyList(),
+    /** The menu's pages Edit this menu hid, by name. Settings can't be hidden; a hidden page stays in search. */
+    val lunaMenuHidden: List<String> = emptyList(),
 )
 
 /** The Pebble's prompts until they're edited. */

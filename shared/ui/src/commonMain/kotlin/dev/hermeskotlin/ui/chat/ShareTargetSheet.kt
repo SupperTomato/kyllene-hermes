@@ -1,5 +1,14 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.components.TintedIcon
+import dev.hermeskotlin.designsystem.components.TintedIconSize
+import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.accent
+import dev.hermeskotlin.designsystem.tintAmber
+import dev.hermeskotlin.designsystem.tintSky
+import dev.hermeskotlin.designsystem.accentStroke
+import dev.hermeskotlin.designsystem.caption
+import com.composables.icons.lucide.Share2
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -84,8 +93,11 @@ fun ShareTargetSheet(
         shownPinned to allRecent.take((MAX_CHATS - shownPinned.size).coerceAtLeast(0))
     }
 
-    BottomSheet(visible, onDismiss, onEscape = onDismiss) {
-        SheetHeader(stringResource(Res.string.chat_share_title))
+    LunaChatSheet(visible, onDismiss, onEscape = onDismiss) {
+        LunaSheetTitle(
+            stringResource(Res.string.chat_share_title),
+            leading = { TintedIcon(Lucide.Share2, Theme[colors][tintSky], size = TintedIconSize.Medium) },
+        )
         quickActions()
         NewChatAction(onClick = onNewChat)
         Column(
@@ -93,37 +105,27 @@ fun ShareTargetSheet(
                 .fillMaxWidth()
                 .heightIn(max = MAX_SHEET_HEIGHT)
                 .verticalScrollWithBar()
-                .padding(bottom = 12.dp),
+                .padding(bottom = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            // Pinned, then recent, each a glass card of rows with a sentence-case label over it.
             if (pinned.isNotEmpty()) {
-                SectionLabel(
-                    stringResource(Res.string.sessions_section_pinned),
-                    Modifier.padding(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 4.dp),
-                )
-                pinned.forEach { chat ->
-                    ShareChatRow(chat, unread = chat.id in unreadIds, onClick = { onPick(chat) })
+                LunaSheetGroup(stringResource(Res.string.sessions_section_pinned)) {
+                    pinned.forEachIndexed { index, chat ->
+                        if (index > 0) LunaSheetDivider()
+                        ShareChatRow(chat, unread = chat.id in unreadIds, onClick = { onPick(chat) })
+                    }
                 }
             }
             if (recent.isNotEmpty()) {
-                SectionLabel(
-                    stringResource(Res.string.sessions_section_recent),
-                    Modifier.padding(
-                        start = 18.dp,
-                        end = 18.dp,
-                        top = if (pinned.isNotEmpty()) 12.dp else 4.dp,
-                        bottom = 4.dp,
-                    ),
-                )
-                recent.forEach { chat ->
-                    ShareChatRow(chat, unread = chat.id in unreadIds, onClick = { onPick(chat) })
+                LunaSheetGroup(stringResource(Res.string.sessions_section_recent)) {
+                    recent.forEachIndexed { index, chat ->
+                        if (index > 0) LunaSheetDivider()
+                        ShareChatRow(chat, unread = chat.id in unreadIds, onClick = { onPick(chat) })
+                    }
                 }
             }
-            if (loading && chats.isEmpty()) {
-                Column(
-                    Modifier.fillMaxWidth().padding(vertical = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) { Spinner() }
-            }
+            if (loading && chats.isEmpty()) LunaSheetSkeleton(rows = 4)
         }
     }
 }
@@ -133,41 +135,29 @@ fun ShareTargetSheet(
 private fun NewChatAction(onClick: () -> Unit) {
     val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     val tint = Theme[colors][accentText]
-    Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 10.dp)) {
+    // The sheet's one gold action: a glass card on the accent's tint, a gold icon and the words in gold.
+    Box(Modifier.fillMaxWidth().padding(start = LunaSheetCardEdge, end = LunaSheetCardEdge, top = 0.dp, bottom = 12.dp)) {
         UnstyledButton(
             onClick = onClick,
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 52.dp)
-                .clip(shape)
-                .background(Theme[colors][surface2], shape)
-                .border(1.dp, Theme[colors][stroke], shape)
+                .heightIn(min = 60.dp)
+                .glass(shape, Theme[colors][accentSoft])
+                .border(1.dp, Theme[colors][accentStroke], shape)
                 .handCursor(),
             indication = rememberHoverIndication(tint),
             contentAlignment = Alignment.CenterStart,
         ) {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
+                Modifier.fillMaxWidth().padding(horizontal = LunaSheetRowEdge, vertical = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(
-                    Modifier
-                        .size(32.dp)
-                        .background(Theme[colors][accentSoft], RoundedCornerShape(10.dp)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    UnstyledIcon(
-                        Lucide.MessageSquarePlus,
-                        contentDescription = null,
-                        tint = tint,
-                        modifier = Modifier.size(17.dp),
-                    )
-                }
+                TintedIcon(Lucide.MessageSquarePlus, Theme[colors][accent])
                 Text(
                     stringResource(Res.string.chat_new_chat),
                     style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold),
-                    color = Theme[colors][textColor],
+                    color = tint,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -175,8 +165,8 @@ private fun NewChatAction(onClick: () -> Unit) {
                 UnstyledIcon(
                     Lucide.ChevronRight,
                     contentDescription = null,
-                    tint = Theme[colors][textMuted],
-                    modifier = Modifier.size(16.dp),
+                    tint = tint,
+                    modifier = Modifier.size(18.dp),
                 )
             }
         }
@@ -204,22 +194,15 @@ private fun ShareChatRow(chat: SessionSummary, unread: Boolean, onClick: () -> U
         contentAlignment = Alignment.CenterStart,
     ) {
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 7.dp),
+            Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = LunaSheetRowEdge, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                Modifier
-                    .size(32.dp)
-                    .background(Theme[colors][surface2], RoundedCornerShape(10.dp)),
-                contentAlignment = Alignment.Center,
-            ) {
-                UnstyledIcon(
-                    if (chat.pinned) Lucide.Pin else Lucide.MessageSquare,
-                    contentDescription = null,
-                    tint = Theme[colors][textSecondary],
-                    modifier = Modifier.size(16.dp),
-                )
+            // A pinned chat keeps its pin; the rest wear their title's first letter, as Home's rows do.
+            if (chat.pinned) {
+                TintedIcon(Lucide.Pin, Theme[colors][tintAmber])
+            } else {
+                TintedIcon(null, lunaTintFor(chat.displayTitle), letter = chat.displayTitle.firstOrNull { it.isLetterOrDigit() }?.uppercase() ?: "·")
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
@@ -234,7 +217,7 @@ private fun ShareChatRow(chat: SessionSummary, unread: Boolean, onClick: () -> U
                 if (subtitle != null) {
                     Text(
                         subtitle,
-                        style = Theme[typography][bodySmall].copy(fontSize = 12.sp),
+                        style = Theme[typography][bodySmall],
                         color = Theme[colors][textTertiary],
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -250,16 +233,16 @@ private fun ShareChatRow(chat: SessionSummary, unread: Boolean, onClick: () -> U
                         val unreadLabel = stringResource(Res.string.sessions_status_new_reply)
                         Box(
                             Modifier
-                                .size(6.dp)
-                                .background(Theme[colors][accentText], CircleShape)
+                                .size(8.dp)
+                                .background(Theme[colors][accent], CircleShape)
                                 .clearAndSetSemantics { contentDescription = unreadLabel },
                         )
                     }
                     if (age.isNotEmpty()) {
                         Text(
                             age,
-                            style = Theme[typography][code].copy(fontSize = 11.5.sp),
-                            color = Theme[colors][textMuted],
+                            style = Theme[typography][caption].copy(fontSize = 12.sp),
+                            color = Theme[colors][textTertiary],
                             maxLines = 1,
                         )
                     }

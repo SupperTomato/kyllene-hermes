@@ -22,10 +22,8 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -40,6 +38,15 @@ import dev.hermeskotlin.designsystem.moonShade
 import kotlinx.coroutines.delay
 import kotlin.math.hypot
 import kotlin.math.max
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import dev.hermeskotlin.designsystem.fade
+import kotlin.math.abs
+import kotlin.math.exp
+import kotlin.math.sqrt
 
 /** What the assistant's moon is doing. */
 @Immutable
@@ -64,13 +71,15 @@ sealed interface MoonOrbState {
  * The moon that stands for Hermes everywhere: the chat header, pinned chats, the Talk button, the voice screen, the
  * watch and the app icon.
  *
- * A sphere lit from the top left in the moon's own golds, with craters from 40dp up and a glow scaled to its [size]. At
- * rest ([MoonOrbState.Idle]) it shows [phase]: by default tonight's real moon (Settings › Follow the real moon), or a
- * calm crescent. The unlit side is a soft shade offset sideways by the lit fraction, left while waxing and right while
- * waning, so a little earthshine still shows. [MoonOrbState.Thinking] adds a rotating gold arc;
- * [MoonOrbState.Listening] and [MoonOrbState.Speaking] show a full moon that ripples or glows with the voice's level.
- * Motion stops with reduced motion and in battery saver ([lunaMotionAllowed]). The rings and glow draw outside [size]:
- * leave room around it (a third of its size for the glow, 0.35 for the rings).
+ * A sphere lit from the top left in the moon's own golds, with craters from 40dp up and a soft glow scaled to its
+ * [size] (the design's `box-shadow: 0 0 .42s`). At rest ([MoonOrbState.Idle]) it shows [phase]: by default tonight's
+ * real moon (Settings › Follow the real moon), or a calm crescent. The unlit side is the moon shade slid sideways by the
+ * lit fraction, left while waxing and right while waning, with a blurred edge (a penumbra) and a little of the sphere
+ * still showing through it (earthshine); a thin crescent keeps a visible sliver. [MoonOrbState.Thinking] adds a thin
+ * gold arc with a fading tail, centred on the moon; [MoonOrbState.Listening] shows a full moon with three rings rippling
+ * out, [MoonOrbState.Speaking] a full moon whose glow follows the voice. Motion stops with reduced motion and in battery
+ * saver ([lunaMotionAllowed]). The rings and glow draw outside [size]: leave room around it (0.35 of its size for the
+ * rings, about 0.4 for the glow, which has faded to almost nothing by then).
  *
  * [contentDescription] names it for screen readers (null: decorative).
  */
@@ -97,15 +106,15 @@ fun MoonOrb(
             0f, 360f, infiniteRepeatable(tween(THINKING_MILLIS, easing = LinearEasing), RepeatMode.Restart), label = "spin",
         )
     } else {
-        remember { mutableFloatStateOf(0f) }
+        // Still, the arc's head rests at the top right.
+        remember { mutableFloatStateOf(45f) }
     }
-    val ripples: State<Float> = if (state is MoonOrbState.Listening && motion) {
+    val ripples: State<Float>? = if (state is MoonOrbState.Listening && motion) {
         rememberInfiniteTransition(label = "moon ripples").animateFloat(
             0f, 1f, infiniteRepeatable(tween(RIPPLE_MILLIS, easing = LinearEasing), RepeatMode.Restart), label = "ripple",
         )
     } else {
-        // Still, the rings rest a third of the way out each, as one frame of the ripple.
-        remember { mutableFloatStateOf(0.18f) }
+        null
     }
     val level = when (state) {
         is MoonOrbState.Listening -> state.level.coerceIn(0f, 1f)
@@ -121,58 +130,122 @@ fun MoonOrb(
             .then(if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier)
             .drawWithCache {
                 val r = this.size.minDimension / 2
+                val d = 2 * r
                 val c = Offset(this.size.width / 2, this.size.height / 2)
                 val sphere = Brush.radialGradient(
                     0f to MoonLight, 0.36f to MoonPale, 0.70f to MoonGold, 1f to MoonDeep,
-                    center = Offset(c.x - r + 2 * r * 0.34f, c.y - r + 2 * r * 0.30f),
-                    radius = 2 * r * 0.962f,
+                    center = Offset(c.x - r + d * 0.34f, c.y - r + d * 0.30f),
+                    radius = d * 0.962f,
                 )
-                val disc = Path().apply { addOval(androidx.compose.ui.geometry.Rect(c, r)) }
                 val crater = if (craters) Craters.map { it.brush(c, r) } else emptyList()
-                // The shade: a disc as large as the moon (and a pixel more), slid sideways by the lit fraction.
-                val dx = (if (shown.waxing) -1f else 1f) * shown.litFraction.toFloat() * 2 * r * 1.04f
+                val lit = moonOrbShownLit(shown.litFraction.toFloat(), d, 1.2.dp.toPx())
+                // The shade: a disc a pixel larger than the moon, slid sideways by the lit fraction (the design's
+                // translateX of lit × 104 %), its edge blurred by 4.5 % of the moon (a penumbra).
+                val shadeR = r + 1f
+                val dx = (if (shown.waxing) -1f else 1f) * lit * (d + 2f) * 1.04f
                 val shadeCentre = Offset(c.x + dx, c.y)
-                val soft = max(2 * r * 0.045f, 0.5f)
-                val shadeBrush = Brush.radialGradient(
-                    0f to shade, ((r + 1 - soft) / (r + 1 + soft)).coerceIn(0f, 1f) to shade, 1f to shade.copy(alpha = 0f),
-                    center = shadeCentre, radius = r + 1 + soft,
-                )
+                val sigma = max(d * 0.045f, 0.6.dp.toPx())
+                val shadeBrush = moonShadeBrush(shade, shadeCentre, shadeR, sigma)
+                val shadeReach = shadeR + 2.5f * sigma
                 val ringWidth = 1.5.dp.toPx()
+                // The thinking ring sits where the design's border does: 16 % outside the moon, the stroke inside it.
+                val ringR = r + d * 0.16f - ringWidth / 2
+                val tail = Brush.sweepGradient(
+                    0f to ring.copy(alpha = 0f), TAIL_START to ring.copy(alpha = 0f), 0.62f to ring.copy(alpha = ring.alpha * 0.35f),
+                    TAIL_HEAD to ring, TAIL_HEAD + 0.001f to ring.copy(alpha = 0f), 1f to ring.copy(alpha = 0f),
+                    center = c,
+                )
+                val glowStrength = if (speaking) 0.75f + 0.45f * level else 1f
+                val blur = d * 0.42f * (if (speaking) 1f + 0.15f * level else 1f)
+                val reach = r + blur
+                val glowBrush = Brush.radialGradient(
+                    0f to glow.fade(0.5f * glowStrength),
+                    (r / reach) to glow.fade(0.5f * glowStrength),
+                    ((r + blur * 0.25f) / reach) to glow.fade(0.3f * glowStrength),
+                    ((r + blur * 0.5f) / reach) to glow.fade(0.14f * glowStrength),
+                    ((r + blur * 0.75f) / reach) to glow.fade(0.05f * glowStrength),
+                    1f to glow.copy(alpha = 0f),
+                    center = c, radius = reach,
+                )
+                val layerRect = Rect(c, r + 1f)
+                val layerPaint = Paint()
                 onDrawBehind {
-                    if (glowing) {
-                        val boost = if (speaking) 1f + level * 0.7f else 1f
-                        val reach = r + 2 * r * 0.42f * boost
-                        drawCircle(
-                            Brush.radialGradient(0f to glow, (r / reach) to glow, 1f to glow.copy(alpha = 0f), center = c, radius = reach),
-                            radius = reach, center = c,
-                        )
-                    }
-                    clipPath(disc) {
-                        drawCircle(sphere, radius = r, center = c)
-                        crater.forEach { drawCircle(it.second, radius = it.first.second, center = it.first.first) }
-                        if (shown.litFraction < 0.995) drawCircle(shadeBrush, radius = r + 1 + soft, center = shadeCentre)
-                    }
+                    if (glowing) drawCircle(glowBrush, radius = reach, center = c)
+                    // The disc in a layer of its own, the craters and the shade kept to it (SrcAtop): an antialiased
+                    // edge on every platform, where a clip path is jagged on Android.
+                    drawIntoCanvas { it.saveLayer(layerRect, layerPaint) }
+                    drawCircle(sphere, radius = r, center = c)
+                    crater.forEach { drawCircle(it.second, radius = it.first.second, center = it.first.first, blendMode = BlendMode.SrcAtop) }
+                    if (shown.litFraction < 0.995) drawCircle(shadeBrush, radius = shadeReach, center = shadeCentre, blendMode = BlendMode.SrcAtop)
+                    drawIntoCanvas { it.restore() }
                     if (thinking) {
-                        val ringR = r + 2 * r * 0.16f
                         rotate(spin.value, c) {
-                            val box = androidx.compose.ui.geometry.Rect(c, ringR)
-                            // The top quarter in gold, the right one fainter, as a border lit on two sides.
-                            drawArc(ring, -135f, 90f, false, box.topLeft, box.size, style = Stroke(ringWidth, cap = StrokeCap.Round))
-                            drawArc(ring.copy(alpha = ring.alpha * 0.35f), -45f, 90f, false, box.topLeft, box.size, style = Stroke(ringWidth, cap = StrokeCap.Round))
+                            // A 220° sweep fading in from its tail to a bright head at the top.
+                            drawArc(tail, -310f, 220f, false, Offset(c.x - ringR, c.y - ringR), Size(2 * ringR, 2 * ringR), style = Stroke(ringWidth, cap = StrokeCap.Round))
                         }
                     }
                     if (listening) {
-                        val strength = 0.45f + 0.55f * level
+                        val strength = 0.7f + 0.5f * level
+                        val beat = ripples?.value
                         repeat(3) { k ->
-                            val t = (ripples.value + k / 3f) % 1f
-                            val ringR = r * (1f + 0.7f * t)
-                            drawCircle(ripple.copy(alpha = (ripple.alpha * 1.4f * 0.9f * (1f - t) * strength).coerceIn(0f, 1f)), ringR, c, style = Stroke(ringWidth))
+                            // CSS's ease-out on both the scale and the fade; held still, three rings rest a third apart.
+                            val eased = if (beat == null) STILL_RIPPLES[k] else easeOut((beat + k / 3f) % 1f)
+                            val rr = r * (1f + 0.7f * eased)
+                            val a = (ripple.alpha * 0.9f * (1f - eased) * strength).coerceIn(0f, 1f)
+                            drawCircle(ripple.copy(alpha = a), rr, c, style = Stroke(ringWidth * (1f + 0.7f * eased)))
                         }
                     }
                 }
             },
     )
 }
+
+/**
+ * The lit fraction to draw for [lit] on a moon [d] pixels across: never a sliver thinner than [minSliver] pixels or
+ * 3 % of the face, which would look clipped rather than young (a new moon, under 1 %, stays dark).
+ */
+internal fun moonOrbShownLit(lit: Float, d: Float, minSliver: Float): Float {
+    if (lit < 0.01f || lit > 0.99f) return lit
+    val least = max(0.03f, minSliver / (d * 1.04f))
+    return lit.coerceAtLeast(least)
+}
+
+/**
+ * The moon shade as a disc of radius [r] at [centre] whose edge is blurred like a Gaussian of [sigma] (the design's
+ * `filter: blur()`): opaque inside, fading through the rim to clear 2.5 σ out.
+ */
+private fun moonShadeBrush(shade: Color, centre: Offset, r: Float, sigma: Float): Brush {
+    val reach = r + 2.5f * sigma
+    val stops = ShadeSteps.map { k ->
+        val at = ((r + k * sigma) / reach).coerceIn(0f, 1f)
+        at to shade.fade(1f - normalCdf(k))
+    }
+    val inner = ((r - 2.5f * sigma) / reach).coerceIn(0f, 1f)
+    return Brush.radialGradient(*(listOf(0f to shade, inner to shade) + stops).sortedBy { it.first }.distinctBy { it.first }.toTypedArray(), center = centre, radius = reach)
+}
+
+private val ShadeSteps = listOf(-2.5f, -2f, -1.5f, -1f, -0.5f, 0f, 0.5f, 1f, 1.5f, 2f, 2.5f)
+
+/** The standard normal distribution's CDF (Abramowitz and Stegun 7.1.26), good to 1e-7: a blurred edge's profile. */
+private fun normalCdf(x: Float): Float {
+    val z = abs(x) / sqrt(2f)
+    val t = 1f / (1f + 0.3275911f * z)
+    val erf = 1f - (((((1.061405429f * t - 1.453152027f) * t) + 1.421413741f) * t - 0.284496736f) * t + 0.254829592f) * t * exp(-z * z)
+    return 0.5f * (1f + if (x < 0f) -erf else erf)
+}
+
+/** CSS's ease-out, near enough: quick at first, settling at the end. */
+private fun easeOut(t: Float): Float {
+    val u = 1f - t.coerceIn(0f, 1f)
+    return 1f - u * u * u
+}
+
+/** The rings' places, eased, while the ripples are held still: near, middle and far. */
+private val STILL_RIPPLES = floatArrayOf(0.18f, 0.5f, 0.8f)
+
+/** Where the thinking ring's tail starts and its head ends, as fractions of a turn from 3 o'clock (50° and 270°). */
+private const val TAIL_START = 50f / 360f
+private const val TAIL_HEAD = 270f / 360f
 
 /**
  * The moon to show at rest: tonight's real one (worked out again every hour) while Settings › Follow the real moon is
@@ -200,7 +273,7 @@ private val MoonPale = Color(0xFFF7E0AC)
 private val MoonGold = Color(0xFFE4B96C)
 private val MoonDeep = Color(0xFFB4853F)
 private val CraterInk = Color(0xFFB08038)
-private val MoonGlowNight = Color(0xFFF2CE86).copy(alpha = 0.4f)
+private val MoonGlowNight = Color(0xFFF6D597).copy(alpha = 0.4f)
 private val MoonGlowDawn = Color(0xFFDDA746).copy(alpha = 0.45f)
 
 /** One crater: where (fractions of the box), how large (a fraction of its farthest corner), how dark. */

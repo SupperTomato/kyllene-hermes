@@ -51,6 +51,8 @@ import com.composables.icons.lucide.TriangleAlert
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.core.magpie.ProvidersIcon
 import dev.hermeskotlin.core.magpie.ProvidersIconsReply
 import dev.hermeskotlin.core.magpie.ProvidersItem
@@ -435,7 +437,7 @@ private fun ProvidersTile(
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(label, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
             value,
             style = Theme[typography][body].copy(fontSize = 19.sp, fontWeight = FontWeight.SemiBold),
@@ -443,7 +445,7 @@ private fun ProvidersTile(
             maxLines = 1,
         )
         ProvidersBar(parts)
-        Text(detail, style = Theme[typography][caption].copy(fontSize = 11.sp, lineHeight = 14.sp), color = Theme[colors][textSecondary], maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(detail, style = Theme[typography][caption].copy(fontSize = 12.sp, lineHeight = 16.sp), color = Theme[colors][textSecondary], maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -602,7 +604,7 @@ private fun ProvidersCard(x: ProvidersItem, icons: Map<String, ProvidersIcon>, m
     }
     Column(
         modifier
-            .background(Theme[colors][surface], shape)
+            .glass(shape)
             .border(1.dp, ring, shape)
             .clickable(onClick = onClick)
             .padding(14.dp),
@@ -731,7 +733,7 @@ private fun ProvidersMiniStat(
     detailTone: MagpieTone = MagpieTone.Neutral,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(1.dp)) {
-        Text(label, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1)
+        Text(label, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1)
         Text(
             value,
             style = Theme[typography][body].copy(fontWeight = FontWeight.SemiBold),
@@ -740,7 +742,7 @@ private fun ProvidersMiniStat(
         )
         Text(
             detail,
-            style = Theme[typography][caption].copy(fontSize = 11.sp),
+            style = Theme[typography][caption].copy(fontSize = 12.sp),
             color = if (detailTone == MagpieTone.Neutral) Theme[colors][textTertiary] else detailTone.color(),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

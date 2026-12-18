@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +49,7 @@ import com.composables.icons.lucide.Lucide
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.ChatsChat
 import dev.hermeskotlin.core.magpie.ChatsCostSource
 import dev.hermeskotlin.core.magpie.ChatsModelTotal
@@ -100,7 +102,8 @@ private const val LANES = 8
 private const val DAY_SECONDS = 86_400
 
 /** The token parts' colours (new prompt, cached, written to cache, output), here and on the chat's usage sheet. */
-internal val ChatsTokenColors = listOf(Color(0xFFF2A541), Color(0xFF4FB3D9), Color(0xFFD9B44A), Color(0xFF34C3A4))
+internal val ChatsTokenColors: List<Color>
+    @Composable get() = magpieSeries().let { listOf(it[5], it[6], it[0], it[2]) }
 
 /** The token parts' names, in [ChatsTokenColors]' order. */
 internal val ChatsTokenNames = listOf(
@@ -196,18 +199,20 @@ private fun <T> ChatsPick(options: List<T>, selected: T, onSelect: (T) -> Unit, 
 private val CHATS_SERIES = listOf(0, 1, 2, 4, 5, 6, 7)
 
 /** The [index]th model's colour (red left out, as a failure's colour). */
+@Composable
 internal fun chatsSeriesColor(index: Int): Color = magpieSeriesColor(CHATS_SERIES[((index % CHATS_SERIES.size) + CHATS_SERIES.size) % CHATS_SERIES.size])
 
 /** Model name to colour: the series colours by cost over the shown chats, the rest one quiet colour. */
-private class ChatsPalette(val ranked: List<ChatsModelTotal>, private val other: Color) {
-    private val byKey = ranked.take(CHATS_SERIES.size).mapIndexed { i, m -> chatsModelKey(m.name) to chatsSeriesColor(i) }.toMap()
+private class ChatsPalette(val ranked: List<ChatsModelTotal>, private val other: Color, series: List<Color>) {
+    private val byKey = ranked.take(CHATS_SERIES.size).mapIndexed { i, m -> chatsModelKey(m.name) to series[CHATS_SERIES[i] % series.size] }.toMap()
     fun of(name: String): Color = byKey[chatsModelKey(name)] ?: other
 }
 
 @Composable
 private fun rememberChatsPalette(chats: List<ChatsChat>): ChatsPalette {
     val other = Theme[colors][textTertiary]
-    return remember(chats, other) { ChatsPalette(chatsModelTotals(chats), other) }
+    val series = magpieSeries()
+    return remember(chats, other, series) { ChatsPalette(chatsModelTotals(chats), other, series) }
 }
 
 @Composable
@@ -394,7 +399,7 @@ private fun ChatsAxis() {
     Layout(
         content = {
             labels.forEach { label ->
-                Text(label, style = Theme[typography][caption].copy(fontSize = 10.5.sp), color = Theme[colors][textTertiary], maxLines = 1)
+                Text(label, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1)
             }
         },
         modifier = Modifier.fillMaxWidth(),
@@ -675,7 +680,8 @@ private fun ChatsRow(chat: ChatsChat, palette: ChatsPalette, maxCost: Double, ma
 /** A track filled to [fraction], the fill split into [parts] in [partColors]. */
 @Composable
 private fun ChatsSplitBar(fraction: Float, parts: List<Double>, partColors: List<Color>, dim: Boolean, height: Dp = 6.dp) {
-    val track = Theme[colors][well]
+    val track = Theme[colors][surface3]
+    val series = magpieSeries()
     Canvas(Modifier.fillMaxWidth().height(height)) {
         drawRoundRect(track, cornerRadius = CornerRadius(size.height / 2))
         val filled = size.width * fraction
@@ -685,7 +691,7 @@ private fun ChatsSplitBar(fraction: Float, parts: List<Double>, partColors: List
         parts.forEachIndexed { i, part ->
             if (part <= 0 || x >= filled) return@forEachIndexed
             val w = (filled * (part / total).toFloat()).coerceAtLeast(2f).coerceAtMost(filled - x)
-            val c = partColors.getOrElse(i) { magpieSeriesColor(i) }
+            val c = partColors.getOrElse(i) { series[i % series.size] }
             drawRect(if (dim) c.copy(alpha = 0.55f) else c, topLeft = Offset(x, 0f), size = Size(w, size.height))
             x += w
         }

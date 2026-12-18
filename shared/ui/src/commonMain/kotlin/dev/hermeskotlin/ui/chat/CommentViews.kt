@@ -1,5 +1,7 @@
 package dev.hermeskotlin.ui.chat
 
+import dev.hermeskotlin.designsystem.components.glass
+import dev.hermeskotlin.designsystem.accentStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -103,7 +105,8 @@ private fun PendingCommentCard(number: Int, comment: PendingComment, focus: Bool
         Modifier
             // A desktop's composer is wide: room for more of the quote.
             .width(if (isDesktop) 300.dp else 230.dp)
-            .background(Theme[colors][surface2], shape)
+            .glass(shape)
+            .border(1.dp, Theme[colors][accentStroke], shape)
             .padding(start = 12.dp, top = 10.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.Top,

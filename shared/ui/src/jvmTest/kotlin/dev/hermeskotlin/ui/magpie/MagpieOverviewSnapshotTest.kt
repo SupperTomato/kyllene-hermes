@@ -25,19 +25,19 @@ class MagpieOverviewSnapshotTest {
 
     @Test
     fun phoneLight() {
-        val file = magpieSnapshot("overview-phone-light", heightDp = 3900) { MagpieOverviewView(reply, health, live, key, nowMs = now) }
+        val file = magpieLunaSnapshot("overview-phone-light", heightDp = 3900, page = MagpieTab.Overview) { MagpieOverviewView(reply, health, live, key, nowMs = now) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun phoneDark() {
-        val file = magpieSnapshot("overview-phone-dark", heightDp = 3900, dark = true) { MagpieOverviewView(reply, health, live, key, nowMs = now) }
+        val file = magpieLunaSnapshot("overview-phone-dark", heightDp = 3900, dark = true, page = MagpieTab.Overview) { MagpieOverviewView(reply, health, live, key, nowMs = now) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun desktop() {
-        val file = magpieSnapshot("overview-desktop", widthDp = 1100, heightDp = 2300) { MagpieOverviewView(reply, health, live, key, nowMs = now) }
+        val file = magpieLunaSnapshot("overview-desktop", widthDp = 1100, heightDp = 2300) { MagpieOverviewView(reply, health, live, key, nowMs = now) }
         assertTrue(file.length() > 1000)
     }
 
@@ -51,7 +51,7 @@ class MagpieOverviewSnapshotTest {
             """{"days":7,"hermes":{"calls":420,"series":[${(1..7).joinToString(",") { """{"label":"Dec ${9 + it}","calls":${40 + it * 7}}""" }}]},
                "gateway":{"calls":1200,"errors":0}}""",
         ).decodeMagpie<LiveHealthReply>()
-        val file = magpieSnapshot("overview-phone-bare", heightDp = 1500) { MagpieOverviewView(bare, healthy, null, null, nowMs = now) }
+        val file = magpieLunaSnapshot("overview-phone-bare", heightDp = 1500) { MagpieOverviewView(bare, healthy, null, null, nowMs = now) }
         assertTrue(file.length() > 1000)
     }
 
