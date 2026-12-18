@@ -824,10 +824,13 @@ private fun VoiceWakePage(d: LunaSettingsDeps) {
         LunaGroup(stringResource(Res.string.port_ae_wake)) {
             // The phrase, its words, listening in the background (AssistantEntrySettings.kt).
             WakePhraseRows(d.settings, d.onUpdate)
+            // Listen with: the recognizer or a keyword model (listen4, Listen4SettingsRows.kt).
+            Listen4WakeRows(d.settings, d.onUpdate)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_hands_free)) {
             // Hands-free listening, round 3: WakeListening3Settings.kt.
             WakeListening3SettingsRows(d.settings, d.onUpdate)
+            Listen4CommandRow(d.settings, d.onUpdate)
         }
     }
 }

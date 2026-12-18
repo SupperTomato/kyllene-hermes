@@ -804,6 +804,9 @@ data class AppSettings(
     val watchWakePhrase: Boolean = false,
     /** Generative cards in replies (uicards4) (UiCards4Settings.kt). */
     val uiCards4: UiCards4Settings = UiCards4Settings(),
+    /** Listening engines (listen4): the keyword model for the wake phrase, voice-chat commands, other apps' audio; all off (Listen4Settings.kt). */
+    @PhoneOnly
+    val listen4: Listen4Settings = Listen4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

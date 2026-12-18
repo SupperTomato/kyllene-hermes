@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): the keyword wake model and voice-chat commands. -->
+<resources>
+    <string name="listen4_engine_title">Hören mit</string>
+    <string name="listen4_engine_recognizer">Spracherkennung</string>
+    <string name="listen4_engine_keyword">Schlüsselwortmodell</string>
+    <string name="listen4_engine_recognizer_detail">Die Spracherkennung des Telefons schreibt mit, was gesagt wird, und sucht die Phrase am Anfang – in jeder Sprache, die sie kennt.</string>
+    <string name="listen4_engine_keyword_detail">Ein kleines Schlüsselwortmodell auf diesem Telefon hört auf die Phrase selbst: schont den Akku, ist robuster bei Lärm und erkennt die Phrase überall im Gesagten. Nur englische Buchstaben; eine Phrase, die es nicht buchstabieren kann, bleibt der Spracherkennung.</string>
+    <string name="listen4_model_title">Schlüsselwortmodell</string>
+    <string name="listen4_model_detail">Der GigaSpeech-Schlüsselwortdetektor von k2-fsa (Apache-2.0), %1$s, läuft mit sherpa-onnx auf diesem Telefon. Nichts, was er hört, wird gespeichert oder gesendet.</string>
+    <string name="listen4_sensitivity_title">Wie leicht es aufwacht</string>
+    <string name="listen4_sensitivity_detail">Leicht erkennt auch eine leise oder ferne Phrase, wacht aber ab und zu bei etwas anderem auf; Streng nur bei einer deutlichen Phrase.</string>
+    <string name="listen4_sensitivity_relaxed">Leicht</string>
+    <string name="listen4_sensitivity_normal">Normal</string>
+    <string name="listen4_sensitivity_strict">Streng</string>
+    <string name="listen4_commands_title">„Send now“ und „hold on“</string>
+    <string name="listen4_commands_detail">Sag im Sprachchat „send now“, um sofort zu senden, oder „hold on“, damit dein Zug über die nächste Pause hinaus offen bleibt. Erkannt vom Schlüsselwortmodell auf diesem Telefon, auf Englisch; nicht mit Push-to-Talk oder der telefoneigenen Spracherkennung.</string>
+    <string name="listen4_commands_needs_model">Wartet auf den Download des Schlüsselwortmodells.</string>
+</resources>

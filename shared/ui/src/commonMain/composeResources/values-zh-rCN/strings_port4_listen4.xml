@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): the keyword wake model and voice-chat commands. -->
+<resources>
+    <string name="listen4_engine_title">聆听方式</string>
+    <string name="listen4_engine_recognizer">语音识别</string>
+    <string name="listen4_engine_keyword">关键词模型</string>
+    <string name="listen4_engine_recognizer_detail">手机的语音识别会写下所说的话，并在开头查找唤醒短语，支持它认识的任何语言。</string>
+    <string name="listen4_engine_keyword_detail">手机上的小型关键词模型直接聆听唤醒短语：更省电，在噪音中更稳定，并能在话语中的任何位置听到短语。仅支持英文字母；无法拼写的短语仍由语音识别聆听。</string>
+    <string name="listen4_model_title">关键词模型</string>
+    <string name="listen4_model_detail">k2-fsa 的 GigaSpeech 关键词检测模型（Apache-2.0），%1$s，用 sherpa-onnx 在本机运行。它听到的内容不会被保存或发送。</string>
+    <string name="listen4_sensitivity_title">唤醒灵敏度</string>
+    <string name="listen4_sensitivity_detail">“容易”能听到轻声或远处的短语，但偶尔会被别的声音唤醒；“严格”只在短语清晰时唤醒。</string>
+    <string name="listen4_sensitivity_relaxed">容易</string>
+    <string name="listen4_sensitivity_normal">正常</string>
+    <string name="listen4_sensitivity_strict">严格</string>
+    <string name="listen4_commands_title">“Send now”和“hold on”</string>
+    <string name="listen4_commands_detail">在语音聊天中说话时，说“send now”立即发送，说“hold on”让这一轮在下次停顿后继续保持。由本机的关键词模型以英语聆听；按住说话或使用手机自带识别时不可用。</string>
+    <string name="listen4_commands_needs_model">正在等待关键词模型下载。</string>
+</resources>

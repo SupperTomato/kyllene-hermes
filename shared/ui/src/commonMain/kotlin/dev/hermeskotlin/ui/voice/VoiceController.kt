@@ -238,6 +238,8 @@ class VoiceController(
     private var talkRoute: Pair<() -> Unit, () -> Unit>? = null
     /** Round 4's speech extras, each behind its own switch in Settings › Voice (Voice4Voice.kt). */
     private val voice4 = Voice4Hooks(player, deviceLock)
+    /** Voice-chat commands, "send now" and "hold on", off until turned on (listen4, Listen4CallCommands.kt). */
+    private val listen4 = Listen4CallCommands()
     /** What each spoken line does on its way out: levelled, kept for Repeat, measured for the agent (VoiceOutputLine). */
     private val output = VoiceOutputLine(
         prefs = { listening.prefs },
@@ -1452,7 +1454,7 @@ class VoiceController(
             val ready = _chat.value
             if (ready.muted || (ready.pressToTalk && !pressed)) continue
             _chat.update { it.copy(talking = ready.pressToTalk) }
-            return listenOnce(gateway, profile, activity, ready.pressToTalk) ?: continue
+            return listen4.around(options.listen4Commands, ready.pressToTalk, recorder) { listenOnce(gateway, profile, activity, ready.pressToTalk) } ?: continue
         }
     }
 
@@ -1506,7 +1508,7 @@ class VoiceController(
                             }
                         }
                     },
-                    onAudio = heard::add,
+                    onAudio = listen4.tap(heard::add),
                 )
             }
         } catch (e: CancellationException) {
@@ -2367,7 +2369,7 @@ private class OpenFlag {
 private enum class Voiced { Yes, No, Skipped }
 
 /** What one listen heard. */
-private sealed interface Heard {
+internal sealed interface Heard {
     data class Words(val text: String) : Heard
 
     /** Nobody spoke, or nothing that could be written down. */

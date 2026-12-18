@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): the keyword wake model and voice-chat commands. -->
+<resources>
+    <string name="listen4_engine_title">Ouvir com</string>
+    <string name="listen4_engine_recognizer">Reconhecedor</string>
+    <string name="listen4_engine_keyword">Modelo de palavra-chave</string>
+    <string name="listen4_engine_recognizer_detail">O reconhecedor de voz do telefone transcreve o que é dito e procura a frase no início, em qualquer idioma que conheça.</string>
+    <string name="listen4_engine_keyword_detail">Um pequeno modelo de palavra-chave neste telefone escuta a própria frase: gasta menos bateria, é mais estável no ruído e ouve a frase em qualquer parte do que é dito. Só letras do inglês; uma frase que ele não sabe soletrar fica com o reconhecedor.</string>
+    <string name="listen4_model_title">Modelo de palavra-chave</string>
+    <string name="listen4_model_detail">O detector de palavras-chave GigaSpeech da k2-fsa (Apache-2.0), %1$s, roda neste telefone com o sherpa-onnx. Nada do que ele ouve é guardado ou enviado.</string>
+    <string name="listen4_sensitivity_title">Com que facilidade desperta</string>
+    <string name="listen4_sensitivity_detail">Fácil pega uma frase baixa ou distante, mas às vezes desperta com outra coisa; Estrito só com uma frase clara.</string>
+    <string name="listen4_sensitivity_relaxed">Fácil</string>
+    <string name="listen4_sensitivity_normal">Normal</string>
+    <string name="listen4_sensitivity_strict">Estrito</string>
+    <string name="listen4_commands_title">“Send now” e “hold on”</string>
+    <string name="listen4_commands_detail">Enquanto fala num chat de voz, diga “send now” para enviar na hora, ou “hold on” para manter sua vez aberta depois da próxima pausa. Ouvido pelo modelo de palavra-chave deste telefone, em inglês; não com apertar para falar nem com o reconhecedor do telefone.</string>
+    <string name="listen4_commands_needs_model">Aguardando o download do modelo de palavra-chave.</string>
+</resources>

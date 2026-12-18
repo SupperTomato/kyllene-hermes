@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): the keyword wake model and voice-chat commands. -->
+<resources>
+    <string name="listen4_engine_title">Hallgatás ezzel</string>
+    <string name="listen4_engine_recognizer">Beszédfelismerő</string>
+    <string name="listen4_engine_keyword">Kulcsszómodell</string>
+    <string name="listen4_engine_recognizer_detail">A telefon beszédfelismerője leírja, amit mondasz, és a kifejezést keresi az elején, bármely általa ismert nyelven.</string>
+    <string name="listen4_engine_keyword_detail">Egy kis kulcsszómodell ezen a telefonon magát a kifejezést figyeli: kíméli az akkumulátort, zajban is megbízhatóbb, és bárhol meghallja a kifejezést. Csak angol betűk; amit nem tud lebetűzni, azt a beszédfelismerő hallja.</string>
+    <string name="listen4_model_title">Kulcsszómodell</string>
+    <string name="listen4_model_detail">A k2-fsa GigaSpeech kulcsszóészlelője (Apache-2.0), %1$s, ezen a telefonon fut a sherpa-onnx-szel. Semmit sem tárol vagy küld el abból, amit hall.</string>
+    <string name="listen4_sensitivity_title">Mennyire könnyen ébred</string>
+    <string name="listen4_sensitivity_detail">A Könnyen a halk vagy távoli kifejezést is elkapja, de néha másra is felébred; a Szigorú csak tiszta kifejezésre ébred.</string>
+    <string name="listen4_sensitivity_relaxed">Könnyen</string>
+    <string name="listen4_sensitivity_normal">Normál</string>
+    <string name="listen4_sensitivity_strict">Szigorú</string>
+    <string name="listen4_commands_title">„Send now” és „hold on”</string>
+    <string name="listen4_commands_detail">Hangos csevegés közben mondd, hogy „send now”, és azonnal elküldi, vagy „hold on”, és a következő szünet után is nyitva marad a köröd. A telefon kulcsszómodellje hallja, angolul; nyomva beszélésnél és a telefon saját felismerőjével nem.</string>
+    <string name="listen4_commands_needs_model">Várakozás a kulcsszómodell letöltésére.</string>
+</resources>

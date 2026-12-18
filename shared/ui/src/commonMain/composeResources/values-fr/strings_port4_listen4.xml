@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): the keyword wake model and voice-chat commands. -->
+<resources>
+    <string name="listen4_engine_title">Écouter avec</string>
+    <string name="listen4_engine_recognizer">Reconnaissance vocale</string>
+    <string name="listen4_engine_keyword">Modèle de mot-clé</string>
+    <string name="listen4_engine_recognizer_detail">La reconnaissance vocale du téléphone transcrit ce qui est dit et cherche la phrase au début, dans toute langue qu’elle connaît.</string>
+    <string name="listen4_engine_keyword_detail">Un petit modèle de mot-clé sur ce téléphone écoute la phrase elle-même : plus léger pour la batterie, plus stable dans le bruit, et il entend la phrase n’importe où dans ce qui est dit. Lettres anglaises uniquement ; une phrase qu’il ne sait pas épeler reste à la reconnaissance vocale.</string>
+    <string name="listen4_model_title">Modèle de mot-clé</string>
+    <string name="listen4_model_detail">Le détecteur de mots-clés GigaSpeech de k2-fsa (Apache-2.0), %1$s, tourne sur ce téléphone avec sherpa-onnx. Rien de ce qu’il entend n’est gardé ni envoyé.</string>
+    <string name="listen4_sensitivity_title">Facilité de réveil</string>
+    <string name="listen4_sensitivity_detail">Facile saisit une phrase faible ou lointaine mais se réveille parfois pour autre chose ; Strict seulement sur une phrase nette.</string>
+    <string name="listen4_sensitivity_relaxed">Facile</string>
+    <string name="listen4_sensitivity_normal">Normal</string>
+    <string name="listen4_sensitivity_strict">Strict</string>
+    <string name="listen4_commands_title">« Send now » et « hold on »</string>
+    <string name="listen4_commands_detail">Pendant que vous parlez dans un chat vocal, dites « send now » pour envoyer tout de suite, ou « hold on » pour garder votre tour ouvert après la prochaine pause. Entendu par le modèle de mot-clé de ce téléphone, en anglais ; pas avec le push-to-talk ni la reconnaissance du téléphone.</string>
+    <string name="listen4_commands_needs_model">En attente du téléchargement du modèle de mot-clé.</string>
+</resources>

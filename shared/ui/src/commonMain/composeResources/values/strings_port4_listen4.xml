@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listening engines, round 4 (listen4): the keyword wake model and voice-chat commands. -->
+<resources>
+    <string name="listen4_engine_title">Listen with</string>
+    <string name="listen4_engine_recognizer">Speech recognizer</string>
+    <string name="listen4_engine_keyword">Keyword model</string>
+    <string name="listen4_engine_recognizer_detail">The phone’s speech recognizer writes down what’s said and looks for the phrase at its start, in any language it knows.</string>
+    <string name="listen4_engine_keyword_detail">A small keyword model on this phone listens for the phrase itself: lighter on the battery, steadier in noise, and it hears the phrase anywhere in what’s said. English letters only; a phrase it can’t spell is left to the recognizer.</string>
+    <string name="listen4_model_title">Keyword model</string>
+    <string name="listen4_model_detail">k2-fsa’s GigaSpeech keyword spotter (Apache-2.0), %1$s, run on this phone with sherpa-onnx. Nothing it hears is kept or sent.</string>
+    <string name="listen4_sensitivity_title">How readily it wakes</string>
+    <string name="listen4_sensitivity_detail">Easily catches a quiet or far phrase but now and then wakes on something else; Strict wakes only on a clear phrase.</string>
+    <string name="listen4_sensitivity_relaxed">Easily</string>
+    <string name="listen4_sensitivity_normal">Normal</string>
+    <string name="listen4_sensitivity_strict">Strict</string>
+    <string name="listen4_commands_title">“Send now” and “hold on”</string>
+    <string name="listen4_commands_detail">While you talk in a voice chat, say “send now” to send at once, or “hold on” to keep your turn open past the next pause. Heard by the keyword model on this phone, in English; not with push to talk or the phone’s own recognizer.</string>
+    <string name="listen4_commands_needs_model">Waiting for the keyword model to download.</string>
+</resources>
