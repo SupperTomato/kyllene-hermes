@@ -38,7 +38,8 @@ internal fun Voice4VoiceNote(note: String?, modifier: Modifier = Modifier, compa
     Row(
         modifier
             .widthIn(max = 320.dp)
-            .padding(vertical = if (compact) 4.dp else 8.dp)
+            // On the cover screen it keeps clear of the captions above and takes one line, so they keep theirs.
+            .padding(top = 8.dp, bottom = if (compact) 0.dp else 8.dp)
             .padding(horizontal = 12.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
         verticalAlignment = Alignment.Top,
@@ -49,7 +50,7 @@ internal fun Voice4VoiceNote(note: String?, modifier: Modifier = Modifier, compa
             note,
             style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.Medium),
             color = ink,
-            maxLines = 2,
+            maxLines = if (compact) 1 else 2,
             overflow = TextOverflow.Ellipsis,
         )
     }
