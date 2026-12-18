@@ -21,9 +21,10 @@ import org.koin.mp.KoinPlatform
 @Composable
 internal fun markdown3Options(settings: AppSettings): ReplyMarkdownOptions {
     val s = settings.markdown3
-    return remember(s) {
+    return remember(s, settings.uiCards4.openUiCards) {
         ReplyMarkdownOptions(
             footnoteChips = s.footnoteChips,
+            openUiDirectives = settings.uiCards4.openUiCards,
             obsidianLinks = s.obsidianLinks,
             obsidianVault = s.obsidianVault.trim(),
             autoLinkRules = s.autoLinkRules.map { ReplyAutoLinkRule(it.pattern, it.url) },

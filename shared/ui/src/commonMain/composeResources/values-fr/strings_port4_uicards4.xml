@@ -1,0 +1,18 @@
+<resources>
+    <string name="uicards4_title">Cartes interactives</string>
+    <string name="uicards4_detail">Afficher les cartes interactives écrites par Hermes dans ses réponses.</string>
+    <string name="uicards4_skill_install">Installer la compétence des cartes sur la passerelle</string>
+    <string name="uicards4_skill_disable">Désactiver la compétence sur la passerelle</string>
+    <string name="uicards4_skill_enable">Activer la compétence sur la passerelle</string>
+    <string name="uicards4_skill_working">Vérification de la passerelle…</string>
+    <string name="uicards4_skill_failed">Impossible de modifier la compétence des cartes.</string>
+    <string name="uicards4_openui_title">Cartes OpenUI</string>
+    <string name="uicards4_openui_detail">Afficher OpenUI Lang dans les réponses. Touchez pour charger les cartes de l’extension hermes-openui de la passerelle.</string>
+    <string name="uicards4_openui_load">Charger la carte OpenUI</string>
+    <string name="uicards4_openui_missing">L’extension OpenUI ou le document est indisponible sur cette passerelle.</string>
+    <string name="uicards4_openui_failed">Impossible de charger la carte OpenUI. Réessayez.</string>
+    <string name="uicards4_openui_state_failed">Impossible d’enregistrer l’état de la carte sur la passerelle.</string>
+    <string name="uicards4_submit">Envoyer</string>
+    <string name="uicards4_choose">Choisir…</string>
+    <string name="uicards4_required">Ce champ est obligatoire.</string>
+</resources>

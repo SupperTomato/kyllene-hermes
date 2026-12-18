@@ -64,9 +64,18 @@ internal val ReplyCardsFenceRenderers: List<ReplyFenceRenderer> = listOf(
 
 /** The renderers for the reply renderer, reply-cards' first when [on] (Settings › Chat), else only the default ones. */
 @Composable
-internal fun rememberReplyCardsFenceRenderers(on: Boolean): List<ReplyFenceRenderer> =
-    // Round 4's evidence cards and reply formats (Replies4Fences.kt) join reply-cards' own.
-    remember(on) { if (on) ReplyCardsFenceRenderers + Replies4FenceRenderers + DefaultReplyFenceRenderers else DefaultReplyFenceRenderers }
+internal fun rememberReplyCardsFenceRenderers(on: Boolean, uiFences: Boolean = false, openUiCards: Boolean = false): List<ReplyFenceRenderer> =
+    remember(on, uiFences, openUiCards) {
+        buildList {
+            if (on) {
+                addAll(ReplyCardsFenceRenderers)
+                addAll(Replies4FenceRenderers)
+            }
+            if (uiFences) add(UiFenceCardRenderer)
+            if (openUiCards) add(OpenUiFenceRenderer)
+            addAll(DefaultReplyFenceRenderers)
+        }
+    }
 
 @Composable
 private fun MermaidCard(diagram: dev.hermeskotlin.core.replycards.MermaidDiagram, fence: ReplyFence) {

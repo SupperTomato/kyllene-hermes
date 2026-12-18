@@ -16,6 +16,7 @@ data class ReplyMarkdownOptions(
     val autoLinkRules: List<ReplyAutoLinkRule> = emptyList(),
     /** The chat's slash commands (lower-case, no slash) a reply links when it names one (ReplyCommandLinks.kt). */
     val commandNames: Set<String> = emptySet(),
+    val openUiDirectives: Boolean = false,
 )
 
 /** One of the user's auto-link rules: matches of [pattern] link to [url], `$0`/`$1`… filled in. Only `https://` targets. */
@@ -45,6 +46,7 @@ object ReplyMarkdown {
         var text = stripCitations(markdown)
         text = repairNestedFences(text)
         text = foldDetails(text)
+        if (options.openUiDirectives) text = openUiDirectiveFences(text)
         if (options.footnoteChips) text = footnoteChips(text)
         text = linkCodeUrls(text)
         text = linkSessionRefs(text)

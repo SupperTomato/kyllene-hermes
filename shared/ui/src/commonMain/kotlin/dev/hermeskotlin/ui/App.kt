@@ -214,7 +214,7 @@ fun App(
             dev.hermeskotlin.designsystem.components.LocalReplyMarkdownWords provides dev.hermeskotlin.ui.markdown3.rememberMarkdown3Words(),
             dev.hermeskotlin.designsystem.components.LocalReplyLinkRouter provides dev.hermeskotlin.ui.markdown3.rememberMarkdown3LinkRouter(),
             // Diagrams, charts, cards and artifacts drawn from a reply's fenced blocks (replycards/ReplyCardsFences.kt).
-            dev.hermeskotlin.designsystem.components.LocalReplyFenceRenderers provides dev.hermeskotlin.ui.replycards.rememberReplyCardsFenceRenderers(settings.replyCards.drawnFences),
+            dev.hermeskotlin.designsystem.components.LocalReplyFenceRenderers provides dev.hermeskotlin.ui.replycards.rememberReplyCardsFenceRenderers(settings.replyCards.drawnFences, settings.uiCards4.uiFences, settings.uiCards4.openUiCards),
             // A JSON block's "Open as tree" (replycards/JsonTreeView.kt) ahead of Run in Termux.
             dev.hermeskotlin.designsystem.components.LocalCodeBlockAction provides dev.hermeskotlin.ui.replycards.replies4CodeBlockAction(settings.replies4.jsonTree, dev.hermeskotlin.ui.sensitivecontrol.sensitiveTermuxCodeAction(settings.sensitiveControl.termux)),
             // Sorting reply tables and pinning a wide one's first column (replycards/Replies4Tables.kt).

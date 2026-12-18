@@ -1,0 +1,18 @@
+<resources>
+    <string name="uicards4_title">Cartões interativos</string>
+    <string name="uicards4_detail">Mostrar cartões interativos escritos pelo Hermes nas respostas.</string>
+    <string name="uicards4_skill_install">Instalar a habilidade de cartões no gateway</string>
+    <string name="uicards4_skill_disable">Desativar a habilidade no gateway</string>
+    <string name="uicards4_skill_enable">Ativar a habilidade no gateway</string>
+    <string name="uicards4_skill_working">Verificando o gateway…</string>
+    <string name="uicards4_skill_failed">Não foi possível alterar a habilidade de cartões.</string>
+    <string name="uicards4_openui_title">Cartões OpenUI</string>
+    <string name="uicards4_openui_detail">Mostrar OpenUI Lang nas respostas. Toque para carregar cartões do plugin hermes-openui do gateway.</string>
+    <string name="uicards4_openui_load">Carregar cartão OpenUI</string>
+    <string name="uicards4_openui_missing">O plugin OpenUI ou o documento está indisponível neste gateway.</string>
+    <string name="uicards4_openui_failed">Não foi possível carregar o cartão OpenUI. Tente novamente.</string>
+    <string name="uicards4_openui_state_failed">Não foi possível salvar o estado do cartão no gateway.</string>
+    <string name="uicards4_submit">Enviar</string>
+    <string name="uicards4_choose">Escolher…</string>
+    <string name="uicards4_required">Este campo é obrigatório.</string>
+</resources>

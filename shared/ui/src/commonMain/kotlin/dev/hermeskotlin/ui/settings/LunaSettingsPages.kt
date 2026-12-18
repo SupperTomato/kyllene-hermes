@@ -574,6 +574,8 @@ private fun ChatsRepliesPage(d: LunaSettingsDeps) {
             ReplyCardsSettingsRows(settings, onUpdate)
             // Sortable tables, the pinned column, JSON as a tree, reply formats (Replies4SettingsRows.kt).
             Replies4SettingsRows(settings, onUpdate)
+            UiCards4SettingsRows(settings, onUpdate, d.gateway)
+            OpenUiSettingsRow(settings, onUpdate)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_markdown)) {
             // How replies are drawn: smooth streaming, chips, note-app links, auto-links, Markdown in my messages (Markdown3SettingsRows.kt).

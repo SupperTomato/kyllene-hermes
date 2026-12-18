@@ -1,0 +1,18 @@
+<resources>
+    <string name="uicards4_title">Tarjetas interactivas</string>
+    <string name="uicards4_detail">Mostrar las tarjetas interactivas que Hermes escribe en las respuestas.</string>
+    <string name="uicards4_skill_install">Instalar la habilidad de tarjetas en la puerta de enlace</string>
+    <string name="uicards4_skill_disable">Desactivar la habilidad en la puerta de enlace</string>
+    <string name="uicards4_skill_enable">Activar la habilidad en la puerta de enlace</string>
+    <string name="uicards4_skill_working">Comprobando la puerta de enlace…</string>
+    <string name="uicards4_skill_failed">No se pudo cambiar la habilidad de tarjetas.</string>
+    <string name="uicards4_openui_title">Tarjetas OpenUI</string>
+    <string name="uicards4_openui_detail">Mostrar OpenUI Lang en las respuestas. Toca para cargar tarjetas del complemento hermes-openui de la puerta de enlace.</string>
+    <string name="uicards4_openui_load">Cargar tarjeta OpenUI</string>
+    <string name="uicards4_openui_missing">El complemento OpenUI o el documento no está disponible en esta puerta de enlace.</string>
+    <string name="uicards4_openui_failed">No se pudo cargar la tarjeta OpenUI. Inténtalo de nuevo.</string>
+    <string name="uicards4_openui_state_failed">No se pudo guardar el estado de la tarjeta en la puerta de enlace.</string>
+    <string name="uicards4_submit">Enviar</string>
+    <string name="uicards4_choose">Elegir…</string>
+    <string name="uicards4_required">Este campo es obligatorio.</string>
+</resources>
