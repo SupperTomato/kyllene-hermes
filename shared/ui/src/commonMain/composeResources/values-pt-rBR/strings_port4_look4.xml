@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look4_schedule_title">Horário dos temas</string>
+    <string name="look4_schedule_use">Trocar de tema conforme a hora</string>
+    <string name="look4_schedule_detail">Muda entre respostas conforme a hora local.</string>
+    <string name="look4_schedule_empty">Salve temas no editor de paletas para usá-los aqui.</string>
+    <string name="look4_schedule_eink">Em pausa enquanto E Ink está ativo.</string>
+    <string name="look4_schedule_skip">Pular</string>
+    <string name="look4_schedule_morning">Manhã</string>
+    <string name="look4_schedule_evening">Fim de tarde</string>
+    <string name="look4_schedule_night">Noite</string>
+</resources>

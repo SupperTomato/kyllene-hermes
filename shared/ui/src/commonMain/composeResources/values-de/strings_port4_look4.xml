@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look4_schedule_title">Design-Zeitplan</string>
+    <string name="look4_schedule_use">Design nach Uhrzeit wechseln</string>
+    <string name="look4_schedule_detail">Wechselt zwischen Antworten nach Ortszeit.</string>
+    <string name="look4_schedule_empty">Speichere Designs im Paletteneditor, um sie hier zu verwenden.</string>
+    <string name="look4_schedule_eink">Pausiert, solange E Ink aktiv ist.</string>
+    <string name="look4_schedule_skip">Überspringen</string>
+    <string name="look4_schedule_morning">Morgen</string>
+    <string name="look4_schedule_evening">Abend</string>
+    <string name="look4_schedule_night">Nacht</string>
+</resources>

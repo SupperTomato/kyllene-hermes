@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look4_schedule_title">Témaütemezés</string>
+    <string name="look4_schedule_use">Témaváltás napszak szerint</string>
+    <string name="look4_schedule_detail">A válaszok között vált a helyi idő alapján.</string>
+    <string name="look4_schedule_empty">Ments témákat a palettaszerkesztőben, hogy itt használhasd őket.</string>
+    <string name="look4_schedule_eink">Szünetel, amíg az E Ink be van kapcsolva.</string>
+    <string name="look4_schedule_skip">Kihagyás</string>
+    <string name="look4_schedule_morning">Reggel</string>
+    <string name="look4_schedule_evening">Este</string>
+    <string name="look4_schedule_night">Éjszaka</string>
+</resources>

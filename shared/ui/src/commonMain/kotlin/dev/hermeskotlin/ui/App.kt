@@ -179,6 +179,7 @@ fun App(
     // The words dates and times are built from, in the app's language, for code that runs outside composition.
     TimeWords.current = rememberTimeWords()
     val settings = settingsStore.settings.collectAsStateWithLifecycle().value ?: return
+    dev.hermeskotlin.ui.look4.Look4Schedule(settings, settingsStore)
     if (isDesktop) EndVoiceWithSession(onSessionEnded)
     val dark = isDark(settings)
     LaunchedEffect(dark) { onDarkTheme(dark) }
@@ -326,7 +327,9 @@ private fun schemeFor(settings: AppSettings, dark: Boolean): ColorScheme = when 
  */
 @Composable
 fun LunaTheme(content: @Composable () -> Unit) {
-    val settings = koinInject<SettingsStore>().settings.collectAsStateWithLifecycle().value ?: return
+    val store = koinInject<SettingsStore>()
+    val settings = store.settings.collectAsStateWithLifecycle().value ?: return
+    dev.hermeskotlin.ui.look4.Look4Schedule(settings, store)
     val appTheme = dev.hermeskotlin.ui.appearance3.rememberAppearance3Theme(settings, rememberAppAccent(settings.accent))
     val palette = appTheme.palette
     val density = LocalDensity.current
