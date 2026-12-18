@@ -3,9 +3,9 @@
     <string name="port4_genui4_board">GenUI-tábla</string>
     <string name="port4_genui4_board_unavailable">Ez a GenUI-tábla nem érhető el.</string>
     <string name="port4_genui4_title">Hermes GenUI</string>
-    <string name="port4_genui4_dashboards_detail">A Ma oldal és az ehhez a profilhoz mentett irányítópultok.</string>
+    <string name="port4_genui4_dashboards_detail">Ma és a profil irányítópultjai.</string>
     <string name="port4_genui4_dashboards">Irányítópultok</string>
-    <string name="port4_genui4_today_detail">A GenUI asszisztense tartja naprakészen</string>
+    <string name="port4_genui4_today_detail">A GenUI frissíti</string>
     <string name="port4_genui4_saved_detail">Mentett irányítópult</string>
     <string name="port4_genui4_dashboards_empty">Még nincs irányítópult</string>
     <string name="port4_genui4_dashboards_empty_detail">Kérd meg Hermest, hogy készítsen egyet a GenUI-jal, és itt megjelenik.</string>

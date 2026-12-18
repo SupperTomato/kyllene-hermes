@@ -3,9 +3,9 @@
     <string name="port4_genui4_board">Painel do GenUI</string>
     <string name="port4_genui4_board_unavailable">Este painel do GenUI está indisponível.</string>
     <string name="port4_genui4_title">Hermes GenUI</string>
-    <string name="port4_genui4_dashboards_detail">Hoje e os painéis salvos para este perfil.</string>
+    <string name="port4_genui4_dashboards_detail">Hoje e os painéis deste perfil.</string>
     <string name="port4_genui4_dashboards">Painéis</string>
-    <string name="port4_genui4_today_detail">Mantido em dia pelo assistente do GenUI</string>
+    <string name="port4_genui4_today_detail">Atualizado pelo GenUI</string>
     <string name="port4_genui4_saved_detail">Um painel salvo</string>
     <string name="port4_genui4_dashboards_empty">Nenhum painel ainda</string>
     <string name="port4_genui4_dashboards_empty_detail">Peça ao Hermes para criar um com o GenUI e ele aparece aqui.</string>

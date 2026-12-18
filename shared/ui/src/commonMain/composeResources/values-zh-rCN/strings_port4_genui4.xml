@@ -3,9 +3,9 @@
     <string name="port4_genui4_board">GenUI 面板</string>
     <string name="port4_genui4_board_unavailable">此 GenUI 面板不可用。</string>
     <string name="port4_genui4_title">Hermes GenUI</string>
-    <string name="port4_genui4_dashboards_detail">“今日”和为此配置文件保存的仪表板。</string>
+    <string name="port4_genui4_dashboards_detail">今日及此配置的仪表板。</string>
     <string name="port4_genui4_dashboards">仪表板</string>
-    <string name="port4_genui4_today_detail">由 GenUI 的助手保持更新</string>
+    <string name="port4_genui4_today_detail">由 GenUI 更新</string>
     <string name="port4_genui4_saved_detail">已保存的仪表板</string>
     <string name="port4_genui4_dashboards_empty">还没有仪表板</string>
     <string name="port4_genui4_dashboards_empty_detail">让 Hermes 用 GenUI 创建一个，它就会显示在这里。</string>

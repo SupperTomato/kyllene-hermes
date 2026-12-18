@@ -1,6 +1,21 @@
 package dev.hermeskotlin.ui.plugins
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.foundation.layout.BoxWithConstraints
+import com.composables.icons.lucide.ChevronRight
+import com.composeunstyled.UnstyledIcon
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.ui.settings.LunaRoundIcon
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -55,7 +70,6 @@ import dev.hermeskotlin.core.plugins.dashboardStatus
 import dev.hermeskotlin.core.plugins.dashboards
 import dev.hermeskotlin.core.plugins.refreshDashboard
 import dev.hermeskotlin.core.plugins.today
-import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.Button
 import dev.hermeskotlin.designsystem.components.ButtonSize
 import dev.hermeskotlin.designsystem.components.ButtonVariant
@@ -191,7 +205,8 @@ internal fun GenUiDashboardIndex(
     open: (GenUiDashboard) -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
-        LunaHermesBar(stringResource(Res.string.port4_genui4_title), onBack = onBack, subtitle = stringResource(Res.string.port4_genui4_dashboards_detail))
+        // The bar holds only the title; what the page lists starts on the same edge as the rows' icons below.
+        LunaHermesBar(stringResource(Res.string.port4_genui4_title), onBack = onBack)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
                 loading -> ListSkeleton(rows = 3)
@@ -201,18 +216,28 @@ internal fun GenUiDashboardIndex(
                 entries.isEmpty() -> EmptyState(Lucide.LayoutDashboard, stringResource(Res.string.port4_genui4_dashboards_empty), stringResource(Res.string.port4_genui4_dashboards_empty_detail))
                 else -> LazyColumn(
                     Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = LunaHermesEdge, end = LunaHermesEdge, top = 4.dp, bottom = 24.dp),
+                    contentPadding = PaddingValues(start = LunaHermesEdge, end = LunaHermesEdge, top = 0.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    item(key = "label") { LunaHermesLabel(stringResource(Res.string.port4_genui4_dashboards), count = entries.size) }
+                    item(key = "label") {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = GenUiRowEdge), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                            Text(stringResource(Res.string.port4_genui4_dashboards_detail), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
+                            // The count in the label's own quiet colour: a number, not a status.
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                SectionLabel(stringResource(Res.string.port4_genui4_dashboards), Modifier.weight(1f, fill = false))
+                                Text(entries.size.toString(), style = Theme[typography][label], color = Theme[colors][textTertiary], maxLines = 1)
+                            }
+                        }
+                    }
                     item(key = "list") {
-                        LunaHermesCard {
+                        val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+                        LunaHermesCard(Modifier.border(1.dp, Theme[colors][strokeStrong], shape)) {
                             entries.forEachIndexed { index, entry ->
-                                if (index > 0) LunaHermesDivider()
+                                if (index > 0) Box(Modifier.padding(start = GenUiRowEdge + GenUiTextInset).fillMaxWidth().height(1.dp).background(Theme[colors][strokeStrong]))
                                 val today = entry.slug == GENUI_TODAY
-                                LunaHermesLinkRow(
+                                GenUiDashboardRow(
                                     title = entry.title.ifBlank { entry.slug },
-                                    detail = stringResource(if (today) Res.string.port4_genui4_today_detail else Res.string.port4_genui4_saved_detail),
+                                    detail = if (today) stringResource(Res.string.port4_genui4_today_detail) else null,
                                     icon = if (today) Lucide.Sun else Lucide.LayoutDashboard,
                                     tone = if (today) LunaTone.Amber else LunaTone.Sky,
                                 ) { open(entry) }
@@ -227,6 +252,68 @@ internal fun GenUiDashboardIndex(
                 }
             }
         }
+    }
+}
+
+/** Where a dashboard row's icon, and the words above the card, start inside the list's edge. */
+private val GenUiRowEdge = 14.dp
+
+/**
+ * [title] as it should wrap: as it is when it fits one line ([lines] says how many lines a text takes); otherwise with
+ * a line break at the word boundary nearest its middle where both halves fit one line each, so no word sits alone.
+ */
+internal fun genUiBalancedTitle(title: String, lines: (String) -> Int): String {
+    if (lines(title) <= 1) return title
+    val spaces = title.indices.filter { title[it] == ' ' }.sortedBy { kotlin.math.abs(it - title.length / 2) }
+    for (at in spaces) {
+        val first = title.substring(0, at)
+        val second = title.substring(at + 1)
+        if (lines(first) == 1 && lines(second) == 1) return first + "\n" + second
+    }
+    return title
+}
+
+/** Every dashboard row's height: two lines of title, or a title and its line under it. */
+private val GenUiRowHeight = 72.dp
+
+/** From a row's icon to its words: the round icon and the gap after it. */
+private val GenUiTextInset = 50.dp
+
+/**
+ * One dashboard: a long title wraps to two balanced lines (never one word alone), and every row has the same height,
+ * room for two lines, whichever it takes.
+ */
+@Composable
+private fun GenUiDashboardRow(title: String, detail: String?, icon: androidx.compose.ui.graphics.vector.ImageVector, tone: LunaTone, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = GenUiRowHeight)
+            .handCursor()
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = GenUiRowEdge, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        LunaRoundIcon(icon, tone)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (detail == null) {
+                // Two lines at most, broken near the middle so neither holds a lone word.
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val style = Theme[typography][body]
+                    val measurer = rememberTextMeasurer()
+                    val width = constraints.maxWidth
+                    val shown = remember(title, width, style) {
+                        genUiBalancedTitle(title) { measurer.measure(it, style, constraints = androidx.compose.ui.unit.Constraints(maxWidth = width)).lineCount }
+                    }
+                    Text(shown, style = style, color = Theme[colors][text], maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            } else {
+                Text(title, style = Theme[typography][body], color = Theme[colors][text], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            if (detail != null) Text(detail, style = Theme[typography][bodySmall], color = Theme[colors][textSecondary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        UnstyledIcon(Lucide.ChevronRight, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(18.dp))
     }
 }
 
@@ -349,15 +436,19 @@ internal fun GenUiDashboardStatusView(
                 Box(Modifier.fillMaxWidth().padding(24.dp)) { Spinner(Modifier.align(Alignment.Center).size(20.dp)) }
             }
             if (status != null) item(key = "snapshot") {
-                LunaHermesLabel(stringResource(Res.string.port4_genui4_snapshot))
-                LunaHermesCard(padding = 14.dp) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(genUiSnapshotWords(status.at), style = Theme[typography][body], color = Theme[colors][text])
-                            if (status.refreshing && !readFailed) {
-                                Text(stringResource(Res.string.port4_genui4_refreshing), style = Theme[typography][bodySmall], color = Theme[colors][textSecondary])
-                            }
+                val shape = RoundedCornerShape(Theme[radii][radiusLarge])
+                LunaHermesCard(Modifier.border(1.dp, Theme[colors][strokeStrong], shape), padding = 14.dp) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SectionLabel(stringResource(Res.string.port4_genui4_snapshot))
+                        val refreshing = status.refreshing && !readFailed
+                        if (refreshing) {
+                            Text(stringResource(Res.string.port4_genui4_refreshing), style = Theme[typography][body], color = Theme[colors][text])
                         }
+                        Text(
+                            genUiSnapshotWords(status.at),
+                            style = Theme[typography][if (refreshing) bodySmall else body],
+                            color = Theme[colors][if (refreshing) textSecondary else text],
+                        )
                         // Refresh sits with the snapshot it replaces; while one runs it waits.
                         if (!readFailed && !refreshFailed) Button(
                             stringResource(Res.string.port4_genui4_refresh),
