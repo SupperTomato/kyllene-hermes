@@ -1339,6 +1339,9 @@ internal fun SettingsView(
                         icon = Lucide.MessagesSquare,
                         onClick = { uriHandler.openUri(DISCORD_INVITE) },
                     )
+                    Divider()
+                    // The app Luna is built from, and its MIT notice (LunaUpstreamCredit.kt).
+                    LunaUpstreamCredit()
                 }
 
                 SupportSection(onOpenCredits)

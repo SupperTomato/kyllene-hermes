@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- About: the app Luna is built from, as its MIT licence asks; the only place the old name stays -->
+    <string name="luna_credit_based_on">Based on Kyllene by Giton22 (MIT licence)</string>
+    <string name="luna_credit_show_licence">Show the licence</string>
+    <string name="luna_credit_hide_licence">Hide the licence</string>
+</resources>
