@@ -344,16 +344,38 @@ class WatchLink(
     /** Earbuds gone mid-reply silence it, here and on the phone making its clips; never on the watch's speaker. */
     private val earphones = WatchEarphonesGuard(context, speech.speaking, scope) { quiet() }
 
+    /** The Bot Chat reply thread the history screen shows (PR #678); null for the whole chat. */
+    fun showReplyThread(root: Long?) {
+        historyPager.openThread = root
+    }
+
+    /** Sends [text] into the reply thread under [root] in the bot's chat; the ask's id, or null when it can't go. */
+    fun replyInThread(root: Long, text: String): String? {
+        if (_turn.value?.running == true) return null
+        val page = history.value ?: return null
+        val chat = store.chat.value
+        if (page.request.scope != chat.scope || page.request.botProfile != chat.botProfile || chat.botProfile == null) return null
+        if (page.messages.none { it.threadActionRow == root }) return null
+        ask(text, replyThreadRoot = root, threadChatId = page.chatId ?: return null)
+        return _turn.value?.askId
+    }
+
     /**
      * Sends what was said or typed; with [audio] (a recording's file), the phone has the gateway transcribe it first.
      * The file is streamed to the phone and deleted once sent, or once the ask goes no further.
      */
-    fun ask(text: String?, audio: File? = null, audioType: String? = null) {
+    fun ask(
+        text: String?, audio: File? = null, audioType: String? = null,
+        replyThreadRoot: Long? = null, threadChatId: String? = null,
+    ) {
         speech.stop()
         dismissCall()
         val id = UUID.randomUUID().toString()
         val chat = store.chat.value
-        val ask = WatchAsk(id, text.orEmpty().trim(), chat.id, speak = store.speak.value && speech.canPlay(), audioType = audioType, botProfile = chat.botProfile, scope = chat.scope)
+        val ask = WatchAsk(
+            id, text.orEmpty().trim(), threadChatId ?: chat.id, speak = store.speak.value && speech.canPlay(),
+            audioType = audioType, botProfile = chat.botProfile, scope = chat.scope, replyThreadRoot = replyThreadRoot,
+        )
         _turn.value = WatchTurn(id, text?.trim(), ReplyUpdate(id, if (audio != null) ReplyPhase.Transcribing else ReplyPhase.Sending, chatId = chat.id, title = chat.title))
         if (chat.botProfile != null && !botChats) {
             audio?.delete()

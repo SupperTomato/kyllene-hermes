@@ -575,6 +575,7 @@ private fun ChatsRepliesPage(d: LunaSettingsDeps) {
             // How replies are drawn: smooth streaming, chips, note-app links, auto-links, Markdown in my messages (Markdown3SettingsRows.kt).
             Markdown3SettingsRows(settings, onUpdate)
         }
+        dev.hermeskotlin.ui.chatextras4.ChatExtras4SettingsGroup(settings, onUpdate) // For me (chatextras4)
         LunaGroup(stringResource(Res.string.luna_settings_group_suggestions)) {
             SwitchRow(
                 title = stringResource(Res.string.settings_suggested_replies),

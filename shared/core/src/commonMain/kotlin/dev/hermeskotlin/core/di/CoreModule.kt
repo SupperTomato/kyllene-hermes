@@ -16,6 +16,7 @@ import dev.hermeskotlin.core.cache.OfflineCache
 import dev.hermeskotlin.core.cache.OfflineDatabase
 import dev.hermeskotlin.core.chat.AttentionTracker
 import dev.hermeskotlin.core.phone.AgentScreens
+import dev.hermeskotlin.core.chat.BotReplyThreadJournal
 import dev.hermeskotlin.core.chat.ChatHost
 import dev.hermeskotlin.core.chat.ChatLinks
 import dev.hermeskotlin.core.chat.DraftStore
@@ -172,9 +173,10 @@ val coreModule = module {
     single { OfflineCache(get<OfflineDatabase>().dao(), get()) { getTimeMillis() } }
     single { ActiveSessions(get(), get(), profiles = get()) }
     single { dev.hermeskotlin.core.plugins.TurnStatsApi(get()) }
+    single { BotReplyThreadJournal(get()) }
     single {
         val stats: dev.hermeskotlin.core.plugins.TurnStatsApi = get()
-        val settings: dev.hermeskotlin.core.settings.SettingsStore = get()
+        val settings: SettingsStore = get()
         ChatHost(
             get(), get(), get(), get(), get(), get(), active = get(),
             // Only while Settings › Reply timings from the gateway is on: a gateway without the plugin answers 404.
@@ -183,6 +185,7 @@ val coreModule = module {
                 else (stats.turns(url, id, profile) as? dev.hermeskotlin.core.network.ApiResult.Success)?.value.orEmpty()
             },
             projectBriefs = getOrNull(),
+            replyThreadJournal = get(),
         ).also { it.approvals = get() }
     }
     single { dev.hermeskotlin.core.chat.ApprovalDecisionLog(get()) }

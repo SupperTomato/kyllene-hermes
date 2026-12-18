@@ -157,6 +157,12 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] Error banner and live status line (`error`, `status.update`, failed turns)
 - [x] Notices and warnings (`notice`, `MessageCompletePayload.warning`)
 - [x] A New messages line where the unread messages start; a chat with unread messages (opened from the list or from a notification) opens there instead of at the bottom. The line stays put while the chat is open, so it does not jump while you read, and is gone the next time it is opened (the gateway's shared read watermark is used when available, with a per-chat local fallback; reaching the latest messages marks them read). Other bots' messages count as new; when the first new message is more than five pages back, there is no line rather than a misplaced one
+- [x] Reply threads in Bot Chat (upstream PR #678): Reply in thread on a message opens its thread beside the chat (or as a page on a phone), with a Reply threads list; links sync through the bot profile's `ui_meta` with its revision check, and the watch shows and answers them
+- [x] Hermes's suggested next prompt (`prompt.suggestion`, Hermes v1.0.7+) in the chip above the composer; a tap fills an empty composer, never sends
+- [x] Pull a chat open on another device here (`session.takeover`, needs server-patches/port4-chatextras4): asked first, then the refused message goes; the other client is told (`session.taken_over`)
+- [x] For me: a per-chat checklist of steps the user must do, kept on the device: added from the chat menu or a reply's Add to For me, open ones above Pinned in the chat list; Hermes can file them too with the luna-for-me plugin (Settings › Chats › Replies, off by default)
+- [x] Continue under a reply cut short (length limit or out of steps, `error_surface.code`): one tap sends `continue`
+- [x] Share replay from the chat menu: a redacted web page, Markdown, JSON or a 1200×630 picture card, made on the device, Safe Share on by default
 
 ### 5. Tool activity
 - [x] Tool rows in the reply: name, what it is doing, running spinner → done (`tool.start`, `tool.complete` summary)
@@ -164,6 +170,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 - [x] Completion details: duration, error flag, output preview, diffs (`tool.complete`)
 - [x] Output-risk warnings (`tool.output_risk`)
 - [x] Todo list updates (`todo.updated`)
+- [x] Receipt cards for `cronjob_manage`, `kanban_create` and `memory` (job, schedule and next run; task, board and assignee; memory adds, changes and staged proposals, never the text); anything unreadable keeps the plain tool line
 - [x] One live status above the composer while a turn runs: the current action in plain words (waiting on you, the running tool, the plan step, the gateway status, else thinking) with the plan count and an elapsed clock that preserves the real turn start across chat switches and reconnects; the status text, tool and plan fold beneath it, and the reply keeps only folded "Used … tools" and "Reasoning" rows (#596)
 
 ### 6. Interactive requests (server → client)
@@ -217,6 +224,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 
 ### Attachments & media
 - [x] Image attachments from the photo picker or camera (`image.attach_bytes`), upright and scaled to 2048 px; a failed send detaches them (`image.detach`)
+- [x] Record video from the composer's + menu (the system camera, capped at the upload limit), shown for Use, Retake or Discard before it's attached
 - [x] Paste an image into the Android chat composer from the clipboard or keyboard, ready to send as an attachment
 - [x] File and PDF attachments (`file.attach` as `@file:` refs, preserving the complete original PDF)
 - [x] Attachments up to 12 MB each, what one WebSocket message carries base64 (#340): a larger file is turned down when picked, pasted or shared, a message over the socket's 16 MiB isn't sent, and only one large message is out at a time, where they used to drop the connection
@@ -268,6 +276,7 @@ uses. The protocol itself is described in [hermes-protocol-research.md](hermes-p
 
 ### Slash commands & composer
 - [x] Slash command catalog and autocomplete (`commands.catalog`, `complete.slash`, `slash.exec`, `command.dispatch`; skills, plus Desktop's own `/new`, `/model`, `/resume`, `/stop`, `/compress`, `/status`, `/btw`, `/reasoning`, `/yolo`, `/title`, `/branch`, `/profile`, `/handoff`, `/skin`). `/stop` stops only this chat's background processes: `process.stop` with its `session_id` on the session authority, `process.list` + `process.kill` on the legacy sidecar, whose `process.stop` kills every chat's
+- [x] Catalogue commands in replies are links that fill an empty composer (`/restart` asks, then shows the gateway coming back); a known leading command is marked in the composer, and an unknown `/word` goes as plain text
 - [x] × dismisses a finished command card, Last plan, or the goal / loop / heartbeat strip in the open chat. A changed plan, new automation or status change brings its panel back. Routine counter and timer updates keep the strip hidden. Hiding the strip leaves the automation running and available under "Goal and loops" in the chat menu.
 - [x] Pet: Petdex gallery, adopt or put away, animated on the composer by the agent's activity (`pet.gallery`, `pet.info`, `pet.select`, `pet.disable`; `/pet`)
 - [x] Journey: learned skills and memories by month, with their text (`/api/learning/graph`, `/api/learning/node`; `/journey`)

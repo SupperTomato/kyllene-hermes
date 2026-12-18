@@ -41,6 +41,8 @@ data class ToolActivity(
     val completed: Boolean = false,
     /** Stored before a compression, or under a session the chat moved on from: the live agent no longer holds it. */
     val earlier: Boolean = false,
+    /** What a schedule, board or memory call did, for its receipt card (ToolReceipts.kt); null for other calls. */
+    val receipt: ToolReceipt? = null,
 )
 
 /** Why a tool's output was flagged (`tool.output_risk`): the scanner's finding ids. Advisory; nothing was blocked. */
@@ -60,6 +62,9 @@ enum class SendCheck {
 
     /** The transcript couldn't tell: it may be running, so it shouldn't simply be sent again. */
     Unknown,
+
+    /** The standalone gateway did not return an identifier that could verify this send. */
+    UnconfirmedThread,
 
     /** The gateway rejected the prompt or a transcript check found it missing, so it's safe to resend. */
     NotReceived,
@@ -98,9 +103,9 @@ internal class UnsettledPrompt(
     val keepRejected: Boolean = false,
     /**
      * For a [keepRejected] prompt, whose text can repeat word for word: how many prompts holding it the transcript
-     * showed when it went. One more there later means it arrived.
+     * showed when it went, or null without a baseline. One more there later means it arrived.
      */
-    val copiesBefore: Int = 0,
+    val copiesBefore: Int? = 0,
     /** Went by `session.steer`: the agent reads it into the turn, so no user row of the transcript shows it. */
     val steer: Boolean = false,
     val hidden: Boolean = false,
@@ -157,6 +162,8 @@ sealed interface ChatMessage {
         val agentReactionRevision: Int = 0,
         /** A visible saved prompt may still take a reaction after it stops being a rewind target. */
         val reactionRowId: Long? = null,
+        val replyThreadRoot: Long? = null,
+        internal val steeredPromptRow: Long? = null,
         /** Hide a generated reaction prompt unless delivery needs attention. */
         val hidden: Boolean = false,
         /** The assistant row that prompted a locally generated reaction follow-up. */
@@ -166,6 +173,8 @@ sealed interface ChatMessage {
         val steerInTurn: Boolean = false,
         /** Last known prompt row when this queued prompt started, before its own row was available. */
         val queuedAfter: Long? = null,
+        /** Keep the original main-chat context across edits and retries of this queued prompt. */
+        internal val queuedMainContext: String? = null,
     ) : ChatMessage {
         internal val agentReactionRowId: Long? get() = reactionRowId ?: rowId
     }
@@ -193,6 +202,12 @@ sealed interface ChatMessage {
         val reactionRowId: Long? = null,
         val userReaction: String? = null,
         val commentary: List<String> = emptyList(),
+        val replyThreadRoot: Long? = null,
+        internal val steeredPromptRow: Long? = null,
+        /** The preferred stable thread row, including a stored fallback for tool-only replies. */
+        internal val storedReplyRowId: Long? = reactionRowId,
+        /** Earlier and later assistant steps merged into this bubble can already have saved thread links. */
+        internal val otherStoredReplyRows: List<Long> = emptyList(),
         /** Stored tool activity closed by an explicit silence marker on a gateway background delivery. */
         val silentBackground: Boolean = false,
         // The delivery stays in history even when the timeline shows it together with its tools.
@@ -216,6 +231,8 @@ sealed interface ChatMessage {
         val reasoningSpans: List<ReasoningSpan> = emptyList(),
         /** The memory the gateway said it recalled for this turn (MemoryRecallState.kt); kept for showing only. */
         val memoryRecall: dev.hermeskotlin.core.replycards.MemoryRecall.Note? = null,
+        /** A failed turn's `error_surface.code` ("truncated", "max_iterations_no_summary"…), for its card (CutShort.kt). */
+        val failureCode: String? = null,
     ) : ChatMessage
 
     /**
@@ -279,6 +296,10 @@ enum class TurnStartSource { None, Fallback, Stashed, Authoritative }
 data class ChatState(
     /** The durable `sessions` row id; null for a new chat until `session.create` answers. */
     val storedSessionId: String? = null,
+    val replyThreads: BotReplyThreads? = null,
+    val replyThreadSyncNeeded: Boolean = false,
+    val unconfirmedThreadNoticeKey: String? = null,
+    val unconfirmedStandaloneThreadRow: Long? = null,
     val title: String? = null,
     val model: String? = null,
     /** Provider slug of [model]. */
@@ -397,6 +418,8 @@ data class ChatState(
     val openReasoning: OpenReasoning? = null,
     /** Gateway and turn status beyond the reply: stalls, restarts, reclaims, warnings, MoA, process output (GatewayEvents3.kt). */
     val gev: GevState = GevState(),
+    /** The next prompt Hermes suggests after a finished turn (`prompt.suggestion`, PromptSuggestions.kt). */
+    val promptSuggestion: PromptSuggestionTrack = PromptSuggestionTrack(),
 ) {
     val runtimeSessionId: String? get() = (attachment as? Attachment.Attached)?.runtimeSessionId
 

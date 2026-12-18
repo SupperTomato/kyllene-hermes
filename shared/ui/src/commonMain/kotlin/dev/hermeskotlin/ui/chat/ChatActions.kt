@@ -149,6 +149,9 @@ interface ChatActions {
     /** Takes an unsettled prompt back into the composer to change it. */
     fun editMessage(key: String)
 
+    /** Dismisses the local copy when a standalone thread prompt's delivery could not be confirmed. */
+    fun dismissUnconfirmedSend(key: String)
+
     fun retry()
 
     /** Loads the page of the conversation before what's shown, as the reader scrolls to the top. */
@@ -204,6 +207,9 @@ interface ChatActions {
 
     /** Settings › Voice › Mic gestures: the composer's mic is held to talk, tapped twice for a voice chat. */
     val micGestures: StateFlow<Boolean>? get() = null
+
+    /** The round-4 chat extras: pulling a chat here, Continue, For me, the replay (chatextras4/ChatExtras4.kt). */
+    val chatextras4: dev.hermeskotlin.ui.chatextras4.ChatExtras4? get() = null
 
     /** Round 3's dictation and voice capture (Dictation3Chat.kt); none in tests and previews. */
     val dictation3: Dictation3Chat? get() = null

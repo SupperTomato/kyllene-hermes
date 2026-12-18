@@ -3327,6 +3327,7 @@ private fun SessionList(
                 }
             }
         }
+        dev.hermeskotlin.ui.chatextras4.forMeListItems(this, sessions, onOpen) // For me, above Pinned (chatextras4)
         if (pinned.isNotEmpty()) {
             item(key = "label-pinned", contentType = SectionLabelType) {
                 dev.hermeskotlin.ui.home.LunaSectionLabel(
@@ -3470,6 +3471,7 @@ private fun SessionList(
                     }
                 }
             }
+            dev.hermeskotlin.ui.chatextras4.forMeListItems(this, sessions, onOpen) // For me, above Pinned (chatextras4)
             if (pinned.isNotEmpty()) {
                 item(key = "label-pinned", contentType = SectionLabelType) {
                     if (onTogglePinned != null) {

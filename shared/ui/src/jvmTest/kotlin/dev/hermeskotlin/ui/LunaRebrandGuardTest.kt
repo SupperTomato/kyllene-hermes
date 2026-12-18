@@ -32,6 +32,10 @@ class LunaRebrandGuardTest {
         Kept("""$old-(proactive|reply-cards|approval-rules|host|memory-guard|routine-dismissals|settings-sync|hook-push|bot-import-|bot\.json)"""),
         Kept("""\.$old-(sync|phone|backups|uploads|bot-imports)"""),
         Kept("""$older-threads"""),
+        // Bot Chat reply threads (upstream PR #678): the bot profile's ui_meta keys and the prompt markers every client
+        // of the bot reads, so threads made in the user's other app show here and the other way round.
+        Kept("""$older-bot-(reply-threads|thread-reads)"""),
+        Kept("""\[$old (Thread ID: |Main Chat])"""),
         Kept("""${old}_result_v\d"""),
         Kept("""$old:do"""), Kept("""\\u27E6$old:"""), Kept("""\(\?:$old\|keryx\)"""),
         Kept("""$older-(\d|N\b)""", "core/terminal/TmuxSessions.kt"), Kept(""""$older-"""", "core/terminal/TmuxSessions.kt"),

@@ -776,6 +776,12 @@ data class AppSettings(
     /** Host health alerts and the connection timing log, this device's only and off until turned on. */
     @DeviceLocal
     val ops4Device: dev.hermeskotlin.core.ops4.Ops4DeviceSettings = dev.hermeskotlin.core.ops4.Ops4DeviceSettings(),
+    // --- chatextras4 (round 4) ---
+    /**
+     * Hermes may put steps you must do on a chat's For me list by itself (the luna-for-me plugin's `request_human_task`
+     * tool). Off, such a request shows as a card with an Add button and nothing is added until you tap it.
+     */
+    val forMeFromHermes: Boolean = false,
 )
 
 /** The Pebble's prompts until they're edited. */
