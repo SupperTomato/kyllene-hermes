@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Window theme only (values/themes.xml), plus Android 12's launch screen: Luna's moon on Night's sky, or on Dawn's
+        paper in light mode (luna_splash_background). The icon is the launcher's own crescent, without its tile.
+    -->
+    <style name="Theme.HermesKotlin" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowSplashScreenBackground">@color/luna_splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/luna_splash_background</item>
+    </style>
+</resources>

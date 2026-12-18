@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The summit in one color (ic_launcher_monochrome, its body cut off at y 82) cropped to fill the status bar's 24dp icon. -->
+<!-- Luna's crescent and sparkle in one colour (ic_launcher_monochrome) cropped to fill the status bar's 24dp icon. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="56"
-    android:viewportHeight="56">
-    <group
-        android:translateX="-26"
-        android:translateY="-30">
-        <group>
-            <clip-path android:pathData="@string/launcher_summit_sun_clip" />
-            <path android:fillColor="#FFFFFF" android:pathData="@string/launcher_summit_sun" />
-        </group>
-        <path android:fillColor="#FFFFFF" android:pathData="@string/launcher_summit_cap" />
-        <path android:fillColor="#FFFFFF" android:pathData="@string/launcher_summit_badge_body" />
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <group android:translateX="-3.85" android:translateY="-4.25">
+        <path android:fillColor="#FFFFFF" android:pathData="M21.871,8.038A17,17 0,1 0,39.690,28.232A13.5,13.5 0,0 1,21.871,8.038Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M37,6.5l1.3,3.4 3.4,1.3 -3.4,1.3L37,15.9l-1.3,-3.4 -3.4,-1.3 3.4,-1.3Z" />
     </group>
 </vector>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The dev build's mark: Luna's moon in silver with a bar under it, so it's told from the release at a glance.
+    Luna's crescent (a disc at 23,25 r17 less the disc at 31.5,17.5 r13.5, on a 48-unit grid) with its four-point
+    sparkle, filling the middle 68 % of the launcher's visible 72dp, over a soft glow. The sky is ic_launcher_background.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M20,55a34,34 0,1 0,68 0a34,34 0,1 0,-68 0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="55" android:gradientRadius="34">
+                <item android:offset="0" android:color="#4DC9D1E0" />
+                <item android:offset="1" android:color="#00000000" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <group android:translateX="29.25" android:translateY="29.25" android:scaleX="1.03125" android:scaleY="1.03125">
+        <path android:pathData="M21.871,8.038A17,17 0,1 0,39.690,28.232A13.5,13.5 0,0 1,21.871,8.038Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="6" android:startY="8" android:endX="40" android:endY="42">
+                    <item android:offset="0" android:color="#FFFFFF" />
+                    <item android:offset="0.5" android:color="#C9D1E0" />
+                    <item android:offset="1" android:color="#8E99B0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#FFFFFF" android:pathData="M37,6.5l1.3,3.4 3.4,1.3 -3.4,1.3L37,15.9l-1.3,-3.4 -3.4,-1.3 3.4,-1.3Z" />
+    </group>
+    <path android:fillColor="#C9D1E0" android:pathData="M42,80h24a2,2 0,0 1,0 4h-24a2,2 0,0 1,0 -4z" />
+</vector>

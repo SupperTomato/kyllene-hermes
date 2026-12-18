@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    The summit (ic_launcher_foreground.xml) in one color, for themed icons: the snowcap parted from the body along
-    the snow line, and the sun clipped clear of the mountain so the two don't merge.
--->
+<!-- Luna's crescent and sparkle (ic_launcher_foreground.xml) in one colour, for themed icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group>
-        <clip-path android:pathData="@string/launcher_summit_sun_clip" />
-        <path android:fillColor="#FFFFFF" android:pathData="@string/launcher_summit_sun" />
+    <group android:translateX="29.25" android:translateY="29.25" android:scaleX="1.03125" android:scaleY="1.03125">
+        <path android:fillColor="#FFFFFF" android:pathData="M21.871,8.038A17,17 0,1 0,39.690,28.232A13.5,13.5 0,0 1,21.871,8.038Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M37,6.5l1.3,3.4 3.4,1.3 -3.4,1.3L37,15.9l-1.3,-3.4 -3.4,-1.3 3.4,-1.3Z" />
     </group>
-    <path android:fillColor="#FFFFFF" android:pathData="@string/launcher_summit_cap" />
-    <path android:fillColor="#FFFFFF" android:pathData="@string/launcher_summit_body" />
 </vector>

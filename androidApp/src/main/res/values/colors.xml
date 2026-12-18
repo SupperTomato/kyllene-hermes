@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="window_background">#F7F7F9</color>
+    <color name="window_background">#F7F2EA</color>
     <!-- The app theme can override the system one; HeraldActivity picks between these. -->
-    <color name="window_background_light">#F7F7F9</color>
-    <color name="window_background_dark">#0A0A0C</color>
-    <!-- The brand mark keeps its own blue, as the design's herald-logo.svg does. -->
-    <color name="launcher_background">#0053FD</color>
-    <color name="notification_accent">#2F6BF5</color>
+    <color name="window_background_light">#F7F2EA</color>
+    <color name="window_background_dark">#060912</color>
+    <!-- Behind the shortcut and widget glyphs: Luna's night blue, as the launcher icon's sky. -->
+    <color name="launcher_background">#1B2747</color>
+    <color name="notification_accent">#DDA746</color>
+    <!-- The Android 12+ launch screen: the icon on Dawn's paper (values-night: on Night's sky). -->
+    <color name="luna_splash_background">#F7F2EA</color>
 </resources>

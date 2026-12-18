@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The night sky behind the summit (ic_launcher_foreground.xml), Blue. -->
+<!-- The night-blue sky behind Luna's crescent (ic_launcher_foreground.xml), brightest near the top right. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
@@ -8,8 +8,11 @@
     android:viewportHeight="108">
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="0" android:startY="18" android:endX="0" android:endY="90"
-                android:startColor="@color/launcher_blue_sky_top" android:endColor="@color/launcher_blue_sky_bottom" />
+            <gradient android:type="radial" android:centerX="68.4" android:centerY="33.8" android:gradientRadius="75.5">
+                <item android:offset="0" android:color="#2A3A66" />
+                <item android:offset="0.58" android:color="#0E1426" />
+                <item android:offset="1" android:color="#070A14" />
+            </gradient>
         </aapt:attr>
     </path>
 </vector>

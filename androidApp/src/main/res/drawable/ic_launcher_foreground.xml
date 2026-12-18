@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    The app mark, the summit at dawn: Mount Kyllene, where Hermes was born, with a lit face, a shaded face and a
-    snowcap, the sun rising off its right shoulder. Blue, the default icon; the sky is ic_launcher_background.
-    The shapes and colors are in launcher_icons.xml; the other accents repeat this file with their own colors.
+    The app mark, Luna's moon in moonlit gold: the default icon.
+    Luna's crescent (a disc at 23,25 r17 less the disc at 31.5,17.5 r13.5, on a 48-unit grid) with its four-point
+    sparkle, filling the middle 68 % of the launcher's visible 72dp, over a soft glow. The sky is ic_launcher_background.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
@@ -10,30 +10,24 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="@string/launcher_summit_sun">
+    <path android:pathData="M20,55a34,34 0,1 0,68 0a34,34 0,1 0,-68 0z">
         <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="0" android:startY="38" android:endX="0" android:endY="60"
-                android:startColor="@color/launcher_blue_sun_top" android:endColor="@color/launcher_blue_sun_bottom" />
+            <gradient android:type="radial" android:centerX="54" android:centerY="55" android:gradientRadius="34">
+                <item android:offset="0" android:color="#59F2CE86" />
+                <item android:offset="1" android:color="#00000000" />
+            </gradient>
         </aapt:attr>
     </path>
-    <path android:pathData="@string/launcher_summit_gap" android:strokeWidth="4" android:strokeLineJoin="round">
-        <aapt:attr name="android:strokeColor">
-            <gradient android:type="linear" android:startX="0" android:startY="18" android:endX="0" android:endY="90"
-                android:startColor="@color/launcher_blue_sky_top" android:endColor="@color/launcher_blue_sky_bottom" />
-        </aapt:attr>
-    </path>
-    <path android:pathData="@string/launcher_summit_lit">
-        <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="30" android:startY="36" android:endX="54" android:endY="90"
-                android:startColor="@color/launcher_blue_lit_top" android:endColor="@color/launcher_blue_lit_bottom" />
-        </aapt:attr>
-    </path>
-    <path android:pathData="@string/launcher_summit_shade">
-        <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="60" android:startY="36" android:endX="80" android:endY="90"
-                android:startColor="@color/launcher_blue_shade_top" android:endColor="@color/launcher_blue_shade_bottom" />
-        </aapt:attr>
-    </path>
-    <path android:fillColor="#FFFFFF" android:pathData="@string/launcher_summit_snow" />
-    <path android:fillColor="@color/launcher_blue_snow_shade" android:pathData="@string/launcher_summit_snow_shade" />
+    <group android:translateX="29.25" android:translateY="29.25" android:scaleX="1.03125" android:scaleY="1.03125">
+        <path android:pathData="M21.871,8.038A17,17 0,1 0,39.690,28.232A13.5,13.5 0,0 1,21.871,8.038Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="6" android:startY="8" android:endX="40" android:endY="42">
+                    <item android:offset="0" android:color="#FFF4D6" />
+                    <item android:offset="0.5" android:color="#F2CE86" />
+                    <item android:offset="1" android:color="#C2913F" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#FFF1CF" android:pathData="M37,6.5l1.3,3.4 3.4,1.3 -3.4,1.3L37,15.9l-1.3,-3.4 -3.4,-1.3 3.4,-1.3Z" />
+    </group>
 </vector>
