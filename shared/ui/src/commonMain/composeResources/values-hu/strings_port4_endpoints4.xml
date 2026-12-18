@@ -11,8 +11,8 @@
     <string name="port4_endpoints4_pangolin_fix">Ellenőrizd a Pangolin Token ID-t és Token Secretet, és hogy a token engedélyezi-e a hozzáférést ehhez az erőforráshoz.</string>
     <string name="port4_endpoints4_api_group">Hermes API-szerver</string>
     <string name="port4_endpoints4_api_title">Hermes API-szerver</string>
-    <string name="port4_endpoints4_api_add">Csatlakozás API-szerverhez (:8642)</string>
-    <string name="port4_endpoints4_api_add_hint">A Hermes OpenAI-kompatibilis API-szervere (api_server, alapból a 8642-es port) csak a kulcsával válaszol (API_SERVER_KEY). A Luna cseveghet vele, megnyithatja a csevegéseit és futtathatja az ütemezett feladatait. A beállításokhoz, eszközökhöz, fájlokhoz és élő hívásokhoz az irányítópult kell.</string>
+    <string name="port4_endpoints4_api_add">API-szerver hozzáadása</string>
+    <string name="port4_endpoints4_api_add_hint">Csevegés, korábbi csevegések megnyitása és ütemezett feladatok futtatása a Hermes OpenAI-kompatibilis API-szerverén (alapból a 8642-es port). Kell hozzá a kulcsa, az API_SERVER_KEY. A beállításokhoz, eszközökhöz, fájlokhoz és élő hívásokhoz az irányítópult kell.</string>
     <string name="port4_endpoints4_api_address">Az API-szerver címe</string>
     <string name="port4_endpoints4_api_key">API-kulcs</string>
     <string name="port4_endpoints4_api_name">Név (nem kötelező)</string>

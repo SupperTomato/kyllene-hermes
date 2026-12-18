@@ -163,7 +163,9 @@ private fun ApiServerForm(
             state = key,
             label = stringResource(Res.string.port4_endpoints4_api_key),
             password = true,
-            error = (problem as? ApiServerFormProblem.NoKey)?.let { stringResource(Res.string.port4_endpoints4_api_need_key) },
+            // A key the server turned down is said on the key's own field, not under the form.
+            error = (problem as? ApiServerFormProblem.NoKey)?.let { stringResource(Res.string.port4_endpoints4_api_need_key) }
+                ?: (problem as? ApiServerFormProblem.Probe)?.takeIf { it.result == ApiServerProbe.BadKey }?.let { probeProblemText(it.result) },
             supportingText = stringResource(if (isDesktop) Res.string.connect_client_secret_detail_desktop else Res.string.connect_client_secret_detail),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Next),
         )
@@ -173,13 +175,15 @@ private fun ApiServerForm(
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
             onKeyboardAction = { onAdd() },
         )
-        (problem as? ApiServerFormProblem.Probe)?.let { Text(probeProblemText(it.result), style = Theme[typography][bodySmall], color = Theme[colors][danger]) }
+        (problem as? ApiServerFormProblem.Probe)?.takeIf { it.result != ApiServerProbe.BadKey }?.let {
+            Text(probeProblemText(it.result), style = Theme[typography][bodySmall], color = Theme[colors][danger])
+        }
         Button(
             text = stringResource(if (checking) Res.string.port4_endpoints4_api_checking else Res.string.port4_endpoints4_api_check_add),
             onClick = onAdd,
             loading = checking,
             enabled = !checking,
-            variant = ButtonVariant.Secondary,
+            // The form's own commit, so it reads as one.
             modifier = Modifier.fillMaxWidth(),
         )
     }

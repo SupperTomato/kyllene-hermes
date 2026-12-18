@@ -11,8 +11,8 @@
     <string name="port4_endpoints4_pangolin_fix">Prüfe Token ID und Token Secret für Pangolin, und ob das Token den Zugriff auf diese Ressource erlaubt.</string>
     <string name="port4_endpoints4_api_group">Hermes-API-Server</string>
     <string name="port4_endpoints4_api_title">Hermes-API-Server</string>
-    <string name="port4_endpoints4_api_add">Mit einem API-Server verbinden (:8642)</string>
-    <string name="port4_endpoints4_api_add_hint">Der OpenAI-kompatible API-Server von Hermes (api_server, standardmäßig Port 8642) antwortet nur mit seinem Schlüssel, API_SERVER_KEY. Luna kann mit ihm chatten, seine Chats öffnen und seine geplanten Aufgaben ausführen. Einstellungen, Werkzeuge, Dateien und Live-Anrufe brauchen das Dashboard.</string>
+    <string name="port4_endpoints4_api_add">API-Server hinzufügen</string>
+    <string name="port4_endpoints4_api_add_hint">Chatten, frühere Chats öffnen und geplante Aufgaben ausführen auf dem OpenAI-kompatiblen API-Server von Hermes (standardmäßig Port 8642). Er braucht seinen Schlüssel, API_SERVER_KEY. Einstellungen, Werkzeuge, Dateien und Live-Anrufe brauchen das Dashboard.</string>
     <string name="port4_endpoints4_api_address">Adresse des API-Servers</string>
     <string name="port4_endpoints4_api_key">API-Schlüssel</string>
     <string name="port4_endpoints4_api_name">Name (optional)</string>
