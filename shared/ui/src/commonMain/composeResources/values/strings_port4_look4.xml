@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look4_schedule_title">Theme schedule</string>
+    <string name="look4_schedule_use">Switch themes by time</string>
+    <string name="look4_schedule_detail">Uses your local time and waits for replies to finish.</string>
+    <string name="look4_schedule_empty">Save themes in the Palette editor to use them here.</string>
+    <string name="look4_schedule_eink">Paused while E Ink is on.</string>
+    <string name="look4_schedule_skip">Skip</string>
+    <string name="look4_schedule_morning">Morning</string>
+    <string name="look4_schedule_evening">Evening</string>
+    <string name="look4_schedule_night">Night</string>
+</resources>

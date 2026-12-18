@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look4_schedule_title">主题时段</string>
+    <string name="look4_schedule_use">按时间切换主题</string>
+    <string name="look4_schedule_detail">使用本地时间，并等待回复结束。</string>
+    <string name="look4_schedule_empty">在调色板编辑器中保存主题后即可在此使用。</string>
+    <string name="look4_schedule_eink">电子墨水模式开启时暂停。</string>
+    <string name="look4_schedule_skip">跳过</string>
+    <string name="look4_schedule_morning">早晨</string>
+    <string name="look4_schedule_evening">傍晚</string>
+    <string name="look4_schedule_night">夜间</string>
+</resources>
