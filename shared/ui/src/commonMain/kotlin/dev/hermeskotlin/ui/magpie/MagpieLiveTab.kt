@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -58,6 +59,7 @@ import com.composables.icons.lucide.TriangleAlert
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.LIVE_LONG_WAIT_MS
 import dev.hermeskotlin.core.magpie.LIVE_PHASES
 import dev.hermeskotlin.core.magpie.LIVE_ROLL_MS
@@ -195,7 +197,7 @@ private fun LiveHeader(controls: MagpieLiveControls, onControls: (MagpieLiveCont
         MagpieSectionTitle(stringResource(Res.string.magpie_live_now)) {
             IconButton(Lucide.RefreshCw, contentDescription = stringResource(Res.string.magpie_live_refresh), onClick = onRefresh, iconSize = 18.dp)
         }
-        Text(stringResource(Res.string.magpie_live_now_detail), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary])
+        Text(stringResource(Res.string.magpie_live_now_detail), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(horizontal = 12.dp))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -281,11 +283,12 @@ private fun LiveHero(reply: LiveReply, problems: List<LiveProblem>, wide: Boolea
         else -> MagpieTone.Good
     }
     MagpieCard(padding = 16.dp) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (tone == MagpieTone.Neutral) {
-                Box(Modifier.size(10.dp).background(Theme[colors][textTertiary].copy(alpha = 0.5f), RoundedCornerShape(50)))
-            } else {
-                MagpieDot(tone, size = 10.dp)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            // Hermes is the moon: its working arc while its requests are in flight, calm when idle; a loop or a
+            // rate limit shows as a warning instead.
+            when {
+                looping || lim.limited -> TintedIcon(if (looping) Lucide.Repeat else Lucide.Timer, Theme[colors][tintRose], size = TintedIconSize.Large)
+                else -> MoonOrb(44.dp, if (count > 0) MoonOrbState.Thinking else MoonOrbState.Idle)
             }
             Text(
                 when {
@@ -293,8 +296,9 @@ private fun LiveHero(reply: LiveReply, problems: List<LiveProblem>, wide: Boolea
                     count > 0 -> pluralStringResource(Res.plurals.magpie_live_requests_in_flight, count, count)
                     else -> stringResource(Res.string.magpie_live_idle)
                 },
-                style = Theme[typography][heading].copy(fontSize = 20.sp, fontWeight = FontWeight.SemiBold),
+                style = Theme[typography][title],
                 color = Theme[colors][text],
+                modifier = Modifier.weight(1f),
             )
         }
         Text(
@@ -644,7 +648,7 @@ private fun LiveTicks(labels: List<String>) {
 
 @Composable
 private fun LiveAxis(words: String) {
-    Text(words, style = Theme[typography][caption].copy(fontSize = 10.5.sp), color = Theme[colors][textTertiary], maxLines = 1)
+    Text(words, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1)
 }
 
 @Composable
@@ -789,7 +793,7 @@ private fun LiveHourCard(reply: LiveReply, nowMs: Long, wide: Boolean) {
         }
         if (!hour.complete) LiveFoot(stringResource(Res.string.magpie_live_hour_partial, hour.rowsRead))
         MagpieDivider()
-        Text(stringResource(Res.string.magpie_live_went_wrong).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+        Text(stringResource(Res.string.magpie_live_went_wrong), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
         val groups = liveGroupEvents(reply.recent)
         if (groups.isEmpty()) {
             MagpieEmpty(stringResource(Res.string.magpie_live_went_wrong_none))
@@ -852,7 +856,7 @@ private fun LiveEventRow(group: LiveEventGroup, nowMs: Long) {
 private fun healthKindColor(kind: LiveHealthKind): Color = when (kind) {
     LiveHealthKind.Errors -> Theme[colors][danger]
     LiveHealthKind.Retried -> Theme[colors][warning]
-    LiveHealthKind.Canceled -> Color(0xFF7F95B5)
+    LiveHealthKind.Canceled -> magpieSeriesColor(7)
     LiveHealthKind.Loops -> LIVE_VIOLET
 }
 
@@ -893,6 +897,7 @@ private fun LiveHealthSection(
             if (days == 1) stringResource(Res.string.magpie_live_health_detail_hours) else stringResource(Res.string.magpie_live_health_detail_days, days),
             style = Theme[typography][bodySmall],
             color = Theme[colors][textTertiary],
+            modifier = Modifier.padding(horizontal = 12.dp),
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             MagpieChoices(listOf(false, true), controls.wholeGateway, { onControls(controls.copy(wholeGateway = it)) }, {
@@ -1008,7 +1013,7 @@ private fun LiveHealthTile(kind: LiveHealthKind, block: LiveHealthBlock, other: 
         )
         Text(
             healthKindText(kind),
-            style = Theme[typography][caption].copy(fontSize = 11.sp),
+            style = Theme[typography][caption].copy(fontSize = 12.sp),
             color = Theme[colors][textTertiary],
             maxLines = 3,
             overflow = TextOverflow.Ellipsis,
@@ -1017,7 +1022,7 @@ private fun LiveHealthTile(kind: LiveHealthKind, block: LiveHealthBlock, other: 
         if (other != null) {
             Text(
                 stringResource(Res.string.magpie_live_other_side, otherName, magpieCount(other.count(kind)), livePercent(other.rate(kind))),
-                style = Theme[typography][caption].copy(fontSize = 11.sp),
+                style = Theme[typography][caption].copy(fontSize = 12.sp),
                 color = Theme[colors][textSecondary],
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,

@@ -67,6 +67,8 @@ import com.composables.icons.lucide.Server
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.core.magpie.ToolsCalls
 import dev.hermeskotlin.core.magpie.ToolsCatalogFilter
 import dev.hermeskotlin.core.magpie.ToolsCatalogItem
@@ -418,7 +420,7 @@ private fun ToolsMonogram(name: String, tone: MagpieTone, size: Dp = 30.dp) {
     Box(Modifier.size(size).background(tone.soft(), RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
         Text(
             toolsMonogram(name),
-            style = Theme[typography][caption].copy(fontSize = 11.sp, fontWeight = FontWeight.Bold),
+            style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.Bold),
             color = if (tone == MagpieTone.Neutral) Theme[colors][textSecondary] else tone.color(),
         )
     }
@@ -458,7 +460,7 @@ private fun ToolsScaledBars(values: List<Long>, peak: Long, modifier: Modifier =
 @Composable
 private fun ToolsMiniStat(name: String, value: String, modifier: Modifier = Modifier, sub: String? = null, tone: MagpieTone = MagpieTone.Neutral) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(1.dp)) {
-        Text(name.uppercase(), style = Theme[typography][eyebrow].copy(fontSize = 10.sp), color = Theme[colors][textTertiary], maxLines = 1)
+        Text(name, style = Theme[typography][dev.hermeskotlin.designsystem.label].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1)
         Text(
             value,
             style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp),
@@ -510,7 +512,7 @@ private fun ToolsServerCard(
                 }
                 val sub = if (s.title.isNotBlank() && s.title != s.name) s.name
                 else listOf(s.transport, s.host).filter { it.isNotBlank() }.joinToString(" · ").ifBlank { stringResource(where.words) }
-                Text(sub, style = Theme[typography][code].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(sub, style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             when (s.status) {
                 ToolsServerStatus.Working -> Unit
@@ -665,8 +667,8 @@ private fun ToolsServersCard(reply: ToolsReply, words: String) {
                             idle.size,
                             idle.size,
                             words,
-                        ).uppercase(),
-                        style = Theme[typography][eyebrow],
+                        ),
+                        style = Theme[typography][dev.hermeskotlin.designsystem.label],
                         color = Theme[colors][textTertiary],
                     )
                     // Dealt round-robin, so the columns stay even.
@@ -713,7 +715,7 @@ private fun ToolsIdleServer(s: ToolsServer, hermes: Boolean) {
                 if (s.unused) stringResource(Res.string.magpie_tools_unused_30) else null,
                 if (s.signedIn == false) stringResource(Res.string.magpie_tools_status_signed_out) else null,
             ).joinToString(" · ")
-            Text(sub, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(sub, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (hermes) MagpieDot(MagpieTone.Accent, size = 7.dp)
     }
@@ -862,8 +864,8 @@ private fun RowScope.ToolsHeadCell(words: String, weight: Float, sort: ToolsSort
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            words.uppercase(),
-            style = Theme[typography][eyebrow].copy(fontSize = 10.sp),
+            words,
+            style = Theme[typography][dev.hermeskotlin.designsystem.label].copy(fontSize = 12.sp),
             color = if (by != null && by == sort) Theme[colors][text] else Theme[colors][textTertiary],
             maxLines = 1,
         )
@@ -922,7 +924,7 @@ private fun ToolsNode(name: String, value: String, sub: String, modifier: Modifi
             .padding(horizontal = 12.dp, vertical = 9.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Text(name.uppercase(), style = Theme[typography][eyebrow].copy(fontSize = 10.sp), color = Theme[colors][textTertiary], maxLines = 1)
+        Text(name, style = Theme[typography][dev.hermeskotlin.designsystem.label].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1)
         Text(
             value,
             style = (if (mono) Theme[typography][code] else Theme[typography][bodySmall]).copy(fontWeight = FontWeight.SemiBold),
@@ -1047,7 +1049,7 @@ private fun ToolsSearchCard(s: ToolsSearch, url: String) {
             stringResource(Res.string.magpie_tools_n_on, on.size),
             if (keyed > 0) stringResource(Res.string.magpie_tools_n_with_key, keyed) else null,
         ).joinToString(" · ")
-        Text(head.uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+        Text(head, style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
         val list = if (all) on else on.take(8)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val cols = if (maxWidth >= 700.dp) 3 else if (maxWidth >= 480.dp) 2 else 1
@@ -1071,7 +1073,7 @@ private fun ToolsSearchCard(s: ToolsSearch, url: String) {
                 Modifier.fillMaxWidth().background(Theme[colors][well], RoundedCornerShape(9.dp)).padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Text(stringResource(Res.string.magpie_tools_off_n, off.size).uppercase(), style = Theme[typography][eyebrow].copy(fontSize = 10.sp), color = Theme[colors][textTertiary])
+                Text(stringResource(Res.string.magpie_tools_off_n, off.size), style = Theme[typography][dev.hermeskotlin.designsystem.label].copy(fontSize = 12.sp), color = Theme[colors][textTertiary])
                 Text(
                     off.joinToString(" · ") { it.name + if (it.key == "set") " $keySet" else "" },
                     style = Theme[typography][caption],
@@ -1200,7 +1202,7 @@ private fun ToolsHubCard(reply: ToolsReply) {
         }
         MagpieDivider()
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(stringResource(Res.string.magpie_tools_hermes_own).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+            Text(stringResource(Res.string.magpie_tools_hermes_own), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
             Text(stringResource(Res.string.magpie_tools_hermes_own_hint), style = Theme[typography][caption], color = Theme[colors][textTertiary])
         }
         if (reply.hermes.isEmpty()) {
@@ -1281,7 +1283,7 @@ private fun ToolsHermesRow(h: ToolsHermesServer) {
             if (!include.isNullOrEmpty()) {
                 Text(
                     include.take(8).joinToString(", ") + if (include.size > 8) " +${include.size - 8}" else "",
-                    style = Theme[typography][code].copy(fontSize = 11.sp),
+                    style = Theme[typography][code].copy(fontSize = 12.sp),
                     color = Theme[colors][textTertiary],
                 )
             }
@@ -1365,7 +1367,7 @@ private fun ToolsCatalogCard(c: ToolsCatalogItem, modifier: Modifier = Modifier,
     val maker = c.makerShown
     Column(
         modifier
-            .background(Theme[colors][surface], shape)
+            .glass(shape)
             .border(1.dp, if (c.added) Theme[colors][success].copy(alpha = 0.4f) else Theme[colors][stroke], shape)
             .padding(horizontal = 12.dp, vertical = 11.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),

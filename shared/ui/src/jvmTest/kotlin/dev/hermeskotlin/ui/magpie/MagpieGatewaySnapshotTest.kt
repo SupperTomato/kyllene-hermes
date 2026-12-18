@@ -79,7 +79,7 @@ class MagpieGatewaySnapshotTest {
     ).decodeMagpie()
 
     private fun draw(name: String, width: Int, height: Int, dark: Boolean) {
-        val file = magpieSnapshot(name, widthDp = width, heightDp = height, dark = dark) {
+        val file = magpieLunaSnapshot(name, widthDp = width, heightDp = height, dark = dark, page = MagpieTab.Gateway.takeIf { "phone" in name }) {
             MagpieGatewayView(
                 status = MagpieLoad(status, fetchedAt = (Clock.System.now() - 2.minutes).toString()),
                 totals = MagpieLoad(totals),
@@ -90,9 +90,9 @@ class MagpieGatewaySnapshotTest {
         assertTrue(file.length() > 1000, "nothing drawn to $file")
     }
 
-    @Test fun phoneLight() = draw("gateway-phone-light", 412, 3600, dark = false)
+    @Test fun phoneLight() = draw("gateway-phone-light", 360, 3600, dark = false)
 
-    @Test fun phoneDark() = draw("gateway-phone-dark", 412, 3600, dark = true)
+    @Test fun phoneDark() = draw("gateway-phone-dark", 360, 3600, dark = true)
 
     @Test fun desktop() = draw("gateway-desktop", 1100, 2000, dark = false)
 
@@ -102,7 +102,7 @@ class MagpieGatewaySnapshotTest {
             """{"key": {"name": "team-key", "exact": false, "shared": true, "client": "agent-client", "rate_limited": true, "read_only": true,
                 "usage": {"today": {"calls": 0}, "30d": {"calls": 12, "tokens": 3000, "cost": 0.42}}, "top_models": []}}""",
         ).decodeMagpie()
-        val file = magpieSnapshot("gateway-phone-failures", heightDp = 1600) {
+        val file = magpieLunaSnapshot("gateway-phone-failures", heightDp = 1600) {
             MagpieGatewayView(
                 status = MagpieLoad(error = "Magpie didn’t answer."),
                 totals = MagpieLoad(notes = listOf("clients and keys: timed out")),

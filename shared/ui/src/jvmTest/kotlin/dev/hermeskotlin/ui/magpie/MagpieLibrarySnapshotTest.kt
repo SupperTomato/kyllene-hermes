@@ -80,19 +80,19 @@ class MagpieLibrarySnapshotTest {
 
     @Test
     fun drawsThePhoneInLight() {
-        val file = magpieSnapshot("library-phone-light", 412, 2600) { MagpieTabScroll { MagpieLibraryView(reply, ago(0)) } }
+        val file = magpieLunaSnapshot("library-phone-light", 360, 2600, page = MagpieTab.Library) { MagpieTabScroll { MagpieLibraryView(reply, ago(0)) } }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun drawsThePhoneInDarkOnRules() {
-        val file = magpieSnapshot("library-phone-dark", 412, 1800, dark = true) { MagpieTabScroll { MagpieLibraryView(reply, ago(0), openKind = LibraryKind.Rules) } }
+        val file = magpieLunaSnapshot("library-phone-dark", 360, 1800, dark = true, page = MagpieTab.Library) { MagpieTabScroll { MagpieLibraryView(reply, ago(0), openKind = LibraryKind.Rules) } }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun drawsTheDesktopWithAnItemOpen() {
-        val file = magpieSnapshot("library-desktop", 1100, 1500) {
+        val file = magpieLunaSnapshot("library-desktop", 1100, 1500) {
             MagpieTabScroll { MagpieLibraryView(reply, ago(0), openKind = LibraryKind.Skills, openItem = "skills|pdf-tools", read = skill) }
         }
         assertTrue(file.length() > 1000)
@@ -100,21 +100,21 @@ class MagpieLibrarySnapshotTest {
 
     @Test
     fun drawsTheDesktopSummaryAndAnEmptySection() {
-        val file = magpieSnapshot("library-desktop-summary", 1100, 1300, dark = true) {
+        val file = magpieLunaSnapshot("library-desktop-summary", 1100, 1300, dark = true) {
             MagpieTabScroll { MagpieLibraryView(reply, ago(0), openKind = LibraryKind.Plugins) }
         }
         assertTrue(file.length() > 1000)
-        val empty = magpieSnapshot("library-phone-empty", 412, 1500) { MagpieTabScroll { MagpieLibraryView(reply, ago(0), openKind = LibraryKind.Hooks) } }
+        val empty = magpieLunaSnapshot("library-phone-empty", 360, 1500) { MagpieTabScroll { MagpieLibraryView(reply, ago(0), openKind = LibraryKind.Hooks) } }
         assertTrue(empty.length() > 1000)
     }
 
     @Test
     fun drawsAnItemOnAPhone() {
-        val file = magpieSnapshot("library-item", 412, 1300) {
+        val file = magpieLunaSnapshot("library-item", 360, 1300) {
             MagpieLibraryItemView(LibraryEntry(LibraryKind.Skills, sections.getValue("skills").items[0]), skill, reply.dashboardUrl)
         }
         assertTrue(file.length() > 1000)
-        val memory = magpieSnapshot("library-item-memory", 412, 600, dark = true) {
+        val memory = magpieLunaSnapshot("library-item-memory", 360, 600, dark = true) {
             MagpieLibraryItemView(
                 LibraryEntry(LibraryKind.Memory, memories[0]),
                 MagpieLibraryRead(reply = LibraryItemReply(kind = "memory", id = "m1", title = "Preference", format = "text", size = 60, text = "Prefers tabs over spaces in every repository.", tags = listOf("style", "tabs"))),
@@ -122,7 +122,7 @@ class MagpieLibrarySnapshotTest {
             )
         }
         assertTrue(memory.length() > 1000)
-        val failed = magpieSnapshot("library-item-error", 412, 400) {
+        val failed = magpieLunaSnapshot("library-item-error", 360, 400) {
             MagpieLibraryItemView(LibraryEntry(LibraryKind.Memory, memories[1]), MagpieLibraryRead(errors = listOf("That item is not in the library any more")), "")
         }
         assertTrue(failed.length() > 1000)

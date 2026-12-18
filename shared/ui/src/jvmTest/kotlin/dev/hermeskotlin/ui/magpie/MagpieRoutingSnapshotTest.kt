@@ -101,21 +101,21 @@ class MagpieRoutingSnapshotTest {
     ).decodeMagpie()
 
     private fun draw(name: String, width: Int, height: Int, dark: Boolean) {
-        val file = magpieSnapshot(name, widthDp = width, heightDp = height, dark = dark) {
+        val file = magpieLunaSnapshot(name, widthDp = width, heightDp = height, dark = dark, page = MagpieTab.Routing.takeIf { "phone" in name }) {
             MagpieRoutingView(groups, MagpieLoad(decisions), openGroups = setOf("alpha"), expandDecisions = true)
         }
         assertTrue(file.length() > 1000, "nothing drawn to $file")
     }
 
-    @Test fun phoneLight() = draw("routing-phone-light", 412, 5200, dark = false)
+    @Test fun phoneLight() = draw("routing-phone-light", 360, 5200, dark = false)
 
-    @Test fun phoneDark() = draw("routing-phone-dark", 412, 5200, dark = true)
+    @Test fun phoneDark() = draw("routing-phone-dark", 360, 5200, dark = true)
 
     @Test fun desktop() = draw("routing-desktop", 1100, 3600, dark = false)
 
     @Test
     fun loadingAndFailedDecisions() {
-        val file = magpieSnapshot("routing-phone-partial", heightDp = 1400) {
+        val file = magpieLunaSnapshot("routing-phone-partial", heightDp = 1400) {
             MagpieRoutingView(
                 MagpieApi.parseReply("""{"groups": [], "period": "7d"}""").decodeMagpie(),
                 MagpieLoad(error = "Magpie didn’t answer."),

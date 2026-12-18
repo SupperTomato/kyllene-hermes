@@ -18,6 +18,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +46,7 @@ import com.composables.icons.lucide.Search
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.QUOTAS_CRITICAL
 import dev.hermeskotlin.core.magpie.QUOTAS_WARN
 import dev.hermeskotlin.core.magpie.QuotasAccount
@@ -526,7 +528,7 @@ private fun QuotasWindowRow(w: QuotasWindow, x: QuotasWindowExtra?, hist: List<D
         if (hist != null && hist.size >= 2 && !w.text) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 QuotasSpark(hist, Modifier.weight(1f))
-                Text(stringResource(Res.string.magpie_quotas_trend), style = Theme[typography][caption].copy(fontSize = 10.sp), color = Theme[colors][textTertiary])
+                Text(stringResource(Res.string.magpie_quotas_trend), style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary])
             }
         }
     }

@@ -103,25 +103,25 @@ class MagpieToolsSnapshotTest {
 
     @Test
     fun phoneLight() {
-        val file = magpieSnapshot("tools-phone-light", heightDp = 5200) { MagpieToolsView(reply, ToolsPeriod.Week) }
+        val file = magpieLunaSnapshot("tools-phone-light", heightDp = 5200, page = MagpieTab.Tools) { MagpieToolsView(reply, ToolsPeriod.Week) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun phoneDark() {
-        val file = magpieSnapshot("tools-phone-dark", heightDp = 5200, dark = true) { MagpieToolsView(reply, ToolsPeriod.Week) }
+        val file = magpieLunaSnapshot("tools-phone-dark", heightDp = 5200, dark = true, page = MagpieTab.Tools) { MagpieToolsView(reply, ToolsPeriod.Week) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun desktop() {
-        val file = magpieSnapshot("tools-desktop", widthDp = 1100, heightDp = 3000) { MagpieToolsView(reply, ToolsPeriod.Week) }
+        val file = magpieLunaSnapshot("tools-desktop", widthDp = 1100, heightDp = 3000) { MagpieToolsView(reply, ToolsPeriod.Week) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun unreadable() {
-        val file = magpieSnapshot("tools-unreadable", heightDp = 400) {
+        val file = magpieLunaSnapshot("tools-unreadable", heightDp = 400) {
             MagpieToolsView(ToolsReply(period = "7d"), ToolsPeriod.Day, notes = listOf("tools: timed out"), onRetry = {})
         }
         assertTrue(file.length() > 1000)

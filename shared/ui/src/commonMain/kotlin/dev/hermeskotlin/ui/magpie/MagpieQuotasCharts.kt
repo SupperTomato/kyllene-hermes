@@ -58,6 +58,8 @@ import com.composables.icons.lucide.User
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.core.magpie.QUOTAS_WARN
 import dev.hermeskotlin.core.magpie.QuotasAccount
 import dev.hermeskotlin.core.magpie.QuotasHistoryAccount
@@ -186,8 +188,8 @@ internal fun QuotasResetTimeline(rows: List<QuotasUpcoming>, horizonDays: Int, n
     val step = if (horizonDays > 14) 7 else if (horizonDays > 7) 2 else 1
     val ticks = (1 until ceil(horizonDays.toDouble() / step).toInt()).map { it * step }
     val horizon = horizonDays * QUOTAS_DAY_MS
-    val tickStyle = TextStyle(fontSize = 10.sp, color = tickColor)
-    val whenStyle = TextStyle(fontSize = 10.sp, color = labelColor)
+    val tickStyle = TextStyle(fontSize = 12.sp, color = tickColor)
+    val whenStyle = TextStyle(fontSize = 12.sp, color = labelColor)
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(Modifier.fillMaxWidth()) {
             Spacer(Modifier.weight(0.42f))
@@ -236,8 +238,14 @@ internal fun QuotasResetTimeline(rows: List<QuotasUpcoming>, horizonDays: Int, n
                     drawCircle(tone, 5.dp.toPx(), Offset(x, cy))
                     val text = measurer.measure(label, whenStyle)
                     val pad = 9.dp.toPx()
-                    val left = if (f > 0.6f) x - pad - text.size.width else x + pad
-                    val lx = left.coerceIn(0f, max(0f, size.width - text.size.width))
+                    // The label goes on whichever side of the dot it fits whole, so it never sits on the dot.
+                    val right = x + pad
+                    val leftSide = x - pad - text.size.width
+                    val lx = when {
+                        right + text.size.width <= size.width && (f <= 0.6f || leftSide < 0f) -> right
+                        leftSide >= 0f -> leftSide
+                        else -> right.coerceAtMost(max(0f, size.width - text.size.width))
+                    }
                     drawRoundRect(labelBg, Offset(lx - 3f, cy - text.size.height / 2f), Size(text.size.width + 6f, text.size.height.toFloat()), CornerRadius(4f))
                     drawText(text, topLeft = Offset(lx, cy - text.size.height / 2f))
                 }
@@ -296,7 +304,7 @@ internal fun QuotasHistoryCard(
                 Text(stringResource(Res.string.magpie_quotas_history_legend), style = Theme[typography][caption], color = Theme[colors][textTertiary])
                 val others = list.filter { it.id != pick.id }
                 if (others.isNotEmpty()) {
-                    Text(stringResource(Res.string.magpie_quotas_other_accounts).uppercase(), style = Theme[typography][caption].copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][textTertiary])
+                    Text(stringResource(Res.string.magpie_quotas_other_accounts), style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][textTertiary])
                     others.take(4).chunked(2).forEach { pair ->
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             pair.forEach { QuotasHistoryMini(it, nowMs, Modifier.weight(1f)) { wanted = it.id } }
@@ -368,10 +376,9 @@ private fun QuotasHistoryMini(a: QuotasHistoryAccount, nowMs: Long, modifier: Mo
     val used = w.current?.used
     Column(
         modifier
-            .background(Theme[colors][well].copy(alpha = 0.5f), shape)
-            .border(1.dp, Theme[colors][stroke], shape)
+            .background(Theme[colors][surface2], shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -395,7 +402,7 @@ private fun QuotasHistoryMini(a: QuotasHistoryAccount, nowMs: Long, modifier: Mo
             )
         }
         QuotasSpark(w.readings.map { it.second }, color = if (bad) Theme[colors][danger] else magpieSeriesColor(0), height = 20.dp)
-        if (bad && f != null) Text(f.second, style = Theme[typography][caption], color = Theme[colors][danger], maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (bad && f != null) Text(f.second, style = Theme[typography][caption], color = Theme[colors][danger], maxLines = 3, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -430,12 +437,13 @@ private fun QuotasHistoryChart(account: QuotasHistoryAccount, startMs: Long, now
     val future = Theme[colors][text].copy(alpha = 0.04f)
     val nowWord = stringResource(Res.string.magpie_quotas_now)
     var tapX by remember(account.id) { mutableStateOf<Float?>(null) }
-    val series = remember(account) {
+    val palette = magpieSeries()
+    val series = remember(account, palette) {
         account.windows.mapIndexed { i, w ->
             val pts = w.readings
             val segs = mutableListOf(mutableListOf<Pair<Long, Double>>())
             pts.forEachIndexed { k, p -> if (k > 0 && pts[k - 1].second - p.second > 25) segs += mutableListOf(p) else segs.last() += p }
-            QuotasSeries(w.name, magpieSeriesColor(i), pts, segs.filter { it.isNotEmpty() }, w.current)
+            QuotasSeries(w.name, palette[i % palette.size], pts, segs.filter { it.isNotEmpty() }, w.current)
         }
     }
     val resets = account.windows.firstOrNull()?.resets.orEmpty().map { it * 1000 }
@@ -444,7 +452,7 @@ private fun QuotasHistoryChart(account: QuotasHistoryAccount, startMs: Long, now
     val stepMs = if (end - startMs <= 2 * QUOTAS_DAY_MS) 6 * 3_600_000L else QUOTAS_DAY_MS
     val words = TimeWords.current
     val use24 = uses24HourClock()
-    val axis = TextStyle(fontSize = 10.sp, color = textTint)
+    val axis = TextStyle(fontSize = 12.sp, color = textTint)
     val padL = 34.dp
     val padR = 10.dp
     val padT = 16.dp
@@ -551,8 +559,7 @@ private fun QuotasChartTip(at: Long, nowMs: Long, series: List<QuotasSeries>, x:
         Modifier
             .offset { IntOffset(left.roundToInt(), with(density) { 18.dp.roundToPx() }) }
             .width(tipWidth)
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, Theme[colors][stroke], shape)
+            .glass(shape)
             .padding(horizontal = 10.dp, vertical = 7.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {

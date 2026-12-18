@@ -12,6 +12,7 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import com.composables.icons.lucide.ArrowUp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -47,6 +48,8 @@ import com.composeunstyled.AnchorAlignment
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
+import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.core.magpie.Playground
 import dev.hermeskotlin.core.magpie.PlaygroundChatModel
 import dev.hermeskotlin.core.magpie.PlaygroundChatReply
@@ -274,6 +277,39 @@ private fun PlaygroundCompare(reply: PlaygroundReply, state: MagpiePlaygroundSta
         if (state.systemOpen) {
             TextField(state.system, Modifier.fillMaxWidth(), placeholder = stringResource(Res.string.magpie_playground_system_placeholder), singleLine = false, maxLines = 5)
         }
+        val upTo = when {
+            estimate.cost >= 0.01 -> magpieUsd(estimate.cost)
+            estimate.cost > 0 -> "$0.01"
+            else -> "$0"
+        }
+        val runWords = if (state.busy) stringResource(Res.string.magpie_playground_running)
+        else stringResource(Res.string.magpie_playground_run, pluralStringResource(Res.plurals.magpie_playground_models_n, picked.size, picked.size), upTo)
+        val run: () -> Unit = run@{
+            if (!ready) return@run
+            val body = Playground.chatBody(picked, promptText, systemText, state.maxTokens)
+            state.busy = true
+            state.error = null
+            scope.launch {
+                try {
+                    when (val result = actions!!.chat(body)) {
+                        is ApiResult.Success -> {
+                            val chat = result.value.decodeMagpie<PlaygroundChatReply>()
+                            val errors = result.value.magpieErrors
+                            if (errors.isNotEmpty() && chat.results.isEmpty()) state.error = errors.joinToString(" · ")
+                            else playgroundKeep(state, promptText, chat)
+                        }
+                        else -> state.error = result.errorMessage ?: failed
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    state.error = e.message ?: failed
+                } finally {
+                    state.busy = false
+                }
+            }
+        }
+        // The prompt as the chat's composer has it: the field, and a round send that turns gold once it can run.
         TextField(
             state.prompt,
             Modifier.fillMaxWidth().heightIn(min = 96.dp),
@@ -281,10 +317,24 @@ private fun PlaygroundCompare(reply: PlaygroundReply, state: MagpiePlaygroundSta
             placeholder = stringResource(Res.string.magpie_playground_prompt_placeholder),
             singleLine = false,
             maxLines = 10,
+            trailing = {
+                if (state.busy) {
+                    Box(Modifier.size(MinTouchTarget), contentAlignment = Alignment.Center) { Spinner() }
+                } else {
+                    IconButton(
+                        Lucide.ArrowUp,
+                        contentDescription = runWords,
+                        onClick = run,
+                        enabled = ready,
+                        tint = if (ready) Theme[colors][onAccent] else Theme[colors][textTertiary],
+                        containerColor = if (ready) Theme[colors][accent] else Theme[colors][surface3],
+                    )
+                }
+            },
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(Res.string.magpie_playground_max_output).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
-            MagpieChoices(Playground.OUTPUT_LIMITS, state.maxTokens, { state.maxTokens = it }, { magpieCount(it) }, Modifier.horizontalScroll(rememberScrollState()))
+            Text(stringResource(Res.string.magpie_playground_max_output), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
+            MagpieChoices(Playground.OUTPUT_LIMITS, state.maxTokens, { state.maxTokens = it }, { magpieCount(it) })
         }
         Text(
             if (picked.isEmpty()) stringResource(Res.string.magpie_playground_pick_one)
@@ -295,43 +345,15 @@ private fun PlaygroundCompare(reply: PlaygroundReply, state: MagpiePlaygroundSta
             style = Theme[typography][caption],
             color = Theme[colors][textTertiary],
         )
-        val upTo = when {
-            estimate.cost >= 0.01 -> magpieUsd(estimate.cost)
-            estimate.cost > 0 -> "$0.01"
-            else -> "$0"
-        }
+        // The gold send is the primary action; this says what a run costs and runs it too.
         Button(
-            if (state.busy) stringResource(Res.string.magpie_playground_running)
-            else stringResource(Res.string.magpie_playground_run, pluralStringResource(Res.plurals.magpie_playground_models_n, picked.size, picked.size), upTo),
-            onClick = {
-                if (!ready) return@Button
-                val body = Playground.chatBody(picked, promptText, systemText, state.maxTokens)
-                state.busy = true
-                state.error = null
-                scope.launch {
-                    try {
-                        when (val result = actions!!.chat(body)) {
-                            is ApiResult.Success -> {
-                                val chat = result.value.decodeMagpie<PlaygroundChatReply>()
-                                val errors = result.value.magpieErrors
-                                if (errors.isNotEmpty() && chat.results.isEmpty()) state.error = errors.joinToString(" · ")
-                                else playgroundKeep(state, promptText, chat)
-                            }
-                            else -> state.error = result.errorMessage ?: failed
-                        }
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        state.error = e.message ?: failed
-                    } finally {
-                        state.busy = false
-                    }
-                }
-            },
+            runWords,
+            onClick = run,
             modifier = Modifier.fillMaxWidth(),
             enabled = ready,
             loading = state.busy,
             leadingIcon = Lucide.Play,
+            variant = ButtonVariant.Secondary,
         )
         state.error?.let { MagpieNotice(stringResource(Res.string.magpie_playground_run_failed, it), MagpieTone.Warn) }
     }
@@ -370,7 +392,7 @@ private fun PlaygroundPicker(n: Int, model: PlaygroundChatModel?, id: String, on
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(Res.string.magpie_playground_model_n, n).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
+            Text(stringResource(Res.string.magpie_playground_model_n, n), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary], modifier = Modifier.weight(1f))
             if (onRemove != null) {
                 Text(
                     stringResource(Res.string.magpie_playground_remove),
@@ -390,7 +412,7 @@ private fun PlaygroundPicker(n: Int, model: PlaygroundChatModel?, id: String, on
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                     Text(model?.label ?: id, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
                     if (model != null && model.name.isNotBlank() && model.name != id) {
-                        Text(id, style = Theme[typography][code].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(id, style = Theme[typography][code].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
                 UnstyledIcon(Lucide.Pencil, contentDescription = stringResource(Res.string.magpie_playground_change), tint = Theme[colors][textTertiary], modifier = Modifier.size(13.dp).padding(top = 2.dp))
@@ -576,7 +598,7 @@ private fun PlaygroundResultCard(
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEach { (label, value) ->
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                                Text(label.uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary], maxLines = 1)
+                                Text(label, style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary], maxLines = 1)
                                 Text(value, style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold), color = Theme[colors][text], maxLines = 1)
                             }
                         }
@@ -590,7 +612,7 @@ private fun PlaygroundResultCard(
         when {
             r.answered -> {
                 val inner = RoundedCornerShape(Theme[radii][radiusMedium])
-                Column(Modifier.fillMaxWidth().background(Theme[colors][surface], inner).border(1.dp, Theme[colors][stroke], inner).padding(10.dp)) {
+                Column(Modifier.fillMaxWidth().glass(inner).padding(10.dp)) {
                     Box(Modifier.fillMaxWidth().heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
                         SelectionContainer {
                             Text(r.text, style = Theme[typography][bodySmall], color = Theme[colors][text])
@@ -639,7 +661,7 @@ private fun PlaygroundVoice(reply: PlaygroundReply, state: MagpiePlaygroundState
         val free = stringResource(Res.string.magpie_playground_free)
         var menu by remember { mutableStateOf(false) }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(Res.string.magpie_playground_speech_model).uppercase(), style = Theme[typography][eyebrow], color = Theme[colors][textTertiary])
+            Text(stringResource(Res.string.magpie_playground_speech_model), style = Theme[typography][dev.hermeskotlin.designsystem.label], color = Theme[colors][textTertiary])
             DropdownMenu(
                 expanded = menu,
                 onExpandedChange = { menu = it },

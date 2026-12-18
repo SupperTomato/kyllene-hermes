@@ -53,7 +53,7 @@ class MagpieCatalogueSnapshotTest {
 
     @Test
     fun phoneLight() {
-        val file = magpieSnapshot("catalogue-phone-light", heightDp = 3400) {
+        val file = magpieLunaSnapshot("catalogue-phone-light", heightDp = 3400, page = MagpieTab.Catalogue) {
             MagpieCatalogueView(data, meta, extra, initialCompare = listOf("acme/model-a", "beta/model-c"), initialKind = CatalogueKindId.Image)
         }
         assertTrue(file.length() > 1000)
@@ -61,13 +61,13 @@ class MagpieCatalogueSnapshotTest {
 
     @Test
     fun phoneDark() {
-        val file = magpieSnapshot("catalogue-phone-dark", heightDp = 2400, dark = true) { MagpieCatalogueView(data, meta, extra) }
+        val file = magpieLunaSnapshot("catalogue-phone-dark", heightDp = 2400, dark = true, page = MagpieTab.Catalogue) { MagpieCatalogueView(data, meta, extra) }
         assertTrue(file.length() > 1000)
     }
 
     @Test
     fun desktop() {
-        val file = magpieSnapshot("catalogue-desktop", widthDp = 1100, heightDp = 2000) {
+        val file = magpieLunaSnapshot("catalogue-desktop", widthDp = 1100, heightDp = 2000) {
             MagpieCatalogueView(data, meta, extra, initialCompare = listOf("acme/model-a", "acme/model-b", "beta/model-c"))
         }
         assertTrue(file.length() > 1000)
@@ -75,7 +75,7 @@ class MagpieCatalogueSnapshotTest {
 
     @Test
     fun listLayoutWhileExtrasLoad() {
-        val file = magpieSnapshot("catalogue-list", heightDp = 1800) {
+        val file = magpieLunaSnapshot("catalogue-list", heightDp = 1800) {
             MagpieCatalogueView(data, meta, MagpieLoad(loading = true), initialLayout = MagpieCatalogueLayout.List)
         }
         assertTrue(file.length() > 1000)

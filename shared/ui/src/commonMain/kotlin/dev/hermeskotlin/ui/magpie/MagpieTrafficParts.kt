@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -31,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.trafficChange
 import dev.hermeskotlin.designsystem.caption
 import dev.hermeskotlin.designsystem.colors
@@ -85,7 +87,7 @@ internal fun TrafficFact(
     valueSize: Int = 15,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(1.dp)) {
-        Text(name, style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(name, style = Theme[typography][caption].copy(fontSize = 12.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
             value,
             style = Theme[typography][caption].copy(fontSize = valueSize.sp, lineHeight = (valueSize + 5).sp, fontWeight = FontWeight.SemiBold),
@@ -94,7 +96,7 @@ internal fun TrafficFact(
             overflow = TextOverflow.Ellipsis,
         )
         if (!sub.isNullOrEmpty()) {
-            Text(sub, style = Theme[typography][caption].copy(fontSize = 11.sp, lineHeight = 14.sp), color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(sub, style = Theme[typography][caption].copy(fontSize = 12.sp, lineHeight = 16.sp), color = Theme[colors][textTertiary], maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -121,7 +123,7 @@ internal fun TrafficDelta(now: Double?, before: Double?, modifier: Modifier = Mo
     val amount = if (abs(change) >= 10) "×" + magpieFixed(1 + change, 0) else trafficRate(abs(change))
     Text(
         if (flat) arrow else "$arrow $amount",
-        style = Theme[typography][caption].copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
+        style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
         color = tone.color(),
         maxLines = 1,
         modifier = modifier,

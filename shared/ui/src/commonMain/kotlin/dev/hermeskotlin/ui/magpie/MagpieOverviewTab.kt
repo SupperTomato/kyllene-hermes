@@ -21,6 +21,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.designsystem.components.glass
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +49,11 @@ import com.composables.icons.lucide.Flame
 import com.composables.icons.lucide.History
 import com.composables.icons.lucide.Layers
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Sparkles
+import com.composables.icons.lucide.Zap
+import com.composables.icons.lucide.Database
+import com.composables.icons.lucide.Coins
+import com.composables.icons.lucide.Activity
 import com.composables.icons.lucide.Repeat
 import com.composables.icons.lucide.Sparkle
 import com.composables.icons.lucide.Timer
@@ -54,6 +63,7 @@ import com.composables.icons.lucide.X
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
+import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.core.magpie.LiveHealthBlock
 import dev.hermeskotlin.core.magpie.LiveHealthKind
 import dev.hermeskotlin.core.magpie.LiveHealthReply
@@ -264,10 +274,10 @@ private fun OverviewLiveStrip(live: LiveReply, nowMs: Long, onTab: (MagpieTab) -
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Theme[colors][surface], shape)
-            .border(1.dp, if (tone == MagpieTone.Good) Theme[colors][stroke] else tone.color().copy(alpha = 0.45f), shape)
+            .glass(shape)
+            .then(if (tone == MagpieTone.Good) Modifier else Modifier.border(1.dp, tone.color().copy(alpha = 0.45f), shape))
             .clickable(role = Role.Button, onClick = { onTab(MagpieTab.Live) })
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -278,7 +288,7 @@ private fun OverviewLiveStrip(live: LiveReply, nowMs: Long, onTab: (MagpieTab) -
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (count > 0) MagpieDot(tone) else UnstyledIcon(if (looping) Lucide.Repeat else Lucide.Timer, contentDescription = null, tint = tone.color(), modifier = Modifier.size(14.dp))
+                    if (count > 0 && !looping) MoonOrb(22.dp, MoonOrbState.Thinking) else UnstyledIcon(if (looping) Lucide.Repeat else Lucide.Timer, contentDescription = null, tint = tone.color(), modifier = Modifier.size(16.dp))
                     Text(
                         if (count > 0) pluralStringResource(Res.plurals.magpie_live_requests_in_flight, count, count) else stringResource(Res.string.magpie_overview_nothing_in_flight),
                         style = Theme[typography][bodySmall].copy(fontWeight = FontWeight.SemiBold),
@@ -396,8 +406,9 @@ private fun OverviewAlerts(reply: OverviewReply, live: LiveReply?, now: Instant,
     val visible = lines.filter { "${it.id}|${it.headline}" !in dismissed }.sortedBy { it.tone.ordinal }
     if (visible.isEmpty()) return
     val shown = if (all) visible else visible.take(3)
-    MagpieCard(padding = 10.dp) {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    // Each alert is its own tinted panel straight on the page, worst first: no card around them.
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        run {
             shown.forEach { line ->
                 val tone = when (line.tone) {
                     OverviewAlertTone.Bad -> MagpieTone.Bad
@@ -415,12 +426,7 @@ private fun OverviewAlerts(reply: OverviewReply, live: LiveReply?, now: Instant,
                         { MagpieLiveLink(openWords, { onTab(line.tab) }) }
                     } else null,
                     trailing = {
-                        UnstyledIcon(
-                            Lucide.X,
-                            contentDescription = dismiss,
-                            tint = Theme[colors][textTertiary],
-                            modifier = Modifier.clickable { dismissed += "${line.id}|${line.headline}" }.padding(2.dp).size(14.dp),
-                        )
+                        IconButton(Lucide.X, contentDescription = dismiss, onClick = { dismissed += "${line.id}|${line.headline}" }, tint = Theme[colors][textTertiary], iconSize = 16.dp)
                     },
                 )
             }
@@ -492,45 +498,70 @@ private fun OverviewKpis(traffic: OverviewTraffic, wide: Boolean) {
             if (m == OverviewMetric.Errors && (t.failShare ?: 0.0) >= 0.05) MagpieTone.Bad else MagpieTone.Neutral,
         )
     }
-    MagpieCard(
-        title = if (since != null) stringResource(Res.string.magpie_overview_since, since) else stringResource(Res.string.magpie_overview_last_30),
-        subtitle = when {
-            compare -> stringResource(Res.string.magpie_overview_change_note)
-            since != null -> pluralStringResource(Res.plurals.magpie_overview_active_days_so_far, activeDays, activeDays)
-            else -> null
-        },
-    ) {
-        MagpieLiveGrid(kpis, if (wide) 4 else 2, gap = 8.dp, equalHeight = true) { kpi, modifier -> KpiTile(kpi, modifier) }
+    MagpieSectionTitle(if (since != null) stringResource(Res.string.magpie_overview_since, since) else stringResource(Res.string.magpie_overview_last_30))
+    val note = when {
+        compare -> stringResource(Res.string.magpie_overview_change_note)
+        since != null -> pluralStringResource(Res.plurals.magpie_overview_active_days_so_far, activeDays, activeDays)
+        else -> null
+    }
+    if (note != null) {
+        Text(note, style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(start = 12.dp, end = 12.dp))
+    }
+    val palette = magpieSeries()
+    MagpieLiveGrid(kpis, if (wide) 4 else 2, gap = 10.dp, equalHeight = true) { kpi, modifier ->
+        KpiTile(kpi, palette[KPI_SERIES.getValue(kpi.metric)], modifier)
     }
 }
 
+/** Each headline's icon, in a circle of its sparkline's colour. */
+private val KPI_ICONS = mapOf(
+    OverviewMetric.Requests to Lucide.Activity, OverviewMetric.Tokens to Lucide.Layers, OverviewMetric.Cost to Lucide.Coins,
+    OverviewMetric.Cache to Lucide.Database, OverviewMetric.FirstToken to Lucide.Timer, OverviewMetric.Speed to Lucide.Zap,
+    OverviewMetric.Errors to Lucide.TriangleAlert, OverviewMetric.Output to Lucide.Sparkles,
+)
+
+/** Each headline's sparkline colour, by its place in the Luna palette. */
+private val KPI_SERIES = mapOf(
+    OverviewMetric.Requests to 0, OverviewMetric.Tokens to 1, OverviewMetric.Cost to 2, OverviewMetric.Cache to 6,
+    OverviewMetric.FirstToken to 4, OverviewMetric.Speed to 5, OverviewMetric.Errors to 3, OverviewMetric.Output to 1,
+)
+
+/** A headline as a glass tile: its name, the number large in Sora with its 7-day change, what it counts, its trend. */
 @Composable
-private fun KpiTile(kpi: Kpi, modifier: Modifier) {
-    val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+private fun KpiTile(kpi: Kpi, color: Color, modifier: Modifier) {
+    val shape = RoundedCornerShape(Theme[radii][radiusLarge])
     Column(
-        modifier.border(1.dp, Theme[colors][stroke], shape).padding(horizontal = 10.dp, vertical = 9.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        modifier.glass(shape).padding(start = 14.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Text(metricName(kpi.metric), style = Theme[typography][caption].copy(fontSize = 11.sp), color = Theme[colors][textTertiary], maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TintedIcon(KPI_ICONS.getValue(kpi.metric), color, size = TintedIconSize.Small)
             Text(
-                kpi.value,
-                style = Theme[typography][title].copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
-                color = if (kpi.tone == MagpieTone.Neutral) Theme[colors][text] else kpi.tone.color(),
+                metricName(kpi.metric),
+                style = Theme[typography][dev.hermeskotlin.designsystem.label].copy(fontSize = 12.5.sp, fontWeight = FontWeight.Medium),
+                color = Theme[colors][textTertiary],
                 maxLines = 1,
-                modifier = Modifier.weight(1f, fill = false),
+                overflow = TextOverflow.Ellipsis,
             )
-            kpi.delta?.let { DeltaChip(it, kpi.metric.invert) }
         }
+        BasicText(
+            kpi.value,
+            style = Theme[typography][title].copy(fontSize = 26.sp, lineHeight = 31.sp, color = kpi.tone.textColor()),
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 15.sp, maxFontSize = 26.sp),
+        )
+        kpi.delta?.let { DeltaChip(it, kpi.metric.invert) }
         Text(
             kpi.sub,
-            style = Theme[typography][caption].copy(fontSize = 11.sp),
+            style = Theme[typography][caption],
             color = Theme[colors][textSecondary],
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        kpi.spark?.takeIf { it.size > 1 }?.let { MagpieSparkline(it, Modifier.padding(top = 4.dp), height = 22.dp) }
+        kpi.spark?.takeIf { it.size > 1 }?.let {
+            MagpieSparkline(it, Modifier.padding(top = 6.dp), color = if (kpi.tone == MagpieTone.Bad) kpi.tone.color() else color, height = 28.dp, fill = true)
+        }
     }
 }
 
@@ -578,13 +609,12 @@ private fun OverviewTrendCard(traffic: OverviewTraffic, onTab: (MagpieTab) -> Un
         trailing = { OpenLink(MagpieTab.Traffic, onTab) },
     ) {
         MagpieChoices(TREND, metric, { metric = it }, { metricName(it) })
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(metricValue(metric, trend.now), style = Theme[typography][title].copy(fontSize = 24.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][text])
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(metricValue(metric, trend.now), style = Theme[typography][title].copy(fontSize = 30.sp, lineHeight = 35.sp), color = Theme[colors][text])
             Text(
                 listOfNotNull(stringResource(Res.string.magpie_overview_in_14_days), versus).joinToString(" · "),
                 style = Theme[typography][bodySmall],
                 color = Theme[colors][textSecondary],
-                modifier = Modifier.padding(bottom = 3.dp),
             )
         }
         when {
@@ -1002,7 +1032,7 @@ private fun OverviewKeyCard(reply: OverviewReply, key: OverviewKey?) {
             }
             if (key.tiers.isNotEmpty()) {
                 MagpieDivider()
-                Text(stringResource(Res.string.magpie_overview_routing).uppercase(), style = Theme[typography][caption].copy(fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][textTertiary])
+                Text(stringResource(Res.string.magpie_overview_routing), style = Theme[typography][caption].copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold), color = Theme[colors][textTertiary])
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     key.tiers.forEach { tier ->
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
