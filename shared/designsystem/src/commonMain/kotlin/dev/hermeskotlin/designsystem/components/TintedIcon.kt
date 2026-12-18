@@ -29,6 +29,8 @@ import dev.hermeskotlin.designsystem.surface2
 import dev.hermeskotlin.designsystem.text as textColor
 import dev.hermeskotlin.designsystem.heading
 import dev.hermeskotlin.designsystem.typography
+import dev.hermeskotlin.designsystem.LunaOklch
+import dev.hermeskotlin.designsystem.isWarmYellow
 
 /** The sizes a [TintedIcon] comes in, each with its glyph's size: rows 38, list avatars 44, menu tiles 56. */
 enum class TintedIconSize(val size: Dp, val glyph: Dp, val letter: TextUnit) {
@@ -104,14 +106,23 @@ fun TintedIcon(
 }
 
 /**
- * The circle and the glyph a [tint] gives a [TintedIcon] at night or at dawn (the design's `--ico-bg`, `--ico-fg`): at
- * night a translucent wash and the tint brightened toward the [ink] (the text colour); at dawn the tint as a pastel on
- * the [paper] (the raised glass) and deepened toward the ink.
+ * The circle and the glyph a [tint] gives a [TintedIcon] at night or at dawn. Worked out in OKLCH, so each keeps its
+ * hue: at night a soft circle of the tint, deepened and calmed (a translucent pastel over the navy sky turns grey, and
+ * amber brown), with the glyph in the full tint; at dawn a pastel circle with the tint deepened for the glyph. All
+ * seven tints stay apart. [ink] and [paper] are kept for callers; the mix no longer needs them.
  */
-fun tintedIconColors(tint: Color, night: Boolean, ink: Color, paper: Color): Pair<Color, Color> = if (night) {
-    tint.copy(alpha = 0.23f) to lerp(tint, ink, 0.12f)
-} else {
-    tint.copy(alpha = 0.30f).compositeOver(paper.copy(alpha = 1f)) to lerp(ink, tint, 0.42f)
+@Suppress("UNUSED_PARAMETER")
+fun tintedIconColors(tint: Color, night: Boolean, ink: Color, paper: Color): Pair<Color, Color> {
+    val t = LunaOklch.of(tint)
+    return if (night) {
+        // Yellows go brown when darkened: they sit a step lighter and calmer.
+        val warm = t.isWarmYellow()
+        val fill = LunaOklch(if (warm) 0.44f else 0.39f, minOf(t.c * 0.6f, if (warm) 0.05f else 0.062f), t.h).toColor()
+        fill to tint
+    } else {
+        val fill = LunaOklch(0.935f, minOf(t.c * 0.42f, 0.05f), t.h).toColor()
+        fill to LunaOklch(0.45f, (t.c * 1.25f).coerceIn(0.03f, 0.14f), t.h).toColor()
+    }
 }
 
 /** The rounded square a reply card's header icon sits in. */
