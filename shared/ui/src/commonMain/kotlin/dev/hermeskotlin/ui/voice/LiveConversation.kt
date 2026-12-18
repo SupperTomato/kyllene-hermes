@@ -153,6 +153,8 @@ internal class LiveConversation(
     private var steered = false
     /** The dialect the call's events speak, named by the gateway's answer to the offer ([answered]). */
     @Volatile private var wire = LiveWireProtocol.Live
+    /** The call speaks the frameless dialect (a ChatGPT sign-in): its handoffs carry no words ([LiveEvent.Delegation]). */
+    private val frameless get() = wire == LiveWireProtocol.FramelessBidi
     /** The connection dropped and a new session for the call is being opened ([redial]). */
     @Volatile private var reconnecting = false
     /** The new session is to be told it's back, once it's up. */
@@ -430,7 +432,39 @@ internal class LiveConversation(
         val reader = launch {
             var utterance = StringBuilder()
             var settle: Job? = null
+            // A frameless handoff (ChatGPT sign-in) carries no words and can come on either side of the person's last
+            // word: it's paired with one settled utterance, never with the last user turn in the chat (upstream #740).
+            var eligible = true
+            var ready: String? = null
+            var pending: String? = null
+            var deadline: Job? = null
+            fun handOver(id: String, words: String) {
+                pending = null
+                deadline?.cancel()
+                ready = null
+                if (asking != null || session.state.value.inputRequests.isNotEmpty()) {
+                    send(LiveCommands.commentary(nextId("say"), id, WAITING_ELSEWHERE))
+                } else if (answeredUpTo == null && !ended.isCompleted) {
+                    delegate(id, words, delegationPrompt(contextWindow()).context)
+                }
+            }
+            fun waitForWords(id: String) {
+                // The latest handoff wins, but it doesn't push the deadline back.
+                pending = id
+                if (deadline?.isActive == true) return
+                deadline = launch {
+                    delay(HANDOFF_WAIT_MS)
+                    val expired = pending ?: return@launch
+                    pending = null
+                    send(LiveCommands.commentary(nextId("say"), expired, if (answeredUpTo != null) ALREADY_ANSWERED else REPEAT_REQUEST))
+                }
+            }
             while (true) {
+            // A new session (after a drop or standby) never answers a handoff the old one made.
+            pending = null
+            deadline?.cancel()
+            ready = null
+            eligible = true
             val events = call.events
             try {
             for (raw in events) {
@@ -474,15 +508,35 @@ internal class LiveConversation(
                         }
                         // The voice answers a bare "stop" itself and never hands it over, so the whole utterance is
                         // judged once it settles: "stop" ends the call, "stop the container" is a request.
+                        ready = null
+                        // Words said while Hermes waits on an answer, or right after one, are never a new request.
+                        if (frameless && (asking != null || session.state.value.inputRequests.isNotEmpty() || answeredUpTo != null)) {
+                            eligible = false
+                        }
                         utterance.append(event.fragment.text)
                         settle?.cancel()
                         settle = launch {
                             delay(UTTERANCE_SETTLE_MS)
+                            val canDelegate = eligible
+                            eligible = true
                             val said = utterance.toString()
                             utterance = StringBuilder()
                             if (isVoiceStopCommand(said)) {
                                 finish(LiveCallEndReason.Goodbye, null)
                                 return@launch
+                            }
+                            if (frameless && said.isNotBlank() && canDelegate && answeredUpTo == null) {
+                                val words = said.trim().replace(SPACES, " ")
+                                val id = pending
+                                if (id != null) {
+                                    handOver(id, words)
+                                } else if (asking == null && session.state.value.inputRequests.isEmpty()) {
+                                    // Ready for a handoff that comes a little after; the voice may answer it itself.
+                                    ready = words
+                                    delay(NEW_WORDS_WAIT_MS)
+                                    ready = null
+                                    return@launch
+                                }
                             }
                             // The voice may well talk on instead of handing the answer over: a clear one is taken
                             // as it is.
@@ -493,13 +547,23 @@ internal class LiveConversation(
                         }
                     }
                     is LiveEvent.Delegation -> {
-                        val ask = delegationPrompt(contextWindow())
+                        // Frameless: the request is the utterance it pairs with ([handOver]), not the last user turn.
+                        val ask = if (frameless) null else delegationPrompt(contextWindow())
                         val asked = asking
                         when {
-                            ask.prompt.isNotEmpty() && isVoiceStopCommand(ask.prompt) -> finish(LiveCallEndReason.Goodbye, null)
+                            ask != null && ask.prompt.isNotEmpty() && isVoiceStopCommand(ask.prompt) -> finish(LiveCallEndReason.Goodbye, null)
                             // The answer to what Hermes asked, not a new request: the turn waiting on it goes on.
                             // Once one taken meanwhile is in, it's that one.
                             asked != null -> launch { answerAsked(event.id, asked) }
+                            ask == null -> {
+                                val words = ready
+                                when {
+                                    session.state.value.inputRequests.isNotEmpty() ->
+                                        send(LiveCommands.commentary(nextId("say"), event.id, WAITING_ELSEWHERE))
+                                    words == null -> waitForWords(event.id)
+                                    else -> handOver(event.id, words)
+                                }
+                            }
                             // Nothing said since the answer, yet: the same answer handed over again, unless new words
                             // come in late.
                             answeredUpTo != null -> launch {
@@ -931,7 +995,9 @@ internal class LiveConversation(
 
     /** Hands [markdown] to the voice as it should sound; false when none of it is speakable. */
     private fun speak(delegationId: String?, markdown: String): Boolean {
-        val chunks = commentaryChunks(speakableText(markdown))
+        val text = speakableText(markdown)
+        // Frameless splits by UTF-8 bytes as it sends ([encodeLiveEvent]); splitting by UTF-16 first can tear a pair.
+        val chunks = if (frameless) listOf(text.replace(SPACES, " ").trim()).filter { it.isNotEmpty() } else commentaryChunks(text)
         for (chunk in chunks) send(LiveCommands.commentary(nextId("say"), delegationId, chunk))
         return chunks.isNotEmpty()
     }
@@ -1107,6 +1173,10 @@ internal class LiveConversation(
         const val MAX_ANSWER_MS = 20_000L
         /** How long a handover right after an answer waits for words of its own before it's taken as that answer. */
         const val NEW_WORDS_WAIT_MS = 4_000L
+        /** How long a frameless handoff waits for the words it hands over before the voice is told to ask again. */
+        const val HANDOFF_WAIT_MS = 8_000L
+        const val REPEAT_REQUEST = "I didn't get the full request. Ask the user to repeat it."
+        val SPACES = Regex("\\s+")
         const val LOCK_CHECK_MS = 1_000L
         /** How long a follow-up waits for the turn it steers into to start (DelegationBridge: 8 s). */
         const val STEER_WAIT_MS = 8_000L

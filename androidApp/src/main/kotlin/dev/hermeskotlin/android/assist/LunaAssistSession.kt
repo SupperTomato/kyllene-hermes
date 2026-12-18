@@ -183,7 +183,8 @@ class LunaAssistSession(context: Context) :
         super.onHide()
         get<AppVisibility>().assistantShown(false)
         if (currentAction == AssistantEntryAction.ShowPanel) {
-            model.voice.cancelDictation()
+            // Gives up the microphone, and a listening start still waiting for the panel (#418).
+            model.hide()
             // Closing the assistant stops its voice too.
             model.stopSpeaking()
             if (lifecycleRegistry.currentState.isAtLeast(Lifecycle.State.STARTED)) {

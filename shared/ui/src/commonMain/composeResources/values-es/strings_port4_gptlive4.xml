@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_gl_assistant_chat_unavailable">No se pudo abrir el chat elegido para el asistente: ya no está en este gateway. Elige otro en Ajustes › Atajos y automatización › Chat del asistente digital.</string>
+    <string name="port4_gl_call_search">Buscar por título, ID o mensaje</string>
+    <string name="port4_gl_call_no_matches">No hay chats que coincidan.</string>
+</resources>

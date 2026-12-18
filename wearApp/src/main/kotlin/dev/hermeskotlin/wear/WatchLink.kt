@@ -262,6 +262,8 @@ class WatchLink(
     private var watchCall: WatchCall? = null
     private var callJob: Job? = null
     private var callUpdateSeq = 0
+    /** The call on screen speaks the frameless dialect ([CallUpdate.frameless]): its mute is named differently. */
+    private var callFrameless = false
     private var callEventsSeq = 0
     private var callSends = InOrder<CallEvents> {}
     private var callSendGap: Job? = null
@@ -476,6 +478,7 @@ class WatchLink(
             val ringing = launch { ringCall(defaultRequestId) { playCallRingback(context) } }
             val call = WatchCall(context)
             watchCall = call
+            callFrameless = false
             // This call's silence, measured here where its audio is.
             val silence = WatchSilence(SystemClock::elapsedRealtime)
             try {
@@ -600,7 +603,7 @@ class WatchLink(
         val now = _call.value?.takeIf { it.stage == CallStage.Live } ?: return
         val muted = !now.muted
         watchCall?.setMuted(muted)
-        watchCall?.send(muteEvent(UUID.randomUUID().toString(), muted))
+        watchCall?.send(muteEvent(UUID.randomUUID().toString(), muted, callFrameless))
         _call.update { if (it?.id == now.id) it.copy(muted = muted, level = 0f) else it }
     }
 
@@ -647,6 +650,7 @@ class WatchLink(
         update.chatId?.let { store.adoptChat(it, update.title ?: store.chat.value.title, update.scope) }
         matchHistorySelection()
         store.setStats(update.model, update.contextPercent)
+        if (update.frameless) callFrameless = true
         if (update.phase == CallPhase.Ended) {
             finishCall(now.id, update.error)
             return
@@ -978,10 +982,20 @@ internal fun eventType(raw: String): String? = runCatching {
     (WearJson.json.parseToJsonElement(raw) as? JsonObject)?.get("type")?.jsonPrimitive?.contentOrNull
 }.getOrNull()
 
-/** Tells the voice model the microphone is off or on again (its `session.input_audio.mute`). */
-internal fun muteEvent(id: String, muted: Boolean): String = buildJsonObject {
+/**
+ * Tells the voice model the microphone is off or on again: `session.input_audio.mute` on the Live API, and
+ * `input_audio.pause`/`resume` on a [frameless] call, which refuses the other names (upstream #740).
+ */
+internal fun muteEvent(id: String, muted: Boolean, frameless: Boolean = false): String = buildJsonObject {
     put("event_id", id)
-    put("type", if (muted) "session.input_audio.mute" else "session.input_audio.unmute")
+    put(
+        "type",
+        when {
+            frameless -> if (muted) "input_audio.pause" else "input_audio.resume"
+            muted -> "session.input_audio.mute"
+            else -> "session.input_audio.unmute"
+        },
+    )
 }.toString()
 
 /** A reply as it should sound in the watch's own voice: the words, without the markdown around them. */

@@ -7,6 +7,7 @@ import dev.hermeskotlin.core.phone.CallOutcome
 import dev.hermeskotlin.core.phone.liveOpener
 import dev.hermeskotlin.core.voice.AudioApi
 import dev.hermeskotlin.core.voice.LiveCall
+import dev.hermeskotlin.core.voice.LiveWireProtocol
 import dev.hermeskotlin.core.wear.CallChat
 import dev.hermeskotlin.core.wear.WatchOutbox
 import dev.hermeskotlin.core.wear.WatchRelay
@@ -245,7 +246,11 @@ class WatchCalls(
                     if (agent?.isPending == false) error(getString(Res.string.watch_call_lost))
                     // Sent only on the sign-in its account was read for.
                     when (val result = audio.startVoiceLive(chat.gateway, offer, conversation.history(), chat.profile, authority = memory.recording?.authority)) {
-                        is ApiResult.Success -> conversation.answered(result.value).ifBlank { error(getString(Res.string.voice_error_live_no_answer)) }
+                        is ApiResult.Success -> {
+                            // The watch mutes in the call's dialect too, and forwards its events (upstream #740).
+                            if (result.value.protocol == LiveWireProtocol.FramelessBidi) last = last.copy(frameless = true)
+                            conversation.answered(result.value).ifBlank { error(getString(Res.string.voice_error_live_no_answer)) }
+                        }
                         else -> error(liveFailure(result))
                     }
                 }

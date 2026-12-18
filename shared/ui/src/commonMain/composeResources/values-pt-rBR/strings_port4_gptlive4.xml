@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_gl_assistant_chat_unavailable">Não foi possível abrir a conversa escolhida para o assistente: ela não existe mais neste gateway. Escolha outra em Configurações › Atalhos e automação › Conversa do assistente digital.</string>
+    <string name="port4_gl_call_search">Buscar por título, ID ou mensagem</string>
+    <string name="port4_gl_call_no_matches">Nenhuma conversa correspondente.</string>
+</resources>

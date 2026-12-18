@@ -404,6 +404,11 @@ data class CallUpdate(
     val silenceSeconds: Int? = null,
     /** Hermes's turn waits on the person's answer though [thinking]: the watch's silence runs then. */
     val waiting: Boolean = false,
+    /**
+     * The call speaks the frameless dialect (GPT-Live on a ChatGPT sign-in): the watch mutes with `input_audio.pause`
+     * and `input_audio.resume` there, as the phone does ([CALL_EVENT_TYPES] has its events too).
+     */
+    val frameless: Boolean = false,
 )
 
 /** Display-only artwork, carried outside the SDP and caption messages. */
@@ -458,6 +463,10 @@ val CALL_EVENT_TYPES = setOf(
     "session.delegation.created",
     "session.closed",
     "error",
+    // The frameless dialect's (a ChatGPT sign-in's call): their names don't overlap the Live API's.
+    "input_transcript.added",
+    "output_transcript.added",
+    "delegation.created",
 )
 
 /** How every message on [WearPaths] is written. Unknown fields are skipped, so either app can be the newer. */

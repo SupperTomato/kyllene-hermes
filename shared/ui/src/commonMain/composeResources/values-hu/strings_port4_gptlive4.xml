@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_gl_assistant_chat_unavailable">Nem sikerült megnyitni az asszisztenshez választott csevegést: ezen az átjárón már nincs meg. Válassz másikat itt: Beállítások › Parancsikonok és automatizálás › A digitális asszisztens csevegése.</string>
+    <string name="port4_gl_call_search">Keresés cím, azonosító vagy üzenet alapján</string>
+    <string name="port4_gl_call_no_matches">Nincs egyező csevegés.</string>
+</resources>

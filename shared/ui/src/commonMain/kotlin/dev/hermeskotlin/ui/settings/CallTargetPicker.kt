@@ -1,6 +1,14 @@
+@file:OptIn(kotlinx.coroutines.FlowPreview::class)
+
 package dev.hermeskotlin.ui.settings
 
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.runtime.snapshotFlow
+import com.composables.icons.lucide.Search
+import dev.hermeskotlin.designsystem.components.TextField
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -79,7 +87,14 @@ internal fun CallTargetPicker(
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var retry by remember { mutableStateOf(0) }
-    LaunchedEffect(gateway.url, mode, offset, retry) {
+    // The chats can be searched by title, ID or words in them, as the assistant's picker does (upstream #418).
+    val query = rememberTextFieldState()
+    var searched by remember { mutableStateOf("") }
+    LaunchedEffect(query) {
+        // Typing settles before the gateway is asked.
+        snapshotFlow { query.text.toString().trim() }.distinctUntilChanged().debounce(CALL_SEARCH_SETTLE_MS).collect { searched = it }
+    }
+    LaunchedEffect(gateway.url, mode, offset, retry, searched) {
         if (mode == 0) return@LaunchedEffect
         loading = true
         error = null
@@ -87,6 +102,9 @@ internal fun CallTargetPicker(
             val result = viewModel.callProfiles(gateway)
             if (result is ApiResult.Success) profiles = result.value.profiles
             else error = result.errorMessage
+        } else if (searched.isNotEmpty()) {
+            val result = viewModel.assistantChats(gateway, searched)
+            if (result is ApiResult.Success) page = SessionPage(sessions = result.value, total = result.value.size) else error = result.errorMessage
         } else {
             val result = viewModel.callSessions(gateway, offset)
             if (result is ApiResult.Success) page = result.value else error = result.errorMessage
@@ -101,6 +119,9 @@ internal fun CallTargetPicker(
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(Res.string.call_target_title), modifier = Modifier.weight(1f), style = Theme[typography][title], color = Theme[colors][text])
                 if (mode != 0) Button(stringResource(Res.string.common_back), variant = ButtonVariant.Ghost, onClick = { mode = 0; offset = 0 })
+            }
+            if (mode == 1) {
+                TextField(query, Modifier.fillMaxWidth(), placeholder = stringResource(Res.string.port4_gl_call_search), leadingIcon = Lucide.Search, clearable = true)
             }
             when {
                 mode == 0 -> {
@@ -132,14 +153,19 @@ internal fun CallTargetPicker(
                     }
                 }
                 else -> {
-                    if (page.sessions.isEmpty()) Text(stringResource(Res.string.call_target_no_sessions), color = Theme[colors][text])
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val searching = searched.isNotEmpty()
+                    if (page.sessions.isEmpty()) {
+                        Text(stringResource(if (searching) Res.string.port4_gl_call_no_matches else Res.string.call_target_no_sessions), color = Theme[colors][text])
+                    }
+                    // Search hits come as one list; the pages are the latest chats'.
+                    if (!searching) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         if (offset > 0) Button(stringResource(Res.string.call_target_previous), variant = ButtonVariant.Ghost, onClick = { offset = (offset - 50).coerceAtLeast(0) })
                         // Pinned rows can be backfilled outside the requested 50-session window.
                         if (offset + 50 < page.total) Button(stringResource(Res.string.call_target_next), variant = ButtonVariant.Ghost, onClick = { offset += 50 })
                     }
                     page.sessions.forEach { session ->
-                        CallTargetCard(session.displayTitle, session.preview?.takeIf { it.isNotBlank() } ?: stringResource(Res.string.call_target_continue), selected?.sessionId == session.id, {
+                        val detail = (if (searching) session.snippet ?: session.preview else session.preview)?.takeIf { it.isNotBlank() }
+                        CallTargetCard(session.displayTitle, detail ?: stringResource(Res.string.call_target_continue), selected?.sessionId == session.id, {
                             onSelect(CallTarget(sessionId = session.id, label = session.displayTitle))
                         }) { UnstyledIcon(Lucide.MessagesSquare, contentDescription = null, tint = Theme[colors][textSecondary], modifier = Modifier.size(32.dp)) }
                     }
@@ -149,6 +175,9 @@ internal fun CallTargetPicker(
         }
     }
 }
+
+/** How long typing in the chat search settles before the gateway is asked. */
+private const val CALL_SEARCH_SETTLE_MS = 300L
 
 /** Same rounded surfaces and selected wash as Luna's bot cards; the entire row is selectable. */
 @Composable
