@@ -27,4 +27,11 @@
     <string name="port4_chatlist4_away_loading">Lecture de ses bots…</string>
     <string name="port4_chatlist4_away_failed">Impossible de lire ses bots pour l’instant.</string>
     <string name="port4_chatlist4_away_open">Ouvrir %1$s sur %2$s</string>
+    <string name="port4_chatlist4_relay">Relais entre les bots des passerelles</string>
+    <string name="port4_chatlist4_relay_detail">Permet à un bot de l’une de vos passerelles d’écrire à un bot d’une autre (message_agent @bot). Tant que Luna est ouverte, elle indique à chaque passerelle les bots des autres toutes les 60 secondes, consulte la boîte d’envoi de chaque passerelle toutes les 30 secondes (aussitôt qu’une passerelle signale un message en attente) et transporte chaque message et sa réponse. Seules vos passerelles connectées y participent. Rien ne tourne quand Luna est fermée. Désactivez-le ici pour l’arrêter.</string>
+    <string name="port4_chatlist4_relay_running">Relais actif · %1$d messages transmis</string>
+    <string name="port4_chatlist4_relay_waiting">En attente : fonctionne quand Luna est ouverte avec au moins deux passerelles connectées (%1$d transmis)</string>
+    <string name="port4_chatlist4_relay_gw_ok">relaie</string>
+    <string name="port4_chatlist4_relay_gw_missing">le Hermes de cette passerelle n’a pas de relais (bot_relay)</string>
+    <string name="port4_chatlist4_relay_gw_checking">vérification…</string>
 </resources>

@@ -789,6 +789,8 @@ private fun Home(
     val alerts = settings.otherChatsAlerts
     LaunchedEffect(alerts, settings.otherChatsBanner) { others.setOtherChats(alerts, banner = settings.otherChatsBanner) }
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    // Bots on different gateways reach each other through the app while it is open and the relay is on (chatlist4).
+    dev.hermeskotlin.ui.chatlist4.ChatList4RelayHost(settings.chatList4Relay, lifecycleState.isAtLeast(Lifecycle.State.STARTED))
     // A page drawn over the chat (Settings, a plugin, the bot editor) hides it too: a banner there would time out unseen.
     val pageShown = mainPage.content != null
     val chatShown = lifecycleState.isAtLeast(Lifecycle.State.STARTED) && openRoom == null && desktopRoom == null &&

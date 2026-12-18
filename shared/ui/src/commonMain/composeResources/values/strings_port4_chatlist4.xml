@@ -27,4 +27,11 @@
     <string name="port4_chatlist4_away_loading">Reading its bots…</string>
     <string name="port4_chatlist4_away_failed">Couldn’t read its bots just now.</string>
     <string name="port4_chatlist4_away_open">Open %1$s on %2$s</string>
+    <string name="port4_chatlist4_relay">Relay between gateways’ bots</string>
+    <string name="port4_chatlist4_relay_detail">Lets a bot on one of your gateways message a bot on another (message_agent @bot). While Luna is open, it tells each gateway about the bots on the others every 60 seconds, checks each gateway’s outbox every 30 seconds (at once when a gateway says one is waiting), and carries each message and its reply across. Only your signed-in gateways take part. Nothing runs while Luna is closed. Turn it off here to stop it.</string>
+    <string name="port4_chatlist4_relay_running">Relaying now · %1$d messages passed on</string>
+    <string name="port4_chatlist4_relay_waiting">Waiting: it runs while Luna is open with two or more gateways signed in (%1$d passed on)</string>
+    <string name="port4_chatlist4_relay_gw_ok">relays</string>
+    <string name="port4_chatlist4_relay_gw_missing">this gateway’s Hermes has no relay (bot_relay)</string>
+    <string name="port4_chatlist4_relay_gw_checking">checking…</string>
 </resources>

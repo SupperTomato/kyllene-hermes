@@ -27,4 +27,11 @@
     <string name="port4_chatlist4_away_loading">正在读取机器人…</string>
     <string name="port4_chatlist4_away_failed">暂时无法读取它的机器人。</string>
     <string name="port4_chatlist4_away_open">在 %2$s 上打开 %1$s</string>
+    <string name="port4_chatlist4_relay">在网关的机器人之间转发</string>
+    <string name="port4_chatlist4_relay_detail">让你一个网关上的机器人可以给另一个网关上的机器人发消息（message_agent @bot）。Luna 打开时，它每 60 秒告诉每个网关其他网关上的机器人，每 30 秒检查一次每个网关的发件箱（网关提示有待发消息时立即检查），并转交每条消息及其回复。只有你已登录的网关参与。Luna 关闭时不运行任何内容。在此关闭即可停止。</string>
+    <string name="port4_chatlist4_relay_running">正在转发 · 已转交 %1$d 条消息</string>
+    <string name="port4_chatlist4_relay_waiting">等待中：在 Luna 打开且已登录两个或以上网关时运行（已转交 %1$d 条）</string>
+    <string name="port4_chatlist4_relay_gw_ok">可转发</string>
+    <string name="port4_chatlist4_relay_gw_missing">此网关的 Hermes 不支持转发（bot_relay）</string>
+    <string name="port4_chatlist4_relay_gw_checking">检查中…</string>
 </resources>

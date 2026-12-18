@@ -3,6 +3,7 @@ package dev.hermeskotlin.ui.chatlist4
 import androidx.compose.runtime.Composable
 import com.composables.icons.lucide.Bot
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Route
 import com.composables.icons.lucide.Server
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.ui.resources.*
@@ -32,4 +33,13 @@ internal fun ChatList4SettingsRows(settings: AppSettings, onUpdate: ((AppSetting
         onCheckedChange = { on -> onUpdate { it.copy(chatList4 = it.chatList4.copy(otherGatewaysBots = on)) } },
         icon = Lucide.Bot,
     )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port4_chatlist4_relay),
+        detail = stringResource(Res.string.port4_chatlist4_relay_detail),
+        checked = settings.chatList4Relay,
+        onCheckedChange = { on -> onUpdate { it.copy(chatList4Relay = on) } },
+        icon = Lucide.Route,
+    )
+    if (settings.chatList4Relay) RelayStatusLines()
 }

@@ -27,4 +27,11 @@
     <string name="port4_chatlist4_away_loading">Bots werden gelesen…</string>
     <string name="port4_chatlist4_away_failed">Die Bots konnten gerade nicht gelesen werden.</string>
     <string name="port4_chatlist4_away_open">%1$s auf %2$s öffnen</string>
+    <string name="port4_chatlist4_relay">Relais zwischen Bots verschiedener Gateways</string>
+    <string name="port4_chatlist4_relay_detail">Lässt einen Bot auf einem deiner Gateways einem Bot auf einem anderen schreiben (message_agent @bot). Solange Luna offen ist, teilt es jedem Gateway alle 60 Sekunden die Bots der anderen mit, prüft alle 30 Sekunden den Postausgang jedes Gateways (sofort, wenn ein Gateway eine wartende Nachricht meldet) und trägt jede Nachricht und ihre Antwort hinüber. Nur deine angemeldeten Gateways machen mit. Ist Luna geschlossen, läuft nichts. Hier ausschalten, um es zu beenden.</string>
+    <string name="port4_chatlist4_relay_running">Leitet gerade weiter · %1$d Nachrichten weitergegeben</string>
+    <string name="port4_chatlist4_relay_waiting">Wartet: läuft, solange Luna offen ist und mindestens zwei Gateways angemeldet sind (%1$d weitergegeben)</string>
+    <string name="port4_chatlist4_relay_gw_ok">leitet weiter</string>
+    <string name="port4_chatlist4_relay_gw_missing">das Hermes dieses Gateways hat kein Relais (bot_relay)</string>
+    <string name="port4_chatlist4_relay_gw_checking">wird geprüft…</string>
 </resources>

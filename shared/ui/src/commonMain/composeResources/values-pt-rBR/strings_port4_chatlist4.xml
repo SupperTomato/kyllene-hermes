@@ -27,4 +27,11 @@
     <string name="port4_chatlist4_away_loading">Lendo os bots…</string>
     <string name="port4_chatlist4_away_failed">Não foi possível ler os bots agora.</string>
     <string name="port4_chatlist4_away_open">Abrir %1$s em %2$s</string>
+    <string name="port4_chatlist4_relay">Retransmissão entre bots de gateways</string>
+    <string name="port4_chatlist4_relay_detail">Permite que um bot de um dos seus gateways mande mensagem a um bot de outro (message_agent @bot). Enquanto a Luna está aberta, ela informa cada gateway sobre os bots dos outros a cada 60 segundos, verifica a caixa de saída de cada gateway a cada 30 segundos (na hora, quando um gateway avisa que há uma esperando) e leva cada mensagem e sua resposta. Só seus gateways conectados participam. Com a Luna fechada, nada roda. Desligue aqui para parar.</string>
+    <string name="port4_chatlist4_relay_running">Retransmitindo · %1$d mensagens repassadas</string>
+    <string name="port4_chatlist4_relay_waiting">Aguardando: roda com a Luna aberta e dois ou mais gateways conectados (%1$d repassadas)</string>
+    <string name="port4_chatlist4_relay_gw_ok">retransmite</string>
+    <string name="port4_chatlist4_relay_gw_missing">o Hermes deste gateway não tem retransmissão (bot_relay)</string>
+    <string name="port4_chatlist4_relay_gw_checking">verificando…</string>
 </resources>

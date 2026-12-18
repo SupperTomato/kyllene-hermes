@@ -27,4 +27,11 @@
     <string name="port4_chatlist4_away_loading">Botok beolvasása…</string>
     <string name="port4_chatlist4_away_failed">A botjait most nem sikerült beolvasni.</string>
     <string name="port4_chatlist4_away_open">%1$s megnyitása itt: %2$s</string>
+    <string name="port4_chatlist4_relay">Továbbítás az átjárók botjai között</string>
+    <string name="port4_chatlist4_relay_detail">Lehetővé teszi, hogy az egyik átjáród botja üzenjen egy másik átjáró botjának (message_agent @bot). Amíg a Luna nyitva van, 60 másodpercenként közli minden átjáróval a többiek botjait, 30 másodpercenként (azonnal, ha egy átjáró jelzi, hogy üzenet vár) átnézi minden átjáró kimenő postáját, és átviszi az üzeneteket és a válaszokat. Csak a bejelentkezett átjáróid vesznek részt. Ha a Luna zárva van, semmi sem fut. Itt kapcsold ki a leállításhoz.</string>
+    <string name="port4_chatlist4_relay_running">Továbbítás folyamatban · %1$d üzenet továbbítva</string>
+    <string name="port4_chatlist4_relay_waiting">Várakozik: akkor fut, ha a Luna nyitva van, és legalább két átjáróra be vagy jelentkezve (%1$d továbbítva)</string>
+    <string name="port4_chatlist4_relay_gw_ok">továbbít</string>
+    <string name="port4_chatlist4_relay_gw_missing">ennek az átjárónak a Hermese nem tud továbbítani (bot_relay)</string>
+    <string name="port4_chatlist4_relay_gw_checking">ellenőrzés…</string>
 </resources>
