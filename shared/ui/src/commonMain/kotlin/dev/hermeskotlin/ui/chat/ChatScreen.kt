@@ -2925,7 +2925,9 @@ private fun Messages(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().nestedScroll(readBack).lunaChatTopFade(topInset)
-                .then(if (controlHaze != null) Modifier.hazeSource(controlHaze) else Modifier),
+                .then(if (controlHaze != null) Modifier.hazeSource(controlHaze) else Modifier)
+                // Two fingers to the next recent chat, or a pinch for all of them, when turned on (chatnav4).
+                .then(with(dev.hermeskotlin.ui.chatnav4.ChatNav4Gestures) { Modifier.recents() }),
             contentPadding = PaddingValues(start = side, end = side, top = 12.dp + topInset, bottom = 12.dp + bottomInset),
             verticalArrangement = Arrangement.spacedBy(if (reveals.isEmpty()) gap else 0.dp, if (LocalAppSettings.current.readingMode) Alignment.Top else Alignment.Bottom),
         ) {
@@ -3081,6 +3083,8 @@ private fun Messages(
         )
         // After a jump to a quote or a heading: back to where the reader was (composer3).
         dev.hermeskotlin.ui.composer3.Composer3ReturnPill(Modifier.align(Alignment.BottomCenter).padding(bottom = bottomInset + 16.dp))
+        // Getting around the chat (chatnav4): the recents switcher's cards, the sticky prompt, the timeline rail.
+        dev.hermeskotlin.ui.chatnav4.ChatNav4TranscriptLayer(messages, listState, top = windowControlsHeight() + topInset, bottom = bottomInset)
         // Where there's room beside the reading column: a tick per prompt to jump to (PromptNavigatorRail.kt).
         if (LocalAppSettings.current.promptNavigatorRail && maxWidth >= READING_WIDTH + 64.dp) {
             PromptNavigatorRail(

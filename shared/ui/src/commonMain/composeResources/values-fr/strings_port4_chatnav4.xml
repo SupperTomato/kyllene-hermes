@@ -8,4 +8,16 @@
     <string name="port4_chatnav4_sort_title_az">Titre A–Z</string>
     <string name="port4_chatnav4_filter_options">Options</string>
     <string name="port4_chatnav4_filter_done">OK</string>
+    <string name="port4_chatnav4_settings_group">Naviguer entre les discussions</string>
+    <string name="port4_chatnav4_recents_setting">Balayer entre les discussions récentes</string>
+    <string name="port4_chatnav4_recents_setting_detail">Balayez latéralement à deux doigts sur une discussion pour ouvrir la discussion récente suivante ou précédente ; pincez à deux doigts pour toutes les voir en cartes. Un seul doigt, et un tableau large ou un bloc de code défilé latéralement, ne déclenchent rien. Rien n’est envoyé. Désactivé : les gestes de la discussion restent inchangés.</string>
+    <string name="port4_chatnav4_recents_title">Discussions récentes</string>
+    <string name="port4_chatnav4_recents_hint">Tirez vers le bas pour actualiser</string>
+    <string name="port4_chatnav4_recents_refresh">Recharger les discussions</string>
+    <string name="port4_chatnav4_recents_close">Fermer les discussions récentes</string>
+    <string name="port4_chatnav4_recents_none">Pas encore de discussions récentes.</string>
+    <string name="port4_chatnav4_recents_waiting">Vous attend</string>
+    <string name="port4_chatnav4_recents_running">En cours</string>
+    <string name="port4_chatnav4_recents_unread">Non lu</string>
+    <string name="port4_chatnav4_recents_open_now">Ouverte</string>
 </resources>

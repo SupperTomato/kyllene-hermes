@@ -8,4 +8,16 @@
     <string name="port4_chatnav4_sort_title_az">Título A–Z</string>
     <string name="port4_chatnav4_filter_options">Opções</string>
     <string name="port4_chatnav4_filter_done">Concluído</string>
+    <string name="port4_chatnav4_settings_group">Navegar entre conversas</string>
+    <string name="port4_chatnav4_recents_setting">Deslizar entre conversas recentes</string>
+    <string name="port4_chatnav4_recents_setting_detail">Deslize para o lado com dois dedos sobre uma conversa para abrir a conversa recente seguinte ou anterior; faça pinça com dois dedos para ver todas como cartões. Um dedo, e uma tabela larga ou bloco de código rolados para o lado, não são afetados. Nada é enviado. Desligado: os gestos da conversa ficam como estão.</string>
+    <string name="port4_chatnav4_recents_title">Conversas recentes</string>
+    <string name="port4_chatnav4_recents_hint">Puxe para baixo para atualizar</string>
+    <string name="port4_chatnav4_recents_refresh">Recarregar as conversas</string>
+    <string name="port4_chatnav4_recents_close">Fechar conversas recentes</string>
+    <string name="port4_chatnav4_recents_none">Ainda não há conversas recentes.</string>
+    <string name="port4_chatnav4_recents_waiting">Precisa de você</string>
+    <string name="port4_chatnav4_recents_running">Em andamento</string>
+    <string name="port4_chatnav4_recents_unread">Não lida</string>
+    <string name="port4_chatnav4_recents_open_now">Aberta agora</string>
 </resources>

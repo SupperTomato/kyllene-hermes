@@ -1029,7 +1029,9 @@ private fun Home(
             ) }
         },
     ) {
-        CompositionLocalProvider(LocalBotFaces provides faces) {
+        // The chat screen's way around chats (chatnav4): the recents switcher, catch-up and side chats open chats here.
+        val chatNav4 = dev.hermeskotlin.ui.chatnav4.rememberChatNav4Host(sessions, openSessionId, settings.chatNav4) { s -> app.openSession(s.id, s.displayTitle, sessions.readUpTo(s)) }
+        CompositionLocalProvider(LocalBotFaces provides faces, dev.hermeskotlin.ui.chatnav4.LocalChatNav4Host provides chatNav4) {
             val page = mainPage.content
             when {
                 // A list a desktop window would stretch past reading stays a page's width, in the middle.

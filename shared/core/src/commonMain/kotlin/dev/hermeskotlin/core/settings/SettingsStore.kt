@@ -746,6 +746,8 @@ data class AppSettings(
      */
     @DeviceLocal
     val chatList4Relay: Boolean = false,
+    /** Getting around chats (chatnav4, ChatNav4Settings.kt): its gestures and model calls are off until turned on. */
+    val chatNav4: ChatNav4Settings = ChatNav4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */
