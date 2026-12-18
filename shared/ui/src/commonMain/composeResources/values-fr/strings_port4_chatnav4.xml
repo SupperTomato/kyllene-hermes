@@ -23,4 +23,7 @@
     <string name="port4_chatnav4_sticky_setting">Garder la demande visible</string>
     <string name="port4_chatnav4_sticky_setting_detail">Pendant la lecture d’une longue réponse, la demande qui l’a lancée reste en haut de la discussion ; touchez-la pour y revenir. Tant qu’elle s’affiche, elle couvre la première ligne de la discussion. Désactivé par défaut.</string>
     <string name="port4_chatnav4_sticky_jump">Revenir à cette demande</string>
+    <string name="port4_chatnav4_rail_setting">Barre chronologique</string>
+    <string name="port4_chatnav4_rail_setting_detail">Sur un téléphone, une fine barre avec un trait par demande apparaît au bord droit de la discussion pendant le défilement ; faites-la glisser pour parcourir la discussion, la demande sous votre doigt s’affichant à côté. Au repos, elle disparaît et ne reçoit aucun toucher.</string>
+    <string name="port4_chatnav4_rail">Chronologie des demandes</string>
 </resources>

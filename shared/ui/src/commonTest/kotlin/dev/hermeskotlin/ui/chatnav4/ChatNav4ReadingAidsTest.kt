@@ -8,7 +8,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** The sticky prompt's rules (chatnav4 item 2). */
+/** The sticky prompt's and the timeline rail's rules (chatnav4 items 2 and 3). */
 class ChatNav4ReadingAidsTest {
     private fun user(key: String, text: String = "Question $key", hidden: Boolean = false) = ChatMessage.User(key, text, hidden = hidden)
     private fun reply(key: String) = ChatMessage.Assistant(key, "A long answer $key")
@@ -41,5 +41,34 @@ class ChatNav4ReadingAidsTest {
     @Test
     fun aPromptIsShownOnOneLineOfWords() {
         assertEquals("Plan two easy days in Kyoto", stickyPromptWords("  Plan two\n easy days\tin Kyoto \n"))
+    }
+
+    @Test
+    fun withoutAFingerTheTicksAreEven() {
+        assertEquals(0.125f, railTickFraction(0, 4, focus = null))
+        assertEquals(0.875f, railTickFraction(3, 4, focus = null))
+    }
+
+    @Test
+    fun ticksNearTheFingerSpreadApartAndFarOnesStay() {
+        val count = 20
+        val focus = railTickFraction(10, count, null)
+        val below = railTickFraction(11, count, focus)
+        val above = railTickFraction(9, count, focus)
+        assertTrue(below > railTickFraction(11, count, null))
+        assertTrue(above < railTickFraction(9, count, null))
+        assertEquals(railTickFraction(0, count, null), railTickFraction(0, count, focus))
+        // Never past the rail's ends, and still in order.
+        val all = (0 until count).map { railTickFraction(it, count, focus) }
+        assertEquals(all.sorted(), all)
+        assertTrue(all.all { it in 0f..1f })
+    }
+
+    @Test
+    fun theStickyPromptIsOffAndTheRailOnUntilChanged() {
+        val defaults = ChatNav4Settings()
+        assertFalse(defaults.recentsGestures)
+        assertFalse(defaults.stickyPrompt)
+        assertTrue(defaults.timelineRail)
     }
 }

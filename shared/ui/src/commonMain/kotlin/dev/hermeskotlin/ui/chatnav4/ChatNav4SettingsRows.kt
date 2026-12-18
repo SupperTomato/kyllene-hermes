@@ -40,4 +40,12 @@ internal fun ChatNav4SettingsRows(settings: AppSettings, onUpdate: ((AppSettings
         onCheckedChange = { on -> onUpdate { it.copy(chatNav4 = it.chatNav4.copy(stickyPrompt = on)) } },
         icon = Lucide.Pin,
     )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port4_chatnav4_rail_setting),
+        detail = stringResource(Res.string.port4_chatnav4_rail_setting_detail),
+        checked = nav.timelineRail,
+        onCheckedChange = { on -> onUpdate { it.copy(chatNav4 = it.chatNav4.copy(timelineRail = on)) } },
+        icon = Lucide.GalleryVerticalEnd,
+    )
 }

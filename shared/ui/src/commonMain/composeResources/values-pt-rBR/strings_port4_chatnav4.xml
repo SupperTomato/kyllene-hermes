@@ -23,4 +23,7 @@
     <string name="port4_chatnav4_sticky_setting">Manter o pedido à vista</string>
     <string name="port4_chatnav4_sticky_setting_detail">Enquanto você lê uma resposta longa, o pedido que a iniciou fica no topo da conversa; toque nele para voltar até ele. Enquanto aparece, cobre a primeira linha da conversa. Desligado por padrão.</string>
     <string name="port4_chatnav4_sticky_jump">Voltar a este pedido</string>
+    <string name="port4_chatnav4_rail_setting">Barra da linha do tempo</string>
+    <string name="port4_chatnav4_rail_setting_detail">No telefone, enquanto a conversa rola, uma barra fina com uma marca por pedido aparece na borda direita; arraste ao longo dela para percorrer a conversa, com o pedido sob seu dedo mostrado ao lado. Em repouso ela some e não recebe toques.</string>
+    <string name="port4_chatnav4_rail">Linha do tempo dos pedidos</string>
 </resources>

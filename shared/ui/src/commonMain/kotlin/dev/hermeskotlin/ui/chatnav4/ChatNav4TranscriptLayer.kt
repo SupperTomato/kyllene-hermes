@@ -54,9 +54,10 @@ object ChatNav4Gestures {
 }
 
 /**
- * chatnav4's parts drawn over a chat's transcript, from ChatScreen's list: the sticky prompt when turned on, and the
- * recents switcher's cards when opened. [top] and [bottom] are how far the bar and the composer float over the
- * transcript; [onJump] stops the list following its end before the sticky prompt moves it.
+ * chatnav4's parts drawn over a chat's transcript, from ChatScreen's list: the sticky prompt and the timeline rail
+ * when turned on, and the recents switcher's cards when opened. [top] and [bottom] are how far the bar and the
+ * composer float over the transcript; [wideRail] says the wide screens' prompt rail is drawn already, and [onJump]
+ * stops the list following its end before one of these moves it.
  */
 @Composable
 fun ChatNav4TranscriptLayer(
@@ -64,10 +65,12 @@ fun ChatNav4TranscriptLayer(
     listState: LazyListState,
     top: Dp,
     bottom: Dp,
+    wideRail: Boolean = false,
     onJump: () -> Unit = {},
 ) {
     val host = LocalChatNav4Host.current ?: return
     if (host.settings.stickyPrompt) StickyPrompt(messages, listState, top, onJump)
+    if (host.settings.timelineRail && !wideRail) TimelineRail(messages, listState, top, bottom, onJump)
     ChatNav4RecentsLayer(host, top, bottom)
 }
 

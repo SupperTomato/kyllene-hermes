@@ -23,4 +23,7 @@
     <string name="port4_chatnav4_sticky_setting">Keep the prompt in view</string>
     <string name="port4_chatnav4_sticky_setting_detail">While you read a long reply, the prompt that started it stays at the top of the chat; tap it to go back to it. It covers the top line of the chat while it shows. Off by default.</string>
     <string name="port4_chatnav4_sticky_jump">Go back to this prompt</string>
+    <string name="port4_chatnav4_rail_setting">Timeline rail</string>
+    <string name="port4_chatnav4_rail_setting_detail">On a phone, a thin rail with a tick per prompt shows at the chat’s right edge while it scrolls; drag along it to move through the chat, with the prompt under your finger shown beside it. At rest it fades away and takes no touches.</string>
+    <string name="port4_chatnav4_rail">Timeline of prompts</string>
 </resources>

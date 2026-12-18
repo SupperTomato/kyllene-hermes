@@ -67,4 +67,23 @@ class ChatNav4ChatSnapshotsTest {
             }
         }
     }
+
+    @Test
+    fun stickyPromptAndRail() {
+        for ((mode, scheme) in chatNav4Modes) for ((size, w, h) in sizes) {
+            chatNav4Snapshot("chatnav4-sticky-rail-$size-$mode", scheme, widthDp = w, heightDp = h) {
+                Box(Modifier.fillMaxSize()) {
+                    val list = rememberLazyListState(5)
+                    LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 16.dp, end = 24.dp, top = 16.dp, bottom = 16.dp)) {
+                        items(transcript) { m ->
+                            val words = if (m is ChatMessage.User) m.text else "The build moved to Gradle 9.9.4 and Coil 3.7.0, so the first check is the configuration cache. ".repeat(12)
+                            Text(words, style = Theme[typography][body], color = Theme[colors][text], modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
+                        }
+                    }
+                    StickyPrompt(transcript, list, top = 0.dp, onJump = {})
+                    TimelineRail(transcript, list, top = 0.dp, bottom = 0.dp, onJump = {}, previewFocus = 0.8f)
+                }
+            }
+        }
+    }
 }
