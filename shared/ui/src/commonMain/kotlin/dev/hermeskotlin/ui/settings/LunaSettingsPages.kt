@@ -562,6 +562,8 @@ private fun ChatsRepliesPage(d: LunaSettingsDeps) {
         LunaGroup(stringResource(Res.string.luna_settings_group_cards)) {
             // Reply choices, drawn diagrams and charts, video cards, files changed, memory notice, PR card (ReplyCardsSettingsRows.kt).
             ReplyCardsSettingsRows(settings, onUpdate)
+            // Sortable tables, the pinned column, JSON as a tree, reply formats (Replies4SettingsRows.kt).
+            Replies4SettingsRows(settings, onUpdate)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_markdown)) {
             // How replies are drawn: smooth streaming, chips, note-app links, auto-links, Markdown in my messages (Markdown3SettingsRows.kt).

@@ -261,4 +261,6 @@ val coreModule = module {
     single { GatewayBackups(get(), get<SessionsApi>().uploads, get(), get(), get(), get()) }
     // A coding chat's pull request for reply-cards' card (core/replycards/PullRequestCards.kt).
     single { dev.hermeskotlin.core.replycards.ReplyCardsPrApi(get()) }
+    // Approved reply formats handed to the kyllene-reply-cards plugin (core/replyformats/ReplyFormatsPluginApi.kt).
+    single { dev.hermeskotlin.core.replyformats.ReplyFormatsPluginApi(get()) }
 }
