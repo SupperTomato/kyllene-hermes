@@ -1007,6 +1007,54 @@
         <receiver
             android:name=".entry3.Entry3MeetingAlarmReceiver"
             android:exported="false" />
+        <!--
+            Round 4 (files4): the Now, Chats, Tasks and Scheduled status widgets (widget/Widgets4.kt). Home screen only;
+            not exported, so only the launcher's own updates reach them.
+        -->
+        <receiver
+            android:name=".widget.NowWidget4"
+            android:exported="false"
+            android:label="@string/w4_now_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widgets4_now_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.ChatsWidget4"
+            android:exported="false"
+            android:label="@string/w4_chats_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widgets4_chats_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.TasksWidget4"
+            android:exported="false"
+            android:label="@string/w4_tasks_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widgets4_tasks_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.ScheduledWidget4"
+            android:exported="false"
+            android:label="@string/w4_scheduled_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widgets4_scheduled_info" />
+        </receiver>
         <receiver
             android:name=".entry3.Entry3BotWidget"
             android:exported="false"

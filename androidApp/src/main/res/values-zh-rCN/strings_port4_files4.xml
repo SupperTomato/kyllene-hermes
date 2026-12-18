@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w4_now_label">Luna · 当前</string>
+    <string name="w4_chats_label">Luna · 聊天</string>
+    <string name="w4_tasks_label">Luna · 任务</string>
+    <string name="w4_scheduled_label">Luna · 计划任务</string>
+    <string name="w4_now_description">需要你处理的事项和 Hermes 正在进行的工作</string>
+    <string name="w4_chats_description">最近的聊天，等待你的排在前面</string>
+    <string name="w4_tasks_description">看板上最重要的任务</string>
+    <string name="w4_scheduled_description">计划任务：失败的在前，然后是即将运行的</string>
+    <string name="w4_locked">应用锁已开启：打开 Luna 查看。</string>
+    <string name="w4_waiting">Luna 连接后显示。</string>
+    <string name="w4_no_kanban">此网关没有看板。</string>
+    <string name="w4_quiet">一切安好。</string>
+    <string name="w4_empty">暂无内容。</string>
+    <string name="w4_as_of">截至 %1$s</string>
+    <string name="w4_counts_now">%1$d 项需要你 · %2$d 项运行中</string>
+    <string name="w4_counts_chats">%1$d 个在等你</string>
+    <string name="w4_counts_tasks">%1$d 运行中 · %2$d 受阻 · %3$d 审核 · %4$d 就绪</string>
+    <string name="w4_counts_scheduled">%1$d 个启用 · %2$d 个失败</string>
+    <string name="w4_needs_you">需要你</string>
+    <string name="w4_failed">失败</string>
+    <string name="w4_paused">已暂停</string>
+    <string name="w4_next">下一个</string>
+    <string name="w4_lane_blocked">受阻</string>
+    <string name="w4_lane_review">审核</string>
+    <string name="w4_lane_running">运行中</string>
+    <string name="w4_lane_ready">就绪</string>
+</resources>

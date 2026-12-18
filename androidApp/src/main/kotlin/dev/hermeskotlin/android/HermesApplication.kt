@@ -136,6 +136,8 @@ class HermesApplication : Application() {
         koin.get<dev.hermeskotlin.android.wear3.Wear3Pendants>().start()
         // Settings › Appearance › Pet over other apps: starts the floating pet only once it is turned on.
         dev.hermeskotlin.android.appearance3.Appearance3PetOverlay(this, koin.get(), koin.get()).start()
+        // The Now, Chats, Tasks and Scheduled widgets: redrawn when the app has fresh data, only while one is placed (widget/Widgets4.kt).
+        dev.hermeskotlin.android.widget.Widgets4.start(this, koin)
     }
 
     /** Mirrors the assistant launch preference for synchronous cold-start reads in LunaAssistSession. */
