@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, phonetools4: the agent's widget board and the anti-theft tools on Android. -->
+<resources>
+    <string name="ptl4_board_label">Quadro do Hermes</string>
+    <string name="ptl4_board_description">Algumas linhas que o Hermes mantém atualizadas para você, com a ferramenta do telefone Quadro do agente.</string>
+    <string name="ptl4_board_title_default">Hermes</string>
+    <string name="ptl4_board_empty">Nada no quadro ainda. O Hermes escreve aqui quando você pedir.</string>
+    <string name="ptl4_board_off">O quadro do agente está desligado. Ative em Luna › Configurações › Ferramentas do telefone.</string>
+    <string name="ptl4_board_locked">O bloqueio do app está ativado: abra o Luna para ler o quadro.</string>
+    <string name="ptl4_theft_channel">Antirroubo</string>
+    <string name="ptl4_theft_channel_description">Avisa sempre que um agente usou uma ferramenta antirroubo neste telefone.</string>
+    <string name="ptl4_theft_notice_title">Antirroubo do Luna</string>
+    <string name="ptl4_theft_told_photos">%1$d fotos tiradas para o agente. Ficam neste telefone.</string>
+    <string name="ptl4_theft_told_location">O agente soube onde o telefone está.</string>
+    <string name="ptl4_theft_told_trail">Rastro de lugares iniciado para o agente.</string>
+    <string name="ptl4_theft_told_lock">Telefone bloqueado para o agente.</string>
+    <string name="ptl4_theft_told_audio">%1$d segundos de som gravados. Ficam neste telefone.</string>
+    <string name="ptl4_theft_audio_recording">Gravando o som ao redor do telefone para o antirroubo.</string>
+    <string name="ptl4_theft_audio_stop">Parar</string>
+    <string name="ptl4_theft_audio_not_allowed">O Android não deixou o Luna usar o microfone em segundo plano.</string>
+    <string name="ptl4_theft_audio_busy">O microfone não conseguiu gravar.</string>
+    <string name="ptl4_theft_sim_changed">O SIM deste telefone mudou.</string>
+    <string name="ptl4_theft_ask_photos">O agente pede para tirar fotos silenciosas com as câmeras para o antirroubo.</string>
+    <string name="ptl4_theft_ask_location">O agente pergunta onde o telefone está, para o antirroubo.</string>
+    <string name="ptl4_theft_ask_audio">O agente pede para gravar o som ao redor do telefone para o antirroubo.</string>
+    <string name="ptl4_theft_ask_lock">O agente pede para bloquear o telefone para o antirroubo.</string>
+    <string name="ptl4_theft_ask_response">O agente pede a resposta a roubo: fotos, localização e depois o bloqueio.</string>
+    <string name="ptl4_board_updated">Atualizado %1$s</string>
+</resources>

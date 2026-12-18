@@ -805,6 +805,19 @@ data class AppSettings(
     /** Listening engines (listen4): the keyword model for the wake phrase, voice-chat commands, other apps' audio; all off (Listen4Settings.kt). */
     @PhoneOnly
     val listen4: Listen4Settings = Listen4Settings(),
+    /** Screen control for the agent, all off: Settings › Phone › Screen control (core/phonecontrol4). This device's only. */
+    @DeviceLocal
+    val phoneControl4: dev.hermeskotlin.core.phonecontrol4.PhoneControl4Settings = dev.hermeskotlin.core.phonecontrol4.PhoneControl4Settings(),
+    /** The anti-theft tools (phonetools4, core/phonetools4/AntiTheft.kt): not armed, SIM watch off. This device's only. */
+    @DeviceLocal
+    val phoneTools4: dev.hermeskotlin.core.phonetools4.PhoneTools4Settings = dev.hermeskotlin.core.phonetools4.PhoneTools4Settings(),
+    /** The agent's browser docked beside the chat (browser4, core/browser4/BrowserDockSettings.kt). This device's only. */
+    @DeviceLocal
+    val browserDock: dev.hermeskotlin.core.browser4.BrowserDockSettings = dev.hermeskotlin.core.browser4.BrowserDockSettings(),
+    // --- composer4 (round 4) ---
+    /** The desk screen's glance from Hermes and opening it on charge; both off (core/composer4/DeskGlance.kt). */
+    @DeviceLocal
+    val composer4: dev.hermeskotlin.core.composer4.Composer4Settings = dev.hermeskotlin.core.composer4.Composer4Settings(),
 )
 
 /** Where [AppSettings.lastProjects] keeps [gateway]'s project for [profile] (null: the launch profile). */

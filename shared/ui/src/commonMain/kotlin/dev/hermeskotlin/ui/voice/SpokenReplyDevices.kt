@@ -55,8 +55,12 @@ object SpokenReplyDevices {
     @kotlin.concurrent.Volatile
     var watchEarphonesReader: (suspend (chat: ChatSession, text: String) -> Boolean)? = null
 
+    /** Android Auto is connected (car4, Car4Presence): the phone reads, since its sound is the car's. Set by the app. */
+    @kotlin.concurrent.Volatile
+    var inCar: () -> Boolean = { false }
+
     /** Which device should read a reply now, before asking it. */
-    fun deviceFor(): SpokenDevice = if (_latest.value == SpokenDevice.Watch && watchReader != null) SpokenDevice.Watch else SpokenDevice.Phone
+    fun deviceFor(): SpokenDevice = if (_latest.value == SpokenDevice.Watch && watchReader != null && !inCar()) SpokenDevice.Watch else SpokenDevice.Phone
 
     /**
      * Reads [chat]'s reply [key] ([text]) on the device that should: the watch where the request was spoken there and
@@ -84,5 +88,6 @@ object SpokenReplyDevices {
         byEarphones = false
         watchOutput = null
         watchEarphonesReader = null
+        inCar = { false }
     }
 }

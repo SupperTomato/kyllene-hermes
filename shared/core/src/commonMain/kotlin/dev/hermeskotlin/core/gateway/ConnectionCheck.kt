@@ -56,6 +56,7 @@ data class CheckNote(val kind: Kind, val args: List<String> = emptyList()) {
         NotHermesStatus,
         AccessTokenRefused,
         AccessBlocked,
+        PangolinTokenRefused,
         Unreachable,
         ProxyLoginNeeded,
         ProxyLoginRefused,
@@ -77,6 +78,7 @@ data class CheckNote(val kind: Kind, val args: List<String> = emptyList()) {
         FixDashboardPort,
         FixCheckAccessToken,
         FixAddAccessToken,
+        FixCheckPangolinToken,
         FixLoopback,
         FixTailscale,
         FixHttps,
@@ -238,6 +240,10 @@ fun ProbeResult.toStageResult(): StageResult = when (this) {
     is ProbeResult.ProxyLoginRequired -> StageResult.Failed(
         note(if (loginSent) CheckNote.Kind.ProxyLoginRefused else CheckNote.Kind.ProxyLoginNeeded, url.toString()),
         note(CheckNote.Kind.FixProxyLogin),
+    )
+    is ProbeResult.PangolinAccessBlocked -> StageResult.Failed(
+        note(CheckNote.Kind.PangolinTokenRefused, httpStatus.toString()),
+        note(CheckNote.Kind.FixCheckPangolinToken),
     )
     is ProbeResult.Unreachable -> StageResult.Failed(note(CheckNote.Kind.Unreachable, url.toString(), reason), reachFix(url))
     is ProbeResult.LocalNetworkBlocked -> StageResult.Failed(note(CheckNote.Kind.LocalNetworkBlocked, url.toString()), note(CheckNote.Kind.FixAllowLocalNetwork))

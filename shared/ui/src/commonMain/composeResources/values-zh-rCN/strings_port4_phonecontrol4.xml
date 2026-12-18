@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › Phone › Screen control (round 4, phonecontrol4). -->
+<resources>
+    <string name="pc4ui_title">屏幕控制</string>
+    <string name="pc4ui_entry_off">关闭：Hermes 无法操作屏幕</string>
+    <string name="pc4ui_entry_on">开启：%1$s，每次会话都会询问</string>
+    <string name="pc4ui_way_service">Luna 的控制服务</string>
+    <string name="pc4ui_way_shizuku">Shizuku</string>
+    <string name="pc4ui_way_both">Luna 的控制服务和 Shizuku</string>
+    <string name="pc4ui_note">Hermes 可以读取屏幕，并替你点按、输入、滑动和滚动，但只在你每次在手机上允许的会话中。会话进行时，通知里有“停止”按钮；锁定手机或到达时限也会结束会话。Hermes 读取的屏幕内容会发送到你的 Hermes 网关及其模型。</string>
+    <string name="pc4ui_running">Hermes 正在控制</string>
+    <string name="pc4ui_running_detail">剩余 %1$d 分钟 · 已执行 %2$d 步</string>
+    <string name="pc4ui_stop">停止</string>
+    <string name="pc4ui_section_ways">操作屏幕的方式</string>
+    <string name="pc4ui_service">Luna 的控制服务</string>
+    <string name="pc4ui_service_detail">Luna 自己的无障碍服务，与屏幕朗读和说话键分开。</string>
+    <string name="pc4ui_service_off">它在 Android 的无障碍设置中处于关闭状态。</string>
+    <string name="pc4ui_service_open">打开无障碍设置</string>
+    <string name="pc4ui_service_ready">运行中：Hermes 可以请求会话。</string>
+    <string name="pc4ui_shizuku">通过 Shizuku</string>
+    <string name="pc4ui_shizuku_detail">在 Luna 的控制服务未开启时使用。以 shell 权限运行。</string>
+    <string name="pc4ui_shizuku_note">Shizuku 拥有 shell 权限，相当于通过 USB 调试连接的电脑。Luna 只向它请求点按、输入、按键、屏幕布局和截图，不做其他任何事。</string>
+    <string name="pc4ui_shizuku_missing">未安装 Shizuku。</string>
+    <string name="pc4ui_shizuku_get">获取 Shizuku</string>
+    <string name="pc4ui_shizuku_stopped">Shizuku 未运行：请在 Shizuku 应用中启动。</string>
+    <string name="pc4ui_shizuku_open">打开 Shizuku</string>
+    <string name="pc4ui_shizuku_old">此 Shizuku 版本过旧：Luna 需要 11 或更高版本。</string>
+    <string name="pc4ui_shizuku_ask">Shizuku 正在运行，但尚未允许 Luna 使用。</string>
+    <string name="pc4ui_shizuku_allow">在 Shizuku 中允许 Luna</string>
+    <string name="pc4ui_shizuku_ready">就绪：Hermes 可以请求会话。</string>
+    <string name="pc4ui_shizuku_none">此版本的 Luna 不含 Shizuku。Luna 的控制服务无需它即可使用。</string>
+    <string name="pc4ui_section_session">每次会话</string>
+    <string name="pc4ui_minutes">会话时长</string>
+    <string name="pc4ui_minutes_detail">到时会自动结束；下一次 Hermes 会重新询问。</string>
+    <string name="pc4ui_minutes_value">%1$d 分钟</string>
+    <string name="pc4ui_screenshots">截图</string>
+    <string name="pc4ui_screenshots_detail">每张截图以小图发送到你的网关；安全窗口显示为黑色。</string>
+    <string name="pc4ui_asks_note">每次会话都会先在手机上询问。发送、付款、删除、安装以及更改系统设置每次都会再次询问。锁定手机会结束会话。</string>
+    <string name="pc4ui_section_apps">Hermes 从不操作的应用</string>
+    <string name="pc4ui_apps_note">始终排除：Luna 自身、通知栏、权限请求、银行、支付、密码和验证器类应用、密码输入框以及标记为安全的窗口。</string>
+    <string name="pc4ui_apps_pick">另外排除的应用</string>
+    <string name="pc4ui_apps_count">已选 %1$d 个</string>
+    <string name="pc4ui_tool_off">还需在“手机工具”中开启“屏幕控制”：在此之前 Hermes 无法请求会话。</string>
+    <string name="pc4ui_footer">可在这里或“手机工具”中全部关闭。会话之外不会读取或保留任何屏幕内容。</string>
+    <string name="pc4ui_tool_title">屏幕控制</string>
+    <string name="pc4ui_tool_detail">读取屏幕并点按、输入、滑动和滚动，每次会话都需你允许；发送、付款、删除和安装会再次询问。</string>
+    <string name="pc4ui_tool_choose">选择操作屏幕的方式</string>
+    <string name="pc4ui_need_way">请在“屏幕控制”中开启 Luna 的控制服务或 Shizuku。</string>
+</resources>

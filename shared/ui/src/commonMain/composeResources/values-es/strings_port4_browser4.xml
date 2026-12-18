@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hermes's browser docked beside the chat (round 4, browser4). -->
+<resources>
+    <string name="browser4_title">Navegador de %1$s</string>
+    <string name="browser4_open">Mostrar el navegador de Hermes junto al chat</string>
+    <string name="browser4_close">Cerrar el navegador</string>
+    <string name="browser4_watch">Ver</string>
+    <string name="browser4_fold">Plegar el navegador</string>
+    <string name="browser4_pop_out">Abrir en su propia ventana</string>
+    <string name="browser4_dock">Acoplar junto al chat</string>
+    <string name="browser4_you_in_control">Tienes el control</string>
+    <string name="browser4_someone_in_control">Otra persona tiene el control</string>
+    <string name="browser4_status_browsing">%1$s está navegando ahora</string>
+    <string name="browser4_status_watching">Mirando · %1$s tiene el control</string>
+    <string name="browser4_status_opening">Abriendo…</string>
+    <string name="browser4_status_stopped">Su pantalla está detenida</string>
+    <string name="browser4_status_ready">Listo para ver</string>
+    <string name="browser4_failed_title">El navegador no se abrió</string>
+    <string name="browser4_open_again">Volver a abrir</string>
+    <string name="browser4_unavailable_title">Luna no puede mostrar este navegador</string>
+    <string name="browser4_unavailable_body">El navegador de Hermes aparece aquí cuando se ejecuta en la propia pantalla del bot en el gateway. Ajustes › Chats › Pantalla de un bot indica qué falta.</string>
+    <string name="browser4_stopped_body">Iníciala para ver el navegador de %1$s. No se inicia sola.</string>
+    <string name="browser4_start">Iniciar</string>
+    <string name="browser4_ready_body">Míralo en directo. Tus toques solo le llegan después de tomar el control.</string>
+    <string name="browser4_take_over">Tomar el control</string>
+    <string name="browser4_hand_back">Devolver</string>
+    <string name="browser4_watching_detail">Solo mirar. Toma el control para usarlo tú.</string>
+    <string name="browser4_in_control_detail">Tus clics y teclas llegan al navegador. Hermes espera.</string>
+    <string name="browser4_popped_out">El navegador de %1$s está en su propia ventana</string>
+    <string name="browser4_popped_out_body">Acóplalo para traerlo de vuelta junto al chat.</string>
+    <string name="browser4_window_title">Navegador de %1$s · Luna</string>
+    <string name="browser4_settings_group">Navegador de Hermes junto al chat</string>
+    <string name="browser4_settings_auto">Mostrarlo cuando Hermes navegue</string>
+    <string name="browser4_settings_auto_detail">Se abre junto al chat mientras Hermes usa allí su navegador. En un teléfono espera como una barra sobre el chat hasta que toques Ver.</string>
+    <string name="browser4_settings_how">El globo junto al campo de texto también lo abre. Muestra el navegador que Hermes maneja en su propia pantalla del gateway, solo para mirar: tus clics y teclas le llegan solo después de Tomar el control, y Hermes espera hasta que lo devuelvas. Cerrarlo lo devuelve. Luna no graba nada.</string>
+</resources>

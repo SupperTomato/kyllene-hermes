@@ -78,6 +78,7 @@ internal fun lunaOpenOverlay(page: LunaSettingsPage, d: LunaSettingsDeps) {
         LunaSettingsPage.ConnectedDevices -> d.onOpenConnectedDevices()
         LunaSettingsPage.SensitivePowers -> SensitiveControlNav.open = true
         LunaSettingsPage.Messages4 -> Messages4Nav.open = true
+        LunaSettingsPage.PhoneControl4 -> PhoneControl4Nav.open = true
         LunaSettingsPage.Triggers -> EntryAutomation3Nav.open = true
         else -> Unit
     }

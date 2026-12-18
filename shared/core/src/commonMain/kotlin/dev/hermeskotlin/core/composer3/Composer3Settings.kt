@@ -36,10 +36,12 @@ data class Composer3ChatDisplay(
     val showTimestamps: Boolean? = null,
     val showLinkPreviews: Boolean? = null,
     val wrapCode: Boolean? = null,
+    /** This chat's text size, times the app's (Settings › Text size); null follows the app (composer4, Composer4TextSize.kt). */
+    val textScale: Float? = null,
 ) {
     val isEmpty: Boolean
         get() = showReasoning == null && showToolActivity == null && showUsage == null && showTimestamps == null &&
-            showLinkPreviews == null && wrapCode == null
+            showLinkPreviews == null && wrapCode == null && textScale == null
 }
 
 /**

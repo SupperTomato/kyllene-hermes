@@ -203,6 +203,7 @@ dependencies {
     "fullImplementation"(libs.kotlinx.coroutines.play.services)
     // Scans a gateway's setup QR code on the connect screen (Google's code scanner: no camera permission).
     "fullImplementation"(libs.play.services.code.scanner)
+    "fullImplementation"(libs.play.services.mlkit.document.scanner)
     // Android Auto lists the app as a calling app, so its live calls show in the car (AutoCallService).
     "fullImplementation"(libs.androidx.car.app)
     // On-phone speech-to-text with downloaded models (SherpaSpeechDecoder): a prebuilt native library, so `full` only.
@@ -211,12 +212,17 @@ dependencies {
     "fullImplementation"("com.google.ai.edge.litert:litert:${libs.versions.litert.get()}") {
         exclude(group = "com.google.android.play", module = "ai-delivery")
     }
+    // Screen control through Shizuku (phonecontrol4): off until turned on, `full` only.
+    "fullImplementation"(libs.shizuku.api)
+    "fullImplementation"(libs.shizuku.provider)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit4)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
     testImplementation(libs.ktor.client.mock)
+    // Android Auto's screens in host tests (car4): TestCarContext and the fake host, `full` only like the library.
+    "testFullImplementation"(libs.androidx.car.app.testing)
 }
 
 apply(from = rootProject.file("gradle/robolectric.gradle.kts"))

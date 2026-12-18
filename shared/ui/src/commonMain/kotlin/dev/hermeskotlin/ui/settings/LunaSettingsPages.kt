@@ -158,7 +158,7 @@ internal fun lunaSettingsPageShown(page: LunaSettingsPage): Boolean = when (page
     LunaSettingsPage.VoiceEngines -> hasVoice
     LunaSettingsPage.VoiceWake -> hasVoice && !isDesktop
     LunaSettingsPage.Phone, LunaSettingsPage.Shortcuts, LunaSettingsPage.PhoneTools, LunaSettingsPage.ConnectedDevices,
-    LunaSettingsPage.SensitivePowers, LunaSettingsPage.Triggers, LunaSettingsPage.Messages4 -> !isDesktop
+    LunaSettingsPage.SensitivePowers, LunaSettingsPage.Triggers, LunaSettingsPage.Messages4, LunaSettingsPage.PhoneControl4 -> !isDesktop
     LunaSettingsPage.Desktop -> isDesktop
     else -> true
 }
@@ -181,6 +181,8 @@ internal fun LunaSettingsPageBody(page: LunaSettingsPage, d: LunaSettingsDeps, o
             LunaGroup(null) { ScreenUseSettingsRows(d.settings, d.onUpdate) }
             // Watching a bot's screen: what the gateway offers, and Copy and Paste with it (botscreen/).
             dev.hermeskotlin.ui.botscreen.BotScreenSettingsSection(d.settings, d.onUpdate)
+            // Hermes's browser beside the chat, opening by itself while it browses (browser4/).
+            dev.hermeskotlin.ui.browser4.Browser4SettingsSection(d.settings, d.onUpdate)
         }
         LunaSettingsPage.Voice -> VoicePage(d, onOpen)
         LunaSettingsPage.VoiceChat -> VoiceChatPage(d)
@@ -216,6 +218,7 @@ internal fun LunaSettingsPageBody(page: LunaSettingsPage, d: LunaSettingsDeps, o
         LunaSettingsPage.SensitivePowers -> if (!isDesktop) SensitiveControlSettingsView(d.settings, d.onUpdate, phone = null, onBack = {})
         LunaSettingsPage.Triggers -> if (!isDesktop) EntryAutomation3SettingsView(d.settings, d.onUpdate, phone = null, onBack = {})
         LunaSettingsPage.Messages4 -> if (!isDesktop) Messages4SettingsView(d.settings, d.onUpdate, phone = null, rules = emptyList(), stats = null, onRemoveRule = {}, onBack = {})
+        LunaSettingsPage.PhoneControl4 -> if (!isDesktop) PhoneControl4SettingsView(d.settings, d.onUpdate, phone = null, session = null, now = 0L, onBack = {})
     }
 }
 
@@ -785,6 +788,8 @@ private fun VoicePage(d: LunaSettingsDeps, onOpen: (LunaSettingsPage) -> Unit) {
         LunaGroup(stringResource(Res.string.luna_settings_group_bedside)) {
             // Bedside mode: Port2ConnectLayoutSettings.kt.
             BedsideSettingsRows(settings, onUpdate)
+            // The desk screen's glance and opening on charge (composer4/DeskScreen.kt).
+            dev.hermeskotlin.ui.composer4.DeskScreenSettingsRows(settings, onUpdate)
         }
     }
 }
@@ -1012,6 +1017,10 @@ private fun PhonePage(d: LunaSettingsDeps) {
             SensitiveControlSettingsEntry(d.settings)
             // Texts and other apps' notifications for Hermes, with privacy filters: Messages4Settings.kt.
             Messages4SettingsEntry(d.settings)
+            // The agent driving the screen, each session asked: PhoneControl4Settings.kt.
+            PhoneControl4SettingsEntry(d.settings)
+            // Anti-theft tools, armed with a code: AntiTheftSettings.kt (phonetools4).
+            AntiTheftSettingsEntry(d.settings)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_wearables)) {
             NavRow(

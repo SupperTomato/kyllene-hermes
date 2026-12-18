@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › Phone › Screen control (round 4, phonecontrol4). -->
+<resources>
+    <string name="pc4ui_title">Screen control</string>
+    <string name="pc4ui_entry_off">Off: Hermes can’t touch the screen</string>
+    <string name="pc4ui_entry_on">On: %1$s, each session asked</string>
+    <string name="pc4ui_way_service">Luna’s control service</string>
+    <string name="pc4ui_way_shizuku">Shizuku</string>
+    <string name="pc4ui_way_both">Luna’s control service and Shizuku</string>
+    <string name="pc4ui_note">Hermes can read the screen and tap, type, swipe and scroll for you, but only in a session you allow on the phone each time. While it runs, a notification shows Stop; locking the phone or the time limit ends it too. What Hermes reads of the screen goes to your Hermes gateway and its model.</string>
+    <string name="pc4ui_running">Hermes is in control</string>
+    <string name="pc4ui_running_detail">%1$d min left · %2$d steps so far</string>
+    <string name="pc4ui_stop">Stop</string>
+    <string name="pc4ui_section_ways">Ways to the screen</string>
+    <string name="pc4ui_service">Luna’s control service</string>
+    <string name="pc4ui_service_detail">Luna’s own accessibility service, apart from the screen reader and the talk key.</string>
+    <string name="pc4ui_service_off">It’s off in Android’s Accessibility settings.</string>
+    <string name="pc4ui_service_open">Open Accessibility settings</string>
+    <string name="pc4ui_service_ready">Running: Hermes can ask for a session.</string>
+    <string name="pc4ui_shizuku">Through Shizuku</string>
+    <string name="pc4ui_shizuku_detail">Used when Luna’s control service isn’t on. Runs with the shell’s rights.</string>
+    <string name="pc4ui_shizuku_note">Shizuku has the shell’s rights, the same as a computer connected for USB debugging. Luna asks it only for taps, typing, keys, the screen’s layout and screenshots, never anything else.</string>
+    <string name="pc4ui_shizuku_missing">Shizuku isn’t installed.</string>
+    <string name="pc4ui_shizuku_get">Get Shizuku</string>
+    <string name="pc4ui_shizuku_stopped">Shizuku isn’t running: start it in the Shizuku app.</string>
+    <string name="pc4ui_shizuku_open">Open Shizuku</string>
+    <string name="pc4ui_shizuku_old">This Shizuku is too old: Luna needs version 11 or later.</string>
+    <string name="pc4ui_shizuku_ask">Shizuku runs, but Luna isn’t allowed in it yet.</string>
+    <string name="pc4ui_shizuku_allow">Allow Luna in Shizuku</string>
+    <string name="pc4ui_shizuku_ready">Ready: Hermes can ask for a session.</string>
+    <string name="pc4ui_shizuku_none">This build of Luna has no Shizuku. Luna’s control service works without it.</string>
+    <string name="pc4ui_section_session">Each session</string>
+    <string name="pc4ui_minutes">How long a session lasts</string>
+    <string name="pc4ui_minutes_detail">It ends by itself then; Hermes asks again for the next.</string>
+    <string name="pc4ui_minutes_value">%1$d min</string>
+    <string name="pc4ui_screenshots">Screenshots</string>
+    <string name="pc4ui_screenshots_detail">Each goes to your gateway as a small picture; secure windows come out black.</string>
+    <string name="pc4ui_asks_note">Every session asks first, on the phone. Sending, paying, deleting, installing and changes in the system’s settings ask again each time. Locking the phone ends the session.</string>
+    <string name="pc4ui_section_apps">Apps Hermes never touches</string>
+    <string name="pc4ui_apps_note">Always kept out: Luna itself, the notification shade, permission prompts, banking, payment, password and authenticator apps, password fields and windows marked secure.</string>
+    <string name="pc4ui_apps_pick">More apps to keep out</string>
+    <string name="pc4ui_apps_count">%1$d picked</string>
+    <string name="pc4ui_tool_off">Turn on Screen control under Phone tools too: until then Hermes can’t ask for a session.</string>
+    <string name="pc4ui_footer">Turn it all off here or under Phone tools. Outside a session nothing of the screen is read or kept.</string>
+    <string name="pc4ui_tool_title">Screen control</string>
+    <string name="pc4ui_tool_detail">Reads the screen, taps, types, swipes and scrolls, in a session you allow each time; sending, paying, deleting and installing ask again.</string>
+    <string name="pc4ui_tool_choose">Choose how it reaches the screen</string>
+    <string name="pc4ui_need_way">Turn on Luna’s control service or Shizuku under Screen control.</string>
+</resources>

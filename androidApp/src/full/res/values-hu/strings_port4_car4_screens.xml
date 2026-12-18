@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto (car4). Generated from one table; keep the 7 languages in step. -->
+<resources>
+    <string name="car4_talk">Beszéd</string>
+    <string name="car4_talk_detail">Kérdezd Hermest hanggal</string>
+    <string name="car4_chats">Csevegések</string>
+    <string name="car4_chats_detail">Legutóbbi csevegések, felolvasva</string>
+    <string name="car4_call">Hermes hívása</string>
+    <string name="car4_call_detail">Élő hangos csevegés az autón át</string>
+    <string name="car4_call_started">Hangos csevegés indul a telefonodon…</string>
+    <string name="car4_call_failed">Indítsd a hangos csevegést a telefonodon, a Lunában.</string>
+    <string name="car4_jobs">Ütemezett feladatok</string>
+    <string name="car4_jobs_detail">Mi fut legközelebb, és hogyan sikerült</string>
+    <string name="car4_new_chat">Új csevegés</string>
+    <string name="car4_new_chat_detail">Kérdezz hanggal egy új csevegésben</string>
+    <string name="car4_bot">Bot</string>
+    <string name="car4_untitled">Névtelen</string>
+    <string name="car4_no_messages">Még nincs üzenet. Válaszolj hanggal, hogy kérdezd Hermest.</string>
+    <string name="car4_working">Hermes dolgozik…</string>
+    <string name="car4_ask_by_voice">Kérdés hanggal</string>
+    <string name="car4_read_aloud">Felolvasás</string>
+    <string name="car4_no_jobs">Nincs ütemezett feladat</string>
+    <string name="car4_job_off">Kikapcsolva</string>
+    <string name="car4_job_paused">Szüneteltetve</string>
+    <string name="car4_job_next_at">következő: %1$s</string>
+    <string name="car4_job_schedule">Ütemezés</string>
+    <string name="car4_job_next">Következő futás</string>
+    <string name="car4_job_last">Utolsó futás</string>
+    <string name="car4_job_error">Utolsó hiba</string>
+    <string name="car4_run_now">Futtatás most</string>
+    <string name="car4_job_started">Elindult. Az eredménye a szokásos módon érkezik.</string>
+    <string name="car4_job_run_failed">Nem sikerült elindítani.</string>
+    <string name="car4_listening">Figyelek… Mondd, mit szeretnél kérdezni.</string>
+    <string name="car4_no_car_mic">Ez az autó nem tudja átadni a mikrofonját a Lunának. Válaszolj inkább egy csevegésben, vagy hívd Hermest.</string>
+    <string name="car4_mic_permission">A Lunának szüksége van a mikrofonra, hogy halljon. Engedélyezd a telefonodon.</string>
+    <string name="car4_allow">Engedélyezés</string>
+    <string name="car4_send">Küldés</string>
+    <string name="car4_cancel">Mégse</string>
+    <string name="car4_nothing_heard">Nem hallottam semmit.</string>
+    <string name="car4_try_again">Újra</string>
+    <string name="car4_mic_failed">Nem sikerült használni az autó mikrofonját.</string>
+    <string name="car4_heard">Ezt mondtad: %1$s</string>
+    <string name="car4_transcribing">Leírom, amit mondtál…</string>
+    <string name="car4_waiting_on_phone">Hermes a válaszodra vár a telefonon. Válaszolj, ha már megálltál.</string>
+    <string name="car4_stop">Leállítás</string>
+    <string name="car4_no_reply_text">Kész. A válasz a telefonodon, a csevegésben van.</string>
+    <string name="car4_ask_again">Újabb kérdés</string>
+    <string name="car4_failed">Ez nem sikerült.</string>
+</resources>

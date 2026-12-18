@@ -214,7 +214,8 @@ class PhoneToolsBridge(
             }
             while (true) {
                 drain()
-                delay(POLL_MS)
+                // While the agent drives the screen (phonecontrol4), each step's call is looked for sooner.
+                delay(if (dev.hermeskotlin.core.phonecontrol4.PhoneControl4Live.active.value) dev.hermeskotlin.core.phonecontrol4.PhoneControl4Live.POLL_MS else POLL_MS)
             }
         }
     }
@@ -479,7 +480,8 @@ class PhoneToolsBridge(
             }
         }
         if (tool != null && error != SWITCHED_OFF) _recent.update { (listOf(PhoneToolUse(tool, now(), error)) + it).take(MAX_RECENT) }
-        log?.record(request.tool, dev.hermeskotlin.core.phone.access.PhoneActivity.outcomeOf(result != null, error), request.profile, reason = error)
+        // What was asked and how it ended, refusals included (phonetools4/PhoneCallRecord.kt).
+        dev.hermeskotlin.core.phonetools4.PhoneCallRecord.write(log, request.tool, request.args, request.profile, result != null, error)
         // Out of the running list before answering: switching the tool off now can't send a second answer.
         if (!finish(key, bound != null)) return
         if (bound != null) {
@@ -526,6 +528,7 @@ class PhoneToolsBridge(
             }
         }
         for ((key, call) in stopped) {
+            dev.hermeskotlin.core.phonetools4.PhoneCallRecord.write(log, call.tool, null, null, false, dev.hermeskotlin.core.approvals3.EmergencyStop.REFUSAL)
             scope.launch { answer(key.id, null, dev.hermeskotlin.core.approvals3.EmergencyStop.REFUSAL, origin = call.origin, gateway = key.gateway) }
         }
         return stopped.size
@@ -540,7 +543,10 @@ class PhoneToolsBridge(
                 markCompleted(key)
             }
         }
-        for ((key, call) in stopped) scope.launch { answer(key.id, null, SWITCHED_OFF, origin = call.origin, gateway = key.gateway) }
+        for ((key, call) in stopped) {
+            dev.hermeskotlin.core.phonetools4.PhoneCallRecord.write(log, call.tool, null, null, false, SWITCHED_OFF)
+            scope.launch { answer(key.id, null, SWITCHED_OFF, origin = call.origin, gateway = key.gateway) }
+        }
     }
 
     /** Sends the submitted response once, then retries while the same gateway still lists it for this device. */

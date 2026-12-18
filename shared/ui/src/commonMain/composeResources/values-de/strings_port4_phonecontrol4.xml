@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › Phone › Screen control (round 4, phonecontrol4). -->
+<resources>
+    <string name="pc4ui_title">Bildschirmsteuerung</string>
+    <string name="pc4ui_entry_off">Aus: Hermes kann den Bildschirm nicht bedienen</string>
+    <string name="pc4ui_entry_on">An: %1$s, jede Sitzung wird gefragt</string>
+    <string name="pc4ui_way_service">Lunas Steuerungsdienst</string>
+    <string name="pc4ui_way_shizuku">Shizuku</string>
+    <string name="pc4ui_way_both">Lunas Steuerungsdienst und Shizuku</string>
+    <string name="pc4ui_note">Hermes kann den Bildschirm lesen und für dich tippen, schreiben, wischen und scrollen, aber nur in einer Sitzung, die du jedes Mal auf dem Telefon erlaubst. Solange sie läuft, zeigt eine Benachrichtigung Stopp; auch das Sperren des Telefons oder das Zeitlimit beendet sie. Was Hermes vom Bildschirm liest, geht an dein Hermes-Gateway und sein Modell.</string>
+    <string name="pc4ui_running">Hermes steuert</string>
+    <string name="pc4ui_running_detail">Noch %1$d Min. · bisher %2$d Schritte</string>
+    <string name="pc4ui_stop">Stopp</string>
+    <string name="pc4ui_section_ways">Wege zum Bildschirm</string>
+    <string name="pc4ui_service">Lunas Steuerungsdienst</string>
+    <string name="pc4ui_service_detail">Lunas eigener Bedienungshilfen-Dienst, getrennt vom Bildschirmleser und der Sprechtaste.</string>
+    <string name="pc4ui_service_off">Es ist in den Bedienungshilfen von Android aus.</string>
+    <string name="pc4ui_service_open">Bedienungshilfen öffnen</string>
+    <string name="pc4ui_service_ready">Läuft: Hermes kann um eine Sitzung bitten.</string>
+    <string name="pc4ui_shizuku">Über Shizuku</string>
+    <string name="pc4ui_shizuku_detail">Wird genutzt, wenn Lunas Steuerungsdienst nicht an ist. Läuft mit den Rechten der Shell.</string>
+    <string name="pc4ui_shizuku_note">Shizuku hat die Rechte der Shell, wie ein per USB-Debugging verbundener Computer. Luna verlangt davon nur Tippen, Schreiben, Tasten, den Aufbau des Bildschirms und Screenshots, nie etwas anderes.</string>
+    <string name="pc4ui_shizuku_missing">Shizuku ist nicht installiert.</string>
+    <string name="pc4ui_shizuku_get">Shizuku holen</string>
+    <string name="pc4ui_shizuku_stopped">Shizuku läuft nicht: starte es in der Shizuku-App.</string>
+    <string name="pc4ui_shizuku_open">Shizuku öffnen</string>
+    <string name="pc4ui_shizuku_old">Dieses Shizuku ist zu alt: Luna braucht Version 11 oder neuer.</string>
+    <string name="pc4ui_shizuku_ask">Shizuku läuft, aber Luna ist darin noch nicht erlaubt.</string>
+    <string name="pc4ui_shizuku_allow">Luna in Shizuku erlauben</string>
+    <string name="pc4ui_shizuku_ready">Bereit: Hermes kann um eine Sitzung bitten.</string>
+    <string name="pc4ui_shizuku_none">Diese Luna-Version enthält kein Shizuku. Lunas Steuerungsdienst funktioniert ohne.</string>
+    <string name="pc4ui_section_session">Jede Sitzung</string>
+    <string name="pc4ui_minutes">Wie lange eine Sitzung dauert</string>
+    <string name="pc4ui_minutes_detail">Danach endet sie von selbst; für die nächste fragt Hermes erneut.</string>
+    <string name="pc4ui_minutes_value">%1$d Min.</string>
+    <string name="pc4ui_screenshots">Screenshots</string>
+    <string name="pc4ui_screenshots_detail">Jeder geht als kleines Bild an dein Gateway; geschützte Fenster bleiben schwarz.</string>
+    <string name="pc4ui_asks_note">Jede Sitzung fragt zuerst auf dem Telefon. Senden, Bezahlen, Löschen, Installieren und Änderungen in den Systemeinstellungen fragen jedes Mal erneut. Das Sperren des Telefons beendet die Sitzung.</string>
+    <string name="pc4ui_section_apps">Apps, die Hermes nie bedient</string>
+    <string name="pc4ui_apps_note">Immer ausgeschlossen: Luna selbst, die Benachrichtigungsleiste, Berechtigungsabfragen, Banking-, Zahlungs-, Passwort- und Authenticator-Apps, Passwortfelder und als geschützt markierte Fenster.</string>
+    <string name="pc4ui_apps_pick">Weitere Apps ausschließen</string>
+    <string name="pc4ui_apps_count">%1$d ausgewählt</string>
+    <string name="pc4ui_tool_off">Schalte Bildschirmsteuerung auch unter Telefon-Tools ein: bis dahin kann Hermes um keine Sitzung bitten.</string>
+    <string name="pc4ui_footer">Schalte alles hier oder unter Telefon-Tools aus. Außerhalb einer Sitzung wird vom Bildschirm nichts gelesen oder behalten.</string>
+    <string name="pc4ui_tool_title">Bildschirmsteuerung</string>
+    <string name="pc4ui_tool_detail">Liest den Bildschirm, tippt, schreibt, wischt und scrollt, in einer Sitzung, die du jedes Mal erlaubst; Senden, Bezahlen, Löschen und Installieren fragen erneut.</string>
+    <string name="pc4ui_tool_choose">Wählen, wie es den Bildschirm erreicht</string>
+    <string name="pc4ui_need_way">Schalte unter Bildschirmsteuerung Lunas Steuerungsdienst oder Shizuku ein.</string>
+</resources>

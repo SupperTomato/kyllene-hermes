@@ -80,7 +80,7 @@ class HermesApplication : Application() {
         super.onCreate()
         val koin = startKoin {
             androidContext(this@HermesApplication)
-            modules(sharedModules + notifyModule + notify3Module + dev.hermeskotlin.android.approvals3.approvals3AndroidModule + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule + dev.hermeskotlin.android.entry3.entry3AndroidModule + dev.hermeskotlin.android.push4.push4AndroidModule + dev.hermeskotlin.android.listen4.listen4AndroidModule + dev.hermeskotlin.android.listen4.listen4PlatformModule)
+            modules(sharedModules + notifyModule + notify3Module + dev.hermeskotlin.android.approvals3.approvals3AndroidModule + wearModule + wearPlatformModule + speechEnginesPlatformModule + dev.hermeskotlin.android.proactive.proactiveAndroidModule + dev.hermeskotlin.android.entry3.entry3AndroidModule + dev.hermeskotlin.android.push4.push4AndroidModule + dev.hermeskotlin.android.listen4.listen4AndroidModule + dev.hermeskotlin.android.listen4.listen4PlatformModule + dev.hermeskotlin.android.car4.car4Module)
         }.koin
         // Crashes kept on the phone for the next launch to show (AndroidCrashCatcher.kt); first, to catch the rest.
         installAndroidCrashCatcher(this, koin, BuildConfig.VERSION_NAME)
@@ -133,6 +133,8 @@ class HermesApplication : Application() {
         // Other apps' audio (listen4): its consent screen and capture service stay disabled until turned on.
         dev.hermeskotlin.android.listen4.startListen4(this, koin)
         dev.hermeskotlin.android.messages4.startMessages4(this, koin)
+        // Screen control for the agent: its service stays disabled and nothing runs until turned on (phonecontrol4/).
+        dev.hermeskotlin.android.phonecontrol4.startPhoneControl4(this, koin)
         // Wearables (wear3): the Bluetooth voice pendant's link, off unless turned on in Settings › Connected devices.
         koin.get<dev.hermeskotlin.android.wear3.Wear3Pendants>().start()
         // Settings › Appearance › Pet over other apps: starts the floating pet only once it is turned on.
@@ -143,6 +145,8 @@ class HermesApplication : Application() {
         dev.hermeskotlin.android.ops4.Ops4HostAlertsAndroid.start(this, koin)
         // Do Not Disturb during voice calls, and putting it back after a crash: off unless turned on in Settings › Voice (handsfree4).
         dev.hermeskotlin.android.voice.Handsfree4CallQuietAndroid.start(this, koin)
+        // Android Auto (car4): its connection watched, so replies are made for the car only while it's on (car4/).
+        dev.hermeskotlin.android.car4.startCar4(this)
     }
 
     /** Mirrors the assistant launch preference for synchronous cold-start reads in LunaAssistSession. */
@@ -173,7 +177,7 @@ class HermesApplication : Application() {
         scope: CoroutineScope,
     ) {
         scope.launch(Dispatchers.Main.immediate) {
-            val unused = combine(visibility.visible, visibility.assistant, voice.held, watch.busy) { inSight, panel, talking, watchTurn ->
+            val unused = combine(visibility.visible, visibility.assistant, voice.held, dev.hermeskotlin.android.car4.Car4Presence.orBusy(watch.busy)) { inSight, panel, talking, watchTurn ->
                 !(inSight || panel || talking || watchTurn)
             }
             // A turn in the open chat still needs the socket to finish, in sight or not.

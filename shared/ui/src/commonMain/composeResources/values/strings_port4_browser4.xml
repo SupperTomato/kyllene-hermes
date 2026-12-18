@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hermes's browser docked beside the chat (round 4, browser4). -->
+<resources>
+    <string name="browser4_title">%1$s’s browser</string>
+    <string name="browser4_open">Show Hermes’s browser beside the chat</string>
+    <string name="browser4_close">Close the browser</string>
+    <string name="browser4_watch">Watch</string>
+    <string name="browser4_fold">Fold the browser away</string>
+    <string name="browser4_pop_out">Pop out into its own window</string>
+    <string name="browser4_dock">Dock beside the chat</string>
+    <string name="browser4_you_in_control">You’re in control</string>
+    <string name="browser4_someone_in_control">Someone else is in control</string>
+    <string name="browser4_status_browsing">%1$s is browsing now</string>
+    <string name="browser4_status_watching">Watching · %1$s is in control</string>
+    <string name="browser4_status_opening">Opening…</string>
+    <string name="browser4_status_stopped">Its screen is stopped</string>
+    <string name="browser4_status_ready">Ready to watch</string>
+    <string name="browser4_failed_title">The browser didn’t open</string>
+    <string name="browser4_open_again">Open it again</string>
+    <string name="browser4_unavailable_title">Luna can’t show this browser</string>
+    <string name="browser4_unavailable_body">Hermes’s browser shows here when it runs on the bot’s own screen on the gateway. Settings › Chats › A bot’s screen says what’s missing.</string>
+    <string name="browser4_stopped_body">Start it to see %1$s’s browser. It doesn’t start by itself.</string>
+    <string name="browser4_start">Start</string>
+    <string name="browser4_ready_body">Watch it live. Your taps reach it only after you take over.</string>
+    <string name="browser4_take_over">Take over</string>
+    <string name="browser4_hand_back">Hand back</string>
+    <string name="browser4_watching_detail">Watching only. Take over to use it yourself.</string>
+    <string name="browser4_in_control_detail">Your clicks and keys reach the browser. Hermes waits.</string>
+    <string name="browser4_popped_out">%1$s’s browser is in its own window</string>
+    <string name="browser4_popped_out_body">Dock it to bring it back beside the chat.</string>
+    <string name="browser4_window_title">%1$s’s browser · Luna</string>
+    <string name="browser4_settings_group">Hermes’s browser beside the chat</string>
+    <string name="browser4_settings_auto">Show it when Hermes browses</string>
+    <string name="browser4_settings_auto_detail">It opens beside the chat while Hermes uses its browser there. On a phone it waits as a bar above the chat until you tap Watch.</string>
+    <string name="browser4_settings_how">The globe beside the composer opens it too. It shows the browser Hermes drives on its own screen on the gateway, read-only: your clicks and keys reach it only after Take over, and Hermes waits until you hand back. Closing it hands back. Luna records nothing of it.</string>
+</resources>

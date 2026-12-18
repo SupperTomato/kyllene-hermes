@@ -33,6 +33,8 @@ data class ConnectUiState(
     val urlError: InvalidGatewayUrlException? = null,
     val accessError: AccessTokenProblem? = null,
     val result: ProbeResult? = null,
+    /** What's wrong with the Pangolin access token typed (ConnectPangolin.kt). */
+    val pangolinError: AccessTokenProblem? = null,
 )
 
 /** What's wrong with the service token typed. */
@@ -55,6 +57,15 @@ class ConnectViewModel(
     /** A Cloudflare Access service token, for a gateway behind Access. Both blank: keep the one saved for the host. */
     val accessClientId = TextFieldState()
     val accessClientSecret = TextFieldState()
+
+    /** A Pangolin resource access token, for a gateway behind Pangolin. Both blank: keep the one saved for the host. */
+    val pangolinAccessTokenId = TextFieldState()
+    val pangolinAccessTokenSecret = TextFieldState()
+
+    private val _pangolinSaved = MutableStateFlow(false)
+
+    /** Whether a Pangolin access token is saved for the address typed, so blank fields keep using it. */
+    val pangolinSaved: StateFlow<Boolean> = _pangolinSaved.asStateFlow()
 
     private val _state = MutableStateFlow(ConnectUiState())
     val state: StateFlow<ConnectUiState> = _state.asStateFlow()
@@ -135,6 +146,15 @@ class ConnectViewModel(
         }
     }
 
+    fun forgetPangolinAccessToken() {
+        val host = GatewayUrl.parseOrNull(url.text.toString())?.host ?: return
+        lookupJob?.cancel()
+        lookupJob = viewModelScope.launch {
+            access.setPangolin(host, null)
+            _pangolinSaved.value = false
+        }
+    }
+
     /** Remembers the picked certificate for the address typed, so the probe, the sign-in and the chat present it. */
     fun pickClientCert(alias: String) = setClientCert(alias)
 
@@ -176,8 +196,15 @@ class ConnectViewModel(
         }
         val clientId = accessClientId.text.trim().toString()
         val clientSecret = accessClientSecret.text.trim().toString()
-        if (clientId.isEmpty() != clientSecret.isEmpty()) {
-            _state.value = ConnectUiState(accessError = AccessTokenProblem.HalfFilled)
+        val accessHalfFilled = clientId.isEmpty() != clientSecret.isEmpty()
+        val pangolinId = pangolinAccessTokenId.text.trim().toString()
+        val pangolinSecret = pangolinAccessTokenSecret.text.trim().toString()
+        val pangolinHalfFilled = pangolinId.isEmpty() != pangolinSecret.isEmpty()
+        if (accessHalfFilled || pangolinHalfFilled) {
+            _state.value = ConnectUiState(
+                accessError = AccessTokenProblem.HalfFilled.takeIf { accessHalfFilled },
+                pangolinError = AccessTokenProblem.HalfFilled.takeIf { pangolinHalfFilled },
+            )
             return
         }
 
@@ -191,6 +218,13 @@ class ConnectViewModel(
                 _accessSaved.value = true
                 accessClientId.clearText()
                 accessClientSecret.clearText()
+            }
+            if (pangolinId.isNotEmpty()) {
+                lookupJob?.cancel()
+                access.setPangolin(gatewayUrl.host, dev.hermeskotlin.core.gateway.PangolinAccessToken(pangolinId, pangolinSecret))
+                _pangolinSaved.value = true
+                pangolinAccessTokenId.clearText()
+                pangolinAccessTokenSecret.clearText()
             }
             certJob?.join()
             // Android 17: a LAN or Tailscale address needs the local-network permission; asked here, the first time it's
@@ -217,7 +251,7 @@ class ConnectViewModel(
             return
         }
         placed = null
-        if (_state.value.testing || _state.value.result != null || _state.value.urlError != null || _state.value.accessError != null) {
+        if (_state.value.testing || _state.value.result != null || _state.value.urlError != null || _state.value.accessError != null || _state.value.pangolinError != null) {
             probeJob?.cancel()
             _state.value = ConnectUiState()
         }
@@ -229,6 +263,7 @@ class ConnectViewModel(
         lookupJob?.cancel()
         lookupJob = viewModelScope.launch {
             _accessSaved.value = host != null && access.get(host) != null
+            _pangolinSaved.value = host != null && access.getPangolin(host) != null
             // Pending picks first, then the saved gateways: retyping a saved address shows its certificate.
             // A pick made meanwhile is stored first and shows itself, so this never shows the one it replaced.
             val pick = certJob

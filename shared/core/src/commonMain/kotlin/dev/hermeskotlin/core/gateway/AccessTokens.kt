@@ -23,6 +23,7 @@ class AccessTokens(private val store: KeyValueStore) {
 
     private val mutex = Mutex()
     private var cache: Map<String, AccessToken>? = null
+    private var pangolinCache: Map<String, PangolinAccessToken>? = null
 
     suspend fun get(host: String): AccessToken? = mutex.withLock { load()[accessHostKey(host)] }
 
@@ -31,11 +32,32 @@ class AccessTokens(private val store: KeyValueStore) {
         if (token == null) tokens - accessHostKey(host) else tokens + (accessHostKey(host) to token)
     }
 
+    /** The host's Pangolin resource access token (PangolinAccess.kt), kept beside its Access token. */
+    suspend fun getPangolin(host: String): PangolinAccessToken? = mutex.withLock { loadPangolin()[accessHostKey(host)] }
+
+    /** A null [token] forgets the host's Pangolin access token. */
+    suspend fun setPangolin(host: String, token: PangolinAccessToken?) = editPangolin { tokens ->
+        if (token == null) tokens - accessHostKey(host) else tokens + (accessHostKey(host) to token)
+    }
+
     /** Forgets the tokens of every host not in [hosts], e.g. one tested but never signed in to. */
     suspend fun retainOnly(hosts: Collection<String>) {
         val keep = hosts.mapTo(HashSet(), ::accessHostKey)
         edit { tokens -> tokens.filterKeys { it in keep } }
+        editPangolin { tokens -> tokens.filterKeys { it in keep } }
     }
+
+    private suspend fun editPangolin(transform: (Map<String, PangolinAccessToken>) -> Map<String, PangolinAccessToken>) = mutex.withLock {
+        val tokens = loadPangolin()
+        val next = transform(tokens)
+        if (next == tokens) return@withLock
+        if (next.isEmpty()) store.remove(PANGOLIN_KEY) else store.put(PANGOLIN_KEY, HermesJson.encodeToString(PANGOLIN_SERIALIZER, next))
+        pangolinCache = next
+    }
+
+    private suspend fun loadPangolin(): Map<String, PangolinAccessToken> = pangolinCache
+        ?: (store.get(PANGOLIN_KEY)?.let { runCatching { HermesJson.decodeFromString(PANGOLIN_SERIALIZER, it) }.getOrNull() } ?: emptyMap())
+            .also { pangolinCache = it }
 
     private suspend fun edit(transform: (Map<String, AccessToken>) -> Map<String, AccessToken>) = mutex.withLock {
         val tokens = load()
@@ -51,7 +73,9 @@ class AccessTokens(private val store: KeyValueStore) {
 
     private companion object {
         const val KEY = "cf_access_tokens.v1"
+        const val PANGOLIN_KEY = "pangolin_access_tokens.v1"
         val SERIALIZER = MapSerializer(String.serializer(), AccessToken.serializer())
+        val PANGOLIN_SERIALIZER = MapSerializer(String.serializer(), PangolinAccessToken.serializer())
     }
 }
 

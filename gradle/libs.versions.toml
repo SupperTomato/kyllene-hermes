@@ -30,6 +30,8 @@ webrtc = "150.7871.10"
 sherpaOnnx = "2.0.4"
 # LiteRT runs the hands-free end-of-speech models (Silero VAD, Smart Turn) on the phone, `full` flavour only.
 litert = "2.4.1"
+# Shizuku (screen control through the shell's rights, phonecontrol4), `full` flavour only. MIT.
+shizuku = "13.1.5"
 room = "2.8.5"
 sqlite = "2.6.2"
 ksp = "2.3.15"
@@ -41,6 +43,8 @@ zxing = "3.5.4"
 jsch = "2.28.9"
 sshd = "2.21.0"
 play-services-code-scanner = "16.1.0"
+# Scan document (composer4): Google's document scanner, full build only.
+play-services-mlkit-document-scanner = "16.0.0"
 wear-compose = "1.7.1"
 wear-tiles = "1.6.2"
 # Agent-made UI (experiment, Android only)
@@ -62,6 +66,8 @@ android-targetSdk = "36"
 android-minSdk = "26"
 
 [libraries]
+shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
+shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizuku" }
 pdfbox = { module = "org.apache.pdfbox:pdfbox", version = "3.0.8" }
 markdown-parser = { module = "org.jetbrains:markdown", version.ref = "markdown-parser" }
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
@@ -112,6 +118,7 @@ androidx-activity-compose = { module = "androidx.activity:activity-compose", ver
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
 androidx-core-telecom = { module = "androidx.core:core-telecom", version.ref = "core-telecom" }
 androidx-car-app = { module = "androidx.car.app:app", version.ref = "car-app" }
+androidx-car-app-testing = { module = "androidx.car.app:app-testing", version.ref = "car-app" }
 androidx-browser = { module = "androidx.browser:browser", version.ref = "browser" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
 androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "fragment" }
@@ -127,6 +134,7 @@ zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 jsch = { module = "com.github.mwiede:jsch", version.ref = "jsch" }
 sshd-core = { module = "org.apache.sshd:sshd-core", version.ref = "sshd" }
 play-services-code-scanner = { module = "com.google.android.gms:play-services-code-scanner", version.ref = "play-services-code-scanner" }
+play-services-mlkit-document-scanner = { module = "com.google.android.gms:play-services-mlkit-document-scanner", version.ref = "play-services-mlkit-document-scanner" }
 kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "kotlinx-coroutines" }
 wear-compose-material3 = { module = "androidx.wear.compose:compose-material3", version.ref = "wear-compose" }
 wear-compose-foundation = { module = "androidx.wear.compose:compose-foundation", version.ref = "wear-compose" }

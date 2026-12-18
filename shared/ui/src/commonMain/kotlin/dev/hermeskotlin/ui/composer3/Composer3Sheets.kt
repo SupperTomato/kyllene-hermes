@@ -544,6 +544,8 @@ private fun DisplaySheet(chat: Composer3Chat) {
             DisplayRow(stringResource(Res.string.composer3_display_times), display.showTimestamps, settings.showTimestamps, labels) { chat.setDisplay(display.copy(showTimestamps = it)) }
             DisplayRow(stringResource(Res.string.composer3_display_links), display.showLinkPreviews, settings.showLinkPreviews, labels) { chat.setDisplay(display.copy(showLinkPreviews = it)) }
             DisplayRow(stringResource(Res.string.composer3_display_wrap), display.wrapCode, settings.wrapCode, labels) { chat.setDisplay(display.copy(wrapCode = it)) }
+            // This chat's text size, and its one-tap reset (composer4/Composer4TextSize.kt).
+            dev.hermeskotlin.ui.composer4.Composer4TextSizeRow(display.textScale) { chat.setDisplay(display.copy(textScale = it)) }
             Button(
                 stringResource(Res.string.composer3_display_reset),
                 onClick = { chat.setDisplay(Composer3ChatDisplay()) },

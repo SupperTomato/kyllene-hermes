@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hermes's browser docked beside the chat (round 4, browser4). -->
+<resources>
+    <string name="browser4_title">Navigateur de %1$s</string>
+    <string name="browser4_open">Afficher le navigateur de Hermes à côté du chat</string>
+    <string name="browser4_close">Fermer le navigateur</string>
+    <string name="browser4_watch">Regarder</string>
+    <string name="browser4_fold">Replier le navigateur</string>
+    <string name="browser4_pop_out">Ouvrir dans sa propre fenêtre</string>
+    <string name="browser4_dock">Ancrer à côté du chat</string>
+    <string name="browser4_you_in_control">Vous avez la main</string>
+    <string name="browser4_someone_in_control">Quelqu’un d’autre a la main</string>
+    <string name="browser4_status_browsing">%1$s navigue en ce moment</string>
+    <string name="browser4_status_watching">En lecture · %1$s a la main</string>
+    <string name="browser4_status_opening">Ouverture…</string>
+    <string name="browser4_status_stopped">Son écran est arrêté</string>
+    <string name="browser4_status_ready">Prêt à regarder</string>
+    <string name="browser4_failed_title">Le navigateur ne s’est pas ouvert</string>
+    <string name="browser4_open_again">Rouvrir</string>
+    <string name="browser4_unavailable_title">Luna ne peut pas afficher ce navigateur</string>
+    <string name="browser4_unavailable_body">Le navigateur de Hermes s’affiche ici quand il tourne sur l’écran propre du bot sur la passerelle. Réglages › Chats › Écran d’un bot indique ce qui manque.</string>
+    <string name="browser4_stopped_body">Démarrez-le pour voir le navigateur de %1$s. Il ne démarre pas tout seul.</string>
+    <string name="browser4_start">Démarrer</string>
+    <string name="browser4_ready_body">Regardez-le en direct. Vos gestes ne l’atteignent qu’une fois que vous prenez la main.</string>
+    <string name="browser4_take_over">Prendre la main</string>
+    <string name="browser4_hand_back">Rendre la main</string>
+    <string name="browser4_watching_detail">Lecture seule. Prenez la main pour l’utiliser.</string>
+    <string name="browser4_in_control_detail">Vos clics et touches vont au navigateur. Hermes attend.</string>
+    <string name="browser4_popped_out">Le navigateur de %1$s est dans sa propre fenêtre</string>
+    <string name="browser4_popped_out_body">Ancrez-le pour le ramener à côté du chat.</string>
+    <string name="browser4_window_title">Navigateur de %1$s · Luna</string>
+    <string name="browser4_settings_group">Navigateur de Hermes à côté du chat</string>
+    <string name="browser4_settings_auto">L’afficher quand Hermes navigue</string>
+    <string name="browser4_settings_auto_detail">Il s’ouvre à côté du chat pendant que Hermes y utilise son navigateur. Sur un téléphone, il attend sous forme de barre au-dessus du chat jusqu’à ce que vous touchiez Regarder.</string>
+    <string name="browser4_settings_how">Le globe à côté de la zone de saisie l’ouvre aussi. Il montre le navigateur que Hermes pilote sur son propre écran sur la passerelle, en lecture seule : vos clics et touches ne l’atteignent qu’après Prendre la main, et Hermes attend que vous rendiez la main. Le fermer rend la main. Luna n’enregistre rien.</string>
+</resources>

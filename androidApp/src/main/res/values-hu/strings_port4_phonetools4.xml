@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 4, phonetools4: the agent's widget board and the anti-theft tools on Android. -->
+<resources>
+    <string name="ptl4_board_label">Hermes tábla</string>
+    <string name="ptl4_board_description">Néhány sor, amelyet Hermes naprakészen tart neked az Ügynök táblája telefoneszközzel.</string>
+    <string name="ptl4_board_title_default">Hermes</string>
+    <string name="ptl4_board_empty">Még semmi sincs a táblán. Hermes akkor ír ide, ha megkéred rá.</string>
+    <string name="ptl4_board_off">Az ügynök táblája ki van kapcsolva. Kapcsold be: Luna › Beállítások › Telefoneszközök.</string>
+    <string name="ptl4_board_locked">Az alkalmazászár be van kapcsolva: nyisd meg a Lunát a tábla olvasásához.</string>
+    <string name="ptl4_theft_channel">Lopásgátló</string>
+    <string name="ptl4_theft_channel_description">Jelzi, valahányszor egy ügynök lopásgátló eszközt használt ezen a telefonon.</string>
+    <string name="ptl4_theft_notice_title">Luna lopásgátló</string>
+    <string name="ptl4_theft_told_photos">%1$d fotó készült az ügynöknek. Ezen a telefonon maradnak.</string>
+    <string name="ptl4_theft_told_location">Az ügynök megtudta, hol van a telefon.</string>
+    <string name="ptl4_theft_told_trail">Helynyomvonal indult az ügynöknek.</string>
+    <string name="ptl4_theft_told_lock">A telefon zárolva az ügynök kérésére.</string>
+    <string name="ptl4_theft_told_audio">%1$d másodpercnyi hang rögzítve. Ezen a telefonon marad.</string>
+    <string name="ptl4_theft_audio_recording">A telefon körüli hangok rögzítése a lopásgátlóhoz.</string>
+    <string name="ptl4_theft_audio_stop">Leállítás</string>
+    <string name="ptl4_theft_audio_not_allowed">Az Android nem engedte, hogy a Luna a háttérben használja a mikrofont.</string>
+    <string name="ptl4_theft_audio_busy">A mikrofon nem tudott felvenni.</string>
+    <string name="ptl4_theft_sim_changed">A telefonban lévő SIM megváltozott.</string>
+    <string name="ptl4_theft_ask_photos">Az ügynök néma fotókat kér a kamerákkal a lopásgátlóhoz.</string>
+    <string name="ptl4_theft_ask_location">Az ügynök a lopásgátlóhoz kérdezi, hol van a telefon.</string>
+    <string name="ptl4_theft_ask_audio">Az ügynök a telefon körüli hangok rögzítését kéri a lopásgátlóhoz.</string>
+    <string name="ptl4_theft_ask_lock">Az ügynök a telefon zárolását kéri a lopásgátlóhoz.</string>
+    <string name="ptl4_theft_ask_response">Az ügynök a lopás elleni lépéseket kéri: fotók, hely, majd zárolás.</string>
+    <string name="ptl4_board_updated">Frissítve: %1$s</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto (car4). Generated from one table; keep the 7 languages in step. -->
+<resources>
+    <string name="car4_talk">说话</string>
+    <string name="car4_talk_detail">用语音问 Hermes</string>
+    <string name="car4_chats">聊天</string>
+    <string name="car4_chats_detail">最近的聊天，朗读出来</string>
+    <string name="car4_call">呼叫 Hermes</string>
+    <string name="car4_call_detail">通过车辆进行实时语音聊天</string>
+    <string name="car4_call_started">正在手机上开始语音聊天…</string>
+    <string name="car4_call_failed">请在手机上的 Luna 里开始语音聊天。</string>
+    <string name="car4_jobs">定时任务</string>
+    <string name="car4_jobs_detail">接下来运行什么、上次结果如何</string>
+    <string name="car4_new_chat">新聊天</string>
+    <string name="car4_new_chat_detail">在新聊天中用语音提问</string>
+    <string name="car4_bot">机器人</string>
+    <string name="car4_untitled">无标题</string>
+    <string name="car4_no_messages">还没有消息。用语音回复来问 Hermes。</string>
+    <string name="car4_working">Hermes 正在处理…</string>
+    <string name="car4_ask_by_voice">语音提问</string>
+    <string name="car4_read_aloud">朗读</string>
+    <string name="car4_no_jobs">没有定时任务</string>
+    <string name="car4_job_off">已关闭</string>
+    <string name="car4_job_paused">已暂停</string>
+    <string name="car4_job_next_at">下次 %1$s</string>
+    <string name="car4_job_schedule">计划</string>
+    <string name="car4_job_next">下次运行</string>
+    <string name="car4_job_last">上次运行</string>
+    <string name="car4_job_error">上次错误</string>
+    <string name="car4_run_now">立即运行</string>
+    <string name="car4_job_started">已开始。结果会照常送达。</string>
+    <string name="car4_job_run_failed">无法启动。</string>
+    <string name="car4_listening">正在听…说出你想问的。</string>
+    <string name="car4_no_car_mic">这辆车无法把麦克风借给 Luna。请在聊天中回复，或呼叫 Hermes。</string>
+    <string name="car4_mic_permission">Luna 需要麦克风才能听到你。请在手机上允许。</string>
+    <string name="car4_allow">允许</string>
+    <string name="car4_send">发送</string>
+    <string name="car4_cancel">取消</string>
+    <string name="car4_nothing_heard">我没听到任何内容。</string>
+    <string name="car4_try_again">重试</string>
+    <string name="car4_mic_failed">无法使用车辆的麦克风。</string>
+    <string name="car4_heard">你说：%1$s</string>
+    <string name="car4_transcribing">正在记下你说的话…</string>
+    <string name="car4_waiting_on_phone">Hermes 正在手机上等你回答。请停车后再回答。</string>
+    <string name="car4_stop">停止</string>
+    <string name="car4_no_reply_text">完成。回复在你手机上的聊天里。</string>
+    <string name="car4_ask_again">再问一次</string>
+    <string name="car4_failed">没有成功。</string>
+</resources>

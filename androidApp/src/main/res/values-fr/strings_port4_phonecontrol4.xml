@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen control for the agent (round 4, phonecontrol4): the service, its notification and its questions. -->
+<resources>
+    <string name="pc4_service_label">Contrôle de l’écran par Luna</string>
+    <string name="pc4_service_summary">Permet à Hermes de lire et d’utiliser l’écran, seulement pendant une session que vous autorisez.</string>
+    <string name="pc4_service_description">Hermes peut lire l’écran et toucher, saisir, balayer et faire défiler pour vous, seulement pendant une session de contrôle que vous autorisez sur le téléphone à chaque fois. Les apps bancaires, de paiement et de mots de passe, les champs de mot de passe et les fenêtres sécurisées ne sont jamais touchés ; envoyer, payer, supprimer et installer redemandent. Désactivez-le ici ou dans Luna, Réglages › Téléphone › Contrôle de l’écran.</string>
+    <string name="pc4_channel_name">Contrôle de l’écran</string>
+    <string name="pc4_channel_description">Affichée pendant que Hermes contrôle l’écran, avec Arrêter.</string>
+    <string name="pc4_running_title">Hermes contrôle l’écran</string>
+    <string name="pc4_running_text">Via %1$s. Arrêtez, ou verrouillez le téléphone, pour y mettre fin.</string>
+    <string name="pc4_way_accessibility">le service de contrôle de Luna</string>
+    <string name="pc4_way_shizuku">Shizuku</string>
+    <string name="pc4_stop">Arrêter</string>
+    <string name="pc4_q_session_title">Laisser Hermes contrôler l’écran ?</string>
+    <string name="pc4_q_session">Hermes demande à lire l’écran et à toucher, saisir, balayer et faire défiler pendant %1$d minutes au plus, via %2$s. Envoyer, payer, supprimer et installer redemandent. Arrêter dans la notification, ou verrouiller le téléphone, y met fin.</string>
+    <string name="pc4_q_send_title">Laisser Hermes envoyer ?</string>
+    <string name="pc4_q_pay_title">Laisser Hermes payer ou acheter ?</string>
+    <string name="pc4_q_delete_title">Laisser Hermes supprimer ?</string>
+    <string name="pc4_q_install_title">Laisser Hermes installer ?</string>
+    <string name="pc4_q_settings_title">Laisser Hermes modifier un réglage ?</string>
+    <string name="pc4_q_risk">Hermes veut %1$s dans %2$s.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto (car4). Generated from one table; keep the 7 languages in step. -->
+<resources>
+    <string name="car4_more_in_chat">The full reply is in the chat on your phone.</string>
+    <string name="car4_mark_read">Mark as read</string>
+</resources>

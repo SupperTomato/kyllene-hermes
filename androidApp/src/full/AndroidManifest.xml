@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Whether Shizuku is installed, for Settings › Phone › Screen control (phonecontrol4). -->
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+    </queries>
     <application>
+        <!--
+            Shizuku hands its binder to Luna through this provider when Luna's process starts (Shizuku-API's README).
+            It grants nothing by itself: Luna can use Shizuku only after the user allows Luna in Shizuku and turns on
+            Settings › Phone › Screen control › Through Shizuku. Kept enabled, since Shizuku delivers its binder only at
+            a process start. The permission keeps other apps out (only the shell holds it).
+        -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
         <!--
             Messages from Luna's watch app (the Data Layer delivers only from an app with this package name and
             signing key): what's asked there goes to Hermes from here.
@@ -17,14 +34,22 @@
                     android:scheme="wear" />
             </intent-filter>
         </service>
-        <!-- Live calls in Android Auto: the app is a calling app there, its Telecom calls shown by the car (AutoCallService). -->
+        <!--
+            Android Auto: the app is a calling app there, its Telecom calls shown by the car, and a messaging app (car4):
+            Talk, the chats read aloud and answered by voice, the scheduled jobs (AutoCallService, car4/).
+        -->
         <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
         <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="1" />
         <service android:name=".AutoCallService" android:exported="true">
             <intent-filter>
                 <action android:name="androidx.car.app.CarAppService" />
                 <category android:name="androidx.car.app.category.CALLING" />
+                <category android:name="androidx.car.app.category.MESSAGING" />
             </intent-filter>
         </service>
+        <!-- The car's Mark as read on a reply notification (car4/Car4Notices.kt). -->
+        <receiver
+            android:name=".car4.Car4ReadReceiver"
+            android:exported="false" />
     </application>
 </manifest>

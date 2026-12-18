@@ -97,7 +97,9 @@ class WebCookieJar(
      */
     private suspend fun accessHeaders(url: Url): Map<String, String> {
         if (!url.protocol.isSecure()) return emptyMap()
-        val token = access.get(url.host) ?: return emptyMap()
-        return mapOf(CF_ACCESS_CLIENT_ID to token.clientId, CF_ACCESS_CLIENT_SECRET to token.clientSecret)
+        // The host's Pangolin resource access token goes along the same way (PangolinAccess.kt).
+        val pangolin = dev.hermeskotlin.core.gateway.pangolinHeaders(access, url)
+        val token = access.get(url.host) ?: return pangolin
+        return mapOf(CF_ACCESS_CLIENT_ID to token.clientId, CF_ACCESS_CLIENT_SECRET to token.clientSecret) + pangolin
     }
 }

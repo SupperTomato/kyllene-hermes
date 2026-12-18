@@ -522,6 +522,7 @@ private fun ActivityPage(viewModel: PhoneAccessViewModel, onBack: () -> Unit) {
     val nowMillis = Clock.System.now().toEpochMilliseconds()
     AccessPage(stringResource(Res.string.p3access_log_title), onBack) {
         Text(stringResource(Res.string.p3access_log_intro), style = Theme[typography][bodySmall], color = Theme[colors][textTertiary], modifier = Modifier.padding(horizontal = 6.dp))
+        PhoneTools4RecordNote()
         if (entries.isNotEmpty()) {
             Section(stringResource(Res.string.p3access_section_log_actions)) {
                 ActionRow(stringResource(Res.string.p3access_log_copy), Lucide.Copy) {
@@ -575,7 +576,7 @@ private fun ActivityRow(entry: PhoneActivity, nowMillis: Long) {
             val age = relativeTime(entry.atMillis / 1000.0, nowMillis).let {
                 if (it == "now") stringResource(Res.string.phone_just_now) else stringResource(Res.string.phone_ago, it)
             }
-            val outcome = stringResource(
+            val outcome = phoneTools4RefusedText(entry) ?: stringResource(
                 when (entry.outcome) {
                     PhoneActivity.Outcome.Done -> Res.string.p3access_outcome_done
                     PhoneActivity.Outcome.Refused -> Res.string.p3access_outcome_refused
@@ -589,6 +590,7 @@ private fun ActivityRow(entry: PhoneActivity, nowMillis: Long) {
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
+            PhoneTools4AskedLine(entry)
         }
     }
 }

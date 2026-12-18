@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Luna's screen control for the agent (phonecontrol4/PhoneControl4Service.kt): read the window tree (no password fields),
+    perform gestures, and tell secure windows apart (a screenshot of a window, refused for a secure one, kept nowhere).
+    The one event type is the narrowest Android accepts; the service ignores every event and acts only on a session's steps.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows|flagReportViewIds"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:description="@string/pc4_service_description"
+    android:notificationTimeout="100"
+    android:summary="@string/pc4_service_summary" />
