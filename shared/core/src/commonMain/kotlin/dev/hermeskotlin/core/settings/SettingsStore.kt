@@ -806,6 +806,9 @@ data class AppSettings(
     val uiCards4: UiCards4Settings = UiCards4Settings(),
     /** Getting around chats (chatnav4, ChatNav4Settings.kt): its gestures and model calls are off until turned on. */
     val chatNav4: ChatNav4Settings = ChatNav4Settings(),
+    // --- spoken4 (round 4) ---
+    /** Spoken prefixes, the pause after you stop playback, the go-ahead before effects, the Listening list's speeds (Spoken4Settings.kt). */
+    val spoken4: Spoken4Settings = Spoken4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */

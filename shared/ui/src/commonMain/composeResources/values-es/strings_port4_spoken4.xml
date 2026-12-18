@@ -1,0 +1,30 @@
+<resources>
+    <string name="spoken4_queue_switch">Guardar respuestas para escuchar después</string>
+    <string name="spoken4_queue_detail">Leer en voz alta añade la respuesta a la lista.</string>
+    <string name="spoken4_queue_title">Lista de escucha</string>
+    <string name="spoken4_queue_empty">Usa Añadir a la lista de escucha en el menú de la respuesta.</string>
+    <string name="spoken4_queue_play">Reproducir lista</string>
+    <string name="spoken4_queue_paragraph">Párrafo %1$d / %2$d</string>
+    <string name="spoken4_queue_speed">Velocidad de lectura · %1$s×</string>
+    <string name="spoken4_queue_remove">Quitar</string>
+    <string name="spoken4_queue_add">Añadir a la lista de escucha</string>
+    <string name="spoken4_prefix_title">Prefijos de voz</string>
+    <string name="spoken4_prefix_detail">Estas reglas se aplican a los chats de voz y a los dictados enviados tal como se dijeron. La primera coincidencia quita las palabras iniciales.</string>
+    <string name="spoken4_prefix_add">Añadir regla</string>
+    <string name="spoken4_prefix_trigger">Palabras iniciales</string>
+    <string name="spoken4_prefix_text">Texto antes de la solicitud</string>
+    <string name="spoken4_prefix_bot">Perfil del bot (opcional)</string>
+    <string name="spoken4_prefix_model">ID del modelo (opcional)</string>
+    <string name="spoken4_prefix_provider">Proveedor del modelo (opcional)</string>
+    <string name="spoken4_prefix_save">Guardar regla</string>
+    <string name="spoken4_prefix_edit">Editar</string>
+    <string name="spoken4_prefix_failed">No se pudo abrir el destino de la solicitud de voz.</string>
+    <string name="spoken4_stop_title">Pausa tras detener la reproducción</string>
+    <string name="spoken4_stop_detail">Las lecturas pendientes esperan diez segundos y te dejan terminar de hablar.</string>
+    <string name="spoken4_ahead_title">Confirmar acciones por voz</string>
+    <string name="spoken4_ahead_detail">Pregunta antes de pasar una solicitud de voz que pueda enviar, comprar, reservar, publicar, borrar o cambiar algo.</string>
+    <string name="spoken4_ahead_card">¿Enviar esta solicitud?</string>
+    <string name="spoken4_ahead_prompt">¿Enviar esta solicitud? Di sí para enviarla o no para cancelar.</string>
+    <string name="spoken4_ahead_send">Enviar solicitud</string>
+    <string name="spoken4_ahead_cancel">Cancelar</string>
+</resources>

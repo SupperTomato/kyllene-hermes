@@ -1,0 +1,30 @@
+<resources>
+    <string name="spoken4_queue_switch">Válaszok sorba állítása későbbre</string>
+    <string name="spoken4_queue_detail">A Felolvasás a válaszodat a listára teszi.</string>
+    <string name="spoken4_queue_title">Hallgatási lista</string>
+    <string name="spoken4_queue_empty">Válaszd a válasz menüjében a Hozzáadás a hallgatási listához lehetőséget.</string>
+    <string name="spoken4_queue_play">Lista lejátszása</string>
+    <string name="spoken4_queue_paragraph">Bekezdés %1$d / %2$d</string>
+    <string name="spoken4_queue_speed">Felolvasás sebessége · %1$s×</string>
+    <string name="spoken4_queue_remove">Eltávolítás</string>
+    <string name="spoken4_queue_add">Hozzáadás a hallgatási listához</string>
+    <string name="spoken4_prefix_title">Beszélt előtagok</string>
+    <string name="spoken4_prefix_detail">A szabályok hangbeszélgetésre és változtatás nélkül küldött diktálásra érvényesek. Az első egyezés eltávolítja a kezdőszavakat.</string>
+    <string name="spoken4_prefix_add">Szabály hozzáadása</string>
+    <string name="spoken4_prefix_trigger">Kezdőszavak</string>
+    <string name="spoken4_prefix_text">A kérés elé kerülő szöveg</string>
+    <string name="spoken4_prefix_bot">Botprofil (opcionális)</string>
+    <string name="spoken4_prefix_model">Modellazonosító (opcionális)</string>
+    <string name="spoken4_prefix_provider">Modellszolgáltató (opcionális)</string>
+    <string name="spoken4_prefix_save">Szabály mentése</string>
+    <string name="spoken4_prefix_edit">Szerkesztés</string>
+    <string name="spoken4_prefix_failed">A hangkérés célja nem nyitható meg.</string>
+    <string name="spoken4_stop_title">Szünet a lejátszás leállítása után</string>
+    <string name="spoken4_stop_detail">A várakozó felolvasás tíz másodpercig és a beszéded végéig vár.</string>
+    <string name="spoken4_ahead_title">Hangparancsok megerősítése</string>
+    <string name="spoken4_ahead_detail">Megerősítést kér a küldést, vásárlást, foglalást, közzétételt, törlést vagy módosítást kérő hangüzeneteknél.</string>
+    <string name="spoken4_ahead_card">Elküldöd a kérést?</string>
+    <string name="spoken4_ahead_prompt">Elküldöd a kérést? A küldéshez mondd, hogy yes, a megszakításhoz, hogy no.</string>
+    <string name="spoken4_ahead_send">Kérés küldése</string>
+    <string name="spoken4_ahead_cancel">Mégse</string>
+</resources>

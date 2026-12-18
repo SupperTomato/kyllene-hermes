@@ -4437,7 +4437,7 @@ internal fun AssistantReply(
             onBranch?.let { RowMenuItem(branchLabel, Lucide.GitBranch, run = it) },
             onRegenerate?.let { RowMenuItem(regenerateLabel, Lucide.RefreshCw, run = it) },
             onReadAloud?.takeIf { !reading && speakable }?.let { read -> RowMenuItem(readAloudLabel, Lucide.Volume2) { read(text) } },
-        ) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) + dev.hermeskotlin.ui.proactive.miniAppReplyItems(text) +
+        ) + spoken4ListeningItems(message, text, speakable) + replyModelItems(message) + dev.hermeskotlin.ui.chats3.chats3MessageItems(message) + dev.hermeskotlin.ui.proactive.miniAppReplyItems(text) +
             dev.hermeskotlin.ui.files.filesReplyItems(message, text) + dev.hermeskotlin.ui.chatextras4.chatextras4ReplyItems(message, text) +
             dev.hermeskotlin.ui.replycards.replyFormatItems(message, text) +
             dev.hermeskotlin.ui.composer3.composer3MessageItems(message) + dev.hermeskotlin.ui.chatnav4.sideChatReplyItems(text) else emptyList()

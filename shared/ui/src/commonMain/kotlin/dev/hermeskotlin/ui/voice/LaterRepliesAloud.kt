@@ -157,7 +157,7 @@ class LaterRepliesAloud(
                         // off, or the chat closed, stops that too.
                         val byTyping = LaterRepliesInput.typedCount.value != typedBefore
                         typedBefore = LaterRepliesInput.typedCount.value
-                        if (!byTyping) voice.stopReading()
+                        if (!byTyping) voice.stopReading(user = false)
                         return@collectLatest
                     }
                     typedBefore = LaterRepliesInput.typedCount.value
@@ -175,7 +175,7 @@ class LaterRepliesAloud(
                     combine(voice.reading, voiceOn) { now, on -> now.key == null && !on }.first { it }
                 } ?: continue
                 SpokenReplyDevices.read(chat, reading.key, reading.text) {
-                    voice.readAloud(reading.key, reading.text, chat.gateway, chat.profile)
+                    voice.readLaterReply(reading.key, reading.text, chat.gateway, chat.profile)
                     // Begun (or turned down: nothing to say, the microphone taken meanwhile) before the next one waits.
                     withTimeoutOrNull(START_WAIT_MS) { voice.reading.first { it.key == reading.key || it.error != null } }
                 }

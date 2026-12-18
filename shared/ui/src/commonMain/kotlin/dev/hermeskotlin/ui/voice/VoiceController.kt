@@ -141,6 +141,7 @@ data class VoiceChatState(
     val calls3: LiveCalls3View = LiveCalls3View(),
     /** voice4: "heard only noise", or that the phone's microphone took over from the earphones'; shown on the voice screen. */
     val voice4Note: String? = null,
+    val spoken4Decision: Spoken4Decision? = null,
 )
 
 data class DictationState(
@@ -265,7 +266,7 @@ class VoiceController(
             cancelDictation()
             // Cut off by a voice chat: kept for a Replay.
             readingTicket?.interrupted = true
-            stopReading()
+            stopReading(user = false)
         }
         scope.coroutineContext[Job]?.invokeOnCompletion { quiet() }
         // A typed message quiets automatic speech, and ends a voice chat where Settings says so.
@@ -283,14 +284,14 @@ class VoiceController(
      * to fall quiet.
      */
     private fun onTyped(gateway: GatewayUrl?) {
-        if (automaticReading && (gateway == null || gateway == readingGateway)) stopReading()
+        if (automaticReading && (gateway == null || gateway == readingGateway)) stopReading(user = false)
         if (chatJob?.isActive != true || gateway != null && chatGateway != null && gateway != chatGateway) return
         // A live call can't be quieted a turn at a time: typing hangs it up, and its panel says why.
         if (listening.prefs.listenTypingEndsCall || _chat.value.live) {
             endedByTyping = true
             stopChat()
         } else {
-            skipSpeech()
+            skipSpeech(user = false)
         }
     }
     private var speechJob: Job? = null
@@ -397,7 +398,7 @@ class VoiceController(
         LaterRepliesInput.spoken(session)
         cancelDictation()
         // The voice chat has the speaker now.
-        stopReading()
+        stopReading(user = false)
         // Connecting while it checks for a live call: nothing listens yet, so Mute isn't offered until it does.
         val inputMode = options.inputMode
         _chat.value = VoiceChatState(VoicePhase.Connecting, inputMode = inputMode)
@@ -630,7 +631,7 @@ class VoiceController(
         away = true
         outOfSight = true
         cancelDictation()
-        if (!readingHeld) stopReading()
+        if (!readingHeld) stopReading(user = false)
         if (!held) stopChat()
         // Push to talk or Talk waiting for a press goes with Luna, so the buttons go back to music, unless it's to keep
         // them out of sight (Settings › Voice › Earphone button in the background).
@@ -695,6 +696,7 @@ class VoiceController(
             calls3 = extras.calls3.forCall(),
             tasks = liveTaskDeskFor(extras.calls3, gateway, profile, liveClock),
             sounds = ::liveSound,
+            spoken4 = { options.spoken4 },
         )
         liveAppMuted = false
         liveSystemMuted = false
@@ -821,7 +823,7 @@ class VoiceController(
             conversation?.otherCall(true)
             if (conversation == null && chained != null) {
                 _chat.update { it.copy(muted = true) }
-                skipSpeech()
+                skipSpeech(user = false)
             }
         } else {
             conversation?.otherCall(false)
@@ -870,7 +872,11 @@ class VoiceController(
     }
 
     /** Cuts the reply being read aloud and listens again. */
-    fun skipSpeech() {
+    fun skipSpeech(user: Boolean = true) {
+        if (user && options.spoken4.stopHold && (speechJob?.isActive == true || narration?.isActive == true)) {
+            dev.hermeskotlin.core.voice.StopHolds.stopped()
+            narration?.cancel()
+        }
         speechJob?.cancel()
     }
 
@@ -945,6 +951,7 @@ class VoiceController(
     /** Says one narration [line] with the gateway's voice, the reply's own, made once and played from then on. */
     private suspend fun sayLine(line: String, gateway: GatewayUrl, profile: String?) {
         val key = "$gateway\n${profile.orEmpty()}\n$line"
+        if (options.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.awaitClear()
         val clip = narrationClips[key] ?: (audio.speak(gateway, line, profile) as? ApiResult.Success)?.value?.also { narrationClips[key] = it } ?: return
         _chat.update { if (it.phase == VoicePhase.Thinking) it.copy(caption = line, captionIsVoice = true) else it }
         // The phone's own voice to someone cutting in, as the reply is.
@@ -1057,7 +1064,7 @@ class VoiceController(
             return finishTurn(session, from, gateway, profile, activity, streamed = false)
         }
         // What was said over the last reply was heard and written down already.
-        val transcript = cutIn ?: when (val heard = hear(gateway, profile, activity)) {
+        val heardWords = cutIn ?: when (val heard = hear(gateway, profile, activity)) {
             Heard.Broken -> return Turn.End
             Heard.Silence -> return Turn.Quiet
             Heard.Unclear -> return Turn.Failed
@@ -1070,6 +1077,12 @@ class VoiceController(
                 }
             }
         }
+        val route = dev.hermeskotlin.core.voice.spoken4Route(heardWords, options.spoken4.prefixRules)
+        val transcript = route?.text ?: heardWords
+        if (transcript.isBlank()) return Turn.Done
+        if (options.spoken4.goAhead && dev.hermeskotlin.core.voice.GoAheadCheck.needsConfirmation(heardWords, route) &&
+            !confirmSpoken4(transcript, gateway, profile, activity)
+        ) return Turn.Done
         // "Set a timer for 5 minutes": done on the phone at once and said, with no turn through Hermes.
         instantCommandReply(transcript)?.let { said ->
             _chat.update { it.copy(phase = VoicePhase.Thinking, caption = said, captionIsVoice = true) }
@@ -1077,6 +1090,24 @@ class VoiceController(
             return Turn.Done
         }
 
+        return spoken4WithRoute(session, route, failure = {
+            val why = spoken4RouteError()
+            _chat.update { it.copy(error = why) }
+            Turn.Failed
+        }) { routed ->
+            sendChainedTurn(routed, gateway, if (routed === session) profile else routed.profile, activity, cutIn, transcript, turnContext)
+        }
+    }
+
+    private suspend fun sendChainedTurn(
+        session: ChatSession,
+        gateway: GatewayUrl,
+        profile: String?,
+        activity: VoiceActivity,
+        cutIn: String?,
+        transcript: String,
+        turnContext: kotlin.coroutines.CoroutineContext,
+    ): Turn {
         _chat.update { it.copy(phase = VoicePhase.Thinking, caption = transcript.trim(), captionIsVoice = false) }
         val sentAt = session.state.value.messages.size
         voicedSoFar = ""
@@ -1128,6 +1159,33 @@ class VoiceController(
         // waits on is asked at the start of the next turn.
         if (voiced == Voiced.Skipped) return Turn.Done
         return finishTurn(session, sentAt, gateway, profile, activity, streamed = voiced == Voiced.Yes, ownReply = ownReply)
+    }
+
+    private suspend fun confirmSpoken4(words: String, gateway: GatewayUrl, profile: String?, activity: VoiceActivity): Boolean = coroutineScope {
+        val confirmation = Spoken4Decision(words)
+        _chat.spoken4Show(confirmation)
+        val answer = async {
+            speak(spoken4ConfirmPrompt(), gateway, profile)
+            while (currentCoroutineContext().isActive && !deviceLock.locked()) {
+                when (val heard = hear(gateway, profile, activity)) {
+                    is Heard.Words -> spoken4VoiceDecision(heard.text)?.let { return@async it }
+                    Heard.Broken -> return@async false
+                    else -> Unit
+                }
+            }
+            false
+        }
+        try {
+            withTimeoutOrNull(SPOKEN4_CONFIRM_MS) {
+                select<Boolean> {
+                    confirmation.result.onAwait { it }
+                    answer.onAwait { it }
+                }
+            } == true && !deviceLock.locked()
+        } finally {
+            answer.cancel()
+            _chat.spoken4Show(null)
+        }
     }
 
     /** The reply once the prompt has gone, voiced as it's written where the gateway can. */
@@ -1322,6 +1380,7 @@ class VoiceController(
                 _chat.update { it.copy(phase = phase, level = 0f, hearing = false) }
                 return null
             }
+            if (options.spoken4.stopHold && (stop || control != null)) dev.hermeskotlin.core.voice.StopHolds.stopped()
             reply.cancelAndJoin()
             playing.value = false
             _chat.update { it.copy(working = null) }
@@ -1452,7 +1511,9 @@ class VoiceController(
             val ready = _chat.value
             if (ready.muted || (ready.pressToTalk && !pressed)) continue
             _chat.update { it.copy(talking = ready.pressToTalk) }
-            return listenOnce(gateway, profile, activity, ready.pressToTalk) ?: continue
+            val heard = try { listenOnce(gateway, profile, activity, ready.pressToTalk) }
+            finally { if (options.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.doneTalking() }
+            return heard ?: continue
         }
     }
 
@@ -1488,6 +1549,7 @@ class VoiceController(
                         voice4.observeLevel(options, level, speech = _chat.value.hearing, appSound = playing.value)
                     },
                     onSpeech = {
+                        if (prefs.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.talking()
                         _chat.update { it.copy(hearing = true) }
                         if (transcriptions != null && live == null) {
                             heard.start()
@@ -1822,6 +1884,7 @@ class VoiceController(
 
     /** Plays the voice as it streams in; false when the player failed. */
     private suspend fun playStreamed(format: SpeechStreamEvent.Start, audio: Channel<ByteArray>): Boolean = try {
+        if (options.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.awaitClear()
         // The reply's own voice cuts the narration off.
         stopNarration()
         // Held back as much as the measured pace says, so a slow voice doesn't stutter (StreamedSpeechCushion.kt).
@@ -1909,6 +1972,7 @@ class VoiceController(
         clock: CallClock? = null,
         onError: (String) -> Unit,
     ) = coroutineScope {
+        if (options.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.awaitClear()
         val clips = Channel<SpokenAudio>(capacity = 1)
         // What the gateway couldn't voice, for the phone's own voice to say once the clips before it have played.
         var onDevice: Pair<String, String>? = null
@@ -1976,13 +2040,30 @@ class VoiceController(
      * without its code, links, pictures and files. A reply already being read stops first. Not while a voice chat
      * or dictation runs: they have the speaker and the microphone.
      */
-    fun readAloud(key: String, reply: String, gateway: GatewayUrl, profile: String?, automatic: Boolean = false) {
+    fun readAloud(key: String, reply: String, gateway: GatewayUrl, profile: String?, automatic: Boolean = false) =
+        startReading(key, reply, gateway, profile, automatic, respectHold = automatic)
+
+    internal fun readLaterReply(key: String, reply: String, gateway: GatewayUrl, profile: String?) =
+        startReading(key, reply, gateway, profile, automatic = false, respectHold = true)
+
+    internal fun readQueued(entry: dev.hermeskotlin.core.voice.Spoken4QueueEntry, gateway: GatewayUrl, queue: Spoken4Listening) =
+        startReading(entry.key, entry.paragraphs[entry.next], gateway, entry.profile, false, queue, respectHold = true)
+
+    private fun startReading(
+        key: String,
+        reply: String,
+        gateway: GatewayUrl,
+        profile: String?,
+        automatic: Boolean,
+        queued: Spoken4Listening? = null,
+        respectHold: Boolean = false,
+    ) {
         // A chat on another screen listens too: its open microphone would take the reading for the person talking.
         if (chatJob?.isActive == true || dictationJob?.isActive == true || VoiceChats.on) return
         // The reading this one takes over from didn't play to its end: it stays kept for a Replay.
         readingTicket?.interrupted = true
-        stopReading()
-        val text = readAloudText(reply)
+        stopReading(user = false)
+        val text = if (queued == null) readAloudText(reply) else reply
         if (text.isEmpty()) return
         // Its volume is looked at afresh (VoiceOutputLine).
         output.reset()
@@ -1990,7 +2071,7 @@ class VoiceController(
         automaticReading = automatic
         readingGateway = gateway
         // Another screen's or window's reading stops: the player and its Pause are one for all, and so is the hold.
-        Readings.current?.takeIf { it !== this }?.stopReading()
+        Readings.current?.takeIf { it !== this }?.stopReading(user = false)
         Readings.current = this
         // Started from the screen, so Luna is in sight.
         away = false
@@ -2001,44 +2082,47 @@ class VoiceController(
             onLost = {
                 readingHeld = false
                 // Refused after the app already went away: it can't go on from there.
-                if (away) stopReading()
+                if (away) stopReading(user = false)
             },
         ) == true
         // Earphones gone mid-reading: it pauses there rather than going on from the phone's speaker.
         readingWatch?.invoke()
         readingWatch = (player as? VoiceHeadsetAudio)?.watchOutput { scope.launch { if (Readings.current === this@VoiceController) pauseReading() } }
-        val keptAs = "$gateway\n${profile.orEmpty()}\n$text"
         val ticket = VoiceOutput3ReadingTicket(key).also { readingTicket = it }
-        voiceOutput3KeepUnplayed(appScope, listening.prefs, key, reply, gateway, profile, readingSession())
+        if (queued == null) voiceOutput3KeepUnplayed(appScope, listening.prefs, key, reply, gateway, profile, readingSession())
         // Started once it's [readingJob], so its end can tell whether a newer one took over.
         val job = scope.launch(start = CoroutineStart.LAZY) {
             var error: String? = null
             var whole = false
             try {
-                // The first thing that went wrong says why; what follows from it says less. Read through the player, so
-                // it can be moved in and sped up; what the gateway can't voice, the phone's own voice says.
-                val device = (player as? DeviceSpeech)?.takeIf { options.deviceSpeech }
-                val speed = listening.prefs.voiceOutput3.readAloudSpeed
-                // Parts in a language the gateway's voice can't speak go to the phone's voice (VoiceOutput3Speech.kt).
-                val route = voiceOutput3ReadAloudRoute(listening.prefs, device, gateway, profile)
-                whole = readAloudPlayer.read(
-                    key, text, gateway, profile, keptAs, speed,
-                    onError = { if (error == null) error = it },
-                    onDevice = device?.let { phone ->
-                        { rest, _ ->
-                            playing.value = true
-                            try {
-                                voiceOutput3SayOnDevice(phone, rest, listening.prefs, gateway, profile, speed)
-                            } finally {
-                                playing.value = false
+                suspend fun play(key: String, text: String, profile: String?, speed: Float): Boolean {
+                    // The first thing that went wrong says why; what follows from it says less. Read through the player, so
+                    // it can be moved in and sped up; what the gateway can't voice, the phone's own voice says.
+                    val device = (player as? DeviceSpeech)?.takeIf { options.deviceSpeech }
+                    // Parts in a language the gateway's voice can't speak go to the phone's voice (VoiceOutput3Speech.kt).
+                    val route = voiceOutput3ReadAloudRoute(listening.prefs, device, gateway, profile)
+                    return readAloudPlayer.read(
+                        key, text, gateway, profile, "$gateway\n${profile.orEmpty()}\n$text", speed,
+                        onError = { if (error == null) error = it },
+                        onDevice = device?.let { phone ->
+                            { rest, _ ->
+                                playing.value = true
+                                try {
+                                    voiceOutput3SayOnDevice(phone, rest, listening.prefs, gateway, profile, speed)
+                                } finally {
+                                    playing.value = false
+                                }
                             }
-                        }
-                    },
-                    route = route,
-                )
+                        },
+                        route = route,
+                    ).let { it && (queued == null || error == null) }
+                }
+                if (respectHold && listening.prefs.spoken4.stopHold) dev.hermeskotlin.core.voice.StopHolds.awaitClear()
+                whole = if (queued == null) play(key, text, profile, listening.prefs.voiceOutput3.readAloudSpeed)
+                else queued.read(gateway) { entry, speed -> play(entry.key, entry.paragraphs[entry.next], entry.profile, speed) }
             } finally {
                 // Heard, or stopped on purpose: no Replay. Broken off (an error, another reading, the app closed): kept.
-                voiceOutput3ReadingEnded(appScope, ticket, whole, coroutineContext.job.isCancelled)
+                if (queued == null) voiceOutput3ReadingEnded(appScope, ticket, whole, coroutineContext.job.isCancelled)
                 // Stopped, or another reply started: that one keeps its own state.
                 if (readingJob === coroutineContext.job) {
                     readingJob = null
@@ -2054,7 +2138,8 @@ class VoiceController(
     }
 
     /** Stops the reply being read aloud, and clears why the last one couldn't be. */
-    fun stopReading() {
+    fun stopReading(user: Boolean = true) {
+        if (user && listening.prefs.spoken4.stopHold && readingJob?.isActive == true) dev.hermeskotlin.core.voice.StopHolds.stopped()
         automaticReading = false
         readingJob?.cancel()
         readingJob = null
@@ -2125,8 +2210,8 @@ class VoiceController(
             return
         }
         // The microphone would hear it, and another screen's or window's reading too (the assistant called up over it).
-        stopReading()
-        Readings.current?.takeIf { it !== this }?.stopReading()
+        stopReading(user = false)
+        Readings.current?.takeIf { it !== this }?.stopReading(user = false)
         // A wake phrase listen under way lets go of the microphone.
         WakePhraseMic.claim()
         _dictation.value = DictationState(recording = true)
@@ -2255,7 +2340,7 @@ class VoiceController(
     fun stopAll() {
         stopChat()
         cancelDictation()
-        stopReading()
+        stopReading(user = false)
     }
 
     private companion object {

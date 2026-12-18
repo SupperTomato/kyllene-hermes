@@ -108,10 +108,12 @@ internal class LiveConversation(
     private val tasks: LiveTaskDesk? = null,
     /** Plays a short sound on the device: the link dropping and back, a task starting and its result. */
     private val sounds: (LiveCallSound) -> Unit = {},
+    private val spoken4: () -> dev.hermeskotlin.core.settings.Spoken4Settings = { dev.hermeskotlin.core.settings.Spoken4Settings() },
 ) {
     /** This call's silence, read when the call starts: a change in settings applies from the next one. */
     private val silence = liveSilenceSeconds(silenceSeconds)?.let { LiveSilence(it, now) }
     private val silenceLimit = liveSilenceSeconds(silenceSeconds) ?: 0
+    private val spoken4Decision = Spoken4LiveDecision(state, { spoken4().goAhead }, lock::locked)
     /** What's taken of the transcript couldn't be written yet; said once until it is. */
     private var unsaved = false
     /** What the gateway's answer said besides the SDP: the greeting, a credential fallback, the session to release. */
@@ -360,7 +362,7 @@ internal class LiveConversation(
                 // On standby the call's microphone is closed: the device's own recording hears the room.
                 val mic = if (standingBy) redial?.gap?.level() ?: 0f else call.micLevel()
                 captions.tick(speaking, POLL_MS)
-                val waitingOnYou = session.state.value.inputRequests.isNotEmpty()
+                val waitingOnYou = session.state.value.inputRequests.isNotEmpty() || state.value.spoken4Decision != null
                 // A phone call holds the silence too: being away on one isn't leaving the call.
                 val working = (delegationId != null || delegation?.isActive == true || tasks?.working == true) && !waitingOnYou || pausedForCall
                 val linkUp = linkedNow && !reconnecting && !standingBy
@@ -386,7 +388,8 @@ internal class LiveConversation(
                     LiveCallCap.Step.None -> Unit
                 }
                 // A task's result, told at a quiet moment (LiveTaskDesk).
-                if (!standingBy && !reconnecting && !pausedForCall) tasks?.release(speaking, mic)?.let { speak(null, it) }
+                val holdingSpeech = spoken4().stopHold && dev.hermeskotlin.core.voice.StopHolds.holding()
+                if (!standingBy && !reconnecting && !pausedForCall && !holdingSpeech) tasks?.release(speaking, mic)?.let { speak(null, it) }
                 // Standby: closed while only Hermes works, back when there's something to say or hear (LiveStandby).
                 if (redial != null && started.isCompleted && !reconnecting && !standingBy && !ended.isCompleted && !pausedForCall &&
                     standby.sample(speaking, mic, working, asking = asking != null || waitingOnYou || tasks?.hasResults == true, linked = linkUp)
@@ -436,27 +439,29 @@ internal class LiveConversation(
             // word: it's paired with one settled utterance, never with the last user turn in the chat (upstream #740).
             var eligible = true
             var ready: String? = null
-            var pending: String? = null
+            var pending: LiveEvent.Delegation? = null
+            var spoken4Fresh = false
             var deadline: Job? = null
-            fun handOver(id: String, words: String) {
+            fun handOver(event: LiveEvent.Delegation, words: String) {
+                val id = event.id
                 pending = null
                 deadline?.cancel()
                 ready = null
                 if (asking != null || session.state.value.inputRequests.isNotEmpty()) {
                     send(LiveCommands.commentary(nextId("say"), id, WAITING_ELSEWHERE))
                 } else if (answeredUpTo == null && !ended.isCompleted) {
-                    delegate(id, words, delegationPrompt(contextWindow()).context)
+                    delegate(id, words, delegationPrompt(contextWindow()).context, event.requiresApproval)
                 }
             }
-            fun waitForWords(id: String) {
+            fun waitForWords(event: LiveEvent.Delegation) {
                 // The latest handoff wins, but it doesn't push the deadline back.
-                pending = id
+                pending = event
                 if (deadline?.isActive == true) return
                 deadline = launch {
                     delay(HANDOFF_WAIT_MS)
                     val expired = pending ?: return@launch
                     pending = null
-                    send(LiveCommands.commentary(nextId("say"), expired, if (answeredUpTo != null) ALREADY_ANSWERED else REPEAT_REQUEST))
+                    send(LiveCommands.commentary(nextId("say"), expired.id, if (answeredUpTo != null) ALREADY_ANSWERED else REPEAT_REQUEST))
                 }
             }
             while (true) {
@@ -465,6 +470,7 @@ internal class LiveConversation(
             deadline?.cancel()
             ready = null
             eligible = true
+            spoken4Decision.cancel()
             val events = call.events
             try {
             for (raw in events) {
@@ -494,7 +500,12 @@ internal class LiveConversation(
                         caption(event.fragment)
                         val fragment = event.fragment
                         if (asking != null) heard += fragment to (if (timed(fragment)) fragment.startMs else heard.lastOrNull()?.second ?: 0)
-                        if (fragment.speaker != LiveFragment.Speaker.User) continue
+                        if (fragment.speaker != LiveFragment.Speaker.User) {
+                            spoken4Decision.spokenByAssistant(fragment.text)
+                            continue
+                        }
+                        if (utterance.isEmpty()) spoken4Fresh = spoken4Decision.wordsWereStarted()
+                        if (spoken4().stopHold && fragment.text.isNotBlank()) dev.hermeskotlin.core.voice.StopHolds.talking()
                         // Words from them: they're there, and a result waits until they're done.
                         if (fragment.text.any { it.isLetterOrDigit() }) {
                             stillThere.heard()
@@ -519,10 +530,16 @@ internal class LiveConversation(
                             delay(UTTERANCE_SETTLE_MS)
                             val canDelegate = eligible
                             eligible = true
+                            if (spoken4().stopHold) dev.hermeskotlin.core.voice.StopHolds.doneTalking()
                             val said = utterance.toString()
                             utterance = StringBuilder()
                             if (isVoiceStopCommand(said)) {
                                 finish(LiveCallEndReason.Goodbye, null)
+                                return@launch
+                            }
+                            if (spoken4Decision.heard(said, spoken4Fresh, userPieces)) {
+                                pending = null
+                                deadline?.cancel()
                                 return@launch
                             }
                             if (frameless && said.isNotBlank() && canDelegate && answeredUpTo == null) {
@@ -560,8 +577,8 @@ internal class LiveConversation(
                                 when {
                                     session.state.value.inputRequests.isNotEmpty() ->
                                         send(LiveCommands.commentary(nextId("say"), event.id, WAITING_ELSEWHERE))
-                                    words == null -> waitForWords(event.id)
-                                    else -> handOver(event.id, words)
+                                    words == null -> waitForWords(event)
+                                    else -> handOver(event, words)
                                 }
                             }
                             // Nothing said since the answer, yet: the same answer handed over again, unless new words
@@ -575,14 +592,14 @@ internal class LiveConversation(
                                     session.state.value.inputRequests.isNotEmpty() -> send(
                                         LiveCommands.commentary(nextId("say"), event.id, WAITING_ELSEWHERE),
                                     )
-                                    else -> delegate(event.id, again.prompt, again.context)
+                                    else -> delegate(event.id, again.prompt, again.context, event.requiresApproval)
                                 }
                             }
                             // A new request would stop the turn that waits on an answer.
                             session.state.value.inputRequests.isNotEmpty() -> send(
                                 LiveCommands.commentary(nextId("say"), event.id, WAITING_ELSEWHERE),
                             )
-                            else -> delegate(event.id, ask.prompt, ask.context)
+                            else -> delegate(event.id, ask.prompt, ask.context, event.requiresApproval)
                         }
                     }
                     is LiveEvent.Failure -> {
@@ -668,6 +685,8 @@ internal class LiveConversation(
             poll.cancel()
             reader.cancel()
             taking?.cancel()
+            spoken4Decision.cancel()
+            if (spoken4().stopHold) dev.hermeskotlin.core.voice.StopHolds.doneTalking()
             delegation?.cancel()
             redial?.gap?.cancel()
             send(LiveCommands.close())
@@ -716,7 +735,29 @@ internal class LiveConversation(
         return transcript.filter { it.endMs >= last.endMs - CONTEXT_WINDOW_MS }.takeLast(CONTEXT_FRAGMENTS)
     }
 
-    private fun CoroutineScope.delegate(id: String, prompt: String, context: String) {
+    private fun CoroutineScope.delegate(id: String, prompt: String, context: String, flagged: Boolean = false) {
+        if (spoken4Decision.alreadyHandled(prompt, userPieces)) return
+        val route = dev.hermeskotlin.core.voice.spoken4Route(prompt, spoken4().prefixRules)
+        val words = route?.text ?: prompt
+        if (words.isBlank()) return
+        val requiresApproval = flagged || dev.hermeskotlin.core.voice.GoAheadCheck.needsConfirmation(prompt, route)
+        if (spoken4Decision.hold(this, prompt, words, userPieces, requiresApproval, { question ->
+                send(LiveCommands.commentary(nextId("say"), id, question))
+            }, { dispatchSpoken4(id, words, "", route) })
+        ) return
+        dispatchSpoken4(id, words, context.takeUnless { spoken4().goAhead || spoken4Decision.hasHeldRequest }.orEmpty(), route)
+    }
+
+    private fun CoroutineScope.dispatchSpoken4(id: String, words: String, context: String, route: dev.hermeskotlin.core.voice.Spoken4Routed?) {
+        if (route?.model == null && route?.bot == null) return dispatch(id, words, context)
+        launch {
+            spoken4WithRoute(session, route, failure = { speak(id, spoken4RouteError()); Unit }) { routed ->
+                if (routed === session && tasks == null) dispatch(id, words, context) else answer(id, words, context, routed)
+            }
+        }
+    }
+
+    private fun CoroutineScope.dispatch(id: String, prompt: String, context: String) {
         // Parallel tasks: each request is its own task, or asks about them (LiveTaskDesk).
         tasks?.let { desk ->
             desk.handle(this, id, prompt, context, taskVoice)
@@ -752,7 +793,7 @@ internal class LiveConversation(
     private suspend fun CoroutineScope.followUp(id: String, prompt: String, context: String) {
         withTimeoutOrNull(STEER_WAIT_MS) { session.state.first { it.running || delegation?.isActive != true } }
         if (!session.state.value.running) {
-            delegate(id, prompt, context)
+            dispatch(id, prompt, context)
             return
         }
         val said = when (session.steer(prompt, fallbackToPrompt = false)) {
@@ -767,7 +808,7 @@ internal class LiveConversation(
     }
 
     /** Sends the request to Hermes and feeds the reply to the voice as it streams. */
-    private suspend fun answer(id: String, prompt: String, context: String) {
+    private suspend fun answer(id: String, prompt: String, context: String, session: ChatSession = this.session) {
         val shown = photos.take()
         val sent = session.stopAndSubmit(prompt, shown, voiceLive = VoiceLiveTurn(context)).outcome
         if (sent != SendOutcome.Sent) photos.restore(shown)
@@ -791,14 +832,14 @@ internal class LiveConversation(
             }
         }
         withTimeoutOrNull(TURN_START_MS) { session.state.first { it.running } }
-        relayTurn(id, askedKey)
+        relayTurn(id, askedKey, session = session)
     }
 
     /**
      * Feeds the voice the replies to the prompt [askedKey] as they stream, until its turn ends. [alreadySaid] is
      * what of each reply was there before, not to be said again.
      */
-    private suspend fun relayTurn(id: String?, askedKey: String?, alreadySaid: List<String> = emptyList()) {
+    private suspend fun relayTurn(id: String?, askedKey: String?, alreadySaid: List<String> = emptyList(), session: ChatSession = this.session) {
         fun asked(chat: ChatState) = chat.messages.indexOfFirst { it.key == askedKey }.takeIf { it >= 0 }
             ?: chat.messages.indexOfLast { it is ChatMessage.User }
         // The markdown spoken so far of each reply of the turn, in order. A reply reloaded from history that

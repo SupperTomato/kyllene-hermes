@@ -1,0 +1,30 @@
+<resources>
+    <string name="spoken4_queue_switch">将回复加入稍后收听</string>
+    <string name="spoken4_queue_detail">点按朗读会将回复加入收听列表。</string>
+    <string name="spoken4_queue_title">收听列表</string>
+    <string name="spoken4_queue_empty">在回复菜单中选择「加入收听列表」。</string>
+    <string name="spoken4_queue_play">播放列表</string>
+    <string name="spoken4_queue_paragraph">第 %1$d 段 / 共 %2$d 段</string>
+    <string name="spoken4_queue_speed">朗读语速 · %1$s×</string>
+    <string name="spoken4_queue_remove">移除</string>
+    <string name="spoken4_queue_add">加入收听列表</string>
+    <string name="spoken4_prefix_title">语音前缀</string>
+    <string name="spoken4_prefix_detail">规则适用于语音聊天和原样发送的听写。第一条匹配规则会移除开头词语。</string>
+    <string name="spoken4_prefix_add">添加规则</string>
+    <string name="spoken4_prefix_trigger">开头词语</string>
+    <string name="spoken4_prefix_text">在请求前添加的文字</string>
+    <string name="spoken4_prefix_bot">机器人配置名称（可选）</string>
+    <string name="spoken4_prefix_model">模型 ID（可选）</string>
+    <string name="spoken4_prefix_provider">模型提供方（可选）</string>
+    <string name="spoken4_prefix_save">保存规则</string>
+    <string name="spoken4_prefix_edit">编辑</string>
+    <string name="spoken4_prefix_failed">无法打开语音请求的目标。</string>
+    <string name="spoken4_stop_title">停止播放后暂停</string>
+    <string name="spoken4_stop_detail">待播放内容会等待十秒，并等你说完。</string>
+    <string name="spoken4_ahead_title">确认语音操作</string>
+    <string name="spoken4_ahead_detail">转交可能发送、购买、预订、发布、删除或修改内容的语音请求前先询问。</string>
+    <string name="spoken4_ahead_card">发送此请求吗？</string>
+    <string name="spoken4_ahead_prompt">发送此请求吗？请说 yes 发送，或说 no 取消。</string>
+    <string name="spoken4_ahead_send">发送请求</string>
+    <string name="spoken4_ahead_cancel">取消</string>
+</resources>

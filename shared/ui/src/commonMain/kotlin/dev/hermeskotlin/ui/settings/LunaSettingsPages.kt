@@ -795,6 +795,7 @@ private fun VoiceChatPage(d: LunaSettingsDeps) {
             // Round 4's speech in and out: priming, the silent earphone microphone, digests, volume (Voice4SettingsRows.kt).
             Voice4ChatRows(settings, onUpdate)
             TalkWatch4SettingsRows(settings, onUpdate)
+            Spoken4ChatSettings(settings, onUpdate)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_listening)) {
             // From Short to Very patient, as a menu (Listening2Settings.kt).
@@ -842,6 +843,7 @@ private fun VoiceReadAloudPage(d: LunaSettingsDeps) {
     LunaStack {
         LunaGroup(stringResource(Res.string.luna_settings_voice_read)) {
             VoiceOutputSettings(d.settings, d.onUpdate)
+            Spoken4ListeningSettings(d.settings, d.onUpdate, d.gatewayUrl)
         }
         LunaGroup(stringResource(Res.string.luna_settings_group_voices)) {
             VoiceOutput3SettingsRows(d.settings, d.onUpdate, d.gatewayUrl)

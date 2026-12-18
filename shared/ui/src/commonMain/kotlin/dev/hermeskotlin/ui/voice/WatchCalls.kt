@@ -179,6 +179,7 @@ class WatchCalls(
             earlier = memory.earlier,
             // A watch New chat answered without a hand-over is still a chat its next call can open in.
             startsChat = true,
+            spoken4 = { settings?.settings?.value?.spoken4 ?: now.spoken4 },
         )
         // The watch holds the call's audio, so the watch ends it on silence: its setting goes with the call.
         val silence = liveSilenceSeconds(now.watchLiveSilenceSeconds)

@@ -1,0 +1,30 @@
+<resources>
+    <string name="spoken4_queue_switch">Antworten für später einreihen</string>
+    <string name="spoken4_queue_detail">Vorlesen legt die Antwort in der Hörliste ab.</string>
+    <string name="spoken4_queue_title">Hörliste</string>
+    <string name="spoken4_queue_empty">Wähle im Antwortmenü Zur Hörliste hinzufügen.</string>
+    <string name="spoken4_queue_play">Liste abspielen</string>
+    <string name="spoken4_queue_paragraph">Absatz %1$d / %2$d</string>
+    <string name="spoken4_queue_speed">Lesetempo · %1$s×</string>
+    <string name="spoken4_queue_remove">Entfernen</string>
+    <string name="spoken4_queue_add">Zur Hörliste hinzufügen</string>
+    <string name="spoken4_prefix_title">Gesprochene Präfixe</string>
+    <string name="spoken4_prefix_detail">Regeln gelten in Sprachchats und unverändert gesendeten Diktaten. Die erste passende Regel entfernt die Anfangswörter.</string>
+    <string name="spoken4_prefix_add">Regel hinzufügen</string>
+    <string name="spoken4_prefix_trigger">Anfangswörter</string>
+    <string name="spoken4_prefix_text">Text vor der Anfrage</string>
+    <string name="spoken4_prefix_bot">Bot-Profil (optional)</string>
+    <string name="spoken4_prefix_model">Modell-ID (optional)</string>
+    <string name="spoken4_prefix_provider">Modellanbieter (optional)</string>
+    <string name="spoken4_prefix_save">Regel speichern</string>
+    <string name="spoken4_prefix_edit">Bearbeiten</string>
+    <string name="spoken4_prefix_failed">Das Ziel der gesprochenen Anfrage konnte nicht geöffnet werden.</string>
+    <string name="spoken4_stop_title">Pause nach Wiedergabestopp</string>
+    <string name="spoken4_stop_detail">Wartende Sprachausgaben warten zehn Sekunden und lassen dich ausreden.</string>
+    <string name="spoken4_ahead_title">Gesprochene Aktionen bestätigen</string>
+    <string name="spoken4_ahead_detail">Fragt nach, bevor gesprochene Anfragen zum Senden, Kaufen, Buchen, Posten, Löschen oder Ändern weitergegeben werden.</string>
+    <string name="spoken4_ahead_card">Diese Anfrage senden?</string>
+    <string name="spoken4_ahead_prompt">Diese Anfrage senden? Sag Ja zum Senden oder Nein zum Abbrechen.</string>
+    <string name="spoken4_ahead_send">Anfrage senden</string>
+    <string name="spoken4_ahead_cancel">Abbrechen</string>
+</resources>

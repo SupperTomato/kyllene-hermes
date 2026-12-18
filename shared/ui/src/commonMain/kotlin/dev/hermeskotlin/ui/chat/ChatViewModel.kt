@@ -1730,12 +1730,34 @@ class ChatViewModel(
             TypedInputs.sent(chat.gateway)
             return if (_editingQueued.value) sendQueuedEdit(chat, key, text, comments) else sendEdit(chat, key, text, comments)
         }
+        val spokenRoute = dev.hermeskotlin.core.voice.spoken4Route(
+            text.takeIf { it == dictated }.orEmpty(), settings.settings.value?.spoken4?.prefixRules.orEmpty(),
+        )
+        if (spokenRoute?.text?.isBlank() == true) return
+        if (spokenRoute != null && (spokenRoute.model != null || spokenRoute.bot != null)) {
+            viewModelScope.launch {
+                val sent = dev.hermeskotlin.ui.voice.spoken4WithRoute(chat, spokenRoute, failure = { false }) { routed ->
+                    if (session.value !== chat || composer.text.toString() != text) return@spoken4WithRoute false
+                    LaterRepliesInput.spoken(routed)
+                    routed.submit(spokenRoute.text, attachments, voiceTurn = true) != SendOutcome.NotSent
+                }
+                if (session.value === chat && composer.text.toString() == text && sent) {
+                    composer.clearText()
+                    dictated = null
+                    _attachments.value = _attachments.value.filter { item -> attachments.none { it.id == item.id } }
+                    tidy.dismiss()
+                } else if (!sent && session.value === chat) {
+                    chat.showCommandOutput(text, dev.hermeskotlin.ui.voice.spoken4RouteError(), failed = true)
+                }
+            }
+            return
+        }
         // A saved prompt's trigger phrase and the chat's mode (Plan, Ask) shape what goes (composer3); Agent leaves it as typed.
         val shaped = dev.hermeskotlin.ui.composer3.composer3Shape(
             settings.settings.value, target?.gateway?.gatewayUrl?.value, target?.profile,
-            state.value.storedSessionId ?: target?.storedSessionId, text, attachments.isNotEmpty(),
+            state.value.storedSessionId ?: target?.storedSessionId, spokenRoute?.text ?: text, attachments.isNotEmpty(),
         )
-        val command = SlashCommand.parse(shaped.text.trim()).takeIf { attachments.isEmpty() }
+        val command = SlashCommand.parse(shaped.text.trim()).takeIf { attachments.isEmpty() && spokenRoute == null }
             // A `/word` neither this app nor the gateway knows goes as plain text (chatextras4).
             ?.takeIf { it.name.isEmpty() || chatextras4.runsAsCommand(it.name) }
         if (command?.name == "") return
@@ -2266,7 +2288,15 @@ class ChatViewModel(
 
     override fun readAloud(key: String, text: String) {
         val target = target ?: return
+        if (settings.settings.value?.spoken4?.queueInsteadOfReading == true && enqueueListening(key, text)) return
         voice.readAloud(key, text, target.gateway.gatewayUrl, target.profile)
+    }
+
+    internal fun enqueueListening(key: String, text: String): Boolean {
+        val target = target ?: return false
+        val listening = dev.hermeskotlin.ui.voice.spoken4Listening() ?: return false
+        viewModelScope.launch { listening.add(key, text, target.gateway.gatewayUrl, target.profile) }
+        return true
     }
 
     override fun stopReading() = voice.stopReading()

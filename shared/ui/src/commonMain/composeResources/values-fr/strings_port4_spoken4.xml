@@ -1,0 +1,30 @@
+<resources>
+    <string name="spoken4_queue_switch">Mettre les réponses en file d’écoute</string>
+    <string name="spoken4_queue_detail">Lire à voix haute ajoute la réponse à la liste d’écoute.</string>
+    <string name="spoken4_queue_title">Liste d’écoute</string>
+    <string name="spoken4_queue_empty">Dans le menu d’une réponse, choisissez Ajouter à la liste d’écoute.</string>
+    <string name="spoken4_queue_play">Lire la liste</string>
+    <string name="spoken4_queue_paragraph">Paragraphe %1$d / %2$d</string>
+    <string name="spoken4_queue_speed">Vitesse de lecture · %1$s×</string>
+    <string name="spoken4_queue_remove">Retirer</string>
+    <string name="spoken4_queue_add">Ajouter à la liste d’écoute</string>
+    <string name="spoken4_prefix_title">Préfixes vocaux</string>
+    <string name="spoken4_prefix_detail">Les règles s’appliquent aux appels et aux dictées envoyées telles quelles. La première règle correspondante retire les premiers mots.</string>
+    <string name="spoken4_prefix_add">Ajouter une règle</string>
+    <string name="spoken4_prefix_trigger">Mots de début</string>
+    <string name="spoken4_prefix_text">Texte à ajouter avant la demande</string>
+    <string name="spoken4_prefix_bot">Profil du bot (facultatif)</string>
+    <string name="spoken4_prefix_model">ID du modèle (facultatif)</string>
+    <string name="spoken4_prefix_provider">Fournisseur du modèle (facultatif)</string>
+    <string name="spoken4_prefix_save">Enregistrer la règle</string>
+    <string name="spoken4_prefix_edit">Modifier</string>
+    <string name="spoken4_prefix_failed">Impossible d’ouvrir la destination de la demande vocale.</string>
+    <string name="spoken4_stop_title">Pause après l’arrêt de la lecture</string>
+    <string name="spoken4_stop_detail">La parole en attente patiente dix secondes et vous laisse finir de parler.</string>
+    <string name="spoken4_ahead_title">Confirmer les actions vocales</string>
+    <string name="spoken4_ahead_detail">Demande avant de transmettre une demande vocale qui peut envoyer, acheter, réserver, publier, supprimer ou modifier quelque chose.</string>
+    <string name="spoken4_ahead_card">Envoyer cette demande ?</string>
+    <string name="spoken4_ahead_prompt">Envoyer cette demande ? Dites oui pour envoyer ou non pour annuler.</string>
+    <string name="spoken4_ahead_send">Envoyer la demande</string>
+    <string name="spoken4_ahead_cancel">Annuler</string>
+</resources>
