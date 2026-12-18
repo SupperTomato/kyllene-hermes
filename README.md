@@ -70,7 +70,7 @@ Every screen comes in Night and Dawn. All of them show sample data, not a real g
   </tr>
   <tr>
     <td align="center"><img src="docs/images/magpie.png" alt="The Magpie page in Night and Dawn: usage cards and charts"><br><b>Magpie</b>: usage, accounts and the gateway</td>
-    <td align="center"><img src="docs/images/watch.png" alt="Luna on a Wear OS watch: home, a reply, voice and a ring"><br><b>Wear OS</b>: talk, read the reply and answer a ring</td>
+    <td align="center"><img src="docs/images/watch.png" alt="Luna on four Wear OS watches: home, the chats, listening and a ring"><br><b>Wear OS</b>: talk, pick a chat and answer a ring</td>
   </tr>
 </table>
 
