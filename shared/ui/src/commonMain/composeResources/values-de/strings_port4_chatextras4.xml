@@ -22,4 +22,21 @@
     <string name="cx4_pull_failed">Der Chat konnte nicht hierher geholt werden.</string>
     <string name="cx4_pull_confirm_title">Diesen Chat hierher holen?</string>
     <string name="cx4_pull_confirm_body">Er wird gerade auf %1$s genutzt. Holst du ihn hierher, spricht dieses Gerät in diesem Chat mit Hermes; das andere wird benachrichtigt und kann ihn zurückholen.</string>
+    <string name="cx4_forme_title">Für mich</string>
+    <string name="cx4_forme_subtitle">Was du selbst erledigen musst, bei diesem Chat auf diesem Gerät gespeichert.</string>
+    <string name="cx4_forme_empty">Hier gibt es noch nichts für dich zu tun. Füge einen Schritt hinzu oder nutze „Zu Für mich“ bei einer Antwort.</string>
+    <string name="cx4_forme_add_hint">Etwas, das du tun musst</string>
+    <string name="cx4_forme_add">Hinzufügen</string>
+    <string name="cx4_forme_add_count">Hinzufügen (%1$d)</string>
+    <string name="cx4_forme_done">Erledigt (%1$d)</string>
+    <string name="cx4_forme_clear_done">Erledigte entfernen</string>
+    <string name="cx4_forme_remove">Entfernen</string>
+    <string name="cx4_forme_tick">Als erledigt markieren: %1$s</string>
+    <string name="cx4_forme_untick">Als offen markieren: %1$s</string>
+    <string name="cx4_forme_by_agent">Von Hermes hinzugefügt</string>
+    <string name="cx4_forme_add_from_reply">Zu „Für mich“</string>
+    <string name="cx4_forme_pick_lines">Hake die Schritte an, die du selbst tun musst.</string>
+    <string name="cx4_forme_section">Für mich · %1$d</string>
+    <string name="cx4_forme_show_all">Alle zeigen</string>
+    <string name="cx4_forme_show_less">Weniger zeigen</string>
 </resources>

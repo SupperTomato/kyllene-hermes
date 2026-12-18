@@ -22,4 +22,21 @@
     <string name="cx4_pull_failed">Couldn’t pull the chat here.</string>
     <string name="cx4_pull_confirm_title">Pull this chat here?</string>
     <string name="cx4_pull_confirm_body">It’s in use on %1$s. Pulling it here makes this device the one that talks to Hermes in this chat; the other one is told and can pull it back.</string>
+    <string name="cx4_forme_title">For me</string>
+    <string name="cx4_forme_subtitle">Things you have to do yourself, kept with this chat on this device.</string>
+    <string name="cx4_forme_empty">Nothing for you to do here yet. Add a step, or use Add to For me on a reply.</string>
+    <string name="cx4_forme_add_hint">Something you need to do</string>
+    <string name="cx4_forme_add">Add</string>
+    <string name="cx4_forme_add_count">Add (%1$d)</string>
+    <string name="cx4_forme_done">Done (%1$d)</string>
+    <string name="cx4_forme_clear_done">Clear done</string>
+    <string name="cx4_forme_remove">Remove</string>
+    <string name="cx4_forme_tick">Mark done: %1$s</string>
+    <string name="cx4_forme_untick">Mark not done: %1$s</string>
+    <string name="cx4_forme_by_agent">Added by Hermes</string>
+    <string name="cx4_forme_add_from_reply">Add to For me</string>
+    <string name="cx4_forme_pick_lines">Tick the steps that are yours to do.</string>
+    <string name="cx4_forme_section">For me · %1$d</string>
+    <string name="cx4_forme_show_all">Show all</string>
+    <string name="cx4_forme_show_less">Show less</string>
 </resources>

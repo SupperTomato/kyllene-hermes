@@ -22,4 +22,21 @@
     <string name="cx4_pull_failed">Não foi possível trazer o chat para cá.</string>
     <string name="cx4_pull_confirm_title">Trazer este chat para cá?</string>
     <string name="cx4_pull_confirm_body">Está em uso em %1$s. Trazendo para cá, este dispositivo passa a falar com o Hermes neste chat; o outro é avisado e pode pegá-lo de volta.</string>
+    <string name="cx4_forme_title">Para mim</string>
+    <string name="cx4_forme_subtitle">O que você mesmo precisa fazer, guardado com este chat neste dispositivo.</string>
+    <string name="cx4_forme_empty">Ainda não há nada para você fazer aqui. Adicione um passo ou use Adicionar a Para mim em uma resposta.</string>
+    <string name="cx4_forme_add_hint">Algo que você precisa fazer</string>
+    <string name="cx4_forme_add">Adicionar</string>
+    <string name="cx4_forme_add_count">Adicionar (%1$d)</string>
+    <string name="cx4_forme_done">Feito (%1$d)</string>
+    <string name="cx4_forme_clear_done">Limpar feitos</string>
+    <string name="cx4_forme_remove">Remover</string>
+    <string name="cx4_forme_tick">Marcar como feito: %1$s</string>
+    <string name="cx4_forme_untick">Marcar como pendente: %1$s</string>
+    <string name="cx4_forme_by_agent">Adicionado pelo Hermes</string>
+    <string name="cx4_forme_add_from_reply">Adicionar a Para mim</string>
+    <string name="cx4_forme_pick_lines">Marque os passos que são seus.</string>
+    <string name="cx4_forme_section">Para mim · %1$d</string>
+    <string name="cx4_forme_show_all">Mostrar tudo</string>
+    <string name="cx4_forme_show_less">Mostrar menos</string>
 </resources>

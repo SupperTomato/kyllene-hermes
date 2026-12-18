@@ -22,4 +22,21 @@
     <string name="cx4_pull_failed">无法把聊天移到这里。</string>
     <string name="cx4_pull_confirm_title">把此聊天移到这里？</string>
     <string name="cx4_pull_confirm_body">它正在%1$s上使用。移到这里后，由此设备在此聊天中与 Hermes 对话；另一台设备会收到通知，并可移回。</string>
+    <string name="cx4_forme_title">我的待办</string>
+    <string name="cx4_forme_subtitle">需要你亲自完成的事，随此聊天保存在本设备上。</string>
+    <string name="cx4_forme_empty">这里还没有你的待办。添加一步，或在回复上使用“加入我的待办”。</string>
+    <string name="cx4_forme_add_hint">你需要做的事</string>
+    <string name="cx4_forme_add">添加</string>
+    <string name="cx4_forme_add_count">添加（%1$d）</string>
+    <string name="cx4_forme_done">已完成（%1$d）</string>
+    <string name="cx4_forme_clear_done">清除已完成</string>
+    <string name="cx4_forme_remove">移除</string>
+    <string name="cx4_forme_tick">标为完成：%1$s</string>
+    <string name="cx4_forme_untick">标为未完成：%1$s</string>
+    <string name="cx4_forme_by_agent">由 Hermes 添加</string>
+    <string name="cx4_forme_add_from_reply">加入我的待办</string>
+    <string name="cx4_forme_pick_lines">勾选需要你自己完成的步骤。</string>
+    <string name="cx4_forme_section">我的待办 · %1$d</string>
+    <string name="cx4_forme_show_all">显示全部</string>
+    <string name="cx4_forme_show_less">收起</string>
 </resources>
