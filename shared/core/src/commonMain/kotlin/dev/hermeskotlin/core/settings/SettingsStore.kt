@@ -805,6 +805,10 @@ data class AppSettings(
     /** Listening engines (listen4): the keyword model for the wake phrase, voice-chat commands, other apps' audio; all off (Listen4Settings.kt). */
     @PhoneOnly
     val listen4: Listen4Settings = Listen4Settings(),
+    // --- composer4 (round 4) ---
+    /** The desk screen's glance from Hermes and opening it on charge; both off (core/composer4/DeskGlance.kt). */
+    @DeviceLocal
+    val composer4: dev.hermeskotlin.core.composer4.Composer4Settings = dev.hermeskotlin.core.composer4.Composer4Settings(),
 )
 
 /** Where [AppSettings.lastProjects] keeps [gateway]'s project for [profile] (null: the launch profile). */

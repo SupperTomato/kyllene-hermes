@@ -19,6 +19,12 @@
     <string name="composer4_scan_pages_note">A PDF csak az üzenet elküldésekor jut el Hermeshez.</string>
     <string name="composer4_scan_no_camera_permission">A Lunának szüksége van a kamerára az oldalak beolvasásához.</string>
     <string name="composer4_scan_failed">A beolvasást nem sikerült csatolni.</string>
+    <string name="composer4_desk_no_unread">Nincs olvasatlan levél</string>
+    <string name="composer4_desk_glance">Hermes pillantása</string>
+    <string name="composer4_desk_glance_detail">Amíg az éjjeliszekrény-mód látszik, legfeljebb 15 percenként megkérdezi Hermest a következő eseményedről és az olvasatlan leveleidről. Minden kérdés egy kör az átjáródon; Hermes csak megnéz, semmit sem változtat.</string>
+    <string name="composer4_desk_prompt_label">Amit a Luna kérdez Hermestől</string>
+    <string name="composer4_desk_on_charge">Megnyitás töltéskor</string>
+    <string name="composer4_desk_on_charge_detail">Ha a telefont nyitott Lunával töltőre teszed, megjelenik az éjjeliszekrény-mód.</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d szó</item>
         <item quantity="other">%1$d szó</item>
@@ -26,5 +32,9 @@
     <plurals name="composer4_scan_pages">
         <item quantity="one">%1$d oldal. Add hozzá a következőt, vagy csatold őket egy PDF-ként.</item>
         <item quantity="other">%1$d oldal. Add hozzá a következőt, vagy csatold őket egy PDF-ként.</item>
+    </plurals>
+    <plurals name="composer4_desk_unread">
+        <item quantity="one">%1$d olvasatlan levél</item>
+        <item quantity="other">%1$d olvasatlan levél</item>
     </plurals>
 </resources>

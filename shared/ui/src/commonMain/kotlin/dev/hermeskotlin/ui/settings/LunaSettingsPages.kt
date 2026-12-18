@@ -785,6 +785,8 @@ private fun VoicePage(d: LunaSettingsDeps, onOpen: (LunaSettingsPage) -> Unit) {
         LunaGroup(stringResource(Res.string.luna_settings_group_bedside)) {
             // Bedside mode: Port2ConnectLayoutSettings.kt.
             BedsideSettingsRows(settings, onUpdate)
+            // The desk screen's glance and opening on charge (composer4/DeskScreen.kt).
+            dev.hermeskotlin.ui.composer4.DeskScreenSettingsRows(settings, onUpdate)
         }
     }
 }

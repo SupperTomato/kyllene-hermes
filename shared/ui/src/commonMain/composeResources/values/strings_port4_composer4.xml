@@ -19,6 +19,12 @@
     <string name="composer4_scan_pages_note">The PDF goes to Hermes only when you send the message.</string>
     <string name="composer4_scan_no_camera_permission">Luna needs the camera to scan pages.</string>
     <string name="composer4_scan_failed">The scan couldn’t be attached.</string>
+    <string name="composer4_desk_no_unread">No unread mail</string>
+    <string name="composer4_desk_glance">Hermes’s glance</string>
+    <string name="composer4_desk_glance_detail">While bedside mode shows, ask Hermes for your next event and unread mail, at most every 15 minutes. Each ask is a turn on your gateway; Hermes is told only to look, never to change anything.</string>
+    <string name="composer4_desk_prompt_label">What Luna asks Hermes</string>
+    <string name="composer4_desk_on_charge">Open when charging</string>
+    <string name="composer4_desk_on_charge_detail">Plugging the phone in while Luna is open shows bedside mode.</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d word</item>
         <item quantity="other">%1$d words</item>
@@ -26,5 +32,9 @@
     <plurals name="composer4_scan_pages">
         <item quantity="one">%1$d page. Add the next one, or attach them as one PDF.</item>
         <item quantity="other">%1$d pages. Add the next one, or attach them as one PDF.</item>
+    </plurals>
+    <plurals name="composer4_desk_unread">
+        <item quantity="one">%1$d unread email</item>
+        <item quantity="other">%1$d unread emails</item>
     </plurals>
 </resources>

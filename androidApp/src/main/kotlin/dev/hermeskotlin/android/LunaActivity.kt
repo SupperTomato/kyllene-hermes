@@ -128,6 +128,8 @@ open class LunaActivity : FragmentActivity() {
         dev.hermeskotlin.android.connect.installConnectQrScanner(this)
         // + › Scan document: Google's document scanner in the full build; the camera's pages in foss.
         dev.hermeskotlin.android.composer4.installComposer4DocumentScanner(this)
+        // Settings › Bedside mode › Open when charging (off by default): the desk screen on plugging in.
+        dev.hermeskotlin.android.composer4.installDeskScreenOnCharge(this)
         setContent {
             val locked by appLock.locked.collectAsState()
             val asked by PhoneConfirmations.asking.collectAsState()

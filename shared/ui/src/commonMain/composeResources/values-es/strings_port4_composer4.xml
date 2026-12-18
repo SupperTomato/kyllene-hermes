@@ -19,6 +19,12 @@
     <string name="composer4_scan_pages_note">El PDF solo llega a Hermes cuando envías el mensaje.</string>
     <string name="composer4_scan_no_camera_permission">Luna necesita la cámara para escanear páginas.</string>
     <string name="composer4_scan_failed">No se pudo adjuntar el escaneo.</string>
+    <string name="composer4_desk_no_unread">Ningún correo sin leer</string>
+    <string name="composer4_desk_glance">Vistazo de Hermes</string>
+    <string name="composer4_desk_glance_detail">Mientras se muestra el modo mesita, pregunta a Hermes por tu próximo evento y el correo sin leer, como mucho cada 15 minutos. Cada consulta es un turno en tu gateway; a Hermes solo se le pide mirar, nunca cambiar nada.</string>
+    <string name="composer4_desk_prompt_label">Lo que Luna pregunta a Hermes</string>
+    <string name="composer4_desk_on_charge">Abrir al cargar</string>
+    <string name="composer4_desk_on_charge_detail">Al enchufar el teléfono con Luna abierta, se muestra el modo mesita.</string>
     <plurals name="composer4_words">
         <item quantity="one">%1$d palabra</item>
         <item quantity="other">%1$d palabras</item>
@@ -26,5 +32,9 @@
     <plurals name="composer4_scan_pages">
         <item quantity="one">%1$d página. Añade la siguiente o adjúntalas como un solo PDF.</item>
         <item quantity="other">%1$d páginas. Añade la siguiente o adjúntalas como un solo PDF.</item>
+    </plurals>
+    <plurals name="composer4_desk_unread">
+        <item quantity="one">%1$d correo sin leer</item>
+        <item quantity="other">%1$d correos sin leer</item>
     </plurals>
 </resources>
