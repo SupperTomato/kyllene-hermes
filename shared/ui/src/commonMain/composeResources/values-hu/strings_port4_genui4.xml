@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_genui4_board">GenUI-tábla</string>
+    <string name="port4_genui4_board_unavailable">Ez a GenUI-tábla nem érhető el.</string>
+    <string name="port4_genui4_title">Hermes GenUI</string>
+    <string name="port4_genui4_dashboards_detail">A Ma oldal és az ehhez a profilhoz mentett irányítópultok.</string>
+    <string name="port4_genui4_dashboards">Irányítópultok</string>
+    <string name="port4_genui4_today_detail">A GenUI asszisztense tartja naprakészen</string>
+    <string name="port4_genui4_saved_detail">Mentett irányítópult</string>
+    <string name="port4_genui4_dashboards_empty">Még nincs irányítópult</string>
+    <string name="port4_genui4_dashboards_empty_detail">Kérd meg Hermest, hogy készítsen egyet a GenUI-jal, és itt megjelenik.</string>
+    <string name="port4_genui4_dashboards_failed">Nem sikerült beolvasni a GenUI irányítópultjait</string>
+    <string name="port4_genui4_dashboards_failed_detail">A Gateway nem válaszolt a Hermes GenUI nevében. Ellenőrizd, hogy a bővítmény be van-e kapcsolva, majd próbáld újra.</string>
+    <string name="port4_genui4_dashboards_partial">A lista egy részét nem sikerült beolvasni.</string>
+    <string name="port4_genui4_dashboard_subtitle">GenUI-irányítópult</string>
+    <string name="port4_genui4_snapshot">Pillanatkép</string>
+    <string name="port4_genui4_snapshot_none">Még nincs pillanatkép.</string>
+    <string name="port4_genui4_snapshot_now">Utolsó pillanatkép: épp most</string>
+    <string name="port4_genui4_snapshot_ago">Utolsó pillanatkép: %1$s ezelőtt</string>
+    <string name="port4_genui4_snapshot_at">Utolsó pillanatkép: %1$s</string>
+    <string name="port4_genui4_refreshing">Frissítés… A GenUI új pillanatképet készít.</string>
+    <string name="port4_genui4_refresh">Frissítés</string>
+    <string name="port4_genui4_check_status">Állapot ellenőrzése</string>
+    <string name="port4_genui4_status_failed">Nem sikerült beolvasni az irányítópult állapotát.</string>
+    <string name="port4_genui4_refresh_unconfirmed">A GenUI nem erősítette meg a frissítést. Ellenőrizd az állapotát, mielőtt újra kéred.</string>
+    <string name="port4_genui4_open_dashboard">Irányítópult megnyitása</string>
+    <string name="port4_genui4_open_in_browser">Megnyitás böngészőben</string>
+    <string name="port4_genui4_webapp_off">Az irányítópult megtekintéséhez kapcsold be a Hermes Webapp webes hozzáférését ezen a Gatewayen. Addig a Luna itt mutatja az állapotát.</string>
+    <string name="port4_genui4_webapp_unknown">Nem sikerült beolvasni a Gateway webes hozzáférési beállításait, ezért az irányítópult innen nem nyitható meg.</string>
+    <string name="port4_genui4_reload">Tábla újratöltése</string>
+    <string name="port4_genui4_original">Vissza az eredeti táblához</string>
+    <string name="port4_genui4_markdown">Markdown</string>
+    <string name="port4_genui4_copy_markdown">Aktuális Markdown másolása</string>
+    <string name="port4_genui4_copy_current">Aktuális másolása (v%1$d)</string>
+    <string name="port4_genui4_copy_revision">v%1$d másolása</string>
+    <string name="port4_genui4_linked">Kapcsolt táblák</string>
+    <string name="port4_genui4_details_failed">Nem sikerült beolvasni a tábla előzményeit vagy hivatkozásait.</string>
+    <string name="port4_genui4_copied">Markdown kimásolva</string>
+    <string name="port4_genui4_not_served">Ennek a Gatewaynek a GenUI-ja nem tudja elküldeni ezt a táblát.</string>
+    <string name="port4_genui4_plugin_missing">A Hermes GenUI nincs ezen a Gatewayen, vagy ki van kapcsolva, ezért ez a tábla nem jeleníthető meg.</string>
+    <string name="port4_genui4_as_text">Szövegként látható: ennek a Gatewaynek a GenUI-ja még nem küld megrajzolt táblákat.</string>
+    <string name="port4_genui4_as_text_cut">Szövegként, rövidítve: ennek a Gatewaynek a GenUI-ja még nem küld megrajzolt táblákat. A teljeshez másold ki a Markdownt.</string>
+</resources>

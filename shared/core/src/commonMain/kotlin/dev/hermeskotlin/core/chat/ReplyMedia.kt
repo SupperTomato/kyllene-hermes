@@ -315,7 +315,7 @@ fun linkFileUris(text: String): String {
  * on the whole text with the code blanked out: `^`, `$` and lookarounds see real lines and words, nothing
  * starts in a sample or runs into one, and an image whose alt text holds a code span is still one image.
  */
-private fun Regex.replaceOutsideCode(text: String, transform: (List<String>) -> String): String {
+internal fun Regex.replaceOutsideCode(text: String, transform: (List<String>) -> String): String {
     val masked = maskCode(text)
     val out = StringBuilder(text.length)
     var from = 0

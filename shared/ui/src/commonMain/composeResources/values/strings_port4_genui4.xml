@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_genui4_board">GenUI board</string>
+    <string name="port4_genui4_board_unavailable">This GenUI board is unavailable.</string>
+    <string name="port4_genui4_title">Hermes GenUI</string>
+    <string name="port4_genui4_dashboards_detail">Today and the dashboards saved for this profile.</string>
+    <string name="port4_genui4_dashboards">Dashboards</string>
+    <string name="port4_genui4_today_detail">Kept up to date by GenUI’s assistant</string>
+    <string name="port4_genui4_saved_detail">A saved dashboard</string>
+    <string name="port4_genui4_dashboards_empty">No dashboards yet</string>
+    <string name="port4_genui4_dashboards_empty_detail">Ask Hermes to build one with GenUI, and it shows here.</string>
+    <string name="port4_genui4_dashboards_failed">Couldn’t read GenUI’s dashboards</string>
+    <string name="port4_genui4_dashboards_failed_detail">The gateway didn’t answer for Hermes GenUI. Check that the plugin is on, then try again.</string>
+    <string name="port4_genui4_dashboards_partial">Part of the list couldn’t be read.</string>
+    <string name="port4_genui4_dashboard_subtitle">GenUI dashboard</string>
+    <string name="port4_genui4_snapshot">Snapshot</string>
+    <string name="port4_genui4_snapshot_none">No snapshot yet.</string>
+    <string name="port4_genui4_snapshot_now">Last snapshot: just now</string>
+    <string name="port4_genui4_snapshot_ago">Last snapshot: %1$s ago</string>
+    <string name="port4_genui4_snapshot_at">Last snapshot: %1$s</string>
+    <string name="port4_genui4_refreshing">Refreshing… GenUI is taking a new snapshot.</string>
+    <string name="port4_genui4_refresh">Refresh</string>
+    <string name="port4_genui4_check_status">Check status</string>
+    <string name="port4_genui4_status_failed">Couldn’t read this dashboard’s status.</string>
+    <string name="port4_genui4_refresh_unconfirmed">GenUI didn’t confirm the refresh. Check its status before asking again.</string>
+    <string name="port4_genui4_open_dashboard">Open dashboard</string>
+    <string name="port4_genui4_open_in_browser">Open in browser</string>
+    <string name="port4_genui4_webapp_off">To see the dashboard itself, turn on Web Access for the Hermes Webapp on this gateway. Luna shows its status here meanwhile.</string>
+    <string name="port4_genui4_webapp_unknown">Couldn’t read this gateway’s Web Access settings, so the dashboard can’t be opened from here.</string>
+    <string name="port4_genui4_reload">Reload board</string>
+    <string name="port4_genui4_original">Back to the original board</string>
+    <string name="port4_genui4_markdown">Markdown</string>
+    <string name="port4_genui4_copy_markdown">Copy current Markdown</string>
+    <string name="port4_genui4_copy_current">Copy current (v%1$d)</string>
+    <string name="port4_genui4_copy_revision">Copy v%1$d</string>
+    <string name="port4_genui4_linked">Linked boards</string>
+    <string name="port4_genui4_details_failed">Couldn’t read this board’s history or links.</string>
+    <string name="port4_genui4_copied">Markdown copied</string>
+    <string name="port4_genui4_not_served">This gateway’s GenUI can’t send this board.</string>
+    <string name="port4_genui4_plugin_missing">Hermes GenUI isn’t on this gateway, or it’s switched off, so this board can’t be shown.</string>
+    <string name="port4_genui4_as_text">Shown as text: this gateway’s GenUI doesn’t send drawn boards yet.</string>
+    <string name="port4_genui4_as_text_cut">Shown as text, shortened: this gateway’s GenUI doesn’t send drawn boards yet. Copy its Markdown for all of it.</string>
+</resources>

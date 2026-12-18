@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_genui4_board">GenUI-Board</string>
+    <string name="port4_genui4_board_unavailable">Dieses GenUI-Board ist nicht verfügbar.</string>
+    <string name="port4_genui4_title">Hermes GenUI</string>
+    <string name="port4_genui4_dashboards_detail">Heute und die für dieses Profil gespeicherten Dashboards.</string>
+    <string name="port4_genui4_dashboards">Dashboards</string>
+    <string name="port4_genui4_today_detail">Vom Assistenten von GenUI aktuell gehalten</string>
+    <string name="port4_genui4_saved_detail">Ein gespeichertes Dashboard</string>
+    <string name="port4_genui4_dashboards_empty">Noch keine Dashboards</string>
+    <string name="port4_genui4_dashboards_empty_detail">Bitte Hermes, mit GenUI eins zu bauen, dann erscheint es hier.</string>
+    <string name="port4_genui4_dashboards_failed">GenUI-Dashboards konnten nicht gelesen werden</string>
+    <string name="port4_genui4_dashboards_failed_detail">Das Gateway hat für Hermes GenUI nicht geantwortet. Prüfe, ob das Plugin aktiv ist, und versuche es erneut.</string>
+    <string name="port4_genui4_dashboards_partial">Ein Teil der Liste konnte nicht gelesen werden.</string>
+    <string name="port4_genui4_dashboard_subtitle">GenUI-Dashboard</string>
+    <string name="port4_genui4_snapshot">Momentaufnahme</string>
+    <string name="port4_genui4_snapshot_none">Noch keine Momentaufnahme.</string>
+    <string name="port4_genui4_snapshot_now">Letzte Momentaufnahme: gerade eben</string>
+    <string name="port4_genui4_snapshot_ago">Letzte Momentaufnahme: vor %1$s</string>
+    <string name="port4_genui4_snapshot_at">Letzte Momentaufnahme: %1$s</string>
+    <string name="port4_genui4_refreshing">Wird aktualisiert … GenUI erstellt eine neue Momentaufnahme.</string>
+    <string name="port4_genui4_refresh">Aktualisieren</string>
+    <string name="port4_genui4_check_status">Status prüfen</string>
+    <string name="port4_genui4_status_failed">Der Status dieses Dashboards konnte nicht gelesen werden.</string>
+    <string name="port4_genui4_refresh_unconfirmed">GenUI hat die Aktualisierung nicht bestätigt. Prüfe den Status, bevor du es erneut versuchst.</string>
+    <string name="port4_genui4_open_dashboard">Dashboard öffnen</string>
+    <string name="port4_genui4_open_in_browser">Im Browser öffnen</string>
+    <string name="port4_genui4_webapp_off">Um das Dashboard selbst zu sehen, schalte auf diesem Gateway den Webzugriff für die Hermes-Webapp ein. Bis dahin zeigt Luna hier seinen Status.</string>
+    <string name="port4_genui4_webapp_unknown">Die Webzugriff-Einstellungen dieses Gateways konnten nicht gelesen werden, daher lässt sich das Dashboard hier nicht öffnen.</string>
+    <string name="port4_genui4_reload">Board neu laden</string>
+    <string name="port4_genui4_original">Zurück zum ursprünglichen Board</string>
+    <string name="port4_genui4_markdown">Markdown</string>
+    <string name="port4_genui4_copy_markdown">Aktuelles Markdown kopieren</string>
+    <string name="port4_genui4_copy_current">Aktuelle kopieren (v%1$d)</string>
+    <string name="port4_genui4_copy_revision">v%1$d kopieren</string>
+    <string name="port4_genui4_linked">Verknüpfte Boards</string>
+    <string name="port4_genui4_details_failed">Verlauf oder Links dieses Boards konnten nicht gelesen werden.</string>
+    <string name="port4_genui4_copied">Markdown kopiert</string>
+    <string name="port4_genui4_not_served">Das GenUI dieses Gateways kann dieses Board nicht senden.</string>
+    <string name="port4_genui4_plugin_missing">Hermes GenUI ist auf diesem Gateway nicht vorhanden oder ausgeschaltet, daher kann dieses Board nicht angezeigt werden.</string>
+    <string name="port4_genui4_as_text">Als Text angezeigt: Das GenUI dieses Gateways sendet noch keine gezeichneten Boards.</string>
+    <string name="port4_genui4_as_text_cut">Als Text angezeigt, gekürzt: Das GenUI dieses Gateways sendet noch keine gezeichneten Boards. Kopiere das Markdown für alles.</string>
+</resources>

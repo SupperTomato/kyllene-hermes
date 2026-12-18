@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_genui4_board">Panel de GenUI</string>
+    <string name="port4_genui4_board_unavailable">Este panel de GenUI no está disponible.</string>
+    <string name="port4_genui4_title">Hermes GenUI</string>
+    <string name="port4_genui4_dashboards_detail">Hoy y los paneles guardados para este perfil.</string>
+    <string name="port4_genui4_dashboards">Paneles</string>
+    <string name="port4_genui4_today_detail">El asistente de GenUI lo mantiene al día</string>
+    <string name="port4_genui4_saved_detail">Un panel guardado</string>
+    <string name="port4_genui4_dashboards_empty">Aún no hay paneles</string>
+    <string name="port4_genui4_dashboards_empty_detail">Pide a Hermes que cree uno con GenUI y aparecerá aquí.</string>
+    <string name="port4_genui4_dashboards_failed">No se pudieron leer los paneles de GenUI</string>
+    <string name="port4_genui4_dashboards_failed_detail">El Gateway no respondió por Hermes GenUI. Comprueba que el plugin esté activado e inténtalo de nuevo.</string>
+    <string name="port4_genui4_dashboards_partial">No se pudo leer parte de la lista.</string>
+    <string name="port4_genui4_dashboard_subtitle">Panel de GenUI</string>
+    <string name="port4_genui4_snapshot">Instantánea</string>
+    <string name="port4_genui4_snapshot_none">Aún no hay instantánea.</string>
+    <string name="port4_genui4_snapshot_now">Última instantánea: ahora mismo</string>
+    <string name="port4_genui4_snapshot_ago">Última instantánea: hace %1$s</string>
+    <string name="port4_genui4_snapshot_at">Última instantánea: %1$s</string>
+    <string name="port4_genui4_refreshing">Actualizando… GenUI está tomando una nueva instantánea.</string>
+    <string name="port4_genui4_refresh">Actualizar</string>
+    <string name="port4_genui4_check_status">Comprobar estado</string>
+    <string name="port4_genui4_status_failed">No se pudo leer el estado de este panel.</string>
+    <string name="port4_genui4_refresh_unconfirmed">GenUI no confirmó la actualización. Comprueba su estado antes de volver a pedirla.</string>
+    <string name="port4_genui4_open_dashboard">Abrir panel</string>
+    <string name="port4_genui4_open_in_browser">Abrir en el navegador</string>
+    <string name="port4_genui4_webapp_off">Para ver el panel en sí, activa el acceso web de la Webapp de Hermes en este Gateway. Mientras tanto, Luna muestra aquí su estado.</string>
+    <string name="port4_genui4_webapp_unknown">No se pudo leer la configuración de acceso web de este Gateway, así que el panel no se puede abrir desde aquí.</string>
+    <string name="port4_genui4_reload">Recargar panel</string>
+    <string name="port4_genui4_original">Volver al panel original</string>
+    <string name="port4_genui4_markdown">Markdown</string>
+    <string name="port4_genui4_copy_markdown">Copiar Markdown actual</string>
+    <string name="port4_genui4_copy_current">Copiar actual (v%1$d)</string>
+    <string name="port4_genui4_copy_revision">Copiar v%1$d</string>
+    <string name="port4_genui4_linked">Paneles enlazados</string>
+    <string name="port4_genui4_details_failed">No se pudo leer el historial o los enlaces de este panel.</string>
+    <string name="port4_genui4_copied">Markdown copiado</string>
+    <string name="port4_genui4_not_served">El GenUI de este Gateway no puede enviar este panel.</string>
+    <string name="port4_genui4_plugin_missing">Hermes GenUI no está en este Gateway o está desactivado, así que este panel no se puede mostrar.</string>
+    <string name="port4_genui4_as_text">Se muestra como texto: el GenUI de este Gateway aún no envía paneles dibujados.</string>
+    <string name="port4_genui4_as_text_cut">Se muestra como texto, acortado: el GenUI de este Gateway aún no envía paneles dibujados. Copia su Markdown para verlo entero.</string>
+</resources>

@@ -49,7 +49,8 @@ internal fun ReplyOrderBlocks(
                 }
             }
             is ReplyBlock.Text -> key("s$index") {
-                val said = remember(block.text, media) { extractReplyMedia(block.text, media).first.trim() }
+                val shown = genUiShownText(block.text)
+                val said = remember(shown, media) { extractReplyMedia(shown, media).first.trim() }
                 if (said.isNotBlank()) {
                     // Not while it streams: the text and its blocks are still changing under the selection.
                     CommentableSelection(source.takeUnless { message.streaming }, selection) {

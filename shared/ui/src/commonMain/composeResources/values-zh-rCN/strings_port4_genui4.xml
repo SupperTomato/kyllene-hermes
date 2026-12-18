@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port4_genui4_board">GenUI 面板</string>
+    <string name="port4_genui4_board_unavailable">此 GenUI 面板不可用。</string>
+    <string name="port4_genui4_title">Hermes GenUI</string>
+    <string name="port4_genui4_dashboards_detail">“今日”和为此配置文件保存的仪表板。</string>
+    <string name="port4_genui4_dashboards">仪表板</string>
+    <string name="port4_genui4_today_detail">由 GenUI 的助手保持更新</string>
+    <string name="port4_genui4_saved_detail">已保存的仪表板</string>
+    <string name="port4_genui4_dashboards_empty">还没有仪表板</string>
+    <string name="port4_genui4_dashboards_empty_detail">让 Hermes 用 GenUI 创建一个，它就会显示在这里。</string>
+    <string name="port4_genui4_dashboards_failed">无法读取 GenUI 的仪表板</string>
+    <string name="port4_genui4_dashboards_failed_detail">网关未响应 Hermes GenUI。请确认插件已开启，然后重试。</string>
+    <string name="port4_genui4_dashboards_partial">部分列表无法读取。</string>
+    <string name="port4_genui4_dashboard_subtitle">GenUI 仪表板</string>
+    <string name="port4_genui4_snapshot">快照</string>
+    <string name="port4_genui4_snapshot_none">还没有快照。</string>
+    <string name="port4_genui4_snapshot_now">上次快照：刚刚</string>
+    <string name="port4_genui4_snapshot_ago">上次快照：%1$s 前</string>
+    <string name="port4_genui4_snapshot_at">上次快照：%1$s</string>
+    <string name="port4_genui4_refreshing">正在刷新… GenUI 正在拍摄新快照。</string>
+    <string name="port4_genui4_refresh">刷新</string>
+    <string name="port4_genui4_check_status">检查状态</string>
+    <string name="port4_genui4_status_failed">无法读取此仪表板的状态。</string>
+    <string name="port4_genui4_refresh_unconfirmed">GenUI 未确认刷新。请先检查状态再重试。</string>
+    <string name="port4_genui4_open_dashboard">打开仪表板</string>
+    <string name="port4_genui4_open_in_browser">在浏览器中打开</string>
+    <string name="port4_genui4_webapp_off">要查看仪表板本身，请在此网关上为 Hermes Webapp 开启网页访问。在此之前，Luna 会在这里显示它的状态。</string>
+    <string name="port4_genui4_webapp_unknown">无法读取此网关的网页访问设置，因此无法从这里打开仪表板。</string>
+    <string name="port4_genui4_reload">重新加载面板</string>
+    <string name="port4_genui4_original">返回原面板</string>
+    <string name="port4_genui4_markdown">Markdown</string>
+    <string name="port4_genui4_copy_markdown">复制当前 Markdown</string>
+    <string name="port4_genui4_copy_current">复制当前（v%1$d）</string>
+    <string name="port4_genui4_copy_revision">复制 v%1$d</string>
+    <string name="port4_genui4_linked">关联的面板</string>
+    <string name="port4_genui4_details_failed">无法读取此面板的历史或链接。</string>
+    <string name="port4_genui4_copied">已复制 Markdown</string>
+    <string name="port4_genui4_not_served">此网关的 GenUI 无法发送此面板。</string>
+    <string name="port4_genui4_plugin_missing">此网关上没有 Hermes GenUI，或它已关闭，因此无法显示此面板。</string>
+    <string name="port4_genui4_as_text">以文本显示：此网关的 GenUI 尚不发送绘制的面板。</string>
+    <string name="port4_genui4_as_text_cut">以文本显示（已缩短）：此网关的 GenUI 尚不发送绘制的面板。复制其 Markdown 可获取全部内容。</string>
+</resources>

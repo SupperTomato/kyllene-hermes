@@ -8,6 +8,7 @@ import dev.hermeskotlin.core.network.errorMessage
 import dev.hermeskotlin.core.plugins.DashboardPlugin
 import dev.hermeskotlin.core.plugins.PluginsApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,9 +20,11 @@ data class PluginsUiState(
     val plugins: List<DashboardPlugin>? = null,
     val error: String? = null,
     val sessionExpired: Boolean = false,
+    /** The gateway and profile this list was read for. */
+    val owner: Pair<dev.hermeskotlin.core.gateway.GatewayUrl, String?>? = null,
 ) {
-    /** The plugins with a page to open, in the gateway's own order. */
-    val openable: List<DashboardPlugin> get() = plugins.orEmpty().filter { it.openPath != null }
+    /** The plugins with a page to open, in the gateway's own order; Hermes GenUI's is the app's own (GenUiDashboardsPage.kt). */
+    val openable: List<DashboardPlugin> get() = plugins.orEmpty().filter { it.openPath != null || it.name == dev.hermeskotlin.core.plugins.GENUI_PLUGIN }
 }
 
 /** The gateway's dashboard plugins with a page — Kanban, Achievements — one tap from a view. */
@@ -38,16 +41,19 @@ class PluginsViewModel(private val api: PluginsApi) : ViewModel() {
         if (this.gateway == gateway && this.profile == profile) return
         this.gateway = gateway
         this.profile = profile
-        _state.value = PluginsUiState()
+        _state.value = PluginsUiState(owner = gateway.gatewayUrl to profile)
         refresh()
     }
 
     fun refresh() {
         val url = gateway?.gatewayUrl ?: return
+        val requestProfile = profile
         loadJob?.cancel()
         _state.update { it.copy(error = null) }
         loadJob = viewModelScope.launch {
-            val result = api.list(url, profile)
+            val result = api.list(url, requestProfile)
+            // A rebind cancelled this read: its answer belongs to the old gateway or profile.
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
             _state.update { state ->
                 when (result) {
                     is ApiResult.Success -> state.copy(plugins = result.value)
