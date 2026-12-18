@@ -148,28 +148,24 @@ private fun SpeechInputRows(settings: AppSettings, onUpdate: ((AppSettings) -> A
 
 @Composable
 private fun SpeechOutputRows(settings: AppSettings, onUpdate: ((AppSettings) -> AppSettings) -> Unit, gateway: GatewayUrl?) {
-    // This phone (Kokoro) only where Kokoro can be had (Engines4SettingsRows.kt).
+    // This phone (Kokoro) only where Kokoro can be had; a list with a line for each (Kokoro4VoiceSettings.kt).
     val outputs = SpeechOutputSource.entries.filter { it != SpeechOutputSource.OnPhone || engines4PhoneVoiceOffered() }
-    val labels = outputs.associateWith { stringResource(sourceLabel(it.name)) }
-    Field(
+    val picked = settings.speechOutputSource.takeIf { it in outputs } ?: SpeechOutputSource.Hermes
+    Kokoro4VoiceChoice(
         stringResource(Res.string.speng_output_title),
-        detail = stringResource(
-            when (settings.speechOutputSource) {
-                SpeechOutputSource.Hermes -> Res.string.speng_output_hermes_detail
-                SpeechOutputSource.Wyoming -> Res.string.speng_output_wyoming_detail
-                SpeechOutputSource.SpeechServer -> Res.string.port4_voice4_output_server_detail
-                SpeechOutputSource.OnPhone -> Res.string.engines4_phone_detail
-            },
-        ),
-    ) {
-        SegmentedControl(
-            options = outputs,
-            selected = settings.speechOutputSource.takeIf { it in outputs } ?: SpeechOutputSource.Hermes,
-            onSelect = { picked -> onUpdate { it.copy(speechOutputSource = picked) } },
-            optionLabel = { labels.getValue(it) },
-        )
-    }
-    if (settings.speechOutputSource == SpeechOutputSource.OnPhone && SpeechOutputSource.OnPhone in outputs) Engines4PhoneVoiceRow()
+        detail = when (picked) {
+            SpeechOutputSource.Hermes -> stringResource(Res.string.speng_output_hermes_detail)
+            SpeechOutputSource.Wyoming -> stringResource(Res.string.speng_output_wyoming_detail)
+            SpeechOutputSource.SpeechServer -> stringResource(Res.string.port4_voice4_output_server_detail)
+            // Kokoro's card under it says the rest.
+            SpeechOutputSource.OnPhone -> null
+        },
+        caption = stringResource(Res.string.kokoro4_choice_caption),
+        options = kokoro4VoiceOptions(outputs),
+        selected = picked,
+        onSelect = { choice -> onUpdate { it.copy(speechOutputSource = choice) } },
+    )
+    if (picked == SpeechOutputSource.OnPhone) Engines4PhoneVoiceRow()
     if (settings.speechOutputSource == SpeechOutputSource.Wyoming) {
         Divider()
         SpeechTextField(
@@ -194,7 +190,6 @@ private fun sourceLabel(name: String): StringResource = when (name) {
     "Wyoming" -> Res.string.speng_source_wyoming
     "OnDevice" -> Res.string.speng_source_device
     "SpeechServer" -> Res.string.port4_voice4_source_server
-    "OnPhone" -> Res.string.engines4_phone_source
     else -> Res.string.speng_source_hermes
 }
 

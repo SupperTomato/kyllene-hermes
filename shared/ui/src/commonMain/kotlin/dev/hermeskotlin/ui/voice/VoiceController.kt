@@ -662,13 +662,11 @@ class VoiceController(
         extras: LiveCallExtras,
         onConnectionResult: suspend () -> Unit,
     ): Boolean {
-        // Settings › Voice › Live call engine: Qwen-Audio on the user's own server in place of GPT-Live (Engines4QwenLive.kt).
-        val qwen = engines4QwenLiveFor(options)
-        val calls = qwen?.calls ?: liveCalls ?: return false
+        val calls = liveCalls ?: return false
         val incomingId = extras.incomingSystemCallId
         val incoming = keepAlive?.incomingLiveCall
         // A call the agent placed asked while it rang; a system call hung up meanwhile ends the chat here.
-        val status = qwen?.status ?: extras.ringStatus(gateway, profile)?.let { ApiResult.Success(it) }
+        val status = extras.ringStatus(gateway, profile)?.let { ApiResult.Success(it) }
             ?: resolveWhileCallIsPresent(incomingId.takeIf { incoming != null }, incoming) { audio.voiceLiveStatus(gateway, profile) }
             ?: return true.also { _chat.update { it.copy(error = keepAlive.incomingCallError(incomingId)) } }
         if (status !is ApiResult.Success || !status.value.live) return false
@@ -700,7 +698,7 @@ class VoiceController(
             // A dropped connection dials the same call again as a new session (LiveRedial.kt).
             redial = gatewayLiveRedial(calls::create, audio, recorder, gateway, profile, setup.recording?.authority, appScope) { next ->
                 if (systemCall != null) next.useSystemAudioRouting() else _chat.update { it.copy(audioOutput = next.audioOutput) }
-            }.let { qwen?.redial(it) ?: it },
+            },
             // Round 3 (LiveCalls3.kt): the cap, follow-ups, still-there, standby, parallel tasks, the link's sounds.
             calls3 = extras.calls3.forCall(),
             tasks = liveTaskDeskFor(extras.calls3, gateway, profile, liveClock),
@@ -723,7 +721,6 @@ class VoiceController(
             }
             error = conversation.run {
                 call.connect { offer ->
-                    qwen?.let { return@connect conversation.answered(it.answer(conversation.history())) }
                     // Sent only on the sign-in its account was read for.
                     when (val answer = audio.startVoiceLive(gateway, offer, conversation.history(), profile, authority = setup.recording?.authority)) {
                         is ApiResult.Success -> conversation.answered(answer.value).ifBlank { error(getString(Res.string.voice_error_live_no_answer)) }
@@ -2007,7 +2004,7 @@ class VoiceController(
                 val clip = ready ?: keptAs?.let { readAloudVoices.piece(it, chunk) } ?: when (val result = audio.speak(gateway, chunk, profile)) {
                     is ApiResult.Success -> result.value.also { made -> keptAs?.let { readAloudVoices.keep(it, chunk, made) } }
                     else -> {
-                        val why = result.errorMessage ?: getString(Res.string.voice_error_voice_reply)
+                        val why = kokoro4Why(result.errorMessage) ?: getString(Res.string.voice_error_voice_reply)
                         if (device != null) onDevice = chunks.drop(i).joinToString(" ") to why else onError(why)
                         break
                     }

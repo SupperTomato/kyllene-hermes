@@ -17,7 +17,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** Replies voiced by Kokoro on the phone (Who voices replies › This phone), the gateway where it can't. */
+/** Replies voiced by Kokoro on the phone (Who voices replies › This phone); what it can't read is left to the phone's own voice. */
 class Engines4PhoneVoiceTest {
     /** Kokoro that "speaks" two samples per phrase, and remembers what it was asked. */
     private class FakeKokoro(
@@ -77,7 +77,7 @@ class Engines4PhoneVoiceTest {
     }
 
     @Test
-    fun theGatewayVoicesWhatThePhoneCant() = runTest {
+    fun kokoroLeavesWhatItCantReadToThePhonesOwnVoice() = runTest {
         // Not picked; not downloaded; not runnable here; another language; Kokoro failing; no Kokoro at all.
         assertNull(engines4PhoneSpeak(AppSettings(), "Hello.", kokoro = { FakeKokoro() }))
         assertNull(engines4PhoneSpeak(onPhone, "Hello.", kokoro = { FakeKokoro(installed = false) }))
@@ -103,7 +103,7 @@ class Engines4PhoneVoiceTest {
     }
 
     @Test
-    fun aStreamInAnotherLanguageFallsBackToTheGateway() = runTest {
+    fun aStreamInAnotherLanguageFallsBack() = runTest {
         val stream = assertNotNull(engines4PhoneStream(onPhone, kokoro = { FakeKokoro() }))
         stream.append("Привет. ")
         stream.finish()

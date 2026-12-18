@@ -52,6 +52,10 @@ class SpeechEngines(
     /** An OpenAI-compatible speech server (SpeechServer.kt) and where it is; null where the app has none. */
     private val server: SpeechServerSpeech? = null,
     private val serverCredentials: SpeechServerCredentials? = null,
+    /** Kokoro on this phone (Engines4PhoneVoice.kt, Kokoro4PhoneVoice.kt); null where the app has none. */
+    private val phoneKokoro: () -> KokoroVoice? = { dev.hermeskotlin.core.voice.VoiceOutput3Services.kokoro() },
+    /** The phone's guess at each text's language, for what Kokoro reads. */
+    private val phoneLanguages: suspend (List<String>) -> List<String?> = ::kokoro4DeviceLanguages,
 ) {
     @Volatile private var sttDown: TimeMark? = null
 
@@ -113,6 +117,9 @@ class SpeechEngines(
     /** Settings picked the speech server: what it can't voice goes to the phone's own voice, never to the gateway. */
     fun speechServerPicked(): Boolean = prefs().speechOutputSource == SpeechOutputSource.SpeechServer
 
+    /** Settings picked This phone where Kokoro can be had: what Kokoro can't voice goes to the phone's own voice (kokoro4). */
+    fun phoneVoicePicked(): Boolean = kokoro4PhoneVoicePicked(prefs(), phoneKokoro)
+
     /** The speech server's address and key, unless it isn't picked, has none, or failed within the last minute. */
     private suspend fun serverAccess(prefs: AppSettings): SpeechServerAccess? =
         if (prefs.speechOutputSource != SpeechOutputSource.SpeechServer || server == null || resting(serverDown)) null
@@ -150,7 +157,9 @@ class SpeechEngines(
             return audio
         }
         // This phone's own voice, Kokoro (Engines4PhoneVoice.kt); the gateway where it can't.
-        engines4PhoneSpeak(prefs, text)?.let { lastOutput = SpeechEngineUsed.OnDevice; return it }
+        engines4PhoneSpeak(prefs, text, phoneKokoro, phoneLanguages)?.let { lastOutput = SpeechEngineUsed.OnDevice; return it }
+        // Kokoro couldn't: the phone's own voice says it, never the gateway (kokoro4).
+        if (kokoro4PhoneVoicePicked(prefs, phoneKokoro)) return null.also { lastOutput = SpeechEngineUsed.OnDevice }
         val address = wyomingTts(prefs, gateway)
         val audio = if (address == null) {
             null
@@ -208,7 +217,7 @@ class SpeechEngines(
             lastOutput = SpeechEngineUsed.SpeechServer
             return SpeechServerSpeechStream(engine, access, prefs.voice4.speechServerModel, prefs.voice4.speechServerVoice, onFailed = ::markServerDown)
         }
-        engines4PhoneStream(prefs)?.let { lastOutput = SpeechEngineUsed.OnDevice; return it }
+        engines4PhoneStream(prefs, phoneKokoro, phoneLanguages)?.let { lastOutput = SpeechEngineUsed.OnDevice; return it }
         val address = wyomingTts(prefs, gateway) ?: return null
         lastOutput = SpeechEngineUsed.Wyoming
         return WyomingSpeechStream(wyoming, address, prefs.wyomingTtsVoice, onFailed = ::markTtsDown)
@@ -295,7 +304,7 @@ class SpeechEngineLiveTranscriptions(private val gateway: LiveTranscriptions, pr
 class SpeechEngineSpeechStreams(private val gateway: SpeechStreams, private val engines: SpeechEngines) : SpeechStreams {
     override suspend fun open(url: GatewayUrl, profile: String?): SpeechStream? =
         // The speech server picked but out of reach: no stream, and the phone's own voice reads the reply.
-        engines.openSpeech(url) ?: if (engines.speechServerPicked()) null else gateway.open(url, profile)
+        engines.openSpeech(url) ?: if (engines.speechServerPicked() || engines.phoneVoicePicked()) null else gateway.open(url, profile)
 }
 
 /**

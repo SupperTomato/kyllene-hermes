@@ -799,9 +799,6 @@ data class AppSettings(
     // --- handsfree4 (round 4) ---
     /** Hands-free calls: the own-voice gate, room asides, quiet notifications, the 'mm-hm', the memory review (Handsfree4Settings.kt). All off. */
     val handsfree4: Handsfree4Settings = Handsfree4Settings(),
-    /** Call engines, round 4: the live call's voice model (GPT-Live or Qwen-Audio); this device's only (Engines4Settings.kt). */
-    @DeviceLocal
-    val engines4: Engines4Settings = Engines4Settings(),
     /** Listening engines (listen4): the keyword model for the wake phrase, voice-chat commands, other apps' audio; all off (Listen4Settings.kt). */
     @PhoneOnly
     val listen4: Listen4Settings = Listen4Settings(),
@@ -818,6 +815,13 @@ data class AppSettings(
     /** The desk screen's glance from Hermes and opening it on charge; both off (core/composer4/DeskGlance.kt). */
     @DeviceLocal
     val composer4: dev.hermeskotlin.core.composer4.Composer4Settings = dev.hermeskotlin.core.composer4.Composer4Settings(),
+    // --- kokoro4 (round 4) ---
+    /**
+     * This device made its one-time move from Hermes's voice to This phone (Kokoro4PhoneVoice.kt), so a later pick of
+     * Hermes stays. This device's only.
+     */
+    @DeviceLocal
+    val kokoro4PhoneVoiceSet: Boolean = false,
 )
 
 /** Where [AppSettings.lastProjects] keeps [gateway]'s project for [profile] (null: the launch profile). */

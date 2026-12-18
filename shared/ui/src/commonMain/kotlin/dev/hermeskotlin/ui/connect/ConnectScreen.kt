@@ -135,6 +135,7 @@ internal fun ConnectScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val accessSaved by viewModel.accessSaved.collectAsStateWithLifecycle()
+    val pangolinSaved by viewModel.pangolinSaved.collectAsStateWithLifecycle()
     val certAlias by viewModel.certAlias.collectAsStateWithLifecycle()
     val fromLink by viewModel.fromLink.collectAsStateWithLifecycle()
     val lan by viewModel.lan.collectAsStateWithLifecycle()
@@ -179,6 +180,9 @@ internal fun ConnectScreen(
         cert = remember(viewModel, certAlias) {
             ClientCert(certAlias, viewModel::pickClientCert, viewModel::clearClientCert)
         },
+        pangolin = remember(viewModel, pangolinSaved) {
+            PangolinToken(viewModel.pangolinAccessTokenId, viewModel.pangolinAccessTokenSecret, pangolinSaved, viewModel::forgetPangolinAccessToken)
+        },
         onTest = viewModel::testConnection,
         onContinue = {
             // A setup link's own-network address and name come along with its address.
@@ -189,6 +193,7 @@ internal fun ConnectScreen(
         onCancel = onCancel,
         // A fresh install can't open Settings yet, so its Import is here; adding a gateway, Settings has it.
         onImportBackup = importBackup.takeIf { onCancel == null },
+        others = { dev.hermeskotlin.ui.apiserver.ApiServerConnectSection() },
         setup = {
             ConnectSetupHelpers(fromLink, lan, viewModel::scanned, viewModel::searchLan, viewModel::pickLan)
             // The desktop: signed in from the phone by a QR code (signin4/Signin4PairFromPhone.kt).
@@ -196,6 +201,8 @@ internal fun ConnectScreen(
         },
     )
     BackupPages(backup, pushAvailable = koinInject<PushSetup>().available, onRestored = onBackupRestored)
+    // endpoints4: an API server's page, opened from its card above (apiserver/ApiServerHost.kt).
+    dev.hermeskotlin.ui.apiserver.ApiServerOverlay(reopen = onCancel == null)
     }
 }
 
@@ -233,6 +240,10 @@ internal fun ConnectView(
     setup: (@Composable () -> Unit)? = null,
     /** Luna's first run, step 1 of 3: the steps over the title, and its words. */
     firstRun: Boolean = false,
+    /** The Pangolin access token fields (ConnectPangolin.kt); null leaves its help row out. */
+    pangolin: PangolinToken? = null,
+    /** Other ways to connect, under the help: Hermes's API server (apiserver/ApiServerHost.kt). */
+    others: (@Composable () -> Unit)? = null,
 ) {
     val result = state.result
     val parsed = GatewayUrl.parseOrNull(url.text.toString())
@@ -366,6 +377,7 @@ internal fun ConnectView(
             if (accessOpen) LunaOnboardingOpened { AccessTokenFields(access, state.accessError, test) }
             // A reverse proxy's own user name and password (signin4/Signin4ProxyLogin.kt).
             dev.hermeskotlin.ui.signin4.Signin4ProxyLoginRow(url.text.toString(), result, test)
+            if (pangolin != null) ConnectPangolinRow(pangolin, result, state.pangolinError, test)
 
             if (picker.available) {
                 LunaOnboardingDivider()
@@ -377,6 +389,8 @@ internal fun ConnectView(
                 if (certOpen) LunaOnboardingOpened { ClientCertFields(cert, demanded = result is ProbeResult.ClientCertRequired, onPick = picker::pick) }
             }
         }
+
+        others?.invoke()
 
         if (onImportBackup != null) {
             Button(

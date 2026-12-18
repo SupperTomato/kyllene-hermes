@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kokoro4_label_phone">This phone</string>
+    <string name="kokoro4_label_hermes">Hermes’s voice</string>
+    <string name="kokoro4_label_wyoming">Wyoming server</string>
+    <string name="kokoro4_label_server">Speech server</string>
+    <string name="kokoro4_choice_phone">Kokoro, offline; the phone’s voice for other languages</string>
+    <string name="kokoro4_choice_hermes">Your gateway’s text-to-speech</string>
+    <string name="kokoro4_choice_wyoming">Your own Piper server</string>
+    <string name="kokoro4_choice_server">Your own OpenAI-compatible speech server</string>
+    <string name="kokoro4_ready_title">Kokoro is on this phone</string>
+    <string name="kokoro4_ready_detail">It reads English and Mandarin offline; the phone’s own voice reads other languages. Nothing goes to the gateway.</string>
+    <string name="kokoro4_missing_title">Kokoro isn’t on this phone yet</string>
+    <string name="kokoro4_missing_detail">Until it is, the phone’s own voice reads replies. A %1$s download from Hugging Face, each file checked.</string>
+    <string name="kokoro4_downloading_title">Downloading Kokoro…</string>
+    <string name="kokoro4_downloading_detail">%1$s of %2$s. The phone’s own voice reads replies meanwhile.</string>
+    <string name="kokoro4_failed_title">Kokoro’s download stopped</string>
+    <string name="kokoro4_meanwhile">The phone’s own voice reads replies meanwhile.</string>
+    <string name="kokoro4_unsupported_title">Kokoro can’t run on this phone</string>
+    <string name="kokoro4_unsupported_detail">It needs a 64-bit ARM processor. The phone’s own voice reads replies instead.</string>
+    <string name="kokoro4_download">Download · %1$s</string>
+    <string name="kokoro4_download_again">Download again · %1$s</string>
+    <string name="kokoro4_hint">The phone’s voice reads until Kokoro (%1$s) is here.</string>
+    <string name="kokoro4_hint_downloading">Kokoro: %1$s of %2$s</string>
+    <string name="kokoro4_hint_failed">Kokoro’s download stopped</string>
+    <string name="kokoro4_nothing_speaks">Nothing on this phone could read this reply aloud, so it stays as text. Download Kokoro in Settings › Voice, or add a voice for its language in Android’s text-to-speech settings.</string>
+    <string name="kokoro4_choice_caption">Used by Read aloud, voice chats, Talk and the watch.</string>
+    <string name="kokoro4_hint_short">Kokoro voice · %1$s</string>
+    <string name="kokoro4_hint_retry">Try again</string>
+    <string name="kokoro4_resume">Download again to carry on from where it left off.</string>
+</resources>
