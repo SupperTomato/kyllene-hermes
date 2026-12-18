@@ -20,4 +20,7 @@
     <string name="port4_chatnav4_recents_running">Em andamento</string>
     <string name="port4_chatnav4_recents_unread">Não lida</string>
     <string name="port4_chatnav4_recents_open_now">Aberta agora</string>
+    <string name="port4_chatnav4_sticky_setting">Manter o pedido à vista</string>
+    <string name="port4_chatnav4_sticky_setting_detail">Enquanto você lê uma resposta longa, o pedido que a iniciou fica no topo da conversa; toque nele para voltar até ele. Enquanto aparece, cobre a primeira linha da conversa. Desligado por padrão.</string>
+    <string name="port4_chatnav4_sticky_jump">Voltar a este pedido</string>
 </resources>

@@ -20,4 +20,7 @@
     <string name="port4_chatnav4_recents_running">运行中</string>
     <string name="port4_chatnav4_recents_unread">未读</string>
     <string name="port4_chatnav4_recents_open_now">当前打开</string>
+    <string name="port4_chatnav4_sticky_setting">保持提问可见</string>
+    <string name="port4_chatnav4_sticky_setting_detail">阅读长回复时，引发它的提问会停留在聊天顶部；点按即可跳回该提问。显示时会遮住聊天的第一行。默认关闭。</string>
+    <string name="port4_chatnav4_sticky_jump">跳回此提问</string>
 </resources>

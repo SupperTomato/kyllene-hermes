@@ -20,4 +20,7 @@
     <string name="port4_chatnav4_recents_running">En curso</string>
     <string name="port4_chatnav4_recents_unread">Sin leer</string>
     <string name="port4_chatnav4_recents_open_now">Abierto ahora</string>
+    <string name="port4_chatnav4_sticky_setting">Mantener el mensaje a la vista</string>
+    <string name="port4_chatnav4_sticky_setting_detail">Mientras lees una respuesta larga, el mensaje que la inició se queda arriba del chat; tócalo para volver a él. Mientras se muestra, tapa la primera línea del chat. Desactivado por defecto.</string>
+    <string name="port4_chatnav4_sticky_jump">Volver a este mensaje</string>
 </resources>

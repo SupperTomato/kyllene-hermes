@@ -32,4 +32,12 @@ internal fun ChatNav4SettingsRows(settings: AppSettings, onUpdate: ((AppSettings
         onCheckedChange = { on -> onUpdate { it.copy(chatNav4 = it.chatNav4.copy(recentsGestures = on)) } },
         icon = Lucide.Hand,
     )
+    Divider()
+    SwitchRow(
+        title = stringResource(Res.string.port4_chatnav4_sticky_setting),
+        detail = stringResource(Res.string.port4_chatnav4_sticky_setting_detail),
+        checked = nav.stickyPrompt,
+        onCheckedChange = { on -> onUpdate { it.copy(chatNav4 = it.chatNav4.copy(stickyPrompt = on)) } },
+        icon = Lucide.Pin,
+    )
 }
