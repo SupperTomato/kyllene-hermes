@@ -1,6 +1,6 @@
 <resources>
     <string name="spoken4_queue_switch">Guardar respuestas para escuchar después</string>
-    <string name="spoken4_queue_detail">Leer en voz alta añade la respuesta a la lista. Inicia la reproducción allí.</string>
+    <string name="spoken4_queue_detail">Leer en voz alta añade la respuesta a la lista.</string>
     <string name="spoken4_queue_title">Lista de escucha</string>
     <string name="spoken4_queue_empty">Usa Añadir a la lista de escucha en el menú de la respuesta.</string>
     <string name="spoken4_queue_play">Reproducir lista</string>
@@ -21,5 +21,10 @@
     <string name="spoken4_prefix_failed">No se pudo abrir el destino de la solicitud de voz.</string>
     <string name="spoken4_stop_title">Pausa tras detener la reproducción</string>
     <string name="spoken4_stop_detail">Las lecturas pendientes esperan diez segundos y te dejan terminar de hablar.</string>
+    <string name="spoken4_ahead_title">Confirmar acciones por voz</string>
+    <string name="spoken4_ahead_detail">Pregunta antes de pasar una solicitud de voz que pueda enviar, comprar, reservar, publicar, borrar o cambiar algo.</string>
+    <string name="spoken4_ahead_card">¿Enviar esta solicitud?</string>
+    <string name="spoken4_ahead_prompt">¿Enviar esta solicitud? Di sí para enviarla o no para cancelar.</string>
+    <string name="spoken4_ahead_send">Enviar solicitud</string>
     <string name="spoken4_ahead_cancel">Cancelar</string>
 </resources>

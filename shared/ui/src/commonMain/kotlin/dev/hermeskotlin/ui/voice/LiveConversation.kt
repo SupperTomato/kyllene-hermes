@@ -113,6 +113,7 @@ internal class LiveConversation(
     /** This call's silence, read when the call starts: a change in settings applies from the next one. */
     private val silence = liveSilenceSeconds(silenceSeconds)?.let { LiveSilence(it, now) }
     private val silenceLimit = liveSilenceSeconds(silenceSeconds) ?: 0
+    private val spoken4Decision = Spoken4LiveDecision(state, { spoken4().goAhead }, lock::locked)
     /** What's taken of the transcript couldn't be written yet; said once until it is. */
     private var unsaved = false
     /** What the gateway's answer said besides the SDP: the greeting, a credential fallback, the session to release. */
@@ -361,7 +362,7 @@ internal class LiveConversation(
                 // On standby the call's microphone is closed: the device's own recording hears the room.
                 val mic = if (standingBy) redial?.gap?.level() ?: 0f else call.micLevel()
                 captions.tick(speaking, POLL_MS)
-                val waitingOnYou = session.state.value.inputRequests.isNotEmpty()
+                val waitingOnYou = session.state.value.inputRequests.isNotEmpty() || state.value.spoken4Decision != null
                 // A phone call holds the silence too: being away on one isn't leaving the call.
                 val working = (delegationId != null || delegation?.isActive == true || tasks?.working == true) && !waitingOnYou || pausedForCall
                 val linkUp = linkedNow && !reconnecting && !standingBy
@@ -438,27 +439,29 @@ internal class LiveConversation(
             // word: it's paired with one settled utterance, never with the last user turn in the chat (upstream #740).
             var eligible = true
             var ready: String? = null
-            var pending: String? = null
+            var pending: LiveEvent.Delegation? = null
+            var spoken4Fresh = false
             var deadline: Job? = null
-            fun handOver(id: String, words: String) {
+            fun handOver(event: LiveEvent.Delegation, words: String) {
+                val id = event.id
                 pending = null
                 deadline?.cancel()
                 ready = null
                 if (asking != null || session.state.value.inputRequests.isNotEmpty()) {
                     send(LiveCommands.commentary(nextId("say"), id, WAITING_ELSEWHERE))
                 } else if (answeredUpTo == null && !ended.isCompleted) {
-                    delegate(id, words, delegationPrompt(contextWindow()).context)
+                    delegate(id, words, delegationPrompt(contextWindow()).context, event.requiresApproval)
                 }
             }
-            fun waitForWords(id: String) {
+            fun waitForWords(event: LiveEvent.Delegation) {
                 // The latest handoff wins, but it doesn't push the deadline back.
-                pending = id
+                pending = event
                 if (deadline?.isActive == true) return
                 deadline = launch {
                     delay(HANDOFF_WAIT_MS)
                     val expired = pending ?: return@launch
                     pending = null
-                    send(LiveCommands.commentary(nextId("say"), expired, if (answeredUpTo != null) ALREADY_ANSWERED else REPEAT_REQUEST))
+                    send(LiveCommands.commentary(nextId("say"), expired.id, if (answeredUpTo != null) ALREADY_ANSWERED else REPEAT_REQUEST))
                 }
             }
             while (true) {
@@ -467,6 +470,7 @@ internal class LiveConversation(
             deadline?.cancel()
             ready = null
             eligible = true
+            spoken4Decision.cancel()
             val events = call.events
             try {
             for (raw in events) {
@@ -496,7 +500,11 @@ internal class LiveConversation(
                         caption(event.fragment)
                         val fragment = event.fragment
                         if (asking != null) heard += fragment to (if (timed(fragment)) fragment.startMs else heard.lastOrNull()?.second ?: 0)
-                        if (fragment.speaker != LiveFragment.Speaker.User) continue
+                        if (fragment.speaker != LiveFragment.Speaker.User) {
+                            spoken4Decision.spokenByAssistant(fragment.text)
+                            continue
+                        }
+                        if (utterance.isEmpty()) spoken4Fresh = spoken4Decision.wordsWereStarted()
                         if (spoken4().stopHold && fragment.text.isNotBlank()) dev.hermeskotlin.core.voice.StopHolds.talking()
                         // Words from them: they're there, and a result waits until they're done.
                         if (fragment.text.any { it.isLetterOrDigit() }) {
@@ -527,6 +535,11 @@ internal class LiveConversation(
                             utterance = StringBuilder()
                             if (isVoiceStopCommand(said)) {
                                 finish(LiveCallEndReason.Goodbye, null)
+                                return@launch
+                            }
+                            if (spoken4Decision.heard(said, spoken4Fresh, userPieces)) {
+                                pending = null
+                                deadline?.cancel()
                                 return@launch
                             }
                             if (frameless && said.isNotBlank() && canDelegate && answeredUpTo == null) {
@@ -564,8 +577,8 @@ internal class LiveConversation(
                                 when {
                                     session.state.value.inputRequests.isNotEmpty() ->
                                         send(LiveCommands.commentary(nextId("say"), event.id, WAITING_ELSEWHERE))
-                                    words == null -> waitForWords(event.id)
-                                    else -> handOver(event.id, words)
+                                    words == null -> waitForWords(event)
+                                    else -> handOver(event, words)
                                 }
                             }
                             // Nothing said since the answer, yet: the same answer handed over again, unless new words
@@ -579,14 +592,14 @@ internal class LiveConversation(
                                     session.state.value.inputRequests.isNotEmpty() -> send(
                                         LiveCommands.commentary(nextId("say"), event.id, WAITING_ELSEWHERE),
                                     )
-                                    else -> delegate(event.id, again.prompt, again.context)
+                                    else -> delegate(event.id, again.prompt, again.context, event.requiresApproval)
                                 }
                             }
                             // A new request would stop the turn that waits on an answer.
                             session.state.value.inputRequests.isNotEmpty() -> send(
                                 LiveCommands.commentary(nextId("say"), event.id, WAITING_ELSEWHERE),
                             )
-                            else -> delegate(event.id, ask.prompt, ask.context)
+                            else -> delegate(event.id, ask.prompt, ask.context, event.requiresApproval)
                         }
                     }
                     is LiveEvent.Failure -> {
@@ -672,6 +685,7 @@ internal class LiveConversation(
             poll.cancel()
             reader.cancel()
             taking?.cancel()
+            spoken4Decision.cancel()
             if (spoken4().stopHold) dev.hermeskotlin.core.voice.StopHolds.doneTalking()
             delegation?.cancel()
             redial?.gap?.cancel()
@@ -721,11 +735,17 @@ internal class LiveConversation(
         return transcript.filter { it.endMs >= last.endMs - CONTEXT_WINDOW_MS }.takeLast(CONTEXT_FRAGMENTS)
     }
 
-    private fun CoroutineScope.delegate(id: String, prompt: String, context: String) {
+    private fun CoroutineScope.delegate(id: String, prompt: String, context: String, flagged: Boolean = false) {
+        if (spoken4Decision.alreadyHandled(prompt, userPieces)) return
         val route = dev.hermeskotlin.core.voice.spoken4Route(prompt, spoken4().prefixRules)
         val words = route?.text ?: prompt
         if (words.isBlank()) return
-        dispatchSpoken4(id, words, context, route)
+        val requiresApproval = flagged || dev.hermeskotlin.core.voice.GoAheadCheck.needsConfirmation(prompt, route)
+        if (spoken4Decision.hold(this, prompt, words, userPieces, requiresApproval, { question ->
+                send(LiveCommands.commentary(nextId("say"), id, question))
+            }, { dispatchSpoken4(id, words, "", route) })
+        ) return
+        dispatchSpoken4(id, words, context.takeUnless { spoken4().goAhead || spoken4Decision.hasHeldRequest }.orEmpty(), route)
     }
 
     private fun CoroutineScope.dispatchSpoken4(id: String, words: String, context: String, route: dev.hermeskotlin.core.voice.Spoken4Routed?) {

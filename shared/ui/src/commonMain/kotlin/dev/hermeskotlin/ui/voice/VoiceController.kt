@@ -141,6 +141,7 @@ data class VoiceChatState(
     val calls3: LiveCalls3View = LiveCalls3View(),
     /** voice4: "heard only noise", or that the phone's microphone took over from the earphones'; shown on the voice screen. */
     val voice4Note: String? = null,
+    val spoken4Decision: Spoken4Decision? = null,
 )
 
 data class DictationState(
@@ -1077,6 +1078,9 @@ class VoiceController(
         val route = dev.hermeskotlin.core.voice.spoken4Route(heardWords, options.spoken4.prefixRules)
         val transcript = route?.text ?: heardWords
         if (transcript.isBlank()) return Turn.Done
+        if (options.spoken4.goAhead && dev.hermeskotlin.core.voice.GoAheadCheck.needsConfirmation(heardWords, route) &&
+            !confirmSpoken4(transcript, gateway, profile, activity)
+        ) return Turn.Done
         // "Set a timer for 5 minutes": done on the phone at once and said, with no turn through Hermes.
         instantCommandReply(transcript)?.let { said ->
             _chat.update { it.copy(phase = VoicePhase.Thinking, caption = said, captionIsVoice = true) }
@@ -1151,6 +1155,33 @@ class VoiceController(
         // waits on is asked at the start of the next turn.
         if (voiced == Voiced.Skipped) return Turn.Done
         return finishTurn(session, sentAt, gateway, profile, activity, streamed = voiced == Voiced.Yes, ownReply = ownReply)
+    }
+
+    private suspend fun confirmSpoken4(words: String, gateway: GatewayUrl, profile: String?, activity: VoiceActivity): Boolean = coroutineScope {
+        val confirmation = Spoken4Decision(words)
+        _chat.spoken4Show(confirmation)
+        val answer = async {
+            speak(spoken4ConfirmPrompt(), gateway, profile)
+            while (currentCoroutineContext().isActive && !deviceLock.locked()) {
+                when (val heard = hear(gateway, profile, activity)) {
+                    is Heard.Words -> spoken4VoiceDecision(heard.text)?.let { return@async it }
+                    Heard.Broken -> return@async false
+                    else -> Unit
+                }
+            }
+            false
+        }
+        try {
+            withTimeoutOrNull(SPOKEN4_CONFIRM_MS) {
+                select<Boolean> {
+                    confirmation.result.onAwait { it }
+                    answer.onAwait { it }
+                }
+            } == true && !deviceLock.locked()
+        } finally {
+            answer.cancel()
+            _chat.spoken4Show(null)
+        }
     }
 
     /** The reply once the prompt has gone, voiced as it's written where the gateway can. */

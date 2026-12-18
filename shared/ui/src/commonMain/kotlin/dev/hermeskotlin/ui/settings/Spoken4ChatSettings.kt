@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import com.composeunstyled.Text
 import com.composeunstyled.theme.Theme
@@ -27,6 +29,9 @@ internal fun Spoken4ChatSettings(settings: AppSettings, onUpdate: ((AppSettings)
     Divider()
     SwitchRow(stringResource(Res.string.spoken4_stop_title), stringResource(Res.string.spoken4_stop_detail),
         prefs.stopHold, { on -> onUpdate { it.copy(spoken4 = it.spoken4.copy(stopHold = on)) } })
+    Divider()
+    SwitchRow(stringResource(Res.string.spoken4_ahead_title), stringResource(Res.string.spoken4_ahead_detail),
+        prefs.goAhead, { on -> onUpdate { it.copy(spoken4 = it.spoken4.copy(goAhead = on)) } })
     Divider()
     var editing by remember { mutableStateOf<Int?>(null) }
     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -57,19 +62,23 @@ internal fun Spoken4ChatSettings(settings: AppSettings, onUpdate: ((AppSettings)
 
 @Composable
 internal fun Spoken4RuleEditor(rule: Spoken4PrefixRule?, cancel: () -> Unit, save: (Spoken4PrefixRule?) -> Unit) {
+    val window = LocalWindowInfo.current.containerSize
+    val height = with(LocalDensity.current) { window.height.toDp() }
+    val formHeight = if (height >= 600.dp) 480.dp else 176.dp
     val trigger = rememberTextFieldState(rule?.trigger.orEmpty())
     val words = rememberTextFieldState(rule?.text.orEmpty())
     val bot = rememberTextFieldState(rule?.bot.orEmpty())
     val model = rememberTextFieldState(rule?.model.orEmpty())
     val provider = rememberTextFieldState(rule?.provider.orEmpty())
     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Column(Modifier.heightIn(max = 208.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.heightIn(max = formHeight).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             TextField(trigger, Modifier.fillMaxWidth(), label = stringResource(Res.string.spoken4_prefix_trigger))
             TextField(words, Modifier.fillMaxWidth(), label = stringResource(Res.string.spoken4_prefix_text))
             TextField(bot, Modifier.fillMaxWidth(), label = stringResource(Res.string.spoken4_prefix_bot))
             TextField(model, Modifier.fillMaxWidth(), label = stringResource(Res.string.spoken4_prefix_model))
             TextField(provider, Modifier.fillMaxWidth(), label = stringResource(Res.string.spoken4_prefix_provider))
         }
+        Divider()
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(stringResource(Res.string.spoken4_ahead_cancel), cancel, variant = ButtonVariant.Secondary)
             Button(stringResource(Res.string.spoken4_prefix_save), {
@@ -77,6 +86,6 @@ internal fun Spoken4RuleEditor(rule: Spoken4PrefixRule?, cancel: () -> Unit, sav
                     model.text.toString().trim().take(150), provider.text.toString().trim().take(80), bot.text.toString().trim().take(100)))
             }, enabled = trigger.text.any { it.isLetterOrDigit() })
         }
-        if (rule != null) Button(stringResource(Res.string.spoken4_queue_remove), { save(null) }, variant = ButtonVariant.Outline)
+        if (rule != null) Button(stringResource(Res.string.spoken4_queue_remove), { save(null) }, variant = ButtonVariant.Danger)
     }
 }

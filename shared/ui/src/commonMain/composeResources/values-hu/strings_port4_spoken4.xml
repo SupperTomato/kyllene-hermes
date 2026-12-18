@@ -1,6 +1,6 @@
 <resources>
     <string name="spoken4_queue_switch">Válaszok sorba állítása későbbre</string>
-    <string name="spoken4_queue_detail">A Felolvasás a hallgatási listára teszi a választ. A lejátszás a listából indítható.</string>
+    <string name="spoken4_queue_detail">A Felolvasás a válaszodat a listára teszi.</string>
     <string name="spoken4_queue_title">Hallgatási lista</string>
     <string name="spoken4_queue_empty">Válaszd a válasz menüjében a Hozzáadás a hallgatási listához lehetőséget.</string>
     <string name="spoken4_queue_play">Lista lejátszása</string>
@@ -21,5 +21,10 @@
     <string name="spoken4_prefix_failed">A hangkérés célja nem nyitható meg.</string>
     <string name="spoken4_stop_title">Szünet a lejátszás leállítása után</string>
     <string name="spoken4_stop_detail">A várakozó felolvasás tíz másodpercig és a beszéded végéig vár.</string>
+    <string name="spoken4_ahead_title">Hangparancsok megerősítése</string>
+    <string name="spoken4_ahead_detail">Megerősítést kér a küldést, vásárlást, foglalást, közzétételt, törlést vagy módosítást kérő hangüzeneteknél.</string>
+    <string name="spoken4_ahead_card">Elküldöd a kérést?</string>
+    <string name="spoken4_ahead_prompt">Elküldöd a kérést? A küldéshez mondd, hogy yes, a megszakításhoz, hogy no.</string>
+    <string name="spoken4_ahead_send">Kérés küldése</string>
     <string name="spoken4_ahead_cancel">Mégse</string>
 </resources>

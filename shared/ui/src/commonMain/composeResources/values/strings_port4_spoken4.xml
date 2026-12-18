@@ -1,6 +1,6 @@
 <resources>
     <string name="spoken4_queue_switch">Queue replies for later</string>
-    <string name="spoken4_queue_detail">Read aloud adds the reply to Listening. Start playback from this list.</string>
+    <string name="spoken4_queue_detail">Read aloud adds the reply to your Listening list.</string>
     <string name="spoken4_queue_title">Listening</string>
     <string name="spoken4_queue_empty">Use Add to Listening in a reply’s menu to save it here.</string>
     <string name="spoken4_queue_play">Play queue</string>
@@ -21,5 +21,10 @@
     <string name="spoken4_prefix_failed">The spoken request’s route could not be opened.</string>
     <string name="spoken4_stop_title">Pause after stopping playback</string>
     <string name="spoken4_stop_detail">Queued speech waits ten seconds and gives you time to finish what you start saying.</string>
+    <string name="spoken4_ahead_title">Confirm spoken actions</string>
+    <string name="spoken4_ahead_detail">Ask before handing over a spoken request that could send, buy, book, post, delete or change something.</string>
+    <string name="spoken4_ahead_card">Send this request?</string>
+    <string name="spoken4_ahead_prompt">Send this request? Say yes to send it or no to cancel.</string>
+    <string name="spoken4_ahead_send">Send request</string>
     <string name="spoken4_ahead_cancel">Cancel</string>
 </resources>

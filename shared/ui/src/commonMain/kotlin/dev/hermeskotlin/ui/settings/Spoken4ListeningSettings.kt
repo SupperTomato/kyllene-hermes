@@ -75,10 +75,9 @@ internal fun Spoken4ListeningRows(
             if (reading.key != null) Button(stringResource(Res.string.chat_stop_reading), stop, variant = ButtonVariant.Secondary)
         }
         entries.forEach { entry ->
-            Divider()
             Text(entry.paragraphs.first(), maxLines = 2, overflow = TextOverflow.Ellipsis, style = Theme[typography][body])
             val paragraph = current?.takeIf { it.sameReply(entry) }?.next ?: entry.next
-            Text(stringResource(Res.string.spoken4_queue_paragraph, paragraph + 1, entry.paragraphs.size), style = Theme[typography][caption], color = Theme[colors][textSecondary])
+            Text(stringResource(Res.string.spoken4_queue_paragraph, paragraph + 1, entry.paragraphs.size), style = Theme[typography][caption], color = Theme[colors][text])
             val key = spoken4SpeedKey(entry.gateway, entry.profile)
             val speed = settings.spoken4.listenSpeeds[key] ?: settings.voiceOutput3.readAloudSpeed
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

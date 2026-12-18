@@ -199,6 +199,7 @@ internal fun VoiceScreen(
                 SpokenVolumeNotice()
                 // Only noise heard, or the phone's microphone took over (voice4, Voice4VoiceNote.kt).
                 Voice4VoiceNote(state.voice4Note)
+                Spoken4DecisionCard(state.spoken4Decision)
                 // Standby, a phone call's pause, the call's tasks and what's better seen than heard (round 3).
                 LiveCallScreenExtras(state, visuals.takeIf { captions }, onWake)
                 if (onInputMode != null && !state.live && mobileControls) VoiceModeChoice(state.inputMode, onInputMode)

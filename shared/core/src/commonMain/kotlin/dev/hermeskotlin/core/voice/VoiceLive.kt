@@ -40,7 +40,7 @@ sealed interface LiveEvent {
     data object Started : LiveEvent
     data class Transcript(val fragment: LiveFragment) : LiveEvent
     /** The voice handed the request to Hermes. The event carries no text; the transcript says what was asked. */
-    data class Delegation(val id: String) : LiveEvent
+    data class Delegation(val id: String, val requiresApproval: Boolean = false) : LiveEvent
     data class Failure(val message: String) : LiveEvent
     data class Closed(val reason: String, val usageSeconds: Double?) : LiveEvent
 }
@@ -62,7 +62,9 @@ fun parseLiveEvent(raw: String): LiveEvent? {
                 event.number("end_ms")?.toLong() ?: 0,
             ),
         )
-        "session.delegation.created" -> (event["delegation"] as? JsonObject)?.text("id")?.let(LiveEvent::Delegation)
+        "session.delegation.created" -> (event["delegation"] as? JsonObject)?.let { item ->
+            item.text("id")?.let { LiveEvent.Delegation(it, item["requires_approval"] == JsonPrimitive(true)) }
+        }
         // The frameless dialect (see [LiveWireProtocol]): its names don't overlap the Live API's, so both are read.
         // A piece without text in it is nothing said (upstream #740).
         "input_transcript.added", "output_transcript.added" -> (event["item"] as? JsonObject)?.stringField("text")?.let { text ->
@@ -78,7 +80,8 @@ fun parseLiveEvent(raw: String): LiveEvent? {
         // Only a hand-off to the client is Hermes's to answer, and only one it names.
         "delegation.created" -> (event["item"] as? JsonObject)
             ?.takeIf { it.text("type") == "delegation" && it.text("target") == "client" }
-            ?.stringField("id")?.takeIf { it.isNotBlank() }?.let(LiveEvent::Delegation)
+            ?.let { item -> item.stringField("id")?.takeIf { it.isNotBlank() }
+                ?.let { LiveEvent.Delegation(it, item["requires_approval"] == JsonPrimitive(true)) } }
         "error" -> {
             val error = event["error"] as? JsonObject
             // A late append after the call was closed is expected noise.

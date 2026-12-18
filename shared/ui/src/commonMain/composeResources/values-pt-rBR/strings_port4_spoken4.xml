@@ -1,6 +1,6 @@
 <resources>
     <string name="spoken4_queue_switch">Enfileirar respostas para ouvir depois</string>
-    <string name="spoken4_queue_detail">Ler em voz alta adiciona a resposta à lista. Inicie a reprodução pela lista.</string>
+    <string name="spoken4_queue_detail">Ler em voz alta adiciona a resposta à lista.</string>
     <string name="spoken4_queue_title">Lista de escuta</string>
     <string name="spoken4_queue_empty">Use Adicionar à lista de escuta no menu da resposta.</string>
     <string name="spoken4_queue_play">Reproduzir lista</string>
@@ -21,5 +21,10 @@
     <string name="spoken4_prefix_failed">Não foi possível abrir o destino da solicitação de voz.</string>
     <string name="spoken4_stop_title">Pausa após parar a reprodução</string>
     <string name="spoken4_stop_detail">A fala pendente aguarda dez segundos e espera você terminar de falar.</string>
+    <string name="spoken4_ahead_title">Confirmar ações faladas</string>
+    <string name="spoken4_ahead_detail">Pede confirmação antes de encaminhar um pedido falado que possa enviar, comprar, reservar, publicar, excluir ou alterar algo.</string>
+    <string name="spoken4_ahead_card">Enviar esta solicitação?</string>
+    <string name="spoken4_ahead_prompt">Enviar esta solicitação? Diga yes para enviar ou no para cancelar.</string>
+    <string name="spoken4_ahead_send">Enviar solicitação</string>
     <string name="spoken4_ahead_cancel">Cancelar</string>
 </resources>
