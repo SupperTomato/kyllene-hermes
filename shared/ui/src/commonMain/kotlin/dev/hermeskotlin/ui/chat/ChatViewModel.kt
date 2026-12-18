@@ -1736,6 +1736,8 @@ class ChatViewModel(
             state.value.storedSessionId ?: target?.storedSessionId, text, attachments.isNotEmpty(),
         )
         val command = SlashCommand.parse(shaped.text.trim()).takeIf { attachments.isEmpty() }
+            // A `/word` neither this app nor the gateway knows goes as plain text (chatextras4).
+            ?.takeIf { it.name.isEmpty() || chatextras4.runsAsCommand(it.name) }
         if (command?.name == "") return
         discardImagePastes()
         val sentQuote = replyQuote?.takeIf { text.startsWith(it.prefix) }
@@ -2196,7 +2198,7 @@ class ChatViewModel(
 
     override val tidy: DictationTidy = DictationTidy.fromApp(composer, viewModelScope)
 
-    override val chatextras4 = dev.hermeskotlin.ui.chatextras4.ChatExtras4(viewModelScope, { session.value }, composer, send = { send(null) })
+    override val chatextras4 = dev.hermeskotlin.ui.chatextras4.ChatExtras4(viewModelScope, { session.value }, composer, send = { send(null) }, catalog = { catalog() })
 
     // Kept dictations written down by Retry go into the draft as a dictation's words do (DictationClipsModel).
     override val dictationClips = DictationClipsModel.fromApp(

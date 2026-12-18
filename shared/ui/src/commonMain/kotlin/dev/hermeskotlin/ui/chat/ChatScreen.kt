@@ -846,6 +846,8 @@ fun ChatScreen(
         dev.hermeskotlin.ui.chatextras4.LocalChatExtras4Chat provides chatextras4,
         // This chat's own display settings over the app's (Chat display…).
         *dev.hermeskotlin.ui.composer3.composer3DisplayLocals(composer3),
+        // Slash commands in replies, tappable (chatextras4/CommandViews.kt).
+        *dev.hermeskotlin.ui.chatextras4.chatextras4ReplyLocals(chatextras4),
         LocalReplyModelActions provides replyModelActions,
         // Saving and pinning messages (chats3/MessageMarks.kt).
         dev.hermeskotlin.ui.chats3.LocalChats3MessageMarks provides dev.hermeskotlin.ui.chats3.rememberChats3MessageMarks(
@@ -5256,7 +5258,7 @@ internal fun ComposerTextInput(
         // A line break after `1. item` or `- item` starts the next item.
         inputTransformation = ContinueLists,
         // Markdown styled as it's typed, when Markdown in my messages is on; the text itself is untouched (Markdown3Prompts.kt).
-        outputTransformation = markdown3ComposerStyle(),
+        outputTransformation = dev.hermeskotlin.ui.chatextras4.chatextras4ComposerStyle(markdown3ComposerStyle()),
         onTextLayout = onTextLayout,
         modifier = modifier.commitComposingOnEnter(state, ContinueLists).sendOnHardwareCtrlEnter(state, onSend).semantics(mergeDescendants = true) {},
         decorator = { innerTextField ->

@@ -14,6 +14,8 @@ data class ReplyMarkdownOptions(
     /** The vault `[[Note]]` opens in; blank leaves it to Obsidian (its current vault). */
     val obsidianVault: String = "",
     val autoLinkRules: List<ReplyAutoLinkRule> = emptyList(),
+    /** The chat's slash commands (lower-case, no slash) a reply links when it names one (ReplyCommandLinks.kt). */
+    val commandNames: Set<String> = emptySet(),
 )
 
 /** One of the user's auto-link rules: matches of [pattern] link to [url], `$0`/`$1`… filled in. Only `https://` targets. */
@@ -48,6 +50,7 @@ object ReplyMarkdown {
         text = linkSessionRefs(text)
         if (options.obsidianLinks) text = linkObsidian(text, options.obsidianVault)
         if (options.autoLinkRules.isNotEmpty()) text = applyLinkRules(text, options.autoLinkRules)
+        if (options.commandNames.isNotEmpty()) text = ReplyCommandLinks.link(text, options.commandNames)
         return text
     }
 

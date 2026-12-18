@@ -65,6 +65,15 @@
     <string name="cx4_cut_steps_title">Plus d’étapes pour ce tour</string>
     <string name="cx4_cut_steps_hint">Hermes a épuisé son budget pour ce tour. Continuer reprend ici ; augmenter max_iterations dans la configuration de Hermes donne plus d’étapes par tour.</string>
     <string name="cx4_cut_continue">Continuer</string>
+    <string name="cx4_cmd_replace_title">Remplacer votre brouillon ?</string>
+    <string name="cx4_cmd_replace_body">%1$s remplace ce que vous écriviez dans la zone de message. Rien n’est envoyé tant que vous ne l’envoyez pas.</string>
+    <string name="cx4_cmd_replace_yes">Remplacer</string>
+    <string name="cx4_cmd_restart_title">Redémarrer la passerelle ?</string>
+    <string name="cx4_cmd_restart_body">Hermes termine les tâches en cours puis redémarre. Les applis connectées se reconnectent ; celle-ci indique son retour.</string>
+    <string name="cx4_cmd_restart_yes">Redémarrer</string>
+    <string name="cx4_cmd_ok">OK</string>
+    <string name="cx4_cmd_restarting">La passerelle redémarre…</string>
+    <string name="cx4_cmd_back">La passerelle est de retour.</string>
     <plurals name="cx4_forme_asked">
         <item quantity="one">Hermes a besoin que vous fassiez %1$d chose</item>
         <item quantity="other">Hermes a besoin que vous fassiez %1$d choses</item>

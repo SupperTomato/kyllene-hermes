@@ -17,7 +17,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.ArrowDownToLine
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.RotateCw
 import com.composables.icons.lucide.X
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledIcon
 import com.composeunstyled.theme.Theme
@@ -37,6 +39,14 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun ChatExtras4PullOffer(state: ChatState, actions: ChatActions) {
     val extras = actions.chatextras4 ?: return
+    // After a confirmed /restart: the gateway going down and coming back (CommandViews.kt).
+    val restart by extras.restart.collectAsStateWithLifecycle()
+    restart?.let { watch ->
+        NoteRow(
+            stringResource(if (watch.back) Res.string.cx4_cmd_back else Res.string.cx4_cmd_restarting),
+            Lucide.RotateCw, onDismiss = extras::dismissRestart,
+        )
+    }
     val refused = state.refused
     LaunchedEffect(refused) { extras.checkPull(refused) }
     val pull by extras.pull.collectAsStateWithLifecycle()
@@ -93,3 +103,16 @@ internal fun PullOfferView(pull: PullState, onPull: () -> Unit, onDismiss: () ->
     }
 }
 
+/** A one-line note with an icon and a close button, as the pull offer looks. */
+@Composable
+internal fun NoteRow(text: String, icon: ImageVector, onDismiss: () -> Unit) {
+    Surface(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth()) {
+        Row(Modifier.padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            UnstyledIcon(icon, contentDescription = null, tint = Theme[colors][accentText], modifier = Modifier.size(16.dp))
+            Box(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+                Text(text, style = Theme[typography][bodySmall], color = Theme[colors][dev.hermeskotlin.designsystem.text])
+            }
+            IconButton(Lucide.X, contentDescription = stringResource(Res.string.chat_dismiss), onClick = onDismiss)
+        }
+    }
+}
