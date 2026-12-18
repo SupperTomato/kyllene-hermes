@@ -1262,6 +1262,7 @@ private fun Home(
 
     val chatFiles = rememberChatFilesPanels()
     val liveNotes = dev.hermeskotlin.ui.livenotes.rememberLiveNotesPanel()
+    val gitReview = dev.hermeskotlin.ui.gitreview4.rememberGitReviewPanel()
     val chatTerminal = dev.hermeskotlin.ui.terminal.rememberTerminalPanel()
     val recentAudio = dev.hermeskotlin.ui.voice.rememberRecentAudioPanel()
     val toolsQuick = dev.hermeskotlin.ui.skilltools.rememberToolsQuickPanel()
@@ -1288,6 +1289,7 @@ private fun Home(
         extraActions = { dismiss ->
             ChatFilesMenuActions(chatFiles, dismiss)
             dev.hermeskotlin.ui.livenotes.LiveNotesMenuAction(liveNotes, dismiss)
+            dev.hermeskotlin.ui.gitreview4.GitReviewMenuAction(gitReview, dismiss)
             dev.hermeskotlin.ui.terminal.ChatTerminalMenuAction(chatTerminal, openSessionId, dismiss)
             dev.hermeskotlin.ui.voice.RecentAudioMenuAction(recentAudio, dismiss)
             // Outline of a long chat; this chat's display settings (composer3).
@@ -1308,6 +1310,7 @@ private fun Home(
     ChatFilesOverlays(chatFiles, route.target.gateway.gatewayUrl, route.target.profile, chatState, onOpenChat = app::openSession)
     dev.hermeskotlin.ui.chatextras4.ChatExtras4Overlays(chatextras4Panels, route.target.gateway.gatewayUrl, route.target.profile, openSessionId, chatState, route.target.bot?.label ?: chatState.title?.takeIf { it.isNotBlank() } ?: route.target.title ?: untitled)
     dev.hermeskotlin.ui.livenotes.LiveNotesOverlay(liveNotes, route.target.gateway.gatewayUrl, route.target.profile)
+    dev.hermeskotlin.ui.gitreview4.GitReviewOverlay(gitReview, route.target.gateway.gatewayUrl, chatState.workingFolder ?: route.target.cwd)
     dev.hermeskotlin.ui.voice.RecentAudioOverlay(recentAudio, route.target.gateway.gatewayUrl, route.target.profile) { id, title -> app.openSession(id, title) }
     dev.hermeskotlin.ui.skilltools.ToolsQuickOverlay(toolsQuick, route.target.gateway.gatewayUrl, route.target.profile)
     dev.hermeskotlin.ui.memorybots.ChatPersonalityOverlay(chatPersonality, route.target.gateway.gatewayUrl, route.target.profile, chat::runGatewayCommand)
