@@ -73,7 +73,9 @@ jobs:
           log="$RUNNER_TEMP/gradle.log"
           for attempt in 1 2 3; do
             set +e
-            ./gradlew :androidApp:assembleFullDev --no-daemon --max-workers=4 \
+            # -Pluna.tailnet=true: the built-in tailnet node (tailnet/build-aar.sh, Go and gomobile with the runner's
+            # Go and NDK) goes into the phone's APK.
+            ./gradlew :androidApp:assembleFullDev -Pluna.tailnet=true --no-daemon --max-workers=4 \
               -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
               -Dkotlin.daemon.jvmargs="-Xmx3g" \
               -Dorg.gradle.internal.repository.max.retries=6 -Dorg.gradle.internal.repository.initial.backoff=2000 \

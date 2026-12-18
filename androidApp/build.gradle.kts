@@ -226,3 +226,6 @@ apply(from = rootProject.file("gradle/robolectric.gradle.kts"))
 tasks.withType<Test>().configureEach {
     maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
 }
+
+// The built-in tailnet node, `full` only, when built (tailnet/tailnet.gradle.kts).
+apply(from = rootProject.file("tailnet/tailnet.gradle.kts"))

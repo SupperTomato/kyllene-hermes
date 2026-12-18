@@ -170,6 +170,8 @@ private fun HelpBlock(line: String, actions: @Composable () -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReachTailscaleHelp(deps: ReachDeps, scope: CoroutineScope) {
+    // Or Luna's own tailnet node, when this build has one and it's off (transport/Transports4Pages.kt).
+    dev.hermeskotlin.ui.transport.Transports4TailnetHint()
     val tailscale = deps.tailscale
     // Looked at again every few seconds: the user may be switching it on in the other app right now.
     val step by produceState(reachTailscaleStep(tailscale.installed(), tailscale.vpnUp(), false)) {

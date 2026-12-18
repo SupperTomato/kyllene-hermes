@@ -81,6 +81,8 @@ fun ReachOverlay() {
             is ReachPage.Repair -> ReachRepairPage(shown.gateway)
         }
     }
+    // Ways in: a gateway's SSH or relay, the tailnet node, the SSH terminal (transport/Transports4Pages.kt).
+    dev.hermeskotlin.ui.transport.Transports4Overlay()
 }
 
 /** A page of this area: its title, Back, and its content scrolling under them. */

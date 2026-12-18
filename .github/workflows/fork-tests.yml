@@ -50,7 +50,7 @@ jobs:
           - part: apps
             gradle: >-
               ./gradlew :androidApp:testFullDebugUnitTest :androidApp:testFossDebugUnitTest :wearApp:testDebugUnitTest
-              :androidApp:assembleFullDev
+              :androidApp:assembleFullDev -Pluna.tailnet=true
     steps:
       # Room on the runner's 14 GB disk for Gradle's caches and an Android build's outputs.
       - name: Free disk space

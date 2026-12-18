@@ -37,6 +37,9 @@ ksp = "2.3.15"
 play-services-wearable = "20.0.1"
 # Setup QR codes: zxing encodes them (desktop and phone), Google's code scanner reads them in the full build.
 zxing = "3.5.4"
+# SSH (transport/ssh): the client in the app, and a server for its tests only.
+jsch = "2.28.9"
+sshd = "2.21.0"
 play-services-code-scanner = "16.1.0"
 wear-compose = "1.7.1"
 wear-tiles = "1.6.2"
@@ -123,6 +126,8 @@ webrtc-android = { module = "io.github.webrtc-sdk:android", version.ref = "webrt
 # Wear OS companion: the Data Layer on both sides, and the watch app's UI, tile and complication
 play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "play-services-wearable" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+jsch = { module = "com.github.mwiede:jsch", version.ref = "jsch" }
+sshd-core = { module = "org.apache.sshd:sshd-core", version.ref = "sshd" }
 play-services-code-scanner = { module = "com.google.android.gms:play-services-code-scanner", version.ref = "play-services-code-scanner" }
 pebblekit2-client = { module = "io.rebble.pebblekit2:client", version.ref = "pebblekit2" }
 kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "kotlinx-coroutines" }

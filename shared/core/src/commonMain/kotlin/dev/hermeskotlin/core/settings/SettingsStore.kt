@@ -764,6 +764,9 @@ data class AppSettings(
     val talkHeadsetOutOfView: Boolean = false,
     /** Reply rendering, round 4: sortable tables, the pinned first column, the JSON tree, reply formats (Replies4Settings.kt). */
     val replies4: Replies4Settings = Replies4Settings(),
+    /** Ways in, round 4: Luna's own tailnet node, off until turned on (transport/TransportSettings.kt). This device's only. */
+    @DeviceLocal
+    val transports4: dev.hermeskotlin.core.transport.Transports4Settings = dev.hermeskotlin.core.transport.Transports4Settings(),
 )
 
 /** The Pebble's prompts until they're edited. */
