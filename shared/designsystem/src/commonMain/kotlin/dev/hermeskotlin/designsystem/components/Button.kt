@@ -24,6 +24,7 @@ import dev.hermeskotlin.designsystem.dangerSoft
 import dev.hermeskotlin.designsystem.stroke
 import dev.hermeskotlin.designsystem.surface2
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -66,7 +67,8 @@ fun Modifier.handCursor(enabled: Boolean = true): Modifier = if (enabled) pointe
 
 /**
  * [Primary] is the screen's main action in a gold sphere's fill; [Secondary] glass with a hairline; [Outline] a hairline
- * only; [Ghost] the accent's text, for quiet actions (Cancel, Learn more); [Danger] a soft red fill with red text;
+ * only; [Ghost] the accent's text, for quiet actions (Cancel, Learn more); [Danger] the danger colour filled in, so a
+ * destructive action or a Stop is the clearest thing near it;
  * [Inverse] is the text color filled in, for a strong action that isn't the screen's one primary, like Run now.
  */
 enum class ButtonVariant { Primary, Secondary, Outline, Ghost, Danger, Inverse }
@@ -189,7 +191,7 @@ private fun buttonColors(variant: ButtonVariant): Pair<Color, Color> = when (var
     ButtonVariant.Secondary -> Theme[colors][surface2] to Theme[colors][textColor]
     ButtonVariant.Outline -> Color.Transparent to Theme[colors][textColor]
     ButtonVariant.Ghost -> Color.Transparent to Theme[colors][accentText]
-    ButtonVariant.Danger -> Theme[colors][dangerSoft] to Theme[colors][danger]
+    ButtonVariant.Danger -> Theme[colors][danger].let { it to readableOn(it) }
     ButtonVariant.Inverse -> Theme[colors][inverse] to Theme[colors][onInverse]
 }
 
@@ -202,4 +204,19 @@ fun ButtonSize.labelledIconWidth(text: String): Dp {
         (measurer.measure(text, style = style, maxLines = 1, softWrap = false).size.width +
             2 * horizontalPadding.roundToPx() + iconSize.roundToPx() + ButtonIconGap.roundToPx()).toDp()
     }
+}
+
+/**
+ * Whichever of the scheme's two inverse colours reads best on [fill]: the night ground on Night's light red, Dawn's
+ * paper on its deep red, black or white on E Ink.
+ */
+@Composable
+private fun readableOn(fill: Color): Color {
+    val a = Theme[colors][onInverse]
+    val b = Theme[colors][inverse]
+    fun contrast(x: Color): Float {
+        val (hi, lo) = listOf(x.luminance(), fill.luminance()).sortedDescending()
+        return (hi + 0.05f) / (lo + 0.05f)
+    }
+    return if (contrast(a) >= contrast(b)) a else b
 }
