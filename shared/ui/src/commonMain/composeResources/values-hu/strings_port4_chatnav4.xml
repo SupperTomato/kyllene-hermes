@@ -36,4 +36,22 @@
     <string name="port4_chatnav4_catchup_none">Semmi sem vár rád: egyik csevegésnek sincs szüksége rád, és nincs olvasatlan válasz.</string>
     <string name="port4_chatnav4_catchup_swipe">Jobbra húzva olvasott lesz, balra húzva olvasatlan marad</string>
     <string name="port4_chatnav4_catchup_all_done">Mindent átnéztél.</string>
+    <string name="port4_chatnav4_folders_chats">%1$d csevegés</string>
+    <string name="port4_chatnav4_folders_unread">%1$d olvasatlan</string>
+    <string name="port4_chatnav4_folders_waiting">%1$d rád vár</string>
+    <string name="port4_chatnav4_folders_open">Nyitva</string>
+    <string name="port4_chatnav4_folders_folded">Összecsukva</string>
+    <string name="port4_chatnav4_folders_add">Okos mappa hozzáadása</string>
+    <string name="port4_chatnav4_folders_edit">Okos mappa</string>
+    <string name="port4_chatnav4_folders_setting_detail">Az azonos módon kezdődő című csevegéseket (egy bot jelentéseit, egy rutin futásait) egy mappába gyűjti a csevegéslista tetején, jelezve, hány olvasatlan és hány vár rád. Ezen az eszközön marad; semmi sem változik, amíg nem adsz hozzá egyet.</string>
+    <string name="port4_chatnav4_folders_dialog_detail">Azok a csevegések kerülnek a mappába, amelyek címe ezekkel a szavakkal kezdődik.</string>
+    <string name="port4_chatnav4_folders_prefix">Ezzel kezdődő címek</string>
+    <string name="port4_chatnav4_folders_prefix_hint">Standup</string>
+    <string name="port4_chatnav4_folders_name">Mappa neve</string>
+    <string name="port4_chatnav4_folders_name_hint">Üresen hagyva ugyanezek a szavak</string>
+    <string name="port4_chatnav4_folders_also">A listában is maradjanak</string>
+    <string name="port4_chatnav4_folders_save">Mentés</string>
+    <string name="port4_chatnav4_folders_delete">Törlés</string>
+    <string name="port4_chatnav4_folders_row">„%1$s” kezdetű címek</string>
+    <string name="port4_chatnav4_folders_row_both">„%1$s” kezdetű címek, a listában is</string>
 </resources>

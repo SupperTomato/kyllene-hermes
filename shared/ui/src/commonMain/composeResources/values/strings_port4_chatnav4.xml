@@ -36,4 +36,22 @@
     <string name="port4_chatnav4_catchup_none">Nothing waits for you: no chat needs you or has an unread reply.</string>
     <string name="port4_chatnav4_catchup_swipe">Swipe right to mark it read, left to keep it unread</string>
     <string name="port4_chatnav4_catchup_all_done">All caught up.</string>
+    <string name="port4_chatnav4_folders_chats">%1$d chats</string>
+    <string name="port4_chatnav4_folders_unread">%1$d unread</string>
+    <string name="port4_chatnav4_folders_waiting">%1$d need you</string>
+    <string name="port4_chatnav4_folders_open">Open</string>
+    <string name="port4_chatnav4_folders_folded">Folded</string>
+    <string name="port4_chatnav4_folders_add">Add a smart folder</string>
+    <string name="port4_chatnav4_folders_edit">Smart folder</string>
+    <string name="port4_chatnav4_folders_setting_detail">Gathers the chats whose titles start the same way (a bot’s reports, a routine’s runs) into a folder at the top of the chat list, with how many are unread or need you. Kept on this device; nothing changes until you add one.</string>
+    <string name="port4_chatnav4_folders_dialog_detail">Chats whose titles start with these words go in the folder.</string>
+    <string name="port4_chatnav4_folders_prefix">Titles starting with</string>
+    <string name="port4_chatnav4_folders_prefix_hint">Standup</string>
+    <string name="port4_chatnav4_folders_name">Folder name</string>
+    <string name="port4_chatnav4_folders_name_hint">The same words if left empty</string>
+    <string name="port4_chatnav4_folders_also">Also keep them in the list</string>
+    <string name="port4_chatnav4_folders_save">Save</string>
+    <string name="port4_chatnav4_folders_delete">Delete</string>
+    <string name="port4_chatnav4_folders_row">Titles starting with “%1$s”</string>
+    <string name="port4_chatnav4_folders_row_both">Titles starting with “%1$s”, also kept in the list</string>
 </resources>

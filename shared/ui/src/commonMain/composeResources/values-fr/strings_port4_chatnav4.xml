@@ -36,4 +36,22 @@
     <string name="port4_chatnav4_catchup_none">Rien ne vous attend : aucune discussion n’a besoin de vous ni de réponse non lue.</string>
     <string name="port4_chatnav4_catchup_swipe">Balayez à droite pour marquer comme lu, à gauche pour laisser non lu</string>
     <string name="port4_chatnav4_catchup_all_done">Tout est à jour.</string>
+    <string name="port4_chatnav4_folders_chats">%1$d discussions</string>
+    <string name="port4_chatnav4_folders_unread">%1$d non lues</string>
+    <string name="port4_chatnav4_folders_waiting">%1$d vous attendent</string>
+    <string name="port4_chatnav4_folders_open">Ouvert</string>
+    <string name="port4_chatnav4_folders_folded">Replié</string>
+    <string name="port4_chatnav4_folders_add">Ajouter un dossier intelligent</string>
+    <string name="port4_chatnav4_folders_edit">Dossier intelligent</string>
+    <string name="port4_chatnav4_folders_setting_detail">Regroupe les discussions dont le titre commence de la même façon (les rapports d’un bot, les exécutions d’une routine) dans un dossier en haut de la liste, avec le nombre de non lues et de celles qui vous attendent. Gardé sur cet appareil ; rien ne change tant que vous n’en ajoutez pas.</string>
+    <string name="port4_chatnav4_folders_dialog_detail">Les discussions dont le titre commence par ces mots vont dans le dossier.</string>
+    <string name="port4_chatnav4_folders_prefix">Titres commençant par</string>
+    <string name="port4_chatnav4_folders_prefix_hint">Standup</string>
+    <string name="port4_chatnav4_folders_name">Nom du dossier</string>
+    <string name="port4_chatnav4_folders_name_hint">Les mêmes mots si vide</string>
+    <string name="port4_chatnav4_folders_also">Les garder aussi dans la liste</string>
+    <string name="port4_chatnav4_folders_save">Enregistrer</string>
+    <string name="port4_chatnav4_folders_delete">Supprimer</string>
+    <string name="port4_chatnav4_folders_row">Titres commençant par « %1$s »</string>
+    <string name="port4_chatnav4_folders_row_both">Titres commençant par « %1$s », gardés aussi dans la liste</string>
 </resources>

@@ -36,4 +36,22 @@
     <string name="port4_chatnav4_catchup_none">Nada te espera: ningún chat te necesita ni tiene respuestas sin leer.</string>
     <string name="port4_chatnav4_catchup_swipe">Desliza a la derecha para marcar como leído, a la izquierda para dejarlo sin leer</string>
     <string name="port4_chatnav4_catchup_all_done">Todo al día.</string>
+    <string name="port4_chatnav4_folders_chats">%1$d chats</string>
+    <string name="port4_chatnav4_folders_unread">%1$d sin leer</string>
+    <string name="port4_chatnav4_folders_waiting">%1$d te necesitan</string>
+    <string name="port4_chatnav4_folders_open">Abierta</string>
+    <string name="port4_chatnav4_folders_folded">Plegada</string>
+    <string name="port4_chatnav4_folders_add">Añadir una carpeta inteligente</string>
+    <string name="port4_chatnav4_folders_edit">Carpeta inteligente</string>
+    <string name="port4_chatnav4_folders_setting_detail">Reúne los chats cuyos títulos empiezan igual (los informes de un bot, las ejecuciones de una rutina) en una carpeta arriba de la lista, con cuántos están sin leer o te necesitan. Se guarda en este dispositivo; nada cambia hasta que añadas una.</string>
+    <string name="port4_chatnav4_folders_dialog_detail">Los chats cuyo título empieza con estas palabras van a la carpeta.</string>
+    <string name="port4_chatnav4_folders_prefix">Títulos que empiezan por</string>
+    <string name="port4_chatnav4_folders_prefix_hint">Standup</string>
+    <string name="port4_chatnav4_folders_name">Nombre de la carpeta</string>
+    <string name="port4_chatnav4_folders_name_hint">Las mismas palabras si se deja vacío</string>
+    <string name="port4_chatnav4_folders_also">Mantenerlos también en la lista</string>
+    <string name="port4_chatnav4_folders_save">Guardar</string>
+    <string name="port4_chatnav4_folders_delete">Eliminar</string>
+    <string name="port4_chatnav4_folders_row">Títulos que empiezan por «%1$s»</string>
+    <string name="port4_chatnav4_folders_row_both">Títulos que empiezan por «%1$s», también en la lista</string>
 </resources>

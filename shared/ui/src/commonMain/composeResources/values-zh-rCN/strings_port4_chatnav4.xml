@@ -36,4 +36,22 @@
     <string name="port4_chatnav4_catchup_none">没有待处理的内容：没有需要你的聊天，也没有未读回复。</string>
     <string name="port4_chatnav4_catchup_swipe">向右滑动标为已读，向左滑动保持未读</string>
     <string name="port4_chatnav4_catchup_all_done">全部看完了。</string>
+    <string name="port4_chatnav4_folders_chats">%1$d 个聊天</string>
+    <string name="port4_chatnav4_folders_unread">%1$d 个未读</string>
+    <string name="port4_chatnav4_folders_waiting">%1$d 个需要你</string>
+    <string name="port4_chatnav4_folders_open">已展开</string>
+    <string name="port4_chatnav4_folders_folded">已折叠</string>
+    <string name="port4_chatnav4_folders_add">添加智能文件夹</string>
+    <string name="port4_chatnav4_folders_edit">智能文件夹</string>
+    <string name="port4_chatnav4_folders_setting_detail">把标题开头相同的聊天（某个机器人的报告、某个例行任务的运行）收进聊天列表顶部的文件夹，并显示未读和需要你的数量。只保存在此设备上；在你添加之前不会有任何变化。</string>
+    <string name="port4_chatnav4_folders_dialog_detail">标题以这些文字开头的聊天会放进此文件夹。</string>
+    <string name="port4_chatnav4_folders_prefix">标题开头</string>
+    <string name="port4_chatnav4_folders_prefix_hint">Standup</string>
+    <string name="port4_chatnav4_folders_name">文件夹名称</string>
+    <string name="port4_chatnav4_folders_name_hint">留空则使用同样的文字</string>
+    <string name="port4_chatnav4_folders_also">同时保留在列表中</string>
+    <string name="port4_chatnav4_folders_save">保存</string>
+    <string name="port4_chatnav4_folders_delete">删除</string>
+    <string name="port4_chatnav4_folders_row">标题以“%1$s”开头</string>
+    <string name="port4_chatnav4_folders_row_both">标题以“%1$s”开头，同时保留在列表中</string>
 </resources>
