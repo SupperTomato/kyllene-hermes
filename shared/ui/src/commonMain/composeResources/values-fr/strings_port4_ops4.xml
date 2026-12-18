@@ -78,8 +78,18 @@
     <string name="ops4_diag_group">Diagnostic</string>
     <string name="ops4_diag_share">Partager le diagnostic</string>
     <string name="ops4_diag_building">Création du fichier de diagnostic…</string>
+    <string name="ops4_timing">Journal des temps de connexion</string>
+    <string name="ops4_timing_detail">Note la durée des connexions, des renouvellements de session, des ouvertures de chat et des premières réponses : des temps seulement, ni messages, ni clés, ni adresses. Gardé sur cet appareil (400 lignes, 7 jours), partagé seulement via Partager le diagnostic.</string>
+    <string name="ops4_timing_mark">Marquer un moment lent</string>
+    <string name="ops4_timing_marked">Marqué. Partage le diagnostic quand tu veux.</string>
+    <string name="ops4_timing_kept">Journal des temps sur cet appareil</string>
+    <string name="ops4_timing_clear">Effacer le journal des temps</string>
     <plurals name="ops4_jobs_count">
         <item quantity="one">%1$d tâche</item>
         <item quantity="other">%1$d tâches</item>
+    </plurals>
+    <plurals name="ops4_timing_lines">
+        <item quantity="one">%1$d ligne</item>
+        <item quantity="other">%1$d lignes</item>
     </plurals>
 </resources>

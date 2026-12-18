@@ -78,8 +78,18 @@
     <string name="ops4_diag_group">Diagnostics</string>
     <string name="ops4_diag_share">Share diagnostics</string>
     <string name="ops4_diag_building">Making the diagnostics file…</string>
+    <string name="ops4_timing">Connection timing log</string>
+    <string name="ops4_timing_detail">Notes how long connecting, signing in again, opening chats and first replies take: timings only, no messages, keys or addresses. Kept on this device (400 lines, 7 days) and shared only with Share diagnostics.</string>
+    <string name="ops4_timing_mark">Mark a slow moment</string>
+    <string name="ops4_timing_marked">Marked. Share diagnostics when you’re ready.</string>
+    <string name="ops4_timing_kept">Timing log on this device</string>
+    <string name="ops4_timing_clear">Clear the timing log</string>
     <plurals name="ops4_jobs_count">
         <item quantity="one">%1$d job</item>
         <item quantity="other">%1$d jobs</item>
+    </plurals>
+    <plurals name="ops4_timing_lines">
+        <item quantity="one">%1$d line</item>
+        <item quantity="other">%1$d lines</item>
     </plurals>
 </resources>

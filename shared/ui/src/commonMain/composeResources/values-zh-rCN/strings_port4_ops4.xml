@@ -78,7 +78,16 @@
     <string name="ops4_diag_group">诊断</string>
     <string name="ops4_diag_share">分享诊断信息</string>
     <string name="ops4_diag_building">正在生成诊断文件…</string>
+    <string name="ops4_timing">连接耗时日志</string>
+    <string name="ops4_timing_detail">记录连接、重新登录、打开聊天和首次回复所需的时间：只有时间，没有消息、密钥或地址。保存在此设备上（400 行，7 天），只在“分享诊断信息”时分享。</string>
+    <string name="ops4_timing_mark">标记一个慢的时刻</string>
+    <string name="ops4_timing_marked">已标记。准备好后分享诊断信息。</string>
+    <string name="ops4_timing_kept">此设备上的耗时日志</string>
+    <string name="ops4_timing_clear">清除耗时日志</string>
     <plurals name="ops4_jobs_count">
         <item quantity="other">%1$d 个任务</item>
+    </plurals>
+    <plurals name="ops4_timing_lines">
+        <item quantity="other">%1$d 行</item>
     </plurals>
 </resources>

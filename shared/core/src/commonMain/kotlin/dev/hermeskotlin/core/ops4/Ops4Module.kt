@@ -2,6 +2,8 @@ package dev.hermeskotlin.core.ops4
 
 import dev.hermeskotlin.core.chat.Ops4TurnBudgets
 import dev.hermeskotlin.core.cron.Ops4ChatJobLinks
+import dev.hermeskotlin.core.diagnostics.Ops4TimingLog
+import dev.hermeskotlin.core.diagnostics.Ops4TimingRecorder
 import org.koin.dsl.module
 
 /** Round 4's operations pieces (ui/di/UiModule.kt lists it in `sharedModules`). */
@@ -13,4 +15,7 @@ val ops4CoreModule = module {
     // Host health alerts: the open alerts and one round of looks (Ops4HostAlerts.kt); scheduled on Android only.
     single { Ops4HostAlertStore(get()) }
     single { Ops4HostChecker(get(), get(), get(), get()) }
+    // The connection timing log, hooked to the connection code only while its setting is on.
+    single { Ops4TimingLog(get(), get()) }
+    single(createdAtStart = true) { Ops4TimingRecorder(get(), get(), get()) }
 }

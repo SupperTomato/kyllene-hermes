@@ -78,8 +78,18 @@
     <string name="ops4_diag_group">Diagnose</string>
     <string name="ops4_diag_share">Diagnose teilen</string>
     <string name="ops4_diag_building">Diagnosedatei wird erstellt…</string>
+    <string name="ops4_timing">Protokoll der Verbindungszeiten</string>
+    <string name="ops4_timing_detail">Notiert, wie lange Verbinden, erneutes Anmelden, Chats öffnen und erste Antworten dauern: nur Zeiten, keine Nachrichten, Schlüssel oder Adressen. Bleibt auf diesem Gerät (400 Zeilen, 7 Tage) und wird nur mit Diagnose teilen geteilt.</string>
+    <string name="ops4_timing_mark">Langsamen Moment markieren</string>
+    <string name="ops4_timing_marked">Markiert. Teile die Diagnose, wenn du so weit bist.</string>
+    <string name="ops4_timing_kept">Zeitprotokoll auf diesem Gerät</string>
+    <string name="ops4_timing_clear">Zeitprotokoll leeren</string>
     <plurals name="ops4_jobs_count">
         <item quantity="one">%1$d Aufgabe</item>
         <item quantity="other">%1$d Aufgaben</item>
+    </plurals>
+    <plurals name="ops4_timing_lines">
+        <item quantity="one">%1$d Zeile</item>
+        <item quantity="other">%1$d Zeilen</item>
     </plurals>
 </resources>

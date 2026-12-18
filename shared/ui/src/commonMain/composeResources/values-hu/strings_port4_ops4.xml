@@ -78,8 +78,18 @@
     <string name="ops4_diag_group">Diagnosztika</string>
     <string name="ops4_diag_share">Diagnosztika megosztása</string>
     <string name="ops4_diag_building">Diagnosztikai fájl készül…</string>
+    <string name="ops4_timing">Kapcsolati időnapló</string>
+    <string name="ops4_timing_detail">Feljegyzi, mennyi ideig tart a kapcsolódás, az újrabejelentkezés, a csevegések megnyitása és az első válasz: csak időket, üzenetet, kulcsot vagy címet nem. Az eszközön marad (400 sor, 7 nap), és csak a Diagnosztika megosztásával kerül ki.</string>
+    <string name="ops4_timing_mark">Lassú pillanat jelölése</string>
+    <string name="ops4_timing_marked">Megjelölve. Oszd meg a diagnosztikát, amikor kész vagy.</string>
+    <string name="ops4_timing_kept">Időnapló ezen az eszközön</string>
+    <string name="ops4_timing_clear">Időnapló törlése</string>
     <plurals name="ops4_jobs_count">
         <item quantity="one">%1$d feladat</item>
         <item quantity="other">%1$d feladat</item>
+    </plurals>
+    <plurals name="ops4_timing_lines">
+        <item quantity="one">%1$d sor</item>
+        <item quantity="other">%1$d sor</item>
     </plurals>
 </resources>

@@ -78,8 +78,18 @@
     <string name="ops4_diag_group">Diagnóstico</string>
     <string name="ops4_diag_share">Compartir diagnóstico</string>
     <string name="ops4_diag_building">Creando el archivo de diagnóstico…</string>
+    <string name="ops4_timing">Registro de tiempos de conexión</string>
+    <string name="ops4_timing_detail">Anota cuánto tardan la conexión, volver a iniciar sesión, abrir chats y las primeras respuestas: solo tiempos, sin mensajes, claves ni direcciones. Se guarda en este dispositivo (400 líneas, 7 días) y solo se comparte con Compartir diagnóstico.</string>
+    <string name="ops4_timing_mark">Marcar un momento lento</string>
+    <string name="ops4_timing_marked">Marcado. Comparte el diagnóstico cuando quieras.</string>
+    <string name="ops4_timing_kept">Registro de tiempos en este dispositivo</string>
+    <string name="ops4_timing_clear">Borrar el registro de tiempos</string>
     <plurals name="ops4_jobs_count">
         <item quantity="one">%1$d tarea</item>
         <item quantity="other">%1$d tareas</item>
+    </plurals>
+    <plurals name="ops4_timing_lines">
+        <item quantity="one">%1$d línea</item>
+        <item quantity="other">%1$d líneas</item>
     </plurals>
 </resources>
