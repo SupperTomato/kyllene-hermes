@@ -142,6 +142,8 @@ internal fun KanbanFleetPage(gateway: GatewayUrl, profile: String?, onBack: () -
             return@AdminScaffold
         }
         AdminNoticeLine(notice)
+        // The board itself, natively: lanes, tasks, live changes (Kanban4BoardPage.kt).
+        Kanban4BoardEntry(gateway, profile, onSessionExpired)
         val shownBoard = state.board ?: boards.current
         Section(stringResource(Res.string.gwa3_kanban_boards)) {
             FlowRow(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
