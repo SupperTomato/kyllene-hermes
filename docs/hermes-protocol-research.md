@@ -2,7 +2,7 @@
 
 Source: `NousResearch/hermes-agent`, tags `v0.22.0` to `v0.23.4`. Paths below are relative to that repo.
 
-**Supported versions:** Kyllene supports **Hermes Agent v0.22.0 to v0.23.4** (0.22.x and 0.23.x). Take JSON-RPC
+**Supported versions:** Luna supports **Hermes Agent v0.22.0 to v0.23.4** (0.22.x and 0.23.x). Take JSON-RPC
 shapes from those tags, not from `main`. On an older gateway the app still connects, and the connection check,
 the Connect screen and Settings say to run `hermes update`. It reads the version from `/api/status` `version`
 (the leading `major.minor.patch`). It never uses `release_date`, which is `2026.9.24` on every one of these tags.

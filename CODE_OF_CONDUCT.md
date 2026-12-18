@@ -36,7 +36,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer responsible for enforcement by sending a private message to `Giton22` on the [Kyllene Discord server](https://discord.gg/wCtyvQ3KcM).
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer responsible for enforcement by contacting the repository owner, [SupperTomato](https://github.com/SupperTomato), privately through GitHub.
 
 All complaints will be reviewed and investigated promptly and fairly.
 

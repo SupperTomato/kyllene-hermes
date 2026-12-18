@@ -2,13 +2,20 @@
 
 The x86_64 development recipe builds the existing desktop application from a
 pinned upstream revision, using Freedesktop 26.08 and JBRSDK 25 with JCEF. It does
-not extract a DEB or use host Java. Its identity, `app.kyllene.Kyllene.Devel`, is
-separate from other installations. The stable app is `app.kyllene.Kyllene`, after
-the project's domain, kyllene.app.
+not extract a DEB or use host Java. Its identity, `io.github.suppertomato.Luna.Devel`, is
+separate from other installations. The stable identity is `io.github.suppertomato.Luna`.
 
-Flatpak updates come from the installed app's signed remote, through the Flatpak
-update portal (version 2 or newer), software centres or `flatpak update`.
-With update checking enabled, the app offers **Update** when the portal reports a
+> [!NOTE]
+> Luna has no Flatpak repository, release bundles or Flathub listing: build the
+> Flatpak yourself as described below. The signed repository, its key, storage and
+> publishing workflow belonged to the original Kyllene project's distribution and
+> are not part of Luna.
+
+Flatpak updates come from an installed app's signed remote, through the Flatpak
+update portal (version 2 or newer), software centres or `flatpak update`. A
+bundle you build and install yourself has no such remote, so it cannot obtain
+updates through the portal: rebuild and install it again. Where an app does have a
+remote, with update checking enabled, the app offers **Update** when the portal reports a
 new commit. Polling can be delayed; silence does not mean the app is up to date.
 The banner shows operation progress; 100% alone does not confirm installation.
 Completion offers a separate **Restart**, with a warning to finish calls and save
@@ -16,83 +23,33 @@ work first. Restart can be deferred. Saved profiles, drafts and settings remain
 in the same app identity; unsaved work and active calls do not migrate.
 Denial and failure stay in the app. Updates requiring new permissions need system
 software tools. There is no GitHub download or browser fallback inside Flatpak.
-A standalone bundle without an origin cannot obtain updates through the portal.
 
 Portal wire tests require Linux and `dbus-daemon`; state tests are portable.
 Run `./gradlew :desktopApp:jvmTest --tests '*FlatpakUpdate*Test'`; Windows/macOS
 contributors can use the Ubuntu workflow for the Linux-only cases.
 
-Each release also carries the stable app as a bundle,
-`kyllene-desktop-<version>_x86_64.flatpak`, for a manual install. The release
-workflow runs `prepare-ci.py --release <version>`, which makes the Devel manifest
-into `release.json`: `app.kyllene.Kyllene` on the `stable` branch, built as that
+The release workflow can also build the stable app as a bundle,
+`luna-desktop-<version>_x86_64.flatpak`, for a manual install: it runs
+`prepare-ci.py --release <version>`, which makes the Devel manifest into
+`release.json`: `io.github.suppertomato.Luna` on the `stable` branch, built as that
 version, with its own `.desktop` file and metainfo. The bundle names Flathub as its
-runtime's repository, so installing it fetches the Freedesktop runtime. Installing
-the next release's bundle replaces it in place and keeps the app's data.
+runtime's repository, so installing it fetches the Freedesktop runtime. Luna's
+workflows are switched off on its repository, so no bundles are published.
 
-### Our repository
-
-Kyllene's own Flatpak repository, `https://flatpak.kyllene.app/repo/`, delivers
-updates. Users install from it once:
-
-```sh
-flatpak install --user https://kyllene.app/kyllene.flatpakref
-```
-
-and `flatpak update` or a software centre takes each release from then on. A release
-bundle's commit is signed and names this repository as its remote, so a bundle
-installed by hand updates from it too.
-
-- **Publishing:** publishing a GitHub release (never a draft or a pre-release) runs
-  `flatpak-repo.yml`. It downloads the release's bundle, and `publish-repo.sh` signs
-  it into an empty repository. The upload adds that repository's objects to the R2
-  bucket behind `flatpak.kyllene.app`, then replaces its refs and summary. Objects
-  are named by their hash and never change, so earlier releases' objects stay, and an
-  update downloads only what changed. Only GitHub's latest release is published,
-  because Flatpak refuses a commit older than the installed one, so an older tag
-  would stop every update. The workflow waits up to an hour for the release job to
-  attach the bundle. To publish the latest release again, run the workflow by hand
-  with its tag.
-- **Signing key:** the public half is `packaging/flatpak/kyllene-repo.asc`.
-  `website/kyllene.flatpakref` and `website/kyllene.flatpakrepo` carry the same key
-  (`test_repo_files.py` checks this). The private half is the
-  `FLATPAK_GPG_PRIVATE_KEY` secret, which both the release and the publish workflows
-  use. Replacing the key breaks updates for every existing install, so keep a backup
-  of it outside GitHub.
-- **Storage:** the R2 bucket `kyllene-flatpak` (or the `FLATPAK_R2_BUCKET`
-  variable), with the custom domain `flatpak.kyllene.app` and an Object Read & Write
-  token in the `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` secrets.
 - **Tests:** Linux advisory runs JVM/desktop and portable packaging checks on every PR
-  that touches what the desktop app is built from (Android-only PRs skip it),
-  alongside a tiny repository fixture. Full offline builds and installed-app smoke run
+  that touches what the desktop app is built from (Android-only PRs skip it).
+  Full offline builds and installed-app smoke run
   for packaging, dependency, desktop entry-point and workflow PRs, relevant master
   pushes, weekly, and via **Run workflow** on any branch. Ordinary shared UI PRs
   receive package qualification after merge; Linux remains advisory for Android.
   The SDK font test stays in the full package job.
-- **Release qualification:** the Flatpak build starts alongside Android. Its bundle
-  is attached only after Android's draft exists and JVM/desktop tests, Flatpak contracts, real installed
-  UI smoke, and repository tests pass. Publication reuses that qualified bundle.
-  Repository tests use the real candidate bundle on tags (paired with a tiny base
-  release carrying the same metadata so the update tests real publication and HTTP
-  object transfer without re-bundling twice) and a tiny fixture on PRs.
-  Two isolated user installations share two signed test releases: bundle and
-  `.flatpakref` both update, then both reject a wrong-key commit and retain the
-  previous commit. This tests delivery/trust, not application-data migration from a
-  historical version. Temporary keys/origins never appear in the downloadable
-  candidate bundle.
 
-Repository tests require Linux, Flatpak, OSTree, GnuPG and Python 3. They do not
-launch the app, download a runtime, or change the caller's installation. Run
-`timeout 300 sh packaging/flatpak/tests/repo_smoke.sh --fixture`, or replace
-`--fixture` with `BUILD_REPO APP BRANCH` to test a built app payload. Windows/macOS
-contributors can run the Ubuntu workflow instead; direct unsupported invocation
-fails before making changes. Installed UI tests additionally need the SDK/runtime,
-Xvfb, xauth, xdotool, Pillow, the desktop portal and an unlocked test keyring.
+Installed UI tests need the SDK/runtime, Xvfb, xauth, xdotool, Pillow, the desktop
+portal and an unlocked test keyring.
 
 Keep all selected jobs green when qualifying a Flatpak; a green fast-check job
-alone is not package qualification. Tagged releases perform their own checks on
-that exact source rather than trusting a potentially skipped advisory run.
-Timing targets (4–7 minutes fast, 12–18 package, 15–20 Flatpak release qualification)
+alone is not package qualification.
+Timing targets (4–7 minutes fast, 12–18 package)
 need hosted measurements; they are not guarantees. JVM and packaging now overlap,
 so runner concurrency can increase even when elapsed time decreases.
 
@@ -101,10 +58,10 @@ runtime in the user installation. From the repository root, build and install:
 
 ```sh
 user_flatpak="$(realpath "${XDG_DATA_HOME:-$HOME/.local/share}/flatpak")"
-flatpak run --env=FLATPAK_USER_DIR="$user_flatpak" --filesystem="$user_flatpak" org.flatpak.Builder --user --repo=build/flatpak-repo build/flatpak packaging/flatpak/app.kyllene.Kyllene.Devel.json
-flatpak build-bundle build/flatpak-repo build/kyllene.flatpak app.kyllene.Kyllene.Devel devel
-flatpak install --user build/kyllene.flatpak
-flatpak run app.kyllene.Kyllene.Devel
+flatpak run --env=FLATPAK_USER_DIR="$user_flatpak" --filesystem="$user_flatpak" org.flatpak.Builder --user --repo=build/flatpak-repo build/flatpak packaging/flatpak/io.github.suppertomato.Luna.Devel.json
+flatpak build-bundle build/flatpak-repo build/luna.flatpak io.github.suppertomato.Luna.Devel devel
+flatpak install --user build/luna.flatpak
+flatpak run io.github.suppertomato.Luna.Devel
 ```
 
 Flatpak-builder downloads checksummed inputs before running Gradle offline in
@@ -130,7 +87,7 @@ child runtimes, preventing Chromium from choosing an unavailable Wayland socket.
 Native Wayland is not qualified. The entry point also defaults `SKIKO_RENDER_API`
 to `SOFTWARE_FAST`, because Skia's OpenGL path tears while the window is made larger
 under XWayland (#405). A value already set wins, for example
-`flatpak run --env=SKIKO_RENDER_API=OPENGL app.kyllene.Kyllene.Devel`.
+`flatpak run --env=SKIKO_RENDER_API=OPENGL io.github.suppertomato.Luna.Devel`.
 Skia reads this variable before the `skiko.renderApi` system property, so in the
 Flatpak that property has no effect: use the variable.
 Voice remains separate work. Qualify secure storage on the target desktop before
@@ -191,7 +148,7 @@ are required. A per-profile file lock serializes version checks and replacement;
 a stale writer must reopen. Failed or uncertain writes do not permit further unsafe mutations.
 
 Back up the complete profile before upgrades. The file's format has a version: a
-`settings.secure` written by a newer Kyllene stops an older one at startup, with
+`settings.secure` written by a newer Luna stops an older one at startup, with
 Quit as the only choice, instead of being read wrongly or replaced. Go back to that
 version or newer, or restore the backup taken before the upgrade. Other Flatpak identities are never
 searched or imported. Removing old plaintext does not securely erase disk blocks
@@ -216,7 +173,7 @@ protocol-version-one P-256 points before they are pinned.
 
 Notifications anywhere is off by default. On supported Linux storage, enabling it
 uses the existing gateway plugin installation consent and authenticated registration
-coordinator. While Kyllene is running, an outbound ntfy stream receives signed,
+coordinator. While Luna is running, an outbound ntfy stream receives signed,
 encrypted bot replies, scheduled runs and test pings. Scheduled runs are saved in
 their source gateway's Inbox. Open it from the Chats sidebar or the command palette.
 Only runs marked for notification produce a notice.
@@ -235,7 +192,7 @@ or Inbox run. It does not look up a missing bot session under a different owner.
 
 The receiver shares the app's lifetime, including the existing close-to-tray behavior
 where a tray is available. Explicit Quit stops it. This adds no daemon, autostart or
-cold-start notification actions; delivery while Kyllene is stopped is not promised.
+cold-start notification actions; delivery while Luna is stopped is not promised.
 
 ### Gateway client certificates
 
@@ -380,7 +337,7 @@ uninstalls its verified app without deleting data after failed checks. If the
 installed commit cannot be verified, it reports retained/unknown state and leaves
 the installation for inspection instead of deleting an unverified ref.
 
-Run `python3 packaging/flatpak/tests/installed_smoke.py build/kyllene.flatpak`
+Run `python3 packaging/flatpak/tests/installed_smoke.py build/luna.flatpak`
 (or `--repo build/flatpak-repo --branch devel` to install directly from the
 OSTree build repository without running `flatpak build-bundle`, as PR and
 `master` runs of `.github/workflows/linux.yml` do; manual `workflow_dispatch`
@@ -408,9 +365,9 @@ The desktop entry offers **New chat**, **Quick entry** and **Call Hermes** (see
 launch forwards its action to the existing instance. Quick entry opens the
 existing small composer and waits for the user to send a prompt.
 
-The entry handles the app's existing `herald://` links, including stored chats and
+The entry handles the app's existing `luna://` links, including stored chats and
 bots. It does not claim `hermes://`, which belongs to Hermes Desktop. Launchers
-can use `herald://new-chat` and the desktop-only `herald://quick-entry` action.
+can use `luna://new-chat` and the desktop-only `luna://quick-entry` action.
 The latter is an exact action URI, without parameters or an extra path. On Linux,
 when the app is asked to come forward (a later launch, a link, the tray or a
 notification), it asks the window manager to activate its X11/Xwayland window;
@@ -428,7 +385,7 @@ refusal or unavailable portal. After refusing, turn the setting off and on to
 ask again. When the desktop grants it with no key (KDE does once its dialog is
 closed, and remembers that), Settings says so: pick a key in the desktop's own
 shortcut settings, and the row follows. Outside Flatpak the app names itself to
-the portal as `kyllene-Kyllene`, the .deb's desktop entry; a build run without
+the portal as `luna-Luna`, the .deb's desktop entry; a build run without
 that entry installed gets no shortcut. Disabling it or quitting closes the request/session; a portal restart
 recreates the session. A held key opens once until released.
 
@@ -449,7 +406,7 @@ destination. If signed out, the request waits for sign-in through the usual flow
 The action starts a call and may use the microphone and configured voice provider.
 
 The equivalent explicit invocation is `flatpak run
-app.kyllene.Kyllene.Devel herald://voice-chat`.
+io.github.suppertomato.Luna.Devel luna://voice-chat`.
 
 ### Desktop notifications
 
@@ -477,11 +434,11 @@ On Linux Flatpak, a supported Background portal and working tray enable **Start 
 login** in the tray menu. It is off by default. Changing it asks the desktop to
 create or remove this app's login entry; a declined request retains the last
 confirmed choice. The desktop's own settings can subsequently override that choice.
-The entry runs `kyllene --background`. Kyllene hides its initial window only after
+The entry runs `luna --background`. Luna hides its initial window only after
 both startup and background work were granted, with a tray available to reopen it.
 Partial consent starts visibly; unsupported environments keep ordinary window startup.
 A background second launch leaves the running instance alone. Normal launches and
-launcher actions still open it. Explicit **Quit Kyllene** stops the process and its
+launcher actions still open it. Explicit **Quit Luna** stops the process and its
 receiver; startup does not create a daemon or restart it before the next login.
 Disabling startup does not change the existing close-to-tray preference.
 

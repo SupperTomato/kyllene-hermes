@@ -1,16 +1,16 @@
 # Notifications, round 3: what the gateway side needs
 
-Nothing here is applied to any gateway. Kyllene works without all of it; each part only adds something.
+Nothing here is applied to any gateway. Luna works without all of it; each part only adds something.
 
 ## Push through shell hooks (Settings › Notifications › More notification settings › Push through shell hooks)
 
-With no Kyllene plugin on the gateway, Hermes' own shell hooks can tell the phone when a reply finished, a turn waits
+With no Luna plugin on the gateway, Hermes' own shell hooks can tell the phone when a reply finished, a turn waits
 on an approval or a question, or a Kanban card finished or got blocked. The hook posts only ids to the phone's own ntfy
 topic (`hp-` and 32 random hex digits, made by the app); the phone reads the rest over its signed-in connection.
 Nothing the agent said, no command and no question crosses ntfy.
 
 1. Turn the switch on in the app. It shows the `hooks:` block with this phone's topic URL; copy it.
-2. On the gateway's computer save the script below as `~/.hermes/hooks/kyllene-hook-push.py`.
+2. On the gateway's computer save the script below as `~/.hermes/hooks/kyllene-hook-push.py` (the file name is shared with the original Kyllene app's setup, so one hook serves both).
 3. Add the copied block to `~/.hermes/config.yaml` (merge with any `hooks:` you already have) and restart the gateway.
    A gateway skips shell hooks it hasn't been allowed to run: approve them once at a CLI prompt, or start it with
    `--accept-hooks` / `HERMES_ACCEPT_HOOKS=1` (or `hooks_auto_accept: true` in the config).
@@ -44,7 +44,7 @@ happens, so it never blocks or changes a turn. Standard library only:
 
 ```python
 #!/usr/bin/env python3
-"""Kyllene push through Hermes shell hooks: posts a content-free event to the phone's ntfy topic.
+"""Luna push through Hermes shell hooks: posts a content-free event to the phone's ntfy topic.
 
 Hermes runs this for the hooks listed in config.yaml (on_session_end, on_human_input_request,
 kanban_task_completed, kanban_task_blocked) with the hook's JSON on stdin. Only ids cross ntfy: the hook's name,
@@ -108,7 +108,7 @@ if __name__ == "__main__":
 ## Desktop messages: "When away" (optional gateway patch)
 
 Hermes keeps which client the user was last active at (`gateway/session_presence.py`) but only hands it to plugins.
-Without a change Kyllene guesses: a reply to a prompt sent from another device notifies when that prompt is over
+Without a change Luna guesses: a reply to a prompt sent from another device notifies when that prompt is over
 5 minutes old (Hermes' own `active_seconds` default). With the patch below the gateway answers `client.presence` and
 the phone asks it instead. Check `authority` against the transport's real attribute before applying.
 
@@ -160,5 +160,5 @@ the phone asks it instead. Check `authority` against the transport's real attrib
 
 ## The gateway's own Inbox
 
-Nothing needed: Hermes 1.0's session authority answers `inbox.list` / `inbox.read`, and Kyllene's Inbox reads it
+Nothing needed: Hermes 1.0's session authority answers `inbox.list` / `inbox.read`, and Luna's Inbox reads it
 first, falling back to herald-push on older gateways.

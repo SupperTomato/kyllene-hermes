@@ -1,6 +1,6 @@
 # Bot Mode: integration design
 
-> Researched on Hermes Agent v0.21.5, before Kyllene's support window (v0.22.0 to v0.23.4). Check a method or route
+> Researched on Hermes Agent v0.21.5, before Luna's support window (v0.22.0 to v0.23.4). Check a method or route
 > against those tags before relying on what this says.
 
 Built from five research passes (2026-10-05) over `NousResearch/hermes-agent` at tag `v2026.9.24` (v0.21.5, which
@@ -11,7 +11,7 @@ marked. The emulator check of 2026-10-05 is in §11.
 
 ## 1. Why this matters
 
-- A maintainer wrote in PR #128992: "Bot Mode is the #2 community complaint, behind a mobile app." Herald covers
+- A maintainer wrote in PR #128992: "Bot Mode is the #2 community complaint, behind a mobile app." Luna covers
   both.
 - Users ask for Bot Mode without Desktop: #105317 (a remote-only client), #113695 (Bot Mode on the web dashboard)
   and #89995 (rooms "from mobile/remote without the desktop app running"). As far as we found, no other Hermes
@@ -33,7 +33,7 @@ on top of profiles:
 | **Routines** | Cron jobs named `[bot:<profile>] <title>`. `deliver: bot-chat` posts their output into the Bot Chat. |
 | **Group chats** | Two separate engines, which never share a room (§8). |
 
-## 3. Rules Herald must keep
+## 3. Rules Luna must keep
 
 1. **Never fork a Bot Chat.** Look up the chat before opening it. If the lookup fails, or comes back empty for a
    bot known to have a chat, show "try again" and **never create one**. Allow only one open per bot at a time.
@@ -57,7 +57,7 @@ on top of profiles:
 5. **Don't call `bot_relay.*`.** `outbox.drain` would take Desktop's deliveries. Don't send `_turn_author`
    (error 4124). Don't `prompt.submit` into `Group: <room>` sessions, which are fenced.
 6. **Owning a Bot Chat brings duties.**
-   - While Herald's runtime holds the chat's lease, other bots' DMs and routine deliveries run as turns **inside
+   - While Luna's runtime holds the chat's lease, other bots' DMs and routine deliveries run as turns **inside
      our session**, polled every 5 s (`session_notifications.py:602-657`). They start with a bare
      `message.start`, and the "Message from…" row is never pushed, so **reload history on `message.complete`**
      for such turns.

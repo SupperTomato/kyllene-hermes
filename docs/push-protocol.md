@@ -1,7 +1,7 @@
-# Herald push: wire protocol v1
+# herald-push: wire protocol v1
 
 Notifications that reach the phone when it can't reach the gateway (off the tailnet, on mobile data). The
-gateway runs the **herald-push** Hermes plugin. The gateway and the phone talk only through an **ntfy** server
+gateway runs the **herald-push** Hermes plugin (its name, routes, fields and the `herald-push/v1` labels below are shared with the gateway and the original Kyllene app, so they keep the old name). The gateway and the phone talk only through an **ntfy** server
 (public `https://ntfy.sh` by default, or the user's own), and both of them connect to it **outbound**.
 Everything is end-to-end encrypted and signed, so the ntfy server only carries opaque envelopes.
 
@@ -27,22 +27,22 @@ Public keys travel as base64url (no padding) of the **uncompressed** SEC1 point:
 
 This happens over the authenticated dashboard connection, while the phone can reach the gateway, so the keys
 are exchanged on a trusted channel. Hermes plugins can't add JSON-RPC methods, so the plugin registers a
-slash command, and Herald calls it without a session: `command.dispatch {name: "herald-push", arg: "register
+slash command, and Luna calls it without a session: `command.dispatch {name: "herald-push", arg: "register
 <json>"}`. The command refuses to run on a messaging platform (Telegram, Discord, …) or outside the dashboard
 process, so a person allowed to chat with a bot can't register their own phone. Other operations:
 `info`, `unregister <device_id>` and `test <device_id>` (sends a `ping`). Each answers with one JSON object.
 
-If the gateway lacks the plugin, Herald installs it with `plugins.manage {action: "install", identifier:
+If the gateway lacks the plugin, Luna installs it with `plugins.manage {action: "install", identifier:
 "https://github.com/Giton22/hermes-herald-push", ref: <commit>, enable: true}`. That is the same call
-Desktop's Plugins hub makes, and the plugin is live without a restart. `ref` pins the exact commit Herald was
+Desktop's Plugins hub makes, and the plugin is live without a restart. `ref` pins the exact commit Luna was
 built against, so a later change to the repository never reaches a gateway unreviewed. A copy that is
 present but switched off is switched on (`plugins.manage {action: "toggle"}`) rather than reinstalled, and
-one older than Herald's minimum version is reinstalled at the pinned commit (`force: true`).
+one older than Luna's minimum version is reinstalled at the pinned commit (`force: true`).
 The update also checks bot profiles for existing downloaded copies and replaces older ones at the same
 pinned commit using `profile` in `plugins.manage`. Disabled bot copies stay disabled; missing copies are
 not installed, and newer versions are not downgraded. An outdated bot copy is offered an update even when
 the launch profile is current. Failures name the affected profile. Tools in running agent sessions may
-require a session reload after an update; Herald does not interrupt those sessions.
+require a session reload after an update; Luna does not interrupt those sessions.
 
 One phone identity serves one gateway. Moving to another gateway, or turning the feature off, retires the
 identity: the keys and topics are dropped, so the old gateway's pushes land on a topic nobody reads, and that
