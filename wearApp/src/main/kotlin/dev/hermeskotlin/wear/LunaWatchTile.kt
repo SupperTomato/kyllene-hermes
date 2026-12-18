@@ -149,7 +149,7 @@ internal fun lunaTileLayout(
     val below: LayoutElementBuilders.LayoutElement = if (chips.isNotEmpty()) {
         val row = LayoutElementBuilders.Row.Builder().setVerticalAlignment(LayoutElementBuilders.VERTICAL_ALIGN_CENTER)
         chips.forEachIndexed { i, chip ->
-            if (i > 0) row.addContent(LayoutElementBuilders.Spacer.Builder().setWidth(dp(6f)).build())
+            if (i > 0) row.addContent(LayoutElementBuilders.Spacer.Builder().setWidth(dp(8f)).build())
             row.addContent(chipOf(context, chip, open))
         }
         row.build()
@@ -159,10 +159,10 @@ internal fun lunaTileLayout(
     }
     val column = LayoutElementBuilders.Column.Builder()
         .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
-        .addContent(text(context.getString(R.string.app_name), TILE_LABEL, TILE_SECONDARY, maxLines = 1, bold = true))
+        .addContent(text(context.getString(R.string.app_name), TILE_LABEL, TILE_TEXT, maxLines = 1, bold = true))
         .addContent(spacer(4f))
         .addContent(glow)
-        .addContent(spacer(6f))
+        .addContent(spacer(8f))
         .addContent(below)
         .build()
     return LayoutElementBuilders.Box.Builder()
@@ -266,12 +266,11 @@ internal const val TILE_GOLD = 0xFFF2CE86.toInt()
 internal const val TILE_ON_GOLD = 0xFF1D1405.toInt()
 private const val TILE_GOLD_TEXT = 0xFFF6DBA5.toInt()
 private const val TILE_TEXT = 0xFFEEF1F8.toInt()
-private const val TILE_SECONDARY = 0xFFAAB3C8.toInt()
 private const val TILE_MUTED = 0xFF8791AB.toInt()
-private const val TILE_GLASS = 0xFF1C1E25.toInt()
+private const val TILE_GLASS = 0xFF23262E.toInt()
 private const val TILE_MOON = 76f
 private const val TILE_GLOW = 92f
 private const val TILE_WAVE = 32f
-private const val TILE_LABEL = 12f
+private const val TILE_LABEL = 13f
 private const val TILE_BODY = 14f
 private const val TILE_CHIP = 12f
