@@ -50,7 +50,7 @@ class Voice4HooksTest {
     fun theDefaultsChangeNothingButThePhantomFilterAndTheMicFallback() {
         val v = AppSettings().voice4
         assertTrue(v.dropWhisperPhantoms)
-        assertTrue(v.silentHeadsetMicFallback)
+        assertTrue(!v.silentHeadsetMicFallback, "the silent-mic fallback stays off until tried on the phone")
         assertFalse(v.primeLockedOutput)
         assertFalse(v.spokenDigest)
         assertFalse(v.spokenProgressFromModel)

@@ -23,9 +23,10 @@ data class Voice4Settings(
     val primeLockedOutput: Boolean = false,
     /**
      * A Bluetooth headset's microphone that opens but sends only digital silence (zero samples, or no audio at all) for
-     * the first seconds is left for the phone's own microphone, and the screen says so (SilentMicWatch.kt). On.
+     * the first seconds is left for the phone's own microphone, and the screen says so (SilentMicWatch.kt).
+     * A new recording path: off until it has run on the phone.
      */
-    val silentHeadsetMicFallback: Boolean = true,
+    val silentHeadsetMicFallback: Boolean = false,
     /** The OpenAI-compatible speech server's model (`model`); blank, [DEFAULT_SPEECH_SERVER_MODEL]. */
     val speechServerModel: String = "",
     /** The speech server's voice (`voice`); blank, [DEFAULT_SPEECH_SERVER_VOICE]. */
