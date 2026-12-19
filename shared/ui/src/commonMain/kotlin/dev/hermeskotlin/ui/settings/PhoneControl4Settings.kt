@@ -346,6 +346,8 @@ private fun Pc4Bullet(said: String) {
  */
 @Composable
 private fun Pc4Switch(title: String, detail: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, risk: String? = null) {
+    // Tells settings search its words, as the shared SwitchRow it replaced did, and hides when a search leaves it out.
+    if (!settingRowShown(title, detail, risk)) return
     Row(
         Modifier
             .fillMaxWidth()

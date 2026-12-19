@@ -69,6 +69,8 @@ class LunaSettingsPhoneTest {
             .groupBy { it.second }.mapValues { (_, at) -> at.map { it.first }.distinct() }.filterValues { it.size > 1 }
         assertTrue("rows on two pages: $twice", twice.isEmpty())
 
+        // Every page is checked before failing, so one run names every switch the search misses.
+        val notIndexed = mutableListOf<String>()
         for (page in LunaSettingsPage.drawn.filter(::lunaSettingsPageShown)) {
             for (dark in listOf(false, true)) {
                 composeRule.runOnIdle { shown = page to dark }
@@ -78,9 +80,10 @@ class LunaSettingsPhoneTest {
                     node.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text
                 }
                 val missing = switches.filter { it !in indexed }
-                assertTrue("$page draws switches the search doesn't know: $missing", missing.isEmpty())
+                if (missing.isNotEmpty()) notIndexed += "$page${if (dark) " (dark)" else ""}: $missing"
             }
         }
+        assertTrue("pages draw switches the search doesn't know: $notIndexed", notIndexed.isEmpty())
     }
 
     private class RegisterHostActivity : TestRule {
