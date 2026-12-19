@@ -29,6 +29,7 @@ import dev.hermeskotlin.core.voice.LiveCallEndReason
 import dev.hermeskotlin.core.voice.LiveCallSummary
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.ui.SceneThread
 import dev.hermeskotlin.ui.assistant.AssistantBackdrop
 import dev.hermeskotlin.ui.assistant.AssistantCard
 import dev.hermeskotlin.ui.assistant.AssistantCardState
@@ -46,7 +47,6 @@ import dev.hermeskotlin.ui.livenotes.LiveNotesTab
 import dev.hermeskotlin.ui.livenotes.LiveNotesView
 import dev.hermeskotlin.ui.preview.PreviewAssistantActions
 import kotlinx.coroutines.CoroutineExceptionHandler
-import kotlinx.coroutines.Dispatchers
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
 import kotlin.test.Test
@@ -73,9 +73,10 @@ class LunaVoiceSnapshotsTest {
         out.parentFile.mkdirs()
         val errors = mutableListOf<Throwable>()
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
+        val sceneThread = SceneThread()
         ImageComposeScene(
             (widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale, fontScale),
-            coroutineContext = Dispatchers.Unconfined + handler,
+            coroutineContext = sceneThread + handler,
         ) {
             hermesTheme(AccentPalette.Gold, HermesLook.Default)(scheme) {
                 // Still: one frame of each animation, the same every run.
@@ -84,10 +85,10 @@ class LunaVoiceSnapshotsTest {
                 }
             }
         }.use { scene ->
-            var image = scene.render(0)
+            var image = sceneThread.render(scene, 0)
             for (frame in 1..10) {
                 Thread.sleep(60)
-                image = scene.render(frame * 100_000_000L)
+                image = sceneThread.render(scene, frame * 100_000_000L)
             }
             out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
         }

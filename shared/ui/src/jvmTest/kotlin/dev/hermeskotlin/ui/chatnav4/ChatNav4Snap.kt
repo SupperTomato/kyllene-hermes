@@ -11,9 +11,9 @@ import com.composeunstyled.theme.ColorScheme
 import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.ui.SceneThread
 import dev.hermeskotlin.ui.shell.LunaShellTestTheme
 import kotlinx.coroutines.CoroutineExceptionHandler
-import kotlinx.coroutines.Dispatchers
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
 import kotlin.test.assertTrue
@@ -35,15 +35,16 @@ internal fun chatNav4Snapshot(name: String, scheme: ColorScheme, widthDp: Int = 
     out.parentFile.mkdirs()
     val errors = mutableListOf<Throwable>()
     val handler = CoroutineExceptionHandler { _, e -> errors += e }
-    ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
+    val sceneThread = SceneThread()
+    ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = sceneThread + handler) {
         LunaShellTestTheme(scheme, null, "en", 1f) {
             SkyBackground(Modifier.fillMaxSize().background(Theme[colors][background]), stars = false) { content() }
         }
     }.use { scene ->
-        var image = scene.render(0)
+        var image = sceneThread.render(scene, 0)
         for (frame in 1..10) {
             Thread.sleep(60)
-            image = scene.render(frame * 100_000_000L)
+            image = sceneThread.render(scene, frame * 100_000_000L)
         }
         out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
     }

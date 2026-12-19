@@ -57,6 +57,7 @@ import dev.hermeskotlin.core.chat.ToolActivity
 import dev.hermeskotlin.core.settings.*
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.ui.SceneThread
 import dev.hermeskotlin.ui.chat.ChatView
 import dev.hermeskotlin.ui.components.EmptyState
 import dev.hermeskotlin.ui.components.ListSkeleton
@@ -71,7 +72,6 @@ import dev.hermeskotlin.ui.voice.DictationState
 import dev.hermeskotlin.ui.voice.VoiceChatState
 import org.jetbrains.skia.EncodedImageFormat
 import kotlinx.coroutines.CoroutineExceptionHandler
-import kotlinx.coroutines.Dispatchers
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -100,7 +100,8 @@ class LunaDesignSnapshotsTest {
         // harness's, not the screen's, so it is kept here instead of leaking into the next test class.
         val errors = mutableListOf<Throwable>()
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
-        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
+        val sceneThread = SceneThread()
+        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = sceneThread + handler) {
             hermesTheme(palette, look)(scheme) {
                 // Still: one frame of each animation, the same every run.
                 CompositionLocalProvider(LocalLunaMotion provides false, LocalAccentPalette provides palette) {
@@ -108,10 +109,10 @@ class LunaDesignSnapshotsTest {
                 }
             }
         }.use { scene ->
-            var image = scene.render(0)
+            var image = sceneThread.render(scene, 0)
             for (frame in 1..10) {
                 Thread.sleep(60)
-                image = scene.render(frame * 100_000_000L)
+                image = sceneThread.render(scene, frame * 100_000_000L)
             }
             out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
         }

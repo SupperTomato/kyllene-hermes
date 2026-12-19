@@ -25,6 +25,7 @@ import dev.hermeskotlin.core.settings.*
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
 import dev.hermeskotlin.ui.LocalAppSettings
+import dev.hermeskotlin.ui.SceneThread
 import dev.hermeskotlin.ui.chat.*
 import dev.hermeskotlin.ui.preview.*
 import dev.hermeskotlin.ui.sessions.SubpageHeader
@@ -35,7 +36,6 @@ import io.ktor.http.headersOf
 import dev.hermeskotlin.ui.voice.DictationState
 import dev.hermeskotlin.ui.voice.VoiceChatState
 import kotlinx.coroutines.CoroutineExceptionHandler
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -65,7 +65,8 @@ class LunaChatSheetsSnapshotsTest {
         out.parentFile.mkdirs()
         val errors = mutableListOf<Throwable>()
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
-        ImageComposeScene((360 * scale).toInt(), (880 * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
+        val sceneThread = SceneThread()
+        ImageComposeScene((360 * scale).toInt(), (880 * scale).toInt(), Density(scale), coroutineContext = sceneThread + handler) {
             hermesTheme(AccentPalette.Gold, HermesLook.Default)(scheme) {
                 val settings = AppSettings(showPet = false, starredModels = PageSamples.starredModels, recentModels = PageSamples.recentModels)
                 CompositionLocalProvider(
@@ -79,7 +80,7 @@ class LunaChatSheetsSnapshotsTest {
             val started = TimeSource.Monotonic.markNow()
             var frame = 0L
             while (true) {
-                val captured = scene.render(frame * 100_000_000L).use { image ->
+                val captured = sceneThread.render(scene, frame * 100_000_000L).use { image ->
                     // Let approval buttons arm in the ordinary captures (700 ms).
                     val ready = readyToCapture?.invoke(image) ?: (frame >= 12)
                     if (ready) requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).use { out.writeBytes(it.bytes) }

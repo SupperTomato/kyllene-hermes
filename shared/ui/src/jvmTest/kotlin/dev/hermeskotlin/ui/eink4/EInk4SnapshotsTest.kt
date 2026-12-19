@@ -25,6 +25,7 @@ import dev.hermeskotlin.designsystem.MoonlightDawn
 import dev.hermeskotlin.designsystem.MoonlightNight
 import dev.hermeskotlin.designsystem.components.SkyBackground
 import dev.hermeskotlin.designsystem.hermesTheme
+import dev.hermeskotlin.ui.SceneThread
 import dev.hermeskotlin.ui.admin.AdminScaffold
 import dev.hermeskotlin.ui.admin.Kanban4BoardView
 import dev.hermeskotlin.ui.admin.Kanban4UiState
@@ -61,17 +62,18 @@ class EInk4SnapshotsTest {
         val out = File("build/magpie-snapshots/$name.png").absoluteFile
         out.parentFile.mkdirs()
         val look = if (settings.eInk4.enabled) appearance3AppTheme(AccentPalette.Gold, EInk4Palette.look, null).look else dev.hermeskotlin.designsystem.HermesLook.Default
-        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale)) {
+        val sceneThread = SceneThread()
+        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = sceneThread) {
             hermesTheme(AccentPalette.Gold, look)(if (dark) MoonlightNight else MoonlightDawn) {
                 CompositionLocalProvider(LocalAccentPalette provides AccentPalette.Gold, *eInk4Locals(settings, LocalDensity.current)) {
                     SkyBackground(Modifier.fillMaxSize()) { Box(Modifier.fillMaxSize()) { content() } }
                 }
             }
         }.use { scene ->
-            var image = scene.render(0)
+            var image = sceneThread.render(scene, 0)
             for (frame in 1..8) {
                 Thread.sleep(60)
-                image = scene.render(frame * 100_000_000L)
+                image = sceneThread.render(scene, frame * 100_000_000L)
             }
             out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
         }

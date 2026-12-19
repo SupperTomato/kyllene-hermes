@@ -17,9 +17,9 @@ import dev.hermeskotlin.core.chat.ChatMessage
 import dev.hermeskotlin.core.chat.ChatState
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.ui.SceneThread
 import dev.hermeskotlin.ui.preview.PreviewAssistantActions
 import kotlinx.coroutines.CoroutineExceptionHandler
-import kotlinx.coroutines.Dispatchers
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
 import kotlin.test.Test
@@ -38,9 +38,10 @@ class AssistantPickedChatSnapshotsTest {
         out.parentFile.mkdirs()
         val errors = mutableListOf<Throwable>()
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
+        val sceneThread = SceneThread()
         ImageComposeScene(
             (widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale, 1f),
-            coroutineContext = Dispatchers.Unconfined + handler,
+            coroutineContext = sceneThread + handler,
         ) {
             hermesTheme(AccentPalette.Gold, HermesLook.Default)(scheme) {
                 CompositionLocalProvider(LocalLunaMotion provides false, LocalAccentPalette provides AccentPalette.Gold) {
@@ -48,10 +49,10 @@ class AssistantPickedChatSnapshotsTest {
                 }
             }
         }.use { scene ->
-            var image = scene.render(0)
+            var image = sceneThread.render(scene, 0)
             for (frame in 1..10) {
                 Thread.sleep(60)
-                image = scene.render(frame * 100_000_000L)
+                image = sceneThread.render(scene, frame * 100_000_000L)
             }
             out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
         }

@@ -26,6 +26,7 @@ import dev.hermeskotlin.designsystem.MoonlightNight
 import dev.hermeskotlin.designsystem.components.LocalLunaMotion
 import dev.hermeskotlin.designsystem.components.SkyBackground
 import dev.hermeskotlin.designsystem.hermesTheme
+import dev.hermeskotlin.ui.SceneThread
 import dev.hermeskotlin.ui.bots.DecodedBotAvatar
 import dev.hermeskotlin.ui.preview.BotSamples
 import dev.hermeskotlin.ui.preview.LunaChatSamples
@@ -35,7 +36,6 @@ import dev.hermeskotlin.ui.voice.VoiceChatState
 import dev.hermeskotlin.ui.sessions.RowMenuItem
 import org.jetbrains.skia.EncodedImageFormat
 import kotlinx.coroutines.CoroutineExceptionHandler
-import kotlinx.coroutines.Dispatchers
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -55,17 +55,18 @@ class LunaChatSnapshotsTest {
         // harness's, not the screen's.
         val errors = mutableListOf<Throwable>()
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
-        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
+        val sceneThread = SceneThread()
+        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = sceneThread + handler) {
             hermesTheme(AccentPalette.Gold, HermesLook.Default)(scheme) {
                 CompositionLocalProvider(LocalLunaMotion provides false, LocalAccentPalette provides AccentPalette.Gold) {
                     SkyBackground(Modifier.fillMaxSize()) { content() }
                 }
             }
         }.use { scene ->
-            var image = scene.render(0)
+            var image = sceneThread.render(scene, 0)
             for (frame in 1..10) {
                 Thread.sleep(60)
-                image = scene.render(frame * 100_000_000L)
+                image = sceneThread.render(scene, frame * 100_000_000L)
             }
             out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
         }

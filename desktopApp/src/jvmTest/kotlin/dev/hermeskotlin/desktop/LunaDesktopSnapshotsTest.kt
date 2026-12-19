@@ -20,7 +20,6 @@ import com.composeunstyled.theme.Theme
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
 import kotlinx.coroutines.CoroutineExceptionHandler
-import kotlinx.coroutines.Dispatchers
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
 import java.util.Locale
@@ -44,16 +43,17 @@ class LunaDesktopSnapshotsTest {
         val previous = Locale.getDefault()
         Locale.setDefault(Locale.ENGLISH)
         try {
-            ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = Dispatchers.Unconfined + handler) {
+            val sceneThread = SceneThread()
+            ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = sceneThread + handler) {
                 hermesTheme(AccentPalette.Gold, HermesLook.Default)(scheme) {
                     // Still: one frame of each animation, the same every run.
                     CompositionLocalProvider(LocalLunaMotion provides false, LocalDesktopLayout provides true) { content() }
                 }
             }.use { scene ->
-                var image = scene.render(0)
+                var image = sceneThread.render(scene, 0)
                 for (frame in 1..10) {
                     Thread.sleep(60)
-                    image = scene.render(frame * 100_000_000L)
+                    image = sceneThread.render(scene, frame * 100_000_000L)
                 }
                 out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
             }

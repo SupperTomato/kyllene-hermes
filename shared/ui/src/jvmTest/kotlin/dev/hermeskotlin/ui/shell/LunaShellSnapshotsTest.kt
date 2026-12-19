@@ -20,6 +20,7 @@ import dev.hermeskotlin.core.sessions.SessionSummary
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.designsystem.*
 import dev.hermeskotlin.designsystem.components.*
+import dev.hermeskotlin.ui.SceneThread
 import dev.hermeskotlin.ui.home.LunaCoverHome
 import dev.hermeskotlin.ui.home.LunaHomeEmptyKind
 import dev.hermeskotlin.ui.sessions.LunaHomeSample
@@ -33,7 +34,6 @@ import dev.hermeskotlin.ui.preview.PreviewChatActions
 import dev.hermeskotlin.ui.voice.DictationState
 import dev.hermeskotlin.ui.voice.VoiceChatState
 import kotlinx.coroutines.CoroutineExceptionHandler
-import kotlinx.coroutines.Dispatchers
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
 import java.util.Locale
@@ -95,15 +95,16 @@ class LunaShellSnapshotsTest {
         out.parentFile.mkdirs()
         val errors = mutableListOf<Throwable>()
         val handler = CoroutineExceptionHandler { _, e -> errors += e }
-        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale, fontScale), coroutineContext = Dispatchers.Unconfined + handler) {
+        val sceneThread = SceneThread()
+        ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale, fontScale), coroutineContext = sceneThread + handler) {
             LunaShellTestTheme(scheme, contrast, language, fontScale) {
                 SkyBackground(Modifier.fillMaxSize().background(Theme[colors][background]), stars = stars) { content() }
             }
         }.use { scene ->
-            var image = scene.render(0)
+            var image = sceneThread.render(scene, 0)
             for (frame in 1..10) {
                 Thread.sleep(60)
-                image = scene.render(frame * 100_000_000L)
+                image = sceneThread.render(scene, frame * 100_000_000L)
             }
             out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
         }

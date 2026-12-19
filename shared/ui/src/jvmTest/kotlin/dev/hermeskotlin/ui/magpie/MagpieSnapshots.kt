@@ -21,6 +21,7 @@ import dev.hermeskotlin.designsystem.components.LocalLunaMotion
 import dev.hermeskotlin.designsystem.components.SkyBackground
 import dev.hermeskotlin.designsystem.background
 import dev.hermeskotlin.designsystem.colors
+import dev.hermeskotlin.ui.SceneThread
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
 import kotlin.test.Test
@@ -41,15 +42,16 @@ internal fun magpieSnapshot(
     val scale = 2f
     val out = File("build/magpie-snapshots/$name.png").absoluteFile
     out.parentFile.mkdirs()
-    ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale)) {
+    val sceneThread = SceneThread()
+    ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = sceneThread) {
         HermesTheme(if (dark) ColorScheme.Dark else ColorScheme.Light) {
             Box(Modifier.fillMaxSize().background(Theme[colors][background])) { content() }
         }
     }.use { scene ->
-        var image = scene.render(0)
+        var image = sceneThread.render(scene, 0)
         for (frame in 1..12) {
             Thread.sleep(80)
-            image = scene.render(frame * 100_000_000L)
+            image = sceneThread.render(scene, frame * 100_000_000L)
         }
         out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
     }
@@ -73,7 +75,8 @@ internal fun magpieLunaSnapshot(
     val scale = 2f
     val out = File("build/magpie-snapshots/$name.png").absoluteFile
     out.parentFile.mkdirs()
-    ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale)) {
+    val sceneThread = SceneThread()
+    ImageComposeScene((widthDp * scale).toInt(), (heightDp * scale).toInt(), Density(scale), coroutineContext = sceneThread) {
         hermesTheme(AccentPalette.Gold)(if (dark) MoonlightNight else MoonlightDawn) {
             CompositionLocalProvider(LocalLunaMotion provides false, LocalAccentPalette provides AccentPalette.Gold) {
                 SkyBackground(Modifier.fillMaxSize()) {
@@ -86,10 +89,10 @@ internal fun magpieLunaSnapshot(
             }
         }
     }.use { scene ->
-        var image = scene.render(0)
+        var image = sceneThread.render(scene, 0)
         for (frame in 1..12) {
             Thread.sleep(80)
-            image = scene.render(frame * 100_000_000L)
+            image = sceneThread.render(scene, frame * 100_000_000L)
         }
         out.writeBytes(requireNotNull(image.encodeToData(EncodedImageFormat.PNG)).bytes)
     }
