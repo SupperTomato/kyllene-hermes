@@ -70,11 +70,15 @@ class GitReviewSheetUiTest {
         show(ready, actions)
         onNodeWithText("Discard all").performScrollTo().performClick()
         onNodeWithText("Discard all changes?").assertExists()
-        onNodeWithText("Untracked files deleted: 1", substring = true).assertExists()
-        onNodeWithText("Changed lines lost: 7", substring = true).assertExists()
+        onNodeWithText("This can’t be undone").assertExists()
+        onNodeWithText("New files deleted").assertExists()
+        onNodeWithText("New files are deleted for good", substring = true).assertExists()
+        onNodeWithText("Lines lost").assertExists()
+        // Lines lost: README.md's 4, src/Parser.kt's 3 and the new notes/todo.txt's 5.
+        onNodeWithText("12", useUnmergedTree = true).assertExists()
         assertTrue(onAllNodes(hasText("notes/todo.txt"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
         assertTrue(actions.isEmpty())
-        onAllNodes(hasText("Discard all") and hasClickAction()).onLast().performClick()
+        onNode(hasText("Discard 3 files") and hasClickAction()).performClick()
         assertEquals(listOf<GitAction>(GitAction.Discard(null)), actions)
     }
 
@@ -83,10 +87,10 @@ class GitReviewSheetUiTest {
         val actions = mutableListOf<GitAction>()
         show(ready, actions)
         onNode(hasText("Commit") and hasClickAction()).performClick()
-        onNodeWithText("Nothing is staged, so this stages and commits every changed file, new files included (files: 3):").assertExists()
-        onAllNodes(hasText("Commit") and hasClickAction()).onLast().assertIsNotEnabled()
+        onNodeWithText("Nothing is staged, so this stages every changed file, new files included, and commits them all.").assertExists()
+        onNode(hasText("Commit 3 files") and hasClickAction()).assertIsNotEnabled()
         onNode(hasSetTextAction()).performTextInput("Trim blank lines")
-        onAllNodes(hasText("Commit") and hasClickAction()).onLast().performClick()
+        onNode(hasText("Commit 3 files") and hasClickAction()).performClick()
         assertEquals(listOf<GitAction>(GitAction.Commit("Trim blank lines")), actions)
     }
 
@@ -95,9 +99,11 @@ class GitReviewSheetUiTest {
         val actions = mutableListOf<GitAction>()
         show(ready, actions)
         onNodeWithText("Push").performClick()
-        onNodeWithText("Push fix/blank-lines to origin?").assertExists()
+        onNodeWithText("Push this branch?").assertExists()
+        onNodeWithText("origin").assertExists()
+        onNodeWithText("https://git.fixture.example/team/app.git").assertExists()
         assertTrue(actions.isEmpty())
-        onAllNodes(hasText("Push") and hasClickAction()).onLast().performClick()
+        onNode(hasText("Push to origin") and hasClickAction()).performClick()
         assertEquals(listOf<GitAction>(GitAction.Push(status.pushTarget() as GitPushTarget.Known)), actions)
     }
 
@@ -107,6 +113,6 @@ class GitReviewSheetUiTest {
         show(ready.copy(status = status.copy(remotes = null, upstream = null, pushRemote = null)), actions)
         onNodeWithText("Push").assertIsNotEnabled()
         onNodeWithText("Open pull request").assertIsNotEnabled()
-        onNodeWithText("Push and pull requests need the port4-gitreview4 gateway patch: this Hermes doesn’t say which remote they would go to.").assertExists()
+        onNodeWithText("stay off until the gateway has the patch port4-gitreview4", substring = true).assertExists()
     }
 }
